@@ -33,7 +33,7 @@ const render: ChartRender = (ctx) => {
   const blocks = (d: Row): Blk[] => { const n = Math.floor(d.heightM / BLOCK), rest = d.heightM - n * BLOCK, out: Blk[] = d3.range(n).map((j) => ({ d, j, h: BLOCK * k, y: floor - (j + 1) * BLOCK * k }));
     if (rest > 0.5) out.push({ d, j: n, h: rest * k, y: floor - n * BLOCK * k - rest * k }); return out; };
   const blk = tower.selectAll("g.b").data(blocks).join("g").attr("class", "b").attr("transform", (b) => `translate(0,${b.y})`);
-  blk.append("rect").attr("x", (b) => (b.j === Math.floor(b.d.heightM / BLOCK) ? 5 : 0)).attr("width", (b) => (b.j === Math.floor(b.d.heightM / BLOCK) ? tw - 10 : tw)).attr("height", (b) => b.h - 1.2).attr("rx", 2.5).style("fill", (b) => col(b.d));
+  blk.append("rect").attr("x", (b) => (b.j === Math.floor(b.d.heightM / BLOCK) ? 5 : 0)).attr("width", (b) => (b.j === Math.floor(b.d.heightM / BLOCK) ? tw - 10 : tw)).attr("height", (b) => Math.max(0, b.h - 1.2)).attr("rx", 2.5).style("fill", (b) => col(b.d));
   blk.filter((b) => b.h > 9).selectAll("rect.w").data([0, 1, 2]).join("rect").attr("class", "w").attr("x", (i) => 5 + i * 8.5).attr("y", 4).attr("width", 5).attr("height", 5).attr("rx", 1).style("fill", "var(--surface)").style("opacity", 0.35);
   tower.append("text").attr("class", "v").attr("x", tw / 2).attr("y", (d) => y(d.heightM) - 7).attr("text-anchor", "middle").style("font-size", "11px").style("font-weight", 700).text((d) => `${Math.round(d.heightM)}`);
   const name = tower.append("text").attr("class", "lab").attr("x", tw / 2).attr("y", floor + 16).attr("text-anchor", "middle").style("font-size", "9.5px").style("font-weight", 600);

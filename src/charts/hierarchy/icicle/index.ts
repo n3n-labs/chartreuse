@@ -27,7 +27,7 @@ const render: ChartRender = (ctx) => {
   const uid = Math.random().toString(36).slice(2, 7);
   g.append("clipPath").attr("id", `ic-${uid}`).append("rect").attr("width", W).attr("height", PH);
   const cell = g.append("g").attr("transform", `translate(0,${top})`).append("g").attr("clip-path", `url(#ic-${uid})`).selectAll("g").data(all).join("g").attr("transform", (d) => `translate(${d.t!.y0},${d.t!.x0})`);
-  const rect = cell.append("rect").attr("width", (d) => d.t!.y1 - d.t!.y0 - 2).attr("height", (d) => Math.max(0, d.t!.x1 - d.t!.x0 - 1)).attr("rx", 3).style("fill", fill)
+  const rect = cell.append("rect").attr("width", (d) => Math.max(0, d.t!.y1 - d.t!.y0 - 2)).attr("height", (d) => Math.max(0, d.t!.x1 - d.t!.x0 - 1)).attr("rx", 3).style("fill", fill)
     .style("fill-opacity", (d) => (d.depth === 3 ? 0.95 : d.depth === 0 ? 0.35 : d.depth === 1 ? 0.75 : 0.5));
   const txtCol = (d: N) => (d.depth === 3 ? onInk(ctx, si(d)) : "var(--fg)");
   const name = cell.append("text").attr("class", "lab").attr("x", 6).attr("y", 14).style("font-weight", (d) => (d.depth < 3 ? 600 : 500)).style("pointer-events", "none").style("fill", txtCol)
@@ -56,7 +56,7 @@ const render: ChartRender = (ctx) => {
 
   ctx.onEnter(() => {
     // columns slide in from the left, one level at a time
-    rect.attr("width", 0).transition().duration(dur(ctx, 500)).delay((d) => d.depth * 260).ease(d3.easeCubicOut).attr("width", (d) => d.t!.y1 - d.t!.y0 - 2).on("start", (d, i) => { if (i === 0 || d.depth === 0) ctx.sound.tick(); });
+    rect.attr("width", 0).transition().duration(dur(ctx, 500)).delay((d) => d.depth * 260).ease(d3.easeCubicOut).attr("width", (d) => Math.max(0, d.t!.y1 - d.t!.y0 - 2)).on("start", (d, i) => { if (i === 0 || d.depth === 0) ctx.sound.tick(); });
     name.style("opacity", 0).transition().delay((d) => dur(ctx, d.depth * 260 + 400)).duration(dur(ctx, 250)).style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 15 ? 1 : 0));
     val.style("opacity", 0).transition().delay((d) => dur(ctx, d.depth * 260 + 400)).duration(dur(ctx, 250)).style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 30 ? 1 : 0));
   });
