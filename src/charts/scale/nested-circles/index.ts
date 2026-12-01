@@ -20,9 +20,9 @@ const render: ChartRender = (ctx) => {
   const lab = g.append("g").selectAll("g").data(big).join("g");
   lab.append("path").attr("d", (v, i) => { const tx = cx + 8, ty = floor - 2 * r(v.km3); return i === 0 ? "" : `M${tx},${ty}C${tx + 60},${ty} ${cx + Rmax - 40},${ly[i] - 4} ${cx + Rmax + 6},${ly[i] - 4}`; }).style("fill", "none").style("stroke", "var(--muted)").attr("stroke-width", 0.8);
   lab.append("text").attr("class", "lab").attr("x", (_v, i) => (i === 0 ? cx : cx + Rmax + 10)).attr("y", (_v, i) => (i === 0 ? floor - 2 * Rmax + 22 : ly[i])).attr("text-anchor", (_v, i) => (i === 0 ? "middle" : "start")).style("font-weight", 700).style("font-size", "11.5px")
-    .style("fill", (_v, i) => (i === 0 ? "var(--surface)" : null)).text((v) => v.level);
+    .style("fill", (_v, i) => (i === 0 ? "var(--fg)" : null)).text((v) => v.level);
   lab.append("text").attr("class", "v").attr("x", (_v, i) => (i === 0 ? cx : cx + Rmax + 10)).attr("y", (_v, i) => (i === 0 ? floor - 2 * Rmax + 37 : ly[i] + 14)).attr("text-anchor", (_v, i) => (i === 0 ? "middle" : "start")).style("font-size", "10.5px")
-    .style("fill", (_v, i) => (i === 0 ? "var(--surface)" : null)).text((v) => `a ball ${nf(Math.round(diam(v.km3)))} km wide`);
+    .style("fill", (_v, i) => (i === 0 ? "var(--fg)" : null)).text((v) => `a ball ${nf(Math.round(diam(v.km3)))} km wide`);
   // a magnifier for the smallest balls, ten times closer
   const Z = 10, mx = 482, mR = 80, my = floor - mR - 8;
   const small = d.filter((v) => r(v.km3) <= 10);

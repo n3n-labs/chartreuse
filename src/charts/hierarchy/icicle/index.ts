@@ -12,7 +12,7 @@ const render: ChartRender = (ctx) => {
   const { year, continents } = ctx.data as Data;
   const W = 600, top = 26, PH = 420, H = top + PH, g = ctx.svg(W, H);
   const tree = { name: "World", children: continents.map((c) => ({ name: c.name, children: c.children.map((k) => ({ name: k.name, children: SRC.map((s) => ({ name: s, v: k.mix[s] })) })) })) };
-  const root = d3.partition<any>().size([PH, 4]).padding(1)(d3.hierarchy<any>(tree).sum((d: any) => d.v || 0).sort((a, b) => (b.depth === 3 ? 0 : (b.value || 0) - (a.value || 0)))) as N;
+  const root = d3.partition<any>().size([PH, 4])(  /* no padding: it would also eat the 1-unit column width; gaps come from the -2/-1 below */ d3.hierarchy<any>(tree).sum((d: any) => d.v || 0).sort((a, b) => (b.depth === 3 ? 0 : (b.value || 0) - (a.value || 0)))) as N;
   const total = root.value!;
   const colW = W / 4;
   // columns header

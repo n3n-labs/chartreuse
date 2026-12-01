@@ -69,6 +69,9 @@ h2.sec { font: 700 26px var(--f-display); letter-spacing: -.01em; margin: 24px 0
 .cr-frame .cr-title { font-size: clamp(24px, 3vw, 34px); }
 .cr-sub { margin: 0; font-size: 13px; color: var(--muted); }
 .cr-viz { position: relative; min-height: 120px; }
+/* phones: a chart keeps a readable drawing width and scrolls sideways inside its own card (the page never does);
+   without this a 600-wide viewBox squeezes 11px labels to about 6px (Jev QA, 2026-12-01) */
+@media (max-width: 640px) { .cr-viz { overflow-x: auto; overscroll-behavior-x: contain; } .cr-viz > svg { min-width: 520px; } }
 .cr-viz svg text { font-family: var(--f-body); fill: var(--muted); font-size: 11px; }
 .cr-viz svg text.v { font-family: var(--f-mono); fill: var(--fg); font-weight: 500; }
 .cr-viz svg text.lab { fill: var(--fg-2); font-size: 12px; }
