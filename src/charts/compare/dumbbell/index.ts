@@ -1,0 +1,26 @@
+import * as d3 from "d3";
+import type { ChartRender } from "../../../lib/types";
+import { bind, axisX, dur } from "../../../lib/kit";
+
+type Row = { region: string; y1950: number; y2023: number };
+
+const render: ChartRender = (ctx) => {
+  const d = (ctx.data as Row[]).slice().sort((a, b) => b.y2023 - b.y1950 - (a.y2023 - a.y1950));
+  const W = 600, H = 44 + d.length * 40, L = 200, g = ctx.svg(W, H);
+  const x = d3.scaleLinear().domain([30, 85]).range([L, W - 24]);
+  axisX(g, x, H - 14, 6, (v) => `${v}`);
+  const row = g.selectAll("g.r").data(d).join("g").attr("class", "r").attr("transform", (_r, i) => `translate(0,${26 + i * 40})`);
+  row.append("text").attr("class", "lab").attr("y", 4).text((r) => r.region);
+  const line = row.append("line").attr("x1", (r) => x(r.y1950)).attr("x2", (r) => x(r.y2023)).style("stroke", ctx.rest).attr("stroke-width", 4).attr("stroke-linecap", "round");
+  row.append("circle").attr("cx", (r) => x(r.y1950)).attr("r", 7).style("fill", "var(--surface)").style("stroke", "var(--muted)").attr("stroke-width", 2);
+  const end = row.append("circle").attr("cx", (r) => x(r.y2023)).attr("r", 8).style("fill", ctx.ink(0));
+  row.append("text").attr("class", "v").attr("x", (r) => x(r.y2023) + 12).attr("y", 4).text((r) => `+${(r.y2023 - r.y1950).toFixed(1)}`);
+  bind(ctx, row, (r) => ({ label: r.region, value: `${r.y1950} → ${r.y2023} years`, note: `+${(r.y2023 - r.y1950).toFixed(1)} years` }), (r) => d.indexOf(r));
+  // Play: light one region at a time
+  ctx.play(d.length, (i) => { row.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); const r = d[i]; ctx.detail({ label: r.region, value: `${r.y1950} → ${r.y2023} years`, note: `+${(r.y2023 - r.y1950).toFixed(1)} years` }); }, d.map((r) => r.region));
+  ctx.onEnter(() => {
+    end.attr("cx", (r) => x(r.y1950)).transition().duration(dur(ctx, 1100)).delay((_r, i) => i * 90).ease(d3.easeCubicInOut).attr("cx", (r) => x(r.y2023));
+    line.attr("x2", (r) => x(r.y1950)).transition().duration(dur(ctx, 1100)).delay((_r, i) => i * 90).ease(d3.easeCubicInOut).attr("x2", (r) => x(r.y2023));
+  });
+};
+export default render;

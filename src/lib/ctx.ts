@@ -1,0 +1,51 @@
+import * as d3 from "d3";
+import type { ChartMeta, Ctx, Detail } from "./types";
+import { sound } from "./sound";
+
+const RM = typeof matchMedia !== "undefined" ? matchMedia("(prefers-reduced-motion: reduce)") : ({ matches: false } as MediaQueryList);
+export const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+export function fmt(v: number, unit = "") {
+  if (v == null || Number.isNaN(v)) return "–";
+  if (unit === "year") return String(Math.round(v));
+  const a = Math.abs(v);
+  const s = a >= 1e12 ? d3.format(".3~s")(v).replace("T", " trillion") : a >= 1e9 ? (v / 1e9).toFixed(a >= 1e10 ? 0 : 1) + " billion" : a >= 1e6 ? (v / 1e6).toFixed(a >= 1e7 ? 0 : 1) + " million"
+    : a >= 1000 ? d3.format(",.0f")(v) : a >= 100 ? d3.format(".0f")(v) : a >= 10 ? d3.format(".3~g")(v) : d3.format(".3~g")(v);
+  if (unit === "%") return s + "%";
+  if (unit === "$") return "$" + s;
+  return unit && unit !== "count" ? `${s} ${unit}` : s;
+}
+
+// one tooltip for the whole page
+let tipEl: HTMLDivElement | null = null;
+function tipNode() { if (!tipEl) { tipEl = document.createElement("div"); tipEl.className = "cr-tip"; tipEl.setAttribute("role", "status"); document.body.appendChild(tipEl); } return tipEl; }
+const pt = (e: any) => ({ x: e?.touches?.[0]?.clientX ?? e?.clientX ?? 0, y: e?.touches?.[0]?.clientY ?? e?.clientY ?? 0 });
+export const tip = {
+  show(html: string, e: Event) { const t = tipNode(); t.innerHTML = html; t.classList.add("on"); this.move(e); },
+  move(e: Event) { const t = tipNode(), { x, y } = pt(e), w = t.offsetWidth; t.style.left = Math.min(innerWidth - w - 10, Math.max(10, x + 14)) + "px"; t.style.top = Math.max(10, y - 46) + "px"; },
+  hide() { tipNode().classList.remove("on"); },
+};
+
+export type FrameHooks = { setDetail: (d: Detail) => void; setPlay: (p: { steps: number; onStep: (i: number) => void; labels?: string[] } | null) => void };
+
+export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta, data: unknown, hooks: FrameHooks): Ctx {
+  const enter: (() => void)[] = []; let seen = false;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !seen) { seen = true; io.disconnect(); if (!RM.matches) enter.forEach((f) => f()); } }), { threshold: 0.3 });
+  io.observe(el);
+  const tokens = () => Object.fromEntries([0, 1, 2, 3, 4, 5].map((i) => [`ink${i}`, css(`--c${i + 1}`)]).concat([["fg", css("--fg")], ["muted", css("--muted")], ["grid", css("--grid")], ["rest", css("--rest")], ["surface", css("--surface")], ["paper", css("--paper")], ["fail", css("--fail")]]));
+  return {
+    el, data, meta, width: el.clientWidth || 600, reduced: RM.matches,
+    ink: (i: number) => `var(--c${((((i | 0) % 6) + 6) % 6) + 1})`, rest: "var(--rest)",
+    get tokens() { return tokens(); },
+    fmt,
+    svg: (w, h) => d3.select(el).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("width", "100%").attr("role", "img").attr("aria-label", meta.title).style("overflow", "visible") as any,
+    canvas: (w, h) => { const cv = document.createElement("canvas"), dpr = Math.min(2, devicePixelRatio || 1); cv.width = w * dpr; cv.height = h * dpr; cv.style.width = "100%"; cv.style.aspectRatio = `${w}/${h}`;
+      cv.setAttribute("role", "img"); cv.setAttribute("aria-label", meta.title); el.appendChild(cv); const g = cv.getContext("2d")!; g.scale(dpr, dpr); return { cv, g }; },
+    tip, detail: hooks.setDetail, sound,
+    play: (steps, onStep, labels) => hooks.setPlay({ steps, onStep, labels }),
+    controls,
+    button: (label, onClick, pressed) => { const b = document.createElement("button"); b.type = "button"; b.className = "cr-chip"; b.textContent = label;
+      if (pressed != null) b.setAttribute("aria-pressed", String(pressed)); b.addEventListener("click", () => { sound.chime(); onClick(b); }); controls.appendChild(b); return b; },
+    onEnter: (fn) => { enter.push(fn); },
+  };
+}

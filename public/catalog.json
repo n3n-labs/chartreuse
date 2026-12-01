@@ -1,0 +1,108 @@
+{
+  "name": "Chartreuse",
+  "version": "0.1.0",
+  "count": 2,
+  "families": {
+    "compare": "Compare",
+    "parts": "Parts of a whole",
+    "time": "Over time",
+    "relationships": "Relationships",
+    "spread": "Spread and odds",
+    "flow": "Flow and networks",
+    "hierarchy": "Hierarchy",
+    "maps": "Maps",
+    "imagined": "Imagined places",
+    "scale": "Scale and size",
+    "text": "Text and language",
+    "play": "Physics and play",
+    "story": "Story mechanics",
+    "generative": "Generative and data art"
+  },
+  "charts": [
+    {
+      "id": "dumbbell",
+      "name": "Dumbbell",
+      "family": "compare",
+      "kind": "standard",
+      "summary": "Use a dumbbell to show one change per item: where each started, where it ended, and the gap between.",
+      "useWhen": [
+        "each item has exactly two values (before and after, with and without)",
+        "the size of the change matters more than the path",
+        "there are 3 to 15 items"
+      ],
+      "avoidWhen": [
+        "you have many time points (use a line or a slope)",
+        "the two values are in different units",
+        "only one item changes (use a big number)"
+      ],
+      "fields": [
+        {
+          "name": "region",
+          "type": "category",
+          "description": "the item"
+        },
+        {
+          "name": "y1950",
+          "type": "number",
+          "description": "the start value, years"
+        },
+        {
+          "name": "y2023",
+          "type": "number",
+          "description": "the end value, years"
+        }
+      ],
+      "tags": [
+        "before and after",
+        "change",
+        "gap",
+        "two values",
+        "comparison"
+      ],
+      "page": "/charts/dumbbell",
+      "markdown": "/charts/dumbbell.md",
+      "manifest": "/charts/dumbbell.json"
+    },
+    {
+      "id": "archipelago",
+      "name": "Archipelago",
+      "family": "imagined",
+      "kind": "niche",
+      "summary": "Use an archipelago to make sizes feel like places: each item is an island whose land area is its value.",
+      "useWhen": [
+        "a playful, memorable view of 5 to 20 sizes",
+        "the gap between the biggest and the rest is the story",
+        "an explainer video needs a world to fly through"
+      ],
+      "avoidWhen": [
+        "readers must compare close values exactly (use sorted bars)",
+        "the items have no sense of size",
+        "more than about 20 items"
+      ],
+      "fields": [
+        {
+          "name": "country",
+          "type": "category",
+          "description": "the island's name"
+        },
+        {
+          "name": "population",
+          "type": "number",
+          "description": "people; sets the island's area"
+        }
+      ],
+      "tags": [
+        "fantasy map",
+        "fantasy cartography",
+        "imagined",
+        "islands",
+        "size",
+        "playful",
+        "population"
+      ],
+      "page": "/charts/archipelago",
+      "markdown": "/charts/archipelago.md",
+      "manifest": "/charts/archipelago.json"
+    }
+  ]
+}

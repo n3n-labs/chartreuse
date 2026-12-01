@@ -1,0 +1,43 @@
+# Dumbbell
+
+> Use a dumbbell to show one change per item: where each started, where it ended, and the gap between.
+
+- Data type: Compare (`compare`) · standard
+- Example: **Every region gained decades of life since 1950** (Life expectancy at birth, years, 1950 and 2023)
+- How to read it: Each line joins 1950 (hollow) to 2023 (filled) for one region; longer lines are bigger gains.
+
+## Use it when
+- each item has exactly two values (before and after, with and without)
+- the size of the change matters more than the path
+- there are 3 to 15 items
+
+## Avoid it when
+- you have many time points (use a line or a slope)
+- the two values are in different units
+- only one item changes (use a big number)
+
+## Fields (data.json)
+- `region` (category): the item
+- `y1950` (number): the start value, years
+- `y2023` (number): the end value, years
+
+## Interactions, motion, sound
+- hover or tap a row to read both values and the gain
+- Play steps through the regions
+- Motion: The filled dot travels from the start to the end value when the chart comes into view, drawing the gain.
+- Sound: A soft pop on hover, pitched by row; a tick per step while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "dumbbell",
+  "title": "Every region gained decades of life since 1950",
+  "subtitle": "Life expectancy at birth, years, 1950 and 2023",
+  "data": "/charts/dumbbell.data.json"
+}
+```
+
+## Source
+Life expectancy, Our World in Data (UN World Population Prospects, HMD, Zijdeman et al.) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/life-expectancy
+
+Live: /charts/dumbbell · Manifest: /charts/dumbbell.json · Tags: before and after, change, gap, two values, comparison

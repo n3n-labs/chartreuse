@@ -1,0 +1,57 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { loadChart } from "../lib/registry";
+import { makeCtx } from "../lib/ctx";
+import { sound } from "../lib/sound";
+import { FAMILIES, type ChartMeta, type Detail } from "../lib/types";
+
+const famName = (id: string) => FAMILIES.find((f) => f.id === id)?.name ?? id;
+
+// One chart, live. `compact` is the card in a grid (rendered only once near the viewport); full is the chart's own page.
+export function ChartFrame({ meta, compact = false }: { meta: ChartMeta; compact?: boolean }) {
+  const host = useRef<HTMLDivElement>(null), viz = useRef<HTMLDivElement>(null), ctl = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(!compact), [detail, setDetail] = useState<Detail>(null), [err, setErr] = useState<string | null>(null);
+  const [play, setPlay] = useState<{ steps: number; onStep: (i: number) => void; labels?: string[] } | null>(null);
+  const [step, setStep] = useState(0), [playing, setPlaying] = useState(false), [nonce, setNonce] = useState(0);
+
+  useEffect(() => { if (near || !host.current) return; const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: "400px" }); io.observe(host.current); return () => io.disconnect(); }, [near]);
+  useEffect(() => {
+    if (!near || !viz.current || !ctl.current) return; let cleanup: void | (() => void); let dead = false;
+    viz.current.innerHTML = ""; ctl.current.innerHTML = ""; setDetail(null); setPlay(null); setStep(0); setErr(null);
+    loadChart(meta.id).then((m) => { if (dead || !m || !viz.current || !ctl.current) return;
+      try { cleanup = m.render(makeCtx(viz.current, ctl.current, meta, m.data, { setDetail, setPlay })); } catch (e) { console.error(meta.id, e); setErr(String((e as Error).message || e)); } });
+    return () => { dead = true; if (typeof cleanup === "function") cleanup(); };
+  }, [near, meta, nonce]);
+  useEffect(() => { if (!playing || !play) return; const t = setInterval(() => setStep((s) => { const n = s + 1; if (n >= play.steps) { setPlaying(false); return s; } play.onStep(n); sound.tick(); return n; }), 700); return () => clearInterval(t); }, [playing, play]);
+
+  const say = () => sound.speak(detail ? `${detail.label}: ${detail.value}. ${detail.note ?? ""}` : `${meta.title}. ${meta.howToRead}`);
+  return (
+    <article ref={host} className={compact ? "cr-card" : "cr-frame"} data-family={meta.family} data-kind={meta.kind}>
+      <header className="cr-head">
+        <div className="cr-eyebrow"><span className="cr-dot" data-f={meta.family} />{compact ? <Link to={`/charts/${meta.id}`} className="cr-name">{meta.name}</Link> : <span className="cr-name">{meta.name}</span>}<span className="cr-fam">{famName(meta.family)}</span>{meta.kind === "niche" && <span className="cr-niche">niche</span>}</div>
+        <h3 className="cr-title">{meta.title}</h3>
+        <p className="cr-sub">{meta.howToRead}</p>
+      </header>
+      <div ref={viz} className="cr-viz" />
+      {err && <p className="cr-err">This chart couldn't draw: {err}</p>}
+      <div ref={ctl} className="cr-ctl" />
+      <div className="cr-detail" aria-live="polite">{detail ? <><b>{detail.label}</b><span>{detail.value}</span>{detail.note && <em>{detail.note}</em>}</> : <span className="cr-hint">Select a mark to read its value</span>}</div>
+      <div className="cr-bar">
+        {play && <><button type="button" className="cr-chip" onClick={() => { if (!playing && step >= play.steps - 1) { setStep(0); play.onStep(0); } setPlaying(!playing); sound.chime(); }}>{playing ? "❚❚ Pause" : "▶ Play"}</button>
+          <input type="range" min={0} max={play.steps - 1} value={step} aria-label="Step through the records" onChange={(e) => { const i = +e.target.value; setStep(i); play.onStep(i); sound.tick(); }} />
+          {play.labels && <output className="cr-step">{play.labels[step]}</output>}</>}
+        <button type="button" className="cr-chip" onClick={say}>Read aloud</button>
+        <button type="button" className="cr-chip" onClick={() => { setNonce(nonce + 1); sound.whoosh(); }} aria-label={`Replay ${meta.name}`}>↻</button>
+      </div>
+      <details className="cr-fold">
+        <summary>Data, source and design</summary>
+        <p>{meta.subtitle}.{meta.note ? ` ${meta.note}` : ""}</p>
+        <p><b>Use it when:</b> {meta.useWhen.join("; ")}.</p>
+        <p><b>Avoid it when:</b> {meta.avoidWhen.join("; ")}.</p>
+        <p><b>Motion:</b> {meta.motion} <b>Sound:</b> {meta.sound}</p>
+        <p className="cr-src">Source: <a href={meta.source.url} target="_blank" rel="noopener">{meta.source.title}</a> · {meta.source.publisher} · {meta.source.license} · retrieved {meta.source.retrieved}{meta.reference && <> · inspired by <a href={meta.reference.url} target="_blank" rel="noopener">{meta.reference.title}</a> ({meta.reference.author})</>}</p>
+        <p className="cr-src"><a href={`/charts/${meta.id}.md`}>Markdown for agents</a> · <a href={`/charts/${meta.id}.json`}>spec</a></p>
+      </details>
+    </article>
+  );
+}

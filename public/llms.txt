@@ -1,0 +1,52 @@
+# Chartreuse
+
+> A chart library with motion and sound, built for people and agents: 2 chart types grouped by data type, each live with real public data and its source.
+
+How to choose a chart: decide the data's type first (compare, parts of a whole, over time, relationships, spread and odds, flow and networks, hierarchy, maps, imagined places, scale, text, physics and play, story mechanics, generative art), then read the "use it when / avoid it when" of each chart in that type. Every chart has a Markdown page, a manifest (JSON) and example data.
+
+- [Full catalogue in one file](/llms-full.txt)
+- [catalog.json](/catalog.json): every chart with its fields and use/avoid lists
+- [Schema for meta.json](/schema/v1/meta.json)
+- Colours: six Iroshizuku inks in a fixed order, never more than six; sound off until the viewer turns it on; motion subtle.
+
+## Compare (`compare`)
+- [Dumbbell](/charts/dumbbell.md): Use a dumbbell to show one change per item: where each started, where it ended, and the gap between.
+
+## Parts of a whole (`parts`)
+
+
+## Over time (`time`)
+
+
+## Relationships (`relationships`)
+
+
+## Spread and odds (`spread`)
+
+
+## Flow and networks (`flow`)
+
+
+## Hierarchy (`hierarchy`)
+
+
+## Maps (`maps`)
+
+
+## Imagined places (`imagined`)
+- [Archipelago](/charts/archipelago.md): Use an archipelago to make sizes feel like places: each item is an island whose land area is its value.
+
+## Scale and size (`scale`)
+
+
+## Text and language (`text`)
+
+
+## Physics and play (`play`)
+
+
+## Story mechanics (`story`)
+
+
+## Generative and data art (`generative`)
+

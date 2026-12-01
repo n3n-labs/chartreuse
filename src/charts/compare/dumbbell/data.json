@@ -1,0 +1,32 @@
+[
+ {
+  "region": "Africa",
+  "y1950": 37.2,
+  "y2023": 63.8
+ },
+ {
+  "region": "Asia",
+  "y1950": 42,
+  "y2023": 74.6
+ },
+ {
+  "region": "Europe",
+  "y1950": 62,
+  "y2023": 79.1
+ },
+ {
+  "region": "Northern America",
+  "y1950": 68.1,
+  "y2023": 79.6
+ },
+ {
+  "region": "Oceania",
+  "y1950": 61.6,
+  "y2023": 79.1
+ },
+ {
+  "region": "Latin America and the Caribbean",
+  "y1950": 48.7,
+  "y2023": 75.7
+ }
+]

@@ -1,0 +1,40 @@
+import { StrictMode, useEffect, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter, Link, NavLink, Route, Routes } from "react-router-dom";
+import "./theme.css";
+import { Home } from "./pages/Home";
+import { Browse } from "./pages/Browse";
+import { ChartPage } from "./pages/ChartPage";
+import { sound, onSound } from "./lib/sound";
+import { CHARTS } from "./lib/registry";
+
+function Top() {
+  const [on, setOn] = useState(sound.on);
+  useEffect(() => onSound(setOn) as unknown as () => void, []);
+  const [theme, setTheme] = useState(() => { try { return localStorage.getItem("cr.theme") || ""; } catch { return ""; } });
+  useEffect(() => { if (theme) document.documentElement.dataset.theme = theme; else delete document.documentElement.dataset.theme; try { localStorage.setItem("cr.theme", theme); } catch {} }, [theme]);
+  const dark = theme ? theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
+  return (
+    <div className="cr-top"><div className="wrap">
+      <Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link>
+      <nav className="cr-nav"><NavLink to="/" end>Search</NavLink><NavLink to="/charts">All {CHARTS.length}</NavLink><a href="/llms.txt">For agents</a></nav>
+      <span className="cr-spacer" />
+      <button type="button" className="cr-chip" aria-pressed={on} onClick={() => { sound.on = !on; if (!on) sound.chime(); }}>{on ? "♪ Sound on" : "♪ Sound off"}</button>
+      <button type="button" className="cr-chip" onClick={() => { setTheme(dark ? "light" : "dark"); sound.tick(); }}>{dark ? "☀ Light" : "☾ Dark"}</button>
+    </div></div>
+  );
+}
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <BrowserRouter>
+      <Top />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/charts" element={<Browse />} />
+        <Route path="/charts/:id" element={<ChartPage />} />
+      </Routes>
+      <footer className="foot wrap">Chartreuse · charts with motion and sound, for people and agents · colours: Iroshizuku inks · every example uses real public data with its source · <a href="/llms.txt">llms.txt</a> · <a href="/catalog.json">catalog.json</a></footer>
+    </BrowserRouter>
+  </StrictMode>,
+);

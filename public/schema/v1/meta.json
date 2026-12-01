@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chartreuse chart meta",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "family",
+    "kind",
+    "summary",
+    "title",
+    "subtitle",
+    "howToRead",
+    "useWhen",
+    "avoidWhen",
+    "fields",
+    "interactions",
+    "motion",
+    "sound",
+    "tags",
+    "source"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "compare",
+        "parts",
+        "time",
+        "relationships",
+        "spread",
+        "flow",
+        "hierarchy",
+        "maps",
+        "imagined",
+        "scale",
+        "text",
+        "play",
+        "story",
+        "generative"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "standard",
+        "niche"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "howToRead": {
+      "type": "string"
+    },
+    "useWhen": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "avoidWhen": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "motion": {
+      "type": "string"
+    },
+    "sound": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "description"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "number",
+              "category",
+              "date",
+              "year",
+              "place",
+              "text",
+              "id"
+            ]
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "title",
+        "publisher",
+        "url",
+        "license",
+        "retrieved"
+      ]
+    }
+  }
+}

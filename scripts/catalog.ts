@@ -1,0 +1,109 @@
+// Builds the agent-facing files from every chart's meta.json, and checks each chart against the contract.
+//   public/catalog.json      every chart: id, name, family, kind, summary, use/avoid, fields, urls
+//   public/llms.txt          what Chartreuse is, how to choose, links (read this first)
+//   public/llms-full.txt     the whole catalogue in one file
+//   public/charts/<id>.md    one answer-first page per chart (the docs page's Markdown twin)
+//   public/charts/<id>.json  the manifest; public/charts/<id>.data.json its example data
+//   public/schema/v1/meta.json  JSON Schema for meta.json
+// Exit 1 with every problem listed when a chart breaks the contract.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+const FAMILIES: Record<string, string> = { compare: "Compare", parts: "Parts of a whole", time: "Over time", relationships: "Relationships", spread: "Spread and odds", flow: "Flow and networks",
+  hierarchy: "Hierarchy", maps: "Maps", imagined: "Imagined places", scale: "Scale and size", text: "Text and language", play: "Physics and play", story: "Story mechanics", generative: "Generative and data art" };
+const FIELD_TYPES = ["number", "category", "date", "year", "place", "text", "id"];
+const ROOT = new URL("..", import.meta.url).pathname, CH = join(ROOT, "src/charts"), PUB = join(ROOT, "public");
+
+export type Problem = { id: string; problem: string };
+export function loadAll() {
+  const out: any[] = [], problems: Problem[] = [];
+  if (!existsSync(CH)) return { out, problems };
+  for (const fam of readdirSync(CH)) { const fd = join(CH, fam); if (!statSync(fd).isDirectory()) continue;
+    for (const id of readdirSync(fd)) { const d = join(fd, id); if (!statSync(d).isDirectory()) continue;
+      const p = (s: string) => problems.push({ id: `${fam}/${id}`, problem: s });
+      for (const f of ["meta.json", "data.json", "index.ts"]) if (!existsSync(join(d, f))) p(`missing ${f}`);
+      if (!existsSync(join(d, "meta.json"))) continue;
+      let m: any; try { m = JSON.parse(readFileSync(join(d, "meta.json"), "utf8")); } catch (e) { p(`meta.json is not valid JSON: ${(e as Error).message}`); continue; }
+      if (m.id !== id) p(`meta.id "${m.id}" must equal the folder name "${id}"`);
+      if (m.family !== fam) p(`meta.family "${m.family}" must equal the folder "${fam}"`);
+      if (!FAMILIES[m.family]) p(`family must be one of ${Object.keys(FAMILIES).join(", ")}`);
+      if (!["standard", "niche"].includes(m.kind)) p(`kind must be "standard" or "niche"`);
+      for (const k of ["name", "summary", "title", "subtitle", "howToRead", "motion", "sound"]) if (typeof m[k] !== "string" || !m[k].trim()) p(`${k}: a non-empty string`);
+      for (const k of ["useWhen", "avoidWhen", "interactions", "tags"]) if (!Array.isArray(m[k]) || !m[k].length) p(`${k}: a non-empty list`);
+      if (!Array.isArray(m.fields) || !m.fields.length) p("fields: list the fields of data.json"); else m.fields.forEach((f: any, i: number) => { if (!f.name || !FIELD_TYPES.includes(f.type) || !f.description) p(`fields[${i}]: needs name, type (${FIELD_TYPES.join("|")}) and description`); });
+      const s = m.source || {}; for (const k of ["title", "publisher", "url", "license", "retrieved"]) if (!s[k]) p(`source.${k} is required (real public data, with its licence)`);
+      if (s.url && !/^https:\/\//.test(s.url)) p("source.url must be an https link");
+      if (/neha|n3n/i.test(JSON.stringify(s))) p("source must be public data, not Neha's own datasets");
+      try { const data = JSON.parse(readFileSync(join(d, "data.json"), "utf8")); if (data == null || (Array.isArray(data) && !data.length)) p("data.json is empty"); m.__data = data; } catch (e) { if (existsSync(join(d, "data.json"))) p(`data.json is not valid JSON: ${(e as Error).message}`); }
+      out.push(m); } }
+  const seen = new Map<string, number>(); out.forEach((m) => seen.set(m.id, (seen.get(m.id) || 0) + 1)); for (const [id, n] of seen) if (n > 1) problems.push({ id, problem: "duplicate id" });
+  return { out, problems };
+}
+
+const md = (m: any) => `# ${m.name}
+
+> ${m.summary}
+
+- Data type: ${FAMILIES[m.family]} (\`${m.family}\`) · ${m.kind}
+- Example: **${m.title}** (${m.subtitle})
+- How to read it: ${m.howToRead}
+
+## Use it when
+${m.useWhen.map((x: string) => `- ${x}`).join("\n")}
+
+## Avoid it when
+${m.avoidWhen.map((x: string) => `- ${x}`).join("\n")}
+
+## Fields (data.json)
+${m.fields.map((f: any) => `- \`${f.name}\` (${f.type}): ${f.description}`).join("\n")}
+
+## Interactions, motion, sound
+${m.interactions.map((x: string) => `- ${x}`).join("\n")}
+- Motion: ${m.motion}
+- Sound: ${m.sound} (sound is off until the viewer turns it on)
+
+## Example spec
+\`\`\`json
+${JSON.stringify({ chart: m.id, title: m.title, subtitle: m.subtitle, data: `/charts/${m.id}.data.json` }, null, 2)}
+\`\`\`
+
+## Source
+${m.source.title}, ${m.source.publisher} (${m.source.license}), retrieved ${m.source.retrieved}: ${m.source.url}${m.note ? `\n\nNote: ${m.note}` : ""}${m.reference ? `\n\nInspired by: [${m.reference.title}](${m.reference.url}), ${m.reference.author} (linked, not copied).` : ""}
+
+Live: /charts/${m.id} · Manifest: /charts/${m.id}.json · Tags: ${m.tags.join(", ")}
+`;
+
+function main() {
+  const { out, problems } = loadAll();
+  mkdirSync(join(PUB, "charts"), { recursive: true }); mkdirSync(join(PUB, "schema/v1"), { recursive: true });
+  const ok = out.filter((m) => !problems.some((p) => p.id.endsWith("/" + m.id)));
+  const strip = (m: any) => { const { __data, ...r } = m; return r; };
+  for (const m of ok) { writeFileSync(join(PUB, "charts", `${m.id}.md`), md(m)); writeFileSync(join(PUB, "charts", `${m.id}.json`), JSON.stringify(strip(m), null, 2)); writeFileSync(join(PUB, "charts", `${m.id}.data.json`), JSON.stringify(m.__data)); }
+  const cat = ok.map((m) => ({ id: m.id, name: m.name, family: m.family, kind: m.kind, summary: m.summary, useWhen: m.useWhen, avoidWhen: m.avoidWhen, fields: m.fields, tags: m.tags, page: `/charts/${m.id}`, markdown: `/charts/${m.id}.md`, manifest: `/charts/${m.id}.json` }));
+  writeFileSync(join(PUB, "catalog.json"), JSON.stringify({ name: "Chartreuse", version: "0.1.0", count: cat.length, families: FAMILIES, charts: cat }, null, 2));
+  const byFam = Object.keys(FAMILIES).map((f) => `## ${FAMILIES[f]} (\`${f}\`)\n${ok.filter((m) => m.family === f).map((m) => `- [${m.name}](/charts/${m.id}.md): ${m.summary}`).join("\n")}`).join("\n\n");
+  writeFileSync(join(PUB, "llms.txt"), `# Chartreuse
+
+> A chart library with motion and sound, built for people and agents: ${cat.length} chart types grouped by data type, each live with real public data and its source.
+
+How to choose a chart: decide the data's type first (compare, parts of a whole, over time, relationships, spread and odds, flow and networks, hierarchy, maps, imagined places, scale, text, physics and play, story mechanics, generative art), then read the "use it when / avoid it when" of each chart in that type. Every chart has a Markdown page, a manifest (JSON) and example data.
+
+- [Full catalogue in one file](/llms-full.txt)
+- [catalog.json](/catalog.json): every chart with its fields and use/avoid lists
+- [Schema for meta.json](/schema/v1/meta.json)
+- Colours: six Iroshizuku inks in a fixed order, never more than six; sound off until the viewer turns it on; motion subtle.
+
+${byFam}
+`);
+  writeFileSync(join(PUB, "llms-full.txt"), ok.map(md).join("\n---\n\n"));
+  writeFileSync(join(PUB, "schema/v1/meta.json"), JSON.stringify({ $schema: "https://json-schema.org/draft/2020-12/schema", title: "Chartreuse chart meta", type: "object",
+    required: ["id", "name", "family", "kind", "summary", "title", "subtitle", "howToRead", "useWhen", "avoidWhen", "fields", "interactions", "motion", "sound", "tags", "source"],
+    properties: { id: { type: "string", pattern: "^[a-z0-9-]+$" }, name: { type: "string" }, family: { enum: Object.keys(FAMILIES) }, kind: { enum: ["standard", "niche"] }, summary: { type: "string" }, title: { type: "string" }, subtitle: { type: "string" }, howToRead: { type: "string" },
+      useWhen: { type: "array", items: { type: "string" }, minItems: 1 }, avoidWhen: { type: "array", items: { type: "string" }, minItems: 1 }, interactions: { type: "array", items: { type: "string" } }, motion: { type: "string" }, sound: { type: "string" }, tags: { type: "array", items: { type: "string" } },
+      fields: { type: "array", items: { type: "object", required: ["name", "type", "description"], properties: { name: { type: "string" }, type: { enum: FIELD_TYPES }, description: { type: "string" } } } },
+      source: { type: "object", required: ["title", "publisher", "url", "license", "retrieved"] } } }, null, 2));
+  const counts = Object.keys(FAMILIES).map((f) => `${f} ${ok.filter((m) => m.family === f).length}`).join(" · ");
+  console.log(`catalog: ${ok.length} charts (${ok.filter((m) => m.kind === "niche").length} niche) · ${counts}`);
+  if (problems.length) { console.error(`\n${problems.length} problems:\n` + problems.map((p) => `  ${p.id}: ${p.problem}`).join("\n")); process.exitCode = 1; }
+}
+if (import.meta.url === `file://${process.argv[1]}`) main();

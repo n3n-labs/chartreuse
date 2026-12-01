@@ -1,0 +1,37 @@
+import * as d3 from "d3";
+import type { Ctx } from "./types";
+
+// Shared behaviour, so every chart feels the same: one way to hover, one legend, one axis style.
+
+/** Hover or tap a mark: tooltip, the detail strip, a soft pop. `i` picks the pop's pitch. */
+export function bind<E extends d3.BaseType, D>(ctx: Ctx, sel: d3.Selection<E, D, any, any>, info: (d: D) => { label: string; value: string; note?: string }, i: (d: D) => number = () => 0) {
+  const show = (e: Event, d: D) => { const x = info(d); ctx.tip.show(`${x.label}<br><b>${x.value}</b>${x.note ? `<br>${x.note}` : ""}`, e); ctx.detail(x); ctx.sound.pop(i(d)); };
+  sel.style("cursor", "pointer").on("pointerenter", show).on("pointermove", (e: Event) => ctx.tip.move(e)).on("pointerleave", () => ctx.tip.hide()).on("click", show);
+  return sel;
+}
+
+/** Fade every mark but the one under the pointer. */
+export function focusOnHover<E extends d3.BaseType, D>(sel: d3.Selection<E, D, any, any>, rest = 0.25) {
+  sel.on("pointerenter.focus", function () { sel.style("opacity", rest); d3.select(this as any).style("opacity", 1); }).on("pointerleave.focus", () => sel.style("opacity", 1));
+}
+
+/** A row of colour keys. */
+export function legend(ctx: Ctx, g: d3.Selection<any, any, any, any>, items: string[], x = 0, y = 0, gap = 150) {
+  const L = g.append("g").attr("transform", `translate(${x},${y})`).selectAll("g").data(items).join("g").attr("transform", (_d, i) => `translate(${i * gap},0)`);
+  L.append("rect").attr("width", 10).attr("height", 10).attr("rx", 3).attr("y", -9).style("fill", (_d, i) => ctx.ink(i));
+  L.append("text").attr("class", "lab").attr("x", 15).text((d) => clip(d, Math.floor(gap / 7)));
+  return L;
+}
+
+/** Bottom and left axes in the house style (no domain line, mono ticks). */
+export function axisX(g: d3.Selection<any, any, any, any>, scale: d3.AxisScale<any>, y: number, ticks = 6, format?: (v: any) => string) {
+  const a = g.append("g").attr("class", "axis").attr("transform", `translate(0,${y})`).call(d3.axisBottom(scale).ticks(ticks).tickSize(0).tickPadding(8).tickFormat(format as any)); a.select(".domain").remove(); return a;
+}
+export function gridY(g: d3.Selection<any, any, any, any>, scale: d3.AxisScale<any>, x: number, width: number, ticks = 4, format?: (v: any) => string) {
+  const a = g.append("g").attr("class", "gridl").attr("transform", `translate(${x},0)`).call(d3.axisLeft(scale).ticks(ticks).tickSize(-width).tickPadding(6).tickFormat(format as any)); a.select(".domain").remove(); return a;
+}
+
+export const clip = (s: string, n: number) => (s.length > n ? s.slice(0, Math.max(1, n - 1)) + "…" : s);
+export const ease = d3.easeCubicOut;
+/** Duration in ms, 0 when the viewer prefers less motion. */
+export const dur = (ctx: Ctx, ms = 650) => (ctx.reduced ? 0 : ms);
