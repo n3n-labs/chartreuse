@@ -30,8 +30,11 @@ export type FrameHooks = { setDetail: (d: Detail) => void; setPlay: (p: { steps:
 
 export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta, data: unknown, hooks: FrameHooks): Ctx {
   const enter: (() => void)[] = []; let seen = false;
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !seen) { seen = true; io.disconnect(); if (!RM.matches) enter.forEach((f) => f()); } }), { threshold: 0.3 });
-  io.observe(el);
+  const fire = () => { if (seen) return; seen = true; io.disconnect(); removeEventListener("scroll", check); if (!RM.matches) enter.forEach((f) => f()); };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) fire(); }), { threshold: 0.3 });
+  // fallback for views that never deliver observer callbacks: check the position after drawing and on scroll
+  const check = () => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.85 && r.bottom > innerHeight * 0.15) fire(); };
+  io.observe(el); addEventListener("scroll", check, { passive: true }); setTimeout(check, 60);
   const tokens = () => Object.fromEntries([0, 1, 2, 3, 4, 5].map((i) => [`ink${i}`, css(`--c${i + 1}`)]).concat([["fg", css("--fg")], ["muted", css("--muted")], ["grid", css("--grid")], ["rest", css("--rest")], ["surface", css("--surface")], ["paper", css("--paper")], ["fail", css("--fail")]]));
   return {
     el, data, meta, width: el.clientWidth || 600, reduced: RM.matches,

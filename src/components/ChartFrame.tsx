@@ -14,7 +14,14 @@ export function ChartFrame({ meta, compact = false, eager = false }: { meta: Cha
   const [play, setPlay] = useState<{ steps: number; onStep: (i: number) => void; labels?: string[] } | null>(null);
   const [step, setStep] = useState(0), [playing, setPlaying] = useState(false), [nonce, setNonce] = useState(0);
 
-  useEffect(() => { if (near || !host.current) return; const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: "400px" }); io.observe(host.current); return () => io.disconnect(); }, [near]);
+  // render when near the viewport: an IntersectionObserver, plus a position check on mount and on scroll (some embedded
+  // or background views never deliver observer callbacks)
+  useEffect(() => { if (near || !host.current) return; const el = host.current;
+    const close = () => { const r = el.getBoundingClientRect(); return r.top < innerHeight + 400 && r.bottom > -400; };
+    if (close()) { setNear(true); return; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) setNear(true); }, { rootMargin: "400px" }); io.observe(el);
+    const on = () => { if (close()) setNear(true); }; addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
+    return () => { io.disconnect(); removeEventListener("scroll", on); removeEventListener("resize", on); }; }, [near]);
   useEffect(() => {
     if (!near || !viz.current || !ctl.current) return; let cleanup: void | (() => void); let dead = false;
     viz.current.innerHTML = ""; ctl.current.innerHTML = ""; setDetail(null); setPlay(null); setStep(0); setErr(null);
