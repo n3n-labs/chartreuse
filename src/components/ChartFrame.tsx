@@ -8,9 +8,9 @@ import { FAMILIES, type ChartMeta, type Detail } from "../lib/types";
 const famName = (id: string) => FAMILIES.find((f) => f.id === id)?.name ?? id;
 
 // One chart, live. `compact` is the card in a grid (rendered only once near the viewport); full is the chart's own page.
-export function ChartFrame({ meta, compact = false }: { meta: ChartMeta; compact?: boolean }) {
+export function ChartFrame({ meta, compact = false, eager = false }: { meta: ChartMeta; compact?: boolean; eager?: boolean }) {
   const host = useRef<HTMLDivElement>(null), viz = useRef<HTMLDivElement>(null), ctl = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(!compact), [detail, setDetail] = useState<Detail>(null), [err, setErr] = useState<string | null>(null);
+  const [near, setNear] = useState(!compact || eager), [detail, setDetail] = useState<Detail>(null), [err, setErr] = useState<string | null>(null);
   const [play, setPlay] = useState<{ steps: number; onStep: (i: number) => void; labels?: string[] } | null>(null);
   const [step, setStep] = useState(0), [playing, setPlaying] = useState(false), [nonce, setNonce] = useState(0);
 
