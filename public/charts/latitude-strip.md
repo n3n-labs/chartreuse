@@ -1,0 +1,43 @@
+# Latitude strip
+
+> Use a latitude strip to total a map's values in bands of latitude, drawn beside the map at the same heights.
+
+- Data type: Maps (`maps`) · standard
+- Example: **Nearly one in four of 2025's strong earthquakes struck at 50–55°N, after the Kamchatka giant** (Earthquakes of magnitude 5 or more, 2025, counted in 5° bands of latitude)
+- How to read it: Each dot is a quake; the bars on the right count the quakes in each 5° band, level with that band on the map.
+
+## Use it when
+- many points or values where north–south position matters
+- a map and a total should be read together
+- bands of latitude mean something (climate, daylight, aftershock zones)
+
+## Avoid it when
+- east–west position is the story (use a longitude strip or a plain map)
+- few points (the bars say little)
+- areas, not points (use a choropleth)
+
+## Fields (data.json)
+- `[0]` (number): longitude
+- `[1]` (number): latitude
+- `[2]` (number): magnitude
+
+## Interactions, motion, sound
+- hover or tap a band to read its count and light its quakes on the map
+- Play steps through the six busiest bands
+- Motion: Quakes land on the map, then the strip's bars grow out from the map edge.
+- Sound: The bands are played as notes from south to north as the bars grow; a pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "latitude-strip",
+  "title": "Nearly one in four of 2025's strong earthquakes struck at 50–55°N, after the Kamchatka giant",
+  "subtitle": "Earthquakes of magnitude 5 or more, 2025, counted in 5° bands of latitude",
+  "data": "/charts/latitude-strip.data.json"
+}
+```
+
+## Source
+Earthquake catalogue (ComCat), magnitude 5+, 1 January to 31 December 2025, USGS Earthquake Hazards Program (Public domain (US federal government work)), retrieved 2026-12-01: https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2025-01-01&endtime=2026-01-01&minmagnitude=5
+
+Live: /charts/latitude-strip · Manifest: /charts/latitude-strip.json · Tags: latitude, marginal histogram, map, earthquakes, aftershocks, USGS, strip

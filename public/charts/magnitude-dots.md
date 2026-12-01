@@ -1,0 +1,49 @@
+# Magnitude dots
+
+> Use magnitude dots to show totals as dots that each stand for a fixed amount, so millions become countable.
+
+- Data type: Scale and size (`scale`) · standard
+- Example: **China has more electric cars on the road than the rest of the world combined** (Battery and plug-in hybrid cars on the road, 2015–2025; one dot is one million cars)
+- How to read it: Each dot is a million electric cars; the four piles show where the world's 76 million were in 2025.
+
+## Use it when
+- big totals that are hard to imagine
+- a few groups to compare
+- growth over a few years, added dot by dot
+
+## Avoid it when
+- values below one unit (they round to nothing)
+- many groups
+- exact values matter (use bars)
+
+## Fields (data.json)
+- `years` (year): years available
+- `rows.year` (year): the year
+- `rows.China` (number): electric cars on the road in China
+- `rows.Europe` (number): in Europe
+- `rows.United States` (number): in the United States
+- `rows.Rest of the world` (number): the world total minus the three
+- `rows.world` (number): world total
+
+## Interactions, motion, sound
+- hover or tap a pile to read its total and share
+- Play steps from 2015 to 2025, adding and removing dots
+- Motion: On arrival the fleet fills year by year from 2015, dots bouncing into place.
+- Sound: A tick for each year while playing; a pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "magnitude-dots",
+  "title": "China has more electric cars on the road than the rest of the world combined",
+  "subtitle": "Battery and plug-in hybrid cars on the road, 2015–2025; one dot is one million cars",
+  "data": "/charts/magnitude-dots.data.json"
+}
+```
+
+## Source
+Electric car stocks, Our World in Data (International Energy Agency, Global EV Outlook (2026)) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/electric-car-stocks
+
+Note: Each group is rounded to the nearest million cars; Rest of the world is the IEA world total minus China, Europe and the United States.
+
+Live: /charts/magnitude-dots · Manifest: /charts/magnitude-dots.json · Tags: unit dots, magnitude, electric cars, EV, transport, climate, countable

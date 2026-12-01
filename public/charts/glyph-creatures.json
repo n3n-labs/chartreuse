@@ -1,0 +1,85 @@
+{
+  "id": "glyph-creatures",
+  "name": "Glyph creatures",
+  "family": "generative",
+  "kind": "niche",
+  "summary": "Use glyph creatures to show several measures per item at once: each item becomes a small creature whose body parts are its values, so outliers jump out as odd-looking animals.",
+  "title": "Saturn is the furriest planet: every hair is one of its 274 moons",
+  "subtitle": "The planets and Pluto as creatures: size, moons, length of day and rings",
+  "howToRead": "Each creature is one world: its body grows with diameter (log scale), it has one hair per moon, longer legs for a longer day, and a halo if it has rings.",
+  "useWhen": [
+    "3 to 5 measures per item, for 4 to 16 items",
+    "a memorable, friendly overview for a young audience",
+    "spotting the odd one out matters more than exact values"
+  ],
+  "avoidWhen": [
+    "readers need to compare one measure precisely (use bars)",
+    "many items (glyphs get hard to scan)",
+    "the mapping of parts to measures would feel arbitrary or silly for the topic"
+  ],
+  "fields": [
+    {
+      "name": "body",
+      "type": "category",
+      "description": "planet or dwarf planet"
+    },
+    {
+      "name": "diameterKm",
+      "type": "number",
+      "description": "diameter, km"
+    },
+    {
+      "name": "moons",
+      "type": "number",
+      "description": "number of known moons"
+    },
+    {
+      "name": "dayHours",
+      "type": "number",
+      "description": "length of a solar day, hours"
+    },
+    {
+      "name": "meanTempC",
+      "type": "number",
+      "description": "mean temperature, °C"
+    },
+    {
+      "name": "distanceFromSunMillionKm",
+      "type": "number",
+      "description": "mean distance from the Sun, million km"
+    },
+    {
+      "name": "rings",
+      "type": "category",
+      "description": "whether it has a ring system"
+    }
+  ],
+  "interactions": [
+    "hover or tap a creature to read its numbers; it wiggles",
+    "Play visits each world from the Sun outwards"
+  ],
+  "motion": "The creatures hop in one by one from Mercury outwards and their fur fluffs up; now and then one quietly blinks.",
+  "sound": "A pop as each creature lands and on hover, pitched by its order from the Sun.",
+  "tags": [
+    "glyphs",
+    "multivariate",
+    "data art",
+    "space",
+    "planets",
+    "playful",
+    "isotype"
+  ],
+  "source": {
+    "title": "Planetary Fact Sheet (metric)",
+    "publisher": "NASA Space Science Data Coordinated Archive",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+    "license": "Public domain (US government work)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Body size uses a log scale so Pluto stays visible next to Jupiter; leg length also uses a log scale. Moon counts change as new moons are confirmed. The eyes and smiles carry no data.",
+  "reference": {
+    "title": "Chernoff faces and data glyphs",
+    "author": "Herman Chernoff (1973) and others",
+    "url": "https://en.wikipedia.org/wiki/Glyph_(data_visualization)"
+  }
+}

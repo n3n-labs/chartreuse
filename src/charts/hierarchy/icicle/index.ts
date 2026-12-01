@@ -1,0 +1,64 @@
+import * as d3 from "d3";
+import type { ChartRender, Ctx } from "../../../lib/types";
+import { bind, clip, dur } from "../../../lib/kit";
+
+const SRC = ["Coal", "Gas", "Hydro", "Nuclear", "Wind and solar", "Other"] as const;
+type Country = { name: string; mix: Record<(typeof SRC)[number], number> };
+type Data = { year: number; continents: { name: string; children: Country[] }[] };
+type N = d3.HierarchyRectangularNode<any> & { t?: { x0: number; x1: number; y0: number; y1: number } };
+const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t.fg).l < d3.lab(t.paper).l; const dark = fgDark ? "var(--fg)" : "var(--paper)", light = fgDark ? "var(--paper)" : "var(--fg)"; return d3.lab(t[`ink${i}`] || t.fg).l > 60 ? dark : light; };
+
+const render: ChartRender = (ctx) => {
+  const { year, continents } = ctx.data as Data;
+  const W = 600, top = 26, PH = 420, H = top + PH, g = ctx.svg(W, H);
+  const tree = { name: "World", children: continents.map((c) => ({ name: c.name, children: c.children.map((k) => ({ name: k.name, children: SRC.map((s) => ({ name: s, v: k.mix[s] })) })) })) };
+  const root = d3.partition<any>().size([PH, 4]).padding(1)(d3.hierarchy<any>(tree).sum((d: any) => d.v || 0).sort((a, b) => (b.depth === 3 ? 0 : (b.value || 0) - (a.value || 0)))) as N;
+  const total = root.value!;
+  const colW = W / 4;
+  // columns header
+  const heads = ["World", "Continent", "Country", "Source"];
+  const head = g.append("g").selectAll("text").data(heads).join("text").attr("class", "v").attr("y", 14).style("font-size", "10px").style("fill", "var(--muted)").style("letter-spacing", "0.08em").text((h) => h.toUpperCase());
+  const si = (n: N) => SRC.indexOf(n.data.name);
+  const fill = (n: N) => (n.depth === 3 ? ctx.ink(si(n)) : ctx.rest);
+  const all = root.descendants() as N[];
+  let focus: N = root;
+  const target = (p: N) => all.forEach((d) => { d.t = { x0: ((d.x0 - p.x0) / (p.x1 - p.x0)) * PH, x1: ((d.x1 - p.x0) / (p.x1 - p.x0)) * PH, y0: (d.y0 - p.depth) * colW, y1: (d.y1 - p.depth) * colW }; });
+  target(root);
+  const uid = Math.random().toString(36).slice(2, 7);
+  g.append("clipPath").attr("id", `ic-${uid}`).append("rect").attr("width", W).attr("height", PH);
+  const cell = g.append("g").attr("transform", `translate(0,${top})`).append("g").attr("clip-path", `url(#ic-${uid})`).selectAll("g").data(all).join("g").attr("transform", (d) => `translate(${d.t!.y0},${d.t!.x0})`);
+  const rect = cell.append("rect").attr("width", (d) => d.t!.y1 - d.t!.y0 - 2).attr("height", (d) => Math.max(0, d.t!.x1 - d.t!.x0 - 1)).attr("rx", 3).style("fill", fill)
+    .style("fill-opacity", (d) => (d.depth === 3 ? 0.95 : d.depth === 0 ? 0.35 : d.depth === 1 ? 0.75 : 0.5));
+  const txtCol = (d: N) => (d.depth === 3 ? onInk(ctx, si(d)) : "var(--fg)");
+  const name = cell.append("text").attr("class", "lab").attr("x", 6).attr("y", 14).style("font-weight", (d) => (d.depth < 3 ? 600 : 500)).style("pointer-events", "none").style("fill", txtCol)
+    .text((d) => clip(d.data.name, 20));
+  const val = cell.append("text").attr("class", "v").attr("x", 6).attr("y", 27).style("font-size", "10px").style("pointer-events", "none").style("fill", txtCol)
+    .text((d) => `${ctx.fmt(d.value!)} TWh`);
+  const show = () => { name.style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 15 && d.t!.y0 >= 0 ? 1 : 0)); val.style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 30 && d.t!.y0 >= 0 ? 1 : 0)); };
+  show();
+
+  const zoom = (p: N) => {
+    focus = p === focus && p.parent ? (p.parent as N) : p; target(focus);
+    const t = g.transition().duration(dur(ctx, 750)).ease(d3.easeCubicInOut);
+    cell.transition(t as any).attr("transform", (d) => `translate(${d.t!.y0},${d.t!.x0})`);
+    rect.transition(t as any).attr("height", (d) => Math.max(0, d.t!.x1 - d.t!.x0 - 1));
+    name.transition(t as any).style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 15 && d.t!.y0 >= 0 ? 1 : 0));
+    val.transition(t as any).style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 30 && d.t!.y0 >= 0 ? 1 : 0));
+    head.text((h, i) => (heads[i + focus.depth] || "").toUpperCase()).attr("x", (_h, i) => i * colW + 6).style("opacity", (_h, i) => (i + focus.depth < 4 ? 1 : 0));
+    ctx.sound.whoosh();
+  };
+  head.attr("x", (_h, i) => i * colW + 6);
+  const info = (d: N) => { const parent = d.parent as N | null; return { label: d.depth === 3 ? `${d.parent!.data.name}: ${d.data.name}` : d.data.name, value: `${ctx.fmt(d.value!)} TWh`, note: `${((d.value! / total) * 100).toFixed(1)}% of the world's electricity${parent && parent.depth > 0 ? ` · ${((d.value! / parent.value!) * 100).toFixed(0)}% of ${parent.data.name}'s` : ""}, ${year}` }; };
+  bind(ctx, cell, info, (d) => (d.depth === 3 ? si(d) : d.depth));
+  cell.on("click.zoom", (_e, d) => zoom(d.depth === 3 ? (d.parent as N) : d));
+  const steps = (root.children || []) as N[];
+  ctx.play(steps.length + 1, (i) => { focus = root; zoom(i < steps.length ? steps[i] : root); }, [...steps.map((n) => n.data.name), "World"]);
+
+  ctx.onEnter(() => {
+    // columns slide in from the left, one level at a time
+    rect.attr("width", 0).transition().duration(dur(ctx, 500)).delay((d) => d.depth * 260).ease(d3.easeCubicOut).attr("width", (d) => d.t!.y1 - d.t!.y0 - 2).on("start", (d, i) => { if (i === 0 || d.depth === 0) ctx.sound.tick(); });
+    name.style("opacity", 0).transition().delay((d) => dur(ctx, d.depth * 260 + 400)).duration(dur(ctx, 250)).style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 15 ? 1 : 0));
+    val.style("opacity", 0).transition().delay((d) => dur(ctx, d.depth * 260 + 400)).duration(dur(ctx, 250)).style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 30 ? 1 : 0));
+  });
+};
+export default render;

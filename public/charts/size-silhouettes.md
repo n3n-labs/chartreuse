@@ -1,0 +1,49 @@
+# Size silhouettes
+
+> Use size silhouettes to compare physical sizes directly: draw each object to the same scale, side by side on one ground line.
+
+- Data type: Scale and size (`scale`) · standard
+- Example: **Finished in 2010, the Burj Khalifa still stands 149 metres above the next-tallest building** (The world's eight tallest completed buildings, architectural height in metres)
+- How to read it: Each tower is drawn to the same scale on the same ground, its height to the tip; the faint lines inside mark every fifth floor.
+
+## Use it when
+- physical objects whose size people can picture
+- 2 to 10 items where the shape helps recognition
+- the gap between the biggest and the rest is the story
+
+## Avoid it when
+- the quantities are not physical sizes
+- exact differences of a few per cent matter (use a dot plot)
+- the real shapes matter more than the heights (use photos or real outlines)
+
+## Fields (data.json)
+- `rank` (number): rank by height
+- `building` (category): the building
+- `metres` (number): architectural height, metres; sets the tower's height
+- `floors` (number): floors above ground
+- `city` (place): the city
+- `country` (place): the country
+- `year` (year): the year completed
+
+## Interactions, motion, sound
+- hover or tap a tower to read its height, floors and year
+- Play walks along the skyline
+- Motion: The towers rise out of the ground one after another, tallest first.
+- Sound: A soft pop as each tower rises and on hover, pitched by rank; a tick per tower while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "size-silhouettes",
+  "title": "Finished in 2010, the Burj Khalifa still stands 149 metres above the next-tallest building",
+  "subtitle": "The world's eight tallest completed buildings, architectural height in metres",
+  "data": "/charts/size-silhouettes.data.json"
+}
+```
+
+## Source
+List of tallest buildings, Wikipedia (from the Council on Tall Buildings and Urban Habitat) (CC BY-SA 4.0), retrieved 2026-12-01: https://en.wikipedia.org/wiki/List_of_tallest_buildings
+
+Note: The outlines are generic setback towers drawn by code; only the height and floor count carry data.
+
+Live: /charts/size-silhouettes · Manifest: /charts/size-silhouettes.json · Tags: silhouettes, to scale, size comparison, buildings, skyscrapers, cities, architecture

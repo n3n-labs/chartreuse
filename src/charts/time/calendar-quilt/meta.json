@@ -1,0 +1,24 @@
+{
+  "id": "calendar-quilt",
+  "name": "Calendar quilt",
+  "family": "time",
+  "kind": "standard",
+  "summary": "Use a calendar quilt to show one value per day laid out like a calendar, so weeks, months and unusual days stand out.",
+  "title": "The Hualien earthquake made 3 April 2024 the year's busiest day for strong quakes",
+  "subtitle": "Earthquakes of magnitude 4.5 or more worldwide, per day (UTC), 2024",
+  "howToRead": "Each square is one day; the darker it is, the more strong earthquakes struck worldwide.",
+  "useWhen": ["one value per day for months or a year", "weekdays, months or single days may stand out", "readers think in calendar dates"],
+  "avoidWhen": ["you need the trend more than the days (use a line)", "fewer than a few weeks of data", "exact values matter (shade is approximate)"],
+  "fields": [
+    { "name": "date", "type": "date", "description": "the day (UTC)" },
+    { "name": "count", "type": "number", "description": "earthquakes of magnitude 4.5 or more that day" },
+    { "name": "maxMag", "type": "number", "description": "the strongest magnitude that day" },
+    { "name": "place", "type": "place", "description": "where the strongest quake that day struck" }
+  ],
+  "interactions": ["hover or tap a day to read its count and strongest quake", "Play steps through the months"],
+  "motion": "Days fill in one after another through the year, like stitching, then the three busiest days are ringed.",
+  "sound": "A pop pitched by count on hover; a chime when the busiest days are ringed; a tick per month while playing.",
+  "tags": ["calendar", "heatmap", "daily", "quilt", "earthquakes", "science"],
+  "source": { "title": "Earthquake Catalog (ComCat), events M4.5+ in 2024", "publisher": "US Geological Survey Earthquake Hazards Program", "url": "https://earthquake.usgs.gov/fdsnws/event/1/", "license": "Public domain (US government data)", "retrieved": "2026-12-01" },
+  "note": "Counts include aftershocks, which is why one big quake can fill a day."
+}

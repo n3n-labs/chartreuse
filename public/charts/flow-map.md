@@ -1,0 +1,48 @@
+# Flow map
+
+> Use a flow map to show volumes moving between places, with curved lines whose width is the volume.
+
+- Data type: Maps (`maps`) · standard
+- Example: **All ten of the world's busiest flight routes are domestic; Jeju to Seoul tops them** (Scheduled seats both ways, 2025: the ten busiest domestic and ten busiest international routes)
+- How to read it: Each arc joins two airports and thicker arcs carry more seats a year; the inset enlarges crowded East Asia.
+
+## Use it when
+- volumes between pairs of places
+- geography explains the flows
+- up to about 30 flows
+
+## Avoid it when
+- hundreds of flows (they tangle; use a matrix or chord)
+- the places' positions do not matter (use a Sankey)
+- flows have no direction or size
+
+## Fields (data.json)
+- `airports` (place): airport name to [longitude, latitude]
+- `routes.kind` (category): domestic or international
+- `routes.rank` (number): rank within its list
+- `routes.a` (place): first airport
+- `routes.b` (place): second airport
+- `routes.seats` (number): scheduled seats both ways, 2025
+
+## Interactions, motion, sound
+- hover or tap an arc to read the route and its seats
+- Play steps through the routes, busiest first
+- Motion: Each route is flown once, drawn from one airport to the other, busiest first.
+- Sound: A pop on hover, higher for domestic routes; a whoosh as the routes draw. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "flow-map",
+  "title": "All ten of the world's busiest flight routes are domestic; Jeju to Seoul tops them",
+  "subtitle": "Scheduled seats both ways, 2025: the ten busiest domestic and ten busiest international routes",
+  "data": "/charts/flow-map.data.json"
+}
+```
+
+## Source
+List of busiest passenger flight routes (OAG seat counts, 2025), Wikipedia, from OAG (CC BY-SA 4.0), retrieved 2026-12-01: https://en.wikipedia.org/wiki/List_of_busiest_passenger_flight_routes
+
+Note: Seats scheduled, not passengers flown. Airport positions are the airports' published coordinates, rounded.
+
+Live: /charts/flow-map · Manifest: /charts/flow-map.json · Tags: flow map, routes, flights, aviation, travel, arcs, origin destination

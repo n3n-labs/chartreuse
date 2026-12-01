@@ -1,0 +1,76 @@
+{
+  "id": "ranked-table",
+  "name": "Ranked table",
+  "family": "compare",
+  "kind": "standard",
+  "summary": "Use a ranked table when readers need exact values and several attributes per item, with inline bars and rank badges to keep the order visible.",
+  "title": "Kamchatka's magnitude 8.8 released more energy than 2025's other big earthquakes put together",
+  "subtitle": "Every earthquake of magnitude 7 or more in 2025, ranked by magnitude; bars show energy as a share of the largest",
+  "howToRead": "Each row is one earthquake, strongest first; the bar is its energy compared with the 8.8, and the toggle switches the bars to magnitude.",
+  "useWhen": [
+    "readers need exact values and two or three attributes per item",
+    "the ranking matters and the list is up to about 25 rows",
+    "a scale is hard to feel (logarithmic magnitudes, money) and an inline bar helps"
+  ],
+  "avoidWhen": [
+    "the pattern matters more than the values (use a chart)",
+    "more than about 25 rows without search or paging",
+    "only one attribute per item (use sorted bars)"
+  ],
+  "fields": [
+    {
+      "name": "place",
+      "type": "place",
+      "description": "USGS place name of the epicentre"
+    },
+    {
+      "name": "mag",
+      "type": "number",
+      "description": "moment magnitude"
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "description": "depth of the hypocentre, km"
+    },
+    {
+      "name": "date",
+      "type": "date",
+      "description": "date (UTC)"
+    },
+    {
+      "name": "tsunami",
+      "type": "number",
+      "description": "USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami)"
+    },
+    {
+      "name": "url",
+      "type": "text",
+      "description": "the USGS event page"
+    }
+  ],
+  "interactions": [
+    "hover or tap a row to read its energy against #1",
+    "the Bars chips switch between energy and magnitude",
+    "Play steps down the table"
+  ],
+  "motion": "Rows deal in from the right like cards, then the bars fill; switching the bar mode rescales them smoothly.",
+  "sound": "A whoosh as the rows deal in; a chime on toggle; a pop pitched by rank on hover.",
+  "tags": [
+    "ranked table",
+    "table",
+    "leaderboard",
+    "inline bars",
+    "earthquakes",
+    "science",
+    "logarithmic"
+  ],
+  "source": {
+    "title": "ANSS Comprehensive Earthquake Catalog (ComCat), event query: 2025, magnitude 7+",
+    "publisher": "US Geological Survey Earthquake Hazards Program",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2025-01-01&endtime=2026-01-01&minmagnitude=7",
+    "license": "Public domain (US government work)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Energy uses the standard rule that each whole step of magnitude is about 32 times the energy (10^1.5)."
+}

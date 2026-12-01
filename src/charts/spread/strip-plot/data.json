@@ -1,0 +1,980 @@
+{
+ "year": 2024,
+ "rows": [
+  {
+   "country": "Afghanistan",
+   "continent": "Asia",
+   "share": 86.9
+  },
+  {
+   "country": "Albania",
+   "continent": "Europe",
+   "share": 100
+  },
+  {
+   "country": "Algeria",
+   "continent": "Africa",
+   "share": 1.1
+  },
+  {
+   "country": "American Samoa",
+   "continent": "Oceania",
+   "share": 5.6
+  },
+  {
+   "country": "Angola",
+   "continent": "Africa",
+   "share": 73.7
+  },
+  {
+   "country": "Antigua and Barbuda",
+   "continent": "North America",
+   "share": 8.1
+  },
+  {
+   "country": "Argentina",
+   "continent": "South America",
+   "share": 34.4
+  },
+  {
+   "country": "Armenia",
+   "continent": "Asia",
+   "share": 31.9
+  },
+  {
+   "country": "Aruba",
+   "continent": "North America",
+   "share": 17
+  },
+  {
+   "country": "Australia",
+   "continent": "Oceania",
+   "share": 35.1
+  },
+  {
+   "country": "Austria",
+   "continent": "Europe",
+   "share": 86.2
+  },
+  {
+   "country": "Azerbaijan",
+   "continent": "Asia",
+   "share": 11.7
+  },
+  {
+   "country": "Bahamas",
+   "continent": "North America",
+   "share": 0.9
+  },
+  {
+   "country": "Bahrain",
+   "continent": "Asia",
+   "share": 0.3
+  },
+  {
+   "country": "Bangladesh",
+   "continent": "Asia",
+   "share": 1.9
+  },
+  {
+   "country": "Barbados",
+   "continent": "North America",
+   "share": 9
+  },
+  {
+   "country": "Belarus",
+   "continent": "Europe",
+   "share": 3.1
+  },
+  {
+   "country": "Belgium",
+   "continent": "Europe",
+   "share": 35.2
+  },
+  {
+   "country": "Belize",
+   "continent": "North America",
+   "share": 87.2
+  },
+  {
+   "country": "Benin",
+   "continent": "Africa",
+   "share": 4
+  },
+  {
+   "country": "Bermuda",
+   "continent": "North America",
+   "share": 1.6
+  },
+  {
+   "country": "Bhutan",
+   "continent": "Asia",
+   "share": 100
+  },
+  {
+   "country": "Bolivia",
+   "continent": "South America",
+   "share": 34
+  },
+  {
+   "country": "Bosnia and Herzegovina",
+   "continent": "Europe",
+   "share": 40.3
+  },
+  {
+   "country": "Botswana",
+   "continent": "Africa",
+   "share": 0.3
+  },
+  {
+   "country": "Brazil",
+   "continent": "South America",
+   "share": 87.3
+  },
+  {
+   "country": "Brunei",
+   "continent": "Asia",
+   "share": 0.2
+  },
+  {
+   "country": "Bulgaria",
+   "continent": "Europe",
+   "share": 29.9
+  },
+  {
+   "country": "Burkina Faso",
+   "continent": "Africa",
+   "share": 17.2
+  },
+  {
+   "country": "Burundi",
+   "continent": "Africa",
+   "share": 75.5
+  },
+  {
+   "country": "Cambodia",
+   "continent": "Asia",
+   "share": 35.7
+  },
+  {
+   "country": "Cameroon",
+   "continent": "Africa",
+   "share": 73.1
+  },
+  {
+   "country": "Canada",
+   "continent": "North America",
+   "share": 64.3
+  },
+  {
+   "country": "Cape Verde",
+   "continent": "Africa",
+   "share": 30.8
+  },
+  {
+   "country": "Cayman Islands",
+   "continent": "North America",
+   "share": 4.2
+  },
+  {
+   "country": "Chad",
+   "continent": "Africa",
+   "share": 5.4
+  },
+  {
+   "country": "Chile",
+   "continent": "South America",
+   "share": 70
+  },
+  {
+   "country": "China",
+   "continent": "Asia",
+   "share": 33.7
+  },
+  {
+   "country": "Colombia",
+   "continent": "South America",
+   "share": 61.3
+  },
+  {
+   "country": "Congo",
+   "continent": "Africa",
+   "share": 20.9
+  },
+  {
+   "country": "Cook Islands",
+   "continent": "Oceania",
+   "share": 50
+  },
+  {
+   "country": "Costa Rica",
+   "continent": "North America",
+   "share": 99.9
+  },
+  {
+   "country": "Cote d'Ivoire",
+   "continent": "Africa",
+   "share": 28.9
+  },
+  {
+   "country": "Croatia",
+   "continent": "Europe",
+   "share": 73.4
+  },
+  {
+   "country": "Cuba",
+   "continent": "North America",
+   "share": 4
+  },
+  {
+   "country": "Cyprus",
+   "continent": "Europe",
+   "share": 24
+  },
+  {
+   "country": "Czechia",
+   "continent": "Europe",
+   "share": 16.9
+  },
+  {
+   "country": "Democratic Republic of Congo",
+   "continent": "Africa",
+   "share": 100
+  },
+  {
+   "country": "Denmark",
+   "continent": "Europe",
+   "share": 89.2
+  },
+  {
+   "country": "Djibouti",
+   "continent": "Africa",
+   "share": 35
+  },
+  {
+   "country": "Dominican Republic",
+   "continent": "North America",
+   "share": 18.9
+  },
+  {
+   "country": "East Timor",
+   "continent": "Asia",
+   "share": 0
+  },
+  {
+   "country": "Ecuador",
+   "continent": "South America",
+   "share": 72.4
+  },
+  {
+   "country": "Egypt",
+   "continent": "Africa",
+   "share": 11.2
+  },
+  {
+   "country": "El Salvador",
+   "continent": "North America",
+   "share": 90.8
+  },
+  {
+   "country": "Equatorial Guinea",
+   "continent": "Africa",
+   "share": 26.8
+  },
+  {
+   "country": "Eritrea",
+   "continent": "Africa",
+   "share": 11.1
+  },
+  {
+   "country": "Estonia",
+   "continent": "Europe",
+   "share": 55.8
+  },
+  {
+   "country": "Eswatini",
+   "continent": "Africa",
+   "share": 96.7
+  },
+  {
+   "country": "Ethiopia",
+   "continent": "Africa",
+   "share": 100
+  },
+  {
+   "country": "Fiji",
+   "continent": "Oceania",
+   "share": 63.5
+  },
+  {
+   "country": "Finland",
+   "continent": "Europe",
+   "share": 55.9
+  },
+  {
+   "country": "France",
+   "continent": "Europe",
+   "share": 27.2
+  },
+  {
+   "country": "French Polynesia",
+   "continent": "Oceania",
+   "share": 34.7
+  },
+  {
+   "country": "Gabon",
+   "continent": "Africa",
+   "share": 35.4
+  },
+  {
+   "country": "Gambia",
+   "continent": "Africa",
+   "share": 0
+  },
+  {
+   "country": "Georgia",
+   "continent": "Asia",
+   "share": 79.8
+  },
+  {
+   "country": "Germany",
+   "continent": "Europe",
+   "share": 58.6
+  },
+  {
+   "country": "Ghana",
+   "continent": "Africa",
+   "share": 36.2
+  },
+  {
+   "country": "Gibraltar",
+   "continent": "Europe",
+   "share": 0
+  },
+  {
+   "country": "Greece",
+   "continent": "Europe",
+   "share": 49.2
+  },
+  {
+   "country": "Greenland",
+   "continent": "North America",
+   "share": 83.3
+  },
+  {
+   "country": "Grenada",
+   "continent": "North America",
+   "share": 0
+  },
+  {
+   "country": "Guam",
+   "continent": "Oceania",
+   "share": 8.6
+  },
+  {
+   "country": "Guatemala",
+   "continent": "North America",
+   "share": 68.3
+  },
+  {
+   "country": "Guinea",
+   "continent": "Africa",
+   "share": 75.2
+  },
+  {
+   "country": "Guinea-Bissau",
+   "continent": "Africa",
+   "share": 0
+  },
+  {
+   "country": "Guyana",
+   "continent": "South America",
+   "share": 2.9
+  },
+  {
+   "country": "Haiti",
+   "continent": "North America",
+   "share": 18.6
+  },
+  {
+   "country": "Honduras",
+   "continent": "North America",
+   "share": 55.4
+  },
+  {
+   "country": "Hong Kong",
+   "continent": "Asia",
+   "share": 1
+  },
+  {
+   "country": "Hungary",
+   "continent": "Europe",
+   "share": 31.5
+  },
+  {
+   "country": "Iceland",
+   "continent": "Europe",
+   "share": 100
+  },
+  {
+   "country": "India",
+   "continent": "Asia",
+   "share": 19.8
+  },
+  {
+   "country": "Indonesia",
+   "continent": "Asia",
+   "share": 18.1
+  },
+  {
+   "country": "Iran",
+   "continent": "Asia",
+   "share": 5.3
+  },
+  {
+   "country": "Iraq",
+   "continent": "Asia",
+   "share": 1.6
+  },
+  {
+   "country": "Ireland",
+   "continent": "Europe",
+   "share": 46.5
+  },
+  {
+   "country": "Israel",
+   "continent": "Asia",
+   "share": 13.8
+  },
+  {
+   "country": "Italy",
+   "continent": "Europe",
+   "share": 50.2
+  },
+  {
+   "country": "Jamaica",
+   "continent": "North America",
+   "share": 12.6
+  },
+  {
+   "country": "Japan",
+   "continent": "Asia",
+   "share": 22.9
+  },
+  {
+   "country": "Jordan",
+   "continent": "Asia",
+   "share": 24.1
+  },
+  {
+   "country": "Kazakhstan",
+   "continent": "Asia",
+   "share": 15.2
+  },
+  {
+   "country": "Kenya",
+   "continent": "Africa",
+   "share": 91.5
+  },
+  {
+   "country": "Kiribati",
+   "continent": "Oceania",
+   "share": 25
+  },
+  {
+   "country": "Kuwait",
+   "continent": "Asia",
+   "share": 2.2
+  },
+  {
+   "country": "Kyrgyzstan",
+   "continent": "Asia",
+   "share": 88.8
+  },
+  {
+   "country": "Laos",
+   "continent": "Asia",
+   "share": 76.7
+  },
+  {
+   "country": "Latvia",
+   "continent": "Europe",
+   "share": 73.5
+  },
+  {
+   "country": "Lebanon",
+   "continent": "Asia",
+   "share": 43.8
+  },
+  {
+   "country": "Liberia",
+   "continent": "Africa",
+   "share": 54.4
+  },
+  {
+   "country": "Libya",
+   "continent": "Africa",
+   "share": 0
+  },
+  {
+   "country": "Lithuania",
+   "continent": "Europe",
+   "share": 84.3
+  },
+  {
+   "country": "Luxembourg",
+   "continent": "Europe",
+   "share": 90.7
+  },
+  {
+   "country": "Macao",
+   "continent": "Asia",
+   "share": 30.8
+  },
+  {
+   "country": "Madagascar",
+   "continent": "Africa",
+   "share": 42.4
+  },
+  {
+   "country": "Malawi",
+   "continent": "Africa",
+   "share": 95.6
+  },
+  {
+   "country": "Malaysia",
+   "continent": "Asia",
+   "share": 20.4
+  },
+  {
+   "country": "Maldives",
+   "continent": "Asia",
+   "share": 7.1
+  },
+  {
+   "country": "Mali",
+   "continent": "Africa",
+   "share": 19.5
+  },
+  {
+   "country": "Malta",
+   "continent": "Europe",
+   "share": 15.5
+  },
+  {
+   "country": "Mauritania",
+   "continent": "Africa",
+   "share": 22.7
+  },
+  {
+   "country": "Mauritius",
+   "continent": "Africa",
+   "share": 17.9
+  },
+  {
+   "country": "Mexico",
+   "continent": "North America",
+   "share": 21.1
+  },
+  {
+   "country": "Moldova",
+   "continent": "Europe",
+   "share": 10.7
+  },
+  {
+   "country": "Mongolia",
+   "continent": "Asia",
+   "share": 8.8
+  },
+  {
+   "country": "Montenegro",
+   "continent": "Europe",
+   "share": 59.5
+  },
+  {
+   "country": "Montserrat",
+   "continent": "North America",
+   "share": 0
+  },
+  {
+   "country": "Morocco",
+   "continent": "Africa",
+   "share": 24.4
+  },
+  {
+   "country": "Mozambique",
+   "continent": "Africa",
+   "share": 83.4
+  },
+  {
+   "country": "Myanmar",
+   "continent": "Asia",
+   "share": 47.9
+  },
+  {
+   "country": "Namibia",
+   "continent": "Africa",
+   "share": 97.6
+  },
+  {
+   "country": "Nauru",
+   "continent": "Oceania",
+   "share": 20
+  },
+  {
+   "country": "Nepal",
+   "continent": "Asia",
+   "share": 100
+  },
+  {
+   "country": "Netherlands",
+   "continent": "Europe",
+   "share": 50.7
+  },
+  {
+   "country": "New Caledonia",
+   "continent": "Oceania",
+   "share": 26.9
+  },
+  {
+   "country": "New Zealand",
+   "continent": "Oceania",
+   "share": 86
+  },
+  {
+   "country": "Nicaragua",
+   "continent": "North America",
+   "share": 62.4
+  },
+  {
+   "country": "Niger",
+   "continent": "Africa",
+   "share": 3.2
+  },
+  {
+   "country": "Nigeria",
+   "continent": "Africa",
+   "share": 25
+  },
+  {
+   "country": "North Korea",
+   "continent": "Asia",
+   "share": 63.4
+  },
+  {
+   "country": "North Macedonia",
+   "continent": "Europe",
+   "share": 39.5
+  },
+  {
+   "country": "Norway",
+   "continent": "Europe",
+   "share": 98.6
+  },
+  {
+   "country": "Oman",
+   "continent": "Asia",
+   "share": 4.9
+  },
+  {
+   "country": "Pakistan",
+   "continent": "Asia",
+   "share": 37.2
+  },
+  {
+   "country": "Palestine",
+   "continent": "Asia",
+   "share": 39.4
+  },
+  {
+   "country": "Panama",
+   "continent": "North America",
+   "share": 68
+  },
+  {
+   "country": "Papua New Guinea",
+   "continent": "Oceania",
+   "share": 23.7
+  },
+  {
+   "country": "Paraguay",
+   "continent": "South America",
+   "share": 100
+  },
+  {
+   "country": "Peru",
+   "continent": "South America",
+   "share": 60.1
+  },
+  {
+   "country": "Philippines",
+   "continent": "Asia",
+   "share": 20.5
+  },
+  {
+   "country": "Poland",
+   "continent": "Europe",
+   "share": 31.1
+  },
+  {
+   "country": "Portugal",
+   "continent": "Europe",
+   "share": 85.2
+  },
+  {
+   "country": "Puerto Rico",
+   "continent": "North America",
+   "share": 6
+  },
+  {
+   "country": "Qatar",
+   "continent": "Asia",
+   "share": 4
+  },
+  {
+   "country": "Romania",
+   "continent": "Europe",
+   "share": 46.5
+  },
+  {
+   "country": "Russia",
+   "continent": "Europe",
+   "share": 18.1
+  },
+  {
+   "country": "Rwanda",
+   "continent": "Africa",
+   "share": 49.6
+  },
+  {
+   "country": "Saint Kitts and Nevis",
+   "continent": "North America",
+   "share": 8.7
+  },
+  {
+   "country": "Saint Lucia",
+   "continent": "North America",
+   "share": 2.5
+  },
+  {
+   "country": "Saint Vincent and the Grenadines",
+   "continent": "North America",
+   "share": 13.3
+  },
+  {
+   "country": "Samoa",
+   "continent": "Oceania",
+   "share": 43.8
+  },
+  {
+   "country": "Saudi Arabia",
+   "continent": "Asia",
+   "share": 2.2
+  },
+  {
+   "country": "Senegal",
+   "continent": "Africa",
+   "share": 19.8
+  },
+  {
+   "country": "Serbia",
+   "continent": "Europe",
+   "share": 32.1
+  },
+  {
+   "country": "Seychelles",
+   "continent": "Africa",
+   "share": 15.9
+  },
+  {
+   "country": "Sierra Leone",
+   "continent": "Africa",
+   "share": 95.2
+  },
+  {
+   "country": "Singapore",
+   "continent": "Asia",
+   "share": 4.9
+  },
+  {
+   "country": "Slovakia",
+   "continent": "Europe",
+   "share": 24.1
+  },
+  {
+   "country": "Slovenia",
+   "continent": "Europe",
+   "share": 41.1
+  },
+  {
+   "country": "Solomon Islands",
+   "continent": "Oceania",
+   "share": 9.1
+  },
+  {
+   "country": "Somalia",
+   "continent": "Africa",
+   "share": 20.9
+  },
+  {
+   "country": "South Africa",
+   "continent": "Africa",
+   "share": 12.5
+  },
+  {
+   "country": "South Korea",
+   "continent": "Asia",
+   "share": 9.7
+  },
+  {
+   "country": "South Sudan",
+   "continent": "Africa",
+   "share": 1.8
+  },
+  {
+   "country": "Spain",
+   "continent": "Europe",
+   "share": 57.3
+  },
+  {
+   "country": "Sri Lanka",
+   "continent": "Asia",
+   "share": 55.2
+  },
+  {
+   "country": "Sudan",
+   "continent": "Africa",
+   "share": 79.7
+  },
+  {
+   "country": "Suriname",
+   "continent": "South America",
+   "share": 52.9
+  },
+  {
+   "country": "Sweden",
+   "continent": "Europe",
+   "share": 69.4
+  },
+  {
+   "country": "Switzerland",
+   "continent": "Europe",
+   "share": 67.4
+  },
+  {
+   "country": "Syria",
+   "continent": "Asia",
+   "share": 3.5
+  },
+  {
+   "country": "Taiwan",
+   "continent": "Asia",
+   "share": 10.9
+  },
+  {
+   "country": "Tajikistan",
+   "continent": "Asia",
+   "share": 94.6
+  },
+  {
+   "country": "Tanzania",
+   "continent": "Africa",
+   "share": 32.9
+  },
+  {
+   "country": "Thailand",
+   "continent": "Asia",
+   "share": 14.8
+  },
+  {
+   "country": "Togo",
+   "continent": "Africa",
+   "share": 29.6
+  },
+  {
+   "country": "Tonga",
+   "continent": "Oceania",
+   "share": 14.3
+  },
+  {
+   "country": "Trinidad and Tobago",
+   "continent": "North America",
+   "share": 0.1
+  },
+  {
+   "country": "Tunisia",
+   "continent": "Africa",
+   "share": 4.4
+  },
+  {
+   "country": "Turkey",
+   "continent": "Asia",
+   "share": 45.6
+  },
+  {
+   "country": "Turkmenistan",
+   "continent": "Asia",
+   "share": 0
+  },
+  {
+   "country": "Turks and Caicos Islands",
+   "continent": "North America",
+   "share": 3.7
+  },
+  {
+   "country": "Uganda",
+   "continent": "Africa",
+   "share": 97.1
+  },
+  {
+   "country": "United Arab Emirates",
+   "continent": "Asia",
+   "share": 8.8
+  },
+  {
+   "country": "United Kingdom",
+   "continent": "Europe",
+   "share": 50.6
+  },
+  {
+   "country": "United States",
+   "continent": "North America",
+   "share": 24.1
+  },
+  {
+   "country": "Uruguay",
+   "continent": "South America",
+   "share": 98.9
+  },
+  {
+   "country": "Uzbekistan",
+   "continent": "Asia",
+   "share": 16
+  },
+  {
+   "country": "Venezuela",
+   "continent": "South America",
+   "share": 91.1
+  },
+  {
+   "country": "Vietnam",
+   "continent": "Asia",
+   "share": 42.3
+  },
+  {
+   "country": "Yemen",
+   "continent": "Asia",
+   "share": 11.2
+  },
+  {
+   "country": "Zambia",
+   "continent": "Africa",
+   "share": 87.5
+  },
+  {
+   "country": "Zimbabwe",
+   "continent": "Africa",
+   "share": 57.1
+  }
+ ]
+}

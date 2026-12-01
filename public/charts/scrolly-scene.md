@@ -1,0 +1,47 @@
+# Scrollytelling scene
+
+> Use a scrollytelling scene when one chart should change step by step as the reader scrolls through short captions.
+
+- Data type: Story mechanics (`story`) · niche
+- Example: **More objects went into space in 2025 than in the first 36 years of spaceflight combined** (Objects launched into space each year (satellites, probes, crewed spacecraft, landers), 1957 to 2025)
+- How to read it: Scroll the captions under the chart; each one lights a stretch of years and the scale stretches when it has to.
+
+## Use it when
+- a story has four to eight beats that build on one chart
+- the scale or framing must change mid-story
+- readers read on phones and scroll anyway
+
+## Avoid it when
+- readers need to compare beats side by side (use small multiples)
+- the story fits one annotation
+- the page is printed or exported as a still
+
+## Fields (data.json)
+- `year` (year): the year
+- `objects` (number): objects launched into Earth orbit or beyond that year
+
+## Interactions, motion, sound
+- scroll the caption box to move through the scenes
+- Play steps through the scenes
+- hover or tap a bar to read its year
+- Motion: Bars light up for each scene's years, and the vertical scale rescales smoothly when the numbers outgrow it.
+- Sound: A whoosh when the scale changes, a tick on each new scene, a pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "scrolly-scene",
+  "title": "More objects went into space in 2025 than in the first 36 years of spaceflight combined",
+  "subtitle": "Objects launched into space each year (satellites, probes, crewed spacecraft, landers), 1957 to 2025",
+  "data": "/charts/scrolly-scene.data.json"
+}
+```
+
+## Source
+Annual number of objects launched into outer space, Our World in Data (United Nations Office for Outer Space Affairs) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space
+
+Note: Counts come from the UN register of launched objects; registrations can lag, so the latest year may still rise.
+
+Inspired by: [How to scroll](https://bost.ocks.org/mike/scroll/), Mike Bostock (linked, not copied).
+
+Live: /charts/scrolly-scene · Manifest: /charts/scrolly-scene.json · Tags: scrollytelling, scroll, scenes, narrative, space, satellites, launches

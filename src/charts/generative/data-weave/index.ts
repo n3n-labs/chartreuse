@@ -1,0 +1,46 @@
+import * as d3 from "d3";
+import type { ChartRender, Ctx } from "../../../lib/types";
+import { bind, dur } from "../../../lib/kit";
+
+type Row = { year: number; months: number[] };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// warm years in ink 1, cool years in ink 0, stronger the further from average
+const thread = (ctx: Ctx, v: number) => `color-mix(in oklab, ${v >= 0 ? ctx.ink(1) : ctx.ink(0)} ${Math.round(35 + Math.min(1, Math.abs(v) / 1.3) * 65)}%, var(--surface))`;
+const sign = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(2)} °C`;
+
+const render: ChartRender = (ctx) => {
+  const d = (ctx.data as Row[]).slice().sort((a, b) => a.year - b.year);
+  const W = 600, L = 34, R = 6, T = 14, CW = (W - L - R) / d.length, CH = 24, H = T + 12 * CH + 34, g = ctx.svg(W, H);
+  const xw = (i: number) => L + i * CW, yw = (m: number) => T + m * CH;
+  const loom = g.append("g");
+  // weft: one horizontal thread per month, in the resting colour
+  loom.selectAll("rect.weft").data(MONTHS).join("rect").attr("class", "weft").attr("x", L - 4).attr("y", (_m, m) => yw(m) + 3).attr("width", W - L - R + 8).attr("height", CH - 6).attr("rx", 3).style("fill", ctx.rest);
+  g.selectAll("text.m").data(MONTHS).join("text").attr("class", "lab").attr("x", L - 8).attr("y", (_m, m) => yw(m) + CH / 2 + 4).attr("text-anchor", "end").style("font-size", "10px").text((m) => m[0] + m.slice(1, 3));
+  // warp: one upright thread per year
+  const warp = loom.selectAll("g.year").data(d).join("g").attr("class", "year");
+  warp.append("rect").attr("x", (_r, i) => xw(i) + CW * 0.14).attr("y", T).attr("width", CW * 0.72).attr("height", 12 * CH).attr("rx", CW * 0.36).style("fill", (r) => thread(ctx, d3.mean(r.months)!));
+  // where the month passes over the year (a cooler month), lay a piece of weft back on top
+  const cells = d.flatMap((r, i) => r.months.map((v, m) => ({ r, i, m, v })));
+  const over = loom.append("g").selectAll("rect").data(cells.filter((c) => c.v <= 0)).join("rect")
+    .attr("x", (c) => xw(c.i) - 0.5).attr("y", (c) => yw(c.m) + 3).attr("width", CW + 1).attr("height", CH - 6).style("fill", ctx.rest);
+  // a soft shadow line where each upright thread dives under, so the cloth reads as woven
+  loom.append("g").selectAll("line").data(cells.filter((c) => c.v <= 0)).join("line")
+    .attr("x1", (c) => xw(c.i) + CW * 0.18).attr("x2", (c) => xw(c.i) + CW * 0.82).attr("y1", (c) => yw(c.m) + 3).attr("y2", (c) => yw(c.m) + 3).style("stroke", "var(--paper)").attr("stroke-width", 1).style("opacity", 0.6);
+  // invisible hit cells for reading every crossing
+  const hit = g.append("g").selectAll("rect").data(cells).join("rect").attr("x", (c) => xw(c.i)).attr("y", (c) => yw(c.m)).attr("width", CW).attr("height", CH).style("fill", "transparent");
+  bind(ctx, hit, (c) => ({ label: `${MONTHS[c.m]} ${c.r.year}`, value: sign(c.v), note: c.v > 0 ? "warmer than 1951–1980: the year passes over" : "cooler than 1951–1980: the year passes under" }), (c) => Math.max(0, Math.min(7, Math.round((c.v + 0.4) * 4))));
+  // decade marks under the cloth
+  const dec = d.map((r, i) => ({ r, i })).filter((o) => o.r.year % 10 === 0);
+  g.selectAll("text.y").data(dec).join("text").attr("class", "v").attr("x", (o) => xw(o.i) + CW / 2).attr("y", H - 12).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((o) => o.r.year);
+  const lastCool = cells.filter((c) => c.v <= 0).reduce((a, c) => (c.r.year > a.r.year || (c.r.year === a.r.year && c.m > a.m) ? c : a));
+  ctx.detail({ label: "Last month cooler than average", value: `${MONTHS[lastCool.m]} ${lastCool.r.year}`, note: sign(lastCool.v) });
+  const decades = d3.range(Math.floor(d[0].year / 10) * 10, d[d.length - 1].year + 1, 10);
+  ctx.play(decades.length, (k) => { const a = decades[k]; warp.style("opacity", (r) => (r.year >= a && r.year < a + 10 ? 1 : 0.25)); over.style("opacity", (c) => (c.r.year >= a && c.r.year < a + 10 ? 1 : 0.25));
+    const n = cells.filter((c) => c.r.year >= a && c.r.year < a + 10), cool = n.filter((c) => c.v <= 0).length;
+    ctx.detail({ label: `${a}s`, value: `${cool} of ${n.length} months cooler than average`, note: `mean ${sign(d3.mean(n, (c) => c.v)!)}` }); }, decades.map((a) => `${a}s`));
+  ctx.onEnter(() => {
+    warp.attr("transform", "translate(0,-14)").style("opacity", 0).transition().duration(dur(ctx, 400)).delay((_r, i) => i * 22).ease(d3.easeCubicOut).attr("transform", "translate(0,0)").style("opacity", 1);
+    over.style("opacity", 0).transition().duration(dur(ctx, 300)).delay((c) => c.i * 22 + 200).style("opacity", 1);
+  });
+};
+export default render;

@@ -1,0 +1,45 @@
+# Spinning globe
+
+> Use a spinning globe to show a value per country as a real sphere, with no map projection stretching the poles.
+
+- Data type: Maps (`maps`) · niche
+- Example: **Almost every country was warmer than normal in 2024; half by more than 1 °C** (Average surface temperature in 2024 against each country's 1991–2020 average, °C)
+- How to read it: Deeper shades were further above their usual temperature in 2024; the second ink marks the three countries that were cooler.
+
+## Use it when
+- a playful, tactile view of a world map
+- polar or Pacific countries matter
+- readers want to turn to their own country
+
+## Avoid it when
+- everything must be visible at once (use a flat map)
+- precise comparison between distant countries
+- print or still images
+
+## Fields (data.json)
+- `id` (id): ISO 3166-1 numeric code
+- `name` (place): the country
+- `v` (number): temperature anomaly, °C
+
+## Interactions, motion, sound
+- drag to turn the globe
+- hover or tap a country to read its anomaly
+- hover a key row to show only that band
+- Play turns to each of the six warmest countries
+- Motion: The globe turns slowly on its own until dragged; colour spreads from the warmest countries outward.
+- Sound: A tick when grabbed; a pop on hover, pitched by band. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "spinning-globe",
+  "title": "Almost every country was warmer than normal in 2024; half by more than 1 °C",
+  "subtitle": "Average surface temperature in 2024 against each country's 1991–2020 average, °C",
+  "data": "/charts/spinning-globe.data.json"
+}
+```
+
+## Source
+Annual temperature anomalies, Our World in Data (Copernicus Climate Change Service, ERA5) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/annual-temperature-anomalies
+
+Live: /charts/spinning-globe · Manifest: /charts/spinning-globe.json · Tags: globe, orthographic, 3D, temperature, climate, warming, drag, interactive

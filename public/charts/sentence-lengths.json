@@ -1,0 +1,71 @@
+{
+  "id": "sentence-lengths",
+  "name": "Sentence lengths",
+  "family": "text",
+  "kind": "standard",
+  "summary": "Use a sentence-length chart to show the rhythm of a text: every sentence as a bar, in reading order, as tall as its word count.",
+  "title": "A Tale of Two Cities opens with a 118-word sentence; the typical one has 13",
+  "subtitle": "Every sentence in Book the First of Dickens's A Tale of Two Cities (1859), length in words",
+  "howToRead": "Each row is a chapter read left to right; each bar is one sentence, as tall as its word count, with sentences of 100 words or more picked out.",
+  "useWhen": [
+    "the rhythm or pacing of a text is the story",
+    "you want to find unusually long or short sentences in context",
+    "comparing chapters, speeches or authors by style"
+  ],
+  "avoidWhen": [
+    "only the average matters (use a single number or a histogram)",
+    "the text has no clear sentence boundaries (verse, transcripts)",
+    "the text is very long (sample a chapter or bin the sentences)"
+  ],
+  "fields": [
+    {
+      "name": "chapters",
+      "type": "category",
+      "description": "the chapter titles, in order"
+    },
+    {
+      "name": "columns",
+      "type": "text",
+      "description": "the order of values in each sentence row"
+    },
+    {
+      "name": "sentences[][0] chapter",
+      "type": "id",
+      "description": "the chapter it is in"
+    },
+    {
+      "name": "sentences[][1] words",
+      "type": "number",
+      "description": "its length in words"
+    },
+    {
+      "name": "sentences[][2] text",
+      "type": "text",
+      "description": "its opening words"
+    }
+  ],
+  "interactions": [
+    "hover or tap a sentence to read its length and opening",
+    "Play steps through the chapters and plays each one's long sentences as a melody"
+  ],
+  "motion": "The bars rise chapter by chapter in reading order; then the famous opening is called out.",
+  "sound": "A whoosh as the book fills in; a pop on hover, higher for longer sentences; each chapter's rhythm as notes while playing.",
+  "tags": [
+    "text",
+    "sentences",
+    "rhythm",
+    "style",
+    "Dickens",
+    "literature",
+    "reading",
+    "pacing"
+  ],
+  "source": {
+    "title": "A Tale of Two Cities by Charles Dickens (eBook #98)",
+    "publisher": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/98",
+    "license": "Public domain",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Sentences are split at full stops, question and exclamation marks (titles like Mr. excepted), so a dash-broken line of dialogue can run into the next. Hyphenated words count as one, which is why the opening comes to 118 rather than the often-quoted 119."
+}

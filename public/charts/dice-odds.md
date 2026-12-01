@@ -1,0 +1,50 @@
+# Dice odds
+
+> Use dice odds to set real outcomes beside the odds of pure chance, and let readers roll their own to feel how close luck gets.
+
+- Data type: Physics and play (`play`) · niche
+- Example: **Weldon's 26,306 throws of 12 dice showed 5s and 6s a little more often than fair dice would** (Share of throws by how many of the 12 dice showed a 5 or a 6; Weldon's 1894 experiment against fair-dice odds)
+- How to read it: Each bar is the share of Weldon's throws with that many 5s or 6s; the black line is what fair dice would give; roll your own to add orange dots.
+
+## Use it when
+- comparing what happened with what chance predicts
+- teaching probability with something hands-on
+- a distribution of counts (0, 1, 2 …)
+
+## Avoid it when
+- there is no clear model of chance to compare against
+- the outcomes aren't counts
+- readers need a formal test (show the statistics)
+
+## Fields (data.json)
+- `dice` (number): dice per throw (12)
+- `throws` (number): total throws (26,306)
+- `counts[].fives` (number): dice showing a 5 or a 6 in a throw; the last row is 10 or more
+- `counts[].throws` (number): how many throws had that count
+
+## Interactions, motion, sound
+- Roll 12 dice tumbles a throw and adds it to your tally
+- Roll 1,000 times adds many throws at once
+- hover or tap a column to compare Weldon, fair dice and you
+- Play steps through the counts
+- Motion: Weldon's bars grow in from the left, then the fair-dice marks appear; each roll tumbles the dice through a few faces before settling, and your dots slide to their new shares.
+- Sound: A tick as the dice tumble, a chime when they land, a whoosh for a thousand rolls, a pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "dice-odds",
+  "title": "Weldon's 26,306 throws of 12 dice showed 5s and 6s a little more often than fair dice would",
+  "subtitle": "Share of throws by how many of the 12 dice showed a 5 or a 6; Weldon's 1894 experiment against fair-dice odds",
+  "data": "/charts/dice-odds.data.json"
+}
+```
+
+## Source
+WeldonDice: Weldon's dice data (R package vcd), via Rdatasets, Rdatasets (Vincent Arel-Bundock), from Pearson (1900) and the vcd package (GPL-2), retrieved 2026-12-01: https://vincentarelbundock.github.io/Rdatasets/csv/vcd/WeldonDice.csv
+
+Note: Fair-dice odds are worked out from the binomial distribution with a 1 in 3 chance per die. Your rolls use the browser's random numbers and are not saved.
+
+Inspired by: [Weldon's dice](https://en.wikipedia.org/wiki/Weldon%27s_dice), W. F. R. Weldon; Karl Pearson (1900) (linked, not copied).
+
+Live: /charts/dice-odds · Manifest: /charts/dice-odds.json · Tags: probability, binomial, chance, experiment, dice, history of science, interactive

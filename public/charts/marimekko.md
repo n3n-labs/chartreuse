@@ -1,0 +1,50 @@
+# Marimekko
+
+> Use a marimekko to show two shares at once: each column's width is its share of the total, and its stack is its own mix.
+
+- Data type: Parts of a whole (`parts`) · standard
+- Example: **Asia makes almost 60% of the world's electricity, half of it from coal** (Electricity generation by continent and source, 2024; width is TWh generated, height is the mix)
+- How to read it: Each column is a continent, as wide as its share of the world's electricity; its blocks show where that electricity came from.
+
+## Use it when
+- parts split two ways (who and what)
+- the groups differ a lot in size and the mix inside them matters
+- 2 to 8 columns and up to six parts
+
+## Avoid it when
+- many tiny columns (they become slivers)
+- readers need exact values (area is hard to compare)
+- the groups are about the same size (use a 100% stacked bar)
+
+## Fields (data.json)
+- `continent` (category): the column
+- `Coal` (number): electricity from coal, TWh
+- `Gas` (number): electricity from gas, TWh
+- `Hydro` (number): electricity from hydropower, TWh
+- `Nuclear` (number): electricity from nuclear, TWh
+- `Wind and solar` (number): electricity from wind and solar, TWh
+- `Other` (number): oil, bioenergy and other renewables, TWh
+
+## Interactions, motion, sound
+- hover or tap a block to read its TWh and both shares
+- hover a source in the key to light it in every continent
+- Play steps through the continents
+- Motion: Columns fill from the bottom one after another, Asia first, so the width difference registers before the mix.
+- Sound: A tick as each column starts to fill; a soft pop on hover, pitched by source. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "marimekko",
+  "title": "Asia makes almost 60% of the world's electricity, half of it from coal",
+  "subtitle": "Electricity generation by continent and source, 2024; width is TWh generated, height is the mix",
+  "data": "/charts/marimekko.data.json"
+}
+```
+
+## Source
+Energy dataset (electricity generation by source), Our World in Data (Ember, Energy Institute Statistical Review of World Energy) (CC BY 4.0), retrieved 2026-12-01: https://github.com/owid/energy-data
+
+Note: Continents are Our World in Data's aggregates; Other is oil, bioenergy and other renewables.
+
+Live: /charts/marimekko · Manifest: /charts/marimekko.json · Tags: marimekko, mosaic, mekko, variable width, part to whole, energy, electricity, coal, renewables

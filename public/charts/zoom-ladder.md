@@ -1,0 +1,49 @@
+# Zoom ladder
+
+> Use a zoom ladder, after Powers of Ten, to walk a reader across many orders of magnitude one familiar thing at a time, each about ten times bigger than the last.
+
+- Data type: Scale and size (`scale`) · niche
+- Example: **From a water molecule to the visible universe is a climb of more than 36 powers of ten** (Lengths of 30 things, from 280 picometres to 870 yottametres, in metres)
+- How to read it: The window zooms so each thing fills it; the ladder on the right lists every rung, smallest at the bottom, with its power of ten.
+
+## Use it when
+- sizes or distances that span many orders of magnitude
+- readers need familiar stepping stones to feel the jumps
+- an explainer that zooms in or out
+
+## Avoid it when
+- the values sit within one or two orders of magnitude (use bars)
+- readers must compare many values at once (use a log axis)
+- there are no familiar things to anchor each step
+
+## Fields (data.json)
+- `thing` (category): what is measured
+- `metres` (number): its length, height, width or distance, metres
+- `asListed` (text): the value as the source lists it, with its SI prefix
+- `description` (text): the source's description, shortened
+
+## Interactions, motion, sound
+- click or tap a rung to zoom to it
+- hover a rung or a circle to read its size
+- Play climbs the whole ladder, zooming at each step
+- Motion: On arrival the view zooms out smoothly from a water molecule to the tallest-known human; every step after that is a continuous logarithmic zoom.
+- Sound: A whoosh when you jump to a rung; a tick per step while playing; a soft pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "zoom-ladder",
+  "title": "From a water molecule to the visible universe is a climb of more than 36 powers of ten",
+  "subtitle": "Lengths of 30 things, from 280 picometres to 870 yottametres, in metres",
+  "data": "/charts/zoom-ladder.data.json"
+}
+```
+
+## Source
+Orders of magnitude (length), Wikipedia (CC BY-SA 4.0), retrieved 2026-12-01: https://en.wikipedia.org/wiki/Orders_of_magnitude_(length)
+
+Note: Each thing is drawn as a circle as wide as its length, standing on a shared floor. Distances (Earth to the Sun, to Andromeda) are drawn the same way, as widths.
+
+Inspired by: [Powers of Ten](https://www.eamesoffice.com/the-work/powers-of-ten/), Charles and Ray Eames (linked, not copied).
+
+Live: /charts/zoom-ladder · Manifest: /charts/zoom-ladder.json · Tags: powers of ten, orders of magnitude, zoom, log scale, size, distance, space, science

@@ -1,0 +1,53 @@
+{
+ "people": 1000,
+ "rows": [
+  {
+   "country": "United States",
+   "prizes": 302
+  },
+  {
+   "country": "United Kingdom",
+   "prizes": 95
+  },
+  {
+   "country": "Germany",
+   "prizes": 86
+  },
+  {
+   "country": "France",
+   "prizes": 64
+  },
+  {
+   "country": "Japan",
+   "prizes": 31
+  },
+  {
+   "country": "Sweden",
+   "prizes": 30
+  },
+  {
+   "country": "Poland",
+   "prizes": 29
+  },
+  {
+   "country": "Russia",
+   "prizes": 29
+  },
+  {
+   "country": "Canada",
+   "prizes": 23
+  },
+  {
+   "country": "Netherlands",
+   "prizes": 20
+  },
+  {
+   "country": "Italy",
+   "prizes": 20
+  },
+  {
+   "country": "Switzerland",
+   "prizes": 19
+  }
+ ]
+}

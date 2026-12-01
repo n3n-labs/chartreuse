@@ -1,0 +1,25 @@
+{
+  "id": "flow-bars",
+  "name": "Flow bars",
+  "family": "flow",
+  "kind": "standard",
+  "summary": "Use flow bars to show what comes in and what goes out at each stage as a pair of bars, so the net change is the gap between them.",
+  "title": "Deaths are projected to outnumber births worldwide from the 2080s",
+  "subtitle": "People born and people who died worldwide, per decade, 1950s–2090s; UN medium projection after 2023",
+  "howToRead": "Bars above the line are births in each decade and bars below are deaths; the dotted line is the net change, which crosses zero in the 2080s.",
+  "useWhen": ["each stage has an inflow and an outflow", "the balance between in and out is the story", "there are 4 to 20 stages"],
+  "avoidWhen": ["there is no natural in and out (use grouped bars)", "you need to show where the flow goes next (use a Sankey)", "the stages are not in an order"],
+  "fields": [
+    { "name": "decades[].decade", "type": "year", "description": "the first year of the decade" },
+    { "name": "decades[].births", "type": "number", "description": "people born in the decade (in)" },
+    { "name": "decades[].deaths", "type": "number", "description": "people who died in the decade (out)" },
+    { "name": "decades[].projectedYears", "type": "number", "description": "how many of the decade's years are projections" },
+    { "name": "lastEstimate", "type": "year", "description": "the last year of estimates" }
+  ],
+  "interactions": ["hover or tap a decade to read births, deaths and the net change", "Play steps through the decades and plays births and deaths as two notes"],
+  "motion": "Births grow up from the line and deaths grow down, decade by decade; then the net line appears.",
+  "sound": "A whoosh as the bars grow; a pop on hover; two notes per decade while playing, births then deaths.",
+  "tags": ["in and out", "inflow", "outflow", "population", "births", "deaths", "demography", "projection"],
+  "source": { "title": "Births and deaths, projected to 2100", "publisher": "Our World in Data, from UN World Population Prospects", "url": "https://ourworldindata.org/grapher/births-and-deaths-projected-to-2100", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Decade totals are sums of the yearly figures. The 2020s mix estimates (to 2023) and projections; later decades are the UN medium projection, which is uncertain."
+}

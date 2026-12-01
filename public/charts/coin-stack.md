@@ -1,0 +1,45 @@
+# Coin stack
+
+> Use coin stacks to show money per item as piles of coins, so the gap between rich and poor reads as a tower beside a sliver.
+
+- Data type: Physics and play (`play`) · standard
+- Example: **Output per person in Switzerland is about 94 times Nigeria's** (GDP per person, current US dollars, 2025; each coin is $5,000)
+- How to read it: Each stack is one country's GDP per person in $5,000 coins; the top coin is cut to the remainder.
+
+## Use it when
+- amounts of money per person, per item or per year
+- 5 to 10 items with big gaps between them
+- a friendly opener for an economics explainer
+
+## Avoid it when
+- values can be negative
+- close values need comparing (use bars)
+- amounts aren't money (coins would mislead)
+
+## Fields (data.json)
+- `country` (place): country
+- `usd` (number): GDP per person, current US$
+- `year` (year): year
+
+## Interactions, motion, sound
+- hover or tap a stack to read the amount and how many times Nigeria's it is
+- Play lights one country at a time
+- Motion: Coins drop onto every stack at once, one by one with a small bounce, so the poorest stacks finish almost at once while Switzerland keeps climbing.
+- Sound: A clink for every other coin on the tallest stack, a pop on hover, a tick per step. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "coin-stack",
+  "title": "Output per person in Switzerland is about 94 times Nigeria's",
+  "subtitle": "GDP per person, current US dollars, 2025; each coin is $5,000",
+  "data": "/charts/coin-stack.data.json"
+}
+```
+
+## Source
+GDP per capita (current US$), NY.GDP.PCAP.CD, World Bank (World Development Indicators API) (CC BY 4.0), retrieved 2026-12-01: https://data.worldbank.org/indicator/NY.GDP.PCAP.CD
+
+Note: GDP per person at market exchange rates; it is output, not income in people's pockets, and it ignores differences in prices between countries.
+
+Live: /charts/coin-stack · Manifest: /charts/coin-stack.json · Tags: money, income, inequality, isotype, unit chart, economics

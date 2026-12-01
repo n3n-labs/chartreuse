@@ -1,0 +1,53 @@
+import * as d3 from "d3";
+import type { ChartRender } from "../../../lib/types";
+import { bind, dur } from "../../../lib/kit";
+
+type Cat = { category: string; women: number; men: number };
+type Data = { through: number; categories: Cat[] };
+
+// A person, Neurath-style: a round head over a squared body, 14 wide and 22 tall, origin at the feet's centre.
+const PERSON = "M0,-22a4,4 0 1,1 0.01,0Z M-6,-13h12a1.5,1.5 0 0 1 1.5,1.5v7h-2.5v4.5h-10v-4.5h-2.5v-7a1.5,1.5 0 0 1 1.5,-1.5Z";
+const PER = 10; // each pictogram is ten prizes
+
+const render: ChartRender = (ctx) => {
+  const { through, categories } = ctx.data as Data;
+  const d = categories.slice().sort((a, b) => b.women / (b.women + b.men) - a.women / (a.women + a.men));
+  const W = 600, L = 158, step = 17.4, rh = 48, top = 40, H = top + d.length * rh + 18, g = ctx.svg(W, H);
+  const uid = Math.random().toString(36).slice(2, 7);
+  type Icon = { c: Cat; row: number; j: number; woman: boolean; frac: number };
+  // women first, then men; a cut-off pictogram stands for the remainder (Neurath's own trick)
+  const icons: Icon[] = d.flatMap((c, row) => {
+    const out: Icon[] = []; let j = 0;
+    const add = (n: number, woman: boolean) => { let left = n / PER; while (left > 0.04) { out.push({ c, row, j: j++, woman, frac: Math.min(1, left) }); left -= 1; } };
+    add(c.women, true); add(c.men, false); return out;
+  });
+  // key
+  const key = g.append("g").attr("transform", `translate(${L},14)`);
+  [["Women", ctx.ink(0)], ["Men", ctx.rest]].forEach(([t, col], i) => { const k = key.append("g").attr("transform", `translate(${i * 90},0)`);
+    k.append("path").attr("d", PERSON).attr("transform", "translate(6,6) scale(0.62)").style("fill", col); k.append("text").attr("class", "lab").attr("x", 16).attr("y", 4).text(t); });
+  key.append("text").attr("class", "lab").attr("x", 200).attr("y", 4).style("fill", "var(--muted)").text(`Each figure = ${PER} prizes`);
+
+  const row = g.selectAll("g.row").data(d).join("g").attr("class", "row").attr("transform", (_c, i) => `translate(0,${top + i * rh})`);
+  row.append("text").attr("class", "lab").attr("y", 18).style("font-weight", 600).text((c) => c.category);
+  row.append("text").attr("class", "v").attr("y", 34).style("font-size", "11px").style("fill", "var(--muted)")
+    .text((c) => `${c.women} of ${c.women + c.men} · ${((c.women / (c.women + c.men)) * 100).toFixed(1)}%`);
+  // clip paths for the partial figures
+  const defs = g.append("defs");
+  icons.filter((ic) => ic.frac < 1).forEach((ic) => defs.append("clipPath").attr("id", `iso-${uid}-${ic.row}-${ic.j}`).append("rect").attr("x", -8).attr("y", -30).attr("width", 16 * ic.frac).attr("height", 34));
+  const fig = g.append("g").selectAll("path").data(icons).join("path").attr("d", PERSON)
+    .attr("transform", (ic) => `translate(${L + 8 + ic.j * step},${top + ic.row * rh + 34})`)
+    .attr("clip-path", (ic) => (ic.frac < 1 ? `url(#iso-${uid}-${ic.row}-${ic.j})` : null)).style("fill", (ic) => (ic.woman ? ctx.ink(0) : ctx.rest));
+  const info = (c: Cat) => ({ label: c.category, value: `${c.women} women of ${c.women + c.men} laureates`, note: `${((c.women / (c.women + c.men)) * 100).toFixed(1)}% · prizes to people, 1901 to ${through}` });
+  bind(ctx, fig, (ic) => ({ ...info(ic.c), label: `${ic.c.category}: ${ic.woman ? "women" : "men"}` }), (ic) => (ic.woman ? 0 : 3));
+  bind(ctx, row, info, (c) => d.indexOf(c));
+  const focus = (i: number | null) => { fig.style("opacity", (ic) => (i == null || ic.row === i ? 1 : 0.25)); row.style("opacity", (_c, j) => (i == null || j === i ? 1 : 0.4)); };
+  row.on("pointerenter.f", (_e, c) => focus(d.indexOf(c))).on("pointerleave.f", () => focus(null));
+  ctx.play(d.length, (i) => { focus(i); ctx.detail(info(d[i])); }, d.map((c) => c.category));
+
+  ctx.onEnter(() => {
+    // figures stamp in along each row, women first, like type set by hand
+    fig.style("opacity", 0).transition().duration(dur(ctx, 160)).delay((ic) => ic.row * 140 + ic.j * 26).style("opacity", 1)
+      .on("start", (ic) => { if (ic.woman && ic.j === 0) ctx.sound.pop(ic.row); });
+  });
+};
+export default render;

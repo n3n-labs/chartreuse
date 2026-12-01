@@ -1,0 +1,47 @@
+# Spine plot
+
+> Use a spine plot to show two-way shares: each group is one 100% bar, as wide as the group is big, split by the outcome.
+
+- Data type: Parts of a whole (`parts`) · standard
+- Example: **Six in ten first-class passengers survived the Titanic; one in four in third class** (People aboard RMS Titanic by class and whether they survived, April 1912)
+- How to read it: Each column is one class, as wide as its number aboard; the coloured part is the share who survived.
+
+## Use it when
+- an outcome rate compared across groups of different sizes
+- both the rate and the group size matter
+- 2 to 8 groups, a yes/no or a few-part outcome
+
+## Avoid it when
+- the groups are about the same size (use a 100% stacked bar)
+- readers need the counts more than the rates
+- many outcome categories
+
+## Fields (data.json)
+- `class` (category): 1st, 2nd, 3rd or crew
+- `sex` (category): Female or Male (children included)
+- `survived` (number): people who survived
+- `died` (number): people who died
+
+## Interactions, motion, sound
+- hover or tap a column to read the counts and the rate
+- Everyone, Women and girls, and Men and boys rebuild the columns for that group
+- Play steps through the classes
+- Motion: The survivors' share rises from the bottom class by class; switching groups slides the columns to their new widths and heights.
+- Sound: A tick as each class rises, a chime on the group buttons, a pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "spine-plot",
+  "title": "Six in ten first-class passengers survived the Titanic; one in four in third class",
+  "subtitle": "People aboard RMS Titanic by class and whether they survived, April 1912",
+  "data": "/charts/spine-plot.data.json"
+}
+```
+
+## Source
+Titanic: survival of passengers on the Titanic (R datasets), Rdatasets (British Board of Trade inquiry report, 1912, via Dawson 1995) (Public domain (1912 inquiry figures)), retrieved 2026-12-01: https://vincentarelbundock.github.io/Rdatasets/doc/datasets/Titanic.html
+
+Note: The 1912 Board of Trade counts; later research revises some numbers slightly.
+
+Live: /charts/spine-plot · Manifest: /charts/spine-plot.json · Tags: spine plot, mosaic, two-way, rates, history, titanic, survival, part to whole

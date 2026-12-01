@@ -1,0 +1,43 @@
+# Proportional circles
+
+> Use proportional circles to compare sizes as nested discs standing on one point, so each smaller value sits inside the larger.
+
+- Data type: Scale and size (`scale`) · standard
+- Example: **Jupiter is eleven times as wide as Earth** (Equatorial diameter of the planets, the Moon and Pluto, km; discs drawn to scale)
+- How to read it: Each disc is a world at true relative size, all standing on the same ground point; the labels list them from largest down.
+
+## Use it when
+- sizes spanning one or two orders of magnitude
+- a 'how many fit inside' comparison
+- 3 to 12 items
+
+## Avoid it when
+- values span many orders of magnitude (use log bars)
+- readers must compare close values (use bars)
+- negative values
+
+## Fields (data.json)
+- `body` (category): planet, moon or dwarf planet
+- `km` (number): equatorial diameter, km
+- `mass` (number): mass, 10^24 kg
+
+## Interactions, motion, sound
+- hover or tap a disc or a label to read the diameter and size against Earth
+- Play adds worlds from smallest to largest
+- Motion: Worlds inflate one by one from the shared ground point, smallest first.
+- Sound: A rising pop as each world appears; a pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "proportional-circles",
+  "title": "Jupiter is eleven times as wide as Earth",
+  "subtitle": "Equatorial diameter of the planets, the Moon and Pluto, km; discs drawn to scale",
+  "data": "/charts/proportional-circles.data.json"
+}
+```
+
+## Source
+Planetary Fact Sheet - Metric, NASA Goddard Space Flight Center, NSSDCA (Public domain (US federal government work)), retrieved 2026-12-01: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+
+Live: /charts/proportional-circles · Manifest: /charts/proportional-circles.json · Tags: proportional circles, nested circles, planets, space, solar system, size, scale

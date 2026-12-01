@@ -1,0 +1,47 @@
+# Collapsible tree
+
+> Use a collapsible tree when a hierarchy is too big to show at once: start with the top levels and let readers open only the branches they care about.
+
+- Data type: Hierarchy (`hierarchy`) · standard
+- Example: **Medicine and physics have honoured the most Nobel laureates; economics, added in 1969, the fewest** (Every Nobel Prize laureate, 1901 to 2026, by prize and decade; 1,036 awards to people and organisations)
+- How to read it: Each prize branches into decades and each decade into its laureates; click a prize or a decade to open or close it, and the number beside it counts its laureates.
+
+## Use it when
+- a hierarchy with hundreds or thousands of leaves
+- readers explore one branch at a time
+- 3 or more levels where the top levels alone tell part of the story
+
+## Avoid it when
+- the whole shape must be seen at once (use a radial tree or treemap)
+- printed or static output
+- the tree is shallow and small enough to draw open
+
+## Fields (data.json)
+- `name` (category): a prize category, a decade, or a laureate's name
+- `year` (year): a laureate's award year
+- `org` (category): true when the laureate is an organisation
+- `children` (id): the nodes below
+
+## Interactions, motion, sound
+- click a prize or a decade to open or close it
+- hover or tap any node to read it
+- Play opens each prize in turn
+- Motion: Branches slide out from the node you click and fold back into it when closed; the page grows to fit.
+- Sound: A chime when a branch opens and a tick when it closes; a pop on hover pitched by prize. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "collapsible-tree",
+  "title": "Medicine and physics have honoured the most Nobel laureates; economics, added in 1969, the fewest",
+  "subtitle": "Every Nobel Prize laureate, 1901 to 2026, by prize and decade; 1,036 awards to people and organisations",
+  "data": "/charts/collapsible-tree.data.json"
+}
+```
+
+## Source
+Nobel Prize API v2.1, nobelPrizes endpoint, Nobel Prize Outreach (CC0 1.0 (data)), retrieved 2026-12-01: https://www.nobelprize.org/about/developer-zone-2/
+
+Note: Counts are awards, so people who won twice (such as Marie Curie) count twice; the Peace Prize includes organisations. Years with no award add nothing.
+
+Live: /charts/collapsible-tree · Manifest: /charts/collapsible-tree.json · Tags: collapsible tree, expandable, drill down, hierarchy, nobel prize, science, history

@@ -1,0 +1,25 @@
+{
+  "id": "alluvial",
+  "name": "Alluvial",
+  "family": "flow",
+  "kind": "standard",
+  "summary": "Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to.",
+  "title": "Eight countries now get the most power from wind, solar and other renewables; none did in 2000",
+  "subtitle": "Largest source of electricity in each country generating at least 20 TWh, 2000, 2012 and 2024",
+  "howToRead": "Each strand is one country; it sits in the block of its largest electricity source in each year, so a strand that changes block switched.",
+  "useWhen": ["the same items are classified again at each step", "you want to see switching, not just totals", "there are 2 to 5 steps and up to about 8 categories"],
+  "avoidWhen": ["items are not tracked individually (use stacked bars per step)", "flows have volumes that split one item (use a Sankey)", "there are many steps (use a slope or a bump chart)"],
+  "fields": [
+    { "name": "years", "type": "year", "description": "the steps" },
+    { "name": "sources", "type": "category", "description": "the categories, in ink order" },
+    { "name": "countries[].country", "type": "place", "description": "one strand" },
+    { "name": "countries[].twh2024", "type": "number", "description": "electricity generated in 2024, terawatt-hours" },
+    { "name": "countries[].y2000, y2012, y2024", "type": "category", "description": "the country's largest source in each year" }
+  ],
+  "interactions": ["hover or tap a strand to read one country's route", "hover a block to count its countries", "the button recolours strands by where they ended", "Play lights each 2000 group in turn"],
+  "motion": "The strands flow from 2000 to 2024 once, left to right, when the chart comes into view.",
+  "sound": "A whoosh as the strands flow; a pop on hover pitched by source; a chime on recolour; a tick per group while playing.",
+  "tags": ["switching", "categories over time", "parallel sets", "energy", "electricity", "transition"],
+  "source": { "title": "Energy dataset (electricity generation by source)", "publisher": "Our World in Data (Ember, Energy Institute Statistical Review of World Energy)", "url": "https://github.com/owid/energy-data", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "\"Wind, solar and other\" also includes bioenergy and other renewables. 83 countries with complete data for all three years."
+}

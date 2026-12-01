@@ -1,0 +1,45 @@
+# Change arrows
+
+> Use change arrows to show each item moving from an old value to a new one, so direction and distance read at once.
+
+- Data type: Compare (`compare`) · standard
+- Example: **South Korea's fertility fell from 4.5 children per woman in 1970 to 0.7** (Total fertility rate, children per woman, 1970 and 2023, twelve countries)
+- How to read it: Each arrow runs from a country's 1970 rate to its 2023 rate; blue arrows end below the 2.1 replacement level, orange ones above it.
+
+## Use it when
+- each item has an old and a new value and the direction matters
+- some items rise and others fall
+- a threshold (a target, a replacement level) gives the values meaning
+
+## Avoid it when
+- the path between the two dates matters (use a line chart)
+- the changes are tiny compared with the values (plot the change itself)
+- more than about 20 items
+
+## Fields (data.json)
+- `country` (place): the country
+- `y1970` (number): children per woman in 1970
+- `y2023` (number): children per woman in 2023
+
+## Interactions, motion, sound
+- hover or tap a row to read both rates and the change
+- Play steps from the lowest rate today to the highest
+- Motion: The arrows shoot from their 1970 values to their 2023 values, one after another.
+- Sound: A whoosh as the arrows fly; a pop pitched by row on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "change-arrows",
+  "title": "South Korea's fertility fell from 4.5 children per woman in 1970 to 0.7",
+  "subtitle": "Total fertility rate, children per woman, 1970 and 2023, twelve countries",
+  "data": "/charts/change-arrows.data.json"
+}
+```
+
+## Source
+Fertility rate: children per woman (UN World Population Prospects 2024), Our World in Data (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/children-per-woman-un
+
+Note: Replacement level is about 2.1 in countries with low child mortality; it is higher where more children die young.
+
+Live: /charts/change-arrows · Manifest: /charts/change-arrows.json · Tags: arrow chart, change, before and after, direction, fertility, population, demography

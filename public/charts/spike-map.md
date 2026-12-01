@@ -1,0 +1,48 @@
+# Spike map
+
+> Use a spike map to show amounts at many places with height instead of area, so crowded points stay readable.
+
+- Data type: Maps (`maps`) · standard
+- Example: **Seven in ten big US cities grew between 2020 and 2025** (Population of the 348 US cities with 100,000+ people, 2025 estimate; colour shows change since 2020)
+- How to read it: Each spike rises from a city; its height is the city's population, and its ink shows whether it grew or shrank since the 2020 census.
+
+## Use it when
+- many places, many close together
+- values span a wide range
+- you want a striking skyline of where amounts pile up
+
+## Avoid it when
+- readers must compare exact heights (use bars)
+- a few points only (use bubbles)
+- the values are rates (use a choropleth)
+
+## Fields (data.json)
+- `city` (place): municipality
+- `st` (category): state abbreviation
+- `p2025` (number): 1 July 2025 estimate, people
+- `p2020` (number): 2020 census, people
+- `lat` (number): latitude
+- `lon` (number): longitude
+
+## Interactions, motion, sound
+- hover or tap a spike to read the city, its population and its change
+- Play steps through the twenty biggest cities
+- Motion: Spikes rise from west to east across the country.
+- Sound: A pop on hover, higher for growing cities. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "spike-map",
+  "title": "Seven in ten big US cities grew between 2020 and 2025",
+  "subtitle": "Population of the 348 US cities with 100,000+ people, 2025 estimate; colour shows change since 2020",
+  "data": "/charts/spike-map.data.json"
+}
+```
+
+## Source
+List of United States cities by population (2025 estimates, 2020 census, coordinates), Wikipedia, from US Census Bureau estimates (CC BY-SA 4.0), retrieved 2026-12-01: https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population
+
+Note: City populations are within city limits, not metro areas. Alaska and Hawaii are drawn in insets, as on the census map.
+
+Live: /charts/spike-map · Manifest: /charts/spike-map.json · Tags: spike map, US cities, population, growth, proportional symbols, census

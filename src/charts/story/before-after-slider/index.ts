@@ -1,0 +1,54 @@
+import * as d3 from "d3";
+import { feature } from "topojson-client";
+import world from "world-atlas/countries-110m.json";
+import type { ChartRender, Ctx } from "../../../lib/types";
+import { bind, dur } from "../../../lib/kit";
+
+type C = { id: string; name: string; before: number; after: number };
+const shade = (ctx: Ctx, v: number) => `color-mix(in oklab, ${ctx.ink(2)} ${Math.round(8 + (v / 100) * 92)}%, var(--surface))`;
+
+const render: ChartRender = (ctx) => {
+  const D = ctx.data as { before: number; after: number; world: { before: number; after: number }; countries: C[] };
+  const by = new Map(D.countries.map((c) => [c.id, c]));
+  const W = 600, MH = 300, T = 40, H = T + MH + 44, g = ctx.svg(W, H);
+  const geo = feature(world as any, (world as any).objects.countries) as any;
+  geo.features = geo.features.filter((f: any) => f.id !== "010"); // no Antarctica
+  const proj = d3.geoEqualEarth().fitExtent([[4, T], [W - 4, T + MH]], geo), path = d3.geoPath(proj);
+  const uid = Math.random().toString(36).slice(2, 7);
+  const defs = g.append("defs");
+  const clipA = defs.append("clipPath").attr("id", `ba-a-${uid}`).append("rect").attr("x", 0).attr("y", 0).attr("height", H);
+  const clipB = defs.append("clipPath").attr("id", `ba-b-${uid}`).append("rect").attr("y", 0).attr("height", H);
+  const layer = (key: "before" | "after", clip: string) => g.append("g").attr("clip-path", `url(#${clip})`).selectAll("path").data(geo.features).join("path").attr("d", path as any)
+    .style("fill", (f: any) => { const c = by.get(f.id); return c ? shade(ctx, c[key]) : ctx.rest; }).style("stroke", "var(--surface)").attr("stroke-width", 0.5);
+  const A = layer("before", `ba-a-${uid}`), B = layer("after", `ba-b-${uid}`);
+  const info = (f: any) => { const c = by.get(f.id); return c ? { label: c.name, value: `${c.before}% → ${c.after}% online`, note: `${D.before} → ${D.after}` } : { label: f.properties.name, value: "no data for both years" }; };
+  bind(ctx, A as any, info, (f: any) => Math.round((by.get(f.id)?.before ?? 0) / 15));
+  bind(ctx, B as any, info, (f: any) => Math.round((by.get(f.id)?.after ?? 0) / 15));
+  // year labels
+  const yl = g.append("text").attr("class", "big").attr("x", 8).attr("y", 26).style("font-size", "22px").text(`${D.before}`);
+  g.append("text").attr("class", "v").attr("x", 70).attr("y", 25).style("font-size", "12px").style("fill", "var(--muted)").text(`world ${D.world.before}%`);
+  g.append("text").attr("class", "big").attr("x", W - 8).attr("y", 26).attr("text-anchor", "end").style("font-size", "22px").text(`${D.after}`);
+  g.append("text").attr("class", "v").attr("x", W - 70).attr("y", 25).attr("text-anchor", "end").style("font-size", "12px").style("fill", "var(--muted)").text(`world ${D.world.after}%`);
+  // legend
+  const lg = g.append("g").attr("transform", `translate(${W / 2 - 120},${H - 18})`);
+  [0, 20, 40, 60, 80, 100].forEach((v, i) => { lg.append("rect").attr("x", i * 40).attr("y", -10).attr("width", 40).attr("height", 10).style("fill", shade(ctx, v)); lg.append("text").attr("class", "v").attr("x", i * 40).attr("y", 12).style("font-size", "10px").style("fill", "var(--muted)").text(`${v}%`); });
+  lg.append("text").attr("class", "lab").attr("x", -8).attr("y", -1).attr("text-anchor", "end").style("font-size", "11px").text("online");
+  // divider
+  const div = g.append("g").style("cursor", "ew-resize").style("touch-action", "none");
+  div.append("line").attr("y1", T - 6).attr("y2", T + MH).style("stroke", "var(--fg)").attr("stroke-width", 2);
+  div.append("rect").attr("x", -16).attr("y", T + MH / 2 - 16).attr("width", 32).attr("height", 32).attr("rx", 16).style("fill", "var(--fg)");
+  div.append("path").attr("d", `M-5,${T + MH / 2 - 6} l-6,6 l6,6 M5,${T + MH / 2 - 6} l6,6 l-6,6`).style("fill", "none").style("stroke", "var(--paper)").attr("stroke-width", 2).attr("stroke-linecap", "round");
+  let at = W / 2, tenth = 5;
+  const set = (px: number, quiet = false) => {
+    at = Math.max(0, Math.min(W, px)); clipA.attr("width", at); clipB.attr("x", at).attr("width", W - at); div.attr("transform", `translate(${at},0)`);
+    yl.style("opacity", at > 60 ? 1 : 0.3);
+    const t = Math.floor((at / W) * 10); if (!quiet && t !== tenth) { at <= 0 || at >= W ? ctx.sound.chime() : ctx.sound.tick(); } tenth = t;
+  };
+  set(W / 2, true);
+  div.call(d3.drag<SVGGElement, unknown>().on("drag", (e) => set(e.x)) as any);
+  const go = (to: number) => { const from = at, tw = document.createElement("i"); d3.select(tw).transition().duration(dur(ctx, 700)).ease(d3.easeCubicInOut).tween("s", () => (t: number) => set(from + (to - from) * t)); if (ctx.reduced) set(to); };
+  ctx.button(`${D.before}`, () => { go(W); ctx.detail({ label: `${D.before}`, value: `${D.world.before}% of the world online` }); });
+  ctx.button(`${D.after}`, () => { go(0); ctx.detail({ label: `${D.after}`, value: `${D.world.after}% of the world online` }); });
+  ctx.onEnter(() => { set(W, true); const tw = document.createElement("i"); d3.select(tw).transition().delay(dur(ctx, 300)).duration(dur(ctx, 1600)).ease(d3.easeCubicInOut).tween("s", () => (t: number) => set(W - (W / 2) * t, true)); });
+};
+export default render;

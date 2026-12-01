@@ -1,0 +1,267 @@
+{
+ "year": 2025,
+ "world": 38995104000,
+ "countries": [
+  {
+   "country": "China",
+   "continent": "Asia",
+   "tonnes": 12417493000
+  },
+  {
+   "country": "United States",
+   "continent": "North America",
+   "tonnes": 5035561500
+  },
+  {
+   "country": "India",
+   "continent": "Asia",
+   "tonnes": 3203406600
+  },
+  {
+   "country": "Russia",
+   "continent": "Europe",
+   "tonnes": 1766670800
+  },
+  {
+   "country": "Japan",
+   "continent": "Asia",
+   "tonnes": 960244800
+  },
+  {
+   "country": "Iran",
+   "continent": "Asia",
+   "tonnes": 855278340
+  },
+  {
+   "country": "Indonesia",
+   "continent": "Asia",
+   "tonnes": 821803400
+  },
+  {
+   "country": "Saudi Arabia",
+   "continent": "Asia",
+   "tonnes": 638247000
+  },
+  {
+   "country": "South Korea",
+   "continent": "Asia",
+   "tonnes": 580635100
+  },
+  {
+   "country": "Germany",
+   "continent": "Europe",
+   "tonnes": 573465700
+  },
+  {
+   "country": "Canada",
+   "continent": "North America",
+   "tonnes": 547318600
+  },
+  {
+   "country": "Brazil",
+   "continent": "South America",
+   "tonnes": 496686180
+  },
+  {
+   "country": "Turkey",
+   "continent": "Asia",
+   "tonnes": 485937630
+  },
+  {
+   "country": "Mexico",
+   "continent": "North America",
+   "tonnes": 470882340
+  },
+  {
+   "country": "South Africa",
+   "continent": "Africa",
+   "tonnes": 460126270
+  },
+  {
+   "country": "Australia",
+   "continent": "Oceania",
+   "tonnes": 378771140
+  },
+  {
+   "country": "Vietnam",
+   "continent": "Asia",
+   "tonnes": 374686700
+  },
+  {
+   "country": "United Kingdom",
+   "continent": "Europe",
+   "tonnes": 319884260
+  },
+  {
+   "country": "Kazakhstan",
+   "continent": "Asia",
+   "tonnes": 310004030
+  },
+  {
+   "country": "Malaysia",
+   "continent": "Asia",
+   "tonnes": 306414460
+  },
+  {
+   "country": "Italy",
+   "continent": "Europe",
+   "tonnes": 293920100
+  },
+  {
+   "country": "Poland",
+   "continent": "Europe",
+   "tonnes": 283728220
+  },
+  {
+   "country": "Thailand",
+   "continent": "Asia",
+   "tonnes": 256466800
+  },
+  {
+   "country": "France",
+   "continent": "Europe",
+   "tonnes": 255347300
+  },
+  {
+   "country": "Iraq",
+   "continent": "Asia",
+   "tonnes": 254994300
+  },
+  {
+   "country": "Taiwan",
+   "continent": "Asia",
+   "tonnes": 250101740
+  },
+  {
+   "country": "Egypt",
+   "continent": "Africa",
+   "tonnes": 247312450
+  },
+  {
+   "country": "United Arab Emirates",
+   "continent": "Asia",
+   "tonnes": 235308620
+  },
+  {
+   "country": "Pakistan",
+   "continent": "Asia",
+   "tonnes": 211777600
+  },
+  {
+   "country": "Spain",
+   "continent": "Europe",
+   "tonnes": 210493140
+  },
+  {
+   "country": "Algeria",
+   "continent": "Africa",
+   "tonnes": 206628830
+  },
+  {
+   "country": "Argentina",
+   "continent": "South America",
+   "tonnes": 176174850
+  },
+  {
+   "country": "Philippines",
+   "continent": "Asia",
+   "tonnes": 169215490
+  },
+  {
+   "country": "Nigeria",
+   "continent": "Africa",
+   "tonnes": 142289390
+  },
+  {
+   "country": "Ukraine",
+   "continent": "Europe",
+   "tonnes": 138765460
+  },
+  {
+   "country": "Uzbekistan",
+   "continent": "Asia",
+   "tonnes": 126594824
+  },
+  {
+   "country": "Netherlands",
+   "continent": "Europe",
+   "tonnes": 116263750
+  },
+  {
+   "country": "Bangladesh",
+   "continent": "Asia",
+   "tonnes": 115909620
+  },
+  {
+   "country": "Kuwait",
+   "continent": "Asia",
+   "tonnes": 112863300
+  },
+  {
+   "country": "Venezuela",
+   "continent": "South America",
+   "tonnes": 101739800
+  },
+  {
+   "country": "Qatar",
+   "continent": "Asia",
+   "tonnes": 98060584
+  },
+  {
+   "country": "Colombia",
+   "continent": "South America",
+   "tonnes": 96066940
+  },
+  {
+   "country": "Oman",
+   "continent": "Asia",
+   "tonnes": 89273810
+  },
+  {
+   "country": "Belgium",
+   "continent": "Europe",
+   "tonnes": 86996480
+  },
+  {
+   "country": "Turkmenistan",
+   "continent": "Asia",
+   "tonnes": 85868940
+  },
+  {
+   "country": "Rest of Europe",
+   "continent": "Europe",
+   "tonnes": 798560511,
+   "count": 34
+  },
+  {
+   "country": "Rest of Africa",
+   "continent": "Africa",
+   "tonnes": 501964928,
+   "count": 53
+  },
+  {
+   "country": "Rest of South America",
+   "continent": "South America",
+   "tonnes": 240685906,
+   "count": 9
+  },
+  {
+   "country": "Rest of Asia",
+   "continent": "Asia",
+   "tonnes": 611842545,
+   "count": 28
+  },
+  {
+   "country": "Rest of North America",
+   "continent": "North America",
+   "tonnes": 186940523.504,
+   "count": 33
+  },
+  {
+   "country": "Rest of Oceania",
+   "continent": "Oceania",
+   "tonnes": 49892350.93799999,
+   "count": 18
+  }
+ ]
+}

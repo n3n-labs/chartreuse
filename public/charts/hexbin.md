@@ -1,0 +1,47 @@
+# Hexbin
+
+> Use a hexbin when thousands of points pile on top of each other: count them into hexagons and show each count as size and depth of colour.
+
+- Data type: Relationships (`relationships`) · standard
+- Example: **A year of strong earthquakes draws the outline of the Pacific** (Earthquakes of magnitude 4.5 or more, 1 December 2025 to 29 November 2026, counted in equal-area hexagons roughly 750 km across)
+- How to read it: Each hexagon counts the quakes inside it: bigger and darker means more; rings mark the five strongest of the year.
+
+## Use it when
+- thousands of points overlap so a plain scatter turns into a blob
+- where things cluster matters more than any single point
+- points on a map or on two numeric axes
+
+## Avoid it when
+- fewer than a few hundred points (show them all)
+- single points matter, such as the one record-breaker (annotate it as here, or use dots)
+- the bins would cut across a meaningful border
+
+## Fields (data.json)
+- `quakes` (text): one row per quake: [longitude, latitude, magnitude, month index 0 = Dec 2025]
+- `biggest` (text): the five strongest quakes with place, magnitude, date and position
+- `from` (date): start of the window
+- `to` (date): end of the window
+
+## Interactions, motion, sound
+- hover or tap a hexagon to read its count and strongest quake
+- hover a ring to read that quake
+- Play builds up the year month by month
+- Motion: Hexagons grow in a sweep from west to east; the five rings then close in on the strongest quakes.
+- Sound: A whoosh for the sweep and a chime for the rings; a pop on hover, higher for busier hexagons; a tick per month while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "hexbin",
+  "title": "A year of strong earthquakes draws the outline of the Pacific",
+  "subtitle": "Earthquakes of magnitude 4.5 or more, 1 December 2025 to 29 November 2026, counted in equal-area hexagons roughly 750 km across",
+  "data": "/charts/hexbin.data.json"
+}
+```
+
+## Source
+ANSS Comprehensive Earthquake Catalog (FDSN event web service), US Geological Survey Earthquake Hazards Program (Public domain (US government work)), retrieved 2026-12-01: https://earthquake.usgs.gov/fdsnws/event/1/
+
+Note: Coordinates rounded to 0.1°. Land outline: Natural Earth 1:110m via world-atlas (public domain). Hexagons are drawn on the Equal Earth projection, so they cover equal areas.
+
+Live: /charts/hexbin · Manifest: /charts/hexbin.json · Tags: hexbin, binning, density, many points, earthquakes, map, ring of fire, geology

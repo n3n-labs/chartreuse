@@ -1,0 +1,48 @@
+# Bubble
+
+> Use a bubble chart when a scatter needs a third measure, shown as each dot's area, usually how big or how many.
+
+- Data type: Relationships (`relationships`) · standard
+- Example: **Where families are small, lives are long** (Children per woman and life expectancy at birth, 2023; bubble area is population; 160 countries over 1 million people)
+- How to read it: Each bubble is a country: left means fewer children, higher means longer lives, and bigger bubbles hold more people.
+
+## Use it when
+- each item has two measures plus a size worth seeing
+- the big items should dominate the eye on purpose
+- 20 to 200 items
+
+## Avoid it when
+- readers must compare the sizes exactly (use bars)
+- the third measure is not a size (use colour or small multiples)
+- thousands of items would bury each other
+
+## Fields (data.json)
+- `country` (category): the item
+- `continent` (category): colour group
+- `fertility` (number): children per woman (total fertility rate)
+- `lifeExp` (number): life expectancy at birth, years
+- `population` (number): people; sets the bubble's area
+
+## Interactions, motion, sound
+- hover or tap a bubble to read all three measures
+- hover a continent in the key to light its countries
+- Play steps through the continents
+- Motion: Bubbles pop up from nothing, biggest first, with a small overshoot; the biggest names fade in after.
+- Sound: A chime once the bubbles settle; a pop on hover pitched by continent. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "bubble",
+  "title": "Where families are small, lives are long",
+  "subtitle": "Children per woman and life expectancy at birth, 2023; bubble area is population; 160 countries over 1 million people",
+  "data": "/charts/bubble.data.json"
+}
+```
+
+## Source
+Fertility rate; life expectancy; population, Our World in Data (UN World Population Prospects 2024) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/children-per-woman-un
+
+Inspired by: [Gapminder Trendalyzer bubble chart](https://www.gapminder.org/tools/), Hans Rosling, Gapminder (linked, not copied).
+
+Live: /charts/bubble · Manifest: /charts/bubble.json · Tags: bubble, gapminder, three measures, population, health, fertility, life expectancy

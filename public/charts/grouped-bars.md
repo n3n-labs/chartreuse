@@ -1,0 +1,45 @@
+# Grouped bars
+
+> Use grouped bars to compare two to four series within each item, side by side on one baseline.
+
+- Data type: Compare (`compare`) · standard
+- Example: **China made more solar power in 2024 than the US, India and Germany combined** (Electricity generated from solar, wind and hydro, terawatt-hours (TWh), 2024)
+- How to read it: Each group is a country and each colour a source; turn sources on or off with the chips below.
+
+## Use it when
+- 2 to 4 series measured in the same unit for each item
+- comparing within each item matters as much as across items
+- up to about 8 items
+
+## Avoid it when
+- the series add up to a meaningful total (use stacked bars)
+- more than four series (use small multiples)
+- many items, which makes the groups unreadable
+
+## Fields (data.json)
+- `country` (category): the group
+- `solar` (number): solar electricity, TWh
+- `wind` (number): wind electricity, TWh
+- `hydro` (number): hydroelectricity, TWh
+
+## Interactions, motion, sound
+- hover or tap a bar to read its value and share
+- the Solar, Wind and Hydro chips toggle each series and rescale the axis
+- Play steps through the countries
+- Motion: Bars rise country by country; toggling a source slides the others to fill the gap and rescales smoothly.
+- Sound: A whoosh as the bars rise; a chime on each toggle; a pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "grouped-bars",
+  "title": "China made more solar power in 2024 than the US, India and Germany combined",
+  "subtitle": "Electricity generated from solar, wind and hydro, terawatt-hours (TWh), 2024",
+  "data": "/charts/grouped-bars.data.json"
+}
+```
+
+## Source
+Energy dataset (solar_electricity, wind_electricity, hydro_electricity), from Ember and the Energy Institute, Our World in Data (CC BY 4.0), retrieved 2026-12-01: https://github.com/owid/energy-data
+
+Live: /charts/grouped-bars · Manifest: /charts/grouped-bars.json · Tags: grouped bars, clustered bars, energy, solar, wind, hydro, electricity

@@ -1,0 +1,47 @@
+[
+ {
+  "country": "Colombia",
+  "mm": 3240,
+  "year": 2022
+ },
+ {
+  "country": "Malaysia",
+  "mm": 2875,
+  "year": 2022
+ },
+ {
+  "country": "Indonesia",
+  "mm": 2702,
+  "year": 2022
+ },
+ {
+  "country": "Japan",
+  "mm": 1668,
+  "year": 2022
+ },
+ {
+  "country": "United Kingdom",
+  "mm": 1220,
+  "year": 2022
+ },
+ {
+  "country": "India",
+  "mm": 1083,
+  "year": 2022
+ },
+ {
+  "country": "United States",
+  "mm": 715,
+  "year": 2022
+ },
+ {
+  "country": "Australia",
+  "mm": 534,
+  "year": 2022
+ },
+ {
+  "country": "Egypt",
+  "mm": 18.1,
+  "year": 2022
+ }
+]

@@ -1,0 +1,46 @@
+# Which is bigger?
+
+> Use a which-is-bigger quiz to make readers commit to a guess between two items before showing the real values and where both sit among the rest.
+
+- Data type: Story mechanics (`story`) · niche
+- Example: **A kilo of dark chocolate has a bigger footprint than a kilo of chicken** (Greenhouse gas emissions per kilogram of food, kg CO2-equivalents, global median across the supply chain)
+- How to read it: Tap the food you think has the bigger footprint; both values appear, and the strip below shows where they sit among 38 foods.
+
+## Use it when
+- readers hold confident but wrong intuitions about pairs
+- you have a set of comparable items to draw pairs from
+- a playful, social, repeatable format fits
+
+## Avoid it when
+- the comparison needs nuance a single number hides
+- readers need the whole ranking (use sorted bars)
+- the pairs would trick rather than teach
+
+## Fields (data.json)
+- `food` (category): the food product
+- `kgCO2e` (number): greenhouse gases per kilogram of food, kg CO2-equivalents
+
+## Interactions, motion, sound
+- tap a card to answer
+- Next goes to the next pair
+- Play walks through every answer
+- hover or tap a dot on the strip to read any food
+- Motion: The cards fill up from the bottom to their values after you choose, and the two foods light up on the strip below.
+- Sound: A chime for a right answer, a low pop for a wrong one, a tick for the next pair. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "quiz-card",
+  "title": "A kilo of dark chocolate has a bigger footprint than a kilo of chicken",
+  "subtitle": "Greenhouse gas emissions per kilogram of food, kg CO2-equivalents, global median across the supply chain",
+  "data": "/charts/quiz-card.data.json"
+}
+```
+
+## Source
+Greenhouse gas emissions per kilogram of food product, Our World in Data (Poore and Nemecek, 2018, Science) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/ghg-per-kg-poore
+
+Note: Values are global medians across farms; the same food can vary a lot by how and where it is produced.
+
+Live: /charts/quiz-card · Manifest: /charts/quiz-card.json · Tags: quiz, game, guess, pairs, which is bigger, food, climate, carbon footprint

@@ -1,0 +1,47 @@
+# Particle portrait
+
+> Use a particle portrait when one dot per unit can draw a recognisable shape: the data itself paints the picture, then regroups to show the totals.
+
+- Data type: Generative and data art (`generative`) · niche
+- Example: **Draw the world with one dot per five million people and Asia takes three dots in five** (World population by country, 2023; each particle is five million people, placed inside its country)
+- How to read it: Each dot is five million people inside their country, coloured by continent; press Continents and the dots regroup into one pile each.
+
+## Use it when
+- a count can be shown as units that form a meaningful shape
+- an opening image for a story or a talk
+- you want to move from where to how many with one transition
+
+## Avoid it when
+- precision matters more than impression
+- small places would vanish and they are the story
+- the shape the dots form says nothing
+
+## Fields (data.json)
+- `id` (id): ISO 3166 numeric code, matches the map
+- `country` (place): the country
+- `continent` (category): UN region: Africa, Americas, Asia, Europe or Oceania
+- `population` (number): people, 2023
+
+## Interactions, motion, sound
+- hover or tap a dot to read its country
+- Map and Continents regroup the particles
+- Play lights one continent at a time
+- Motion: The particles drift in from a loose cloud and settle into their countries; switching view sends them flying to their continent's pile and back.
+- Sound: A whoosh as the particles move, a pop on hover pitched by continent. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "particle-portrait",
+  "title": "Draw the world with one dot per five million people and Asia takes three dots in five",
+  "subtitle": "World population by country, 2023; each particle is five million people, placed inside its country",
+  "data": "/charts/particle-portrait.data.json"
+}
+```
+
+## Source
+Population, Our World in Data (UN World Population Prospects 2024) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/population
+
+Note: Dots are rounded per country, so countries under 2.5 million people get none; places too small for the 1:110m map (such as Singapore and Hong Kong) are drawn at their coordinates. Positions inside a country are random, not where people live.
+
+Live: /charts/particle-portrait · Manifest: /charts/particle-portrait.json · Tags: particles, unit chart, dot map, data art, population, world, generative

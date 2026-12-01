@@ -1,0 +1,48 @@
+# Block tower
+
+> Use a block tower to show heights or totals as stacks of equal blocks, so readers can count units as well as compare heights.
+
+- Data type: Physics and play (`play`) · standard
+- Example: **Half of the world's ten tallest buildings are in China** (Height of the ten tallest completed buildings, metres; each block is 50 m)
+- How to read it: Each tower is one building built from 50-metre blocks, coloured by country; the number on top is its height in metres.
+
+## Use it when
+- values that are heights, counts or totals people can picture as stacks
+- 5 to 12 items
+- a unit (a block, a storey) helps people feel the size
+
+## Avoid it when
+- values differ by orders of magnitude (the small stacks vanish)
+- values can be negative
+- a precise comparison of close values is the point
+
+## Fields (data.json)
+- `building` (category): building name
+- `city` (place): city
+- `country` (place): country
+- `heightM` (number): architectural height, metres
+- `floors` (number): floors above ground
+- `built` (year): year completed
+
+## Interactions, motion, sound
+- hover or tap a tower to read its height, floors and year; it lifts slightly
+- Play lights one tower at a time
+- Motion: Blocks drop in layer by layer across all ten towers and wobble briefly as they land, so the city rises and the tallest keeps building after the rest stop.
+- Sound: A soft plink as each layer lands, rising in pitch; a pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "block-tower",
+  "title": "Half of the world's ten tallest buildings are in China",
+  "subtitle": "Height of the ten tallest completed buildings, metres; each block is 50 m",
+  "data": "/charts/block-tower.data.json"
+}
+```
+
+## Source
+List of tallest buildings, Wikipedia (from the Council on Tall Buildings and Urban Habitat) (CC BY-SA 4.0), retrieved 2026-12-01: https://en.wikipedia.org/wiki/List_of_tallest_buildings
+
+Note: Heights are architectural heights, including spires but not antennas. The top block of each tower is the part left over after whole 50 m blocks.
+
+Live: /charts/block-tower · Manifest: /charts/block-tower.json · Tags: stacked units, height, isotype, cities, architecture, skyscrapers

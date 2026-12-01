@@ -1,0 +1,74 @@
+[
+ {
+  "rank": 1,
+  "building": "Burj Khalifa",
+  "metres": 828,
+  "floors": 163,
+  "city": "Dubai",
+  "country": "United Arab Emirates",
+  "year": 2010
+ },
+ {
+  "rank": 2,
+  "building": "Merdeka Maybank Tower",
+  "metres": 678.9,
+  "floors": 118,
+  "city": "Kuala Lumpur",
+  "country": "Malaysia",
+  "year": 2024
+ },
+ {
+  "rank": 3,
+  "building": "Shanghai Tower",
+  "metres": 632,
+  "floors": 128,
+  "city": "Shanghai",
+  "country": "China",
+  "year": 2015
+ },
+ {
+  "rank": 4,
+  "building": "Mecca Royal Clock Tower",
+  "metres": 601,
+  "floors": 120,
+  "city": "Mecca",
+  "country": "Saudi Arabia",
+  "year": 2012
+ },
+ {
+  "rank": 5,
+  "building": "Ping An Finance Centre",
+  "metres": 599.1,
+  "floors": 115,
+  "city": "Shenzhen",
+  "country": "China",
+  "year": 2017
+ },
+ {
+  "rank": 6,
+  "building": "Lotte World Tower",
+  "metres": 554.5,
+  "floors": 123,
+  "city": "Seoul",
+  "country": "South Korea",
+  "year": 2017
+ },
+ {
+  "rank": 7,
+  "building": "One World Trade Center",
+  "metres": 541.3,
+  "floors": 104,
+  "city": "New York City",
+  "country": "United States",
+  "year": 2014
+ },
+ {
+  "rank": 8,
+  "building": "Guangzhou CTF Finance Centre",
+  "metres": 530,
+  "floors": 111,
+  "city": "Guangzhou",
+  "country": "China",
+  "year": 2016
+ }
+]

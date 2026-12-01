@@ -1,0 +1,45 @@
+# Proportional Euler
+
+> Use a proportional Euler diagram to show two or three sets whose circles are sized to their members and overlap only where members are shared.
+
+- Data type: Relationships (`relationships`) · niche
+- Example: **Every EU country is in the Council of Europe, and all but four are in NATO** (Current members of the European Union (27), NATO (32) and the Council of Europe (46); circle area is proportional to members)
+- How to read it: Each dot is a country sitting in exactly the circles it belongs to; the EU circle sits wholly inside the Council of Europe, and NATO reaches outside it to North America.
+
+## Use it when
+- two or three sets, where containment and overlap are the story
+- the sizes of the sets and overlaps should be felt, not read
+- members can be shown as dots or listed on hover
+
+## Avoid it when
+- four or more sets (use an UpSet plot)
+- exact overlap counts matter more than the picture (use a table or bars)
+- the overlaps cannot be drawn with circles without distortion
+
+## Fields (data.json)
+- `sets` (category): the three organisations: EU, NATO, Council of Europe
+- `countries` (text): one row per member country with the sets it belongs to (country, in)
+
+## Interactions, motion, sound
+- hover or tap a dot to read which of the three a country belongs to
+- hover a set's name to light its members
+- Play steps through the five regions and lists their members
+- Motion: The three circles open one after another, then the countries drop into place.
+- Sound: A pop as each circle opens; a pop on hover, higher for countries in more sets. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "euler",
+  "title": "Every EU country is in the Council of Europe, and all but four are in NATO",
+  "subtitle": "Current members of the European Union (27), NATO (32) and the Council of Europe (46); circle area is proportional to members",
+  "data": "/charts/euler.data.json"
+}
+```
+
+## Source
+Member of (P463) statements for the European Union, NATO and the Council of Europe, without an end date, Wikidata (Wikimedia Foundation) (CC0 1.0), retrieved 2026-12-01: https://query.wikidata.org/
+
+Note: Wikidata lacked Slovakia's Council of Europe membership (since 1993, listed among the 46 at coe.int), so the fetch script adds it. Circle areas match the three set sizes and the pairwise overlaps closely; small differences are unavoidable with circles.
+
+Live: /charts/euler · Manifest: /charts/euler.json · Tags: euler, venn, set overlap, membership, europe, eu, nato, geopolitics

@@ -1,0 +1,49 @@
+# Scroll-length scale
+
+> Use a scroll-length scale when the distance itself is the story: the page is drawn to scale and the reader has to scroll the whole way.
+
+- Data type: Scale and size (`scale`) · niche
+- Example: **At 250,000 km a pixel, Earth is a speck 600 pixels from the Sun and Pluto is 23,600 pixels away** (Average distance of each planet (and Pluto) from the Sun, million km; one screen pixel = 250,000 km)
+- How to read it: Scroll down the window: every pixel you pass is 250,000 km, and each planet sits at its true average distance from the Sun.
+
+## Use it when
+- one long distance or quantity that dwarfs its parts
+- emptiness or gaps are the point
+- the reader should feel the size through effort
+
+## Avoid it when
+- readers need to compare values at a glance
+- the page will be printed or seen as a still
+- the range is small enough for one screen
+
+## Fields (data.json)
+- `body` (category): the Sun, a planet, or Pluto
+- `millionKm` (number): mean distance from the Sun, million km; sets how far down it sits
+- `diameterKm` (number): diameter, km; sets its true size in pixels
+
+## Interactions, motion, sound
+- scroll the window to travel; the bar at the top reads your distance
+- Next planet jumps to the next body
+- hover or tap a body to read its distance and size
+- Play flies to each body in turn
+- Motion: Nothing moves on its own except a short nudge on the scroll hint; the reader's scroll is the motion. Jumps glide smoothly, unless reduced motion is on.
+- Sound: A soft pop each time you pass a planet; a whoosh on a jump; a tick per step while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "scroll-length",
+  "title": "At 250,000 km a pixel, Earth is a speck 600 pixels from the Sun and Pluto is 23,600 pixels away",
+  "subtitle": "Average distance of each planet (and Pluto) from the Sun, million km; one screen pixel = 250,000 km",
+  "data": "/charts/scroll-length.data.json"
+}
+```
+
+## Source
+Planetary Fact Sheet and Sun Fact Sheet, NASA Space Science Data Coordinated Archive (NSSDCA) (US Government work, public domain), retrieved 2026-12-01: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+
+Note: Bodies smaller than 2 px are drawn at 2 px so they can be found; their true pixel width is printed beside them. Distances are averages; real orbits are ellipses.
+
+Inspired by: [If the Moon Were Only 1 Pixel](https://joshworth.com/dev/pixelspace/pixelspace_solarsystem.html), Josh Worth (linked, not copied).
+
+Live: /charts/scroll-length · Manifest: /charts/scroll-length.json · Tags: scroll, scrollytelling, true scale, distance, solar system, planets, space, emptiness

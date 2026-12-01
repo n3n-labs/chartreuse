@@ -1,0 +1,45 @@
+# Sea depths
+
+> Use sea depths to show how far each item sits below a target: the target is the water's surface, and each item hangs at its gap below it.
+
+- Data type: Imagined places (`imagined`) · niche
+- Example: **Only Rwanda and Mexico have surfaced at gender parity in parliament; Nigeria is 46 points down** (Share of members of parliament who are women, 14 countries, 2025, %; the surface is parity (50%))
+- How to read it: The surface is 50% women; each diver hangs as many points below it as that parliament falls short, and boats sit above it.
+
+## Use it when
+- every item is measured against one shared target
+- the shortfall, not the value, is the story
+- a few items beat the target and should stand out
+
+## Avoid it when
+- there is no meaningful target
+- most items are above the target (flip it, or use a bullet chart)
+- more than about 20 items
+
+## Fields (data.json)
+- `country` (category): the country
+- `year` (year): the year of the estimate
+- `women` (number): share of members of parliament (lower or single house) who are women, %
+
+## Interactions, motion, sound
+- hover or tap a diver or boat to read the share and the gap to parity
+- Play dives from the shallowest to the deepest
+- Motion: The divers sink from the surface to their depths one after another; the surface rolls gently.
+- Sound: A plink as divers settle; a soft pop on hover, pitched by rank; a tick per country while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "sea-depths",
+  "title": "Only Rwanda and Mexico have surfaced at gender parity in parliament; Nigeria is 46 points down",
+  "subtitle": "Share of members of parliament who are women, 14 countries, 2025, %; the surface is parity (50%)",
+  "data": "/charts/sea-depths.data.json"
+}
+```
+
+## Source
+Share of women in parliament, Our World in Data (V-Dem) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/share-of-women-in-parliament
+
+Note: V-Dem's best estimate for the lower or single chamber. The 14 countries are a spread of large and notable democracies and are not a ranking.
+
+Live: /charts/sea-depths · Manifest: /charts/sea-depths.json · Tags: depth, target, gap, shortfall, below target, parity, politics, gender, playful

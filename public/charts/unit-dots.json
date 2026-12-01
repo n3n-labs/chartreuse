@@ -1,0 +1,72 @@
+{
+  "id": "unit-dots",
+  "name": "One dot per item",
+  "family": "parts",
+  "kind": "standard",
+  "summary": "Use one dot per item when the whole is a countable set: every dot is a real thing, and regrouping them shows the shares.",
+  "title": "Earth had 99 magnitude 6 earthquakes in 2024, and ten reached magnitude 7",
+  "subtitle": "Every earthquake of magnitude 6 or more worldwide, 2024; dot size grows with magnitude",
+  "howToRead": "Each dot is one earthquake; the buttons regroup the same dots by magnitude, depth or season.",
+  "useWhen": [
+    "the whole is a set of 20 to 500 real items",
+    "you want readers to feel the count, not just the share",
+    "the same items can be grouped more than one way"
+  ],
+  "avoidWhen": [
+    "thousands of items (bin them)",
+    "the items have no identity worth hovering",
+    "exact shares matter more than the count"
+  ],
+  "fields": [
+    {
+      "name": "place",
+      "type": "place",
+      "description": "where the earthquake struck"
+    },
+    {
+      "name": "mag",
+      "type": "number",
+      "description": "magnitude"
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "description": "depth of the source, km"
+    },
+    {
+      "name": "date",
+      "type": "date",
+      "description": "the day it struck (UTC)"
+    },
+    {
+      "name": "tsunami",
+      "type": "number",
+      "description": "1 when a tsunami alert flag was set"
+    }
+  ],
+  "interactions": [
+    "hover or tap a dot to read the place, magnitude, depth and date",
+    "the Magnitude, Depth and Season buttons regroup the dots",
+    "Play steps through the three groupings"
+  ],
+  "motion": "Dots burst out of one tight cluster and settle into groups with a force layout; each regroup sends them flowing to their new cluster.",
+  "sound": "A whoosh on each regroup, a chime when the dots first settle, a soft pop on hover.",
+  "tags": [
+    "unit chart",
+    "dot plot",
+    "count",
+    "force layout",
+    "regroup",
+    "earthquakes",
+    "science",
+    "part to whole"
+  ],
+  "source": {
+    "title": "Earthquake catalog (ComCat), magnitude 6 and above, 2024",
+    "publisher": "U.S. Geological Survey",
+    "url": "https://earthquake.usgs.gov/earthquakes/search/",
+    "license": "Public domain (U.S. Government work)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Depth bands follow the usual shallow (under 70 km), intermediate and deep split."
+}

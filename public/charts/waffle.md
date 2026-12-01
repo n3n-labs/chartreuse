@@ -1,0 +1,45 @@
+# Waffle
+
+> Use a waffle to show shares as countable squares: 100 squares, each one per cent of the whole.
+
+- Data type: Parts of a whole (`parts`) · standard
+- Example: **Almost six in every ten people on Earth live in Asia** (World population by continent, 2023, squares out of 100)
+- How to read it: The grid is everyone alive in 2023; each square is one in a hundred people, coloured by continent.
+
+## Use it when
+- a few shares of one whole (2 to 6)
+- readers think in 'out of 100' more easily than in angles
+- a friendly, countable picture of a percentage
+
+## Avoid it when
+- shares below about half a per cent matter (they vanish or round up)
+- more than six parts
+- you compare several wholes (use stacked bars)
+
+## Fields (data.json)
+- `continent` (category): the part
+- `people` (number): population, people
+- `year` (year): the year measured
+
+## Interactions, motion, sound
+- hover or tap a square or a key row to light that continent
+- Play steps through the continents
+- Motion: The squares pop into the grid as a wave, one continent after another, while the counts beside them tick up.
+- Sound: A tick as each continent starts filling; a soft pop on hover, pitched by continent. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "waffle",
+  "title": "Almost six in every ten people on Earth live in Asia",
+  "subtitle": "World population by continent, 2023, squares out of 100",
+  "data": "/charts/waffle.data.json"
+}
+```
+
+## Source
+Population, Our World in Data (HYDE, Gapminder, UN World Population Prospects) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/population
+
+Note: Squares are rounded so they add to 100; Oceania's 0.6% shows as one square.
+
+Live: /charts/waffle · Manifest: /charts/waffle.json · Tags: part to whole, waffle, square pie, out of 100, population, continents, share

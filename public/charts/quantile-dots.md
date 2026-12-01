@@ -1,0 +1,47 @@
+# Quantile dots
+
+> Use quantile dots to turn a distribution into odds people can count: 20 dots, each standing for 5% of outcomes.
+
+- Data type: Spread and odds (`spread`) · niche
+- Example: **Half the time, the next magnitude 4.5+ earthquake comes within an hour** (Time between one magnitude 4.5+ earthquake and the next, anywhere on Earth, 1 November to 1 December 2026)
+- How to read it: Each of the 20 dots is 5% of the waits; count the dots left of any time to get the chance the wait is that short.
+
+## Use it when
+- telling people the odds of a wait, a delay or a forecast
+- the audience is not used to probability curves
+- one distribution, with a decision threshold to try
+
+## Avoid it when
+- comparing several distributions (use box plots or ridgelines)
+- the exact tail matters (20 dots round it to 5%)
+- fewer than about 40 observations behind the quantiles
+
+## Fields (data.json)
+- `from` (date): first day of the period
+- `to` (date): last day of the period
+- `quakes` (number): earthquakes in the period
+- `gapsHours` (number): hours between consecutive quakes
+
+## Interactions, motion, sound
+- move across the chart to slide the threshold and count the dots
+- hover or tap a dot for its wait
+- Play walks the threshold through the 20 dots
+- Motion: The 20 dots drop and bounce into their stacks one after another.
+- Sound: A plink as each dot lands; a tick each time the threshold passes a dot. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "quantile-dots",
+  "title": "Half the time, the next magnitude 4.5+ earthquake comes within an hour",
+  "subtitle": "Time between one magnitude 4.5+ earthquake and the next, anywhere on Earth, 1 November to 1 December 2026",
+  "data": "/charts/quantile-dots.data.json"
+}
+```
+
+## Source
+Earthquake Hazards Program: magnitude 4.5+ earthquakes, past 30 days, U.S. Geological Survey (Public domain (U.S. Government)), retrieved 2026-12-01: https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php
+
+Inspired by: [When (ish) is my bus? User-centered visualizations of uncertainty in everyday, mobile predictive systems](https://doi.org/10.1145/2858036.2858558), Kay, Kola, Hullman and Munson (linked, not copied).
+
+Live: /charts/quantile-dots · Manifest: /charts/quantile-dots.json · Tags: uncertainty, odds, probability, frequency framing, earthquakes, waiting time

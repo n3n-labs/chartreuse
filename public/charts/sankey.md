@@ -1,0 +1,48 @@
+# Sankey
+
+> Use a Sankey to show how a total splits and merges across two or more stages, with each ribbon's width as its volume.
+
+- Data type: Flow and networks (`flow`) · standard
+- Example: **Fossil fuels still made 59% of the world's electricity in 2024** (Electricity generation by country and source, terawatt-hours, 2024)
+- How to read it: Ribbons run from each country to the sources it burns or harnesses, then on to fossil or low-carbon; width is terawatt-hours.
+
+## Use it when
+- one total splits into parts and those parts regroup at a later stage
+- the volumes matter as much as the routes
+- there are 2 to 4 stages with up to about 12 nodes in each
+
+## Avoid it when
+- the flows loop back on themselves (use a chord or a network)
+- you need exact comparisons between similar ribbons (use bars)
+- there are dozens of tiny flows that turn into hair
+
+## Fields (data.json)
+- `year` (year): the year of the figures
+- `sources` (category): the middle stage: six groups of generation sources, in ink order
+- `lowCarbon` (category): the sources counted as low-carbon in the last stage
+- `countries[].country` (place): the first stage: six largest generators and the rest of the world
+- `countries[].<source>` (number): terawatt-hours generated from that source in that country
+
+## Interactions, motion, sound
+- hover or tap a ribbon to read its terawatt-hours and share of the world
+- hover a bar to light every ribbon through it
+- Play follows one country's electricity to fossil or low-carbon
+- Motion: The ribbons pour in from left to right when the chart comes into view; the bars of each stage appear as the flow reaches them.
+- Sound: A soft whoosh as the flow pours in; a pop pitched by source on hover; a tick per country while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "sankey",
+  "title": "Fossil fuels still made 59% of the world's electricity in 2024",
+  "subtitle": "Electricity generation by country and source, terawatt-hours, 2024",
+  "data": "/charts/sankey.data.json"
+}
+```
+
+## Source
+Energy dataset (electricity generation by source), Our World in Data (Ember, Energy Institute Statistical Review of World Energy) (CC BY 4.0), retrieved 2026-12-01: https://github.com/owid/energy-data
+
+Note: "Bioenergy and other" is OWID's other renewables including bioenergy; "Rest of world" is the world total minus the six countries shown.
+
+Live: /charts/sankey · Manifest: /charts/sankey.json · Tags: flow, energy, electricity, stages, volume, alluvial, climate

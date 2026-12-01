@@ -1,0 +1,51 @@
+# Correlation heatmap
+
+> Use a correlation heatmap to scan how every pair in a set of measures moves together, then open the pairs that matter.
+
+- Data type: Relationships (`relationships`) · standard
+- Example: **Health, wealth and the internet move together; forest cover moves with none of them** (Spearman rank correlation between eight development measures across 174 countries, 2022)
+- How to read it: Each square is one pair of measures: blue squares rise together, warm squares move in opposite directions, and paler means weaker.
+
+## Use it when
+- you have 4 to 15 numeric measures for the same items
+- you want to find which pairs are linked before you chart them
+- an overview for analysts, followed by a closer look
+
+## Avoid it when
+- you need to show the shape of one relationship (use a scatter)
+- the measures are on very few items (r is unstable below about 20)
+- readers may read correlation as cause
+
+## Fields (data.json)
+- `country` (category): the item
+- `lifeExp` (number): life expectancy at birth, years
+- `infantMort` (number): infant deaths per 1,000 live births
+- `fertility` (number): births per woman
+- `gdp` (number): GDP per person, PPP, constant 2021 international $
+- `internet` (number): share of people using the internet, %
+- `electricity` (number): share of people with electricity, %
+- `urban` (number): share of people living in urban areas, %
+- `forest` (number): forest area as a share of land, %
+
+## Interactions, motion, sound
+- hover or tap a square to read r and open that pair's scatter
+- Play visits the five strongest pairs and the weakest
+- Motion: Squares pop in from the corner outward along the diagonals.
+- Sound: A chime when the grid settles; a pop on hover, higher for stronger links. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "correlation-heatmap",
+  "title": "Health, wealth and the internet move together; forest cover moves with none of them",
+  "subtitle": "Spearman rank correlation between eight development measures across 174 countries, 2022",
+  "data": "/charts/correlation-heatmap.data.json"
+}
+```
+
+## Source
+World Development Indicators (SP.DYN.LE00.IN, SP.DYN.IMRT.IN, SP.DYN.TFRT.IN, NY.GDP.PCAP.PP.KD, IT.NET.USER.ZS, EG.ELC.ACCS.ZS, SP.URB.TOTL.IN.ZS, AG.LND.FRST.ZS), World Bank (CC BY 4.0), retrieved 2026-12-01: https://data.worldbank.org/indicator
+
+Note: The 174 countries with all eight measures for 2022; the Central African Republic is left out because its 2022 values are a lone outlier in this release. Spearman's r uses ranks, so it catches curved but steady relationships.
+
+Live: /charts/correlation-heatmap · Manifest: /charts/correlation-heatmap.json · Tags: correlation matrix, heatmap, many measures, spearman, development, world bank

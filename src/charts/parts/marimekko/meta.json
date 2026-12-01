@@ -1,0 +1,27 @@
+{
+  "id": "marimekko",
+  "name": "Marimekko",
+  "family": "parts",
+  "kind": "standard",
+  "summary": "Use a marimekko to show two shares at once: each column's width is its share of the total, and its stack is its own mix.",
+  "title": "Asia makes almost 60% of the world's electricity, half of it from coal",
+  "subtitle": "Electricity generation by continent and source, 2024; width is TWh generated, height is the mix",
+  "howToRead": "Each column is a continent, as wide as its share of the world's electricity; its blocks show where that electricity came from.",
+  "useWhen": ["parts split two ways (who and what)", "the groups differ a lot in size and the mix inside them matters", "2 to 8 columns and up to six parts"],
+  "avoidWhen": ["many tiny columns (they become slivers)", "readers need exact values (area is hard to compare)", "the groups are about the same size (use a 100% stacked bar)"],
+  "fields": [
+    { "name": "continent", "type": "category", "description": "the column" },
+    { "name": "Coal", "type": "number", "description": "electricity from coal, TWh" },
+    { "name": "Gas", "type": "number", "description": "electricity from gas, TWh" },
+    { "name": "Hydro", "type": "number", "description": "electricity from hydropower, TWh" },
+    { "name": "Nuclear", "type": "number", "description": "electricity from nuclear, TWh" },
+    { "name": "Wind and solar", "type": "number", "description": "electricity from wind and solar, TWh" },
+    { "name": "Other", "type": "number", "description": "oil, bioenergy and other renewables, TWh" }
+  ],
+  "interactions": ["hover or tap a block to read its TWh and both shares", "hover a source in the key to light it in every continent", "Play steps through the continents"],
+  "motion": "Columns fill from the bottom one after another, Asia first, so the width difference registers before the mix.",
+  "sound": "A tick as each column starts to fill; a soft pop on hover, pitched by source.",
+  "tags": ["marimekko", "mosaic", "mekko", "variable width", "part to whole", "energy", "electricity", "coal", "renewables"],
+  "source": { "title": "Energy dataset (electricity generation by source)", "publisher": "Our World in Data (Ember, Energy Institute Statistical Review of World Energy)", "url": "https://github.com/owid/energy-data", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Continents are Our World in Data's aggregates; Other is oil, bioenergy and other renewables."
+}

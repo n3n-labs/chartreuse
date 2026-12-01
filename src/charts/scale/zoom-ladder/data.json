@@ -1,0 +1,182 @@
+[
+ {
+  "thing": "A water molecule",
+  "metres": 2.8e-10,
+  "asListed": "280 pm",
+  "description": "Average size of the water molecule (actual lengths may vary)"
+ },
+ {
+  "thing": "The DNA helix",
+  "metres": 2e-9,
+  "asListed": "2 nm",
+  "description": "Diameter of the DNA helix"
+ },
+ {
+  "thing": "A virus (HIV)",
+  "metres": 1.2e-7,
+  "asListed": "120 nm",
+  "description": "Typical diameter of the human immunodeficiency virus (HIV)"
+ },
+ {
+  "thing": "A red blood cell",
+  "metres": 0.000007,
+  "asListed": "7 μm",
+  "description": "Typical size of a red blood cell"
+ },
+ {
+  "thing": "A cloud droplet",
+  "metres": 0.00001,
+  "asListed": "10 μm",
+  "description": "Typical size of a fog, mist, or cloud water droplet"
+ },
+ {
+  "thing": "A giant bacterium",
+  "metres": 0.00075,
+  "asListed": "750 μm",
+  "description": "Maximum diameter of Thiomargarita namibiensis, the second largest bacterium ever discovered"
+ },
+ {
+  "thing": "A finger's width",
+  "metres": 0.02,
+  "asListed": "20 mm",
+  "description": "Approximate width of an adult human finger"
+ },
+ {
+  "thing": "A CD",
+  "metres": 0.12,
+  "asListed": "120 mm",
+  "description": "Diameter of a compact disc"
+ },
+ {
+  "thing": "The longest pine cone",
+  "metres": 0.66,
+  "asListed": "660 mm",
+  "description": "Length of the longest pine cones, produced by the sugar pine"
+ },
+ {
+  "thing": "The tallest-known human",
+  "metres": 2.72,
+  "asListed": "2.72 m",
+  "description": "Height of Robert Wadlow, tallest-known human."
+ },
+ {
+  "thing": "A blue whale",
+  "metres": 33,
+  "asListed": "33 m",
+  "description": "Length of the longest known blue whale"
+ },
+ {
+  "thing": "The Eiffel Tower",
+  "metres": 300,
+  "asListed": "300 m",
+  "description": "Height of the Eiffel Tower, one of the famous monuments of Paris"
+ },
+ {
+  "thing": "Mount Everest",
+  "metres": 8848,
+  "asListed": "8.848 km",
+  "description": "Height of Mount Everest, the highest mountain on Earth"
+ },
+ {
+  "thing": "A marathon",
+  "metres": 42195,
+  "asListed": "42.195 km",
+  "description": "Length of a marathon"
+ },
+ {
+  "thing": "The edge of space",
+  "metres": 100000,
+  "asListed": "100 km",
+  "description": "The distance the IAU considers to be the limit to space, called the Karman line"
+ },
+ {
+  "thing": "The Moon",
+  "metres": 3480000,
+  "asListed": "3.48 Mm",
+  "description": "Diameter of the Moon"
+ },
+ {
+  "thing": "Earth",
+  "metres": 12756000,
+  "asListed": "12.756 Mm",
+  "description": "Equatorial diameter of Earth"
+ },
+ {
+  "thing": "Earth to the Moon",
+  "metres": 384400000,
+  "asListed": "384.4 Mm",
+  "description": "Moon's orbital distance from Earth"
+ },
+ {
+  "thing": "The Sun",
+  "metres": 1390000000,
+  "asListed": "1.39 Gm",
+  "description": "Diameter of the Sun"
+ },
+ {
+  "thing": "Earth to the Sun",
+  "metres": 150000000000,
+  "asListed": "150 Gm",
+  "description": "1 astronomical unit (au); mean distance between Earth and Sun"
+ },
+ {
+  "thing": "Sun to Saturn",
+  "metres": 1400000000000,
+  "asListed": "1.4 Tm",
+  "description": "Orbital distance of Saturn from Sun"
+ },
+ {
+  "thing": "Voyager 1's distance",
+  "metres": 25460000000000,
+  "asListed": "25.46 Tm",
+  "description": "Distance of the Voyager 1 spacecraft from Sun (), the farthest man-made object so far"
+ },
+ {
+  "thing": "A light-year",
+  "metres": 9461000000000000,
+  "asListed": "9.461 Pm",
+  "description": "Distance traveled by light in vacuum in one year; at its current speed, Voyager 1 would need 17,500 years to travel this distance"
+ },
+ {
+  "thing": "To the nearest star",
+  "metres": 39900000000000000,
+  "asListed": "39.9 Pm",
+  "description": "Distance to nearest star (Proxima Centauri)"
+ },
+ {
+  "thing": "The Milky Way's thickness",
+  "metres": 9460000000000000000,
+  "asListed": "9.46 Em",
+  "description": "Average thickness of Milky Way Galaxy (1,000 to 3,000 ly by 21 cm observations)"
+ },
+ {
+  "thing": "The Milky Way",
+  "metres": 1.9e+21,
+  "asListed": "1.9 Zm",
+  "description": "Diameter of galactic disk of Milky Way Galaxy"
+ },
+ {
+  "thing": "To Andromeda",
+  "metres": 2.4e+22,
+  "asListed": "24 Zm",
+  "description": "Distance to Andromeda Galaxy"
+ },
+ {
+  "thing": "The Local Group",
+  "metres": 5e+22,
+  "asListed": "50 Zm",
+  "description": "Diameter of Local Group of galaxies"
+ },
+ {
+  "thing": "The Sloan Great Wall",
+  "metres": 1.3e+25,
+  "asListed": "13 Ym",
+  "description": "Length of the Sloan Great Wall, a giant wall of galaxies (galactic filament)"
+ },
+ {
+  "thing": "The visible universe",
+  "metres": 8.7e+26,
+  "asListed": "870 Ym",
+  "description": "Approximate diameter (comoving distance) of the visible universe"
+ }
+]

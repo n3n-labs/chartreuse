@@ -1,0 +1,80 @@
+{
+  "id": "size-silhouettes",
+  "name": "Size silhouettes",
+  "family": "scale",
+  "kind": "standard",
+  "summary": "Use size silhouettes to compare physical sizes directly: draw each object to the same scale, side by side on one ground line.",
+  "title": "Finished in 2010, the Burj Khalifa still stands 149 metres above the next-tallest building",
+  "subtitle": "The world's eight tallest completed buildings, architectural height in metres",
+  "howToRead": "Each tower is drawn to the same scale on the same ground, its height to the tip; the faint lines inside mark every fifth floor.",
+  "useWhen": [
+    "physical objects whose size people can picture",
+    "2 to 10 items where the shape helps recognition",
+    "the gap between the biggest and the rest is the story"
+  ],
+  "avoidWhen": [
+    "the quantities are not physical sizes",
+    "exact differences of a few per cent matter (use a dot plot)",
+    "the real shapes matter more than the heights (use photos or real outlines)"
+  ],
+  "fields": [
+    {
+      "name": "rank",
+      "type": "number",
+      "description": "rank by height"
+    },
+    {
+      "name": "building",
+      "type": "category",
+      "description": "the building"
+    },
+    {
+      "name": "metres",
+      "type": "number",
+      "description": "architectural height, metres; sets the tower's height"
+    },
+    {
+      "name": "floors",
+      "type": "number",
+      "description": "floors above ground"
+    },
+    {
+      "name": "city",
+      "type": "place",
+      "description": "the city"
+    },
+    {
+      "name": "country",
+      "type": "place",
+      "description": "the country"
+    },
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year completed"
+    }
+  ],
+  "interactions": [
+    "hover or tap a tower to read its height, floors and year",
+    "Play walks along the skyline"
+  ],
+  "motion": "The towers rise out of the ground one after another, tallest first.",
+  "sound": "A soft pop as each tower rises and on hover, pitched by rank; a tick per tower while playing.",
+  "tags": [
+    "silhouettes",
+    "to scale",
+    "size comparison",
+    "buildings",
+    "skyscrapers",
+    "cities",
+    "architecture"
+  ],
+  "source": {
+    "title": "List of tallest buildings",
+    "publisher": "Wikipedia (from the Council on Tall Buildings and Urban Habitat)",
+    "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+    "license": "CC BY-SA 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "The outlines are generic setback towers drawn by code; only the height and floor count carry data."
+}

@@ -1,0 +1,52 @@
+# Chernoff faces
+
+> Use Chernoff faces to show three or four measures per item as features of a face, for a quick, human read of which items are alike and which stand out; fun, not exact.
+
+- Data type: Generative and data art (`generative`) · niche
+- Example: **Costa Rica smiles almost as wide as Finland on half the income** (Happiness (0–10 life evaluation), life expectancy and GDP per person (PPP) for 12 countries)
+- How to read it: Each face is one country: a wider smile is a higher happiness score, bigger eyes a longer life expectancy and a wider face a higher GDP per person (log scale).
+
+## Use it when
+- 3 or 4 measures per item for 6 to 20 items
+- spotting similar and odd items matters more than exact values
+- a playful hook before a proper chart
+
+## Avoid it when
+- readers need any value exactly
+- some features are seen as more important than others (a smile outweighs a face width)
+- the topic is too serious for cartoon faces
+
+## Fields (data.json)
+- `country` (place): country
+- `happiness` (number): average life evaluation, 0 to 10 (Cantril ladder)
+- `happinessYear` (year): year of the happiness score
+- `lifeExpectancy` (number): life expectancy at birth, years
+- `lifeYear` (year): year of the life expectancy
+- `gdpPerCapita` (number): GDP per person, international $ at 2021 prices (PPP)
+- `gdpYear` (year): year of GDP per person
+
+## Interactions, motion, sound
+- sort the faces by happiness, life expectancy or income
+- hover or tap a face for its three numbers
+- Play visits each face in the current order
+- Motion: The faces start straight-faced and their smiles or frowns arrive one by one; sorting slides the faces to their new places.
+- Sound: A chime as the expressions arrive, a whoosh when re-sorting, a pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "chernoff-faces",
+  "title": "Costa Rica smiles almost as wide as Finland on half the income",
+  "subtitle": "Happiness (0–10 life evaluation), life expectancy and GDP per person (PPP) for 12 countries",
+  "data": "/charts/chernoff-faces.data.json"
+}
+```
+
+## Source
+Self-reported life satisfaction; Life expectancy; GDP per capita, PPP, Our World in Data (World Happiness Report; UN World Population Prospects; World Bank) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/happiness-cantril-ladder
+
+Note: Happiness and GDP per person are the latest year available (2025); life expectancy is 2023. Brows follow the smile; noses carry no data.
+
+Inspired by: [The use of faces to represent points in k-dimensional space graphically](https://en.wikipedia.org/wiki/Chernoff_face), Herman Chernoff (1973) (linked, not copied).
+
+Live: /charts/chernoff-faces · Manifest: /charts/chernoff-faces.json · Tags: Chernoff faces, glyphs, multivariate, happiness, wellbeing, economics, health

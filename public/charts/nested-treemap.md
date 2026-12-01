@@ -1,0 +1,46 @@
+# Nested treemap
+
+> Use a nested treemap to show a two-level hierarchy by size: groups as bordered boxes, their members as tiles inside.
+
+- Data type: Hierarchy (`hierarchy`) · standard
+- Example: **The US and China together make 43% of the world's GDP** (Gross domestic product by country, 2024, current US dollars; boxed by continent)
+- How to read it: Each box is a continent and each tile a country, its area its GDP; faded tiles fold the economies under $100 billion together.
+
+## Use it when
+- two levels (groups and members) of one total
+- both the group totals and the biggest members matter
+- 20 to 200 members
+
+## Avoid it when
+- more than two levels (use a sunburst, an icicle or a zoomable treemap)
+- exact comparison of similar tiles
+- negative values
+
+## Fields (data.json)
+- `country` (place): the country, or a continent's smaller economies folded together
+- `continent` (category): the group
+- `usd` (number): GDP, billion current US dollars
+- `worldBn` (number): world GDP, billion US dollars
+
+## Interactions, motion, sound
+- hover or tap a tile to read its GDP and its share of the world and of its continent
+- Play steps through the continents
+- Motion: Continent boxes appear one by one, then their countries pour into them from the top, biggest first.
+- Sound: A tick as each continent box appears; a soft pop on hover, pitched by continent. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "nested-treemap",
+  "title": "The US and China together make 43% of the world's GDP",
+  "subtitle": "Gross domestic product by country, 2024, current US dollars; boxed by continent",
+  "data": "/charts/nested-treemap.data.json"
+}
+```
+
+## Source
+GDP (current US$), NY.GDP.MKTP.CD; continents from Our World in Data, World Bank World Development Indicators (CC BY 4.0), retrieved 2026-12-01: https://data.worldbank.org/indicator/NY.GDP.MKTP.CD
+
+Note: Shares are of the World Bank's world total; a few economies with no 2024 figure are missing, so the tiles add to 99%.
+
+Live: /charts/nested-treemap · Manifest: /charts/nested-treemap.json · Tags: nested treemap, treemap, hierarchy, gdp, economy, countries, continents, money

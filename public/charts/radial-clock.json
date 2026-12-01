@@ -1,0 +1,59 @@
+{
+  "id": "radial-clock",
+  "name": "24-hour clock",
+  "family": "time",
+  "kind": "niche",
+  "summary": "Use a 24-hour clock to show activity around the hours of a day, so the rhythm of night and day reads like a clock face.",
+  "title": "English Wikipedia is busiest at 19:00 UTC and quietest at 07:00",
+  "subtitle": "Average English Wikipedia page views per hour by people (not bots), UTC, 7 October to 3 November 2024",
+  "howToRead": "Each wedge is one hour of the day, midnight UTC at the top; longer wedges mean more page views, and the orange line is weekends.",
+  "useWhen": [
+    "activity across the 24 hours of a day (or 7 days of a week)",
+    "midnight should join up with the hour before it",
+    "the rhythm matters more than exact values"
+  ],
+  "avoidWhen": [
+    "readers need exact comparisons between hours (use bars)",
+    "the data has no daily cycle",
+    "many series to compare"
+  ],
+  "fields": [
+    {
+      "name": "hour",
+      "type": "number",
+      "description": "hour of the day, UTC (0 to 23)"
+    },
+    {
+      "name": "weekday",
+      "type": "number",
+      "description": "average page views in that hour on Monday to Friday"
+    },
+    {
+      "name": "weekend",
+      "type": "number",
+      "description": "average page views in that hour on Saturday and Sunday"
+    }
+  ],
+  "interactions": [
+    "hover or tap a wedge to read that hour's weekday and weekend views",
+    "Play sweeps a clock hand round the day"
+  ],
+  "motion": "Wedges grow out from the centre hour by hour, then the weekend line traces round the clock.",
+  "sound": "A pop pitched by time of day on hover; a tick per hour while the hand sweeps.",
+  "tags": [
+    "radial",
+    "clock",
+    "24 hours",
+    "daily rhythm",
+    "internet",
+    "Wikipedia"
+  ],
+  "source": {
+    "title": "Wikimedia Pageviews API, aggregate hourly views of en.wikipedia (agent: user)",
+    "publisher": "Wikimedia Foundation",
+    "url": "https://wikimedia.org/api/rest_v1/#/Pageviews%20data",
+    "license": "CC0 1.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Four weeks of hourly views averaged by hour. Times are UTC, so the evening peak is afternoon in the Americas and late evening in Europe."
+}

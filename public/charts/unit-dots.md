@@ -1,0 +1,48 @@
+# One dot per item
+
+> Use one dot per item when the whole is a countable set: every dot is a real thing, and regrouping them shows the shares.
+
+- Data type: Parts of a whole (`parts`) · standard
+- Example: **Earth had 99 magnitude 6 earthquakes in 2024, and ten reached magnitude 7** (Every earthquake of magnitude 6 or more worldwide, 2024; dot size grows with magnitude)
+- How to read it: Each dot is one earthquake; the buttons regroup the same dots by magnitude, depth or season.
+
+## Use it when
+- the whole is a set of 20 to 500 real items
+- you want readers to feel the count, not just the share
+- the same items can be grouped more than one way
+
+## Avoid it when
+- thousands of items (bin them)
+- the items have no identity worth hovering
+- exact shares matter more than the count
+
+## Fields (data.json)
+- `place` (place): where the earthquake struck
+- `mag` (number): magnitude
+- `depth` (number): depth of the source, km
+- `date` (date): the day it struck (UTC)
+- `tsunami` (number): 1 when a tsunami alert flag was set
+
+## Interactions, motion, sound
+- hover or tap a dot to read the place, magnitude, depth and date
+- the Magnitude, Depth and Season buttons regroup the dots
+- Play steps through the three groupings
+- Motion: Dots burst out of one tight cluster and settle into groups with a force layout; each regroup sends them flowing to their new cluster.
+- Sound: A whoosh on each regroup, a chime when the dots first settle, a soft pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "unit-dots",
+  "title": "Earth had 99 magnitude 6 earthquakes in 2024, and ten reached magnitude 7",
+  "subtitle": "Every earthquake of magnitude 6 or more worldwide, 2024; dot size grows with magnitude",
+  "data": "/charts/unit-dots.data.json"
+}
+```
+
+## Source
+Earthquake catalog (ComCat), magnitude 6 and above, 2024, U.S. Geological Survey (Public domain (U.S. Government work)), retrieved 2026-12-01: https://earthquake.usgs.gov/earthquakes/search/
+
+Note: Depth bands follow the usual shallow (under 70 km), intermediate and deep split.
+
+Live: /charts/unit-dots · Manifest: /charts/unit-dots.json · Tags: unit chart, dot plot, count, force layout, regroup, earthquakes, science, part to whole

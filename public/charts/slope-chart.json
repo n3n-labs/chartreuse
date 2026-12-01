@@ -1,0 +1,63 @@
+{
+  "id": "slope-chart",
+  "name": "Slope chart",
+  "family": "compare",
+  "kind": "standard",
+  "summary": "Use a slope chart to compare each item at two moments, so both the change and any re-ordering show as the tilt and crossing of lines.",
+  "title": "India went from 1 in 13 people online in 2010 to nearly 2 in 3",
+  "subtitle": "Share of the population using the internet, %, 2010 and 2024, selected large countries and the world",
+  "howToRead": "Each line joins a country's 2010 share (left) to its 2024 share (right); steeper lines are faster growth, and India is in blue.",
+  "useWhen": [
+    "exactly two time points or two conditions per item",
+    "the change in rank matters as well as the change in value",
+    "5 to 15 items"
+  ],
+  "avoidWhen": [
+    "more than two time points (use a line chart)",
+    "items cluster so tightly that labels cannot be placed",
+    "the values are in different units"
+  ],
+  "fields": [
+    {
+      "name": "country",
+      "type": "place",
+      "description": "the item; \"World\" is the dashed reference"
+    },
+    {
+      "name": "y2010",
+      "type": "number",
+      "description": "share of people online in 2010, %"
+    },
+    {
+      "name": "latest",
+      "type": "number",
+      "description": "share of people online in the latest year, %"
+    },
+    {
+      "name": "latestYear",
+      "type": "year",
+      "description": "the latest year with data"
+    }
+  ],
+  "interactions": [
+    "hover or tap a line to isolate it and read both values",
+    "Play steps from the biggest rise to the smallest"
+  ],
+  "motion": "Every line starts flat at its 2010 value and tilts up to today; India's follows a beat later.",
+  "sound": "A whoosh as the lines tilt; a pop pitched by row on hover; a tick per step while playing.",
+  "tags": [
+    "slope chart",
+    "slopegraph",
+    "before and after",
+    "internet",
+    "technology",
+    "two points"
+  ],
+  "source": {
+    "title": "Share of the population using the internet (ITU, via World Bank WDI IT.NET.USER.ZS)",
+    "publisher": "Our World in Data",
+    "url": "https://ourworldindata.org/grapher/share-of-individuals-using-the-internet",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  }
+}

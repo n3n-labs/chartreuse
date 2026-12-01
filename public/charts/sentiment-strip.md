@@ -1,0 +1,48 @@
+# Sentiment strip
+
+> Use a sentiment strip to show how the mood of a text moves from start to end: every sentence as a thin bar, coloured by its sentiment score.
+
+- Data type: Text and language (`text`) · standard
+- Example: **A Christmas Carol is gloomiest in its first stave and brightest in its last** (Every sentence of Dickens's A Christmas Carol (1843), scored with the AFINN word list)
+- How to read it: Each stave is a strip read left to right; each bar is one sentence, as wide as its words and coloured by whether its words lean warm or dark; the line is the running mood.
+
+## Use it when
+- you want the arc of a long text: a novel, a speech, a transcript
+- where the mood shifts matters more than any one sentence
+- the text has parts (chapters, acts) to compare
+
+## Avoid it when
+- precise sentiment matters (word lists miss irony and negation)
+- the text is a few sentences (show the text itself)
+- the language is not covered by the word list
+
+## Fields (data.json)
+- `staves` (category): the five parts of the book
+- `columns` (text): the order of values in each sentence row
+- `sentences[][0] stave` (id): which stave the sentence is in
+- `sentences[][1] score` (number): sum of AFINN scores of its words (negative is darker)
+- `sentences[][2] words` (number): number of words; sets the bar's width
+- `sentences[][3] text` (text): the sentence's opening words
+
+## Interactions, motion, sound
+- hover or tap a bar to read the sentence and its score
+- Play steps through the staves and plays each one's mood as a short melody
+- Motion: The sentences fill in left to right, stave by stave, as if the book were being read; then the mood line draws on.
+- Sound: A whoosh as the book fills in; a pop on hover, higher for warmer sentences; each stave's mood as notes while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "sentiment-strip",
+  "title": "A Christmas Carol is gloomiest in its first stave and brightest in its last",
+  "subtitle": "Every sentence of Dickens's A Christmas Carol (1843), scored with the AFINN word list",
+  "data": "/charts/sentiment-strip.data.json"
+}
+```
+
+## Source
+A Christmas Carol by Charles Dickens (eBook #46); AFINN-165 sentiment lexicon, Project Gutenberg; Finn Årup Nielsen (Public domain (text); Apache 2.0 (AFINN lexicon)), retrieved 2026-12-01: https://www.gutenberg.org/ebooks/46
+
+Note: Scores count words, not meaning: "not happy" scores as happy. Sentences under three words are left out. The lexicon is at https://github.com/fnielsen/afinn.
+
+Live: /charts/sentiment-strip · Manifest: /charts/sentiment-strip.json · Tags: sentiment, text, mood, novel, Dickens, literature, story arc, reading

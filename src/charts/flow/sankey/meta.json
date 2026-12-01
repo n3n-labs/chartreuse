@@ -1,0 +1,25 @@
+{
+  "id": "sankey",
+  "name": "Sankey",
+  "family": "flow",
+  "kind": "standard",
+  "summary": "Use a Sankey to show how a total splits and merges across two or more stages, with each ribbon's width as its volume.",
+  "title": "Fossil fuels still made 59% of the world's electricity in 2024",
+  "subtitle": "Electricity generation by country and source, terawatt-hours, 2024",
+  "howToRead": "Ribbons run from each country to the sources it burns or harnesses, then on to fossil or low-carbon; width is terawatt-hours.",
+  "useWhen": ["one total splits into parts and those parts regroup at a later stage", "the volumes matter as much as the routes", "there are 2 to 4 stages with up to about 12 nodes in each"],
+  "avoidWhen": ["the flows loop back on themselves (use a chord or a network)", "you need exact comparisons between similar ribbons (use bars)", "there are dozens of tiny flows that turn into hair"],
+  "fields": [
+    { "name": "year", "type": "year", "description": "the year of the figures" },
+    { "name": "sources", "type": "category", "description": "the middle stage: six groups of generation sources, in ink order" },
+    { "name": "lowCarbon", "type": "category", "description": "the sources counted as low-carbon in the last stage" },
+    { "name": "countries[].country", "type": "place", "description": "the first stage: six largest generators and the rest of the world" },
+    { "name": "countries[].<source>", "type": "number", "description": "terawatt-hours generated from that source in that country" }
+  ],
+  "interactions": ["hover or tap a ribbon to read its terawatt-hours and share of the world", "hover a bar to light every ribbon through it", "Play follows one country's electricity to fossil or low-carbon"],
+  "motion": "The ribbons pour in from left to right when the chart comes into view; the bars of each stage appear as the flow reaches them.",
+  "sound": "A soft whoosh as the flow pours in; a pop pitched by source on hover; a tick per country while playing.",
+  "tags": ["flow", "energy", "electricity", "stages", "volume", "alluvial", "climate"],
+  "source": { "title": "Energy dataset (electricity generation by source)", "publisher": "Our World in Data (Ember, Energy Institute Statistical Review of World Energy)", "url": "https://github.com/owid/energy-data", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "\"Bioenergy and other\" is OWID's other renewables including bioenergy; \"Rest of world\" is the world total minus the six countries shown."
+}

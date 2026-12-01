@@ -1,0 +1,75 @@
+{
+  "id": "plumbing",
+  "name": "Plumbing",
+  "family": "flow",
+  "kind": "niche",
+  "summary": "Use a plumbing diagram to show one flow that loses volume along the way, with each leak drawn where and how the value escapes.",
+  "title": "Only 9% of the world's plastic waste comes out the other end recycled",
+  "subtitle": "Plastic waste by fate, million tonnes, 2019",
+  "howToRead": "All plastic waste enters the pipe on the left; it leaks out, drains to landfill and goes up the chimney, and what is left at the right was recycled.",
+  "useWhen": [
+    "one total loses parts in a sequence of steps",
+    "the leaks are the story, not the destinations",
+    "there are 2 to 5 places where value escapes"
+  ],
+  "avoidWhen": [
+    "flows split and rejoin (use a Sankey)",
+    "the order of the losses means nothing (use stacked bars)",
+    "readers need exact comparisons across many groups"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year of the figures"
+    },
+    {
+      "name": "regions[].region",
+      "type": "place",
+      "description": "the world or an OECD region"
+    },
+    {
+      "name": "regions[].mismanaged",
+      "type": "number",
+      "description": "littered or mismanaged, million tonnes"
+    },
+    {
+      "name": "regions[].landfilled",
+      "type": "number",
+      "description": "sent to landfill, million tonnes"
+    },
+    {
+      "name": "regions[].incinerated",
+      "type": "number",
+      "description": "incinerated, million tonnes"
+    },
+    {
+      "name": "regions[].recycled",
+      "type": "number",
+      "description": "recycled, million tonnes"
+    }
+  ],
+  "interactions": [
+    "hover or tap a pipe, a drip or the smoke to read its tonnes and share",
+    "Play runs the pipe for each region in turn"
+  ],
+  "motion": "The flow fills the pipe, the drain and chimney extend, and the puddle spreads; then the leak drips and the smoke rises slowly. The pipe reshapes for each region.",
+  "sound": "A whoosh as the pipe fills; a pop on hover; a tick per region while playing.",
+  "tags": [
+    "losses",
+    "leaks",
+    "waste",
+    "plastic",
+    "recycling",
+    "environment",
+    "flow"
+  ],
+  "source": {
+    "title": "Plastic waste by disposal method (plastic-fate)",
+    "publisher": "Our World in Data, from OECD Global Plastics Outlook",
+    "url": "https://ourworldindata.org/grapher/plastic-fate",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Widths show shares of each region's own total, so regions of different size fill the same pipe; the total is printed at the inlet. \"Leaked\" is OECD's littered and mismanaged waste, including open burning and dumping."
+}

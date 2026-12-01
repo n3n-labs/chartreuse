@@ -1,0 +1,26 @@
+{
+  "id": "force-network",
+  "name": "Force network",
+  "family": "flow",
+  "kind": "standard",
+  "summary": "Use a force network to show who connects to whom when the shape of the web matters more than exact positions; readers can drag it apart.",
+  "title": "DR Congo touches nine neighbours, more than any other African country",
+  "subtitle": "African countries joined by a shared land border; circle area is population, 2024",
+  "howToRead": "Each circle is a country, sized by population; a line means the two share a land border, and dashed rings mark islands with none.",
+  "useWhen": ["the data is a set of links with no natural layout", "clusters, hubs and loners are the story", "there are 20 to 150 nodes"],
+  "avoidWhen": ["readers need to look up a specific pair (use an adjacency matrix)", "the network is very dense (it becomes a hairball)", "positions carry meaning, such as places on a map (use a map)"],
+  "fields": [
+    { "name": "groups", "type": "category", "description": "the five UN subregions, in ink order" },
+    { "name": "nodes[].name", "type": "place", "description": "the country" },
+    { "name": "nodes[].group", "type": "category", "description": "its UN subregion" },
+    { "name": "nodes[].population", "type": "number", "description": "people, 2024 (null where the World Bank has no figure)" },
+    { "name": "nodes[].borders", "type": "number", "description": "number of African land neighbours" },
+    { "name": "links", "type": "id", "description": "pairs of node indices that share a land border" }
+  ],
+  "interactions": ["drag a country and the network follows, then settles", "hover or tap a country to light its neighbours", "Play visits each subregion"],
+  "motion": "The countries start bunched together and the forces open them out into a loose map of the continent once; dragging reheats it.",
+  "sound": "A whoosh as the network opens; a pop when you pick a country up and a plink when you drop it; a tick per region while playing.",
+  "tags": ["network", "graph", "borders", "Africa", "geography", "draggable", "physics"],
+  "source": { "title": "Natural Earth 1:50m countries (world-atlas), UN M49 regions, World Bank population", "publisher": "Natural Earth; United Nations Statistics Division; World Bank", "url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/", "license": "Public domain (Natural Earth); CC BY 4.0 (World Bank)", "retrieved": "2026-12-01" },
+  "note": "Borders are boundaries shared in Natural Earth's 1:50m map, so a tiny touch such as Zambia–Botswana at Kazungula may be missed. Western Sahara is shown as Natural Earth draws it."
+}

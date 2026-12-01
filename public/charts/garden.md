@@ -1,0 +1,48 @@
+# Garden
+
+> Use a garden to show two linked counts per item: each plant's height is one value and its flowers count a standout outcome within it.
+
+- Data type: Imagined places (`imagined`) · niche
+- Example: **China matched the United States on 40 golds at Paris 2024, but the US plant grew 35 medals taller** (Paris 2024 Olympic medals, top 12 nations by the official ranking (golds first))
+- How to read it: Each plant is a nation: its height is all medals won, and each flower on the spike is one gold.
+
+## Use it when
+- each item has a total and a count of a special outcome inside it
+- 5 to 15 items in a ranked row
+- a warm, playful view for a young audience
+
+## Avoid it when
+- the outcome is not part of the total
+- counts run into hundreds (flowers stop being countable)
+- readers need exact comparisons (use grouped bars)
+
+## Fields (data.json)
+- `country` (category): the nation
+- `code` (id): the IOC country code shown under the plant
+- `gold` (number): gold medals; one flower each
+- `silver` (number): silver medals
+- `bronze` (number): bronze medals
+- `total` (number): all medals; sets the plant's height
+
+## Interactions, motion, sound
+- hover or tap a plant to read its medals
+- Play walks along the garden row
+- Motion: Stems grow up out of the soil, leaves unfurl, then each nation's gold flowers pop open one by one; the plants sway gently in a breeze.
+- Sound: A soft pop as each plant blooms and on hover, pitched by rank; a tick per plant while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "garden",
+  "title": "China matched the United States on 40 golds at Paris 2024, but the US plant grew 35 medals taller",
+  "subtitle": "Paris 2024 Olympic medals, top 12 nations by the official ranking (golds first)",
+  "data": "/charts/garden.data.json"
+}
+```
+
+## Source
+2024 Summer Olympics medal table, Wikipedia (from the International Olympic Committee) (CC BY-SA 4.0), retrieved 2026-12-01: https://en.wikipedia.org/wiki/2024_Summer_Olympics_medal_table
+
+Note: Ranked as the IOC ranks: by golds, then silvers, then bronzes. Plants and leaves are drawn by code; only height and flower count carry data.
+
+Live: /charts/garden · Manifest: /charts/garden.json · Tags: garden, plants, flowers, isotype, counts, olympics, sport, playful

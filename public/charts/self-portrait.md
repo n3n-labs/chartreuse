@@ -1,0 +1,52 @@
+# Dear Data card
+
+> Use a Dear Data card to draw one week of small events by hand, one mark per event, with the key on the back like a postcard.
+
+- Data type: Generative and data art (`generative`) · niche
+- Example: **One week, 495 earthquakes: a magnitude 7.4 off Alaska set off a swarm of over a hundred** (Every earthquake of magnitude 2.5 or more worldwide, seven days to 1 December 2026; one hand-drawn ring per quake)
+- How to read it: Each column is one day and runs from midnight at the top to midnight at the bottom; ring size is magnitude, colour is depth. Turn the card over for the key.
+
+## Use it when
+- a personal or small dataset of events over days or weeks
+- the texture of the data matters more than exact values
+- a warm, handmade tone suits the story (newsletters, posts, talks)
+
+## Avoid it when
+- readers must compare values precisely
+- more than about a thousand marks
+- a formal report needs a conventional chart
+
+## Fields (data.json)
+- `generated` (date): when the USGS feed was produced; the week ends here
+- `quakes[].time` (date): the quake's time, UTC
+- `quakes[].mag` (number): magnitude
+- `quakes[].depth` (number): depth, km
+- `quakes[].place` (place): USGS description of where
+- `quakes[].lat` (number): latitude
+- `quakes[].lon` (number): longitude
+
+## Interactions, motion, sound
+- hover or tap a ring to read the quake
+- Turn over flips the card to its key
+- Play walks through the seven days
+- Motion: Rings are drawn on day by day like ink on a card; Turn over flips the postcard on its vertical axis.
+- Sound: A pop on hover pitched by magnitude, a whoosh when the card turns, a tick per day. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "self-portrait",
+  "title": "One week, 495 earthquakes: a magnitude 7.4 off Alaska set off a swarm of over a hundred",
+  "subtitle": "Every earthquake of magnitude 2.5 or more worldwide, seven days to 1 December 2026; one hand-drawn ring per quake",
+  "data": "/charts/self-portrait.data.json"
+}
+```
+
+## Source
+Earthquakes, magnitude 2.5+, past 7 days (GeoJSON feed), US Geological Survey, Earthquake Hazards Program (Public domain (US government work)), retrieved 2026-12-01: https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php
+
+Note: Days are rolling 24-hour blocks counted back from when the feed was produced, in UTC. Outside the US the feed is complete only from about magnitude 4.5.
+
+Inspired by: [Dear Data](https://www.dear-data.com/), Giorgia Lupi and Stefanie Posavec (linked, not copied).
+
+Live: /charts/self-portrait · Manifest: /charts/self-portrait.json · Tags: dear data, hand-drawn, postcard, personal data, sketchy, earthquakes, week, generative

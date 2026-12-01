@@ -1,0 +1,47 @@
+# Radial bars
+
+> Use radial bars for an eye-catching ranking: bars bent into rings, the longest on the outside.
+
+- Data type: Compare (`compare`) · niche
+- Example: **Brazil and Vietnam grow almost half the world's coffee** (Green coffee production, million tonnes, 2024, the twelve largest growers)
+- How to read it: Each ring is a country, biggest on the outside; how far its bar sweeps round shows how much coffee it grew.
+
+## Use it when
+- a striking ranking of 5 to 15 items for a poster, a slide or a video
+- one or two items dominate and the rest trail off
+- the round shape suits the subject (clocks, cycles, a cup)
+
+## Avoid it when
+- values must be compared precisely (outer rings look longer than inner rings for the same value; use sorted bars)
+- many items, which makes rings too thin
+- the order of items is not by size
+
+## Fields (data.json)
+- `world` (number): world production, tonnes
+- `year` (year): the harvest year
+- `countries` (id): list of { country, tonnes }
+- `country` (place): the grower
+- `tonnes` (number): green coffee production, tonnes
+
+## Interactions, motion, sound
+- hover or tap a ring to read tonnes and share of the world
+- Play steps from the biggest grower to the smallest
+- Motion: Every bar sweeps round from twelve o'clock, outermost first, like a dial filling.
+- Sound: A whoosh as the rings sweep; a pop pitched by rank on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "radial-bars",
+  "title": "Brazil and Vietnam grow almost half the world's coffee",
+  "subtitle": "Green coffee production, million tonnes, 2024, the twelve largest growers",
+  "data": "/charts/radial-bars.data.json"
+}
+```
+
+## Source
+Coffee bean production (FAO, FAOSTAT Production), Our World in Data (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/coffee-bean-production
+
+Note: Bar sweep is proportional to tonnes on every ring, but outer rings are longer in absolute length; read the angle, not the length.
+
+Live: /charts/radial-bars · Manifest: /charts/radial-bars.json · Tags: radial bar, circular bar, ring chart, ranking, coffee, food, agriculture

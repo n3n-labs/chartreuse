@@ -1,0 +1,47 @@
+# Nested circles
+
+> Use nested circles to compare sizes that differ hugely: draw each as a circle standing on the same floor, small inside big, so the eye reads the steps down.
+
+- Data type: Scale and size (`scale`) · standard
+- Example: **Gathered into a ball, all of Earth's water is 1,383 km wide, and all its rivers just 16 km** (Volume of water in each of Earth's stores, km³, drawn as balls of water)
+- How to read it: Each circle is a store of water gathered into one ball, all standing on the same floor; the smallest three are magnified ten times on the right.
+
+## Use it when
+- 3 to 8 sizes that span a few orders of magnitude
+- each smaller thing is part of, or compared with, the bigger one
+- a single striking 'all of it vs this bit' picture
+
+## Avoid it when
+- the sizes are close (use bars)
+- readers must read exact values from the picture
+- the parts do not relate to the whole
+
+## Fields (data.json)
+- `level` (category): the store of water
+- `km3` (number): volume, cubic kilometres; sets the ball's size
+- `note` (text): how a total was made, where it is a sum
+
+## Interactions, motion, sound
+- hover or tap a circle to read its volume and ball width
+- Play steps down from all water to the rivers
+- Motion: The balls grow up from the floor one after another, biggest first, then the magnifier focuses on the three smallest.
+- Sound: A rising plink as each ball appears; a soft pop on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "nested-circles",
+  "title": "Gathered into a ball, all of Earth's water is 1,383 km wide, and all its rivers just 16 km",
+  "subtitle": "Volume of water in each of Earth's stores, km³, drawn as balls of water",
+  "data": "/charts/nested-circles.data.json"
+}
+```
+
+## Source
+Where is Earth's water?, USGS Water Science School (after Shiklomanov, in Gleick 1993) (US Government work, public domain), retrieved 2026-12-01: https://www.usgs.gov/water-science-school/science/where-earths-water
+
+Note: Circles are drawn as balls: diameter grows with the cube root of volume, as in the USGS's own picture. The two totals are sums of the USGS table's stores.
+
+Inspired by: [How much water is there on Earth?](https://www.usgs.gov/water-science-school/science/how-much-water-there-earth), USGS Water Science School (linked, not copied).
+
+Live: /charts/nested-circles · Manifest: /charts/nested-circles.json · Tags: nested circles, proportional, size, water, earth, climate, nature, scale

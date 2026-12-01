@@ -1,0 +1,44 @@
+# Small-multiple maps
+
+> Use small-multiple maps to show the same map for several years or measures side by side, so change reads at a glance.
+
+- Data type: Maps (`maps`) · standard
+- Example: **In 2000 two countries had most people online; by 2023, 141 did** (Share of people using the internet, by country, 2000, 2008, 2016 and 2023, %)
+- How to read it: Each map is one year in the same colours; darker countries have more people online.
+
+## Use it when
+- the same measure at 2 to 6 moments
+- the spread of something across the map over time
+- readers should compare whole patterns, not single values
+
+## Avoid it when
+- many time steps (use a map with a year slider)
+- exact values matter (use a line chart)
+- the maps would be too small to read on a phone (use one map and Play)
+
+## Fields (data.json)
+- `years` (year): the four years shown
+- `rows.id` (id): ISO 3166-1 numeric code
+- `rows.name` (place): the country
+- `rows.v` (number): share online in each year, % (null when missing)
+
+## Interactions, motion, sound
+- hover or tap a country to read all four years; it is ringed on every map
+- Play steps through the years
+- Motion: Each year inks in after the one before, like pages turning.
+- Sound: A tick as each year lands; a pop on hover, pitched by year. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "small-multiple-maps",
+  "title": "In 2000 two countries had most people online; by 2023, 141 did",
+  "subtitle": "Share of people using the internet, by country, 2000, 2008, 2016 and 2023, %",
+  "data": "/charts/small-multiple-maps.data.json"
+}
+```
+
+## Source
+Share of the population using the internet, Our World in Data (International Telecommunication Union via World Bank) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/share-of-individuals-using-the-internet
+
+Live: /charts/small-multiple-maps · Manifest: /charts/small-multiple-maps.json · Tags: small multiples, maps, internet, technology, change over time, choropleth

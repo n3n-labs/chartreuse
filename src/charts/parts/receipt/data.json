@@ -1,0 +1,57 @@
+[
+ {
+  "sector": "Electricity and heat",
+  "tonnes": 17006499840,
+  "year": 2023
+ },
+ {
+  "sector": "Transport",
+  "tonnes": 8483360256,
+  "year": 2023
+ },
+ {
+  "sector": "Agriculture",
+  "tonnes": 6241410048,
+  "year": 2023
+ },
+ {
+  "sector": "Manufacturing and construction",
+  "tonnes": 6204729856,
+  "year": 2023
+ },
+ {
+  "sector": "Fugitive emissions (leaks)",
+  "tonnes": 3431770112,
+  "year": 2023
+ },
+ {
+  "sector": "Buildings",
+  "tonnes": 3201989888,
+  "year": 2023
+ },
+ {
+  "sector": "Industrial processes",
+  "tonnes": 3172719872,
+  "year": 2023
+ },
+ {
+  "sector": "Waste",
+  "tonnes": 1948849920,
+  "year": 2023
+ },
+ {
+  "sector": "Intl. aviation and shipping",
+  "tonnes": 1223920000,
+  "year": 2023
+ },
+ {
+  "sector": "Other fuel burning",
+  "tonnes": 604129984,
+  "year": 2023
+ },
+ {
+  "sector": "Land use and forestry",
+  "tonnes": 466730016,
+  "year": 2023
+ }
+]

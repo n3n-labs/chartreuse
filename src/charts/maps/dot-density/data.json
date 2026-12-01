@@ -1,0 +1,1102 @@
+[
+ {
+  "id": "156",
+  "name": "China",
+  "t": 12401107000
+ },
+ {
+  "id": "840",
+  "name": "United States",
+  "t": 4911720400
+ },
+ {
+  "id": "356",
+  "name": "India",
+  "t": 3175552500
+ },
+ {
+  "id": "643",
+  "name": "Russia",
+  "t": 1788469600
+ },
+ {
+  "id": "392",
+  "name": "Japan",
+  "t": 969621440
+ },
+ {
+  "id": "364",
+  "name": "Iran",
+  "t": 842601800
+ },
+ {
+  "id": "360",
+  "name": "Indonesia",
+  "t": 791918400
+ },
+ {
+  "id": "682",
+  "name": "Saudi Arabia",
+  "t": 630764600
+ },
+ {
+  "id": "410",
+  "name": "South Korea",
+  "t": 584773300
+ },
+ {
+  "id": "276",
+  "name": "Germany",
+  "t": 573924900
+ },
+ {
+  "id": "124",
+  "name": "Canada",
+  "t": 540000300
+ },
+ {
+  "id": "076",
+  "name": "Brazil",
+  "t": 490743650
+ },
+ {
+  "id": "484",
+  "name": "Mexico",
+  "t": 471448060
+ },
+ {
+  "id": "792",
+  "name": "Turkey",
+  "t": 467814140
+ },
+ {
+  "id": "710",
+  "name": "South Africa",
+  "t": 466269570
+ },
+ {
+  "id": "036",
+  "name": "Australia",
+  "t": 384286240
+ },
+ {
+  "id": "704",
+  "name": "Vietnam",
+  "t": 357451070
+ },
+ {
+  "id": "826",
+  "name": "United Kingdom",
+  "t": 317546750
+ },
+ {
+  "id": "458",
+  "name": "Malaysia",
+  "t": 300173150
+ },
+ {
+  "id": "380",
+  "name": "Italy",
+  "t": 298490100
+ },
+ {
+  "id": "398",
+  "name": "Kazakhstan",
+  "t": 290751170
+ },
+ {
+  "id": "616",
+  "name": "Poland",
+  "t": 278477900
+ },
+ {
+  "id": "764",
+  "name": "Thailand",
+  "t": 264198510
+ },
+ {
+  "id": "158",
+  "name": "Taiwan",
+  "t": 262419780
+ },
+ {
+  "id": "250",
+  "name": "France",
+  "t": 261342320
+ },
+ {
+  "id": "368",
+  "name": "Iraq",
+  "t": 246199400
+ },
+ {
+  "id": "818",
+  "name": "Egypt",
+  "t": 240462080
+ },
+ {
+  "id": "784",
+  "name": "United Arab Emirates",
+  "t": 225302270
+ },
+ {
+  "id": "724",
+  "name": "Spain",
+  "t": 208652180
+ },
+ {
+  "id": "586",
+  "name": "Pakistan",
+  "t": 207505100
+ },
+ {
+  "id": "012",
+  "name": "Algeria",
+  "t": 202823200
+ },
+ {
+  "id": "032",
+  "name": "Argentina",
+  "t": 178963060
+ },
+ {
+  "id": "608",
+  "name": "Philippines",
+  "t": 174545470
+ },
+ {
+  "id": "804",
+  "name": "Ukraine",
+  "t": 134084776
+ },
+ {
+  "id": "566",
+  "name": "Nigeria",
+  "t": 132498050
+ },
+ {
+  "id": "860",
+  "name": "Uzbekistan",
+  "t": 122056800
+ },
+ {
+  "id": "528",
+  "name": "Netherlands",
+  "t": 115124890
+ },
+ {
+  "id": "414",
+  "name": "Kuwait",
+  "t": 111410230
+ },
+ {
+  "id": "170",
+  "name": "Colombia",
+  "t": 106288370
+ },
+ {
+  "id": "050",
+  "name": "Bangladesh",
+  "t": 104903384
+ },
+ {
+  "id": "862",
+  "name": "Venezuela",
+  "t": 102705600
+ },
+ {
+  "id": "634",
+  "name": "Qatar",
+  "t": 101229400
+ },
+ {
+  "id": "056",
+  "name": "Belgium",
+  "t": 85499460
+ },
+ {
+  "id": "512",
+  "name": "Oman",
+  "t": 85215960
+ },
+ {
+  "id": "795",
+  "name": "Turkmenistan",
+  "t": 77639530
+ },
+ {
+  "id": "203",
+  "name": "Czechia",
+  "t": 77221896
+ },
+ {
+  "id": "152",
+  "name": "Chile",
+  "t": 73950160
+ },
+ {
+  "id": "434",
+  "name": "Libya",
+  "t": 72416936
+ },
+ {
+  "id": "504",
+  "name": "Morocco",
+  "t": 68580780
+ },
+ {
+  "id": "604",
+  "name": "Peru",
+  "t": 68078410
+ },
+ {
+  "id": "642",
+  "name": "Romania",
+  "t": 64574264
+ },
+ {
+  "id": "408",
+  "name": "North Korea",
+  "t": 62473828
+ },
+ {
+  "id": "376",
+  "name": "Israel",
+  "t": 62143240
+ },
+ {
+  "id": "040",
+  "name": "Austria",
+  "t": 54826410
+ },
+ {
+  "id": "112",
+  "name": "Belarus",
+  "t": 54761600
+ },
+ {
+  "id": "300",
+  "name": "Greece",
+  "t": 53712536
+ },
+ {
+  "id": "702",
+  "name": "Singapore",
+  "t": 53710530
+ },
+ {
+  "id": "218",
+  "name": "Ecuador",
+  "t": 46128710
+ },
+ {
+  "id": "688",
+  "name": "Serbia",
+  "t": 43575120
+ },
+ {
+  "id": "496",
+  "name": "Mongolia",
+  "t": 41762588
+ },
+ {
+  "id": "752",
+  "name": "Sweden",
+  "t": 40045764
+ },
+ {
+  "id": "348",
+  "name": "Hungary",
+  "t": 39482350
+ },
+ {
+  "id": "048",
+  "name": "Bahrain",
+  "t": 39342510
+ },
+ {
+  "id": "031",
+  "name": "Azerbaijan",
+  "t": 39238060
+ },
+ {
+  "id": "578",
+  "name": "Norway",
+  "t": 36966000
+ },
+ {
+  "id": "620",
+  "name": "Portugal",
+  "t": 36096748
+ },
+ {
+  "id": "104",
+  "name": "Myanmar",
+  "t": 34708650
+ },
+ {
+  "id": "214",
+  "name": "Dominican Republic",
+  "t": 33572756
+ },
+ {
+  "id": "100",
+  "name": "Bulgaria",
+  "t": 32662162
+ },
+ {
+  "id": "372",
+  "name": "Ireland",
+  "t": 32639244
+ },
+ {
+  "id": "344",
+  "name": "Hong Kong",
+  "t": 32249244
+ },
+ {
+  "id": "780",
+  "name": "Trinidad and Tobago",
+  "t": 31603206
+ },
+ {
+  "id": "554",
+  "name": "New Zealand",
+  "t": 31436162
+ },
+ {
+  "id": "756",
+  "name": "Switzerland",
+  "t": 31334816
+ },
+ {
+  "id": "788",
+  "name": "Tunisia",
+  "t": 31299152
+ },
+ {
+  "id": "246",
+  "name": "Finland",
+  "t": 29902850
+ },
+ {
+  "id": "760",
+  "name": "Syria",
+  "t": 29427236
+ },
+ {
+  "id": "703",
+  "name": "Slovakia",
+  "t": 28744180
+ },
+ {
+  "id": "116",
+  "name": "Cambodia",
+  "t": 27323802
+ },
+ {
+  "id": "208",
+  "name": "Denmark",
+  "t": 27027414
+ },
+ {
+  "id": "400",
+  "name": "Jordan",
+  "t": 26599736
+ },
+ {
+  "id": "068",
+  "name": "Bolivia",
+  "t": 25833476
+ },
+ {
+  "id": "418",
+  "name": "Laos",
+  "t": 24157294
+ },
+ {
+  "id": "288",
+  "name": "Ghana",
+  "t": 23959852
+ },
+ {
+  "id": "024",
+  "name": "Angola",
+  "t": 23715412
+ },
+ {
+  "id": "192",
+  "name": "Cuba",
+  "t": 22892474
+ },
+ {
+  "id": "320",
+  "name": "Guatemala",
+  "t": 20926998
+ },
+ {
+  "id": "404",
+  "name": "Kenya",
+  "t": 20844004
+ },
+ {
+  "id": "144",
+  "name": "Sri Lanka",
+  "t": 19281868
+ },
+ {
+  "id": "070",
+  "name": "Bosnia and Herzegovina",
+  "t": 19245412
+ },
+ {
+  "id": "887",
+  "name": "Yemen",
+  "t": 19105830
+ },
+ {
+  "id": "834",
+  "name": "Tanzania",
+  "t": 18807510
+ },
+ {
+  "id": "191",
+  "name": "Croatia",
+  "t": 18253222
+ },
+ {
+  "id": "231",
+  "name": "Ethiopia",
+  "t": 17836566
+ },
+ {
+  "id": "384",
+  "name": "Cote d'Ivoire",
+  "t": 17219620
+ },
+ {
+  "id": "422",
+  "name": "Lebanon",
+  "t": 16702227
+ },
+ {
+  "id": "524",
+  "name": "Nepal",
+  "t": 15798360
+ },
+ {
+  "id": "716",
+  "name": "Zimbabwe",
+  "t": 15206697
+ },
+ {
+  "id": "686",
+  "name": "Senegal",
+  "t": 13633079
+ },
+ {
+  "id": "340",
+  "name": "Honduras",
+  "t": 13338504
+ },
+ {
+  "id": "440",
+  "name": "Lithuania",
+  "t": 12882299
+ },
+ {
+  "id": "705",
+  "name": "Slovenia",
+  "t": 12701686
+ },
+ {
+  "id": "268",
+  "name": "Georgia",
+  "t": 12349975
+ },
+ {
+  "id": "591",
+  "name": "Panama",
+  "t": 12295370
+ },
+ {
+  "id": "417",
+  "name": "Kyrgyzstan",
+  "t": 12281000
+ },
+ {
+  "id": "729",
+  "name": "Sudan",
+  "t": 12195206
+ },
+ {
+  "id": "762",
+  "name": "Tajikistan",
+  "t": 11541073
+ },
+ {
+  "id": "096",
+  "name": "Brunei",
+  "t": 10946395
+ },
+ {
+  "id": "004",
+  "name": "Afghanistan",
+  "t": 10741187
+ },
+ {
+  "id": "894",
+  "name": "Zambia",
+  "t": 10601587
+ },
+ {
+  "id": "188",
+  "name": "Costa Rica",
+  "t": 9372559
+ },
+ {
+  "id": "222",
+  "name": "El Salvador",
+  "t": 9288540
+ },
+ {
+  "id": "508",
+  "name": "Mozambique",
+  "t": 8601262
+ },
+ {
+  "id": "120",
+  "name": "Cameroon",
+  "t": 8581622
+ },
+ {
+  "id": "600",
+  "name": "Paraguay",
+  "t": 8520767
+ },
+ {
+  "id": "598",
+  "name": "Papua New Guinea",
+  "t": 8514880
+ },
+ {
+  "id": "072",
+  "name": "Botswana",
+  "t": 8457719
+ },
+ {
+  "id": "178",
+  "name": "Congo",
+  "t": 8144055
+ },
+ {
+  "id": "233",
+  "name": "Estonia",
+  "t": 8092589
+ },
+ {
+  "id": "388",
+  "name": "Jamaica",
+  "t": 8040723
+ },
+ {
+  "id": "204",
+  "name": "Benin",
+  "t": 7744207
+ },
+ {
+  "id": "858",
+  "name": "Uruguay",
+  "t": 7703132
+ },
+ {
+  "id": "051",
+  "name": "Armenia",
+  "t": 7664016
+ },
+ {
+  "id": "466",
+  "name": "Mali",
+  "t": 7349992
+ },
+ {
+  "id": "854",
+  "name": "Burkina Faso",
+  "t": 7253130
+ },
+ {
+  "id": "196",
+  "name": "Cyprus",
+  "t": 7134576
+ },
+ {
+  "id": "226",
+  "name": "Equatorial Guinea",
+  "t": 6873338
+ },
+ {
+  "id": "800",
+  "name": "Uganda",
+  "t": 6671936
+ },
+ {
+  "id": "442",
+  "name": "Luxembourg",
+  "t": 6525403
+ },
+ {
+  "id": "807",
+  "name": "North Macedonia",
+  "t": 6379278
+ },
+ {
+  "id": "428",
+  "name": "Latvia",
+  "t": 6299208
+ },
+ {
+  "id": "558",
+  "name": "Nicaragua",
+  "t": 6273266
+ },
+ {
+  "id": "498",
+  "name": "Moldova",
+  "t": 5616345
+ },
+ {
+  "id": "478",
+  "name": "Mauritania",
+  "t": 5208772
+ },
+ {
+  "id": "266",
+  "name": "Gabon",
+  "t": 4653395
+ },
+ {
+  "id": "008",
+  "name": "Albania",
+  "t": 4635603
+ },
+ {
+  "id": "180",
+  "name": "Democratic Republic of Congo",
+  "t": 4540060
+ },
+ {
+  "id": "480",
+  "name": "Mauritius",
+  "t": 4467554
+ },
+ {
+  "id": "324",
+  "name": "Guinea",
+  "t": 4413995
+ },
+ {
+  "id": "450",
+  "name": "Madagascar",
+  "t": 4204927
+ },
+ {
+  "id": "275",
+  "name": "Palestine",
+  "t": 4160283
+ },
+ {
+  "id": "328",
+  "name": "Guyana",
+  "t": 4029929
+ },
+ {
+  "id": "638",
+  "name": "Reunion",
+  "t": 3718389
+ },
+ {
+  "id": "352",
+  "name": "Iceland",
+  "t": 3676930
+ },
+ {
+  "id": "516",
+  "name": "Namibia",
+  "t": 3527651
+ },
+ {
+  "id": "562",
+  "name": "Niger",
+  "t": 3346060
+ },
+ {
+  "id": "768",
+  "name": "Togo",
+  "t": 2899358
+ },
+ {
+  "id": "728",
+  "name": "South Sudan",
+  "t": 2853699
+ },
+ {
+  "id": "740",
+  "name": "Suriname",
+  "t": 2664911
+ },
+ {
+  "id": "499",
+  "name": "Montenegro",
+  "t": 2647771
+ },
+ {
+  "id": "540",
+  "name": "New Caledonia",
+  "t": 2551072
+ },
+ {
+  "id": "044",
+  "name": "Bahamas",
+  "t": 2500075
+ },
+ {
+  "id": "148",
+  "name": "Chad",
+  "t": 2493421
+ },
+ {
+  "id": "462",
+  "name": "Maldives",
+  "t": 2413883
+ },
+ {
+  "id": "312",
+  "name": "Guadeloupe",
+  "t": 2096250
+ },
+ {
+  "id": "646",
+  "name": "Rwanda",
+  "t": 1960001
+ },
+ {
+  "id": "474",
+  "name": "Martinique",
+  "t": 1903219
+ },
+ {
+  "id": "454",
+  "name": "Malawi",
+  "t": 1811921
+ },
+ {
+  "id": "064",
+  "name": "Bhutan",
+  "t": 1810252
+ },
+ {
+  "id": "242",
+  "name": "Fiji",
+  "t": 1714518
+ },
+ {
+  "id": "470",
+  "name": "Malta",
+  "t": 1701042
+ },
+ {
+  "id": "694",
+  "name": "Sierra Leone",
+  "t": 1539580
+ },
+ {
+  "id": "531",
+  "name": "Curacao",
+  "t": 1529616
+ },
+ {
+  "id": "332",
+  "name": "Haiti",
+  "t": 1440380
+ },
+ {
+  "id": "052",
+  "name": "Barbados",
+  "t": 1323971
+ },
+ {
+  "id": "706",
+  "name": "Somalia",
+  "t": 1292308
+ },
+ {
+  "id": "748",
+  "name": "Eswatini",
+  "t": 1179892
+ },
+ {
+  "id": "258",
+  "name": "French Polynesia",
+  "t": 973156
+ },
+ {
+  "id": "446",
+  "name": "Macao",
+  "t": 952911
+ },
+ {
+  "id": "533",
+  "name": "Aruba",
+  "t": 881474
+ },
+ {
+  "id": "270",
+  "name": "Gambia",
+  "t": 851521
+ },
+ {
+  "id": "084",
+  "name": "Belize",
+  "t": 836737
+ },
+ {
+  "id": "430",
+  "name": "Liberia",
+  "t": 798562
+ },
+ {
+  "id": "426",
+  "name": "Lesotho",
+  "t": 767547
+ },
+ {
+  "id": "234",
+  "name": "Faroe Islands",
+  "t": 766026
+ },
+ {
+  "id": "534",
+  "name": "Sint Maarten (Dutch part)",
+  "t": 762956
+ },
+ {
+  "id": "232",
+  "name": "Eritrea",
+  "t": 745888
+ },
+ {
+  "id": "108",
+  "name": "Burundi",
+  "t": 742499
+ },
+ {
+  "id": "626",
+  "name": "East Timor",
+  "t": 652289
+ },
+ {
+  "id": "028",
+  "name": "Antigua and Barbuda",
+  "t": 640735
+ },
+ {
+  "id": "132",
+  "name": "Cape Verde",
+  "t": 631038
+ },
+ {
+  "id": "690",
+  "name": "Seychelles",
+  "t": 616059
+ },
+ {
+  "id": "262",
+  "name": "Djibouti",
+  "t": 612871
+ },
+ {
+  "id": "304",
+  "name": "Greenland",
+  "t": 606311
+ },
+ {
+  "id": "254",
+  "name": "French Guiana",
+  "t": 596026
+ },
+ {
+  "id": "090",
+  "name": "Solomon Islands",
+  "t": 566407
+ },
+ {
+  "id": "174",
+  "name": "Comoros",
+  "t": 552329
+ },
+ {
+  "id": "662",
+  "name": "Saint Lucia",
+  "t": 537032
+ },
+ {
+  "id": "060",
+  "name": "Bermuda",
+  "t": 514810
+ },
+ {
+  "id": "020",
+  "name": "Andorra",
+  "t": 452653
+ },
+ {
+  "id": "140",
+  "name": "Central African Republic",
+  "t": 445175
+ },
+ {
+  "id": "624",
+  "name": "Guinea-Bissau",
+  "t": 380143
+ },
+ {
+  "id": "796",
+  "name": "Turks and Caicos Islands",
+  "t": 374071
+ },
+ {
+  "id": "308",
+  "name": "Grenada",
+  "t": 369453
+ },
+ {
+  "id": "548",
+  "name": "Vanuatu",
+  "t": 277502
+ },
+ {
+  "id": "882",
+  "name": "Samoa",
+  "t": 273700
+ },
+ {
+  "id": "659",
+  "name": "Saint Kitts and Nevis",
+  "t": 259257
+ },
+ {
+  "id": "175",
+  "name": "Mayotte",
+  "t": 253988
+ },
+ {
+  "id": "670",
+  "name": "Saint Vincent and the Grenadines",
+  "t": 251850
+ },
+ {
+  "id": "585",
+  "name": "Palau",
+  "t": 231885
+ },
+ {
+  "id": "092",
+  "name": "British Virgin Islands",
+  "t": 181480
+ },
+ {
+  "id": "535",
+  "name": "Bonaire Sint Eustatius and Saba",
+  "t": 174073
+ },
+ {
+  "id": "212",
+  "name": "Dominica",
+  "t": 174073
+ },
+ {
+  "id": "584",
+  "name": "Marshall Islands",
+  "t": 155857
+ },
+ {
+  "id": "776",
+  "name": "Tonga",
+  "t": 155857
+ },
+ {
+  "id": "678",
+  "name": "Sao Tome and Principe",
+  "t": 152197
+ },
+ {
+  "id": "583",
+  "name": "Micronesia (country)",
+  "t": 152056
+ },
+ {
+  "id": "660",
+  "name": "Anguilla",
+  "t": 151851
+ },
+ {
+  "id": "438",
+  "name": "Liechtenstein",
+  "t": 114699
+ },
+ {
+  "id": "184",
+  "name": "Cook Islands",
+  "t": 83631
+ },
+ {
+  "id": "296",
+  "name": "Kiribati",
+  "t": 76028
+ },
+ {
+  "id": "666",
+  "name": "Saint Pierre and Miquelon",
+  "t": 62962
+ },
+ {
+  "id": "520",
+  "name": "Nauru",
+  "t": 60822
+ },
+ {
+  "id": "876",
+  "name": "Wallis and Futuna",
+  "t": 30411
+ },
+ {
+  "id": "500",
+  "name": "Montserrat",
+  "t": 22222
+ },
+ {
+  "id": "798",
+  "name": "Tuvalu",
+  "t": 11404
+ },
+ {
+  "id": "654",
+  "name": "Saint Helena",
+  "t": 11111
+ },
+ {
+  "id": "570",
+  "name": "Niue",
+  "t": 7603
+ },
+ {
+  "id": "010",
+  "name": "Antarctica",
+  "t": 0
+ },
+ {
+  "id": "162",
+  "name": "Christmas Island",
+  "t": 0
+ }
+]

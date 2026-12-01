@@ -1,0 +1,49 @@
+# Time ranges
+
+> Use time ranges (a Gantt chart) to show when each item started and ended, so lengths, overlaps and gaps are visible at once.
+
+- Data type: Over time (`time`) · standard
+- Example: **Since 1990 the Pacific has spent about half its months in El Niño or La Niña** (El Niño and La Niña episodes by the Oceanic Niño Index, January 1990 to September 2026)
+- How to read it: Each bar is one episode from its first to its last month; orange is El Niño, blue La Niña, and darker bars peaked stronger.
+
+## Use it when
+- each item has a start and an end
+- durations, overlaps or gaps between items matter
+- up to about 30 items
+
+## Avoid it when
+- items are single moments (use an event timeline)
+- hundreds of items (aggregate them)
+- only the totals matter (use bars)
+
+## Fields (data.json)
+- `episodes[].type` (category): El Niño or La Niña
+- `episodes[].start` (date): first month of the episode (centre month of the first season)
+- `episodes[].end` (date): last month of the episode
+- `episodes[].seasons` (number): overlapping three-month seasons in the episode
+- `episodes[].peak` (number): the strongest Oceanic Niño Index value, °C
+- `episodes[].ongoing` (category): true when the episode was still running in the latest data
+- `last` (date): the latest month in the data
+
+## Interactions, motion, sound
+- hover or tap a bar to read its dates, length and peak
+- Play steps through the episodes in order
+- Motion: Bars grow from their start month, one episode after another down the page.
+- Sound: A pop on hover, higher for El Niño than La Niña; a tick per episode while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "gantt",
+  "title": "Since 1990 the Pacific has spent about half its months in El Niño or La Niña",
+  "subtitle": "El Niño and La Niña episodes by the Oceanic Niño Index, January 1990 to September 2026",
+  "data": "/charts/gantt.data.json"
+}
+```
+
+## Source
+Oceanic Niño Index (ONI), 3-month running mean of ERSST.v5 Niño 3.4 anomalies, NOAA Climate Prediction Center (Public domain (NOAA data)), retrieved 2026-12-01: https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php
+
+Note: Episodes are found in the chart's data script with NOAA's rule: at least five overlapping seasons at or above +0.5 °C (El Niño) or at or below −0.5 °C (La Niña).
+
+Live: /charts/gantt · Manifest: /charts/gantt.json · Tags: gantt, time ranges, durations, climate, El Niño, ocean

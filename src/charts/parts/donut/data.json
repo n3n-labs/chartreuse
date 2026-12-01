@@ -1,0 +1,31 @@
+{
+ "thenYear": 1961,
+ "nowYear": 2024,
+ "parts": [
+  {
+   "animal": "Poultry",
+   "then": 8948943,
+   "now": 146150990
+  },
+  {
+   "animal": "Pig",
+   "then": 24747016,
+   "now": 125357200
+  },
+  {
+   "animal": "Beef and buffalo",
+   "then": 28753174,
+   "now": 77047340
+  },
+  {
+   "animal": "Sheep and goat",
+   "then": 6030749,
+   "now": 19281996
+  },
+  {
+   "animal": "Other",
+   "then": 1527000,
+   "now": 3461374
+  }
+ ]
+}

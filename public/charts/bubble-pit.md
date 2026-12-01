@@ -1,0 +1,49 @@
+# Bubble pit
+
+> Use a bubble pit to show sizes as bubbles readers can grab: each item is a bubble whose area is its value, and they tumble, stack and bump like real balls.
+
+- Data type: Physics and play (`play`) · standard
+- Example: **China and India alone have 2.3 billion people online** (Internet users in the 16 countries with the most, latest year (2024 or 2025); bubble area is people)
+- How to read it: Each bubble's area is the number of people online in one country, coloured by region; drag one to shove the others.
+
+## Use it when
+- a playful look at 5 to 20 sizes
+- the two or three biggest items dominate
+- a touch screen or a talk where people can play with the data
+
+## Avoid it when
+- readers must compare close values (use sorted bars)
+- positions should mean something (bubbles land where physics puts them)
+- more than about 25 items
+
+## Fields (data.json)
+- `world.users` (number): internet users worldwide
+- `world.year` (year): year of the world total
+- `countries[].country` (place): country
+- `countries[].users` (number): people using the internet
+- `countries[].year` (year): latest year with data
+
+## Interactions, motion, sound
+- drag or fling a bubble to bump the rest
+- hover or tap a bubble to read its users and world share
+- Play lights one country at a time
+- Drop again pours them back in
+- Motion: Bubbles drop into the pit and settle with Matter.js physics when the chart comes into view; dragging wakes the simulation, which goes back to sleep once everything is still.
+- Sound: A plink when bubbles bump, louder for harder knocks; a whoosh as they pour in; a pop when you grab one. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "bubble-pit",
+  "title": "China and India alone have 2.3 billion people online",
+  "subtitle": "Internet users in the 16 countries with the most, latest year (2024 or 2025); bubble area is people",
+  "data": "/charts/bubble-pit.data.json"
+}
+```
+
+## Source
+Number of people using the Internet, Our World in Data (International Telecommunication Union via World Bank) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/number-of-internet-users
+
+Note: Regions are added for colour only. China and India are 2025 estimates; the other countries are 2024.
+
+Live: /charts/bubble-pit · Manifest: /charts/bubble-pit.json · Tags: physics, Matter.js, bubbles, drag, size, internet, technology

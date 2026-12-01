@@ -1,0 +1,48 @@
+# Isotype rows
+
+> Use isotype rows to make counts countable: each pictogram stands for a fixed amount, repeated in rows, never stretched.
+
+- Data type: Parts of a whole (`parts`) · niche
+- Example: **Women have won 2% of physics Nobel Prizes and 19% of peace prizes** (Nobel Prizes awarded to people, by category and gender, 1901 to 2026; each figure is ten prizes)
+- How to read it: Each row is one prize; every figure is ten prizes, coloured for women, and a cut figure is the remainder.
+
+## Use it when
+- counts of people or things readers can picture
+- a few rows (2 to 8) compared by length
+- a share within each row matters (colour some figures)
+
+## Avoid it when
+- the amounts are huge or tiny (figures stop being countable)
+- precise comparison of close values
+- the thing counted has no natural pictogram
+
+## Fields (data.json)
+- `category` (category): the Nobel Prize
+- `women` (number): prizes awarded to women
+- `men` (number): prizes awarded to men
+- `through` (year): the last award year counted
+
+## Interactions, motion, sound
+- hover or tap a figure or a row to read the counts and share
+- Play steps through the prizes
+- Motion: Figures stamp in along each row, women first, like type set by hand.
+- Sound: A pop as each row's first woman appears, pitched by row; a pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "isotype",
+  "title": "Women have won 2% of physics Nobel Prizes and 19% of peace prizes",
+  "subtitle": "Nobel Prizes awarded to people, by category and gender, 1901 to 2026; each figure is ten prizes",
+  "data": "/charts/isotype.data.json"
+}
+```
+
+## Source
+Nobel Prize laureates (API v2.1), Nobel Prize Outreach (CC0 1.0), retrieved 2026-12-01: https://www.nobelprize.org/about/developer-zone-2/
+
+Note: Counts prizes, not people: Marie Curie counts twice. Organisations that won the peace prize are left out.
+
+Inspired by: [Isotype (International System of Typographic Picture Education)](https://en.wikipedia.org/wiki/Isotype_(picture_language)), Otto and Marie Neurath, Gerd Arntz (linked, not copied).
+
+Live: /charts/isotype · Manifest: /charts/isotype.json · Tags: isotype, pictogram, neurath, icons, nobel, science, gender, history, count

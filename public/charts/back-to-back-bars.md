@@ -1,0 +1,48 @@
+# Back-to-back bars
+
+> Use back-to-back bars (a population pyramid) to compare two groups across the same ordered categories, mirrored on a shared spine.
+
+- Data type: Compare (`compare`) · standard
+- Example: **Japan has three times as many people over 80 as under 5; Nigeria is its mirror image** (People by five-year age group and sex, 2023; switch between Japan and Nigeria)
+- How to read it: Men extend left and women right from the age labels in the middle, youngest at the bottom; each country has its own scale.
+
+## Use it when
+- two groups share the same ordered categories (ages, income bands, survey answers)
+- the shape of each side tells the story
+- comparing the two sides row by row
+
+## Avoid it when
+- more than two groups
+- the categories have no order
+- the exact difference between sides matters most (plot the difference)
+
+## Fields (data.json)
+- `Japan` (id): list of { age, men, women } for Japan, youngest first
+- `Nigeria` (id): list of { age, men, women } for Nigeria, youngest first
+- `age` (category): five-year age group
+- `men` (number): men in the group, people
+- `women` (number): women in the group, people
+
+## Interactions, motion, sound
+- hover or tap a row to read both sides and its share of everyone
+- the country chips switch the pyramid
+- Play climbs from the youngest to the oldest
+- Motion: Bars grow out from the spine, youngest first; switching country reshapes the pyramid in place.
+- Sound: A whoosh when the country changes; a pop pitched by age on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "back-to-back-bars",
+  "title": "Japan has three times as many people over 80 as under 5; Nigeria is its mirror image",
+  "subtitle": "People by five-year age group and sex, 2023; switch between Japan and Nigeria",
+  "data": "/charts/back-to-back-bars.data.json"
+}
+```
+
+## Source
+World Development Indicators: population by five-year age group and sex (SP.POP.xxxx.MA.5Y, SP.POP.xxxx.FE.5Y) and total population by sex, World Bank (from UN World Population Prospects) (CC BY 4.0), retrieved 2026-12-01: https://data.worldbank.org/indicator/SP.POP.0004.FE.5Y
+
+Note: Counts are the World Bank's share of each age group times the total by sex, so they are rounded estimates.
+
+Live: /charts/back-to-back-bars · Manifest: /charts/back-to-back-bars.json · Tags: population pyramid, back to back, butterfly chart, mirror, age, population, demography

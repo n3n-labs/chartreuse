@@ -1,0 +1,44 @@
+# One bar in colour
+
+> Use one bar in colour when the title is about a single item: grey out the rest so the eye goes straight to it.
+
+- Data type: Compare (`compare`) · standard
+- Example: **India eats less meat per person than any other G20 country** (Meat available for consumption, kilograms per person per year, G20 countries, 2024)
+- How to read it: Each bar is a country; only India is in colour, and the note says what its 8 kilograms a year means.
+
+## Use it when
+- the message is about one item among many
+- a slide or a post where the point must land in a second
+- the rest are context, not competitors
+
+## Avoid it when
+- several items matter equally (colour them by group)
+- the reader will want to compare the grey bars closely (use sorted bars)
+- the highlighted item is not visibly different
+
+## Fields (data.json)
+- `country` (place): a G20 country
+- `kg` (number): meat available for consumption, kg per person per year
+
+## Interactions, motion, sound
+- hover or tap a bar to read it against India
+- Play steps from most to least
+- Motion: The grey bars rise together; a beat later India's rises and takes its colour, then the arrow draws on.
+- Sound: A chime as the coloured bar arrives; a pop pitched by rank on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "highlight-bar",
+  "title": "India eats less meat per person than any other G20 country",
+  "subtitle": "Meat available for consumption, kilograms per person per year, G20 countries, 2024",
+  "data": "/charts/highlight-bar.data.json"
+}
+```
+
+## Source
+Meat supply per person (FAO Food Balances), Our World in Data (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/meat-supply-per-person
+
+Note: This is meat available to eat (supply), not what people actually ate; waste in shops and homes is not subtracted.
+
+Live: /charts/highlight-bar · Manifest: /charts/highlight-bar.json · Tags: highlight, one bar, annotation, bar chart, food, meat, diet

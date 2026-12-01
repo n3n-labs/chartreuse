@@ -1,0 +1,46 @@
+# Beeswarm
+
+> Use a beeswarm to show every item of a distribution as its own dot along one value axis, packed so none overlap.
+
+- Data type: Spread and odds (`spread`) · standard
+- Example: **A person in Qatar emits about 800 times the CO₂ of one in DR Congo** (CO₂ from fossil fuels and industry per person, tonnes, 2023; one dot per country, log scale)
+- How to read it: Each dot is a country placed at its emissions per person; dots stack up where many countries share a level.
+
+## Use it when
+- 30 to 300 items on one measure, where each item matters
+- you want the shape of the distribution and the names behind it
+- a colour can carry one grouping of up to six groups
+
+## Avoid it when
+- thousands of items (use a histogram or density)
+- exact comparison of two items (use bars)
+- the items have no identity worth hovering
+
+## Fields (data.json)
+- `year` (year): the year shown
+- `rows[].country` (place): the country
+- `rows[].continent` (category): its continent, sets the colour
+- `rows[].tonnes` (number): CO₂ emissions per person, tonnes
+
+## Interactions, motion, sound
+- hover or tap a dot to read the country
+- Play lights one continent at a time
+- Motion: The swarm bursts out from the median line and settles into place, low emitters first.
+- Sound: A whoosh as the swarm spreads; a soft pop on hover, pitched by continent. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "beeswarm",
+  "title": "A person in Qatar emits about 800 times the CO₂ of one in DR Congo",
+  "subtitle": "CO₂ from fossil fuels and industry per person, tonnes, 2023; one dot per country, log scale",
+  "data": "/charts/beeswarm.data.json"
+}
+```
+
+## Source
+Per capita CO₂ emissions, Our World in Data (Global Carbon Budget) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/co-emissions-per-capita
+
+Note: Territorial emissions from fossil fuels and cement; land use and imported goods are not counted. Continents follow Our World in Data's grouping.
+
+Live: /charts/beeswarm · Manifest: /charts/beeswarm.json · Tags: distribution, swarm, dots, climate, emissions, carbon, countries

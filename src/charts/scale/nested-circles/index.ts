@@ -1,0 +1,54 @@
+import * as d3 from "d3";
+import type { ChartRender } from "../../../lib/types";
+import { bind, dur } from "../../../lib/kit";
+
+type Row = { level: string; km3: number; note?: string };
+
+const render: ChartRender = (ctx) => {
+  const d = (ctx.data as Row[]).slice().sort((a, b) => b.km3 - a.km3);
+  const W = 600, H = 410, floor = H - 30, cx = 190, Rmax = 176, g = ctx.svg(W, H);
+  const nf = d3.format(",");
+  // each store gathered into one ball of water: diameter grows with the cube root of volume
+  const diam = (v: number) => Math.cbrt((6 * v) / Math.PI); // km
+  const r = (v: number) => (Rmax * diam(v)) / diam(d[0].km3);
+  const shade = (i: number) => `color-mix(in oklab, ${ctx.ink(0)} ${Math.round(22 + (i / (d.length - 1)) * 78)}%, var(--surface))`;
+  g.append("line").attr("x1", 6).attr("x2", W - 6).attr("y1", floor).attr("y2", floor).style("stroke", "var(--line)");
+  const C = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", cx).attr("cy", (v) => floor - r(v.km3)).attr("r", (v) => r(v.km3)).style("fill", (_v, i) => shade(i)).style("stroke", "var(--surface)").attr("stroke-width", 1);
+  // labels for the balls big enough to point at, on the left panel
+  const big = d.filter((v) => r(v.km3) > 10);
+  const ly = d3.range(big.length).map((i) => 40 + i * 42);
+  const lab = g.append("g").selectAll("g").data(big).join("g");
+  lab.append("path").attr("d", (v, i) => { const tx = cx + 8, ty = floor - 2 * r(v.km3); return i === 0 ? "" : `M${tx},${ty}C${tx + 60},${ty} ${cx + Rmax - 40},${ly[i] - 4} ${cx + Rmax + 6},${ly[i] - 4}`; }).style("fill", "none").style("stroke", "var(--muted)").attr("stroke-width", 0.8);
+  lab.append("text").attr("class", "lab").attr("x", (_v, i) => (i === 0 ? cx : cx + Rmax + 10)).attr("y", (_v, i) => (i === 0 ? floor - 2 * Rmax + 22 : ly[i])).attr("text-anchor", (_v, i) => (i === 0 ? "middle" : "start")).style("font-weight", 700).style("font-size", "11.5px")
+    .style("fill", (_v, i) => (i === 0 ? "var(--surface)" : null)).text((v) => v.level);
+  lab.append("text").attr("class", "v").attr("x", (_v, i) => (i === 0 ? cx : cx + Rmax + 10)).attr("y", (_v, i) => (i === 0 ? floor - 2 * Rmax + 37 : ly[i] + 14)).attr("text-anchor", (_v, i) => (i === 0 ? "middle" : "start")).style("font-size", "10.5px")
+    .style("fill", (_v, i) => (i === 0 ? "var(--surface)" : null)).text((v) => `a ball ${nf(Math.round(diam(v.km3)))} km wide`);
+  // a magnifier for the smallest balls, ten times closer
+  const Z = 10, mx = 482, mR = 80, my = floor - mR - 8;
+  const small = d.filter((v) => r(v.km3) <= 10);
+  const mid = `nc-${Math.round(Math.random() * 1e9)}`;
+  g.append("clipPath").attr("id", mid).append("circle").attr("cx", mx).attr("cy", my).attr("r", mR);
+  g.append("circle").attr("cx", mx).attr("cy", my).attr("r", mR).style("fill", "var(--hl)");
+  const mfloor = my + mR - 10;
+  const M = g.append("g").attr("clip-path", `url(#${mid})`).selectAll("circle").data(small).join("circle").attr("cx", mx - 24).attr("cy", (v) => mfloor - r(v.km3) * Z).attr("r", (v) => r(v.km3) * Z)
+    .style("fill", (v) => shade(d.indexOf(v))).style("stroke", "var(--surface)").attr("stroke-width", 1);
+  g.append("circle").attr("cx", mx).attr("cy", my).attr("r", mR).style("fill", "none").style("stroke", "var(--fg-2)").attr("stroke-width", 2);
+  g.append("line").attr("x1", mx + mR * 0.7).attr("y1", my + mR * 0.7).attr("x2", mx + mR * 0.7 + 22).attr("y2", my + mR * 0.7 + 22).style("stroke", "var(--fg-2)").attr("stroke-width", 5).attr("stroke-linecap", "round");
+  g.append("text").attr("class", "lab").attr("x", mx).attr("y", my - mR - 8).attr("text-anchor", "middle").style("font-size", "11px").style("font-weight", 700).text(`the smallest, ${Z}× closer`);
+  const mlab = g.append("g").selectAll("g").data(small).join("g").attr("transform", (v, i) => `translate(${mx - 24 + r(v.km3) * Z + 6},${mfloor - 2 * r(v.km3) * Z + 10 + i * 4})`);
+  mlab.append("text").attr("class", "lab").style("font-size", "10.5px").style("font-weight", 700).style("paint-order", "stroke").style("stroke", "var(--hl)").style("stroke-width", "3px").text((v) => v.level);
+  mlab.append("text").attr("class", "v").attr("y", 12).style("font-size", "10px").style("paint-order", "stroke").style("stroke", "var(--hl)").style("stroke-width", "3px").text((v) => `${nf(Math.round(diam(v.km3)))} km`);
+  // a dashed pointer from the magnifier to where the small balls sit
+  g.append("path").attr("d", `M${cx + 4},${floor - 6}C${cx + 120},${floor + 4} ${mx - mR - 40},${floor} ${mx - mR + 4},${my + 30}`).style("fill", "none").style("stroke", "var(--muted)").attr("stroke-dasharray", "2 4");
+
+  const info = (v: Row) => ({ label: v.level, value: `${nf(v.km3)} km³`, note: `a ball ${nf(Math.round(diam(v.km3)))} km wide · ${((v.km3 / d[0].km3) * 100).toPrecision(2)}% of all water` });
+  bind(ctx, C, info, (v) => d.indexOf(v));
+  bind(ctx, M, info, (v) => d.indexOf(v));
+  ctx.play(d.length, (i) => { C.style("opacity", (_v, j) => (j === i ? 1 : 0.3)); M.style("opacity", (v) => (d.indexOf(v) === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((v) => v.level));
+  // the balls grow from the floor, biggest first, then the magnifier focuses
+  ctx.onEnter(() => {
+    C.attr("r", 0).attr("cy", floor).transition().delay((_v, i) => i * 220).duration(dur(ctx, 800)).ease(d3.easeBackOut.overshoot(1.2)).attr("r", (v) => r(v.km3)).attr("cy", (v) => floor - r(v.km3)).on("start", (_v, i) => ctx.sound.plink(0.3 + i * 0.1));
+    M.attr("r", 0).attr("cy", mfloor).transition().delay(dur(ctx, 1600)).duration(dur(ctx, 700)).ease(d3.easeCubicOut).attr("r", (v) => r(v.km3) * Z).attr("cy", (v) => mfloor - r(v.km3) * Z);
+  });
+};
+export default render;

@@ -1,0 +1,26 @@
+{
+  "id": "sentiment-strip",
+  "name": "Sentiment strip",
+  "family": "text",
+  "kind": "standard",
+  "summary": "Use a sentiment strip to show how the mood of a text moves from start to end: every sentence as a thin bar, coloured by its sentiment score.",
+  "title": "A Christmas Carol is gloomiest in its first stave and brightest in its last",
+  "subtitle": "Every sentence of Dickens's A Christmas Carol (1843), scored with the AFINN word list",
+  "howToRead": "Each stave is a strip read left to right; each bar is one sentence, as wide as its words and coloured by whether its words lean warm or dark; the line is the running mood.",
+  "useWhen": ["you want the arc of a long text: a novel, a speech, a transcript", "where the mood shifts matters more than any one sentence", "the text has parts (chapters, acts) to compare"],
+  "avoidWhen": ["precise sentiment matters (word lists miss irony and negation)", "the text is a few sentences (show the text itself)", "the language is not covered by the word list"],
+  "fields": [
+    { "name": "staves", "type": "category", "description": "the five parts of the book" },
+    { "name": "columns", "type": "text", "description": "the order of values in each sentence row" },
+    { "name": "sentences[][0] stave", "type": "id", "description": "which stave the sentence is in" },
+    { "name": "sentences[][1] score", "type": "number", "description": "sum of AFINN scores of its words (negative is darker)" },
+    { "name": "sentences[][2] words", "type": "number", "description": "number of words; sets the bar's width" },
+    { "name": "sentences[][3] text", "type": "text", "description": "the sentence's opening words" }
+  ],
+  "interactions": ["hover or tap a bar to read the sentence and its score", "Play steps through the staves and plays each one's mood as a short melody"],
+  "motion": "The sentences fill in left to right, stave by stave, as if the book were being read; then the mood line draws on.",
+  "sound": "A whoosh as the book fills in; a pop on hover, higher for warmer sentences; each stave's mood as notes while playing.",
+  "tags": ["sentiment", "text", "mood", "novel", "Dickens", "literature", "story arc", "reading"],
+  "source": { "title": "A Christmas Carol by Charles Dickens (eBook #46); AFINN-165 sentiment lexicon", "publisher": "Project Gutenberg; Finn Årup Nielsen", "url": "https://www.gutenberg.org/ebooks/46", "license": "Public domain (text); Apache 2.0 (AFINN lexicon)", "retrieved": "2026-12-01" },
+  "note": "Scores count words, not meaning: \"not happy\" scores as happy. Sentences under three words are left out. The lexicon is at https://github.com/fnielsen/afinn."
+}

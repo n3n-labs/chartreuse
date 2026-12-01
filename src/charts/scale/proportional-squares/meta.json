@@ -1,0 +1,55 @@
+{
+  "id": "proportional-squares",
+  "name": "Proportional squares",
+  "family": "scale",
+  "kind": "standard",
+  "summary": "Use proportional squares to compare amounts as squares sharing one corner, so each area can be seen inside the next.",
+  "title": "Oil, coal and gas still supplied 87% of the world's energy in 2024",
+  "subtitle": "World primary energy by source, 2024, terawatt-hours (substitution method)",
+  "howToRead": "Each square's area is one source's energy, all sharing the bottom-left corner; fossil fuels are the three biggest.",
+  "useWhen": [
+    "a few amounts of very different size",
+    "parts that readers should see nested inside the biggest",
+    "squares fit the layout better than circles"
+  ],
+  "avoidWhen": [
+    "close values (use bars)",
+    "more than about 10 items",
+    "parts must sum visibly to a whole (use a treemap or waffle)"
+  ],
+  "fields": [
+    {
+      "name": "source",
+      "type": "category",
+      "description": "energy source"
+    },
+    {
+      "name": "twh",
+      "type": "number",
+      "description": "primary energy, TWh"
+    }
+  ],
+  "interactions": [
+    "hover or tap a square or label to read the source's energy and share",
+    "Play steps from the smallest source to the largest"
+  ],
+  "motion": "Squares unfold from the shared corner, smallest first.",
+  "sound": "A tick as each square unfolds; a pop on hover.",
+  "tags": [
+    "proportional squares",
+    "area",
+    "energy",
+    "fossil fuels",
+    "renewables",
+    "climate",
+    "scale"
+  ],
+  "source": {
+    "title": "Energy consumption by source",
+    "publisher": "Our World in Data (Energy Institute Statistical Review of World Energy (2025))",
+    "url": "https://ourworldindata.org/grapher/energy-consumption-by-source-and-country",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Non-fossil electricity is counted with the substitution method: the fossil input it would take to make the same power."
+}

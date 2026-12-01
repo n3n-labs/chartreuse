@@ -1,0 +1,60 @@
+import * as d3 from "d3";
+import type { ChartRender } from "../../../lib/types";
+import { bind, dur } from "../../../lib/kit";
+
+type Row = { age: string; men: number; women: number };
+type Data = Record<string, Row[]>;
+
+const render: ChartRender = (ctx) => {
+  const data = ctx.data as Data;
+  const names = Object.keys(data);
+  let cur = names[0];
+  const ages = data[cur].map((r) => r.age);
+  const RH = 19, top = 40, mid = 300, gapW = 25, W = 600, H = top + ages.length * RH + 30, g = ctx.svg(W, H);
+  const span = mid - gapW - 30;
+  const x = d3.scaleLinear().range([0, span]);
+  const yOf = (i: number) => top + (ages.length - 1 - i) * RH; // oldest at the top
+  g.append("text").attr("class", "lab").attr("x", mid - gapW).attr("y", 18).attr("text-anchor", "end").style("font-size", "13px").style("font-weight", 700).style("fill", ctx.ink(0)).text("Men");
+  g.append("text").attr("class", "lab").attr("x", mid + gapW).attr("y", 18).style("font-size", "13px").style("font-weight", 700).style("fill", ctx.ink(1)).text("Women");
+  const title = g.append("text").attr("class", "big").attr("x", 8).attr("y", 26).style("font-size", "22px");
+  const axis = g.append("g");
+  // age labels in the spine
+  ages.forEach((a, i) => g.append("text").attr("class", "v").attr("x", mid).attr("y", yOf(i) + RH / 2 + 3).attr("text-anchor", "middle").style("font-size", "9.5px").style("fill", "var(--muted)").text(a));
+  const row = g.selectAll("g.r").data(ages).join("g").attr("class", "r").attr("transform", (_a, i) => `translate(0,${yOf(i)})`);
+  row.append("rect").attr("x", 0).attr("width", W).attr("height", RH).style("fill", "transparent");
+  const men = row.append("rect").attr("y", 1.5).attr("height", RH - 3).attr("rx", 2).style("fill", ctx.ink(0));
+  const women = row.append("rect").attr("x", mid + gapW).attr("y", 1.5).attr("height", RH - 3).attr("rx", 2).style("fill", ctx.ink(1));
+  const at = (i: number) => data[cur][i];
+  const draw = (T = 0) => {
+    const rs = data[cur];
+    x.domain([0, d3.max(rs, (r) => Math.max(r.men, r.women))! * 1.05]).nice();
+    const tr = (s: any) => (T ? s.transition().duration(T).delay((_a: any, i: number) => i * 18).ease(d3.easeCubicInOut) : s);
+    tr(men).attr("x", (_a: string, i: number) => mid - gapW - x(rs[i].men)).attr("width", (_a: string, i: number) => x(rs[i].men));
+    tr(women).attr("width", (_a: string, i: number) => x(rs[i].women));
+    title.text(cur);
+    axis.selectAll("*").remove();
+    const ticks = x.ticks(3).filter((t) => t > 0);
+    ticks.forEach((t) => [mid - gapW - x(t), mid + gapW + x(t)].forEach((px) => {
+      axis.append("line").attr("x1", px).attr("x2", px).attr("y1", top).attr("y2", H - 24).style("stroke", "var(--grid)").attr("stroke-dasharray", "2 4");
+      axis.append("text").attr("class", "v").attr("x", px).attr("y", H - 10).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(`${t / 1e6}m`);
+    }));
+    axis.lower();
+  };
+  draw();
+  const info = (i: number) => { const r = at(i); const tot = d3.sum(data[cur], (q) => q.men + q.women); return { label: `${cur}, ages ${r.age}`, value: `${ctx.fmt(r.men)} men · ${ctx.fmt(r.women)} women`, note: `${(((r.men + r.women) / tot) * 100).toFixed(1)}% of everyone` }; };
+  bind(ctx, row, (a) => info(ages.indexOf(a)), (a) => ages.indexOf(a));
+  row.on("pointerenter.f", function () { row.style("opacity", 0.4); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));
+  const btn = names.map((n) => ctx.button(n, () => {
+    if (n === cur) return;
+    cur = n; btn.forEach((b, j) => b.setAttribute("aria-pressed", String(names[j] === n)));
+    draw(dur(ctx, 800)); ctx.sound.whoosh();
+  }, n === cur));
+  // Play climbs the pyramid from babies to the oldest
+  ctx.play(ages.length, (i) => { row.style("opacity", (_a, j) => (j === i ? 1 : 0.3)); ctx.detail(info(i)); }, ages.map((a) => `ages ${a}`));
+  ctx.onEnter(() => {
+    men.attr("x", mid - gapW).attr("width", 0).transition().duration(dur(ctx, 700)).delay((_a, i) => i * 40).ease(d3.easeCubicOut)
+      .attr("x", (_a, i) => mid - gapW - x(at(i).men)).attr("width", (_a, i) => x(at(i).men));
+    women.attr("width", 0).transition().duration(dur(ctx, 700)).delay((_a, i) => i * 40).ease(d3.easeCubicOut).attr("width", (_a, i) => x(at(i).women));
+  });
+};
+export default render;

@@ -1,0 +1,46 @@
+# Reveal wipe
+
+> Use a reveal wipe to hold back one answer behind a curtain, so readers pause and guess before the real value appears.
+
+- Data type: Story mechanics (`story`) · standard
+- Example: **Only 9% of the world's plastic waste is recycled** (What happened to the world's plastic waste in 2019, % of 353 million tonnes)
+- How to read it: Drag the curtain to the right, or press Reveal, to uncover how the world's plastic waste ends up.
+
+## Use it when
+- the answer is a single surprising share or number
+- you present live and want a beat of suspense
+- a social clip needs a reveal moment
+
+## Avoid it when
+- readers need the answer at a glance (reports, dashboards)
+- nothing about the value is surprising
+- the chart will be printed
+
+## Fields (data.json)
+- `year` (year): the year of the estimate
+- `fates[].fate` (category): what happened to the waste
+- `fates[].tonnes` (number): tonnes of plastic waste
+
+## Interactions, motion, sound
+- drag the curtain handle to wipe
+- Reveal wipes it for you; Close pulls it back
+- hover or tap a part of the bar to read its tonnes
+- Motion: A striped curtain slides off the bar from left to right; each share counts up as it is uncovered.
+- Sound: A whoosh as the curtain moves and a chime when the recycled share appears. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "reveal-wipe",
+  "title": "Only 9% of the world's plastic waste is recycled",
+  "subtitle": "What happened to the world's plastic waste in 2019, % of 353 million tonnes",
+  "data": "/charts/reveal-wipe.data.json"
+}
+```
+
+## Source
+Global plastic waste by fate, Our World in Data (OECD Global Plastics Outlook) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/plastic-fate
+
+Note: Mismanaged waste includes plastic that is littered, dumped or burned in the open.
+
+Live: /charts/reveal-wipe · Manifest: /charts/reveal-wipe.json · Tags: reveal, wipe, curtain, suspense, share, plastic, recycling, waste

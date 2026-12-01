@@ -1,0 +1,49 @@
+# Galton board
+
+> Use a Galton board to build a histogram one item at a time: each ball bounces down the pegs into its bin, so the shape of the distribution grows in front of the reader.
+
+- Data type: Physics and play (`play`) · niche
+- Example: **In half the world's countries, a newborn can expect to live past 75** (Life expectancy at birth, 2023; 236 countries and territories in two-year bins)
+- How to read it: Each ball is one country, landing in the bin for its life expectancy; the dashed line is the median.
+
+## Use it when
+- showing how one measure is spread across 50 to 500 items
+- explaining what a distribution is to a general audience
+- each item is worth naming on hover
+
+## Avoid it when
+- you need the exact shape of a smooth distribution (use a density or histogram)
+- more than about 500 items
+- readers might take the bouncing for real chance: the balls are steered to their true bins
+
+## Fields (data.json)
+- `year` (year): the year of the estimates
+- `countries[].country` (place): country or territory
+- `countries[].value` (number): life expectancy at birth, years
+
+## Interactions, motion, sound
+- hover or tap a ball to read the country
+- hover a bin for its range and count
+- Play lights one bin at a time
+- Drop again replays the board
+- Motion: Balls are released in a random order and bounce peg by peg down a path that makes exactly the right number of right turns to reach their bin, then drop onto the pile.
+- Sound: A soft plink as balls land, pitched by bin; a chime when the last ball lands. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "galton-board",
+  "title": "In half the world's countries, a newborn can expect to live past 75",
+  "subtitle": "Life expectancy at birth, 2023; 236 countries and territories in two-year bins",
+  "data": "/charts/galton-board.data.json"
+}
+```
+
+## Source
+Life expectancy at birth, Our World in Data (UN World Population Prospects 2024) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/life-expectancy
+
+Note: The bounces are drawn, not random: each ball's left and right turns are shuffled but always add up to its country's real bin.
+
+Inspired by: [Galton board](https://en.wikipedia.org/wiki/Galton_board), Francis Galton (1889) (linked, not copied).
+
+Live: /charts/galton-board · Manifest: /charts/galton-board.json · Tags: Galton board, bean machine, histogram, distribution, life expectancy, health

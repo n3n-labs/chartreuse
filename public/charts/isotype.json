@@ -1,0 +1,72 @@
+{
+  "id": "isotype",
+  "name": "Isotype rows",
+  "family": "parts",
+  "kind": "niche",
+  "summary": "Use isotype rows to make counts countable: each pictogram stands for a fixed amount, repeated in rows, never stretched.",
+  "title": "Women have won 2% of physics Nobel Prizes and 19% of peace prizes",
+  "subtitle": "Nobel Prizes awarded to people, by category and gender, 1901 to 2026; each figure is ten prizes",
+  "howToRead": "Each row is one prize; every figure is ten prizes, coloured for women, and a cut figure is the remainder.",
+  "useWhen": [
+    "counts of people or things readers can picture",
+    "a few rows (2 to 8) compared by length",
+    "a share within each row matters (colour some figures)"
+  ],
+  "avoidWhen": [
+    "the amounts are huge or tiny (figures stop being countable)",
+    "precise comparison of close values",
+    "the thing counted has no natural pictogram"
+  ],
+  "fields": [
+    {
+      "name": "category",
+      "type": "category",
+      "description": "the Nobel Prize"
+    },
+    {
+      "name": "women",
+      "type": "number",
+      "description": "prizes awarded to women"
+    },
+    {
+      "name": "men",
+      "type": "number",
+      "description": "prizes awarded to men"
+    },
+    {
+      "name": "through",
+      "type": "year",
+      "description": "the last award year counted"
+    }
+  ],
+  "interactions": [
+    "hover or tap a figure or a row to read the counts and share",
+    "Play steps through the prizes"
+  ],
+  "motion": "Figures stamp in along each row, women first, like type set by hand.",
+  "sound": "A pop as each row's first woman appears, pitched by row; a pop on hover.",
+  "tags": [
+    "isotype",
+    "pictogram",
+    "neurath",
+    "icons",
+    "nobel",
+    "science",
+    "gender",
+    "history",
+    "count"
+  ],
+  "source": {
+    "title": "Nobel Prize laureates (API v2.1)",
+    "publisher": "Nobel Prize Outreach",
+    "url": "https://www.nobelprize.org/about/developer-zone-2/",
+    "license": "CC0 1.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Counts prizes, not people: Marie Curie counts twice. Organisations that won the peace prize are left out.",
+  "reference": {
+    "title": "Isotype (International System of Typographic Picture Education)",
+    "author": "Otto and Marie Neurath, Gerd Arntz",
+    "url": "https://en.wikipedia.org/wiki/Isotype_(picture_language)"
+  }
+}

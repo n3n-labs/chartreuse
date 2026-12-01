@@ -1,0 +1,154 @@
+[
+ {
+  "food": "Apples",
+  "kgCO2e": 0.43
+ },
+ {
+  "food": "Bananas",
+  "kgCO2e": 0.86
+ },
+ {
+  "food": "Barley",
+  "kgCO2e": 1.18
+ },
+ {
+  "food": "Beef (beef herd)",
+  "kgCO2e": 99.48
+ },
+ {
+  "food": "Beef (dairy herd)",
+  "kgCO2e": 33.3
+ },
+ {
+  "food": "Beet Sugar",
+  "kgCO2e": 1.81
+ },
+ {
+  "food": "Berries & Grapes",
+  "kgCO2e": 1.53
+ },
+ {
+  "food": "Brassicas",
+  "kgCO2e": 0.51
+ },
+ {
+  "food": "Cane Sugar",
+  "kgCO2e": 3.2
+ },
+ {
+  "food": "Cassava",
+  "kgCO2e": 1.32
+ },
+ {
+  "food": "Cheese",
+  "kgCO2e": 23.88
+ },
+ {
+  "food": "Citrus Fruit",
+  "kgCO2e": 0.39
+ },
+ {
+  "food": "Coffee",
+  "kgCO2e": 28.53
+ },
+ {
+  "food": "Dark Chocolate",
+  "kgCO2e": 46.65
+ },
+ {
+  "food": "Eggs",
+  "kgCO2e": 4.67
+ },
+ {
+  "food": "Fish (farmed)",
+  "kgCO2e": 13.63
+ },
+ {
+  "food": "Groundnuts",
+  "kgCO2e": 3.23
+ },
+ {
+  "food": "Lamb & Mutton",
+  "kgCO2e": 39.72
+ },
+ {
+  "food": "Maize",
+  "kgCO2e": 1.7
+ },
+ {
+  "food": "Milk",
+  "kgCO2e": 3.15
+ },
+ {
+  "food": "Nuts",
+  "kgCO2e": 0.43
+ },
+ {
+  "food": "Oatmeal",
+  "kgCO2e": 2.48
+ },
+ {
+  "food": "Onions & Leeks",
+  "kgCO2e": 0.5
+ },
+ {
+  "food": "Other Fruit",
+  "kgCO2e": 1.05
+ },
+ {
+  "food": "Other Pulses",
+  "kgCO2e": 1.79
+ },
+ {
+  "food": "Other Vegetables",
+  "kgCO2e": 0.53
+ },
+ {
+  "food": "Peas",
+  "kgCO2e": 0.98
+ },
+ {
+  "food": "Pig Meat",
+  "kgCO2e": 12.31
+ },
+ {
+  "food": "Potatoes",
+  "kgCO2e": 0.46
+ },
+ {
+  "food": "Poultry Meat",
+  "kgCO2e": 9.87
+ },
+ {
+  "food": "Prawns (farmed)",
+  "kgCO2e": 26.87
+ },
+ {
+  "food": "Rice",
+  "kgCO2e": 4.45
+ },
+ {
+  "food": "Root Vegetables",
+  "kgCO2e": 0.43
+ },
+ {
+  "food": "Soy milk",
+  "kgCO2e": 0.98
+ },
+ {
+  "food": "Tofu",
+  "kgCO2e": 3.16
+ },
+ {
+  "food": "Tomatoes",
+  "kgCO2e": 2.09
+ },
+ {
+  "food": "Wheat & Rye",
+  "kgCO2e": 1.57
+ },
+ {
+  "food": "Wine",
+  "kgCO2e": 1.79
+ }
+]

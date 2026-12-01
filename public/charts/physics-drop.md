@@ -1,0 +1,49 @@
+# Physics drop
+
+> Use a physics drop to count things into groups: one ball per item falls into its group's bin, so the piles are the totals and every ball can be read.
+
+- Data type: Physics and play (`play`) · standard
+- Example: **Only 70 of 1,036 Nobel laureates have been women** (Nobel Prize laureates by prize, 1901–2026; one ball per award to a person or organisation)
+- How to read it: Each ball is one laureate, dropped in award order into its prize's bin; the blue balls are women.
+
+## Use it when
+- counting individual items into 2 to 6 groups
+- each item is worth reading on its own (a name, a date)
+- the size of the piles and one highlighted kind tell the story
+
+## Avoid it when
+- more than about 1,500 items (aggregate first)
+- you need exact comparisons of close totals (use bars)
+- the items have no natural groups
+
+## Fields (data.json)
+- `categories` (category): the six Nobel Prize categories, in bin order
+- `laureates[0]` (text): laureate's name
+- `laureates[1]` (year): award year
+- `laureates[2]` (id): index into categories
+- `laureates[3]` (category): w (woman), m (man) or o (organisation)
+
+## Interactions, motion, sound
+- hover or tap a ball to read the laureate, prize and year
+- hover a bin's label for its totals
+- Play fills the bins decade by decade
+- Drop again replays the simulation
+- Motion: A Matter.js simulation drops the balls in award order, so the year counter runs from 1901 as the piles grow; the balls settle and the engine stops.
+- Sound: A soft plink every forty balls as they fall, a chime when the piles settle, a pop on hover pitched by prize. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "physics-drop",
+  "title": "Only 70 of 1,036 Nobel laureates have been women",
+  "subtitle": "Nobel Prize laureates by prize, 1901–2026; one ball per award to a person or organisation",
+  "data": "/charts/physics-drop.data.json"
+}
+```
+
+## Source
+Nobel Prize API v2.1: nobelPrizes and laureates, Nobel Prize Outreach (CC0 1.0), retrieved 2026-12-01: https://api.nobelprize.org/2.1/nobelPrizes
+
+Note: A laureate who won twice (Marie Curie, Linus Pauling, John Bardeen, Frederick Sanger, the Red Cross, UNHCR) is one ball per award. Economics is the Sveriges Riksbank Prize, awarded since 1969.
+
+Live: /charts/physics-drop · Manifest: /charts/physics-drop.json · Tags: physics, Matter.js, unit chart, counts, groups, Nobel Prize, gender, history

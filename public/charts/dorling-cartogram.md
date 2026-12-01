@@ -1,0 +1,43 @@
+# Dorling cartogram
+
+> Use a Dorling cartogram to redraw countries as circles sized by a total, kept near their place on the map.
+
+- Data type: Maps (`maps`) · standard
+- Example: **China made more solar power than the next eight countries combined** (Electricity generated from solar, 2024, terawatt-hours; countries making at least 0.5 TWh)
+- How to read it: Each circle is a country near its real position; its area is the solar electricity it generated in 2024.
+
+## Use it when
+- a total per country, where land area would mislead
+- a world-scale picture of who has how much
+- 10 to 150 places
+
+## Avoid it when
+- readers must find countries by exact shape (use a choropleth)
+- values are rates (use a choropleth)
+- exact comparisons matter (use sorted bars)
+
+## Fields (data.json)
+- `id` (id): ISO 3166-1 numeric code
+- `name` (place): the country
+- `twh` (number): solar generation, TWh
+
+## Interactions, motion, sound
+- hover or tap a circle to read the country's solar output and share
+- Play steps through the ten biggest producers
+- Motion: The map fades as each country swells from its own centre into a circle and nudges its neighbours aside.
+- Sound: A pop on hover, pitched by rank; a whoosh as the circles grow. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "dorling-cartogram",
+  "title": "China made more solar power than the next eight countries combined",
+  "subtitle": "Electricity generated from solar, 2024, terawatt-hours; countries making at least 0.5 TWh",
+  "data": "/charts/dorling-cartogram.data.json"
+}
+```
+
+## Source
+Solar power generation, Our World in Data (Ember; Energy Institute Statistical Review of World Energy) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/solar-energy-consumption
+
+Live: /charts/dorling-cartogram · Manifest: /charts/dorling-cartogram.json · Tags: cartogram, Dorling, solar, electricity, energy, renewables, circles

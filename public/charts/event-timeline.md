@@ -1,0 +1,47 @@
+# Event timeline
+
+> Use an event timeline to place dated events on one line, so clusters, gaps and order are clear and every event keeps its label.
+
+- Data type: Over time (`time`) · standard
+- Example: **Only 17 earthquakes since 1900 reached magnitude 8.5, and Chile's in 1960 is still the strongest** (Earthquakes of magnitude 8.5 or more worldwide, 1900 to 2026)
+- How to read it: Each dot is one earthquake on a line running down through time; bigger dots are stronger quakes.
+
+## Use it when
+- a handful to a few dozen dated events
+- clusters and quiet gaps are part of the story
+- each event needs its own label
+
+## Avoid it when
+- events have durations (use time ranges)
+- hundreds of events (use a histogram or a calendar)
+- the values matter more than the dates
+
+## Fields (data.json)
+- `date` (date): the day of the earthquake (UTC)
+- `mag` (number): moment magnitude
+- `place` (place): the USGS name for the location
+- `lat` (number): latitude of the epicentre
+- `lon` (number): longitude of the epicentre
+
+## Interactions, motion, sound
+- hover or tap an event to read its date, magnitude and energy
+- Play walks through the quakes in order, each with a ripple
+- Motion: Dots drop onto the line in order with a little bounce; the very largest send out a ripple.
+- Sound: A plink pitched by magnitude with each ripple; a pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "event-timeline",
+  "title": "Only 17 earthquakes since 1900 reached magnitude 8.5, and Chile's in 1960 is still the strongest",
+  "subtitle": "Earthquakes of magnitude 8.5 or more worldwide, 1900 to 2026",
+  "data": "/charts/event-timeline.data.json"
+}
+```
+
+## Source
+Earthquake Catalog (ComCat), events M8.5+ since 1900, US Geological Survey Earthquake Hazards Program (Public domain (US government data)), retrieved 2026-12-01: https://earthquake.usgs.gov/fdsnws/event/1/
+
+Note: Magnitudes before the 1970s are later estimates; each step of one magnitude releases about 32 times the energy.
+
+Live: /charts/event-timeline · Manifest: /charts/event-timeline.json · Tags: timeline, events, dates, history, earthquakes, science

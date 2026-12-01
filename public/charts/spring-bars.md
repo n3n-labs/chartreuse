@@ -1,0 +1,48 @@
+# Spring bars
+
+> Use spring bars for a bar chart with bounce: each bar is a spring pulled from a wall to its value, overshooting and settling as it arrives.
+
+- Data type: Physics and play (`play`) · standard
+- Example: **Monitored wildlife populations shrank by 73% on average since 1970** (Living Planet Index, average change in population size since 1970, %, 2022)
+- How to read it: Each spring is pulled from the 1970 wall to the average change in one region's or habitat's monitored populations; longer springs are steeper declines.
+
+## Use it when
+- one value per item, all on one side of zero
+- changes or gaps from a fixed starting point
+- a lively bar chart for 4 to 12 items
+
+## Avoid it when
+- exact, close comparisons matter more than feel
+- values cross zero
+- readers might take the coils for extra data
+
+## Fields (data.json)
+- `year` (year): the latest year of the index
+- `regions[].region` (category): World, a region or a habitat
+- `regions[].change` (number): average change since 1970, %
+- `regions[].low` (number): lower end of the confidence interval, %
+- `regions[].high` (number): upper end of the confidence interval, %
+
+## Interactions, motion, sound
+- hover or tap a row to read the change and its likely range
+- Show uncertainty toggles the confidence bands
+- Play steps through the rows
+- Motion: Each spring stretches out from the wall, overshoots its value and bounces back to settle, one after another.
+- Sound: A plink as each spring lets go, rising row by row; a tick per step. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "spring-bars",
+  "title": "Monitored wildlife populations shrank by 73% on average since 1970",
+  "subtitle": "Living Planet Index, average change in population size since 1970, %, 2022",
+  "data": "/charts/spring-bars.data.json"
+}
+```
+
+## Source
+Living Planet Index, Our World in Data (WWF and Zoological Society of London, Living Planet Report 2024) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/global-living-planet-index
+
+Note: The index is the average relative change across monitored populations of mammals, birds, fish, reptiles and amphibians, not the share of animals lost; a few steep declines can pull the average down.
+
+Live: /charts/spring-bars · Manifest: /charts/spring-bars.json · Tags: bars, springs, change, decline, wildlife, biodiversity, animals, nature

@@ -1,0 +1,47 @@
+# Bivariate map
+
+> Use a bivariate map to colour places by two measures at once with a 3×3 key, when the link between them is the story.
+
+- Data type: Maps (`maps`) · standard
+- Example: **No low-income country is a high emitter: income and CO2 per person rise together** (GDP per person (PPP, 2021 dollars) and CO2 per person, by country, 2023, in thirds)
+- How to read it: One ink grows with income and the other with CO2 per person; grey countries are low on both, and the full blend of both inks is high on both.
+
+## Use it when
+- two measures per place and their overlap matters
+- readers can learn a 3×3 key
+- finding places that break the pattern
+
+## Avoid it when
+- exact values matter (use a scatter)
+- more than two measures
+- an audience new to maps (use two maps side by side)
+
+## Fields (data.json)
+- `id` (id): ISO 3166-1 numeric code
+- `name` (place): the country
+- `gdp` (number): GDP per person, PPP, constant 2021 international $
+- `co2` (number): CO2 per person, tonnes
+
+## Interactions, motion, sound
+- hover or tap a country to read both values and its cell
+- hover a key square to show only that cell's countries
+- Play steps through the corners of the key
+- Motion: The income ink lands first, then the carbon ink mixes in.
+- Sound: A chime as the second ink mixes in; a pop on hover, pitched by cell. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "bivariate-map",
+  "title": "No low-income country is a high emitter: income and CO2 per person rise together",
+  "subtitle": "GDP per person (PPP, 2021 dollars) and CO2 per person, by country, 2023, in thirds",
+  "data": "/charts/bivariate-map.data.json"
+}
+```
+
+## Source
+GDP per capita, PPP (World Bank) and CO2 emissions per capita (Global Carbon Budget), Our World in Data (World Bank; Global Carbon Budget 2025) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/co-emissions-per-capita
+
+Note: Thirds split the 193 countries with both values: income at $9,899 and $30,617, CO2 at 1.42 and 4.63 tonnes a person.
+
+Live: /charts/bivariate-map · Manifest: /charts/bivariate-map.json · Tags: bivariate, choropleth, two variables, GDP, CO2, climate, inequality, 3x3 key

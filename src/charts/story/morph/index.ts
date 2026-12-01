@@ -1,0 +1,50 @@
+import * as d3 from "d3";
+import type { ChartRender } from "../../../lib/types";
+import { bind, axisX, dur } from "../../../lib/kit";
+
+type P = { name: string; category: string; year: number };
+
+const render: ChartRender = (ctx) => {
+  const d = (ctx.data as P[]).slice().sort((a, b) => a.year - b.year);
+  const cats = d3.groups(d, (p) => p.category).sort((a, b) => b[1].length - a[1].length).map((c) => c[0]);
+  const W = 600, RH = 52, T = 34, L = 150, R = 24, H = T + cats.length * RH + 30, g = ctx.svg(W, H);
+  const row = (c: string) => T + cats.indexOf(c) * RH;
+  const maxN = d3.max(cats, (c) => d.filter((p) => p.category === c).length)!;
+  const xc = d3.scaleLinear().domain([0, maxN]).range([L, W - R - 30]);
+  const xt = d3.scaleLinear().domain([1900, 2026]).range([L, W - R]);
+  // units: position in its bar (k-th in category) and on the timeline (stacked when the same year)
+  const R0 = 5.2, xt0 = d3.scaleLinear().domain([1900, 2026]).range([L, W - R]);
+  // dot view: a small beeswarm per row, so neighbouring years never overlap
+  const units = cats.flatMap((c) => { const placed: { x: number; o: number }[] = [];
+    return d.filter((p) => p.category === c).map((p, k) => { const px = xt0(p.year);
+      const o = [0, -1, 1, -2, 2, -3, 3].find((o) => !placed.some((q) => q.o === o && Math.abs(q.x - px) < R0 * 2)) ?? 0;
+      placed.push({ x: px, o }); return { ...p, k, ci: cats.indexOf(c), stack: o }; }); });
+  const uw = xc(1) - xc(0);
+  g.selectAll("text.cat").data(cats).join("text").attr("class", "lab").attr("x", L - 10).attr("y", (c) => row(c) + RH / 2 + 4).attr("text-anchor", "end").style("font-size", "12px").text((c) => c);
+  const counts = g.selectAll("text.n").data(cats).join("text").attr("class", "v").attr("y", (c) => row(c) + RH / 2 + 4).style("font-size", "12px").style("font-weight", 700).text((c) => d.filter((p) => p.category === c).length);
+  const axC = axisX(g, xc, H - 18, 5, (v) => `${v}`), axT = axisX(g, xt, H - 18, 7, (v) => `${v}`);
+  const head = g.append("text").attr("class", "lab").attr("x", L).attr("y", 16).style("font-size", "12px").style("fill", "var(--muted)");
+  const u = g.append("g").selectAll("rect").data(units).join("rect").style("fill", (p) => ctx.ink(p.ci)).style("stroke", "var(--surface)");
+  bind(ctx, u, (p) => ({ label: p.name, value: `${p.category}, ${p.year}`, note: `prize ${d.indexOf(p) + 1} of ${d.length} won by women` }), (p) => p.ci);
+  let mode: "bars" | "dots" = "bars";
+  const lay = (m: typeof mode, t: number) => {
+    mode = m; bB.setAttribute("aria-pressed", String(m === "bars")); bD.setAttribute("aria-pressed", String(m === "dots"));
+    const tr = u.transition().duration(t).ease(d3.easeCubicInOut).delay((p) => (t ? (m === "dots" ? p.k * 18 : (20 - p.k) * 10) : 0));
+    if (m === "bars") tr.attr("x", (p) => xc(p.k)).attr("y", (p) => row(p.category) + 8).attr("width", uw).attr("height", RH - 16).attr("rx", 0).attr("stroke-width", 1);
+    else tr.attr("x", (p) => xt(p.year) - R0).attr("y", (p) => row(p.category) + RH / 2 - R0 + p.stack * R0 * 2).attr("width", R0 * 2).attr("height", R0 * 2).attr("rx", R0).attr("stroke-width", 1.5);
+    counts.transition().duration(t).attr("x", (c) => (m === "bars" ? xc(d.filter((p) => p.category === c).length) + 8 : W - R + 4)).style("opacity", m === "bars" ? 1 : 0);
+    axC.transition().duration(t).style("opacity", m === "bars" ? 1 : 0); axT.transition().duration(t).style("opacity", m === "dots" ? 1 : 0);
+    head.text(m === "bars" ? "Prizes won by women, per category" : "One dot per prize, at the year it was awarded");
+  };
+  const bB = ctx.button("Bars", () => { if (mode !== "bars") { ctx.sound.whoosh(); lay("bars", dur(ctx, 900)); u.style("opacity", 1); } }, true);
+  const bD = ctx.button("Dots", () => { if (mode !== "dots") { ctx.sound.whoosh(); lay("dots", dur(ctx, 900)); } }, false);
+  lay("bars", 0);
+  const decades = d3.range(1900, 2030, 10);
+  ctx.play(decades.length, (i) => { if (mode !== "dots") lay("dots", dur(ctx, 600)); const a = decades[i], n = d.filter((p) => p.year >= a && p.year < a + 10).length, upto = d.filter((p) => p.year < a + 10).length;
+    u.style("opacity", (p) => (p.year < a ? 0.35 : p.year < a + 10 ? 1 : 0.08));
+    ctx.detail({ label: `${a}s`, value: `${n} prize${n === 1 ? "" : "s"} to women`, note: `${upto} in all by the end of the decade` }); }, decades.map((a) => `${a}s`));
+  const after = d.filter((p) => p.year > 2000).length;
+  ctx.detail({ label: "Since 2001", value: `${after} of ${d.length} prizes`, note: "won by women" });
+  ctx.onEnter(() => u.attr("width", 0).transition().duration(dur(ctx, 500)).delay((p) => p.k * 30).attr("width", uw));
+};
+export default render;

@@ -1,0 +1,29 @@
+{
+  "id": "nightingale-rose",
+  "name": "Nightingale rose",
+  "family": "compare",
+  "kind": "niche",
+  "summary": "Use a Nightingale rose to compare a value across the months of a cycle, with wedge size showing the value, so seasonal peaks jump out.",
+  "title": "Disease, not wounds, killed most British soldiers in the Crimean War",
+  "subtitle": "Deaths in the British army in the East, annual rate per 1,000 soldiers, by cause, April 1854 to March 1856",
+  "howToRead": "Each wedge is a month, clockwise from the top; its area shows the death rate, blue for preventable disease, orange for wounds and purple for other causes.",
+  "useWhen": ["a cyclical measure (months, hours, compass directions) where the peaks are the story", "a memorable, poster-like view of 12 to 24 values", "a few overlaid categories that differ a lot in size"],
+  "avoidWhen": ["readers must compare values precisely (use bars in a row)", "the categories have no cycle", "the categories are close in size and would hide one another"],
+  "fields": [
+    { "name": "month", "type": "date", "description": "month and year" },
+    { "name": "army", "type": "number", "description": "average size of the army that month" },
+    { "name": "disease", "type": "number", "description": "deaths from zymotic (preventable) disease" },
+    { "name": "wounds", "type": "number", "description": "deaths from wounds" },
+    { "name": "other", "type": "number", "description": "deaths from all other causes" },
+    { "name": "diseaseRate", "type": "number", "description": "annual death rate from disease, per 1,000" },
+    { "name": "woundsRate", "type": "number", "description": "annual death rate from wounds, per 1,000" },
+    { "name": "otherRate", "type": "number", "description": "annual death rate from other causes, per 1,000" }
+  ],
+  "interactions": ["hover or tap a wedge to read that month's three rates and the deaths behind them", "Play walks through all 24 months"],
+  "motion": "Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.",
+  "sound": "A whoosh as the roses open; a pop pitched by month on hover; a tick per month while playing.",
+  "tags": ["Nightingale rose", "coxcomb", "polar area chart", "history", "health", "Florence Nightingale", "seasonal"],
+  "source": { "title": "Nightingale: Florence Nightingale's data on deaths from various causes in the Crimean War (HistData R package)", "publisher": "Rdatasets (Vincent Arel-Bundock), from HistData by Michael Friendly", "url": "https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Nightingale.html", "license": "Public domain (published by Florence Nightingale in 1858)", "retrieved": "2026-12-01" },
+  "note": "As in Nightingale's diagram, each wedge's area, not its radius, is proportional to the rate; the layers overlap rather than stack.",
+  "reference": { "title": "Diagram of the causes of mortality in the army in the East", "author": "Florence Nightingale (1858)", "url": "https://commons.wikimedia.org/wiki/File:Nightingale-mortality.jpg" }
+}

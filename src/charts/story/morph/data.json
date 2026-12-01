@@ -1,0 +1,352 @@
+[
+ {
+  "name": "Marie Curie",
+  "category": "Physics",
+  "year": 1903
+ },
+ {
+  "name": "Bertha von Suttner",
+  "category": "Peace",
+  "year": 1905
+ },
+ {
+  "name": "Selma Lagerlöf",
+  "category": "Literature",
+  "year": 1909
+ },
+ {
+  "name": "Marie Curie",
+  "category": "Chemistry",
+  "year": 1911
+ },
+ {
+  "name": "Grazia Deledda",
+  "category": "Literature",
+  "year": 1926
+ },
+ {
+  "name": "Sigrid Undset",
+  "category": "Literature",
+  "year": 1928
+ },
+ {
+  "name": "Jane Addams",
+  "category": "Peace",
+  "year": 1931
+ },
+ {
+  "name": "Irène Joliot-Curie",
+  "category": "Chemistry",
+  "year": 1935
+ },
+ {
+  "name": "Pearl Buck",
+  "category": "Literature",
+  "year": 1938
+ },
+ {
+  "name": "Gabriela Mistral",
+  "category": "Literature",
+  "year": 1945
+ },
+ {
+  "name": "Emily Greene Balch",
+  "category": "Peace",
+  "year": 1946
+ },
+ {
+  "name": "Gerty Cori",
+  "category": "Physiology or Medicine",
+  "year": 1947
+ },
+ {
+  "name": "Maria Goeppert Mayer",
+  "category": "Physics",
+  "year": 1963
+ },
+ {
+  "name": "Dorothy Crowfoot Hodgkin",
+  "category": "Chemistry",
+  "year": 1964
+ },
+ {
+  "name": "Nelly Sachs",
+  "category": "Literature",
+  "year": 1966
+ },
+ {
+  "name": "Betty Williams",
+  "category": "Peace",
+  "year": 1976
+ },
+ {
+  "name": "Mairead Corrigan",
+  "category": "Peace",
+  "year": 1976
+ },
+ {
+  "name": "Rosalyn Yalow",
+  "category": "Physiology or Medicine",
+  "year": 1977
+ },
+ {
+  "name": "Mother Teresa",
+  "category": "Peace",
+  "year": 1979
+ },
+ {
+  "name": "Alva Myrdal",
+  "category": "Peace",
+  "year": 1982
+ },
+ {
+  "name": "Barbara McClintock",
+  "category": "Physiology or Medicine",
+  "year": 1983
+ },
+ {
+  "name": "Rita Levi-Montalcini",
+  "category": "Physiology or Medicine",
+  "year": 1986
+ },
+ {
+  "name": "Gertrude B. Elion",
+  "category": "Physiology or Medicine",
+  "year": 1988
+ },
+ {
+  "name": "Aung San Suu Kyi",
+  "category": "Peace",
+  "year": 1991
+ },
+ {
+  "name": "Nadine Gordimer",
+  "category": "Literature",
+  "year": 1991
+ },
+ {
+  "name": "Rigoberta Menchú Tum",
+  "category": "Peace",
+  "year": 1992
+ },
+ {
+  "name": "Toni Morrison",
+  "category": "Literature",
+  "year": 1993
+ },
+ {
+  "name": "Christiane Nüsslein-Volhard",
+  "category": "Physiology or Medicine",
+  "year": 1995
+ },
+ {
+  "name": "Wisława Szymborska",
+  "category": "Literature",
+  "year": 1996
+ },
+ {
+  "name": "Jody Williams",
+  "category": "Peace",
+  "year": 1997
+ },
+ {
+  "name": "Shirin Ebadi",
+  "category": "Peace",
+  "year": 2003
+ },
+ {
+  "name": "Elfriede Jelinek",
+  "category": "Literature",
+  "year": 2004
+ },
+ {
+  "name": "Linda B. Buck",
+  "category": "Physiology or Medicine",
+  "year": 2004
+ },
+ {
+  "name": "Wangari Maathai",
+  "category": "Peace",
+  "year": 2004
+ },
+ {
+  "name": "Doris Lessing",
+  "category": "Literature",
+  "year": 2007
+ },
+ {
+  "name": "Françoise Barré-Sinoussi",
+  "category": "Physiology or Medicine",
+  "year": 2008
+ },
+ {
+  "name": "Ada E. Yonath",
+  "category": "Chemistry",
+  "year": 2009
+ },
+ {
+  "name": "Carol W. Greider",
+  "category": "Physiology or Medicine",
+  "year": 2009
+ },
+ {
+  "name": "Elinor Ostrom",
+  "category": "Economic Sciences",
+  "year": 2009
+ },
+ {
+  "name": "Elizabeth H. Blackburn",
+  "category": "Physiology or Medicine",
+  "year": 2009
+ },
+ {
+  "name": "Herta Müller",
+  "category": "Literature",
+  "year": 2009
+ },
+ {
+  "name": "Ellen Johnson Sirleaf",
+  "category": "Peace",
+  "year": 2011
+ },
+ {
+  "name": "Leymah Gbowee",
+  "category": "Peace",
+  "year": 2011
+ },
+ {
+  "name": "Tawakkol Karman",
+  "category": "Peace",
+  "year": 2011
+ },
+ {
+  "name": "Alice Munro",
+  "category": "Literature",
+  "year": 2013
+ },
+ {
+  "name": "Malala Yousafzai",
+  "category": "Peace",
+  "year": 2014
+ },
+ {
+  "name": "May-Britt Moser",
+  "category": "Physiology or Medicine",
+  "year": 2014
+ },
+ {
+  "name": "Svetlana Alexievich",
+  "category": "Literature",
+  "year": 2015
+ },
+ {
+  "name": "Tu Youyou",
+  "category": "Physiology or Medicine",
+  "year": 2015
+ },
+ {
+  "name": "Donna Strickland",
+  "category": "Physics",
+  "year": 2018
+ },
+ {
+  "name": "Frances H. Arnold",
+  "category": "Chemistry",
+  "year": 2018
+ },
+ {
+  "name": "Nadia Murad",
+  "category": "Peace",
+  "year": 2018
+ },
+ {
+  "name": "Olga Tokarczuk",
+  "category": "Literature",
+  "year": 2018
+ },
+ {
+  "name": "Esther Duflo",
+  "category": "Economic Sciences",
+  "year": 2019
+ },
+ {
+  "name": "Andrea Ghez",
+  "category": "Physics",
+  "year": 2020
+ },
+ {
+  "name": "Emmanuelle Charpentier",
+  "category": "Chemistry",
+  "year": 2020
+ },
+ {
+  "name": "Jennifer A. Doudna",
+  "category": "Chemistry",
+  "year": 2020
+ },
+ {
+  "name": "Louise Glück",
+  "category": "Literature",
+  "year": 2020
+ },
+ {
+  "name": "Maria Ressa",
+  "category": "Peace",
+  "year": 2021
+ },
+ {
+  "name": "Annie Ernaux",
+  "category": "Literature",
+  "year": 2022
+ },
+ {
+  "name": "Carolyn Bertozzi",
+  "category": "Chemistry",
+  "year": 2022
+ },
+ {
+  "name": "Anne L’Huillier",
+  "category": "Physics",
+  "year": 2023
+ },
+ {
+  "name": "Claudia Goldin",
+  "category": "Economic Sciences",
+  "year": 2023
+ },
+ {
+  "name": "Katalin Karikó",
+  "category": "Physiology or Medicine",
+  "year": 2023
+ },
+ {
+  "name": "Narges Mohammadi",
+  "category": "Peace",
+  "year": 2023
+ },
+ {
+  "name": "Han Kang",
+  "category": "Literature",
+  "year": 2024
+ },
+ {
+  "name": "Maria Corina Machado",
+  "category": "Peace",
+  "year": 2025
+ },
+ {
+  "name": "Mary E. Brunkow",
+  "category": "Physiology or Medicine",
+  "year": 2025
+ },
+ {
+  "name": "Anne Carson",
+  "category": "Literature",
+  "year": 2026
+ },
+ {
+  "name": "Navi Pillay",
+  "category": "Peace",
+  "year": 2026
+ }
+]

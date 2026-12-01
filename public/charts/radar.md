@@ -1,0 +1,52 @@
+# Radar
+
+> Use a radar chart to compare the shape of a few items' profiles across 5 to 8 measures on the same scale.
+
+- Data type: Relationships (`relationships`) · niche
+- Example: **Each country leans on one source: France on nuclear, Norway on water, Poland on coal, Denmark on wind** (Share of electricity generated from each source, 2023; the dashed outline is the world)
+- How to read it: Each coloured shape is one country; the further a corner reaches along a spoke, the bigger that source's share (square-root scale).
+
+## Use it when
+- 3 to 6 items, each with 5 to 8 measures in the same unit
+- the overall shape (spiky, balanced, lopsided) is the point
+- a familiar, playful look matters more than precision
+
+## Avoid it when
+- readers must compare values exactly (use grouped bars)
+- the measures have different units or scales
+- more than six items (the shapes pile up)
+
+## Fields (data.json)
+- `country` (category): the item; 'World' is drawn dashed as a reference
+- `year` (year): the year of the data
+- `coal` (number): share of electricity from coal, %
+- `gas` (number): share from gas, %
+- `oil` (number): share from oil, %
+- `nuclear` (number): share from nuclear, %
+- `hydro` (number): share from hydropower, %
+- `wind` (number): share from wind, %
+- `solar` (number): share from solar, %
+
+## Interactions, motion, sound
+- hover a country in the list to bring its shape forward; click to pin it
+- hover or tap a corner to read the share against the world
+- Play steps through the countries
+- Motion: Each country's shape unfolds from the centre in turn, with a small overshoot, like a flower opening.
+- Sound: A pop as each shape opens; a chime when you pin one. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "radar",
+  "title": "Each country leans on one source: France on nuclear, Norway on water, Poland on coal, Denmark on wind",
+  "subtitle": "Share of electricity generated from each source, 2023; the dashed outline is the world",
+  "data": "/charts/radar.data.json"
+}
+```
+
+## Source
+Share of electricity production by source, Our World in Data (Ember; Energy Institute Statistical Review of World Energy) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/share-elec-by-source
+
+Note: Bioenergy and other renewables are left out, so a country's seven shares can add up to less than 100%.
+
+Live: /charts/radar · Manifest: /charts/radar.json · Tags: radar, spider, star chart, profile, energy, electricity mix, renewables

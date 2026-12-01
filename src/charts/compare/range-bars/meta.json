@@ -1,0 +1,26 @@
+{
+  "id": "range-bars",
+  "name": "Range bars",
+  "family": "compare",
+  "kind": "standard",
+  "summary": "Use range bars to show each item's minimum to maximum with a typical value marked, so spread and centre read together.",
+  "title": "Yakutsk's 2024 swung 82 °C from coldest night to hottest day; Singapore's barely 13",
+  "subtitle": "Lowest and highest temperature of 2024 and the year's mean, twelve cities, °C",
+  "howToRead": "Each bar runs from a city's coldest night (left) to its hottest day (right) in 2024; the ringed dot is the year's mean.",
+  "useWhen": ["each item has a low, a high and a typical value", "the spread matters as much as the level", "up to about 20 items on one scale"],
+  "avoidWhen": ["you need the whole distribution, not just its ends (use a box or strip plot)", "the extremes are outliers that hide the usual range", "items are in different units"],
+  "fields": [
+    { "name": "city", "type": "place", "description": "the city" },
+    { "name": "min", "type": "number", "description": "lowest daily minimum temperature of 2024, °C" },
+    { "name": "minDate", "type": "date", "description": "the day of the minimum" },
+    { "name": "max", "type": "number", "description": "highest daily maximum temperature of 2024, °C" },
+    { "name": "maxDate", "type": "date", "description": "the day of the maximum" },
+    { "name": "mean", "type": "number", "description": "mean of the daily mean temperatures in 2024, °C" }
+  ],
+  "interactions": ["hover or tap a city to read its extremes, their dates and its mean", "Play steps from the widest swing to the narrowest"],
+  "motion": "Each range stretches out from the city's mean to both extremes, widest first.",
+  "sound": "A whoosh as the ranges open; a pop pitched by row on hover; a tick per step while playing.",
+  "tags": ["range bars", "floating bars", "min max", "temperature", "weather", "climate", "cities"],
+  "source": { "title": "Historical Weather API (ERA5 and ERA5-Land reanalysis), daily temperature_2m_min, _max and _mean, 2024", "publisher": "Open-Meteo (Copernicus Climate Change Service data)", "url": "https://open-meteo.com/en/docs/historical-weather-api", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Reanalysis values are for a grid cell around each city centre, so they can differ from a single weather station's record."
+}

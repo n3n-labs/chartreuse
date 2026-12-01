@@ -1,0 +1,50 @@
+import * as d3 from "d3";
+import type { ChartRender } from "../../../lib/types";
+import { bind, dur } from "../../../lib/kit";
+
+type Data = { years: number[]; countries: { name: string; mt: number[] }[] };
+const INK = ["China", "United States", "India", "Russia", "Japan", "Germany"];
+const TOP = 10;
+
+const render: ChartRender = (ctx) => {
+  const { years, countries } = ctx.data as Data;
+  const W = 600, barH = 26, T = 24, H = T + TOP * barH + 40, L = 112, R = 70, g = ctx.svg(W, H);
+  const x = d3.scaleLinear().range([L, W - R]);
+  const col = (n: string) => (INK.includes(n) ? ctx.ink(INK.indexOf(n)) : ctx.rest);
+  const axis = g.append("g");
+  const bars = g.append("g");
+  const yearT = g.append("text").attr("class", "big").attr("x", W - 10).attr("y", H - 14).attr("text-anchor", "end").style("font-size", "56px").style("opacity", 0.22);
+  const totT = g.append("text").attr("class", "lab").attr("x", W - 12).attr("y", H - 70).attr("text-anchor", "end").style("font-size", "11px");
+  g.append("text").attr("x", L).attr("y", 12).style("font-size", "10px").text("million tonnes of CO₂ a year");
+  let cur = years.length - 1;
+  const frame = (j: number, t: number) => {
+    const rows = countries.map((c) => ({ name: c.name, v: c.mt[j] })).sort((a, b) => b.v - a.v);
+    const top = rows.slice(0, TOP), rank = new Map(top.map((r, i) => [r.name, i]));
+    x.domain([0, top[0].v * 1.05]);
+    axis.selectAll("*").remove();
+    axis.selectAll("line").data(x.ticks(4).slice(1)).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", T - 4).attr("y2", T + TOP * barH).style("stroke", "var(--grid)");
+    axis.selectAll("text").data(x.ticks(4).slice(1)).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", T + TOP * barH + 14).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => d3.format(",")(v));
+    const ease = d3.easeLinear;
+    const b = bars.selectAll<SVGGElement, { name: string; v: number }>("g.b").data(top, (r) => r.name);
+    const enter = b.enter().append("g").attr("class", "b").attr("transform", `translate(0,${T + TOP * barH})`).style("opacity", 0);
+    enter.append("rect").attr("x", L).attr("height", barH - 6).attr("rx", 4).style("fill", (r) => col(r.name)).attr("width", 0);
+    enter.append("text").attr("class", "lab n").attr("x", L - 8).attr("y", (barH - 6) / 2 + 4).attr("text-anchor", "end").style("font-size", "12px").text((r) => r.name);
+    enter.append("text").attr("class", "v val").attr("y", (barH - 6) / 2 + 4).style("font-size", "11px");
+    const all = enter.merge(b);
+    all.transition().duration(t).ease(ease).attr("transform", (r) => `translate(0,${T + rank.get(r.name)! * barH})`).style("opacity", 1);
+    all.select("rect").transition().duration(t).ease(ease).attr("width", (r) => Math.max(0, x(r.v) - L));
+    all.select<SVGTextElement>("text.val").transition().duration(t).ease(ease).attr("x", (r) => x(r.v) + 6).tween("text", function (r) { const el = this, from = +(el.textContent || "0").replace(/,/g, "") || 0, i = d3.interpolateNumber(from, r.v); return (k: number) => { el.textContent = d3.format(",")(Math.round(i(k))); }; });
+    b.exit().transition().duration(t).ease(ease).attr("transform", `translate(0,${T + TOP * barH + 10})`).style("opacity", 0).remove();
+    yearT.text(`${years[j]}`);
+    totT.text(`${top[0].name} leads with ${d3.format(",")(top[0].v)} Mt`);
+    bind(ctx, all, (r) => ({ label: `${r.name}, ${years[cur]}`, value: `${d3.format(",")(r.v)} million tonnes of CO₂`, note: `#${rank.get(r.name)! + 1} that year` }), (r) => rank.get(r.name) ?? 0);
+  };
+  frame(cur, 0);
+  // the year China passed the United States
+  const ci = countries.find((c) => c.name === "China")!, us = countries.find((c) => c.name === "United States")!;
+  const pass = years.find((_y, j) => ci.mt[j] > us.mt[j]);
+  ctx.play(years.length, (j) => { const prev = cur; cur = j; frame(j, Math.abs(j - prev) === 1 ? dur(ctx, 650) : 0); if (years[j] === pass) ctx.sound.chime();
+    ctx.detail({ label: `${years[j]}`, value: `${countries.map((c) => ({ n: c.name, v: c.mt[j] })).sort((a, b) => b.v - a.v)[0].n} emits the most`, note: years[j] >= pass! ? `China passed the United States in ${pass}` : `China: ${d3.format(",")(ci.mt[j])} Mt, US: ${d3.format(",")(us.mt[j])} Mt` }); }, years.map(String));
+  ctx.onEnter(() => { bars.selectAll<SVGRectElement, any>("rect").attr("width", 0).transition().duration(dur(ctx, 900)).delay((_r, i) => i * 60).ease(d3.easeCubicOut).attr("width", (r) => Math.max(0, x(r.v) - L)); });
+};
+export default render;

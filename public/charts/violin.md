@@ -1,0 +1,47 @@
+# Violin
+
+> Use a violin to compare the full shape of several distributions: each is a mirrored density, wide where values crowd.
+
+- Data type: Spread and odds (`spread`) · standard
+- Example: **Physics Nobels go to the youngest winners; economics and literature wait until 67** (Age of every Nobel laureate in the year of the award, by prize, 1901 to 2026)
+- How to read it: Each violin is wide at the ages where many laureates won; the white dot is the median and the dark bar the middle half.
+
+## Use it when
+- comparing the shape of 2 to 8 groups with dozens of values or more
+- groups may have two peaks or long tails a box plot would hide
+- the audience can read a smoothed shape
+
+## Avoid it when
+- groups with fewer than about 20 values (use a strip plot)
+- readers need exact quartiles (use a box plot)
+- one group only (use a histogram or density)
+
+## Fields (data.json)
+- `name` (text): the laureate
+- `category` (category): the prize
+- `year` (year): the award year
+- `age` (number): award year minus birth year
+
+## Interactions, motion, sound
+- hover or tap a violin for its median, middle half, youngest and oldest
+- hover the end dots to meet the youngest and oldest laureates
+- Play steps through the prizes
+- Motion: Each violin swells open from a thin line, youngest prize first.
+- Sound: A pop as each violin opens, pitched by prize; a soft pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "violin",
+  "title": "Physics Nobels go to the youngest winners; economics and literature wait until 67",
+  "subtitle": "Age of every Nobel laureate in the year of the award, by prize, 1901 to 2026",
+  "data": "/charts/violin.data.json"
+}
+```
+
+## Source
+Nobel Prize API v2.1: laureates, Nobel Prize Outreach (CC0 1.0), retrieved 2026-12-01: https://api.nobelprize.org/2.1/laureates
+
+Note: Age is the award year minus the birth year, so it can be one year off. Organisations and laureates without a birth date are left out; two-time winners count twice.
+
+Live: /charts/violin · Manifest: /charts/violin.json · Tags: distribution, density, groups, Nobel, age, science, history

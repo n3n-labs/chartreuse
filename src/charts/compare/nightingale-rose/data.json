@@ -1,0 +1,242 @@
+[
+ {
+  "month": "Apr 1854",
+  "army": 8571,
+  "disease": 1,
+  "wounds": 0,
+  "other": 5,
+  "diseaseRate": 1.4,
+  "woundsRate": 0,
+  "otherRate": 7
+ },
+ {
+  "month": "May 1854",
+  "army": 23333,
+  "disease": 12,
+  "wounds": 0,
+  "other": 9,
+  "diseaseRate": 6.2,
+  "woundsRate": 0,
+  "otherRate": 4.6
+ },
+ {
+  "month": "Jun 1854",
+  "army": 28333,
+  "disease": 11,
+  "wounds": 0,
+  "other": 6,
+  "diseaseRate": 4.7,
+  "woundsRate": 0,
+  "otherRate": 2.5
+ },
+ {
+  "month": "Jul 1854",
+  "army": 28722,
+  "disease": 359,
+  "wounds": 0,
+  "other": 23,
+  "diseaseRate": 150,
+  "woundsRate": 0,
+  "otherRate": 9.6
+ },
+ {
+  "month": "Aug 1854",
+  "army": 30246,
+  "disease": 828,
+  "wounds": 1,
+  "other": 30,
+  "diseaseRate": 328.5,
+  "woundsRate": 0.4,
+  "otherRate": 11.9
+ },
+ {
+  "month": "Sep 1854",
+  "army": 30290,
+  "disease": 788,
+  "wounds": 81,
+  "other": 70,
+  "diseaseRate": 312.2,
+  "woundsRate": 32.1,
+  "otherRate": 27.7
+ },
+ {
+  "month": "Oct 1854",
+  "army": 30643,
+  "disease": 503,
+  "wounds": 132,
+  "other": 128,
+  "diseaseRate": 197,
+  "woundsRate": 51.7,
+  "otherRate": 50.1
+ },
+ {
+  "month": "Nov 1854",
+  "army": 29736,
+  "disease": 844,
+  "wounds": 287,
+  "other": 106,
+  "diseaseRate": 340.6,
+  "woundsRate": 115.8,
+  "otherRate": 42.8
+ },
+ {
+  "month": "Dec 1854",
+  "army": 32779,
+  "disease": 1725,
+  "wounds": 114,
+  "other": 131,
+  "diseaseRate": 631.5,
+  "woundsRate": 41.7,
+  "otherRate": 48
+ },
+ {
+  "month": "Jan 1855",
+  "army": 32393,
+  "disease": 2761,
+  "wounds": 83,
+  "other": 324,
+  "diseaseRate": 1022.8,
+  "woundsRate": 30.7,
+  "otherRate": 120
+ },
+ {
+  "month": "Feb 1855",
+  "army": 30919,
+  "disease": 2120,
+  "wounds": 42,
+  "other": 361,
+  "diseaseRate": 822.8,
+  "woundsRate": 16.3,
+  "otherRate": 140.1
+ },
+ {
+  "month": "Mar 1855",
+  "army": 30107,
+  "disease": 1205,
+  "wounds": 32,
+  "other": 172,
+  "diseaseRate": 480.3,
+  "woundsRate": 12.8,
+  "otherRate": 68.6
+ },
+ {
+  "month": "Apr 1855",
+  "army": 32252,
+  "disease": 477,
+  "wounds": 48,
+  "other": 57,
+  "diseaseRate": 177.5,
+  "woundsRate": 17.9,
+  "otherRate": 21.2
+ },
+ {
+  "month": "May 1855",
+  "army": 35473,
+  "disease": 508,
+  "wounds": 49,
+  "other": 37,
+  "diseaseRate": 171.8,
+  "woundsRate": 16.6,
+  "otherRate": 12.5
+ },
+ {
+  "month": "Jun 1855",
+  "army": 38863,
+  "disease": 802,
+  "wounds": 209,
+  "other": 31,
+  "diseaseRate": 247.6,
+  "woundsRate": 64.5,
+  "otherRate": 9.6
+ },
+ {
+  "month": "Jul 1855",
+  "army": 42647,
+  "disease": 382,
+  "wounds": 134,
+  "other": 33,
+  "diseaseRate": 107.5,
+  "woundsRate": 37.7,
+  "otherRate": 9.3
+ },
+ {
+  "month": "Aug 1855",
+  "army": 44614,
+  "disease": 483,
+  "wounds": 164,
+  "other": 25,
+  "diseaseRate": 129.9,
+  "woundsRate": 44.1,
+  "otherRate": 6.7
+ },
+ {
+  "month": "Sep 1855",
+  "army": 47751,
+  "disease": 189,
+  "wounds": 276,
+  "other": 20,
+  "diseaseRate": 47.5,
+  "woundsRate": 69.4,
+  "otherRate": 5
+ },
+ {
+  "month": "Oct 1855",
+  "army": 46852,
+  "disease": 128,
+  "wounds": 53,
+  "other": 18,
+  "diseaseRate": 32.8,
+  "woundsRate": 13.6,
+  "otherRate": 4.6
+ },
+ {
+  "month": "Nov 1855",
+  "army": 37853,
+  "disease": 178,
+  "wounds": 33,
+  "other": 32,
+  "diseaseRate": 56.4,
+  "woundsRate": 10.5,
+  "otherRate": 10.1
+ },
+ {
+  "month": "Dec 1855",
+  "army": 43217,
+  "disease": 91,
+  "wounds": 18,
+  "other": 28,
+  "diseaseRate": 25.3,
+  "woundsRate": 5,
+  "otherRate": 7.8
+ },
+ {
+  "month": "Jan 1856",
+  "army": 44212,
+  "disease": 42,
+  "wounds": 2,
+  "other": 48,
+  "diseaseRate": 11.4,
+  "woundsRate": 0.5,
+  "otherRate": 13
+ },
+ {
+  "month": "Feb 1856",
+  "army": 43485,
+  "disease": 24,
+  "wounds": 0,
+  "other": 19,
+  "diseaseRate": 6.6,
+  "woundsRate": 0,
+  "otherRate": 5.2
+ },
+ {
+  "month": "Mar 1856",
+  "army": 46140,
+  "disease": 15,
+  "wounds": 0,
+  "other": 35,
+  "diseaseRate": 3.9,
+  "woundsRate": 0,
+  "otherRate": 9.1
+ }
+]

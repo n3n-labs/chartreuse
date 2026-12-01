@@ -1,0 +1,45 @@
+# Gravity sort
+
+> Use a gravity sort to rank items by letting them race: each item falls at a speed set by its value, so they land in order and settle along a number line.
+
+- Data type: Physics and play (`play`) · niche
+- Example: **A ball dropped on Jupiter lands first: it pulls 2.4 times harder than Earth** (Surface gravity of the planets, the Moon and Pluto, m/s²)
+- How to read it: Each ball is dropped from the same height under its own world's gravity, then rests at its value on the number line; balls with nearly equal values stack.
+
+## Use it when
+- ranking 5 to 15 items where the order of arrival is the story
+- the value is itself a speed, a rate or a force
+- a short, memorable reveal in an explainer
+
+## Avoid it when
+- many items share nearly the same value
+- values can be negative
+- readers need to compare values precisely (use a dot plot)
+
+## Fields (data.json)
+- `body` (category): planet, moon or dwarf planet
+- `gravity` (number): surface gravity, m/s²
+
+## Interactions, motion, sound
+- hover or tap a ball to read its gravity and how long a 10 m drop takes
+- Play steps through the landing order
+- Drop again releases them all
+- Motion: All ten balls are released together and accelerate at their world's real gravity (scaled to the screen), so Jupiter lands in half a second and Pluto takes about three.
+- Sound: A plink as each ball lands, higher for stronger gravity; a chime when the last one lands. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "gravity-sort",
+  "title": "A ball dropped on Jupiter lands first: it pulls 2.4 times harder than Earth",
+  "subtitle": "Surface gravity of the planets, the Moon and Pluto, m/s²",
+  "data": "/charts/gravity-sort.data.json"
+}
+```
+
+## Source
+Planetary Fact Sheet (metric), NASA Space Science Data Coordinated Archive (Public domain (US government work)), retrieved 2026-12-01: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+
+Note: Gravity at the giant planets is given at the level where pressure is one bar; they have no solid surface. The 10 m fall times are worked out from the gravity and ignore air.
+
+Live: /charts/gravity-sort · Manifest: /charts/gravity-sort.json · Tags: sort, rank, physics, space, planets, gravity, dot plot

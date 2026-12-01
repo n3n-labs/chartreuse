@@ -1,0 +1,110 @@
+{
+ "year": 2024,
+ "foods": [
+  {
+   "food": "Wheat",
+   "group": "Grains",
+   "kcal": 542
+  },
+  {
+   "food": "Rice",
+   "group": "Grains",
+   "kcal": 513
+  },
+  {
+   "food": "Maize",
+   "group": "Grains",
+   "kcal": 143
+  },
+  {
+   "food": "Other grains",
+   "group": "Grains",
+   "kcal": 22
+  },
+  {
+   "food": "Sugar",
+   "group": "Sugar and oils",
+   "kcal": 237
+  },
+  {
+   "food": "Vegetable oils",
+   "group": "Sugar and oils",
+   "kcal": 321
+  },
+  {
+   "food": "Pork",
+   "group": "Animal foods",
+   "kcal": 86
+  },
+  {
+   "food": "Poultry",
+   "group": "Animal foods",
+   "kcal": 69
+  },
+  {
+   "food": "Beef",
+   "group": "Animal foods",
+   "kcal": 41
+  },
+  {
+   "food": "Other meat",
+   "group": "Animal foods",
+   "kcal": 14
+  },
+  {
+   "food": "Milk",
+   "group": "Animal foods",
+   "kcal": 175
+  },
+  {
+   "food": "Eggs",
+   "group": "Animal foods",
+   "kcal": 38
+  },
+  {
+   "food": "Fish",
+   "group": "Animal foods",
+   "kcal": 35
+  },
+  {
+   "food": "Animal fats",
+   "group": "Animal foods",
+   "kcal": 66
+  },
+  {
+   "food": "Fruit",
+   "group": "Plants",
+   "kcal": 118
+  },
+  {
+   "food": "Vegetables",
+   "group": "Plants",
+   "kcal": 108
+  },
+  {
+   "food": "Starchy roots",
+   "group": "Plants",
+   "kcal": 163
+  },
+  {
+   "food": "Pulses",
+   "group": "Plants",
+   "kcal": 68
+  },
+  {
+   "food": "Nuts and oilseeds",
+   "group": "Plants",
+   "kcal": 91
+  },
+  {
+   "food": "Alcohol",
+   "group": "Other",
+   "kcal": 62
+  },
+  {
+   "food": "Other",
+   "group": "Other",
+   "kcal": 4
+  }
+ ]
+}

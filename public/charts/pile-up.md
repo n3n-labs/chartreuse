@@ -1,0 +1,50 @@
+# Pile-up
+
+> Use a pile-up to make one group's dominance physical: blocks fall into a pile per group and settle, so one heap towering over the rest tells the story before any number is read.
+
+- Data type: Physics and play (`play`) · niche
+- Example: **The United States launched more than four in five objects sent to space in 2025** (Objects launched into outer space by the launching country, 2025; one block is 20 objects)
+- How to read it: Each block is 20 objects launched; each tray is one country, and the bars at top right are the world's yearly totals since 2015.
+
+## Use it when
+- one or two groups dwarf the rest
+- counts of whole things (launches, goals, cars) in 3 to 6 groups
+- a playful opener for an explainer
+
+## Avoid it when
+- the groups are close in size (use bars)
+- values are not counts of things
+- more than six groups
+
+## Fields (data.json)
+- `year` (year): the year shown
+- `world` (number): objects launched worldwide that year
+- `groups[].name` (place): launching country, or everyone else
+- `groups[].objects` (number): objects launched
+- `past[].year` (year): earlier years
+- `past[].world` (number): objects launched worldwide
+
+## Interactions, motion, sound
+- hover or tap a block or a name to read the count and share
+- hover a small bar for that year's world total
+- Play lights one country at a time
+- Drop again replays the pile
+- Motion: A Matter.js simulation drops a block every few frames into each tray; small piles finish quickly while the US pile keeps growing, then everything settles where the resting frame shows it.
+- Sound: A soft plink as blocks land, a chime when the piles settle, a pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "pile-up",
+  "title": "The United States launched more than four in five objects sent to space in 2025",
+  "subtitle": "Objects launched into outer space by the launching country, 2025; one block is 20 objects",
+  "data": "/charts/pile-up.data.json"
+}
+```
+
+## Source
+Annual number of objects launched into outer space, Our World in Data (United Nations Office for Outer Space Affairs) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space
+
+Note: Blocks are rounded to the nearest 20 objects (at least one block per tray); the counts under the trays are exact.
+
+Live: /charts/pile-up · Manifest: /charts/pile-up.json · Tags: physics, Matter.js, unit chart, pile, space, satellites, dominance

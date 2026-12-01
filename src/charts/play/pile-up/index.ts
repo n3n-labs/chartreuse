@@ -1,0 +1,85 @@
+import * as d3 from "d3";
+import Matter from "matter-js";
+import type { ChartRender } from "../../../lib/types";
+import { bind } from "../../../lib/kit";
+
+type Group = { name: string; objects: number };
+type Data = { year: number; world: number; groups: Group[]; past: { year: number; world: number }[] };
+
+const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909)), ((s ^= s >>> 16) >>> 0) / 4294967296);
+const PER = 20; // objects per block
+
+const render: ChartRender = (ctx) => {
+  const D = ctx.data as Data, G = D.groups, { Engine, Bodies, Composite } = Matter;
+  const W = 600, H = 376, floor = 300, s = 9;
+  const zw = G.map((_g, i) => (i === 0 ? 250 : (W - 250) / (G.length - 1))), zx: number[] = []; zw.reduce((a, w) => (zx.push(a + w / 2), a + w), 0);
+  const counts = G.map((x) => Math.max(1, Math.round(x.objects / PER)));
+  const colour = (i: number) => (i === G.length - 1 ? ctx.rest : ctx.ink(i));
+
+  // one world, built the same way every time, so the live drop ends where the resting frame is drawn
+  const world = () => {
+    const e = Engine.create({ enableSleeping: true, positionIterations: 10 }), rand = rng(7);
+    Composite.add(e.world, [Bodies.rectangle(W / 2, floor + 40, W + 200, 80, { isStatic: true, friction: 1 }), ...[0, ...zw.map((_w, i) => zx[i] + zw[i] / 2)].map((x) => Bodies.rectangle(x, floor - 14, 6, 28, { isStatic: true, friction: 1 }))]);
+    const bodies: { b: Matter.Body; gi: number }[] = [], spawned = G.map(() => 0);
+    const step = (f: number) => { if (f % 3 === 0) counts.forEach((c, i) => { if (spawned[i] < c) { const b = Bodies.rectangle(zx[i] + (rand() - 0.5) * 8, -10 - rand() * 10, s, s, { friction: 1, frictionStatic: 10, frictionAir: 0.04, restitution: 0, slop: 0.01, angle: rand() * Math.PI, chamfer: { radius: 1.5 } }); Composite.add(e.world, b); bodies.push({ b, gi: i }); spawned[i]++; } });
+      Engine.update(e, 1000 / 60); return spawned.every((v, i) => v === counts[i]) && bodies.every((x) => x.b.isSleeping); };
+    return { e, bodies, step };
+  };
+  const pre = world(); for (let f = 0; f < 1500 && !pre.step(f); f++);
+  const rest = pre.bodies.map((x) => ({ gi: x.gi, x: x.b.position.x, y: x.b.position.y, a: x.b.angle })); Engine.clear(pre.e);
+
+  const g = ctx.svg(W, H);
+  // trays and floor
+  [0, ...zw.map((_w, i) => zx[i] + zw[i] / 2)].forEach((x) => g.append("line").attr("x1", x).attr("x2", x).attr("y1", floor - 26).attr("y2", floor).style("stroke", "var(--line)").attr("stroke-width", 4).attr("stroke-linecap", "round"));
+  g.append("line").attr("x1", 0).attr("x2", W).attr("y1", floor + 1).attr("y2", floor + 1).style("stroke", "var(--muted)").attr("stroke-width", 2);
+  // blocks: a little satellite each, a body with a panel line
+  const tf = (p: { x: number; y: number; a: number }) => `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${((p.a * 180) / Math.PI).toFixed(1)})`;
+  const blk = g.append("g").selectAll("g").data(rest).join("g").attr("transform", tf);
+  blk.append("rect").attr("x", -s / 2).attr("y", -s / 2).attr("width", s).attr("height", s).attr("rx", 1.5).style("fill", (p) => colour(p.gi));
+  blk.append("line").attr("x1", -s / 2 + 1.5).attr("x2", s / 2 - 1.5).style("stroke", "var(--surface)").attr("stroke-width", 1).style("opacity", 0.7);
+  const nodes = blk.nodes() as SVGGElement[];
+  const info = (i: number) => ({ label: `${G[i].name}, ${D.year}`, value: `${d3.format(",")(G[i].objects)} objects launched`, note: `${((G[i].objects / D.world) * 100).toFixed(1)}% of the world's ${d3.format(",")(D.world)}` });
+  bind(ctx, blk, (p) => info(p.gi), (p) => p.gi);
+
+  // names and counts under the trays
+  const lab = g.append("g").selectAll("g").data(G).join("g").attr("transform", (_x, i) => `translate(${zx[i]},${floor + 20})`);
+  lab.append("text").attr("class", "lab").attr("text-anchor", "middle").style("font-weight", 600).style("font-size", "11.5px").each(function (x) { const t = d3.select(this), w = x.name.split(" ");
+    if (w.length > 1 && x.name.length > 9) { t.append("tspan").attr("x", 0).text(w[0]); t.append("tspan").attr("x", 0).attr("dy", 13).text(w.slice(1).join(" ")); } else t.text(x.name); });
+  lab.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", (x) => (x.name.split(" ").length > 1 && x.name.length > 9 ? 32 : 18)).style("font-size", "12px").style("fill", (_x, i) => (i === G.length - 1 ? "var(--muted)" : colour(i))).style("font-weight", 700).text((x) => d3.format(",")(x.objects));
+  bind(ctx, lab, (x) => info(G.indexOf(x)), (x) => G.indexOf(x));
+
+  // headline numbers and a key
+  g.append("text").attr("class", "big").attr("x", 0).attr("y", 32).style("font-size", "30px").text(d3.format(",")(D.world));
+  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 50).style("font-size", "11.5px").text(`objects launched into space in ${D.year}`);
+  const key = g.append("g").attr("transform", "translate(0,72)");
+  key.append("rect").attr("width", s).attr("height", s).attr("rx", 1.5).attr("y", -8).style("fill", "var(--muted)");
+  key.append("text").attr("class", "lab").attr("x", 14).style("font-size", "11px").style("fill", "var(--muted)").text(`= ${PER} objects (satellites, probes, stages, crewed craft)`);
+
+  // the decade before: world launches per year, small bars at top right
+  const P = D.past, bx = d3.scaleBand().domain(P.map((p) => `${p.year}`)).range([W - 200, W]).padding(0.25), by = d3.scaleLinear().domain([0, d3.max(P, (p) => p.world)!]).range([70, 14]);
+  const bars = g.append("g").selectAll("rect").data(P).join("rect").attr("x", (p) => bx(`${p.year}`)!).attr("width", bx.bandwidth()).attr("y", (p) => by(p.world)).attr("height", (p) => 70 - by(p.world)).attr("rx", 1.5).style("fill", (p) => (p.year === D.year ? ctx.ink(0) : ctx.rest));
+  bind(ctx, bars, (p) => ({ label: `${p.year}`, value: `${d3.format(",")(p.world)} objects launched`, note: "whole world" }));
+  g.append("text").attr("class", "v").attr("x", W - 200).attr("y", 84).style("font-size", "10px").style("fill", "var(--muted)").text(`${P[0].year}`);
+  g.append("text").attr("class", "v").attr("x", W).attr("y", 84).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(`${P[P.length - 1].year}`);
+
+  ctx.play(G.length, (i) => { blk.style("opacity", (p) => (p.gi === i ? 1 : 0.2)); lab.style("opacity", (_x, j) => (j === i ? 1 : 0.4)); ctx.detail(info(i)); ctx.sound.tick(); }, G.map((x) => x.name));
+
+  // the live drop: replay the same world frame by frame
+  let raf = 0, live: ReturnType<typeof world> | null = null;
+  const drop = () => {
+    cancelAnimationFrame(raf); if (live) Engine.clear(live.e);
+    const w = (live = world()); blk.style("opacity", 0); let f = 0;
+    const frame = () => {
+      const done = w.step(f++);
+      w.bodies.forEach((x, i) => { const el = nodes[i]; if (!el || x.b.isSleeping) return; el.style.opacity = x.b.position.y < 100 ? "0" : "1"; el.setAttribute("transform", tf({ x: x.b.position.x, y: x.b.position.y, a: x.b.angle })); });
+      if (f % 18 === 0) ctx.sound.plink(0.3);
+      if (done || f > 1500) { w.bodies.forEach((x, i) => { const el = nodes[i]; if (el) { el.style.opacity = "1"; el.setAttribute("transform", tf({ x: x.b.position.x, y: x.b.position.y, a: x.b.angle })); } }); Engine.clear(w.e); live = null; ctx.sound.chime(); return; }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+  };
+  ctx.button("Drop again", () => { if (!ctx.reduced) drop(); });
+  ctx.onEnter(drop);
+  return () => { cancelAnimationFrame(raf); if (live) Engine.clear(live.e); };
+};
+export default render;

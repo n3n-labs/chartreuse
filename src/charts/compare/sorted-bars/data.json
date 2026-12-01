@@ -1,0 +1,82 @@
+[
+ {
+  "country": "Argentina",
+  "share": 34.4
+ },
+ {
+  "country": "Australia",
+  "share": 35.1
+ },
+ {
+  "country": "Brazil",
+  "share": 87.3
+ },
+ {
+  "country": "Canada",
+  "share": 64.3
+ },
+ {
+  "country": "China",
+  "share": 33.7
+ },
+ {
+  "country": "France",
+  "share": 27.2
+ },
+ {
+  "country": "Germany",
+  "share": 58.6
+ },
+ {
+  "country": "India",
+  "share": 19.8
+ },
+ {
+  "country": "Indonesia",
+  "share": 18.1
+ },
+ {
+  "country": "Italy",
+  "share": 50.2
+ },
+ {
+  "country": "Japan",
+  "share": 22.9
+ },
+ {
+  "country": "Mexico",
+  "share": 21.1
+ },
+ {
+  "country": "Russia",
+  "share": 18.1
+ },
+ {
+  "country": "Saudi Arabia",
+  "share": 2.2
+ },
+ {
+  "country": "South Africa",
+  "share": 12.5
+ },
+ {
+  "country": "South Korea",
+  "share": 9.7
+ },
+ {
+  "country": "Turkey",
+  "share": 45.6
+ },
+ {
+  "country": "United Kingdom",
+  "share": 50.6
+ },
+ {
+  "country": "United States",
+  "share": 24.1
+ },
+ {
+  "country": "World",
+  "share": 31.9
+ }
+]

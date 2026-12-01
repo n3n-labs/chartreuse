@@ -1,0 +1,75 @@
+{
+  "id": "scatter-matrix",
+  "name": "Scatter matrix",
+  "family": "relationships",
+  "kind": "standard",
+  "summary": "Use a scatter matrix to see the shape of every pairwise relationship in a handful of measures at once, and follow one item through all of them.",
+  "title": "Past $15,000 a head, nearly every country has electricity for everyone",
+  "subtitle": "Five development measures for 174 countries, 2022; each small panel pairs two of them",
+  "howToRead": "Below the diagonal each panel is a scatter of its row against its column; above it is the r for the same pair; the diagonal shows each measure's spread.",
+  "useWhen": [
+    "3 to 6 measures and you want every pair's shape, not just one number",
+    "relationships may be curved, clustered or capped",
+    "you want to follow one item across all pairs"
+  ],
+  "avoidWhen": [
+    "more than about 6 measures (use a correlation heatmap first)",
+    "readers need one clear message (pick the one scatter that carries it)",
+    "small screens with thousands of items"
+  ],
+  "fields": [
+    {
+      "name": "country",
+      "type": "category",
+      "description": "the item"
+    },
+    {
+      "name": "gdp",
+      "type": "number",
+      "description": "GDP per person, PPP, constant 2021 international $"
+    },
+    {
+      "name": "electricity",
+      "type": "number",
+      "description": "share of people with electricity, %"
+    },
+    {
+      "name": "internet",
+      "type": "number",
+      "description": "share of people using the internet, %"
+    },
+    {
+      "name": "lifeExp",
+      "type": "number",
+      "description": "life expectancy at birth, years"
+    },
+    {
+      "name": "fertility",
+      "type": "number",
+      "description": "births per woman"
+    }
+  ],
+  "interactions": [
+    "hover or tap a dot to read it and ring the same country in every panel",
+    "Play follows six countries through the matrix"
+  ],
+  "motion": "The panels fade in one after another, top left to bottom right.",
+  "sound": "A whoosh as the panels appear; a pop on hover pitched by row.",
+  "tags": [
+    "splom",
+    "scatter plot matrix",
+    "pairs plot",
+    "many measures",
+    "linked highlighting",
+    "development",
+    "electricity"
+  ],
+  "source": {
+    "title": "World Development Indicators (NY.GDP.PCAP.PP.KD, EG.ELC.ACCS.ZS, IT.NET.USER.ZS, SP.DYN.LE00.IN, SP.DYN.TFRT.IN)",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "87 of the 95 countries above $15,000 per person have electricity for at least 99.5% of people. r is Pearson's, with GDP on a log scale. The Central African Republic is left out: its 2022 values are a lone outlier in this release."
+}

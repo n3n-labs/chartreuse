@@ -1,0 +1,48 @@
+# How many fit
+
+> Use a how-many-fit chart to make a ratio of sizes countable: pour the smaller thing into the bigger one and count them as they land.
+
+- Data type: Scale and size (`scale`) · niche
+- Example: **About 1,400 Earths would fit inside Jupiter, and 1.3 million inside the Sun** (How many of a smaller body fit inside a bigger one, by volume)
+- How to read it: The big circle is the larger body; each dot is one of the smaller body (or a thousand, for the Sun), poured in from the bottom.
+
+## Use it when
+- a ratio between two sizes that is hard to feel as a number
+- the count is between about 10 and a few thousand (or can be grouped)
+- a step-by-step story from small to huge
+
+## Avoid it when
+- the shapes would not really pack (say so in a note)
+- the ratio is under about 5 (side-by-side silhouettes are clearer)
+- you compare many items at once
+
+## Fields (data.json)
+- `small` (category): the smaller body
+- `big` (category): the larger body
+- `smallKm` (number): the smaller body's diameter, km
+- `bigKm` (number): the larger body's diameter, km (null for the Sun, which uses the volume ratio)
+- `count` (number): how many of the smaller fit in the larger, by volume
+
+## Interactions, motion, sound
+- click or tap a comparison in the list to pour it
+- hover the big circle to read its size
+- Play pours each comparison in turn
+- Motion: Dots pour in from the bottom while the counter climbs, so the number is felt before it is read.
+- Sound: A chime when the count is complete; a soft pop on hover; a tick per comparison while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "how-many-fit",
+  "title": "About 1,400 Earths would fit inside Jupiter, and 1.3 million inside the Sun",
+  "subtitle": "How many of a smaller body fit inside a bigger one, by volume",
+  "data": "/charts/how-many-fit.data.json"
+}
+```
+
+## Source
+Planetary Fact Sheet and Sun Fact Sheet, NASA Space Science Data Coordinated Archive (NSSDCA) (US Government work, public domain), retrieved 2026-12-01: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+
+Note: Counts are volume ratios, (big diameter ÷ small diameter)³, treating planets as spheres and ignoring the gaps between packed balls; the Sun uses NASA's Sun/Earth volume ratio. The dots are packed for counting and are not to scale.
+
+Live: /charts/how-many-fit · Manifest: /charts/how-many-fit.json · Tags: how many fit, ratio, counting, volume, planets, space, scale, unit chart

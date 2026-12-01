@@ -1,0 +1,65 @@
+{
+  "id": "labelled-scatter",
+  "name": "Labelled scatter",
+  "family": "relationships",
+  "kind": "standard",
+  "summary": "Use a labelled scatter when there are few enough items (up to about 40) that every point deserves its name on the chart.",
+  "title": "The Dutch are the tallest men and women; everywhere, men stand about 9 to 15 cm taller",
+  "subtitle": "Mean adult height of men and women born in 1996, 32 countries, cm",
+  "howToRead": "Each dot is a country: further right means taller women, higher means taller men; the dashed lines mark men 10 and 14 cm taller.",
+  "useWhen": [
+    "10 to 40 items that readers will look for by name",
+    "two measures per item in the same unit",
+    "the names are the point, not just the pattern"
+  ],
+  "avoidWhen": [
+    "hundreds of items (label a few, or use search and hover)",
+    "points sit so close that labels need long leader lines",
+    "names are long (use codes and a key)"
+  ],
+  "fields": [
+    {
+      "name": "country",
+      "type": "category",
+      "description": "the item and its label"
+    },
+    {
+      "name": "men",
+      "type": "number",
+      "description": "mean height of 18-year-old men, cm"
+    },
+    {
+      "name": "women",
+      "type": "number",
+      "description": "mean height of 18-year-old women, cm"
+    },
+    {
+      "name": "year",
+      "type": "year",
+      "description": "birth year of the cohort"
+    }
+  ],
+  "interactions": [
+    "hover or tap a dot or a name to read both heights and the gap",
+    "Play steps from the tallest country to the shortest"
+  ],
+  "motion": "Dots pop in one by one and their names fade in after; leader lines appear last, only where a name had to move away from its dot.",
+  "sound": "A chime once every name is placed; a pop on hover pitched by the size of the gap.",
+  "tags": [
+    "labelled scatter",
+    "label placement",
+    "annotation",
+    "collision avoidance",
+    "height",
+    "people",
+    "health"
+  ],
+  "source": {
+    "title": "Average height of men; average height of women",
+    "publisher": "Our World in Data (NCD Risk Factor Collaboration, NCD-RisC)",
+    "url": "https://ourworldindata.org/grapher/average-height-of-men",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Heights are modelled estimates for people who turned 18 in 2014. The smallest gap is East Timor's (8.6 cm); the largest is Argentina's (15.4 cm)."
+}

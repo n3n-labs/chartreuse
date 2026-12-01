@@ -1,0 +1,49 @@
+# Alluvial
+
+> Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to.
+
+- Data type: Flow and networks (`flow`) · standard
+- Example: **Eight countries now get the most power from wind, solar and other renewables; none did in 2000** (Largest source of electricity in each country generating at least 20 TWh, 2000, 2012 and 2024)
+- How to read it: Each strand is one country; it sits in the block of its largest electricity source in each year, so a strand that changes block switched.
+
+## Use it when
+- the same items are classified again at each step
+- you want to see switching, not just totals
+- there are 2 to 5 steps and up to about 8 categories
+
+## Avoid it when
+- items are not tracked individually (use stacked bars per step)
+- flows have volumes that split one item (use a Sankey)
+- there are many steps (use a slope or a bump chart)
+
+## Fields (data.json)
+- `years` (year): the steps
+- `sources` (category): the categories, in ink order
+- `countries[].country` (place): one strand
+- `countries[].twh2024` (number): electricity generated in 2024, terawatt-hours
+- `countries[].y2000, y2012, y2024` (category): the country's largest source in each year
+
+## Interactions, motion, sound
+- hover or tap a strand to read one country's route
+- hover a block to count its countries
+- the button recolours strands by where they ended
+- Play lights each 2000 group in turn
+- Motion: The strands flow from 2000 to 2024 once, left to right, when the chart comes into view.
+- Sound: A whoosh as the strands flow; a pop on hover pitched by source; a chime on recolour; a tick per group while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "alluvial",
+  "title": "Eight countries now get the most power from wind, solar and other renewables; none did in 2000",
+  "subtitle": "Largest source of electricity in each country generating at least 20 TWh, 2000, 2012 and 2024",
+  "data": "/charts/alluvial.data.json"
+}
+```
+
+## Source
+Energy dataset (electricity generation by source), Our World in Data (Ember, Energy Institute Statistical Review of World Energy) (CC BY 4.0), retrieved 2026-12-01: https://github.com/owid/energy-data
+
+Note: "Wind, solar and other" also includes bioenergy and other renewables. 83 countries with complete data for all three years.
+
+Live: /charts/alluvial · Manifest: /charts/alluvial.json · Tags: switching, categories over time, parallel sets, energy, electricity, transition

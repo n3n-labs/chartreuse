@@ -1,0 +1,64 @@
+import * as d3 from "d3";
+import type { ChartRender } from "../../../lib/types";
+import { dur } from "../../../lib/kit";
+
+type Data = { start: number; months: (number | null)[][] };
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+const render: ChartRender = (ctx) => {
+  const { start, months } = ctx.data as Data;
+  const W = 600, H = 620, cx = W / 2, cy = 292, r0 = 46, r1 = 248, g = ctx.svg(W, H);
+  // one cell per month, in order; its colour is how far it sits from the 12-month average centred on it
+  const flat = months.flatMap((yr, y) => yr.map((v, m) => ({ y, m, year: start + y, v, k: y * 12 + m })));
+  const val = (k: number) => flat[k]?.v ?? null;
+  const cells = flat.filter((c) => c.v != null).map((c) => {
+    const win = d3.range(c.k - 6, c.k + 7).map((k, i) => ({ v: val(k), w: i === 0 || i === 12 ? 0.5 : 1 }));
+    const avg = win.every((p) => p.v != null) ? d3.sum(win, (p) => p.v! * p.w) / 12 : null;
+    return { ...c, v: c.v!, dev: avg == null ? null : c.v! - avg };
+  });
+  const n = months.length, k = (r1 - r0) / (n + 1);
+  const rad = (y: number, m: number) => r0 + (y + m / 12) * k; // the spiral climbs one ring a year
+  const ang = (m: number) => (m / 12) * Math.PI * 2 - Math.PI / 2;
+  const cell = (c: (typeof cells)[number]) => { const s = 18, pts: [number, number][] = [];
+    for (let i = 0; i <= s; i++) { const mm = c.m + i / s, r = rad(c.y, mm) + k * 0.95; pts.push([cx + Math.cos(ang(mm)) * r, cy + Math.sin(ang(mm)) * r]); }
+    for (let i = s; i >= 0; i--) { const mm = c.m + i / s, r = rad(c.y, mm); pts.push([cx + Math.cos(ang(mm)) * r, cy + Math.sin(ang(mm)) * r]); }
+    return "M" + pts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join("L") + "Z"; };
+  const maxDev = d3.max(cells, (c) => Math.abs(c.dev ?? 0))!;
+  const op = d3.scaleLinear().domain([0, maxDev]).range([0.12, 1]);
+  const rest = (c: (typeof cells)[number]) => (c.dev == null ? 0.3 : op(Math.abs(c.dev)));
+  // month spokes and names
+  g.append("g").selectAll("line").data(d3.range(12)).join("line").attr("x1", (m) => cx + Math.cos(ang(m)) * r0).attr("y1", (m) => cy + Math.sin(ang(m)) * r0).attr("x2", (m) => cx + Math.cos(ang(m)) * (r1 + 8)).attr("y2", (m) => cy + Math.sin(ang(m)) * (r1 + 8)).style("stroke", "var(--grid)");
+  g.append("g").selectAll("text").data(d3.range(12)).join("text").attr("class", "lab").attr("x", (m) => cx + Math.cos(ang(m + 0.5)) * (r1 + 20)).attr("y", (m) => cy + Math.sin(ang(m + 0.5)) * (r1 + 20) + 4).attr("text-anchor", "middle").style("font-size", "11px").text((m) => MON[m]);
+  const paths = g.append("g").selectAll("path").data(cells).join("path").attr("d", cell).style("fill", (c) => (c.dev == null ? ctx.rest : c.dev > 0 ? ctx.ink(1) : ctx.ink(0))).style("opacity", rest);
+  // which month is highest and lowest against its running average, on average (computed)
+  const byM = d3.range(12).map((m) => d3.mean(cells.filter((c) => c.m === m && c.dev != null), (c) => c.dev!)!);
+  const hi = byM.indexOf(d3.max(byM)!), lo = byM.indexOf(d3.min(byM)!);
+  // decade marks up the January spoke
+  g.append("g").selectAll("text").data(months.map((_v, y) => start + y).filter((yr) => yr % 10 === 0)).join("text").attr("class", "v").attr("x", cx + 4).attr("y", (yr) => cy - rad(yr - start, 0) - 1)
+    .style("font-size", "9px").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3px").style("pointer-events", "none").text((yr) => `${yr}`);
+  const first = cells[0], last = cells[cells.length - 1];
+  g.append("text").attr("class", "big").attr("x", cx).attr("y", cy + 2).attr("text-anchor", "middle").style("font-size", "17px").text(`${first.v.toFixed(0)}→${last.v.toFixed(0)}`);
+  g.append("text").attr("x", cx).attr("y", cy + 15).attr("text-anchor", "middle").style("font-size", "9px").text("ppm");
+  g.append("text").attr("class", "lab").attr("x", 12).attr("y", H - 46).style("font-size", "11px").text(`Orange: above the running average, highest in ${LONG[hi]}, before northern plants leaf out.`);
+  g.append("text").attr("class", "lab").attr("x", 12).attr("y", H - 30).style("font-size", "11px").text(`Blue: below it, lowest in ${LONG[lo]}, after a northern summer of growth.`);
+  g.append("text").attr("x", 12).attr("y", H - 12).style("font-size", "10px").text(`Rings run from ${start} at the centre to ${last.year} at the edge; the level rose from ${first.v.toFixed(0)} to ${last.v.toFixed(0)} ppm.`);
+  // hover: find the cell under the pointer from its angle and radius
+  const ring = g.append("path").style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 1.5).style("pointer-events", "none");
+  let curK = -1;
+  const pick = (e: PointerEvent) => { const [px, py] = d3.pointer(e, g.node()); const a = Math.atan2(py - cy, px - cx) + Math.PI / 2, m = ((((a / (Math.PI * 2)) * 12) % 12) + 12) % 12, r = Math.hypot(px - cx, py - cy);
+    const y = Math.floor((r - r0) / k - m / 12); return cells.find((q) => q.y === y && q.m === Math.floor(m)); };
+  const show = (c: (typeof cells)[number], e?: Event) => {
+    ring.attr("d", cell(c));
+    const info = { label: `${LONG[c.m]} ${c.year}`, value: `${c.v.toFixed(2)} ppm`, note: c.dev == null ? "no running average at the ends of the record" : `${c.dev > 0 ? "+" : ""}${c.dev.toFixed(2)} ppm against its 12-month average` };
+    ctx.detail(info); if (e) ctx.tip.show(`${info.label}<br><b>${info.value}</b><br>${info.note}`, e);
+    if (c.k !== curK) { curK = c.k; ctx.sound.pop(c.m); } };
+  g.append("circle").attr("cx", cx).attr("cy", cy).attr("r", r1 + 4).style("fill", "transparent").style("cursor", "crosshair")
+    .on("pointermove pointerdown", (e: PointerEvent) => { const c = pick(e); if (c) show(c, e); else { ring.attr("d", null); ctx.tip.hide(); } })
+    .on("pointerleave", () => { ring.attr("d", null); ctx.tip.hide(); curK = -1; });
+  const base = d3.mean(cells.filter((c) => c.y === 0), (c) => c.v)!;
+  ctx.play(n, (y) => { paths.style("opacity", (c) => (c.y === y ? 1 : c.y < y ? 0.3 : 0.06)); const mean = d3.mean(cells.filter((c) => c.y === y), (c) => c.v)!;
+    ctx.detail({ label: `${start + y}`, value: `${mean.toFixed(1)} ppm on average`, note: `+${(mean - base).toFixed(1)} ppm since ${start}` }); }, d3.range(n).map((y) => `${start + y}`));
+  ctx.onEnter(() => paths.style("opacity", 0).transition().delay((c) => c.k * dur(ctx, 3)).duration(dur(ctx, 250)).style("opacity", rest).on("start", (c) => { if (c.m === 0 && c.y % 10 === 0) ctx.sound.tick(); }));
+};
+export default render;

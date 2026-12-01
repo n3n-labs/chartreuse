@@ -1,0 +1,61 @@
+import * as d3 from "d3";
+import type { ChartRender } from "../../../lib/types";
+import { bind, dur } from "../../../lib/kit";
+
+type Row = { country: string; mm: number; year: number };
+
+const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909)), ((s ^= s >>> 16) >>> 0) / 4294967296);
+
+const render: ChartRender = (ctx) => {
+  const D = (ctx.data as Row[]).slice().sort((a, b) => b.mm - a.mm);
+  const W = 600, H = 450, left = 44, step = (W - left) / D.length, cw = 38, top = 118, bottom = 368, cloudY = 66;
+  const y = d3.scaleLinear().domain([0, 3500]).range([bottom, top]);
+  const cx = (i: number) => left + i * step + step / 2;
+  const g = ctx.svg(W, H), rand = rng(9), driest = D[D.length - 1], wettest = D[0];
+
+  // a cloud bank across the top, drawn from overlapping circles
+  const cloud = g.append("g").style("fill", "var(--line)");
+  for (let i = 0; i < 26; i++) cloud.append("circle").attr("cx", left - 10 + i * ((W - left + 20) / 25)).attr("cy", cloudY - 10 + Math.sin(i * 1.7) * 6).attr("r", 15 + ((i * 7) % 5) * 2.2);
+  cloud.append("rect").attr("x", left - 20).attr("y", cloudY - 8).attr("width", W - left + 30).attr("height", 18).attr("rx", 9);
+  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 16).style("font-size", "11px").style("fill", "var(--muted)").text(`average rain and snow in a year, mm (World Bank, ${D[0].year} release)`);
+
+  // scale at the left
+  d3.range(0, 3501, 500).forEach((v) => { g.append("text").attr("class", "v").attr("x", left - 8).attr("y", y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(d3.format(",")(v)); });
+
+  const cyl = g.selectAll("g.c").data(D).join("g").attr("class", "c").attr("transform", (_d, i) => `translate(${cx(i)},0)`);
+  const water = cyl.append("rect").attr("x", -cw / 2 + 2).attr("width", cw - 4).attr("y", (d) => y(d.mm)).attr("height", (d) => bottom - y(d.mm)).style("fill", ctx.ink(0)).style("opacity", 0.55);
+  const surf = cyl.append("ellipse").attr("rx", cw / 2 - 2).attr("ry", 3).attr("cy", (d) => y(d.mm)).style("fill", ctx.ink(0)).style("opacity", 0.9);
+  // glass, graduations, base
+  cyl.append("path").attr("d", `M${-cw / 2},${top - 8} L${-cw / 2},${bottom} Q${-cw / 2},${bottom + 6} ${-cw / 2 + 6},${bottom + 6} L${cw / 2 - 6},${bottom + 6} Q${cw / 2},${bottom + 6} ${cw / 2},${bottom} L${cw / 2},${top - 8}`).style("fill", "none").style("stroke", "var(--muted)").attr("stroke-width", 1.6);
+  cyl.selectAll("line.t").data(d3.range(500, 3501, 500)).join("line").attr("class", "t").attr("x1", -cw / 2).attr("x2", (v) => -cw / 2 + (v % 1000 ? 6 : 11)).attr("y1", (v) => y(v)).attr("y2", (v) => y(v)).style("stroke", "var(--muted)");
+  cyl.append("rect").attr("x", -cw / 2 - 5).attr("y", bottom + 6).attr("width", cw + 10).attr("height", 5).attr("rx", 2).style("fill", "var(--line)");
+  const val = cyl.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", (d) => Math.min(y(d.mm), bottom) - 8).style("font-size", "11px").style("font-weight", 700).text((d) => d3.format(",")(Math.round(d.mm)));
+  cyl.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", bottom + 28).style("font-size", "11px").style("font-weight", 600)
+    .each(function (d) { const w = d.country.split(" "), s = d3.select(this); if (w.length > 1) { s.append("tspan").attr("x", 0).text(w[0]); s.append("tspan").attr("x", 0).attr("dy", 13).text(w.slice(1).join(" ")); } else s.text(d.country); });
+  const info = (d: Row) => ({ label: d.country, value: `${d3.format(",")(d.mm)} mm a year`, note: d === driest ? `${((d.mm / wettest.mm) * 100).toFixed(1)}% of ${wettest.country}'s` : `${Math.round(d.mm / driest.mm)} times ${driest.country}'s` });
+  bind(ctx, cyl, info, (d) => D.indexOf(d));
+  ctx.play(D.length, (i) => { cyl.style("opacity", (_d, j) => (j === i ? 1 : 0.3)); ctx.detail(info(D[i])); ctx.sound.plink(0.2 + D[i].mm / 4000); }, D.map((d) => d.country));
+
+  // the shower: drops fall from the cloud while each gauge fills; heavier rain where the value is bigger
+  const rainPath = g.append("path").style("fill", "none").style("stroke", ctx.ink(0)).attr("stroke-width", 1.6).attr("stroke-linecap", "round").style("opacity", 0.8);
+  let raf = 0;
+  ctx.onEnter(() => {
+    const T = dur(ctx, 2800); if (!T) return;
+    const t0 = performance.now(), drops: { i: number; x: number; y: number; v: number }[] = [], acc = D.map(() => 0); let last = t0;
+    water.attr("y", bottom).attr("height", 0); surf.attr("cy", bottom); val.style("opacity", 0); ctx.sound.whoosh();
+    const frame = (now: number) => {
+      const u = Math.min(1, (now - t0) / T), e = d3.easeCubicInOut(u), dt = Math.min(50, now - last); last = now;
+      const lvl = (d: Row) => y(d.mm * e);
+      water.attr("y", lvl).attr("height", (d) => bottom - lvl(d)); surf.attr("cy", lvl);
+      if (u < 0.92) D.forEach((d, i) => { acc[i] += Math.max(0.45, (d.mm / wettest.mm) * 28) * (dt / 1000); while (acc[i] >= 1) { acc[i] -= 1; drops.push({ i, x: cx(i) + (rand() - 0.5) * (cw - 12), y: cloudY + 8, v: 0.25 + rand() * 0.1 }); } });
+      let p = "";
+      for (let k = drops.length - 1; k >= 0; k--) { const q = drops[k]; q.y += q.v * dt; const stop = lvl(D[q.i]); if (q.y >= stop) { drops.splice(k, 1); continue; } p += `M${q.x.toFixed(1)},${q.y.toFixed(1)}l0,${-7}`; }
+      rainPath.attr("d", p || null);
+      if (u >= 1 && !drops.length) { val.transition().duration(300).style("opacity", 1); ctx.sound.chime(); return; }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+  });
+  return () => cancelAnimationFrame(raf);
+};
+export default render;

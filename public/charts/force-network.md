@@ -1,0 +1,49 @@
+# Force network
+
+> Use a force network to show who connects to whom when the shape of the web matters more than exact positions; readers can drag it apart.
+
+- Data type: Flow and networks (`flow`) · standard
+- Example: **DR Congo touches nine neighbours, more than any other African country** (African countries joined by a shared land border; circle area is population, 2024)
+- How to read it: Each circle is a country, sized by population; a line means the two share a land border, and dashed rings mark islands with none.
+
+## Use it when
+- the data is a set of links with no natural layout
+- clusters, hubs and loners are the story
+- there are 20 to 150 nodes
+
+## Avoid it when
+- readers need to look up a specific pair (use an adjacency matrix)
+- the network is very dense (it becomes a hairball)
+- positions carry meaning, such as places on a map (use a map)
+
+## Fields (data.json)
+- `groups` (category): the five UN subregions, in ink order
+- `nodes[].name` (place): the country
+- `nodes[].group` (category): its UN subregion
+- `nodes[].population` (number): people, 2024 (null where the World Bank has no figure)
+- `nodes[].borders` (number): number of African land neighbours
+- `links` (id): pairs of node indices that share a land border
+
+## Interactions, motion, sound
+- drag a country and the network follows, then settles
+- hover or tap a country to light its neighbours
+- Play visits each subregion
+- Motion: The countries start bunched together and the forces open them out into a loose map of the continent once; dragging reheats it.
+- Sound: A whoosh as the network opens; a pop when you pick a country up and a plink when you drop it; a tick per region while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "force-network",
+  "title": "DR Congo touches nine neighbours, more than any other African country",
+  "subtitle": "African countries joined by a shared land border; circle area is population, 2024",
+  "data": "/charts/force-network.data.json"
+}
+```
+
+## Source
+Natural Earth 1:50m countries (world-atlas), UN M49 regions, World Bank population, Natural Earth; United Nations Statistics Division; World Bank (Public domain (Natural Earth); CC BY 4.0 (World Bank)), retrieved 2026-12-01: https://www.naturalearthdata.com/downloads/50m-cultural-vectors/
+
+Note: Borders are boundaries shared in Natural Earth's 1:50m map, so a tiny touch such as Zambia–Botswana at Kazungula may be missed. Western Sahara is shown as Natural Earth draws it.
+
+Live: /charts/force-network · Manifest: /charts/force-network.json · Tags: network, graph, borders, Africa, geography, draggable, physics

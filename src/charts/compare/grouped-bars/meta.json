@@ -1,0 +1,23 @@
+{
+  "id": "grouped-bars",
+  "name": "Grouped bars",
+  "family": "compare",
+  "kind": "standard",
+  "summary": "Use grouped bars to compare two to four series within each item, side by side on one baseline.",
+  "title": "China made more solar power in 2024 than the US, India and Germany combined",
+  "subtitle": "Electricity generated from solar, wind and hydro, terawatt-hours (TWh), 2024",
+  "howToRead": "Each group is a country and each colour a source; turn sources on or off with the chips below.",
+  "useWhen": ["2 to 4 series measured in the same unit for each item", "comparing within each item matters as much as across items", "up to about 8 items"],
+  "avoidWhen": ["the series add up to a meaningful total (use stacked bars)", "more than four series (use small multiples)", "many items, which makes the groups unreadable"],
+  "fields": [
+    { "name": "country", "type": "category", "description": "the group" },
+    { "name": "solar", "type": "number", "description": "solar electricity, TWh" },
+    { "name": "wind", "type": "number", "description": "wind electricity, TWh" },
+    { "name": "hydro", "type": "number", "description": "hydroelectricity, TWh" }
+  ],
+  "interactions": ["hover or tap a bar to read its value and share", "the Solar, Wind and Hydro chips toggle each series and rescale the axis", "Play steps through the countries"],
+  "motion": "Bars rise country by country; toggling a source slides the others to fill the gap and rescales smoothly.",
+  "sound": "A whoosh as the bars rise; a chime on each toggle; a pop on hover.",
+  "tags": ["grouped bars", "clustered bars", "energy", "solar", "wind", "hydro", "electricity"],
+  "source": { "title": "Energy dataset (solar_electricity, wind_electricity, hydro_electricity), from Ember and the Energy Institute", "publisher": "Our World in Data", "url": "https://github.com/owid/energy-data", "license": "CC BY 4.0", "retrieved": "2026-12-01" }
+}

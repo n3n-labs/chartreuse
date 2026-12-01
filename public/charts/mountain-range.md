@@ -1,0 +1,45 @@
+# Mountain range
+
+> Use a mountain range to show a long series with repeating peaks: each peak becomes a summit, so the eye counts cycles and spots the tallest.
+
+- Data type: Imagined places (`imagined`) · niche
+- Example: **The Sun's sunspots rise to a summit about every 11 years; the tallest came in 1957** (Yearly mean sunspot number, 1749–2025)
+- How to read it: The skyline is the number of sunspots each year; every flag marks a solar maximum, and the summits capped in snow topped 200.
+
+## Use it when
+- a long series that rises and falls in cycles
+- the peaks, and the tallest peak, are the story
+- a landscape metaphor suits an explainer
+
+## Avoid it when
+- the series has no peaks worth naming
+- several series must be compared (use lines)
+- values can be negative
+
+## Fields (data.json)
+- `year` (year): the year
+- `sunspots` (number): mean of that year's monthly sunspot numbers
+
+## Interactions, motion, sound
+- hover or tap anywhere on the range to read a year
+- Play climbs from summit to summit
+- Hear the summits plays each peak as a note
+- Motion: The range is revealed from west to east like dawn crossing it, flags popping up on each summit as the light reaches them, and the snow settles last.
+- Sound: A chime when the whole range is lit; a soft pop on hover, pitched by height; the peaks as notes on request. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "mountain-range",
+  "title": "The Sun's sunspots rise to a summit about every 11 years; the tallest came in 1957",
+  "subtitle": "Yearly mean sunspot number, 1749–2025",
+  "data": "/charts/mountain-range.data.json"
+}
+```
+
+## Source
+Observed solar cycle indices, NOAA Space Weather Prediction Center (from SILSO, Royal Observatory of Belgium) (US Government work, public domain), retrieved 2026-12-01: https://services.swpc.noaa.gov/json/solar-cycle/observed-solar-cycle-indices.json
+
+Note: Yearly means of the monthly sunspot number (SILSO version 2); 2026 is left out because it is not complete. A summit is a year higher than every year within five either side.
+
+Live: /charts/mountain-range · Manifest: /charts/mountain-range.json · Tags: mountains, skyline, peaks, cycles, area, sun, space, sunspots

@@ -1,0 +1,47 @@
+# Marble race
+
+> Use a marble race to compare speeds or rates: every marble starts together and rolls at its value, and the frame freezes when the fastest crosses the line, so distance covered reads as a bar.
+
+- Data type: Physics and play (`play`) · niche
+- Example: **A cheetah outruns every other land animal, by about 24 km/h** (Top recorded running speeds of fast land animals, km/h)
+- How to read it: Each marble rolls at one animal's top speed; when the cheetah finishes, the others are as far along as their speed allows.
+
+## Use it when
+- the values are speeds, rates or paces
+- a race is a natural way to tell who wins and by how much
+- 4 to 10 items
+
+## Avoid it when
+- values can be negative
+- speeds are uncertain and the ranking hinges on small differences (show the ranges)
+- more than about 10 lanes
+
+## Fields (data.json)
+- `animal` (category): the runner
+- `group` (category): Mammals, Birds or Reptiles
+- `low` (number): low end of the reported top speed, km/h
+- `high` (number): high end of the reported top speed, km/h
+
+## Interactions, motion, sound
+- hover or tap a lane to read the speed range
+- Play lights one runner at a time
+- Race again restarts the countdown
+- Motion: A three-second countdown, then the marbles accelerate together and roll, spinning, at their relative speeds; the race freezes as the cheetah reaches the finish.
+- Sound: A tick for each count, a whoosh at the start, a chime at the finish, a pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "marble-race",
+  "title": "A cheetah outruns every other land animal, by about 24 km/h",
+  "subtitle": "Top recorded running speeds of fast land animals, km/h",
+  "data": "/charts/marble-race.data.json"
+}
+```
+
+## Source
+Fastest animals, Wikipedia (CC BY-SA 4.0), retrieved 2026-12-01: https://en.wikipedia.org/wiki/Fastest_animals
+
+Note: Top speeds of animals are hard to measure and sources disagree; marbles use the high end of each reported range, and the faint bar shows the range. Bears are the grizzly and American black bear, listed together.
+
+Live: /charts/marble-race · Manifest: /charts/marble-race.json · Tags: race, speed, rank, bar alternative, animals, nature, playful

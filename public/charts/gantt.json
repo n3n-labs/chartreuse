@@ -1,0 +1,79 @@
+{
+  "id": "gantt",
+  "name": "Time ranges",
+  "family": "time",
+  "kind": "standard",
+  "summary": "Use time ranges (a Gantt chart) to show when each item started and ended, so lengths, overlaps and gaps are visible at once.",
+  "title": "Since 1990 the Pacific has spent about half its months in El Niño or La Niña",
+  "subtitle": "El Niño and La Niña episodes by the Oceanic Niño Index, January 1990 to September 2026",
+  "howToRead": "Each bar is one episode from its first to its last month; orange is El Niño, blue La Niña, and darker bars peaked stronger.",
+  "useWhen": [
+    "each item has a start and an end",
+    "durations, overlaps or gaps between items matter",
+    "up to about 30 items"
+  ],
+  "avoidWhen": [
+    "items are single moments (use an event timeline)",
+    "hundreds of items (aggregate them)",
+    "only the totals matter (use bars)"
+  ],
+  "fields": [
+    {
+      "name": "episodes[].type",
+      "type": "category",
+      "description": "El Niño or La Niña"
+    },
+    {
+      "name": "episodes[].start",
+      "type": "date",
+      "description": "first month of the episode (centre month of the first season)"
+    },
+    {
+      "name": "episodes[].end",
+      "type": "date",
+      "description": "last month of the episode"
+    },
+    {
+      "name": "episodes[].seasons",
+      "type": "number",
+      "description": "overlapping three-month seasons in the episode"
+    },
+    {
+      "name": "episodes[].peak",
+      "type": "number",
+      "description": "the strongest Oceanic Niño Index value, °C"
+    },
+    {
+      "name": "episodes[].ongoing",
+      "type": "category",
+      "description": "true when the episode was still running in the latest data"
+    },
+    {
+      "name": "last",
+      "type": "date",
+      "description": "the latest month in the data"
+    }
+  ],
+  "interactions": [
+    "hover or tap a bar to read its dates, length and peak",
+    "Play steps through the episodes in order"
+  ],
+  "motion": "Bars grow from their start month, one episode after another down the page.",
+  "sound": "A pop on hover, higher for El Niño than La Niña; a tick per episode while playing.",
+  "tags": [
+    "gantt",
+    "time ranges",
+    "durations",
+    "climate",
+    "El Niño",
+    "ocean"
+  ],
+  "source": {
+    "title": "Oceanic Niño Index (ONI), 3-month running mean of ERSST.v5 Niño 3.4 anomalies",
+    "publisher": "NOAA Climate Prediction Center",
+    "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php",
+    "license": "Public domain (NOAA data)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Episodes are found in the chart's data script with NOAA's rule: at least five overlapping seasons at or above +0.5 °C (El Niño) or at or below −0.5 °C (La Niña)."
+}

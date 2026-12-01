@@ -1,0 +1,41 @@
+import * as d3 from "d3";
+import type { ChartRender } from "../../../lib/types";
+import { bind, dur } from "../../../lib/kit";
+
+type Ep = { type: string; start: string; end: string; seasons: number; peak: number; ongoing: boolean };
+type Data = { last: string; episodes: Ep[] };
+
+const render: ChartRender = (ctx) => {
+  const { last, episodes } = ctx.data as Data;
+  const P = d3.utcParse("%Y-%m");
+  // a season labelled by its middle month runs to the end of that month
+  const eps = episodes.map((e, i) => ({ ...e, i, a: P(e.start)!, b: d3.utcMonth.offset(P(e.end)!, 1), warm: e.type === "El Niño" }));
+  const rowH = 19, T = 42, L = 74, R = 100, H = T + eps.length * rowH + 30, W = 600, g = ctx.svg(W, H);
+  const x = d3.scaleUtc().domain([P("1990-01")!, d3.utcMonth.offset(P(last)!, 6)]).range([L, W - R]);
+  const col = (e: { warm: boolean }) => (e.warm ? ctx.ink(1) : ctx.ink(0));
+  // key and share of time
+  const months = d3.sum(eps, (e) => d3.utcMonth.count(e.a, e.b)), total = d3.utcMonth.count(P("1990-01")!, d3.utcMonth.offset(P(last)!, 1));
+  const key = g.append("g").attr("transform", `translate(${L},14)`);
+  [{ warm: true, t: "El Niño (warm)" }, { warm: false, t: "La Niña (cool)" }].forEach((k, i) => { key.append("rect").attr("x", i * 120).attr("y", -9).attr("width", 12).attr("height", 10).attr("rx", 3).style("fill", col(k)); key.append("text").attr("class", "lab").attr("x", i * 120 + 17).style("font-size", "11px").text(k.t); });
+  key.append("text").attr("class", "v").attr("x", W - L - 8).attr("text-anchor", "end").style("font-size", "11px").style("font-weight", 700).text(`${Math.round((months / total) * 100)}% of months since 1990 in an episode`);
+  // years down the page
+  const yrs = d3.utcYear.range(P("1990-01")!, x.domain()[1]).filter((t) => t.getUTCFullYear() % 5 === 0);
+  g.append("g").selectAll("line").data(yrs).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", T - 6).attr("y2", H - 26).style("stroke", "var(--grid)");
+  g.append("g").selectAll("text").data(yrs).join("text").attr("class", "v").attr("x", (t) => x(t)).attr("y", H - 10).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((t) => `${t.getUTCFullYear()}`);
+  const rows = g.selectAll("g.r").data(eps).join("g").attr("class", "r").attr("transform", (e) => `translate(0,${T + e.i * rowH})`);
+  const yrLab = (e: (typeof eps)[number]) => { const a = e.a.getUTCFullYear(), b = d3.utcMonth.offset(e.b, -1).getUTCFullYear(); return a === b ? `${a}` : `${a}–${String(b).slice(2)}`; };
+  rows.append("text").attr("class", "v").attr("x", L - 8).attr("y", rowH / 2 + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--fg-2)").text(yrLab);
+  const strength = d3.scaleLinear().domain([0.5, 2.6]).range([0.45, 1]).clamp(true);
+  const bars = rows.append("rect").attr("x", (e) => x(e.a)).attr("y", 3).attr("height", rowH - 6).attr("rx", 4).attr("width", (e) => Math.max(3, x(e.b) - x(e.a)))
+    .style("fill", col).style("opacity", (e) => strength(Math.abs(e.peak)));
+  // ongoing episodes trail off: the end is not known yet
+  rows.filter((e) => e.ongoing).append("path").attr("d", (e) => `M${x(e.b)},${rowH / 2} h26`).style("stroke", (e) => col(e)).attr("stroke-width", 3).attr("stroke-dasharray", "3 3");
+  rows.append("text").attr("class", "v").attr("x", (e) => x(e.b) + (e.ongoing ? 32 : 6)).attr("y", rowH / 2 + 3).style("font-size", "10px").style("fill", (e) => (Math.abs(e.peak) >= 2 ? "var(--fg)" : "var(--muted)")).style("font-weight", (e) => (Math.abs(e.peak) >= 2 ? 700 : 400))
+    .text((e) => `${e.peak > 0 ? "+" : ""}${e.peak.toFixed(1)}°${e.ongoing ? " so far" : ""}`);
+  const fm = d3.utcFormat("%b %Y");
+  bind(ctx, rows, (e) => ({ label: `${e.type}, ${yrLab(e)}`, value: `${fm(e.a)} to ${e.ongoing ? "now" : fm(d3.utcMonth.offset(e.b, -1))}, ${e.seasons} months`, note: `peak ${e.peak > 0 ? "+" : ""}${e.peak} °C${e.ongoing ? "; still going in the latest data" : ""}` }), (e) => (e.warm ? 6 : 2));
+  rows.on("pointerenter.f", function () { rows.style("opacity", 0.35); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => rows.style("opacity", 1));
+  ctx.play(eps.length, (i) => { rows.style("opacity", (e) => (e.i === i ? 1 : e.i < i ? 0.55 : 0.15)); const e = eps[i]; ctx.detail({ label: `${e.type}, ${yrLab(e)}`, value: `${e.seasons} months, peak ${e.peak > 0 ? "+" : ""}${e.peak} °C` }); }, eps.map(yrLab));
+  ctx.onEnter(() => bars.attr("width", 0).transition().delay((e) => e.i * dur(ctx, 55)).duration(dur(ctx, 500)).ease(d3.easeCubicOut).attr("width", (e) => Math.max(3, x(e.b) - x(e.a))));
+};
+export default render;

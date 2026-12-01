@@ -1,0 +1,62 @@
+import * as d3 from "d3";
+import type { ChartRender, Ctx } from "../../../lib/types";
+import { bind, dur } from "../../../lib/kit";
+
+type Row = { fips: string; state: string; mig: number; per1000: number };
+
+// One equal hexagon per state, placed roughly where the state is (odd rows shift right by half a hexagon).
+const GRID: [string, string, number, number][] = [
+  ["02", "AK", 0, 0], ["23", "ME", 11, 0],
+  ["55", "WI", 6, 1], ["50", "VT", 9, 1], ["33", "NH", 10, 1],
+  ["53", "WA", 1, 2], ["16", "ID", 2, 2], ["30", "MT", 3, 2], ["38", "ND", 4, 2], ["27", "MN", 5, 2], ["17", "IL", 6, 2], ["26", "MI", 7, 2], ["36", "NY", 9, 2], ["25", "MA", 10, 2],
+  ["41", "OR", 1, 3], ["32", "NV", 2, 3], ["56", "WY", 3, 3], ["46", "SD", 4, 3], ["19", "IA", 5, 3], ["18", "IN", 6, 3], ["39", "OH", 7, 3], ["42", "PA", 8, 3], ["34", "NJ", 9, 3], ["09", "CT", 10, 3], ["44", "RI", 11, 3],
+  ["06", "CA", 1, 4], ["49", "UT", 2, 4], ["08", "CO", 3, 4], ["31", "NE", 4, 4], ["29", "MO", 5, 4], ["21", "KY", 6, 4], ["54", "WV", 7, 4], ["51", "VA", 8, 4], ["24", "MD", 9, 4], ["10", "DE", 10, 4],
+  ["04", "AZ", 2, 5], ["35", "NM", 3, 5], ["20", "KS", 4, 5], ["05", "AR", 5, 5], ["47", "TN", 6, 5], ["37", "NC", 7, 5], ["45", "SC", 8, 5], ["11", "DC", 9, 5],
+  ["40", "OK", 4, 6], ["22", "LA", 5, 6], ["28", "MS", 6, 6], ["01", "AL", 7, 6], ["13", "GA", 8, 6],
+  ["15", "HI", 0, 7], ["48", "TX", 4, 7], ["12", "FL", 8, 7],
+];
+const hex = (r: number) => "M" + d3.range(6).map((i) => { const a = (i * Math.PI) / 3; return `${(Math.sin(a) * r).toFixed(2)},${(-Math.cos(a) * r).toFixed(2)}`; }).join("L") + "Z";
+// gain in ink 0, loss in ink 3; strength by the share of the larger side
+const tint = (ctx: Ctx, v: number, max: number) => `color-mix(in oklab, ${ctx.ink(v < 0 ? 3 : 0)} ${Math.round(10 + Math.min(1, Math.abs(v) / max) * 85)}%, var(--surface))`;
+
+const render: ChartRender = (ctx) => {
+  const d = ctx.data as Row[], by = new Map(d.map((r) => [r.fips, r]));
+  const W = 600, R = 26, dx = R * Math.sqrt(3), dy = R * 1.5, ox = 44, oy = 34, g = ctx.svg(W, oy + 7 * dy + R + 50);
+  let mode: "rate" | "people" = "rate";
+  const val = (r: Row) => (mode === "rate" ? r.per1000 : r.mig), max = () => d3.max(d, (r) => Math.abs(val(r)))! * 0.8;
+  const cells = GRID.map(([fips, ab, c, r]) => ({ r: by.get(fips)!, ab, x: ox + (c + (r & 1 ? 0.5 : 0)) * dx, y: oy + r * dy }));
+  const tile = g.append("g").selectAll("g").data(cells).join("g").attr("transform", (c) => `translate(${c.x},${c.y})`);
+  const shape = tile.append("path").attr("d", hex(R - 1.2)).style("stroke", "var(--surface)").attr("stroke-width", 1);
+  const ab = tile.append("text").attr("text-anchor", "middle").attr("y", -2).style("font-size", "11px").style("font-weight", 700).style("pointer-events", "none").text((c) => c.ab);
+  const num = tile.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 11).style("font-size", "9.5px").style("pointer-events", "none");
+  const fmtV = (r: Row) => (mode === "rate" ? (Math.round(r.per1000) === 0 ? "0" : `${r.per1000 > 0 ? "+" : ""}${Math.round(r.per1000)}`) : `${r.mig > 0 ? "+" : "−"}${d3.format(".2~s")(Math.abs(r.mig)).replace("M", "m")}`);
+  const paint = (t = 0) => {
+    const m = max();
+    shape.transition().duration(t).style("fill", (c) => tint(ctx, val(c.r), m));
+    // text flips to the surface colour on the darkest tiles so it stays readable
+    const dark = (c: any) => Math.abs(val(c.r)) / m > 0.55;
+    ab.style("fill", (c) => (dark(c) ? "var(--surface)" : "var(--fg)")); num.style("fill", (c) => (dark(c) ? "var(--surface)" : "var(--fg-2)")).text((c) => fmtV(c.r));
+  };
+  paint();
+  const info = (r: Row) => ({ label: r.state, value: `${r.mig > 0 ? "+" : "−"}${d3.format(",")(Math.abs(r.mig))} people`, note: `${r.per1000 > 0 ? "+" : ""}${r.per1000} per 1,000 residents, moving to or from other states, 2020–2024` });
+  const rank = d.slice().sort((a, b) => b.mig - a.mig);
+  bind(ctx, tile, (c) => info(c.r), (c) => (c.r.mig > 0 ? 4 : 1));
+  // key
+  const ky = oy + 7 * dy + R + 22, unit = g.append("text").attr("x", W - 20).attr("y", ky + 4).attr("text-anchor", "end").style("font-size", "10.5px");
+  const kx = d3.scaleLinear().domain([-1, 1]).range([W / 2 - 130, W / 2 + 130]), steps = d3.range(-1, 1.001, 0.25);
+  const key = g.append("g").selectAll("rect").data(steps).join("rect").attr("x", (s) => kx(s) - 15).attr("y", ky - 6).attr("width", 30).attr("height", 10).attr("rx", 2);
+  g.append("text").attr("x", kx(-1) - 22).attr("y", ky + 3).attr("text-anchor", "end").style("font-size", "10.5px").text("lost people");
+  g.append("text").attr("x", kx(1) + 22).attr("y", ky + 3).style("font-size", "10.5px").text("gained");
+  const relabel = () => { const m = max(); key.style("fill", (s) => tint(ctx, s * m, m)); unit.text(mode === "rate" ? "per 1,000 residents" : "people"); };
+  relabel();
+  ctx.button("Per 1,000 residents", (b) => { mode = "rate"; b.setAttribute("aria-pressed", "true"); other.setAttribute("aria-pressed", "false"); paint(dur(ctx, 500)); relabel(); }, true);
+  const other = ctx.button("Number of people", (b) => { mode = "people"; b.setAttribute("aria-pressed", "true"); b.previousElementSibling?.setAttribute("aria-pressed", "false"); paint(dur(ctx, 500)); relabel(); }, false);
+  ctx.play(rank.length, (i) => { tile.style("opacity", (c) => (c.r === rank[i] ? 1 : 0.3)); ctx.detail(info(rank[i])); }, rank.map((r) => r.state));
+  ctx.onEnter(() => {
+    // tiles flip up from the coasts inwards: biggest movers first
+    tile.attr("transform", (c) => `translate(${c.x},${c.y}) scale(0.01)`).transition().delay((c) => (1 - Math.abs(c.r.per1000) / 50) * dur(ctx, 900)).duration(dur(ctx, 500)).ease(d3.easeBackOut.overshoot(1.6))
+      .attr("transform", (c) => `translate(${c.x},${c.y}) scale(1)`);
+    ctx.sound.whoosh();
+  });
+};
+export default render;

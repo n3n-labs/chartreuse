@@ -1,0 +1,48 @@
+# State transitions
+
+> Use a state-transition diagram to show a transition matrix as arrows: how likely each state is to lead to each other state next.
+
+- Data type: Flow and networks (`flow`) · standard
+- Example: **In Seattle, three dry days in four are followed by another dry day** (What tomorrow brings, given today's weather, Seattle–Tacoma airport, every day 2016–2025)
+- How to read it: Each circle is a kind of day, sized by how often it happened; an arrow's width is the chance the next day is the state it points to, and loops mean the weather stayed the same.
+
+## Use it when
+- you have a transition matrix or a Markov chain
+- there are 2 to 6 states
+- persistence (staying put) matters as much as change
+
+## Avoid it when
+- there are many states (use a heatmap of the matrix)
+- transitions depend on more than the current state
+- you need the sequence itself, not the odds (use a timeline)
+
+## Fields (data.json)
+- `states` (category): the kinds of day, in ink order
+- `definitions` (text): how each state is defined from the measurements
+- `days` (number): days in each state
+- `counts` (number): counts[a][b]: days in state a followed by a day in state b
+- `years` (year): first and last year counted
+
+## Interactions, motion, sound
+- hover or tap an arrow to read the chance and the count
+- hover a state to light where it leads
+- Play steps through each state's tomorrow
+- Motion: The states pop up, then each arrow draws itself from today to tomorrow.
+- Sound: A chime as the diagram builds; a pop on hover pitched by the next state; a tick per state while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "state-transitions",
+  "title": "In Seattle, three dry days in four are followed by another dry day",
+  "subtitle": "What tomorrow brings, given today's weather, Seattle–Tacoma airport, every day 2016–2025",
+  "data": "/charts/state-transitions.data.json"
+}
+```
+
+## Source
+Global Historical Climatology Network daily, station USW00024233 (Seattle–Tacoma International Airport), NOAA National Centers for Environmental Information (Public domain (US government)), retrieved 2026-12-01: https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily
+
+Note: A day is Snowy if any snow fell; otherwise Dry (no measurable rain; a trace counts as dry), Showery (0.1–4.9 mm) or Rainy (5 mm or more). Six days with no precipitation record are skipped.
+
+Live: /charts/state-transitions · Manifest: /charts/state-transitions.json · Tags: Markov chain, transition matrix, states, weather, rain, probability, climate

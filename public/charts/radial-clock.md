@@ -1,0 +1,45 @@
+# 24-hour clock
+
+> Use a 24-hour clock to show activity around the hours of a day, so the rhythm of night and day reads like a clock face.
+
+- Data type: Over time (`time`) · niche
+- Example: **English Wikipedia is busiest at 19:00 UTC and quietest at 07:00** (Average English Wikipedia page views per hour by people (not bots), UTC, 7 October to 3 November 2024)
+- How to read it: Each wedge is one hour of the day, midnight UTC at the top; longer wedges mean more page views, and the orange line is weekends.
+
+## Use it when
+- activity across the 24 hours of a day (or 7 days of a week)
+- midnight should join up with the hour before it
+- the rhythm matters more than exact values
+
+## Avoid it when
+- readers need exact comparisons between hours (use bars)
+- the data has no daily cycle
+- many series to compare
+
+## Fields (data.json)
+- `hour` (number): hour of the day, UTC (0 to 23)
+- `weekday` (number): average page views in that hour on Monday to Friday
+- `weekend` (number): average page views in that hour on Saturday and Sunday
+
+## Interactions, motion, sound
+- hover or tap a wedge to read that hour's weekday and weekend views
+- Play sweeps a clock hand round the day
+- Motion: Wedges grow out from the centre hour by hour, then the weekend line traces round the clock.
+- Sound: A pop pitched by time of day on hover; a tick per hour while the hand sweeps. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "radial-clock",
+  "title": "English Wikipedia is busiest at 19:00 UTC and quietest at 07:00",
+  "subtitle": "Average English Wikipedia page views per hour by people (not bots), UTC, 7 October to 3 November 2024",
+  "data": "/charts/radial-clock.data.json"
+}
+```
+
+## Source
+Wikimedia Pageviews API, aggregate hourly views of en.wikipedia (agent: user), Wikimedia Foundation (CC0 1.0), retrieved 2026-12-01: https://wikimedia.org/api/rest_v1/#/Pageviews%20data
+
+Note: Four weeks of hourly views averaged by hour. Times are UTC, so the evening peak is afternoon in the Americas and late evening in Europe.
+
+Live: /charts/radial-clock · Manifest: /charts/radial-clock.json · Tags: radial, clock, 24 hours, daily rhythm, internet, Wikipedia

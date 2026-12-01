@@ -1,0 +1,50 @@
+[
+ {
+  "place": "Tuvalu",
+  "code": "TUV",
+  "year": 2024,
+  "people": 9646
+ },
+ {
+  "place": "Monaco",
+  "code": "MCO",
+  "year": 2024,
+  "people": 38631
+ },
+ {
+  "place": "Iceland",
+  "code": "ISL",
+  "year": 2024,
+  "people": 386506
+ },
+ {
+  "place": "New Zealand",
+  "code": "NZL",
+  "year": 2024,
+  "people": 5290000
+ },
+ {
+  "place": "Canada",
+  "code": "CAN",
+  "year": 2024,
+  "people": 41262329
+ },
+ {
+  "place": "Brazil",
+  "code": "BRA",
+  "year": 2024,
+  "people": 211998573
+ },
+ {
+  "place": "India",
+  "code": "IND",
+  "year": 2024,
+  "people": 1450935791
+ },
+ {
+  "place": "World",
+  "code": "WLD",
+  "year": 2024,
+  "people": 8140897523
+ }
+]

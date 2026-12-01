@@ -1,0 +1,76 @@
+{
+ "year": 2019,
+ "unit": "million tonnes",
+ "regions": [
+  {
+   "region": "World",
+   "mismanaged": 79.3,
+   "landfilled": 173.8,
+   "incinerated": 67.3,
+   "recycled": 32.8
+  },
+  {
+   "region": "China",
+   "mismanaged": 17.7,
+   "landfilled": 23.8,
+   "incinerated": 15.6,
+   "recycled": 8.4
+  },
+  {
+   "region": "United States",
+   "mismanaged": 2.6,
+   "landfilled": 53.1,
+   "incinerated": 13.9,
+   "recycled": 3.3
+  },
+  {
+   "region": "Europe",
+   "mismanaged": 3.9,
+   "landfilled": 30.6,
+   "incinerated": 26.2,
+   "recycled": 8.6
+  },
+  {
+   "region": "India",
+   "mismanaged": 8.6,
+   "landfilled": 6.7,
+   "incinerated": 0.8,
+   "recycled": 2.5
+  },
+  {
+   "region": "Asia (excl. China and India)",
+   "mismanaged": 18.3,
+   "landfilled": 21.4,
+   "incinerated": 10.1,
+   "recycled": 4.5
+  },
+  {
+   "region": "Americas (excl. USA)",
+   "mismanaged": 11,
+   "landfilled": 22.7,
+   "incinerated": 0.4,
+   "recycled": 3.6
+  },
+  {
+   "region": "Sub-Saharan Africa",
+   "mismanaged": 10.3,
+   "landfilled": 4.9,
+   "incinerated": 0.1,
+   "recycled": 0.9
+  },
+  {
+   "region": "Middle East & North Africa",
+   "mismanaged": 6.7,
+   "landfilled": 9.2,
+   "incinerated": 0.1,
+   "recycled": 0.9
+  },
+  {
+   "region": "Oceania",
+   "mismanaged": 0.1,
+   "landfilled": 1.4,
+   "incinerated": 0.2,
+   "recycled": 0.1
+  }
+ ]
+}

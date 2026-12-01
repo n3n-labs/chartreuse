@@ -1,0 +1,74 @@
+{
+  "id": "spike-map",
+  "name": "Spike map",
+  "family": "maps",
+  "kind": "standard",
+  "summary": "Use a spike map to show amounts at many places with height instead of area, so crowded points stay readable.",
+  "title": "Seven in ten big US cities grew between 2020 and 2025",
+  "subtitle": "Population of the 348 US cities with 100,000+ people, 2025 estimate; colour shows change since 2020",
+  "howToRead": "Each spike rises from a city; its height is the city's population, and its ink shows whether it grew or shrank since the 2020 census.",
+  "useWhen": [
+    "many places, many close together",
+    "values span a wide range",
+    "you want a striking skyline of where amounts pile up"
+  ],
+  "avoidWhen": [
+    "readers must compare exact heights (use bars)",
+    "a few points only (use bubbles)",
+    "the values are rates (use a choropleth)"
+  ],
+  "fields": [
+    {
+      "name": "city",
+      "type": "place",
+      "description": "municipality"
+    },
+    {
+      "name": "st",
+      "type": "category",
+      "description": "state abbreviation"
+    },
+    {
+      "name": "p2025",
+      "type": "number",
+      "description": "1 July 2025 estimate, people"
+    },
+    {
+      "name": "p2020",
+      "type": "number",
+      "description": "2020 census, people"
+    },
+    {
+      "name": "lat",
+      "type": "number",
+      "description": "latitude"
+    },
+    {
+      "name": "lon",
+      "type": "number",
+      "description": "longitude"
+    }
+  ],
+  "interactions": [
+    "hover or tap a spike to read the city, its population and its change",
+    "Play steps through the twenty biggest cities"
+  ],
+  "motion": "Spikes rise from west to east across the country.",
+  "sound": "A pop on hover, higher for growing cities.",
+  "tags": [
+    "spike map",
+    "US cities",
+    "population",
+    "growth",
+    "proportional symbols",
+    "census"
+  ],
+  "source": {
+    "title": "List of United States cities by population (2025 estimates, 2020 census, coordinates)",
+    "publisher": "Wikipedia, from US Census Bureau estimates",
+    "url": "https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population",
+    "license": "CC BY-SA 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "City populations are within city limits, not metro areas. Alaska and Hawaii are drawn in insets, as on the census map."
+}

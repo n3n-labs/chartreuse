@@ -1,0 +1,45 @@
+# Where do you sit?
+
+> Use a where-do-you-sit chart to let readers place themselves among real values with a slider, so a distribution becomes personal.
+
+- Data type: Story mechanics (`story`) · niche
+- Example: **Tonga has almost fifty times more meat per person than DR Congo** (Meat supplied for food per person per year, kg, 181 countries, 2024)
+- How to read it: Each dot is a country; move the slider to your weekly meat and your dot lands among them.
+
+## Use it when
+- readers can estimate their own value in the same unit
+- the spread is wide and surprising
+- you want a distribution to feel personal
+
+## Avoid it when
+- readers cannot know their own value
+- the measure is sensitive (income, health) and placing people could shame them
+- fewer than about 20 values
+
+## Fields (data.json)
+- `year` (year): the year of the supply figures
+- `countries[].country` (place): the country
+- `countries[].kg` (number): meat supplied for food per person per year, kg
+
+## Interactions, motion, sound
+- drag the slider to set your grams of meat a week
+- hover or tap a dot to read a country
+- Motion: Countries drop into the swarm from the left; your dot glides to its place as you slide.
+- Sound: A tick each time your dot passes another country, a pop on hover. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "where-do-you-sit",
+  "title": "Tonga has almost fifty times more meat per person than DR Congo",
+  "subtitle": "Meat supplied for food per person per year, kg, 181 countries, 2024",
+  "data": "/charts/where-do-you-sit.data.json"
+}
+```
+
+## Source
+Meat supply per person, Our World in Data (FAO Food Balances) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/meat-supply-per-person
+
+Note: Supply is meat available for food at retail, including what is wasted at home, so it is higher than what people eat.
+
+Live: /charts/where-do-you-sit · Manifest: /charts/where-do-you-sit.json · Tags: you are here, personal, slider, distribution, beeswarm, food, meat

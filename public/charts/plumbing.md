@@ -1,0 +1,48 @@
+# Plumbing
+
+> Use a plumbing diagram to show one flow that loses volume along the way, with each leak drawn where and how the value escapes.
+
+- Data type: Flow and networks (`flow`) · niche
+- Example: **Only 9% of the world's plastic waste comes out the other end recycled** (Plastic waste by fate, million tonnes, 2019)
+- How to read it: All plastic waste enters the pipe on the left; it leaks out, drains to landfill and goes up the chimney, and what is left at the right was recycled.
+
+## Use it when
+- one total loses parts in a sequence of steps
+- the leaks are the story, not the destinations
+- there are 2 to 5 places where value escapes
+
+## Avoid it when
+- flows split and rejoin (use a Sankey)
+- the order of the losses means nothing (use stacked bars)
+- readers need exact comparisons across many groups
+
+## Fields (data.json)
+- `year` (year): the year of the figures
+- `regions[].region` (place): the world or an OECD region
+- `regions[].mismanaged` (number): littered or mismanaged, million tonnes
+- `regions[].landfilled` (number): sent to landfill, million tonnes
+- `regions[].incinerated` (number): incinerated, million tonnes
+- `regions[].recycled` (number): recycled, million tonnes
+
+## Interactions, motion, sound
+- hover or tap a pipe, a drip or the smoke to read its tonnes and share
+- Play runs the pipe for each region in turn
+- Motion: The flow fills the pipe, the drain and chimney extend, and the puddle spreads; then the leak drips and the smoke rises slowly. The pipe reshapes for each region.
+- Sound: A whoosh as the pipe fills; a pop on hover; a tick per region while playing. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "plumbing",
+  "title": "Only 9% of the world's plastic waste comes out the other end recycled",
+  "subtitle": "Plastic waste by fate, million tonnes, 2019",
+  "data": "/charts/plumbing.data.json"
+}
+```
+
+## Source
+Plastic waste by disposal method (plastic-fate), Our World in Data, from OECD Global Plastics Outlook (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/plastic-fate
+
+Note: Widths show shares of each region's own total, so regions of different size fill the same pipe; the total is printed at the inlet. "Leaked" is OECD's littered and mismanaged waste, including open burning and dumping.
+
+Live: /charts/plumbing · Manifest: /charts/plumbing.json · Tags: losses, leaks, waste, plastic, recycling, environment, flow

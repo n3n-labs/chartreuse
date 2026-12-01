@@ -1,0 +1,65 @@
+{
+  "id": "beeswarm",
+  "name": "Beeswarm",
+  "family": "spread",
+  "kind": "standard",
+  "summary": "Use a beeswarm to show every item of a distribution as its own dot along one value axis, packed so none overlap.",
+  "title": "A person in Qatar emits about 800 times the CO₂ of one in DR Congo",
+  "subtitle": "CO₂ from fossil fuels and industry per person, tonnes, 2023; one dot per country, log scale",
+  "howToRead": "Each dot is a country placed at its emissions per person; dots stack up where many countries share a level.",
+  "useWhen": [
+    "30 to 300 items on one measure, where each item matters",
+    "you want the shape of the distribution and the names behind it",
+    "a colour can carry one grouping of up to six groups"
+  ],
+  "avoidWhen": [
+    "thousands of items (use a histogram or density)",
+    "exact comparison of two items (use bars)",
+    "the items have no identity worth hovering"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year shown"
+    },
+    {
+      "name": "rows[].country",
+      "type": "place",
+      "description": "the country"
+    },
+    {
+      "name": "rows[].continent",
+      "type": "category",
+      "description": "its continent, sets the colour"
+    },
+    {
+      "name": "rows[].tonnes",
+      "type": "number",
+      "description": "CO₂ emissions per person, tonnes"
+    }
+  ],
+  "interactions": [
+    "hover or tap a dot to read the country",
+    "Play lights one continent at a time"
+  ],
+  "motion": "The swarm bursts out from the median line and settles into place, low emitters first.",
+  "sound": "A whoosh as the swarm spreads; a soft pop on hover, pitched by continent.",
+  "tags": [
+    "distribution",
+    "swarm",
+    "dots",
+    "climate",
+    "emissions",
+    "carbon",
+    "countries"
+  ],
+  "source": {
+    "title": "Per capita CO₂ emissions",
+    "publisher": "Our World in Data (Global Carbon Budget)",
+    "url": "https://ourworldindata.org/grapher/co-emissions-per-capita",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Territorial emissions from fossil fuels and cement; land use and imported goods are not counted. Continents follow Our World in Data's grouping."
+}

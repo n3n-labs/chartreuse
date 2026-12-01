@@ -1,0 +1,62 @@
+import * as d3 from "d3";
+import type { ChartRender } from "../../../lib/types";
+import { bind, dur } from "../../../lib/kit";
+
+type Row = { country: string; y2010: number; latest: number; latestYear: number };
+
+/** Push label positions apart so none sit closer than `gap`, keeping them near their points. */
+function dodge(ys: number[], gap: number, lo: number, hi: number) {
+  const idx = ys.map((y, i) => ({ y, i })).sort((a, b) => a.y - b.y), out = ys.slice();
+  for (let pass = 0; pass < 60; pass++) {
+    let moved = false;
+    for (let k = 1; k < idx.length; k++) { const a = idx[k - 1], b = idx[k], over = gap - (b.y - a.y); if (over > 0) { a.y -= over / 2; b.y += over / 2; moved = true; } }
+    idx.forEach((p) => (p.y = Math.max(lo, Math.min(hi, p.y))));
+    if (!moved) break;
+  }
+  idx.forEach((p) => (out[p.i] = p.y));
+  return out;
+}
+
+const render: ChartRender = (ctx) => {
+  const d = ctx.data as Row[];
+  const yr = d[0].latestYear;
+  const W = 600, H = 440, top = 44, bot = H - 20, xa = 190, xb = 410, g = ctx.svg(W, H);
+  const y = d3.scaleLinear().domain([0, 100]).range([bot, top]);
+  const hl = (r: Row) => r.country === "India";
+  const world = (r: Row) => r.country === "World";
+  const colour = (r: Row) => (hl(r) ? ctx.ink(0) : world(r) ? ctx.ink(1) : ctx.rest);
+  // the two columns
+  [[xa, "2010"], [xb, String(yr)]].forEach(([x, t]) => {
+    g.append("line").attr("x1", x).attr("x2", x).attr("y1", top - 6).attr("y2", bot).style("stroke", "var(--grid)").attr("stroke-width", 1.5);
+    g.append("text").attr("class", "v").attr("x", x).attr("y", top - 18).attr("text-anchor", "middle").style("font-size", "13px").style("font-weight", 700).text(t);
+  });
+  [0, 50, 100].forEach((t) => g.append("text").attr("class", "v").attr("x", (xa + xb) / 2).attr("y", y(t) + 3).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text(`${t}%`));
+  const ly = dodge(d.map((r) => y(r.y2010)), 13, top, bot), ry = dodge(d.map((r) => y(r.latest)), 13, top, bot);
+  // draw grey lines first, the highlighted ones on top
+  const order = d.slice().sort((a, b) => (hl(a) || world(a) ? 1 : 0) - (hl(b) || world(b) ? 1 : 0));
+  const item = g.selectAll("g.s").data(order).join("g").attr("class", "s");
+  const line = item.append("line").attr("x1", xa).attr("x2", xb).attr("y1", (r) => y(r.y2010)).attr("y2", (r) => y(r.latest))
+    .style("stroke", colour).attr("stroke-width", (r) => (hl(r) || world(r) ? 3 : 1.8)).attr("stroke-dasharray", (r) => (world(r) ? "6 4" : "none"));
+  item.append("circle").attr("cx", xa).attr("cy", (r) => y(r.y2010)).attr("r", 4).style("fill", colour);
+  const end = item.append("circle").attr("cx", xb).attr("cy", (r) => y(r.latest)).attr("r", 4.5).style("fill", colour);
+  const strong = (r: Row) => (hl(r) || world(r) ? "var(--fg)" : null);
+  item.append("text").attr("class", "lab").attr("x", xa - 10).attr("y", (r) => ly[d.indexOf(r)] + 4).attr("text-anchor", "end").style("font-size", "11px").style("fill", strong).style("font-weight", (r) => (hl(r) || world(r) ? 700 : 400))
+    .text((r) => `${r.country} ${r.y2010.toFixed(0)}%`);
+  const rl = item.append("text").attr("class", "lab").attr("x", xb + 10).attr("y", (r) => ry[d.indexOf(r)] + 4).style("font-size", "11px").style("fill", strong).style("font-weight", (r) => (hl(r) || world(r) ? 700 : 400))
+    .text((r) => `${r.latest.toFixed(0)}% ${r.country}`);
+  // fat invisible hit lines
+  item.append("line").attr("x1", xa).attr("x2", xb).attr("y1", (r) => y(r.y2010)).attr("y2", (r) => y(r.latest)).style("stroke", "transparent").attr("stroke-width", 12);
+  const info = (r: Row) => ({ label: r.country, value: `${r.y2010}% → ${r.latest}% online`, note: `+${(r.latest - r.y2010).toFixed(1)} points since 2010` });
+  bind(ctx, item, info, (r) => d.indexOf(r));
+  item.on("pointerenter.f", function () { item.style("opacity", 0.18); d3.select(this).style("opacity", 1).raise(); }).on("pointerleave.f", () => item.style("opacity", 1));
+  const steps = d.slice().sort((a, b) => b.latest - b.y2010 - (a.latest - a.y2010));
+  ctx.play(steps.length, (i) => { item.style("opacity", (r) => (r === steps[i] ? 1 : 0.18)); ctx.detail(info(steps[i])); }, steps.map((r) => r.country));
+  ctx.onEnter(() => {
+    // every line starts flat at its 2010 value and tilts up to today
+    line.attr("y2", (r) => y(r.y2010)).transition().duration(dur(ctx, 1200)).delay((r) => (hl(r) ? 500 : 0)).ease(d3.easeCubicInOut).attr("y2", (r) => y(r.latest));
+    end.attr("cy", (r) => y(r.y2010)).transition().duration(dur(ctx, 1200)).delay((r) => (hl(r) ? 500 : 0)).ease(d3.easeCubicInOut).attr("cy", (r) => y(r.latest));
+    rl.style("opacity", 0).transition().duration(400).delay(dur(ctx, 1300)).style("opacity", 1);
+    ctx.sound.whoosh();
+  });
+};
+export default render;
