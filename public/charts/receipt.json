@@ -2,7 +2,6 @@
   "id": "receipt",
   "name": "Receipt",
   "family": "parts",
-  "kind": "niche",
   "summary": "Use a receipt to itemise a total line by line, the way a till does: every part listed with its amount, adding up to the bill.",
   "title": "A third of the planet's greenhouse gas bill comes from electricity and heat",
   "subtitle": "World greenhouse gas emissions by sector, 2023, billion tonnes of CO₂ equivalent",

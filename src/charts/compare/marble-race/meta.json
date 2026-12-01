@@ -1,0 +1,23 @@
+{
+  "id": "marble-race",
+  "name": "Marble race",
+  "family": "compare",
+  "summary": "Use a marble race to compare speeds or rates: every marble starts together and rolls at its value, and the frame freezes when the fastest crosses the line, so distance covered reads as a bar.",
+  "title": "A cheetah outruns every other land animal, by about 24 km/h",
+  "subtitle": "Top recorded running speeds of fast land animals, km/h",
+  "howToRead": "Each marble rolls at one animal's top speed; when the cheetah finishes, the others are as far along as their speed allows.",
+  "useWhen": ["the values are speeds, rates or paces", "a race is a natural way to tell who wins and by how much", "4 to 10 items"],
+  "avoidWhen": ["values can be negative", "speeds are uncertain and the ranking hinges on small differences (show the ranges)", "more than about 10 lanes"],
+  "fields": [
+    { "name": "animal", "type": "category", "description": "the runner" },
+    { "name": "group", "type": "category", "description": "Mammals, Birds or Reptiles" },
+    { "name": "low", "type": "number", "description": "low end of the reported top speed, km/h" },
+    { "name": "high", "type": "number", "description": "high end of the reported top speed, km/h" }
+  ],
+  "interactions": ["hover or tap a lane to read the speed range", "Play lights one runner at a time", "Race again restarts the countdown"],
+  "motion": "A three-second countdown, then the marbles accelerate together and roll, spinning, at their relative speeds; the race freezes as the cheetah reaches the finish.",
+  "sound": "A tick for each count, a whoosh at the start, a chime at the finish, a pop on hover.",
+  "tags": ["race", "speed", "rank", "bar alternative", "animals", "nature", "playful"],
+  "source": { "title": "Fastest animals", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Fastest_animals", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
+  "note": "Top speeds of animals are hard to measure and sources disagree; marbles use the high end of each reported range, and the faint bar shows the range. Bears are the grizzly and American black bear, listed together."
+}

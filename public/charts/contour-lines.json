@@ -1,8 +1,7 @@
 {
   "id": "contour-lines",
   "name": "Contour lines",
-  "family": "generative",
-  "kind": "niche",
+  "family": "time",
   "summary": "Use contour lines (stacked ridgelines) to show the same yearly shape repeated many times, like a record sleeve, so both the cycle and its drift show at once.",
   "title": "Each year Earth breathes CO₂ in and out, and each breath starts higher",
   "subtitle": "Monthly mean CO₂ at Mauna Loa, Hawaii, parts per million, 1959–2025; one line per year",

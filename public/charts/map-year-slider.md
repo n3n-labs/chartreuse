@@ -2,7 +2,7 @@
 
 > Use a map with a year slider to play a choropleth through time, so the spread of a change across countries can be watched.
 
-- Data type: Maps (`maps`) · standard
+- Data type: Values by place (`maps`)
 - Example: **Countries where one adult in five is obese rose from 17 to 122 since 1990** (Share of adults (18+) with obesity, BMI 30 or more, by country, 1990–2022, %)
 - How to read it: Darker countries have more adults with obesity; press Play to watch the shades deepen from 1990 to 2022.
 

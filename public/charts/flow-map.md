@@ -2,7 +2,7 @@
 
 > Use a flow map to show volumes moving between places, with curved lines whose width is the volume.
 
-- Data type: Maps (`maps`) · standard
+- Data type: Values by place (`maps`)
 - Example: **All ten of the world's busiest flight routes are domestic; Jeju to Seoul tops them** (Scheduled seats both ways, 2025: the ten busiest domestic and ten busiest international routes)
 - How to read it: Each arc joins two airports and thicker arcs carry more seats a year; the inset enlarges crowded East Asia.
 

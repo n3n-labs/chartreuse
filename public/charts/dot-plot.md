@@ -2,7 +2,7 @@
 
 > Use a dot plot to compare two or three values per item on one shared scale, with less ink than bars.
 
-- Data type: Compare (`compare`) · standard
+- Data type: Values per item (`compare`)
 - Example: **Women outlive men everywhere, and by more than a decade in Ukraine and Russia** (Life expectancy at birth, years, 2023)
 - How to read it: Each row is a country: the blue dot is women, the orange dot is men, and the number on the right is the gap.
 

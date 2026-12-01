@@ -2,7 +2,7 @@
 
 > Use a marimekko to show two shares at once: each column's width is its share of the total, and its stack is its own mix.
 
-- Data type: Parts of a whole (`parts`) · standard
+- Data type: Shares of a total (`parts`)
 - Example: **Asia makes almost 60% of the world's electricity, half of it from coal** (Electricity generation by continent and source, 2024; width is TWh generated, height is the mix)
 - How to read it: Each column is a continent, as wide as its share of the world's electricity; its blocks show where that electricity came from.
 

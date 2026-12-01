@@ -2,7 +2,6 @@
   "id": "flow-map",
   "name": "Flow map",
   "family": "maps",
-  "kind": "standard",
   "summary": "Use a flow map to show volumes moving between places, with curved lines whose width is the volume.",
   "title": "All ten of the world's busiest flight routes are domestic; Jeju to Seoul tops them",
   "subtitle": "Scheduled seats both ways, 2025: the ten busiest domestic and ten busiest international routes",

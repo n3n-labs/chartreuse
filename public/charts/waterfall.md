@@ -2,7 +2,7 @@
 
 > Use a waterfall to show how a starting total becomes an ending total through a series of gains and losses.
 
-- Data type: Compare (`compare`) · standard
+- Data type: Values per item (`compare`)
 - Example: **Asia and Africa added nearly nine in ten of the world's 800 million new people since 2013** (World population, 2013 to 2023, and the change in each UN continent, people)
 - How to read it: Start at the 2013 total on the left; each green block is one continent's growth, stacked until they reach the 2023 total on the right.
 

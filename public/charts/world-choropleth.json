@@ -2,7 +2,6 @@
   "id": "world-choropleth",
   "name": "World choropleth",
   "family": "maps",
-  "kind": "standard",
   "summary": "Use a world choropleth to show one rate or share per country, coloured in shades of one ink, when where it happens is the story.",
   "title": "Twenty countries make at least 90% of their electricity from renewables",
   "subtitle": "Share of electricity generated from renewable sources, by country, 2024, %",

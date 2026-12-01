@@ -2,7 +2,6 @@
   "id": "bullet-chart",
   "name": "Bullet chart",
   "family": "compare",
-  "kind": "standard",
   "summary": "Use a bullet chart to show a value against a target, with shaded bands that say how good or bad it is.",
   "title": "Of these countries, only Finland's air meets the WHO guideline for fine particles",
   "subtitle": "Mean annual exposure to PM2.5 air pollution, micrograms per cubic metre, 2023, with the WHO 2021 guideline and interim targets",

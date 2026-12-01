@@ -2,7 +2,6 @@
   "id": "streamgraph",
   "name": "Streamgraph",
   "family": "time",
-  "kind": "standard",
   "summary": "Use a streamgraph to show the rise and fall of several parts over a long time, when the overall shape matters more than exact values.",
   "title": "Chicken overtook pork in 2016 as the world's most produced meat",
   "subtitle": "Global meat production by animal, million tonnes, 1961 to 2024",

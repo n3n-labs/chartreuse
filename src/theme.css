@@ -64,7 +64,7 @@ h2.sec { font: 700 26px var(--f-display); letter-spacing: -.01em; margin: 24px 0
 .cr-eyebrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
 .cr-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
 .cr-name { font-weight: 700; color: var(--fg); text-decoration: none; } a.cr-name:hover { color: var(--brand); }
-.cr-fam { color: var(--muted); } .cr-niche { font: 600 10px var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--brand-ink); background: var(--brand); border-radius: 999px; padding: 3px 7px; }
+.cr-fam { color: var(--muted); }
 .cr-title { font: 700 19px/1.2 var(--f-display); letter-spacing: -.01em; margin: 4px 0 0; text-wrap: balance; }
 .cr-frame .cr-title { font-size: clamp(24px, 3vw, 34px); }
 .cr-sub { margin: 0; font-size: 13px; color: var(--muted); }

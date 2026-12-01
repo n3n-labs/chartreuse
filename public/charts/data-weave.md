@@ -2,7 +2,7 @@
 
 > Use a data weave to turn a grid of values into cloth: one thread per row and per column, with each crossing going over or under by a rule on the data.
 
-- Data type: Generative and data art (`generative`) · niche
+- Data type: Values over time (`time`)
 - Example: **No month since 1992 has been cooler than the 1951 to 1980 average** (Global surface temperature by month, 1950 to 2025, compared with the 1951 to 1980 average for that month, °C)
 - How to read it: Each upright thread is a year, coloured by how warm it was; it passes over a month's thread when that month was warmer than average, and under it when cooler.
 

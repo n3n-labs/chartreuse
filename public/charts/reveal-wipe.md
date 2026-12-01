@@ -2,7 +2,7 @@
 
 > Use a reveal wipe to hold back one answer behind a curtain, so readers pause and guess before the real value appears.
 
-- Data type: Story mechanics (`story`) · standard
+- Data type: Shares of a total (`parts`)
 - Example: **Only 9% of the world's plastic waste is recycled** (What happened to the world's plastic waste in 2019, % of 353 million tonnes)
 - How to read it: Drag the curtain to the right, or press Reveal, to uncover how the world's plastic waste ends up.
 

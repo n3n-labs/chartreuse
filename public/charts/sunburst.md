@@ -2,7 +2,7 @@
 
 > Use a sunburst to show nested shares as rings: the inner ring is the groups, the outer ring their members; click to zoom into one group.
 
-- Data type: Hierarchy (`hierarchy`) · standard
+- Data type: Groups within groups (`hierarchy`)
 - Example: **Five countries hold more than half of the world's forests** (Forest area by continent and country, 2025, square kilometres)
 - How to read it: The inner ring splits the world's forest by continent and the outer ring by country, each angle its share; tap a continent to zoom in.
 

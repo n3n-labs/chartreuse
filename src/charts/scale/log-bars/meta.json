@@ -2,7 +2,6 @@
   "id": "log-bars",
   "name": "Log bars",
   "family": "scale",
-  "kind": "standard",
   "summary": "Use log bars to compare values that span many orders of magnitude, where each step on the axis multiplies by ten.",
   "title": "The compute used to train AI grew 25 orders of magnitude in 76 years",
   "subtitle": "Training compute of fifteen landmark AI systems, 1950–2026, floating-point operations (log scale)",

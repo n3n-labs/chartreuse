@@ -2,7 +2,7 @@
 
 > Use a word tree to show what follows a word in a text: branches split wherever the next words differ, sized by how often each path appears.
 
-- Data type: Text and language (`text`) · niche
+- Data type: Words and text (`text`)
 - Example: **In Alice in Wonderland, “I” is most often followed by “don't”** (The words that follow “I” in Lewis Carroll's Alice's Adventures in Wonderland (1865), within a clause)
 - How to read it: Read each branch left to right as a phrase; bigger words and thicker lines are more common, and only continuations used at least twice are shown.
 

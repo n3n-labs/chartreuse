@@ -2,7 +2,7 @@
 
 > Use a sentence-length chart to show the rhythm of a text: every sentence as a bar, in reading order, as tall as its word count.
 
-- Data type: Text and language (`text`) · standard
+- Data type: Words and text (`text`)
 - Example: **A Tale of Two Cities opens with a 118-word sentence; the typical one has 13** (Every sentence in Book the First of Dickens's A Tale of Two Cities (1859), length in words)
 - How to read it: Each row is a chapter read left to right; each bar is one sentence, as tall as its word count, with sentences of 100 words or more picked out.
 

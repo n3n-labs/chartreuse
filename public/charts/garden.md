@@ -2,7 +2,7 @@
 
 > Use a garden to show two linked counts per item: each plant's height is one value and its flowers count a standout outcome within it.
 
-- Data type: Imagined places (`imagined`) · niche
+- Data type: Values per item (`compare`)
 - Example: **China matched the United States on 40 golds at Paris 2024, but the US plant grew 35 medals taller** (Paris 2024 Olympic medals, top 12 nations by the official ranking (golds first))
 - How to read it: Each plant is a nation: its height is all medals won, and each flower on the spike is one gold.
 

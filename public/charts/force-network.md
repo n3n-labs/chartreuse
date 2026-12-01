@@ -2,7 +2,7 @@
 
 > Use a force network to show who connects to whom when the shape of the web matters more than exact positions; readers can drag it apart.
 
-- Data type: Flow and networks (`flow`) · standard
+- Data type: Movement between stages (`flow`)
 - Example: **DR Congo touches nine neighbours, more than any other African country** (African countries joined by a shared land border; circle area is population, 2024)
 - How to read it: Each circle is a country, sized by population; a line means the two share a land border, and dashed rings mark islands with none.
 

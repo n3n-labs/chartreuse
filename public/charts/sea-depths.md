@@ -2,7 +2,7 @@
 
 > Use sea depths to show how far each item sits below a target: the target is the water's surface, and each item hangs at its gap below it.
 
-- Data type: Imagined places (`imagined`) · niche
+- Data type: Values per item (`compare`)
 - Example: **Only Rwanda and Mexico have surfaced at gender parity in parliament; Nigeria is 46 points down** (Share of members of parliament who are women, 14 countries, 2025, %; the surface is parity (50%))
 - How to read it: The surface is 50% women; each diver hangs as many points below it as that parliament falls short, and boats sit above it.
 

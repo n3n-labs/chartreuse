@@ -2,7 +2,6 @@
   "id": "histogram",
   "name": "Histogram",
   "family": "spread",
-  "kind": "standard",
   "summary": "Use a histogram to show the shape of one distribution: how many items fall in each equal-width bin, with the median marked.",
   "title": "Half of last month's recorded earthquakes were weaker than magnitude 3.9",
   "subtitle": "Earthquakes of magnitude 2.5 or more recorded by USGS, 1 November to 1 December 2026",

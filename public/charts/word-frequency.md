@@ -2,7 +2,7 @@
 
 > Use word frequency bars to show the most used words in a text, sorted, once the common little words are removed.
 
-- Data type: Text and language (`text`) · standard
+- Data type: Words and text (`text`)
 - Example: **In Frankenstein, “father” comes up four times as often as “monster”** (The 20 most used words in Mary Shelley's Frankenstein (1818 text), and the names Victor gives his creation, counts)
 - How to read it: Each bar counts one word across the whole novel; the right-hand bars use the same scale for the creature's names.
 

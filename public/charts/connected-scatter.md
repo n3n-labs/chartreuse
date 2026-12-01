@@ -2,7 +2,7 @@
 
 > Use a connected scatter to trace how two measures moved together over time, one point per year joined in order.
 
-- Data type: Relationships (`relationships`) · standard
+- Data type: Several measures per item (`relationships`)
 - Example: **CO2 has risen every year since 1959, and in 2024 the world ran 1.5°C above the late 1800s** (Yearly mean CO2 at Mauna Loa (ppm) and global surface temperature anomaly vs 1861–1890 (°C), 1959–2025)
 - How to read it: Each dot is a year, joined in order from 1959 at bottom left to 2025 at top right; filled dots mark each decade.
 

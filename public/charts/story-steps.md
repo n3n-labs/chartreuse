@@ -2,7 +2,7 @@
 
 > Use story steps to walk a reader through one chart in numbered stops, lighting one part of it at a time.
 
-- Data type: Story mechanics (`story`) · standard
+- Data type: Values over time (`time`)
 - Example: **Chips doubled their transistors about every two years for half a century** (Transistors on the largest microprocessor of each year, log scale, 1971 to 2021)
 - How to read it: Each numbered stop lights one stretch of the line; the scale is logarithmic, so every gridline is ten times the one below.
 

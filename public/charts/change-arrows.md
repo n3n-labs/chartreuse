@@ -2,7 +2,7 @@
 
 > Use change arrows to show each item moving from an old value to a new one, so direction and distance read at once.
 
-- Data type: Compare (`compare`) · standard
+- Data type: Values per item (`compare`)
 - Example: **South Korea's fertility fell from 4.5 children per woman in 1970 to 0.7** (Total fertility rate, children per woman, 1970 and 2023, twelve countries)
 - How to read it: Each arrow runs from a country's 1970 rate to its 2023 rate; blue arrows end below the 2.1 replacement level, orange ones above it.
 

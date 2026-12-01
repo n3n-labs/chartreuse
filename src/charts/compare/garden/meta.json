@@ -1,0 +1,25 @@
+{
+  "id": "garden",
+  "name": "Garden",
+  "family": "compare",
+  "summary": "Use a garden to show two linked counts per item: each plant's height is one value and its flowers count a standout outcome within it.",
+  "title": "China matched the United States on 40 golds at Paris 2024, but the US plant grew 35 medals taller",
+  "subtitle": "Paris 2024 Olympic medals, top 12 nations by the official ranking (golds first)",
+  "howToRead": "Each plant is a nation: its height is all medals won, and each flower on the spike is one gold.",
+  "useWhen": ["each item has a total and a count of a special outcome inside it", "5 to 15 items in a ranked row", "a warm, playful view for a young audience"],
+  "avoidWhen": ["the outcome is not part of the total", "counts run into hundreds (flowers stop being countable)", "readers need exact comparisons (use grouped bars)"],
+  "fields": [
+    { "name": "country", "type": "category", "description": "the nation" },
+    { "name": "code", "type": "id", "description": "the IOC country code shown under the plant" },
+    { "name": "gold", "type": "number", "description": "gold medals; one flower each" },
+    { "name": "silver", "type": "number", "description": "silver medals" },
+    { "name": "bronze", "type": "number", "description": "bronze medals" },
+    { "name": "total", "type": "number", "description": "all medals; sets the plant's height" }
+  ],
+  "interactions": ["hover or tap a plant to read its medals", "Play walks along the garden row"],
+  "motion": "Stems grow up out of the soil, leaves unfurl, then each nation's gold flowers pop open one by one; the plants sway gently in a breeze.",
+  "sound": "A soft pop as each plant blooms and on hover, pitched by rank; a tick per plant while playing.",
+  "tags": ["garden", "plants", "flowers", "isotype", "counts", "olympics", "sport", "playful"],
+  "source": { "title": "2024 Summer Olympics medal table", "publisher": "Wikipedia (from the International Olympic Committee)", "url": "https://en.wikipedia.org/wiki/2024_Summer_Olympics_medal_table", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
+  "note": "Ranked as the IOC ranks: by golds, then silvers, then bronzes. Plants and leaves are drawn by code; only height and flower count carry data."
+}

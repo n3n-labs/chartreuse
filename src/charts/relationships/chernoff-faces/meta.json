@@ -1,0 +1,27 @@
+{
+  "id": "chernoff-faces",
+  "name": "Chernoff faces",
+  "family": "relationships",
+  "summary": "Use Chernoff faces to show three or four measures per item as features of a face, for a quick, human read of which items are alike and which stand out; fun, not exact.",
+  "title": "Costa Rica smiles almost as wide as Finland on half the income",
+  "subtitle": "Happiness (0–10 life evaluation), life expectancy and GDP per person (PPP) for 12 countries",
+  "howToRead": "Each face is one country: a wider smile is a higher happiness score, bigger eyes a longer life expectancy and a wider face a higher GDP per person (log scale).",
+  "useWhen": ["3 or 4 measures per item for 6 to 20 items", "spotting similar and odd items matters more than exact values", "a playful hook before a proper chart"],
+  "avoidWhen": ["readers need any value exactly", "some features are seen as more important than others (a smile outweighs a face width)", "the topic is too serious for cartoon faces"],
+  "fields": [
+    { "name": "country", "type": "place", "description": "country" },
+    { "name": "happiness", "type": "number", "description": "average life evaluation, 0 to 10 (Cantril ladder)" },
+    { "name": "happinessYear", "type": "year", "description": "year of the happiness score" },
+    { "name": "lifeExpectancy", "type": "number", "description": "life expectancy at birth, years" },
+    { "name": "lifeYear", "type": "year", "description": "year of the life expectancy" },
+    { "name": "gdpPerCapita", "type": "number", "description": "GDP per person, international $ at 2021 prices (PPP)" },
+    { "name": "gdpYear", "type": "year", "description": "year of GDP per person" }
+  ],
+  "interactions": ["sort the faces by happiness, life expectancy or income", "hover or tap a face for its three numbers", "Play visits each face in the current order"],
+  "motion": "The faces start straight-faced and their smiles or frowns arrive one by one; sorting slides the faces to their new places.",
+  "sound": "A chime as the expressions arrive, a whoosh when re-sorting, a pop on hover.",
+  "tags": ["Chernoff faces", "glyphs", "multivariate", "happiness", "wellbeing", "economics", "health"],
+  "source": { "title": "Self-reported life satisfaction; Life expectancy; GDP per capita, PPP", "publisher": "Our World in Data (World Happiness Report; UN World Population Prospects; World Bank)", "url": "https://ourworldindata.org/grapher/happiness-cantril-ladder", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Happiness and GDP per person are the latest year available (2025); life expectancy is 2023. Brows follow the smile; noses carry no data.",
+  "reference": { "title": "The use of faces to represent points in k-dimensional space graphically", "author": "Herman Chernoff (1973)", "url": "https://en.wikipedia.org/wiki/Chernoff_face" }
+}

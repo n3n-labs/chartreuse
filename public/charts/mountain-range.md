@@ -2,7 +2,7 @@
 
 > Use a mountain range to show a long series with repeating peaks: each peak becomes a summit, so the eye counts cycles and spots the tallest.
 
-- Data type: Imagined places (`imagined`) · niche
+- Data type: Values over time (`time`)
 - Example: **The Sun's sunspots rise to a summit about every 11 years; the tallest came in 1957** (Yearly mean sunspot number, 1749–2025)
 - How to read it: The skyline is the number of sunspots each year; every flag marks a solar maximum, and the summits capped in snow topped 200.
 

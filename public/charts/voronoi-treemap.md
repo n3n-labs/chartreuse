@@ -2,7 +2,7 @@
 
 > Use a Voronoi treemap to show nested shares as organic cells inside a circle: each cell's area is its value, grouped by colour.
 
-- Data type: Parts of a whole (`parts`) · niche
+- Data type: Shares of a total (`parts`)
 - Example: **Wheat and rice give the world twice the calories of all animal foods** (Calories available per person per day, world, by food, 2024)
 - How to read it: The circle is a day's food for an average person; each cell's area is one food's calories, inside thick borders for its food group.
 

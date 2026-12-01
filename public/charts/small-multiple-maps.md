@@ -2,7 +2,7 @@
 
 > Use small-multiple maps to show the same map for several years or measures side by side, so change reads at a glance.
 
-- Data type: Maps (`maps`) · standard
+- Data type: Values by place (`maps`)
 - Example: **In 2000 two countries had most people online; by 2023, 141 did** (Share of people using the internet, by country, 2000, 2008, 2016 and 2023, %)
 - How to read it: Each map is one year in the same colours; darker countries have more people online.
 

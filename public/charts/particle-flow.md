@@ -2,7 +2,7 @@
 
 > Use a particle flow to show units moving between states, so readers see both the routes and how many take each one.
 
-- Data type: Flow and networks (`flow`) · niche
+- Data type: Movement between stages (`flow`)
 - Example: **Of every 100 units of sunlight reaching Earth, 29 bounce straight back to space** (Earth's energy budget, global average, percent of incoming sunlight)
 - How to read it: Each dot is 1% of the sunlight arriving at the top of the atmosphere; it turns from sunlight to heat where it is absorbed, then rises back to space.
 

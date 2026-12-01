@@ -2,7 +2,7 @@
 
 > Use proportional squares to compare amounts as squares sharing one corner, so each area can be seen inside the next.
 
-- Data type: Scale and size (`scale`) · standard
+- Data type: One very big or small number (`scale`)
 - Example: **Oil, coal and gas still supplied 87% of the world's energy in 2024** (World primary energy by source, 2024, terawatt-hours (substitution method))
 - How to read it: Each square's area is one source's energy, all sharing the bottom-left corner; fossil fuels are the three biggest.
 

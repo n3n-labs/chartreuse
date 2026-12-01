@@ -2,7 +2,7 @@
 
 > Use a ridgeline to show how a distribution shifts across many ordered groups: stacked densities that overlap like mountain ridges.
 
-- Data type: Spread and odds (`spread`) · standard
+- Data type: Many values of one measure (`spread`)
 - Example: **Every month since 2020 was warmer than any month before 1980** (Global surface temperature of each month against the 1951–1980 average, °C, grouped by decade, 1880 to October 2026)
 - How to read it: Each ridge is one decade's 120 months; ridges move right as months get warmer, and the 2020s sit wholly beyond the dashed line.
 

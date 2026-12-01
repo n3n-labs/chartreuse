@@ -33,7 +33,7 @@ export function Home() {
   const [ph, setPh] = useState(""); const input = useRef<HTMLInputElement>(null);
   const hits = useMemo(() => search(q, CHARTS).slice(0, 9), [q]);
   const counts = useMemo(() => Object.fromEntries(FAMILIES.map((f) => [f.id, CHARTS.filter((c) => c.family === f.id).length])), []);
-  const featured = useMemo(() => [...CHARTS].filter((c) => c.kind === "niche").sort(() => Math.random() - .5).slice(0, 6), []);
+  const featured = useMemo(() => [...CHARTS].sort(() => Math.random() - .5).slice(0, 6), []);
   useEffect(() => { const t = setTimeout(() => setParams(q ? { q } : {}, { replace: true }), 300); return () => clearTimeout(t); }, [q]);
   useEffect(() => { if (hits.length) sound.pop(hits.length); }, [hits.map((h) => h.meta.id).join()]);
   // typewriter placeholder, cycling the examples
@@ -58,9 +58,9 @@ export function Home() {
             <div key={h.meta.id} style={{ animationDelay: `${i * 60}ms`, display: "grid", gap: 6 }}>{h.why && <span style={{ font: "500 12px var(--f-mono)", color: "var(--brand)" }}>{h.why}</span>}<ChartFrame meta={h.meta} compact /></div>))}</div>
           : <p style={{ textAlign: "center", color: "var(--muted)", padding: "24px 0 48px" }}>Nothing yet for that. Try "over time", "share of a total", "a map", or <Link to="/charts">browse all {CHARTS.length}</Link>.</p>)
         : <>
-            <h2 className="sec">By data type</h2>
+            <h2 className="sec">What data do you have?</h2>
             <div className="families">{FAMILIES.map((f) => <Link key={f.id} to={`/charts?family=${f.id}`} className="fam" onMouseEnter={() => sound.pop(f.id.length)}><b>{f.name}</b><span>{f.blurb}</span><em>{counts[f.id] || 0} charts</em></Link>)}</div>
-            <h2 className="sec">A few niche ones</h2>
+            <h2 className="sec">A few to try</h2>
             <div className="results">{featured.map((m, i) => <div key={m.id} style={{ animationDelay: `${i * 60}ms` }}><ChartFrame meta={m} compact /></div>)}</div>
           </>}
       </section>

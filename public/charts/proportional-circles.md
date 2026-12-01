@@ -2,7 +2,7 @@
 
 > Use proportional circles to compare sizes as nested discs standing on one point, so each smaller value sits inside the larger.
 
-- Data type: Scale and size (`scale`) · standard
+- Data type: One very big or small number (`scale`)
 - Example: **Jupiter is eleven times as wide as Earth** (Equatorial diameter of the planets, the Moon and Pluto, km; discs drawn to scale)
 - How to read it: Each disc is a world at true relative size, all standing on the same ground point; the labels list them from largest down.
 

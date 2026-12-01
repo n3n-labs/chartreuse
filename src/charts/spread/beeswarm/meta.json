@@ -2,7 +2,6 @@
   "id": "beeswarm",
   "name": "Beeswarm",
   "family": "spread",
-  "kind": "standard",
   "summary": "Use a beeswarm to show every item of a distribution as its own dot along one value axis, packed so none overlap.",
   "title": "A person in Qatar emits about 800 times the CO₂ of one in DR Congo",
   "subtitle": "CO₂ from fossil fuels and industry per person, tonnes, 2023; one dot per country, log scale",

@@ -2,7 +2,7 @@
 
 > Use a Dear Data card to draw one week of small events by hand, one mark per event, with the key on the back like a postcard.
 
-- Data type: Generative and data art (`generative`) · niche
+- Data type: Values by place (`maps`)
 - Example: **One week, 495 earthquakes: a magnitude 7.4 off Alaska set off a swarm of over a hundred** (Every earthquake of magnitude 2.5 or more worldwide, seven days to 1 December 2026; one hand-drawn ring per quake)
 - How to read it: Each column is one day and runs from midnight at the top to midnight at the bottom; ring size is magnitude, colour is depth. Turn the card over for the key.
 

@@ -2,7 +2,6 @@
   "id": "sentence-lengths",
   "name": "Sentence lengths",
   "family": "text",
-  "kind": "standard",
   "summary": "Use a sentence-length chart to show the rhythm of a text: every sentence as a bar, in reading order, as tall as its word count.",
   "title": "A Tale of Two Cities opens with a 118-word sentence; the typical one has 13",
   "subtitle": "Every sentence in Book the First of Dickens's A Tale of Two Cities (1859), length in words",

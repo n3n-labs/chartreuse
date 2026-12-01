@@ -1,8 +1,7 @@
 {
   "id": "scrolly-scene",
   "name": "Scrollytelling scene",
-  "family": "story",
-  "kind": "niche",
+  "family": "time",
   "summary": "Use a scrollytelling scene when one chart should change step by step as the reader scrolls through short captions.",
   "title": "More objects went into space in 2025 than in the first 36 years of spaceflight combined",
   "subtitle": "Objects launched into space each year (satellites, probes, crewed spacecraft, landers), 1957 to 2025",

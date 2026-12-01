@@ -2,7 +2,7 @@
 
 > Use a particle portrait when one dot per unit can draw a recognisable shape: the data itself paints the picture, then regroups to show the totals.
 
-- Data type: Generative and data art (`generative`) · niche
+- Data type: Values by place (`maps`)
 - Example: **Draw the world with one dot per five million people and Asia takes three dots in five** (World population by country, 2023; each particle is five million people, placed inside its country)
 - How to read it: Each dot is five million people inside their country, coloured by continent; press Continents and the dots regroup into one pile each.
 

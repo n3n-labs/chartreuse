@@ -2,7 +2,7 @@
 
 > Use a Sankey to show how a total splits and merges across two or more stages, with each ribbon's width as its volume.
 
-- Data type: Flow and networks (`flow`) · standard
+- Data type: Movement between stages (`flow`)
 - Example: **Fossil fuels still made 59% of the world's electricity in 2024** (Electricity generation by country and source, terawatt-hours, 2024)
 - How to read it: Ribbons run from each country to the sources it burns or harnesses, then on to fossil or low-carbon; width is terawatt-hours.
 

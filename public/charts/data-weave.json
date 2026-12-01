@@ -1,8 +1,7 @@
 {
   "id": "data-weave",
   "name": "Data weave",
-  "family": "generative",
-  "kind": "niche",
+  "family": "time",
   "summary": "Use a data weave to turn a grid of values into cloth: one thread per row and per column, with each crossing going over or under by a rule on the data.",
   "title": "No month since 1992 has been cooler than the 1951 to 1980 average",
   "subtitle": "Global surface temperature by month, 1950 to 2025, compared with the 1951 to 1980 average for that month, °C",

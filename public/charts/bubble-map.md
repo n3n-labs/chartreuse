@@ -2,7 +2,7 @@
 
 > Use a bubble map to show amounts at places, with each circle's area set by the amount, when totals matter more than territory.
 
-- Data type: Maps (`maps`) · standard
+- Data type: Values by place (`maps`)
 - Example: **One Kamchatka quake released 85% of the energy of 2025's big earthquakes** (Earthquakes of magnitude 6.5 or more, 2025; circle area is energy released)
 - How to read it: Each circle is one earthquake; its area is the energy it released, so a magnitude 8.8 dwarfs a 7.
 

@@ -2,7 +2,7 @@
 
 > Use hierarchical edge bundling to show many links between items that sit in a hierarchy: items go round a circle by group, and links bend along the tree so they gather into bundles.
 
-- Data type: Flow and networks (`flow`) · niche
+- Data type: Movement between stages (`flow`)
 - Example: **In the Flare toolkit, 39 classes import Transitioner, more than any other** (Imports between the 220 classes of Flare, an ActionScript visualisation library, grouped by package)
 - How to read it: Each dot on the ring is a class, grouped by package; each curve is one import, bent towards the package tree so related imports bundle together.
 

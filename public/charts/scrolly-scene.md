@@ -2,7 +2,7 @@
 
 > Use a scrollytelling scene when one chart should change step by step as the reader scrolls through short captions.
 
-- Data type: Story mechanics (`story`) · niche
+- Data type: Values over time (`time`)
 - Example: **More objects went into space in 2025 than in the first 36 years of spaceflight combined** (Objects launched into space each year (satellites, probes, crewed spacecraft, landers), 1957 to 2025)
 - How to read it: Scroll the captions under the chart; each one lights a stretch of years and the scale stretches when it has to.
 

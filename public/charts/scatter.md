@@ -2,7 +2,7 @@
 
 > Use a scatter to show how two measures relate across many items, and to spot the ones that break the pattern.
 
-- Data type: Relationships (`relationships`) · standard
+- Data type: Several measures per item (`relationships`)
 - Example: **Switzerland is richer per person than the US, yet emits a quarter of the CO2** (GDP per person (international $, PPP) and CO2 emissions per person (tonnes), 2022, 194 countries)
 - How to read it: Each dot is a country: further right is richer, higher emits more CO2 per person; both axes are logarithmic.
 

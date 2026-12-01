@@ -2,7 +2,6 @@
   "id": "connected-scatter",
   "name": "Connected scatter",
   "family": "relationships",
-  "kind": "standard",
   "summary": "Use a connected scatter to trace how two measures moved together over time, one point per year joined in order.",
   "title": "CO2 has risen every year since 1959, and in 2024 the world ran 1.5°C above the late 1800s",
   "subtitle": "Yearly mean CO2 at Mauna Loa (ppm) and global surface temperature anomaly vs 1861–1890 (°C), 1959–2025",

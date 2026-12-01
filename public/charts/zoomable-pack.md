@@ -2,7 +2,7 @@
 
 > Use a zoomable circle pack to show a two- or three-level hierarchy of sizes, with click to zoom so the small members stay readable.
 
-- Data type: Hierarchy (`hierarchy`) · standard
+- Data type: Groups within groups (`hierarchy`)
 - Example: **China emits more CO2 than Europe and the Americas combined** (CO2 emissions from fossil fuels and industry by country, grouped by continent, 2023; circle area is emissions in million tonnes)
 - How to read it: Each big circle is a continent and the circles inside are its countries, sized by emissions; click a continent to zoom in, click outside to zoom out.
 

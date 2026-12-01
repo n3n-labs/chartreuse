@@ -2,7 +2,7 @@
 
 > Use everyday equivalents to restate one abstract number as familiar things, so a reader can feel how much it is.
 
-- Data type: Scale and size (`scale`) · standard
+- Data type: One very big or small number (`scale`)
 - Example: **One tonne of CO₂ is about 80,000 phone charges, or 2,500 miles in an average petrol car** (Everyday activities that each add up to the same amount of carbon dioxide (US averages))
 - How to read it: Each row restates the same amount of CO₂ as a count of one everyday thing; switch the amount with the buttons.
 

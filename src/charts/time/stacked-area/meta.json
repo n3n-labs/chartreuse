@@ -2,7 +2,6 @@
   "id": "stacked-area",
   "name": "Stacked area",
   "family": "time",
-  "kind": "standard",
   "summary": "Use a stacked area to show how a total and its parts change over time, when the parts add up to the whole.",
   "title": "Wind and solar overtook hydropower in 2024 and now trail only coal and gas",
   "subtitle": "World electricity generation by source, terawatt-hours, 1985 to 2025",

@@ -2,7 +2,6 @@
   "id": "bipartite",
   "name": "Two-column links",
   "family": "flow",
-  "kind": "standard",
   "summary": "Use a two-column link chart (a bipartite graph) to show which items on the left connect to which items on the right, and how strongly.",
   "title": "Three countries grow more than half the world's coffee, and three more than half its cocoa",
   "subtitle": "Top three producers of four crops, share of world production by weight, 2024",

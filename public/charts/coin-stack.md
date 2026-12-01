@@ -2,7 +2,7 @@
 
 > Use coin stacks to show money per item as piles of coins, so the gap between rich and poor reads as a tower beside a sliver.
 
-- Data type: Physics and play (`play`) · standard
+- Data type: Values per item (`compare`)
 - Example: **Output per person in Switzerland is about 94 times Nigeria's** (GDP per person, current US dollars, 2025; each coin is $5,000)
 - How to read it: Each stack is one country's GDP per person in $5,000 coins; the top coin is cut to the remainder.
 

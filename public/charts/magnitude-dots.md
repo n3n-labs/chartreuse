@@ -2,7 +2,7 @@
 
 > Use magnitude dots to show totals as dots that each stand for a fixed amount, so millions become countable.
 
-- Data type: Scale and size (`scale`) · standard
+- Data type: One very big or small number (`scale`)
 - Example: **China has more electric cars on the road than the rest of the world combined** (Battery and plug-in hybrid cars on the road, 2015–2025; one dot is one million cars)
 - How to read it: Each dot is a million electric cars; the four piles show where the world's 76 million were in 2025.
 

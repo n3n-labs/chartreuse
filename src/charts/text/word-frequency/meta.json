@@ -2,7 +2,6 @@
   "id": "word-frequency",
   "name": "Word frequency",
   "family": "text",
-  "kind": "standard",
   "summary": "Use word frequency bars to show the most used words in a text, sorted, once the common little words are removed.",
   "title": "In Frankenstein, “father” comes up four times as often as “monster”",
   "subtitle": "The 20 most used words in Mary Shelley's Frankenstein (1818 text), and the names Victor gives his creation, counts",

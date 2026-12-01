@@ -25,18 +25,18 @@ server.tool("list_families", "The data types Chartreuse groups its charts by, wi
 
 server.tool("suggest_charts", "Rank charts for what you want to show, in plain words, optionally with a sample of your data (CSV or JSON rows). Returns the best fits with why, and the data profile.",
   { need: z.string().describe("what the reader should see or take away, e.g. 'how each region's life expectancy changed between two years'"),
-    data_sample: z.string().optional().describe("a few rows of your data as CSV or a JSON array"), limit: z.number().int().min(1).max(20).optional(), include_niche: z.boolean().optional(),
+    data_sample: z.string().optional().describe("a few rows of your data as CSV or a JSON array"), limit: z.number().int().min(1).max(20).optional(),
     verbose: z.boolean().optional().describe("include use/avoid lists and fields (default: compact id, name, why, summary)") },
-  async ({ need, data_sample, limit = 6, include_niche = true, verbose = false }) => {
+  async ({ need, data_sample, limit = 6, verbose = false }) => {
     const all = catalog().charts.map((m: any) => manifest(m.id)).filter(Boolean);
     const prof = data_sample ? profile(data_sample) : null;
     const q = [need, ...(prof?.cues ?? [])].join(" ");
-    let hits = search(q, all).filter((h) => include_niche || h.meta.kind === "standard");
+    let hits = search(q, all);
     if (prof) hits = hits.map((h) => ({ ...h, score: h.score + (prof.families.includes(h.meta.family) ? 4 : 0) })).sort((a, b) => b.score - a.score);
     const top = hits.slice(0, limit);
     if (!verbose) return text({ ...(prof ? { profile_families: prof.families } : {}), suggestions: top.map((h) => ({ id: h.meta.id, name: h.meta.name, why: h.why, summary: h.meta.summary,
       shape: h.meta.fields.map((f) => `${f.name}:${f.type}`).join(", ") })), next: "get_chart {id} for use/avoid, fields and an example; or call again with verbose:true" });
-    return text({ profile: prof, suggestions: top.map((h) => ({ id: h.meta.id, name: h.meta.name, family: h.meta.family, kind: h.meta.kind, summary: h.meta.summary, why: h.why,
+    return text({ profile: prof, suggestions: top.map((h) => ({ id: h.meta.id, name: h.meta.name, family: h.meta.family, summary: h.meta.summary, why: h.why,
       useWhen: h.meta.useWhen, avoidWhen: h.meta.avoidWhen, fields: h.meta.fields, live: `${SITE}/charts/${h.meta.id}`, markdown: `${SITE}/charts/${h.meta.id}.md` })) });
   });
 

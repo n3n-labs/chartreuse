@@ -2,7 +2,6 @@
   "id": "letter-frequency",
   "name": "Letter frequency",
   "family": "text",
-  "kind": "standard",
   "summary": "Use a letter-frequency chart to show how often each letter appears in a text, usually against a reference text so the differences stand out.",
   "title": "Gadsby's 51,810 words use the letter e four times, all of them printing slips",
   "subtitle": "Share of all letters, a to z, in Gadsby (1939) and Pride and Prejudice (1813)",

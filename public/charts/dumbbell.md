@@ -2,7 +2,7 @@
 
 > Use a dumbbell to show one change per item: where each started, where it ended, and the gap between.
 
-- Data type: Compare (`compare`) · standard
+- Data type: Values per item (`compare`)
 - Example: **Every region gained decades of life since 1950** (Life expectancy at birth, years, 1950 and 2023)
 - How to read it: Each line joins 1950 (hollow) to 2023 (filled) for one region; longer lines are bigger gains.
 

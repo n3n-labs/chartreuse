@@ -2,7 +2,7 @@
 
 > Use grouped bars to compare two to four series within each item, side by side on one baseline.
 
-- Data type: Compare (`compare`) · standard
+- Data type: Values per item (`compare`)
 - Example: **China made more solar power in 2024 than the US, India and Germany combined** (Electricity generated from solar, wind and hydro, terawatt-hours (TWh), 2024)
 - How to read it: Each group is a country and each colour a source; turn sources on or off with the chips below.
 

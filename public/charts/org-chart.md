@@ -2,7 +2,7 @@
 
 > Use an org chart to show who sits under whom as boxes joined top-down, with one small measure per box when it helps.
 
-- Data type: Hierarchy (`hierarchy`) · standard
+- Data type: Groups within groups (`hierarchy`)
 - Example: **Weather and trade write four in five of the US Commerce Department's official notices** (The Department of Commerce and its agencies, with the documents each published in the Federal Register in 2025)
 - How to read it: The department sits at the top and its agencies hang beneath it, busiest first; each bar is that agency's share of the department's documents.
 

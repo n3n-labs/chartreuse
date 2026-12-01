@@ -2,7 +2,7 @@
 
 > Use a raincloud to show a distribution three ways at once: a half-violin cloud for the shape, a box for the summary and raw dots as rain.
 
-- Data type: Spread and odds (`spread`) · niche
+- Data type: Many values of one measure (`spread`)
 - Example: **Europe's countries cluster near 82 years of life; Africa's spread across almost three decades** (Life expectancy at birth by country and continent, years, 2023)
 - How to read it: The cloud is the shape of each continent's distribution, the bar under it the middle half with the median dot, and each raindrop one country.
 

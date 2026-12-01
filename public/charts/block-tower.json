@@ -1,8 +1,7 @@
 {
   "id": "block-tower",
   "name": "Block tower",
-  "family": "play",
-  "kind": "standard",
+  "family": "compare",
   "summary": "Use a block tower to show heights or totals as stacks of equal blocks, so readers can count units as well as compare heights.",
   "title": "Half of the world's ten tallest buildings are in China",
   "subtitle": "Height of the ten tallest completed buildings, metres; each block is 50 m",

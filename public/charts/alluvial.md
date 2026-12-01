@@ -2,7 +2,7 @@
 
 > Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to.
 
-- Data type: Flow and networks (`flow`) · standard
+- Data type: Movement between stages (`flow`)
 - Example: **Eight countries now get the most power from wind, solar and other renewables; none did in 2000** (Largest source of electricity in each country generating at least 20 TWh, 2000, 2012 and 2024)
 - How to read it: Each strand is one country; it sits in the block of its largest electricity source in each year, so a strand that changes block switched.
 

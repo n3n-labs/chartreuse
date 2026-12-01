@@ -2,7 +2,7 @@
 
 > Use a labelled scatter when there are few enough items (up to about 40) that every point deserves its name on the chart.
 
-- Data type: Relationships (`relationships`) · standard
+- Data type: Several measures per item (`relationships`)
 - Example: **The Dutch are the tallest men and women; everywhere, men stand about 9 to 15 cm taller** (Mean adult height of men and women born in 1996, 32 countries, cm)
 - How to read it: Each dot is a country: further right means taller women, higher means taller men; the dashed lines mark men 10 and 14 cm taller.
 

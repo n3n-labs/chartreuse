@@ -2,7 +2,7 @@
 
 > Use a beeswarm to show every item of a distribution as its own dot along one value axis, packed so none overlap.
 
-- Data type: Spread and odds (`spread`) · standard
+- Data type: Many values of one measure (`spread`)
 - Example: **A person in Qatar emits about 800 times the CO₂ of one in DR Congo** (CO₂ from fossil fuels and industry per person, tonnes, 2023; one dot per country, log scale)
 - How to read it: Each dot is a country placed at its emissions per person; dots stack up where many countries share a level.
 

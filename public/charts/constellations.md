@@ -2,7 +2,7 @@
 
 > Use constellations to show items as stars joined by their relationships: dot size carries a value, the lines carry who connects to whom.
 
-- Data type: Imagined places (`imagined`) · niche
+- Data type: Several measures per item (`relationships`)
 - Example: **Six of the sky's brightest stars ring Orion as the Winter Hexagon, and Sirius outshines them all** (Stars of Orion, Canis Major, Canis Minor, Taurus, Gemini and Auriga, apparent magnitude (lower is brighter))
 - How to read it: Each dot is a star sized by its brightness, joined into its constellation's traditional figure; the dashed ring is the Winter Hexagon.
 

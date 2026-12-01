@@ -1,8 +1,7 @@
 {
   "id": "explorable",
   "name": "Explorable",
-  "family": "story",
-  "kind": "niche",
+  "family": "scale",
   "summary": "Use an explorable when the reader should own one input: drag a number in a sentence and the chart recomputes from real data.",
   "title": "At airliner speed, Neptune is more than five centuries away",
   "subtitle": "Travel time from Earth's orbit to each planet's orbit at a speed you choose, using NASA's mean distances from the Sun",

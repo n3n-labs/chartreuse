@@ -2,7 +2,7 @@
 
 > Use a bump chart to show how ranks change over time, when who overtakes whom matters more than by how much.
 
-- Data type: Over time (`time`) · standard
+- Data type: Values over time (`time`)
 - Example: **China rose from ninth to second among today's ten largest economies** (Rank by GDP in current US dollars among the ten largest economies of 2023, 1980 to 2023)
 - How to read it: Each line is one country; higher is a bigger economy, and every crossing is an overtaking.
 

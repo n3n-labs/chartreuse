@@ -2,7 +2,6 @@
   "id": "small-multiple-bars",
   "name": "Small-multiple bars",
   "family": "compare",
-  "kind": "standard",
   "summary": "Use small-multiple bars to repeat one simple bar chart per group, so shapes can be compared across groups at a glance.",
   "title": "Mumbai got more rain in July 2024 than London did all year",
   "subtitle": "Monthly rainfall, millimetres, 2024, six cities",

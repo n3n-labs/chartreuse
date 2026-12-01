@@ -2,7 +2,6 @@
   "id": "step-line",
   "name": "Step line",
   "family": "time",
-  "kind": "standard",
   "summary": "Use a step line for values that hold flat and then jump, such as rates, prices and rules set by decision.",
   "title": "The US federal minimum wage has been $7.25 since July 2009",
   "subtitle": "Federal minimum hourly wage for non-farm workers, US dollars (not adjusted for inflation), 1938 to 2026",

@@ -2,7 +2,6 @@
   "id": "world-tile-grid",
   "name": "World tile grid",
   "family": "maps",
-  "kind": "standard",
   "summary": "Use a world tile grid to give every country one equal square roughly where it is, so small nations count as much as large ones.",
   "title": "The world's youngest countries are in Africa: in 40 of them, half the people are under 20",
   "subtitle": "Median age by country, 2023 estimates, years",

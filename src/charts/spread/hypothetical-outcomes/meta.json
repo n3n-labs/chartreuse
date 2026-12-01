@@ -2,7 +2,6 @@
   "id": "hypothetical-outcomes",
   "name": "Hypothetical outcomes",
   "family": "spread",
-  "kind": "niche",
   "summary": "Use hypothetical outcome plots to show uncertainty as a run of possible worlds: each frame is one draw, and the odds emerge as you watch.",
   "title": "Paris is usually hotter than London in July, but on 1 day in 7 London wins",
   "subtitle": "Daily maximum temperature on 40 July days drawn at random from 2016–2025, °C",

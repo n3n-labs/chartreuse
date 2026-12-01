@@ -2,7 +2,6 @@
   "id": "waffle",
   "name": "Waffle",
   "family": "parts",
-  "kind": "standard",
   "summary": "Use a waffle to show shares as countable squares: 100 squares, each one per cent of the whole.",
   "title": "Almost six in every ten people on Earth live in Asia",
   "subtitle": "World population by continent, 2023, squares out of 100",

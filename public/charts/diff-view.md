@@ -2,7 +2,7 @@
 
 > Use a diff view to show how a text changed between two versions: what was kept, cut and added, word by word.
 
-- Data type: Text and language (`text`) · niche
+- Data type: Words and text (`text`)
 - Example: **Lincoln's signed Gettysburg Address keeps 200 of his first draft's 237 words exactly** (The Nicolay draft against the Bliss copy, compared word by word, punctuation included)
 - How to read it: Struck-through words were in the first draft only; highlighted words are new in the signed copy; the strip above maps every word in reading order.
 

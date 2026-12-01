@@ -2,7 +2,7 @@
 
 > Use a bars-to-dots morph when a total hides real units: the bar shows how many, the dots show who and when.
 
-- Data type: Story mechanics (`story`) · standard
+- Data type: Values over time (`time`)
 - Example: **More than half of the 70 Nobel Prizes won by women came after 2000** (Nobel Prizes awarded to women, by category, 1903 to 2026; one dot per prize)
 - How to read it: Bars count prizes per category; press Dots and each bar breaks into one dot per prize, placed at its year.
 

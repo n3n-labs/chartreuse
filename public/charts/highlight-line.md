@@ -2,7 +2,7 @@
 
 > Use one line in focus to tell one series' story against the crowd: the hero in ink, every other series in grey.
 
-- Data type: Over time (`time`) · standard
+- Data type: Values over time (`time`)
 - Example: **South Korea's fertility rate fell from six children per woman to 0.72** (Births per woman, 1950 to 2023, South Korea against thirteen other countries and the world)
 - How to read it: The blue line is South Korea; grey lines are the others; the dashed line is the 2.1 that keeps a population steady.
 

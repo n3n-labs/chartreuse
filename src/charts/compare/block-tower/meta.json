@@ -1,0 +1,25 @@
+{
+  "id": "block-tower",
+  "name": "Block tower",
+  "family": "compare",
+  "summary": "Use a block tower to show heights or totals as stacks of equal blocks, so readers can count units as well as compare heights.",
+  "title": "Half of the world's ten tallest buildings are in China",
+  "subtitle": "Height of the ten tallest completed buildings, metres; each block is 50 m",
+  "howToRead": "Each tower is one building built from 50-metre blocks, coloured by country; the number on top is its height in metres.",
+  "useWhen": ["values that are heights, counts or totals people can picture as stacks", "5 to 12 items", "a unit (a block, a storey) helps people feel the size"],
+  "avoidWhen": ["values differ by orders of magnitude (the small stacks vanish)", "values can be negative", "a precise comparison of close values is the point"],
+  "fields": [
+    { "name": "building", "type": "category", "description": "building name" },
+    { "name": "city", "type": "place", "description": "city" },
+    { "name": "country", "type": "place", "description": "country" },
+    { "name": "heightM", "type": "number", "description": "architectural height, metres" },
+    { "name": "floors", "type": "number", "description": "floors above ground" },
+    { "name": "built", "type": "year", "description": "year completed" }
+  ],
+  "interactions": ["hover or tap a tower to read its height, floors and year; it lifts slightly", "Play lights one tower at a time"],
+  "motion": "Blocks drop in layer by layer across all ten towers and wobble briefly as they land, so the city rises and the tallest keeps building after the rest stop.",
+  "sound": "A soft plink as each layer lands, rising in pitch; a pop on hover.",
+  "tags": ["stacked units", "height", "isotype", "cities", "architecture", "skyscrapers"],
+  "source": { "title": "List of tallest buildings", "publisher": "Wikipedia (from the Council on Tall Buildings and Urban Habitat)", "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
+  "note": "Heights are architectural heights, including spires but not antennas. The top block of each tower is the part left over after whole 50 m blocks."
+}

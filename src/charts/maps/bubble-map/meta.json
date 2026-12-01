@@ -2,7 +2,6 @@
   "id": "bubble-map",
   "name": "Bubble map",
   "family": "maps",
-  "kind": "standard",
   "summary": "Use a bubble map to show amounts at places, with each circle's area set by the amount, when totals matter more than territory.",
   "title": "One Kamchatka quake released 85% of the energy of 2025's big earthquakes",
   "subtitle": "Earthquakes of magnitude 6.5 or more, 2025; circle area is energy released",

@@ -2,7 +2,7 @@
 
 > Use a hexbin when thousands of points pile on top of each other: count them into hexagons and show each count as size and depth of colour.
 
-- Data type: Relationships (`relationships`) · standard
+- Data type: Several measures per item (`relationships`)
 - Example: **A year of strong earthquakes draws the outline of the Pacific** (Earthquakes of magnitude 4.5 or more, 1 December 2025 to 29 November 2026, counted in equal-area hexagons roughly 750 km across)
 - How to read it: Each hexagon counts the quakes inside it: bigger and darker means more; rings mark the five strongest of the year.
 

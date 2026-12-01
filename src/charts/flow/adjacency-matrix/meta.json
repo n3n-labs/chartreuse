@@ -2,7 +2,6 @@
   "id": "adjacency-matrix",
   "name": "Adjacency matrix",
   "family": "flow",
-  "kind": "standard",
   "summary": "Use an adjacency matrix to show who links to whom in a dense network: one row and one column per node, a filled cell for each link, and reordering to reveal clusters.",
   "title": "Neighbours still trade Eurovision's top marks: Greece and Cyprus gave each other 12",
   "subtitle": "Points from each voting country to each finalist, Eurovision Song Contest 2026 grand final",

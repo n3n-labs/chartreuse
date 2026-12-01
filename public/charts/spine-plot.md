@@ -2,7 +2,7 @@
 
 > Use a spine plot to show two-way shares: each group is one 100% bar, as wide as the group is big, split by the outcome.
 
-- Data type: Parts of a whole (`parts`) · standard
+- Data type: Shares of a total (`parts`)
 - Example: **Six in ten first-class passengers survived the Titanic; one in four in third class** (People aboard RMS Titanic by class and whether they survived, April 1912)
 - How to read it: Each column is one class, as wide as its number aboard; the coloured part is the share who survived.
 

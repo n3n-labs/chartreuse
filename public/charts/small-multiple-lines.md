@@ -2,7 +2,7 @@
 
 > Use small-multiple lines to compare the shape of many series, one small chart each on a shared scale.
 
-- Data type: Over time (`time`) · standard
+- Data type: Values over time (`time`)
 - Example: **Internet use climbed everywhere, but some countries got there twenty years later** (Share of people using the internet, %, 1990 to 2023, twelve countries)
 - How to read it: Each panel is one country in blue, over the other eleven in grey; the dashed line is half the population.
 

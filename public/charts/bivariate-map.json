@@ -2,7 +2,6 @@
   "id": "bivariate-map",
   "name": "Bivariate map",
   "family": "maps",
-  "kind": "standard",
   "summary": "Use a bivariate map to colour places by two measures at once with a 3×3 key, when the link between them is the story.",
   "title": "No low-income country is a high emitter: income and CO2 per person rise together",
   "subtitle": "GDP per person (PPP, 2021 dollars) and CO2 per person, by country, 2023, in thirds",

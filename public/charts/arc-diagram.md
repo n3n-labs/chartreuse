@@ -2,7 +2,7 @@
 
 > Use an arc diagram to show links between items laid out on one line, when the order of the items carries meaning.
 
-- Data type: Flow and networks (`flow`) · standard
+- Data type: Movement between stages (`flow`)
 - Example: **23 World Cup finals, and only eight nations have ever won one** (Men's FIFA World Cup finals, winner and runner-up, 1930–2026)
 - How to read it: Each arc is one final, running from the winner to the runner-up; teams are ordered by finals played.
 

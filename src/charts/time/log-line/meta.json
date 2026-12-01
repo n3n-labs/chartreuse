@@ -2,7 +2,6 @@
   "id": "log-line",
   "name": "Linear or log",
   "family": "time",
-  "kind": "standard",
   "summary": "Use a linear-or-log toggle for exponential growth: the log scale shows the steady rate, the linear scale shows the size.",
   "title": "Transistors on a chip doubled about every two years for fifty years",
   "subtitle": "Transistors per microprocessor, largest chips of each year, 1971 to 2021",

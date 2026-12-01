@@ -2,7 +2,7 @@
 
 > Use a nested treemap to show a two-level hierarchy by size: groups as bordered boxes, their members as tiles inside.
 
-- Data type: Hierarchy (`hierarchy`) · standard
+- Data type: Groups within groups (`hierarchy`)
 - Example: **The US and China together make 43% of the world's GDP** (Gross domestic product by country, 2024, current US dollars; boxed by continent)
 - How to read it: Each box is a continent and each tile a country, its area its GDP; faded tiles fold the economies under $100 billion together.
 

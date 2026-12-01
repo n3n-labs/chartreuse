@@ -2,7 +2,7 @@
 
 > Use radial bars for an eye-catching ranking: bars bent into rings, the longest on the outside.
 
-- Data type: Compare (`compare`) · niche
+- Data type: Values per item (`compare`)
 - Example: **Brazil and Vietnam grow almost half the world's coffee** (Green coffee production, million tonnes, 2024, the twelve largest growers)
 - How to read it: Each ring is a country, biggest on the outside; how far its bar sweeps round shows how much coffee it grew.
 

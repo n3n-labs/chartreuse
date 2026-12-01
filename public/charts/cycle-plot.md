@@ -2,7 +2,7 @@
 
 > Use a cycle plot to separate a seasonal pattern from the long trend: one small line per month (or weekday) across the years, side by side.
 
-- Data type: Over time (`time`) · standard
+- Data type: Values over time (`time`)
 - Example: **September's Arctic sea ice has shrunk the most, by about a third since 1979** (Arctic sea ice extent by month, million km², 1979 to 2025)
 - How to read it: Each panel is one month, running 1979 to 2025 left to right; the panel's height shows the season and its slope the long-term change.
 

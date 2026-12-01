@@ -2,7 +2,7 @@
 
 > Use an orbit system to show items with two measures at once: distance from the centre is one value, the size of each planet is another, and speed can carry a third.
 
-- Data type: Imagined places (`imagined`) · niche
+- Data type: Several measures per item (`relationships`)
 - Example: **TRAPPIST-1's seven Earth-sized worlds race round their star in years of 1.5 to 19 days** (The planets of TRAPPIST-1: distance from the star (au), size (Earth radii) and year length (days))
 - How to read it: Each ring is a planet's orbit, its distance from the star to scale; dot size is the planet's size, and they move at their real relative speeds.
 

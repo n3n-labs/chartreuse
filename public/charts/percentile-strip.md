@@ -2,7 +2,7 @@
 
 > Use a percentile strip to show where particular items fall within a whole distribution: one tick per item over shaded percentile bands.
 
-- Data type: Spread and odds (`spread`) · standard
+- Data type: Many values of one measure (`spread`)
 - Example: **Half the world's countries have an average income below $20,600 a year** (GDP per person by country, adjusted for prices (PPP), 2024; percentile bands from the poorest tenth to the richest)
 - How to read it: Each thin tick is a country; the shaded bands mark the 10th, 25th, 50th, 75th and 90th percentiles, and labelled countries show their percentile.
 

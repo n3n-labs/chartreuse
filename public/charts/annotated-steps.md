@@ -2,7 +2,7 @@
 
 > Use annotated steps when the captions lead: each caption slides a highlight to the stretch of data it talks about.
 
-- Data type: Story mechanics (`story`) · standard
+- Data type: Values over time (`time`)
 - Example: **Solar panels cost a thousandth of what they did in 1975** (Price of solar photovoltaic modules, US dollars per watt, adjusted for inflation (2024 dollars), log scale, 1975 to 2025)
 - How to read it: Step through the captions with Next; the shaded band and the bright stretch of line move to the years each caption describes.
 

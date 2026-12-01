@@ -2,7 +2,7 @@
 
 > Use a balance scale to compare two totals that add up to one whole: the beam tips towards the heavier side, and stepping through years shows when it tips the other way.
 
-- Data type: Physics and play (`play`) · niche
+- Data type: Shares of a total (`parts`)
 - Example: **Fossil fuels still outweigh clean sources in the world's electricity** (Share of electricity from fossil fuels and from low-carbon sources (renewables and nuclear), %, 1990–2025)
 - How to read it: Each pan holds one side's share of the electricity made that year; the beam tips towards the heavier side, and the lines below trace both shares over time.
 

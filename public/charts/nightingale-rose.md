@@ -2,7 +2,7 @@
 
 > Use a Nightingale rose to compare a value across the months of a cycle, with wedge size showing the value, so seasonal peaks jump out.
 
-- Data type: Compare (`compare`) · niche
+- Data type: Values per item (`compare`)
 - Example: **Disease, not wounds, killed most British soldiers in the Crimean War** (Deaths in the British army in the East, annual rate per 1,000 soldiers, by cause, April 1854 to March 1856)
 - How to read it: Each wedge is a month, clockwise from the top; its area shows the death rate, blue for preventable disease, orange for wounds and purple for other causes.
 

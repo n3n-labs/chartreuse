@@ -2,7 +2,7 @@
 
 > Use an area chart to show how one total grows or shrinks over time, when the amount under the line matters.
 
-- Data type: Over time (`time`) · standard
+- Data type: Values over time (`time`)
 - Example: **The world's solar power capacity grew almost sixty-fold since 2010** (Installed solar photovoltaic capacity worldwide, gigawatts, 2000 to 2025)
 - How to read it: The height of the filled area is the solar capacity installed worldwide in that year.
 

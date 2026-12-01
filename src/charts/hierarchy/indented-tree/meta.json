@@ -2,7 +2,6 @@
   "id": "indented-tree",
   "name": "Indented tree",
   "family": "hierarchy",
-  "kind": "standard",
   "summary": "Use an indented tree to show a hierarchy as an outline people can scan and open, with a value bar on every row.",
   "title": "Two in five mammal species are rodents, and more than one in five is a bat",
   "subtitle": "6,791 living mammal species by order and family; bars count species",

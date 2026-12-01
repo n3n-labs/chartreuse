@@ -2,7 +2,7 @@
 
 > Use an annotated line to tell a story along a trend: a few callouts mark the moments that explain its shape.
 
-- Data type: Over time (`time`) · standard
+- Data type: Values over time (`time`)
 - Example: **2024 was the warmest year on record, 1.28 °C above the 1951 to 1980 average** (Global mean surface temperature, land and ocean, difference from the 1951 to 1980 average, °C, 1880 to 2025)
 - How to read it: The line is each year's global temperature against the 1951 to 1980 average; orange bars are warmer years, blue cooler, and callouts mark turning points.
 

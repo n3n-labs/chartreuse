@@ -2,7 +2,7 @@
 
 > Use a funnel to show how many survive each step of a process, and where most of them drop out.
 
-- Data type: Flow and networks (`flow`) · standard
+- Data type: Movement between stages (`flow`)
 - Example: **Of 9,564 signals Kepler flagged, ten are Earth-sized planets in temperate orbits** (Kepler Objects of Interest by stage, NASA Exoplanet Archive cumulative table)
 - How to read it: Each bar's width is how many signals reached that stage; the pipes between them show what was lost and why.
 

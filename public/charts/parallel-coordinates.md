@@ -2,7 +2,7 @@
 
 > Use parallel coordinates to compare many measures per item at once: each item is a line crossing one vertical axis per measure, and you can brush axes to filter.
 
-- Data type: Relationships (`relationships`) · standard
+- Data type: Several measures per item (`relationships`)
 - Example: **The giants top almost every axis, but Earth is the densest world** (Nine measures for the eight planets and Pluto; each axis runs from the smallest value at the bottom to the largest at the top)
 - How to read it: Each line is one world crossing nine axes; lines that stay high are big on everything, and a line that dips stands out on that measure.
 

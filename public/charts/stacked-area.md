@@ -2,7 +2,7 @@
 
 > Use a stacked area to show how a total and its parts change over time, when the parts add up to the whole.
 
-- Data type: Over time (`time`) · standard
+- Data type: Values over time (`time`)
 - Example: **Wind and solar overtook hydropower in 2024 and now trail only coal and gas** (World electricity generation by source, terawatt-hours, 1985 to 2025)
 - How to read it: Each band is one source; its thickness is that source's electricity and the top edge is the world total.
 

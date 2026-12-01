@@ -2,7 +2,7 @@
 
 > Use an event timeline to place dated events on one line, so clusters, gaps and order are clear and every event keeps its label.
 
-- Data type: Over time (`time`) · standard
+- Data type: Values over time (`time`)
 - Example: **Only 17 earthquakes since 1900 reached magnitude 8.5, and Chile's in 1960 is still the strongest** (Earthquakes of magnitude 8.5 or more worldwide, 1900 to 2026)
 - How to read it: Each dot is one earthquake on a line running down through time; bigger dots are stronger quakes.
 

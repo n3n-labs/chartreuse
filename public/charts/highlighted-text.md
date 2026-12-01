@@ -2,7 +2,7 @@
 
 > Use highlighted text to show a passage in full with words or phrases marked by category, so readers see both the pattern and the words themselves.
 
-- Data type: Text and language (`text`) · standard
+- Data type: Words and text (`text`)
 - Example: **Lincoln's Gettysburg Address says "we" ten times and "here" eight** (The Bliss copy of the Gettysburg Address (1863), 272 words, five groups of words highlighted)
 - How to read it: Each highlighted word belongs to one group, shown in the bars above; click a group or play to see it alone.
 

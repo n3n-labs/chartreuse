@@ -2,7 +2,7 @@
 
 > Use a US choropleth to show one rate per state, with a strip of dots underneath so the small north-eastern states can be read too.
 
-- Data type: Maps (`maps`) · standard
+- Data type: Values by place (`maps`)
 - Example: **Idaho and Florida grew fastest since 2020; New York shrank most** (Change in resident population, April 2020 to July 2024, %)
 - How to read it: States in the first ink gained people and those in the second lost them; darker means a bigger change, and the dots below put every state on one scale.
 

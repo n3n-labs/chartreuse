@@ -1,8 +1,7 @@
 {
   "id": "spring-bars",
   "name": "Spring bars",
-  "family": "play",
-  "kind": "standard",
+  "family": "compare",
   "summary": "Use spring bars for a bar chart with bounce: each bar is a spring pulled from a wall to its value, overshooting and settling as it arrives.",
   "title": "Monitored wildlife populations shrank by 73% on average since 1970",
   "subtitle": "Living Planet Index, average change in population size since 1970, %, 2022",

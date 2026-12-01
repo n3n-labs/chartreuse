@@ -2,7 +2,6 @@
   "id": "line-crosshair",
   "name": "Line with crosshair",
   "family": "time",
-  "kind": "standard",
   "summary": "Use a line chart with a crosshair when readers need to read every series at the same moment, not just see the shapes.",
   "title": "There are now more mobile phone subscriptions than people",
   "subtitle": "Mobile phone subscriptions per 100 people, 1990 to 2023",

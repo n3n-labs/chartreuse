@@ -2,7 +2,7 @@
 
 > Use a compare toggle to switch one chart between two fair ways of measuring, so readers see how the ranking flips.
 
-- Data type: Story mechanics (`story`) · standard
+- Data type: Values per item (`compare`)
 - Example: **China emits the most CO2, but of the ten biggest emitters Saudi Arabia emits the most per person** (Carbon dioxide from fossil fuels and industry, the ten largest emitters, 2025: total tonnes or tonnes per person)
 - How to read it: Total ranks countries by all their emissions; Per person divides by population, and the bars re-sort.
 

@@ -9,6 +9,11 @@ const STRONG: [RegExp, FamilyId, string, string[]][] = [
   [/\bagainst (his|her|their|a|the|its)? ?[\w-]* ?(claim|target|goal|benchmark|promise|threshold|line)\b/i, "compare", "values sit against a reference line", ["bullet-chart", "deviation-dots", "highlight-bar"]],
   [/\b\d[\d,]*\b[^.]{0,40}\b(right|yes|won|passed|true)\b[^.]{0,60}\b\d[\d,]*\b[^.]{0,40}\b(wrong|no|lost|failed|false|late)\b|\bof (his|her|their|the|all)?\s?\d[\d,]* \w+,? \d/i, "parts", "the counts add up to one whole", ["stacked-100", "waffle", "unit-dots", "physics-drop"]],
   [/\b(19|20)\d\d\b.{0,30}\b(19|20)\d\d\b|\bfrom (19|20)\d\d\b/i, "time", "it runs across years", ["line-crosshair", "area", "log-line", "annotated-line"]],
+  // styles, not data types: they point at the playful forms directly, whatever data type those belong to
+  [/\b(fantasy|imagin\w*|invented|storybook|kingdom|island)\b/i, "maps", "you want an imagined world", ["kingdom-map", "archipelago", "isometric-city", "metro-map", "weather-map"]],
+  [/\b(physics|playful|bounc\w*|marbles?|balls?|toy)\b/i, "compare", "you want it playful", ["physics-drop", "marble-race", "gravity-sort", "coin-stack", "galton-board"]],
+  [/\b(guess|quiz|reveal|scrolly|walk (them|readers?) through)\b/i, "time", "you want readers to take part", ["guess-reveal", "quiz-card", "reveal-wipe", "scrolly-scene", "story-steps"]],
+  [/\b(data art|generative|textile|quilt|abstract)\b/i, "time", "you want data art", ["warming-stripes", "data-quilt", "data-weave", "spirograph", "flow-field"]],
   [/\blog(arithmic)? scale\b|\bexponential\b|\bdoubl\w+\b|\borders? of magnitude\b/i, "time", "it grows exponentially", ["log-line", "log-bars", "scale-journey"]],
 ];
 const CUES: [RegExp, FamilyId, string][] = [
@@ -19,13 +24,9 @@ const CUES: [RegExp, FamilyId, string][] = [
   [/\b(distribution|spread|range|uncertain|odds|chance|risk|forecast|probability|variance|outlier)\b/i, "spread", "it's about spread or odds"],
   [/\b(flow|funnel|pipeline|from .* to|migrat|journey|network|connect|transfer|stages?)\b/i, "flow", "things flow between states"],
   [/\b(nested|hierarch|tree|categories within|sub-?categor|org chart|folders?)\b/i, "hierarchy", "it's nested"],
-  [/\b(map|countr|state|region|city|cities|world|geograph|place|where)\b/i, "maps", "it's about places"],
-  [/\b(fantasy|island|kingdom|imagin|metro|subway|garden|forest|constellation|city skyline|game board|weather)\b/i, "imagined", "you want an imagined world"],
+  [/\b(map|countr|state|region|city|cities|world|geograph|place|where|earthquakes?|weather)\b/i, "maps", "each value belongs to a place"],
   [/\b(scale|size|magnitude|huge|tiny|million|billion|trillion|how many fit|tokens?)\b/i, "scale", "it's about size"],
   [/\b(words?|text|quotes?|language|sentence|keywords?|speech|diff)\b/i, "text", "it's about words"],
-  [/\b(physics|fun|playful|bounce|drop|pile|balls?|game|toy)\b/i, "play", "you want it playful"],
-  [/\b(story|reveal|guess|step|scroll|explain|walk through|narrat)\b/i, "story", "you want to tell it as a story"],
-  [/\b(art|generative|pattern|texture|quilt|beautiful|abstract)\b/i, "generative", "you want data art"],
 ];
 const STOP = new Set("a an the of to and or in on for with my our i we have show want how what is are it this that data chart charts graph about".split(" "));
 
@@ -46,5 +47,5 @@ export function search(q: string, all: ChartMeta[]): Hit[] {
     if (hay.name === query) s += 20;
     const b = boost.get(m.id); if (b) s += b.s;
     return { meta: m, score: s, why: b ? b.why : fam ? `Because ${fam.why}` : words.length ? `Matches "${words.slice(0, 3).join(", ")}"` : "" };
-  }).filter((h) => h.score > 0).sort((a, b) => b.score - a.score || (a.meta.kind === "niche" ? -1 : 1));
+  }).filter((h) => h.score > 0).sort((a, b) => b.score - a.score);
 }

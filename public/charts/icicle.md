@@ -2,7 +2,7 @@
 
 > Use an icicle to show a hierarchy as stacked rectangles by level: each level is a column, each box as tall as its share; click to zoom.
 
-- Data type: Hierarchy (`hierarchy`) · standard
+- Data type: Groups within groups (`hierarchy`)
 - Example: **China alone makes a third of the world's electricity, most of it from coal** (Electricity generation by continent, biggest countries and source, 2024, TWh)
 - How to read it: Read left to right from the world to continents, countries and sources; each box's height is its electricity. Tap a box to zoom into it.
 

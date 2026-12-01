@@ -2,7 +2,6 @@
   "id": "bubble",
   "name": "Bubble",
   "family": "relationships",
-  "kind": "standard",
   "summary": "Use a bubble chart when a scatter needs a third measure, shown as each dot's area, usually how big or how many.",
   "title": "Where families are small, lives are long",
   "subtitle": "Children per woman and life expectancy at birth, 2023; bubble area is population; 160 countries over 1 million people",

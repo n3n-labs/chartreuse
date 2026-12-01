@@ -1,0 +1,4 @@
+[{"name":"home","url":"http://127.0.0.1:5274/"},
+ {"name":"browse","url":"http://127.0.0.1:5274/charts"},
+ {"name":"browse-compare","url":"http://127.0.0.1:5274/charts?family=compare"},
+ {"name":"chart-archipelago","url":"http://127.0.0.1:5274/charts/archipelago"}]

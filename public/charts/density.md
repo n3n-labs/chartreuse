@@ -2,7 +2,7 @@
 
 > Use a density curve to show the smooth shape of a distribution, with a marker readers can drag to ask 'how many are below this?'.
 
-- Data type: Spread and odds (`spread`) · standard
+- Data type: Many values of one measure (`spread`)
 - Example: **The typical country's life expectancy rose from 49 years in 1950 to 75 in 2023** (Distribution of countries by life expectancy at birth, years, 1950 and 2023)
 - How to read it: Each curve is high where many countries share a life expectancy; drag the marker to read the share of countries below it in each year.
 

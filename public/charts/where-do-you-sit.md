@@ -2,7 +2,7 @@
 
 > Use a where-do-you-sit chart to let readers place themselves among real values with a slider, so a distribution becomes personal.
 
-- Data type: Story mechanics (`story`) · niche
+- Data type: Many values of one measure (`spread`)
 - Example: **Tonga has almost fifty times more meat per person than DR Congo** (Meat supplied for food per person per year, kg, 181 countries, 2024)
 - How to read it: Each dot is a country; move the slider to your weekly meat and your dot lands among them.
 

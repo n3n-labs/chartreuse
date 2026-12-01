@@ -2,7 +2,6 @@
   "id": "back-to-back-bars",
   "name": "Back-to-back bars",
   "family": "compare",
-  "kind": "standard",
   "summary": "Use back-to-back bars (a population pyramid) to compare two groups across the same ordered categories, mirrored on a shared spine.",
   "title": "Japan has three times as many people over 80 as under 5; Nigeria is its mirror image",
   "subtitle": "People by five-year age group and sex, 2023; switch between Japan and Nigeria",

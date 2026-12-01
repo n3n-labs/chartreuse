@@ -2,7 +2,6 @@
   "id": "legend-filter-scatter",
   "name": "Filter chips",
   "family": "relationships",
-  "kind": "standard",
   "summary": "Use filter chips on a scatter when several groups overlap: each chip is both the legend and a switch that takes its group in or out.",
   "title": "Transits catch planets that race round their stars in days; radial velocity reaches slower giants",
   "subtitle": "3,052 confirmed exoplanets with a measured mass: orbital period (days) and mass (Earths), by discovery method",

@@ -2,7 +2,7 @@
 
 > Use a proportional Euler diagram to show two or three sets whose circles are sized to their members and overlap only where members are shared.
 
-- Data type: Relationships (`relationships`) · niche
+- Data type: Several measures per item (`relationships`)
 - Example: **Every EU country is in the Council of Europe, and all but four are in NATO** (Current members of the European Union (27), NATO (32) and the Council of Europe (46); circle area is proportional to members)
 - How to read it: Each dot is a country sitting in exactly the circles it belongs to; the EU circle sits wholly inside the Council of Europe, and NATO reaches outside it to North America.
 

@@ -2,7 +2,7 @@
 
 > Use size silhouettes to compare physical sizes directly: draw each object to the same scale, side by side on one ground line.
 
-- Data type: Scale and size (`scale`) · standard
+- Data type: One very big or small number (`scale`)
 - Example: **Finished in 2010, the Burj Khalifa still stands 149 metres above the next-tallest building** (The world's eight tallest completed buildings, architectural height in metres)
 - How to read it: Each tower is drawn to the same scale on the same ground, its height to the tip; the faint lines inside mark every fifth floor.
 

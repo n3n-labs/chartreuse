@@ -2,7 +2,6 @@
   "id": "sunburst",
   "name": "Sunburst",
   "family": "hierarchy",
-  "kind": "standard",
   "summary": "Use a sunburst to show nested shares as rings: the inner ring is the groups, the outer ring their members; click to zoom into one group.",
   "title": "Five countries hold more than half of the world's forests",
   "subtitle": "Forest area by continent and country, 2025, square kilometres",

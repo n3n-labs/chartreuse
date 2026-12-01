@@ -2,7 +2,7 @@
 
 > Use a kingdom map to turn shares of one whole into territories on an invented continent, so the biggest share reads as the biggest realm.
 
-- Data type: Imagined places (`imagined`) · niche
+- Data type: Shares of a total (`parts`)
 - Example: **Coal still rules a third of the world's electricity, and solar's young realm has just passed wind's** (Share of world electricity generation by source, %, 2025)
 - How to read it: Each territory's land area is its share of the world's electricity; the crowned realm is the largest.
 

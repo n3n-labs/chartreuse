@@ -2,7 +2,7 @@
 
 > Use a text timeline to place words or phrases along time, so the language of each period can be read in order.
 
-- Data type: Text and language (`text`) · standard
+- Data type: Words and text (`text`)
 - Example: **A pandemic, then AI: what three dictionaries chose as words of the year** (Words of the year from Oxford, Collins and Merriam-Webster, 2013 to 2026)
 - How to read it: Read down for time and across for the three dictionaries; each pill is one year's word, coloured by what it is about.
 

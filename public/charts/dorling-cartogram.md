@@ -2,7 +2,7 @@
 
 > Use a Dorling cartogram to redraw countries as circles sized by a total, kept near their place on the map.
 
-- Data type: Maps (`maps`) · standard
+- Data type: Values by place (`maps`)
 - Example: **China made more solar power than the next eight countries combined** (Electricity generated from solar, 2024, terawatt-hours; countries making at least 0.5 TWh)
 - How to read it: Each circle is a country near its real position; its area is the solar electricity it generated in 2024.
 

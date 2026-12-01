@@ -13,14 +13,14 @@ A chart is one folder, `src/charts/<family>/<id>/`, with three files and nothing
 
 Never edit files outside your chart folders: the registry finds folders by itself (`src/lib/registry.ts`). If a shared helper is missing, write it inside your chart file.
 
-Reference charts to copy the style of: `src/charts/compare/dumbbell` (standard) and `src/charts/imagined/archipelago` (niche).
+Reference charts to copy the style of: `src/charts/compare/dumbbell` (a plain form) and `src/charts/compare/archipelago` (a playful one). A chart belongs to the type of data it shows, never to its style: an archipelago of populations is `compare`.
 
 ## Data: real and public, always sourced
 
 - Use public datasets with a clear licence: Our World in Data grapher CSVs (`https://ourworldindata.org/grapher/<slug>.csv?v=1&csvType=full&useColumnShortNames=true`, CC BY 4.0), World Bank API, UN, Eurostat, NASA, NOAA, USGS, Wikipedia tables (CC BY-SA), Nobel Prize API, Gapminder, FiveThirtyEight data, Project Gutenberg texts (public domain).
 - `meta.source` names the dataset, the publisher, the https URL, the licence and the date retrieved. A number that is not in the source does not go in.
 - Never use Neha's or n3n's own research data.
-- Imagined places, physics and generative charts still carry real data: the land, balls or patterns encode a real dataset. The drawing can be invented; the numbers can't.
+- Playful forms (imagined places, physics, generative art) still carry real data: the land, balls or patterns encode a real dataset. The drawing can be invented; the numbers can't.
 
 ## Design rules
 

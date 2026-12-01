@@ -2,7 +2,6 @@
   "id": "circle-packing",
   "name": "Circle packing",
   "family": "hierarchy",
-  "kind": "standard",
   "summary": "Use circle packing to show a hierarchy by size as circles inside circles: groups hold their members, each circle's area its value.",
   "title": "India and China each have almost as many people as all of Africa",
   "subtitle": "Population by country, grouped by continent, 2023",

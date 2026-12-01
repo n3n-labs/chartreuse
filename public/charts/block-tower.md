@@ -2,7 +2,7 @@
 
 > Use a block tower to show heights or totals as stacks of equal blocks, so readers can count units as well as compare heights.
 
-- Data type: Physics and play (`play`) · standard
+- Data type: Values per item (`compare`)
 - Example: **Half of the world's ten tallest buildings are in China** (Height of the ten tallest completed buildings, metres; each block is 50 m)
 - How to read it: Each tower is one building built from 50-metre blocks, coloured by country; the number on top is its height in metres.
 

@@ -2,7 +2,7 @@
 
 > Use a spirograph to draw a cyclical series as looping petals, one loop per period, so strong and weak cycles look like different flowers.
 
-- Data type: Generative and data art (`generative`) · niche
+- Data type: Values over time (`time`)
 - Example: **The Sun's current cycle has already outshone the last one, the weakest of six since 1964** (Monthly mean total sunspot number, solar cycles 20 to 25 (October 1964 to today); one petal per year of the cycle)
 - How to read it: The pen circles once per solar cycle and makes one loop a year; the more sunspots that month, the wider the loop.
 

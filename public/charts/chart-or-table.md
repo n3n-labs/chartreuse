@@ -2,7 +2,7 @@
 
 > Use a chart-or-table switch when some readers want the shape and others want the exact numbers: one toggle, the same rows, the same order.
 
-- Data type: Story mechanics (`story`) · standard
+- Data type: Values per item (`compare`)
 - Example: **The US and China tied on 40 golds at Paris 2024; the US won 35 more medals in all** (Gold, silver and bronze medals won at the Paris 2024 Olympic Games, top 15 by golds)
 - How to read it: Each bar stacks one team's gold, silver and bronze; switch to Table for the exact counts, and sort either view by golds or total.
 

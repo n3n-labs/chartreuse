@@ -2,7 +2,7 @@
 
 > Use a quote wall to show many short quotes at once, each card sized by a measure and coloured by its source or theme.
 
-- Data type: Text and language (`text`) · niche
+- Data type: Words and text (`text`)
 - Example: **Project Gutenberg's most downloaded book opens: “It is a truth universally acknowledged”** (Opening sentences of twelve of Project Gutenberg's most downloaded novels; text size shows downloads in the last 30 days)
 - How to read it: Each card is one novel's first sentence; bigger type means more downloads, and the colour says when the author was born.
 

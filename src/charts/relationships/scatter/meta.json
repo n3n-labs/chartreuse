@@ -2,7 +2,6 @@
   "id": "scatter",
   "name": "Scatter",
   "family": "relationships",
-  "kind": "standard",
   "summary": "Use a scatter to show how two measures relate across many items, and to spot the ones that break the pattern.",
   "title": "Switzerland is richer per person than the US, yet emits a quarter of the CO2",
   "subtitle": "GDP per person (international $, PPP) and CO2 emissions per person (tonnes), 2022, 194 countries",

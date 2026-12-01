@@ -6,7 +6,6 @@
     "id",
     "name",
     "family",
-    "kind",
     "summary",
     "title",
     "subtitle",
@@ -38,18 +37,8 @@
         "flow",
         "hierarchy",
         "maps",
-        "imagined",
         "scale",
-        "text",
-        "play",
-        "story",
-        "generative"
-      ]
-    },
-    "kind": {
-      "enum": [
-        "standard",
-        "niche"
+        "text"
       ]
     },
     "summary": {

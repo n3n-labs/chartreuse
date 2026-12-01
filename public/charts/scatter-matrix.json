@@ -2,7 +2,6 @@
   "id": "scatter-matrix",
   "name": "Scatter matrix",
   "family": "relationships",
-  "kind": "standard",
   "summary": "Use a scatter matrix to see the shape of every pairwise relationship in a handful of measures at once, and follow one item through all of them.",
   "title": "Past $15,000 a head, nearly every country has electricity for everyone",
   "subtitle": "Five development measures for 174 countries, 2022; each small panel pairs two of them",

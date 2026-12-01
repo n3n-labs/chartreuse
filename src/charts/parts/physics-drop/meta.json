@@ -1,0 +1,24 @@
+{
+  "id": "physics-drop",
+  "name": "Physics drop",
+  "family": "parts",
+  "summary": "Use a physics drop to count things into groups: one ball per item falls into its group's bin, so the piles are the totals and every ball can be read.",
+  "title": "Only 70 of 1,036 Nobel laureates have been women",
+  "subtitle": "Nobel Prize laureates by prize, 1901–2026; one ball per award to a person or organisation",
+  "howToRead": "Each ball is one laureate, dropped in award order into its prize's bin; the blue balls are women.",
+  "useWhen": ["counting individual items into 2 to 6 groups", "each item is worth reading on its own (a name, a date)", "the size of the piles and one highlighted kind tell the story"],
+  "avoidWhen": ["more than about 1,500 items (aggregate first)", "you need exact comparisons of close totals (use bars)", "the items have no natural groups"],
+  "fields": [
+    { "name": "categories", "type": "category", "description": "the six Nobel Prize categories, in bin order" },
+    { "name": "laureates[0]", "type": "text", "description": "laureate's name" },
+    { "name": "laureates[1]", "type": "year", "description": "award year" },
+    { "name": "laureates[2]", "type": "id", "description": "index into categories" },
+    { "name": "laureates[3]", "type": "category", "description": "w (woman), m (man) or o (organisation)" }
+  ],
+  "interactions": ["hover or tap a ball to read the laureate, prize and year", "hover a bin's label for its totals", "Play fills the bins decade by decade", "Drop again replays the simulation"],
+  "motion": "A Matter.js simulation drops the balls in award order, so the year counter runs from 1901 as the piles grow; the balls settle and the engine stops.",
+  "sound": "A soft plink every forty balls as they fall, a chime when the piles settle, a pop on hover pitched by prize.",
+  "tags": ["physics", "Matter.js", "unit chart", "counts", "groups", "Nobel Prize", "gender", "history"],
+  "source": { "title": "Nobel Prize API v2.1: nobelPrizes and laureates", "publisher": "Nobel Prize Outreach", "url": "https://api.nobelprize.org/2.1/nobelPrizes", "license": "CC0 1.0", "retrieved": "2026-12-01" },
+  "note": "A laureate who won twice (Marie Curie, Linus Pauling, John Bardeen, Frederick Sanger, the Red Cross, UNHCR) is one ball per award. Economics is the Sveriges Riksbank Prize, awarded since 1969."
+}

@@ -2,7 +2,7 @@
 
 > Use a box plot to compare the middle, the spread and the outliers of several groups at once.
 
-- Data type: Spread and odds (`spread`) · standard
+- Data type: Many values of one measure (`spread`)
 - Example: **In the typical European country 92% of people are online; in the typical African one, 38%** (Share of people who used the internet in the last three months, by country, 2023)
 - How to read it: Each box holds the middle half of a continent's countries, the thick line is the median, whiskers reach the rest and hollow dots are outliers.
 

@@ -2,7 +2,7 @@
 
 > Use drag to zoom when a long, dense series hides detail: a small context strip shows everything, and the window you drag sets the main view.
 
-- Data type: Over time (`time`) · standard
+- Data type: Values over time (`time`)
 - Example: **Arctic sea ice melts and refreezes every year, and hit its lowest point in September 2012** (Daily Arctic sea ice extent, million km², October 1978 to November 2026 (every other day))
 - How to read it: The strip at the bottom is the whole record; the window in it sets the main chart above, where each wave is one year's melt and refreeze.
 

@@ -2,7 +2,7 @@
 
 > Use an isometric city to make a set of totals feel like a skyline: each item is a tower whose height is its value.
 
-- Data type: Imagined places (`imagined`) · niche
+- Data type: Values per item (`compare`)
 - Example: **China's tower of CO₂ stands taller than the next three emitters' put together** (Annual carbon dioxide emissions from fossil fuels and industry, the 16 largest emitters, 2025, tonnes)
 - How to read it: Each tower is a country; its height is the CO₂ it emitted in 2025, with a floor line for every 250 million tonnes.
 

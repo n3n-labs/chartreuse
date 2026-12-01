@@ -1,8 +1,7 @@
 {
   "id": "galton-board",
   "name": "Galton board",
-  "family": "play",
-  "kind": "niche",
+  "family": "spread",
   "summary": "Use a Galton board to build a histogram one item at a time: each ball bounces down the pegs into its bin, so the shape of the distribution grows in front of the reader.",
   "title": "In half the world's countries, a newborn can expect to live past 75",
   "subtitle": "Life expectancy at birth, 2023; 236 countries and territories in two-year bins",

@@ -2,7 +2,6 @@
   "id": "dot-plot",
   "name": "Dot plot",
   "family": "compare",
-  "kind": "standard",
   "summary": "Use a dot plot to compare two or three values per item on one shared scale, with less ink than bars.",
   "title": "Women outlive men everywhere, and by more than a decade in Ukraine and Russia",
   "subtitle": "Life expectancy at birth, years, 2023",

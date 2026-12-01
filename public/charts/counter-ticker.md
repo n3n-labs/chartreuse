@@ -2,7 +2,7 @@
 
 > Use a counter ticker to turn a yearly total into a rate people can feel, counting up live at its real speed per second.
 
-- Data type: Story mechanics (`story`) · standard
+- Data type: One very big or small number (`scale`)
 - Example: **About four babies are born every second, and two people die** (World births and deaths, 2023, counted at their average rate per second since you opened this page)
 - How to read it: The counters start when the chart appears and tick at 2023's average rate; each dot is one person.
 

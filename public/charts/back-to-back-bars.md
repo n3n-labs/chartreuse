@@ -2,7 +2,7 @@
 
 > Use back-to-back bars (a population pyramid) to compare two groups across the same ordered categories, mirrored on a shared spine.
 
-- Data type: Compare (`compare`) · standard
+- Data type: Values per item (`compare`)
 - Example: **Japan has three times as many people over 80 as under 5; Nigeria is its mirror image** (People by five-year age group and sex, 2023; switch between Japan and Nigeria)
 - How to read it: Men extend left and women right from the age labels in the middle, youngest at the bottom; each country has its own scale.
 

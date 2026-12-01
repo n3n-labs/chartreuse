@@ -2,7 +2,7 @@
 
 > Use a plumbing diagram to show one flow that loses volume along the way, with each leak drawn where and how the value escapes.
 
-- Data type: Flow and networks (`flow`) · niche
+- Data type: Movement between stages (`flow`)
 - Example: **Only 9% of the world's plastic waste comes out the other end recycled** (Plastic waste by fate, million tonnes, 2019)
 - How to read it: All plastic waste enters the pipe on the left; it leaks out, drains to landfill and goes up the chimney, and what is left at the right was recycled.
 

@@ -2,7 +2,7 @@
 
 > Use a metro map to show journeys through stages: each item is a coloured line, each stage a station, and where two lines meet is an interchange.
 
-- Data type: Imagined places (`imagined`) · niche
+- Data type: Movement between stages (`flow`)
 - Example: **Argentina rode the longest line of the 2022 World Cup, through two penalty shoot-outs** (2022 FIFA World Cup knockout stage, every match from the last 16 to the final)
 - How to read it: Each line is a team; every station is a match where two lines meet, and a line ends with a bar where its team went out.
 

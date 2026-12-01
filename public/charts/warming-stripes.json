@@ -1,8 +1,7 @@
 {
   "id": "warming-stripes",
   "name": "Warming stripes",
-  "family": "generative",
-  "kind": "niche",
+  "family": "time",
   "summary": "Use warming stripes to show a long run of years as one band of colour, so a trend is felt at a glance with no axis to read.",
   "title": "2024 was the warmest year on record, 1.28°C above the 1951–1980 average",
   "subtitle": "Global mean surface temperature, difference from the 1951–1980 average, °C, 1880–2025",

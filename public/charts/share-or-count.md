@@ -2,7 +2,7 @@
 
 > Use a share-or-count switch when the same parts tell two stories: raw counts show the scale, % of total shows who dominates.
 
-- Data type: Parts of a whole (`parts`) · standard
+- Data type: Shares of a total (`parts`)
 - Example: **The US launched 82% of everything sent into space in 2025, up from 47% in 2015** (Objects launched into space by country, 2015 and 2025; count, or % of that year's total)
 - How to read it: Each pair of bars is one country in 2015 and 2025; Count shows how many objects, % shows its share of that year's launches.
 

@@ -1,8 +1,7 @@
 {
   "id": "spirograph",
   "name": "Spirograph",
-  "family": "generative",
-  "kind": "niche",
+  "family": "time",
   "summary": "Use a spirograph to draw a cyclical series as looping petals, one loop per period, so strong and weak cycles look like different flowers.",
   "title": "The Sun's current cycle has already outshone the last one, the weakest of six since 1964",
   "subtitle": "Monthly mean total sunspot number, solar cycles 20 to 25 (October 1964 to today); one petal per year of the cycle",

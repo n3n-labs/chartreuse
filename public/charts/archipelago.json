@@ -1,8 +1,7 @@
 {
   "id": "archipelago",
   "name": "Archipelago",
-  "family": "imagined",
-  "kind": "niche",
+  "family": "compare",
   "summary": "Use an archipelago to make sizes feel like places: each item is an island whose land area is its value.",
   "title": "The twelve most populous countries, drawn as islands",
   "subtitle": "Population, 2023; island area is proportional to people",

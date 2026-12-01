@@ -2,7 +2,7 @@
 
 > Use a dot density map to show a total as countable dots scattered inside each area, so amounts feel physical.
 
-- Data type: Maps (`maps`) · niche
+- Data type: Values by place (`maps`)
 - Example: **China emits a third of the world's carbon dioxide** (Annual CO2 from fossil fuels and industry, 2024; one dot is 20 million tonnes)
 - How to read it: Each dot is 20 million tonnes of CO2, dropped at random inside the country that emitted it; dense areas emit more.
 

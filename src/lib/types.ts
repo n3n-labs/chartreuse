@@ -5,20 +5,16 @@
 // The catalogue, llms.txt, the .md pages and the JSON Schema are generated from meta.json files (scripts/catalog.ts).
 
 export const FAMILIES = [
-  { id: "compare", name: "Compare", blurb: "Values side by side: which is bigger, by how much." },
-  { id: "parts", name: "Parts of a whole", blurb: "Shares that add up to one total." },
-  { id: "time", name: "Over time", blurb: "How something changes, cycles or ranks over time." },
-  { id: "relationships", name: "Relationships", blurb: "How two or more measures move together, or overlap." },
-  { id: "spread", name: "Spread and odds", blurb: "Distributions, ranges and uncertainty." },
-  { id: "flow", name: "Flow and networks", blurb: "Things moving between states, and what connects to what." },
-  { id: "hierarchy", name: "Hierarchy", blurb: "Nested parts: trees, packs and layers." },
-  { id: "maps", name: "Maps", blurb: "Values across real places." },
-  { id: "imagined", name: "Imagined places", blurb: "Data drawn as invented lands, cities, gardens and skies." },
-  { id: "scale", name: "Scale and size", blurb: "Sizes and orders of magnitude people can feel." },
-  { id: "text", name: "Text and language", blurb: "Words, quotes and the structure of writing." },
-  { id: "play", name: "Physics and play", blurb: "Data that falls, piles, bounces and balances." },
-  { id: "story", name: "Story mechanics", blurb: "Reveals, guesses, steps and scrolls that walk a reader through." },
-  { id: "generative", name: "Generative and data art", blurb: "Data steering patterns, textiles and flow." },
+  { id: "compare", name: "Values per item", blurb: "A number for each item, and you want to see which is bigger and by how much." },
+  { id: "parts", name: "Shares of a total", blurb: "Counts or percentages that add up to one whole." },
+  { id: "time", name: "Values over time", blurb: "Years, months or dates, and you want the trend, the cycle or the change." },
+  { id: "relationships", name: "Several measures per item", blurb: "Two or more numbers for each item, and you want to see how they move together." },
+  { id: "spread", name: "Many values of one measure", blurb: "Lots of readings, and you want the range, the typical value or the odds." },
+  { id: "flow", name: "Movement between stages", blurb: "Things going from one state, place or step to the next." },
+  { id: "hierarchy", name: "Groups within groups", blurb: "Categories that nest inside other categories." },
+  { id: "maps", name: "Values by place", blurb: "Each value belongs to a country, region or point on a map." },
+  { id: "scale", name: "One very big or small number", blurb: "A size or amount to make people feel how big it is." },
+  { id: "text", name: "Words and text", blurb: "Your data is words, quotes or sentences." },
 ] as const;
 export type FamilyId = (typeof FAMILIES)[number]["id"];
 
@@ -29,7 +25,6 @@ export type ChartMeta = {
   id: string;                    // kebab-case, unique, the folder name
   name: string;                  // "Dumbbell"
   family: FamilyId;
-  kind: "standard" | "niche";
   summary: string;               // answer-first: "Use a dumbbell to show one change per item: before and after."
   title: string;                 // the example's claim, sentence case: "Life expectancy rose in every region since 1950"
   subtitle: string;              // what is measured, unit

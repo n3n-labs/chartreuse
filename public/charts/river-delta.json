@@ -1,8 +1,7 @@
 {
   "id": "river-delta",
   "name": "River delta",
-  "family": "imagined",
-  "kind": "niche",
+  "family": "flow",
   "summary": "Use a river delta to show one total splitting into branches and sub-branches: each channel's width is its share of the flow.",
   "title": "Three quarters of the world's greenhouse gases flow down the energy channel, and electricity is its widest arm",
   "subtitle": "World greenhouse gas emissions by sector, 2023, billion tonnes of CO₂-equivalent",

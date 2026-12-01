@@ -2,7 +2,6 @@
   "id": "donut",
   "name": "Donut with one highlight",
   "family": "parts",
-  "kind": "standard",
   "summary": "Use a donut with one highlight when a whole has at most five parts and one of them is the story: pull it out, grey the rest.",
   "title": "Chicken went from an eighth of the world's meat in 1961 to the biggest share today",
   "subtitle": "World meat production by animal, tonnes, 1961 and 2024",
