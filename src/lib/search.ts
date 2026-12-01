@@ -6,7 +6,7 @@ const CUES: [RegExp, FamilyId, string][] = [
   [/\b(over time|trend|weekly|daily|monthly|yearly|years?|history|growth|timeline|since|season|cycle|before and after|change)\b/i, "time", "it changes over time"],
   [/\b(share|percent|%|proportion|breakdown|split|makes? up|composition|out of|one in|parts?)\b/i, "parts", "it's parts of a whole"],
   [/\b(compare|vs\.?|versus|bigger|ranking|rank|top|best|worst|which|difference|gap|before and after)\b/i, "compare", "it compares values"],
-  [/\b(correlat|relationship|against|overlap|together|vs two|scatter|depends|link between)\b/i, "relationships", "it relates measures"],
+  [/\b(correlat\w*|relationship|against|overlap|together|scatter|depends|link between|two measures|bold\w* .* (outcome|turned out|result))/i, "relationships", "it relates two measures"],
   [/\b(distribution|spread|range|uncertain|odds|chance|risk|forecast|probability|variance|outlier)\b/i, "spread", "it's about spread or odds"],
   [/\b(flow|funnel|pipeline|from .* to|migrat|journey|network|connect|transfer|stages?)\b/i, "flow", "things flow between states"],
   [/\b(nested|hierarch|tree|categories within|sub-?categor|org chart|folders?)\b/i, "hierarchy", "it's nested"],
@@ -27,8 +27,10 @@ export function search(q: string, all: ChartMeta[]): Hit[] {
   const words = query.split(/[^a-z0-9%]+/).filter((w) => w.length > 1 && !STOP.has(w));
   return all.map((m) => {
     const hay = { name: m.name.toLowerCase(), sum: (m.summary + " " + m.useWhen.join(" ")).toLowerCase(), tags: m.tags.join(" ").toLowerCase(), fields: m.fields.map((f) => f.type + " " + f.name).join(" ").toLowerCase() };
-    let s = 0; for (const w of words) { if (hay.name.includes(w)) s += 6; if (hay.tags.includes(w)) s += 3; if (hay.sum.includes(w)) s += 2; if (hay.fields.includes(w)) s += 1; }
-    const fam = fams.find((x) => x.f === m.family); if (fam) s += 5;
+    // the data type a query asks for outweighs stray word matches (a topic word like "Kurzweil" says nothing about the form)
+    const nameWords = new Set(hay.name.split(/[^a-z0-9%]+/));
+    let s = 0; for (const w of words) { if (nameWords.has(w) || (w.length > 4 && hay.name.includes(w))) s += 6; if (hay.tags.includes(w)) s += 2; if (hay.sum.includes(w)) s += 1; if (hay.fields.includes(w)) s += 1; }
+    const fam = fams.find((x) => x.f === m.family); if (fam) s += 10 - fams.indexOf(fam);
     if (hay.name === query) s += 20;
     return { meta: m, score: s, why: fam ? `Because ${fam.why}` : words.length ? `Matches "${words.slice(0, 3).join(", ")}"` : "" };
   }).filter((h) => h.score > 0).sort((a, b) => b.score - a.score || (a.meta.kind === "niche" ? -1 : 1));

@@ -10,7 +10,8 @@
     "catalog": "node --experimental-strip-types scripts/catalog.ts",
     "check": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "mcp": "node --experimental-strip-types --no-warnings mcp/server.ts"
+    "mcp": "node --experimental-strip-types --no-warnings mcp/server.ts",
+    "call": "node --experimental-strip-types --no-warnings mcp/call.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
