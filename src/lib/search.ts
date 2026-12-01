@@ -2,6 +2,15 @@ import type { ChartMeta, FamilyId } from "./types";
 
 // Natural-language search that runs in the page: words and phrases map to data types, then every chart is scored on its
 // name, summary, use-when lines, tags and fields. (A Jev re-rank can sit on top later; this is the instant first pass.)
+// Strong, specific patterns first (they weigh more: the weight falls with position), then the broad word lists.
+// Each also boosts the named chart ids it implies (STRONG below), so "predicted vs actual" lands on a dumbbell.
+const STRONG: [RegExp, FamilyId, string, string[]][] = [
+  [/\b(predicted|expected|planned|forecast|promised|said)\b.{0,60}\b(actual|happened|came|arrived|real|delivered)\b|\bbefore and after\b|\b(two|both) (years|values|points)\b/i, "compare", "each item has two values to compare", ["dumbbell", "slope-chart", "change-arrows"]],
+  [/\bagainst (his|her|their|a|the|its)? ?[\w-]* ?(claim|target|goal|benchmark|promise|threshold|line)\b/i, "compare", "values sit against a reference line", ["bullet-chart", "deviation-dots", "highlight-bar"]],
+  [/\b\d[\d,]*\b[^.]{0,40}\b(right|yes|won|passed|true)\b[^.]{0,60}\b\d[\d,]*\b[^.]{0,40}\b(wrong|no|lost|failed|false|late)\b|\bof (his|her|their|the|all)?\s?\d[\d,]* \w+,? \d/i, "parts", "the counts add up to one whole", ["stacked-100", "waffle", "unit-dots", "physics-drop"]],
+  [/\b(19|20)\d\d\b.{0,30}\b(19|20)\d\d\b|\bfrom (19|20)\d\d\b/i, "time", "it runs across years", ["line-crosshair", "area", "log-line", "annotated-line"]],
+  [/\blog(arithmic)? scale\b|\bexponential\b|\bdoubl\w+\b|\borders? of magnitude\b/i, "time", "it grows exponentially", ["log-line", "log-bars", "scale-journey"]],
+];
 const CUES: [RegExp, FamilyId, string][] = [
   [/\b(over time|trend|weekly|daily|monthly|yearly|years?|history|growth|timeline|since|season|cycle|before and after|change)\b/i, "time", "it changes over time"],
   [/\b(share|percent|%|proportion|breakdown|split|makes? up|composition|out of|one in|parts?)\b/i, "parts", "it's parts of a whole"],
@@ -23,8 +32,11 @@ const STOP = new Set("a an the of to and or in on for with my our i we have show
 export type Hit = { meta: ChartMeta; score: number; why: string };
 export function search(q: string, all: ChartMeta[]): Hit[] {
   const query = q.trim().toLowerCase(); if (!query) return [];
-  const fams = CUES.filter(([re]) => re.test(query)).map(([, f, why]) => ({ f, why }));
-  const words = query.split(/[^a-z0-9%]+/).filter((w) => w.length > 1 && !STOP.has(w));
+  const strong = STRONG.filter(([re]) => re.test(query)), boost = new Map<string, { s: number; why: string }>();
+  strong.forEach(([, , why, ids], k) => ids.forEach((id, j) => { if (!boost.has(id)) boost.set(id, { s: 16 - k - j * 2, why: `Because ${why}` }); }));
+  const fams = [...strong.map(([, f, why]) => ({ f, why })), ...CUES.filter(([re]) => re.test(query)).map(([, f, why]) => ({ f, why }))];
+  // numbers and topic words say little about the form: only words of 3+ letters count
+  const words = query.split(/[^a-z%]+/).filter((w) => w.length > 2 && !STOP.has(w));
   return all.map((m) => {
     const hay = { name: m.name.toLowerCase(), sum: (m.summary + " " + m.useWhen.join(" ")).toLowerCase(), tags: m.tags.join(" ").toLowerCase(), fields: m.fields.map((f) => f.type + " " + f.name).join(" ").toLowerCase() };
     // the data type a query asks for outweighs stray word matches (a topic word like "Kurzweil" says nothing about the form)
@@ -32,6 +44,7 @@ export function search(q: string, all: ChartMeta[]): Hit[] {
     let s = 0; for (const w of words) { if (nameWords.has(w) || (w.length > 4 && hay.name.includes(w))) s += 6; if (hay.tags.includes(w)) s += 2; if (hay.sum.includes(w)) s += 1; if (hay.fields.includes(w)) s += 1; }
     const fam = fams.find((x) => x.f === m.family); if (fam) s += 10 - fams.indexOf(fam);
     if (hay.name === query) s += 20;
-    return { meta: m, score: s, why: fam ? `Because ${fam.why}` : words.length ? `Matches "${words.slice(0, 3).join(", ")}"` : "" };
+    const b = boost.get(m.id); if (b) s += b.s;
+    return { meta: m, score: s, why: b ? b.why : fam ? `Because ${fam.why}` : words.length ? `Matches "${words.slice(0, 3).join(", ")}"` : "" };
   }).filter((h) => h.score > 0).sort((a, b) => b.score - a.score || (a.meta.kind === "niche" ? -1 : 1));
 }
