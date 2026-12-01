@@ -1,0 +1,49 @@
+// Chartreuse MCP server (stdio): how agents find and use charts without scraping the site.
+//   node --experimental-strip-types mcp/server.ts        (reads public/catalog.json; run `npm run catalog` first)
+// Tools: list_families, suggest_charts, profile_data, get_chart, get_example_data.
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+import { search } from "../src/lib/search.ts";
+import { profile } from "./profile.ts";
+
+const ROOT = new URL("..", import.meta.url).pathname, PUB = join(ROOT, "public");
+const SITE = process.env.CHARTREUSE_URL || "http://127.0.0.1:5274";
+const catalog = () => JSON.parse(readFileSync(join(PUB, "catalog.json"), "utf8"));
+const manifest = (id: string) => { const f = join(PUB, "charts", `${id}.json`); return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null; };
+const text = (o: unknown) => ({ content: [{ type: "text" as const, text: typeof o === "string" ? o : JSON.stringify(o, null, 2) }] });
+
+const server = new McpServer({ name: "chartreuse", version: "0.1.0" }, {
+  instructions: "Chartreuse is a chart library with motion and sound. To pick a chart: call suggest_charts with what the reader should take away (and a data sample if you have one), read the top results' use/avoid lists with get_chart, then point to the live page or use the manifest's fields to shape your data. Never invent data for a real chart; example data is for showing the form only.",
+});
+
+server.tool("list_families", "The data types Chartreuse groups its charts by, with how many charts each has.", {}, async () => {
+  const c = catalog(); return text(Object.entries(c.families).map(([id, name]) => ({ id, name, charts: c.charts.filter((x: any) => x.family === id).length })));
+});
+
+server.tool("suggest_charts", "Rank charts for what you want to show, in plain words, optionally with a sample of your data (CSV or JSON rows). Returns the best fits with why, and the data profile.",
+  { need: z.string().describe("what the reader should see or take away, e.g. 'how each region's life expectancy changed between two years'"),
+    data_sample: z.string().optional().describe("a few rows of your data as CSV or a JSON array"), limit: z.number().int().min(1).max(20).optional(), include_niche: z.boolean().optional() },
+  async ({ need, data_sample, limit = 6, include_niche = true }) => {
+    const all = catalog().charts.map((m: any) => manifest(m.id)).filter(Boolean);
+    const prof = data_sample ? profile(data_sample) : null;
+    const q = [need, ...(prof?.cues ?? [])].join(" ");
+    let hits = search(q, all).filter((h) => include_niche || h.meta.kind === "standard");
+    if (prof) hits = hits.map((h) => ({ ...h, score: h.score + (prof.families.includes(h.meta.family) ? 4 : 0) })).sort((a, b) => b.score - a.score);
+    return text({ profile: prof, suggestions: hits.slice(0, limit).map((h) => ({ id: h.meta.id, name: h.meta.name, family: h.meta.family, kind: h.meta.kind, summary: h.meta.summary, why: h.why,
+      useWhen: h.meta.useWhen, avoidWhen: h.meta.avoidWhen, fields: h.meta.fields, live: `${SITE}/charts/${h.meta.id}`, markdown: `${SITE}/charts/${h.meta.id}.md` })) });
+  });
+
+server.tool("profile_data", "Describe a data sample: each field's type (number, category, year, date, place, text), how many distinct values, whether numbers look like shares of a whole, and which data types fit.",
+  { data_sample: z.string().describe("CSV or a JSON array of rows") }, async ({ data_sample }) => text(profile(data_sample)));
+
+server.tool("get_chart", "One chart's full page as Markdown (use/avoid, fields, interactions, motion, sound, example spec, source) plus its manifest.",
+  { id: z.string() }, async ({ id }) => { const m = manifest(id); if (!m) return text(`No chart "${id}". Call suggest_charts or list_families first.`);
+    return text(`${readFileSync(join(PUB, "charts", `${id}.md`), "utf8")}\n\n## Manifest\n\`\`\`json\n${JSON.stringify(m, null, 2)}\n\`\`\`\n\nLive: ${SITE}/charts/${id}`); });
+
+server.tool("get_example_data", "The real public data a chart's example uses, so you can see the exact shape its fields expect.",
+  { id: z.string() }, async ({ id }) => { const f = join(PUB, "charts", `${id}.data.json`); return text(existsSync(f) ? readFileSync(f, "utf8") : `No chart "${id}".`); });
+
+await server.connect(new StdioServerTransport());
