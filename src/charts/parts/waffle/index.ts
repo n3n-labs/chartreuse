@@ -42,7 +42,7 @@ const render: ChartRender = (ctx) => {
     sq.attr("transform", (s) => `translate(${gx + s.col * (cell + gap) + cell / 2},${gy + s.row * (cell + gap) + cell / 2}) scale(0) translate(${-(gx + s.col * (cell + gap) + cell / 2)},${-(gy + s.row * (cell + gap) + cell / 2)})`)
       .transition().duration(dur(ctx, 420)).delay((s) => s.k * 14 + s.c * 120).ease(d3.easeBackOut.overshoot(2))
       .attr("transform", (s) => `translate(${gx + s.col * (cell + gap) + cell / 2},${gy + s.row * (cell + gap) + cell / 2}) scale(1) translate(${-(gx + s.col * (cell + gap) + cell / 2)},${-(gy + s.row * (cell + gap) + cell / 2)})`)
-      .on("start", (s) => { if (s.k === 0 || cells[s.k - 1].c !== s.c) ctx.sound.tick(); });
+      .on("start", (s) => { if (s.k === 0 || cells[s.k - 1].c !== s.c) ctx.sound.step(); else ctx.sound.tap((s.col + 0.5) / 10); }); // a soft tap as each square lands, a step on each new group
     num.transition().duration(dur(ctx, 900)).delay((_r, i) => i * 120 + (cells.findIndex((s) => s.c === i) * 14)).tween("text", function (_r, i) { const f = d3.interpolateRound(0, counts[i]); return (t) => { this.textContent = String(f(t)); }; });
   });
 };
