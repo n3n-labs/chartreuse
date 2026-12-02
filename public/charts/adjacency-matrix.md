@@ -20,8 +20,10 @@
 ## Fields (data.json)
 - `finalists` (category): the 25 countries in the grand final (columns)
 - `televoters, juryVoters` (category): the countries voting (rows); the televote adds the Rest of the World
-- `tele, jury` (number): matrix[row][column]: points given, 0 to 12
-- `totals` (number): each finalist's jury, televote and total points
+- `tele, jury` (number, unit "points", format count): matrix[row][column]: points given, 0 to 12
+- `totals` (number, unit "points", format count): each finalist's jury, televote and total points
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a cell to read the points one country gave another

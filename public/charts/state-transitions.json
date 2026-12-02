@@ -31,12 +31,16 @@
     {
       "name": "days",
       "type": "number",
-      "description": "days in each state"
+      "description": "days in each state",
+      "unit": "days",
+      "format": "count"
     },
     {
       "name": "counts",
       "type": "number",
-      "description": "counts[a][b]: days in state a followed by a day in state b"
+      "description": "counts[a][b]: days in state a followed by a day in state b",
+      "unit": "days",
+      "format": "count"
     },
     {
       "name": "years",
@@ -44,6 +48,9 @@
       "description": "first and last year counted"
     }
   ],
+  "hints": {
+    "step": "day"
+  },
   "interactions": [
     "hover or tap an arrow to read the chance and the count",
     "hover a state to light where it leads",

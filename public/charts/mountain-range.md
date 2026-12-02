@@ -19,7 +19,9 @@
 
 ## Fields (data.json)
 - `year` (year): the year
-- `sunspots` (number): mean of that year's monthly sunspot numbers
+- `sunspots` (number, unit "sunspots", format decimal): mean of that year's monthly sunspot numbers
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap anywhere on the range to read a year

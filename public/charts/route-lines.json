@@ -31,7 +31,10 @@
     {
       "name": "pts",
       "type": "number",
-      "description": "track points: [longitude, latitude, wind in knots, yyyymmdd]"
+      "description": "track points: [longitude, latitude, wind in knots, yyyymmdd]",
+      "unit": "° and knots",
+      "format": "decimal",
+      "fixed": true
     }
   ],
   "interactions": [

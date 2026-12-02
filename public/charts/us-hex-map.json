@@ -31,12 +31,16 @@
     {
       "name": "mig",
       "type": "number",
-      "description": "net domestic migration, people, April 2020 to July 2024"
+      "description": "net domestic migration, people, April 2020 to July 2024",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "per1000",
       "type": "number",
-      "description": "the same per 1,000 residents of 2020"
+      "description": "the same per 1,000 residents of 2020",
+      "unit": "per 1,000",
+      "format": "decimal"
     }
   ],
   "interactions": [

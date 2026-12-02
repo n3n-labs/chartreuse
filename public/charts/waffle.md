@@ -19,8 +19,10 @@
 
 ## Fields (data.json)
 - `continent` (category): the part
-- `people` (number): population, people
+- `people` (number, unit "people", format count): population, people
 - `year` (year): the year measured
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a square or a key row to light that continent

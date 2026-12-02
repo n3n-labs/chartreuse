@@ -31,7 +31,9 @@
     {
       "name": "docs",
       "type": "number",
-      "description": "Federal Register documents in 2025 that list this unit"
+      "description": "Federal Register documents in 2025 that list this unit",
+      "unit": "documents",
+      "format": "count"
     },
     {
       "name": "children",
@@ -39,6 +41,10 @@
       "description": "the units beneath it"
     }
   ],
+  "hints": {
+    "rootLabel": "Department of Commerce",
+    "period": "2025"
+  },
   "interactions": [
     "hover or tap a box to read its full name and count",
     "Play steps through the agencies, busiest first"

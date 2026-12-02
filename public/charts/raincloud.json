@@ -36,7 +36,9 @@
     {
       "name": "rows[].years",
       "type": "number",
-      "description": "life expectancy at birth, years"
+      "description": "life expectancy at birth, years",
+      "unit": "years",
+      "format": "decimal"
     }
   ],
   "interactions": [

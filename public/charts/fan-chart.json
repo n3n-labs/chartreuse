@@ -26,27 +26,37 @@
     {
       "name": "median",
       "type": "number",
-      "description": "the estimate, then the medium-variant projection, billions"
+      "description": "the estimate, then the medium-variant projection, billions",
+      "unit": "billion people",
+      "format": "decimal"
     },
     {
       "name": "lo80",
       "type": "number",
-      "description": "lower bound of the 80% prediction interval, billions (projections only)"
+      "description": "lower bound of the 80% prediction interval, billions (projections only)",
+      "unit": "billion people",
+      "format": "decimal"
     },
     {
       "name": "hi80",
       "type": "number",
-      "description": "upper bound of the 80% prediction interval, billions"
+      "description": "upper bound of the 80% prediction interval, billions",
+      "unit": "billion people",
+      "format": "decimal"
     },
     {
       "name": "lo95",
       "type": "number",
-      "description": "lower bound of the 95% prediction interval, billions"
+      "description": "lower bound of the 95% prediction interval, billions",
+      "unit": "billion people",
+      "format": "decimal"
     },
     {
       "name": "hi95",
       "type": "number",
-      "description": "upper bound of the 95% prediction interval, billions"
+      "description": "upper bound of the 95% prediction interval, billions",
+      "unit": "billion people",
+      "format": "decimal"
     }
   ],
   "interactions": [

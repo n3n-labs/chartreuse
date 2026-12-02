@@ -20,8 +20,10 @@
 ## Fields (data.json)
 - `continent` (category): the inner ring
 - `country` (place): the outer ring, or a continent's smaller forests folded together
-- `km2` (number): forest area, square kilometres
+- `km2` (number, unit "km²", format count): forest area, square kilometres
 - `year` (year): the year measured
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap an arc to read its forest area and shares

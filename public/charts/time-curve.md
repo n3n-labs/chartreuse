@@ -20,7 +20,9 @@
 ## Fields (data.json)
 - `sources` (category): the eight electricity sources, in the order of shares
 - `years[].year` (year): the year
-- `years[].shares` (number): % of electricity from each source that year
+- `years[].shares` (number, unit "%", format percent): % of electricity from each source that year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read that year's three biggest sources and how much the mix moved

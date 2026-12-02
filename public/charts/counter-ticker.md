@@ -19,9 +19,11 @@
 
 ## Fields (data.json)
 - `year` (year): the year the rates come from
-- `births` (number): babies born in the world that year
-- `deaths` (number): deaths in the world that year
-- `history` (number): births and deaths by decade since 1950, for the small chart
+- `births` (number, unit "people", format count): babies born in the world that year
+- `deaths` (number, unit "people", format count): deaths in the world that year
+- `history` (number, unit "people", format count): births and deaths by decade since 1950, for the small chart
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - watch the counters

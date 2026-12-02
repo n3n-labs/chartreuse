@@ -19,9 +19,11 @@
 
 ## Fields (data.json)
 - `date` (date): the day (UTC)
-- `count` (number): earthquakes of magnitude 4.5 or more that day
-- `maxMag` (number): the strongest magnitude that day
+- `count` (number, unit "earthquakes", format count): earthquakes of magnitude 4.5 or more that day
+- `maxMag` (number, unit "magnitude", format decimal): the strongest magnitude that day
 - `place` (place): where the strongest quake that day struck
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a day to read its count and strongest quake

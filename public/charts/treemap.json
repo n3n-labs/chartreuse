@@ -31,12 +31,24 @@
     {
       "name": "tonnes",
       "type": "number",
-      "description": "CO₂ emitted, tonnes"
+      "description": "CO₂ emitted, tonnes",
+      "unit": "tonnes",
+      "format": "count"
+    },
+    {
+      "name": "world",
+      "type": "number",
+      "description": "the world total the shares are of",
+      "unit": "tonnes",
+      "format": "count"
     },
     {
       "name": "count",
       "type": "number",
-      "description": "how many countries a folded tile holds"
+      "description": "how many countries a folded tile holds",
+      "unit": "countries",
+      "format": "count",
+      "fixed": true
     }
   ],
   "interactions": [
@@ -62,6 +74,16 @@
     "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country",
     "license": "CC BY 4.0",
     "retrieved": "2026-12-01"
+  },
+  "hints": {
+    "groups": [
+      "Asia",
+      "North America",
+      "Europe",
+      "Africa",
+      "South America",
+      "Oceania"
+    ]
   },
   "note": "Shares are of the world total, which also counts international aviation and shipping, so the tiles add to slightly less than 100%. 2025 figures are the Global Carbon Project's latest estimates."
 }

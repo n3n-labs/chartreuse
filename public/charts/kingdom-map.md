@@ -20,7 +20,9 @@
 ## Fields (data.json)
 - `year` (year): the year of the shares
 - `sources[].source` (category): the electricity source; becomes a territory
-- `sources[].share` (number): share of world electricity generation, %; sets the territory's area
+- `sources[].share` (number, unit "%", format percent): share of world electricity generation, %; sets the territory's area
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a territory to read its share

@@ -20,7 +20,9 @@
 ## Fields (data.json)
 - `cycle` (id): the solar cycle number
 - `start` (date): the month the cycle began (the sunspot minimum)
-- `months` (number): the monthly mean total sunspot number for each month of the cycle
+- `months` (number, unit "sunspots", format decimal): the monthly mean total sunspot number for each month of the cycle
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap along a flower to read a month

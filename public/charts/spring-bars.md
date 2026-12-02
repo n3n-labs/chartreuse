@@ -20,9 +20,11 @@
 ## Fields (data.json)
 - `year` (year): the latest year of the index
 - `regions[].region` (category): World, a region or a habitat
-- `regions[].change` (number): average change since 1970, %
-- `regions[].low` (number): lower end of the confidence interval, %
-- `regions[].high` (number): upper end of the confidence interval, %
+- `regions[].change` (number, unit "%", format percent): average change since 1970, %
+- `regions[].low` (number, unit "%", format percent): lower end of the confidence interval, %
+- `regions[].high` (number, unit "%", format percent): upper end of the confidence interval, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read the change and its likely range

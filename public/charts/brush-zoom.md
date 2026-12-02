@@ -19,8 +19,12 @@
 
 ## Fields (data.json)
 - `start` (date): the first day; points count days from here
-- `record` (number): the record low and high in the full daily data, with their dates
-- `points` (number): pairs of [days since start, extent in million km²], every other day
+- `record.low.extent` (number, unit "million km²", format decimal): the record low and high in the full daily data, with their dates
+- `record.high.extent` (number, unit "million km²", format decimal): the record high in the full daily data
+- `points[][0]` (number, unit "days", format count): days since start
+- `points[][1]` (number, unit "million km²", format decimal): pairs of [days since start, extent in million km²], every other day
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag across the strip to zoom; drag the window to pan

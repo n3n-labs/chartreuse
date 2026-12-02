@@ -19,8 +19,10 @@
 
 ## Fields (data.json)
 - `name` (category): continent or country
-- `value` (number): a country's CO2 emissions, million tonnes
+- `value` (number, unit "million tonnes", format decimal): a country's CO2 emissions, million tonnes
 - `children` (id): a continent's countries
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - click a continent to zoom in; click outside to zoom out

@@ -19,7 +19,9 @@
 
 ## Fields (data.json)
 - `year` (year): calendar year (complete years only)
-- `ppm` (number): twelve monthly mean CO₂ mole fractions, ppm, January to December
+- `ppm` (number, unit "ppm", format decimal): twelve monthly mean CO₂ mole fractions, ppm, January to December
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a line to read the year's average, its seasonal swing and its rise on the year before

@@ -26,12 +26,16 @@
     {
       "name": "mag",
       "type": "number",
-      "description": "magnitude"
+      "description": "magnitude",
+      "unit": "magnitude",
+      "format": "decimal"
     },
     {
       "name": "depth",
       "type": "number",
-      "description": "depth of the source, km"
+      "description": "depth of the source, km",
+      "unit": "km",
+      "format": "count"
     },
     {
       "name": "date",
@@ -41,7 +45,10 @@
     {
       "name": "tsunami",
       "type": "number",
-      "description": "1 when a tsunami alert flag was set"
+      "description": "1 when a tsunami alert flag was set",
+      "unit": "flag (0 or 1)",
+      "format": "count",
+      "fixed": true
     }
   ],
   "interactions": [
@@ -61,6 +68,34 @@
     "science",
     "part to whole"
   ],
+  "hints": {
+    "bands": {
+      "mag": {
+        "unit": "magnitude",
+        "cuts": [
+          6.5,
+          7
+        ],
+        "labels": [
+          "6.0 to 6.4",
+          "6.5 to 6.9",
+          "7.0 and up"
+        ]
+      },
+      "depth": {
+        "unit": "km",
+        "cuts": [
+          70,
+          300
+        ],
+        "labels": [
+          "Shallow, under 70 km",
+          "70 to 300 km",
+          "Deep, over 300 km"
+        ]
+      }
+    }
+  },
   "source": {
     "title": "Earthquake catalog (ComCat), magnitude 6 and above, 2024",
     "publisher": "U.S. Geological Survey",

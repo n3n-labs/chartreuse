@@ -18,13 +18,15 @@
 - the real shapes matter more than the heights (use photos or real outlines)
 
 ## Fields (data.json)
-- `rank` (number): rank by height
+- `rank` (number, unit "rank", format count): rank by height
 - `building` (category): the building
-- `metres` (number): architectural height, metres; sets the tower's height
-- `floors` (number): floors above ground
+- `metres` (number, unit "m", format count): architectural height, metres; sets the tower's height
+- `floors` (number, unit "floors", format count): floors above ground
 - `city` (place): the city
 - `country` (place): the country
 - `year` (year): the year completed
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a tower to read its height, floors and year

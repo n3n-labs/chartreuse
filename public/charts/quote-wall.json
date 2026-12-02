@@ -41,7 +41,9 @@
     {
       "name": "downloads",
       "type": "number",
-      "description": "downloads in the last 30 days, sets the type size"
+      "description": "downloads in the last 30 days, sets the type size",
+      "unit": "downloads",
+      "format": "count"
     },
     {
       "name": "line",

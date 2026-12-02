@@ -26,17 +26,23 @@
     {
       "name": "value",
       "type": "number",
-      "description": "the measured Hubble constant, km/s/Mpc"
+      "description": "the measured Hubble constant, km/s/Mpc",
+      "unit": "km/s/Mpc",
+      "format": "decimal"
     },
     {
       "name": "lo",
       "type": "number",
-      "description": "value minus its reported uncertainty"
+      "description": "value minus its reported uncertainty",
+      "unit": "km/s/Mpc",
+      "format": "decimal"
     },
     {
       "name": "hi",
       "type": "number",
-      "description": "value plus its reported uncertainty"
+      "description": "value plus its reported uncertainty",
+      "unit": "km/s/Mpc",
+      "format": "decimal"
     },
     {
       "name": "observer",

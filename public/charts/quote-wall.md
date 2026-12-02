@@ -22,8 +22,10 @@
 - `title` (text): the book
 - `author` (text): the author, surname first
 - `authorBorn` (year): the author's birth year, sets the colour
-- `downloads` (number): downloads in the last 30 days, sets the type size
+- `downloads` (number, unit "downloads", format count): downloads in the last 30 days, sets the type size
 - `line` (text): the novel's first sentence, from its text (long ones cut with …)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a card for the book and its downloads

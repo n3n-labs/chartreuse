@@ -21,7 +21,9 @@
     {
       "name": "incomingWm2",
       "type": "number",
-      "description": "average sunlight at the top of the atmosphere, watts per square metre"
+      "description": "average sunlight at the top of the atmosphere, watts per square metre",
+      "unit": "W/m²",
+      "format": "decimal"
     },
     {
       "name": "routes[].label",
@@ -31,7 +33,9 @@
     {
       "name": "routes[].share",
       "type": "number",
-      "description": "percent of incoming sunlight taking it; one dot each"
+      "description": "percent of incoming sunlight taking it; one dot each",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "routes[].path",
@@ -44,6 +48,12 @@
       "description": "where sunlight turns to heat, or null if reflected"
     }
   ],
+  "hints": {
+    "bands": "Space; Atmosphere; Surface: land and ocean",
+    "kinds": "Sunlight; Heat (infrared)",
+    "dotOf": "of the sunlight reaching Earth",
+    "absorbed": "is absorbed, and the same amount leaves again as heat"
+  },
   "interactions": [
     "hover or tap a dot, a route or a legend entry to light that route",
     "Play steps through the six routes",

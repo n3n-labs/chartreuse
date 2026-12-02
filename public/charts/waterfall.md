@@ -19,8 +19,10 @@
 
 ## Fields (data.json)
 - `region` (category): a UN continent, or World
-- `y2013` (number): population in 2013, people
-- `y2023` (number): population in 2023, people
+- `y2013` (number, unit "people", format count): population in 2013, people
+- `y2023` (number, unit "people", format count): population in 2023, people
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a block to read its change and share of the world's growth

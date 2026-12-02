@@ -19,10 +19,12 @@
 
 ## Fields (data.json)
 - `groups` (category): World Bank income groups, poorest first
-- `countries[0]` (place): country
-- `countries[1]` (id): index into groups
-- `countries[2]` (number): population
+- `countries[][0]` (place): country
+- `countries[][1]` (id): index into groups
+- `countries[][2]` (number, unit "people", format count): population
 - `year` (year): population year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - switch between dot size by people and one dot per country

@@ -19,9 +19,11 @@
 
 ## Fields (data.json)
 - `name` (category): a leaf: the city
-- `months` (number): a leaf's 12 monthly mean temperatures in 2024, °C
-- `height` (number): an inner node: the average distance between the two groups it joins
+- `months` (number, unit "°C", format decimal): a leaf's 12 monthly mean temperatures in 2024, °C
+- `height` (number, unit "°C", format decimal): an inner node: the average distance between the two groups it joins
 - `children` (id): an inner node's two subtrees
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a city to read its months and its closest twin

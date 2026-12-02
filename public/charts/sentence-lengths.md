@@ -21,8 +21,10 @@
 - `chapters` (category): the chapter titles, in order
 - `columns` (text): the order of values in each sentence row
 - `sentences[][0] chapter` (id): the chapter it is in
-- `sentences[][1] words` (number): its length in words
+- `sentences[][1] words` (number, unit "words", format count): its length in words
 - `sentences[][2] text` (text): its opening words
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a sentence to read its length and opening

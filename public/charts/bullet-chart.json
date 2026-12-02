@@ -36,7 +36,9 @@
     {
       "name": "pm25",
       "type": "number",
-      "description": "population-weighted mean annual PM2.5 exposure, µg/m³"
+      "description": "population-weighted mean annual PM2.5 exposure, µg/m³",
+      "unit": "µg/m³",
+      "format": "decimal"
     }
   ],
   "interactions": [
@@ -54,6 +56,45 @@
     "environment",
     "cities"
   ],
+  "hints": {
+    "target": {
+      "unit": "µg/m³",
+      "value": 5,
+      "name": "WHO guideline",
+      "bands": [
+        {
+          "from": 0,
+          "to": 5,
+          "name": "Meets the WHO guideline"
+        },
+        {
+          "from": 5,
+          "to": 10,
+          "name": "Interim target 4 (10)"
+        },
+        {
+          "from": 10,
+          "to": 15,
+          "name": "Interim target 3 (15)"
+        },
+        {
+          "from": 15,
+          "to": 25,
+          "name": "Interim target 2 (25)"
+        },
+        {
+          "from": 25,
+          "to": 35,
+          "name": "Interim target 1 (35)"
+        },
+        {
+          "from": 35,
+          "to": 75,
+          "name": "Above every WHO target"
+        }
+      ]
+    }
+  },
   "source": {
     "title": "World Development Indicators: PM2.5 air pollution, mean annual exposure (EN.ATM.PM25.MC.M3)",
     "publisher": "World Bank",

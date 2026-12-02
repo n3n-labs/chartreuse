@@ -21,7 +21,9 @@
     {
       "name": "world",
       "type": "number",
-      "description": "world production, tonnes"
+      "description": "world production, tonnes",
+      "unit": "tonnes",
+      "format": "count"
     },
     {
       "name": "rows.id",
@@ -36,7 +38,9 @@
     {
       "name": "rows.t",
       "type": "number",
-      "description": "green coffee produced, tonnes"
+      "description": "green coffee produced, tonnes",
+      "unit": "tonnes",
+      "format": "count"
     }
   ],
   "interactions": [

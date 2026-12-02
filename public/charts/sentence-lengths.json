@@ -36,7 +36,9 @@
     {
       "name": "sentences[][1] words",
       "type": "number",
-      "description": "its length in words"
+      "description": "its length in words",
+      "unit": "words",
+      "format": "count"
     },
     {
       "name": "sentences[][2] text",

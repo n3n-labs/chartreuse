@@ -26,7 +26,9 @@
     {
       "name": "tonnes",
       "type": "number",
-      "description": "emissions, tonnes of CO₂ equivalent"
+      "description": "emissions, tonnes of CO₂ equivalent",
+      "unit": "tonnes",
+      "format": "count"
     },
     {
       "name": "year",
@@ -57,6 +59,12 @@
     "url": "https://ourworldindata.org/grapher/ghg-emissions-by-sector",
     "license": "CC BY 4.0",
     "retrieved": "2026-12-01"
+  },
+  "hints": {
+    "header": "PLANET EARTH",
+    "what": "Greenhouse gases emitted",
+    "column": "BN T CO₂e",
+    "scale": 1000000000
   },
   "note": "CO₂ equivalent weights methane and nitrous oxide by their 100-year warming effect. The receipt's paper is decoration; only the amounts carry data."
 }

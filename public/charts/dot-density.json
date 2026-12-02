@@ -31,7 +31,9 @@
     {
       "name": "t",
       "type": "number",
-      "description": "CO2 emitted in 2024, tonnes"
+      "description": "CO2 emitted in 2024, tonnes",
+      "unit": "tonnes",
+      "format": "count"
     }
   ],
   "interactions": [

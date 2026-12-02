@@ -21,7 +21,9 @@
 - `id` (id): ISO 3166 numeric code, matches the map
 - `country` (place): the country
 - `continent` (category): UN region: Africa, Americas, Asia, Europe or Oceania
-- `population` (number): people, 2023
+- `population` (number, unit "people", format count): people, 2023
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read its country

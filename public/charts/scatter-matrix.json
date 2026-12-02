@@ -26,29 +26,43 @@
     {
       "name": "gdp",
       "type": "number",
-      "description": "GDP per person, PPP, constant 2021 international $"
+      "description": "GDP per person, PPP, constant 2021 international $",
+      "unit": "USD",
+      "format": "currency"
     },
     {
       "name": "electricity",
       "type": "number",
-      "description": "share of people with electricity, %"
+      "description": "share of people with electricity, %",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "internet",
       "type": "number",
-      "description": "share of people using the internet, %"
+      "description": "share of people using the internet, %",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "lifeExp",
       "type": "number",
-      "description": "life expectancy at birth, years"
+      "description": "life expectancy at birth, years",
+      "unit": "years",
+      "format": "decimal"
     },
     {
       "name": "fertility",
       "type": "number",
-      "description": "births per woman"
+      "description": "births per woman",
+      "unit": "births per woman",
+      "format": "decimal"
     }
   ],
+  "hints": {
+    "xLine": 15000,
+    "xLineUnit": "USD"
+  },
   "interactions": [
     "hover or tap a dot to read it and ring the same country in every panel",
     "Play follows six countries through the matrix"

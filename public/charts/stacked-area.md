@@ -19,12 +19,14 @@
 
 ## Fields (data.json)
 - `year` (year): the year
-- `coal` (number): electricity from coal, TWh
-- `gas` (number): electricity from gas, TWh
-- `nuclear` (number): electricity from nuclear, TWh
-- `hydro` (number): electricity from hydropower, TWh
-- `windSolar` (number): electricity from wind plus solar, TWh
-- `other` (number): oil, bioenergy and other renewables, TWh
+- `coal` (number, unit "TWh", format count): electricity from coal, TWh
+- `gas` (number, unit "TWh", format count): electricity from gas, TWh
+- `nuclear` (number, unit "TWh", format count): electricity from nuclear, TWh
+- `hydro` (number, unit "TWh", format count): electricity from hydropower, TWh
+- `windSolar` (number, unit "TWh", format count): electricity from wind plus solar, TWh
+- `other` (number, unit "TWh", format count): oil, bioenergy and other renewables, TWh
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover a band to read its value and share in any year

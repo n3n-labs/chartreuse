@@ -26,12 +26,16 @@
     {
       "name": "women",
       "type": "number",
-      "description": "prizes awarded to women"
+      "description": "prizes awarded to women",
+      "unit": "prizes",
+      "format": "count"
     },
     {
       "name": "men",
       "type": "number",
-      "description": "prizes awarded to men"
+      "description": "prizes awarded to men",
+      "unit": "prizes",
+      "format": "count"
     },
     {
       "name": "through",

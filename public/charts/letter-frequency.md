@@ -19,9 +19,11 @@
 
 ## Fields (data.json)
 - `books[].title` (category): the novel
-- `books[].counts` (number): times each letter a to z appears (accents removed, case ignored)
-- `books[].letters` (number): all letters counted
-- `books[].words` (number): words counted
+- `books[].counts` (number, unit "letters", format count): times each letter a to z appears (accents removed, case ignored)
+- `books[].letters` (number, unit "letters", format count): all letters counted
+- `books[].words` (number, unit "words", format count): words counted
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read the share and count

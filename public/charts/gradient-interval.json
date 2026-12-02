@@ -26,17 +26,23 @@
     {
       "name": "anomaly",
       "type": "number",
-      "description": "best estimate, °C above the 1861–1890 average"
+      "description": "best estimate, °C above the 1861–1890 average",
+      "unit": "°C",
+      "format": "decimal"
     },
     {
       "name": "lower",
       "type": "number",
-      "description": "lower bound of the 95% range, °C"
+      "description": "lower bound of the 95% range, °C",
+      "unit": "°C",
+      "format": "decimal"
     },
     {
       "name": "upper",
       "type": "number",
-      "description": "upper bound of the 95% range, °C"
+      "description": "upper bound of the 95% range, °C",
+      "unit": "°C",
+      "format": "decimal"
     }
   ],
   "interactions": [

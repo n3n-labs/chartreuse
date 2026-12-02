@@ -31,22 +31,32 @@
     {
       "name": "quakes[].mag",
       "type": "number",
-      "description": "magnitude"
+      "description": "magnitude",
+      "unit": "magnitude",
+      "format": "decimal"
     },
     {
       "name": "quakes[].lon",
       "type": "number",
-      "description": "longitude, degrees"
+      "description": "longitude, degrees",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "quakes[].lat",
       "type": "number",
-      "description": "latitude, degrees"
+      "description": "latitude, degrees",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "quakes[].depth",
       "type": "number",
-      "description": "depth, km"
+      "description": "depth, km",
+      "unit": "km",
+      "format": "count"
     },
     {
       "name": "quakes[].date",

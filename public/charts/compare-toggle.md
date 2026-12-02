@@ -19,10 +19,12 @@
 
 ## Fields (data.json)
 - `year` (year): the year
-- `world` (number): the world's total and per-person emissions, for the reference line
+- `world` (number, unit "tonnes", format compact): the world's total and per-person emissions, for the reference line
 - `countries[].country` (category): the country
-- `countries[].total` (number): CO2 emitted, tonnes
-- `countries[].perPerson` (number): CO2 emitted per person, tonnes
+- `countries[].total` (number, unit "tonnes", format compact): CO2 emitted, tonnes
+- `countries[].perPerson` (number, unit "tonnes", format decimal): CO2 emitted per person, tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - Total and Per person switch the comparison

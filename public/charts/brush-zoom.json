@@ -24,14 +24,33 @@
       "description": "the first day; points count days from here"
     },
     {
-      "name": "record",
+      "name": "record.low.extent",
       "type": "number",
-      "description": "the record low and high in the full daily data, with their dates"
+      "description": "the record low and high in the full daily data, with their dates",
+      "unit": "million km²",
+      "format": "decimal"
     },
     {
-      "name": "points",
+      "name": "record.high.extent",
       "type": "number",
-      "description": "pairs of [days since start, extent in million km²], every other day"
+      "description": "the record high in the full daily data",
+      "unit": "million km²",
+      "format": "decimal"
+    },
+    {
+      "name": "points[][0]",
+      "type": "number",
+      "description": "days since start",
+      "unit": "days",
+      "format": "count",
+      "fixed": true
+    },
+    {
+      "name": "points[][1]",
+      "type": "number",
+      "description": "pairs of [days since start, extent in million km²], every other day",
+      "unit": "million km²",
+      "format": "decimal"
     }
   ],
   "interactions": [

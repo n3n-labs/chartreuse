@@ -36,12 +36,16 @@
     {
       "name": "sentences[][1] score",
       "type": "number",
-      "description": "sum of AFINN scores of its words (negative is darker)"
+      "description": "sum of AFINN scores of its words (negative is darker)",
+      "unit": "AFINN score",
+      "format": "decimal"
     },
     {
       "name": "sentences[][2] words",
       "type": "number",
-      "description": "number of words; sets the bar's width"
+      "description": "number of words; sets the bar's width",
+      "unit": "words",
+      "format": "count"
     },
     {
       "name": "sentences[][3] text",

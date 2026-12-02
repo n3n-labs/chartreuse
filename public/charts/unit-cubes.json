@@ -26,7 +26,9 @@
     {
       "name": "planets",
       "type": "number",
-      "description": "confirmed planets found that way"
+      "description": "confirmed planets found that way",
+      "unit": "planets",
+      "format": "count"
     }
   ],
   "interactions": [

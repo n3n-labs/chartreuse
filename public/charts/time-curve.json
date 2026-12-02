@@ -31,7 +31,9 @@
     {
       "name": "years[].shares",
       "type": "number",
-      "description": "% of electricity from each source that year"
+      "description": "% of electricity from each source that year",
+      "unit": "%",
+      "format": "percent"
     }
   ],
   "interactions": [

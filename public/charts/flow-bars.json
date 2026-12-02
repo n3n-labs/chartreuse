@@ -26,17 +26,24 @@
     {
       "name": "decades[].births",
       "type": "number",
-      "description": "people born in the decade (in)"
+      "description": "people born in the decade (in)",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "decades[].deaths",
       "type": "number",
-      "description": "people who died in the decade (out)"
+      "description": "people who died in the decade (out)",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "decades[].projectedYears",
       "type": "number",
-      "description": "how many of the decade's years are projections"
+      "description": "how many of the decade's years are projections",
+      "unit": "years",
+      "format": "count",
+      "fixed": true
     },
     {
       "name": "lastEstimate",
@@ -44,6 +51,13 @@
       "description": "the last year of estimates"
     }
   ],
+  "hints": {
+    "inWord": "born",
+    "outWord": "died",
+    "inNoun": "births",
+    "outNoun": "deaths",
+    "projection": "UN projection"
+  },
   "interactions": [
     "hover or tap a decade to read births, deaths and the net change",
     "Play steps through the decades and plays births and deaths as two notes"

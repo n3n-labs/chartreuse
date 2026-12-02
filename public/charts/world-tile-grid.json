@@ -36,17 +36,25 @@
     {
       "name": "v",
       "type": "number",
-      "description": "median age, years"
+      "description": "median age, years",
+      "unit": "years",
+      "format": "decimal"
     },
     {
       "name": "lon",
       "type": "number",
-      "description": "centre longitude, places the tile"
+      "description": "centre longitude, places the tile",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "lat",
       "type": "number",
-      "description": "centre latitude, places the tile"
+      "description": "centre latitude, places the tile",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
     }
   ],
   "interactions": [

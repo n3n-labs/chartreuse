@@ -19,8 +19,10 @@
 
 ## Fields (data.json)
 - `country` (category): the item
-- `kwh` (number): electricity generated per person, kWh a year
-- `lowCarbon` (number): share of electricity from nuclear and renewables, %
+- `kwh` (number, unit "kWh", format count): electricity generated per person, kWh a year
+- `lowCarbon` (number, unit "%", format percent): share of electricity from nuclear and renewables, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read the country

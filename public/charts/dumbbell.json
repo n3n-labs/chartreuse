@@ -26,12 +26,16 @@
     {
       "name": "y1950",
       "type": "number",
-      "description": "the start value, years"
+      "description": "the start value, years",
+      "unit": "years",
+      "format": "decimal"
     },
     {
       "name": "y2023",
       "type": "number",
-      "description": "the end value, years"
+      "description": "the end value, years",
+      "unit": "years",
+      "format": "decimal"
     }
   ],
   "interactions": [

@@ -20,8 +20,10 @@
 ## Fields (data.json)
 - `country` (place): the country
 - `continent` (category): the group
-- `people` (number): population
+- `people` (number, unit "people", format count): population
 - `year` (year): the year measured
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a country to read its population and shares

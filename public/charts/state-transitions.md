@@ -20,9 +20,11 @@
 ## Fields (data.json)
 - `states` (category): the kinds of day, in ink order
 - `definitions` (text): how each state is defined from the measurements
-- `days` (number): days in each state
-- `counts` (number): counts[a][b]: days in state a followed by a day in state b
+- `days` (number, unit "days", format count): days in each state
+- `counts` (number, unit "days", format count): counts[a][b]: days in state a followed by a day in state b
 - `years` (year): first and last year counted
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap an arrow to read the chance and the count

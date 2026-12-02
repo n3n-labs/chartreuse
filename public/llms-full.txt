@@ -19,7 +19,9 @@
 
 ## Fields (data.json)
 - `country` (category): the island's name
-- `population` (number): people; sets the island's area
+- `population` (number, unit "people", format count): people; sets the island's area
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap an island to read its population
@@ -71,8 +73,10 @@ Live: /charts/archipelago · Manifest: /charts/archipelago.json · Tags: fantasy
 - `Japan` (id): list of { age, men, women } for Japan, youngest first
 - `Nigeria` (id): list of { age, men, women } for Nigeria, youngest first
 - `age` (category): five-year age group
-- `men` (number): men in the group, people
-- `women` (number): women in the group, people
+- `men` (number, unit "people", format count): men in the group, people
+- `women` (number, unit "people", format count): women in the group, people
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read both sides and its share of everyone
@@ -121,7 +125,9 @@ Live: /charts/back-to-back-bars · Manifest: /charts/back-to-back-bars.json · T
 
 ## Fields (data.json)
 - `year` (year): the year
-- `ppm` (number): annual mean CO₂ mole fraction, parts per million
+- `ppm` (number, unit "ppm", format decimal): annual mean CO₂ mole fraction, parts per million
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap along the line to set the number to that year
@@ -169,9 +175,11 @@ Live: /charts/big-number · Manifest: /charts/big-number.json · Tags: big numbe
 - `building` (category): building name
 - `city` (place): city
 - `country` (place): country
-- `heightM` (number): architectural height, metres
-- `floors` (number): floors above ground
+- `heightM` (number, unit "m", format count): architectural height, metres
+- `floors` (number, unit "floors", format count): floors above ground
 - `built` (year): year completed
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a tower to read its height, floors and year; it lifts slightly
@@ -218,11 +226,13 @@ Live: /charts/block-tower · Manifest: /charts/block-tower.json · Tags: stacked
 - more than about 25 items
 
 ## Fields (data.json)
-- `world.users` (number): internet users worldwide
+- `world.users` (number, unit "people", format count): internet users worldwide
 - `world.year` (year): year of the world total
 - `countries[].country` (place): country
-- `countries[].users` (number): people using the internet
+- `countries[].users` (number, unit "people", format count): people using the internet
 - `countries[].year` (year): latest year with data
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag or fling a bubble to bump the rest
@@ -274,7 +284,9 @@ Live: /charts/bubble-pit · Manifest: /charts/bubble-pit.json · Tags: physics, 
 - `year` (year): year of the estimate
 - `rows` (id): list of { country, pm25 }
 - `country` (place): a country, or World
-- `pm25` (number): population-weighted mean annual PM2.5 exposure, µg/m³
+- `pm25` (number, unit "µg/m³", format decimal): population-weighted mean annual PM2.5 exposure, µg/m³
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read its value, how many times the guideline it is, and its band
@@ -324,8 +336,10 @@ Live: /charts/bullet-chart · Manifest: /charts/bullet-chart.json · Tags: bulle
 
 ## Fields (data.json)
 - `country` (place): the country
-- `y1970` (number): children per woman in 1970
-- `y2023` (number): children per woman in 2023
+- `y1970` (number, unit "births per woman", format decimal): children per woman in 1970
+- `y2023` (number, unit "births per woman", format decimal): children per woman in 2023
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read both rates and the change
@@ -374,9 +388,11 @@ Live: /charts/change-arrows · Manifest: /charts/change-arrows.json · Tags: arr
 ## Fields (data.json)
 - `code` (id): the IOC country code
 - `country` (category): the team
-- `gold` (number): gold medals
-- `silver` (number): silver medals
-- `bronze` (number): bronze medals
+- `gold` (number, unit "medals", format count): gold medals
+- `silver` (number, unit "medals", format count): silver medals
+- `bronze` (number, unit "medals", format count): bronze medals
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - Chart and Table switch the view
@@ -423,8 +439,10 @@ Live: /charts/chart-or-table · Manifest: /charts/chart-or-table.json · Tags: t
 
 ## Fields (data.json)
 - `country` (place): country
-- `usd` (number): GDP per person, current US$
+- `usd` (number, unit "USD", format currency): GDP per person, current US$
 - `year` (year): year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a stack to read the amount and how many times Nigeria's it is
@@ -472,10 +490,12 @@ Live: /charts/coin-stack · Manifest: /charts/coin-stack.json · Tags: money, in
 
 ## Fields (data.json)
 - `year` (year): the year
-- `world` (number): the world's total and per-person emissions, for the reference line
+- `world` (number, unit "tonnes", format compact): the world's total and per-person emissions, for the reference line
 - `countries[].country` (category): the country
-- `countries[].total` (number): CO2 emitted, tonnes
-- `countries[].perPerson` (number): CO2 emitted per person, tonnes
+- `countries[].total` (number, unit "tonnes", format compact): CO2 emitted, tonnes
+- `countries[].perPerson` (number, unit "tonnes", format decimal): CO2 emitted per person, tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - Total and Per person switch the comparison
@@ -523,7 +543,9 @@ Live: /charts/compare-toggle · Manifest: /charts/compare-toggle.json · Tags: t
 
 ## Fields (data.json)
 - `year` (year): the year
-- `anomaly` (number): global mean surface temperature minus the 1951–1980 mean, °C
+- `anomaly` (number, unit "°C", format decimal): global mean surface temperature minus the 1951–1980 mean, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a year to read its anomaly
@@ -573,7 +595,9 @@ Live: /charts/deviation-dots · Manifest: /charts/deviation-dots.json · Tags: d
 - `year` (year): the FAO estimate's year
 - `rows` (id): list of { country, ha }
 - `country` (place): the country
-- `ha` (number): net change in forest area, hectares a year (negative is loss)
+- `ha` (number, unit "hectares", format count): net change in forest area, hectares a year (negative is loss)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read the change
@@ -621,8 +645,10 @@ Live: /charts/diverging-bars · Manifest: /charts/diverging-bars.json · Tags: d
 
 ## Fields (data.json)
 - `country` (category): the row
-- `women` (number): life expectancy at birth for women, years
-- `men` (number): life expectancy at birth for men, years
+- `women` (number, unit "years", format decimal): life expectancy at birth for women, years
+- `men` (number, unit "years", format decimal): life expectancy at birth for men, years
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read both values and the gap
@@ -671,8 +697,10 @@ Live: /charts/dot-plot · Manifest: /charts/dot-plot.json · Tags: dot plot, Cle
 
 ## Fields (data.json)
 - `region` (category): the item
-- `y1950` (number): the start value, years
-- `y2023` (number): the end value, years
+- `y1950` (number, unit "years", format decimal): the start value, years
+- `y2023` (number, unit "years", format decimal): the end value, years
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read both values and the gain
@@ -718,8 +746,10 @@ Live: /charts/dumbbell · Manifest: /charts/dumbbell.json · Tags: before and af
 
 ## Fields (data.json)
 - `year` (year): the year
-- `india` (number): India's population, people
-- `china` (number): China's population, people
+- `india` (number, unit "people", format count): India's population, people
+- `china` (number, unit "people", format count): China's population, people
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a circle to read its population and the gap
@@ -768,10 +798,12 @@ Live: /charts/face-off · Manifest: /charts/face-off.json · Tags: face-off, ver
 ## Fields (data.json)
 - `country` (category): the nation
 - `code` (id): the IOC country code shown under the plant
-- `gold` (number): gold medals; one flower each
-- `silver` (number): silver medals
-- `bronze` (number): bronze medals
-- `total` (number): all medals; sets the plant's height
+- `gold` (number, unit "medals", format count): gold medals; one flower each
+- `silver` (number, unit "medals", format count): silver medals
+- `bronze` (number, unit "medals", format count): bronze medals
+- `total` (number, unit "medals", format count): all medals; sets the plant's height
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a plant to read its medals
@@ -819,7 +851,9 @@ Live: /charts/garden · Manifest: /charts/garden.json · Tags: garden, plants, f
 
 ## Fields (data.json)
 - `body` (category): planet, moon or dwarf planet
-- `gravity` (number): surface gravity, m/s²
+- `gravity` (number, unit "m/s²", format decimal): surface gravity, m/s²
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a ball to read its gravity and how long a 10 m drop takes
@@ -868,9 +902,11 @@ Live: /charts/gravity-sort · Manifest: /charts/gravity-sort.json · Tags: sort,
 
 ## Fields (data.json)
 - `country` (category): the group
-- `solar` (number): solar electricity, TWh
-- `wind` (number): wind electricity, TWh
-- `hydro` (number): hydroelectricity, TWh
+- `solar` (number, unit "TWh", format count): solar electricity, TWh
+- `wind` (number, unit "TWh", format count): wind electricity, TWh
+- `hydro` (number, unit "TWh", format count): hydroelectricity, TWh
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read its value and share
@@ -917,7 +953,9 @@ Live: /charts/grouped-bars · Manifest: /charts/grouped-bars.json · Tags: group
 
 ## Fields (data.json)
 - `year` (year): the year
-- `users` (number): people who used the internet in the last three months, world
+- `users` (number, unit "people", format count): people who used the internet in the last three months, world
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap along the line to set the badge to that year
@@ -965,7 +1003,9 @@ Live: /charts/headline-card · Manifest: /charts/headline-card.json · Tags: cov
 
 ## Fields (data.json)
 - `country` (place): a G20 country
-- `kg` (number): meat available for consumption, kg per person per year
+- `kg` (number, unit "kg", format decimal): meat available for consumption, kg per person per year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read it against India
@@ -1014,7 +1054,9 @@ Live: /charts/highlight-bar · Manifest: /charts/highlight-bar.json · Tags: hig
 ## Fields (data.json)
 - `year` (year): the year of the emissions
 - `countries[].country` (category): the country; one tower each
-- `countries[].tonnes` (number): CO₂ emitted that year, tonnes; sets the tower's height
+- `countries[].tonnes` (number, unit "tonnes", format count): CO₂ emitted that year, tonnes; sets the tower's height
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a tower to read its emissions
@@ -1061,10 +1103,12 @@ Live: /charts/isometric-city · Manifest: /charts/isometric-city.json · Tags: i
 - only two or three items (use a face-off or a big number)
 
 ## Fields (data.json)
-- `people` (number): laureates in the source with a known birth (people, not organisations)
+- `people` (number, unit "laureates", format count): laureates in the source with a known birth (people, not organisations)
 - `rows` (id): list of { country, prizes }
 - `country` (place): country of birth, by today's borders
-- `prizes` (number): Nobel prizes won by people born there (a laureate with two prizes counts twice)
+- `prizes` (number, unit "prizes", format count): Nobel prizes won by people born there (a laureate with two prizes counts twice)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a lollipop to read its count
@@ -1113,8 +1157,10 @@ Live: /charts/lollipop · Manifest: /charts/lollipop.json · Tags: lollipop, ran
 ## Fields (data.json)
 - `animal` (category): the runner
 - `group` (category): Mammals, Birds or Reptiles
-- `low` (number): low end of the reported top speed, km/h
-- `high` (number): high end of the reported top speed, km/h
+- `low` (number, unit "km/h", format count): low end of the reported top speed, km/h
+- `high` (number, unit "km/h", format count): high end of the reported top speed, km/h
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a lane to read the speed range
@@ -1163,13 +1209,15 @@ Live: /charts/marble-race · Manifest: /charts/marble-race.json · Tags: race, s
 
 ## Fields (data.json)
 - `month` (date): month and year
-- `army` (number): average size of the army that month
-- `disease` (number): deaths from zymotic (preventable) disease
-- `wounds` (number): deaths from wounds
-- `other` (number): deaths from all other causes
-- `diseaseRate` (number): annual death rate from disease, per 1,000
-- `woundsRate` (number): annual death rate from wounds, per 1,000
-- `otherRate` (number): annual death rate from other causes, per 1,000
+- `army` (number, unit "soldiers", format count): average size of the army that month
+- `disease` (number, unit "deaths", format count): deaths from zymotic (preventable) disease
+- `wounds` (number, unit "deaths", format count): deaths from wounds
+- `other` (number, unit "deaths", format count): deaths from all other causes
+- `diseaseRate` (number, unit "per 1,000", format decimal): annual death rate from disease, per 1,000
+- `woundsRate` (number, unit "per 1,000", format decimal): annual death rate from wounds, per 1,000
+- `otherRate` (number, unit "per 1,000", format decimal): annual death rate from other causes, per 1,000
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a wedge to read that month's three rates and the deaths behind them
@@ -1219,7 +1267,9 @@ Live: /charts/nightingale-rose · Manifest: /charts/nightingale-rose.json · Tag
 
 ## Fields (data.json)
 - `food` (category): the food product
-- `kgCO2e` (number): greenhouse gases per kilogram of food, kg CO2-equivalents
+- `kgCO2e` (number, unit "kg CO₂e", format decimal): greenhouse gases per kilogram of food, kg CO2-equivalents
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - tap a card to answer
@@ -1268,11 +1318,13 @@ Live: /charts/quiz-card · Manifest: /charts/quiz-card.json · Tags: quiz, game,
 - the order of items is not by size
 
 ## Fields (data.json)
-- `world` (number): world production, tonnes
+- `world` (number, unit "tonnes", format count): world production, tonnes
 - `year` (year): the harvest year
 - `countries` (id): list of { country, tonnes }
 - `country` (place): the grower
-- `tonnes` (number): green coffee production, tonnes
+- `tonnes` (number, unit "tonnes", format count): green coffee production, tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a ring to read tonnes and share of the world
@@ -1320,8 +1372,10 @@ Live: /charts/radial-bars · Manifest: /charts/radial-bars.json · Tags: radial 
 
 ## Fields (data.json)
 - `country` (place): country
-- `mm` (number): long-term average precipitation, mm per year
+- `mm` (number, unit "mm", format count): long-term average precipitation, mm per year
 - `year` (year): year of the World Bank release
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a gauge to read its rainfall and how it compares with the driest
@@ -1369,11 +1423,13 @@ Live: /charts/rain-gauge · Manifest: /charts/rain-gauge.json · Tags: fill, acc
 
 ## Fields (data.json)
 - `city` (place): the city
-- `min` (number): lowest daily minimum temperature of 2024, °C
+- `min` (number, unit "°C", format decimal): lowest daily minimum temperature of 2024, °C
 - `minDate` (date): the day of the minimum
-- `max` (number): highest daily maximum temperature of 2024, °C
+- `max` (number, unit "°C", format decimal): highest daily maximum temperature of 2024, °C
 - `maxDate` (date): the day of the maximum
-- `mean` (number): mean of the daily mean temperatures in 2024, °C
+- `mean` (number, unit "°C", format decimal): mean of the daily mean temperatures in 2024, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a city to read its extremes, their dates and its mean
@@ -1421,11 +1477,13 @@ Live: /charts/range-bars · Manifest: /charts/range-bars.json · Tags: range bar
 
 ## Fields (data.json)
 - `place` (place): USGS place name of the epicentre
-- `mag` (number): moment magnitude
-- `depth` (number): depth of the hypocentre, km
+- `mag` (number, unit "magnitude", format decimal): moment magnitude
+- `depth` (number, unit "km", format count): depth of the hypocentre, km
 - `date` (date): date (UTC)
-- `tsunami` (number): USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami)
+- `tsunami` (number, unit "flag (0 or 1)", format count): USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami)
 - `url` (text): the USGS event page
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read its energy against #1
@@ -1475,7 +1533,9 @@ Live: /charts/ranked-table · Manifest: /charts/ranked-table.json · Tags: ranke
 ## Fields (data.json)
 - `country` (category): the country
 - `year` (year): the year of the estimate
-- `women` (number): share of members of parliament (lower or single house) who are women, %
+- `women` (number, unit "%", format percent): share of members of parliament (lower or single house) who are women, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a diver or boat to read the share and the gap to parity
@@ -1523,9 +1583,11 @@ Live: /charts/sea-depths · Manifest: /charts/sea-depths.json · Tags: depth, ta
 
 ## Fields (data.json)
 - `country` (place): the item; "World" is the dashed reference
-- `y2010` (number): share of people online in 2010, %
-- `latest` (number): share of people online in the latest year, %
+- `y2010` (number, unit "%", format percent): share of people online in 2010, %
+- `latest` (number, unit "%", format percent): share of people online in the latest year, %
 - `latestYear` (year): the latest year with data
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a line to isolate it and read both values
@@ -1571,7 +1633,9 @@ Live: /charts/slope-chart · Manifest: /charts/slope-chart.json · Tags: slope c
 
 ## Fields (data.json)
 - `city` (place): the panel
-- `months` (number): twelve monthly rainfall totals, January to December, mm
+- `months` (number, unit "mm", format count): twelve monthly rainfall totals, January to December, mm
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read that month and its share of the year
@@ -1620,7 +1684,9 @@ Live: /charts/small-multiple-bars · Manifest: /charts/small-multiple-bars.json 
 
 ## Fields (data.json)
 - `country` (category): the item; "World" is drawn as the reference bar
-- `share` (number): share of electricity from renewables, %
+- `share` (number, unit "%", format percent): share of electricity from renewables, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read its share against the world average
@@ -1669,9 +1735,11 @@ Live: /charts/sorted-bars · Manifest: /charts/sorted-bars.json · Tags: ranking
 ## Fields (data.json)
 - `year` (year): the latest year of the index
 - `regions[].region` (category): World, a region or a habitat
-- `regions[].change` (number): average change since 1970, %
-- `regions[].low` (number): lower end of the confidence interval, %
-- `regions[].high` (number): upper end of the confidence interval, %
+- `regions[].change` (number, unit "%", format percent): average change since 1970, %
+- `regions[].low` (number, unit "%", format percent): lower end of the confidence interval, %
+- `regions[].high` (number, unit "%", format percent): upper end of the confidence interval, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read the change and its likely range
@@ -1720,8 +1788,10 @@ Live: /charts/spring-bars · Manifest: /charts/spring-bars.json · Tags: bars, s
 
 ## Fields (data.json)
 - `region` (category): a UN continent, or World
-- `y2013` (number): population in 2013, people
-- `y2023` (number): population in 2023, people
+- `y2013` (number, unit "people", format count): population in 2013, people
+- `y2023` (number, unit "people", format count): population in 2023, people
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a block to read its change and share of the world's growth
@@ -1770,8 +1840,10 @@ Live: /charts/waterfall · Manifest: /charts/waterfall.json · Tags: waterfall, 
 ## Fields (data.json)
 - `finalists` (category): the 25 countries in the grand final (columns)
 - `televoters, juryVoters` (category): the countries voting (rows); the televote adds the Rest of the World
-- `tele, jury` (number): matrix[row][column]: points given, 0 to 12
-- `totals` (number): each finalist's jury, televote and total points
+- `tele, jury` (number, unit "points", format count): matrix[row][column]: points given, 0 to 12
+- `totals` (number, unit "points", format count): each finalist's jury, televote and total points
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a cell to read the points one country gave another
@@ -1825,8 +1897,10 @@ Live: /charts/adjacency-matrix · Manifest: /charts/adjacency-matrix.json · Tag
 - `years` (year): the steps
 - `sources` (category): the categories, in ink order
 - `countries[].country` (place): one strand
-- `countries[].twh2024` (number): electricity generated in 2024, terawatt-hours
+- `countries[].twh2024` (number, unit "TWh", format count): electricity generated in 2024, terawatt-hours
 - `countries[].y2000, y2012, y2024` (category): the country's largest source in each year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a strand to read one country's route
@@ -1931,10 +2005,12 @@ Live: /charts/arc-diagram · Manifest: /charts/arc-diagram.json · Tags: network
 ## Fields (data.json)
 - `crops[].crop` (category): the left column
 - `crops[].year` (year): the year of the figures
-- `crops[].worldTonnes` (number): world production, tonnes
+- `crops[].worldTonnes` (number, unit "tonnes", format count): world production, tonnes
 - `links[].crop` (category): the crop a link starts from
 - `links[].country` (place): the producer it runs to
-- `links[].tonnes` (number): tonnes that country produced
+- `links[].tonnes` (number, unit "tonnes", format count): tonnes that country produced
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a ribbon to read a country's share
@@ -1983,9 +2059,11 @@ Live: /charts/bipartite · Manifest: /charts/bipartite.json · Tags: bipartite, 
 
 ## Fields (data.json)
 - `groups` (category): the six country groups, in ink order
-- `matrix` (number): matrix[i][j]: laureates born in group i and affiliated with group j when awarded
-- `laureates` (number): laureates counted
+- `matrix` (number, unit "laureates", format count): matrix[i][j]: laureates born in group i and affiliated with group j when awarded
+- `laureates` (number, unit "laureates", format count): laureates counted
 - `years` (year): first and last award year in the data
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a ribbon to read a flow and its reverse
@@ -2084,10 +2162,12 @@ Live: /charts/edge-bundling · Manifest: /charts/edge-bundling.json · Tags: net
 
 ## Fields (data.json)
 - `decades[].decade` (year): the first year of the decade
-- `decades[].births` (number): people born in the decade (in)
-- `decades[].deaths` (number): people who died in the decade (out)
-- `decades[].projectedYears` (number): how many of the decade's years are projections
+- `decades[].births` (number, unit "people", format count): people born in the decade (in)
+- `decades[].deaths` (number, unit "people", format count): people who died in the decade (out)
+- `decades[].projectedYears` (number, unit "years", format count): how many of the decade's years are projections
 - `lastEstimate` (year): the last year of estimates
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a decade to read births, deaths and the net change
@@ -2137,9 +2217,11 @@ Live: /charts/flow-bars · Manifest: /charts/flow-bars.json · Tags: in and out,
 - `groups` (category): the five UN subregions, in ink order
 - `nodes[].name` (place): the country
 - `nodes[].group` (category): its UN subregion
-- `nodes[].population` (number): people, 2024 (null where the World Bank has no figure)
-- `nodes[].borders` (number): number of African land neighbours
+- `nodes[].population` (number, unit "people", format count): people, 2024 (null where the World Bank has no figure)
+- `nodes[].borders` (number, unit "neighbours", format count): number of African land neighbours
 - `links` (id): pairs of node indices that share a land border
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag a country and the network follows, then settles
@@ -2188,13 +2270,15 @@ Live: /charts/force-network · Manifest: /charts/force-network.json · Tags: net
 
 ## Fields (data.json)
 - `stages[].stage` (category): the stage, in order
-- `stages[].count` (number): signals that reached it
+- `stages[].count` (number, unit "signals", format count): signals that reached it
 - `stages[].detail` (text): what the stage means
 - `stages[].lost` (text): why the others dropped out before it
 - `planets[].name` (id): each planet that reached the last stage
-- `planets[].radius` (number): radius, Earth = 1
-- `planets[].insolation` (number): sunlight received, Earth = 1
-- `planets[].periodDays` (number): length of its year, days
+- `planets[].radius` (number, unit "× Earth", format decimal): radius, Earth = 1
+- `planets[].insolation` (number, unit "× Earth", format decimal): sunlight received, Earth = 1
+- `planets[].periodDays` (number, unit "days", format decimal): length of its year, days
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a stage to read its count
@@ -2350,11 +2434,13 @@ Live: /charts/metro-map · Manifest: /charts/metro-map.json · Tags: metro map, 
 - there are many states or routes
 
 ## Fields (data.json)
-- `incomingWm2` (number): average sunlight at the top of the atmosphere, watts per square metre
+- `incomingWm2` (number, unit "W/m²", format decimal): average sunlight at the top of the atmosphere, watts per square metre
 - `routes[].label` (category): the route a share of sunlight takes
-- `routes[].share` (number): percent of incoming sunlight taking it; one dot each
+- `routes[].share` (number, unit "%", format percent): percent of incoming sunlight taking it; one dot each
 - `routes[].path` (category): the states it passes through
 - `routes[].absorbedIn` (category): where sunlight turns to heat, or null if reflected
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot, a route or a legend entry to light that route
@@ -2404,10 +2490,12 @@ Live: /charts/particle-flow · Manifest: /charts/particle-flow.json · Tags: par
 ## Fields (data.json)
 - `year` (year): the year of the figures
 - `regions[].region` (place): the world or an OECD region
-- `regions[].mismanaged` (number): littered or mismanaged, million tonnes
-- `regions[].landfilled` (number): sent to landfill, million tonnes
-- `regions[].incinerated` (number): incinerated, million tonnes
-- `regions[].recycled` (number): recycled, million tonnes
+- `regions[].mismanaged` (number, unit "million tonnes", format decimal): littered or mismanaged, million tonnes
+- `regions[].landfilled` (number, unit "million tonnes", format decimal): sent to landfill, million tonnes
+- `regions[].incinerated` (number, unit "million tonnes", format decimal): incinerated, million tonnes
+- `regions[].recycled` (number, unit "million tonnes", format decimal): recycled, million tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a pipe, a drip or the smoke to read its tonnes and share
@@ -2457,7 +2545,9 @@ Live: /charts/plumbing · Manifest: /charts/plumbing.json · Tags: losses, leaks
 - `year` (year): the year of the emissions
 - `branches[].branch` (category): the first fork: Energy, Farming, Industry, Waste or Land
 - `branches[].sector` (category): the channel at the river's mouth
-- `branches[].tonnes` (number): emissions, tonnes of CO₂-equivalent; sets the channel's width
+- `branches[].tonnes` (number, unit "tonnes", format count): emissions, tonnes of CO₂-equivalent; sets the channel's width
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a channel to read its emissions and share
@@ -2508,7 +2598,9 @@ Live: /charts/river-delta · Manifest: /charts/river-delta.json · Tags: river, 
 - `sources` (category): the middle stage: six groups of generation sources, in ink order
 - `lowCarbon` (category): the sources counted as low-carbon in the last stage
 - `countries[].country` (place): the first stage: six largest generators and the rest of the world
-- `countries[].<source>` (number): terawatt-hours generated from that source in that country
+- `countries[].<source>` (number, unit "TWh", format count): terawatt-hours generated from that source in that country
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a ribbon to read its terawatt-hours and share of the world
@@ -2558,9 +2650,11 @@ Live: /charts/sankey · Manifest: /charts/sankey.json · Tags: flow, energy, ele
 ## Fields (data.json)
 - `states` (category): the kinds of day, in ink order
 - `definitions` (text): how each state is defined from the measurements
-- `days` (number): days in each state
-- `counts` (number): counts[a][b]: days in state a followed by a day in state b
+- `days` (number, unit "days", format count): days in each state
+- `counts` (number, unit "days", format count): counts[a][b]: days in state a followed by a day in state b
 - `years` (year): first and last year counted
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap an arrow to read the chance and the count
@@ -2610,8 +2704,10 @@ Live: /charts/state-transitions · Manifest: /charts/state-transitions.json · T
 ## Fields (data.json)
 - `country` (place): the country
 - `continent` (category): the group
-- `people` (number): population
+- `people` (number, unit "people", format count): population
 - `year` (year): the year measured
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a country to read its population and shares
@@ -2711,9 +2807,11 @@ Live: /charts/collapsible-tree · Manifest: /charts/collapsible-tree.json · Tag
 
 ## Fields (data.json)
 - `name` (category): a leaf: the city
-- `months` (number): a leaf's 12 monthly mean temperatures in 2024, °C
-- `height` (number): an inner node: the average distance between the two groups it joins
+- `months` (number, unit "°C", format decimal): a leaf's 12 monthly mean temperatures in 2024, °C
+- `height` (number, unit "°C", format decimal): an inner node: the average distance between the two groups it joins
 - `children` (id): an inner node's two subtrees
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a city to read its months and its closest twin
@@ -2763,8 +2861,10 @@ Live: /charts/dendrogram · Manifest: /charts/dendrogram.json · Tags: dendrogra
 ## Fields (data.json)
 - `continents[].name` (category): the continent
 - `continents[].children[].name` (place): a country, or the rest of the continent
-- `continents[].children[].mix` (number): electricity by source (Coal, Gas, Hydro, Nuclear, Wind and solar, Other), TWh
+- `continents[].children[].mix` (number, unit "TWh", format count): electricity by source (Coal, Gas, Hydro, Nuclear, Wind and solar, Other), TWh
 - `year` (year): the year measured
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a box to read its TWh and shares
@@ -2813,8 +2913,10 @@ Live: /charts/icicle · Manifest: /charts/icicle.json · Tags: icicle, partition
 
 ## Fields (data.json)
 - `name` (category): an order or a family
-- `value` (number): a family's number of living species
+- `value` (number, unit "species", format count): a family's number of living species
 - `children` (id): an order's families
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - click an order to open or close its families
@@ -2864,8 +2966,10 @@ Live: /charts/indented-tree · Manifest: /charts/indented-tree.json · Tags: ind
 ## Fields (data.json)
 - `country` (place): the country, or a continent's smaller economies folded together
 - `continent` (category): the group
-- `usd` (number): GDP, billion current US dollars
-- `worldBn` (number): world GDP, billion US dollars
+- `usd` (number, unit "billion USD", format count): GDP, billion current US dollars
+- `worldBn` (number, unit "billion USD", format count): world GDP, billion US dollars
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a tile to read its GDP and its share of the world and of its continent
@@ -2914,8 +3018,10 @@ Live: /charts/nested-treemap · Manifest: /charts/nested-treemap.json · Tags: n
 ## Fields (data.json)
 - `name` (category): the unit's full name
 - `short` (category): its short name or acronym
-- `docs` (number): Federal Register documents in 2025 that list this unit
+- `docs` (number, unit "documents", format count): Federal Register documents in 2025 that list this unit
 - `children` (id): the units beneath it
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a box to read its full name and count
@@ -2964,9 +3070,11 @@ Live: /charts/org-chart · Manifest: /charts/org-chart.json · Tags: org chart, 
 ## Fields (data.json)
 - `name` (category): the taxon: order, family or genus
 - `suborder` (category): a family's suborder: Caniformia (dog-like) or Feliformia (cat-like)
-- `value` (number): a genus's number of living species
+- `value` (number, unit "species", format count): a genus's number of living species
 - `example` (text): a genus's example common name
 - `children` (id): the taxa below
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a genus to read its species count and an example
@@ -3016,8 +3124,10 @@ Live: /charts/radial-tree · Manifest: /charts/radial-tree.json · Tags: radial 
 ## Fields (data.json)
 - `continent` (category): the inner ring
 - `country` (place): the outer ring, or a continent's smaller forests folded together
-- `km2` (number): forest area, square kilometres
+- `km2` (number, unit "km²", format count): forest area, square kilometres
 - `year` (year): the year measured
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap an arc to read its forest area and shares
@@ -3066,8 +3176,10 @@ Live: /charts/sunburst · Manifest: /charts/sunburst.json · Tags: sunburst, rad
 
 ## Fields (data.json)
 - `name` (category): continent or country
-- `value` (number): a country's CO2 emissions, million tonnes
+- `value` (number, unit "million tonnes", format decimal): a country's CO2 emissions, million tonnes
 - `children` (id): a continent's countries
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - click a continent to zoom in; click outside to zoom out
@@ -3117,8 +3229,10 @@ Live: /charts/zoomable-pack · Manifest: /charts/zoomable-pack.json · Tags: cir
 ## Fields (data.json)
 - `id` (id): ISO 3166-1 numeric code
 - `name` (place): the country
-- `gdp` (number): GDP per person, PPP, constant 2021 international $
-- `co2` (number): CO2 per person, tonnes
+- `gdp` (number, unit "USD", format currency): GDP per person, PPP, constant 2021 international $
+- `co2` (number, unit "tonnes", format count): CO2 per person, tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a country to read both values and its cell
@@ -3167,11 +3281,13 @@ Live: /charts/bivariate-map · Manifest: /charts/bivariate-map.json · Tags: biv
 
 ## Fields (data.json)
 - `place` (place): USGS place description
-- `mag` (number): moment magnitude
+- `mag` (number, unit "magnitude", format decimal): moment magnitude
 - `date` (date): date, UTC
-- `lon` (number): longitude
-- `lat` (number): latitude
-- `depth` (number): depth, km
+- `lon` (number, unit "°", format decimal): longitude
+- `lat` (number, unit "°", format decimal): latitude
+- `depth` (number, unit "km", format count): depth, km
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a circle to read the quake and its share of the energy
@@ -3219,10 +3335,12 @@ Live: /charts/bubble-map · Manifest: /charts/bubble-map.json · Tags: bubble ma
 - exact comparison (use sorted bars)
 
 ## Fields (data.json)
-- `world` (number): world production, tonnes
+- `world` (number, unit "tonnes", format count): world production, tonnes
 - `rows.id` (id): ISO 3166-1 numeric code
 - `rows.name` (place): the country
-- `rows.t` (number): green coffee produced, tonnes
+- `rows.t` (number, unit "tonnes", format count): green coffee produced, tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a country to read its harvest and share
@@ -3272,7 +3390,9 @@ Live: /charts/country-silhouettes · Manifest: /charts/country-silhouettes.json 
 ## Fields (data.json)
 - `id` (id): ISO 3166-1 numeric code
 - `name` (place): the country
-- `twh` (number): solar generation, TWh
+- `twh` (number, unit "TWh", format count): solar generation, TWh
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a circle to read the country's solar output and share
@@ -3319,7 +3439,9 @@ Live: /charts/dorling-cartogram · Manifest: /charts/dorling-cartogram.json · T
 ## Fields (data.json)
 - `id` (id): ISO 3166-1 numeric code
 - `name` (place): the country
-- `t` (number): CO2 emitted in 2024, tonnes
+- `t` (number, unit "tonnes", format count): CO2 emitted in 2024, tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a country to read its emissions and light its dots
@@ -3368,11 +3490,13 @@ Live: /charts/dot-density · Manifest: /charts/dot-density.json · Tags: dot den
 ## Fields (data.json)
 - `year` (year): calendar year
 - `quakes[].place` (place): USGS place description
-- `quakes[].mag` (number): magnitude
-- `quakes[].lon` (number): longitude, degrees
-- `quakes[].lat` (number): latitude, degrees
-- `quakes[].depth` (number): depth, km
+- `quakes[].mag` (number, unit "magnitude", format decimal): magnitude
+- `quakes[].lon` (number, unit "°", format decimal): longitude, degrees
+- `quakes[].lat` (number, unit "°", format decimal): latitude, degrees
+- `quakes[].depth` (number, unit "km", format count): depth, km
 - `quakes[].date` (date): date, UTC
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read the place, magnitude, date and depth
@@ -3421,10 +3545,12 @@ Live: /charts/flow-field · Manifest: /charts/flow-field.json · Tags: flow fiel
 ## Fields (data.json)
 - `airports` (place): airport name to [longitude, latitude]
 - `routes.kind` (category): domestic or international
-- `routes.rank` (number): rank within its list
+- `routes.rank` (number, unit "rank", format count): rank within its list
 - `routes.a` (place): first airport
 - `routes.b` (place): second airport
-- `routes.seats` (number): scheduled seats both ways, 2025
+- `routes.seats` (number, unit "seats", format count): scheduled seats both ways, 2025
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap an arc to read the route and its seats
@@ -3471,9 +3597,11 @@ Live: /charts/flow-map · Manifest: /charts/flow-map.json · Tags: flow map, rou
 - areas, not points (use a choropleth)
 
 ## Fields (data.json)
-- `[0]` (number): longitude
-- `[1]` (number): latitude
-- `[2]` (number): magnitude
+- `[0]` (number, unit "°", format decimal): longitude
+- `[1]` (number, unit "°", format decimal): latitude
+- `[2]` (number, unit "magnitude", format decimal): magnitude
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a band to read its count and light its quakes on the map
@@ -3521,7 +3649,9 @@ Live: /charts/latitude-strip · Manifest: /charts/latitude-strip.json · Tags: l
 - `years` (year): the years on the slider
 - `rows.id` (id): ISO 3166-1 numeric code
 - `rows.name` (place): the country
-- `rows.v` (number): share of adults obese per year, %
+- `rows.v` (number, unit "%", format percent): share of adults obese per year, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - Play or drag the scrubber to move through the years
@@ -3571,7 +3701,9 @@ Live: /charts/map-year-slider · Manifest: /charts/map-year-slider.json · Tags:
 - `id` (id): ISO 3166 numeric code, matches the map
 - `country` (place): the country
 - `continent` (category): UN region: Africa, Americas, Asia, Europe or Oceania
-- `population` (number): people, 2023
+- `population` (number, unit "people", format count): people, 2023
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read its country
@@ -3621,7 +3753,7 @@ Live: /charts/particle-portrait · Manifest: /charts/particle-portrait.json · T
 ## Fields (data.json)
 - `id` (id): HURDAT2 storm code
 - `name` (category): storm name
-- `pts` (number): track points: [longitude, latitude, wind in knots, yyyymmdd]
+- `pts` (number, unit "° and knots", format decimal): track points: [longitude, latitude, wind in knots, yyyymmdd]
 
 ## Interactions, motion, sound
 - hover or tap a track to read the storm, its peak and its dates
@@ -3670,11 +3802,13 @@ Live: /charts/route-lines · Manifest: /charts/route-lines.json · Tags: route m
 ## Fields (data.json)
 - `generated` (date): when the USGS feed was produced; the week ends here
 - `quakes[].time` (date): the quake's time, UTC
-- `quakes[].mag` (number): magnitude
-- `quakes[].depth` (number): depth, km
+- `quakes[].mag` (number, unit "magnitude", format decimal): magnitude
+- `quakes[].depth` (number, unit "km", format count): depth, km
 - `quakes[].place` (place): USGS description of where
-- `quakes[].lat` (number): latitude
-- `quakes[].lon` (number): longitude
+- `quakes[].lat` (number, unit "°", format decimal): latitude
+- `quakes[].lon` (number, unit "°", format decimal): longitude
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a ring to read the quake
@@ -3727,7 +3861,9 @@ Live: /charts/self-portrait · Manifest: /charts/self-portrait.json · Tags: dea
 - `years` (year): the four years shown
 - `rows.id` (id): ISO 3166-1 numeric code
 - `rows.name` (place): the country
-- `rows.v` (number): share online in each year, % (null when missing)
+- `rows.v` (number, unit "%", format percent): share online in each year, % (null when missing)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a country to read all four years; it is ringed on every map
@@ -3774,10 +3910,12 @@ Live: /charts/small-multiple-maps · Manifest: /charts/small-multiple-maps.json 
 ## Fields (data.json)
 - `city` (place): municipality
 - `st` (category): state abbreviation
-- `p2025` (number): 1 July 2025 estimate, people
-- `p2020` (number): 2020 census, people
-- `lat` (number): latitude
-- `lon` (number): longitude
+- `p2025` (number, unit "people", format count): 1 July 2025 estimate, people
+- `p2020` (number, unit "people", format count): 2020 census, people
+- `lat` (number, unit "°", format decimal): latitude
+- `lon` (number, unit "°", format decimal): longitude
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a spike to read the city, its population and its change
@@ -3826,7 +3964,9 @@ Live: /charts/spike-map · Manifest: /charts/spike-map.json · Tags: spike map, 
 ## Fields (data.json)
 - `id` (id): ISO 3166-1 numeric code
 - `name` (place): the country
-- `v` (number): temperature anomaly, °C
+- `v` (number, unit "°C", format decimal): temperature anomaly, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag to turn the globe
@@ -3875,9 +4015,11 @@ Live: /charts/spinning-globe · Manifest: /charts/spinning-globe.json · Tags: g
 ## Fields (data.json)
 - `fips` (id): state FIPS code, matching us-atlas
 - `state` (place): the state or DC
-- `p2020` (number): April 2020 estimates base, people
-- `p2024` (number): 1 July 2024 estimate, people
-- `pct` (number): change, %
+- `p2020` (number, unit "people", format count): April 2020 estimates base, people
+- `p2024` (number, unit "people", format count): 1 July 2024 estimate, people
+- `pct` (number, unit "%", format percent): change, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a state or its dot to read the change; the two light together
@@ -3924,8 +4066,10 @@ Live: /charts/us-choropleth · Manifest: /charts/us-choropleth.json · Tags: cho
 ## Fields (data.json)
 - `fips` (id): state FIPS code
 - `state` (place): the state or DC
-- `mig` (number): net domestic migration, people, April 2020 to July 2024
-- `per1000` (number): the same per 1,000 residents of 2020
+- `mig` (number, unit "people", format count): net domestic migration, people, April 2020 to July 2024
+- `per1000` (number, unit "per 1,000", format decimal): the same per 1,000 residents of 2020
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a hexagon to read the state's gain or loss
@@ -3976,9 +4120,11 @@ Live: /charts/us-hex-map · Manifest: /charts/us-hex-map.json · Tags: hex map, 
 - `year` (year): the survey year
 - `countries[].country` (place): the country
 - `countries[].iso3` (id): ISO 3166 alpha-3 code
-- `countries[].score` (number): life satisfaction, 0–10 (Cantril ladder)
-- `countries[].lon` (number): longitude of the country's main landmass centroid
-- `countries[].lat` (number): latitude of the country's main landmass centroid
+- `countries[].score` (number, unit "points (0–10)", format decimal): life satisfaction, 0–10 (Cantril ladder)
+- `countries[].lon` (number, unit "°", format decimal): longitude of the country's main landmass centroid
+- `countries[].lat` (number, unit "°", format decimal): latitude of the country's main landmass centroid
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read a country's score
@@ -4029,7 +4175,9 @@ Live: /charts/weather-map · Manifest: /charts/weather-map.json · Tags: weather
 - `id` (id): ISO 3166-1 numeric code, matching world-atlas
 - `code` (id): ISO 3166-1 alpha-3 code
 - `name` (place): the country
-- `v` (number): renewables' share of electricity, %
+- `v` (number, unit "%", format percent): renewables' share of electricity, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a country to read its share
@@ -4080,9 +4228,11 @@ Live: /charts/world-choropleth · Manifest: /charts/world-choropleth.json · Tag
 - `id` (id): ISO 3166-1 numeric code
 - `code` (id): ISO 3166-1 alpha-3 code, printed on the tile
 - `name` (place): the country
-- `v` (number): median age, years
-- `lon` (number): centre longitude, places the tile
-- `lat` (number): centre latitude, places the tile
+- `v` (number, unit "years", format decimal): median age, years
+- `lon` (number, unit "°", format decimal): centre longitude, places the tile
+- `lat` (number, unit "°", format decimal): centre latitude, places the tile
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a square to read the country's median age
@@ -4132,8 +4282,10 @@ Live: /charts/world-tile-grid · Manifest: /charts/world-tile-grid.json · Tags:
 ## Fields (data.json)
 - `place` (place): country, the EU or the world
 - `years[].year` (year): year
-- `years[].fossil` (number): share of electricity from coal, gas and oil, %
-- `years[].lowCarbon` (number): share of electricity from renewables and nuclear, %
+- `years[].fossil` (number, unit "%", format percent): share of electricity from coal, gas and oil, %
+- `years[].lowCarbon` (number, unit "%", format percent): share of electricity from renewables and nuclear, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - choose a place with the buttons
@@ -4183,8 +4335,10 @@ Live: /charts/balance-scale · Manifest: /charts/balance-scale.json · Tags: two
 
 ## Fields (data.json)
 - `animal` (category): the kind of meat
-- `then` (number): production in 1961, tonnes
-- `now` (number): production in 2024, tonnes
+- `then` (number, unit "tonnes", format count): production in 1961, tonnes
+- `now` (number, unit "tonnes", format count): production in 2024, tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a slice to read its tonnes, share and growth
@@ -4233,10 +4387,12 @@ Live: /charts/donut · Manifest: /charts/donut.json · Tags: donut, pie, highlig
 
 ## Fields (data.json)
 - `decade` (year): the decade's first year
-- `women` (number): prizes to women that decade
-- `prizes` (number): prizes to people that decade
-- `all` (number): the same two counts over every year
+- `women` (number, unit "prizes", format count): prizes to women that decade
+- `prizes` (number, unit "prizes", format count): prizes to people that decade
+- `all` (number, unit "prizes", format count): the same two counts over every year
 - `through` (year): the last award year counted
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a figure to read the share
@@ -4285,9 +4441,11 @@ Live: /charts/icon-array · Manifest: /charts/icon-array.json · Tags: icon arra
 
 ## Fields (data.json)
 - `category` (category): the Nobel Prize
-- `women` (number): prizes awarded to women
-- `men` (number): prizes awarded to men
+- `women` (number, unit "prizes", format count): prizes awarded to women
+- `men` (number, unit "prizes", format count): prizes awarded to men
 - `through` (year): the last award year counted
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a figure or a row to read the counts and share
@@ -4338,7 +4496,9 @@ Live: /charts/isotype · Manifest: /charts/isotype.json · Tags: isotype, pictog
 ## Fields (data.json)
 - `year` (year): the year of the shares
 - `sources[].source` (category): the electricity source; becomes a territory
-- `sources[].share` (number): share of world electricity generation, %; sets the territory's area
+- `sources[].share` (number, unit "%", format percent): share of world electricity generation, %; sets the territory's area
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a territory to read its share
@@ -4388,10 +4548,12 @@ Live: /charts/kingdom-map · Manifest: /charts/kingdom-map.json · Tags: fantasy
 
 ## Fields (data.json)
 - `groups` (category): World Bank income groups, poorest first
-- `countries[0]` (place): country
-- `countries[1]` (id): index into groups
-- `countries[2]` (number): population
+- `countries[][0]` (place): country
+- `countries[][1]` (id): index into groups
+- `countries[][2]` (number, unit "people", format count): population
 - `year` (year): population year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - switch between dot size by people and one dot per country
@@ -4441,12 +4603,14 @@ Live: /charts/magnet-clusters · Manifest: /charts/magnet-clusters.json · Tags:
 
 ## Fields (data.json)
 - `continent` (category): the column
-- `Coal` (number): electricity from coal, TWh
-- `Gas` (number): electricity from gas, TWh
-- `Hydro` (number): electricity from hydropower, TWh
-- `Nuclear` (number): electricity from nuclear, TWh
-- `Wind and solar` (number): electricity from wind and solar, TWh
-- `Other` (number): oil, bioenergy and other renewables, TWh
+- `Coal` (number, unit "TWh", format count): electricity from coal, TWh
+- `Gas` (number, unit "TWh", format count): electricity from gas, TWh
+- `Hydro` (number, unit "TWh", format count): electricity from hydropower, TWh
+- `Nuclear` (number, unit "TWh", format count): electricity from nuclear, TWh
+- `Wind and solar` (number, unit "TWh", format count): electricity from wind and solar, TWh
+- `Other` (number, unit "TWh", format count): oil, bioenergy and other renewables, TWh
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a block to read its TWh and both shares
@@ -4495,9 +4659,11 @@ Live: /charts/marimekko · Manifest: /charts/marimekko.json · Tags: marimekko, 
 
 ## Fields (data.json)
 - `level` (category): the whole at this step
-- `km3` (number): water volume, cubic kilometres
-- `otherKm3` (number): the volume in this square that is not in the next one
+- `km3` (number, unit "km³", format count): water volume, cubic kilometres
+- `otherKm3` (number, unit "km³", format count): the volume in this square that is not in the next one
 - `otherNote` (text): what that remainder is
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a square or a step to read its volume and share
@@ -4546,10 +4712,12 @@ Live: /charts/nested-squares · Manifest: /charts/nested-squares.json · Tags: n
 
 ## Fields (data.json)
 - `party` (category): the party, with small parties folded into Others
-- `seats` (number): seats won
-- `votes` (number): votes won
+- `seats` (number, unit "seats", format count): seats won
+- `votes` (number, unit "votes", format count): votes won
 - `members` (text): who is inside Others
-- `votesCast` (number): all votes cast, for vote shares
+- `votesCast` (number, unit "votes", format count): all votes cast, for vote shares
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a seat to read its party's seats and vote share
@@ -4651,11 +4819,13 @@ Live: /charts/physics-drop · Manifest: /charts/physics-drop.json · Tags: physi
 
 ## Fields (data.json)
 - `year` (year): the year shown
-- `world` (number): objects launched worldwide that year
+- `world` (number, unit "objects", format count): objects launched worldwide that year
 - `groups[].name` (place): launching country, or everyone else
-- `groups[].objects` (number): objects launched
+- `groups[].objects` (number, unit "objects", format count): objects launched
 - `past[].year` (year): earlier years
-- `past[].world` (number): objects launched worldwide
+- `past[].world` (number, unit "objects", format count): objects launched worldwide
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a block or a name to read the count and share
@@ -4705,7 +4875,7 @@ Live: /charts/pile-up · Manifest: /charts/pile-up.json · Tags: physics, Matter
 
 ## Fields (data.json)
 - `year` (year): the year
-- `share` (number): people using the internet, % of population
+- `share` (number, unit "%", format percent, must stay a percentage): people using the internet, % of population
 
 ## Interactions, motion, sound
 - hover or tap a year's bar to read it; tap to turn the ring to that year
@@ -4751,8 +4921,10 @@ Live: /charts/progress-ring · Manifest: /charts/progress-ring.json · Tags: pro
 
 ## Fields (data.json)
 - `sector` (category): the line item
-- `tonnes` (number): emissions, tonnes of CO₂ equivalent
+- `tonnes` (number, unit "tonnes", format count): emissions, tonnes of CO₂ equivalent
 - `year` (year): the year measured
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a line to read its amount and share
@@ -4801,7 +4973,9 @@ Live: /charts/receipt · Manifest: /charts/receipt.json · Tags: receipt, itemis
 ## Fields (data.json)
 - `year` (year): the year of the estimate
 - `fates[].fate` (category): what happened to the waste
-- `fates[].tonnes` (number): tonnes of plastic waste
+- `fates[].tonnes` (number, unit "tonnes", format count): tonnes of plastic waste
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag the curtain handle to wipe
@@ -4851,7 +5025,9 @@ Live: /charts/reveal-wipe · Manifest: /charts/reveal-wipe.json · Tags: reveal,
 ## Fields (data.json)
 - `years` (year): the years, in order
 - `places[].place` (place): country, or World
-- `places[].shares` (number): solar share of electricity, %, one per year
+- `places[].shares` (number, unit "%", format percent): solar share of electricity, %, one per year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a jar to read its share and its 2014 starting point
@@ -4900,7 +5076,9 @@ Live: /charts/sand-jar · Manifest: /charts/sand-jar.json · Tags: fill, level, 
 ## Fields (data.json)
 - `year` (year): the launch year
 - `parts[].country` (category): the launching country, or everyone else
-- `parts[].objects` (number): objects launched into space (satellites, probes, crewed spacecraft)
+- `parts[].objects` (number, unit "objects", format count): objects launched into space (satellites, probes, crewed spacecraft)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read the count and the share
@@ -4950,8 +5128,10 @@ Live: /charts/share-or-count · Manifest: /charts/share-or-count.json · Tags: s
 ## Fields (data.json)
 - `class` (category): 1st, 2nd, 3rd or crew
 - `sex` (category): Female or Male (children included)
-- `survived` (number): people who survived
-- `died` (number): people who died
+- `survived` (number, unit "people", format count): people who survived
+- `died` (number, unit "people", format count): people who died
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a column to read the counts and the rate
@@ -5000,8 +5180,10 @@ Live: /charts/spine-plot · Manifest: /charts/spine-plot.json · Tags: spine plo
 
 ## Fields (data.json)
 - `fate` (category): what happened to the plastic
-- `tonnes` (number): plastic waste, tonnes
+- `tonnes` (number, unit "tonnes", format count): plastic waste, tonnes
 - `year` (year): the year measured
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a part to read its tonnes and share
@@ -5050,9 +5232,11 @@ Live: /charts/stacked-100 · Manifest: /charts/stacked-100.json · Tags: part to
 ## Fields (data.json)
 - `code` (id): IOC country code
 - `country` (category): the nation
-- `gold` (number): gold medals
-- `silver` (number): silver medals
-- `bronze` (number): bronze medals
+- `gold` (number, unit "medals", format count): gold medals
+- `silver` (number, unit "medals", format count): silver medals
+- `bronze` (number, unit "medals", format count): bronze medals
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a segment to read the medal count and its share of the nation's haul
@@ -5103,8 +5287,11 @@ Live: /charts/stacked-bars · Manifest: /charts/stacked-bars.json · Tags: stack
 ## Fields (data.json)
 - `country` (place): the country, or the rest of a continent folded together
 - `continent` (category): the group that sets the shade
-- `tonnes` (number): CO₂ emitted, tonnes
-- `count` (number): how many countries a folded tile holds
+- `tonnes` (number, unit "tonnes", format count): CO₂ emitted, tonnes
+- `world` (number, unit "tonnes", format count): the world total the shares are of
+- `count` (number, unit "countries", format count): how many countries a folded tile holds
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a tile to read its emissions and share
@@ -5153,10 +5340,12 @@ Live: /charts/treemap · Manifest: /charts/treemap.json · Tags: part to whole, 
 
 ## Fields (data.json)
 - `place` (place): where the earthquake struck
-- `mag` (number): magnitude
-- `depth` (number): depth of the source, km
+- `mag` (number, unit "magnitude", format decimal): magnitude
+- `depth` (number, unit "km", format count): depth of the source, km
 - `date` (date): the day it struck (UTC)
-- `tsunami` (number): 1 when a tsunami alert flag was set
+- `tsunami` (number, unit "flag (0 or 1)", format count): 1 when a tsunami alert flag was set
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read the place, magnitude, depth and date
@@ -5206,8 +5395,10 @@ Live: /charts/unit-dots · Manifest: /charts/unit-dots.json · Tags: unit chart,
 ## Fields (data.json)
 - `food` (category): the food
 - `group` (category): its food group
-- `kcal` (number): calories available per person per day
+- `kcal` (number, unit "kcal per person per day", format count): calories available per person per day
 - `year` (year): the year measured
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a cell to read its calories and share
@@ -5258,8 +5449,10 @@ Live: /charts/voronoi-treemap · Manifest: /charts/voronoi-treemap.json · Tags:
 
 ## Fields (data.json)
 - `continent` (category): the part
-- `people` (number): population, people
+- `people` (number, unit "people", format count): population, people
 - `year` (year): the year measured
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a square or a key row to light that continent
@@ -5308,9 +5501,11 @@ Live: /charts/waffle · Manifest: /charts/waffle.json · Tags: part to whole, wa
 ## Fields (data.json)
 - `country` (category): the item
 - `continent` (category): colour group
-- `fertility` (number): children per woman (total fertility rate)
-- `lifeExp` (number): life expectancy at birth, years
-- `population` (number): people; sets the bubble's area
+- `fertility` (number, unit "births per woman", format decimal): children per woman (total fertility rate)
+- `lifeExp` (number, unit "years", format decimal): life expectancy at birth, years
+- `population` (number, unit "people", format count): people; sets the bubble's area
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bubble to read all three measures
@@ -5359,12 +5554,14 @@ Live: /charts/bubble · Manifest: /charts/bubble.json · Tags: bubble, gapminder
 
 ## Fields (data.json)
 - `country` (place): country
-- `happiness` (number): average life evaluation, 0 to 10 (Cantril ladder)
+- `happiness` (number, unit "points (0–10)", format decimal): average life evaluation, 0 to 10 (Cantril ladder)
 - `happinessYear` (year): year of the happiness score
-- `lifeExpectancy` (number): life expectancy at birth, years
+- `lifeExpectancy` (number, unit "years", format decimal): life expectancy at birth, years
 - `lifeYear` (year): year of the life expectancy
-- `gdpPerCapita` (number): GDP per person, international $ at 2021 prices (PPP)
+- `gdpPerCapita` (number, unit "USD", format currency): GDP per person, international $ at 2021 prices (PPP)
 - `gdpYear` (year): year of GDP per person
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - sort the faces by happiness, life expectancy or income
@@ -5415,8 +5612,10 @@ Live: /charts/chernoff-faces · Manifest: /charts/chernoff-faces.json · Tags: C
 
 ## Fields (data.json)
 - `year` (year): the step; points are joined in this order
-- `ppm` (number): annual mean CO2 at Mauna Loa, parts per million
-- `anomaly` (number): global mean near-surface temperature vs 1861–1890, °C
+- `ppm` (number, unit "ppm", format decimal): annual mean CO2 at Mauna Loa, parts per million
+- `anomaly` (number, unit "°C", format decimal): global mean near-surface temperature vs 1861–1890, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a year to read both measures
@@ -5468,10 +5667,10 @@ Live: /charts/connected-scatter · Manifest: /charts/connected-scatter.json · T
 - `stars[].con` (category): the constellation
 - `stars[].name` (text): the star's proper name, if it has one
 - `stars[].bayer` (text): the Bayer letter (α, β, …)
-- `stars[].ra` (number): right ascension, degrees
-- `stars[].dec` (number): declination, degrees
-- `stars[].mag` (number): apparent visual magnitude; lower is brighter; sets the dot's size
-- `stars[].bv` (number): B−V colour index
+- `stars[].ra` (number, unit "°", format decimal): right ascension, degrees
+- `stars[].dec` (number, unit "°", format decimal): declination, degrees
+- `stars[].mag` (number, unit "magnitude", format decimal): apparent visual magnitude; lower is brighter; sets the dot's size
+- `stars[].bv` (number, unit "B−V index", format decimal): B−V colour index
 - `lines[].con` (category): the constellation a line belongs to
 - `lines[].stars` (id): the Hipparcos numbers the line joins, in order
 
@@ -5522,14 +5721,16 @@ Live: /charts/constellations · Manifest: /charts/constellations.json · Tags: s
 
 ## Fields (data.json)
 - `country` (category): the item
-- `lifeExp` (number): life expectancy at birth, years
-- `infantMort` (number): infant deaths per 1,000 live births
-- `fertility` (number): births per woman
-- `gdp` (number): GDP per person, PPP, constant 2021 international $
-- `internet` (number): share of people using the internet, %
-- `electricity` (number): share of people with electricity, %
-- `urban` (number): share of people living in urban areas, %
-- `forest` (number): forest area as a share of land, %
+- `lifeExp` (number, unit "years", format decimal): life expectancy at birth, years
+- `infantMort` (number, unit "per 1,000 births", format decimal): infant deaths per 1,000 live births
+- `fertility` (number, unit "births per woman", format decimal): births per woman
+- `gdp` (number, unit "USD", format currency): GDP per person, PPP, constant 2021 international $
+- `internet` (number, unit "%", format percent): share of people using the internet, %
+- `electricity` (number, unit "%", format percent): share of people with electricity, %
+- `urban` (number, unit "%", format percent): share of people living in urban areas, %
+- `forest` (number, unit "%", format percent): forest area as a share of land, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a square to read r and open that pair's scatter
@@ -5626,12 +5827,14 @@ Live: /charts/euler · Manifest: /charts/euler.json · Tags: euler, venn, set ov
 
 ## Fields (data.json)
 - `body` (category): planet or dwarf planet
-- `diameterKm` (number): diameter, km
-- `moons` (number): number of known moons
-- `dayHours` (number): length of a solar day, hours
-- `meanTempC` (number): mean temperature, °C
-- `distanceFromSunMillionKm` (number): mean distance from the Sun, million km
+- `diameterKm` (number, unit "km", format count): diameter, km
+- `moons` (number, unit "moons", format count): number of known moons
+- `dayHours` (number, unit "hours", format decimal): length of a solar day, hours
+- `meanTempC` (number, unit "°C", format decimal): mean temperature, °C
+- `distanceFromSunMillionKm` (number, unit "million km", format decimal): mean distance from the Sun, million km
 - `rings` (category): whether it has a ring system
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a creature to read its numbers; it wiggles
@@ -5732,9 +5935,11 @@ Live: /charts/hexbin · Manifest: /charts/hexbin.json · Tags: hexbin, binning, 
 
 ## Fields (data.json)
 - `country` (category): the item and its label
-- `men` (number): mean height of 18-year-old men, cm
-- `women` (number): mean height of 18-year-old women, cm
+- `men` (number, unit "cm", format decimal): mean height of 18-year-old men, cm
+- `women` (number, unit "cm", format decimal): mean height of 18-year-old women, cm
 - `year` (year): birth year of the cohort
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot or a name to read both heights and the gap
@@ -5831,10 +6036,10 @@ Live: /charts/legend-filter-scatter · Manifest: /charts/legend-filter-scatter.j
 
 ## Fields (data.json)
 - `planet` (category): the planet's letter, b to h
-- `au` (number): orbit's semi-major axis, astronomical units; sets the ring
-- `radius` (number): planet radius, Earth radii; sets the dot
-- `days` (number): orbital period, Earth days; sets the speed
-- `insolation` (number): starlight received, relative to Earth; sets the colour
+- `au` (number, unit "AU", format decimal): orbit's semi-major axis, astronomical units; sets the ring
+- `radius` (number, unit "Earth radii", format decimal): planet radius, Earth radii; sets the dot
+- `days` (number, unit "days", format decimal): orbital period, Earth days; sets the speed
+- `insolation` (number, unit "× Earth", format decimal): starlight received, relative to Earth; sets the colour
 
 ## Interactions, motion, sound
 - hover or tap a planet or its row to read its orbit, size, year and sunlight
@@ -5883,15 +6088,17 @@ Live: /charts/orbit-system · Manifest: /charts/orbit-system.json · Tags: orbit
 
 ## Fields (data.json)
 - `body` (category): the planet or dwarf planet
-- `distance` (number): mean distance from the Sun, million km
-- `diameter` (number): equatorial diameter, km
-- `mass` (number): mass, 10^24 kg
-- `density` (number): mean density, kg/m3
-- `gravity` (number): surface gravity, m/s2
-- `dayHours` (number): length of a day (sunrise to sunrise), hours
-- `yearDays` (number): orbital period, Earth days
-- `temp` (number): mean temperature, °C
-- `moons` (number): number of known moons
+- `distance` (number, unit "million km", format decimal): mean distance from the Sun, million km
+- `diameter` (number, unit "km", format count): equatorial diameter, km
+- `mass` (number, unit "× 10²⁴ kg", format decimal): mass, 10^24 kg
+- `density` (number, unit "kg/m³", format count): mean density, kg/m3
+- `gravity` (number, unit "m/s²", format decimal): surface gravity, m/s2
+- `dayHours` (number, unit "hours", format decimal): length of a day (sunrise to sunrise), hours
+- `yearDays` (number, unit "days", format decimal): orbital period, Earth days
+- `temp` (number, unit "°C", format decimal): mean temperature, °C
+- `moons` (number, unit "moons", format count): number of known moons
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a line or a name to read that world
@@ -5940,8 +6147,10 @@ Live: /charts/parallel-coordinates · Manifest: /charts/parallel-coordinates.jso
 
 ## Fields (data.json)
 - `country` (category): the item
-- `kwh` (number): electricity generated per person, kWh a year
-- `lowCarbon` (number): share of electricity from nuclear and renewables, %
+- `kwh` (number, unit "kWh", format count): electricity generated per person, kWh a year
+- `lowCarbon` (number, unit "%", format percent): share of electricity from nuclear and renewables, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read the country
@@ -5991,13 +6200,15 @@ Live: /charts/quadrant · Manifest: /charts/quadrant.json · Tags: quadrant, 2x2
 ## Fields (data.json)
 - `country` (category): the item; 'World' is drawn dashed as a reference
 - `year` (year): the year of the data
-- `coal` (number): share of electricity from coal, %
-- `gas` (number): share from gas, %
-- `oil` (number): share from oil, %
-- `nuclear` (number): share from nuclear, %
-- `hydro` (number): share from hydropower, %
-- `wind` (number): share from wind, %
-- `solar` (number): share from solar, %
+- `coal` (number, unit "%", format percent): share of electricity from coal, %
+- `gas` (number, unit "%", format percent): share from gas, %
+- `oil` (number, unit "%", format percent): share from oil, %
+- `nuclear` (number, unit "%", format percent): share from nuclear, %
+- `hydro` (number, unit "%", format percent): share from hydropower, %
+- `wind` (number, unit "%", format percent): share from wind, %
+- `solar` (number, unit "%", format percent): share from solar, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover a country in the list to bring its shape forward; click to pin it
@@ -6047,8 +6258,10 @@ Live: /charts/radar · Manifest: /charts/radar.json · Tags: radar, spider, star
 ## Fields (data.json)
 - `country` (category): the item
 - `continent` (category): colour group (Our World in Data continents)
-- `gdp` (number): GDP per person, international $ at 2021 prices (PPP)
-- `co2` (number): fossil and industry CO2 emissions per person, tonnes
+- `gdp` (number, unit "USD", format currency): GDP per person, international $ at 2021 prices (PPP)
+- `co2` (number, unit "tonnes", format count): fossil and industry CO2 emissions per person, tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read the country, its CO2 and its GDP
@@ -6097,11 +6310,13 @@ Live: /charts/scatter · Manifest: /charts/scatter.json · Tags: scatter, correl
 
 ## Fields (data.json)
 - `country` (category): the item
-- `gdp` (number): GDP per person, PPP, constant 2021 international $
-- `electricity` (number): share of people with electricity, %
-- `internet` (number): share of people using the internet, %
-- `lifeExp` (number): life expectancy at birth, years
-- `fertility` (number): births per woman
+- `gdp` (number, unit "USD", format currency): GDP per person, PPP, constant 2021 international $
+- `electricity` (number, unit "%", format percent): share of people with electricity, %
+- `internet` (number, unit "%", format percent): share of people using the internet, %
+- `lifeExp` (number, unit "years", format decimal): life expectancy at birth, years
+- `fertility` (number, unit "births per woman", format decimal): births per woman
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read it and ring the same country in every panel
@@ -6150,8 +6365,10 @@ Live: /charts/scatter-matrix · Manifest: /charts/scatter-matrix.json · Tags: s
 ## Fields (data.json)
 - `country` (category): the item
 - `continent` (category): Our World in Data continent
-- `gdp` (number): GDP per person, international $ at 2021 prices (PPP)
-- `meat` (number): meat available for eating per person, kg a year
+- `gdp` (number, unit "USD", format currency): GDP per person, international $ at 2021 prices (PPP)
+- `meat` (number, unit "kg", format decimal): meat available for eating per person, kg a year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read its gap to the trend
@@ -6199,9 +6416,11 @@ Live: /charts/trend-scatter · Manifest: /charts/trend-scatter.json · Tags: tre
 - you need the members, not the counts
 
 ## Fields (data.json)
-- `total` (number): confirmed planets in the archive
+- `total` (number, unit "planets", format count): confirmed planets in the archive
 - `sets` (text): each method with how many planets it has detected (name, size)
 - `combos` (text): each exact combination of methods with its planet count (sets, count)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a column or bar to read that combination
@@ -6252,9 +6471,11 @@ Live: /charts/upset-plot · Manifest: /charts/upset-plot.json · Tags: upset, se
 
 ## Fields (data.json)
 - `year` (year): the year the rates come from
-- `births` (number): babies born in the world that year
-- `deaths` (number): deaths in the world that year
-- `history` (number): births and deaths by decade since 1950, for the small chart
+- `births` (number, unit "people", format count): babies born in the world that year
+- `deaths` (number, unit "people", format count): deaths in the world that year
+- `history` (number, unit "people", format count): births and deaths by decade since 1950, for the small chart
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - watch the counters
@@ -6304,8 +6525,10 @@ Live: /charts/counter-ticker · Manifest: /charts/counter-ticker.json · Tags: l
 ## Fields (data.json)
 - `thing` (category): the everyday activity
 - `unit` (category): what is counted
-- `tonnesEach` (number): tonnes of CO₂ (or CO₂-equivalent) per unit, from the EPA
-- `perTonne` (number): units per tonne of CO₂ (1 ÷ tonnesEach)
+- `tonnesEach` (number, unit "tonnes CO₂", format decimal): tonnes of CO₂ (or CO₂-equivalent) per unit, from the EPA
+- `perTonne` (number, unit "per tonne", format decimal): units per tonne of CO₂ (1 ÷ tonnesEach)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - choose 1 kilogram, 1 tonne or 1,000 tonnes
@@ -6354,7 +6577,9 @@ Live: /charts/everyday-equivalents · Manifest: /charts/everyday-equivalents.jso
 
 ## Fields (data.json)
 - `name` (category): the planet, or the Moon
-- `fromSun` (number): mean distance from the Sun, million km (for the Moon: from Earth)
+- `fromSun` (number, unit "million km", format decimal): mean distance from the Sun, million km (for the Moon: from Earth)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag the underlined speed in the sentence
@@ -6406,9 +6631,11 @@ Live: /charts/explorable · Manifest: /charts/explorable.json · Tags: explorabl
 ## Fields (data.json)
 - `small` (category): the smaller body
 - `big` (category): the larger body
-- `smallKm` (number): the smaller body's diameter, km
-- `bigKm` (number): the larger body's diameter, km (null for the Sun, which uses the volume ratio)
-- `count` (number): how many of the smaller fit in the larger, by volume
+- `smallKm` (number, unit "km", format count): the smaller body's diameter, km
+- `bigKm` (number, unit "km", format count): the larger body's diameter, km (null for the Sun, which uses the volume ratio)
+- `count` (number, unit "fit", format count): how many of the smaller fit in the larger, by volume
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - click or tap a comparison in the list to pour it
@@ -6458,7 +6685,9 @@ Live: /charts/how-many-fit · Manifest: /charts/how-many-fit.json · Tags: how m
 ## Fields (data.json)
 - `system` (category): the AI system
 - `date` (date): publication date
-- `flop` (number): training compute, FLOP
+- `flop` (number, unit "FLOP", format compact): training compute, FLOP
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read the compute and how many times Theseus it is
@@ -6508,11 +6737,13 @@ Live: /charts/log-bars · Manifest: /charts/log-bars.json · Tags: log scale, or
 ## Fields (data.json)
 - `years` (year): years available
 - `rows.year` (year): the year
-- `rows.China` (number): electric cars on the road in China
-- `rows.Europe` (number): in Europe
-- `rows.United States` (number): in the United States
-- `rows.Rest of the world` (number): the world total minus the three
-- `rows.world` (number): world total
+- `rows.China` (number, unit "cars", format count): electric cars on the road in China
+- `rows.Europe` (number, unit "cars", format count): in Europe
+- `rows.United States` (number, unit "cars", format count): in the United States
+- `rows.Rest of the world` (number, unit "cars", format count): the world total minus the three
+- `rows.world` (number, unit "cars", format count): world total
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a pile to read its total and share
@@ -6560,8 +6791,10 @@ Live: /charts/magnitude-dots · Manifest: /charts/magnitude-dots.json · Tags: u
 
 ## Fields (data.json)
 - `level` (category): the store of water
-- `km3` (number): volume, cubic kilometres; sets the ball's size
+- `km3` (number, unit "km³", format count): volume, cubic kilometres; sets the ball's size
 - `note` (text): how a total was made, where it is a sum
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a circle to read its volume and ball width
@@ -6611,8 +6844,10 @@ Live: /charts/nested-circles · Manifest: /charts/nested-circles.json · Tags: n
 
 ## Fields (data.json)
 - `body` (category): planet, moon or dwarf planet
-- `km` (number): equatorial diameter, km
-- `mass` (number): mass, 10^24 kg
+- `km` (number, unit "km", format count): equatorial diameter, km
+- `mass` (number, unit "× 10²⁴ kg", format decimal): mass, 10^24 kg
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a disc or a label to read the diameter and size against Earth
@@ -6658,7 +6893,9 @@ Live: /charts/proportional-circles · Manifest: /charts/proportional-circles.jso
 
 ## Fields (data.json)
 - `source` (category): energy source
-- `twh` (number): primary energy, TWh
+- `twh` (number, unit "TWh", format count): primary energy, TWh
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a square or label to read the source's energy and share
@@ -6708,7 +6945,9 @@ Live: /charts/proportional-squares · Manifest: /charts/proportional-squares.jso
 - `place` (place): the country, or the world
 - `code` (id): World Bank code (ISO alpha-3, WLD for the world)
 - `year` (year): the year of the estimate
-- `people` (number): total population
+- `people` (number, unit "people", format count): total population
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag the Zoom slider to glide between stops
@@ -6758,8 +6997,10 @@ Live: /charts/scale-journey · Manifest: /charts/scale-journey.json · Tags: log
 
 ## Fields (data.json)
 - `body` (category): the Sun, a planet, or Pluto
-- `millionKm` (number): mean distance from the Sun, million km; sets how far down it sits
-- `diameterKm` (number): diameter, km; sets its true size in pixels
+- `millionKm` (number, unit "million km", format decimal): mean distance from the Sun, million km; sets how far down it sits
+- `diameterKm` (number, unit "km", format count): diameter, km; sets its true size in pixels
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - scroll the window to travel; the bar at the top reads your distance
@@ -6810,13 +7051,15 @@ Live: /charts/scroll-length · Manifest: /charts/scroll-length.json · Tags: scr
 - the real shapes matter more than the heights (use photos or real outlines)
 
 ## Fields (data.json)
-- `rank` (number): rank by height
+- `rank` (number, unit "rank", format count): rank by height
 - `building` (category): the building
-- `metres` (number): architectural height, metres; sets the tower's height
-- `floors` (number): floors above ground
+- `metres` (number, unit "m", format count): architectural height, metres; sets the tower's height
+- `floors` (number, unit "floors", format count): floors above ground
 - `city` (place): the city
 - `country` (place): the country
 - `year` (year): the year completed
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a tower to read its height, floors and year
@@ -6864,7 +7107,9 @@ Live: /charts/size-silhouettes · Manifest: /charts/size-silhouettes.json · Tag
 
 ## Fields (data.json)
 - `method` (category): how the planets were discovered (small methods folded into Other)
-- `planets` (number): confirmed planets found that way
+- `planets` (number, unit "planets", format count): confirmed planets found that way
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a tower to read its count and share
@@ -6912,9 +7157,11 @@ Live: /charts/unit-cubes · Manifest: /charts/unit-cubes.json · Tags: unit char
 
 ## Fields (data.json)
 - `thing` (category): what is measured
-- `metres` (number): its length, height, width or distance, metres
+- `metres` (number, unit "m", format count): its length, height, width or distance, metres
 - `asListed` (text): the value as the source lists it, with its SI prefix
 - `description` (text): the source's description, shortened
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - click or tap a rung to zoom to it
@@ -6967,7 +7214,9 @@ Live: /charts/zoom-ladder · Manifest: /charts/zoom-ladder.json · Tags: powers 
 - `year` (year): the year shown
 - `rows[].country` (place): the country
 - `rows[].continent` (category): its continent, sets the colour
-- `rows[].tonnes` (number): CO₂ emissions per person, tonnes
+- `rows[].tonnes` (number, unit "tonnes", format count): CO₂ emissions per person, tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read the country
@@ -7017,7 +7266,9 @@ Live: /charts/beeswarm · Manifest: /charts/beeswarm.json · Tags: distribution,
 - `year` (year): the year shown
 - `rows[].country` (place): the country
 - `rows[].continent` (category): the group
-- `rows[].share` (number): share of people online, %
+- `rows[].share` (number, unit "%", format percent): share of people online, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a box for its quartiles
@@ -7068,7 +7319,9 @@ Live: /charts/box-plot · Manifest: /charts/box-plot.json · Tags: quartiles, ou
 - `years` (year): the two years compared
 - `rows[].year` (year): the year of the value
 - `rows[].country` (place): the country
-- `rows[].years` (number): life expectancy at birth, years
+- `rows[].years` (number, unit "years", format decimal): life expectancy at birth, years
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag the marker, or click the chart, to read the share of countries below any age
@@ -7116,10 +7369,12 @@ Live: /charts/density · Manifest: /charts/density.json · Tags: distribution, K
 - readers need a formal test (show the statistics)
 
 ## Fields (data.json)
-- `dice` (number): dice per throw (12)
-- `throws` (number): total throws (26,306)
-- `counts[].fives` (number): dice showing a 5 or a 6 in a throw; the last row is 10 or more
-- `counts[].throws` (number): how many throws had that count
+- `dice` (number, unit "dice", format count): dice per throw (12)
+- `throws` (number, unit "throws", format count): total throws (26,306)
+- `counts[].fives` (number, unit "dice showing 5 or 6", format count): dice showing a 5 or a 6 in a throw; the last row is 10 or more
+- `counts[].throws` (number, unit "throws", format count): how many throws had that count
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - Roll 12 dice tumbles a throw and adds it to your tally
@@ -7172,7 +7427,9 @@ Live: /charts/dice-odds · Manifest: /charts/dice-odds.json · Tags: probability
 ## Fields (data.json)
 - `name` (text): the laureate
 - `year` (year): the award year
-- `age` (number): award year minus birth year
+- `age` (number, unit "years", format count): award year minus birth year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to meet the laureate
@@ -7222,7 +7479,9 @@ Live: /charts/dot-histogram · Manifest: /charts/dot-histogram.json · Tags: dis
 - `years` (year): the years compared
 - `rows[].year` (year): the year of the value
 - `rows[].country` (place): the country
-- `rows[].share` (number): share of people using the internet, %
+- `rows[].share` (number, unit "%", format percent): share of people using the internet, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - move across the chart to slide the dashed line and read the share of countries below it in each year
@@ -7271,11 +7530,13 @@ Live: /charts/ecdf · Manifest: /charts/ecdf.json · Tags: cumulative, ECDF, per
 
 ## Fields (data.json)
 - `date` (date): publication date
-- `value` (number): the measured Hubble constant, km/s/Mpc
-- `lo` (number): value minus its reported uncertainty
-- `hi` (number): value plus its reported uncertainty
+- `value` (number, unit "km/s/Mpc", format decimal): the measured Hubble constant, km/s/Mpc
+- `lo` (number, unit "km/s/Mpc", format decimal): value minus its reported uncertainty
+- `hi` (number, unit "km/s/Mpc", format decimal): value plus its reported uncertainty
 - `observer` (text): the team or instrument
 - `group` (category): the kind of method, sets the colour
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row for the team, value and range
@@ -7323,11 +7584,13 @@ Live: /charts/error-bars · Manifest: /charts/error-bars.json · Tags: uncertain
 
 ## Fields (data.json)
 - `year` (year): the year
-- `median` (number): the estimate, then the medium-variant projection, billions
-- `lo80` (number): lower bound of the 80% prediction interval, billions (projections only)
-- `hi80` (number): upper bound of the 80% prediction interval, billions
-- `lo95` (number): lower bound of the 95% prediction interval, billions
-- `hi95` (number): upper bound of the 95% prediction interval, billions
+- `median` (number, unit "billion people", format decimal): the estimate, then the medium-variant projection, billions
+- `lo80` (number, unit "billion people", format decimal): lower bound of the 80% prediction interval, billions (projections only)
+- `hi80` (number, unit "billion people", format decimal): upper bound of the 80% prediction interval, billions
+- `lo95` (number, unit "billion people", format decimal): lower bound of the 95% prediction interval, billions
+- `hi95` (number, unit "billion people", format decimal): upper bound of the 95% prediction interval, billions
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - move along the chart to read any year and its ranges
@@ -7376,7 +7639,9 @@ Live: /charts/fan-chart · Manifest: /charts/fan-chart.json · Tags: forecast, p
 ## Fields (data.json)
 - `year` (year): the year of the estimates
 - `countries[].country` (place): country or territory
-- `countries[].value` (number): life expectancy at birth, years
+- `countries[].value` (number, unit "years", format decimal): life expectancy at birth, years
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a ball to read the country
@@ -7428,9 +7693,11 @@ Live: /charts/galton-board · Manifest: /charts/galton-board.json · Tags: Galto
 
 ## Fields (data.json)
 - `year` (year): the year
-- `anomaly` (number): best estimate, °C above the 1861–1890 average
-- `lower` (number): lower bound of the 95% range, °C
-- `upper` (number): upper bound of the 95% range, °C
+- `anomaly` (number, unit "°C", format decimal): best estimate, °C above the 1861–1890 average
+- `lower` (number, unit "°C", format decimal): lower bound of the 95% range, °C
+- `upper` (number, unit "°C", format decimal): upper bound of the 95% range, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap anywhere along the years to read the estimate and its range
@@ -7481,7 +7748,9 @@ Live: /charts/gradient-interval · Manifest: /charts/gradient-interval.json · T
 ## Fields (data.json)
 - `from` (date): first day of the period
 - `to` (date): last day of the period
-- `magnitudes` (number): one magnitude per earthquake, to 0.1
+- `magnitudes` (number, unit "magnitude", format decimal): one magnitude per earthquake, to 0.1
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read its count and share
@@ -7530,7 +7799,9 @@ Live: /charts/histogram · Manifest: /charts/histogram.json · Tags: distributio
 ## Fields (data.json)
 - `city` (place): the city
 - `date` (date): the July day
-- `tmax` (number): the day's maximum temperature, °C
+- `tmax` (number, unit "°C", format decimal): the day's maximum temperature, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - 'Draw 40 July days' runs the draws again
@@ -7583,7 +7854,9 @@ Live: /charts/hypothetical-outcomes · Manifest: /charts/hypothetical-outcomes.j
 - `year` (year): the year shown
 - `rows[].country` (place): the country
 - `rows[].code` (id): ISO 3166 alpha-3 code
-- `rows[].gdp` (number): GDP per person, PPP, current international $
+- `rows[].gdp` (number, unit "USD", format currency): GDP per person, PPP, current international $
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap any tick to read the country and its percentile
@@ -7632,8 +7905,10 @@ Live: /charts/percentile-strip · Manifest: /charts/percentile-strip.json · Tag
 ## Fields (data.json)
 - `from` (date): first day of the period
 - `to` (date): last day of the period
-- `quakes` (number): earthquakes in the period
-- `gapsHours` (number): hours between consecutive quakes
+- `quakes` (number, unit "earthquakes", format count): earthquakes in the period
+- `gapsHours` (number, unit "hours", format decimal): hours between consecutive quakes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - move across the chart to slide the threshold and count the dots
@@ -7684,7 +7959,9 @@ Live: /charts/quantile-dots · Manifest: /charts/quantile-dots.json · Tags: unc
 - `year` (year): the year shown
 - `rows[].country` (place): the country
 - `rows[].continent` (category): the group
-- `rows[].years` (number): life expectancy at birth, years
+- `rows[].years` (number, unit "years", format decimal): life expectancy at birth, years
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a cloud for its median and range
@@ -7735,8 +8012,10 @@ Live: /charts/raincloud · Manifest: /charts/raincloud.json · Tags: distributio
 
 ## Fields (data.json)
 - `year` (year): the year
-- `month` (number): the month, 1 to 12
-- `anomaly` (number): difference from the 1951–1980 average for that month, °C
+- `month` (number, unit "month", format count): the month, 1 to 12
+- `anomaly` (number, unit "°C", format decimal): difference from the 1951–1980 average for that month, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a ridge for the decade's average and range
@@ -7786,7 +8065,9 @@ Live: /charts/ridgeline · Manifest: /charts/ridgeline.json · Tags: distributio
 - `year` (year): the year shown
 - `rows[].country` (place): the country
 - `rows[].continent` (category): the group
-- `rows[].share` (number): share of electricity from renewables, %
+- `rows[].share` (number, unit "%", format percent): share of electricity from renewables, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read the country
@@ -7836,7 +8117,9 @@ Live: /charts/strip-plot · Manifest: /charts/strip-plot.json · Tags: jitter, d
 - `name` (text): the laureate
 - `category` (category): the prize
 - `year` (year): the award year
-- `age` (number): award year minus birth year
+- `age` (number, unit "years", format count): award year minus birth year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a violin for its median, middle half, youngest and oldest
@@ -7886,7 +8169,9 @@ Live: /charts/violin · Manifest: /charts/violin.json · Tags: distribution, den
 ## Fields (data.json)
 - `year` (year): the year of the supply figures
 - `countries[].country` (place): the country
-- `countries[].kg` (number): meat supplied for food per person per year, kg
+- `countries[].kg` (number, unit "kg", format decimal): meat supplied for food per person per year, kg
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag the slider to set your grams of meat a week
@@ -8036,7 +8321,7 @@ Live: /charts/highlighted-text · Manifest: /charts/highlighted-text.json · Tag
 ## Fields (data.json)
 - `words` (category): the key words, in ink order
 - `hits.<word>[].at` (category): the letter or chapter it appears in
-- `hits.<word>[].pos` (number): how far through the book, 0 to 1
+- `hits.<word>[].pos` (number, unit "of the book", format decimal): how far through the book, 0 to 1
 - `hits.<word>[].left` (text): the words before
 - `hits.<word>[].word` (text): the word as written
 - `hits.<word>[].right` (text): the words after
@@ -8089,9 +8374,11 @@ Live: /charts/kwic · Manifest: /charts/kwic.json · Tags: concordance, KWIC, te
 
 ## Fields (data.json)
 - `books[].title` (category): the novel
-- `books[].counts` (number): times each letter a to z appears (accents removed, case ignored)
-- `books[].letters` (number): all letters counted
-- `books[].words` (number): words counted
+- `books[].counts` (number, unit "letters", format count): times each letter a to z appears (accents removed, case ignored)
+- `books[].letters` (number, unit "letters", format count): all letters counted
+- `books[].words` (number, unit "words", format count): words counted
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read the share and count
@@ -8143,8 +8430,10 @@ Live: /charts/letter-frequency · Manifest: /charts/letter-frequency.json · Tag
 - `title` (text): the book
 - `author` (text): the author, surname first
 - `authorBorn` (year): the author's birth year, sets the colour
-- `downloads` (number): downloads in the last 30 days, sets the type size
+- `downloads` (number, unit "downloads", format count): downloads in the last 30 days, sets the type size
 - `line` (text): the novel's first sentence, from its text (long ones cut with …)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a card for the book and its downloads
@@ -8195,8 +8484,10 @@ Live: /charts/quote-wall · Manifest: /charts/quote-wall.json · Tags: text, quo
 - `chapters` (category): the chapter titles, in order
 - `columns` (text): the order of values in each sentence row
 - `sentences[][0] chapter` (id): the chapter it is in
-- `sentences[][1] words` (number): its length in words
+- `sentences[][1] words` (number, unit "words", format count): its length in words
 - `sentences[][2] text` (text): its opening words
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a sentence to read its length and opening
@@ -8246,9 +8537,11 @@ Live: /charts/sentence-lengths · Manifest: /charts/sentence-lengths.json · Tag
 - `staves` (category): the five parts of the book
 - `columns` (text): the order of values in each sentence row
 - `sentences[][0] stave` (id): which stave the sentence is in
-- `sentences[][1] score` (number): sum of AFINN scores of its words (negative is darker)
-- `sentences[][2] words` (number): number of words; sets the bar's width
+- `sentences[][1] score` (number, unit "AFINN score", format decimal): sum of AFINN scores of its words (negative is darker)
+- `sentences[][2] words` (number, unit "words", format count): number of words; sets the bar's width
 - `sentences[][3] text` (text): the sentence's opening words
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read the sentence and its score
@@ -8344,11 +8637,13 @@ Live: /charts/text-timeline · Manifest: /charts/text-timeline.json · Tags: tex
 - word clouds are tempting: sorted bars are easier to read
 
 ## Fields (data.json)
-- `totalWords` (number): words in the text
+- `totalWords` (number, unit "words", format count): words in the text
 - `rows[].word` (text): a word, lower case
-- `rows[].count` (number): times it appears
+- `rows[].count` (number, unit "times", format count): times it appears
 - `names[].word` (text): a name the narrator uses for the creature
-- `names[].count` (number): times it appears
+- `names[].count` (number, unit "times", format count): times it appears
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar for its count and rate per 10,000 words
@@ -8396,9 +8691,11 @@ Live: /charts/word-frequency · Manifest: /charts/word-frequency.json · Tags: t
 
 ## Fields (data.json)
 - `root` (text): the root word
-- `total` (number): how often the root appears
+- `total` (number, unit "times", format count): how often the root appears
 - `rows[].phrase` (text): up to three words that followed the root, within a clause
-- `rows[].count` (number): how often that exact continuation appears
+- `rows[].count` (number, unit "times", format count): how often that exact continuation appears
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a word to read the phrase so far and its count
@@ -8448,7 +8745,9 @@ Live: /charts/word-tree · Manifest: /charts/word-tree.json · Tags: text, langu
 
 ## Fields (data.json)
 - `year` (year): the year
-- `anomaly` (number): global mean temperature difference from 1951 to 1980, °C
+- `anomaly` (number, unit "°C", format decimal): global mean temperature difference from 1951 to 1980, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - move along the line to read any year and its rank
@@ -8496,7 +8795,9 @@ Live: /charts/annotated-line · Manifest: /charts/annotated-line.json · Tags: a
 
 ## Fields (data.json)
 - `year` (year): the year
-- `cost` (number): module price, US dollars per watt, 2024 prices
+- `cost` (number, unit "USD per watt", format decimal): module price, US dollars per watt, 2024 prices
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - Previous and Next move through the captions
@@ -8543,7 +8844,9 @@ Live: /charts/annotated-steps · Manifest: /charts/annotated-steps.json · Tags:
 
 ## Fields (data.json)
 - `year` (year): the year
-- `gw` (number): cumulative installed solar capacity, gigawatts
+- `gw` (number, unit "GW", format count): cumulative installed solar capacity, gigawatts
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - move along the area to read any year and its growth on the year before
@@ -8590,7 +8893,9 @@ Live: /charts/area · Manifest: /charts/area.json · Tags: area, growth, single 
 ## Fields (data.json)
 - `years` (year): the time steps
 - `countries[].name` (category): every country that was ever in the top ten
-- `countries[].mt` (number): CO₂ emissions, million tonnes, one per year
+- `countries[].mt` (number, unit "million tonnes", format count): CO₂ emissions, million tonnes, one per year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - Play races through the years; the slider jumps to any year
@@ -8639,11 +8944,13 @@ Live: /charts/bar-race · Manifest: /charts/bar-race.json · Tags: bar race, rac
 ## Fields (data.json)
 - `before` (year): the earlier year
 - `after` (year): the later year
-- `world` (number): world share online in each year, %
+- `world` (number, unit "%", format percent): world share online in each year, %
 - `countries[].id` (id): ISO 3166 numeric code, matches the map
 - `countries[].name` (place): the country
-- `countries[].before` (number): share online in the earlier year, %
-- `countries[].after` (number): share online in the later year, %
+- `countries[].before` (number, unit "%", format percent): share online in the earlier year, %
+- `countries[].after` (number, unit "%", format percent): share online in the later year, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag the divider (or the handle) left and right
@@ -8692,8 +8999,12 @@ Live: /charts/before-after-slider · Manifest: /charts/before-after-slider.json 
 
 ## Fields (data.json)
 - `start` (date): the first day; points count days from here
-- `record` (number): the record low and high in the full daily data, with their dates
-- `points` (number): pairs of [days since start, extent in million km²], every other day
+- `record.low.extent` (number, unit "million km²", format decimal): the record low and high in the full daily data, with their dates
+- `record.high.extent` (number, unit "million km²", format decimal): the record high in the full daily data
+- `points[][0]` (number, unit "days", format count): days since start
+- `points[][1]` (number, unit "million km²", format decimal): pairs of [days since start, extent in million km²], every other day
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag across the strip to zoom; drag the window to pan
@@ -8744,7 +9055,9 @@ Live: /charts/brush-zoom · Manifest: /charts/brush-zoom.json · Tags: zoom, bru
 ## Fields (data.json)
 - `years` (year): the time points
 - `countries[].name` (category): the country
-- `countries[].gdp` (number): GDP in current US dollars, billions, one per year; the rank is computed from it
+- `countries[].gdp` (number, unit "billion USD", format count): GDP in current US dollars, billions, one per year; the rank is computed from it
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover a line to light it and read its start and end rank
@@ -8793,9 +9106,11 @@ Live: /charts/bump-chart · Manifest: /charts/bump-chart.json · Tags: bump, ran
 
 ## Fields (data.json)
 - `date` (date): the day (UTC)
-- `count` (number): earthquakes of magnitude 4.5 or more that day
-- `maxMag` (number): the strongest magnitude that day
+- `count` (number, unit "earthquakes", format count): earthquakes of magnitude 4.5 or more that day
+- `maxMag` (number, unit "magnitude", format decimal): the strongest magnitude that day
 - `place` (place): where the strongest quake that day struck
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a day to read its count and strongest quake
@@ -8843,7 +9158,9 @@ Live: /charts/calendar-quilt · Manifest: /charts/calendar-quilt.json · Tags: c
 
 ## Fields (data.json)
 - `year` (year): the year
-- `anomaly` (number): global mean temperature minus the 1951 to 1980 mean, °C
+- `anomaly` (number, unit "°C", format decimal): global mean temperature minus the 1951 to 1980 mean, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap any bar to read its year
@@ -8889,7 +9206,9 @@ Live: /charts/callout · Manifest: /charts/callout.json · Tags: annotation, arr
 
 ## Fields (data.json)
 - `year` (year): calendar year (complete years only)
-- `ppm` (number): twelve monthly mean CO₂ mole fractions, ppm, January to December
+- `ppm` (number, unit "ppm", format decimal): twelve monthly mean CO₂ mole fractions, ppm, January to December
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a line to read the year's average, its seasonal swing and its rise on the year before
@@ -8939,7 +9258,9 @@ Live: /charts/contour-lines · Manifest: /charts/contour-lines.json · Tags: rid
 
 ## Fields (data.json)
 - `[month][].year` (year): one list per month, January first; the year
-- `[month][].extent` (number): monthly mean Arctic sea ice extent, million km²
+- `[month][].extent` (number, unit "million km²", format decimal): monthly mean Arctic sea ice extent, million km²
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover a panel to see that year's value in every month
@@ -8989,7 +9310,9 @@ Live: /charts/cycle-plot · Manifest: /charts/cycle-plot.json · Tags: cycle plo
 
 ## Fields (data.json)
 - `years[].year` (year): calendar year
-- `years[].months` (number): twelve monthly mean total sunspot numbers, January to December
+- `years[].months` (number, unit "sunspots", format decimal): twelve monthly mean total sunspot numbers, January to December
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a patch to read the year's average and busiest month
@@ -9040,7 +9363,9 @@ Live: /charts/data-quilt · Manifest: /charts/data-quilt.json · Tags: textile, 
 
 ## Fields (data.json)
 - `year` (year): the year (one upright thread)
-- `months` (number): the 12 monthly anomalies, January to December, °C against 1951 to 1980
+- `months` (number, unit "°C", format decimal): the 12 monthly anomalies, January to December, °C against 1951 to 1980
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a crossing to read that month
@@ -9088,10 +9413,12 @@ Live: /charts/data-weave · Manifest: /charts/data-weave.json · Tags: weave, te
 
 ## Fields (data.json)
 - `date` (date): the day of the earthquake (UTC)
-- `mag` (number): moment magnitude
+- `mag` (number, unit "magnitude", format decimal): moment magnitude
 - `place` (place): the USGS name for the location
-- `lat` (number): latitude of the epicentre
-- `lon` (number): longitude of the epicentre
+- `lat` (number, unit "°", format decimal): latitude of the epicentre
+- `lon` (number, unit "°", format decimal): longitude of the epicentre
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap an event to read its date, magnitude and energy
@@ -9139,8 +9466,10 @@ Live: /charts/event-timeline · Manifest: /charts/event-timeline.json · Tags: t
 
 ## Fields (data.json)
 - `year` (year): the year the clock was set
-- `seconds` (number): time to midnight, seconds; sets the square
+- `seconds` (number, unit "seconds", format count): time to midnight, seconds; sets the square
 - `reason` (text): the Bulletin's stated reason, shortened
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a snake or ladder to read that move and its reason
@@ -9191,10 +9520,12 @@ Live: /charts/game-board · Manifest: /charts/game-board.json · Tags: snakes an
 - `episodes[].type` (category): El Niño or La Niña
 - `episodes[].start` (date): first month of the episode (centre month of the first season)
 - `episodes[].end` (date): last month of the episode
-- `episodes[].seasons` (number): overlapping three-month seasons in the episode
-- `episodes[].peak` (number): the strongest Oceanic Niño Index value, °C
+- `episodes[].seasons` (number, unit "seasons", format count): overlapping three-month seasons in the episode
+- `episodes[].peak` (number, unit "°C", format decimal): the strongest Oceanic Niño Index value, °C
 - `episodes[].ongoing` (category): true when the episode was still running in the latest data
 - `last` (date): the latest month in the data
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read its dates, length and peak
@@ -9242,7 +9573,9 @@ Live: /charts/gantt · Manifest: /charts/gantt.json · Tags: gantt, time ranges,
 
 ## Fields (data.json)
 - `year` (year): the year
-- `solar` (number): solar's share of all electricity generated, %
+- `solar` (number, unit "%", format percent): solar's share of all electricity generated, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag across the shaded area to draw your guess
@@ -9293,7 +9626,9 @@ Live: /charts/guess-reveal · Manifest: /charts/guess-reveal.json · Tags: you d
 ## Fields (data.json)
 - `years` (year): the shared time axis
 - `series[].name` (category): the country or the world
-- `series[].values` (number): births per woman, one per year
+- `series[].values` (number, unit "births per woman", format decimal): births per woman, one per year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover a grey line to read it; tap it to put it in focus
@@ -9344,7 +9679,9 @@ Live: /charts/highlight-line · Manifest: /charts/highlight-line.json · Tags: h
 - `years` (year): the shared time axis
 - `bands[].key` (category): the latitude band, as named by NASA
 - `bands[].name` (category): a plain name for the band
-- `bands[].values` (number): temperature anomaly, °C, one per year
+- `bands[].values` (number, unit "°C", format decimal): temperature anomaly, °C, one per year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - move across any row to read every band's anomaly in that year
@@ -9395,7 +9732,9 @@ Live: /charts/horizon · Manifest: /charts/horizon.json · Tags: horizon, dense 
 ## Fields (data.json)
 - `years` (year): the shared time axis
 - `countries[].name` (category): the country
-- `countries[].gdp` (number): GDP in constant 2015 US dollars, billions, one per year; the chart rebases it
+- `countries[].gdp` (number, unit "billion USD", format count): GDP in constant 2015 US dollars, billions, one per year; the chart rebases it
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - buttons rebase to 1990, 2000 or 2010; click the chart to rebase at any year
@@ -9445,7 +9784,9 @@ Live: /charts/index-to-100 · Manifest: /charts/index-to-100.json · Tags: index
 ## Fields (data.json)
 - `years` (year): the shared time axis
 - `series[].name` (category): the country or region
-- `series[].values` (number): subscriptions per 100 people, one per year (null where missing)
+- `series[].values` (number, unit "per 100 people", format decimal): subscriptions per 100 people, one per year (null where missing)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - move or drag across the chart to move the crosshair and read every series
@@ -9494,7 +9835,9 @@ Live: /charts/line-crosshair · Manifest: /charts/line-crosshair.json · Tags: l
 
 ## Fields (data.json)
 - `year` (year): the year the chip was released
-- `transistors` (number): transistors on the largest microprocessor of that year
+- `transistors` (number, unit "transistors", format compact): transistors on the largest microprocessor of that year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - buttons switch between log and linear scale
@@ -9593,7 +9936,9 @@ Live: /charts/morph · Manifest: /charts/morph.json · Tags: morph, unit chart, 
 
 ## Fields (data.json)
 - `year` (year): the year
-- `sunspots` (number): mean of that year's monthly sunspot numbers
+- `sunspots` (number, unit "sunspots", format decimal): mean of that year's monthly sunspot numbers
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap anywhere on the range to read a year
@@ -9641,9 +9986,11 @@ Live: /charts/mountain-range · Manifest: /charts/mountain-range.json · Tags: m
 - many series to compare
 
 ## Fields (data.json)
-- `hour` (number): hour of the day, UTC (0 to 23)
-- `weekday` (number): average page views in that hour on Monday to Friday
-- `weekend` (number): average page views in that hour on Saturday and Sunday
+- `hour` (number, unit "hour (UTC)", format count): hour of the day, UTC (0 to 23)
+- `weekday` (number, unit "page views", format count): average page views in that hour on Monday to Friday
+- `weekend` (number, unit "page views", format count): average page views in that hour on Saturday and Sunday
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a wedge to read that hour's weekday and weekend views
@@ -9691,7 +10038,9 @@ Live: /charts/radial-clock · Manifest: /charts/radial-clock.json · Tags: radia
 
 ## Fields (data.json)
 - `year` (year): the year
-- `objects` (number): objects launched into Earth orbit or beyond that year
+- `objects` (number, unit "objects", format count): objects launched into Earth orbit or beyond that year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - scroll the caption box to move through the scenes
@@ -9743,7 +10092,9 @@ Live: /charts/scrolly-scene · Manifest: /charts/scrolly-scene.json · Tags: scr
 ## Fields (data.json)
 - `years` (year): the shared time axis
 - `countries[].name` (category): the country
-- `countries[].values` (number): % of people using the internet, one per year (null where missing)
+- `countries[].values` (number, unit "%", format percent): % of people using the internet, one per year (null where missing)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - move across any panel to move a marker in every panel at that year
@@ -9791,7 +10142,9 @@ Live: /charts/small-multiple-lines · Manifest: /charts/small-multiple-lines.jso
 ## Fields (data.json)
 - `years` (year): the shared time axis
 - `series[].name` (category): the country or the world
-- `series[].values` (number): % of electricity from solar, one per year
+- `series[].values` (number, unit "%", format percent): % of electricity from solar, one per year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a sparkline to read its first and last value and its biggest jump
@@ -9839,7 +10192,9 @@ Live: /charts/sparkline-sentence · Manifest: /charts/sparkline-sentence.json ·
 
 ## Fields (data.json)
 - `start` (year): the first year
-- `months` (number): one list per year of twelve monthly means, ppm (null where not yet measured); the chart computes each month's distance from its centred 12-month average
+- `months` (number, unit "ppm", format decimal): one list per year of twelve monthly means, ppm (null where not yet measured); the chart computes each month's distance from its centred 12-month average
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap any cell to read that month's level and its distance from the running average
@@ -9890,7 +10245,9 @@ Live: /charts/spiral · Manifest: /charts/spiral.json · Tags: spiral, radial, s
 ## Fields (data.json)
 - `cycle` (id): the solar cycle number
 - `start` (date): the month the cycle began (the sunspot minimum)
-- `months` (number): the monthly mean total sunspot number for each month of the cycle
+- `months` (number, unit "sunspots", format decimal): the monthly mean total sunspot number for each month of the cycle
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap along a flower to read a month
@@ -9941,12 +10298,14 @@ Live: /charts/spirograph · Manifest: /charts/spirograph.json · Tags: spirograp
 
 ## Fields (data.json)
 - `year` (year): the year
-- `coal` (number): electricity from coal, TWh
-- `gas` (number): electricity from gas, TWh
-- `nuclear` (number): electricity from nuclear, TWh
-- `hydro` (number): electricity from hydropower, TWh
-- `windSolar` (number): electricity from wind plus solar, TWh
-- `other` (number): oil, bioenergy and other renewables, TWh
+- `coal` (number, unit "TWh", format count): electricity from coal, TWh
+- `gas` (number, unit "TWh", format count): electricity from gas, TWh
+- `nuclear` (number, unit "TWh", format count): electricity from nuclear, TWh
+- `hydro` (number, unit "TWh", format count): electricity from hydropower, TWh
+- `windSolar` (number, unit "TWh", format count): electricity from wind plus solar, TWh
+- `other` (number, unit "TWh", format count): oil, bioenergy and other renewables, TWh
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover a band to read its value and share in any year
@@ -9995,8 +10354,10 @@ Live: /charts/stacked-area · Manifest: /charts/stacked-area.json · Tags: stack
 
 ## Fields (data.json)
 - `steps[].date` (date): the day a new rate took effect
-- `steps[].wage` (number): the rate, US dollars per hour
+- `steps[].wage` (number, unit "USD per hour", format decimal): the rate, US dollars per hour
 - `last` (date): the last month in the source, where the line ends
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a stretch to read the rate, the rise and how long it held
@@ -10044,7 +10405,9 @@ Live: /charts/step-line · Manifest: /charts/step-line.json · Tags: step, rates
 
 ## Fields (data.json)
 - `year` (year): the year the chip came out
-- `transistors` (number): transistors on the largest chip of that year
+- `transistors` (number, unit "transistors", format compact): transistors on the largest chip of that year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - press a numbered stop or use Play to move through the steps
@@ -10092,11 +10455,13 @@ Live: /charts/story-steps · Manifest: /charts/story-steps.json · Tags: steps, 
 
 ## Fields (data.json)
 - `year` (year): the year
-- `poultry` (number): poultry meat, million tonnes
-- `pig` (number): pig meat, million tonnes
-- `beef` (number): beef and buffalo meat, million tonnes
-- `sheepGoat` (number): sheep and goat meat, million tonnes
-- `other` (number): game, horse and camel meat, million tonnes
+- `poultry` (number, unit "million tonnes", format decimal): poultry meat, million tonnes
+- `pig` (number, unit "million tonnes", format decimal): pig meat, million tonnes
+- `beef` (number, unit "million tonnes", format decimal): beef and buffalo meat, million tonnes
+- `sheepGoat` (number, unit "million tonnes", format decimal): sheep and goat meat, million tonnes
+- `other` (number, unit "million tonnes", format decimal): game, horse and camel meat, million tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover a stream to read its tonnes and share in any year
@@ -10145,7 +10510,9 @@ Live: /charts/streamgraph · Manifest: /charts/streamgraph.json · Tags: streamg
 ## Fields (data.json)
 - `sources` (category): the eight electricity sources, in the order of shares
 - `years[].year` (year): the year
-- `years[].shares` (number): % of electricity from each source that year
+- `years[].shares` (number, unit "%", format percent): % of electricity from each source that year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read that year's three biggest sources and how much the mix moved
@@ -10195,7 +10562,9 @@ Live: /charts/time-curve · Manifest: /charts/time-curve.json · Tags: time curv
 
 ## Fields (data.json)
 - `year` (year): calendar year
-- `anomaly` (number): global surface temperature minus the 1951–1980 average, °C
+- `anomaly` (number, unit "°C", format decimal): global surface temperature minus the 1951–1980 average, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a stripe to read the year and its difference

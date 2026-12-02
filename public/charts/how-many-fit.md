@@ -20,9 +20,11 @@
 ## Fields (data.json)
 - `small` (category): the smaller body
 - `big` (category): the larger body
-- `smallKm` (number): the smaller body's diameter, km
-- `bigKm` (number): the larger body's diameter, km (null for the Sun, which uses the volume ratio)
-- `count` (number): how many of the smaller fit in the larger, by volume
+- `smallKm` (number, unit "km", format count): the smaller body's diameter, km
+- `bigKm` (number, unit "km", format count): the larger body's diameter, km (null for the Sun, which uses the volume ratio)
+- `count` (number, unit "fit", format count): how many of the smaller fit in the larger, by volume
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - click or tap a comparison in the list to pour it

@@ -20,7 +20,9 @@
 ## Fields (data.json)
 - `year` (year): the year of the estimates
 - `countries[].country` (place): country or territory
-- `countries[].value` (number): life expectancy at birth, years
+- `countries[].value` (number, unit "years", format decimal): life expectancy at birth, years
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a ball to read the country

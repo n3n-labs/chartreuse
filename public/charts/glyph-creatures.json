@@ -26,27 +26,37 @@
     {
       "name": "diameterKm",
       "type": "number",
-      "description": "diameter, km"
+      "description": "diameter, km",
+      "unit": "km",
+      "format": "count"
     },
     {
       "name": "moons",
       "type": "number",
-      "description": "number of known moons"
+      "description": "number of known moons",
+      "unit": "moons",
+      "format": "count"
     },
     {
       "name": "dayHours",
       "type": "number",
-      "description": "length of a solar day, hours"
+      "description": "length of a solar day, hours",
+      "unit": "hours",
+      "format": "decimal"
     },
     {
       "name": "meanTempC",
       "type": "number",
-      "description": "mean temperature, °C"
+      "description": "mean temperature, °C",
+      "unit": "°C",
+      "format": "decimal"
     },
     {
       "name": "distanceFromSunMillionKm",
       "type": "number",
-      "description": "mean distance from the Sun, million km"
+      "description": "mean distance from the Sun, million km",
+      "unit": "million km",
+      "format": "decimal"
     },
     {
       "name": "rings",

@@ -21,7 +21,9 @@
     {
       "name": "people",
       "type": "number",
-      "description": "laureates in the source with a known birth (people, not organisations)"
+      "description": "laureates in the source with a known birth (people, not organisations)",
+      "unit": "laureates",
+      "format": "count"
     },
     {
       "name": "rows",
@@ -36,7 +38,9 @@
     {
       "name": "prizes",
       "type": "number",
-      "description": "Nobel prizes won by people born there (a laureate with two prizes counts twice)"
+      "description": "Nobel prizes won by people born there (a laureate with two prizes counts twice)",
+      "unit": "prizes",
+      "format": "count"
     }
   ],
   "interactions": [

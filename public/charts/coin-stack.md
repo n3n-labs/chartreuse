@@ -19,8 +19,10 @@
 
 ## Fields (data.json)
 - `country` (place): country
-- `usd` (number): GDP per person, current US$
+- `usd` (number, unit "USD", format currency): GDP per person, current US$
 - `year` (year): year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a stack to read the amount and how many times Nigeria's it is

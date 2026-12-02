@@ -26,7 +26,9 @@
     {
       "name": "world",
       "type": "number",
-      "description": "objects launched worldwide that year"
+      "description": "objects launched worldwide that year",
+      "unit": "objects",
+      "format": "count"
     },
     {
       "name": "groups[].name",
@@ -36,7 +38,9 @@
     {
       "name": "groups[].objects",
       "type": "number",
-      "description": "objects launched"
+      "description": "objects launched",
+      "unit": "objects",
+      "format": "count"
     },
     {
       "name": "past[].year",
@@ -46,7 +50,9 @@
     {
       "name": "past[].world",
       "type": "number",
-      "description": "objects launched worldwide"
+      "description": "objects launched worldwide",
+      "unit": "objects",
+      "format": "count"
     }
   ],
   "interactions": [

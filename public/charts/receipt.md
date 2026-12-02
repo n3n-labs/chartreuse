@@ -19,8 +19,10 @@
 
 ## Fields (data.json)
 - `sector` (category): the line item
-- `tonnes` (number): emissions, tonnes of CO₂ equivalent
+- `tonnes` (number, unit "tonnes", format count): emissions, tonnes of CO₂ equivalent
 - `year` (year): the year measured
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a line to read its amount and share

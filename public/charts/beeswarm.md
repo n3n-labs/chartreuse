@@ -21,7 +21,9 @@
 - `year` (year): the year shown
 - `rows[].country` (place): the country
 - `rows[].continent` (category): its continent, sets the colour
-- `rows[].tonnes` (number): CO₂ emissions per person, tonnes
+- `rows[].tonnes` (number, unit "tonnes", format count): CO₂ emissions per person, tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read the country

@@ -31,7 +31,9 @@
     {
       "name": "world",
       "type": "number",
-      "description": "world share online in each year, %"
+      "description": "world share online in each year, %",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "countries[].id",
@@ -46,14 +48,21 @@
     {
       "name": "countries[].before",
       "type": "number",
-      "description": "share online in the earlier year, %"
+      "description": "share online in the earlier year, %",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "countries[].after",
       "type": "number",
-      "description": "share online in the later year, %"
+      "description": "share online in the later year, %",
+      "unit": "%",
+      "format": "percent"
     }
   ],
+  "hints": {
+    "word": "online"
+  },
   "interactions": [
     "drag the divider (or the handle) left and right",
     "the Before and After buttons jump to one side",

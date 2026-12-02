@@ -31,7 +31,9 @@
     {
       "name": "km2",
       "type": "number",
-      "description": "forest area, square kilometres"
+      "description": "forest area, square kilometres",
+      "unit": "km²",
+      "format": "count"
     },
     {
       "name": "year",
@@ -39,6 +41,10 @@
       "description": "the year measured"
     }
   ],
+  "hints": {
+    "rootName": "World",
+    "hubTitle": "World forests"
+  },
   "interactions": [
     "hover or tap an arc to read its forest area and shares",
     "tap a continent to zoom; tap the centre to zoom out",

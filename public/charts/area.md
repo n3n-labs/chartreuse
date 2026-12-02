@@ -19,7 +19,9 @@
 
 ## Fields (data.json)
 - `year` (year): the year
-- `gw` (number): cumulative installed solar capacity, gigawatts
+- `gw` (number, unit "GW", format count): cumulative installed solar capacity, gigawatts
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - move along the area to read any year and its growth on the year before

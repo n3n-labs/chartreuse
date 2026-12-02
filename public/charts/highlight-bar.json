@@ -26,7 +26,9 @@
     {
       "name": "kg",
       "type": "number",
-      "description": "meat available for consumption, kg per person per year"
+      "description": "meat available for consumption, kg per person per year",
+      "unit": "kg",
+      "format": "decimal"
     }
   ],
   "interactions": [
@@ -50,6 +52,9 @@
     "url": "https://ourworldindata.org/grapher/meat-supply-per-person",
     "license": "CC BY 4.0",
     "retrieved": "2026-12-01"
+  },
+  "hints": {
+    "focus": "India"
   },
   "note": "This is meat available to eat (supply), not what people actually ate; waste in shops and homes is not subtracted."
 }

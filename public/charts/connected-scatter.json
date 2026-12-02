@@ -26,14 +26,23 @@
     {
       "name": "ppm",
       "type": "number",
-      "description": "annual mean CO2 at Mauna Loa, parts per million"
+      "description": "annual mean CO2 at Mauna Loa, parts per million",
+      "unit": "ppm",
+      "format": "decimal"
     },
     {
       "name": "anomaly",
       "type": "number",
-      "description": "global mean near-surface temperature vs 1861–1890, °C"
+      "description": "global mean near-surface temperature vs 1861–1890, °C",
+      "unit": "°C",
+      "format": "decimal"
     }
   ],
+  "hints": {
+    "yRef": 1.5,
+    "yRefLabel": "the Paris Agreement's limit",
+    "yRefUnit": "°C"
+  },
   "interactions": [
     "hover or tap a year to read both measures",
     "Play walks the path year by year",

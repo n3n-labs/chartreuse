@@ -31,7 +31,9 @@
     {
       "name": "places[].shares",
       "type": "number",
-      "description": "solar share of electricity, %, one per year"
+      "description": "solar share of electricity, %, one per year",
+      "unit": "%",
+      "format": "percent"
     }
   ],
   "interactions": [
