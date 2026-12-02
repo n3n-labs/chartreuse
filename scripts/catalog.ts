@@ -93,10 +93,14 @@ How to choose a chart: decide what data you have first (${FAMS.map((f) => `${f.n
 ${ok.filter((m) => m.tier === "free").length} charts are free (MIT); ${ok.filter((m) => m.tier === "pro").length} marked (Pro) come with Pro, $49 once ([pricing](/pricing)), which gives your GitHub account access to the private repo; Pro code is MIT once bought. Charts install as source into the project, with no runtime package:
 - CLI: \`npx chartreuse add <id>\` (Pro charts use your GitHub login: \`gh auth login\` or env \`GITHUB_TOKEN\`)
 - Registry (shadcn format): [/r/index.json](/r/index.json) lists every item; free items at \`/r/<id>.json\`; Pro items in the private GitHub repo named in the index
-- MCP server: tools suggest_charts, get_chart, get_example_data, get_code
+- MCP server: \`npx -y chartreuse mcp\` (stdio), tools list_families, suggest_charts, profile_data, get_chart, get_example_data, get_code; listed as \`io.github.neha-nupoor/chartreuse\`
+- Agent skill: \`skill/chartreuse/SKILL.md\` in the repo (pick by data type, install, mount with real data, theme, render); also in the Claude Code plugin (\`.claude-plugin/\`)
+- Video: \`npx chartreuse render <id> --data rows.csv --format mp4|png --size 1080x1920\`; brand theme: \`npx chartreuse theme --from "#hex,#hex"\`
 - Draw one: \`mount(el, render, { meta, data })\` from \`chartreuse/lib/mount\`, styles in \`chartreuse/chartreuse.css\`
 
 ## Read more
+- Answer pages, one per data type: ${FAMS.map((f) => `[${f.name.toLowerCase()}](/for/${f.id}/)`).join(", ")}
+- [Animated charts for video](/guides/animated-charts-for-video/) · [How Chartreuse compares](/compare/) with Recharts, Chart.js, D3, Flourish and Datawrapper
 - [Full catalogue in one file](/llms-full.txt)
 - [catalog.json](/catalog.json): every chart with its fields and use/avoid lists
 - [Schema for meta.json](/schema/v1/meta.json)

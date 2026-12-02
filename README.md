@@ -1,9 +1,92 @@
 # Chartreuse
 
-A chart library with motion and sound, built for people and agents. 200 chart types grouped by data type, each live with real public data and its source.
+Charts with motion and sound, picked by the data you have: 200 chart types you install as source, for people and AI agents.
 
-- `npm run dev`: the site on http://127.0.0.1:5274 (search, browse all, one page per chart)
-- `npm run catalog`: validates every chart and writes the agent files (`public/llms.txt`, `llms-full.txt`, `catalog.json`, `charts/<id>.md`, `schema/v1/meta.json`)
-- Adding a chart: see [AGENTS.md](AGENTS.md)
+![Chartreuse charts in motion](docs/media/hero.gif)
+<!-- placeholder: a 6–8 s loop of a few charts animating (bar race, dumbbell, waffle, archipelago) -->
 
-Colours: the Iroshizuku inks, tuned for charts. Every example's data is public and sourced on its card.
+Every chart is live on the site with real public data and its source. 62 are free and open source (MIT); Pro adds 138 more for $49 once.
+
+## Which chart for which data
+
+Start from the data, not the chart. Each type has free charts and Pro charts, with "use it when / avoid it when" on every page.
+
+| Your data | Type | Free charts (ids) |
+|---|---|---|
+| A number for each item, to see which is bigger | `compare` | `sorted-bars`, `dumbbell`, `lollipop`, `bullet-chart` |
+| Counts or percentages that add up to one whole | `parts` | `stacked-100`, `waffle`, `donut`, `treemap` |
+| Years, months or dates: the trend, cycle or change | `time` | `line-crosshair`, `area`, `small-multiple-lines`, `warming-stripes` |
+| Two or more numbers per item that move together | `relationships` | `scatter`, `bubble`, `correlation-heatmap` |
+| Many readings of one measure: range, typical value, odds | `spread` | `histogram`, `box-plot`, `strip-plot`, `violin` |
+| Things moving from one state, place or step to the next | `flow` | `sankey`, `funnel`, `chord` |
+| Categories nested inside categories | `hierarchy` | `sunburst`, `icicle`, `circle-packing` |
+| Each value belongs to a country, region or point | `maps` | `world-choropleth`, `us-choropleth`, `bubble-map` |
+| One very big or small number to make people feel | `scale` | `proportional-circles`, `nested-circles`, `log-bars` |
+| Words, quotes or sentences | `text` | `word-frequency`, `letter-frequency`, `sentence-lengths` |
+
+See them all with `npx chartreuse list`, or by type: `npx chartreuse list --type time --free`.
+
+## Install
+
+**CLI** (copies the chart and a small core into your project; no runtime package):
+
+```bash
+npx chartreuse add dumbbell            # --dir src to choose where; Pro charts use your GitHub login
+```
+
+**shadcn**: every chart is a registry item: `npx shadcn add https://<site>/r/dumbbell.json`.
+
+**MCP server** for Claude, Cursor and other agents (suggest a chart for your data, read its page, get its code):
+
+```json
+{ "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] } } }
+```
+
+**Agent skill**: [`skill/chartreuse/SKILL.md`](skill/chartreuse/SKILL.md) tells an agent how to pick, install and mount a chart with your real data.
+
+- Claude Code plugin (skill and MCP server together): `/plugin marketplace add neha-nupoor/chartreuse`, then `/plugin install chartreuse@chartreuse`.
+- Any agent that reads skills: `npx skills add neha-nupoor/chartreuse`.
+
+## Use it
+
+```ts
+import "./chartreuse/chartreuse.css";
+import { mount } from "./chartreuse/lib/mount";
+import render from "./chartreuse/charts/dumbbell/index";
+import meta from "./chartreuse/charts/dumbbell/meta.json";
+import rows from "./life-expectancy.json";   // your rows, with the fields meta.json lists
+
+mount(document.getElementById("chart")!, render, {
+  meta: { ...meta, title: "Life expectancy rose in every region", subtitle: "Years at birth, 1950 and 2023" },
+  data: rows,
+});
+```
+
+Motion plays once when the chart scrolls into view; sound stays off until the viewer turns it on. Plain DOM, so it works in React, Vue, Svelte or a static page.
+
+**Video and themes:** `npx chartreuse render dumbbell --data rows.csv --format mp4 --size 1080x1920` records the chart's motion to an MP4 on your machine; `npx chartreuse theme --from "#0f766e,#f59e0b"` turns brand colours into a checked dark and light theme.
+
+## Free and Pro
+
+| | Free | Pro ($49 once) |
+|---|---|---|
+| Charts | 62 everyday forms, in all ten data types | all 200: bar race, annotations, story steps, physics, imagined maps, data art |
+| Video and images | MP4 and PNG with a small "Made with Chartreuse" mark | clean MP4 and PNG |
+| Themes | ready-made themes, dark and light | brand-theme builder |
+| Licence | MIT | MIT once bought |
+
+Pro gives your GitHub account access to a private repo; `npx chartreuse add` and the MCP server then install Pro charts with that login. Details: `/pricing` on the site.
+
+## For agents
+
+- `/llms.txt`: what Chartreuse is and how to choose; `/llms-full.txt`: every chart in one file.
+- `/charts/<id>.md`: one page per chart (use/avoid, fields, source); `/catalog.json`: everything as JSON.
+- `/for/<type>/`: one answer page per data type; `/compare/`: how Chartreuse compares with Recharts, Chart.js, D3, Flourish and Datawrapper.
+
+## Develop
+
+`npm run dev` (site on http://127.0.0.1:5274), `npm run catalog` (validates every chart, writes the agent files), `npm test`, `npm run build`. Adding a chart: [AGENTS.md](AGENTS.md).
+
+## Licence
+
+The core and free charts: MIT ([LICENSE](LICENSE)). Pro charts: MIT for buyers once bought. Every example's data is public, with its source and licence on its chart.

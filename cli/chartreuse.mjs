@@ -2,6 +2,7 @@
 // Chartreuse CLI: copy charts into your project as source you own (like shadcn). No dependencies; Node 18+.
 //   npx chartreuse list [--type compare] [--free | --pro]
 //   npx chartreuse add dumbbell waffle [--dir src] [--overwrite]
+//   npx chartreuse mcp                     (the MCP server on stdio, for Claude, Cursor and other agents)
 // Free charts and the core are MIT. Pro charts ($49 once, MIT once bought) come from the private GitHub repo that buying
 // Pro gives your GitHub account access to; the CLI reads them with your GitHub login (GITHUB_TOKEN, or `gh auth token`).
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
@@ -46,6 +47,12 @@ async function add() {
   if (written.length) console.log(`\nUse it:\n  import "./chartreuse/chartreuse.css";\n  import { mount } from "./chartreuse/lib/mount";\n  import render from "./chartreuse/charts/${args[0]}/index";\n  import meta from "./chartreuse/charts/${args[0]}/meta.json";\n  import data from "./chartreuse/charts/${args[0]}/data.json";   // swap in your rows, same fields\n  mount(document.getElementById("chart"), render, { meta, data });`);
 }
 
-const run = { list, add }[cmd];
-if (!run) console.log("chartreuse list | add <names…> [--dir src] [--overwrite]\nCharts with motion and sound, by data type. " + SITE);
+// The MCP server: the bundled build in the package (dist-node/), or the TypeScript source when run inside the repo.
+async function mcp() {
+  const built = new URL("../dist-node/mcp.mjs", import.meta.url);
+  await import(existsSync(built) ? built.href : new URL("../mcp/server.ts", import.meta.url).href);
+}
+
+const run = { list, add, mcp }[cmd];
+if (!run) console.log("chartreuse list [--type <data type>] [--free | --pro]\nchartreuse add <names…> [--dir src] [--overwrite]\nchartreuse mcp   (MCP server on stdio)\nCharts with motion and sound, by data type. " + SITE);
 else run().catch((e) => die(e.message));

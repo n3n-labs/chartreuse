@@ -1,0 +1,26 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { render, esc } from "../scripts/pages.ts";
+
+const TPL = `<!doctype html><html><head><title>Chartreuse</title>\n    <meta name="description" content="x" />\n<script type="module" src="/assets/a.js"></script></head><body>\n    <div id="root"></div>\n  </body></html>`;
+const page = { path: "/for/time/", file: "for/time/index.html", title: "Animated charts for values over time · Chartreuse", description: "Lines & areas", body: `<main class="wrap static"><h1>Animated charts</h1></main>`, jsonld: [{ "@type": "Thing", name: "</script>" }] };
+
+test("a static page carries its head, its text and the app's script", () => {
+  const html = render(TPL, page, 200);
+  assert.match(html, /<title>Animated charts for values over time · Chartreuse<\/title>/);
+  assert.match(html, /<meta name="description" content="Lines &amp; areas" \/>/);
+  assert.match(html, /<link rel="canonical" href="[^"]+\/for\/time\/" \/>/);
+  assert.match(html, /og:title/);
+  assert.match(html, /<main class="wrap static"><h1>Animated charts<\/h1><\/main>/);
+  assert.match(html, /src="\/assets\/a\.js"/);
+  assert.ok(!html.includes('"</script>"'), "JSON-LD escapes </script>");
+  assert.equal((html.match(/<title>/g) || []).length, 1);
+});
+
+test("rendering twice replaces, never stacks", () => {
+  const twice = render(render(TPL, page, 200), { ...page, title: "Second", body: "<main class=\"static\">B</main>" }, 200);
+  assert.equal((twice.match(/<title>/g) || []).length, 1);
+  assert.match(twice, /<title>Second<\/title>/);
+  assert.ok(!twice.includes("Animated charts</h1>"));
+  assert.equal(esc(`<a href="x">`), "&lt;a href=&quot;x&quot;&gt;");
+});
