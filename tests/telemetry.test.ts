@@ -9,13 +9,14 @@ import { status, sanitize, payload, send, errorClass, cliFlags, takeVia, machine
 
 const KEY = "phc_test_key";
 const dir = () => mkdtempSync(join(tmpdir(), "cr-tel-"));
-const env = (o: Record<string, string> = {}) => ({ CHARTREUSE_POSTHOG_KEY: KEY, CHARTREUSE_CONFIG_DIR: dir(), ...o });
+const env = (o: Record<string, string> = {}) => ({ CHARTREUSE_POSTHOG_KEY: KEY, CHARTREUSE_CONFIG_DIR: dir(), CHARTREUSE_TELEMETRY_FORCE: "1", ...o });
 
 test("off switches", () => {
   assert.equal(status(env()).on, true);
   for (const [k, v] of [["CHARTREUSE_TELEMETRY", "0"], ["CHARTREUSE_TELEMETRY", "false"], ["DO_NOT_TRACK", "1"], ["DO_NOT_TRACK", "true"], ["CI", "true"], ["CI", "1"], ["CHARTREUSE_INTERNAL", "1"]])
     assert.equal(status(env({ [k]: v })).on, false, `${k}=${v} turns it off`);
-  assert.equal(status({ CHARTREUSE_CONFIG_DIR: dir() }).on, false, "the placeholder key is off");
+  assert.equal(status({ CHARTREUSE_CONFIG_DIR: dir(), CHARTREUSE_POSTHOG_KEY: "phc_REPLACE", CHARTREUSE_TELEMETRY_FORCE: "1" }).on, false, "the placeholder key is off");
+  assert.equal(status({ CHARTREUSE_CONFIG_DIR: dir() }).reason, "source checkout", "runs from the repo are never counted");
   assert.equal(status(env({ CHARTREUSE_POSTHOG_KEY: "phc_REPLACE" })).on, false);
   assert.equal(status(env({ DO_NOT_TRACK: "0" })).on, true, "DO_NOT_TRACK=0 is not a request to stop");
 });
