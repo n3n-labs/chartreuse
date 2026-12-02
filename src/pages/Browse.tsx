@@ -4,13 +4,15 @@ import { CHARTS } from "../lib/registry";
 import { FAMILIES } from "../lib/types";
 import { sound } from "../lib/sound";
 import { ChartFrame } from "../components/ChartFrame";
+import { ThemePicker } from "../components/ThemePicker";
+import { useThemeVersion } from "../lib/themeswitch";
 
 // Every chart, filterable by the type of data you have; the filter lives in the address so a link shares it.
 export function Browse() {
   const [p, setP] = useSearchParams(); const fam = p.get("family") || "", q = p.get("q") || "";
   const set = (k: string, v: string) => { const n = new URLSearchParams(p); if (v) n.set(k, v); else n.delete(k); setP(n, { replace: true }); sound.tick(); };
   const list = useMemo(() => CHARTS.filter((c) => (!fam || c.family === fam) && (!q || (c.name + " " + c.summary + " " + c.tags.join(" ")).toLowerCase().includes(q.toLowerCase()))), [fam, q]);
-  const famInfo = FAMILIES.find((f) => f.id === fam);
+  const famInfo = FAMILIES.find((f) => f.id === fam), v = useThemeVersion(); // v: redraw canvas charts in a new look
   return (
     <main className="wrap">
       <header className="page-h"><h1>{famInfo ? famInfo.name : "All charts"}</h1><p>{famInfo ? famInfo.blurb : `${CHARTS.length} chart types, grouped by the data you have. Each is live, with real public data and its source.`}</p></header>
@@ -20,7 +22,8 @@ export function Browse() {
         {FAMILIES.map((f) => <button key={f.id} type="button" className="cr-chip" aria-pressed={fam === f.id} onClick={() => set("family", fam === f.id ? "" : f.id)}>{f.name}</button>)}
         <span style={{ marginLeft: "auto", font: "500 13px var(--f-mono)", color: "var(--muted)" }}>{list.length} shown</span>
       </div>
-      <div className="grid">{list.map((m) => <ChartFrame key={m.id} meta={m} compact />)}</div>
+      <ThemePicker />
+      <div className="grid" key={v}>{list.map((m) => <ChartFrame key={m.id} meta={m} compact />)}</div>
     </main>
   );
 }

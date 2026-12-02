@@ -7,6 +7,9 @@ import { Browse } from "./pages/Browse";
 import { ChartPage } from "./pages/ChartPage";
 import { QA } from "./pages/QA";
 import { Pricing } from "./pages/Pricing";
+import { Themes } from "./pages/Themes";
+import { Design } from "./pages/Design";
+import "./lib/themeswitch"; // applies the remembered theme, tone, paper and pattern
 import { sound, onSound } from "./lib/sound";
 import { CHARTS } from "./lib/registry";
 
@@ -19,7 +22,7 @@ function Top() {
   return (
     <div className="cr-top"><div className="wrap">
       <Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link>
-      <nav className="cr-nav"><NavLink to="/" end>Search</NavLink><NavLink to="/charts">All {CHARTS.length}</NavLink><NavLink to="/pricing">Pricing</NavLink><a href="/llms.txt">For agents</a></nav>
+      <nav className="cr-nav"><NavLink to="/" end>Search</NavLink><NavLink to="/charts">All {CHARTS.length}</NavLink><NavLink to="/themes">Themes</NavLink><NavLink to="/pricing">Pricing</NavLink><a href="/llms.txt">For agents</a></nav>
       <span className="cr-spacer" />
       <button type="button" className="cr-chip" aria-pressed={on} onClick={() => { sound.on = !on; if (!on) sound.chime(); }}>{on ? "♪ Sound on" : "♪ Sound off"}</button>
       <button type="button" className="cr-chip" onClick={() => { setTheme(dark ? "light" : "dark"); sound.tick(); }}>{dark ? "☀ Light" : "☾ Dark"}</button>
@@ -37,6 +40,8 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/charts/:id" element={<ChartPage />} />
         <Route path="/qa" element={<QA />} />
         <Route path="/pricing" element={<Pricing />} />
+        <Route path="/themes" element={<Themes />} />
+        <Route path="/design" element={<Design />} />
       </Routes>
       <footer className="foot wrap">Chartreuse · charts with motion and sound, for people and agents · colours: Iroshizuku inks · every example uses real public data with its source · <a href="/llms.txt">llms.txt</a> · <a href="/catalog.json">catalog.json</a></footer>
     </BrowserRouter>

@@ -362,7 +362,7 @@ export function parseThemeCss(css        )                                      
 // paper. A pattern (data-pattern) is drawn with CSS backgrounds, never inside a chart. Themes carry per-paper overrides of
 // their line shades (and fills, where a tone's floor needs it) so lines stay >= 3:1 on every paper.
 export const PAPER_TOKENS = ["paper", "surface", "raise", "grid", "line", "rest", "hl", "fg", "fg-2", "muted"]         ;
-export const PATTERN_TOKENS = ["pattern-dot", "pattern-fine", "pattern-major"]         ;
+export const PATTERN_TOKENS = ["pattern-dot", "pattern-grid"]         ;
                                                                                                           
                                                                                                                       
 export const PATTERNS = ["none", "page-dots", "card-dots", "graph"]         ;
@@ -381,19 +381,18 @@ function derivePaper(mode      , given                      )              {
   // text keeps >= 4.5:1 on every background it sits on
   const bgs = [g.paper, g.surface, g.raise, g.hl], dir = mode === "dark" ? 1 : -1;
   for (const k of ["fg", "fg-2", "muted"]) { const [L, C, H] = oklch(g[k]); if (Math.min(...bgs.map((b) => contrast(g[k], b))) < LIMITS.text + 0.05) g[k] = snapContrast(L, C, H, bgs, LIMITS.text + 0.1, dir); }
-  // pattern colours (Midori-style): dots a quiet tint of the text colour; grid lines a dull blue, fine and every 5th major
+  // pattern colours (Midori-style): dots a quiet tint of the text colour; the graph grid a faint grey-blue, ~1.25:1
   const [sl] = oklch(g.surface), [, , th] = oklch(g.fg), step = (need        , C        , H        ) => snapContrast(sl, C, H, [g.surface], need, dir);
   g["pattern-dot"] ||= step(mode === "dark" ? 1.35 : 1.3, 0.012, th);
-  g["pattern-fine"] ||= step(mode === "dark" ? 1.12 : 1.15, 0.012, 200);
-  g["pattern-major"] ||= step(mode === "dark" ? 1.6 : 1.55, 0.025, 210);
+  g["pattern-grid"] ||= step(1.25, 0.014, 195);
   return g               ;
 }
 export const PAPERS          = [
   // Soft (warm) backgrounds
   { name: "warm", label: "Warm", tone: "soft", blurb: "Warm paper by day, graphite by night. The default.", light: derivePaper("light", WARM_LIGHT), dark: derivePaper("dark", GRAPHITE) },
   { name: "cream", label: "Cream", tone: "soft", blurb: "Notebook cream with carbon text (Midori-matched); amber dusk at night.",
-    light: derivePaper("light", { paper: "#f1eedc", surface: "#faf8e9", fg: "#1d1b18", muted: "#6b6255", "pattern-dot": "#ccd3c8", "pattern-fine": "#dde6e4", "pattern-major": "#b4cbcf" }),
-    dark: derivePaper("dark", { paper: "#16130d", surface: "#211c13", raise: "#2a2418", fg: "#f1e4c4", muted: "#b5a682", "pattern-dot": "#3a372c", "pattern-fine": "#2b2f2b", "pattern-major": "#3c4b4d" }) },
+    light: derivePaper("light", { paper: "#f2ecdd", surface: "#f7f2e6", fg: "#1d1b18", muted: "#6b6255", "pattern-dot": "#d4d4c6", "pattern-grid": "#d6dcd6" }),
+    dark: derivePaper("dark", { paper: "#16130d", surface: "#211c13", raise: "#2a2418", fg: "#f1e4c4", muted: "#b5a682", "pattern-dot": "#3a372c", "pattern-grid": "#343b37" }) },
   // Bold (cold) backgrounds
   { name: "frost", label: "Frost", tone: "bold", blurb: "Cool white by day, slate by night.", light: derivePaper("light", { paper: "#f3f5f8", surface: "#ffffff", fg: "#0e1217", muted: "#5b6470", "pattern-dot": "#d5dbe3" }),
     dark: derivePaper("dark", { paper: "#0e1115", surface: "#161a20", fg: "#e9edf2", muted: "#98a2ae", "pattern-dot": "#262c35" }) },
@@ -403,6 +402,9 @@ export const PAPERS          = [
 /** The background a tone starts on (Soft: warm, Bold: frost); any paper can still be picked. */
 export const toneDefaultPaper = (tone      ) => PAPERS.find((p) => p.tone === tone) .name;
 
+/** Midori graph paper: one 14px tile with a horizontal and a vertical 1px segment that stop 1.75px short of each crossing,
+ *  so the squares never touch. Literal colour (a data URI can't read CSS variables). */
+export const gridTile = (color        , cell = 14, gap = 1.75) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${cell}' height='${cell}' shape-rendering='crispEdges'><path d='M${gap} .5H${cell - gap}M.5 ${gap}V${cell - gap}' stroke='${color}' stroke-width='1' fill='none'/></svg>`)}")`;
 const LIGHT_SEL = (s        ) => [`@media (prefers-color-scheme: light) { :root${s}:not([data-theme="dark"]) {`, `:root${s}[data-theme="light"] {`];
 const DARK_SEL = (s        ) => [`@media (prefers-color-scheme: dark) { :root${s}:not([data-theme="light"]) {`, `:root${s}[data-theme="dark"] {`];
 const twice = (sels          , body        ) => [sels[0], `  ${body}`, "} }", sels[1], `  ${body}`, "}"]; // multi-line: scripts/registry.ts reads blocks line by line
@@ -410,15 +412,16 @@ const twice = (sels          , body        ) => [sels[0], `  ${body}`, "} }", se
 export function papersCss()         {
   const out = ["/* Chartreuse backgrounds: data-paper=\"" + PAPERS.map((p) => p.name).join("|") + "\" and data-pattern=\"" + PATTERNS.join("|") + "\" on <html>. Load after the theme. */"];
   for (const p of PAPERS) {
-    const decl = (t             ) => [...PAPER_TOKENS, ...PATTERN_TOKENS].map((k) => `--${k}: ${(t                          )[k]};`).join(" ");
+    const decl = (t             ) => [...PAPER_TOKENS, ...PATTERN_TOKENS].map((k) => `--${k}: ${(t                          )[k]};`).join(" ") + ` --pattern-grid-tile: ${gridTile(t["pattern-grid"])};`;
     out.push(`/* ${p.name}: ${p.blurb} */`, `:root[data-paper="${p.name}"] {`, `  ${decl(p.dark)}`, "}", ...twice(LIGHT_SEL(`[data-paper="${p.name}"]`), decl(p.light)));
   }
   out.push(
-    `/* patterns: drawn with CSS backgrounds, never inside a chart; dots ~1.1px every 16px, grid 13px with every 5th line stronger */`,
-    `:root { --pattern-dot: color-mix(in oklab, var(--fg) 14%, var(--surface)); --pattern-fine: color-mix(in oklab, var(--fg) 7%, var(--surface)); --pattern-major: color-mix(in oklab, var(--fg) 20%, var(--surface)); }`,
+    `/* patterns: drawn with CSS backgrounds, never inside a chart; dots ~1.1px every 16px; graph squares 14px whose lines stop short of each crossing */`,
+    `:root { --pattern-dot: color-mix(in oklab, var(--fg) 14%, var(--surface)); --pattern-grid: color-mix(in oklab, var(--fg) 12%, var(--surface)); }`,
     `:root[data-pattern="page-dots"] body { background-image: radial-gradient(circle, var(--pattern-dot) 0 1.1px, transparent 1.4px); background-size: 16px 16px; }`,
     `:root[data-pattern="card-dots"] .cr-card, :root[data-pattern="card-dots"] .cr-frame { background-image: radial-gradient(circle, var(--pattern-dot) 0 1.1px, transparent 1.4px); background-size: 16px 16px; }`,
-    `:root[data-pattern="graph"] .cr-card, :root[data-pattern="graph"] .cr-frame { background-image: linear-gradient(var(--pattern-major) 1px, transparent 1px), linear-gradient(90deg, var(--pattern-major) 1px, transparent 1px), linear-gradient(var(--pattern-fine) 1px, transparent 1px), linear-gradient(90deg, var(--pattern-fine) 1px, transparent 1px); background-size: 65px 65px, 65px 65px, 13px 13px, 13px 13px; }`, "");
+    `:root[data-pattern="graph"] .cr-card, :root[data-pattern="graph"] .cr-frame { background-image: linear-gradient(var(--pattern-grid) 1px, transparent 1px), linear-gradient(90deg, var(--pattern-grid) 1px, transparent 1px); background-size: 14px 14px; }`,
+    `:root[data-pattern="graph"][data-paper] .cr-card, :root[data-pattern="graph"][data-paper] .cr-frame { background-image: var(--pattern-grid-tile); background-size: auto; }`, "");
   return out.join("\n");
 }
 
