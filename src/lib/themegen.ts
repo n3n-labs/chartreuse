@@ -58,7 +58,7 @@ export function oklabToLin([L, a, b]: V3): V3 {
 export const oklab = (h: string) => linToOklab(toLin(h));
 export function oklch(h: string): V3 { const [L, a, b] = oklab(h); return [L, Math.hypot(a, b), ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360]; }
 const lchToLin = (L: number, C: number, H: number) => oklabToLin([L, C * Math.cos((H * Math.PI) / 180), C * Math.sin((H * Math.PI) / 180)]);
-const inGamut = (l: V3) => l.every((c) => c >= -1e-5 && c <= 1 + 1e-5);
+const inGamut = (l: V3) => l.every((c) => c >= -2e-4 && c <= 1 + 2e-4);
 /** OKLCH to hex; chroma is reduced (hue and lightness kept) until the colour fits sRGB. */
 export function fromOklch(L: number, C: number, H: number): string {
   L = Math.max(0, Math.min(1, L));
@@ -177,7 +177,7 @@ function chooseInks(seeds: string[], surfaces: Record<Mode, string>, inkChroma: 
     const seedLch = slot.seed ? oklch(slot.seed) : null;
     const seedSw = slot.seed ? sw(slot.seed) : null;
     const hueSet = seedLch ? (seedLch[1] < 0.03 ? hues : [0, -4, 4, -8, 8, -12, 12, -18, 18, -25, 25].map((d) => (seedLch[2] + d + 360) % 360)) : hues;
-    const C = seedLch ? Math.min(0.24, Math.max(0.1, seedLch[1])) : inkChroma;
+    const C = seedLch ? Math.min(0.33, Math.max(0.1, seedLch[1])) : inkChroma;
     let best: { score: number; picks: Record<Mode, Pick> } | null = null;
     for (const H of hueSet) {
       const per: Partial<Record<Mode, { score: number; ok: boolean; pick: Pick }>> = {};

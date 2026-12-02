@@ -2,12 +2,14 @@
 // Chartreuse CLI: copy charts into your project as source you own (like shadcn). No dependencies; Node 18+.
 //   npx chartreuse list [--type compare] [--free | --pro]
 //   npx chartreuse add dumbbell waffle [--dir src] [--overwrite]
+//   npx chartreuse theme --preset newsprint | --from "#hex,#hex" [--font "Inter"] [--name brand]   (cli/theme.mjs)
 // Free charts and the core are MIT. Pro charts ($49 once, MIT once bought) come from the private GitHub repo that buying
 // Pro gives your GitHub account access to; the CLI reads them with your GitHub login (GITHUB_TOKEN, or `gh auth token`).
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 import { SITE, ghToken, PRO_HELP } from "./pro.mjs";
+import { theme } from "./theme.mjs";
 const [cmd, ...rest] = process.argv.slice(2);
 const flags = Object.fromEntries(rest.filter((a) => a.startsWith("--")).map((a) => { const [k, v] = a.slice(2).split("="); return [k, v ?? true]; }));
 const args = rest.filter((a, i) => !a.startsWith("--") && !(rest[i - 1] === "--dir" || rest[i - 1] === "--type"));
@@ -46,6 +48,6 @@ async function add() {
   if (written.length) console.log(`\nUse it:\n  import "./chartreuse/chartreuse.css";\n  import { mount } from "./chartreuse/lib/mount";\n  import render from "./chartreuse/charts/${args[0]}/index";\n  import meta from "./chartreuse/charts/${args[0]}/meta.json";\n  import data from "./chartreuse/charts/${args[0]}/data.json";   // swap in your rows, same fields\n  mount(document.getElementById("chart"), render, { meta, data });`);
 }
 
-const run = { list, add }[cmd];
-if (!run) console.log("chartreuse list | add <names…> [--dir src] [--overwrite]\nCharts with motion and sound, by data type. " + SITE);
+const run = { list, add, theme: () => theme(rest) }[cmd];
+if (!run) console.log("chartreuse list | add <names…> [--dir src] [--overwrite] | theme --preset <name> | theme --from \"#hex,#hex\" (Pro)\nCharts with motion and sound, by data type. " + SITE);
 else run().catch((e) => die(e.message));
