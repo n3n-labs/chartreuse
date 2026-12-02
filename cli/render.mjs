@@ -10,7 +10,8 @@ import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { hasPro } from "./pro.mjs";
-import { hasSynth, synthEntry, startLog, addSoundTrack } from "./soundtrack.mjs";
+import { hasSynth, synthEntry, startLog, addSoundTrack, LEVELS } from "./soundtrack.mjs";
+import { GIF_MAX, estimate, sizeWarning, videoSeconds } from "./estimate.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url)), PKG_ROOT = resolve(HERE, "..");
 const SIZES = { "1080x1920": [1080, 1920], "1080x1350": [1080, 1350], "1920x1080": [1920, 1080], "1080x1080": [1080, 1080] };
@@ -19,7 +20,7 @@ const PHONE = 390;             // portrait (9:16, 4:5): laid out at a phone's CS
 const dprFor = (W, H) => (H > W ? W / PHONE : DPR);
 const TICK = 1000 / 60;        // the page runs at 60 Hz like a real screen (physics that step once per frame keep their speed)
 const HOLD = 1500, MIN_MS = 2000;
-const GIF_MAX = 5e6;            // a GIF over 5 MB is re-encoded once at 800 wide, then once at 12 fps
+// a GIF over 5 MB (GIF_MAX) is re-encoded once at 800 wide, then once at 12 fps, then once sped up to fit
 
 // GIF: two-pass ffmpeg (palettegen on the frame differences, then paletteuse with sierra2_4a dithering), loops forever
 function ffmpegRun(bin, args) {
@@ -37,6 +38,15 @@ async function encodeGif({ bin, frames, dir, fps, W, H, out }) {
     last = { w, h: Math.round(w * H / W / 2) * 2, fps: f, bytes: statSync(out).size, tries: n };
     if (last.bytes <= GIF_MAX) break;
   }
+  if (last.bytes > GIF_MAX) { // still over: speed it up enough to fit (frames dropped evenly, the chart plays faster), once
+    const k = Math.ceil((last.bytes / GIF_MAX) ** 1.45 * 1.05 * 10) / 10, // fewer frames each carry more change: size falls about as k^0.7 (bar-race, measured)
+      [w, f] = tries[tries.length - 1], input = ["-framerate", String(fps), "-i", join(frames, "f%05d.png")];
+    const vf = `setpts=PTS/${k},fps=${f},scale=${w}:-2:flags=lanczos`;
+    await ffmpegRun(bin, [...input, "-vf", `${vf},palettegen=stats_mode=diff`, palette]);
+    await ffmpegRun(bin, [...input, "-i", palette, "-lavfi", `${vf}[x];[x][1:v]paletteuse=dither=sierra2_4a:diff_mode=rectangle`, "-loop", "0", "-an", out]);
+    last = { ...last, bytes: statSync(out).size, tries: n + 1, speedup: k };
+    console.error(`note: sped up ${k}× to fit ${GIF_MAX / 1e6} MB (use --format mp4 to keep normal speed)`);
+  }
   if (last.bytes > GIF_MAX) console.error(`note: the GIF is still over ${GIF_MAX / 1e6} MB at ${last.w} wide and ${last.fps} fps; pass --seconds, --speed or a smaller --size to shorten it, or use --format mp4.`);
   return last;
 }
@@ -52,10 +62,13 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
   --unit field=text          your data's unit for a number field, as readers see it ("orders", "people", "USD", "%"); repeat per field
   --format field=kind        (with "=") how that field's numbers print: count, decimal, percent, currency or compact; repeat per field
                              (scales, ticks and labels follow your data; units default to the example's, see meta.json fields)
-  --format mp4|gif|png       default mp4 (H.264, 30 fps, with sound: AAC 48 kHz, levelled to about -18 LUFS)
+  --format mp4|gif|png       default mp4 (H.264, 30 fps, with sound: AAC 48 kHz, ambient: about -30 LUFS, under a voice-over)
                              gif: silent, loops forever, 15 fps, 1080 wide (keeps the aspect ratio); over 5 MB it is
-                             re-encoded once at 800 wide, then once at 12 fps; Play steps, --speed and the look still apply
+                             re-encoded once at 800 wide, then once at 12 fps, then sped up just enough to fit (it says by how much);
+                             Play steps, --speed and the look still apply. Long charts get a size warning before rendering.
   --silent                   MP4 without a sound track
+  --sound-level ambient|soft|normal   how loud the sound track is: about -30, -24 or -18 LUFS (default ambient, peaks at most -12 dBFS)
+  --sound-volume 0-1         a volume on top of the level (default 1; 0.5 is 6 dB quieter, 0 silent)
   --speed N                  0.25-3: chart time against video time (2 = twice as fast, half as long; sounds follow); default 1 or the look's
   --sound-theme soft|bold|quiet   the sound set (default: follows the tone and theme: soft = paper and wood, bold = glass and click, ink = quiet)
   --size WxH                 output pixels, both even, 200-4096: 1080x1920 (default, 9:16), 1080x1350, 1080x1080, 1920x1080, 1500x600
@@ -279,6 +292,7 @@ export async function render(argv) {
     if (o.paper == null && look.paper !== "own") o.paper = look.paper;
     if (o.pattern == null && look.pattern !== "none") o.pattern = look.pattern;
     if (o["sound-theme"] == null && look.motion.soundTheme !== "auto") o["sound-theme"] = look.motion.soundTheme;
+    o["sound-level"] ??= look.motion.soundLevel; o["sound-volume"] ??= look.motion.soundVolume;
     if (!look.frame.citation) { if (o.data) { if (o.source == null) o["no-source"] ??= true; } else { look.frame.citation = true; console.error("note: the look hides the source line, but the example's data keeps its credit (its licence asks for it). Only your own --data can drop it."); } }
   }
   const format = String(o.format || (o.out && /\.(png|gif)$/i.exec(o.out)?.[1]) || "mp4").toLowerCase();
@@ -313,6 +327,10 @@ export async function render(argv) {
   const autoplay = video && !o["no-play"];
   const speed = o.speed != null ? +o.speed : (look?.motion.speed ?? 1);
   if (!(speed >= 0.25 && speed <= 3)) die("--speed is a number from 0.25 to 3");
+  const soundLevel = String(o["sound-level"] ?? "ambient"), soundVolume = o["sound-volume"] != null ? +o["sound-volume"] : 1;
+  if (!(soundLevel in LEVELS)) die("--sound-level is ambient, soft or normal");
+  if (!(soundVolume >= 0 && soundVolume <= 1)) die("--sound-volume is a number from 0 to 1");
+  if (soundVolume === 0) o.silent = true;
   if (o.sound === false) o.silent = true; // a look file (or caller) can turn sound off
   const soundSet = o["sound-theme"] && o["sound-theme"] !== "auto" ? o["sound-theme"] : null;
   if (soundSet && !["soft", "bold", "quiet"].includes(soundSet)) die("--sound-theme is one of soft, bold, quiet");
@@ -365,6 +383,7 @@ export async function render(argv) {
     // Play steps: 700 ms each like the site's Play button, quicker when there are many, so the video stays under about 40 s
     const steps = autoplay ? info.steps : 0, every = Math.round(Math.max(300, Math.min(700, 30000 / Math.max(1, steps))));
     const cap = seconds != null ? seconds * 1000 : Math.min(60000 / Math.min(1, speed), (12000 + steps * every) / speed);
+    if (video) { const warn = sizeWarning(estimate({ format, W, H, fps, seconds: videoSeconds({ steps, speed, seconds }) }), format); if (warn) console.error(`note: ${warn}`); }
     const atMs = format === "png" && o.at != null ? +o.at * 1000 : null;
     let gifFrames = 0; const gifDir = join(dir, "frames");
     if (format === "gif") mkdirSync(gifDir);
@@ -401,12 +420,12 @@ export async function render(argv) {
     let snd = null, gif = null;
     if (format === "gif") gif = await encodeGif({ bin: findFfmpeg(root), frames: gifDir, dir, fps, W, H, out });
     else if (format === "mp4") { ff.stdin.end(); await ff.done; ff = null;
-      if (audio) snd = await addSoundTrack({ page, bin: findFfmpeg(root), video: join(dir, "video.mp4"), out, dir, frames, fps, step, speed }); }
+      if (audio) snd = await addSoundTrack({ page, bin: findFfmpeg(root), video: join(dir, "video.mp4"), out, dir, frames, fps, step, speed, level: soundLevel, volume: soundVolume }); }
     else if (format === "png") writeFileSync(out, last);
     const real = errors.filter((e) => !/fonts\.g|net::ERR/.test(e));
     if (real.length) console.error(`page errors:\n  ${real.slice(0, 5).join("\n  ")}`);
     const secs = (frames / fps).toFixed(1);
-    console.log(`${basename(out)}  ${gif ? `${gif.w}x${gif.h}` : `${W}x${H}`}  ${gif ? `${Math.round(frames * gif.fps / fps)} frames at ${gif.fps} fps, ${secs} s, loops, silent, ${(gif.bytes / 1e6).toFixed(2)} MB${gif.tries > 1 ? ` (re-encoded to fit ${GIF_MAX / 1e6} MB)` : ""}` : format === "mp4" ? `${frames} frames, ${secs} s, ${snd ? `sound: ${snd.count} events (${Object.entries(snd.roles).map(([k, v]) => `${v} ${k}`).join(", ")}), ${snd.lufs == null ? "no audible sound" : `${snd.lufs.toFixed(1)} LUFS, peak ${snd.peak?.toFixed(1)} dBFS`}` : "silent"}` : `at ${((atMs ?? t) / 1000).toFixed(1)} s`}${source === false ? "  ·  no credit line" : `  ·  credit: ${source ?? meta.source.publisher}`}${mark ? `  ·  "Made with Chartreuse" mark (Pro renders are clean)` : ""}`);
+    console.log(`${basename(out)}  ${gif ? `${gif.w}x${gif.h}` : `${W}x${H}`}  ${gif ? `${Math.round(frames * gif.fps / fps / (gif.speedup || 1))} frames at ${gif.fps} fps, ${(frames / fps / (gif.speedup || 1)).toFixed(1)} s, loops, silent, ${(gif.bytes / 1e6).toFixed(2)} MB${gif.speedup ? ` (sped up ${gif.speedup}× to fit ${GIF_MAX / 1e6} MB)` : gif.tries > 1 ? ` (re-encoded to fit ${GIF_MAX / 1e6} MB)` : ""}` : format === "mp4" ? `${frames} frames, ${secs} s, ${snd ? `sound: ${snd.count} events (${Object.entries(snd.roles).map(([k, v]) => `${v} ${k}`).join(", ")}), ${snd.lufs == null ? "no audible sound" : `${snd.lufs.toFixed(1)} LUFS (${soundLevel}${soundVolume < 1 ? ` × ${soundVolume}` : ""}), peak ${snd.peak?.toFixed(1)} dBFS, noise floor ${snd.floor.before?.toFixed(1) ?? "-"} → ${snd.floor.after?.toFixed(1) ?? "-"} dB, typical hit ${snd.hits.before.toFixed(1)} → ${snd.hits.after?.toFixed(1) ?? "-"} dBFS${snd.tones.length ? `, ${snd.tones.length} tones notched` : ""}`}` : "silent"}` : `at ${((atMs ?? t) / 1000).toFixed(1)} s`}${source === false ? "  ·  no credit line" : `  ·  credit: ${source ?? meta.source.publisher}`}${mark ? `  ·  "Made with Chartreuse" mark (Pro renders are clean)` : ""}`);
     console.log(`  ${out}`);
   } finally {
     if (ff) { try { ff.stdin.destroy(); ff.kill("SIGKILL"); } catch {} }

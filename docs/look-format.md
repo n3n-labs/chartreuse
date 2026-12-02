@@ -43,7 +43,9 @@ Every key is optional: a missing key takes its default, so a look file usually h
   "motion": {
     "speed": 1,                 // 0.25-3: chart time against video time (2 = twice as fast, half as long); sounds follow it
     "sound": false,             // a sound track in the video
-    "soundTheme": "auto"        // auto (follows the tone) | soft | bold | quiet
+    "soundTheme": "auto",       // auto (follows the tone) | soft | bold | quiet
+    "soundLevel": "ambient",    // ambient (about -30 LUFS, peaks at most -12 dBFS: sits under a voice-over) | soft (-24) | normal (-18)
+    "soundVolume": 1            // 0-1, on top of the level (0.5 is 6 dB quieter, 0 silent); live playback follows both
   },
   "annotations": true           // underlines, highlighter, badges, arrows and notes (the eyebrow has its own switch)
 }
@@ -55,7 +57,7 @@ Fonts (Google Fonts, loaded only when chosen): display and body: Inter, Hanken G
 
 ## With the CLI
 
-- `--look look.json` fills in every flag you don't give: `--theme`, `--tone`, `--paper`, `--pattern`, `--mode`, `--size`, and the sound (`motion.sound`, `motion.soundTheme`). **Flags you give win**: `--look look.json --mode light` renders light whatever the look says.
+- `--look look.json` fills in every flag you don't give: `--theme`, `--tone`, `--paper`, `--pattern`, `--mode`, `--size`, and the sound (`motion.sound`, `motion.soundTheme`, `motion.soundLevel` as `--sound-level`, `motion.soundVolume` as `--sound-volume`). **Flags you give win**: `--look look.json --mode light` renders light whatever the look says.
 - Type, frame, annotations and speed are applied in the page by `look.ts`.
 - The file is checked before anything renders, and every problem is listed with its path: `text.labels: is a number from 0.5 to 3, not 9`, `text.titel: unknown key (did you mean text.title?)`.
 - A look that hides the source line on the example's data keeps it (the licence asks for the credit) and says so; with `--data` it drops it like `--no-source`.

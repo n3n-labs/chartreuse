@@ -15,6 +15,9 @@ export const MODES = ["dark", "light"] as const;
 export const PAPERS = ["warm", "cream", "frost", "steel", "own"] as const;
 export const PATTERNS = ["none", "page-dots", "card-dots", "graph"] as const;
 export const SOUND_THEMES = ["auto", "soft", "bold", "quiet"] as const;
+// how loud the sound is (ambient: about -30 LUFS in a video, under a voice-over; soft -24; normal -18), and a volume on top
+export const SOUND_LEVELS = ["ambient", "soft", "normal"] as const;
+export type SoundLevel = (typeof SOUND_LEVELS)[number];
 export const WEIGHTS = [300, 400, 500, 600, 700, 800, 900] as const;
 
 /** Google Fonts the Studio offers. `roles`: where each can be used. The first four are the tones' own (docs/theme-format.md). */
@@ -78,7 +81,7 @@ export type Look = {
     detail: boolean;           // the detail strip under a chart on a web page (videos never show it)
     watermark: boolean;        // Studio preview of the "Made with Chartreuse" mark (renders: free charts have it, Pro are clean)
   };
-  motion: { speed: number; sound: boolean; soundTheme: SoundTheme };
+  motion: { speed: number; sound: boolean; soundTheme: SoundTheme; soundLevel: SoundLevel; soundVolume: number };
   annotations: boolean;        // underline, highlighter, badge, arrows, notes (the eyebrow has its own switch)
 };
 
@@ -86,7 +89,7 @@ export const DEFAULT_LOOK: Look = {
   v: 1, theme: "iroshizuku", tone: "soft", paper: "warm", pattern: "none", mode: "dark",
   text: { title: null, subtitle: null, labels: 1, values: 1, big: 1, weights: { title: null, labels: null, values: null }, fonts: { display: "", body: "", hand: "" }, eyebrowSpacing: null },
   frame: { size: "1080x1920", padding: null, radius: 0, title: true, howToRead: true, eyebrow: true, citation: true, legend: true, detail: true, watermark: true },
-  motion: { speed: 1, sound: false, soundTheme: "auto" },
+  motion: { speed: 1, sound: false, soundTheme: "auto", soundLevel: "ambient", soundVolume: 1 },
   annotations: true,
 };
 
@@ -113,7 +116,7 @@ const SCHEMA: Record<string, unknown> = {
     eyebrowSpacing: R.num(0, 0.6, true),
   },
   frame: { size: { t: "size" }, padding: R.num(0, 400, true), radius: R.num(0, 200), title: R.bool, howToRead: R.bool, eyebrow: R.bool, citation: R.bool, legend: R.bool, detail: R.bool, watermark: R.bool },
-  motion: { speed: R.num(0.25, 3), sound: R.bool, soundTheme: R.enum(SOUND_THEMES) },
+  motion: { speed: R.num(0.25, 3), sound: R.bool, soundTheme: R.enum(SOUND_THEMES), soundLevel: R.enum(SOUND_LEVELS), soundVolume: R.num(0, 1) },
   annotations: R.bool,
 };
 const isRule = (x: unknown): x is Rule => !!x && typeof x === "object" && "t" in (x as object) && typeof (x as Rule).t === "string";
