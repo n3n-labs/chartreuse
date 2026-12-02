@@ -5,17 +5,14 @@
 // Free charts and the core are MIT. Pro charts ($49 once, MIT once bought) come from the private GitHub repo that buying
 // Pro gives your GitHub account access to; the CLI reads them with your GitHub login (GITHUB_TOKEN, or `gh auth token`).
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
-import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 
-const SITE = (process.env.CHARTREUSE_URL || "http://127.0.0.1:5274").replace(/\/$/, ""); // the launch build sets the real domain
+import { SITE, ghToken, PRO_HELP } from "./pro.mjs";
 const [cmd, ...rest] = process.argv.slice(2);
 const flags = Object.fromEntries(rest.filter((a) => a.startsWith("--")).map((a) => { const [k, v] = a.slice(2).split("="); return [k, v ?? true]; }));
 const args = rest.filter((a, i) => !a.startsWith("--") && !(rest[i - 1] === "--dir" || rest[i - 1] === "--type"));
 if (rest.includes("--dir")) flags.dir = rest[rest.indexOf("--dir") + 1];
 if (rest.includes("--type")) flags.type = rest[rest.indexOf("--type") + 1];
-const ghToken = () => { if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN; try { return execFileSync("gh", ["auth", "token"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } };
-const PRO_HELP = `Pro charts come with Chartreuse Pro ($49 once): ${SITE}/pricing. After buying, accept the GitHub invite, then sign in with \`gh auth login\` (or set GITHUB_TOKEN).`;
 const die = (msg) => { console.error(msg); process.exit(1); };
 const get = async (url, auth) => { const r = await fetch(url, { headers: auth ? { authorization: `Bearer ${auth}`, accept: "application/vnd.github.raw+json", "user-agent": "chartreuse-cli" } : {} });
   if (auth && (r.status === 404 || r.status === 403 || r.status === 401)) throw new Error(`no access to the Pro repo with this GitHub login. ${PRO_HELP}`);
