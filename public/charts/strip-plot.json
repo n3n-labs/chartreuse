@@ -36,7 +36,9 @@
     {
       "name": "rows[].share",
       "type": "number",
-      "description": "share of electricity from renewables, %"
+      "description": "share of electricity from renewables, %",
+      "unit": "%",
+      "format": "percent"
     }
   ],
   "interactions": [

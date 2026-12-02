@@ -1,5 +1,6 @@
 import * as d3 from "d3";
 import type { Ctx } from "./types";
+import { fieldFmt, niceDomain, fieldOf, type NumFmt, type NumberFormat } from "./fmt";
 
 // Shared behaviour, so every chart feels the same: one way to hover, one legend, one axis style.
 
@@ -35,3 +36,12 @@ export const clip = (s: string, n: number) => (s.length > n ? s.slice(0, Math.ma
 export const ease = d3.easeCubicOut;
 /** Duration in ms, 0 when the viewer prefers less motion. */
 export const dur = (ctx: Ctx, ms = 650) => (ctx.reduced ? 0 : ms);
+
+/** A formatter for a number field, from the chart's effective meta (units and formats travel with the data, not the example):
+ *  num(ctx, "share")(34) → "34%" or "34 orders"; .short(v) without the unit word for ticks; .unit, .word, .format. */
+export const num = (ctx: Ctx, field: string, fallback?: { unit?: string; format?: NumberFormat }): NumFmt => fieldFmt(ctx.meta, field, fallback);
+/** A nice domain from the data itself. { zero } (default true) includes 0; { whole } allows 0–100, only for a percent field whose
+ *  values all fit. Never pass the example's maxima. */
+export const domainFor = (ctx: Ctx, values: Iterable<number>, field: string, opts?: { zero?: boolean; whole?: boolean; nice?: boolean }) => niceDomain(values, fieldOf(ctx.meta, field), opts);
+/** An optional design hint a buyer can set in meta (e.g. a reference line); undefined when absent, so the chart skips it. */
+export const hint = <T = number>(ctx: Ctx, key: string): T | undefined => (ctx.meta as any).hints?.[key];

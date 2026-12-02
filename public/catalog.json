@@ -40,7 +40,9 @@
         {
           "name": "population",
           "type": "number",
-          "description": "people; sets the island's area"
+          "description": "people; sets the island's area",
+          "unit": "people",
+          "format": "count"
         }
       ],
       "tags": [
@@ -91,12 +93,16 @@
         {
           "name": "men",
           "type": "number",
-          "description": "men in the group, people"
+          "description": "men in the group, people",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "women",
           "type": "number",
-          "description": "women in the group, people"
+          "description": "women in the group, people",
+          "unit": "people",
+          "format": "count"
         }
       ],
       "tags": [
@@ -137,7 +143,9 @@
         {
           "name": "ppm",
           "type": "number",
-          "description": "annual mean CO₂ mole fraction, parts per million"
+          "description": "annual mean CO₂ mole fraction, parts per million",
+          "unit": "ppm",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -188,12 +196,16 @@
         {
           "name": "heightM",
           "type": "number",
-          "description": "architectural height, metres"
+          "description": "architectural height, metres",
+          "unit": "m",
+          "format": "count"
         },
         {
           "name": "floors",
           "type": "number",
-          "description": "floors above ground"
+          "description": "floors above ground",
+          "unit": "floors",
+          "format": "count"
         },
         {
           "name": "built",
@@ -233,7 +245,9 @@
         {
           "name": "world.users",
           "type": "number",
-          "description": "internet users worldwide"
+          "description": "internet users worldwide",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "world.year",
@@ -248,7 +262,9 @@
         {
           "name": "countries[].users",
           "type": "number",
-          "description": "people using the internet"
+          "description": "people using the internet",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "countries[].year",
@@ -304,7 +320,9 @@
         {
           "name": "pm25",
           "type": "number",
-          "description": "population-weighted mean annual PM2.5 exposure, µg/m³"
+          "description": "population-weighted mean annual PM2.5 exposure, µg/m³",
+          "unit": "µg/m³",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -345,12 +363,16 @@
         {
           "name": "y1970",
           "type": "number",
-          "description": "children per woman in 1970"
+          "description": "children per woman in 1970",
+          "unit": "births per woman",
+          "format": "decimal"
         },
         {
           "name": "y2023",
           "type": "number",
-          "description": "children per woman in 2023"
+          "description": "children per woman in 2023",
+          "unit": "births per woman",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -396,17 +418,23 @@
         {
           "name": "gold",
           "type": "number",
-          "description": "gold medals"
+          "description": "gold medals",
+          "unit": "medals",
+          "format": "count"
         },
         {
           "name": "silver",
           "type": "number",
-          "description": "silver medals"
+          "description": "silver medals",
+          "unit": "medals",
+          "format": "count"
         },
         {
           "name": "bronze",
           "type": "number",
-          "description": "bronze medals"
+          "description": "bronze medals",
+          "unit": "medals",
+          "format": "count"
         }
       ],
       "tags": [
@@ -447,7 +475,9 @@
         {
           "name": "usd",
           "type": "number",
-          "description": "GDP per person, current US$"
+          "description": "GDP per person, current US$",
+          "unit": "USD",
+          "format": "currency"
         },
         {
           "name": "year",
@@ -492,7 +522,9 @@
         {
           "name": "world",
           "type": "number",
-          "description": "the world's total and per-person emissions, for the reference line"
+          "description": "the world's total and per-person emissions, for the reference line",
+          "unit": "tonnes",
+          "format": "compact"
         },
         {
           "name": "countries[].country",
@@ -502,12 +534,16 @@
         {
           "name": "countries[].total",
           "type": "number",
-          "description": "CO2 emitted, tonnes"
+          "description": "CO2 emitted, tonnes",
+          "unit": "tonnes",
+          "format": "compact"
         },
         {
           "name": "countries[].perPerson",
           "type": "number",
-          "description": "CO2 emitted per person, tonnes"
+          "description": "CO2 emitted per person, tonnes",
+          "unit": "tonnes",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -549,7 +585,9 @@
         {
           "name": "anomaly",
           "type": "number",
-          "description": "global mean surface temperature minus the 1951–1980 mean, °C"
+          "description": "global mean surface temperature minus the 1951–1980 mean, °C",
+          "unit": "°C",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -600,7 +638,9 @@
         {
           "name": "ha",
           "type": "number",
-          "description": "net change in forest area, hectares a year (negative is loss)"
+          "description": "net change in forest area, hectares a year (negative is loss)",
+          "unit": "hectares",
+          "format": "count"
         }
       ],
       "tags": [
@@ -641,12 +681,16 @@
         {
           "name": "women",
           "type": "number",
-          "description": "life expectancy at birth for women, years"
+          "description": "life expectancy at birth for women, years",
+          "unit": "years",
+          "format": "decimal"
         },
         {
           "name": "men",
           "type": "number",
-          "description": "life expectancy at birth for men, years"
+          "description": "life expectancy at birth for men, years",
+          "unit": "years",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -686,12 +730,16 @@
         {
           "name": "y1950",
           "type": "number",
-          "description": "the start value, years"
+          "description": "the start value, years",
+          "unit": "years",
+          "format": "decimal"
         },
         {
           "name": "y2023",
           "type": "number",
-          "description": "the end value, years"
+          "description": "the end value, years",
+          "unit": "years",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -730,12 +778,16 @@
         {
           "name": "india",
           "type": "number",
-          "description": "India's population, people"
+          "description": "India's population, people",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "china",
           "type": "number",
-          "description": "China's population, people"
+          "description": "China's population, people",
+          "unit": "people",
+          "format": "count"
         }
       ],
       "tags": [
@@ -781,22 +833,30 @@
         {
           "name": "gold",
           "type": "number",
-          "description": "gold medals; one flower each"
+          "description": "gold medals; one flower each",
+          "unit": "medals",
+          "format": "count"
         },
         {
           "name": "silver",
           "type": "number",
-          "description": "silver medals"
+          "description": "silver medals",
+          "unit": "medals",
+          "format": "count"
         },
         {
           "name": "bronze",
           "type": "number",
-          "description": "bronze medals"
+          "description": "bronze medals",
+          "unit": "medals",
+          "format": "count"
         },
         {
           "name": "total",
           "type": "number",
-          "description": "all medals; sets the plant's height"
+          "description": "all medals; sets the plant's height",
+          "unit": "medals",
+          "format": "count"
         }
       ],
       "tags": [
@@ -838,7 +898,9 @@
         {
           "name": "gravity",
           "type": "number",
-          "description": "surface gravity, m/s²"
+          "description": "surface gravity, m/s²",
+          "unit": "m/s²",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -879,17 +941,23 @@
         {
           "name": "solar",
           "type": "number",
-          "description": "solar electricity, TWh"
+          "description": "solar electricity, TWh",
+          "unit": "TWh",
+          "format": "count"
         },
         {
           "name": "wind",
           "type": "number",
-          "description": "wind electricity, TWh"
+          "description": "wind electricity, TWh",
+          "unit": "TWh",
+          "format": "count"
         },
         {
           "name": "hydro",
           "type": "number",
-          "description": "hydroelectricity, TWh"
+          "description": "hydroelectricity, TWh",
+          "unit": "TWh",
+          "format": "count"
         }
       ],
       "tags": [
@@ -930,7 +998,9 @@
         {
           "name": "users",
           "type": "number",
-          "description": "people who used the internet in the last three months, world"
+          "description": "people who used the internet in the last three months, world",
+          "unit": "people",
+          "format": "count"
         }
       ],
       "tags": [
@@ -971,7 +1041,9 @@
         {
           "name": "kg",
           "type": "number",
-          "description": "meat available for consumption, kg per person per year"
+          "description": "meat available for consumption, kg per person per year",
+          "unit": "kg",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -1017,7 +1089,9 @@
         {
           "name": "countries[].tonnes",
           "type": "number",
-          "description": "CO₂ emitted that year, tonnes; sets the tower's height"
+          "description": "CO₂ emitted that year, tonnes; sets the tower's height",
+          "unit": "tonnes",
+          "format": "count"
         }
       ],
       "tags": [
@@ -1054,7 +1128,9 @@
         {
           "name": "people",
           "type": "number",
-          "description": "laureates in the source with a known birth (people, not organisations)"
+          "description": "laureates in the source with a known birth (people, not organisations)",
+          "unit": "laureates",
+          "format": "count"
         },
         {
           "name": "rows",
@@ -1069,7 +1145,9 @@
         {
           "name": "prizes",
           "type": "number",
-          "description": "Nobel prizes won by people born there (a laureate with two prizes counts twice)"
+          "description": "Nobel prizes won by people born there (a laureate with two prizes counts twice)",
+          "unit": "prizes",
+          "format": "count"
         }
       ],
       "tags": [
@@ -1114,12 +1192,16 @@
         {
           "name": "low",
           "type": "number",
-          "description": "low end of the reported top speed, km/h"
+          "description": "low end of the reported top speed, km/h",
+          "unit": "km/h",
+          "format": "count"
         },
         {
           "name": "high",
           "type": "number",
-          "description": "high end of the reported top speed, km/h"
+          "description": "high end of the reported top speed, km/h",
+          "unit": "km/h",
+          "format": "count"
         }
       ],
       "tags": [
@@ -1160,37 +1242,51 @@
         {
           "name": "army",
           "type": "number",
-          "description": "average size of the army that month"
+          "description": "average size of the army that month",
+          "unit": "soldiers",
+          "format": "count"
         },
         {
           "name": "disease",
           "type": "number",
-          "description": "deaths from zymotic (preventable) disease"
+          "description": "deaths from zymotic (preventable) disease",
+          "unit": "deaths",
+          "format": "count"
         },
         {
           "name": "wounds",
           "type": "number",
-          "description": "deaths from wounds"
+          "description": "deaths from wounds",
+          "unit": "deaths",
+          "format": "count"
         },
         {
           "name": "other",
           "type": "number",
-          "description": "deaths from all other causes"
+          "description": "deaths from all other causes",
+          "unit": "deaths",
+          "format": "count"
         },
         {
           "name": "diseaseRate",
           "type": "number",
-          "description": "annual death rate from disease, per 1,000"
+          "description": "annual death rate from disease, per 1,000",
+          "unit": "per 1,000",
+          "format": "decimal"
         },
         {
           "name": "woundsRate",
           "type": "number",
-          "description": "annual death rate from wounds, per 1,000"
+          "description": "annual death rate from wounds, per 1,000",
+          "unit": "per 1,000",
+          "format": "decimal"
         },
         {
           "name": "otherRate",
           "type": "number",
-          "description": "annual death rate from other causes, per 1,000"
+          "description": "annual death rate from other causes, per 1,000",
+          "unit": "per 1,000",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -1231,7 +1327,9 @@
         {
           "name": "kgCO2e",
           "type": "number",
-          "description": "greenhouse gases per kilogram of food, kg CO2-equivalents"
+          "description": "greenhouse gases per kilogram of food, kg CO2-equivalents",
+          "unit": "kg CO₂e",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -1268,7 +1366,9 @@
         {
           "name": "world",
           "type": "number",
-          "description": "world production, tonnes"
+          "description": "world production, tonnes",
+          "unit": "tonnes",
+          "format": "count"
         },
         {
           "name": "year",
@@ -1288,7 +1388,9 @@
         {
           "name": "tonnes",
           "type": "number",
-          "description": "green coffee production, tonnes"
+          "description": "green coffee production, tonnes",
+          "unit": "tonnes",
+          "format": "count"
         }
       ],
       "tags": [
@@ -1329,7 +1431,9 @@
         {
           "name": "mm",
           "type": "number",
-          "description": "long-term average precipitation, mm per year"
+          "description": "long-term average precipitation, mm per year",
+          "unit": "mm",
+          "format": "count"
         },
         {
           "name": "year",
@@ -1375,7 +1479,9 @@
         {
           "name": "min",
           "type": "number",
-          "description": "lowest daily minimum temperature of 2024, °C"
+          "description": "lowest daily minimum temperature of 2024, °C",
+          "unit": "°C",
+          "format": "decimal"
         },
         {
           "name": "minDate",
@@ -1385,7 +1491,9 @@
         {
           "name": "max",
           "type": "number",
-          "description": "highest daily maximum temperature of 2024, °C"
+          "description": "highest daily maximum temperature of 2024, °C",
+          "unit": "°C",
+          "format": "decimal"
         },
         {
           "name": "maxDate",
@@ -1395,7 +1503,9 @@
         {
           "name": "mean",
           "type": "number",
-          "description": "mean of the daily mean temperatures in 2024, °C"
+          "description": "mean of the daily mean temperatures in 2024, °C",
+          "unit": "°C",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -1436,12 +1546,16 @@
         {
           "name": "mag",
           "type": "number",
-          "description": "moment magnitude"
+          "description": "moment magnitude",
+          "unit": "magnitude",
+          "format": "decimal"
         },
         {
           "name": "depth",
           "type": "number",
-          "description": "depth of the hypocentre, km"
+          "description": "depth of the hypocentre, km",
+          "unit": "km",
+          "format": "count"
         },
         {
           "name": "date",
@@ -1451,7 +1565,10 @@
         {
           "name": "tsunami",
           "type": "number",
-          "description": "USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami)"
+          "description": "USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami)",
+          "unit": "flag (0 or 1)",
+          "format": "count",
+          "fixed": true
         },
         {
           "name": "url",
@@ -1502,7 +1619,9 @@
         {
           "name": "women",
           "type": "number",
-          "description": "share of members of parliament (lower or single house) who are women, %"
+          "description": "share of members of parliament (lower or single house) who are women, %",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -1545,12 +1664,16 @@
         {
           "name": "y2010",
           "type": "number",
-          "description": "share of people online in 2010, %"
+          "description": "share of people online in 2010, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "latest",
           "type": "number",
-          "description": "share of people online in the latest year, %"
+          "description": "share of people online in the latest year, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "latestYear",
@@ -1595,7 +1718,9 @@
         {
           "name": "months",
           "type": "number",
-          "description": "twelve monthly rainfall totals, January to December, mm"
+          "description": "twelve monthly rainfall totals, January to December, mm",
+          "unit": "mm",
+          "format": "count"
         }
       ],
       "tags": [
@@ -1637,7 +1762,9 @@
         {
           "name": "share",
           "type": "number",
-          "description": "share of electricity from renewables, %"
+          "description": "share of electricity from renewables, %",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -1683,17 +1810,23 @@
         {
           "name": "regions[].change",
           "type": "number",
-          "description": "average change since 1970, %"
+          "description": "average change since 1970, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "regions[].low",
           "type": "number",
-          "description": "lower end of the confidence interval, %"
+          "description": "lower end of the confidence interval, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "regions[].high",
           "type": "number",
-          "description": "upper end of the confidence interval, %"
+          "description": "upper end of the confidence interval, %",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -1735,12 +1868,16 @@
         {
           "name": "y2013",
           "type": "number",
-          "description": "population in 2013, people"
+          "description": "population in 2013, people",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "y2023",
           "type": "number",
-          "description": "population in 2023, people"
+          "description": "population in 2023, people",
+          "unit": "people",
+          "format": "count"
         }
       ],
       "tags": [
@@ -1785,12 +1922,16 @@
         {
           "name": "tele, jury",
           "type": "number",
-          "description": "matrix[row][column]: points given, 0 to 12"
+          "description": "matrix[row][column]: points given, 0 to 12",
+          "unit": "points",
+          "format": "count"
         },
         {
           "name": "totals",
           "type": "number",
-          "description": "each finalist's jury, televote and total points"
+          "description": "each finalist's jury, televote and total points",
+          "unit": "points",
+          "format": "count"
         }
       ],
       "tags": [
@@ -1841,7 +1982,9 @@
         {
           "name": "countries[].twh2024",
           "type": "number",
-          "description": "electricity generated in 2024, terawatt-hours"
+          "description": "electricity generated in 2024, terawatt-hours",
+          "unit": "TWh",
+          "format": "count"
         },
         {
           "name": "countries[].y2000, y2012, y2024",
@@ -1957,7 +2100,9 @@
         {
           "name": "crops[].worldTonnes",
           "type": "number",
-          "description": "world production, tonnes"
+          "description": "world production, tonnes",
+          "unit": "tonnes",
+          "format": "count"
         },
         {
           "name": "links[].crop",
@@ -1972,7 +2117,9 @@
         {
           "name": "links[].tonnes",
           "type": "number",
-          "description": "tonnes that country produced"
+          "description": "tonnes that country produced",
+          "unit": "tonnes",
+          "format": "count"
         }
       ],
       "tags": [
@@ -2013,12 +2160,16 @@
         {
           "name": "matrix",
           "type": "number",
-          "description": "matrix[i][j]: laureates born in group i and affiliated with group j when awarded"
+          "description": "matrix[i][j]: laureates born in group i and affiliated with group j when awarded",
+          "unit": "laureates",
+          "format": "count"
         },
         {
           "name": "laureates",
           "type": "number",
-          "description": "laureates counted"
+          "description": "laureates counted",
+          "unit": "laureates",
+          "format": "count"
         },
         {
           "name": "years",
@@ -2111,17 +2262,24 @@
         {
           "name": "decades[].births",
           "type": "number",
-          "description": "people born in the decade (in)"
+          "description": "people born in the decade (in)",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "decades[].deaths",
           "type": "number",
-          "description": "people who died in the decade (out)"
+          "description": "people who died in the decade (out)",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "decades[].projectedYears",
           "type": "number",
-          "description": "how many of the decade's years are projections"
+          "description": "how many of the decade's years are projections",
+          "unit": "years",
+          "format": "count",
+          "fixed": true
         },
         {
           "name": "lastEstimate",
@@ -2178,12 +2336,16 @@
         {
           "name": "nodes[].population",
           "type": "number",
-          "description": "people, 2024 (null where the World Bank has no figure)"
+          "description": "people, 2024 (null where the World Bank has no figure)",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "nodes[].borders",
           "type": "number",
-          "description": "number of African land neighbours"
+          "description": "number of African land neighbours",
+          "unit": "neighbours",
+          "format": "count"
         },
         {
           "name": "links",
@@ -2229,7 +2391,9 @@
         {
           "name": "stages[].count",
           "type": "number",
-          "description": "signals that reached it"
+          "description": "signals that reached it",
+          "unit": "signals",
+          "format": "count"
         },
         {
           "name": "stages[].detail",
@@ -2249,17 +2413,26 @@
         {
           "name": "planets[].radius",
           "type": "number",
-          "description": "radius, Earth = 1"
+          "description": "radius, Earth = 1",
+          "unit": "× Earth",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "planets[].insolation",
           "type": "number",
-          "description": "sunlight received, Earth = 1"
+          "description": "sunlight received, Earth = 1",
+          "unit": "× Earth",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "planets[].periodDays",
           "type": "number",
-          "description": "length of its year, days"
+          "description": "length of its year, days",
+          "unit": "days",
+          "format": "decimal",
+          "fixed": true
         }
       ],
       "tags": [
@@ -2409,7 +2582,9 @@
         {
           "name": "incomingWm2",
           "type": "number",
-          "description": "average sunlight at the top of the atmosphere, watts per square metre"
+          "description": "average sunlight at the top of the atmosphere, watts per square metre",
+          "unit": "W/m²",
+          "format": "decimal"
         },
         {
           "name": "routes[].label",
@@ -2419,7 +2594,9 @@
         {
           "name": "routes[].share",
           "type": "number",
-          "description": "percent of incoming sunlight taking it; one dot each"
+          "description": "percent of incoming sunlight taking it; one dot each",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "routes[].path",
@@ -2476,22 +2653,30 @@
         {
           "name": "regions[].mismanaged",
           "type": "number",
-          "description": "littered or mismanaged, million tonnes"
+          "description": "littered or mismanaged, million tonnes",
+          "unit": "million tonnes",
+          "format": "decimal"
         },
         {
           "name": "regions[].landfilled",
           "type": "number",
-          "description": "sent to landfill, million tonnes"
+          "description": "sent to landfill, million tonnes",
+          "unit": "million tonnes",
+          "format": "decimal"
         },
         {
           "name": "regions[].incinerated",
           "type": "number",
-          "description": "incinerated, million tonnes"
+          "description": "incinerated, million tonnes",
+          "unit": "million tonnes",
+          "format": "decimal"
         },
         {
           "name": "regions[].recycled",
           "type": "number",
-          "description": "recycled, million tonnes"
+          "description": "recycled, million tonnes",
+          "unit": "million tonnes",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -2542,7 +2727,9 @@
         {
           "name": "branches[].tonnes",
           "type": "number",
-          "description": "emissions, tonnes of CO₂-equivalent; sets the channel's width"
+          "description": "emissions, tonnes of CO₂-equivalent; sets the channel's width",
+          "unit": "tonnes",
+          "format": "count"
         }
       ],
       "tags": [
@@ -2600,7 +2787,9 @@
         {
           "name": "countries[].<source>",
           "type": "number",
-          "description": "terawatt-hours generated from that source in that country"
+          "description": "terawatt-hours generated from that source in that country",
+          "unit": "TWh",
+          "format": "count"
         }
       ],
       "tags": [
@@ -2646,12 +2835,16 @@
         {
           "name": "days",
           "type": "number",
-          "description": "days in each state"
+          "description": "days in each state",
+          "unit": "days",
+          "format": "count"
         },
         {
           "name": "counts",
           "type": "number",
-          "description": "counts[a][b]: days in state a followed by a day in state b"
+          "description": "counts[a][b]: days in state a followed by a day in state b",
+          "unit": "days",
+          "format": "count"
         },
         {
           "name": "years",
@@ -2702,7 +2895,9 @@
         {
           "name": "people",
           "type": "number",
-          "description": "population"
+          "description": "population",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "year",
@@ -2799,12 +2994,17 @@
         {
           "name": "months",
           "type": "number",
-          "description": "a leaf's 12 monthly mean temperatures in 2024, °C"
+          "description": "a leaf's 12 monthly mean temperatures in 2024, °C",
+          "unit": "°C",
+          "format": "decimal"
         },
         {
           "name": "height",
           "type": "number",
-          "description": "an inner node: the average distance between the two groups it joins"
+          "description": "an inner node: the average distance between the two groups it joins",
+          "unit": "°C",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "children",
@@ -2855,7 +3055,9 @@
         {
           "name": "continents[].children[].mix",
           "type": "number",
-          "description": "electricity by source (Coal, Gas, Hydro, Nuclear, Wind and solar, Other), TWh"
+          "description": "electricity by source (Coal, Gas, Hydro, Nuclear, Wind and solar, Other), TWh",
+          "unit": "TWh",
+          "format": "count"
         },
         {
           "name": "year",
@@ -2903,7 +3105,9 @@
         {
           "name": "value",
           "type": "number",
-          "description": "a family's number of living species"
+          "description": "a family's number of living species",
+          "unit": "species",
+          "format": "count"
         },
         {
           "name": "children",
@@ -2954,12 +3158,16 @@
         {
           "name": "usd",
           "type": "number",
-          "description": "GDP, billion current US dollars"
+          "description": "GDP, billion current US dollars",
+          "unit": "billion USD",
+          "format": "count"
         },
         {
           "name": "worldBn",
           "type": "number",
-          "description": "world GDP, billion US dollars"
+          "description": "world GDP, billion US dollars",
+          "unit": "billion USD",
+          "format": "count"
         }
       ],
       "tags": [
@@ -3006,7 +3214,9 @@
         {
           "name": "docs",
           "type": "number",
-          "description": "Federal Register documents in 2025 that list this unit"
+          "description": "Federal Register documents in 2025 that list this unit",
+          "unit": "documents",
+          "format": "count"
         },
         {
           "name": "children",
@@ -3058,7 +3268,9 @@
         {
           "name": "value",
           "type": "number",
-          "description": "a genus's number of living species"
+          "description": "a genus's number of living species",
+          "unit": "species",
+          "format": "count"
         },
         {
           "name": "example",
@@ -3115,7 +3327,9 @@
         {
           "name": "km2",
           "type": "number",
-          "description": "forest area, square kilometres"
+          "description": "forest area, square kilometres",
+          "unit": "km²",
+          "format": "count"
         },
         {
           "name": "year",
@@ -3163,7 +3377,9 @@
         {
           "name": "value",
           "type": "number",
-          "description": "a country's CO2 emissions, million tonnes"
+          "description": "a country's CO2 emissions, million tonnes",
+          "unit": "million tonnes",
+          "format": "decimal"
         },
         {
           "name": "children",
@@ -3214,12 +3430,16 @@
         {
           "name": "gdp",
           "type": "number",
-          "description": "GDP per person, PPP, constant 2021 international $"
+          "description": "GDP per person, PPP, constant 2021 international $",
+          "unit": "USD",
+          "format": "currency"
         },
         {
           "name": "co2",
           "type": "number",
-          "description": "CO2 per person, tonnes"
+          "description": "CO2 per person, tonnes",
+          "unit": "tonnes",
+          "format": "count"
         }
       ],
       "tags": [
@@ -3261,7 +3481,9 @@
         {
           "name": "mag",
           "type": "number",
-          "description": "moment magnitude"
+          "description": "moment magnitude",
+          "unit": "magnitude",
+          "format": "decimal"
         },
         {
           "name": "date",
@@ -3271,17 +3493,25 @@
         {
           "name": "lon",
           "type": "number",
-          "description": "longitude"
+          "description": "longitude",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "lat",
           "type": "number",
-          "description": "latitude"
+          "description": "latitude",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "depth",
           "type": "number",
-          "description": "depth, km"
+          "description": "depth, km",
+          "unit": "km",
+          "format": "count"
         }
       ],
       "tags": [
@@ -3317,7 +3547,9 @@
         {
           "name": "world",
           "type": "number",
-          "description": "world production, tonnes"
+          "description": "world production, tonnes",
+          "unit": "tonnes",
+          "format": "count"
         },
         {
           "name": "rows.id",
@@ -3332,7 +3564,9 @@
         {
           "name": "rows.t",
           "type": "number",
-          "description": "green coffee produced, tonnes"
+          "description": "green coffee produced, tonnes",
+          "unit": "tonnes",
+          "format": "count"
         }
       ],
       "tags": [
@@ -3378,7 +3612,9 @@
         {
           "name": "twh",
           "type": "number",
-          "description": "solar generation, TWh"
+          "description": "solar generation, TWh",
+          "unit": "TWh",
+          "format": "count"
         }
       ],
       "tags": [
@@ -3424,7 +3660,9 @@
         {
           "name": "t",
           "type": "number",
-          "description": "CO2 emitted in 2024, tonnes"
+          "description": "CO2 emitted in 2024, tonnes",
+          "unit": "tonnes",
+          "format": "count"
         }
       ],
       "tags": [
@@ -3470,22 +3708,32 @@
         {
           "name": "quakes[].mag",
           "type": "number",
-          "description": "magnitude"
+          "description": "magnitude",
+          "unit": "magnitude",
+          "format": "decimal"
         },
         {
           "name": "quakes[].lon",
           "type": "number",
-          "description": "longitude, degrees"
+          "description": "longitude, degrees",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "quakes[].lat",
           "type": "number",
-          "description": "latitude, degrees"
+          "description": "latitude, degrees",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "quakes[].depth",
           "type": "number",
-          "description": "depth, km"
+          "description": "depth, km",
+          "unit": "km",
+          "format": "count"
         },
         {
           "name": "quakes[].date",
@@ -3536,7 +3784,10 @@
         {
           "name": "routes.rank",
           "type": "number",
-          "description": "rank within its list"
+          "description": "rank within its list",
+          "unit": "rank",
+          "format": "count",
+          "fixed": true
         },
         {
           "name": "routes.a",
@@ -3551,7 +3802,9 @@
         {
           "name": "routes.seats",
           "type": "number",
-          "description": "scheduled seats both ways, 2025"
+          "description": "scheduled seats both ways, 2025",
+          "unit": "seats",
+          "format": "count"
         }
       ],
       "tags": [
@@ -3587,17 +3840,25 @@
         {
           "name": "[0]",
           "type": "number",
-          "description": "longitude"
+          "description": "longitude",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "[1]",
           "type": "number",
-          "description": "latitude"
+          "description": "latitude",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "[2]",
           "type": "number",
-          "description": "magnitude"
+          "description": "magnitude",
+          "unit": "magnitude",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -3648,7 +3909,9 @@
         {
           "name": "rows.v",
           "type": "number",
-          "description": "share of adults obese per year, %"
+          "description": "share of adults obese per year, %",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -3699,7 +3962,9 @@
         {
           "name": "population",
           "type": "number",
-          "description": "people, 2023"
+          "description": "people, 2023",
+          "unit": "people",
+          "format": "count"
         }
       ],
       "tags": [
@@ -3745,7 +4010,10 @@
         {
           "name": "pts",
           "type": "number",
-          "description": "track points: [longitude, latitude, wind in knots, yyyymmdd]"
+          "description": "track points: [longitude, latitude, wind in knots, yyyymmdd]",
+          "unit": "° and knots",
+          "format": "decimal",
+          "fixed": true
         }
       ],
       "tags": [
@@ -3792,12 +4060,16 @@
         {
           "name": "quakes[].mag",
           "type": "number",
-          "description": "magnitude"
+          "description": "magnitude",
+          "unit": "magnitude",
+          "format": "decimal"
         },
         {
           "name": "quakes[].depth",
           "type": "number",
-          "description": "depth, km"
+          "description": "depth, km",
+          "unit": "km",
+          "format": "count"
         },
         {
           "name": "quakes[].place",
@@ -3807,12 +4079,18 @@
         {
           "name": "quakes[].lat",
           "type": "number",
-          "description": "latitude"
+          "description": "latitude",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "quakes[].lon",
           "type": "number",
-          "description": "longitude"
+          "description": "longitude",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         }
       ],
       "tags": [
@@ -3864,7 +4142,9 @@
         {
           "name": "rows.v",
           "type": "number",
-          "description": "share online in each year, % (null when missing)"
+          "description": "share online in each year, % (null when missing)",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -3909,22 +4189,32 @@
         {
           "name": "p2025",
           "type": "number",
-          "description": "1 July 2025 estimate, people"
+          "description": "1 July 2025 estimate, people",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "p2020",
           "type": "number",
-          "description": "2020 census, people"
+          "description": "2020 census, people",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "lat",
           "type": "number",
-          "description": "latitude"
+          "description": "latitude",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "lon",
           "type": "number",
-          "description": "longitude"
+          "description": "longitude",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         }
       ],
       "tags": [
@@ -3969,7 +4259,9 @@
         {
           "name": "v",
           "type": "number",
-          "description": "temperature anomaly, °C"
+          "description": "temperature anomaly, °C",
+          "unit": "°C",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -4016,17 +4308,23 @@
         {
           "name": "p2020",
           "type": "number",
-          "description": "April 2020 estimates base, people"
+          "description": "April 2020 estimates base, people",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "p2024",
           "type": "number",
-          "description": "1 July 2024 estimate, people"
+          "description": "1 July 2024 estimate, people",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "pct",
           "type": "number",
-          "description": "change, %"
+          "description": "change, %",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -4072,12 +4370,16 @@
         {
           "name": "mig",
           "type": "number",
-          "description": "net domestic migration, people, April 2020 to July 2024"
+          "description": "net domestic migration, people, April 2020 to July 2024",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "per1000",
           "type": "number",
-          "description": "the same per 1,000 residents of 2020"
+          "description": "the same per 1,000 residents of 2020",
+          "unit": "per 1,000",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -4128,17 +4430,25 @@
         {
           "name": "countries[].score",
           "type": "number",
-          "description": "life satisfaction, 0–10 (Cantril ladder)"
+          "description": "life satisfaction, 0–10 (Cantril ladder)",
+          "unit": "points (0–10)",
+          "format": "decimal"
         },
         {
           "name": "countries[].lon",
           "type": "number",
-          "description": "longitude of the country's main landmass centroid"
+          "description": "longitude of the country's main landmass centroid",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "countries[].lat",
           "type": "number",
-          "description": "latitude of the country's main landmass centroid"
+          "description": "latitude of the country's main landmass centroid",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         }
       ],
       "tags": [
@@ -4190,7 +4500,9 @@
         {
           "name": "v",
           "type": "number",
-          "description": "renewables' share of electricity, %"
+          "description": "renewables' share of electricity, %",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -4242,17 +4554,25 @@
         {
           "name": "v",
           "type": "number",
-          "description": "median age, years"
+          "description": "median age, years",
+          "unit": "years",
+          "format": "decimal"
         },
         {
           "name": "lon",
           "type": "number",
-          "description": "centre longitude, places the tile"
+          "description": "centre longitude, places the tile",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "lat",
           "type": "number",
-          "description": "centre latitude, places the tile"
+          "description": "centre latitude, places the tile",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         }
       ],
       "tags": [
@@ -4298,12 +4618,16 @@
         {
           "name": "years[].fossil",
           "type": "number",
-          "description": "share of electricity from coal, gas and oil, %"
+          "description": "share of electricity from coal, gas and oil, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "years[].lowCarbon",
           "type": "number",
-          "description": "share of electricity from renewables and nuclear, %"
+          "description": "share of electricity from renewables and nuclear, %",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -4344,12 +4668,16 @@
         {
           "name": "then",
           "type": "number",
-          "description": "production in 1961, tonnes"
+          "description": "production in 1961, tonnes",
+          "unit": "tonnes",
+          "format": "count"
         },
         {
           "name": "now",
           "type": "number",
-          "description": "production in 2024, tonnes"
+          "description": "production in 2024, tonnes",
+          "unit": "tonnes",
+          "format": "count"
         }
       ],
       "tags": [
@@ -4391,17 +4719,23 @@
         {
           "name": "women",
           "type": "number",
-          "description": "prizes to women that decade"
+          "description": "prizes to women that decade",
+          "unit": "prizes",
+          "format": "count"
         },
         {
           "name": "prizes",
           "type": "number",
-          "description": "prizes to people that decade"
+          "description": "prizes to people that decade",
+          "unit": "prizes",
+          "format": "count"
         },
         {
           "name": "all",
           "type": "number",
-          "description": "the same two counts over every year"
+          "description": "the same two counts over every year",
+          "unit": "prizes",
+          "format": "count"
         },
         {
           "name": "through",
@@ -4449,12 +4783,16 @@
         {
           "name": "women",
           "type": "number",
-          "description": "prizes awarded to women"
+          "description": "prizes awarded to women",
+          "unit": "prizes",
+          "format": "count"
         },
         {
           "name": "men",
           "type": "number",
-          "description": "prizes awarded to men"
+          "description": "prizes awarded to men",
+          "unit": "prizes",
+          "format": "count"
         },
         {
           "name": "through",
@@ -4507,7 +4845,9 @@
         {
           "name": "sources[].share",
           "type": "number",
-          "description": "share of world electricity generation, %; sets the territory's area"
+          "description": "share of world electricity generation, %; sets the territory's area",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -4547,19 +4887,21 @@
           "description": "World Bank income groups, poorest first"
         },
         {
-          "name": "countries[0]",
+          "name": "countries[][0]",
           "type": "place",
           "description": "country"
         },
         {
-          "name": "countries[1]",
+          "name": "countries[][1]",
           "type": "id",
           "description": "index into groups"
         },
         {
-          "name": "countries[2]",
+          "name": "countries[][2]",
           "type": "number",
-          "description": "population"
+          "description": "population",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "year",
@@ -4605,32 +4947,44 @@
         {
           "name": "Coal",
           "type": "number",
-          "description": "electricity from coal, TWh"
+          "description": "electricity from coal, TWh",
+          "unit": "TWh",
+          "format": "count"
         },
         {
           "name": "Gas",
           "type": "number",
-          "description": "electricity from gas, TWh"
+          "description": "electricity from gas, TWh",
+          "unit": "TWh",
+          "format": "count"
         },
         {
           "name": "Hydro",
           "type": "number",
-          "description": "electricity from hydropower, TWh"
+          "description": "electricity from hydropower, TWh",
+          "unit": "TWh",
+          "format": "count"
         },
         {
           "name": "Nuclear",
           "type": "number",
-          "description": "electricity from nuclear, TWh"
+          "description": "electricity from nuclear, TWh",
+          "unit": "TWh",
+          "format": "count"
         },
         {
           "name": "Wind and solar",
           "type": "number",
-          "description": "electricity from wind and solar, TWh"
+          "description": "electricity from wind and solar, TWh",
+          "unit": "TWh",
+          "format": "count"
         },
         {
           "name": "Other",
           "type": "number",
-          "description": "oil, bioenergy and other renewables, TWh"
+          "description": "oil, bioenergy and other renewables, TWh",
+          "unit": "TWh",
+          "format": "count"
         }
       ],
       "tags": [
@@ -4673,12 +5027,16 @@
         {
           "name": "km3",
           "type": "number",
-          "description": "water volume, cubic kilometres"
+          "description": "water volume, cubic kilometres",
+          "unit": "km³",
+          "format": "count"
         },
         {
           "name": "otherKm3",
           "type": "number",
-          "description": "the volume in this square that is not in the next one"
+          "description": "the volume in this square that is not in the next one",
+          "unit": "km³",
+          "format": "count"
         },
         {
           "name": "otherNote",
@@ -4725,12 +5083,16 @@
         {
           "name": "seats",
           "type": "number",
-          "description": "seats won"
+          "description": "seats won",
+          "unit": "seats",
+          "format": "count"
         },
         {
           "name": "votes",
           "type": "number",
-          "description": "votes won"
+          "description": "votes won",
+          "unit": "votes",
+          "format": "count"
         },
         {
           "name": "members",
@@ -4740,7 +5102,9 @@
         {
           "name": "votesCast",
           "type": "number",
-          "description": "all votes cast, for vote shares"
+          "description": "all votes cast, for vote shares",
+          "unit": "votes",
+          "format": "count"
         }
       ],
       "tags": [
@@ -4839,7 +5203,9 @@
         {
           "name": "world",
           "type": "number",
-          "description": "objects launched worldwide that year"
+          "description": "objects launched worldwide that year",
+          "unit": "objects",
+          "format": "count"
         },
         {
           "name": "groups[].name",
@@ -4849,7 +5215,9 @@
         {
           "name": "groups[].objects",
           "type": "number",
-          "description": "objects launched"
+          "description": "objects launched",
+          "unit": "objects",
+          "format": "count"
         },
         {
           "name": "past[].year",
@@ -4859,7 +5227,9 @@
         {
           "name": "past[].world",
           "type": "number",
-          "description": "objects launched worldwide"
+          "description": "objects launched worldwide",
+          "unit": "objects",
+          "format": "count"
         }
       ],
       "tags": [
@@ -4900,7 +5270,10 @@
         {
           "name": "share",
           "type": "number",
-          "description": "people using the internet, % of population"
+          "description": "people using the internet, % of population",
+          "unit": "%",
+          "format": "percent",
+          "percentOnly": true
         }
       ],
       "tags": [
@@ -4942,7 +5315,9 @@
         {
           "name": "tonnes",
           "type": "number",
-          "description": "emissions, tonnes of CO₂ equivalent"
+          "description": "emissions, tonnes of CO₂ equivalent",
+          "unit": "tonnes",
+          "format": "count"
         },
         {
           "name": "year",
@@ -4995,7 +5370,9 @@
         {
           "name": "fates[].tonnes",
           "type": "number",
-          "description": "tonnes of plastic waste"
+          "description": "tonnes of plastic waste",
+          "unit": "tonnes",
+          "format": "count"
         }
       ],
       "tags": [
@@ -5042,7 +5419,9 @@
         {
           "name": "places[].shares",
           "type": "number",
-          "description": "solar share of electricity, %, one per year"
+          "description": "solar share of electricity, %, one per year",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -5089,7 +5468,9 @@
         {
           "name": "parts[].objects",
           "type": "number",
-          "description": "objects launched into space (satellites, probes, crewed spacecraft)"
+          "description": "objects launched into space (satellites, probes, crewed spacecraft)",
+          "unit": "objects",
+          "format": "count"
         }
       ],
       "tags": [
@@ -5136,12 +5517,16 @@
         {
           "name": "survived",
           "type": "number",
-          "description": "people who survived"
+          "description": "people who survived",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "died",
           "type": "number",
-          "description": "people who died"
+          "description": "people who died",
+          "unit": "people",
+          "format": "count"
         }
       ],
       "tags": [
@@ -5183,7 +5568,9 @@
         {
           "name": "tonnes",
           "type": "number",
-          "description": "plastic waste, tonnes"
+          "description": "plastic waste, tonnes",
+          "unit": "tonnes",
+          "format": "count"
         },
         {
           "name": "year",
@@ -5234,17 +5621,23 @@
         {
           "name": "gold",
           "type": "number",
-          "description": "gold medals"
+          "description": "gold medals",
+          "unit": "medals",
+          "format": "count"
         },
         {
           "name": "silver",
           "type": "number",
-          "description": "silver medals"
+          "description": "silver medals",
+          "unit": "medals",
+          "format": "count"
         },
         {
           "name": "bronze",
           "type": "number",
-          "description": "bronze medals"
+          "description": "bronze medals",
+          "unit": "medals",
+          "format": "count"
         }
       ],
       "tags": [
@@ -5290,12 +5683,24 @@
         {
           "name": "tonnes",
           "type": "number",
-          "description": "CO₂ emitted, tonnes"
+          "description": "CO₂ emitted, tonnes",
+          "unit": "tonnes",
+          "format": "count"
+        },
+        {
+          "name": "world",
+          "type": "number",
+          "description": "the world total the shares are of",
+          "unit": "tonnes",
+          "format": "count"
         },
         {
           "name": "count",
           "type": "number",
-          "description": "how many countries a folded tile holds"
+          "description": "how many countries a folded tile holds",
+          "unit": "countries",
+          "format": "count",
+          "fixed": true
         }
       ],
       "tags": [
@@ -5337,12 +5742,16 @@
         {
           "name": "mag",
           "type": "number",
-          "description": "magnitude"
+          "description": "magnitude",
+          "unit": "magnitude",
+          "format": "decimal"
         },
         {
           "name": "depth",
           "type": "number",
-          "description": "depth of the source, km"
+          "description": "depth of the source, km",
+          "unit": "km",
+          "format": "count"
         },
         {
           "name": "date",
@@ -5352,7 +5761,10 @@
         {
           "name": "tsunami",
           "type": "number",
-          "description": "1 when a tsunami alert flag was set"
+          "description": "1 when a tsunami alert flag was set",
+          "unit": "flag (0 or 1)",
+          "format": "count",
+          "fixed": true
         }
       ],
       "tags": [
@@ -5399,7 +5811,9 @@
         {
           "name": "kcal",
           "type": "number",
-          "description": "calories available per person per day"
+          "description": "calories available per person per day",
+          "unit": "kcal per person per day",
+          "format": "count"
         },
         {
           "name": "year",
@@ -5447,7 +5861,9 @@
         {
           "name": "people",
           "type": "number",
-          "description": "population, people"
+          "description": "population, people",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "year",
@@ -5498,17 +5914,23 @@
         {
           "name": "fertility",
           "type": "number",
-          "description": "children per woman (total fertility rate)"
+          "description": "children per woman (total fertility rate)",
+          "unit": "births per woman",
+          "format": "decimal"
         },
         {
           "name": "lifeExp",
           "type": "number",
-          "description": "life expectancy at birth, years"
+          "description": "life expectancy at birth, years",
+          "unit": "years",
+          "format": "decimal"
         },
         {
           "name": "population",
           "type": "number",
-          "description": "people; sets the bubble's area"
+          "description": "people; sets the bubble's area",
+          "unit": "people",
+          "format": "count"
         }
       ],
       "tags": [
@@ -5549,7 +5971,9 @@
         {
           "name": "happiness",
           "type": "number",
-          "description": "average life evaluation, 0 to 10 (Cantril ladder)"
+          "description": "average life evaluation, 0 to 10 (Cantril ladder)",
+          "unit": "points (0–10)",
+          "format": "decimal"
         },
         {
           "name": "happinessYear",
@@ -5559,7 +5983,9 @@
         {
           "name": "lifeExpectancy",
           "type": "number",
-          "description": "life expectancy at birth, years"
+          "description": "life expectancy at birth, years",
+          "unit": "years",
+          "format": "decimal"
         },
         {
           "name": "lifeYear",
@@ -5569,7 +5995,9 @@
         {
           "name": "gdpPerCapita",
           "type": "number",
-          "description": "GDP per person, international $ at 2021 prices (PPP)"
+          "description": "GDP per person, international $ at 2021 prices (PPP)",
+          "unit": "USD",
+          "format": "currency"
         },
         {
           "name": "gdpYear",
@@ -5615,12 +6043,16 @@
         {
           "name": "ppm",
           "type": "number",
-          "description": "annual mean CO2 at Mauna Loa, parts per million"
+          "description": "annual mean CO2 at Mauna Loa, parts per million",
+          "unit": "ppm",
+          "format": "decimal"
         },
         {
           "name": "anomaly",
           "type": "number",
-          "description": "global mean near-surface temperature vs 1861–1890, °C"
+          "description": "global mean near-surface temperature vs 1861–1890, °C",
+          "unit": "°C",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -5676,22 +6108,34 @@
         {
           "name": "stars[].ra",
           "type": "number",
-          "description": "right ascension, degrees"
+          "description": "right ascension, degrees",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "stars[].dec",
           "type": "number",
-          "description": "declination, degrees"
+          "description": "declination, degrees",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "stars[].mag",
           "type": "number",
-          "description": "apparent visual magnitude; lower is brighter; sets the dot's size"
+          "description": "apparent visual magnitude; lower is brighter; sets the dot's size",
+          "unit": "magnitude",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "stars[].bv",
           "type": "number",
-          "description": "B−V colour index"
+          "description": "B−V colour index",
+          "unit": "B−V index",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "lines[].con",
@@ -5742,42 +6186,58 @@
         {
           "name": "lifeExp",
           "type": "number",
-          "description": "life expectancy at birth, years"
+          "description": "life expectancy at birth, years",
+          "unit": "years",
+          "format": "decimal"
         },
         {
           "name": "infantMort",
           "type": "number",
-          "description": "infant deaths per 1,000 live births"
+          "description": "infant deaths per 1,000 live births",
+          "unit": "per 1,000 births",
+          "format": "decimal"
         },
         {
           "name": "fertility",
           "type": "number",
-          "description": "births per woman"
+          "description": "births per woman",
+          "unit": "births per woman",
+          "format": "decimal"
         },
         {
           "name": "gdp",
           "type": "number",
-          "description": "GDP per person, PPP, constant 2021 international $"
+          "description": "GDP per person, PPP, constant 2021 international $",
+          "unit": "USD",
+          "format": "currency"
         },
         {
           "name": "internet",
           "type": "number",
-          "description": "share of people using the internet, %"
+          "description": "share of people using the internet, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "electricity",
           "type": "number",
-          "description": "share of people with electricity, %"
+          "description": "share of people with electricity, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "urban",
           "type": "number",
-          "description": "share of people living in urban areas, %"
+          "description": "share of people living in urban areas, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "forest",
           "type": "number",
-          "description": "forest area as a share of land, %"
+          "description": "forest area as a share of land, %",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -5859,27 +6319,37 @@
         {
           "name": "diameterKm",
           "type": "number",
-          "description": "diameter, km"
+          "description": "diameter, km",
+          "unit": "km",
+          "format": "count"
         },
         {
           "name": "moons",
           "type": "number",
-          "description": "number of known moons"
+          "description": "number of known moons",
+          "unit": "moons",
+          "format": "count"
         },
         {
           "name": "dayHours",
           "type": "number",
-          "description": "length of a solar day, hours"
+          "description": "length of a solar day, hours",
+          "unit": "hours",
+          "format": "decimal"
         },
         {
           "name": "meanTempC",
           "type": "number",
-          "description": "mean temperature, °C"
+          "description": "mean temperature, °C",
+          "unit": "°C",
+          "format": "decimal"
         },
         {
           "name": "distanceFromSunMillionKm",
           "type": "number",
-          "description": "mean distance from the Sun, million km"
+          "description": "mean distance from the Sun, million km",
+          "unit": "million km",
+          "format": "decimal"
         },
         {
           "name": "rings",
@@ -5977,12 +6447,16 @@
         {
           "name": "men",
           "type": "number",
-          "description": "mean height of 18-year-old men, cm"
+          "description": "mean height of 18-year-old men, cm",
+          "unit": "cm",
+          "format": "decimal"
         },
         {
           "name": "women",
           "type": "number",
-          "description": "mean height of 18-year-old women, cm"
+          "description": "mean height of 18-year-old women, cm",
+          "unit": "cm",
+          "format": "decimal"
         },
         {
           "name": "year",
@@ -6070,22 +6544,34 @@
         {
           "name": "au",
           "type": "number",
-          "description": "orbit's semi-major axis, astronomical units; sets the ring"
+          "description": "orbit's semi-major axis, astronomical units; sets the ring",
+          "unit": "AU",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "radius",
           "type": "number",
-          "description": "planet radius, Earth radii; sets the dot"
+          "description": "planet radius, Earth radii; sets the dot",
+          "unit": "Earth radii",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "days",
           "type": "number",
-          "description": "orbital period, Earth days; sets the speed"
+          "description": "orbital period, Earth days; sets the speed",
+          "unit": "days",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "insolation",
           "type": "number",
-          "description": "starlight received, relative to Earth; sets the colour"
+          "description": "starlight received, relative to Earth; sets the colour",
+          "unit": "× Earth",
+          "format": "decimal",
+          "fixed": true
         }
       ],
       "tags": [
@@ -6127,47 +6613,65 @@
         {
           "name": "distance",
           "type": "number",
-          "description": "mean distance from the Sun, million km"
+          "description": "mean distance from the Sun, million km",
+          "unit": "million km",
+          "format": "decimal"
         },
         {
           "name": "diameter",
           "type": "number",
-          "description": "equatorial diameter, km"
+          "description": "equatorial diameter, km",
+          "unit": "km",
+          "format": "count"
         },
         {
           "name": "mass",
           "type": "number",
-          "description": "mass, 10^24 kg"
+          "description": "mass, 10^24 kg",
+          "unit": "× 10²⁴ kg",
+          "format": "decimal"
         },
         {
           "name": "density",
           "type": "number",
-          "description": "mean density, kg/m3"
+          "description": "mean density, kg/m3",
+          "unit": "kg/m³",
+          "format": "count"
         },
         {
           "name": "gravity",
           "type": "number",
-          "description": "surface gravity, m/s2"
+          "description": "surface gravity, m/s2",
+          "unit": "m/s²",
+          "format": "decimal"
         },
         {
           "name": "dayHours",
           "type": "number",
-          "description": "length of a day (sunrise to sunrise), hours"
+          "description": "length of a day (sunrise to sunrise), hours",
+          "unit": "hours",
+          "format": "decimal"
         },
         {
           "name": "yearDays",
           "type": "number",
-          "description": "orbital period, Earth days"
+          "description": "orbital period, Earth days",
+          "unit": "days",
+          "format": "decimal"
         },
         {
           "name": "temp",
           "type": "number",
-          "description": "mean temperature, °C"
+          "description": "mean temperature, °C",
+          "unit": "°C",
+          "format": "decimal"
         },
         {
           "name": "moons",
           "type": "number",
-          "description": "number of known moons"
+          "description": "number of known moons",
+          "unit": "moons",
+          "format": "count"
         }
       ],
       "tags": [
@@ -6208,12 +6712,16 @@
         {
           "name": "kwh",
           "type": "number",
-          "description": "electricity generated per person, kWh a year"
+          "description": "electricity generated per person, kWh a year",
+          "unit": "kWh",
+          "format": "count"
         },
         {
           "name": "lowCarbon",
           "type": "number",
-          "description": "share of electricity from nuclear and renewables, %"
+          "description": "share of electricity from nuclear and renewables, %",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -6259,37 +6767,51 @@
         {
           "name": "coal",
           "type": "number",
-          "description": "share of electricity from coal, %"
+          "description": "share of electricity from coal, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "gas",
           "type": "number",
-          "description": "share from gas, %"
+          "description": "share from gas, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "oil",
           "type": "number",
-          "description": "share from oil, %"
+          "description": "share from oil, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "nuclear",
           "type": "number",
-          "description": "share from nuclear, %"
+          "description": "share from nuclear, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "hydro",
           "type": "number",
-          "description": "share from hydropower, %"
+          "description": "share from hydropower, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "wind",
           "type": "number",
-          "description": "share from wind, %"
+          "description": "share from wind, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "solar",
           "type": "number",
-          "description": "share from solar, %"
+          "description": "share from solar, %",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -6335,12 +6857,16 @@
         {
           "name": "gdp",
           "type": "number",
-          "description": "GDP per person, international $ at 2021 prices (PPP)"
+          "description": "GDP per person, international $ at 2021 prices (PPP)",
+          "unit": "USD",
+          "format": "currency"
         },
         {
           "name": "co2",
           "type": "number",
-          "description": "fossil and industry CO2 emissions per person, tonnes"
+          "description": "fossil and industry CO2 emissions per person, tonnes",
+          "unit": "tonnes",
+          "format": "count"
         }
       ],
       "tags": [
@@ -6381,27 +6907,37 @@
         {
           "name": "gdp",
           "type": "number",
-          "description": "GDP per person, PPP, constant 2021 international $"
+          "description": "GDP per person, PPP, constant 2021 international $",
+          "unit": "USD",
+          "format": "currency"
         },
         {
           "name": "electricity",
           "type": "number",
-          "description": "share of people with electricity, %"
+          "description": "share of people with electricity, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "internet",
           "type": "number",
-          "description": "share of people using the internet, %"
+          "description": "share of people using the internet, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "lifeExp",
           "type": "number",
-          "description": "life expectancy at birth, years"
+          "description": "life expectancy at birth, years",
+          "unit": "years",
+          "format": "decimal"
         },
         {
           "name": "fertility",
           "type": "number",
-          "description": "births per woman"
+          "description": "births per woman",
+          "unit": "births per woman",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -6447,12 +6983,16 @@
         {
           "name": "gdp",
           "type": "number",
-          "description": "GDP per person, international $ at 2021 prices (PPP)"
+          "description": "GDP per person, international $ at 2021 prices (PPP)",
+          "unit": "USD",
+          "format": "currency"
         },
         {
           "name": "meat",
           "type": "number",
-          "description": "meat available for eating per person, kg a year"
+          "description": "meat available for eating per person, kg a year",
+          "unit": "kg",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -6489,7 +7029,9 @@
         {
           "name": "total",
           "type": "number",
-          "description": "confirmed planets in the archive"
+          "description": "confirmed planets in the archive",
+          "unit": "planets",
+          "format": "count"
         },
         {
           "name": "sets",
@@ -6540,17 +7082,23 @@
         {
           "name": "births",
           "type": "number",
-          "description": "babies born in the world that year"
+          "description": "babies born in the world that year",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "deaths",
           "type": "number",
-          "description": "deaths in the world that year"
+          "description": "deaths in the world that year",
+          "unit": "people",
+          "format": "count"
         },
         {
           "name": "history",
           "type": "number",
-          "description": "births and deaths by decade since 1950, for the small chart"
+          "description": "births and deaths by decade since 1950, for the small chart",
+          "unit": "people",
+          "format": "count"
         }
       ],
       "tags": [
@@ -6596,12 +7144,16 @@
         {
           "name": "tonnesEach",
           "type": "number",
-          "description": "tonnes of CO₂ (or CO₂-equivalent) per unit, from the EPA"
+          "description": "tonnes of CO₂ (or CO₂-equivalent) per unit, from the EPA",
+          "unit": "tonnes CO₂",
+          "format": "decimal"
         },
         {
           "name": "perTonne",
           "type": "number",
-          "description": "units per tonne of CO₂ (1 ÷ tonnesEach)"
+          "description": "units per tonne of CO₂ (1 ÷ tonnesEach)",
+          "unit": "per tonne",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -6643,7 +7195,9 @@
         {
           "name": "fromSun",
           "type": "number",
-          "description": "mean distance from the Sun, million km (for the Moon: from Earth)"
+          "description": "mean distance from the Sun, million km (for the Moon: from Earth)",
+          "unit": "million km",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -6690,17 +7244,23 @@
         {
           "name": "smallKm",
           "type": "number",
-          "description": "the smaller body's diameter, km"
+          "description": "the smaller body's diameter, km",
+          "unit": "km",
+          "format": "count"
         },
         {
           "name": "bigKm",
           "type": "number",
-          "description": "the larger body's diameter, km (null for the Sun, which uses the volume ratio)"
+          "description": "the larger body's diameter, km (null for the Sun, which uses the volume ratio)",
+          "unit": "km",
+          "format": "count"
         },
         {
           "name": "count",
           "type": "number",
-          "description": "how many of the smaller fit in the larger, by volume"
+          "description": "how many of the smaller fit in the larger, by volume",
+          "unit": "fit",
+          "format": "count"
         }
       ],
       "tags": [
@@ -6747,7 +7307,9 @@
         {
           "name": "flop",
           "type": "number",
-          "description": "training compute, FLOP"
+          "description": "training compute, FLOP",
+          "unit": "FLOP",
+          "format": "compact"
         }
       ],
       "tags": [
@@ -6793,27 +7355,37 @@
         {
           "name": "rows.China",
           "type": "number",
-          "description": "electric cars on the road in China"
+          "description": "electric cars on the road in China",
+          "unit": "cars",
+          "format": "count"
         },
         {
           "name": "rows.Europe",
           "type": "number",
-          "description": "in Europe"
+          "description": "in Europe",
+          "unit": "cars",
+          "format": "count"
         },
         {
           "name": "rows.United States",
           "type": "number",
-          "description": "in the United States"
+          "description": "in the United States",
+          "unit": "cars",
+          "format": "count"
         },
         {
           "name": "rows.Rest of the world",
           "type": "number",
-          "description": "the world total minus the three"
+          "description": "the world total minus the three",
+          "unit": "cars",
+          "format": "count"
         },
         {
           "name": "rows.world",
           "type": "number",
-          "description": "world total"
+          "description": "world total",
+          "unit": "cars",
+          "format": "count"
         }
       ],
       "tags": [
@@ -6854,7 +7426,9 @@
         {
           "name": "km3",
           "type": "number",
-          "description": "volume, cubic kilometres; sets the ball's size"
+          "description": "volume, cubic kilometres; sets the ball's size",
+          "unit": "km³",
+          "format": "count"
         },
         {
           "name": "note",
@@ -6901,12 +7475,16 @@
         {
           "name": "km",
           "type": "number",
-          "description": "equatorial diameter, km"
+          "description": "equatorial diameter, km",
+          "unit": "km",
+          "format": "count"
         },
         {
           "name": "mass",
           "type": "number",
-          "description": "mass, 10^24 kg"
+          "description": "mass, 10^24 kg",
+          "unit": "× 10²⁴ kg",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -6947,7 +7525,9 @@
         {
           "name": "twh",
           "type": "number",
-          "description": "primary energy, TWh"
+          "description": "primary energy, TWh",
+          "unit": "TWh",
+          "format": "count"
         }
       ],
       "tags": [
@@ -6998,7 +7578,9 @@
         {
           "name": "people",
           "type": "number",
-          "description": "total population"
+          "description": "total population",
+          "unit": "people",
+          "format": "count"
         }
       ],
       "tags": [
@@ -7039,12 +7621,16 @@
         {
           "name": "millionKm",
           "type": "number",
-          "description": "mean distance from the Sun, million km; sets how far down it sits"
+          "description": "mean distance from the Sun, million km; sets how far down it sits",
+          "unit": "million km",
+          "format": "decimal"
         },
         {
           "name": "diameterKm",
           "type": "number",
-          "description": "diameter, km; sets its true size in pixels"
+          "description": "diameter, km; sets its true size in pixels",
+          "unit": "km",
+          "format": "count"
         }
       ],
       "tags": [
@@ -7081,7 +7667,10 @@
         {
           "name": "rank",
           "type": "number",
-          "description": "rank by height"
+          "description": "rank by height",
+          "unit": "rank",
+          "format": "count",
+          "fixed": true
         },
         {
           "name": "building",
@@ -7091,12 +7680,16 @@
         {
           "name": "metres",
           "type": "number",
-          "description": "architectural height, metres; sets the tower's height"
+          "description": "architectural height, metres; sets the tower's height",
+          "unit": "m",
+          "format": "count"
         },
         {
           "name": "floors",
           "type": "number",
-          "description": "floors above ground"
+          "description": "floors above ground",
+          "unit": "floors",
+          "format": "count"
         },
         {
           "name": "city",
@@ -7152,7 +7745,9 @@
         {
           "name": "planets",
           "type": "number",
-          "description": "confirmed planets found that way"
+          "description": "confirmed planets found that way",
+          "unit": "planets",
+          "format": "count"
         }
       ],
       "tags": [
@@ -7194,7 +7789,9 @@
         {
           "name": "metres",
           "type": "number",
-          "description": "its length, height, width or distance, metres"
+          "description": "its length, height, width or distance, metres",
+          "unit": "m",
+          "format": "count"
         },
         {
           "name": "asListed",
@@ -7256,7 +7853,9 @@
         {
           "name": "rows[].tonnes",
           "type": "number",
-          "description": "CO₂ emissions per person, tonnes"
+          "description": "CO₂ emissions per person, tonnes",
+          "unit": "tonnes",
+          "format": "count"
         }
       ],
       "tags": [
@@ -7307,7 +7906,9 @@
         {
           "name": "rows[].share",
           "type": "number",
-          "description": "share of people online, %"
+          "description": "share of people online, %",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -7358,7 +7959,9 @@
         {
           "name": "rows[].years",
           "type": "number",
-          "description": "life expectancy at birth, years"
+          "description": "life expectancy at birth, years",
+          "unit": "years",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -7394,22 +7997,32 @@
         {
           "name": "dice",
           "type": "number",
-          "description": "dice per throw (12)"
+          "description": "dice per throw (12)",
+          "unit": "dice",
+          "format": "count",
+          "fixed": true
         },
         {
           "name": "throws",
           "type": "number",
-          "description": "total throws (26,306)"
+          "description": "total throws (26,306)",
+          "unit": "throws",
+          "format": "count"
         },
         {
           "name": "counts[].fives",
           "type": "number",
-          "description": "dice showing a 5 or a 6 in a throw; the last row is 10 or more"
+          "description": "dice showing a 5 or a 6 in a throw; the last row is 10 or more",
+          "unit": "dice showing 5 or 6",
+          "format": "count",
+          "fixed": true
         },
         {
           "name": "counts[].throws",
           "type": "number",
-          "description": "how many throws had that count"
+          "description": "how many throws had that count",
+          "unit": "throws",
+          "format": "count"
         }
       ],
       "tags": [
@@ -7455,7 +8068,9 @@
         {
           "name": "age",
           "type": "number",
-          "description": "award year minus birth year"
+          "description": "award year minus birth year",
+          "unit": "years",
+          "format": "count"
         }
       ],
       "tags": [
@@ -7506,7 +8121,9 @@
         {
           "name": "rows[].share",
           "type": "number",
-          "description": "share of people using the internet, %"
+          "description": "share of people using the internet, %",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -7547,17 +8164,23 @@
         {
           "name": "value",
           "type": "number",
-          "description": "the measured Hubble constant, km/s/Mpc"
+          "description": "the measured Hubble constant, km/s/Mpc",
+          "unit": "km/s/Mpc",
+          "format": "decimal"
         },
         {
           "name": "lo",
           "type": "number",
-          "description": "value minus its reported uncertainty"
+          "description": "value minus its reported uncertainty",
+          "unit": "km/s/Mpc",
+          "format": "decimal"
         },
         {
           "name": "hi",
           "type": "number",
-          "description": "value plus its reported uncertainty"
+          "description": "value plus its reported uncertainty",
+          "unit": "km/s/Mpc",
+          "format": "decimal"
         },
         {
           "name": "observer",
@@ -7608,27 +8231,37 @@
         {
           "name": "median",
           "type": "number",
-          "description": "the estimate, then the medium-variant projection, billions"
+          "description": "the estimate, then the medium-variant projection, billions",
+          "unit": "billion people",
+          "format": "decimal"
         },
         {
           "name": "lo80",
           "type": "number",
-          "description": "lower bound of the 80% prediction interval, billions (projections only)"
+          "description": "lower bound of the 80% prediction interval, billions (projections only)",
+          "unit": "billion people",
+          "format": "decimal"
         },
         {
           "name": "hi80",
           "type": "number",
-          "description": "upper bound of the 80% prediction interval, billions"
+          "description": "upper bound of the 80% prediction interval, billions",
+          "unit": "billion people",
+          "format": "decimal"
         },
         {
           "name": "lo95",
           "type": "number",
-          "description": "lower bound of the 95% prediction interval, billions"
+          "description": "lower bound of the 95% prediction interval, billions",
+          "unit": "billion people",
+          "format": "decimal"
         },
         {
           "name": "hi95",
           "type": "number",
-          "description": "upper bound of the 95% prediction interval, billions"
+          "description": "upper bound of the 95% prediction interval, billions",
+          "unit": "billion people",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -7673,7 +8306,9 @@
         {
           "name": "countries[].value",
           "type": "number",
-          "description": "life expectancy at birth, years"
+          "description": "life expectancy at birth, years",
+          "unit": "years",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -7713,17 +8348,23 @@
         {
           "name": "anomaly",
           "type": "number",
-          "description": "best estimate, °C above the 1861–1890 average"
+          "description": "best estimate, °C above the 1861–1890 average",
+          "unit": "°C",
+          "format": "decimal"
         },
         {
           "name": "lower",
           "type": "number",
-          "description": "lower bound of the 95% range, °C"
+          "description": "lower bound of the 95% range, °C",
+          "unit": "°C",
+          "format": "decimal"
         },
         {
           "name": "upper",
           "type": "number",
-          "description": "upper bound of the 95% range, °C"
+          "description": "upper bound of the 95% range, °C",
+          "unit": "°C",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -7768,7 +8409,9 @@
         {
           "name": "magnitudes",
           "type": "number",
-          "description": "one magnitude per earthquake, to 0.1"
+          "description": "one magnitude per earthquake, to 0.1",
+          "unit": "magnitude",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -7813,7 +8456,9 @@
         {
           "name": "tmax",
           "type": "number",
-          "description": "the day's maximum temperature, °C"
+          "description": "the day's maximum temperature, °C",
+          "unit": "°C",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -7864,7 +8509,9 @@
         {
           "name": "rows[].gdp",
           "type": "number",
-          "description": "GDP per person, PPP, current international $"
+          "description": "GDP per person, PPP, current international $",
+          "unit": "USD",
+          "format": "currency"
         }
       ],
       "tags": [
@@ -7910,12 +8557,16 @@
         {
           "name": "quakes",
           "type": "number",
-          "description": "earthquakes in the period"
+          "description": "earthquakes in the period",
+          "unit": "earthquakes",
+          "format": "count"
         },
         {
           "name": "gapsHours",
           "type": "number",
-          "description": "hours between consecutive quakes"
+          "description": "hours between consecutive quakes",
+          "unit": "hours",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -7965,7 +8616,9 @@
         {
           "name": "rows[].years",
           "type": "number",
-          "description": "life expectancy at birth, years"
+          "description": "life expectancy at birth, years",
+          "unit": "years",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -8006,12 +8659,17 @@
         {
           "name": "month",
           "type": "number",
-          "description": "the month, 1 to 12"
+          "description": "the month, 1 to 12",
+          "unit": "month",
+          "format": "count",
+          "fixed": true
         },
         {
           "name": "anomaly",
           "type": "number",
-          "description": "difference from the 1951–1980 average for that month, °C"
+          "description": "difference from the 1951–1980 average for that month, °C",
+          "unit": "°C",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -8062,7 +8720,9 @@
         {
           "name": "rows[].share",
           "type": "number",
-          "description": "share of electricity from renewables, %"
+          "description": "share of electricity from renewables, %",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -8113,7 +8773,9 @@
         {
           "name": "age",
           "type": "number",
-          "description": "award year minus birth year"
+          "description": "award year minus birth year",
+          "unit": "years",
+          "format": "count"
         }
       ],
       "tags": [
@@ -8159,7 +8821,9 @@
         {
           "name": "countries[].kg",
           "type": "number",
-          "description": "meat supplied for food per person per year, kg"
+          "description": "meat supplied for food per person per year, kg",
+          "unit": "kg",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -8304,7 +8968,10 @@
         {
           "name": "hits.<word>[].pos",
           "type": "number",
-          "description": "how far through the book, 0 to 1"
+          "description": "how far through the book, 0 to 1",
+          "unit": "of the book",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "hits.<word>[].left",
@@ -8361,17 +9028,23 @@
         {
           "name": "books[].counts",
           "type": "number",
-          "description": "times each letter a to z appears (accents removed, case ignored)"
+          "description": "times each letter a to z appears (accents removed, case ignored)",
+          "unit": "letters",
+          "format": "count"
         },
         {
           "name": "books[].letters",
           "type": "number",
-          "description": "all letters counted"
+          "description": "all letters counted",
+          "unit": "letters",
+          "format": "count"
         },
         {
           "name": "books[].words",
           "type": "number",
-          "description": "words counted"
+          "description": "words counted",
+          "unit": "words",
+          "format": "count"
         }
       ],
       "tags": [
@@ -8428,7 +9101,9 @@
         {
           "name": "downloads",
           "type": "number",
-          "description": "downloads in the last 30 days, sets the type size"
+          "description": "downloads in the last 30 days, sets the type size",
+          "unit": "downloads",
+          "format": "count"
         },
         {
           "name": "line",
@@ -8484,7 +9159,9 @@
         {
           "name": "sentences[][1] words",
           "type": "number",
-          "description": "its length in words"
+          "description": "its length in words",
+          "unit": "words",
+          "format": "count"
         },
         {
           "name": "sentences[][2] text",
@@ -8541,12 +9218,16 @@
         {
           "name": "sentences[][1] score",
           "type": "number",
-          "description": "sum of AFINN scores of its words (negative is darker)"
+          "description": "sum of AFINN scores of its words (negative is darker)",
+          "unit": "AFINN score",
+          "format": "decimal"
         },
         {
           "name": "sentences[][2] words",
           "type": "number",
-          "description": "number of words; sets the bar's width"
+          "description": "number of words; sets the bar's width",
+          "unit": "words",
+          "format": "count"
         },
         {
           "name": "sentences[][3] text",
@@ -8634,7 +9315,9 @@
         {
           "name": "totalWords",
           "type": "number",
-          "description": "words in the text"
+          "description": "words in the text",
+          "unit": "words",
+          "format": "count"
         },
         {
           "name": "rows[].word",
@@ -8644,7 +9327,9 @@
         {
           "name": "rows[].count",
           "type": "number",
-          "description": "times it appears"
+          "description": "times it appears",
+          "unit": "times",
+          "format": "count"
         },
         {
           "name": "names[].word",
@@ -8654,7 +9339,9 @@
         {
           "name": "names[].count",
           "type": "number",
-          "description": "times it appears"
+          "description": "times it appears",
+          "unit": "times",
+          "format": "count"
         }
       ],
       "tags": [
@@ -8695,7 +9382,9 @@
         {
           "name": "total",
           "type": "number",
-          "description": "how often the root appears"
+          "description": "how often the root appears",
+          "unit": "times",
+          "format": "count"
         },
         {
           "name": "rows[].phrase",
@@ -8705,7 +9394,9 @@
         {
           "name": "rows[].count",
           "type": "number",
-          "description": "how often that exact continuation appears"
+          "description": "how often that exact continuation appears",
+          "unit": "times",
+          "format": "count"
         }
       ],
       "tags": [
@@ -8746,7 +9437,9 @@
         {
           "name": "anomaly",
           "type": "number",
-          "description": "global mean temperature difference from 1951 to 1980, °C"
+          "description": "global mean temperature difference from 1951 to 1980, °C",
+          "unit": "°C",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -8786,7 +9479,9 @@
         {
           "name": "cost",
           "type": "number",
-          "description": "module price, US dollars per watt, 2024 prices"
+          "description": "module price, US dollars per watt, 2024 prices",
+          "unit": "USD per watt",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -8828,7 +9523,9 @@
         {
           "name": "gw",
           "type": "number",
-          "description": "cumulative installed solar capacity, gigawatts"
+          "description": "cumulative installed solar capacity, gigawatts",
+          "unit": "GW",
+          "format": "count"
         }
       ],
       "tags": [
@@ -8873,7 +9570,9 @@
         {
           "name": "countries[].mt",
           "type": "number",
-          "description": "CO₂ emissions, million tonnes, one per year"
+          "description": "CO₂ emissions, million tonnes, one per year",
+          "unit": "million tonnes",
+          "format": "count"
         }
       ],
       "tags": [
@@ -8918,7 +9617,9 @@
         {
           "name": "world",
           "type": "number",
-          "description": "world share online in each year, %"
+          "description": "world share online in each year, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "countries[].id",
@@ -8933,12 +9634,16 @@
         {
           "name": "countries[].before",
           "type": "number",
-          "description": "share online in the earlier year, %"
+          "description": "share online in the earlier year, %",
+          "unit": "%",
+          "format": "percent"
         },
         {
           "name": "countries[].after",
           "type": "number",
-          "description": "share online in the later year, %"
+          "description": "share online in the later year, %",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -8977,14 +9682,33 @@
           "description": "the first day; points count days from here"
         },
         {
-          "name": "record",
+          "name": "record.low.extent",
           "type": "number",
-          "description": "the record low and high in the full daily data, with their dates"
+          "description": "the record low and high in the full daily data, with their dates",
+          "unit": "million km²",
+          "format": "decimal"
         },
         {
-          "name": "points",
+          "name": "record.high.extent",
           "type": "number",
-          "description": "pairs of [days since start, extent in million km²], every other day"
+          "description": "the record high in the full daily data",
+          "unit": "million km²",
+          "format": "decimal"
+        },
+        {
+          "name": "points[][0]",
+          "type": "number",
+          "description": "days since start",
+          "unit": "days",
+          "format": "count",
+          "fixed": true
+        },
+        {
+          "name": "points[][1]",
+          "type": "number",
+          "description": "pairs of [days since start, extent in million km²], every other day",
+          "unit": "million km²",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -9030,7 +9754,9 @@
         {
           "name": "countries[].gdp",
           "type": "number",
-          "description": "GDP in current US dollars, billions, one per year; the rank is computed from it"
+          "description": "GDP in current US dollars, billions, one per year; the rank is computed from it",
+          "unit": "billion USD",
+          "format": "count"
         }
       ],
       "tags": [
@@ -9070,12 +9796,16 @@
         {
           "name": "count",
           "type": "number",
-          "description": "earthquakes of magnitude 4.5 or more that day"
+          "description": "earthquakes of magnitude 4.5 or more that day",
+          "unit": "earthquakes",
+          "format": "count"
         },
         {
           "name": "maxMag",
           "type": "number",
-          "description": "the strongest magnitude that day"
+          "description": "the strongest magnitude that day",
+          "unit": "magnitude",
+          "format": "decimal"
         },
         {
           "name": "place",
@@ -9120,7 +9850,9 @@
         {
           "name": "anomaly",
           "type": "number",
-          "description": "global mean temperature minus the 1951 to 1980 mean, °C"
+          "description": "global mean temperature minus the 1951 to 1980 mean, °C",
+          "unit": "°C",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -9161,7 +9893,9 @@
         {
           "name": "ppm",
           "type": "number",
-          "description": "twelve monthly mean CO₂ mole fractions, ppm, January to December"
+          "description": "twelve monthly mean CO₂ mole fractions, ppm, January to December",
+          "unit": "ppm",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -9202,7 +9936,9 @@
         {
           "name": "[month][].extent",
           "type": "number",
-          "description": "monthly mean Arctic sea ice extent, million km²"
+          "description": "monthly mean Arctic sea ice extent, million km²",
+          "unit": "million km²",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -9242,7 +9978,9 @@
         {
           "name": "years[].months",
           "type": "number",
-          "description": "twelve monthly mean total sunspot numbers, January to December"
+          "description": "twelve monthly mean total sunspot numbers, January to December",
+          "unit": "sunspots",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -9284,7 +10022,9 @@
         {
           "name": "months",
           "type": "number",
-          "description": "the 12 monthly anomalies, January to December, °C against 1951 to 1980"
+          "description": "the 12 monthly anomalies, January to December, °C against 1951 to 1980",
+          "unit": "°C",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -9325,7 +10065,9 @@
         {
           "name": "mag",
           "type": "number",
-          "description": "moment magnitude"
+          "description": "moment magnitude",
+          "unit": "magnitude",
+          "format": "decimal"
         },
         {
           "name": "place",
@@ -9335,12 +10077,18 @@
         {
           "name": "lat",
           "type": "number",
-          "description": "latitude of the epicentre"
+          "description": "latitude of the epicentre",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         },
         {
           "name": "lon",
           "type": "number",
-          "description": "longitude of the epicentre"
+          "description": "longitude of the epicentre",
+          "unit": "°",
+          "format": "decimal",
+          "fixed": true
         }
       ],
       "tags": [
@@ -9380,7 +10128,9 @@
         {
           "name": "seconds",
           "type": "number",
-          "description": "time to midnight, seconds; sets the square"
+          "description": "time to midnight, seconds; sets the square",
+          "unit": "seconds",
+          "format": "count"
         },
         {
           "name": "reason",
@@ -9436,12 +10186,16 @@
         {
           "name": "episodes[].seasons",
           "type": "number",
-          "description": "overlapping three-month seasons in the episode"
+          "description": "overlapping three-month seasons in the episode",
+          "unit": "seasons",
+          "format": "count"
         },
         {
           "name": "episodes[].peak",
           "type": "number",
-          "description": "the strongest Oceanic Niño Index value, °C"
+          "description": "the strongest Oceanic Niño Index value, °C",
+          "unit": "°C",
+          "format": "decimal"
         },
         {
           "name": "episodes[].ongoing",
@@ -9491,7 +10245,9 @@
         {
           "name": "solar",
           "type": "number",
-          "description": "solar's share of all electricity generated, %"
+          "description": "solar's share of all electricity generated, %",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -9537,7 +10293,9 @@
         {
           "name": "series[].values",
           "type": "number",
-          "description": "births per woman, one per year"
+          "description": "births per woman, one per year",
+          "unit": "births per woman",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -9588,7 +10346,9 @@
         {
           "name": "bands[].values",
           "type": "number",
-          "description": "temperature anomaly, °C, one per year"
+          "description": "temperature anomaly, °C, one per year",
+          "unit": "°C",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -9633,7 +10393,9 @@
         {
           "name": "countries[].gdp",
           "type": "number",
-          "description": "GDP in constant 2015 US dollars, billions, one per year; the chart rebases it"
+          "description": "GDP in constant 2015 US dollars, billions, one per year; the chart rebases it",
+          "unit": "billion USD",
+          "format": "count"
         }
       ],
       "tags": [
@@ -9678,7 +10440,9 @@
         {
           "name": "series[].values",
           "type": "number",
-          "description": "subscriptions per 100 people, one per year (null where missing)"
+          "description": "subscriptions per 100 people, one per year (null where missing)",
+          "unit": "per 100 people",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -9718,7 +10482,9 @@
         {
           "name": "transistors",
           "type": "number",
-          "description": "transistors on the largest microprocessor of that year"
+          "description": "transistors on the largest microprocessor of that year",
+          "unit": "transistors",
+          "format": "compact"
         }
       ],
       "tags": [
@@ -9805,7 +10571,9 @@
         {
           "name": "sunspots",
           "type": "number",
-          "description": "mean of that year's monthly sunspot numbers"
+          "description": "mean of that year's monthly sunspot numbers",
+          "unit": "sunspots",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -9842,17 +10610,24 @@
         {
           "name": "hour",
           "type": "number",
-          "description": "hour of the day, UTC (0 to 23)"
+          "description": "hour of the day, UTC (0 to 23)",
+          "unit": "hour (UTC)",
+          "format": "count",
+          "fixed": true
         },
         {
           "name": "weekday",
           "type": "number",
-          "description": "average page views in that hour on Monday to Friday"
+          "description": "average page views in that hour on Monday to Friday",
+          "unit": "page views",
+          "format": "count"
         },
         {
           "name": "weekend",
           "type": "number",
-          "description": "average page views in that hour on Saturday and Sunday"
+          "description": "average page views in that hour on Saturday and Sunday",
+          "unit": "page views",
+          "format": "count"
         }
       ],
       "tags": [
@@ -9892,7 +10667,9 @@
         {
           "name": "objects",
           "type": "number",
-          "description": "objects launched into Earth orbit or beyond that year"
+          "description": "objects launched into Earth orbit or beyond that year",
+          "unit": "objects",
+          "format": "count"
         }
       ],
       "tags": [
@@ -9938,7 +10715,9 @@
         {
           "name": "countries[].values",
           "type": "number",
-          "description": "% of people using the internet, one per year (null where missing)"
+          "description": "% of people using the internet, one per year (null where missing)",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -9983,7 +10762,9 @@
         {
           "name": "series[].values",
           "type": "number",
-          "description": "% of electricity from solar, one per year"
+          "description": "% of electricity from solar, one per year",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -10023,7 +10804,9 @@
         {
           "name": "months",
           "type": "number",
-          "description": "one list per year of twelve monthly means, ppm (null where not yet measured); the chart computes each month's distance from its centred 12-month average"
+          "description": "one list per year of twelve monthly means, ppm (null where not yet measured); the chart computes each month's distance from its centred 12-month average",
+          "unit": "ppm",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -10069,7 +10852,9 @@
         {
           "name": "months",
           "type": "number",
-          "description": "the monthly mean total sunspot number for each month of the cycle"
+          "description": "the monthly mean total sunspot number for each month of the cycle",
+          "unit": "sunspots",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -10111,32 +10896,44 @@
         {
           "name": "coal",
           "type": "number",
-          "description": "electricity from coal, TWh"
+          "description": "electricity from coal, TWh",
+          "unit": "TWh",
+          "format": "count"
         },
         {
           "name": "gas",
           "type": "number",
-          "description": "electricity from gas, TWh"
+          "description": "electricity from gas, TWh",
+          "unit": "TWh",
+          "format": "count"
         },
         {
           "name": "nuclear",
           "type": "number",
-          "description": "electricity from nuclear, TWh"
+          "description": "electricity from nuclear, TWh",
+          "unit": "TWh",
+          "format": "count"
         },
         {
           "name": "hydro",
           "type": "number",
-          "description": "electricity from hydropower, TWh"
+          "description": "electricity from hydropower, TWh",
+          "unit": "TWh",
+          "format": "count"
         },
         {
           "name": "windSolar",
           "type": "number",
-          "description": "electricity from wind plus solar, TWh"
+          "description": "electricity from wind plus solar, TWh",
+          "unit": "TWh",
+          "format": "count"
         },
         {
           "name": "other",
           "type": "number",
-          "description": "oil, bioenergy and other renewables, TWh"
+          "description": "oil, bioenergy and other renewables, TWh",
+          "unit": "TWh",
+          "format": "count"
         }
       ],
       "tags": [
@@ -10176,7 +10973,9 @@
         {
           "name": "steps[].wage",
           "type": "number",
-          "description": "the rate, US dollars per hour"
+          "description": "the rate, US dollars per hour",
+          "unit": "USD per hour",
+          "format": "decimal"
         },
         {
           "name": "last",
@@ -10221,7 +11020,9 @@
         {
           "name": "transistors",
           "type": "number",
-          "description": "transistors on the largest chip of that year"
+          "description": "transistors on the largest chip of that year",
+          "unit": "transistors",
+          "format": "compact"
         }
       ],
       "tags": [
@@ -10262,27 +11063,37 @@
         {
           "name": "poultry",
           "type": "number",
-          "description": "poultry meat, million tonnes"
+          "description": "poultry meat, million tonnes",
+          "unit": "million tonnes",
+          "format": "decimal"
         },
         {
           "name": "pig",
           "type": "number",
-          "description": "pig meat, million tonnes"
+          "description": "pig meat, million tonnes",
+          "unit": "million tonnes",
+          "format": "decimal"
         },
         {
           "name": "beef",
           "type": "number",
-          "description": "beef and buffalo meat, million tonnes"
+          "description": "beef and buffalo meat, million tonnes",
+          "unit": "million tonnes",
+          "format": "decimal"
         },
         {
           "name": "sheepGoat",
           "type": "number",
-          "description": "sheep and goat meat, million tonnes"
+          "description": "sheep and goat meat, million tonnes",
+          "unit": "million tonnes",
+          "format": "decimal"
         },
         {
           "name": "other",
           "type": "number",
-          "description": "game, horse and camel meat, million tonnes"
+          "description": "game, horse and camel meat, million tonnes",
+          "unit": "million tonnes",
+          "format": "decimal"
         }
       ],
       "tags": [
@@ -10327,7 +11138,9 @@
         {
           "name": "years[].shares",
           "type": "number",
-          "description": "% of electricity from each source that year"
+          "description": "% of electricity from each source that year",
+          "unit": "%",
+          "format": "percent"
         }
       ],
       "tags": [
@@ -10368,7 +11181,9 @@
         {
           "name": "anomaly",
           "type": "number",
-          "description": "global surface temperature minus the 1951–1980 average, °C"
+          "description": "global surface temperature minus the 1951–1980 average, °C",
+          "unit": "°C",
+          "format": "decimal"
         }
       ],
       "tags": [

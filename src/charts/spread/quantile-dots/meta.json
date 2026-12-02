@@ -12,8 +12,8 @@
   "fields": [
     { "name": "from", "type": "date", "description": "first day of the period" },
     { "name": "to", "type": "date", "description": "last day of the period" },
-    { "name": "quakes", "type": "number", "description": "earthquakes in the period" },
-    { "name": "gapsHours", "type": "number", "description": "hours between consecutive quakes" }
+    { "name": "quakes", "type": "number", "description": "earthquakes in the period", "unit": "earthquakes", "format": "count" },
+    { "name": "gapsHours", "type": "number", "description": "hours between consecutive quakes", "unit": "hours", "format": "decimal" }
   ],
   "interactions": ["move across the chart to slide the threshold and count the dots", "hover or tap a dot for its wait", "Play walks the threshold through the 20 dots"],
   "motion": "The 20 dots drop and bounce into their stacks one after another.",

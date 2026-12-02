@@ -73,17 +73,20 @@ function trim(v: unknown, n = 3): unknown {
   return v;
 }
 
-server.tool("data_spec", `What to generate when the user has no data but wants to see a chart: the exact data shape a chart expects (fields with types and meaning, the structure, a short real example), and the label generated data must carry. Generate only when the user asks for a made-up or example dataset; never present it as real. Pass the label as mount's \`source\` option, or \`chartreuse render --data rows.json --illustrative\`.`,
+server.tool("data_spec", `What to generate when the user has no data but wants to see a chart: the exact data shape a chart expects (fields with types and meaning, each number field's unit and format and whether you can change it, the structure, a short real example), and the label generated data must carry. Generate only when the user asks for a made-up or example dataset; never present it as real. Pass the label as mount's \`source\` option, or \`chartreuse render --data rows.json --illustrative\`.`,
   { id: z.string(), need: z.string().optional().describe("what the user wants the made-up data to be about, e.g. 'monthly signups for a coffee app'") },
   async ({ id, need }) => {
     const m = await manifest(id); if (!m) return text(`No chart "${id}". Call suggest_charts first.`);
     const raw = await exampleData(id); let ex: unknown = null; try { ex = raw ? JSON.parse(raw) : null; } catch { /* keep null */ }
     return text({ chart: id, name: m.name, tier: m.tier, need: need ?? null,
       fields: m.fields, structure: shape(ex), example: trim(ex), example_source: m.source,
+      units: Object.fromEntries(m.fields.filter((f) => f.type === "number").map((f) => [f.name, { unit: f.unit ?? null, format: f.format ?? null,
+        can_change: !f.fixed && !f.percentOnly, ...(f.percentOnly ? { why: "this chart only works for shares of a whole (0–100)" } : f.fixed ? { why: "a position or identifier, not an amount" } : {}) }])),
       label: ILLUSTRATIVE,
       rules: [
         "Match the structure and field types exactly; keep the example's size range so the chart reads well.",
-        "Keep each number in the SAME unit and range as the example field (read the field descriptions: a % field must stay 0–100). Many charts format axes from the example's unit; if the topic needs another unit, pick a chart whose field already uses it.",
+        "Numbers can be in any unit and range that fits the topic: scales, ticks and labels follow the data. Set each number field's unit (as readers see it: \"orders\", \"people\", \"USD\") and format (count, decimal, percent, currency, compact) in `units` → pass them as meta.fields in mount (mount(el, render, { meta: { ...meta, fields: meta.fields.map((f) => f.name === \"share\" ? { ...f, unit: \"orders\", format: \"count\" } : f) }, data })) or `chartreuse render --unit share=orders --format share=count`.",
+        "Fields with can_change false keep their unit: percentOnly fields must stay percentages 0–100 (pick another chart for other units); fixed fields are positions (latitude, rank) in the example's terms.",
         "Make the numbers plausible for the topic, with realistic variation (no straight lines, no round-number patterns), and keep units consistent.",
         `Label it: mount(el, render, { meta: { ...meta, title, subtitle }, data, source: "${ILLUSTRATIVE}" }) or render with --illustrative.`,
         "Say to the user, in your reply, that the numbers are made up for illustration.",

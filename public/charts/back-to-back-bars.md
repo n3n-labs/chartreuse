@@ -21,8 +21,10 @@
 - `Japan` (id): list of { age, men, women } for Japan, youngest first
 - `Nigeria` (id): list of { age, men, women } for Nigeria, youngest first
 - `age` (category): five-year age group
-- `men` (number): men in the group, people
-- `women` (number): women in the group, people
+- `men` (number, unit "people", format count): men in the group, people
+- `women` (number, unit "people", format count): women in the group, people
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read both sides and its share of everyone

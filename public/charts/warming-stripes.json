@@ -26,9 +26,16 @@
     {
       "name": "anomaly",
       "type": "number",
-      "description": "global surface temperature minus the 1951–1980 average, °C"
+      "description": "global surface temperature minus the 1951–1980 average, °C",
+      "unit": "°C",
+      "format": "decimal"
     }
   ],
+  "hints": {
+    "baseline": "1951–1980 average",
+    "high": "warmest",
+    "low": "coldest"
+  },
   "interactions": [
     "hover or tap a stripe to read the year and its difference",
     "Show the numbers overlays the bars",

@@ -1,12 +1,12 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t.fg).l < d3.lab(t.paper).l; const dark = fgDark ? "var(--fg)" : "var(--paper)", light = fgDark ? "var(--paper)" : "var(--fg)"; return d3.lab(t[`ink${i}`] || t.fg).l > 60 ? dark : light; };
 type Level = { level: string; km3: number; otherKm3?: number; otherNote?: string };
 
 const render: ChartRender = (ctx) => {
-  const d = ctx.data as Level[];
+  const d = ctx.data as Level[], f = num(ctx, "km3");
   const W = 600, H = 372, x0 = 16, y0 = 20, S = 330, base = y0 + S, g = ctx.svg(W, H);
   const side = d.map((l) => S * Math.sqrt(l.km3 / d[0].km3));
   const pctOf = (i: number) => (i === 0 ? 100 : (d[i].km3 / d[i - 1].km3) * 100);
@@ -30,18 +30,18 @@ const render: ChartRender = (ctx) => {
   step.append("rect").attr("x", -8).attr("y", -16).attr("width", W - px).attr("height", 58).attr("rx", 8).style("fill", "transparent");
   step.append("rect").attr("width", 12).attr("height", 12).attr("rx", 3).attr("y", -10).style("fill", (_l, i) => ctx.ink(i));
   step.append("text").attr("class", "lab").attr("x", 20).style("font-weight", 600).text((l) => l.level);
-  step.append("text").attr("class", "v").attr("x", 20).attr("y", 17).style("font-size", "11px").text((l) => `${ctx.fmt(l.km3)} km³`);
-  step.append("text").attr("class", "lab").attr("x", 20).attr("y", 33).style("font-size", "11px").style("fill", "var(--muted)").text((l, i) => (i ? `${pctTxt(pctOf(i))} of the one above` : "the whole planet's supply"));
+  step.append("text").attr("class", "v").attr("x", 20).attr("y", 17).style("font-size", "11px").text((l) => f(l.km3));
+  step.append("text").attr("class", "lab").attr("x", 20).attr("y", 33).style("font-size", "11px").style("fill", "var(--muted)").text((l, i) => (i ? `${pctTxt(pctOf(i))} of the one above` : "the whole"));
 
   let cur = 0, z = 1;
   const place = (zz: number, k: number) => {
     zoomG.attr("transform", `translate(${x0},${base}) scale(${zz}) translate(${-x0},${-base})`);
-    if (k >= 0 && k + 1 < d.length) { const s = side[k + 1] * zz; innerName.attr("x", x0 + s + 10).attr("y", base - s - 12).text(d[k + 1].level); innerPct.attr("x", x0 + s + 10).attr("y", base - s + 12).text(pctTxt(pctOf(k + 1))); inner.style("opacity", s > S * 0.75 ? 0 : 1); innerName.style("fill", onInk(ctx, k)); innerPct.style("fill", onInk(ctx, k)); }
+    if (k >= 0 && k + 1 < d.length) { const s = side[k + 1] * zz; innerName.attr("x", x0 + s + 10).attr("y", base - s - 12).text(d[k + 1].level); innerPct.attr("x", x0 + s + 10).attr("y", base - s + 12).text(pctTxt(pctOf(k + 1))).append("tspan").attr("x", x0 + s + 10).attr("dy", 14).style("font-size", "11px").text("of the one above"); inner.style("opacity", s > S * 0.75 ? 0 : 1); innerName.style("fill", onInk(ctx, k)); innerPct.style("fill", onInk(ctx, k)); }
     else inner.style("opacity", 0);
   };
   const go = (k: number, ms: number) => {
     const z0 = z, z1 = S / side[k]; cur = k; z = z1;
-    here.text(d[k].level).style("fill", onInk(ctx, k)); hereV.text(`${ctx.fmt(d[k].km3)} km³`).style("fill", onInk(ctx, k));
+    here.text(d[k].level).style("fill", onInk(ctx, k)); hereV.text(f(d[k].km3)).style("fill", onInk(ctx, k));
     step.style("opacity", (_l, i) => (i === k ? 1 : 0.45)).select("rect").style("fill", (_l, i) => (i === k ? "var(--hl)" : "transparent"));
     if (!ms) { place(z1, k); return; }
     ctx.sound.whoosh();
@@ -50,7 +50,7 @@ const render: ChartRender = (ctx) => {
   };
   go(0, 0);
 
-  const info = (l: Level) => { const i = d.indexOf(l); return { label: l.level, value: `${ctx.fmt(l.km3)} km³`, note: i ? `${pctTxt(pctOf(i))} of ${d[i - 1].level.toLowerCase()} · ${pctTxt((l.km3 / d[0].km3) * 100)} of all water` : `the rest: ${l.otherNote}` }; };
+  const info = (l: Level) => { const i = d.indexOf(l); return { label: l.level, value: f(l.km3), note: i ? `${pctTxt(pctOf(i))} of ${d[i - 1].level.toLowerCase()} · ${pctTxt((l.km3 / d[0].km3) * 100)} of the whole` : `the rest: ${l.otherNote}` }; };
   bind(ctx, sq, info, (l) => d.indexOf(l));
   bind(ctx, step, info, (l) => d.indexOf(l));
   step.on("click.go", (_e, l) => { const k = d.indexOf(l); if (k !== cur) go(k, dur(ctx, 1400)); });

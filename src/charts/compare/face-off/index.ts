@@ -1,19 +1,28 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num as numFmt } from "../../../lib/kit";
 
 type Row = { year: number; india: number; china: number };
-const SIDES = [{ key: "india", name: "India" }, { key: "china", name: "China" }] as const;
+type Key = "india" | "china";
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
+  // the two sides are the data's two number columns (india and china in the example), named from their keys
+  const keys = (Object.keys(d[0] ?? {}).filter((k) => k !== "year" && typeof (d[0] as any)[k] === "number").slice(0, 2) as Key[]);
+  const SIDES = keys.map((key) => ({ key, name: key.replace(/(^|[ _-])\w/g, (m) => m.toUpperCase()).replace(/[_-]/g, " ") }));
+  const [A, B] = SIDES;
+  const f = numFmt(ctx, A.key);
+  // the counters keep four significant digits on a scale picked from the data (1.438 billion), symbol units use the field's own form
+  const top = d3.max(d, (q) => Math.max(q[A.key], q[B.key])) || 1, [sc, sw] = top >= 1e9 ? [1e9, " billion"] : top >= 1e6 ? [1e6, " million"] : [1, ""];
+  const dg = Math.max(0, 3 - Math.floor(Math.log10(top / sc)));
+  const big = (v: number) => (f.format === "percent" || f.format === "currency" ? f.short(v) : `${(v / sc).toFixed(dg)}${sw}`);
   const W = 600, H = 380, cy = 190, cx = [160, 440], g = ctx.svg(W, H);
-  const max = d3.max(d, (r) => Math.max(r.india, r.china))!;
+  const max = top;
   const r = d3.scaleSqrt().domain([0, max]).range([0, 118]); // area ∝ people
-  const cross = d.find((q, i) => i > 0 && q.india > q.china && d[i - 1].india <= d[i - 1].china);
+  const cross = d.find((q, i) => i > 0 && q[A.key] > q[B.key] && d[i - 1][A.key] <= d[i - 1][B.key]);
   let cur = d.length - 1;
   const yearT = g.append("text").attr("class", "big").attr("x", W / 2).attr("y", 44).attr("text-anchor", "middle").style("font-size", "34px");
-  g.append("text").attr("class", "lab").attr("x", W / 2).attr("y", 64).attr("text-anchor", "middle").style("font-size", "11px").style("fill", "var(--muted)").text("circle area = people");
+  g.append("text").attr("class", "lab").attr("x", W / 2).attr("y", 64).attr("text-anchor", "middle").style("font-size", "11px").style("fill", "var(--muted)").text(`circle area = ${f.word || "value"}`);
   // a quiet "vs" between the two
   g.append("text").attr("class", "lab").attr("x", W / 2).attr("y", cy + 6).attr("text-anchor", "middle").style("font-size", "16px").style("font-style", "italic").style("fill", "var(--muted)").text("vs");
   const side = g.selectAll("g.s").data(SIDES).join("g").attr("class", "s").attr("transform", (_s, i) => `translate(${cx[i]},${cy})`);
@@ -27,24 +36,24 @@ const render: ChartRender = (ctx) => {
   badge.append("rect").attr("x", -62).attr("y", -12).attr("width", 124).attr("height", 24).attr("rx", 12).style("fill", "var(--fg)");
   const badgeT = badge.append("text").attr("class", "lab").attr("y", 4).attr("text-anchor", "middle").style("font-size", "11px").style("font-weight", 700).style("fill", "var(--surface)");
   const show = (i: number, T = 0) => {
-    const q = d[i], win = q.india >= q.china ? 0 : 1, margin = Math.abs(q.india - q.china);
+    const q = d[i], win = q[A.key] >= q[B.key] ? 0 : 1, margin = Math.abs(q[A.key] - q[B.key]);
     yearT.text(q.year);
     const tr = (s: any) => (T ? s.transition().duration(T).ease(d3.easeCubicOut) : s);
-    tr(disc).attr("r", (s: any) => r(q[s.key as "india"])).style("opacity", (_s: any, j: number) => (j === win ? 1 : 0.45));
-    num.text((s) => `${(q[s.key] / 1e9).toFixed(3)} bn`).style("fill", (_s, j) => (j === win ? "var(--fg)" : "var(--muted)"));
+    tr(disc).attr("r", (s: any) => r(q[s.key as Key])).style("opacity", (_s: any, j: number) => (j === win ? 1 : 0.45));
+    num.text((s) => big(q[s.key])).style("fill", (_s, j) => (j === win ? "var(--fg)" : "var(--muted)"));
     badge.style("opacity", (_s, j) => (j === win ? 1 : 0)).attr("transform", (s) => `translate(0,${-r(q[s.key]) - 2})`);
-    badgeT.text(`+${Math.round(margin / 1e6)} million`);
+    badgeT.text(`+${f.short(margin)}`);
   };
   show(cur);
-  const info = (s: (typeof SIDES)[number]) => { const q = d[cur], other = s.key === "india" ? q.china : q.india, v = q[s.key]; return { label: `${s.name}, ${q.year}`, value: `${ctx.fmt(v)} people`, note: `${v >= other ? "more" : "fewer"} than ${s.key === "india" ? "China" : "India"} by ${ctx.fmt(Math.abs(v - other))}` }; };
+  const info = (s: (typeof SIDES)[number]) => { const q = d[cur], o = s === A ? B : A, other = q[o.key], v = q[s.key]; return { label: `${s.name}, ${q.year}`, value: f(v), note: `${v >= other ? "more" : "less"} than ${o.name} by ${f(Math.abs(v - other))}` }; };
   bind(ctx, side, info, (_s) => 0);
-  ctx.play(d.length, (i) => { cur = i; show(i, dur(ctx, 160)); ctx.detail(info(SIDES[d[i].india >= d[i].china ? 0 : 1])); if (cross && d[i].year === cross.year) ctx.sound.chime(); }, d.map((q) => String(q.year)));
-  if (cross) ctx.detail({ label: "India passed China", value: String(cross.year), note: "by World Bank estimates; press Play to watch" });
+  ctx.play(d.length, (i) => { cur = i; show(i, dur(ctx, 160)); ctx.detail(info(SIDES[d[i][A.key] >= d[i][B.key] ? 0 : 1])); if (cross && d[i].year === cross.year) ctx.sound.chime(); }, d.map((q) => String(q.year)));
+  if (cross) ctx.detail({ label: `${A.name} passed ${B.name}`, value: String(cross.year), note: "press Play to watch" });
   ctx.onEnter(() => {
     // both start as dots and swell to today's size; the numbers count up
     disc.attr("r", 0).transition().duration(dur(ctx, 1100)).delay((_s, i) => i * 150).ease(d3.easeBackOut.overshoot(1.2)).attr("r", (s) => r(d[cur][s.key]));
-    num.transition().duration(dur(ctx, 1100)).delay((_s, i) => i * 150).tween("text", function (s) { const f = d3.interpolateNumber(0, d[cur][s.key]), el = this as SVGTextElement; return (t) => { el.textContent = `${(f(t) / 1e9).toFixed(3)} bn`; }; });
-    badge.style("opacity", 0).transition().duration(300).delay(dur(ctx, 1300)).style("opacity", (_s, j) => (j === (d[cur].india >= d[cur].china ? 0 : 1) ? 1 : 0)).on("end", (_s, j) => { if (j === 0) ctx.sound.chime(); });
+    num.transition().duration(dur(ctx, 1100)).delay((_s, i) => i * 150).tween("text", function (s) { const n = d3.interpolateNumber(0, d[cur][s.key]), el = this as SVGTextElement; return (t) => { el.textContent = big(n(t)); }; });
+    badge.style("opacity", 0).transition().duration(300).delay(dur(ctx, 1300)).style("opacity", (_s, j) => (j === (d[cur][A.key] >= d[cur][B.key] ? 0 : 1) ? 1 : 0)).on("end", (_s, j) => { if (j === 0) ctx.sound.chime(); });
   });
 };
 export default render;

@@ -31,7 +31,9 @@
     {
       "name": "countries[].tonnes",
       "type": "number",
-      "description": "CO₂ emitted that year, tonnes; sets the tower's height"
+      "description": "CO₂ emitted that year, tonnes; sets the tower's height",
+      "unit": "tonnes",
+      "format": "count"
     }
   ],
   "interactions": [
@@ -50,6 +52,9 @@
     "co2",
     "emissions"
   ],
+  "hints": {
+    "floor": 250000000
+  },
   "source": {
     "title": "Annual CO₂ emissions",
     "publisher": "Our World in Data (Global Carbon Budget)",

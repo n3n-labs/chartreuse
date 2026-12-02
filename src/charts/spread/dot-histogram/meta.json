@@ -12,7 +12,7 @@
   "fields": [
     { "name": "name", "type": "text", "description": "the laureate" },
     { "name": "year", "type": "year", "description": "the award year" },
-    { "name": "age", "type": "number", "description": "award year minus birth year" }
+    { "name": "age", "type": "number", "description": "award year minus birth year", "unit": "years", "format": "count" }
   ],
   "interactions": ["hover or tap a dot to meet the laureate", "Play lights one era at a time with its youngest winner"],
   "motion": "Dots drop and bounce into their stacks in award order, from 1901 to today; the median lines appear last.",

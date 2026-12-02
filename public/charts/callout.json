@@ -26,9 +26,15 @@
     {
       "name": "anomaly",
       "type": "number",
-      "description": "global mean temperature minus the 1951 to 1980 mean, °C"
+      "description": "global mean temperature minus the 1951 to 1980 mean, °C",
+      "unit": "°C",
+      "format": "decimal"
     }
   ],
+  "hints": {
+    "baseline": "1951–1980 average",
+    "high": "warmest"
+  },
   "interactions": [
     "hover or tap any bar to read its year",
     "the Callout toggle hides or shows the note"

@@ -31,12 +31,16 @@
     {
       "name": "years[].fossil",
       "type": "number",
-      "description": "share of electricity from coal, gas and oil, %"
+      "description": "share of electricity from coal, gas and oil, %",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "years[].lowCarbon",
       "type": "number",
-      "description": "share of electricity from renewables and nuclear, %"
+      "description": "share of electricity from renewables and nuclear, %",
+      "unit": "%",
+      "format": "percent"
     }
   ],
   "interactions": [

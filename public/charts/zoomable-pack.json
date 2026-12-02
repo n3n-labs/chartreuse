@@ -26,7 +26,9 @@
     {
       "name": "value",
       "type": "number",
-      "description": "a country's CO2 emissions, million tonnes"
+      "description": "a country's CO2 emissions, million tonnes",
+      "unit": "million tonnes",
+      "format": "decimal"
     },
     {
       "name": "children",
@@ -34,6 +36,9 @@
       "description": "a continent's countries"
     }
   ],
+  "hints": {
+    "noun": "countries"
+  },
   "interactions": [
     "click a continent to zoom in; click outside to zoom out",
     "hover or tap any circle to read its emissions and share",

@@ -20,9 +20,11 @@
 ## Fields (data.json)
 - `code` (id): IOC country code
 - `country` (category): the nation
-- `gold` (number): gold medals
-- `silver` (number): silver medals
-- `bronze` (number): bronze medals
+- `gold` (number, unit "medals", format count): gold medals
+- `silver` (number, unit "medals", format count): silver medals
+- `bronze` (number, unit "medals", format count): bronze medals
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a segment to read the medal count and its share of the nation's haul

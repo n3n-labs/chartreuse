@@ -20,9 +20,11 @@
 ## Fields (data.json)
 - `name` (category): the taxon: order, family or genus
 - `suborder` (category): a family's suborder: Caniformia (dog-like) or Feliformia (cat-like)
-- `value` (number): a genus's number of living species
+- `value` (number, unit "species", format count): a genus's number of living species
 - `example` (text): a genus's example common name
 - `children` (id): the taxa below
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a genus to read its species count and an example

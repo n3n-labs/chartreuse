@@ -11,15 +11,16 @@
   "avoidWhen": ["thousands of items (bin them)", "the items have no identity worth hovering", "exact shares matter more than the count"],
   "fields": [
     { "name": "place", "type": "place", "description": "where the earthquake struck" },
-    { "name": "mag", "type": "number", "description": "magnitude" },
-    { "name": "depth", "type": "number", "description": "depth of the source, km" },
+    { "name": "mag", "type": "number", "description": "magnitude", "unit": "magnitude", "format": "decimal" },
+    { "name": "depth", "type": "number", "description": "depth of the source, km", "unit": "km", "format": "count" },
     { "name": "date", "type": "date", "description": "the day it struck (UTC)" },
-    { "name": "tsunami", "type": "number", "description": "1 when a tsunami alert flag was set" }
+    { "name": "tsunami", "type": "number", "description": "1 when a tsunami alert flag was set", "unit": "flag (0 or 1)", "format": "count", "fixed": true }
   ],
   "interactions": ["hover or tap a dot to read the place, magnitude, depth and date", "the Magnitude, Depth and Season buttons regroup the dots", "Play steps through the three groupings"],
   "motion": "Dots burst out of one tight cluster and settle into groups with a force layout; each regroup sends them flowing to their new cluster.",
   "sound": "A whoosh on each regroup, a chime when the dots first settle, a soft pop on hover.",
   "tags": ["unit chart", "dot plot", "count", "force layout", "regroup", "earthquakes", "science", "part to whole"],
+  "hints": { "bands": { "mag": { "unit": "magnitude", "cuts": [6.5, 7], "labels": ["6.0 to 6.4", "6.5 to 6.9", "7.0 and up"] }, "depth": { "unit": "km", "cuts": [70, 300], "labels": ["Shallow, under 70 km", "70 to 300 km", "Deep, over 300 km"] } } },
   "source": { "title": "Earthquake catalog (ComCat), magnitude 6 and above, 2024", "publisher": "U.S. Geological Survey", "url": "https://earthquake.usgs.gov/earthquakes/search/", "license": "Public domain (U.S. Government work)", "retrieved": "2026-12-01" },
   "note": "Depth bands follow the usual shallow (under 70 km), intermediate and deep split."
 }

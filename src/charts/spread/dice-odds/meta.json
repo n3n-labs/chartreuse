@@ -10,10 +10,10 @@
   "useWhen": ["comparing what happened with what chance predicts", "teaching probability with something hands-on", "a distribution of counts (0, 1, 2 …)"],
   "avoidWhen": ["there is no clear model of chance to compare against", "the outcomes aren't counts", "readers need a formal test (show the statistics)"],
   "fields": [
-    { "name": "dice", "type": "number", "description": "dice per throw (12)" },
-    { "name": "throws", "type": "number", "description": "total throws (26,306)" },
-    { "name": "counts[].fives", "type": "number", "description": "dice showing a 5 or a 6 in a throw; the last row is 10 or more" },
-    { "name": "counts[].throws", "type": "number", "description": "how many throws had that count" }
+    { "name": "dice", "type": "number", "description": "dice per throw (12)", "unit": "dice", "format": "count", "fixed": true },
+    { "name": "throws", "type": "number", "description": "total throws (26,306)", "unit": "throws", "format": "count" },
+    { "name": "counts[].fives", "type": "number", "description": "dice showing a 5 or a 6 in a throw; the last row is 10 or more", "unit": "dice showing 5 or 6", "format": "count", "fixed": true },
+    { "name": "counts[].throws", "type": "number", "description": "how many throws had that count", "unit": "throws", "format": "count" }
   ],
   "interactions": ["Roll 12 dice tumbles a throw and adds it to your tally", "Roll 1,000 times adds many throws at once", "hover or tap a column to compare Weldon, fair dice and you", "Play steps through the counts"],
   "motion": "Weldon's bars grow in from the left, then the fair-dice marks appear; each roll tumbles the dice through a few faces before settling, and your dots slide to their new shares.",

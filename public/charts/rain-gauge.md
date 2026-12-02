@@ -19,8 +19,10 @@
 
 ## Fields (data.json)
 - `country` (place): country
-- `mm` (number): long-term average precipitation, mm per year
+- `mm` (number, unit "mm", format count): long-term average precipitation, mm per year
 - `year` (year): year of the World Bank release
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a gauge to read its rainfall and how it compares with the driest

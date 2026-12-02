@@ -21,9 +21,11 @@
 - `groups` (category): the five UN subregions, in ink order
 - `nodes[].name` (place): the country
 - `nodes[].group` (category): its UN subregion
-- `nodes[].population` (number): people, 2024 (null where the World Bank has no figure)
-- `nodes[].borders` (number): number of African land neighbours
+- `nodes[].population` (number, unit "people", format count): people, 2024 (null where the World Bank has no figure)
+- `nodes[].borders` (number, unit "neighbours", format count): number of African land neighbours
 - `links` (id): pairs of node indices that share a land border
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag a country and the network follows, then settles

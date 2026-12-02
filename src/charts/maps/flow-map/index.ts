@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import land50 from "world-atlas/land-50m.json";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Route = { kind: "domestic" | "international"; rank: number; a: string; b: string; seats: number };
 type Data = { airports: Record<string, [number, number]>; routes: Route[] };
@@ -14,8 +14,9 @@ const render: ChartRender = (ctx) => {
   const land = feature(land50 as any, (land50 as any).objects.land) as any;
   const routes = D.routes.slice().sort((a, b) => b.seats - a.seats), ports = [...new Set(routes.flatMap((r) => [r.a, r.b]))];
   const wid = d3.scaleSqrt().domain([0, d3.max(routes, (r) => r.seats)!]).range([0, 6.5]);
+  const fs = num(ctx, "seats");
   const col = (r: Route) => (r.kind === "domestic" ? ctx.ink(0) : ctx.ink(1));
-  const info = (r: Route) => ({ label: `${short(r.a)} ↔ ${short(r.b)}`, value: `${(r.seats / 1e6).toFixed(1)} million seats`, note: `${r.kind === "domestic" ? "busiest domestic" : "busiest international"} #${r.rank}, 2025` });
+  const info = (r: Route) => ({ label: `${short(r.a)} ↔ ${short(r.b)}`, value: fs(r.seats), note: `${r.kind === "domestic" ? "busiest domestic" : "busiest international"} #${r.rank}` });
   const all: d3.Selection<any, Route, any, any>[] = [];
   // draw one map: land, arcs that bow to their left (short hops bow more, so even 450 km shows), airports, wide invisible hover strokes
   const panel = (layer: d3.Selection<SVGGElement, unknown, any, any>, proj: d3.GeoProjection, w: number, h: number, k: number) => {
@@ -49,16 +50,16 @@ const render: ChartRender = (ctx) => {
   panel(inset, ip, IW, IH, 1.25);
   inset.append("text").attr("x", 8).attr("y", IH - 8).style("font-size", "10px").style("pointer-events", "none").text("East Asia, enlarged");
   // names beside a few far-apart routes (main map) and the busiest in the inset
-  const tag = (layer: d3.Selection<any, any, any, any>, p: d3.GeoProjection, rows: [string, string, number, number, string][]) => layer.append("g").style("pointer-events", "none").selectAll("text").data(rows).join("text").attr("class", "lab")
+  const tag = (layer: d3.Selection<any, any, any, any>, p: d3.GeoProjection, rows: [string, string, number, number, string][]) => layer.append("g").style("pointer-events", "none").selectAll("text").data(rows.filter((n) => D.airports[n[0]] && Number.isFinite(n[2]))).join("text").attr("class", "lab")
     .attr("transform", (n) => { const [x, y] = p(D.airports[n[0]])!; return `translate(${x + n[2]},${y + n[3]})`; }).attr("text-anchor", (n) => n[4])
     .style("font-size", "10.5px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((n) => n[1]);
-  tag(g, proj, [["London–Heathrow", "London–New York", (proj(D.airports["New York–JFK"])![0] - proj(D.airports["London–Heathrow"])![0]) / 2, 4, "middle"], ["Cairo", "Cairo–Jeddah", -6, -8, "end"], ["Mumbai", "Mumbai–Delhi", -8, 12, "end"], ["Sydney", "Sydney–Melbourne", -6, 22, "end"], ["Jakarta", "Jakarta–Singapore", 8, 12, "start"]]);
+  tag(g, proj, [["London–Heathrow", "London–New York", D.airports["New York–JFK"] && D.airports["London–Heathrow"] ? (proj(D.airports["New York–JFK"])![0] - proj(D.airports["London–Heathrow"])![0]) / 2 : NaN, 4, "middle"], ["Cairo", "Cairo–Jeddah", -6, -8, "end"], ["Mumbai", "Mumbai–Delhi", -8, 12, "end"], ["Sydney", "Sydney–Melbourne", -6, 22, "end"], ["Jakarta", "Jakarta–Singapore", 8, 12, "start"]]);
   tag(inset, ip, [["Jeju", "Jeju–Seoul, #1", -8, 6, "end"], ["Sapporo–Chitose", "Sapporo–Tokyo", -6, -6, "end"], ["Hong Kong", "Hong Kong–Taipei", -8, 14, "end"]]);
   // key
   const key = g.append("g").attr("transform", `translate(8,${H + 22})`).selectAll("g").data([["ten busiest domestic routes", 0], ["ten busiest international routes", 1]] as [string, number][]).join("g").attr("transform", (_k, i) => `translate(${i * 210},0)`);
   key.append("line").attr("x2", 22).attr("y1", -4).attr("y2", -4).style("stroke", (k) => ctx.ink(k[1])).attr("stroke-width", 4).attr("stroke-linecap", "round");
   key.append("text").attr("class", "lab").attr("x", 28).style("font-size", "11px").text((k) => k[0]);
-  g.append("text").attr("x", W - 6).attr("y", H + 22).attr("text-anchor", "end").style("font-size", "10px").text("width = seats a year");
+  g.append("text").attr("x", W - 6).attr("y", H + 22).attr("text-anchor", "end").style("font-size", "10px").text(`width = ${fs.word || "value"}`);
   ctx.play(routes.length, (i) => { focus(routes[i]); ctx.detail(info(routes[i])); }, routes.map((r) => `${short(r.a)}–${short(r.b)}`));
   ctx.onEnter(() => {
     // every route is flown once, busiest first

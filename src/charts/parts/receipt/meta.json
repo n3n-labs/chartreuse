@@ -11,7 +11,7 @@
   "avoidWhen": ["shares across several wholes", "values that don't add to a total", "many tiny items (fold them into one line)"],
   "fields": [
     { "name": "sector", "type": "category", "description": "the line item" },
-    { "name": "tonnes", "type": "number", "description": "emissions, tonnes of CO₂ equivalent" },
+    { "name": "tonnes", "type": "number", "description": "emissions, tonnes of CO₂ equivalent", "unit": "tonnes", "format": "count" },
     { "name": "year", "type": "year", "description": "the year measured" }
   ],
   "interactions": ["hover or tap a line to read its amount and share", "Play steps down the receipt line by line"],
@@ -19,5 +19,6 @@
   "sound": "A till tick per printed line and a chime on the total; a pop on hover.",
   "tags": ["receipt", "itemised", "bill", "list", "part to whole", "climate", "emissions", "greenhouse gas", "playful"],
   "source": { "title": "Greenhouse gas emissions by sector", "publisher": "Our World in Data (Climate Watch)", "url": "https://ourworldindata.org/grapher/ghg-emissions-by-sector", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "hints": { "header": "PLANET EARTH", "what": "Greenhouse gases emitted", "column": "BN T CO₂e", "scale": 1e9 },
   "note": "CO₂ equivalent weights methane and nitrous oxide by their 100-year warming effect. The receipt's paper is decoration; only the amounts carry data."
 }

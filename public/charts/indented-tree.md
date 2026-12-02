@@ -19,8 +19,10 @@
 
 ## Fields (data.json)
 - `name` (category): an order or a family
-- `value` (number): a family's number of living species
+- `value` (number, unit "species", format count): a family's number of living species
 - `children` (id): an order's families
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - click an order to open or close its families

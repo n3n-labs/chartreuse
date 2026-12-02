@@ -31,7 +31,9 @@
     {
       "name": "kcal",
       "type": "number",
-      "description": "calories available per person per day"
+      "description": "calories available per person per day",
+      "unit": "kcal per person per day",
+      "format": "count"
     },
     {
       "name": "year",
@@ -57,6 +59,15 @@
     "diet",
     "nested"
   ],
+  "hints": {
+    "groups": [
+      "Grains",
+      "Animal foods",
+      "Plants",
+      "Sugar and oils",
+      "Other"
+    ]
+  },
   "source": {
     "title": "Dietary composition by country (calories per person per day)",
     "publisher": "Our World in Data (UN Food and Agriculture Organization, Food Balances)",

@@ -20,10 +20,12 @@
 ## Fields (data.json)
 - `year` (year): the year of the figures
 - `regions[].region` (place): the world or an OECD region
-- `regions[].mismanaged` (number): littered or mismanaged, million tonnes
-- `regions[].landfilled` (number): sent to landfill, million tonnes
-- `regions[].incinerated` (number): incinerated, million tonnes
-- `regions[].recycled` (number): recycled, million tonnes
+- `regions[].mismanaged` (number, unit "million tonnes", format decimal): littered or mismanaged, million tonnes
+- `regions[].landfilled` (number, unit "million tonnes", format decimal): sent to landfill, million tonnes
+- `regions[].incinerated` (number, unit "million tonnes", format decimal): incinerated, million tonnes
+- `regions[].recycled` (number, unit "million tonnes", format decimal): recycled, million tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a pipe, a drip or the smoke to read its tonnes and share

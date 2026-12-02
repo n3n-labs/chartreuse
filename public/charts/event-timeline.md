@@ -19,10 +19,12 @@
 
 ## Fields (data.json)
 - `date` (date): the day of the earthquake (UTC)
-- `mag` (number): moment magnitude
+- `mag` (number, unit "magnitude", format decimal): moment magnitude
 - `place` (place): the USGS name for the location
-- `lat` (number): latitude of the epicentre
-- `lon` (number): longitude of the epicentre
+- `lat` (number, unit "°", format decimal): latitude of the epicentre
+- `lon` (number, unit "°", format decimal): longitude of the epicentre
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap an event to read its date, magnitude and energy

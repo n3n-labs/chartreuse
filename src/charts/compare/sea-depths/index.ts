@@ -1,15 +1,20 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Row = { country: string; year: number; women: number };
-const TARGET = 50;
 
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as Row[]).slice().sort((a, b) => b.women - a.women);
   const W = 600, H = 460, L = 46, R = 10, sea = 170, g = ctx.svg(W, H);
   const x = d3.scaleBand<string>().domain(d.map((r) => r.country)).range([L, W - R]).paddingInner(0.2);
-  const k = (H - sea - 26) / (TARGET - d3.min(d, (r) => r.women)!); // px per percentage point
+  // the surface: the hint's target (parity, 50%) while the field is a share; for any other unit, the median
+  const f = num(ctx, "women"), pct = f.format === "percent", hs = hint(ctx, "surface");
+  const useHint = pct && hs != null, TARGET = useHint ? hs : d3.median(d, (r) => r.women) ?? 0;
+  const refName = useHint ? hint<string>(ctx, "surfaceLabel") ?? "Target" : "Median";
+  const lo = d3.min(d, (r) => r.women)!, hi = d3.max(d, (r) => r.women)!;
+  const k = Math.min((H - sea - 26) / Math.max(TARGET - lo, 1e-9), hi > TARGET ? (sea - 95) / (hi - TARGET) : Infinity); // px per unit
+  const diffTxt = (v: number) => (pct ? `${+v.toFixed(1)} points` : f(v));
   const yv = (r: Row) => sea + (TARGET - r.women) * k;
   // the water gets darker with depth
   const id = `sd-${Math.round(Math.random() * 1e9)}`;
@@ -20,11 +25,11 @@ const render: ChartRender = (ctx) => {
   // the surface: parity
   const wave = `M-24,${sea}` + d3.range(-24, W + 24, 24).map(() => "q6,-4 12,0t12,0").join("");
   const surf = g.append("path").attr("d", wave).style("fill", "none").style("stroke", ctx.ink(0)).attr("stroke-width", 2);
-  g.append("text").attr("class", "lab").attr("x", 6).attr("y", sea + 16).style("font-weight", 700).style("font-size", "11px").text("Parity: 50% women");
+  g.append("text").attr("class", "lab").attr("x", 6).attr("y", sea + 16).style("font-weight", 700).style("font-size", "11px").text(`${refName}: ${f.short(TARGET)}`);
   // depth gauge
-  d3.range(10, TARGET - d3.min(d, (r) => r.women)! + 1, 10).forEach((v) => { const y = sea + v * k;
+  d3.ticks(0, TARGET - lo, 4).filter((v) => v > 0).forEach((v) => { const y = sea + v * k;
     g.append("line").attr("x1", 0).attr("x2", W).attr("y1", y).attr("y2", y).style("stroke", "var(--surface)").style("opacity", 0.35).attr("stroke-dasharray", "2 6");
-    g.append("text").attr("x", 6).attr("y", y + 3).style("font-size", "9.5px").style("font-family", "var(--f-mono)").style("fill", "var(--fg-2)").text(`−${v} pts`); });
+    g.append("text").attr("x", 6).attr("y", y + 3).style("font-size", "9.5px").style("font-family", "var(--f-mono)").style("fill", "var(--fg-2)").text(pct ? `−${v} pts` : `−${f.short(v)}`); });
   const I = g.append("g").selectAll("g").data(d).join("g").attr("transform", (r) => `translate(${x(r.country)! + x.bandwidth() / 2},0)`);
   I.append("rect").attr("x", -x.bandwidth() / 2).attr("y", 10).attr("width", x.bandwidth()).attr("height", H - 10).style("fill", "transparent");
   const above = (r: Row) => r.women >= TARGET;
@@ -39,10 +44,11 @@ const render: ChartRender = (ctx) => {
   I.filter(above).select("line").attr("y1", (r) => yv(r)).attr("y2", sea);
   // values beside each marker, names above the water
   I.append("text").attr("class", "v").attr("x", (r) => (above(r) ? 17 : 0)).attr("y", (r) => (above(r) ? yv(r) - 10 : yv(r) + 22)).attr("text-anchor", (r) => (above(r) ? "start" : "middle")).style("font-size", "10px")
-    .style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "2.5px").text((r) => `${r.women.toFixed(0)}%`);
+    .style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "2.5px").text((r) => f.short(pct ? Math.round(r.women) : r.women));
   I.append("text").attr("class", "lab").attr("transform", (r) => `translate(3,${above(r) ? Math.min(sea - 10, yv(r) - 28) : sea - 10}) rotate(-50)`).style("font-size", "11px").text((r) => r.country);
 
-  const info = (r: Row) => ({ label: r.country, value: `${r.women.toFixed(1)}% of MPs are women`, note: above(r) ? `${(r.women - TARGET).toFixed(1)} points above parity (${r.year})` : `${(TARGET - r.women).toFixed(1)} points below parity (${r.year})` });
+  const ref = refName.toLowerCase();
+  const info = (r: Row) => ({ label: r.country, value: f(r.women), note: above(r) ? `${diffTxt(r.women - TARGET)} above ${ref} (${r.year})` : `${diffTxt(TARGET - r.women)} below ${ref} (${r.year})` });
   bind(ctx, I, info, (r) => d.indexOf(r));
   I.on("pointerenter.hl", (_e, r) => I.style("opacity", (o) => (o === r ? 1 : 0.4))).on("pointerleave.hl", () => I.style("opacity", 1));
   ctx.play(d.length, (i) => { I.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((r) => r.country));

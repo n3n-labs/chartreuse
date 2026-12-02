@@ -11,8 +11,8 @@
   "avoidWhen": ["the amounts are huge or tiny (figures stop being countable)", "precise comparison of close values", "the thing counted has no natural pictogram"],
   "fields": [
     { "name": "category", "type": "category", "description": "the Nobel Prize" },
-    { "name": "women", "type": "number", "description": "prizes awarded to women" },
-    { "name": "men", "type": "number", "description": "prizes awarded to men" },
+    { "name": "women", "type": "number", "description": "prizes awarded to women", "unit": "prizes", "format": "count" },
+    { "name": "men", "type": "number", "description": "prizes awarded to men", "unit": "prizes", "format": "count" },
     { "name": "through", "type": "year", "description": "the last award year counted" }
   ],
   "interactions": ["hover or tap a figure or a row to read the counts and share", "Play steps through the prizes"],

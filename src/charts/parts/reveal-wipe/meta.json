@@ -12,12 +12,13 @@
   "fields": [
     { "name": "year", "type": "year", "description": "the year of the estimate" },
     { "name": "fates[].fate", "type": "category", "description": "what happened to the waste" },
-    { "name": "fates[].tonnes", "type": "number", "description": "tonnes of plastic waste" }
+    { "name": "fates[].tonnes", "type": "number", "description": "tonnes of plastic waste", "unit": "tonnes", "format": "count" }
   ],
   "interactions": ["drag the curtain handle to wipe", "Reveal wipes it for you; Close pulls it back", "hover or tap a part of the bar to read its tonnes"],
   "motion": "A striped curtain slides off the bar from left to right; each share counts up as it is uncovered.",
   "sound": "A whoosh as the curtain moves and a chime when the recycled share appears.",
   "tags": ["reveal", "wipe", "curtain", "suspense", "share", "plastic", "recycling", "waste"],
+  "hints": { "question": "How much of the world's plastic waste gets recycled?" },
   "source": { "title": "Global plastic waste by fate", "publisher": "Our World in Data (OECD Global Plastics Outlook)", "url": "https://ourworldindata.org/grapher/plastic-fate", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Mismanaged waste includes plastic that is littered, dumped or burned in the open."
 }

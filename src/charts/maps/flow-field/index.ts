@@ -3,7 +3,7 @@ import { createNoise2D } from "simplex-noise";
 import { feature } from "topojson-client";
 import land from "world-atlas/land-110m.json";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Quake = { place: string; mag: number; lon: number; lat: number; depth: number; date: string };
 type Data = { year: number; quakes: Quake[] };
@@ -15,7 +15,10 @@ const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, Q = D.quakes, rand = rng(42), noise = createNoise2D(rng(8));
   const W = 600, H = 300;
   const proj = d3.geoEquirectangular().scale(W / (2 * Math.PI)).translate([W / 2, H / 2]);
-  const q = Q.map((d) => { const [x, y] = proj([d.lon, d.lat])!; return { ...d, x, y, w: 0.3 + (d.mag - 6) * 0.55, s: 6 + (d.mag - 6) * 7.5 }; });
+  // sizes from the data's own range (u runs 0 to 2.8, as magnitudes 6 to 8.8 did); words from the field's unit
+  const f = num(ctx, "mag"), fd = num(ctx, "depth"), isMag = f.unit === "magnitude", [m0, m1] = d3.extent(Q, (d) => d.mag) as [number, number];
+  const u = (m: number) => ((m - m0) / (m1 - m0 || 1)) * 2.8, mag = (m: number) => (isMag ? `M${m}` : f.short(m));
+  const q = Q.map((d) => { const [x, y] = proj([d.lon, d.lat])!; return { ...d, x, y, w: 0.3 + u(d.mag) * 0.55, s: 6 + u(d.mag) * 7.5 }; });
 
   // the field: a gentle noise current, plus a swirl around every quake, wider and stronger for bigger ones
   const field = (x: number, y: number) => { const a = noise(x * 0.0045, y * 0.0045) * Math.PI; let vx = Math.cos(a) * 0.35, vy = Math.sin(a) * 0.35, s = 0;
@@ -41,14 +44,14 @@ const render: ChartRender = (ctx) => {
 
   // quakes on an SVG layer over the canvas, readable by hover
   const g = ctx.svg(W, H).style("position", "absolute").style("left", "0").style("top", "0");
-  const dot = g.append("g").selectAll("circle").data(q.slice().sort((a, b) => a.mag - b.mag)).join("circle").attr("cx", (d) => d.x).attr("cy", (d) => d.y).attr("r", (d) => 1.6 + (d.mag - 6) * 2.6)
+  const dot = g.append("g").selectAll("circle").data(q.slice().sort((a, b) => a.mag - b.mag)).join("circle").attr("cx", (d) => d.x).attr("cy", (d) => d.y).attr("r", (d) => 1.6 + u(d.mag) * 2.6)
     .style("fill", ctx.ink(1)).style("stroke", "var(--surface)").attr("stroke-width", 1);
   const biggest = d3.greatest(q, (d) => d.mag)!;
-  g.append("text").attr("class", "lab").attr("x", biggest.x - 10).attr("y", biggest.y - 12).attr("text-anchor", "end").style("font-size", "11px").style("font-weight", 700).text(`M${biggest.mag}, ${biggest.place.replace(/^\d{4} /, "").replace(" Earthquake", "")}`);
-  g.append("text").attr("class", "lab").attr("x", 6).attr("y", H - 8).style("font-size", "10.5px").style("fill", "var(--muted)").text(`${Q.length} earthquakes of magnitude 6 or more in ${D.year}; bigger dots, bigger quakes`);
-  const info = (d: Quake) => ({ label: d.place, value: `Magnitude ${d.mag}`, note: `${d.date} · ${d.depth} km deep` });
-  bind(ctx, dot, info, (d) => Math.min(7, Math.round((d.mag - 6) * 3)));
-  ctx.play(12, (m) => { dot.style("opacity", (d) => (+d.date.slice(5, 7) === m + 1 ? 1 : 0.12)); const s = Q.filter((d) => +d.date.slice(5, 7) === m + 1); ctx.detail({ label: `${MONTHS[m]} ${D.year}`, value: `${s.length} quakes of M6+`, note: s.length ? `largest M${d3.max(s, (d) => d.mag)}` : "" }); ctx.sound.tick(); }, MONTHS);
+  g.append("text").attr("class", "lab").attr("x", biggest.x - 10).attr("y", biggest.y - 12).attr("text-anchor", "end").style("font-size", "11px").style("font-weight", 700).text(`${mag(biggest.mag)}, ${biggest.place.replace(/^\d{4} /, "").replace(" Earthquake", "")}`);
+  g.append("text").attr("class", "lab").attr("x", 6).attr("y", H - 8).style("font-size", "10.5px").style("fill", "var(--muted)").text(isMag ? `${Q.length} earthquakes of magnitude ${m0} or more in ${D.year}; bigger dots, bigger quakes` : `${Q.length} points in ${D.year}; bigger dots, bigger values`);
+  const info = (d: Quake) => ({ label: d.place, value: isMag ? `Magnitude ${d.mag}` : f(d.mag), note: `${d.date} · ${fd(d.depth)} deep` });
+  bind(ctx, dot, info, (d) => Math.min(7, Math.round(u(d.mag) * 3)));
+  ctx.play(12, (m) => { dot.style("opacity", (d) => (+d.date.slice(5, 7) === m + 1 ? 1 : 0.12)); const s = Q.filter((d) => +d.date.slice(5, 7) === m + 1); ctx.detail({ label: `${MONTHS[m]} ${D.year}`, value: isMag ? `${s.length} quakes of M${m0}+` : `${s.length} points`, note: s.length ? `largest ${mag(d3.max(s, (d) => d.mag)!)}` : "" }); ctx.sound.tick(); }, MONTHS);
 
   // the strokes grow along the field when the chart comes into view
   let raf = 0;

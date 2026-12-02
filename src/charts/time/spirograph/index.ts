@@ -1,11 +1,12 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Cycle = { cycle: number; start: string; months: number[] };
 const TURN = 132; // months per full turn of the pen: an eleven-year cycle
 
 const render: ChartRender = (ctx) => {
+  const f = num(ctx, "months");
   const cs = ctx.data as Cycle[], max = d3.max(cs, (c) => d3.max(c.months)!)!;
   const W = 600, PW = 200, PH = 196, H = 2 * PH + 8, g = ctx.svg(W, H);
   const Rb = 26, loop = d3.scaleLinear().domain([0, max]).range([3, 60]);
@@ -23,11 +24,11 @@ const render: ChartRender = (ctx) => {
   const lab = flower.append("g").attr("transform", `translate(0,${-PH / 2 + 12})`);
   lab.append("text").attr("class", "lab").attr("text-anchor", "middle").style("font-size", "12px").style("font-weight", 700).style("fill", (_c, i) => ctx.ink(i)).text((c) => `Cycle ${c.cycle}`);
   flower.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", PH / 2 - 8).style("font-size", "10px").style("fill", "var(--muted)")
-    .text((c) => `${c.start.slice(0, 4)}–${c.months.length >= TURN - 12 ? ym(c, c.months.length - 1).slice(-4) : "now"} · peak ${Math.round(d3.max(c.months)!)}`);
+    .text((c) => `${c.start.slice(0, 4)}–${c.months.length >= TURN - 12 ? ym(c, c.months.length - 1).slice(-4) : "now"} · peak ${f.short(d3.max(c.months)!)}`);
   // hit points: one per month, so every value is readable
   const hits = flower.append("g").selectAll("circle").data((c) => c.months.map((v, k) => ({ c, v, k }))).join("circle")
     .attr("cx", (p) => pen(p.c, p.k)[0]).attr("cy", (p) => pen(p.c, p.k)[1]).attr("r", 3.5).style("fill", "transparent");
-  bind(ctx, hits, (p) => ({ label: `Cycle ${p.c.cycle}, ${ym(p.c, p.k)}`, value: `${p.v} sunspots (monthly mean)`, note: `year ${Math.floor(p.k / 12) + 1} of the cycle` }), (p) => Math.round((p.v / max) * 7));
+  bind(ctx, hits, (p) => ({ label: `Cycle ${p.c.cycle}, ${ym(p.c, p.k)}`, value: f(p.v), note: `year ${Math.floor(p.k / 12) + 1} of the cycle` }), (p) => Math.round((p.v / max) * 7));
   // overlay: all six on one centre
   let together = false;
   ctx.button("Overlay", (b) => { together = !together; b.setAttribute("aria-pressed", String(together)); ctx.sound.whoosh();
@@ -35,7 +36,7 @@ const render: ChartRender = (ctx) => {
     flower.selectAll("text").transition().duration(dur(ctx, 300)).style("opacity", together ? 0 : 1); }, false);
   ctx.play(cs.length, (i) => { flower.style("opacity", (_c, j) => (j === i ? 1 : 0.2)); const c = cs[i];
     ctx.sound.play(c.months.filter((_v, k) => k % 6 === 0));
-    ctx.detail({ label: `Cycle ${c.cycle}`, value: `peak ${Math.round(d3.max(c.months)!)} sunspots`, note: `${c.months.length} months from ${ym(c, 0)}` }); }, cs.map((c) => `Cycle ${c.cycle}`));
+    ctx.detail({ label: `Cycle ${c.cycle}`, value: `peak ${f(d3.max(c.months)!)}`, note: `${c.months.length} months from ${ym(c, 0)}` }); }, cs.map((c) => `Cycle ${c.cycle}`));
   ctx.onEnter(() => path.each(function () { const p = d3.select(this), len = (this as SVGPathElement).getTotalLength();
     p.attr("stroke-dasharray", `${len} ${len}`).attr("stroke-dashoffset", len).transition().duration(dur(ctx, 3200)).ease(d3.easeLinear).attr("stroke-dashoffset", 0).on("end", () => p.attr("stroke-dasharray", null)); }));
 };

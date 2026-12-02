@@ -19,14 +19,16 @@
 
 ## Fields (data.json)
 - `country` (category): the item
-- `lifeExp` (number): life expectancy at birth, years
-- `infantMort` (number): infant deaths per 1,000 live births
-- `fertility` (number): births per woman
-- `gdp` (number): GDP per person, PPP, constant 2021 international $
-- `internet` (number): share of people using the internet, %
-- `electricity` (number): share of people with electricity, %
-- `urban` (number): share of people living in urban areas, %
-- `forest` (number): forest area as a share of land, %
+- `lifeExp` (number, unit "years", format decimal): life expectancy at birth, years
+- `infantMort` (number, unit "per 1,000 births", format decimal): infant deaths per 1,000 live births
+- `fertility` (number, unit "births per woman", format decimal): births per woman
+- `gdp` (number, unit "USD", format currency): GDP per person, PPP, constant 2021 international $
+- `internet` (number, unit "%", format percent): share of people using the internet, %
+- `electricity` (number, unit "%", format percent): share of people with electricity, %
+- `urban` (number, unit "%", format percent): share of people living in urban areas, %
+- `forest` (number, unit "%", format percent): forest area as a share of land, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a square to read r and open that pair's scatter

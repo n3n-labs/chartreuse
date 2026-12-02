@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, gridY, dur } from "../../../lib/kit";
+import { bind, gridY, dur, num } from "../../../lib/kit";
 
 type Data = { dice: number; throws: number; counts: { fives: number; throws: number }[] };
 
@@ -17,7 +17,8 @@ const render: ChartRender = (ctx) => {
   const W = 600, H = 470, top = 150, base = 400, L = 34;
   const g = ctx.svg(W, H);
   const x = d3.scaleBand<number>().domain(d3.range(K + 1)).range([L, W - 6]).padding(0.28);
-  const y = d3.scaleLinear().domain([0, 0.26]).range([base, top]);
+  const fT = num(ctx, "throws");
+  const y = d3.scaleLinear().domain([0, Math.max(d3.max(obs)!, d3.max(fair)!) * 1.08]).nice().range([base, top]);
   gridY(g, y, L, W - L - 6, 5, (v) => `${Math.round(v * 100)}%`);
   g.selectAll(null).data(d3.range(K + 1)).join("text").attr("class", "v").attr("x", (k) => x(k)! + x.bandwidth() / 2).attr("y", base + 16).attr("text-anchor", "middle").style("font-size", "11px").text(lab);
   g.append("text").attr("class", "lab").attr("x", W - 6).attr("y", base + 34).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text(`dice out of ${n} showing a 5 or a 6`);
@@ -43,10 +44,10 @@ const render: ChartRender = (ctx) => {
   key.append("circle").attr("cx", 180).attr("cy", -4).attr("r", 5).style("fill", ctx.ink(1)); key.append("text").attr("class", "lab").attr("x", 189).style("font-size", "11px").text("your rolls");
 
   const mean = (arr: number[]) => d3.sum(arr, (p, k) => p * k);
-  const words = () => { tally.text(null); tally.append("tspan").attr("x", 0).text(`Weldon's ${d3.format(",")(D.throws)} throws averaged ${mean(obs).toFixed(2)} fives or sixes; fair dice average 4.00.`);
-    tally.append("tspan").attr("x", 0).attr("dy", 15).style("fill", rolls ? ctx.ink(1) : "var(--muted)").text(rolls ? `Your ${d3.format(",")(rolls)} ${rolls === 1 ? "roll" : "rolls"} averaged ${(d3.sum(mine, (c, k) => c * k) / rolls).toFixed(2)}.` : "Roll the dice to add your own throws."); };
+  const words = () => { tally.text(null); tally.append("tspan").attr("x", 0).text(`Weldon's ${fT(D.throws)} averaged ${mean(obs).toFixed(2)} fives or sixes; fair dice average ${(n / 3).toFixed(2)}.`);
+    tally.append("tspan").attr("x", 0).attr("dy", 15).style("fill", rolls ? ctx.ink(1) : "var(--muted)").text(rolls ? `Your ${d3.format(",")(rolls)} ${rolls === 1 ? "roll" : "rolls"} averaged ${(d3.sum(mine, (c, k) => c * k) / rolls).toFixed(2)}.` : "Roll the dice to add rolls of your own."); };
   words();
-  const info = (k: number) => ({ label: `${lab(k)} of ${n} dice showing 5 or 6`, value: `Weldon ${(obs[k] * 100).toFixed(1)}% · fair ${(fair[k] * 100).toFixed(1)}%`, note: `${d3.format(",")(D.counts[k].throws)} of Weldon's throws${rolls ? ` · you ${((mine[k] / rolls) * 100).toFixed(1)}%` : ""}` });
+  const info = (k: number) => ({ label: `${lab(k)} of ${n} dice showing 5 or 6`, value: `Weldon ${(obs[k] * 100).toFixed(1)}% · fair ${(fair[k] * 100).toFixed(1)}%`, note: `${fT(D.counts[k].throws)} of Weldon's${rolls ? ` · you ${((mine[k] / rolls) * 100).toFixed(1)}%` : ""}` });
   const hit = g.append("g").selectAll("rect").data(d3.range(K + 1)).join("rect").attr("x", (k) => x(k)! - (x.step() - x.bandwidth()) / 2).attr("width", x.step()).attr("y", top - 6).attr("height", base - top + 6).style("fill", "transparent");
   bind(ctx, hit, info, (k) => k);
   const showMine = (ms: number) => mineM.style("opacity", rolls ? 1 : 0).transition().duration(ms).attr("cy", (k) => y(rolls ? mine[k] / rolls : 0));

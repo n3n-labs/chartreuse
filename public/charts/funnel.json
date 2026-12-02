@@ -26,7 +26,9 @@
     {
       "name": "stages[].count",
       "type": "number",
-      "description": "signals that reached it"
+      "description": "signals that reached it",
+      "unit": "signals",
+      "format": "count"
     },
     {
       "name": "stages[].detail",
@@ -46,17 +48,26 @@
     {
       "name": "planets[].radius",
       "type": "number",
-      "description": "radius, Earth = 1"
+      "description": "radius, Earth = 1",
+      "unit": "× Earth",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "planets[].insolation",
       "type": "number",
-      "description": "sunlight received, Earth = 1"
+      "description": "sunlight received, Earth = 1",
+      "unit": "× Earth",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "planets[].periodDays",
       "type": "number",
-      "description": "length of its year, days"
+      "description": "length of its year, days",
+      "unit": "days",
+      "format": "decimal",
+      "fixed": true
     }
   ],
   "interactions": [

@@ -26,7 +26,9 @@
     {
       "name": "ppm",
       "type": "number",
-      "description": "annual mean CO₂ mole fraction, parts per million"
+      "description": "annual mean CO₂ mole fraction, parts per million",
+      "unit": "ppm",
+      "format": "decimal"
     }
   ],
   "interactions": [
@@ -44,6 +46,9 @@
     "climate",
     "Keeling curve"
   ],
+  "hints": {
+    "caption": "carbon dioxide in the air at Mauna Loa, {year} average"
+  },
   "annotations": [
     {
       "kind": "badge",

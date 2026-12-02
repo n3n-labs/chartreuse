@@ -20,8 +20,10 @@
 ## Fields (data.json)
 - `id` (id): ISO 3166-1 numeric code
 - `name` (place): the country
-- `gdp` (number): GDP per person, PPP, constant 2021 international $
-- `co2` (number): CO2 per person, tonnes
+- `gdp` (number, unit "USD", format currency): GDP per person, PPP, constant 2021 international $
+- `co2` (number, unit "tonnes", format count): CO2 per person, tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a country to read both values and its cell

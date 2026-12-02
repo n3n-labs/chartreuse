@@ -12,9 +12,9 @@
   "fields": [
     { "name": "code", "type": "id", "description": "IOC country code" },
     { "name": "country", "type": "category", "description": "the nation" },
-    { "name": "gold", "type": "number", "description": "gold medals" },
-    { "name": "silver", "type": "number", "description": "silver medals" },
-    { "name": "bronze", "type": "number", "description": "bronze medals" }
+    { "name": "gold", "type": "number", "description": "gold medals", "unit": "medals", "format": "count" },
+    { "name": "silver", "type": "number", "description": "silver medals", "unit": "medals", "format": "count" },
+    { "name": "bronze", "type": "number", "description": "bronze medals", "unit": "medals", "format": "count" }
   ],
   "interactions": ["hover or tap a segment to read the medal count and its share of the nation's haul", "Gold, Silver and Bronze buttons switch each medal on or off and restack the bars", "the % button rescales every bar to 100%", "Play steps through the nations"],
   "motion": "Gold segments grow first, then silver, then bronze; toggles and the % switch restack the bars smoothly.",

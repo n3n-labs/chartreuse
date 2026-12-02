@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Part = { animal: string; then: number; now: number };
 type Data = { thenYear: number; nowYear: number; parts: Part[] };
@@ -8,7 +8,8 @@ type Data = { thenYear: number; nowYear: number; parts: Part[] };
 const render: ChartRender = (ctx) => {
   const { thenYear, nowYear, parts } = ctx.data as Data;
   const W = 600, H = 350, cx = 300, cy = 182, R = 122, r0 = 74, pull = 14, g = ctx.svg(W, H);
-  const hi = 0; // the part that matters: poultry
+  const hi = 0; // the part that matters: the first row
+  const f = num(ctx, "now");
   let key: "then" | "now" = "now";
   const pie = d3.pie<Part>().sort(null).padAngle(0.012).value((p) => p[key]);
   const arc = d3.arc<d3.PieArcDatum<Part>>().innerRadius(r0).outerRadius(R).cornerRadius(4);
@@ -40,7 +41,7 @@ const render: ChartRender = (ctx) => {
   };
   drawLabels();
 
-  const info = (a: d3.PieArcDatum<Part>) => { const tot = d3.sum(parts, (p) => p[key]); return { label: `${a.data.animal}, ${key === "now" ? nowYear : thenYear}`, value: `${ctx.fmt(a.data[key])} tonnes`, note: `${(a.data[key] / tot * 100).toFixed(1)}% of all meat · ×${(a.data.now / a.data.then).toFixed(1)} since ${thenYear}` }; };
+  const info = (a: d3.PieArcDatum<Part>) => { const tot = d3.sum(parts, (p) => p[key]); return { label: `${a.data.animal}, ${key === "now" ? nowYear : thenYear}`, value: f(a.data[key]), note: `${(a.data[key] / tot * 100).toFixed(1)}% of the total · ×${(a.data.now / a.data.then).toFixed(1)} since ${thenYear}` }; };
   bind(ctx, slice, info, (a) => a.index);
 
   const swap = (k: "then" | "now", ms: number) => {

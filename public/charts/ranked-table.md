@@ -19,11 +19,13 @@
 
 ## Fields (data.json)
 - `place` (place): USGS place name of the epicentre
-- `mag` (number): moment magnitude
-- `depth` (number): depth of the hypocentre, km
+- `mag` (number, unit "magnitude", format decimal): moment magnitude
+- `depth` (number, unit "km", format count): depth of the hypocentre, km
 - `date` (date): date (UTC)
-- `tsunami` (number): USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami)
+- `tsunami` (number, unit "flag (0 or 1)", format count): USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami)
 - `url` (text): the USGS event page
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read its energy against #1

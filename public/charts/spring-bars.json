@@ -31,17 +31,23 @@
     {
       "name": "regions[].change",
       "type": "number",
-      "description": "average change since 1970, %"
+      "description": "average change since 1970, %",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "regions[].low",
       "type": "number",
-      "description": "lower end of the confidence interval, %"
+      "description": "lower end of the confidence interval, %",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "regions[].high",
       "type": "number",
-      "description": "upper end of the confidence interval, %"
+      "description": "upper end of the confidence interval, %",
+      "unit": "%",
+      "format": "percent"
     }
   ],
   "interactions": [
@@ -61,6 +67,10 @@
     "animals",
     "nature"
   ],
+  "hints": {
+    "from": 1970,
+    "caption": "average change in monitored wildlife populations, 1970 to {year}"
+  },
   "source": {
     "title": "Living Planet Index",
     "publisher": "Our World in Data (WWF and Zoological Society of London, Living Planet Report 2024)",

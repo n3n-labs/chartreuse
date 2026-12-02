@@ -11,9 +11,9 @@
   "avoidWhen": ["the interval has no stated meaning (say what the bar is)", "readers will treat the bar ends as hard limits (consider a gradient interval)", "the estimates are a time series (use a band)"],
   "fields": [
     { "name": "date", "type": "date", "description": "publication date" },
-    { "name": "value", "type": "number", "description": "the measured Hubble constant, km/s/Mpc" },
-    { "name": "lo", "type": "number", "description": "value minus its reported uncertainty" },
-    { "name": "hi", "type": "number", "description": "value plus its reported uncertainty" },
+    { "name": "value", "type": "number", "description": "the measured Hubble constant, km/s/Mpc", "unit": "km/s/Mpc", "format": "decimal" },
+    { "name": "lo", "type": "number", "description": "value minus its reported uncertainty", "unit": "km/s/Mpc", "format": "decimal" },
+    { "name": "hi", "type": "number", "description": "value plus its reported uncertainty", "unit": "km/s/Mpc", "format": "decimal" },
     { "name": "observer", "type": "text", "description": "the team or instrument" },
     { "name": "group", "type": "category", "description": "the kind of method, sets the colour" }
   ],

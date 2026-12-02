@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Book = { title: string; author: string; year: number; ebook: number; counts: Record<string, number>; letters: number; words: number };
 type Data = { books: Book[] };
@@ -9,14 +9,17 @@ type Cell = { l: string; b: number; share: number; n: number };
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, B = D.books.slice(0, 2), A = "abcdefghijklmnopqrstuvwxyz".split("");
   const W = 600, H = 360, L = 36, Rr = W - 6, top = 54, bot = H - 34, g = ctx.svg(W, H);
-  const cells: Cell[] = A.flatMap((l) => B.map((bk, b) => ({ l, b, n: bk.counts[l], share: (bk.counts[l] / bk.letters) * 100 })));
+  const fc = num(ctx, "counts"), fw = num(ctx, "words");
+  // each letter's share of that book's letters a to z, computed from its own counts (so it is a true share of the data's total)
+  const tot = B.map((bk) => d3.sum(A, (l) => bk.counts[l] ?? 0) || 1);
+  const cells: Cell[] = A.flatMap((l) => B.map((bk, b) => ({ l, b, n: bk.counts[l] ?? 0, share: ((bk.counts[l] ?? 0) / tot[b]) * 100 })));
   let order = A.slice();
   const x = d3.scaleBand<string>().domain(order).range([L, Rr]).paddingInner(0.22), xi = d3.scaleBand<number>().domain([0, 1]).range([0, x.bandwidth()]).paddingInner(0.08);
   const y = d3.scaleLinear().domain([0, d3.max(cells, (c) => c.share)!]).nice().range([bot, top]);
   // legend
   B.forEach((bk, b) => { const e = g.append("g").attr("transform", `translate(${L + b * 270},14)`); e.append("rect").attr("width", 11).attr("height", 11).attr("y", -9).attr("rx", 2).style("fill", ctx.ink(b));
     e.append("text").attr("class", "lab").attr("x", 16).style("font-weight", 700).text(`${bk.title}`).append("tspan").style("font-weight", 400).style("fill", "var(--muted)").text(` ${bk.author}, ${bk.year}`); });
-  g.append("text").attr("class", "lab").attr("x", L).attr("y", 34).style("font-size", "11px").style("fill", "var(--muted)").text("share of all letters, %");
+  g.append("text").attr("class", "lab").attr("x", L).attr("y", 34).style("font-size", "11px").style("fill", "var(--muted)").text(`share of all ${fc.word || "letters"}, %`);
   y.ticks(4).forEach((t) => { g.append("line").attr("x1", L).attr("x2", Rr).attr("y1", y(t)).attr("y2", y(t)).style("stroke", "var(--grid)");
     g.append("text").attr("class", "v").attr("x", L - 6).attr("y", y(t) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(t); });
   const bar = g.append("g").selectAll("rect").data(cells).join("rect").attr("x", (c) => x(c.l)! + xi(c.b)!).attr("width", xi.bandwidth()).attr("y", (c) => y(c.share)).attr("height", (c) => bot - y(c.share)).attr("rx", 1.5).style("fill", (c) => ctx.ink(c.b));
@@ -29,13 +32,13 @@ const render: ChartRender = (ctx) => {
     call.append("path").attr("d", `M${cx},${bot - 8} C${cx},${ty + 40} ${tx - 40},${ty - 4} ${tx - 6},${ty - 4}`).style("fill", "none").style("stroke", ctx.ink(0)).attr("stroke-dasharray", "2 3");
     call.append("circle").attr("cx", cx).attr("cy", bot - 3).attr("r", 4).style("fill", "none").style("stroke", ctx.ink(0)).attr("stroke-width", 1.5);
     const t = call.append("text").attr("class", "lab").attr("x", tx).attr("y", ty).style("font-size", "12px").style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 4);
-    t.append("tspan").style("font-weight", 700).text(`e: ${e0.n} times in ${d3.format(",")(B[0].words)} words of ${B[0].title}`);
-    t.append("tspan").attr("x", tx).attr("dy", 15).style("fill", "var(--muted)").text(`against ${e1.share.toFixed(1)}% of all letters in ${B[1].title}`);
+    t.append("tspan").style("font-weight", 700).text(`e: ${fc.short(e0.n)} in ${fw(B[0].words)} of ${B[0].title}`);
+    t.append("tspan").attr("x", tx).attr("dy", 15).style("fill", "var(--muted)").text(e1.share > 0 ? `against 1 in ${Math.round(100 / e1.share)} of all ${fc.word || "letters"} in ${B[1].title}` : `and none in ${B[1].title}`);
     if (ms) call.style("opacity", 0).transition().duration(ms).style("opacity", 1); };
   drawCall(0);
 
   const pct = (v: number) => (v < 0.01 ? v.toFixed(4) : v.toFixed(2)) + "%";
-  bind(ctx, bar, (c) => ({ label: `“${c.l}” in ${B[c.b].title}`, value: pct(c.share), note: `${d3.format(",")(c.n)} times` }), (c) => A.indexOf(c.l) % 6);
+  bind(ctx, bar, (c) => ({ label: `“${c.l}” in ${B[c.b].title}`, value: pct(c.share), note: fc(c.n) }), (c) => A.indexOf(c.l) % 6);
   bar.on("pointerenter.f", (_e, c) => bar.style("opacity", (d) => (d.l === c.l ? 1 : 0.35))).on("pointerleave.f", () => bar.style("opacity", 1));
   const sortBy = (k: "az" | "freq", ms: number) => { order = k === "az" ? A.slice() : A.slice().sort((a, b) => B[1].counts[b] - B[1].counts[a]); x.domain(order);
     bar.transition().duration(ms).delay((c) => (ms ? order.indexOf(c.l) * 18 : 0)).attr("x", (c) => x(c.l)! + xi(c.b)!); lab.transition().duration(ms).delay((l) => (ms ? order.indexOf(l) * 18 : 0)).attr("x", (l) => x(l)! + x.bandwidth() / 2);

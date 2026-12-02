@@ -19,10 +19,12 @@
 
 ## Fields (data.json)
 - `place` (place): where the earthquake struck
-- `mag` (number): magnitude
-- `depth` (number): depth of the source, km
+- `mag` (number, unit "magnitude", format decimal): magnitude
+- `depth` (number, unit "km", format count): depth of the source, km
 - `date` (date): the day it struck (UTC)
-- `tsunami` (number): 1 when a tsunami alert flag was set
+- `tsunami` (number, unit "flag (0 or 1)", format count): 1 when a tsunami alert flag was set
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read the place, magnitude, depth and date

@@ -13,9 +13,10 @@
     { "name": "years", "type": "year", "description": "the steps" },
     { "name": "sources", "type": "category", "description": "the categories, in ink order" },
     { "name": "countries[].country", "type": "place", "description": "one strand" },
-    { "name": "countries[].twh2024", "type": "number", "description": "electricity generated in 2024, terawatt-hours" },
+    { "name": "countries[].twh2024", "type": "number", "description": "electricity generated in 2024, terawatt-hours", "unit": "TWh", "format": "count" },
     { "name": "countries[].y2000, y2012, y2024", "type": "category", "description": "the country's largest source in each year" }
   ],
+  "hints": { "noun": "countries", "lead": "largest source of electricity" },
   "interactions": ["hover or tap a strand to read one country's route", "hover a block to count its countries", "the button recolours strands by where they ended", "Play lights each 2000 group in turn"],
   "motion": "The strands flow from 2000 to 2024 once, left to right, when the chart comes into view.",
   "sound": "A whoosh as the strands flow; a pop on hover pitched by source; a chime on recolour; a tick per group while playing.",

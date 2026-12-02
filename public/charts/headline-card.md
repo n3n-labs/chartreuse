@@ -19,7 +19,9 @@
 
 ## Fields (data.json)
 - `year` (year): the year
-- `users` (number): people who used the internet in the last three months, world
+- `users` (number, unit "people", format count): people who used the internet in the last three months, world
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap along the line to set the badge to that year

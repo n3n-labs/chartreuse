@@ -36,7 +36,9 @@
     {
       "name": "countries[].twh2024",
       "type": "number",
-      "description": "electricity generated in 2024, terawatt-hours"
+      "description": "electricity generated in 2024, terawatt-hours",
+      "unit": "TWh",
+      "format": "count"
     },
     {
       "name": "countries[].y2000, y2012, y2024",
@@ -44,6 +46,10 @@
       "description": "the country's largest source in each year"
     }
   ],
+  "hints": {
+    "noun": "countries",
+    "lead": "largest source of electricity"
+  },
   "interactions": [
     "hover or tap a strand to read one country's route",
     "hover a block to count its countries",

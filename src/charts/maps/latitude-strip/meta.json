@@ -21,17 +21,17 @@
     {
       "name": "[0]",
       "type": "number",
-      "description": "longitude"
+      "description": "longitude", "unit": "°", "format": "decimal", "fixed": true
     },
     {
       "name": "[1]",
       "type": "number",
-      "description": "latitude"
+      "description": "latitude", "unit": "°", "format": "decimal", "fixed": true
     },
     {
       "name": "[2]",
       "type": "number",
-      "description": "magnitude"
+      "description": "magnitude", "unit": "magnitude", "format": "decimal"
     }
   ],
   "interactions": [

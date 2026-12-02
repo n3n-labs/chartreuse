@@ -26,12 +26,16 @@
     {
       "name": "y1970",
       "type": "number",
-      "description": "children per woman in 1970"
+      "description": "children per woman in 1970",
+      "unit": "births per woman",
+      "format": "decimal"
     },
     {
       "name": "y2023",
       "type": "number",
-      "description": "children per woman in 2023"
+      "description": "children per woman in 2023",
+      "unit": "births per woman",
+      "format": "decimal"
     }
   ],
   "interactions": [
@@ -49,6 +53,13 @@
     "population",
     "demography"
   ],
+  "hints": {
+    "reference": {
+      "unit": "births per woman",
+      "value": 2.1,
+      "name": "replacement level"
+    }
+  },
   "source": {
     "title": "Fertility rate: children per woman (UN World Population Prospects 2024)",
     "publisher": "Our World in Data",

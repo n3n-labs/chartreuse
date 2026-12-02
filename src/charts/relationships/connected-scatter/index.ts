@@ -1,29 +1,37 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint } from "../../../lib/kit";
 
 type Row = { year: number; ppm: number; anomaly: number };
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
   const W = 600, H = 420, M = { t: 34, r: 24, b: 40, l: 44 }, g = ctx.svg(W, H);
-  const x = d3.scaleLinear().domain([310, 432]).range([M.l, W - M.r]);
-  const y = d3.scaleLinear().domain([0, 1.6]).range([H - M.b, M.t]);
-  g.append("g").selectAll("line").data([0, 0.4, 0.8, 1.2, 1.6]).join("line").attr("x1", M.l).attr("x2", W - M.r).attr("y1", (v) => y(v)).attr("y2", (v) => y(v)).style("stroke", "var(--grid)");
-  g.append("g").selectAll("text").data([0, 0.4, 0.8, 1.2, 1.6]).join("text").attr("class", "v").attr("x", M.l - 6).attr("y", (v) => y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text((v) => `+${v}°`);
-  g.append("g").selectAll("text").data([320, 340, 360, 380, 400, 420]).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", H - M.b + 16).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => v);
-  g.append("text").attr("x", W - M.r).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text("CO2 in the air at Mauna Loa, parts per million →");
-  g.append("text").attr("x", 6).attr("y", M.t - 14).style("font-size", "11px").text("↑ global temperature vs 1861–1890, °C");
-  // the 1.5° line from the Paris Agreement, as a reference
-  g.append("line").attr("x1", M.l).attr("x2", W - M.r).attr("y1", y(1.5)).attr("y2", y(1.5)).style("stroke", ctx.ink(1)).attr("stroke-dasharray", "4 4");
-  g.append("text").attr("x", M.l + 6).attr("y", y(1.5) - 6).style("font-size", "10.5px").style("fill", ctx.ink(1)).text("1.5°C, the Paris Agreement's limit");
+  const fx = num(ctx, "ppm"), fy = num(ctx, "anomaly");
+  const x = d3.scaleLinear().domain(domainFor(ctx, d.map((r) => r.ppm), "ppm", { zero: false })).range([M.l, W - M.r]);
+  const y = d3.scaleLinear().domain(domainFor(ctx, d.map((r) => r.anomaly), "anomaly")).range([H - M.b, M.t]);
+  const yt = y.ticks(4), sign = (v: number) => (v > 0 && y.domain()[0] < 0 ? "+" : "");
+  g.append("g").selectAll("line").data(yt).join("line").attr("x1", M.l).attr("x2", W - M.r).attr("y1", (v) => y(v)).attr("y2", (v) => y(v)).style("stroke", "var(--grid)");
+  g.append("g").selectAll("text").data(yt).join("text").attr("class", "v").attr("x", M.l - 6).attr("y", (v) => y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text((v) => sign(v) + fy.short(v));
+  g.append("g").selectAll("text").data(x.ticks(6)).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", H - M.b + 16).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => fx.short(v));
+  // axis names from the fields' descriptions (arrows apart, so the words are the meta's own)
+  g.append("text").attr("x", W - M.r).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text("→");
+  g.append("text").attr("x", W - M.r - 14).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text((fx.field as { description?: string } | undefined)?.description || fx.word || "ppm");
+  g.append("text").attr("x", 6).attr("y", M.t - 14).style("font-size", "11px").text("↑");
+  g.append("text").attr("x", 18).attr("y", M.t - 14).style("font-size", "11px").text((fy.field as { description?: string } | undefined)?.description || fy.word || "anomaly");
+  // a reference level from meta (the Paris Agreement's 1.5 °C in the example), drawn only inside the data's range
+  const ref = hint(ctx, "yRef"), refLab = hint<string>(ctx, "yRefLabel"), refUnit = hint<string>(ctx, "yRefUnit");
+  if (ref != null && (refUnit == null || refUnit === fy.unit) && ref >= y.domain()[0] && ref <= y.domain()[1]) {
+    g.append("line").attr("x1", M.l).attr("x2", W - M.r).attr("y1", y(ref)).attr("y2", y(ref)).style("stroke", ctx.ink(1)).attr("stroke-dasharray", "4 4");
+    g.append("text").attr("x", M.l + 6).attr("y", y(ref) - 6).style("font-size", "10.5px").style("fill", ctx.ink(1)).text(refLab ? `${fy(ref)}, ${refLab}` : fy(ref));
+  }
   // the path, its colour deepening with time via a stepped opacity per segment
   const segs = d3.pairs(d);
   const path = g.append("g").selectAll("line").data(segs).join("line").attr("x1", (s) => x(s[0].ppm)).attr("y1", (s) => y(s[0].anomaly)).attr("x2", (s) => x(s[1].ppm)).attr("y2", (s) => y(s[1].anomaly))
     .style("stroke", ctx.ink(0)).style("stroke-opacity", (_s, i) => 0.3 + (0.7 * i) / segs.length).attr("stroke-width", 2).attr("stroke-linecap", "round");
   const dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.ppm)).attr("cy", (r) => y(r.anomaly)).attr("r", (r) => (r.year % 10 === 0 || r === d[d.length - 1] ? 4.5 : 2.6))
     .style("fill", (r) => (r.year % 10 === 0 || r === d[d.length - 1] ? ctx.ink(0) : "var(--surface)")).style("stroke", ctx.ink(0)).attr("stroke-width", 1.2);
-  const info = (r: Row) => ({ label: String(r.year), value: `${r.ppm} ppm · +${r.anomaly.toFixed(2)}°C`, note: r.year > d[0].year ? `+${(r.ppm - d[0].ppm).toFixed(0)} ppm since ${d[0].year}` : "the first full year measured" });
+  const info = (r: Row) => ({ label: String(r.year), value: `${fx(r.ppm)} · ${sign(r.anomaly)}${fy(r.anomaly)}`, note: r.year > d[0].year ? `${r.ppm >= d[0].ppm ? "+" : ""}${fx(r.ppm - d[0].ppm)} since ${d[0].year}` : "the first full year measured" });
   bind(ctx, dots, info, (r) => Math.round(((r.year - d[0].year) / (d.length - 1)) * 5));
   // decade labels, alternating sides of the path so they never sit on it
   const lab = d.filter((r) => r.year % 10 === 0 || r === d[0] || r === d[d.length - 1]);

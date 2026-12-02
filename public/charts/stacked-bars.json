@@ -31,17 +31,23 @@
     {
       "name": "gold",
       "type": "number",
-      "description": "gold medals"
+      "description": "gold medals",
+      "unit": "medals",
+      "format": "count"
     },
     {
       "name": "silver",
       "type": "number",
-      "description": "silver medals"
+      "description": "silver medals",
+      "unit": "medals",
+      "format": "count"
     },
     {
       "name": "bronze",
       "type": "number",
-      "description": "bronze medals"
+      "description": "bronze medals",
+      "unit": "medals",
+      "format": "count"
     }
   ],
   "interactions": [

@@ -19,7 +19,9 @@
 
 ## Fields (data.json)
 - `year` (year): the year
-- `objects` (number): objects launched into Earth orbit or beyond that year
+- `objects` (number, unit "objects", format count): objects launched into Earth orbit or beyond that year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - scroll the caption box to move through the scenes

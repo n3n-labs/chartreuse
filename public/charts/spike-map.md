@@ -20,10 +20,12 @@
 ## Fields (data.json)
 - `city` (place): municipality
 - `st` (category): state abbreviation
-- `p2025` (number): 1 July 2025 estimate, people
-- `p2020` (number): 2020 census, people
-- `lat` (number): latitude
-- `lon` (number): longitude
+- `p2025` (number, unit "people", format count): 1 July 2025 estimate, people
+- `p2020` (number, unit "people", format count): 2020 census, people
+- `lat` (number, unit "°", format decimal): latitude
+- `lon` (number, unit "°", format decimal): longitude
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a spike to read the city, its population and its change

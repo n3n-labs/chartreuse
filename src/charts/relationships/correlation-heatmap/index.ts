@@ -1,18 +1,11 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, clip } from "../../../lib/kit";
 
 type Row = Record<string, number> & { country: any };
-const M = [
-  { k: "lifeExp", name: "Life expectancy", unit: "years" },
-  { k: "infantMort", name: "Infant deaths", unit: "per 1,000 births" },
-  { k: "fertility", name: "Children per woman", unit: "" },
-  { k: "gdp", name: "GDP per person", unit: "$", log: true },
-  { k: "internet", name: "Internet users", unit: "%" },
-  { k: "electricity", name: "Electricity access", unit: "%" },
-  { k: "urban", name: "Living in cities", unit: "%" },
-  { k: "forest", name: "Forest cover", unit: "%" },
-];
+// short names for the example's fields; any other number field is named from its description
+const NAMES: Record<string, string> = { lifeExp: "Life expectancy", infantMort: "Infant deaths", fertility: "Fertility rate", gdp: "GDP per person", internet: "Internet users", electricity: "Electricity access", urban: "Living in cities", forest: "Forest cover" };
+type Measure = { k: string; name: string; log: boolean; f: ReturnType<typeof num> };
 
 // Spearman's rank correlation: Pearson on ranks (ties share the mean rank).
 const rank = (a: number[]) => { const s = a.map((v, i) => [v, i]).sort((p, q) => p[0] - q[0]), r = Array(a.length); let i = 0;
@@ -20,7 +13,13 @@ const rank = (a: number[]) => { const s = a.map((v, i) => [v, i]).sort((p, q) =>
 const pearson = (a: number[], b: number[]) => { const ma = d3.mean(a)!, mb = d3.mean(b)!; let s = 0, sa = 0, sb = 0; a.forEach((v, i) => { s += (v - ma) * (b[i] - mb); sa += (v - ma) ** 2; sb += (b[i] - mb) ** 2; }); return s / Math.sqrt(sa * sb); };
 
 const render: ChartRender = (ctx) => {
-  const d = ctx.data as Row[], n = M.length, ranks = M.map((m) => rank(d.map((r) => r[m.k])));
+  const d = ctx.data as Row[];
+  const M: Measure[] = ctx.meta.fields.filter((fl) => fl.type === "number" && d.some((r) => Number.isFinite(r[fl.name]))).map((fl) => {
+    const vs = d.map((r) => r[fl.name]).filter(Number.isFinite), lo = d3.min(vs)!, hi = d3.max(vs)!;
+    const desc = (fl.description || fl.name).split(/, |\(/)[0].trim();
+    return { k: fl.name, name: NAMES[fl.name] ?? clip(desc.charAt(0).toUpperCase() + desc.slice(1), 18), log: lo > 0 && (fl.name in NAMES ? fl.name === "gdp" : hi / lo > 100), f: num(ctx, fl.name) };
+  });
+  const n = M.length, ranks = M.map((m) => rank(d.map((r) => r[m.k])));
   type Cell = { i: number; j: number; r: number };
   const cells: Cell[] = [];
   for (let i = 1; i < n; i++) for (let j = 0; j < i; j++) cells.push({ i, j, r: pearson(ranks[i], ranks[j]) });
@@ -48,8 +47,8 @@ const render: ChartRender = (ctx) => {
   const mt = mini.append("text").attr("class", "lab").attr("y", -8).attr("x", 0).style("font-size", "11px").style("font-weight", 600);
   const mx = mini.append("text").attr("x", P.w).attr("y", P.h + 14).attr("text-anchor", "end").style("font-size", "10px");
   const mdots = mini.append("g").selectAll("circle").data(d).join("circle").attr("r", 2.4).style("fill", ctx.ink(0)).style("fill-opacity", 0.6);
-  bind(ctx, mdots, (r) => ({ label: String(r.country), value: M.map((m) => `${m.name} ${m.k === "gdp" ? "$" + d3.format(",.0f")(r[m.k]) : r[m.k]}`).slice(0, 3).join(" · ") }));
-  const scaleFor = (m: (typeof M)[number], range: [number, number]) => { const ext = d3.extent(d, (r) => r[m.k]) as [number, number]; return m.log ? d3.scaleLog().domain(ext).range(range) : d3.scaleLinear().domain(ext).range(range); };
+  bind(ctx, mdots, (r) => ({ label: String(r.country), value: M.map((m) => `${m.name} ${m.f(r[m.k])}`).slice(0, 3).join(" · ") }));
+  const scaleFor = (m: Measure, range: [number, number]) => { const ext = d3.extent(d, (r) => r[m.k]) as [number, number]; return m.log ? d3.scaleLog().domain(ext).range(range) : d3.scaleLinear().domain(ext).range(range); };
   const show = (c: Cell) => {
     const a = M[c.j], b = M[c.i], sx = scaleFor(a, [6, P.w - 6]), sy = scaleFor(b, [P.h - 6, 6]);
     mt.text(`↑ ${b.name}`); mx.text(`${a.name.toLowerCase()}${a.log ? " (log)" : ""} →`);

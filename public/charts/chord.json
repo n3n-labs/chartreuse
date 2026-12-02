@@ -26,12 +26,16 @@
     {
       "name": "matrix",
       "type": "number",
-      "description": "matrix[i][j]: laureates born in group i and affiliated with group j when awarded"
+      "description": "matrix[i][j]: laureates born in group i and affiliated with group j when awarded",
+      "unit": "laureates",
+      "format": "count"
     },
     {
       "name": "laureates",
       "type": "number",
-      "description": "laureates counted"
+      "description": "laureates counted",
+      "unit": "laureates",
+      "format": "count"
     },
     {
       "name": "years",
@@ -39,6 +43,10 @@
       "description": "first and last award year in the data"
     }
   ],
+  "hints": {
+    "outWord": "born",
+    "inWord": "worked"
+  },
   "interactions": [
     "hover or tap a ribbon to read a flow and its reverse",
     "hover an arc to light that group's flows",

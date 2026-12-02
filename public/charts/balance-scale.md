@@ -20,8 +20,10 @@
 ## Fields (data.json)
 - `place` (place): country, the EU or the world
 - `years[].year` (year): year
-- `years[].fossil` (number): share of electricity from coal, gas and oil, %
-- `years[].lowCarbon` (number): share of electricity from renewables and nuclear, %
+- `years[].fossil` (number, unit "%", format percent): share of electricity from coal, gas and oil, %
+- `years[].lowCarbon` (number, unit "%", format percent): share of electricity from renewables and nuclear, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - choose a place with the buttons

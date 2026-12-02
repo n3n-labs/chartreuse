@@ -11,9 +11,9 @@
   "avoidWhen": ["shares below about 1 in 100 (use 1 in 1,000)", "several parts (use a waffle)", "precise comparison of close shares"],
   "fields": [
     { "name": "decade", "type": "year", "description": "the decade's first year" },
-    { "name": "women", "type": "number", "description": "prizes to women that decade" },
-    { "name": "prizes", "type": "number", "description": "prizes to people that decade" },
-    { "name": "all", "type": "number", "description": "the same two counts over every year" },
+    { "name": "women", "type": "number", "description": "prizes to women that decade", "unit": "prizes", "format": "count" },
+    { "name": "prizes", "type": "number", "description": "prizes to people that decade", "unit": "prizes", "format": "count" },
+    { "name": "all", "type": "number", "description": "the same two counts over every year", "unit": "prizes", "format": "count" },
     { "name": "through", "type": "year", "description": "the last award year counted" }
   ],
   "interactions": ["hover or tap a figure to read the share", "tap a decade's column to refill the 100 figures for it; All years returns", "Play steps through the decades"],
@@ -21,5 +21,6 @@
   "sound": "A rising pop as each filled figure lights; a tick per decade while playing; a chime on All years.",
   "tags": ["icon array", "pictogram", "out of 100", "risk", "nobel", "gender", "science", "share", "frequency"],
   "source": { "title": "Nobel Prize laureates (API v2.1)", "publisher": "Nobel Prize Outreach", "url": "https://www.nobelprize.org/about/developer-zone-2/", "license": "CC0 1.0", "retrieved": "2026-12-01" },
+  "hints": { "from": 1901 },
   "note": "Counts prizes to people (organisations left out); shares are rounded to whole figures. The 2020s run to 2026."
 }

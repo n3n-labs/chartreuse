@@ -19,8 +19,10 @@
 
 ## Fields (data.json)
 - `body` (category): planet, moon or dwarf planet
-- `km` (number): equatorial diameter, km
-- `mass` (number): mass, 10^24 kg
+- `km` (number, unit "km", format count): equatorial diameter, km
+- `mass` (number, unit "× 10²⁴ kg", format decimal): mass, 10^24 kg
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a disc or a label to read the diameter and size against Earth

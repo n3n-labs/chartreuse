@@ -31,12 +31,16 @@
     {
       "name": "low",
       "type": "number",
-      "description": "low end of the reported top speed, km/h"
+      "description": "low end of the reported top speed, km/h",
+      "unit": "km/h",
+      "format": "count"
     },
     {
       "name": "high",
       "type": "number",
-      "description": "high end of the reported top speed, km/h"
+      "description": "high end of the reported top speed, km/h",
+      "unit": "km/h",
+      "format": "count"
     }
   ],
   "interactions": [

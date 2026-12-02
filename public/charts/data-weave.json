@@ -26,9 +26,16 @@
     {
       "name": "months",
       "type": "number",
-      "description": "the 12 monthly anomalies, January to December, °C against 1951 to 1980"
+      "description": "the 12 monthly anomalies, January to December, °C against 1951 to 1980",
+      "unit": "°C",
+      "format": "decimal"
     }
   ],
+  "hints": {
+    "baseline": "the 1951–1980 average",
+    "above": "warmer than",
+    "below": "cooler than"
+  },
   "interactions": [
     "hover or tap a crossing to read that month",
     "Play walks through the decades"

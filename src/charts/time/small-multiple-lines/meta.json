@@ -12,8 +12,9 @@
   "fields": [
     { "name": "years", "type": "year", "description": "the shared time axis" },
     { "name": "countries[].name", "type": "category", "description": "the country" },
-    { "name": "countries[].values", "type": "number", "description": "% of people using the internet, one per year (null where missing)" }
+    { "name": "countries[].values", "type": "number", "description": "% of people using the internet, one per year (null where missing)", "unit": "%", "format": "percent" }
   ],
+  "hints": { "refLine": 50, "refLabel": "half the population online" },
   "interactions": ["move across any panel to move a marker in every panel at that year", "hover a panel to read that country's value and when it passed half", "Play steps through the years"],
   "motion": "Each country's line draws on in turn, from the most connected to the least.",
   "sound": "A soft pop on a panel; a tick per year while playing.",

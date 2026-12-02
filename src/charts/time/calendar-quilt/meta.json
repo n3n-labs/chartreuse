@@ -11,8 +11,8 @@
   "avoidWhen": ["you need the trend more than the days (use a line)", "fewer than a few weeks of data", "exact values matter (shade is approximate)"],
   "fields": [
     { "name": "date", "type": "date", "description": "the day (UTC)" },
-    { "name": "count", "type": "number", "description": "earthquakes of magnitude 4.5 or more that day" },
-    { "name": "maxMag", "type": "number", "description": "the strongest magnitude that day" },
+    { "name": "count", "type": "number", "description": "earthquakes of magnitude 4.5 or more that day", "unit": "earthquakes", "format": "count" },
+    { "name": "maxMag", "type": "number", "description": "the strongest magnitude that day", "unit": "magnitude", "format": "decimal" },
     { "name": "place", "type": "place", "description": "where the strongest quake that day struck" }
   ],
   "interactions": ["hover or tap a day to read its count and strongest quake", "Play steps through the months"],

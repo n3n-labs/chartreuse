@@ -19,7 +19,12 @@ export const FAMILIES = [
 export type FamilyId = (typeof FAMILIES)[number]["id"];
 
 export type FieldType = "number" | "category" | "date" | "year" | "place" | "text" | "id";
-export type Field = { name: string; type: FieldType; description: string };
+export type NumberFormat = "percent" | "count" | "decimal" | "currency" | "compact";
+// unit: how a number field reads to people ("%", "people", "USD", "°C", "orders"); every number field has one. format: how
+// numbers print (fieldFmt in src/lib/fmt.ts). Both describe the example; a buyer's meta (or `render --unit/--format`) changes them.
+// fixed: a position or identifier (latitude, rank, row index), not an amount: data in another unit doesn't rescale it.
+// percentOnly: the chart only works for shares of a whole (0–100), so this field must stay format "percent".
+export type Field = { name: string; type: FieldType; description: string; unit?: string; format?: NumberFormat; fixed?: boolean; percentOnly?: boolean };
 
 export type ChartMeta = {
   id: string;                    // kebab-case, unique, the folder name
@@ -41,6 +46,7 @@ export type ChartMeta = {
   note?: string;                 // caveat on the data
   reference?: { title: string; author: string; url: string }; // published work that inspired it (linked, never copied)
   eyebrow?: string;              // small tracked caps above the title ("The world online"); drawn by ctx.note.eyebrow
+  hints?: Record<string, number | string>; // optional design constants tied to the data (a reference line's value); charts skip them when absent
   annotations?: { kind: "underline" | "highlight" | "badge" | "arrow" | "callout" | "eyebrow"; on: string }[]; // what the chart marks with ctx.note, for agents
 };
 

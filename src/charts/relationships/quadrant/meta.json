@@ -11,9 +11,10 @@
   "avoidWhen": ["the thresholds are arbitrary and would mislead", "the gradient matters more than the groups (use a plain scatter)", "items sit on the lines, so the corner is a coin toss"],
   "fields": [
     { "name": "country", "type": "category", "description": "the item" },
-    { "name": "kwh", "type": "number", "description": "electricity generated per person, kWh a year" },
-    { "name": "lowCarbon", "type": "number", "description": "share of electricity from nuclear and renewables, %" }
+    { "name": "kwh", "type": "number", "description": "electricity generated per person, kWh a year", "unit": "kWh", "format": "count" },
+    { "name": "lowCarbon", "type": "number", "description": "share of electricity from nuclear and renewables, %", "unit": "%", "format": "percent" }
   ],
+  "hints": { "ySplit": 50, "ySplitUnit": "%", "q1Name": "Plenty and clean", "q1Note": "high use, mostly low-carbon", "q2Name": "Plenty, mostly fossil", "q2Note": "high use, mostly coal, gas, oil", "q3Name": "Scarce and fossil", "q3Note": "low use, mostly fossil", "q4Name": "Scarce but clean", "q4Note": "low use, mostly hydro and other low-carbon" },
   "interactions": ["hover or tap a dot to read the country", "hover a corner's name to light its countries", "Play visits the four corners"],
   "motion": "All dots start on the crosshair and spring out to their corners, so the split is the first thing you see.",
   "sound": "A whoosh as the dots spread; a pop on hover pitched by corner; a tick per corner while playing.",

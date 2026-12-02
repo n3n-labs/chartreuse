@@ -20,8 +20,10 @@
 ## Fields (data.json)
 - `class` (category): 1st, 2nd, 3rd or crew
 - `sex` (category): Female or Male (children included)
-- `survived` (number): people who survived
-- `died` (number): people who died
+- `survived` (number, unit "people", format count): people who survived
+- `died` (number, unit "people", format count): people who died
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a column to read the counts and the rate

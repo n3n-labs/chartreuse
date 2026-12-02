@@ -26,12 +26,16 @@
     {
       "name": "men",
       "type": "number",
-      "description": "mean height of 18-year-old men, cm"
+      "description": "mean height of 18-year-old men, cm",
+      "unit": "cm",
+      "format": "decimal"
     },
     {
       "name": "women",
       "type": "number",
-      "description": "mean height of 18-year-old women, cm"
+      "description": "mean height of 18-year-old women, cm",
+      "unit": "cm",
+      "format": "decimal"
     },
     {
       "name": "year",
@@ -39,6 +43,13 @@
       "description": "birth year of the cohort"
     }
   ],
+  "hints": {
+    "gapLow": 10,
+    "gapHigh": 13.5,
+    "guideA": 10,
+    "guideB": 14,
+    "gapUnit": "cm"
+  },
   "interactions": [
     "hover or tap a dot or a name to read both heights and the gap",
     "Play steps from the tallest country to the shortest"

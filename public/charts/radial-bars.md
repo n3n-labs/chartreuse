@@ -18,11 +18,13 @@
 - the order of items is not by size
 
 ## Fields (data.json)
-- `world` (number): world production, tonnes
+- `world` (number, unit "tonnes", format count): world production, tonnes
 - `year` (year): the harvest year
 - `countries` (id): list of { country, tonnes }
 - `country` (place): the grower
-- `tonnes` (number): green coffee production, tonnes
+- `tonnes` (number, unit "tonnes", format count): green coffee production, tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a ring to read tonnes and share of the world

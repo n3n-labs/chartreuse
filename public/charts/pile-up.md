@@ -19,11 +19,13 @@
 
 ## Fields (data.json)
 - `year` (year): the year shown
-- `world` (number): objects launched worldwide that year
+- `world` (number, unit "objects", format count): objects launched worldwide that year
 - `groups[].name` (place): launching country, or everyone else
-- `groups[].objects` (number): objects launched
+- `groups[].objects` (number, unit "objects", format count): objects launched
 - `past[].year` (year): earlier years
-- `past[].world` (number): objects launched worldwide
+- `past[].world` (number, unit "objects", format count): objects launched worldwide
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a block or a name to read the count and share

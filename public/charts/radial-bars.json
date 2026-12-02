@@ -21,7 +21,9 @@
     {
       "name": "world",
       "type": "number",
-      "description": "world production, tonnes"
+      "description": "world production, tonnes",
+      "unit": "tonnes",
+      "format": "count"
     },
     {
       "name": "year",
@@ -41,7 +43,9 @@
     {
       "name": "tonnes",
       "type": "number",
-      "description": "green coffee production, tonnes"
+      "description": "green coffee production, tonnes",
+      "unit": "tonnes",
+      "format": "count"
     }
   ],
   "interactions": [

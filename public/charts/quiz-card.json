@@ -26,7 +26,9 @@
     {
       "name": "kgCO2e",
       "type": "number",
-      "description": "greenhouse gases per kilogram of food, kg CO2-equivalents"
+      "description": "greenhouse gases per kilogram of food, kg CO2-equivalents",
+      "unit": "kg CO₂e",
+      "format": "decimal"
     }
   ],
   "interactions": [
@@ -47,6 +49,9 @@
     "climate",
     "carbon footprint"
   ],
+  "hints": {
+    "question": "which has the bigger footprint per kilo?"
+  },
   "source": {
     "title": "Greenhouse gas emissions per kilogram of food product",
     "publisher": "Our World in Data (Poore and Nemecek, 2018, Science)",

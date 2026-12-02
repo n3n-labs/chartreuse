@@ -36,7 +36,9 @@
     {
       "name": "rows[].gdp",
       "type": "number",
-      "description": "GDP per person, PPP, current international $"
+      "description": "GDP per person, PPP, current international $",
+      "unit": "USD",
+      "format": "currency"
     }
   ],
   "interactions": [

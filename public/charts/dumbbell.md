@@ -19,8 +19,10 @@
 
 ## Fields (data.json)
 - `region` (category): the item
-- `y1950` (number): the start value, years
-- `y2023` (number): the end value, years
+- `y1950` (number, unit "years", format decimal): the start value, years
+- `y2023` (number, unit "years", format decimal): the end value, years
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read both values and the gain

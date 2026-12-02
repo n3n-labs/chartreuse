@@ -17,6 +17,7 @@
     "precise comparison between distant countries",
     "print or still images"
   ],
+  "hints": { "keyTitle": "2024 vs normal", "note": "2024 against its 1991–2020 average" },
   "fields": [
     {
       "name": "id",
@@ -31,7 +32,7 @@
     {
       "name": "v",
       "type": "number",
-      "description": "temperature anomaly, °C"
+      "description": "temperature anomaly, °C", "unit": "°C", "format": "decimal"
     }
   ],
   "interactions": [

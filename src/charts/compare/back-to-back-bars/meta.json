@@ -13,8 +13,8 @@
     { "name": "Japan", "type": "id", "description": "list of { age, men, women } for Japan, youngest first" },
     { "name": "Nigeria", "type": "id", "description": "list of { age, men, women } for Nigeria, youngest first" },
     { "name": "age", "type": "category", "description": "five-year age group" },
-    { "name": "men", "type": "number", "description": "men in the group, people" },
-    { "name": "women", "type": "number", "description": "women in the group, people" }
+    { "name": "men", "type": "number", "description": "men in the group, people", "unit": "people", "format": "count" },
+    { "name": "women", "type": "number", "description": "women in the group, people", "unit": "people", "format": "count" }
   ],
   "interactions": ["hover or tap a row to read both sides and its share of everyone", "the country chips switch the pyramid", "Play climbs from the youngest to the oldest"],
   "motion": "Bars grow out from the spine, youngest first; switching country reshapes the pyramid in place.",

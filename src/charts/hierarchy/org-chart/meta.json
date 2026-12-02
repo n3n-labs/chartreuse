@@ -12,9 +12,10 @@
   "fields": [
     { "name": "name", "type": "category", "description": "the unit's full name" },
     { "name": "short", "type": "category", "description": "its short name or acronym" },
-    { "name": "docs", "type": "number", "description": "Federal Register documents in 2025 that list this unit" },
+    { "name": "docs", "type": "number", "description": "Federal Register documents in 2025 that list this unit", "unit": "documents", "format": "count" },
     { "name": "children", "type": "id", "description": "the units beneath it" }
   ],
+  "hints": { "rootLabel": "Department of Commerce", "period": "2025" },
   "interactions": ["hover or tap a box to read its full name and count", "Play steps through the agencies, busiest first"],
   "motion": "The connectors draw down from the department, then each agency's box drops out of it into place and its bar fills.",
   "sound": "A pop as each box lands, rising with the order; a pop on hover.",

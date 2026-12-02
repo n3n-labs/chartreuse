@@ -20,8 +20,10 @@
 ## Fields (data.json)
 - `animal` (category): the runner
 - `group` (category): Mammals, Birds or Reptiles
-- `low` (number): low end of the reported top speed, km/h
-- `high` (number): high end of the reported top speed, km/h
+- `low` (number, unit "km/h", format count): low end of the reported top speed, km/h
+- `high` (number, unit "km/h", format count): high end of the reported top speed, km/h
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a lane to read the speed range

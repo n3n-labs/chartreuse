@@ -41,22 +41,34 @@
     {
       "name": "stars[].ra",
       "type": "number",
-      "description": "right ascension, degrees"
+      "description": "right ascension, degrees",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "stars[].dec",
       "type": "number",
-      "description": "declination, degrees"
+      "description": "declination, degrees",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "stars[].mag",
       "type": "number",
-      "description": "apparent visual magnitude; lower is brighter; sets the dot's size"
+      "description": "apparent visual magnitude; lower is brighter; sets the dot's size",
+      "unit": "magnitude",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "stars[].bv",
       "type": "number",
-      "description": "B−V colour index"
+      "description": "B−V colour index",
+      "unit": "B−V index",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "lines[].con",

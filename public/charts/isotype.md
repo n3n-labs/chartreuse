@@ -19,9 +19,11 @@
 
 ## Fields (data.json)
 - `category` (category): the Nobel Prize
-- `women` (number): prizes awarded to women
-- `men` (number): prizes awarded to men
+- `women` (number, unit "prizes", format count): prizes awarded to women
+- `men` (number, unit "prizes", format count): prizes awarded to men
 - `through` (year): the last award year counted
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a figure or a row to read the counts and share

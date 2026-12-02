@@ -31,12 +31,16 @@
     {
       "name": "tonnesEach",
       "type": "number",
-      "description": "tonnes of CO₂ (or CO₂-equivalent) per unit, from the EPA"
+      "description": "tonnes of CO₂ (or CO₂-equivalent) per unit, from the EPA",
+      "unit": "tonnes CO₂",
+      "format": "decimal"
     },
     {
       "name": "perTonne",
       "type": "number",
-      "description": "units per tonne of CO₂ (1 ÷ tonnesEach)"
+      "description": "units per tonne of CO₂ (1 ÷ tonnesEach)",
+      "unit": "per tonne",
+      "format": "decimal"
     }
   ],
   "interactions": [

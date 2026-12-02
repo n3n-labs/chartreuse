@@ -26,47 +26,65 @@
     {
       "name": "distance",
       "type": "number",
-      "description": "mean distance from the Sun, million km"
+      "description": "mean distance from the Sun, million km",
+      "unit": "million km",
+      "format": "decimal"
     },
     {
       "name": "diameter",
       "type": "number",
-      "description": "equatorial diameter, km"
+      "description": "equatorial diameter, km",
+      "unit": "km",
+      "format": "count"
     },
     {
       "name": "mass",
       "type": "number",
-      "description": "mass, 10^24 kg"
+      "description": "mass, 10^24 kg",
+      "unit": "× 10²⁴ kg",
+      "format": "decimal"
     },
     {
       "name": "density",
       "type": "number",
-      "description": "mean density, kg/m3"
+      "description": "mean density, kg/m3",
+      "unit": "kg/m³",
+      "format": "count"
     },
     {
       "name": "gravity",
       "type": "number",
-      "description": "surface gravity, m/s2"
+      "description": "surface gravity, m/s2",
+      "unit": "m/s²",
+      "format": "decimal"
     },
     {
       "name": "dayHours",
       "type": "number",
-      "description": "length of a day (sunrise to sunrise), hours"
+      "description": "length of a day (sunrise to sunrise), hours",
+      "unit": "hours",
+      "format": "decimal"
     },
     {
       "name": "yearDays",
       "type": "number",
-      "description": "orbital period, Earth days"
+      "description": "orbital period, Earth days",
+      "unit": "days",
+      "format": "decimal"
     },
     {
       "name": "temp",
       "type": "number",
-      "description": "mean temperature, °C"
+      "description": "mean temperature, °C",
+      "unit": "°C",
+      "format": "decimal"
     },
     {
       "name": "moons",
       "type": "number",
-      "description": "number of known moons"
+      "description": "number of known moons",
+      "unit": "moons",
+      "format": "count"
     }
   ],
   "interactions": [

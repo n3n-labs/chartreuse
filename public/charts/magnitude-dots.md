@@ -20,11 +20,13 @@
 ## Fields (data.json)
 - `years` (year): years available
 - `rows.year` (year): the year
-- `rows.China` (number): electric cars on the road in China
-- `rows.Europe` (number): in Europe
-- `rows.United States` (number): in the United States
-- `rows.Rest of the world` (number): the world total minus the three
-- `rows.world` (number): world total
+- `rows.China` (number, unit "cars", format count): electric cars on the road in China
+- `rows.Europe` (number, unit "cars", format count): in Europe
+- `rows.United States` (number, unit "cars", format count): in the United States
+- `rows.Rest of the world` (number, unit "cars", format count): the world total minus the three
+- `rows.world` (number, unit "cars", format count): world total
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a pile to read its total and share

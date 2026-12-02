@@ -19,7 +19,9 @@
 
 ## Fields (data.json)
 - `city` (place): the panel
-- `months` (number): twelve monthly rainfall totals, January to December, mm
+- `months` (number, unit "mm", format count): twelve monthly rainfall totals, January to December, mm
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read that month and its share of the year

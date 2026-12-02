@@ -11,7 +11,7 @@
   "avoidWhen": ["the chart has one message (use a callout)", "readers want to explore freely rather than follow you", "the steps would each need a different chart (use scrollytelling)"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year the chip came out" },
-    { "name": "transistors", "type": "number", "description": "transistors on the largest chip of that year" }
+    { "name": "transistors", "type": "number", "description": "transistors on the largest chip of that year", "unit": "transistors", "format": "compact" }
   ],
   "interactions": ["press a numbered stop or use Play to move through the steps", "hover or tap a point to read its year and count"],
   "motion": "The line draws on from 1971; each step slides its highlight along the line and the rest fades back.",

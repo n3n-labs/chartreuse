@@ -36,17 +36,25 @@
     {
       "name": "countries[].score",
       "type": "number",
-      "description": "life satisfaction, 0–10 (Cantril ladder)"
+      "description": "life satisfaction, 0–10 (Cantril ladder)",
+      "unit": "points (0–10)",
+      "format": "decimal"
     },
     {
       "name": "countries[].lon",
       "type": "number",
-      "description": "longitude of the country's main landmass centroid"
+      "description": "longitude of the country's main landmass centroid",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "countries[].lat",
       "type": "number",
-      "description": "latitude of the country's main landmass centroid"
+      "description": "latitude of the country's main landmass centroid",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
     }
   ],
   "interactions": [

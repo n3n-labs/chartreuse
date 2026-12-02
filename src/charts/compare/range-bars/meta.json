@@ -11,16 +11,17 @@
   "avoidWhen": ["you need the whole distribution, not just its ends (use a box or strip plot)", "the extremes are outliers that hide the usual range", "items are in different units"],
   "fields": [
     { "name": "city", "type": "place", "description": "the city" },
-    { "name": "min", "type": "number", "description": "lowest daily minimum temperature of 2024, °C" },
+    { "name": "min", "type": "number", "description": "lowest daily minimum temperature of 2024, °C", "unit": "°C", "format": "decimal" },
     { "name": "minDate", "type": "date", "description": "the day of the minimum" },
-    { "name": "max", "type": "number", "description": "highest daily maximum temperature of 2024, °C" },
+    { "name": "max", "type": "number", "description": "highest daily maximum temperature of 2024, °C", "unit": "°C", "format": "decimal" },
     { "name": "maxDate", "type": "date", "description": "the day of the maximum" },
-    { "name": "mean", "type": "number", "description": "mean of the daily mean temperatures in 2024, °C" }
+    { "name": "mean", "type": "number", "description": "mean of the daily mean temperatures in 2024, °C", "unit": "°C", "format": "decimal" }
   ],
   "interactions": ["hover or tap a city to read its extremes, their dates and its mean", "Play steps from the widest swing to the narrowest"],
   "motion": "Each range stretches out from the city's mean to both extremes, widest first.",
   "sound": "A whoosh as the ranges open; a pop pitched by row on hover; a tick per step while playing.",
   "tags": ["range bars", "floating bars", "min max", "temperature", "weather", "climate", "cities"],
+  "hints": { "lowWord": "coldest", "highWord": "hottest", "rangeLabel": "coldest night to hottest day" },
   "source": { "title": "Historical Weather API (ERA5 and ERA5-Land reanalysis), daily temperature_2m_min, _max and _mean, 2024", "publisher": "Open-Meteo (Copernicus Climate Change Service data)", "url": "https://open-meteo.com/en/docs/historical-weather-api", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Reanalysis values are for a grid cell around each city centre, so they can differ from a single weather station's record."
 }

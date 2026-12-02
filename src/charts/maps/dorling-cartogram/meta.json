@@ -31,7 +31,7 @@
     {
       "name": "twh",
       "type": "number",
-      "description": "solar generation, TWh"
+      "description": "solar generation, TWh", "unit": "TWh", "format": "count"
     }
   ],
   "interactions": [

@@ -26,37 +26,51 @@
     {
       "name": "army",
       "type": "number",
-      "description": "average size of the army that month"
+      "description": "average size of the army that month",
+      "unit": "soldiers",
+      "format": "count"
     },
     {
       "name": "disease",
       "type": "number",
-      "description": "deaths from zymotic (preventable) disease"
+      "description": "deaths from zymotic (preventable) disease",
+      "unit": "deaths",
+      "format": "count"
     },
     {
       "name": "wounds",
       "type": "number",
-      "description": "deaths from wounds"
+      "description": "deaths from wounds",
+      "unit": "deaths",
+      "format": "count"
     },
     {
       "name": "other",
       "type": "number",
-      "description": "deaths from all other causes"
+      "description": "deaths from all other causes",
+      "unit": "deaths",
+      "format": "count"
     },
     {
       "name": "diseaseRate",
       "type": "number",
-      "description": "annual death rate from disease, per 1,000"
+      "description": "annual death rate from disease, per 1,000",
+      "unit": "per 1,000",
+      "format": "decimal"
     },
     {
       "name": "woundsRate",
       "type": "number",
-      "description": "annual death rate from wounds, per 1,000"
+      "description": "annual death rate from wounds, per 1,000",
+      "unit": "per 1,000",
+      "format": "decimal"
     },
     {
       "name": "otherRate",
       "type": "number",
-      "description": "annual death rate from other causes, per 1,000"
+      "description": "annual death rate from other causes, per 1,000",
+      "unit": "per 1,000",
+      "format": "decimal"
     }
   ],
   "interactions": [
@@ -74,6 +88,9 @@
     "Florence Nightingale",
     "seasonal"
   ],
+  "hints": {
+    "turn": "after the Sanitary Commission's\nclean-up began in March 1855 ↓"
+  },
   "source": {
     "title": "Nightingale: Florence Nightingale's data on deaths from various causes in the Crimean War (HistData R package)",
     "publisher": "Rdatasets (Vincent Arel-Bundock), from HistData by Michael Friendly",

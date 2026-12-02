@@ -11,12 +11,12 @@
   "avoidWhen": ["many tiny columns (they become slivers)", "readers need exact values (area is hard to compare)", "the groups are about the same size (use a 100% stacked bar)"],
   "fields": [
     { "name": "continent", "type": "category", "description": "the column" },
-    { "name": "Coal", "type": "number", "description": "electricity from coal, TWh" },
-    { "name": "Gas", "type": "number", "description": "electricity from gas, TWh" },
-    { "name": "Hydro", "type": "number", "description": "electricity from hydropower, TWh" },
-    { "name": "Nuclear", "type": "number", "description": "electricity from nuclear, TWh" },
-    { "name": "Wind and solar", "type": "number", "description": "electricity from wind and solar, TWh" },
-    { "name": "Other", "type": "number", "description": "oil, bioenergy and other renewables, TWh" }
+    { "name": "Coal", "type": "number", "description": "electricity from coal, TWh", "unit": "TWh", "format": "count" },
+    { "name": "Gas", "type": "number", "description": "electricity from gas, TWh", "unit": "TWh", "format": "count" },
+    { "name": "Hydro", "type": "number", "description": "electricity from hydropower, TWh", "unit": "TWh", "format": "count" },
+    { "name": "Nuclear", "type": "number", "description": "electricity from nuclear, TWh", "unit": "TWh", "format": "count" },
+    { "name": "Wind and solar", "type": "number", "description": "electricity from wind and solar, TWh", "unit": "TWh", "format": "count" },
+    { "name": "Other", "type": "number", "description": "oil, bioenergy and other renewables, TWh", "unit": "TWh", "format": "count" }
   ],
   "interactions": ["hover or tap a block to read its TWh and both shares", "hover a source in the key to light it in every continent", "Play steps through the continents"],
   "motion": "Columns fill from the bottom one after another, Asia first, so the width difference registers before the mix.",

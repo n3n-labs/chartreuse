@@ -31,7 +31,9 @@
     {
       "name": "countries[].mt",
       "type": "number",
-      "description": "CO₂ emissions, million tonnes, one per year"
+      "description": "CO₂ emissions, million tonnes, one per year",
+      "unit": "million tonnes",
+      "format": "count"
     }
   ],
   "interactions": [

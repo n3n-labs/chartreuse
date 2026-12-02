@@ -19,7 +19,9 @@
 
 ## Fields (data.json)
 - `method` (category): how the planets were discovered (small methods folded into Other)
-- `planets` (number): confirmed planets found that way
+- `planets` (number, unit "planets", format count): confirmed planets found that way
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a tower to read its count and share

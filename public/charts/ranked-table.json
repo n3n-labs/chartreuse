@@ -26,12 +26,16 @@
     {
       "name": "mag",
       "type": "number",
-      "description": "moment magnitude"
+      "description": "moment magnitude",
+      "unit": "magnitude",
+      "format": "decimal"
     },
     {
       "name": "depth",
       "type": "number",
-      "description": "depth of the hypocentre, km"
+      "description": "depth of the hypocentre, km",
+      "unit": "km",
+      "format": "count"
     },
     {
       "name": "date",
@@ -41,7 +45,10 @@
     {
       "name": "tsunami",
       "type": "number",
-      "description": "USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami)"
+      "description": "USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami)",
+      "unit": "flag (0 or 1)",
+      "format": "count",
+      "fixed": true
     },
     {
       "name": "url",
@@ -65,6 +72,10 @@
     "science",
     "logarithmic"
   ],
+  "hints": {
+    "barsFrom": 6.5,
+    "valueHead": "MAG"
+  },
   "source": {
     "title": "ANSS Comprehensive Earthquake Catalog (ComCat), event query: 2025, magnitude 7+",
     "publisher": "US Geological Survey Earthquake Hazards Program",

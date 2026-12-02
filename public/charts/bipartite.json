@@ -31,7 +31,9 @@
     {
       "name": "crops[].worldTonnes",
       "type": "number",
-      "description": "world production, tonnes"
+      "description": "world production, tonnes",
+      "unit": "tonnes",
+      "format": "count"
     },
     {
       "name": "links[].crop",
@@ -46,7 +48,9 @@
     {
       "name": "links[].tonnes",
       "type": "number",
-      "description": "tonnes that country produced"
+      "description": "tonnes that country produced",
+      "unit": "tonnes",
+      "format": "count"
     }
   ],
   "interactions": [

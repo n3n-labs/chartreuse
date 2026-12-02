@@ -21,7 +21,9 @@
 - `years` (year): the years on the slider
 - `rows.id` (id): ISO 3166-1 numeric code
 - `rows.name` (place): the country
-- `rows.v` (number): share of adults obese per year, %
+- `rows.v` (number, unit "%", format percent): share of adults obese per year, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - Play or drag the scrubber to move through the years

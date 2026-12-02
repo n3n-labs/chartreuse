@@ -31,12 +31,16 @@
     {
       "name": "quakes",
       "type": "number",
-      "description": "earthquakes in the period"
+      "description": "earthquakes in the period",
+      "unit": "earthquakes",
+      "format": "count"
     },
     {
       "name": "gapsHours",
       "type": "number",
-      "description": "hours between consecutive quakes"
+      "description": "hours between consecutive quakes",
+      "unit": "hours",
+      "format": "decimal"
     }
   ],
   "interactions": [

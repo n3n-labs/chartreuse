@@ -12,12 +12,13 @@
   "fields": [
     { "name": "year", "type": "year", "description": "the year of the emissions" },
     { "name": "countries[].country", "type": "category", "description": "the country; one tower each" },
-    { "name": "countries[].tonnes", "type": "number", "description": "CO₂ emitted that year, tonnes; sets the tower's height" }
+    { "name": "countries[].tonnes", "type": "number", "description": "CO₂ emitted that year, tonnes; sets the tower's height", "unit": "tonnes", "format": "count" }
   ],
   "interactions": ["hover or tap a tower to read its emissions", "Play walks the city from the tallest tower down"],
   "motion": "The towers rise out of the street grid one after another, back row first, and the tallest roofs get their numbers last.",
   "sound": "Soft pops as the towers go up and on hover, pitched by rank; a tick per tower while playing.",
   "tags": ["isometric", "city", "skyline", "3d", "buildings", "climate", "co2", "emissions"],
+  "hints": { "floor": 250000000 },
   "source": { "title": "Annual CO₂ emissions", "publisher": "Our World in Data (Global Carbon Budget)", "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Fossil fuel and industry emissions only; land-use change is excluded. Continents colour the towers and are not part of the source data. Towers further back sit higher on the page, so compare heights, not roof positions."
 }

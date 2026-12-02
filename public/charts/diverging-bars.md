@@ -21,7 +21,9 @@
 - `year` (year): the FAO estimate's year
 - `rows` (id): list of { country, ha }
 - `country` (place): the country
-- `ha` (number): net change in forest area, hectares a year (negative is loss)
+- `ha` (number, unit "hectares", format count): net change in forest area, hectares a year (negative is loss)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read the change

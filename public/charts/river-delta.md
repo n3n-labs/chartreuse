@@ -21,7 +21,9 @@
 - `year` (year): the year of the emissions
 - `branches[].branch` (category): the first fork: Energy, Farming, Industry, Waste or Land
 - `branches[].sector` (category): the channel at the river's mouth
-- `branches[].tonnes` (number): emissions, tonnes of CO₂-equivalent; sets the channel's width
+- `branches[].tonnes` (number, unit "tonnes", format count): emissions, tonnes of CO₂-equivalent; sets the channel's width
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a channel to read its emissions and share

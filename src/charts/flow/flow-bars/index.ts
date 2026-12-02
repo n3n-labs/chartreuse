@@ -1,29 +1,33 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Dec = { decade: number; births: number; deaths: number; projectedYears: number };
 type Data = { unit: string; lastEstimate: number; decades: Dec[] };
 
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Data, Ds = D.decades, W = 600, H = 440, L = 52, Rr = W - 8, mid = 214, g = ctx.svg(W, H);
-  const x = d3.scaleBand<number>().domain(Ds.map((d) => d.decade)).range([L, Rr]).paddingInner(0.28).paddingOuter(0.1);
+  const D = ctx.data as Data, Ds = D.decades, W = 600, H = 440, Rr = W - 8, mid = 214, g = ctx.svg(W, H);
   const m = d3.max(Ds, (d) => Math.max(d.births, d.deaths))!, y = d3.scaleLinear().domain([0, m]).range([0, 170]).nice();
-  const bn = (v: number) => `${(v / 1e9).toFixed(2)} bn`;
+  const f = num(ctx, "births"), bn = f.short, tk = y.ticks(3).filter((t) => t > 0);
+  const L = Math.max(52, 14 + 6.2 * d3.max(tk, (t) => bn(t).length)!); // room for the widest gridline label
+  const x = d3.scaleBand<number>().domain(Ds.map((d) => d.decade)).range([L, Rr]).paddingInner(0.28).paddingOuter(0.1);
+  const H_ = (k: string, d: string) => hint<string>(ctx, k) ?? d;
+  const inV = H_("inWord", "in"), outV = H_("outWord", "out"), inN = H_("inNoun", "in"), outN = H_("outNoun", "out");
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   // the projection is shaded behind
-  const p0 = Ds.find((d) => d.projectedYears > 0)!, px = x(p0.decade)! + (x.bandwidth() * (10 - p0.projectedYears)) / 10;
-  g.append("rect").attr("x", px).attr("y", 20).attr("width", Rr - px).attr("height", H - 56).style("fill", "var(--grid)").style("opacity", 0.55);
-  g.append("text").attr("class", "lab").attr("x", px + 6).attr("y", 34).style("font-size", "11px").style("fill", "var(--muted)").text(`UN projection after ${D.lastEstimate}`);
-  // gridlines in billions, both ways
-  [-1, -0.5, 0.5, 1].forEach((v) => { const yy = mid - Math.sign(v) * y(Math.abs(v) * 1e9);
+  const p0 = Ds.find((d) => d.projectedYears > 0), px = p0 ? x(p0.decade)! + (x.bandwidth() * (10 - p0.projectedYears)) / 10 : Rr;
+  if (p0) g.append("rect").attr("x", px).attr("y", 20).attr("width", Rr - px).attr("height", H - 56).style("fill", "var(--grid)").style("opacity", 0.55);
+  if (p0) g.append("text").attr("class", "lab").attr("x", px + 6).attr("y", 34).style("font-size", "11px").style("fill", "var(--muted)").text(`${H_("projection", "projected")} after ${D.lastEstimate}`);
+  // gridlines at nice steps of the data, both ways
+  [...tk.map((t) => -t), ...tk].forEach((v) => { const yy = mid - Math.sign(v) * y(Math.abs(v));
     g.append("line").attr("x1", L).attr("x2", Rr).attr("y1", yy).attr("y2", yy).style("stroke", "var(--grid)");
-    g.append("text").attr("class", "v").attr("x", L - 6).attr("y", yy + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(`${Math.abs(v)} bn`); });
+    g.append("text").attr("class", "v").attr("x", L - 6).attr("y", yy + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(bn(Math.abs(v))); });
   const col = g.selectAll("g.d").data(Ds).join("g").attr("class", "d");
   const bIn = col.append("rect").attr("x", (d) => x(d.decade)!).attr("width", x.bandwidth()).attr("y", (d) => mid - y(d.births)).attr("height", (d) => y(d.births)).attr("rx", 3).style("fill", ctx.ink(0)).style("opacity", (d) => (d.projectedYears > 5 ? 0.6 : 1));
   const bOut = col.append("rect").attr("x", (d) => x(d.decade)!).attr("width", x.bandwidth()).attr("y", mid).attr("height", (d) => y(d.deaths)).attr("rx", 3).style("fill", ctx.ink(3)).style("opacity", (d) => (d.projectedYears > 5 ? 0.6 : 1));
   g.append("line").attr("x1", L).attr("x2", Rr).attr("y1", mid).attr("y2", mid).style("stroke", "var(--fg-2)");
-  g.append("text").attr("class", "lab").attr("x", L).attr("y", 14).style("font-weight", 700).style("fill", ctx.ink(0)).text("▲ Born");
-  g.append("text").attr("class", "lab").attr("x", L).attr("y", H - 26).style("font-weight", 700).style("fill", ctx.ink(3)).text("▼ Died");
+  g.append("text").attr("class", "lab").attr("x", L).attr("y", 14).style("font-weight", 700).style("fill", ctx.ink(0)).text(`▲ ${cap(inV)}`);
+  g.append("text").attr("class", "lab").attr("x", L).attr("y", H - 26).style("font-weight", 700).style("fill", ctx.ink(3)).text(`▼ ${cap(outV)}`);
   // net change: the line that crosses zero
   const net = d3.line<Dec>().x((d) => x(d.decade)! + x.bandwidth() / 2).y((d) => mid - y(Math.abs(d.births - d.deaths)) * Math.sign(d.births - d.deaths)).curve(d3.curveMonotoneX);
   const netPath = g.append("path").datum(Ds).attr("d", net).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 2).attr("stroke-dasharray", "1 4").attr("stroke-linecap", "round");
@@ -35,12 +39,12 @@ const render: ChartRender = (ctx) => {
     g.append("line").attr("x1", cx).attr("x2", cx).attr("y1", dy < 0 ? cy - 6 : cy + 6).attr("y2", dy < 0 ? ty + 4 : ty - 12).style("stroke", "var(--fg-2)").style("opacity", 0.6);
     g.append("text").attr("class", "lab").attr("x", cx).attr("y", ty).attr("text-anchor", "middle").style("font-size", "11px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 4).text(text); };
   note(peak, `+${bn(peak.births - peak.deaths)} in the ${peak.decade}s`, -72);
-  if (cross) note(cross, `more deaths than births`, 64);
+  if (cross) note(cross, `more ${outN} than ${inN}`, 64);
   g.append("text").attr("class", "lab").attr("x", Rr).attr("y", H - 26).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text("··· net change");
   // decade labels under the chart, every other one on small screens is enough
   g.append("g").selectAll("text").data(Ds).join("text").attr("class", "v").attr("x", (d) => x(d.decade)! + x.bandwidth() / 2).attr("y", H - 8).attr("text-anchor", "middle").style("font-size", "10px").text((d, i) => (i % 2 === 0 ? `${d.decade}s` : ""));
 
-  const info = (d: Dec) => ({ label: `${d.decade}s${d.projectedYears === 10 ? " (projected)" : d.projectedYears ? " (partly projected)" : ""}`, value: `${bn(d.births)} born, ${bn(d.deaths)} died`, note: `net ${d.births >= d.deaths ? "+" : "−"}${bn(Math.abs(d.births - d.deaths))}` });
+  const info = (d: Dec) => ({ label: `${d.decade}s${d.projectedYears === 10 ? " (projected)" : d.projectedYears ? " (partly projected)" : ""}`, value: `${bn(d.births)} ${inV}, ${bn(d.deaths)} ${outV}${f.word ? " (" + f.word + ")" : ""}`, note: `net ${d.births >= d.deaths ? "+" : "−"}${f(Math.abs(d.births - d.deaths))}` });
   bind(ctx, col, info, (d) => Ds.indexOf(d) % 6);
   col.on("pointerenter.f", function () { col.style("opacity", 0.35); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => col.style("opacity", 1));
   ctx.play(Ds.length, (i) => { col.style("opacity", (_d, j) => (j === i ? 1 : 0.3)); ctx.detail(info(Ds[i])); ctx.sound.play([Ds[i].births / m, Ds[i].deaths / m]); }, Ds.map((d) => `${d.decade}s`));

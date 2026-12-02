@@ -21,9 +21,11 @@
 - `id` (id): ISO 3166-1 numeric code
 - `code` (id): ISO 3166-1 alpha-3 code, printed on the tile
 - `name` (place): the country
-- `v` (number): median age, years
-- `lon` (number): centre longitude, places the tile
-- `lat` (number): centre latitude, places the tile
+- `v` (number, unit "years", format decimal): median age, years
+- `lon` (number, unit "°", format decimal): centre longitude, places the tile
+- `lat` (number, unit "°", format decimal): centre latitude, places the tile
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a square to read the country's median age

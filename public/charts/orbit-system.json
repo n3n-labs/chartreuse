@@ -26,24 +26,39 @@
     {
       "name": "au",
       "type": "number",
-      "description": "orbit's semi-major axis, astronomical units; sets the ring"
+      "description": "orbit's semi-major axis, astronomical units; sets the ring",
+      "unit": "AU",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "radius",
       "type": "number",
-      "description": "planet radius, Earth radii; sets the dot"
+      "description": "planet radius, Earth radii; sets the dot",
+      "unit": "Earth radii",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "days",
       "type": "number",
-      "description": "orbital period, Earth days; sets the speed"
+      "description": "orbital period, Earth days; sets the speed",
+      "unit": "days",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "insolation",
       "type": "number",
-      "description": "starlight received, relative to Earth; sets the colour"
+      "description": "starlight received, relative to Earth; sets the colour",
+      "unit": "× Earth",
+      "format": "decimal",
+      "fixed": true
     }
   ],
+  "hints": {
+    "star": "TRAPPIST-1"
+  },
   "interactions": [
     "hover or tap a planet or its row to read its orbit, size, year and sunlight",
     "Play visits the planets from the inside out",

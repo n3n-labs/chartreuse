@@ -1,20 +1,25 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Row = Record<string, number> & { country: any };
-const M = [
-  { k: "gdp", name: "GDP per person", short: "GDP", log: true, fmt: (v: number) => `$${d3.format(",.0f")(v)}` },
-  { k: "electricity", name: "Electricity access", short: "Electricity", fmt: (v: number) => `${v}%` },
-  { k: "internet", name: "Internet users", short: "Internet", fmt: (v: number) => `${v}%` },
-  { k: "lifeExp", name: "Life expectancy", short: "Life exp.", fmt: (v: number) => `${v} yrs` },
-  { k: "fertility", name: "Children per woman", short: "Children", fmt: (v: number) => `${v}` },
-];
+// names for the example's fields (and which read better on a log scale); other number fields are named from their descriptions
+const NAMES: Record<string, { name: string; short: string; log?: boolean }> = {
+  gdp: { name: "GDP per person", short: "GDP", log: true }, electricity: { name: "Electricity access", short: "Electricity" }, internet: { name: "Internet users", short: "Internet" },
+  lifeExp: { name: "Life expectancy", short: "Life exp." }, fertility: { name: "Fertility rate", short: "Fertility" },
+};
+type Measure = { k: string; name: string; short: string; log: boolean; fmt: (v: number) => string };
 
 const pearson = (a: number[], b: number[]) => { const ma = d3.mean(a)!, mb = d3.mean(b)!; let s = 0, sa = 0, sb = 0; a.forEach((v, i) => { s += (v - ma) * (b[i] - mb); sa += (v - ma) ** 2; sb += (b[i] - mb) ** 2; }); return s / Math.sqrt(sa * sb); };
 
 const render: ChartRender = (ctx) => {
-  const d = ctx.data as Row[], n = M.length;
+  const d = ctx.data as Row[];
+  const M: Measure[] = ctx.meta.fields.filter((fl) => fl.type === "number" && d.some((r) => Number.isFinite(r[fl.name]))).map((fl) => {
+    const f = num(ctx, fl.name), vs = d.map((r) => r[fl.name]).filter(Number.isFinite), lo = d3.min(vs)!, hi = d3.max(vs)!, known = NAMES[fl.name];
+    const desc = (fl.description || fl.name).split(/, |\(/)[0].trim(), cap = desc.charAt(0).toUpperCase() + desc.slice(1);
+    return { k: fl.name, name: known?.name ?? cap, short: known?.short ?? (cap.length > 12 ? cap.slice(0, 11) + "…" : cap), log: (known ? !!known.log : hi / lo >= 100) && lo > 0, fmt: (v: number) => f(v) };
+  });
+  const n = M.length;
   const W = 600, L = 24, T = 6, gap = 8, S = (W - L - 4 - gap * (n - 1)) / n, H = T + n * S + gap * (n - 1) + 28, g = ctx.svg(W, H);
   const px = (j: number) => L + j * (S + gap), py = (i: number) => T + i * (S + gap);
   const sc = M.map((m) => { const e = d3.extent(d, (r) => r[m.k]) as [number, number]; return (range: [number, number]) => (m.log ? d3.scaleLog().domain(e).range(range) : d3.scaleLinear().domain(e).nice().range(range)); });
@@ -45,18 +50,22 @@ const render: ChartRender = (ctx) => {
       p.append("text").attr("x", S / 2).attr("y", S / 2 + 24).attr("text-anchor", "middle").style("font-size", "9.5px").text("r");
     }
   }
-  // the $15,000 line on the GDP column, where electricity for all becomes the rule
-  const thr = 15000, col = 0;
-  for (let i = 1; i < n; i++) g.append("line").attr("x1", px(col) + sx[0](thr)).attr("x2", px(col) + sx[0](thr)).attr("y1", py(i) + 3).attr("y2", py(i) + S - 3).style("stroke", ctx.ink(1)).attr("stroke-dasharray", "2 3").style("pointer-events", "none");
-  g.append("text").attr("x", px(0)).attr("y", H - 8).style("font-size", "10.5px").style("fill", ctx.ink(1)).text("dashed: $15,000 per person");
+  // a reference line on the first column from meta (in the example, the GDP per person above which electricity for all is the rule),
+  // drawn only when it suits this data's unit and range
+  const f0 = num(ctx, M[0].k), thrH = hint(ctx, "xLine"), thrUnit = hint<string>(ctx, "xLineUnit"), col = 0;
+  const e0 = sx[0].domain() as number[], thr = thrH != null && (thrUnit == null || thrUnit === f0.unit) && thrH > e0[0] && thrH < e0[1] ? thrH : null;
+  if (thr != null) {
+    for (let i = 1; i < n; i++) g.append("line").attr("x1", px(col) + sx[0](thr)).attr("x2", px(col) + sx[0](thr)).attr("y1", py(i) + 3).attr("y2", py(i) + S - 3).style("stroke", ctx.ink(1)).attr("stroke-dasharray", "2 3").style("pointer-events", "none");
+    g.append("text").attr("x", px(0)).attr("y", H - 8).style("font-size", "10.5px").style("fill", ctx.ink(1)).text(`dashed: ${f0(thr)}`);
+  }
   g.append("text").attr("x", W - 4).attr("y", H - 8).attr("text-anchor", "end").style("font-size", "10.5px").text("hover a dot to find that country in every panel");
   // linked highlighting: hovering a country rings it everywhere
   const ring = (c: any) => { allDots.forEach((s) => s.style("fill-opacity", c == null ? 0.55 : 0.15).attr("r", 1.9)); if (c != null) (byCountry.get(c) || []).forEach((e) => d3.select(e).raise().style("fill-opacity", 1).attr("r", 4)); };
   allDots.forEach((s) => s.on("pointerenter.link", (_e, r) => ring(r.country)).on("pointerleave.link", () => ring(null)));
-  const rich = d.filter((r) => r.gdp >= thr), lit = rich.filter((r) => r.electricity >= 99.5);
+  const fe = num(ctx, "electricity"), rich = thr == null ? [] : d.filter((r) => r[M[0].k] >= thr), lit = rich.filter((r) => r.electricity >= 99.5);
   const picks = ["Nigeria", "India", "Brazil", "China", "United States", "Norway"].map((c) => d.find((r) => r.country === c)).filter((r): r is Row => !!r);
   ctx.play(picks.length, (k) => { ring(picks[k].country); ctx.detail({ label: String(picks[k].country), value: M.map((m) => m.fmt(picks[k][m.k])).join(" · "), note: M.map((m) => m.short).join(" · ") }); }, picks.map((r) => String(r.country)));
-  ctx.detail({ label: "Above $15,000 per person", value: `${lit.length} of ${rich.length} countries`, note: "have electricity for at least 99.5% of people" });
+  if (thr != null && fe.format === "percent" && rich.length) ctx.detail({ label: `Above ${f0(thr)}`, value: `${lit.length} of ${rich.length} countries`, note: `have electricity for at least ${fe.short(99.5)} of people` });
   ctx.onEnter(() => {
     allDots.forEach((s, k) => s.style("opacity", 0).transition().delay(dur(ctx, k * 80)).duration(dur(ctx, 500)).style("opacity", 1));
     d3.timeout(() => ctx.sound.whoosh(), dur(ctx, 100));

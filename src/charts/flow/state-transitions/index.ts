@@ -1,13 +1,15 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Data = { place: string; years: [number, number]; states: string[]; definitions: string[]; days: number[]; counts: number[][] };
 type Edge = { a: number; b: number; n: number; p: number; d: string; lx: number; ly: number; head: string };
 
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, S = D.states, W = 600, H = 480, g = ctx.svg(W, H);
-  const pos: [number, number][] = [[150, 250], [300, 118], [450, 250], [300, 380]], C = [300, 250];
+  const C = [300, 250], four = S.length === 4, fd = num(ctx, "days"), step = hint<string>(ctx, "step") ?? "step";
+  // four states sit in a diamond; any other number round a circle
+  const pos: [number, number][] = four ? [[150, 250], [300, 118], [450, 250], [300, 380]] : S.map((_s, i) => { const a = (i / S.length) * 2 * Math.PI + Math.PI; return [C[0] + Math.cos(a) * 150, C[1] + Math.sin(a) * 132]; });
   const r = d3.scaleSqrt().domain([0, d3.max(D.days)!]).range([0, 50]), rad = (i: number) => Math.max(15, r(D.days[i]));
   const out = (a: number) => d3.sum(D.counts[a]);
   const w = d3.scaleLinear().domain([0, 1]).range([1, 22]);
@@ -32,22 +34,22 @@ const render: ChartRender = (ctx) => {
     .style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 3).style("pointer-events", "none").text((e) => `${Math.round(e.p * 100)}%`);
   const node = g.append("g").selectAll("g").data(S).join("g").attr("transform", (_s, i) => `translate(${pos[i][0]},${pos[i][1]})`);
   const disc = node.append("circle").attr("r", (_s, i) => rad(i)).style("fill", (_s, i) => ctx.ink(i)).style("stroke", "var(--surface)").attr("stroke-width", 2);
-  node.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", (_s, i) => (i === 1 ? -rad(i) - 22 : rad(i) + 18)).style("font-weight", 700).style("font-size", "13px").text((s) => s);
-  node.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", (_s, i) => (i === 1 ? -rad(i) - 9 : rad(i) + 31)).style("font-size", "10.5px").style("fill", "var(--muted)").text((_s, i) => `${d3.format(",")(D.days[i])} days`);
+  node.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", (_s, i) => (four && i === 1 ? -rad(i) - 22 : rad(i) + 18)).style("font-weight", 700).style("font-size", "13px").text((s) => s);
+  node.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", (_s, i) => (four && i === 1 ? -rad(i) - 9 : rad(i) + 31)).style("font-size", "10.5px").style("fill", "var(--muted)").text((_s, i) => fd(D.days[i]));
   // the label of the bottom state goes beside it, out of the way of its loop
-  node.filter((_s, i) => i === 3).selectAll("text").attr("text-anchor", "start").attr("x", 26).attr("y", (_d, k) => (k === 0 ? 0 : 13));
-  node.filter((_s, i) => i === 1).selectAll("text").attr("text-anchor", "start").attr("x", 44).attr("y", (_d, k) => (k === 0 ? -4 : 9));
+  if (four) node.filter((_s, i) => i === 3).selectAll("text").attr("text-anchor", "start").attr("x", 26).attr("y", (_d, k) => (k === 0 ? 0 : 13));
+  if (four) node.filter((_s, i) => i === 1).selectAll("text").attr("text-anchor", "start").attr("x", 44).attr("y", (_d, k) => (k === 0 ? -4 : 9));
 
-  const say = (e: Edge) => ({ label: `${S[e.a]} → ${S[e.b]}`, value: `${Math.round(e.p * 100)}% of the time`, note: `after ${d3.format(",")(out(e.a))} ${S[e.a].toLowerCase()} days, ${d3.format(",")(e.n)} were followed by a ${S[e.b].toLowerCase()} day` });
+  const say = (e: Edge) => ({ label: `${S[e.a]} → ${S[e.b]}`, value: `${Math.round(e.p * 100)}% of the time`, note: `after ${fd.short(out(e.a))} ${S[e.a].toLowerCase()} ${step}s, ${fd.short(e.n)} were followed by a ${S[e.b].toLowerCase()} ${step}` });
   bind(ctx, eg, say, (e) => e.b);
   const light = (on: (e: Edge) => boolean) => { path.style("stroke-opacity", (e) => (on(e) ? 0.9 : 0.06)); tip.style("opacity", (e) => (on(e) ? 1 : 0.1)); lab.style("opacity", (e) => (on(e) ? 1 : 0.15)); };
   const reset = () => { path.style("stroke-opacity", 0.55); tip.style("opacity", 0.8); lab.style("opacity", 1); };
   eg.on("pointerenter.f", (_e, x) => light((e) => e === x)).on("pointerleave.f", reset);
-  bind(ctx, node, (s) => { const i = S.indexOf(s), stay = D.counts[i][i] / out(i); return { label: `${s}: ${D.definitions[i]}`, value: `${d3.format(",")(D.days[i])} days`, note: `the next day is ${s.toLowerCase()} again ${Math.round(stay * 100)}% of the time` }; }, (s) => S.indexOf(s));
+  bind(ctx, node, (s) => { const i = S.indexOf(s), stay = D.counts[i][i] / out(i); return { label: D.definitions?.[i] ? `${s}: ${D.definitions[i]}` : s, value: fd(D.days[i]), note: `the next ${step} is ${s.toLowerCase()} again ${Math.round(stay * 100)}% of the time` }; }, (s) => S.indexOf(s));
   node.on("pointerenter.f", (_e, s) => light((e) => e.a === S.indexOf(s))).on("pointerleave.f", reset);
 
   ctx.play(S.length, (i) => { light((e) => e.a === i); const top = edges.filter((e) => e.a === i).sort((x, y) => y.p - x.p);
-    ctx.detail({ label: `After a ${S[i].toLowerCase()} day`, value: top.map((e) => `${S[e.b].toLowerCase()} ${Math.round(e.p * 100)}%`).join(" · "), note: D.definitions[i] }); ctx.sound.tick(); }, S.map((s) => `After ${s.toLowerCase()}`));
+    ctx.detail({ label: `After a ${S[i].toLowerCase()} ${step}`, value: top.map((e) => `${S[e.b].toLowerCase()} ${Math.round(e.p * 100)}%`).join(" · "), note: D.definitions?.[i] }); ctx.sound.tick(); }, S.map((s) => `After ${s.toLowerCase()}`));
 
   ctx.onEnter(() => {
     disc.attr("r", 0).transition().duration(dur(ctx, 600)).delay((_s, i) => i * 120).ease(d3.easeBackOut).attr("r", (_s, i) => rad(i));

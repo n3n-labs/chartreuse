@@ -21,7 +21,9 @@
 - `id` (id): ISO 3166-1 numeric code, matching world-atlas
 - `code` (id): ISO 3166-1 alpha-3 code
 - `name` (place): the country
-- `v` (number): renewables' share of electricity, %
+- `v` (number, unit "%", format percent): renewables' share of electricity, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a country to read its share

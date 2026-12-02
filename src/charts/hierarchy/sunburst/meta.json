@@ -12,9 +12,10 @@
   "fields": [
     { "name": "continent", "type": "category", "description": "the inner ring" },
     { "name": "country", "type": "place", "description": "the outer ring, or a continent's smaller forests folded together" },
-    { "name": "km2", "type": "number", "description": "forest area, square kilometres" },
+    { "name": "km2", "type": "number", "description": "forest area, square kilometres", "unit": "km²", "format": "count" },
     { "name": "year", "type": "year", "description": "the year measured" }
   ],
+  "hints": { "rootName": "World", "hubTitle": "World forests" },
   "interactions": ["hover or tap an arc to read its forest area and shares", "tap a continent to zoom; tap the centre to zoom out", "Play visits each continent, then the world"],
   "motion": "The rings sweep open clockwise, continents first; zooming spreads the chosen continent around the full circle.",
   "sound": "A tick as each ring opens, a whoosh on each zoom, a pop on hover.",

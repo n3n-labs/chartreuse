@@ -13,7 +13,7 @@
     { "name": "year", "type": "year", "description": "the year shown" },
     { "name": "rows[].country", "type": "place", "description": "the country" },
     { "name": "rows[].continent", "type": "category", "description": "its continent, sets the colour" },
-    { "name": "rows[].tonnes", "type": "number", "description": "CO₂ emissions per person, tonnes" }
+    { "name": "rows[].tonnes", "type": "number", "description": "CO₂ emissions per person, tonnes", "unit": "tonnes", "format": "count" }
   ],
   "interactions": ["hover or tap a dot to read the country", "Play lights one continent at a time"],
   "motion": "The swarm bursts out from the median line and settles into place, low emitters first.",

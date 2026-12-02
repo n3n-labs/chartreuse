@@ -11,12 +11,13 @@
   "avoidWhen": ["the baseline is arbitrary or unexplained", "the absolute level matters more than the difference", "only a few values (use diverging bars)"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "anomaly", "type": "number", "description": "global mean surface temperature minus the 1951–1980 mean, °C" }
+    { "name": "anomaly", "type": "number", "description": "global mean surface temperature minus the 1951–1980 mean, °C", "unit": "°C", "format": "decimal" }
   ],
   "interactions": ["hover or tap a year to read its anomaly", "Play walks through the decades and plays each decade's years as notes"],
   "motion": "The dots fall from the average line to their places, sweeping from 1880 to today, then the notes appear.",
   "sound": "A whoosh as the dots fall; on Play, each decade is played as a short run of notes (warmer years sound higher).",
   "tags": ["deviation", "anomaly", "above and below", "baseline", "climate", "temperature", "global warming"],
+  "hints": { "baseline": "1951–1980 average" },
   "source": { "title": "GISS Surface Temperature Analysis (GISTEMP v4), global land-ocean annual means (GLB.Ts+dSST)", "publisher": "NASA Goddard Institute for Space Studies", "url": "https://data.giss.nasa.gov/gistemp/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
   "note": "Only complete years are shown; 2026 is left out until December is in."
 }

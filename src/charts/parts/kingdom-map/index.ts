@@ -1,7 +1,7 @@
 import * as d3 from "d3";
 import { createNoise2D } from "simplex-noise";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Src = { source: string; share: number };
 type Data = { year: number; sources: Src[] };
@@ -12,7 +12,8 @@ const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ M
 const render: ChartRender = (ctx) => {
   const { year, sources } = ctx.data as Data;
   const d = sources.slice().sort((a, b) => b.share - a.share);
-  const total = d3.sum(d, (s) => s.share);
+  const total = d3.sum(d, (s) => s.share), f = num(ctx, "share"), realm = hint<string>(ctx, "realm");
+  const ofAll = (v: number) => `${d3.format(".3~g")((v / (total || 1)) * 100)}% of the total`;
   const W = 600, H = 430, g = ctx.svg(W, H), noise = createNoise2D(rng(11)), rand = rng(5);
   const cx = W / 2, cy = H / 2 + 6;
   // the continent: a noisy oval
@@ -73,14 +74,14 @@ const render: ChartRender = (ctx) => {
   lab.filter((t) => t.i > 0).append("path").attr("d", "M-5,-14 L-5,-20 L-2.5,-17.5 L0,-21 L2.5,-17.5 L5,-20 L5,-14Z").style("fill", "var(--surface)").style("opacity", 0.9);
   const name = (t: (typeof terr)[number]) => (t.source.startsWith("Oil") ? "Oil & other" : t.source);
   lab.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", 0).style("font-weight", 700).style("fill", "var(--fg)").style("font-size", (t) => `${t.room > 30 ? 15 : 12}px`).style("letter-spacing", "0.06em").text((t) => name(t).toUpperCase());
-  lab.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", (t) => (t.room > 30 ? 16 : 13)).style("font-size", "11px").text((t) => `${t.share.toFixed(1)}%`);
+  lab.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", (t) => (t.room > 30 ? 16 : 13)).style("font-size", "11px").text((t) => f.short(t.share));
   // a compass rose
   const rose = g.append("g").attr("transform", `translate(${W - 34},${36})`).style("opacity", 0.7);
   rose.append("path").attr("d", "M0,-18 L4,0 L0,18 L-4,0Z M-18,0 L0,4 L18,0 L0,-4Z").style("fill", "none").style("stroke", "var(--muted)");
   rose.append("text").attr("y", -22).attr("text-anchor", "middle").style("font-size", "10px").text("N");
-  g.append("text").attr("class", "lab").attr("x", 12).attr("y", H - 12).style("font-style", "italic").text(`The Realm of World Electricity, ${year}`);
+  g.append("text").attr("class", "lab").attr("x", 12).attr("y", H - 12).style("font-style", "italic").text(`${realm ? `The Realm of ${realm}` : "The Realm"}, ${year}`);
 
-  const info = (t: (typeof terr)[number]) => ({ label: t.source, value: `${t.share.toFixed(1)}% of electricity`, note: `rank ${t.i + 1} of ${terr.length} in ${year}` });
+  const info = (t: (typeof terr)[number]) => ({ label: t.source, value: f(t.share), note: `${f.format === "percent" ? "" : `${ofAll(t.share)} · `}rank ${t.i + 1} of ${terr.length} in ${year}` });
   bind(ctx, T, info, (t) => t.i);
   T.on("pointerenter.hl", (_e, t) => fill.style("opacity", (o) => (o === t ? 1 : 0.45))).on("pointerleave.hl", () => fill.style("opacity", 0.82));
   ctx.play(terr.length, (i) => { fill.style("opacity", (o) => (o.i === i ? 1 : 0.35)); ctx.detail(info(terr[i])); }, terr.map((t) => t.source));

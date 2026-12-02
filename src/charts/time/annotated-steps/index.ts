@@ -1,27 +1,41 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur } from "../../../lib/kit";
+import { bind, axisX, dur, num } from "../../../lib/kit";
 
 type Row = { year: number; cost: number };
-const usd = (v: number) => (v >= 10 ? `$${v.toFixed(0)}` : v >= 1 ? `$${v.toFixed(2)}` : `${Math.round(v * 100)}¢`);
 
 const render: ChartRender = (ctx) => {
-  const d = (ctx.data as Row[]).slice().sort((a, b) => a.year - b.year), at = (y: number) => d.find((r) => r.year === y)!;
-  const first = d[0], last = d[d.length - 1], tenth = d.find((r) => r.cost <= first.cost / 10)!;
-  const a8 = at(2008), b12 = at(2012), r04 = at(2004), r07 = at(2007);
-  const caps = [
-    { from: first.year, to: first.year + 1, head: `${first.year}: ${usd(first.cost)} a watt`, text: `The first year on record: one watt of panel costs ${usd(first.cost)} in today's money.` },
-    { from: first.year, to: tenth.year, head: `${tenth.year}: down 90%`, text: `${tenth.year - first.year} years in, the price is ${usd(tenth.cost)}: a tenth of where it started.` },
-    { from: r04.year, to: r07.year, head: "A rare rise", text: `Between ${r04.year} and ${r07.year} the price climbs, from ${usd(r04.cost)} to ${usd(r07.cost)}.` },
-    { from: a8.year, to: b12.year, head: "The big drop", text: `${usd(a8.cost)} in ${a8.year}, ${usd(b12.cost)} in ${b12.year}: ${Math.round((1 - b12.cost / a8.cost) * 100)}% off in four years.` },
-    { from: last.year - 1, to: last.year, head: `${last.year}: ${usd(last.cost)} a watt`, text: `About ${d3.format(",")(Math.round(first.cost / last.cost / 100) * 100)} times cheaper than in ${first.year}.` },
+  const d = (ctx.data as Row[]).slice().sort((a, b) => a.year - b.year), f = num(ctx, "cost");
+  const first = d[0], last = d[d.length - 1], down = last.cost <= first.cost;
+  // "times lower/higher" between two values, rounded so big ratios read as round numbers
+  const times = (a: number, b: number) => { const r = Math.max(a, b) / Math.min(a, b); return r >= 1000 ? d3.format(",")(Math.round(r / 100) * 100) : r >= 20 ? d3.format(",")(Math.round(r)) : r.toFixed(1); };
+  const moreLess = down ? "lower" : "higher";
+  // the moments come from the data: a tenth (or ten times) of the start, the longest run against the trend, the steepest stretch
+  const tenth = d.find((r) => (down ? r.cost <= first.cost / 10 : r.cost >= first.cost * 10));
+  let run = { a: -1, b: -1 };
+  for (let i = 1, s0 = -1; i < d.length; i++) {
+    const against = down ? d[i].cost > d[i - 1].cost : d[i].cost < d[i - 1].cost;
+    if (against) { if (s0 < 0) s0 = i - 1; if (i - s0 > run.b - run.a) run = { a: s0, b: i }; } else s0 = -1;
+  }
+  const K = Math.min(4, d.length - 1);
+  let big = { a: 0, b: K, r: 0 };
+  for (let i = 0; i + K < d.length; i++) { const p = d[i].cost, q = d[i + K].cost, r = down ? p / q : q / p; if (p > 0 && q > 0 && r > big.r) big = { a: i, b: i + K, r }; }
+  const caps: { from: number; to: number; head: string; text: string }[] = [
+    { from: first.year, to: first.year + 1, head: `${first.year}: ${f(first.cost)}`, text: `The first year on record: ${f(first.cost)}.` },
   ];
+  if (tenth) caps.push({ from: first.year, to: tenth.year, head: `${tenth.year}: ${down ? "a tenth of the start" : "ten times the start"}`, text: `${tenth.year - first.year} years in, it is ${f(tenth.cost)}: ${down ? "a tenth of" : "ten times"} where it started.` });
+  if (run.a >= 0) { const p = d[run.a], q = d[run.b]; caps.push({ from: p.year, to: q.year, head: down ? "A rare rise" : "A rare fall", text: `Between ${p.year} and ${q.year} it ${down ? "climbs" : "falls"}, from ${f(p.cost)} to ${f(q.cost)}.` }); }
+  if (big.r > 1) { const p = d[big.a], q = d[big.b]; caps.push({ from: p.year, to: q.year, head: down ? "The big drop" : "The big jump", text: `${f(p.cost)} in ${p.year}, ${f(q.cost)} in ${q.year}: ${times(p.cost, q.cost)} times ${moreLess} in ${q.year - p.year} years.` }); }
+  caps.push({ from: last.year - 1, to: last.year, head: `${last.year}: ${f(last.cost)}`, text: `About ${times(first.cost, last.cost)} times ${moreLess} than in ${first.year}.` });
+  caps.sort((a, b) => a.to - b.to || a.from - b.from);
   const W = 600, H = 350, L = 48, R = 20, T = 14, B = 110, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain([first.year, last.year]).range([L, W - R]);
-  const y = d3.scaleLog().domain([0.1, 200]).range([H - B, T]);
-  [0.1, 1, 10, 100].forEach((v) => {
+  // log scale over the data, with a little room; gridlines at the powers of ten inside it
+  const pos = d.map((r) => r.cost).filter((v) => v > 0), lo = (d3.min(pos) ?? 1) / 1.6, hi = (d3.max(pos) ?? 10) * 1.6;
+  const y = d3.scaleLog().domain([lo, hi]).range([H - B, T]).clamp(true);
+  d3.range(Math.ceil(Math.log10(lo)), Math.floor(Math.log10(hi)) + 1).map((e) => 10 ** e).forEach((v) => {
     g.append("line").attr("x1", L).attr("x2", W - R).attr("y1", y(v)).attr("y2", y(v)).style("stroke", "var(--grid)");
-    g.append("text").attr("class", "v").attr("x", L - 6).attr("y", y(v) + 4).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(usd(v));
+    g.append("text").attr("class", "v").attr("x", L - 6).attr("y", y(v) + 4).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(f.short(v));
   });
   axisX(g, x, H - B + 4, 6, (v) => `${v}`);
   const band = g.append("rect").attr("y", T).attr("height", H - B - T).attr("rx", 6).style("fill", ctx.ink(0)).style("opacity", 0.1);
@@ -29,7 +43,7 @@ const render: ChartRender = (ctx) => {
   const base = g.append("path").attr("d", line(d)).style("fill", "none").style("stroke", ctx.rest).attr("stroke-width", 2.5);
   const hl = g.append("path").style("fill", "none").style("stroke", ctx.ink(0)).attr("stroke-width", 4).attr("stroke-linecap", "round");
   const pts = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.year)).attr("cy", (r) => y(r.cost)).attr("r", 3).style("fill", ctx.rest);
-  bind(ctx, pts, (r) => ({ label: `${r.year}`, value: `${usd(r.cost)} per watt`, note: "2024 dollars" }), (r) => (r.year - first.year) % 8);
+  bind(ctx, pts, (r) => ({ label: `${r.year}`, value: f(r.cost) }), (r) => (r.year - first.year) % 8);
   const spot = g.append("circle").attr("r", 7).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 2.5).style("pointer-events", "none");
   // the caption panel under the axis
   const CY = H - B + 34;
@@ -49,7 +63,7 @@ const render: ChartRender = (ctx) => {
     capN.text(`${cur + 1} / ${caps.length}`); capH.text(c.head); capT.text(c.text);
     if (ctx.reduced) cap.attr("opacity", 1);
     else cap.attr("opacity", 0).attr("transform", `translate(40,${CY + 26})`).transition().duration(350).attr("opacity", 1).attr("transform", `translate(16,${CY + 26})`);
-    if (!quiet) { ctx.sound.tick(); ctx.detail({ label: c.head, value: `${usd(end.cost)} per watt in ${end.year}`, note: c.text }); }
+    if (!quiet) { ctx.sound.tick(); ctx.detail({ label: c.head, value: `${f(end.cost)} in ${end.year}`, note: c.text }); }
   };
   ctx.button("‹ Previous", () => show(cur - 1));
   ctx.button("Next ›", () => show(cur + 1));

@@ -31,9 +31,14 @@
     {
       "name": "magnitudes",
       "type": "number",
-      "description": "one magnitude per earthquake, to 0.1"
+      "description": "one magnitude per earthquake, to 0.1",
+      "unit": "magnitude",
+      "format": "decimal"
     }
   ],
+  "hints": {
+    "threshold": 5
+  },
   "interactions": [
     "hover or tap a bar to read its count and share",
     "Play steps through each whole magnitude"

@@ -26,7 +26,10 @@
     {
       "name": "share",
       "type": "number",
-      "description": "people using the internet, % of population"
+      "description": "people using the internet, % of population",
+      "unit": "%",
+      "format": "percent",
+      "percentOnly": true
     }
   ],
   "interactions": [
@@ -45,6 +48,13 @@
     "technology",
     "gauge"
   ],
+  "hints": {
+    "headline": [
+      "Almost three in four people",
+      "now use the internet"
+    ],
+    "caption": "of people online"
+  },
   "source": {
     "title": "Individuals using the Internet (% of population), World (IT.NET.USER.ZS)",
     "publisher": "World Bank World Development Indicators (International Telecommunication Union)",

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Route = { id: string; label: string; share: number; path: string[]; absorbedIn: string | null };
 type Data = { unit: string; incomingWm2: number; routes: Route[] };
@@ -11,19 +11,24 @@ const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ M
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, R = D.routes, W = 600, H = 440, top = 34, atm = [128, 218] as const, ground = 360, x0 = 24, x1 = 420;
   const g = ctx.svg(W, H), rand = rng(5);
-  const SUN = 2, HEAT = 1; // ink for sunlight and for heat
+  const SUN = 2, HEAT = 1; // ink for the incoming flow and for what it turns into
+  const f = num(ctx, "share"), fi = num(ctx, "incomingWm2"), list = (k: string, d: string) => String(hint<string>(ctx, k) ?? d).split(";").map((x) => x.trim());
+  const bands = list("bands", "Top; Middle; Bottom"), kinds = list("kinds", "Before; After");
+  // one dot per nice step of the total, so about 100 dots whatever the units (1% each in the example)
+  const total = d3.sum(R, (r) => r.share) || 1, raw = total / 100, p10 = 10 ** Math.floor(Math.log10(raw)), per = p10 * ([1, 2, 2.5, 5, 10].find((m) => m * p10 >= raw * 0.999) ?? 10);
+  const nDots = (r: Route) => Math.max(0, Math.round(r.share / per));
   // bands: space, air, ground
   g.append("rect").attr("x", 0).attr("y", atm[0]).attr("width", x1 + 8).attr("height", atm[1] - atm[0]).attr("rx", 10).style("fill", ctx.ink(0)).style("opacity", 0.1);
   g.append("rect").attr("x", 0).attr("y", ground).attr("width", x1 + 8).attr("height", 26).attr("rx", 4).style("fill", "var(--rest)");
   g.append("line").attr("x1", 0).attr("x2", x1 + 8).attr("y1", top).attr("y2", top).style("stroke", "var(--muted)").attr("stroke-dasharray", "2 4");
-  [["Space", top - 10], ["Atmosphere", atm[0] + 16], ["Surface: land and ocean", ground + 17]].forEach(([t, y]) => g.append("text").attr("class", "lab").attr("x", 8).attr("y", y as number).style("font-weight", 700).style("font-size", "11px").style("fill", "var(--muted)").text(t as string));
+  [[bands[0], top - 10], [bands[1] ?? "", atm[0] + 16], [bands[2] ?? "", ground + 17]].forEach(([t, y]) => g.append("text").attr("class", "lab").attr("x", 8).attr("y", y as number).style("font-weight", 700).style("font-size", "11px").style("fill", "var(--muted)").text(t as string));
 
-  // lanes: each route gets a share of the width; each particle is 1% of incoming sunlight
-  const lane = d3.scaleLinear().domain([0, 100]).range([x0 + 90, x1]);
+  // lanes: each route gets a share of the width; each particle is one step (per) of the total
+  const lane = d3.scaleLinear().domain([0, total]).range([x0 + 90, x1]);
   let acc = 0; const lanes = R.map((r) => { const a = lane(acc), b = lane(acc + r.share); acc += r.share; return [a, b] as [number, number]; });
   const yA = (atm[0] + atm[1]) / 2;
   const ps: P[] = [];
-  R.forEach((r, ri) => { for (let j = 0; j < r.share; j++) { const [a, b] = lanes[ri], x = a + ((j + 0.5) / r.share) * (b - a), jit = (rand() - 0.5) * 22;
+  R.forEach((r, ri) => { const n = nDots(r); for (let j = 0; j < n; j++) { const [a, b] = lanes[ri], x = a + ((j + 0.5) / n) * (b - a), jit = (rand() - 0.5) * 22;
     const pts: [number, number][] = r.id === "reflected" ? [[x - 40, -4], [x, atm[0] + 10 + rand() * 30], [x + 40, -4]]
       : r.id === "atmosphere" ? [[x - 40, -4], [x, yA + jit], [x + 6, -4]]
       : r.id === "escaped" ? [[x - 40, -4], [x, ground + 4], [x + 16, -4]]
@@ -32,7 +37,7 @@ const render: ChartRender = (ctx) => {
   // the route lines, faint, under the particles; wide invisible twins carry the hover
   const line = d3.line();
   const routeG = g.append("g").selectAll("g").data(R).join("g");
-  const guide = routeG.append("path").attr("d", (_r, ri) => { const p = ps.filter((q) => q.route === ri), m = p[Math.floor(p.length / 2)]; return line(m.pts)!; })
+  const guide = routeG.append("path").attr("d", (_r, ri) => { const p = ps.filter((q) => q.route === ri), m = p[Math.floor(p.length / 2)]; return m ? line(m.pts)! : ""; })
     .style("fill", "none").style("stroke", (r) => ctx.ink(r.absorbedIn ? HEAT : SUN)).attr("stroke-width", 10).style("stroke-opacity", 0.08).attr("stroke-linecap", "round").attr("stroke-linejoin", "round");
   // where a particle is at time t (0..1) along its polyline, with even time per leg
   const at = (p: P, t: number): [number, number, number] => { const n = p.pts.length - 1, f = t * n, k = Math.min(n - 1, Math.floor(f)), u = d3.easeSinInOut(f - k), a = p.pts[k], b = p.pts[k + 1]; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, k]; };
@@ -42,17 +47,18 @@ const render: ChartRender = (ctx) => {
 
   // legend: numbered routes with their share, and the two colours
   const lg = g.append("g").attr("transform", `translate(${x1 + 26},${top + 6})`);
-  [["Sunlight", SUN], ["Heat (infrared)", HEAT]].forEach(([t, k], i) => { const r = lg.append("g").attr("transform", `translate(${i * 78},0)`); r.append("circle").attr("r", 4).attr("cy", -4).style("fill", ctx.ink(k as number)); r.append("text").attr("class", "lab").attr("x", 8).style("font-size", "10.5px").text(t as string); });
+  [[kinds[0], SUN], [kinds[1] ?? "", HEAT]].forEach(([t, k], i) => { const r = lg.append("g").attr("transform", `translate(${i * 78},0)`); r.append("circle").attr("r", 4).attr("cy", -4).style("fill", ctx.ink(k as number)); r.append("text").attr("class", "lab").attr("x", 8).style("font-size", "10.5px").text(t as string); });
   const item = lg.selectAll("g.it").data(R).join("g").attr("class", "it").attr("transform", (_r, i) => `translate(0,${30 + i * 50})`);
-  item.append("text").attr("class", "big").style("font-size", "20px").text((r) => `${r.share}%`).style("fill", (r) => ctx.ink(r.absorbedIn ? HEAT : SUN));
+  item.append("text").attr("class", "big").style("font-size", "20px").text((r) => f.short(r.share)).style("fill", (r) => ctx.ink(r.absorbedIn ? HEAT : SUN));
   item.append("text").attr("class", "lab").attr("y", 15).style("font-size", "10.5px").each(function (r) { const words = r.label.split(" "), t = d3.select(this); let line1 = "", line2 = "";
     for (const w of words) (line1.length + w.length < 26 && !line2 ? (line1 += (line1 ? " " : "") + w) : (line2 += (line2 ? " " : "") + w));
     t.append("tspan").attr("x", 0).text(line1); if (line2) t.append("tspan").attr("x", 0).attr("dy", 12).text(line2); });
   const foot = g.append("text").attr("class", "lab").attr("x", 8).attr("y", H - 30).style("font-size", "11px").style("fill", "var(--muted)");
-  foot.append("tspan").text(`Each dot is 1% of the sunlight reaching Earth, ${D.incomingWm2} W/m² on average.`);
-  foot.append("tspan").attr("x", 8).attr("dy", 15).text(`${100 - R[0].share}% is absorbed, and the same ${100 - R[0].share}% leaves again as heat.`);
+  const absorbed = d3.sum(R, (r) => (r.absorbedIn ? r.share : 0)), dotOf = hint<string>(ctx, "dotOf");
+  foot.append("tspan").text(`Each dot is ${f(per)}${dotOf ? " " + dotOf : ""}${D.incomingWm2 != null ? `, ${fi(D.incomingWm2)} on average` : ""}.`);
+  foot.append("tspan").attr("x", 8).attr("dy", 15).text(`${f(absorbed)} ${hint<string>(ctx, "absorbed") ?? "is taken in and passed on"}.`);
 
-  const info = (r: Route) => ({ label: r.label, value: `${r.share}% of incoming sunlight`, note: `${Math.round((r.share / 100) * D.incomingWm2)} W/m² · ${r.path.join(" → ")}` });
+  const info = (r: Route) => ({ label: r.label, value: f(r.share), note: `${D.incomingWm2 != null ? fi((r.share / total) * D.incomingWm2) + " · " : ""}${r.path.join(" → ")}` });
   bind(ctx, routeG, info, (r) => R.indexOf(r)); bind(ctx, item, info, (r) => R.indexOf(r)); bind(ctx, dot, (p) => info(R[p.route]), (p) => p.route);
   const light = (ri: number | null) => { dot.style("opacity", (p) => (ri == null || p.route === ri ? 1 : 0.12)); guide.style("stroke-opacity", (_r, i) => (ri == null ? 0.08 : i === ri ? 0.25 : 0.03)); item.style("opacity", (_r, i) => (ri == null || i === ri ? 1 : 0.35)); };
   routeG.on("pointerenter.f", (_e, r) => light(R.indexOf(r))).on("pointerleave.f", () => light(null));

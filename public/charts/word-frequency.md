@@ -18,11 +18,13 @@
 - word clouds are tempting: sorted bars are easier to read
 
 ## Fields (data.json)
-- `totalWords` (number): words in the text
+- `totalWords` (number, unit "words", format count): words in the text
 - `rows[].word` (text): a word, lower case
-- `rows[].count` (number): times it appears
+- `rows[].count` (number, unit "times", format count): times it appears
 - `names[].word` (text): a name the narrator uses for the creature
-- `names[].count` (number): times it appears
+- `names[].count` (number, unit "times", format count): times it appears
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar for its count and rate per 10,000 words

@@ -26,12 +26,16 @@
     {
       "name": "seats",
       "type": "number",
-      "description": "seats won"
+      "description": "seats won",
+      "unit": "seats",
+      "format": "count"
     },
     {
       "name": "votes",
       "type": "number",
-      "description": "votes won"
+      "description": "votes won",
+      "unit": "votes",
+      "format": "count"
     },
     {
       "name": "members",
@@ -41,7 +45,9 @@
     {
       "name": "votesCast",
       "type": "number",
-      "description": "all votes cast, for vote shares"
+      "description": "all votes cast, for vote shares",
+      "unit": "votes",
+      "format": "count"
     }
   ],
   "interactions": [
@@ -67,6 +73,17 @@
     "url": "https://en.wikipedia.org/wiki/2024_United_Kingdom_general_election",
     "license": "CC BY-SA 4.0",
     "retrieved": "2026-12-01"
+  },
+  "hints": {
+    "order": [
+      "Labour",
+      "Green",
+      "Others",
+      "Liberal Democrats",
+      "Conservative",
+      "Reform UK"
+    ],
+    "focus": "Labour"
   },
   "note": "Seats if seats followed votes are a simple national proportional share of the 650 seats (largest remainder), not a forecast of any real system. Others includes the Speaker and parties that won no seats."
 }

@@ -19,12 +19,14 @@
 
 ## Fields (data.json)
 - `continent` (category): the column
-- `Coal` (number): electricity from coal, TWh
-- `Gas` (number): electricity from gas, TWh
-- `Hydro` (number): electricity from hydropower, TWh
-- `Nuclear` (number): electricity from nuclear, TWh
-- `Wind and solar` (number): electricity from wind and solar, TWh
-- `Other` (number): oil, bioenergy and other renewables, TWh
+- `Coal` (number, unit "TWh", format count): electricity from coal, TWh
+- `Gas` (number, unit "TWh", format count): electricity from gas, TWh
+- `Hydro` (number, unit "TWh", format count): electricity from hydropower, TWh
+- `Nuclear` (number, unit "TWh", format count): electricity from nuclear, TWh
+- `Wind and solar` (number, unit "TWh", format count): electricity from wind and solar, TWh
+- `Other` (number, unit "TWh", format count): oil, bioenergy and other renewables, TWh
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a block to read its TWh and both shares

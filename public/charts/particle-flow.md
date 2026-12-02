@@ -18,11 +18,13 @@
 - there are many states or routes
 
 ## Fields (data.json)
-- `incomingWm2` (number): average sunlight at the top of the atmosphere, watts per square metre
+- `incomingWm2` (number, unit "W/m²", format decimal): average sunlight at the top of the atmosphere, watts per square metre
 - `routes[].label` (category): the route a share of sunlight takes
-- `routes[].share` (number): percent of incoming sunlight taking it; one dot each
+- `routes[].share` (number, unit "%", format percent): percent of incoming sunlight taking it; one dot each
 - `routes[].path` (category): the states it passes through
 - `routes[].absorbedIn` (category): where sunlight turns to heat, or null if reflected
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot, a route or a legend entry to light that route

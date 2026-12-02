@@ -21,8 +21,10 @@
 - `years` (year): the steps
 - `sources` (category): the categories, in ink order
 - `countries[].country` (place): one strand
-- `countries[].twh2024` (number): electricity generated in 2024, terawatt-hours
+- `countries[].twh2024` (number, unit "TWh", format count): electricity generated in 2024, terawatt-hours
 - `countries[].y2000, y2012, y2024` (category): the country's largest source in each year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a strand to read one country's route

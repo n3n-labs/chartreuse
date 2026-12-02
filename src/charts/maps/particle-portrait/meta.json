@@ -13,7 +13,7 @@
     { "name": "id", "type": "id", "description": "ISO 3166 numeric code, matches the map" },
     { "name": "country", "type": "place", "description": "the country" },
     { "name": "continent", "type": "category", "description": "UN region: Africa, Americas, Asia, Europe or Oceania" },
-    { "name": "population", "type": "number", "description": "people, 2023" }
+    { "name": "population", "type": "number", "description": "people, 2023", "unit": "people", "format": "count" }
   ],
   "interactions": ["hover or tap a dot to read its country", "Map and Continents regroup the particles", "Play lights one continent at a time"],
   "motion": "The particles drift in from a loose cloud and settle into their countries; switching view sends them flying to their continent's pile and back.",

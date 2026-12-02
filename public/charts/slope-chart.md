@@ -19,9 +19,11 @@
 
 ## Fields (data.json)
 - `country` (place): the item; "World" is the dashed reference
-- `y2010` (number): share of people online in 2010, %
-- `latest` (number): share of people online in the latest year, %
+- `y2010` (number, unit "%", format percent): share of people online in 2010, %
+- `latest` (number, unit "%", format percent): share of people online in the latest year, %
 - `latestYear` (year): the latest year with data
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a line to isolate it and read both values

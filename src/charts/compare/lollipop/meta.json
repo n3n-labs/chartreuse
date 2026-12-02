@@ -10,10 +10,10 @@
   "useWhen": ["ranking 6 to 20 items by one count or amount", "many bars would look heavy, or values are close", "you want the exact value to be the focus"],
   "avoidWhen": ["small differences between similar values must be judged exactly (use bars with a common baseline)", "values can be negative (use diverging bars)", "only two or three items (use a face-off or a big number)"],
   "fields": [
-    { "name": "people", "type": "number", "description": "laureates in the source with a known birth (people, not organisations)" },
+    { "name": "people", "type": "number", "description": "laureates in the source with a known birth (people, not organisations)", "unit": "laureates", "format": "count" },
     { "name": "rows", "type": "id", "description": "list of { country, prizes }" },
     { "name": "country", "type": "place", "description": "country of birth, by today's borders" },
-    { "name": "prizes", "type": "number", "description": "Nobel prizes won by people born there (a laureate with two prizes counts twice)" }
+    { "name": "prizes", "type": "number", "description": "Nobel prizes won by people born there (a laureate with two prizes counts twice)", "unit": "prizes", "format": "count" }
   ],
   "interactions": ["hover or tap a lollipop to read its count", "Play steps through the countries"],
   "motion": "Stems grow and each dot drops in from above, bouncing once as it lands, left to right.",

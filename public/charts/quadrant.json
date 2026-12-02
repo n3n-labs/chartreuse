@@ -26,14 +26,30 @@
     {
       "name": "kwh",
       "type": "number",
-      "description": "electricity generated per person, kWh a year"
+      "description": "electricity generated per person, kWh a year",
+      "unit": "kWh",
+      "format": "count"
     },
     {
       "name": "lowCarbon",
       "type": "number",
-      "description": "share of electricity from nuclear and renewables, %"
+      "description": "share of electricity from nuclear and renewables, %",
+      "unit": "%",
+      "format": "percent"
     }
   ],
+  "hints": {
+    "ySplit": 50,
+    "ySplitUnit": "%",
+    "q1Name": "Plenty and clean",
+    "q1Note": "high use, mostly low-carbon",
+    "q2Name": "Plenty, mostly fossil",
+    "q2Note": "high use, mostly coal, gas, oil",
+    "q3Name": "Scarce and fossil",
+    "q3Note": "low use, mostly fossil",
+    "q4Name": "Scarce but clean",
+    "q4Note": "low use, mostly hydro and other low-carbon"
+  },
   "interactions": [
     "hover or tap a dot to read the country",
     "hover a corner's name to light its countries",

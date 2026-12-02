@@ -12,10 +12,10 @@
   "fields": [
     { "name": "crops[].crop", "type": "category", "description": "the left column" },
     { "name": "crops[].year", "type": "year", "description": "the year of the figures" },
-    { "name": "crops[].worldTonnes", "type": "number", "description": "world production, tonnes" },
+    { "name": "crops[].worldTonnes", "type": "number", "description": "world production, tonnes", "unit": "tonnes", "format": "count" },
     { "name": "links[].crop", "type": "category", "description": "the crop a link starts from" },
     { "name": "links[].country", "type": "place", "description": "the producer it runs to" },
-    { "name": "links[].tonnes", "type": "number", "description": "tonnes that country produced" }
+    { "name": "links[].tonnes", "type": "number", "description": "tonnes that country produced", "unit": "tonnes", "format": "count" }
   ],
   "interactions": ["hover or tap a ribbon to read a country's share", "hover a crop or a country to light its links", "Play steps through the crops"],
   "motion": "The ribbons draw across from the crops to the growers one after another.",

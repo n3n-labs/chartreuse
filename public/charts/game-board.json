@@ -26,7 +26,9 @@
     {
       "name": "seconds",
       "type": "number",
-      "description": "time to midnight, seconds; sets the square"
+      "description": "time to midnight, seconds; sets the square",
+      "unit": "seconds",
+      "format": "count"
     },
     {
       "name": "reason",
@@ -34,6 +36,9 @@
       "description": "the Bulletin's stated reason, shortened"
     }
   ],
+  "hints": {
+    "zero": "midnight"
+  },
   "interactions": [
     "hover or tap a snake or ladder to read that move and its reason",
     "hover or tap a square to read when the clock was set there",

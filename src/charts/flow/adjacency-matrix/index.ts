@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Data = { year: number; finalists: string[]; totals: { country: string; jury: number; tele: number; total: number }[]; juryVoters: string[]; televoters: string[]; jury: number[][]; tele: number[][] };
 type Cell = { r: number; c: number; v: number };
@@ -24,8 +24,11 @@ const render: ChartRender = (ctx) => {
   };
 
   const grid = g.append("g"), rowLab = g.append("g"), colLab = g.append("g");
-  const ink = (v: number) => (v === 12 ? ctx.ink(1) : ctx.ink(0));
-  const op = (v: number) => (v === 12 ? 1 : 0.15 + (v / 10) * 0.75);
+  // the top score (12 in the example) gets its own ink; the rest shade up to the score below it
+  const fp = num(ctx, "tele, jury"), ft = num(ctx, "totals"), vmax = d3.max([...D.tele, ...D.jury].flat()) || 1;
+  const one = (v: number) => (v === 1 && /s$/.test(fp.word) ? `1 ${fp.word.slice(0, -1)}` : fp(v));
+  const ink = (v: number) => (v === vmax ? ctx.ink(1) : ctx.ink(0));
+  const op = (v: number) => (v === vmax ? 1 : Math.min(1, 0.15 + (v / ((vmax * 10) / 12)) * 0.75));
   const hl = g.append("rect").style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 1).style("opacity", 0).style("pointer-events", "none");
 
   const draw = (ms: number) => {
@@ -38,7 +41,7 @@ const render: ChartRender = (ctx) => {
     sel.attr("width", cw - 1.5).attr("height", rh - 1.5).attr("rx", 2)
       .style("fill", (d) => (V[d.r] === F[d.c] ? "none" : d.v ? ink(d.v) : "var(--grid)")).style("stroke", (d) => (V[d.r] === F[d.c] ? "var(--muted)" : "none")).attr("stroke-dasharray", "2 2");
     sel.transition().duration(ms).delay((d) => (ms ? (ry.get(d.r)! - T) * 0.8 : 0)).ease(d3.easeCubicInOut).attr("x", (d) => cx.get(d.c)!).attr("y", (d) => ry.get(d.r)!).style("opacity", (d) => (d.v ? op(d.v) : V[d.r] === F[d.c] ? 0.8 : 0.55));
-    bind(ctx, sel, (d) => ({ label: `${V[d.r]} → ${F[d.c]}`, value: V[d.r] === F[d.c] ? "can't vote for itself" : `${d.v} point${d.v === 1 ? "" : "s"}`, note: `${mode === "tele" ? "televote" : "jury"}, grand final ${D.year}` }), (d) => Math.min(5, Math.floor(d.v / 2.4)));
+    bind(ctx, sel, (d) => ({ label: `${V[d.r]} → ${F[d.c]}`, value: V[d.r] === F[d.c] ? "itself" : one(d.v), note: `${mode === "tele" ? "televote" : "jury"}, ${D.year}` }), (d) => Math.min(5, Math.floor((d.v / vmax) * 5)));
     sel.on("pointerenter.h", (_e, d) => { rl.style("opacity", (r) => (r === d.r ? 1 : 0.45)); cl.style("opacity", (c) => (c === d.c ? 1 : 0.45)); hl.attr("x", L - 2).attr("y", ry.get(d.r)! - 1).attr("width", F.length * cw + 2).attr("height", rh + 1).style("opacity", 0.6); })
       .on("pointerleave.h", () => { rl.style("opacity", 1); cl.style("opacity", 1); hl.style("opacity", 0); });
     const rl = rowLab.selectAll<SVGTextElement, number>("text").data(d3.range(V.length), (r: any) => V[r]).join((en) => en.append("text").attr("y", (r) => ry.get(r)! + rh - 3.5).style("opacity", 0), (up) => up, (ex) => ex.remove())
@@ -57,13 +60,14 @@ const render: ChartRender = (ctx) => {
   ([["cluster", "Order: neighbours"], ["points", "Order: points"], ["abc", "Order: A–Z"]] as const).forEach(([k, label]) => { ob[k] = ctx.button(label, () => { order = k; Object.entries(ob).forEach(([kk, b]) => b.setAttribute("aria-pressed", String(kk === k))); cellsSel = draw(dur(ctx, 900)); ctx.sound.whoosh(); }, k === order); });
   g.append("text").attr("class", "lab").attr("x", 0).attr("y", 14).style("font-size", "11px").style("fill", "var(--muted)").text("From (rows) → to (columns)");
   const key = g.append("g").attr("transform", "translate(0,34)");
-  [1, 4, 8, 10, 12].forEach((v, i) => { key.append("rect").attr("x", i * 20).attr("width", 16).attr("height", 11).attr("rx", 2).style("fill", ink(v)).style("opacity", op(v)); key.append("text").attr("class", "v").attr("x", i * 20 + 8).attr("y", 24).attr("text-anchor", "middle").style("font-size", "9px").text(v); });
+  const kv = vmax === 12 ? [1, 4, 8, 10, 12] : [...d3.ticks(0, vmax, 4).filter((t) => t > 0 && t < vmax).slice(-4), vmax], kw = Math.max(20, 4 + 5.6 * d3.max(kv, (v) => fp.short(v).length)!);
+  kv.forEach((v, i) => { key.append("rect").attr("x", i * kw).attr("width", 16).attr("height", 11).attr("rx", 2).style("fill", ink(v)).style("opacity", op(v)); key.append("text").attr("class", "v").attr("x", i * kw + 8).attr("y", 24).attr("text-anchor", "middle").style("font-size", "9px").text(fp.short(v)); });
 
   // Play: each finalist in finishing order, with the countries that sent it points
   const place = D.totals.slice().sort((a, b) => b.total - a.total);
   ctx.play(place.length, (i) => { const c = F.indexOf(place[i].country);
     cellsSel.style("opacity", (d) => (d.c === c ? (d.v ? 1 : 0.5) : d.v ? op(d.v) * 0.25 : 0.2));
-    ctx.detail({ label: `${i + 1}. ${place[i].country}`, value: `${place[i].total} points`, note: `jury ${place[i].jury} · televote ${place[i].tele}` }); ctx.sound.tick(); }, place.map((p) => p.country));
+    ctx.detail({ label: `${i + 1}. ${place[i].country}`, value: ft(place[i].total), note: `jury ${ft.short(place[i].jury)} · televote ${ft.short(place[i].tele)}` }); ctx.sound.tick(); }, place.map((p) => p.country));
 
   ctx.onEnter(() => { cellsSel.style("opacity", 0).transition().duration(dur(ctx, 400)).delay((d) => d.r * 22 + d.c * 6).style("opacity", (d) => (d.v ? op(d.v) : 0.55)); });
 };

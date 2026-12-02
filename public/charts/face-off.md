@@ -19,8 +19,10 @@
 
 ## Fields (data.json)
 - `year` (year): the year
-- `india` (number): India's population, people
-- `china` (number): China's population, people
+- `india` (number, unit "people", format count): India's population, people
+- `china` (number, unit "people", format count): China's population, people
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a circle to read its population and the gap

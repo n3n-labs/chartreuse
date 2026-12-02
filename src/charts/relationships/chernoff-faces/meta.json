@@ -11,11 +11,11 @@
   "avoidWhen": ["readers need any value exactly", "some features are seen as more important than others (a smile outweighs a face width)", "the topic is too serious for cartoon faces"],
   "fields": [
     { "name": "country", "type": "place", "description": "country" },
-    { "name": "happiness", "type": "number", "description": "average life evaluation, 0 to 10 (Cantril ladder)" },
+    { "name": "happiness", "type": "number", "description": "average life evaluation, 0 to 10 (Cantril ladder)", "unit": "points (0–10)", "format": "decimal" },
     { "name": "happinessYear", "type": "year", "description": "year of the happiness score" },
-    { "name": "lifeExpectancy", "type": "number", "description": "life expectancy at birth, years" },
+    { "name": "lifeExpectancy", "type": "number", "description": "life expectancy at birth, years", "unit": "years", "format": "decimal" },
     { "name": "lifeYear", "type": "year", "description": "year of the life expectancy" },
-    { "name": "gdpPerCapita", "type": "number", "description": "GDP per person, international $ at 2021 prices (PPP)" },
+    { "name": "gdpPerCapita", "type": "number", "description": "GDP per person, international $ at 2021 prices (PPP)", "unit": "USD", "format": "currency" },
     { "name": "gdpYear", "type": "year", "description": "year of GDP per person" }
   ],
   "interactions": ["sort the faces by happiness, life expectancy or income", "hover or tap a face for its three numbers", "Play visits each face in the current order"],

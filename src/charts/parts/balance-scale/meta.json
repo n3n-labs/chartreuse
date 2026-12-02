@@ -12,8 +12,8 @@
   "fields": [
     { "name": "place", "type": "place", "description": "country, the EU or the world" },
     { "name": "years[].year", "type": "year", "description": "year" },
-    { "name": "years[].fossil", "type": "number", "description": "share of electricity from coal, gas and oil, %" },
-    { "name": "years[].lowCarbon", "type": "number", "description": "share of electricity from renewables and nuclear, %" }
+    { "name": "years[].fossil", "type": "number", "description": "share of electricity from coal, gas and oil, %", "unit": "%", "format": "percent" },
+    { "name": "years[].lowCarbon", "type": "number", "description": "share of electricity from renewables and nuclear, %", "unit": "%", "format": "percent" }
   ],
   "interactions": ["choose a place with the buttons", "tap a year on the lines to weigh it", "Play steps through the years", "hover a pan for its share"],
   "motion": "The beam swings to its tilt with a springy overshoot whenever the year or place changes, the way a real scale settles.",

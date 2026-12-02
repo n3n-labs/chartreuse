@@ -1,18 +1,19 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, clip, dur } from "../../../lib/kit";
+import { bind, clip, dur, num, hint } from "../../../lib/kit";
 
 type Row = { continent: string; country: string; km2: number };
 type Data = { year: number; countries: Row[] };
 type P = d3.HierarchyRectangularNode<any> & { cur?: Box; tgt?: Box };
 type Box = { x0: number; x1: number; y0: number; y1: number };
-const CONT = ["Europe", "South America", "North America", "Africa", "Asia", "Oceania"];
 const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t.fg).l < d3.lab(t.paper).l; const dark = fgDark ? "var(--fg)" : "var(--paper)", light = fgDark ? "var(--paper)" : "var(--fg)"; return d3.lab(t[`ink${i}`] || t.fg).l > 60 ? dark : light; };
 
 const render: ChartRender = (ctx) => {
   const { year, countries } = ctx.data as Data;
+  // the inner ring's groups in the order the data gives them, in ink order
+  const CONT = [...new Set(countries.map((r) => r.continent))], f = num(ctx, "km2"), rootName = hint<string>(ctx, "rootName") ?? "All";
   const W = 600, H = 460, cx = 300, cy = 232, ring = 72, g = ctx.svg(W, H);
-  const tree = { name: "World", children: CONT.map((c) => ({ name: c, children: countries.filter((r) => r.continent === c).map((r) => ({ name: r.country, km2: r.km2 })) })) };
+  const tree = { name: rootName, children: CONT.map((c) => ({ name: c, children: countries.filter((r) => r.continent === c).map((r) => ({ name: r.country, km2: r.km2 })) })) };
   const root = d3.partition<any>().size([2 * Math.PI, 3])(d3.hierarchy<any>(tree).sum((d: any) => d.km2 || 0).sort((a, b) => (b.value || 0) - (a.value || 0))) as P;
   const total = root.value!;
   root.each((n: P) => { n.cur = { x0: n.x0, x1: n.x1, y0: n.y0, y1: n.y1 }; });
@@ -25,10 +26,10 @@ const render: ChartRender = (ctx) => {
 
   const G = g.append("g").attr("transform", `translate(${cx},${cy})`);
   const nodes = root.descendants().slice(1) as P[];
-  const path = G.append("g").selectAll("path").data(nodes).join("path").style("fill", (n) => ctx.ink(ci(n))).style("fill-opacity", (n) => (n.depth === 1 ? 1 : n.data.name.includes("other") ? 0.4 : 0.72))
+  const path = G.append("g").selectAll("path").data(nodes).join("path").style("fill", (n) => (ci(n) < 6 ? ctx.ink(ci(n)) : ctx.rest)).style("fill-opacity", (n) => (n.depth === 1 ? 1 : /\bother\b|rest of/i.test(n.data.name) ? 0.4 : 0.72))
     .attr("pointer-events", (n) => (visible(n.cur!) ? "auto" : "none")).style("opacity", (n) => (visible(n.cur!) ? 1 : 0)).attr("d", (n) => arc(n.cur!));
   const label = G.append("g").attr("pointer-events", "none").attr("text-anchor", "middle").selectAll("text").data(nodes).join("text").attr("class", "lab").attr("dy", "0.35em")
-    .style("font-size", (n) => (n.depth === 1 ? "11px" : "10px")).style("font-weight", (n) => (n.depth === 1 ? 700 : 500)).style("fill", (n) => onInk(ctx, ci(n)))
+    .style("font-size", (n) => (n.depth === 1 ? "11px" : "10px")).style("font-weight", (n) => (n.depth === 1 ? 700 : 500)).style("fill", (n) => onInk(ctx, Math.min(5, ci(n))))
     .style("opacity", (n) => (labelOn(n.cur!) ? 1 : 0)).attr("transform", (n) => labelT(n.cur!)).text((n) => clip(n.data.name, n.depth === 1 ? 12 : 12));
   // the centre: what is in focus, and the way back out
   const hub = G.append("circle").attr("r", ring - 4).style("fill", "var(--surface)").style("cursor", "pointer");
@@ -37,7 +38,9 @@ const render: ChartRender = (ctx) => {
   const hubS = G.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", 24).style("fill", "var(--muted)").style("pointer-events", "none");
   const hubB = G.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", 44).style("fill", "var(--muted)").style("font-size", "10px").style("pointer-events", "none");
   let focusN: P = root;
-  const hubText = (n: P) => { hubT.text(n.depth ? n.data.name : "World forests"); hubBig.text(`${(n.value! / 1e6).toFixed(1)}m km²`); hubS.text(n.depth ? `${((n.value! / total) * 100).toFixed(1)}% of the world's` : `in ${year}`); hubB.text(n.depth ? "tap here: back" : "tap a ring to zoom"); };
+  const hubText = (n: P) => { const big = f.short(n.value!);
+    hubT.text(n.depth ? n.data.name : hint<string>(ctx, "hubTitle") ?? rootName); hubBig.text(big).style("font-size", `${Math.min(21, 118 / (big.length * 0.6))}px`);
+    hubS.text(n.depth ? `${f.word ? f.word + ", " : ""}${((n.value! / total) * 100).toFixed(1)}% of all` : `${f.word ? f.word + " " : ""}in ${year}`); hubB.text(n.depth ? "tap here: back" : "tap a ring to zoom"); };
   hubText(root);
 
   const zoom = (p: P) => {
@@ -52,12 +55,12 @@ const render: ChartRender = (ctx) => {
       .style("opacity", (d) => (labelOn(d.tgt!) ? 1 : 0)).attrTween("transform", (d) => () => labelT(d.cur!));
     hubText(p); ctx.sound.whoosh();
   };
-  const info = (n: P) => ({ label: n.depth === 1 ? n.data.name : `${n.data.name}, ${n.parent!.data.name}`, value: `${ctx.fmt(n.value!)} km² of forest`, note: `${((n.value! / total) * 100).toFixed(1)}% of the world's forest${n.depth > 1 ? ` · ${((n.value! / n.parent!.value!) * 100).toFixed(0)}% of ${n.parent!.data.name}'s` : ""}, ${year}` });
-  bind(ctx, path, info, (n) => ci(n));
+  const info = (n: P) => ({ label: n.depth === 1 ? n.data.name : `${n.data.name}, ${n.parent!.data.name}`, value: f(n.value!), note: `${((n.value! / total) * 100).toFixed(1)}% of the total${n.depth > 1 ? ` · ${((n.value! / n.parent!.value!) * 100).toFixed(0)}% of ${n.parent!.data.name}'s` : ""}, ${year}` });
+  bind(ctx, path, info, (n) => Math.min(5, ci(n)));
   path.on("click.zoom", (_e, n) => zoom(n.depth === 1 ? n : (n.parent as P)));
   hub.on("click", () => zoom((focusN.parent as P) || root));
   const conts = (root.children || []) as P[];
-  ctx.play(conts.length + 1, (i) => zoom(i < conts.length ? conts[i] : root), [...conts.map((n) => n.data.name), "World"]);
+  ctx.play(conts.length + 1, (i) => zoom(i < conts.length ? conts[i] : root), [...conts.map((n) => n.data.name), rootName]);
 
   ctx.onEnter(() => {
     // the rings sweep open clockwise, continents first, then their countries

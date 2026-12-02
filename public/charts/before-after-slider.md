@@ -20,11 +20,13 @@
 ## Fields (data.json)
 - `before` (year): the earlier year
 - `after` (year): the later year
-- `world` (number): world share online in each year, %
+- `world` (number, unit "%", format percent): world share online in each year, %
 - `countries[].id` (id): ISO 3166 numeric code, matches the map
 - `countries[].name` (place): the country
-- `countries[].before` (number): share online in the earlier year, %
-- `countries[].after` (number): share online in the later year, %
+- `countries[].before` (number, unit "%", format percent): share online in the earlier year, %
+- `countries[].after` (number, unit "%", format percent): share online in the later year, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag the divider (or the handle) left and right

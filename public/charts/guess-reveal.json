@@ -26,9 +26,14 @@
     {
       "name": "solar",
       "type": "number",
-      "description": "solar's share of all electricity generated, %"
+      "description": "solar's share of all electricity generated, %",
+      "unit": "%",
+      "format": "percent"
     }
   ],
+  "hints": {
+    "cut": 2012
+  },
   "interactions": [
     "drag across the shaded area to draw your guess",
     "Show me reveals the real line",

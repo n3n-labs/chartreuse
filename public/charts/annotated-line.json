@@ -26,9 +26,28 @@
     {
       "name": "anomaly",
       "type": "number",
-      "description": "global mean temperature difference from 1951 to 1980, °C"
+      "description": "global mean temperature difference from 1951 to 1980, °C",
+      "unit": "°C",
+      "format": "decimal"
     }
   ],
+  "hints": {
+    "baseline": "1951–1980 average",
+    "high": "warmest",
+    "low": "coldest",
+    "event1Year": 1992,
+    "event1": "Pinatubo's haze",
+    "event1Note": "cools the planet {change} in a year",
+    "event1At": 0.07,
+    "event2Year": 1998,
+    "event2": "a strong El Niño",
+    "event2Note": "a new record, {v}",
+    "event2At": 0.878,
+    "event3Year": 2016,
+    "event3": "El Niño again",
+    "event3Note": "{v}, another record",
+    "event3At": 0.786
+  },
   "interactions": [
     "move along the line to read any year and its rank",
     "Play tours the callouts one by one"

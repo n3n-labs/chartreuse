@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Row = { thing: string; metres: number; asListed: string; description: string };
 
@@ -36,7 +36,7 @@ const render: ChartRender = (ctx) => {
     names.attr("y", (r) => vy + V - 34 - r.metres / mPerPx - 5).text((r, i) => (i === cur || Math.abs(i - cur) === 1 ? r.thing : ""))
       .style("opacity", (r) => { const px = r.metres / mPerPx; return px > 14 && px < V * 0.92 ? 1 : 0; }).style("font-weight", (_r, i) => (i === cur ? 700 : 400));
     const e = Math.floor(Math.log10(mPerPx * V * 0.34)), len = Math.pow(10, e) / mPerPx;
-    barLine.attr("d", `M0,-3V3M0,0H${len}M${len},-3V3`); barText.text(`${pow(e)} m`);
+    barLine.attr("d", `M0,-3V3M0,0H${len}M${len},-3V3`); barText.text(`${pow(e)} ${num(ctx, "metres").unit}`);
   };
   // the ladder: one rung per thing, smallest at the bottom
   const lx = vx + V + 22, rowH = (H - 20) / d.length;
@@ -49,12 +49,12 @@ const render: ChartRender = (ctx) => {
   const mark = () => { dot.style("fill", (_r, i) => (i === cur ? ctx.ink(0) : "var(--muted)")).attr("r", (_r, i) => (i === cur ? 5 : 3)); rl.style("font-weight", (_r, i) => (i === cur ? 700 : 400)).style("fill", (_r, i) => (i === cur ? "var(--fg)" : null)); };
   const say = (i: number) => { const r = d[i], prev = d[i - 1];
     head.text(`${r.thing}: ${r.asListed}`); sub.text(prev ? `${(r.metres / prev.metres).toFixed(r.metres / prev.metres < 10 ? 1 : 0)}× the ${prev.thing.replace(/^(A|The) /, "").toLowerCase()}` : "the smallest thing on this ladder");
-    ctx.detail({ label: r.thing, value: `${r.asListed} (${r.metres.toExponential(2)} m)`, note: r.description }); };
+    ctx.detail({ label: r.thing, value: `${r.asListed} (${r.metres.toExponential(2)} ${num(ctx, "metres").unit})`, note: r.description }); };
   const go = (i: number, ms = 900) => { const from = z, to = zOf(i); cur = i; mark(); say(i);
     if (!ms || ctx.reduced) { z = to; draw(); return; }
     g.interrupt().transition().duration(ms).ease(d3.easeCubicInOut).tween("zoom", () => (t) => { z = from + (to - from) * t; draw(); }); };
   draw(); mark(); say(cur);
-  bind(ctx, rung, (r) => ({ label: r.thing, value: `${r.asListed} (${r.metres.toExponential(2)} m)`, note: r.description }), (r) => d.indexOf(r) % 12);
+  bind(ctx, rung, (r) => ({ label: r.thing, value: `${r.asListed} (${r.metres.toExponential(2)} ${num(ctx, "metres").unit})`, note: r.description }), (r) => d.indexOf(r) % 12);
   rung.on("click.go", (_e, r) => { go(d.indexOf(r)); ctx.sound.whoosh(); });
   bind(ctx, rings, (r) => ({ label: r.thing, value: r.asListed, note: r.description }), (r) => d.indexOf(r) % 12);
   ctx.play(d.length, (i) => go(i, 650), d.map((r) => r.thing));

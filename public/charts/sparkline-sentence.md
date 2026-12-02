@@ -20,7 +20,9 @@
 ## Fields (data.json)
 - `years` (year): the shared time axis
 - `series[].name` (category): the country or the world
-- `series[].values` (number): % of electricity from solar, one per year
+- `series[].values` (number, unit "%", format percent): % of electricity from solar, one per year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a sparkline to read its first and last value and its biggest jump

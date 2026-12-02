@@ -19,7 +19,9 @@
 
 ## Fields (data.json)
 - `food` (category): the food product
-- `kgCO2e` (number): greenhouse gases per kilogram of food, kg CO2-equivalents
+- `kgCO2e` (number, unit "kg CO₂e", format decimal): greenhouse gases per kilogram of food, kg CO2-equivalents
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - tap a card to answer

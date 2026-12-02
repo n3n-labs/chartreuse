@@ -19,7 +19,9 @@
 
 ## Fields (data.json)
 - `year` (year): the year
-- `solar` (number): solar's share of all electricity generated, %
+- `solar` (number, unit "%", format percent): solar's share of all electricity generated, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag across the shaded area to draw your guess

@@ -36,12 +36,16 @@
     {
       "name": "episodes[].seasons",
       "type": "number",
-      "description": "overlapping three-month seasons in the episode"
+      "description": "overlapping three-month seasons in the episode",
+      "unit": "seasons",
+      "format": "count"
     },
     {
       "name": "episodes[].peak",
       "type": "number",
-      "description": "the strongest Oceanic Niño Index value, °C"
+      "description": "the strongest Oceanic Niño Index value, °C",
+      "unit": "°C",
+      "format": "decimal"
     },
     {
       "name": "episodes[].ongoing",
@@ -54,6 +58,11 @@
       "description": "the latest month in the data"
     }
   ],
+  "hints": {
+    "start": "1990-01",
+    "El Niño": "warm",
+    "La Niña": "cool"
+  },
   "interactions": [
     "hover or tap a bar to read its dates, length and peak",
     "Play steps through the episodes in order"
