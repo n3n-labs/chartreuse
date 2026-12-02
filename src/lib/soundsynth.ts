@@ -31,9 +31,9 @@ export const whereOf = (args: unknown[]): Where => (args.find((a) => a && typeof
 
 // Which set plays: a theme's own --sound-theme token wins; then the ink theme (data-theme-name="ink") is quiet;
 // then the page's tone (data-tone on <html>, else the theme file's --tone token); soft by default.
-export function resolveTheme(o: { token?: string | null; themeName?: string | null; tone?: string | null; toneToken?: string | null }): SoundTheme {
+export function resolveTheme(o: { chartDefault?: string | null; token?: string | null; themeName?: string | null; tone?: string | null; toneToken?: string | null }): SoundTheme {
   const ok = (v?: string | null) => { const s = (v ?? "").trim().replace(/^["']|["']$/g, "").toLowerCase(); return (THEMES as string[]).includes(s) ? (s as SoundTheme) : null; };
-  return ok(o.token) ?? ((o.themeName ?? "").trim().toLowerCase() === "ink" ? "quiet" : null) ?? (ok(o.tone) === "bold" ? "bold" : ok(o.tone) === "soft" ? "soft" : null)
+  return ok(o.token) ?? ok(o.chartDefault) ?? ((o.themeName ?? "").trim().toLowerCase() === "ink" ? "quiet" : null) ?? (ok(o.tone) === "bold" ? "bold" : ok(o.tone) === "soft" ? "soft" : null)
     ?? (ok(o.toneToken) === "bold" ? "bold" : "soft");
 }
 

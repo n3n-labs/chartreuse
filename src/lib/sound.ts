@@ -22,7 +22,7 @@ export function soundTheme(): SoundTheme {
   if (typeof document === "undefined") return "soft";
   const now = performance.now(); if (cached && now - cached.at < 400 && now >= cached.at) return cached.theme;
   const h = document.documentElement, cs = getComputedStyle(h);
-  const theme = resolveTheme({ token: cs.getPropertyValue("--sound-theme"), themeName: h.dataset.themeName, tone: h.dataset.tone, toneToken: cs.getPropertyValue("--tone") });
+  const theme = resolveTheme({ chartDefault: h.dataset.soundDefault, token: cs.getPropertyValue("--sound-theme"), themeName: h.dataset.themeName, tone: h.dataset.tone, toneToken: cs.getPropertyValue("--tone") });
   cached = { at: now, theme }; return theme;
 }
 const throttle = new Throttle();

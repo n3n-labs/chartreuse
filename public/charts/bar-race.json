@@ -41,6 +41,7 @@
     "hover or tap a bar to read its emissions and rank"
   ],
   "motion": "Bars grow at first view; while playing they slide to their new rank and stretch to their new length each year.",
+  "soundSet": "bold",
   "sound": "A tick per year while playing; a chime in the year China passes the United States; a pop on hover.",
   "tags": [
     "bar race",

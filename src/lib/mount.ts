@@ -24,6 +24,7 @@ export type MountOptions = { meta: ChartMeta; data: unknown; title?: boolean; au
 
 export function mount(el: HTMLElement, render: ChartRender, { meta, data, title = true, autoplay, source = meta.source, look, lookOpts, height, physics, onPhysics }: MountOptions): () => void {
   el.innerHTML = ""; el.classList.add("cr-frame");
+  if (meta.soundSet) document.documentElement.dataset.soundDefault = meta.soundSet; else delete document.documentElement.dataset.soundDefault; // the chart's own sound set, unless the page or theme picks one
   const h = (tag: string, cls: string, text = "") => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
   if (title) { const head = h("header", "cr-head"); head.append(h("h3", "cr-title", meta.title), h("p", "cr-sub", meta.howToRead)); el.append(head); }
   const viz = h("div", "cr-viz"), ctl = h("div", "cr-ctl"), detail = h("div", "cr-detail"), bar = h("div", "cr-bar"), credit = h("div", "cr-cite"), cr = cite(credit, source);

@@ -16,6 +16,7 @@
   ],
   "interactions": ["Play races through the years; the slider jumps to any year", "hover or tap a bar to read its emissions and rank"],
   "motion": "Bars grow at first view; while playing they slide to their new rank and stretch to their new length each year.",
+  "soundSet": "bold",
   "sound": "A tick per year while playing; a chime in the year China passes the United States; a pop on hover.",
   "tags": ["bar race", "racing bars", "ranking over time", "climate", "emissions", "CO2"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",

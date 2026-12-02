@@ -34,6 +34,7 @@ export type ChartMeta = {
   id: string;                    // kebab-case, unique, the folder name
   name: string;                  // "Dumbbell"
   family: FamilyId;
+  soundSet?: "soft" | "bold" | "quiet"; // the chart's own default sound set, used when the page sets none (e.g. bar-race: bold)
   tier: "free" | "pro";           // free: MIT, in the open repo; pro: $49 once, from the private repo buyers get access to (MIT once bought)
   summary: string;               // answer-first: "Use a dumbbell to show one change per item: before and after."
   title: string;                 // the example's claim, sentence case: "Life expectancy rose in every region since 1950"
