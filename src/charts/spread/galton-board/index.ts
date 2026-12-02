@@ -15,7 +15,8 @@ const render: ChartRender = (ctx) => {
   const st = d3.tickStep(vmin, vmax, 17) || 1, lo = st * Math.floor(vmin / st), hi = st * Math.ceil((vmax + st * 0.005) / st);
   const n = Math.max(2, Math.round((hi - lo) / st)), rows = n - 1; // n bins; n-1 rows of pegs
   const edge = (b: number) => lo + b * st, binLab = (b: number) => `${f.short(edge(b))}–${f.short(edge(b + 1))}`;
-  const W = 600, H = 470, x0 = 40, bw = (W - 2 * x0) / n, cx = x0 + (n / 2) * bw, py0 = 30, dy = 14, binTop = py0 + rows * dy + 14, floor = 404, r = 3.3;
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, the notes under the axis on their own lines
+  const W = narrow ? 340 : 600, H = narrow ? 488 : 470, x0 = narrow ? 14 : 40, bw = (W - 2 * x0) / n, cx = x0 + (n / 2) * bw, py0 = 30, dy = 14, binTop = py0 + rows * dy + 14, floor = 404, r = 3.3;
   const g = ctx.svg(W, H);
   const binOf = (v: number) => Math.max(0, Math.min(n - 1, Math.floor((v - lo) / st)));
   const x = d3.scaleLinear().domain([lo, hi]).range([x0, W - x0]);
@@ -33,7 +34,7 @@ const render: ChartRender = (ctx) => {
   d3.range(n + 1).forEach((i) => g.append("line").attr("x1", x0 + i * bw).attr("x2", x0 + i * bw).attr("y1", binTop).attr("y2", floor).style("stroke", "var(--line)").attr("stroke-width", 1.5));
   g.append("line").attr("x1", x0).attr("x2", W - x0).attr("y1", floor + 1).attr("y2", floor + 1).style("stroke", "var(--muted)").attr("stroke-width", 2);
   axisX(g, x, floor + 6, 8, (v) => f.short(v));
-  g.append("text").attr("class", "lab").attr("x", W - x0).attr("y", floor + 40).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text((f.field as { description?: string } | undefined)?.description ?? f.word);
+  g.append("text").attr("class", "lab").attr("x", narrow ? x0 : W - x0).attr("y", floor + 40).attr("text-anchor", narrow ? "start" : "end").style("font-size", "11px").style("fill", "var(--muted)").text((f.field as { description?: string } | undefined)?.description ?? f.word);
 
   // the median, a dashed line through the bins
   const med = d3.median(D.countries, (c) => c.value)!;
@@ -42,8 +43,8 @@ const render: ChartRender = (ctx) => {
 
   // the extremes, named
   const lowest = d3.least(D.countries, (c) => c.value)!, highest = d3.greatest(D.countries, (c) => c.value)!;
-  g.append("text").attr("class", "lab").attr("x", x0).attr("y", floor + 40).style("font-size", "11px").text(`Lowest: ${lowest.country} ${f.short(lowest.value)}`);
-  g.append("text").attr("class", "lab").attr("x", x0).attr("y", floor + 55).style("font-size", "11px").text(`Highest: ${highest.country} ${f.short(highest.value)}`);
+  g.append("text").attr("class", "lab").attr("x", x0).attr("y", floor + (narrow ? 58 : 40)).style("font-size", "11px").text(`Lowest: ${lowest.country} ${f.short(lowest.value)}`);
+  g.append("text").attr("class", "lab").attr("x", x0).attr("y", floor + (narrow ? 74 : 55)).style("font-size", "11px").text(`Highest: ${highest.country} ${f.short(highest.value)}`);
 
   // bins as hover targets
   const binData = d3.range(n).map((b) => ({ b, list: D.countries.filter((c) => binOf(c.value) === b) }));

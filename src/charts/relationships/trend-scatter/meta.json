@@ -19,7 +19,7 @@
   "motion": "Dots fade in, then the trend line draws from left to right and the r value appears.",
   "sound": "A chime when r appears; pops on hover, higher above the trend and lower below it.",
   "tags": ["trend line", "regression", "correlation", "r value", "residuals", "food", "meat", "income"],
-  "mobile": "desktop", "mobileNote": "3 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Meat supply per person; GDP per capita, PPP", "publisher": "Our World in Data (FAO Food Balances; World Bank)", "url": "https://ourworldindata.org/grapher/meat-supply-per-person", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Supply is meat available for eating, not what is actually eaten; it includes waste at home. The fit uses log10 of GDP; r is Pearson's."
 }

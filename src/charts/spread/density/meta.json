@@ -20,7 +20,7 @@
   "motion": "The 2023 curve slides out of the 1950 shape to its own place, carrying the marker with it.",
   "sound": "A whoosh as the curve moves; a tick for each whole year the marker passes.",
   "tags": ["distribution", "KDE", "smooth", "life expectancy", "health", "threshold", "slider"],
-  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Life expectancy", "publisher": "Our World in Data (UN World Population Prospects; Human Mortality Database; Zijdeman et al.)", "url": "https://ourworldindata.org/grapher/life-expectancy", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Gaussian kernel, bandwidth 2.6 years. Each country counts once, whatever its size."
 }

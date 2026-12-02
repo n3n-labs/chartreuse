@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor, hint } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; fertility: number; lifeExp: number; population: number };
 const CONT = ["Asia", "Africa", "Europe", "North America", "South America", "Oceania"];
@@ -8,7 +8,7 @@ const CONT = ["Asia", "Africa", "Europe", "North America", "South America", "Oce
 const render: ChartRender = (ctx) => {
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
   const d = (ctx.data as Row[]).slice().sort((a, b) => b.population - a.population); // big first, so small bubbles sit on top
-  const W = narrow ? 340 : 600, H = 440, M = { t: 44, r: 18, b: 40, l: 40 }, g = ctx.svg(W, H);
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 460) : 440, M = { t: narrow ? 64 : 44, r: 18, b: 40, l: 40 }, g = ctx.svg(W, H);
   const fx = num(ctx, "fertility"), fy = num(ctx, "lifeExp"), fp = num(ctx, "population");
   const x = d3.scaleLinear().domain(domainFor(ctx, d.map((k) => k.fertility), "fertility", { zero: false })).range([M.l, W - M.r]);
   const y = d3.scaleLinear().domain(domainFor(ctx, d.map((k) => k.lifeExp), "lifeExp", { zero: false })).range([H - M.b, M.t]);
@@ -26,13 +26,13 @@ const render: ChartRender = (ctx) => {
   const ref = hint(ctx, "xRef"), refLab = hint<string>(ctx, "xRefLabel"), refUnit = hint<string>(ctx, "xRefUnit");
   if (ref != null && (refUnit == null || refUnit === fx.unit) && ref >= x.domain()[0] && ref <= x.domain()[1]) {
     g.append("line").attr("x1", x(ref)).attr("x2", x(ref)).attr("y1", M.t).attr("y2", H - M.b).style("stroke", "var(--muted)").attr("stroke-dasharray", "2 4");
-    g.append("text").attr("x", x(ref) + 5).attr("y", H - M.b - 6).style("font-size", "10px").text(refLab ? `${fx.short(ref)}: ${refLab}` : fx.short(ref));
+    g.append("text").attr("x", x(ref) + 5).attr("y", narrow ? M.t + 12 : H - M.b - 6).style("font-size", "10px").text(refLab ? `${fx.short(ref)}: ${refLab}` : fx.short(ref));
   }
   // key
   const leg = g.append("g").attr("transform", "translate(6,14)").selectAll("g").data(CONT).join("g").attr("transform", (_c, i) => (W < 600 ? `translate(${(i % 3) * 110},${Math.floor(i / 3) * 17})` : `translate(${i * 98},0)`)).style("cursor", "pointer");
   leg.append("circle").attr("r", 5).attr("cx", 5).attr("cy", -4).style("fill", (_c, i) => ctx.ink(i));
   leg.append("text").attr("class", "lab").attr("x", 14).style("font-size", "11px").text((c) => c);
-  const b = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (k) => x(k.fertility)).attr("cy", (k) => y(k.lifeExp)).attr("r", (k) => Math.max(2.2, r(k.population)))
+  const b = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (k) => x(k.fertility)).attr("cy", (k) => y(k.lifeExp)).attr("r", (k) => Math.max(narrow ? 3.6 : 2.2, r(k.population)))
     .style("fill", (k) => ctx.ink(ci(k.continent))).style("fill-opacity", 0.55).style("stroke", (k) => ctx.ink(ci(k.continent))).attr("stroke-width", 1);
   bind(ctx, b, (k) => ({ label: k.country, value: `${fx(k.fertility)} · ${fy(k.lifeExp)}`, note: `${fp(k.population)} · ${k.continent}` }), (k) => ci(k.continent));
   b.on("pointerenter.hl", function () { d3.select(this).style("fill-opacity", 0.9); }).on("pointerleave.hl", function () { d3.select(this).style("fill-opacity", 0.55); });
@@ -50,12 +50,12 @@ const render: ChartRender = (ctx) => {
     for (const [dx, dy, a] of tries) { const b = { x: a === "start" ? px + dx : a === "end" ? px + dx - w : px - w / 2, y: py + dy - 10, w, h }; if (free(b)) { boxes.push(b); labs.push({ text, x: px + dx, y: py + dy, a }); return; } }
   };
   put(lo, `${lo.country}, ${fx.short(lo.fertility)}`, false); put(hi, `${hi.country}, ${fx.short(hi.fertility)}`, false);
-  d.slice(0, 8).forEach((k) => put(k, k.country, r(k.population) > 20));
+  d.slice(0, narrow ? 4 : 8).forEach((k) => put(k, k.country, r(k.population) > 20));
   const nm = g.append("g").style("pointer-events", "none").selectAll("text").data(labs).join("text").attr("class", "lab").attr("text-anchor", (l) => l.a).attr("x", (l) => l.x).attr("y", (l) => l.y)
     .style("font-size", "10.5px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((l) => l.text);
   ctx.play(CONT.length, (i) => { light(CONT[i]); const rs = d.filter((k) => k.continent === CONT[i]); ctx.detail({ label: CONT[i], value: `${fx(d3.median(rs, (k) => k.fertility)!)} · ${fy(d3.median(rs, (k) => k.lifeExp)!)}`, note: `medians of ${rs.length} countries` }); }, CONT);
   ctx.onEnter(() => {
-    b.attr("r", 0).transition().duration(dur(ctx, 800)).delay((_k, i) => i * 6).ease(d3.easeBackOut.overshoot(1.6)).attr("r", (k) => Math.max(2.2, r(k.population)));
+    b.attr("r", 0).transition().duration(dur(ctx, 800)).delay((_k, i) => i * 6).ease(d3.easeBackOut.overshoot(1.6)).attr("r", (k) => Math.max(narrow ? 3.6 : 2.2, r(k.population)));
     nm.style("opacity", 0).transition().delay(dur(ctx, 900)).duration(dur(ctx, 400)).style("opacity", 1);
     d3.timeout(() => ctx.sound.chime(), dur(ctx, 900));
   });

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, domainFor, hint } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
 
 type Row = { year: number; country: string; years: number };
 type Data = { years: number[]; rows: Row[] };
@@ -9,7 +9,8 @@ const kde = (vals: number[], grid: number[], bw: number) => grid.map((t) => [t, 
 
 const render: ChartRender = (ctx) => {
   const { years, rows } = ctx.data as Data;
-  const W = 600, H = 320, L = 20, R = 20, T = 66, B = 34, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, the counts below the marker in two fixed lines at the top
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 340) : 320, L = 20, R = 20, T = narrow ? 84 : 66, B = 34, g = ctx.svg(W, H);
   const f = num(ctx, "years"), dom = domainFor(ctx, rows.map((r) => r.years), "years", { zero: false }), span = dom[1] - dom[0];
   const x = d3.scaleLinear().domain(dom).range([L, W - R]);
   const grid = d3.range(0, 141).map((i) => dom[0] + (span * i) / 140), bw = span * 0.037; // bandwidth in proportion to the range (2.6 years for the example)
@@ -26,10 +27,10 @@ const render: ChartRender = (ctx) => {
   bind(ctx, curve, (s) => ({ label: `${s.yr}`, value: `median country ${f(s.med)}`, note: `${s.v.length} countries, from ${f.short(s.v[0])} to ${f(s.v[s.v.length - 1])}` }), (s) => s.i * 4);
   // the movable marker
   const mk = g.append("g").style("cursor", "ew-resize");
-  mk.append("line").attr("y1", 22).attr("y2", H - B).style("stroke", "var(--fg)").attr("stroke-width", 1.5);
+  mk.append("line").attr("y1", narrow ? 70 : 22).attr("y2", H - B).style("stroke", "var(--fg)").attr("stroke-width", 1.5);
   mk.append("rect").attr("x", -9).attr("y", H - B - 9).attr("width", 18).attr("height", 18).attr("rx", 9).style("fill", "var(--fg)");
   mk.append("path").attr("d", "M-4,-3 L-7,0 L-4,3 M4,-3 L7,0 L4,3").attr("transform", `translate(0,${H - B})`).style("stroke", "var(--surface)").style("fill", "none").attr("stroke-width", 1.5);
-  const mv = mk.append("text").attr("class", "big").attr("y", 16).attr("text-anchor", "middle").style("font-size", "16px");
+  const mv = mk.append("text").attr("class", "big").attr("y", narrow ? 66 : 16).attr("text-anchor", "middle").style("font-size", "16px");
   const shares = g.append("g");
   const sh = shares.selectAll("text").data(S).join("text").attr("class", "lab").style("font-size", "11px").style("fill", (s) => ink(s.i)).style("font-weight", 600);
   // the marker stays within the data; it starts at the example's 65 years when that is inside the data, else at the median
@@ -40,7 +41,9 @@ const render: ChartRender = (ctx) => {
   const set = (v: number) => {
     cur = Math.max(lo, Math.min(hi, v)); const X = x(cur), right = X > W - 210;
     mk.attr("transform", `translate(${X},0)`); mv.text(f(cur));
-    sh.attr("x", right ? X - 8 : X + 8).attr("text-anchor", right ? "end" : "start").attr("y", (s) => 34 + s.i * 14)
+    if (narrow) sh.attr("x", L).attr("text-anchor", "start").attr("y", (s) => 44 + s.i * 16);
+    else sh.attr("x", right ? X - 8 : X + 8).attr("text-anchor", right ? "end" : "start").attr("y", (s) => 34 + s.i * 14);
+    sh
       .text((s) => `${s.yr}: ${below(s, cur)} countries below`);
     if (Math.round(cur / step) !== lastStep) { lastStep = Math.round(cur / step); ctx.sound.tick(); }
   };

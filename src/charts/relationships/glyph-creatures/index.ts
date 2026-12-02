@@ -1,14 +1,14 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num, fillRow } from "../../../lib/kit";
 
 type Row = { body: string; diameterKm: number; moons: number; dayHours: number; meanTempC: number; distanceFromSunMillionKm: number; rings: boolean };
 const KIND: Record<string, number> = { Mercury: 0, Venus: 0, Earth: 0, Mars: 0, Jupiter: 1, Saturn: 1, Uranus: 2, Neptune: 2, Pluto: 3 };
 const KINDS = ["Rocky", "Gas giant", "Ice giant", "Dwarf planet"];
 
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Row[];
-  const W = 600, cols = 3, cw = W / cols, chH = 176, top = 58, H = top + Math.ceil(D.length / cols) * chH;
+  const D = ctx.data as Row[], narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, the key stacked, two short lines under each creature
+  const W = narrow ? 340 : 600, cols = 3, cw = W / cols, chH = narrow ? fillRow(ctx, 340, Math.ceil(D.length / 3), 110, 190, 230) : 176, top = narrow ? 104 : 58, H = top + Math.ceil(D.length / cols) * chH;
   const fd = num(ctx, "diameterKm"), fm = num(ctx, "moons"), fh = num(ctx, "dayHours"), ft = num(ctx, "meanTempC");
   // scales from the data's own range (log when it spans a lot)
   const sc = (vs: number[], range: [number, number]) => { const pos = vs.filter((v) => v > 0), lo = d3.min(pos) ?? 1, hi = d3.max(pos) ?? 1;
@@ -24,10 +24,10 @@ const render: ChartRender = (ctx) => {
 
   // the key, read once
   const key = g.append("g").attr("transform", "translate(0,16)");
-  [["Body", name(fd, "diameterKm")], ["Hairs", per === 1 ? `one each (${name(fm, "moons").replace(/^number of /, "")})` : `one per ${fm(per)}`], ["Legs", name(fh, "dayHours")], ["Halo", "rings"]].forEach(([a, b], i) => { const t = key.append("text").attr("class", "lab").attr("x", i * 150).style("font-size", "11px");
+  [["Body", name(fd, "diameterKm")], ["Hairs", per === 1 ? `one each (${name(fm, "moons").replace(/^number of /, "")})` : `one per ${fm(per)}`], ["Legs", name(fh, "dayHours")], ["Halo", "rings"]].forEach(([a, b], i) => { const t = key.append("text").attr("class", "lab").attr("x", narrow ? 0 : i * 150).attr("y", narrow ? i * 15 : 0).style("font-size", "11px");
     t.append("tspan").style("font-weight", 700).text(`${a}: `); t.append("tspan").style("fill", "var(--muted)").text(b); });
-  const kk = g.append("g").attr("transform", "translate(0,36)");
-  KINDS.forEach((t, i) => { const e = kk.append("g").attr("transform", `translate(${i * 106},0)`); e.append("circle").attr("r", 5).attr("cy", -4).style("fill", ctx.ink(i)); e.append("text").attr("class", "lab").attr("x", 9).style("font-size", "11px").text(t); });
+  const kk = g.append("g").attr("transform", `translate(0,${narrow ? 80 : 36})`);
+  KINDS.forEach((t, i) => { const e = kk.append("g").attr("transform", narrow ? `translate(${(i % 2) * 150 + 5},${Math.floor(i / 2) * 16})` : `translate(${i * 106},0)`); e.append("circle").attr("r", 5).attr("cy", -4).style("fill", ctx.ink(i)); e.append("text").attr("class", "lab").attr("x", 9).style("font-size", "11px").text(t); });
 
   const cell = g.selectAll("g.c").data(D).join("g").attr("class", "c").attr("transform", (_d, i) => `translate(${(i % cols) * cw + cw / 2},${top + Math.floor(i / cols) * chH + 78})`);
   const crit = cell.append("g").attr("class", "crit");
@@ -57,7 +57,8 @@ const render: ChartRender = (ctx) => {
   cell.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", 74).style("font-weight", 700).style("font-size", "12.5px").text((d) => d.body);
   cell.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 89).style("font-size", "10px").style("fill", "var(--muted)")
     .text((d) => { const long = `${one(fd, d.diameterKm)} · ${one(fm, d.moons)} · ${one(fh, Math.abs(d.dayHours))}`;
-      return long.length <= 32 ? long : `${fd.short(d.diameterKm)} · ${fm.short(d.moons)} · ${fh.short(Math.abs(d.dayHours))}`; });
+      return narrow ? one(fd, d.diameterKm) : long.length <= 32 ? long : `${fd.short(d.diameterKm)} · ${fm.short(d.moons)} · ${fh.short(Math.abs(d.dayHours))}`; });
+  if (narrow) cell.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 104).style("font-size", "11px").style("fill", "var(--muted)").text((d) => `${fm.short(d.moons)} · ${fh.short(Math.abs(d.dayHours))}`);
   const info = (d: Row) => ({ label: d.body, value: `${name(fd, "diameterKm")} ${one(fd, d.diameterKm)} · ${one(fm, d.moons)}`, note: `${name(fh, "dayHours")} ${one(fh, Math.abs(d.dayHours))} · ${name(ft, "meanTempC")} ${ft(d.meanTempC)}${d.rings ? " · has rings" : ""}` });
   bind(ctx, cell, info, (d) => D.indexOf(d));
   cell.on("pointerenter.wig", function () { d3.select(this).select(".crit").transition().duration(120).attr("transform", "rotate(-6)").transition().duration(160).attr("transform", "rotate(5)").transition().duration(200).attr("transform", "rotate(0)"); });

@@ -17,7 +17,7 @@
   "motion": "The three circles open one after another, then the countries drop into place.",
   "sound": "A pop as each circle opens; a pop on hover, higher for countries in more sets.",
   "tags": ["euler", "venn", "set overlap", "membership", "europe", "eu", "nato", "geopolitics"],
-  "mobile": "desktop", "mobileNote": "3 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Member of (P463) statements for the European Union, NATO and the Council of Europe, without an end date", "publisher": "Wikidata (Wikimedia Foundation)", "url": "https://query.wikidata.org/", "license": "CC0 1.0", "retrieved": "2026-12-01" },
   "note": "Wikidata lacked Slovakia's Council of Europe membership (since 1993, listed among the 46 at coe.int), so the fetch script adds it. Circle areas match the three set sizes and the pairwise overlaps closely; small differences are unavoidable with circles."
 }

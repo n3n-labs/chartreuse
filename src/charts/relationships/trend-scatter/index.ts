@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor } from "../../../lib/kit";
+import { bind, dur, num, domainFor, fillH } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; gdp: number; meat: number };
 const CALLOUTS = ["Mongolia", "Tonga", "United States", "Argentina", "India", "Bangladesh", "Sri Lanka", "Japan", "Nigeria"];
@@ -20,7 +20,8 @@ function fit(d: Row[]) {
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[], f = fit(d);
-  const W = 600, H = 420, M = { t: 34, r: 16, b: 40, l: 40 }, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing that fills the height it is given
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 440) : 420, M = { t: 34, r: 16, b: 40, l: 40 }, g = ctx.svg(W, H);
   const fx = num(ctx, "gdp"), fy = num(ctx, "meat");
   const xs = d.map((r) => r.gdp).filter((v) => v > 0), x = d3.scaleLog().domain([d3.min(xs)! / 1.3, d3.max(xs)! * 1.3]).range([M.l, W - M.r]);
   const y = d3.scaleLinear().domain(domainFor(ctx, d.map((r) => r.meat), "meat")).range([H - M.b, M.t]);
@@ -30,29 +31,29 @@ const render: ChartRender = (ctx) => {
   g.append("g").selectAll("text").data(logTicks(x)).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", H - M.b + 16).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => fx.short(v));
   // axis names from the fields' descriptions (arrows apart, so the words are the meta's own)
   g.append("text").attr("x", W - M.r).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text("(log) →");
-  g.append("text").attr("x", W - M.r - 48).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text(desc(fx, "gdp"));
+  g.append("text").attr("x", W - M.r - 48).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text(narrow ? desc(fx, "gdp").split(", ")[0] : desc(fx, "gdp"));
   g.append("text").attr("x", 6).attr("y", M.t - 14).style("font-size", "11px").text("↑");
-  g.append("text").attr("x", 18).attr("y", M.t - 14).style("font-size", "11px").text(desc(fy, "meat"));
+  g.append("text").attr("x", 18).attr("y", M.t - 14).style("font-size", "11px").text(narrow ? desc(fy, "meat").split(", ")[0] : desc(fy, "meat"));
   const yv = (r: Row) => y(r.meat), yf = (r: Row) => y(f.at(r.gdp));
   // residual sticks (hidden until toggled)
   const sticks = g.append("g").selectAll("line").data(d).join("line").attr("x1", (r) => x(r.gdp)).attr("x2", (r) => x(r.gdp)).attr("y1", yf).attr("y2", yf)
     .style("stroke", (r) => (r.meat > f.at(r.gdp) ? ctx.ink(0) : ctx.ink(2))).style("stroke-opacity", 0.55).attr("stroke-width", 1.2);
-  const dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.gdp)).attr("cy", yv).attr("r", 4.2)
+  const dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.gdp)).attr("cy", yv).attr("r", narrow ? 5.2 : 4.2)
     .style("fill", ctx.ink(0)).style("fill-opacity", 0.55).style("stroke", "var(--surface)").attr("stroke-width", 0.8);
   // the fitted line, and a big r
   const x1 = x.domain()[1], x0 = Math.max(x.domain()[0], 10 ** (-f.a / f.b)); // start where the fit crosses zero
   const line = g.append("line").attr("x1", x(x0)).attr("x2", x(x1)).attr("y1", y(f.at(x0))).attr("y2", y(f.at(x1))).style("stroke", ctx.ink(1)).attr("stroke-width", 3).attr("stroke-linecap", "round");
   const badge = g.append("g").attr("transform", `translate(${M.l + 10},${M.t + 26})`);
   badge.append("text").attr("class", "big").style("font-size", "30px").text(`r = ${f.r.toFixed(2)}`);
-  badge.append("text").attr("y", 18).style("font-size", "11px").text(`each 10× along the x axis ≈ ${f.b >= 0 ? "+" : "−"}${fy(Math.abs(f.b))}`);
+  badge.append("text").attr("y", narrow ? 22 : 18).style("font-size", "11px").text(`each 10× along the x axis ≈ ${f.b >= 0 ? "+" : "−"}${fy(Math.abs(f.b))}`);
   const res = (r: Row) => r.meat - f.at(r.gdp);
   bind(ctx, dots, (r) => ({ label: r.country, value: fy(r.meat), note: `${fy(Math.abs(res(r)))} ${res(r) > 0 ? "above" : "below"} the trend at ${fx(r.gdp)}` }), (r) => (res(r) > 0 ? 4 : 1));
   dots.on("pointerenter.k", function (_e, r) { d3.select(this).raise().style("fill-opacity", 1).attr("r", 6.5); sticks.filter((s) => s === r).attr("y2", yv); })
-    .on("pointerleave.k", function (_e, r) { d3.select(this).style("fill-opacity", 0.55).attr("r", 4.2); if (!shown) sticks.filter((s) => s === r).attr("y2", yf); });
+    .on("pointerleave.k", function (_e, r) { d3.select(this).style("fill-opacity", 0.55).attr("r", narrow ? 5.2 : 4.2); if (!shown) sticks.filter((s) => s === r).attr("y2", yf); });
   // callouts on chosen outliers and anchors, left or right of the dot
   type B = { x: number; y: number; w: number; h: number };
-  const boxes: B[] = [{ x: M.l, y: M.t, w: 230, h: 46 }], labs: { r: Row; x: number; y: number; a: string }[] = [];
-  for (const r of CALLOUTS.map((c) => d.find((k) => k.country === c)).filter((k): k is Row => !!k)) {
+  const boxes: B[] = [narrow ? { x: M.l, y: M.t, w: 236, h: 54 } : { x: M.l, y: M.t, w: 230, h: 46 }], labs: { r: Row; x: number; y: number; a: string }[] = [];
+  for (const r of (narrow ? CALLOUTS.slice(0, 5) : CALLOUTS).map((c) => d.find((k) => k.country === c)).filter((k): k is Row => !!k)) {
     const px = x(r.gdp), py = yv(r), w = r.country.length * 6.1 + 4;
     for (const [dx, dy, a] of [[8, 4, "start"], [-8, 4, "end"], [0, -9, "middle"], [0, 17, "middle"], [8, 14, "start"], [-8, 14, "end"]] as const) {
       const b = { x: a === "start" ? px + dx : a === "end" ? px + dx - w : px - w / 2, y: py + dy - 10, w, h: 12 };

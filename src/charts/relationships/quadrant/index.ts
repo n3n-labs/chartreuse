@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor, hint } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
 
 type Row = { country: string; lowCarbon: number; kwh: number };
 // The four corners, clockwise from top right. Ink order follows this list.
@@ -13,7 +13,8 @@ const hits = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
-  const W = 600, H = 470, M = { t: 30, r: 16, b: 40, l: 40 }, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing that fills the height it is given
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 490) : 470, M = { t: 30, r: 16, b: 40, l: 40 }, g = ctx.svg(W, H);
   const fx = num(ctx, "kwh"), fy = num(ctx, "lowCarbon");
   const desc = (f: typeof fx, k: string) => (f.field as { description?: string } | undefined)?.description || k;
   const xs = d.map((r) => r.kwh), xlo = d3.min(xs)!, xhi = d3.max(xs)!, logX = xlo > 0 && xhi / xlo > 30;
@@ -35,18 +36,18 @@ const render: ChartRender = (ctx) => {
   // ticks
   // x ticks: 1-3-10 steps on a log axis, plain nice steps otherwise
   const xt = logX ? d3.range(Math.floor(Math.log10(xlo / 1.4)), Math.ceil(Math.log10(xhi * 1.4)) + 1).flatMap((e) => [10 ** e, 3 * 10 ** e]).filter((v) => v >= x.domain()[0] && v <= x.domain()[1]) : x.ticks(6);
-  g.append("g").selectAll("text").data(xt.length > 7 ? xt.filter((_v, i) => i % 2 === 0) : xt).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", H - M.b + 18).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => fx.short(v));
+  g.append("g").selectAll("text").data(xt.length > (narrow ? 4 : 7) ? xt.filter((_v, i) => i % 2 === 0) : xt).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", H - M.b + 18).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => fx.short(v));
   const yt = fy.format === "percent" && ylo === 0 && yhi === 100 ? [0, 25, 50, 75, 100] : d3.scaleLinear().domain([ylo, yhi]).ticks(4);
   g.append("g").selectAll("text").data(yt).join("text").attr("class", "v").attr("x", M.l - 6).attr("y", (v) => y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text((v) => fy.short(v));
   // axis names from the fields' descriptions (arrows apart, so the words are the meta's own)
   g.append("text").attr("x", W - M.r).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text(logX ? "(log) →" : "→");
-  g.append("text").attr("x", W - M.r - (logX ? 48 : 14)).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text(desc(fx, "kwh"));
+  g.append("text").attr("x", W - M.r - (logX ? 48 : 14)).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text(narrow ? desc(fx, "kwh").split(", ")[0] : desc(fx, "kwh"));
   g.append("text").attr("x", 6).attr("y", 12).style("font-size", "11px").text("↑");
-  g.append("text").attr("x", 18).attr("y", 12).style("font-size", "11px").text(desc(fy, "lowCarbon"));
+  g.append("text").attr("x", 18).attr("y", 12).style("font-size", "11px").text(narrow ? desc(fy, "lowCarbon").split(", ")[0] : desc(fy, "lowCarbon"));
   // the crosshair
   const vline = g.append("line").attr("x1", cx).attr("x2", cx).attr("y1", top).attr("y2", bot).style("stroke", "var(--muted)").attr("stroke-dasharray", "3 4");
   const hline = g.append("line").attr("x1", M.l).attr("x2", W - M.r).attr("y1", cy).attr("y2", cy).style("stroke", "var(--muted)").attr("stroke-dasharray", "3 4");
-  g.append("text").attr("class", "v").attr("x", cx).attr("text-anchor", "middle").attr("y", bot + 16).style("font-size", "10px").style("fill", "var(--muted)").text(`median ${fx(mx)}`);
+  if (!narrow) g.append("text").attr("class", "v").attr("x", cx).attr("text-anchor", "middle").attr("y", bot + 16).style("font-size", "10px").style("fill", "var(--muted)").text(`median ${fx(mx)}`);
   // corner labels (also buttons)
   const corner = [[W - M.r - 4, top - 22, "end"], [W - M.r - 4, bot + 16, "end"], [M.l + 4, bot + 16, "start"], [M.l + 4, top - 22, "start"]] as const;
   const cl = g.append("g").selectAll("g").data(Q).join("g").attr("transform", (_q, i) => `translate(${corner[i][0]},${corner[i][1]})`).style("cursor", "pointer");
@@ -54,14 +55,14 @@ const render: ChartRender = (ctx) => {
   cl.append("text").attr("class", "v").attr("y", 15).attr("text-anchor", (_q, i) => corner[i][2]).style("font-size", "10px").text((_q, i) => `${n[i]} of ${d.length}`);
   const taken: Box[] = Q.map((q, i) => { const w = q.name.length * 7.4; return { x: corner[i][2] === "end" ? corner[i][0] - w : corner[i][0], y: corner[i][1] - 13, w, h: 32 }; });
   // dots
-  const dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.kwh)).attr("cy", (r) => y(r.lowCarbon)).attr("r", 5)
+  const dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.kwh)).attr("cy", (r) => y(r.lowCarbon)).attr("r", narrow ? 6 : 5)
     .style("fill", (r) => ctx.ink(qOf(r))).style("stroke", "var(--surface)").attr("stroke-width", 1);
   bind(ctx, dots, (r) => ({ label: r.country, value: `${fy(r.lowCarbon)} · ${fx(r.kwh)}`, note: Q[qOf(r)].name }), qOf);
   // callouts without collisions
   const labs: { r: Row; x: number; y: number; a: string }[] = [];
   d.forEach((r) => taken.push({ x: x(r.kwh) - 4, y: y(r.lowCarbon) - 4, w: 8, h: 8 }));
   // the example's named countries, or, for other data, the extremes on each axis
-  let picks = CALLOUTS.map((name) => d.find((k) => k.country === name)).filter((r): r is Row => !!r);
+  let picks = (narrow ? ["Sweden", "France", "Saudi Arabia", "United States", "India", "Ethiopia"] : CALLOUTS).map((name) => d.find((k) => k.country === name)).filter((r): r is Row => !!r);
   if (picks.length < 3) { const by = (k: "kwh" | "lowCarbon") => d.slice().sort((a, b) => a[k] - b[k]); picks = [...new Set([...by("kwh").slice(0, 3), ...by("kwh").slice(-3), ...by("lowCarbon").slice(0, 3), ...by("lowCarbon").slice(-3)])]; }
   for (const r of picks) {
     const name = r.country;

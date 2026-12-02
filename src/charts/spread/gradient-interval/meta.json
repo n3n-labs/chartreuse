@@ -19,7 +19,7 @@
   "motion": "The line draws itself from 1850 to 2025, then the uncertainty band breathes out around it.",
   "sound": "A whoosh as the band opens; a soft pop on hover, higher for warmer years; a tick per step.",
   "tags": ["uncertainty", "confidence band", "climate", "temperature", "warming", "fading band"],
-  "mobile": "desktop", "mobileNote": "2 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Average temperature anomaly (HadCRUT5)", "publisher": "Our World in Data (Met Office Hadley Centre)", "url": "https://ourworldindata.org/grapher/temperature-anomaly", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "The fading is drawn by treating the 95% range as a normal error and nesting bands at 30% to 95% confidence; the data gives only the 95% range.",
   "reference": { "title": "Uncertainty visualization (gradient plots)", "author": "Padilla, Kay and Hullman", "url": "https://doi.org/10.1002/9781118445112.stat08296" }

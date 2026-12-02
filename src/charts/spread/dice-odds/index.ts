@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, gridY, dur, num } from "../../../lib/kit";
+import { bind, gridY, dur, num, fillH } from "../../../lib/kit";
 
 type Data = { dice: number; throws: number; counts: { fives: number; throws: number }[] };
 
@@ -14,7 +14,8 @@ const render: ChartRender = (ctx) => {
   const mine = new Array(K + 1).fill(0); let rolls = 0;
   const lab = (k: number) => (k === K ? `${K}+` : `${k}`);
 
-  const W = 600, H = 470, top = 150, base = 400, L = 34;
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, the dice in two rows of six, the running tally in three short lines
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 520) : 470, top = narrow ? 196 : 150, base = H - 70, L = 34;
   const g = ctx.svg(W, H);
   const x = d3.scaleBand<number>().domain(d3.range(K + 1)).range([L, W - 6]).padding(0.28);
   const fT = num(ctx, "throws");
@@ -24,28 +25,30 @@ const render: ChartRender = (ctx) => {
   g.append("text").attr("class", "lab").attr("x", W - 6).attr("y", base + 34).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text(`dice out of ${n} showing a 5 or a 6`);
 
   // the dice tray
-  const tray = g.append("g").attr("transform", "translate(0,18)"), ds = 34, gap = (W - n * ds) / (n - 1);
-  const die = tray.selectAll("g").data(d3.range(n)).join("g").attr("transform", (i) => `translate(${i * (ds + gap) + ds / 2},${ds / 2})`);
+  const perRow = narrow ? Math.ceil(n / 2) : n, tray = g.append("g").attr("transform", narrow ? "translate(0,6)" : "translate(0,18)"), ds = narrow ? 30 : 34, gap = (W - perRow * ds) / (perRow - 1);
+  const die = tray.selectAll("g").data(d3.range(n)).join("g").attr("transform", (i) => `translate(${(i % perRow) * (ds + gap) + ds / 2},${Math.floor(i / perRow) * (ds + 8) + ds / 2})`);
   die.append("rect").attr("x", -ds / 2).attr("y", -ds / 2).attr("width", ds).attr("height", ds).attr("rx", 7).style("stroke", "var(--muted)").attr("stroke-width", 1.4);
   const pipG = die.append("g");
   const face = (vals: number[]) => { die.select("rect").style("fill", (i) => (vals[i] >= 5 ? ctx.ink(1) : "var(--surface)"));
     pipG.each(function (i) { d3.select(this).selectAll("circle").data(PIPS[vals[i]]).join("circle").attr("cx", (p) => p[0] * 8.5).attr("cy", (p) => p[1] * 8.5).attr("r", 3).style("fill", vals[i] >= 5 ? "var(--surface)" : "var(--fg)"); }); };
   const roll = () => d3.range(n).map(() => 1 + Math.floor(Math.random() * 6));
   face([6, 2, 5, 1, 3, 4, 2, 6, 3, 1, 5, 4]);
-  const tally = g.append("text").attr("class", "lab").attr("x", 0).attr("y", 84).style("font-size", "11.5px");
+  const tally = g.append("text").attr("class", "lab").attr("x", 0).attr("y", narrow ? 100 : 84).style("font-size", "11.5px");
 
   // Weldon's bars, fair-dice marks, your marks
   const bars = g.append("g").selectAll("rect").data(d3.range(K + 1)).join("rect").attr("x", (k) => x(k)!).attr("width", x.bandwidth()).attr("y", (k) => y(obs[k])).attr("height", (k) => base - y(obs[k])).attr("rx", 3).style("fill", ctx.ink(0));
   const fairM = g.append("g").selectAll("line").data(d3.range(K + 1)).join("line").attr("x1", (k) => x(k)! - 4).attr("x2", (k) => x(k)! + x.bandwidth() + 4).attr("y1", (k) => y(fair[k])).attr("y2", (k) => y(fair[k])).style("stroke", "var(--fg)").attr("stroke-width", 2.4).attr("stroke-linecap", "round");
   const mineM = g.append("g").selectAll("circle").data(d3.range(K + 1)).join("circle").attr("cx", (k) => x(k)! + x.bandwidth() / 2).attr("r", 5).style("fill", ctx.ink(1)).style("stroke", "var(--surface)").attr("stroke-width", 1.5).style("opacity", 0);
-  const key = g.append("g").attr("transform", `translate(${W - 250},${top - 16})`);
+  const key = g.append("g").attr("transform", `translate(${narrow ? 4 : W - 250},${top - 16})`);
   key.append("rect").attr("width", 12).attr("height", 10).attr("y", -9).attr("rx", 2).style("fill", ctx.ink(0)); key.append("text").attr("class", "lab").attr("x", 16).style("font-size", "11px").text("Weldon, 1894");
   key.append("line").attr("x1", 96).attr("x2", 112).attr("y1", -4).attr("y2", -4).style("stroke", "var(--fg)").attr("stroke-width", 2.4); key.append("text").attr("class", "lab").attr("x", 116).style("font-size", "11px").text("fair dice");
   key.append("circle").attr("cx", 180).attr("cy", -4).attr("r", 5).style("fill", ctx.ink(1)); key.append("text").attr("class", "lab").attr("x", 189).style("font-size", "11px").text("your rolls");
 
   const mean = (arr: number[]) => d3.sum(arr, (p, k) => p * k);
-  const words = () => { tally.text(null); tally.append("tspan").attr("x", 0).text(`Weldon's ${fT(D.throws)} averaged ${mean(obs).toFixed(2)} fives or sixes; fair dice average ${(n / 3).toFixed(2)}.`);
-    tally.append("tspan").attr("x", 0).attr("dy", 15).style("fill", rolls ? ctx.ink(1) : "var(--muted)").text(rolls ? `Your ${d3.format(",")(rolls)} ${rolls === 1 ? "roll" : "rolls"} averaged ${(d3.sum(mine, (c, k) => c * k) / rolls).toFixed(2)}.` : "Roll the dice to add rolls of your own."); };
+  const words = () => { tally.text(null);
+    if (narrow) { tally.append("tspan").attr("x", 0).text(`Weldon's ${fT(D.throws)} averaged ${mean(obs).toFixed(2)}`); tally.append("tspan").attr("x", 0).attr("dy", 16).text(`fives or sixes; fair dice average ${(n / 3).toFixed(2)}.`); }
+    else tally.append("tspan").attr("x", 0).text(`Weldon's ${fT(D.throws)} averaged ${mean(obs).toFixed(2)} fives or sixes; fair dice average ${(n / 3).toFixed(2)}.`);
+    tally.append("tspan").attr("x", 0).attr("dy", narrow ? 16 : 15).style("fill", rolls ? ctx.ink(1) : "var(--muted)").text(rolls ? `Your ${d3.format(",")(rolls)} ${rolls === 1 ? "roll" : "rolls"} averaged ${(d3.sum(mine, (c, k) => c * k) / rolls).toFixed(2)}.` : "Roll the dice to add rolls of your own."); };
   words();
   const info = (k: number) => ({ label: `${lab(k)} of ${n} dice showing 5 or 6`, value: `Weldon ${(obs[k] * 100).toFixed(1)}% · fair ${(fair[k] * 100).toFixed(1)}%`, note: `${fT(D.counts[k].throws)} of Weldon's${rolls ? ` · you ${((mine[k] / rolls) * 100).toFixed(1)}%` : ""}` });
   const hit = g.append("g").selectAll("rect").data(d3.range(K + 1)).join("rect").attr("x", (k) => x(k)! - (x.step() - x.bandwidth()) / 2).attr("width", x.step()).attr("y", top - 6).attr("height", base - top + 6).style("fill", "transparent");

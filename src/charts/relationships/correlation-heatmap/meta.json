@@ -24,7 +24,7 @@
   "motion": "Squares pop in from the corner outward along the diagonals.",
   "sound": "A chime when the grid settles; a pop on hover, higher for stronger links.",
   "tags": ["correlation matrix", "heatmap", "many measures", "spearman", "development", "world bank"],
-  "mobile": "desktop", "mobileNote": "15 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "World Development Indicators (SP.DYN.LE00.IN, SP.DYN.IMRT.IN, SP.DYN.TFRT.IN, NY.GDP.PCAP.PP.KD, IT.NET.USER.ZS, EG.ELC.ACCS.ZS, SP.URB.TOTL.IN.ZS, AG.LND.FRST.ZS)", "publisher": "World Bank", "url": "https://data.worldbank.org/indicator", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "The 174 countries with all eight measures for 2022; the Central African Republic is left out because its 2022 values are a lone outlier in this release. Spearman's r uses ranks, so it catches curved but steady relationships."
 }

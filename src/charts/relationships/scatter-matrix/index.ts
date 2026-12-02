@@ -20,7 +20,8 @@ const render: ChartRender = (ctx) => {
     return { k: fl.name, name: known?.name ?? cap, short: known?.short ?? (cap.length > 12 ? cap.slice(0, 11) + "…" : cap), log: (known ? !!known.log : hi / lo >= 100) && lo > 0, fmt: (v: number) => f(v) };
   });
   const n = M.length;
-  const W = 600, L = 24, T = 6, gap = 8, S = (W - L - 4 - gap * (n - 1)) / n, H = T + n * S + gap * (n - 1) + 28, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide grid, the two notes on their own lines
+  const W = narrow ? 340 : 600, L = narrow ? 4 : 24, T = 6, gap = narrow ? 6 : 8, S = (W - L - 4 - gap * (n - 1)) / n, H = T + n * S + gap * (n - 1) + (narrow ? 46 : 28), g = ctx.svg(W, H);
   const px = (j: number) => L + j * (S + gap), py = (i: number) => T + i * (S + gap);
   const sc = M.map((m) => { const e = d3.extent(d, (r) => r[m.k]) as [number, number]; return (range: [number, number]) => (m.log ? d3.scaleLog().domain(e).range(range) : d3.scaleLinear().domain(e).nice().range(range)); });
   const sx = sc.map((f) => f([4, S - 4])), sy = sc.map((f) => f([S - 4, 4]));
@@ -38,7 +39,7 @@ const render: ChartRender = (ctx) => {
       p.append("text").attr("class", "lab").attr("x", 8).attr("y", 18).style("font-size", "12px").style("font-weight", 700).text(M[i].short);
       p.append("text").attr("x", 8).attr("y", 32).style("font-size", "9.5px").text(M[i].log ? "log scale" : "");
     } else if (i > j) {
-      const dots = p.append("g").selectAll<SVGCircleElement, Row>("circle").data(d).join("circle").attr("cx", (r) => sx[j](r[M[j].k])).attr("cy", (r) => sy[i](r[M[i].k])).attr("r", 1.9).style("fill", ctx.ink(0)).style("fill-opacity", 0.55);
+      const dots = p.append("g").selectAll<SVGCircleElement, Row>("circle").data(d).join("circle").attr("cx", (r) => sx[j](r[M[j].k])).attr("cy", (r) => sy[i](r[M[i].k])).attr("r", narrow ? 2.4 : 1.9).style("fill", ctx.ink(0)).style("fill-opacity", 0.55);
       dots.each(function (r) { const a = byCountry.get(r.country) || []; a.push(this); byCountry.set(r.country, a); });
       bind(ctx, dots, (r) => ({ label: String(r.country), value: `${M[i].name} ${M[i].fmt(r[M[i].k])}`, note: `${M[j].name} ${M[j].fmt(r[M[j].k])}` }), () => i);
       allDots.push(dots);
@@ -56,9 +57,9 @@ const render: ChartRender = (ctx) => {
   const e0 = sx[0].domain() as number[], thr = thrH != null && (thrUnit == null || thrUnit === f0.unit) && thrH > e0[0] && thrH < e0[1] ? thrH : null;
   if (thr != null) {
     for (let i = 1; i < n; i++) g.append("line").attr("x1", px(col) + sx[0](thr)).attr("x2", px(col) + sx[0](thr)).attr("y1", py(i) + 3).attr("y2", py(i) + S - 3).style("stroke", ctx.ink(1)).attr("stroke-dasharray", "2 3").style("pointer-events", "none");
-    g.append("text").attr("x", px(0)).attr("y", H - 8).style("font-size", "10.5px").style("fill", ctx.ink(1)).text(`dashed: ${f0(thr)}`);
+    g.append("text").attr("x", px(0)).attr("y", narrow ? H - 26 : H - 8).style("font-size", "10.5px").style("fill", ctx.ink(1)).text(`dashed: ${f0(thr)}`);
   }
-  g.append("text").attr("x", W - 4).attr("y", H - 8).attr("text-anchor", "end").style("font-size", "10.5px").text("hover a dot to find that country in every panel");
+  g.append("text").attr("x", W - 4).attr("y", H - 8).attr("text-anchor", "end").style("font-size", "10.5px").text(narrow ? "tap a dot to find that country in every panel" : "hover a dot to find that country in every panel");
   // linked highlighting: hovering a country rings it everywhere
   const ring = (c: any) => { allDots.forEach((s) => s.style("fill-opacity", c == null ? 0.55 : 0.15).attr("r", 1.9)); if (c != null) (byCountry.get(c) || []).forEach((e) => d3.select(e).raise().style("fill-opacity", 1).attr("r", 4)); };
   allDots.forEach((s) => s.on("pointerenter.link", (_e, r) => ring(r.country)).on("pointerleave.link", () => ring(null)));

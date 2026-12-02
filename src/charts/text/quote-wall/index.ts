@@ -17,19 +17,26 @@ function wrap(s: string, size: number, width: number) {
 }
 
 const render: ChartRender = (ctx) => {
-  const rows = (ctx.data as Row[]).slice().sort((a, b) => b.downloads - a.downloads);
+  // phones (docs/mobile.md): one column of the five most downloaded, the key on two rows
+  const narrow = ctx.width < 520, all = (ctx.data as Row[]).slice().sort((a, b) => b.downloads - a.downloads), rows = narrow ? all.slice(0, 5) : all;
   const fd = num(ctx, "downloads");
-  const W = 600, gap = 10, cols = 2, cw = (W - gap) / cols, pad = 12, T = 30;
-  const fs = d3.scaleSqrt().domain(d3.extent(rows, (r) => r.downloads) as [number, number]).range([11.5, 19]);
+  const W = narrow ? 340 : 600, gap = 10, cols = narrow ? 1 : 2, cw = (W - gap * (cols - 1)) / cols, pad = 12, T = narrow ? 52 : 30;
+  const fs = d3.scaleSqrt().domain(d3.extent(rows, (r) => r.downloads) as [number, number]).range(narrow ? [13, 16] : [11.5, 19]);
   // masonry: each card goes into the shorter column
-  const colH = [T, T];
+  const colH = narrow ? [T, Infinity] : [T, T];
   const cards = rows.map((r, i) => {
-    const f = fs(r.downloads), lines = wrap(`“${r.line}”`, f, cw - 2 * pad - 6), h = pad + lines.length * f * 1.28 + 40;
+    const f = fs(r.downloads), lines = wrap(`“${r.line}”`, f, (cw - 2 * pad - 6) * (narrow ? 0.88 : 1)), h = pad + lines.length * f * 1.28 + 40;
     const c = colH[0] <= colH[1] ? 0 : 1, card = { r, i, f, lines, h, x: c * (cw + gap), y: colH[c], e: era(r.authorBorn) };
     colH[c] += h + gap; return card;
   });
-  const H = Math.max(...colH) + 4, g = ctx.svg(W, H);
-  legend(ctx, g.append("g"), ERAS, 0, 14, 190);
+  // a portrait video frame (ctx.height set) shows the cards that fit its height
+  const room = narrow && ctx.height ? (ctx.height * W) / ctx.width - 30 : Infinity, shown = cards.filter((c) => c.y + c.h <= room || c.i === 0);
+  cards.splice(0, cards.length, ...shown); rows.splice(cards.length);
+  const H = (narrow ? Math.max(...cards.map((c) => c.y + c.h)) : Math.max(...colH)) + (narrow ? 20 : 4), g = ctx.svg(W, H);
+  if (narrow) { const k = g.append("g").selectAll("g").data(ERAS).join("g").attr("transform", (_t, i) => `translate(${i ? (i - 1) * 120 : 0},${i ? 33 : 14})`);
+    k.append("rect").attr("width", 10).attr("height", 10).attr("rx", 3).attr("y", -9).style("fill", (_t, i) => ctx.ink(i)); k.append("text").attr("class", "lab").attr("x", 15).text((t) => t);
+    g.append("text").attr("class", "v").attr("x", 0).attr("y", H - 4).style("font-size", "11px").style("fill", "var(--muted)").text(`the ${rows.length} most downloaded of ${all.length}`); }
+  else legend(ctx, g.append("g"), ERAS, 0, 14, 190);
   const C = g.selectAll("g.q").data(cards).join("g").attr("class", "q").attr("transform", (c) => `translate(${c.x},${c.y})`);
   C.append("rect").attr("width", cw).attr("height", (c) => c.h).attr("rx", 10).style("fill", (c) => ctx.ink(c.e)).style("fill-opacity", 0.1).style("stroke", (c) => ctx.ink(c.e)).style("stroke-opacity", 0.35);
   C.append("rect").attr("width", 4).attr("x", 0).attr("y", 10).attr("height", (c) => c.h - 20).attr("rx", 2).style("fill", (c) => ctx.ink(c.e));

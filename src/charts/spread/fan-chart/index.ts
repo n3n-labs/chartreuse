@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, gridY, dur, num, domainFor } from "../../../lib/kit";
+import { bind, axisX, gridY, dur, num, domainFor, fillH } from "../../../lib/kit";
 
 type Row = { year: number; median: number; lo80?: number; hi80?: number; lo95?: number; hi95?: number };
 
@@ -13,12 +13,13 @@ const render: ChartRender = (ctx) => {
   // the fan starts as a point at the last estimate
   const last = past[past.length - 1];
   const f = fut.map((r) => (r.year === Y0 ? { ...r, lo80: last.median, hi80: last.median, lo95: last.median, hi95: last.median } : r)) as Required<Row>[];
-  const W = 600, H = 340, L = 44, R = 70, T = 30, B = 30, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, three end labels kept apart
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 380) : 340, L = narrow ? 40 : 44, R = narrow ? 66 : 70, T = 30, B = 30, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain([Ys, Y1]).range([L, W - R]);
   const dom = domainFor(ctx, rows.flatMap((r) => [r.median, r.lo95 ?? r.median, r.hi95 ?? r.median]), "median", { zero: false });
   const y = d3.scaleLinear().domain(dom).range([H - B, T]);
   gridY(g, y, L, W - L - R, 5, (v) => fm.short(v));
-  axisX(g, x, H - B, 6, (v) => `${v}`);
+  axisX(g, x, H - B, narrow ? 4 : 6, (v) => `${v}`);
   const clipId = `fan-clip-${Math.random().toString(36).slice(2, 8)}`;
   const cr = g.append("clipPath").attr("id", clipId).append("rect").attr("x", x(Y0)).attr("y", 0).attr("width", x(Y1) - x(Y0) + 2).attr("height", H);
   const fan = g.append("g").attr("clip-path", `url(#${clipId})`);
@@ -33,9 +34,9 @@ const render: ChartRender = (ctx) => {
   // right-hand labels for 2100
   const e = f[f.length - 1];
   const lab = g.append("g").attr("transform", `translate(${x(Y1) + 6},0)`);
-  ([["hi95", "95%"], ["hi80", "80%"], ["median", "median"], ["lo80", ""], ["lo95", ""]] as [keyof Row, string][]).forEach(([k, t]) => {
-    const yy = y(e[k] as number); lab.append("text").attr("class", "v").attr("y", yy + 4).style("font-size", "10px").text(`${fm.short(e[k] as number)}${t ? " " + t : ""}`);
-  });
+  const ends = ([["hi95", "95%"], ["hi80", "80%"], ["median", "median"], ["lo80", ""], ["lo95", ""]] as [keyof Row, string][]).filter(([k]) => !narrow || k !== "hi80" && k !== "lo80").map(([k, t]) => ({ k, t, y: y(e[k] as number) + 4 }));
+  for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 15); // top to bottom, at least a line apart
+  ends.forEach(({ k, t, y: yy }) => lab.append("text").attr("class", "v").attr("y", yy).style("font-size", "10px").text(`${fm.short(e[k] as number)}${t ? (narrow && t === "median" ? "" : " " + t) : ""}`));
   // a hover rule that reads any year
   const rule = g.append("line").attr("y1", T).attr("y2", H - B).style("stroke", "var(--fg)").style("opacity", 0);
   const hot = g.append("rect").attr("x", L).attr("y", T).attr("width", x(Y1) - L).attr("height", H - T - B).style("fill", "transparent");

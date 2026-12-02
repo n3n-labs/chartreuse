@@ -19,7 +19,7 @@
   "motion": "Each violin swells open from a thin line, youngest prize first.",
   "sound": "A pop as each violin opens, pitched by prize; a soft pop on hover.",
   "tags": ["distribution", "density", "groups", "Nobel", "age", "science", "history"],
-  "mobile": "desktop", "mobileNote": "11 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Nobel Prize API v2.1: laureates", "publisher": "Nobel Prize Outreach", "url": "https://api.nobelprize.org/2.1/laureates", "license": "CC0 1.0", "retrieved": "2026-12-01" },
   "note": "Age is the award year minus the birth year, so it can be one year off. Organisations and laureates without a birth date are left out; two-time winners count twice."
 }

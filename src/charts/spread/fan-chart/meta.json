@@ -21,7 +21,7 @@
   "motion": "The fan unfurls from 2023 towards 2100, the inner band first.",
   "sound": "A whoosh as the fan opens; a tick per decade while playing.",
   "tags": ["forecast", "projection", "uncertainty", "bands", "population", "prediction interval"],
-  "mobile": "desktop", "mobileNote": "2 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "World Population Prospects 2024: total population by sex (probabilistic projections)", "publisher": "United Nations, Department of Economic and Social Affairs, Population Division", "url": "https://population.un.org/wpp/downloads", "license": "CC BY 3.0 IGO", "retrieved": "2026-12-01" },
   "note": "The central line is the UN medium variant; the bands are the UN's 80% and 95% prediction intervals. The median projection peaks at 10.3 billion in the 2080s."
 }

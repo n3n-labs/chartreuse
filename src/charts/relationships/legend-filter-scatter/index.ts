@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, fillH } from "../../../lib/kit";
 
 type Data = { methods: string[]; cols: string[]; rows: [string, number, number, number, number][] };
 // Earth and Jupiter as yardsticks: NASA Planetary Fact Sheet (Earth's year 365.2 days; Jupiter 4,331 days and 1,898/5.97 = 318 Earth masses).
@@ -9,7 +9,8 @@ const REF = [{ name: "Earth", period: 365.2, mass: 1 }, { name: "Jupiter", perio
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data;
   const pts = D.rows.map(([name, m, period, mass, year]) => ({ name, m, period, mass, year }));
-  const W = 600, H = 420, M = { t: 24, r: 14, b: 40, l: 46 }, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing that fills the height it is given
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 440) : 420, M = { t: 24, r: 14, b: 40, l: 46 }, g = ctx.svg(W, H);
   // log axes over the data's own range (positive values), with the yardsticks kept in view
   const ext = (vs: number[]) => { const p = vs.filter((v) => v > 0); return [(d3.min(p) ?? 1) / 2, (d3.max(p) ?? 10) * 2] as [number, number]; };
   const x = d3.scaleLog().domain(ext([...pts.map((p) => p.period), ...REF.map((r) => r.period)])).range([M.l, W - M.r]).clamp(true);
@@ -23,7 +24,7 @@ const render: ChartRender = (ctx) => {
   g.append("text").attr("x", 6).attr("y", 12).style("font-size", "11px").text("↑ mass, Earths (log)");
   // rare methods drawn last so they sit on top of the transit crowd
   const order = [0, 1, 4, 3, 2], sorted = pts.slice().sort((a, b) => order.indexOf(a.m) - order.indexOf(b.m));
-  const dots = g.append("g").selectAll("circle").data(sorted).join("circle").attr("cx", (p) => x(p.period)).attr("cy", (p) => y(p.mass)).attr("r", (p) => (p.m >= 2 ? 3.6 : 2.4))
+  const dots = g.append("g").selectAll("circle").data(sorted).join("circle").attr("cx", (p) => x(p.period)).attr("cy", (p) => y(p.mass)).attr("r", (p) => (p.m >= 2 ? (narrow ? 4.6 : 3.6) : narrow ? 3.2 : 2.4))
     .style("fill", (p) => ctx.ink(p.m)).style("fill-opacity", (p) => (p.m >= 2 ? 0.95 : 0.5));
   bind(ctx, dots, (p) => ({ label: p.name, value: `${d3.format(",.3~r")(p.mass)} Earth masses · ${d3.format(",.3~r")(p.period)} days`, note: `found by ${D.methods[p.m].toLowerCase()}, ${p.year}` }), (p) => p.m);
   // the two yardsticks from our own Solar System
@@ -35,7 +36,7 @@ const render: ChartRender = (ctx) => {
   const on = D.methods.map(() => true);
   const counts = D.methods.map((_m, i) => pts.filter((p) => p.m === i).length);
   const apply = () => {
-    dots.transition().duration(dur(ctx, 380)).attr("r", (p) => (on[p.m] ? (p.m >= 2 ? 3.6 : 2.4) : 0));
+    dots.transition().duration(dur(ctx, 380)).attr("r", (p) => (on[p.m] ? (p.m >= 2 ? (narrow ? 4.6 : 3.6) : narrow ? 3.2 : 2.4) : 0));
     const n = d3.sum(counts.filter((_c, i) => on[i]));
     ctx.detail({ label: "Showing", value: `${d3.format(",")(n)} of ${d3.format(",")(pts.length)} planets`, note: D.methods.filter((_m, i) => on[i]).join(", ") || "nothing: turn a method back on" });
   };
@@ -46,7 +47,7 @@ const render: ChartRender = (ctx) => {
   const only = (i: number) => { on.forEach((_v, j) => (on[j] = j === i)); ctx.controls.querySelectorAll("button").forEach((b, j) => j < on.length && b.setAttribute("aria-pressed", String(on[j]))); apply(); };
   ctx.play(D.methods.length, (i) => only(i), D.methods);
   ctx.onEnter(() => {
-    dots.attr("r", 0).transition().duration(dur(ctx, 500)).delay((p) => order.indexOf(p.m) * 300 + Math.random() * 300).attr("r", (p) => (p.m >= 2 ? 3.6 : 2.4));
+    dots.attr("r", 0).transition().duration(dur(ctx, 500)).delay((p) => order.indexOf(p.m) * 300 + Math.random() * 300).attr("r", (p) => (p.m >= 2 ? (narrow ? 4.6 : 3.6) : narrow ? 3.2 : 2.4));
     ref.style("opacity", 0).transition().delay(dur(ctx, 1600)).duration(dur(ctx, 400)).style("opacity", 1);
     [0, 1, 2, 3, 4].forEach((k) => d3.timeout(() => ctx.sound.pop(order[k]), dur(ctx, k * 300)));
   });
