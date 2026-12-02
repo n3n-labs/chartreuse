@@ -11,6 +11,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { FAMILIES } from "../src/lib/types.ts";
 import { loadAll } from "./catalog.ts";
+import { toTables, tableHtml } from "../src/lib/table.ts";
+import { fmt } from "../src/lib/fmt.ts";
 
 const ROOT = new URL("..", import.meta.url).pathname, DIST = join(ROOT, "dist");
 const SITE = (process.env.CHARTREUSE_SITE || "http://127.0.0.1:5274").replace(/\/$/, "");
@@ -44,6 +46,10 @@ mount(document.getElementById("chart"), render, { meta, data: yourRows });</code
 const chartItem = (m: Meta) => `<li><a href="/charts/${m.id}"><b>${esc(m.name)}</b></a> · ${esc(tierLabel(m))}. ${esc(m.summary)} <em>Use it when</em> ${esc(lower(m.useWhen[0]))}.</li>`;
 const org = { "@type": "Person", name: "Neha Nupoor" };
 
+// the example's data as an HTML table, so agents and search engines can read the numbers (first 300 rows of each table)
+export const dataTable = (m: Meta & { __data?: unknown }) => m.__data === undefined ? "" : `<h3>Data</h3><div class="cr-table" role="region" tabindex="0" aria-label="Data table: ${esc(m.title)}">${
+  tableHtml(toTables(m.__data, m as never, 300), `${m.title}. Source: ${m.source.publisher}, ${m.source.title}`, fmt, { more: `/charts/${m.id}.data.json` })}</div>`;
+
 // ---------- pages
 function chartPage(m: Meta, all: Meta[]): Page {
   const fam = FAMILIES.find((f) => f.id === m.family)!, same = all.filter((c) => c.family === m.family && c.id !== m.id).slice(0, 12);
@@ -52,7 +58,8 @@ function chartPage(m: Meta, all: Meta[]): Page {
 <header class="page-h"><p style="font:500 13px var(--f-mono)"><a href="/for/${fam.id}/">${esc(fam.name)}</a> / ${esc(m.name)}</p><h1>${esc(m.name)}</h1><p>${esc(m.summary)}</p></header>
 <div class="two"><section class="cr-frame"><p class="cr-eyebrow">${esc(tierLabel(m))} · ${esc(fam.name)}</p><h2 class="cr-title">${esc(m.title)}</h2><p class="cr-sub">${esc(m.subtitle)}</p>
 <p>${esc(m.howToRead)}</p><p>Motion: ${esc(m.motion)}</p><p>Sound: ${esc(m.sound)} Sound is off until the viewer turns it on.</p>
-<p>Source: <a href="${esc(m.source.url)}">${esc(m.source.title)}</a>, ${esc(m.source.publisher)} (${esc(m.source.license)}), retrieved ${esc(m.source.retrieved)}.${m.note ? ` ${esc(m.note)}` : ""}</p></section>
+<p>Source: <a href="${esc(m.source.url)}">${esc(m.source.title)}</a>, ${esc(m.source.publisher)} (${esc(m.source.license)}), retrieved ${esc(m.source.retrieved)}.${m.note ? ` ${esc(m.note)}` : ""}</p>
+${dataTable(m)}</section>
 <aside class="side"><div class="getcode"><b>Get the code</b><p>${m.tier === "pro" ? `Included in <a href="/pricing">Pro</a> ($49 once). Installs with the GitHub login that has Pro access.` : "Free and open source (MIT). Installs as source you own."}</p><code>npx chartreuse add ${esc(m.id)}</code></div>
 <div><b>Use it when</b>${ul(m.useWhen)}</div><div><b>Avoid it when</b>${ul(m.avoidWhen)}</div>
 <div><b>Fields</b><ul>${m.fields.map((f) => `<li><code>${esc(f.name)}</code> (${esc(f.type)}): ${esc(f.description)}</li>`).join("")}</ul></div>

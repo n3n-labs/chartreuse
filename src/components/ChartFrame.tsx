@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { loadChart } from "../lib/registry";
-import { makeCtx } from "../lib/ctx";
+import { makeCtx, fmt } from "../lib/ctx";
+import { cite, citeText } from "../lib/cite";
+import { toTables, tableHtml } from "../lib/table";
 import { sound } from "../lib/sound";
 import { FAMILIES, type ChartMeta, type Detail } from "../lib/types";
 
@@ -9,7 +11,9 @@ const famName = (id: string) => FAMILIES.find((f) => f.id === id)?.name ?? id;
 
 // One chart, live. `compact` is the card in a grid (rendered only once near the viewport); full is the chart's own page.
 export function ChartFrame({ meta, compact = false, eager = false }: { meta: ChartMeta; compact?: boolean; eager?: boolean }) {
-  const host = useRef<HTMLDivElement>(null), viz = useRef<HTMLDivElement>(null), ctl = useRef<HTMLDivElement>(null);
+  const host = useRef<HTMLDivElement>(null), viz = useRef<HTMLDivElement>(null), ctl = useRef<HTMLDivElement>(null), credit = useRef<HTMLDivElement>(null);
+  const [data, setData] = useState<unknown>(undefined), [table, setTable] = useState(false);
+  const tableMarkup = useMemo(() => (table && data !== undefined ? tableHtml(toTables(data, meta), `${meta.title}. ${citeText(meta.source)}`, fmt, { more: `/charts/${meta.id}.data.json` }) : ""), [table, data, meta]);
   const [near, setNear] = useState(!compact || eager), [detail, setDetail] = useState<Detail>(null), [err, setErr] = useState<string | null>(null);
   const [play, setPlay] = useState<{ steps: number; onStep: (i: number) => void; labels?: string[] } | null>(null);
   const [step, setStep] = useState(0), [playing, setPlaying] = useState(false), [nonce, setNonce] = useState(0);
@@ -23,11 +27,13 @@ export function ChartFrame({ meta, compact = false, eager = false }: { meta: Cha
     const on = () => { if (close()) setNear(true); }; addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
     return () => { io.disconnect(); removeEventListener("scroll", on); removeEventListener("resize", on); }; }, [near]);
   useEffect(() => {
-    if (!near || !viz.current || !ctl.current) return; let cleanup: void | (() => void); let dead = false;
+    if (!near || !viz.current || !ctl.current || !credit.current) return; let cleanup: void | (() => void); let dead = false;
     viz.current.innerHTML = ""; ctl.current.innerHTML = ""; setDetail(null); setPlay(null); setStep(0); setErr(null);
-    loadChart(meta.id).then((m) => { if (dead || !m || !viz.current || !ctl.current) return;
-      try { cleanup = m.render(makeCtx(viz.current, ctl.current, meta, m.data, { setDetail, setPlay })); } catch (e) { console.error(meta.id, e); setErr(String((e as Error).message || e)); } });
-    return () => { dead = true; if (typeof cleanup === "function") cleanup(); };
+    const cr = cite(credit.current, meta.source); // the source line: blooms in once the chart's entry motion settles
+    loadChart(meta.id).then((m) => { if (dead || !m || !viz.current || !ctl.current) return; setData(m.data);
+      try { const ctx = makeCtx(viz.current, ctl.current, meta, m.data, { setDetail, setPlay }); const v = viz.current; ctx.onEnter(() => cr.play(v)); cleanup = m.render(ctx); }
+      catch (e) { console.error(meta.id, e); setErr(String((e as Error).message || e)); cr.play(); } });
+    return () => { dead = true; cr.destroy(); if (typeof cleanup === "function") cleanup(); };
   }, [near, meta, nonce]);
   useEffect(() => { if (!playing || !play) return; const t = setInterval(() => setStep((s) => { const n = s + 1; if (n >= play.steps) { setPlaying(false); return s; } play.onStep(n); sound.tick(); return n; }), 700); return () => clearInterval(t); }, [playing, play]);
 
@@ -39,14 +45,17 @@ export function ChartFrame({ meta, compact = false, eager = false }: { meta: Cha
         <h3 className="cr-title">{meta.title}</h3>
         <p className="cr-sub">{meta.howToRead}</p>
       </header>
-      <div ref={viz} className="cr-viz" />
+      <div ref={viz} className="cr-viz" hidden={table} />
+      {table && <div className="cr-table" role="region" tabIndex={0} aria-label={`Data table: ${meta.title}`} dangerouslySetInnerHTML={{ __html: tableMarkup }} />}
       {err && <p className="cr-err">This chart couldn't draw: {err}</p>}
+      <div ref={credit} className="cr-cite" />
       <div ref={ctl} className="cr-ctl" />
       <div className="cr-detail" aria-live="polite">{detail ? <><b>{detail.label}</b><span>{detail.value}</span>{detail.note && <em>{detail.note}</em>}</> : <span className="cr-hint">Select a mark to read its value</span>}</div>
       <div className="cr-bar">
         {play && <><button type="button" className="cr-chip" onClick={() => { if (!playing && step >= play.steps - 1) { setStep(0); play.onStep(0); } setPlaying(!playing); sound.chime(); }}>{playing ? "❚❚ Pause" : "▶ Play"}</button>
           <input type="range" min={0} max={play.steps - 1} value={step} aria-label="Step through the records" onChange={(e) => { const i = +e.target.value; setStep(i); play.onStep(i); sound.tick(); }} />
           {play.labels && <output className="cr-step">{play.labels[step]}</output>}</>}
+        <button type="button" className="cr-chip" aria-pressed={table} onClick={() => { setTable(!table); sound.chime(); }}>Table</button>
         <button type="button" className="cr-chip" onClick={say}>Read aloud</button>
         <button type="button" className="cr-chip" onClick={() => { setNonce(nonce + 1); sound.whoosh(); }} aria-label={`Replay ${meta.name}`}>↻</button>
       </div>

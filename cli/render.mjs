@@ -19,6 +19,8 @@ const HOLD = 1500, MIN_MS = 2000;
 export const HELP = `chartreuse render <id> [options]     a chart as an MP4 or PNG, made on your machine from chartreuse/charts/<id>/
 
   --data rows.csv|rows.json  your rows, same fields as chartreuse/charts/<id>/data.json (CSV only for charts whose data is a list of rows)
+  --source "text"            with --data: the credit line for your data (default "Source: your data")
+  --no-source                with --data: no credit line (the example's own source always stays credited)
   --format mp4|png           default mp4 (H.264, 30 fps, silent: sound in the video comes in v2)
   --size 1080x1920|1920x1080|1080x1080   default 1080x1920 (phone, 9:16)
   --seconds N                video length; default: until the motion settles (Play steps run through first) plus 1.5 s
@@ -33,12 +35,13 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4 or P
   --fps N                    default 30
   --dir path                 the project folder that holds chartreuse/ (default: here)
   --out file                 default <id>.mp4 or <id>.png
-Free charts carry a small "Made with Chartreuse" mark; Pro renders are clean.`;
+Every render credits its data, small, bottom-left: the example's source (CC BY and similar licences ask for it), or yours.
+Free charts carry a small "Made with Chartreuse" mark, bottom-right; Pro renders are clean.`;
 
 const die = (m) => { const e = new Error(m); e.quiet = true; throw e; };
 
 function parse(argv) {
-  const o = { _: [] }, bool = new Set(["no-title", "no-play", "help", "keep"]);
+  const o = { _: [] }, bool = new Set(["no-title", "no-play", "no-source", "help", "keep"]);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]; if (!a.startsWith("--")) { o._.push(a); continue; }
     let [k, v] = a.slice(2).split(/=(.*)/s); if (v === undefined && !bool.has(k)) v = argv[++i]; o[k] = v ?? true;
@@ -121,7 +124,7 @@ const CLOCK = () => {
   };
 };
 
-function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark }) {
+function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit }) {
   const portrait = h > w, sq = h === w;
   const T = portrait ? 34 : sq ? 28 : 30, S = portrait ? 17 : 15, P = portrait ? 40 : 32;
   return `<!doctype html><html data-theme="${mode}"${attrs}><head><meta charset="utf-8"><meta name="viewport" content="width=${w}">
@@ -130,13 +133,15 @@ function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark }) {
 <style>
 html, body { margin: 0; width: ${w}px; height: ${h}px; overflow: hidden; background: var(--surface); }
 body::after { display: none; }
-#chart.cr-frame { position: absolute; inset: 0; border: 0; border-radius: 0; margin: 0; padding: ${P}px ${P}px ${P + (mark ? 22 : 0)}px; gap: ${portrait ? 28 : 18}px; justify-content: center; }
+#chart.cr-frame { position: absolute; inset: 0; border: 0; border-radius: 0; margin: 0; padding: ${P}px ${P}px ${P + (mark || credit ? 22 : 0)}px; gap: ${portrait ? 28 : 18}px; justify-content: center; }
 #chart .cr-head { display: flex; flex-direction: column; gap: 8px; }
 #chart .cr-title { font-size: ${T}px; line-height: 1.15; margin: 0; }
 #chart .cr-sub { font-size: ${S}px; line-height: 1.4; color: var(--fg-2); }
 #chart .cr-viz { flex: none; overflow: visible; align-self: center; width: 100%; max-width: 100%; }
 #chart .cr-viz > svg { min-width: 0 !important; }
-#chart .cr-ctl, #chart .cr-detail, #chart .cr-bar, .cr-tip { display: none !important; }
+#chart .cr-ctl, #chart .cr-detail, #chart .cr-bar, #chart .cr-table, #chart .cr-cite-card, .cr-tip { display: none !important; }
+#chart .cr-cite { position: absolute; left: 16px; bottom: 11px; max-width: calc(100% - ${mark ? 204 : 32}px); min-height: 0; font: 500 12px/1.25 var(--f-body); }
+#chart .cr-cite-btn { padding: 0; gap: 6px; } #chart .cr-cite-dot { width: 7px; height: 7px; }
 .cr-mark { position: absolute; right: 16px; bottom: 12px; font: 600 13px/1 var(--f-body); color: var(--muted); display: flex; align-items: center; gap: 6px; letter-spacing: .01em; z-index: 5; }
 .cr-mark i { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
 </style></head><body><div id="chart"></div>${mark ? `<div class="cr-mark"><i></i>Made with Chartreuse</div>` : ""}
@@ -153,7 +158,7 @@ let release; const gate = new Promise((r) => (release = r));
 window.__crPlay = (every) => { window.__crEvery = every; release(); }; window.__crPlayed = false;
 window.__crStart = () => {
   const el = document.getElementById("chart");
-  mount(el, render, { meta, data: window.__crData ?? example, title: ${title},
+  mount(el, render, { meta, data: window.__crData ?? example, title: ${title}, source: window.__crSource === undefined ? meta.source : window.__crSource,
     autoplay: ${autoplay} ? { after: () => gate, get every() { return window.__crEvery; }, onDone: () => { window.__crPlayed = true; } } : undefined });
   const viz = el.querySelector(".cr-viz"), head = el.querySelector(".cr-head"), cs = getComputedStyle(el);
   const avail = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (head ? head.offsetHeight + parseFloat(cs.rowGap || "0") : 0);
@@ -178,6 +183,10 @@ export async function render(argv) {
   const out = resolve(o.out || `${id}.${format}`);
   const meta = JSON.parse(readFileSync(join(chart, "meta.json"), "utf8")), example = JSON.parse(readFileSync(join(chart, "data.json"), "utf8"));
   const data = o.data ? await loadData(o.data, meta, example) : null;
+  // the credit line: the example's own source, or the user's words for their data (never the example's source on user data)
+  if (!o.data && (o.source != null || o["no-source"])) die(`--source and --no-source are for your own data (--data). The example's data keeps its source: ${meta.source.publisher} (${meta.source.license}).`);
+  if (o.source === true || o.source === "") die('--source needs the text of the credit, e.g. --source "Source: Eurostat, 2025"');
+  const source = o["no-source"] ? false : o.source != null ? String(o.source) : o.data ? "your data" : null; // null: meta.source
   const css = existsSync(join(root, "chartreuse", "chartreuse.css")) ? readFileSync(join(root, "chartreuse", "chartreuse.css"), "utf8") : die("No chartreuse/chartreuse.css; run npx chartreuse add again.");
   const theme = themeCss(o.theme, root);
   const pick = (k, ok) => { if (o[k] == null) return ""; if (!ok.includes(o[k])) die(`--${k} is one of ${ok.join(", ")}`); return ` data-${k}="${o[k]}"`; };
@@ -204,7 +213,7 @@ export async function render(argv) {
   }
   const [W, H] = size, w = W / DPR, h = H / DPR;
   const dir = mkdtempSync(join(tmpdir(), "chartreuse-render-")), html = join(dir, "index.html");
-  writeFileSync(html, pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark }));
+  writeFileSync(html, pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit: source !== false }));
 
   // 2. browser on the virtual clock
   const browser = await launch(pw);
@@ -216,6 +225,7 @@ export async function render(argv) {
     await page.goto("file://" + html, { waitUntil: "load", timeout: 30000 }).catch(() => {}); // fonts may be offline: system fonts then
     await Promise.race([page.evaluate(() => document.fonts.ready.then(() => 1)), new Promise((r) => setTimeout(r, 5000))]);
     if (data) await page.evaluate((d) => { window.__crData = d; }, data);
+    if (source !== null) await page.evaluate((s) => { window.__crSource = s; }, source);
     const info = await page.evaluate(() => window.__crStart());
     if (info.err) die(`${id} couldn't draw: ${info.err}`);
     const cdp = await page.context().newCDPSession(page);
@@ -263,7 +273,7 @@ export async function render(argv) {
     const real = errors.filter((e) => !/fonts\.g|net::ERR/.test(e));
     if (real.length) console.error(`page errors:\n  ${real.slice(0, 5).join("\n  ")}`);
     const secs = (frames / fps).toFixed(1);
-    console.log(`${basename(out)}  ${W}x${H}  ${format === "mp4" ? `${frames} frames, ${secs} s, silent` : `at ${((atMs ?? t) / 1000).toFixed(1)} s`}${mark ? `  ·  "Made with Chartreuse" mark (Pro renders are clean)` : ""}`);
+    console.log(`${basename(out)}  ${W}x${H}  ${format === "mp4" ? `${frames} frames, ${secs} s, silent` : `at ${((atMs ?? t) / 1000).toFixed(1)} s`}${source === false ? "  ·  no credit line" : `  ·  credit: ${source ?? meta.source.publisher}`}${mark ? `  ·  "Made with Chartreuse" mark (Pro renders are clean)` : ""}`);
     console.log(`  ${out}`);
   } finally {
     if (ff) { try { ff.stdin.destroy(); ff.kill("SIGKILL"); } catch {} }

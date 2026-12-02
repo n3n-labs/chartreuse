@@ -43,6 +43,19 @@ The rules every Chartreuse theme keeps, for people and for agents. A theme chang
 - Charts with steps (years, stages) get a Play scrubber and Read aloud.
 - Labels never overlap, and charts stay readable at 375 px wide.
 
+## Citations
+
+- **Every chart credits its data,** small, under the chart and never over the plot or its labels: a brand dot, then "Source: Our World in Data · Life expectancy" (the publisher before any bracket, then the dataset's title, cut with an ellipsis). Muted text (`--muted`), about 11–12 px on the page; never an ink.
+- **It arrives after the chart.** Once the chart's own entry motion settles, the dot blooms and the words write themselves in, left to right, once. Reduced motion: the line is simply there.
+- **The full citation on hover, tap or Enter:** title, publisher, licence, "retrieved" date and "Open the source", in a small card that grows out of the dot below the line, over the buttons under the chart for a moment. It never covers the chart and never moves the layout; Escape, tabbing away or a tap elsewhere closes it.
+- **In videos and images** the line sits bottom-left and the "Made with Chartreuse" mark bottom-right, both small, apart at 9:16, 16:9 and 1:1, and present in the final frame. CC BY sources stay credited.
+- **Your own data gets your words:** `--source "Source: Eurostat, 2025"` with `chartreuse render --data`, or `source:` in `mount()`. Without them a render of your data says "Source: your data"; the example's source is never put on your data. `--no-source` (or `source: false`) only for your own data.
+
+## Table view
+
+- **Every chart has a Table button** that swaps the drawing for its data as a plain table, and back. The table's caption is the chart's title and source; numbers are in the mono font, right-aligned and formatted like the chart's; long tables scroll inside the card with the header kept in view.
+- Nested data is spread into rows (a year's parts become one row each; a country's yearly list is laid against the years); trees list one row per node with its group path. The static chart pages carry the same table for agents.
+
 ## Themes
 
 - A theme is one CSS file of tokens for dark and light (format: `docs/theme-format.md`). Load it after `chartreuse.css`.

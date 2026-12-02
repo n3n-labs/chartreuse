@@ -5,27 +5,37 @@
 //   import meta from "./chartreuse/charts/dumbbell/meta.json";
 //   mount(document.querySelector("#chart")!, render, { meta, data: myRows });
 // Styles: import "./chartreuse/chartreuse.css" once (tokens in Iroshizuku inks, dark and light).
-import { makeCtx } from "./ctx";
+// Your own data? Credit it: mount(el, render, { meta, data: myRows, source: "Source: my survey" }) (or source: false).
+// The example's source (meta.source) is shown by default; its licence (CC BY and others) asks for that credit.
+import { makeCtx, fmt } from "./ctx";
+import { cite, citeText, type CiteSource } from "./cite";
+import { toTables, tableHtml } from "./table";
 import { sound } from "./sound";
 import type { ChartMeta, ChartRender, Detail } from "./types";
 
 // autoplay (used by `chartreuse render`): step through the chart's Play steps by themselves, once, every `every` ms, starting
 // when `after` resolves (default: straight away); `onDone` runs after the last step. Charts without steps ignore it.
 export type Autoplay = { after?: () => Promise<unknown>; every?: number; onDone?: () => void };
-export type MountOptions = { meta: ChartMeta; data: unknown; title?: boolean; autoplay?: boolean | Autoplay };
+export type MountOptions = { meta: ChartMeta; data: unknown; title?: boolean; autoplay?: boolean | Autoplay; source?: CiteSource };
 
-export function mount(el: HTMLElement, render: ChartRender, { meta, data, title = true, autoplay }: MountOptions): () => void {
+export function mount(el: HTMLElement, render: ChartRender, { meta, data, title = true, autoplay, source = meta.source }: MountOptions): () => void {
   el.innerHTML = ""; el.classList.add("cr-frame");
   const h = (tag: string, cls: string, text = "") => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
   if (title) { const head = h("header", "cr-head"); head.append(h("h3", "cr-title", meta.title), h("p", "cr-sub", meta.howToRead)); el.append(head); }
-  const viz = h("div", "cr-viz"), ctl = h("div", "cr-ctl"), detail = h("div", "cr-detail"), bar = h("div", "cr-bar");
+  const viz = h("div", "cr-viz"), ctl = h("div", "cr-ctl"), detail = h("div", "cr-detail"), bar = h("div", "cr-bar"), credit = h("div", "cr-cite"), cr = cite(credit, source);
+  // Table: the chart's data as an accessible table in place of the drawing (built the first time it is asked for)
+  const table = h("div", "cr-table"), tbtn = h("button", "cr-chip", "Table") as HTMLButtonElement;
+  table.hidden = true; table.tabIndex = 0; table.setAttribute("role", "region"); table.setAttribute("aria-label", `Data table: ${meta.title}`);
+  tbtn.type = "button"; tbtn.setAttribute("aria-pressed", "false");
+  tbtn.onclick = () => { const on = table.hidden; if (on && !table.innerHTML) table.innerHTML = tableHtml(toTables(data, meta), [meta.title, citeText(source)].filter(Boolean).join(". "), fmt);
+    table.hidden = !on; viz.hidden = on; tbtn.setAttribute("aria-pressed", String(on)); sound.chime(); };
   detail.setAttribute("aria-live", "polite");
   const setDetail = (d: Detail) => { detail.innerHTML = ""; if (!d) { detail.append(h("span", "cr-hint", "Select a mark to read its value")); return; }
     detail.append(h("b", "", d.label), h("span", "", d.value)); if (d.note) detail.append(h("em", "", d.note)); };
   setDetail(null);
   let timer = 0;
   const setPlay = (p: { steps: number; onStep: (i: number) => void; labels?: string[] } | null) => {
-    bar.innerHTML = ""; clearInterval(timer); if (!p) return;
+    bar.innerHTML = ""; clearInterval(timer); bar.append(tbtn); if (!p) return;
     let step = 0; const btn = h("button", "cr-chip", "▶ Play") as HTMLButtonElement, range = document.createElement("input"), out = h("output", "cr-step", p.labels?.[0] ?? "");
     btn.type = "button"; range.type = "range"; range.min = "0"; range.max = String(p.steps - 1); range.value = "0"; range.setAttribute("aria-label", "Step through the records");
     const go = (i: number) => { step = i; range.value = String(i); out.textContent = p.labels?.[i] ?? ""; p.onStep(i); sound.tick(); };
@@ -33,14 +43,15 @@ export function mount(el: HTMLElement, render: ChartRender, { meta, data, title 
     btn.onclick = () => { if (timer) return stop(); if (step >= p.steps - 1) go(0); btn.textContent = "❚❚ Pause"; sound.chime();
       timer = window.setInterval(() => (step + 1 >= p.steps ? stop() : go(step + 1)), 700); };
     range.oninput = () => go(+range.value);
-    bar.append(btn, range, out);
+    bar.prepend(btn, range, out);
     if (autoplay) { const a: Autoplay = autoplay === true ? {} : autoplay;
       el.dataset.steps = String(p.steps);
       Promise.resolve(a.after?.()).then(() => { go(0); timer = window.setInterval(() => { if (step + 1 >= p.steps) { stop(); a.onDone?.(); } else go(step + 1); }, a.every ?? 700); }); }
   };
-  el.append(viz, ctl, detail, bar);
+  bar.append(tbtn);
+  el.append(viz, table, credit, ctl, detail, bar);
   let cleanup: void | (() => void);
-  try { cleanup = render(makeCtx(viz, ctl, meta, data, { setDetail, setPlay })); }
-  catch (e) { viz.append(h("p", "cr-err", `This chart couldn't draw: ${(e as Error).message}`)); }
-  return () => { clearInterval(timer); if (typeof cleanup === "function") cleanup(); el.innerHTML = ""; };
+  try { const ctx = makeCtx(viz, ctl, meta, data, { setDetail, setPlay }); ctx.onEnter(() => cr.play(viz)); cleanup = render(ctx); }
+  catch (e) { viz.append(h("p", "cr-err", `This chart couldn't draw: ${(e as Error).message}`)); cr.play(); }
+  return () => { clearInterval(timer); cr.destroy(); if (typeof cleanup === "function") cleanup(); el.innerHTML = ""; };
 }
