@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, legend } from "../../../lib/kit";
+import { bind, dur, legend, num, hint } from "../../../lib/kit";
 
 type Row = { month: string; army: number; disease: number; wounds: number; other: number; diseaseRate: number; woundsRate: number; otherRate: number };
 const CAUSES = [
@@ -31,16 +31,18 @@ const render: ChartRender = (ctx) => {
   wedge.append("text").attr("class", "v").attr("text-anchor", "middle").attr("dy", "0.35em").style("font-size", "9px").style("fill", "var(--muted)")
     .attr("transform", (w) => { const a = (w.i + 0.5) * step, rr = Math.max(rad(Math.max(w.r.diseaseRate, w.r.woundsRate, w.r.otherRate)), 34) + 11; return `translate(${Math.sin(a) * rr},${-Math.cos(a) * rr})`; })
     .text((w) => w.r.month.slice(0, 3));
-  // the turning point: the Sanitary Commission arrived in March 1855
-  g.append("text").attr("class", "lab").attr("x", centres[1][0]).attr("y", 62).attr("text-anchor", "middle").style("font-size", "11px").style("fill", "var(--fg)").text("after the Sanitary Commission's");
-  g.append("text").attr("class", "lab").attr("x", centres[1][0]).attr("y", 76).attr("text-anchor", "middle").style("font-size", "11px").style("fill", "var(--fg)").text("clean-up began in March 1855 ↓");
-  const info = (w: { r: Row; i: number; k: number }) => ({ label: w.r.month, value: `${Math.round(w.r.diseaseRate)} per 1,000 a year died of disease`, note: `wounds ${Math.round(w.r.woundsRate)} · other ${Math.round(w.r.otherRate)} · ${w.r.disease + w.r.wounds + w.r.other} deaths in an army of ${d3.format(",")(w.r.army)}` });
+  // the turning point over the second rose (in the example: the Sanitary Commission's clean-up), from the meta's hint
+  String(hint<string>(ctx, "turn") ?? "").split("\n").filter(Boolean).slice(0, 2).forEach((s, j) =>
+    g.append("text").attr("class", "lab").attr("x", centres[1][0]).attr("y", 62 + j * 14).attr("text-anchor", "middle").style("font-size", "11px").style("fill", "var(--fg)").text(s));
+  const fr = num(ctx, "diseaseRate"), fd = num(ctx, "disease"), fa = num(ctx, "army");
+  const info = (w: { r: Row; i: number; k: number }) => ({ label: w.r.month, value: `${CAUSES[0].name}: ${fr(w.r.diseaseRate)}`,
+    note: `${CAUSES[1].name.toLowerCase()} ${fr.short(w.r.woundsRate)} · ${CAUSES[2].name.toLowerCase()} ${fr.short(w.r.otherRate)} · ${fd(w.r.disease + w.r.wounds + w.r.other)} of ${fa(w.r.army)}` });
   const flat = wedge.data();
   bind(ctx, wedge, info, (w) => w.i);
   wedge.on("pointerenter.f", function () { wedge.style("opacity", 0.3); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => wedge.style("opacity", 1));
   ctx.play(flat.length, (i) => { wedge.style("opacity", (_w, j) => (j === i ? 1 : 0.25)); ctx.detail(info(flat[i])); }, flat.map((w) => w.r.month));
   const tot = d3.sum(d, (r) => r.disease), all = d3.sum(d, (r) => r.disease + r.wounds + r.other);
-  ctx.detail({ label: "April 1854 – March 1856", value: `${Math.round((tot / all) * 100)}% of deaths were from disease`, note: `${d3.format(",")(tot)} of ${d3.format(",")(all)}` });
+  ctx.detail({ label: `${d[0].month} – ${d[d.length - 1].month}`, value: `${all ? Math.round((tot / all) * 100) : 0} in every 100: ${CAUSES[0].name.toLowerCase()}`, note: `${fd.short(tot)} of ${fd(all)}` });
   ctx.onEnter(() => {
     // wedges open clockwise, month by month, like a clock hand sweeping
     layer.attr("d", (q) => arc({ i: q.i, v: 0 })!).transition().duration(dur(ctx, 600)).delay((q) => (q.k * 12 + q.i) * 80).ease(d3.easeCubicOut).attrTween("d", (q) => { const f = d3.interpolateNumber(0, q.v); return (t) => arc({ i: q.i, v: f(t) })!; });

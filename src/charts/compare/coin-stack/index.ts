@@ -1,17 +1,22 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Row = { country: string; usd: number; year: number };
-const COIN = 5000; // dollars per coin
 
 const render: ChartRender = (ctx) => {
   const D = (ctx.data as Row[]).slice().sort((a, b) => b.usd - a.usd);
   const W = 600, H = 430, floor = 360, rx = 25, ry = 7, t = 9.6, step = W / D.length;
   const g = ctx.svg(W, H), poorest = D[D.length - 1];
-  const usd = (v: number) => `$${d3.format(",")(v)}`;
+  const f = num(ctx, "usd");
+  // one coin is a round amount (1, 2, 2.5 or 5 x a power of ten) so the tallest stack holds about 23 coins ($5,000 for the example)
+  const raw = (D[0]?.usd || 1) / 23, p10 = 10 ** Math.floor(Math.log10(raw));
+  const COIN = [1, 2, 2.5, 5, 10].map((m) => m * p10).find((v) => v >= raw * 0.98)!;
+  // money under a million keeps every digit ($114,769); anything else uses the field's own short form
+  const sym = f.format === "currency" ? f.short(0).replace("0", "") : "";
+  const usd = (v: number) => (sym && Math.abs(v) < 1e6 && Math.abs(v) >= 1 ? sym + d3.format(",.6~r")(v) : f.short(v));
 
-  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 18).style("font-size", "11px").style("fill", "var(--muted)").text(`each coin is ${usd(COIN)} of output per person, ${D[0].year}`);
+  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 18).style("font-size", "11px").style("fill", "var(--muted)").text(`each coin is ${usd(COIN)}${sym || !f.word ? "" : " " + f.word}, ${D[0].year}`);
   g.append("ellipse").attr("cx", W / 2).attr("cy", floor + ry + 2).attr("rx", W / 2 - 4).attr("ry", 5).style("fill", "var(--grid)");
 
   type Coin = { d: Row; j: number; f: number; cy: number };
@@ -29,7 +34,7 @@ const render: ChartRender = (ctx) => {
   stack.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", floor + 30).style("font-size", "11.5px").style("font-weight", 600)
     .each(function (d) { const w = d.country.split(" "), s = d3.select(this); if (w.length > 1) { s.append("tspan").attr("x", 0).text(w[0]); s.append("tspan").attr("x", 0).attr("dy", 13).text(w.slice(1).join(" ")); } else s.text(d.country); });
   stack.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", (d) => floor + (d.country.includes(" ") ? 60 : 46)).style("font-size", "10.5px").style("fill", "var(--muted)").text((d) => `${(d.usd / COIN).toFixed(d.usd / COIN < 10 ? 1 : 0)} coins`);
-  const info = (d: Row) => ({ label: `${d.country}, ${d.year}`, value: `${usd(d.usd)} per person`, note: d === poorest ? `${(d.usd / COIN).toFixed(2)} of a coin` : `${(d.usd / poorest.usd).toFixed(0)} times ${poorest.country}` });
+  const info = (d: Row) => ({ label: `${d.country}, ${d.year}`, value: sym ? usd(d.usd) : f(d.usd), note: d === poorest ? `${(d.usd / COIN).toFixed(2)} of a coin` : `${(d.usd / poorest.usd).toFixed(0)} times ${poorest.country}` });
   bind(ctx, stack, info, (d) => D.indexOf(d));
   ctx.play(D.length, (i) => { stack.style("opacity", (_d, j) => (j === i ? 1 : 0.3)); ctx.detail(info(D[i])); ctx.sound.tick(); }, D.map((d) => d.country));
 

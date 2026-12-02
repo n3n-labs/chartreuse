@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint } from "../../../lib/kit";
 
 type Row = { country: string; y2010: number; latest: number; latestYear: number };
 
@@ -21,8 +21,10 @@ const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
   const yr = d[0].latestYear;
   const W = 600, H = 440, top = 44, bot = H - 20, xa = 190, xb = 410, g = ctx.svg(W, H);
-  const y = d3.scaleLinear().domain([0, 100]).range([bot, top]);
-  const hl = (r: Row) => r.country === "India";
+  const f = num(ctx, "latest"), pct = f.format === "percent";
+  const y = d3.scaleLinear().domain(domainFor(ctx, d.flatMap((r) => [r.y2010, r.latest]), "latest", { whole: true })).range([bot, top]);
+  const focus = hint<string>(ctx, "focus");
+  const hl = (r: Row) => r.country === focus;
   const world = (r: Row) => r.country === "World";
   const colour = (r: Row) => (hl(r) ? ctx.ink(0) : world(r) ? ctx.ink(1) : ctx.rest);
   // the two columns
@@ -30,7 +32,7 @@ const render: ChartRender = (ctx) => {
     g.append("line").attr("x1", x).attr("x2", x).attr("y1", top - 6).attr("y2", bot).style("stroke", "var(--grid)").attr("stroke-width", 1.5);
     g.append("text").attr("class", "v").attr("x", x).attr("y", top - 18).attr("text-anchor", "middle").style("font-size", "13px").style("font-weight", 700).text(t);
   });
-  [0, 50, 100].forEach((t) => g.append("text").attr("class", "v").attr("x", (xa + xb) / 2).attr("y", y(t) + 3).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text(`${t}%`));
+  y.ticks(2).forEach((t) => g.append("text").attr("class", "v").attr("x", (xa + xb) / 2).attr("y", y(t) + 3).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text(f.short(t)));
   const ly = dodge(d.map((r) => y(r.y2010)), 13, top, bot), ry = dodge(d.map((r) => y(r.latest)), 13, top, bot);
   // draw grey lines first, the highlighted ones on top
   const order = d.slice().sort((a, b) => (hl(a) || world(a) ? 1 : 0) - (hl(b) || world(b) ? 1 : 0));
@@ -41,12 +43,13 @@ const render: ChartRender = (ctx) => {
   const end = item.append("circle").attr("cx", xb).attr("cy", (r) => y(r.latest)).attr("r", 4.5).style("fill", colour);
   const strong = (r: Row) => (hl(r) || world(r) ? "var(--fg)" : null);
   item.append("text").attr("class", "lab").attr("x", xa - 10).attr("y", (r) => ly[d.indexOf(r)] + 4).attr("text-anchor", "end").style("font-size", "11px").style("fill", strong).style("font-weight", (r) => (hl(r) || world(r) ? 700 : 400))
-    .text((r) => `${r.country} ${r.y2010.toFixed(0)}%`);
+    .text((r) => `${r.country} ${f.short(pct ? Math.round(r.y2010) : r.y2010)}`);
   const rl = item.append("text").attr("class", "lab").attr("x", xb + 10).attr("y", (r) => ry[d.indexOf(r)] + 4).style("font-size", "11px").style("fill", strong).style("font-weight", (r) => (hl(r) || world(r) ? 700 : 400))
-    .text((r) => `${r.latest.toFixed(0)}% ${r.country}`);
+    .text((r) => `${f.short(pct ? Math.round(r.latest) : r.latest)} ${r.country}`);
   // fat invisible hit lines
   item.append("line").attr("x1", xa).attr("x2", xb).attr("y1", (r) => y(r.y2010)).attr("y2", (r) => y(r.latest)).style("stroke", "transparent").attr("stroke-width", 12);
-  const info = (r: Row) => ({ label: r.country, value: `${r.y2010}% → ${r.latest}% online`, note: `+${(r.latest - r.y2010).toFixed(1)} points since 2010` });
+  const info = (r: Row) => { const dv = r.latest - r.y2010, sg = dv >= 0 ? "+" : "−";
+    return { label: r.country, value: `${f.short(r.y2010)} → ${f(r.latest)}`, note: `${sg}${pct ? Math.abs(dv).toFixed(1) + " points" : f(Math.abs(dv))} since 2010` }; };
   bind(ctx, item, info, (r) => d.indexOf(r));
   item.on("pointerenter.f", function () { item.style("opacity", 0.18); d3.select(this).style("opacity", 1).raise(); }).on("pointerleave.f", () => item.style("opacity", 1));
   const steps = d.slice().sort((a, b) => b.latest - b.y2010 - (a.latest - a.y2010));

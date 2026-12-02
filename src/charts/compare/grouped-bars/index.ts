@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num as numFmt } from "../../../lib/kit";
 
 type Row = { country: string; solar: number; wind: number; hydro: number };
 const KEYS = ["solar", "wind", "hydro"] as const;
@@ -8,7 +8,7 @@ type Key = (typeof KEYS)[number];
 const NAME: Record<Key, string> = { solar: "Solar", wind: "Wind", hydro: "Hydro" };
 
 const render: ChartRender = (ctx) => {
-  const d = ctx.data as Row[];
+  const d = ctx.data as Row[], f = numFmt(ctx, "solar");
   const W = 600, H = 340, L = 44, R = 10, top = 22, base = H - 40, g = ctx.svg(W, H);
   const on = new Set<Key>(KEYS);
   const x0 = d3.scaleBand<string>().domain(d.map((r) => r.country)).range([L, W - R]).paddingInner(0.22).paddingOuter(0.05);
@@ -28,16 +28,16 @@ const render: ChartRender = (ctx) => {
     grid.selectAll("*").remove();
     y.ticks(5).forEach((t) => {
       grid.append("line").attr("x1", L).attr("x2", W - R).attr("y1", y(t)).attr("y2", y(t)).style("stroke", "var(--grid)").attr("stroke-dasharray", t ? "2 4" : "none");
-      grid.append("text").attr("class", "v").attr("x", L - 6).attr("y", y(t) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(d3.format(",")(t));
+      grid.append("text").attr("class", "v").attr("x", L - 6).attr("y", y(t) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(f.short(t));
     });
     const tr = (s: any) => (T ? s.transition().duration(T).ease(d3.easeCubicInOut) : s);
     tr(bar).attr("x", (q: any) => (on.has(q.k) ? x1(q.k)! : x0.bandwidth() / 2)).attr("width", (q: any) => (on.has(q.k) ? x1.bandwidth() : 0))
       .attr("y", (q: any) => (on.has(q.k) ? y(q.v) : base)).attr("height", (q: any) => (on.has(q.k) ? base - y(q.v) : 0));
     tr(num).attr("x", (q: any) => (on.has(q.k) ? x1(q.k)! + x1.bandwidth() / 2 : x0.bandwidth() / 2)).attr("y", (q: any) => y(q.v) - 4)
-      .style("opacity", (q: any) => (on.has(q.k) && x1.bandwidth() > 18 ? 1 : 0)).text((q: any) => Math.round(q.v));
+      .style("opacity", (q: any) => (on.has(q.k) && x1.bandwidth() > 18 ? 1 : 0)).text((q: any) => f.short(q.v));
   };
   layout();
-  const info = (q: { r: Row; k: Key; v: number }) => ({ label: `${q.r.country} · ${NAME[q.k]}`, value: `${d3.format(",.0f")(q.v)} TWh`, note: `${Math.round((q.v / (q.r.solar + q.r.wind + q.r.hydro)) * 100)}% of its solar, wind and hydro` });
+  const info = (q: { r: Row; k: Key; v: number }) => ({ label: `${q.r.country} · ${NAME[q.k]}`, value: f(q.v), note: `${Math.round((q.v / (q.r.solar + q.r.wind + q.r.hydro || 1)) * 100)} in every 100 of its ${KEYS.map((k) => NAME[k].toLowerCase()).join(", ")} together` });
   bind(ctx, bar as any, info as any, (q: any) => KEYS.indexOf(q.k) * 2 + d.indexOf(q.r));
   // legend toggles: a chip per source, drawn by the frame
   const chips: HTMLButtonElement[] = [];
@@ -51,7 +51,7 @@ const render: ChartRender = (ctx) => {
     b.style.borderLeft = `6px solid ${ctx.ink(i)}`;
     chips.push(b);
   });
-  ctx.play(d.length, (i) => { grp.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); const r = d[i]; ctx.detail({ label: r.country, value: KEYS.map((k) => `${NAME[k]} ${Math.round(r[k])}`).join(" · ") + " TWh" }); }, d.map((r) => r.country));
+  ctx.play(d.length, (i) => { grp.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); const r = d[i]; ctx.detail({ label: r.country, value: KEYS.map((k) => `${NAME[k]} ${f.short(r[k])}`).join(" · ") + (f.word ? ` ${f.word}` : "") }); }, d.map((r) => r.country));
   ctx.onEnter(() => {
     bar.attr("y", base).attr("height", 0).transition().duration(dur(ctx, 800)).delay((q: any) => d.indexOf(q.r) * 90 + KEYS.indexOf(q.k) * 60).ease(d3.easeCubicOut)
       .attr("y", (q: any) => y(q.v)).attr("height", (q: any) => base - y(q.v));

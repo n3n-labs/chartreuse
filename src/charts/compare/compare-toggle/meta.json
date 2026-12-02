@@ -13,13 +13,14 @@
     { "name": "year", "type": "year", "description": "the year" },
     { "name": "world", "type": "number", "description": "the world's total and per-person emissions, for the reference line", "unit": "tonnes", "format": "compact" },
     { "name": "countries[].country", "type": "category", "description": "the country" },
-    { "name": "countries[].total", "type": "number", "description": "CO2 emitted, tonnes", "unit": "tonnes", "format": "count" },
-    { "name": "countries[].perPerson", "type": "number", "description": "CO2 emitted per person, tonnes", "unit": "tonnes", "format": "count" }
+    { "name": "countries[].total", "type": "number", "description": "CO2 emitted, tonnes", "unit": "tonnes", "format": "compact" },
+    { "name": "countries[].perPerson", "type": "number", "description": "CO2 emitted per person, tonnes", "unit": "tonnes", "format": "decimal" }
   ],
   "interactions": ["Total and Per person switch the comparison", "hover or tap a bar to read both measures"],
   "motion": "On switching, bars resize to the new scale and slide to their new rank, so you can follow each country.",
   "sound": "A whoosh on the switch, a pop on hover pitched by rank.",
   "tags": ["toggle", "switch", "per capita", "ranking", "reframe", "climate", "co2", "emissions"],
+  "hints": { "highlight": ["China", "United States", "India", "Saudi Arabia"] },
   "source": { "title": "Annual CO2 emissions and CO2 emissions per capita", "publisher": "Our World in Data (Global Carbon Budget)", "url": "https://ourworldindata.org/grapher/co-emissions-per-capita", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Territorial emissions: CO2 released inside each country, not counting what its imports cause abroad."
 }

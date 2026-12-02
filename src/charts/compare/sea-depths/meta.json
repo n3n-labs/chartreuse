@@ -18,6 +18,7 @@
   "motion": "The divers sink from the surface to their depths one after another; the surface rolls gently.",
   "sound": "A plink as divers settle; a soft pop on hover, pitched by rank; a tick per country while playing.",
   "tags": ["depth", "target", "gap", "shortfall", "below target", "parity", "politics", "gender", "playful"],
+  "hints": { "surface": 50, "surfaceLabel": "Parity" },
   "source": { "title": "Share of women in parliament", "publisher": "Our World in Data (V-Dem)", "url": "https://ourworldindata.org/grapher/share-of-women-in-parliament", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "V-Dem's best estimate for the lower or single chamber. The 14 countries are a spread of large and notable democracies and are not a ranking."
 }

@@ -18,5 +18,6 @@
   "sound": "A chime as the coloured bar arrives; a pop pitched by rank on hover.",
   "tags": ["highlight", "one bar", "annotation", "bar chart", "food", "meat", "diet"],
   "source": { "title": "Meat supply per person (FAO Food Balances)", "publisher": "Our World in Data", "url": "https://ourworldindata.org/grapher/meat-supply-per-person", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "hints": { "focus": "India" },
   "note": "This is meat available to eat (supply), not what people actually ate; waste in shops and homes is not subtracted."
 }

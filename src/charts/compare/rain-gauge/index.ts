@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, domainFor } from "../../../lib/kit";
 
 type Row = { country: string; mm: number; year: number };
 
@@ -8,8 +8,11 @@ const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ M
 
 const render: ChartRender = (ctx) => {
   const D = (ctx.data as Row[]).slice().sort((a, b) => b.mm - a.mm);
-  const W = 600, H = 450, left = 44, step = (W - left) / D.length, cw = 38, top = 118, bottom = 368, cloudY = 66;
-  const y = d3.scaleLinear().domain([0, 3500]).range([bottom, top]);
+  const top = 118, bottom = 368, cloudY = 66;
+  const f = num(ctx, "mm"), dom = domainFor(ctx, D.map((d) => d.mm), "mm");
+  const y = d3.scaleLinear().domain(dom).range([bottom, top]), tks = y.ticks(7);
+  // the scale's labels set the left margin (44 in the example), so long numbers stay inside
+  const W = 600, left = Math.max(44, 14 + 6.2 * d3.max(tks, (v) => f.short(v).length)!), H = 450, step = (W - left) / D.length, cw = Math.min(38, step - 4);
   const cx = (i: number) => left + i * step + step / 2;
   const g = ctx.svg(W, H), rand = rng(9), driest = D[D.length - 1], wettest = D[0];
 
@@ -17,24 +20,26 @@ const render: ChartRender = (ctx) => {
   const cloud = g.append("g").style("fill", "var(--line)");
   for (let i = 0; i < 26; i++) cloud.append("circle").attr("cx", left - 10 + i * ((W - left + 20) / 25)).attr("cy", cloudY - 10 + Math.sin(i * 1.7) * 6).attr("r", 15 + ((i * 7) % 5) * 2.2);
   cloud.append("rect").attr("x", left - 20).attr("y", cloudY - 8).attr("width", W - left + 30).attr("height", 18).attr("rx", 9);
-  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 16).style("font-size", "11px").style("fill", "var(--muted)").text(`average rain and snow in a year, mm (World Bank, ${D[0].year} release)`);
+  const caption = (f.field as { description?: string } | undefined)?.description || f.word;
+  if (caption) g.append("text").attr("class", "lab").attr("x", 0).attr("y", 16).style("font-size", "11px").style("fill", "var(--muted)").text(caption);
+  if (D[0].year) g.append("text").attr("class", "v").attr("x", W).attr("y", 16).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text(String(D[0].year));
 
   // scale at the left
-  d3.range(0, 3501, 500).forEach((v) => { g.append("text").attr("class", "v").attr("x", left - 8).attr("y", y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(d3.format(",")(v)); });
+  tks.forEach((v) => { g.append("text").attr("class", "v").attr("x", left - 8).attr("y", y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(f.short(v)); });
 
   const cyl = g.selectAll("g.c").data(D).join("g").attr("class", "c").attr("transform", (_d, i) => `translate(${cx(i)},0)`);
   const water = cyl.append("rect").attr("x", -cw / 2 + 2).attr("width", cw - 4).attr("y", (d) => y(d.mm)).attr("height", (d) => bottom - y(d.mm)).style("fill", ctx.ink(0)).style("opacity", 0.55);
   const surf = cyl.append("ellipse").attr("rx", cw / 2 - 2).attr("ry", 3).attr("cy", (d) => y(d.mm)).style("fill", ctx.ink(0)).style("opacity", 0.9);
   // glass, graduations, base
   cyl.append("path").attr("d", `M${-cw / 2},${top - 8} L${-cw / 2},${bottom} Q${-cw / 2},${bottom + 6} ${-cw / 2 + 6},${bottom + 6} L${cw / 2 - 6},${bottom + 6} Q${cw / 2},${bottom + 6} ${cw / 2},${bottom} L${cw / 2},${top - 8}`).style("fill", "none").style("stroke", "var(--muted)").attr("stroke-width", 1.6);
-  cyl.selectAll("line.t").data(d3.range(500, 3501, 500)).join("line").attr("class", "t").attr("x1", -cw / 2).attr("x2", (v) => -cw / 2 + (v % 1000 ? 6 : 11)).attr("y1", (v) => y(v)).attr("y2", (v) => y(v)).style("stroke", "var(--muted)");
+  cyl.selectAll("line.t").data(tks.filter((v) => v > dom[0])).join("line").attr("class", "t").attr("x1", -cw / 2).attr("x2", (_v, i) => -cw / 2 + (i % 2 ? 11 : 6)).attr("y1", (v) => y(v)).attr("y2", (v) => y(v)).style("stroke", "var(--muted)");
   cyl.append("rect").attr("x", -cw / 2 - 5).attr("y", bottom + 6).attr("width", cw + 10).attr("height", 5).attr("rx", 2).style("fill", "var(--line)");
-  const val = cyl.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", (d) => Math.min(y(d.mm), bottom) - 8).style("font-size", "11px").style("font-weight", 700).text((d) => d3.format(",")(Math.round(d.mm)));
+  const val = cyl.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", (d) => Math.min(y(d.mm), bottom) - 8).style("font-size", "11px").style("font-weight", 700).text((d) => f.short(d.mm));
   cyl.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", bottom + 28).style("font-size", "11px").style("font-weight", 600)
     .each(function (d) { const w = d.country.split(" "), s = d3.select(this); if (w.length > 1) { s.append("tspan").attr("x", 0).text(w[0]); s.append("tspan").attr("x", 0).attr("dy", 13).text(w.slice(1).join(" ")); } else s.text(d.country); });
-  const info = (d: Row) => ({ label: d.country, value: `${d3.format(",")(d.mm)} mm a year`, note: d === driest ? `${((d.mm / wettest.mm) * 100).toFixed(1)}% of ${wettest.country}'s` : `${Math.round(d.mm / driest.mm)} times ${driest.country}'s` });
+  const info = (d: Row) => ({ label: d.country, value: f(d.mm), note: d === driest ? (d.mm > 0 ? `1/${Math.round(wettest.mm / d.mm)} of ${wettest.country}'s` : undefined) : driest.mm > 0 ? `${Math.round(d.mm / driest.mm)} times ${driest.country}'s` : undefined });
   bind(ctx, cyl, info, (d) => D.indexOf(d));
-  ctx.play(D.length, (i) => { cyl.style("opacity", (_d, j) => (j === i ? 1 : 0.3)); ctx.detail(info(D[i])); ctx.sound.plink(0.2 + D[i].mm / 4000); }, D.map((d) => d.country));
+  ctx.play(D.length, (i) => { cyl.style("opacity", (_d, j) => (j === i ? 1 : 0.3)); ctx.detail(info(D[i])); ctx.sound.plink(0.2 + (wettest.mm ? (D[i].mm / wettest.mm) * 0.8 : 0)); }, D.map((d) => d.country));
 
   // the shower: drops fall from the cloud while each gauge fills; heavier rain where the value is bigger
   const rainPath = g.append("path").style("fill", "none").style("stroke", ctx.ink(0)).attr("stroke-width", 1.6).attr("stroke-linecap", "round").style("opacity", 0.8);

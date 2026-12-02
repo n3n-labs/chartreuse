@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type City = { city: string; months: number[] };
 type Cell = { c: City; m: number; v: number };
@@ -9,7 +9,7 @@ const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as City[]).slice().sort((a, b) => d3.max(b.months)! - d3.max(a.months)!);
   const cols = 3, W = 600, PW = W / cols, PH = 160, H = Math.ceil(d.length / cols) * PH + 6, g = ctx.svg(W, H);
-  const pad = { l: 10, r: 10, t: 40, b: 22 };
+  const pad = { l: 10, r: 10, t: 40, b: 22 }, f = num(ctx, "months"), per = hint<string | number>(ctx, "period"), when = (m: string) => (per != null ? `${m} ${per}` : m);
   let shared = true;
   const gmax = d3.max(d, (c) => d3.max(c.months))!;
   const x = d3.scaleBand<number>().domain(d3.range(12)).range([pad.l, PW - pad.r]).padding(0.18);
@@ -17,7 +17,7 @@ const render: ChartRender = (ctx) => {
   const panel = g.selectAll("g.p").data(d).join("g").attr("class", "p").attr("transform", (_c, i) => `translate(${(i % cols) * PW},${Math.floor(i / cols) * PH})`);
   panel.append("rect").attr("x", 4).attr("y", 4).attr("width", PW - 8).attr("height", PH - 8).attr("rx", 10).style("fill", "var(--hl)").style("opacity", 0.5);
   panel.append("text").attr("class", "lab").attr("x", pad.l + 2).attr("y", 22).style("font-size", "13px").style("font-weight", 700).style("fill", "var(--fg)").text((c) => c.city);
-  panel.append("text").attr("class", "v").attr("x", PW - pad.r - 2).attr("y", 22).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text((c) => `${d3.format(",")(Math.round(d3.sum(c.months)))} mm/yr`);
+  panel.append("text").attr("class", "v").attr("x", PW - pad.r - 2).attr("y", 22).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text((c) => `${f(d3.sum(c.months))} in all`);
   const scaleLab = panel.append("text").attr("class", "v").attr("x", pad.l + 2).attr("y", pad.t - 4).style("font-size", "9px").style("fill", "var(--muted)");
   const top = panel.append("line").attr("x1", pad.l).attr("x2", PW - pad.r).style("stroke", "var(--grid)").attr("stroke-dasharray", "2 3");
   panel.append("line").attr("x1", pad.l).attr("x2", PW - pad.r).attr("y1", PH - pad.b).attr("y2", PH - pad.b).style("stroke", "var(--line)");
@@ -25,14 +25,15 @@ const render: ChartRender = (ctx) => {
   const cells = panel.selectAll("rect.b").data((c) => c.months.map((v, m) => ({ c, m, v }) as Cell)).join("rect").attr("class", "b").attr("x", (q) => x(q.m)!).attr("width", x.bandwidth()).attr("rx", 1.5)
     .style("fill", (q) => (q.v === d3.max(q.c.months) ? ctx.ink(1) : ctx.ink(0)));
   const layout = (T = 0) => {
-    d.forEach((c) => ys.get(c)!.domain([0, shared ? gmax : Math.max(10, d3.max(c.months)!)]).nice());
+    d.forEach((c) => ys.get(c)!.domain([0, (shared ? gmax : d3.max(c.months)!) || 1]).nice());
     const tr = (s: any) => (T ? s.transition().duration(T).ease(d3.easeCubicInOut) : s);
     tr(cells).attr("y", (q: Cell) => ys.get(q.c)!(q.v)).attr("height", (q: Cell) => Math.max(0.5, PH - pad.b - ys.get(q.c)!(q.v)));
     tr(top).attr("y1", (c: City) => ys.get(c)!(ys.get(c)!.domain()[1])).attr("y2", (c: City) => ys.get(c)!(ys.get(c)!.domain()[1]));
-    scaleLab.text((c) => `${d3.format(",")(ys.get(c)!.domain()[1])} mm`);
+    scaleLab.text((c) => f(ys.get(c)!.domain()[1]));
   };
   layout();
-  const info = (q: Cell) => ({ label: `${q.c.city}, ${MON[q.m]} 2024`, value: `${q.v.toFixed(0)} mm of rain`, note: `${((q.v / d3.sum(q.c.months)) * 100).toFixed(0)}% of its year` });
+  const info = (q: Cell) => { const tot = d3.sum(q.c.months);
+    return { label: `${q.c.city}, ${when(MON[q.m])}`, value: f(q.v), note: tot ? `${Math.round((q.v / tot) * 100)} in every 100 of its total` : undefined }; };
   bind(ctx, cells as any, info as any, (q: any) => q.m);
   const bS = ctx.button("Same scale", () => { shared = true; bS.setAttribute("aria-pressed", "true"); bO.setAttribute("aria-pressed", "false"); layout(dur(ctx, 700)); }, true);
   const bO = ctx.button("Each its own scale", () => { shared = false; bO.setAttribute("aria-pressed", "true"); bS.setAttribute("aria-pressed", "false"); layout(dur(ctx, 700)); }, false);
@@ -40,10 +41,11 @@ const render: ChartRender = (ctx) => {
   ctx.play(12, (m) => {
     cells.style("opacity", (q) => (q.m === m ? 1 : 0.2));
     const wettest = d.reduce((a, b) => (b.months[m] > a.months[m] ? b : a));
-    ctx.detail({ label: `${MON[m]} 2024`, value: `wettest: ${wettest.city}, ${wettest.months[m].toFixed(0)} mm`, note: d.map((c) => `${c.city} ${c.months[m].toFixed(0)}`).join(" · ") });
+    ctx.detail({ label: when(MON[m]), value: `highest: ${wettest.city}, ${f(wettest.months[m])}`, note: d.map((c) => `${c.city} ${f.short(c.months[m])}`).join(" · ") });
   }, MON);
-  const mum = d[0], peak = d3.maxIndex(mum.months), lon = d.find((c) => c.city === "London");
-  if (lon) ctx.detail({ label: `${mum.city}, ${MON[peak]} 2024`, value: `${mum.months[peak].toFixed(0)} mm`, note: `more than London's whole year (${Math.round(d3.sum(lon.months))} mm)` });
+  // the opening note: the biggest month against a whole year elsewhere (London in the example), only when it is true
+  const mum = d[0], peak = d3.maxIndex(mum.months), lon = d.find((c) => c.city === hint<string>(ctx, "compare")), lonTot = lon ? d3.sum(lon.months) : 0;
+  if (lon && mum.months[peak] > lonTot) ctx.detail({ label: `${mum.city}, ${when(MON[peak])}`, value: f(mum.months[peak]), note: `more than ${lon.city}'s whole year (${f(lonTot)})` });
   ctx.onEnter(() => {
     cells.attr("y", PH - pad.b).attr("height", 0).transition().duration(dur(ctx, 650)).delay((q) => d.indexOf(q.c) * 140 + q.m * 30).ease(d3.easeCubicOut)
       .attr("y", (q) => ys.get(q.c)!(q.v)).attr("height", (q) => Math.max(0.5, PH - pad.b - ys.get(q.c)!(q.v)));

@@ -1,13 +1,13 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Row = { age: string; men: number; women: number };
 type Data = Record<string, Row[]>;
 
 const render: ChartRender = (ctx) => {
   const data = ctx.data as Data;
-  const names = Object.keys(data);
+  const names = Object.keys(data), f = num(ctx, "men");
   let cur = names[0];
   const ages = data[cur].map((r) => r.age);
   const RH = 19, top = 40, mid = 300, gapW = 25, W = 600, H = top + ages.length * RH + 30, g = ctx.svg(W, H);
@@ -36,12 +36,12 @@ const render: ChartRender = (ctx) => {
     const ticks = x.ticks(3).filter((t) => t > 0);
     ticks.forEach((t) => [mid - gapW - x(t), mid + gapW + x(t)].forEach((px) => {
       axis.append("line").attr("x1", px).attr("x2", px).attr("y1", top).attr("y2", H - 24).style("stroke", "var(--grid)").attr("stroke-dasharray", "2 4");
-      axis.append("text").attr("class", "v").attr("x", px).attr("y", H - 10).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(`${t / 1e6}m`);
+      axis.append("text").attr("class", "v").attr("x", px).attr("y", H - 10).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(f.short(t));
     }));
     axis.lower();
   };
   draw();
-  const info = (i: number) => { const r = at(i); const tot = d3.sum(data[cur], (q) => q.men + q.women); return { label: `${cur}, ages ${r.age}`, value: `${ctx.fmt(r.men)} men · ${ctx.fmt(r.women)} women`, note: `${(((r.men + r.women) / tot) * 100).toFixed(1)}% of everyone` }; };
+  const info = (i: number) => { const r = at(i); const tot = d3.sum(data[cur], (q) => q.men + q.women); return { label: `${cur}, ages ${r.age}`, value: `${f.short(r.men)} men · ${f.short(r.women)} women`, note: `${(((r.men + r.women) / tot) * 100).toFixed(1)} of every 100 in ${cur}` }; };
   bind(ctx, row, (a) => info(ages.indexOf(a)), (a) => ages.indexOf(a));
   row.on("pointerenter.f", function () { row.style("opacity", 0.4); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));
   const btn = names.map((n) => ctx.button(n, () => {
