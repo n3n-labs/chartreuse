@@ -7,7 +7,8 @@ type Row = { country: string; women: number; men: number };
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as Row[]).slice();
   const gap = (r: Row) => r.women - r.men;
-  const RH = 28, top = 46, L = 112, R = 58, W = 600, H = top + d.length * RH + 26, g = ctx.svg(W, H);
+  const RH = 28, top = 46, L = 112, R = 58, W = ctx.width < 520 ? 340 : 600, // phones (docs/mobile.md): a 340-wide drawing
+    H = top + d.length * RH + 26, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain([50, 90]).range([L, W - R]);
   legend(ctx, g, ["Women", "Men"], L, 14, 90);
   g.append("text").attr("class", "lab").attr("x", W - 4).attr("y", 14).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text("gap, years");

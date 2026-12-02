@@ -12,7 +12,8 @@ const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ M
 const render: ChartRender = (ctx) => {
   const { year, rows } = ctx.data as Data;
   const groups = CONT.map((c, ci) => { const v = rows.filter((r) => r.continent === c); return { c, ci, v, med: d3.median(v, (r) => r.share)! }; }).sort((a, b) => b.med - a.med);
-  const W = 600, row = 52, T = 34, L = 118, R = 20, H = T + groups.length * row + 26, g = ctx.svg(W, H), rnd = rng(11);
+  const W = ctx.width < 520 ? 340 : 600, // phones (docs/mobile.md): a 340-wide drawing
+    row = 52, T = 34, L = 118, R = 20, H = T + groups.length * row + 26, g = ctx.svg(W, H), rnd = rng(11);
   const x = d3.scaleLinear().domain([0, 100]).range([L, W - R]);
   axisX(g, x, H - 18, 5, (v) => `${v}%`);
   g.append("g").selectAll("line").data([0, 25, 50, 75, 100]).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", T - 8).attr("y2", H - 28).style("stroke", "var(--grid)");

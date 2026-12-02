@@ -16,7 +16,8 @@ const render: ChartRender = (ctx) => {
     const inn = v.filter((r) => r.share >= q1 - k && r.share <= q3 + k);
     return { c, ci, n: v.length, q1, q2, q3, lo: inn[0].share, hi: inn[inn.length - 1].share, out: v.filter((r) => !inn.includes(r)) };
   }).sort((a, b) => b.q2 - a.q2);
-  const W = 600, row = 50, T = 30, L = 120, R = 22, H = T + groups.length * row + 30, g = ctx.svg(W, H);
+  const W = ctx.width < 520 ? 340 : 600, // phones (docs/mobile.md): a 340-wide drawing
+    row = 50, T = 30, L = 120, R = 22, H = T + groups.length * row + 30, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain([0, 100]).range([L, W - R]);
   axisX(g, x, H - 22, 5, (v) => `${v}%`);
   g.append("g").selectAll("line").data([0, 25, 50, 75, 100]).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", T - 10).attr("y2", H - 32).style("stroke", "var(--grid)");

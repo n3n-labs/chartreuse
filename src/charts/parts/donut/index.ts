@@ -7,7 +7,9 @@ type Data = { thenYear: number; nowYear: number; parts: Part[] };
 
 const render: ChartRender = (ctx) => {
   const { thenYear, nowYear, parts } = ctx.data as Data;
-  const W = 600, H = 350, cx = 300, cy = 182, R = 122, r0 = 74, pull = 14, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide drawing, the ring on top and one row per part under it instead of side labels
+  const narrow = ctx.width < 520, n = (ctx.data as Data).parts.length;
+  const W = narrow ? 340 : 600, H = narrow ? 272 + n * 24 : 350, cx = W / 2, cy = narrow ? 128 : 182, R = narrow ? 108 : 122, r0 = narrow ? 66 : 74, pull = narrow ? 10 : 14, g = ctx.svg(W, H);
   const hi = 0; // the part that matters: poultry
   let key: "then" | "now" = "now";
   const pie = d3.pie<Part>().sort(null).padAngle(0.012).value((p) => p[key]);
@@ -28,6 +30,15 @@ const render: ChartRender = (ctx) => {
   const labG = root.append("g");
   const drawLabels = () => {
     const tot = d3.sum(parts, (p) => p[key]);
+    if (narrow) {
+      const rowsG = labG.selectAll<SVGGElement, d3.PieArcDatum<Part>>("g").data(arcs, (a) => a.data.animal).join((en) => { const e = en.append("g"); e.append("rect"); e.append("text").attr("class", "lab n"); e.append("text").attr("class", "v p"); return e; })
+        .attr("transform", (_a, i) => `translate(${-W / 2 + 24},${R + 40 + i * 24})`);
+      rowsG.select("rect").attr("y", -10).attr("width", 12).attr("height", 12).attr("rx", 3).style("fill", (a) => (a.index === hi ? ctx.ink(0) : ctx.rest)).style("fill-opacity", (a) => (a.index === hi ? 1 : 1 - a.index * 0.13));
+      rowsG.select("text.n").attr("x", 20).style("font-weight", (a) => (a.index === hi ? 700 : 500)).text((a) => a.data.animal);
+      rowsG.select("text.p").attr("x", W - 48).attr("text-anchor", "end").style("font-size", "12px").style("fill", (a) => (a.index === hi ? ctx.ink(0) : "var(--fg)")).text((a) => `${(a.data[key] / tot * 100).toFixed(1)}%`);
+      const h = parts[hi][key] / tot; center.text(`${Math.round(h * 100)}%`); centerLab.text(`${parts[hi].animal.toLowerCase()}, ${key === "now" ? nowYear : thenYear}`);
+      return;
+    }
     const L = arcs.map((a) => { const m = mid(a), side = Math.sin(m) >= 0 ? 1 : -1; return { a, m, side, y: -Math.cos(m) * (R + 26), share: a.data[key] / tot }; });
     for (const s of [-1, 1]) { const col = L.filter((l) => l.side === s).sort((p, q) => p.y - q.y); for (let i = 1; i < col.length; i++) if (col[i].y - col[i - 1].y < 30) col[i].y = col[i - 1].y + 30; }
     const lab = labG.selectAll<SVGGElement, (typeof L)[number]>("g").data(L, (l) => l.a.data.animal).join((en) => { const e = en.append("g"); e.append("polyline"); e.append("text").attr("class", "lab n"); e.append("text").attr("class", "v p"); return e; });

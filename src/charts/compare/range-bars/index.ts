@@ -7,7 +7,8 @@ const day = d3.utcFormat("%e %b");
 
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as Row[]).slice().sort((a, b) => b.max - b.min - (a.max - a.min));
-  const RH = 30, top = 40, L = 96, R = 18, W = 600, H = top + d.length * RH + 26, g = ctx.svg(W, H);
+  const RH = 30, top = 40, L = 96, R = 18, W = ctx.width < 520 ? 340 : 600, // phones (docs/mobile.md): a 340-wide drawing
+    H = top + d.length * RH + 26, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain([-62, 50]).range([L, W - R]);
   // a cold-to-hot gradient in two inks, shared by every bar (userSpaceOnUse keeps colour tied to temperature)
   const id = `rb-${Math.random().toString(36).slice(2, 8)}`;
@@ -31,7 +32,7 @@ const render: ChartRender = (ctx) => {
   bind(ctx, row, info, (r) => d.indexOf(r));
   row.on("pointerenter.f", function () { row.style("opacity", 0.35); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));
   // key
-  const k = g.append("g").attr("transform", `translate(${L},14)`);
+  const k = g.append("g").attr("transform", `translate(${W < 600 ? 8 : L},14)`); // phones: the key starts at the left edge
   k.append("circle").attr("cx", 6).attr("cy", -4).attr("r", 5).style("fill", "var(--surface)").style("stroke", "var(--fg)").attr("stroke-width", 2);
   k.append("text").attr("class", "lab").attr("x", 16).style("font-size", "11px").text("year's mean");
   k.append("rect").attr("x", 110).attr("y", -9).attr("width", 40).attr("height", 10).attr("rx", 5).style("fill", `url(#${id})`);

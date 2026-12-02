@@ -7,12 +7,13 @@ const sup = (n: number) => String(n).split("").map((c) => "⁰¹²³⁴⁵⁶⁷
 const ERA = ["before 2000", "2000–2019", "2020 on"], era = (r: Row) => (+r.date.slice(0, 4) < 2000 ? 0 : +r.date.slice(0, 4) < 2020 ? 1 : 2), INK = [1, 2, 0];
 
 const render: ChartRender = (ctx) => {
-  const d = ctx.data as Row[], W = 600, L = 150, R = 50, RH = 21, top = 30, g = ctx.svg(W, top + d.length * RH + 34);
+  const d = ctx.data as Row[], W = ctx.width < 520 ? 340 : 600, // phones (docs/mobile.md): a 340-wide drawing
+    L = 150, R = 50, RH = 21, top = 30, g = ctx.svg(W, top + d.length * RH + 34);
   const log = d3.scaleLog().domain([1, 1e27]).range([L, W - R]), lin = d3.scaleLinear().domain([0, 1e27]).range([L, W - R]);
   let x: d3.ScaleLogarithmic<number, number> | d3.ScaleLinear<number, number> = log;
   const axis = g.append("g");
   const drawAxis = () => { axis.selectAll("*").remove();
-    const ticks = x === log ? d3.range(0, 28, 3).map((e) => 10 ** e) : [0, 2.5e26, 5e26, 7.5e26, 1e27];
+    const ticks = x === log ? d3.range(0, 28, W < 600 ? 6 : 3).map((e) => 10 ** e) : [0, 2.5e26, 5e26, 7.5e26, 1e27];
     const t = axis.selectAll("g").data(ticks).join("g").attr("transform", (v) => `translate(${x(Math.max(v, x === log ? 1 : 0))},0)`);
     t.append("line").attr("y1", top - 6).attr("y2", top + d.length * RH).style("stroke", "var(--grid)");
     t.append("text").attr("class", "v").attr("y", top - 10).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)")

@@ -17,7 +17,8 @@ const render: ChartRender = (ctx) => {
   let run = world.y2013;
   parts.forEach((r) => { const ch = r.y2023 - r.y2013; steps.push({ name: LINES[r.region] ?? [r.region], kind: "step", from: run, to: run + ch, row: r }); run += ch; });
   steps.push({ name: ["World", "2023"], kind: "total", from: 0, to: world.y2023 });
-  const W = 600, H = 360, L = 48, R = 8, top = 30, base = H - 52, g = ctx.svg(W, H);
+  const W = ctx.width < 520 ? 340 : 600, // phones (docs/mobile.md): a 340-wide drawing
+    H = 360, L = 48, R = 8, top = 30, base = H - 52, g = ctx.svg(W, H);
   const x = d3.scaleBand<number>().domain(d3.range(steps.length)).range([L, W - R]).padding(0.26);
   // the axis starts at 7 billion so the steps are visible; the zig-zag on the totals says so
   const y = d3.scaleLinear().domain([7.0e9, 8.2e9]).range([base, top]);

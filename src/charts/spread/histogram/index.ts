@@ -6,7 +6,8 @@ type Data = { from: string; to: string; magnitudes: number[] };
 
 const render: ChartRender = (ctx) => {
   const { magnitudes: m } = ctx.data as Data;
-  const W = 600, H = 330, L = 44, R = 16, T = 40, B = 34, g = ctx.svg(W, H);
+  const W = ctx.width < 520 ? 340 : 600, // phones (docs/mobile.md): a 340-wide drawing
+    H = 330, L = 44, R = 16, T = 40, B = 34, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain([2.45, 7.65]).range([L, W - R]);
   const bins = d3.bin().domain([2.45, 7.65]).thresholds(d3.range(2.45, 7.6, 0.1))(m);
   const y = d3.scaleLinear().domain([0, d3.max(bins, (b) => b.length)!]).nice().range([H - B, T]);

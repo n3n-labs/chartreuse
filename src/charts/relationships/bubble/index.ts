@@ -7,7 +7,8 @@ const CONT = ["Asia", "Africa", "Europe", "North America", "South America", "Oce
 
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as Row[]).slice().sort((a, b) => b.population - a.population); // big first, so small bubbles sit on top
-  const W = 600, H = 440, M = { t: 44, r: 18, b: 40, l: 40 }, g = ctx.svg(W, H);
+  const W = ctx.width < 520 ? 340 : 600, // phones (docs/mobile.md): a 340-wide drawing
+    H = 440, M = { t: W < 600 ? 60 : 44, r: 18, b: 40, l: 40 }, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain([0.5, 6.6]).range([M.l, W - M.r]);
   const y = d3.scaleLinear().domain([50, 87]).range([H - M.b, M.t]);
   const r = d3.scaleSqrt().domain([0, d[0].population]).range([0, 46]);
@@ -21,7 +22,7 @@ const render: ChartRender = (ctx) => {
   g.append("line").attr("x1", x(2.1)).attr("x2", x(2.1)).attr("y1", M.t).attr("y2", H - M.b).style("stroke", "var(--muted)").attr("stroke-dasharray", "2 4");
   g.append("text").attr("x", x(2.1) + 5).attr("y", H - M.b - 6).style("font-size", "10px").text("2.1: replacement level");
   // key
-  const leg = g.append("g").attr("transform", "translate(6,14)").selectAll("g").data(CONT).join("g").attr("transform", (_c, i) => `translate(${i * 98},0)`).style("cursor", "pointer");
+  const leg = g.append("g").attr("transform", "translate(6,14)").selectAll("g").data(CONT).join("g").attr("transform", (_c, i) => (W < 600 ? `translate(${(i % 3) * 110},${Math.floor(i / 3) * 17})` : `translate(${i * 98},0)`)).style("cursor", "pointer");
   leg.append("circle").attr("r", 5).attr("cx", 5).attr("cy", -4).style("fill", (_c, i) => ctx.ink(i));
   leg.append("text").attr("class", "lab").attr("x", 14).style("font-size", "11px").text((c) => c);
   const b = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (k) => x(k.fertility)).attr("cy", (k) => y(k.lifeExp)).attr("r", (k) => Math.max(2.2, r(k.population)))

@@ -19,7 +19,8 @@ const BANDS = [
 const render: ChartRender = (ctx) => {
   const { rows, year } = ctx.data as Data;
   const d = rows.slice().sort((a, b) => a.pm25 - b.pm25);
-  const RH = 26, top = 58, L = 112, R = 40, W = 600, H = top + d.length * RH + 26, g = ctx.svg(W, H);
+  const RH = 26, top = 58, L = 112, R = 40, W = ctx.width < 520 ? 340 : 600, // phones (docs/mobile.md): a 340-wide drawing
+    H = top + d.length * RH + 26, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain([0, 75]).range([L, W - R]);
   const band = (v: number) => BANDS.findIndex((b) => v >= b.from && v < b.to);
   // band key along the top: shade steps darker as the air gets dirtier

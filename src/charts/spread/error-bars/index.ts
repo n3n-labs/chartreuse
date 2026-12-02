@@ -8,7 +8,8 @@ const GROUPS = ["Early universe", "Distance ladder", "Other methods"];
 
 const render: ChartRender = (ctx) => {
   const rows = (ctx.data as Row[]).slice().sort((a, b) => b.date.localeCompare(a.date));
-  const W = 600, L = 168, R = 18, T = 64, rh = 13, H = T + rows.length * rh + 30, g = ctx.svg(W, H);
+  const W = ctx.width < 520 ? 340 : 600, // phones (docs/mobile.md): a 340-wide drawing
+    L = 168, R = 18, T = 64, rh = 13, H = T + rows.length * rh + 30, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain([58, 84]).range([L, W - R]);
   axisX(g, x, H - 18, 6, (v) => `${v}`);
   g.append("text").attr("class", "lab").attr("x", 0).attr("y", H - 6).style("font-size", "10px").text("H₀, km/s per megaparsec →");
