@@ -3,7 +3,7 @@
 > Use glyph creatures to show several measures per item at once: each item becomes a small creature whose body parts are its values, so outliers jump out as odd-looking animals.
 
 - Data type: Several measures per item (`relationships`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add glyph-creatures`, or registry item `/api/r/glyph-creatures.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add glyph-creatures`, or registry item `/api/r/glyph-creatures.json`
 - Example: **Saturn is the furriest planet: every hair is one of its 274 moons** (The planets and Pluto as creatures: size, moons, length of day and rings)
 - How to read it: Each creature is one world: its body grows with diameter (log scale), it has one hair per moon, longer legs for a longer day, and a halo if it has rings.
 

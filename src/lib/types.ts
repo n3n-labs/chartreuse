@@ -25,7 +25,7 @@ export type ChartMeta = {
   id: string;                    // kebab-case, unique, the folder name
   name: string;                  // "Dumbbell"
   family: FamilyId;
-  tier: "free" | "pro";           // free: MIT, in the open repo; pro: needs a licence key to install
+  tier: "free" | "pro";           // free: MIT, in the open repo; pro: $49 once, from the private repo buyers get access to (MIT once bought)
   summary: string;               // answer-first: "Use a dumbbell to show one change per item: before and after."
   title: string;                 // the example's claim, sentence case: "Life expectancy rose in every region since 1950"
   subtitle: string;              // what is measured, unit

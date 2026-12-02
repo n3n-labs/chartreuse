@@ -17,7 +17,7 @@ export function ChartPage() {
         <ChartFrame meta={m} key={m.id} />
         <aside className="side">
           <div className="getcode"><b>Get the code</b>
-            {m.tier === "pro" ? <><p>Included in <Link to="/pricing">Pro</Link>: install with your licence key.</p><code>npx chartreuse add {m.id}</code></>
+            {m.tier === "pro" ? <><p>Included in <Link to="/pricing">Pro</Link> ($49 once). Installs from your Pro access:</p><code>npx chartreuse add {m.id}</code></>
               : <><p>Free and open source (MIT). Installs as source you own.</p>
                 <button type="button" className="cr-chip" onClick={() => { navigator.clipboard?.writeText(`npx chartreuse add ${m.id}`); setCopied(true); sound.pop(2); }}>{copied ? "Copied" : `npx chartreuse add ${m.id}`}</button></>}
           </div>

@@ -3,7 +3,7 @@
 > Use one line in focus to tell one series' story against the crowd: the hero in ink, every other series in grey.
 
 - Data type: Values over time (`time`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add highlight-line`, or registry item `/api/r/highlight-line.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add highlight-line`, or registry item `/api/r/highlight-line.json`
 - Example: **South Korea's fertility rate fell from six children per woman to 0.72** (Births per woman, 1950 to 2023, South Korea against thirteen other countries and the world)
 - How to read it: The blue line is South Korea; grey lines are the others; the dashed line is the 2.1 that keeps a population steady.
 

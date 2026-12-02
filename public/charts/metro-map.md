@@ -3,7 +3,7 @@
 > Use a metro map to show journeys through stages: each item is a coloured line, each stage a station, and where two lines meet is an interchange.
 
 - Data type: Movement between stages (`flow`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add metro-map`, or registry item `/api/r/metro-map.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add metro-map`, or registry item `/api/r/metro-map.json`
 - Example: **Argentina rode the longest line of the 2022 World Cup, through two penalty shoot-outs** (2022 FIFA World Cup knockout stage, every match from the last 16 to the final)
 - How to read it: Each line is a team; every station is a match where two lines meet, and a line ends with a bar where its team went out.
 

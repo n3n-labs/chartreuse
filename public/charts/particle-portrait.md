@@ -3,7 +3,7 @@
 > Use a particle portrait when one dot per unit can draw a recognisable shape: the data itself paints the picture, then regroups to show the totals.
 
 - Data type: Values by place (`maps`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add particle-portrait`, or registry item `/api/r/particle-portrait.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add particle-portrait`, or registry item `/api/r/particle-portrait.json`
 - Example: **Draw the world with one dot per five million people and Asia takes three dots in five** (World population by country, 2023; each particle is five million people, placed inside its country)
 - How to read it: Each dot is five million people inside their country, coloured by continent; press Continents and the dots regroup into one pile each.
 

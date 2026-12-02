@@ -3,7 +3,7 @@
 > Use a scale journey to compare values across many orders of magnitude: the stops sit on a log line, and a slider zooms a plain linear view from one stop to the next.
 
 - Data type: One very big or small number (`scale`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add scale-journey`, or registry item `/api/r/scale-journey.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add scale-journey`, or registry item `/api/r/scale-journey.json`
 - Example: **The world's 8.1 billion people would fill about 844,000 Tuvalus** (Population of eight places, from Tuvalu to the whole world, 2024)
 - How to read it: The top line places every stop on a log scale; below, a plain linear scale zooms to the stop you choose, so everything smaller shrinks to a sliver.
 

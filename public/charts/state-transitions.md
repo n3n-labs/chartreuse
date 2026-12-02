@@ -3,7 +3,7 @@
 > Use a state-transition diagram to show a transition matrix as arrows: how likely each state is to lead to each other state next.
 
 - Data type: Movement between stages (`flow`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add state-transitions`, or registry item `/api/r/state-transitions.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add state-transitions`, or registry item `/api/r/state-transitions.json`
 - Example: **In Seattle, three dry days in four are followed by another dry day** (What tomorrow brings, given today's weather, Seattle–Tacoma airport, every day 2016–2025)
 - How to read it: Each circle is a kind of day, sized by how often it happened; an arrow's width is the chance the next day is the state it points to, and loops mean the weather stayed the same.
 

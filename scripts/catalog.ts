@@ -45,7 +45,7 @@ const md = (m: any) => `# ${m.name}
 > ${m.summary}
 
 - Data type: ${FAMILIES[m.family]} (\`${m.family}\`)
-- ${m.tier === "pro" ? "Pro (licence key needed to install the code)" : "Free (MIT)"}: install with \`npx chartreuse add ${m.id}\`, or registry item \`/${m.tier === "pro" ? "api/" : ""}r/${m.id}.json\`
+- ${m.tier === "pro" ? "Pro ($49 once; the code comes from the private repo buyers get access to)" : "Free (MIT)"}: install with \`npx chartreuse add ${m.id}\`, or registry item \`/${m.tier === "pro" ? "api/" : ""}r/${m.id}.json\`
 - Example: **${m.title}** (${m.subtitle})
 - How to read it: ${m.howToRead}
 
@@ -90,9 +90,9 @@ function main() {
 How to choose a chart: decide what data you have first (${FAMS.map((f) => `${f.name.toLowerCase()} (\`${f.id}\`)`).join(", ")}), then read the "use it when / avoid it when" of each chart in that type. Every chart has a Markdown page, a manifest (JSON) and example data.
 
 ## Use the code
-${ok.filter((m) => m.tier === "free").length} charts are free (MIT); ${ok.filter((m) => m.tier === "pro").length} marked (Pro) need a licence key ([pricing](/pricing)). Charts install as source into the project, with no runtime package:
-- CLI: \`npx chartreuse add <id>\` (Pro: \`npx chartreuse login <key>\` or env \`CHARTREUSE_KEY\`)
-- Registry (shadcn format): [/r/index.json](/r/index.json) lists every item; free items at \`/r/<id>.json\`, Pro at \`/api/r/<id>.json\` with \`Authorization: Bearer <key>\`
+${ok.filter((m) => m.tier === "free").length} charts are free (MIT); ${ok.filter((m) => m.tier === "pro").length} marked (Pro) come with Pro, $49 once ([pricing](/pricing)), which gives your GitHub account access to the private repo; Pro code is MIT once bought. Charts install as source into the project, with no runtime package:
+- CLI: \`npx chartreuse add <id>\` (Pro charts use your GitHub login: \`gh auth login\` or env \`GITHUB_TOKEN\`)
+- Registry (shadcn format): [/r/index.json](/r/index.json) lists every item; free items at \`/r/<id>.json\`; Pro items in the private GitHub repo named in the index
 - MCP server: tools suggest_charts, get_chart, get_example_data, get_code
 - Draw one: \`mount(el, render, { meta, data })\` from \`chartreuse/lib/mount\`, styles in \`chartreuse/chartreuse.css\`
 

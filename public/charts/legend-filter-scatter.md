@@ -3,7 +3,7 @@
 > Use filter chips on a scatter when several groups overlap: each chip is both the legend and a switch that takes its group in or out.
 
 - Data type: Several measures per item (`relationships`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add legend-filter-scatter`, or registry item `/api/r/legend-filter-scatter.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add legend-filter-scatter`, or registry item `/api/r/legend-filter-scatter.json`
 - Example: **Transits catch planets that race round their stars in days; radial velocity reaches slower giants** (3,052 confirmed exoplanets with a measured mass: orbital period (days) and mass (Earths), by discovery method)
 - How to read it: Each dot is a planet: further right takes longer to orbit, higher is heavier; switch methods off and on with the chips under the chart.
 

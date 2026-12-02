@@ -3,7 +3,7 @@
 > Use rain gauges to show amounts that accumulate, like rainfall or savings: drops fall into a cylinder per item until the water reaches its value.
 
 - Data type: Values per item (`compare`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add rain-gauge`, or registry item `/api/r/rain-gauge.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add rain-gauge`, or registry item `/api/r/rain-gauge.json`
 - Example: **Colombia gets about 180 times as much rain as Egypt** (Average precipitation in depth, mm per year)
 - How to read it: Each cylinder is one country, filled to the depth of rain and snow it gets in an average year; the marks are every 500 mm.
 

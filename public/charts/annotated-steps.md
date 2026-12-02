@@ -3,7 +3,7 @@
 > Use annotated steps when the captions lead: each caption slides a highlight to the stretch of data it talks about.
 
 - Data type: Values over time (`time`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add annotated-steps`, or registry item `/api/r/annotated-steps.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add annotated-steps`, or registry item `/api/r/annotated-steps.json`
 - Example: **Solar panels cost a thousandth of what they did in 1975** (Price of solar photovoltaic modules, US dollars per watt, adjusted for inflation (2024 dollars), log scale, 1975 to 2025)
 - How to read it: Step through the captions with Next; the shaded band and the bright stretch of line move to the years each caption describes.
 

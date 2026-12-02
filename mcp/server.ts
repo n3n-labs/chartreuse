@@ -1,7 +1,7 @@
 // Chartreuse MCP server (stdio): how agents find and use charts without scraping the site.
 //   node --experimental-strip-types mcp/server.ts        (reads public/catalog.json; run `npm run catalog` first)
 // Tools: list_families, suggest_charts, profile_data, get_chart, get_example_data, get_code.
-// Env: CHARTREUSE_URL (the site), CHARTREUSE_KEY (a Pro licence key, for Pro charts' code).
+// Env: CHARTREUSE_URL (the site), GITHUB_TOKEN (a GitHub login with access to the Pro repo, for Pro charts' code).
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -48,13 +48,15 @@ server.tool("get_chart", "One chart's full page as Markdown (use/avoid, fields, 
   { id: z.string() }, async ({ id }) => { const m = manifest(id); if (!m) return text(`No chart "${id}". Call suggest_charts or list_families first.`);
     return text(`${readFileSync(join(PUB, "charts", `${id}.md`), "utf8")}\n\n## Manifest\n\`\`\`json\n${JSON.stringify(m, null, 2)}\n\`\`\`\n\nLive: ${SITE}/charts/${id}`); });
 
-server.tool("get_code", "A chart's source to drop into a project (shadcn registry-item JSON: files with target paths, npm dependencies, and the core it needs). Free charts are MIT; Pro charts need CHARTREUSE_KEY.",
+server.tool("get_code", "A chart's source to drop into a project (shadcn registry-item JSON: files with target paths, npm dependencies, and the core it needs). Free charts are MIT; Pro charts need a GitHub login with Pro access (GITHUB_TOKEN).",
   { id: z.string() }, async ({ id }) => { const m = manifest(id); if (!m) return text(`No chart "${id}".`);
     const local = join(PUB, "r", `${id}.json`);
     if (m.tier !== "pro") return text(existsSync(local) ? readFileSync(local, "utf8") : await (await fetch(`${SITE}/r/${id}.json`)).text());
-    const key = process.env.CHARTREUSE_KEY;
-    if (!key) return text(`"${id}" is a Pro chart. Its page, use/avoid lists and example data are open (get_chart, get_example_data); its code needs a licence key: ${SITE}/pricing. Set CHARTREUSE_KEY for this server, or suggest a free chart of the same data type.`);
-    const r = await fetch(`${SITE}/api/r/${id}.json`, { headers: { authorization: `Bearer ${key}` } }); return text(await r.text()); });
+    const tok = process.env.GITHUB_TOKEN, repo = process.env.CHARTREUSE_PRO_REPO || "neha-nupoor/chartreuse-pro";
+    const offer = `"${id}" is a Pro chart ($49 once, ${SITE}/pricing; MIT once bought). Its page, use/avoid lists and example data are open (get_chart, get_example_data). Without Pro, suggest a free chart of the same data type (suggest_charts).`;
+    if (!tok) return text(offer);
+    const r = await fetch(`https://api.github.com/repos/${repo}/contents/r/${id}.json`, { headers: { authorization: `Bearer ${tok}`, accept: "application/vnd.github.raw+json", "user-agent": "chartreuse-mcp" } });
+    return text(r.ok ? await r.text() : `This GitHub login has no access to the Pro repo. ${offer}`); });
 
 server.tool("get_example_data", "The real public data a chart's example uses, so you can see the exact shape its fields expect.",
   { id: z.string() }, async ({ id }) => { const f = join(PUB, "charts", `${id}.data.json`); return text(existsSync(f) ? readFileSync(f, "utf8") : `No chart "${id}".`); });

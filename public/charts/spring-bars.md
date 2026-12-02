@@ -3,7 +3,7 @@
 > Use spring bars for a bar chart with bounce: each bar is a spring pulled from a wall to its value, overshooting and settling as it arrives.
 
 - Data type: Values per item (`compare`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add spring-bars`, or registry item `/api/r/spring-bars.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add spring-bars`, or registry item `/api/r/spring-bars.json`
 - Example: **Monitored wildlife populations shrank by 73% on average since 1970** (Living Planet Index, average change in population size since 1970, %, 2022)
 - How to read it: Each spring is pulled from the 1970 wall to the average change in one region's or habitat's monitored populations; longer springs are steeper declines.
 

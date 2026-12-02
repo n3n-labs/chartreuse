@@ -1,23 +1,8 @@
-# One Cloudflare Worker serves the site (static assets from dist/) and the Pro licence API (/api/*).
+# The site is static: Cloudflare serves dist/ with no Worker code. Pro code lives in a private GitHub repo, not here.
 # Not deployed yet. Launch steps: docs/launch.md.
 name = "chartreuse"
-main = "worker/handler.ts"
 compatibility_date = "2026-11-01"
 
 [assets]
 directory = "./dist"
 not_found_handling = "single-page-application"
-run_worker_first = ["/api/*"]
-
-[[r2_buckets]]
-binding = "PRO"
-bucket_name = "chartreuse-pro"        # private; holds dist-pro/r/*.json
-
-[[kv_namespaces]]
-binding = "KV"
-id = "REPLACE_WITH_KV_ID"             # wrangler kv namespace create chartreuse
-
-[vars]
-POLAR_API = "https://api.polar.sh"
-DAILY_LIMIT = "1000"
-# secrets (wrangler secret put): POLAR_TOKEN, POLAR_ORG_ID, POLAR_BENEFIT_ID

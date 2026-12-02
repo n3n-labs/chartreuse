@@ -3,7 +3,7 @@
 > Use a map with a year slider to play a choropleth through time, so the spread of a change across countries can be watched.
 
 - Data type: Values by place (`maps`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add map-year-slider`, or registry item `/api/r/map-year-slider.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add map-year-slider`, or registry item `/api/r/map-year-slider.json`
 - Example: **Countries where one adult in five is obese rose from 17 to 122 since 1990** (Share of adults (18+) with obesity, BMI 30 or more, by country, 1990–2022, %)
 - How to read it: Darker countries have more adults with obesity; press Play to watch the shades deepen from 1990 to 2022.
 

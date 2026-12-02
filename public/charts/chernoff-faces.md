@@ -3,7 +3,7 @@
 > Use Chernoff faces to show three or four measures per item as features of a face, for a quick, human read of which items are alike and which stand out; fun, not exact.
 
 - Data type: Several measures per item (`relationships`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add chernoff-faces`, or registry item `/api/r/chernoff-faces.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add chernoff-faces`, or registry item `/api/r/chernoff-faces.json`
 - Example: **Costa Rica smiles almost as wide as Finland on half the income** (Happiness (0–10 life evaluation), life expectancy and GDP per person (PPP) for 12 countries)
 - How to read it: Each face is one country: a wider smile is a higher happiness score, bigger eyes a longer life expectancy and a wider face a higher GDP per person (log scale).
 

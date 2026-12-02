@@ -3,7 +3,7 @@
 > Use a quote wall to show many short quotes at once, each card sized by a measure and coloured by its source or theme.
 
 - Data type: Words and text (`text`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add quote-wall`, or registry item `/api/r/quote-wall.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add quote-wall`, or registry item `/api/r/quote-wall.json`
 - Example: **Project Gutenberg's most downloaded book opens: “It is a truth universally acknowledged”** (Opening sentences of twelve of Project Gutenberg's most downloaded novels; text size shows downloads in the last 30 days)
 - How to read it: Each card is one novel's first sentence; bigger type means more downloads, and the colour says when the author was born.
 

@@ -3,7 +3,7 @@
 > Use a latitude strip to total a map's values in bands of latitude, drawn beside the map at the same heights.
 
 - Data type: Values by place (`maps`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add latitude-strip`, or registry item `/api/r/latitude-strip.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add latitude-strip`, or registry item `/api/r/latitude-strip.json`
 - Example: **Nearly one in four of 2025's strong earthquakes struck at 50–55°N, after the Kamchatka giant** (Earthquakes of magnitude 5 or more, 2025, counted in 5° bands of latitude)
 - How to read it: Each dot is a quake; the bars on the right count the quakes in each 5° band, level with that band on the map.
 

@@ -3,7 +3,7 @@
 > Use highlighted text to show a passage in full with words or phrases marked by category, so readers see both the pattern and the words themselves.
 
 - Data type: Words and text (`text`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add highlighted-text`, or registry item `/api/r/highlighted-text.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add highlighted-text`, or registry item `/api/r/highlighted-text.json`
 - Example: **Lincoln's Gettysburg Address says "we" ten times and "here" eight** (The Bliss copy of the Gettysburg Address (1863), 272 words, five groups of words highlighted)
 - How to read it: Each highlighted word belongs to one group, shown in the bars above; click a group or play to see it alone.
 

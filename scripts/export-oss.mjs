@@ -10,7 +10,7 @@ if (existsSync(out) && readdirSync(out).some((f) => f !== ".git")) { console.err
 const pro = new Set();
 for (const f of execFileSync("git", ["ls-files", "src/charts"], { encoding: "utf8" }).split("\n").filter((f) => f.endsWith("meta.json")))
   if (JSON.parse(readFileSync(f, "utf8")).tier === "pro") pro.add(dirname(f) + "/");
-const skip = (f) => [...pro].some((d) => f.startsWith(d)) || /^(docs\/|LICENSE-PRO|qa\/pages)/.test(f);
+const skip = (f) => [...pro].some((d) => f.startsWith(d)) || /^(docs\/|qa\/pages)/.test(f);
 let n = 0;
 for (const f of execFileSync("git", ["ls-files"], { encoding: "utf8" }).split("\n").filter(Boolean)) {
   if (skip(f)) continue; mkdirSync(dirname(join(out, f)), { recursive: true }); copyFileSync(f, join(out, f)); n++;

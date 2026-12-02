@@ -3,7 +3,7 @@
 > Use a radial tree to fit a wide hierarchy (dozens to a few hundred leaves) into a square, with the root in the centre and the leaves around the rim.
 
 - Data type: Groups within groups (`hierarchy`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add radial-tree`, or registry item `/api/r/radial-tree.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add radial-tree`, or registry item `/api/r/radial-tree.json`
 - Example: **The weasel family outnumbers the cats and the dogs: 70 species against 46 and 39** (Living carnivores (order Carnivora): 16 families and their 128 genera; dot size is the number of species in each genus)
 - How to read it: Branches run from the order in the centre to each family, then out to its genera around the rim; blue is the dog-like half, orange the cat-like half.
 

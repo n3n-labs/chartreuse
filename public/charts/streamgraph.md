@@ -3,7 +3,7 @@
 > Use a streamgraph to show the rise and fall of several parts over a long time, when the overall shape matters more than exact values.
 
 - Data type: Values over time (`time`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add streamgraph`, or registry item `/api/r/streamgraph.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add streamgraph`, or registry item `/api/r/streamgraph.json`
 - Example: **Chicken overtook pork in 2016 as the world's most produced meat** (Global meat production by animal, million tonnes, 1961 to 2024)
 - How to read it: Each stream is one kind of meat; its thickness in a year is how much the world produced.
 

@@ -3,7 +3,7 @@
 > Use dice odds to set real outcomes beside the odds of pure chance, and let readers roll their own to feel how close luck gets.
 
 - Data type: Many values of one measure (`spread`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add dice-odds`, or registry item `/api/r/dice-odds.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add dice-odds`, or registry item `/api/r/dice-odds.json`
 - Example: **Weldon's 26,306 throws of 12 dice showed 5s and 6s a little more often than fair dice would** (Share of throws by how many of the 12 dice showed a 5 or a 6; Weldon's 1894 experiment against fair-dice odds)
 - How to read it: Each bar is the share of Weldon's throws with that many 5s or 6s; the black line is what fair dice would give; roll your own to add orange dots.
 

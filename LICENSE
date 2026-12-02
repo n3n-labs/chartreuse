@@ -15,5 +15,5 @@ WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEM
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
 OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-This licence covers the core (src/lib) and every chart whose meta.json says "tier": "free". Charts marked
-"tier": "pro" are covered by LICENSE-PRO.md. Example data keeps its own licence, named in each chart's meta.json.
+This licence covers the core and every chart. Charts marked "tier": "pro" are sold through access to a private
+repository; once bought they are MIT too. Example data keeps its own licence, named in each chart's meta.json.

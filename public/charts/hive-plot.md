@@ -3,7 +3,7 @@
 > Use a hive plot to show a network whose nodes fall into a few types: each type gets an axis, so the layout is fixed and comparable rather than a hairball.
 
 - Data type: Movement between stages (`flow`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add hive-plot`, or registry item `/api/r/hive-plot.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add hive-plot`, or registry item `/api/r/hive-plot.json`
 - Example: **D3's 30 modules rest on ten that need no other module** (Dependencies between the modules of D3 7.9.0, from each module's package.json)
 - How to read it: Each axis holds one role (uses others, both, or only used); a curve joins a module to a module it depends on, coloured by the one that depends.
 

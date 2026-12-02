@@ -3,13 +3,14 @@
 //   public/r/index.json     every item: name, tier, data type, title (free and Pro; Pro items list but carry no code)
 //   public/r/core.json      the runtime every chart needs (lib/*, mount, chartreuse.css), MIT
 //   public/r/<id>.json      free charts, MIT
-//   dist-pro/r/<id>.json    Pro charts: never in public/; uploaded to the private R2 bucket the licence Worker serves
+//   dist-pro/r/<id>.json    Pro charts: never in public/; committed to the private repo buyers get access to (CHARTREUSE_PRO_REPO)
 // The base address in registryDependencies comes from CHARTREUSE_SITE (set it to the real domain when building for launch).
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname, SRC = join(ROOT, "src");
 const SITE = (process.env.CHARTREUSE_SITE || "http://127.0.0.1:5274").replace(/\/$/, "");
+const PRO_REPO = process.env.CHARTREUSE_PRO_REPO || "neha-nupoor/chartreuse-pro";
 const PUB = join(ROOT, "public", "r"), PRO = join(ROOT, "dist-pro", "r");
 const SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const PKG = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
@@ -48,12 +49,12 @@ for (const fam of readdirSync(join(SRC, "charts")).sort()) for (const id of read
     dependencies: deps, registryDependencies: [`${SITE}/r/core.json`],
     files: [file(`chartreuse/charts/${id}/index.ts`, code), file(`chartreuse/charts/${id}/meta.json`, readFileSync(join(dir, "meta.json"), "utf8")),
       file(`chartreuse/charts/${id}/data.json`, readFileSync(join(dir, "data.json"), "utf8"))],
-    meta: { tier: meta.tier, family: meta.family, license: meta.tier === "pro" ? "Chartreuse Pro licence" : "MIT", data: meta.source } };
+    meta: { tier: meta.tier, family: meta.family, license: "MIT", data: meta.source } };
   writeFileSync(join(meta.tier === "pro" ? PRO : PUB, `${id}.json`), JSON.stringify(item, null, 2));
   meta.tier === "pro" ? pro++ : free++;
   index.push({ name: id, title: meta.name, tier: meta.tier, family: meta.family, description: meta.summary,
-    url: meta.tier === "pro" ? `${SITE}/api/r/${id}.json` : `${SITE}/r/${id}.json` });
+    url: meta.tier === "pro" ? `https://api.github.com/repos/${PRO_REPO}/contents/r/${id}.json` : `${SITE}/r/${id}.json` });
 }
 writeFileSync(join(PUB, "index.json"), JSON.stringify({ name: "chartreuse", homepage: SITE, core: `${SITE}/r/core.json`,
-  pro: "Pro items need a licence key: send it as 'Authorization: Bearer <key>' to the url listed.", items: index }, null, 2));
+  pro: `Pro items live in the private repo ${PRO_REPO}; buying Pro ($49 once, ${SITE}/pricing) gives your GitHub account access. Fetch the url with a GitHub token and 'Accept: application/vnd.github.raw+json'.`, items: index }, null, 2));
 console.log(`registry: ${free} free in public/r, ${pro} Pro in dist-pro/r, core ${(JSON.stringify(core).length / 1024).toFixed(0)} KB · base ${SITE}`);

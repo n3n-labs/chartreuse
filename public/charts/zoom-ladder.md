@@ -3,7 +3,7 @@
 > Use a zoom ladder, after Powers of Ten, to walk a reader across many orders of magnitude one familiar thing at a time, each about ten times bigger than the last.
 
 - Data type: One very big or small number (`scale`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add zoom-ladder`, or registry item `/api/r/zoom-ladder.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add zoom-ladder`, or registry item `/api/r/zoom-ladder.json`
 - Example: **From a water molecule to the visible universe is a climb of more than 36 powers of ten** (Lengths of 30 things, from 280 picometres to 870 yottametres, in metres)
 - How to read it: The window zooms so each thing fills it; the ladder on the right lists every rung, smallest at the bottom, with its power of ten.
 

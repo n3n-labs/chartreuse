@@ -3,7 +3,7 @@
 > Use a flow field to turn point data into a texture: thousands of strokes follow a current that swirls around each data point, so clusters become storms you can see from across a room.
 
 - Data type: Values by place (`maps`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add flow-field`, or registry item `/api/r/flow-field.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add flow-field`, or registry item `/api/r/flow-field.json`
 - Example: **Most of 2025's 145 strongest earthquakes struck around the rim of the Pacific** (Earthquakes of magnitude 6 or more, 2025; strokes swirl around each quake, wider and brighter for bigger ones)
 - How to read it: Each orange dot is one earthquake; the strokes around it bend into a whirl whose size grows with its magnitude, and quiet areas keep a calm drift.
 

@@ -3,7 +3,7 @@
 > Use one bar in colour when the title is about a single item: grey out the rest so the eye goes straight to it.
 
 - Data type: Values per item (`compare`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add highlight-bar`, or registry item `/api/r/highlight-bar.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add highlight-bar`, or registry item `/api/r/highlight-bar.json`
 - Example: **India eats less meat per person than any other G20 country** (Meat available for consumption, kilograms per person per year, G20 countries, 2024)
 - How to read it: Each bar is a country; only India is in colour, and the note says what its 8 kilograms a year means.
 

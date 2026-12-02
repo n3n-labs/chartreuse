@@ -3,7 +3,7 @@
 > Use route lines to draw paths across a map in the order they happened, when the journey itself is the data.
 
 - Data type: Values by place (`maps`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add route-lines`, or registry item `/api/r/route-lines.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add route-lines`, or registry item `/api/r/route-lines.json`
 - Example: **Three storms of 2025's Atlantic hurricane season reached category 5** (Tracks of all 13 named storms, 2025 Atlantic season, every six hours; thicker lines for stronger storms)
 - How to read it: Each line is one storm's path; the thickest lines reached category 5, and the ringed dots mark where each of those peaked.
 

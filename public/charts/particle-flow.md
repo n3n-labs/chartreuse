@@ -3,7 +3,7 @@
 > Use a particle flow to show units moving between states, so readers see both the routes and how many take each one.
 
 - Data type: Movement between stages (`flow`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add particle-flow`, or registry item `/api/r/particle-flow.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add particle-flow`, or registry item `/api/r/particle-flow.json`
 - Example: **Of every 100 units of sunlight reaching Earth, 29 bounce straight back to space** (Earth's energy budget, global average, percent of incoming sunlight)
 - How to read it: Each dot is 1% of the sunlight arriving at the top of the atmosphere; it turns from sunlight to heat where it is absorbed, then rises back to space.
 

@@ -3,7 +3,7 @@
 > Use country silhouettes to draw each country's real outline scaled to a value, side by side, so the amounts carry the shapes people know.
 
 - Data type: Values by place (`maps`)
-- Pro (licence key needed to install the code): install with `npx chartreuse add country-silhouettes`, or registry item `/api/r/country-silhouettes.json`
+- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add country-silhouettes`, or registry item `/api/r/country-silhouettes.json`
 - Example: **Brazil grows almost a third of the world's coffee** (Green coffee beans produced in 2023, tonnes; the eight biggest growers)
 - How to read it: Each outline's area is the coffee that country grew; switch to land to see how small Vietnam is for its harvest.
 
