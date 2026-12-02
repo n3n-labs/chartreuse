@@ -14,6 +14,7 @@
     { "name": "value", "type": "number", "description": "a country's CO2 emissions, million tonnes", "unit": "million tonnes", "format": "decimal" },
     { "name": "children", "type": "id", "description": "a continent's countries" }
   ],
+  "hints": { "noun": "countries" },
   "interactions": ["click a continent to zoom in; click outside to zoom out", "hover or tap any circle to read its emissions and share", "Play visits each continent, then the world"],
   "motion": "Continents open first, then their countries pop in; zooming flies smoothly between views.",
   "sound": "A chime when the pack settles; a whoosh on every zoom; a pop on hover pitched by continent.",

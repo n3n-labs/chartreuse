@@ -15,6 +15,7 @@
     { "name": "people", "type": "number", "description": "population", "unit": "people", "format": "count" },
     { "name": "year", "type": "year", "description": "the year measured" }
   ],
+  "hints": { "noun": "countries" },
   "interactions": ["hover or tap a country to read its population and shares", "hover or tap a continent's ring for its total", "Play steps through the continents"],
   "motion": "Continents open like bubbles one after another, then their countries pop in, biggest first.",
   "sound": "A pop as each continent opens, pitched by continent; a pop on hover.",

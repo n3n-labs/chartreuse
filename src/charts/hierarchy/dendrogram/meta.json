@@ -15,6 +15,7 @@
     { "name": "height", "type": "number", "description": "an inner node: the average distance between the two groups it joins", "unit": "°C", "format": "decimal", "fixed": true },
     { "name": "children", "type": "id", "description": "an inner node's two subtrees" }
   ],
+  "hints": { "pivot": 15, "noun": "cities", "period": "2024" },
   "interactions": ["hover or tap a city to read its months and its closest twin", "hover a join to read who merges there and how far apart they are", "Play cuts the tree into 2 to 6 groups"],
   "motion": "Branches grow from the cities back towards the root, in the order the clustering merged them.",
   "sound": "Soft ticks as the tree grows; a pop on hover, warmer cities higher; a tick per cut while playing.",
