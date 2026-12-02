@@ -12,7 +12,8 @@ import { dirname, join } from "node:path";
 
 import { SITE, ghToken, PRO_HELP } from "./pro.mjs";
 import { theme } from "./theme.mjs";
-const [cmd, ...rest] = process.argv.slice(2);
+import { takeVia, runTracked } from "./telemetry.mjs"; // anonymous usage counts; off with CHARTREUSE_TELEMETRY=0 (README "Telemetry")
+const [cmd, ...rest] = takeVia(process.argv.slice(2));
 const flags = Object.fromEntries(rest.filter((a) => a.startsWith("--")).map((a) => { const [k, v] = a.slice(2).split("="); return [k, v ?? true]; }));
 const args = rest.filter((a, i) => !a.startsWith("--") && !(rest[i - 1] === "--dir" || rest[i - 1] === "--type"));
 if (rest.includes("--dir")) flags.dir = rest[rest.indexOf("--dir") + 1];
@@ -33,7 +34,7 @@ async function list() {
 async function add() {
   if (!args.length) die("Name at least one chart: npx chartreuse add dumbbell");
   const { items, core } = await index(), byName = new Map(items.map((i) => [i.name, i])), root = flags.dir || ".";
-  const deps = new Set(), written = [];
+  const deps = new Set(), written = [], added = [], blocked = [];
   const install = (item) => { for (const f of item.files) { const p = join(root, f.target);
       if (existsSync(p) && !flags.overwrite) { console.log(`  kept ${p} (exists; --overwrite to replace)`); continue; }
       mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, f.content); written.push(p); }
@@ -42,12 +43,13 @@ async function add() {
   for (const name of args) {
     const it = byName.get(name); if (!it) { console.error(`No chart "${name}". See: npx chartreuse list`); continue; }
     const tok = it.tier === "pro" ? ghToken() : "";
-    if (it.tier === "pro" && !tok) { console.error(`"${name}" is a Pro chart. ${PRO_HELP}`); continue; }
-    try { install(await get(it.url, tok)); console.log(`added ${name}`); } catch (e) { console.error(`${name}: ${e.message}`); }
+    if (it.tier === "pro" && !tok) { console.error(`"${name}" is a Pro chart. ${PRO_HELP}`); blocked.push({ id: name, tier: "pro", reason: "no_github_login" }); continue; }
+    try { install(await get(it.url, tok)); console.log(`added ${name}`); added.push({ id: name, tier: it.tier }); } catch (e) { console.error(`${name}: ${e.message}`); blocked.push({ id: name, tier: it.tier, reason: it.tier === "pro" ? "no_pro_access" : "error" }); }
   }
   written.forEach((p) => console.log(`  wrote ${p}`));
   if (deps.size) console.log(`\nInstall: npm i ${[...deps].join(" ")}`);
   if (written.length) console.log(`\nUse it:\n  import "./chartreuse/chartreuse.css";\n  import { mount } from "./chartreuse/lib/mount";\n  import render from "./chartreuse/charts/${args[0]}/index";\n  import meta from "./chartreuse/charts/${args[0]}/meta.json";\n  import data from "./chartreuse/charts/${args[0]}/data.json";   // swap in your rows, same fields\n  mount(document.getElementById("chart"), render, { meta, data });`);
+  return { added, blocked };
 }
 
 // The MCP server: the bundled build in the package (dist-node/), or the TypeScript source when run inside the repo.
@@ -56,7 +58,7 @@ async function mcp() {
   await import(existsSync(built) ? built.href : new URL("../mcp/server.ts", import.meta.url).href);
 }
 
-const render = () => import("./render.mjs").then((m) => m.render(rest)).catch((e) => die(e.quiet ? e.message : e.stack || e.message));
+const render = () => import("./render.mjs").then((m) => m.render(rest));
 const run = { list, add, render, mcp, theme: () => theme(rest) }[cmd];
 if (!run) console.log("chartreuse list [--type <data type>] [--free | --pro]\nchartreuse add <names…> [--dir src] [--overwrite]\nchartreuse render <name> [--format mp4|png] [--size 1080x1920] (--help)\nchartreuse theme --preset <name> | --from \"#hex,#hex\" (Pro)\nchartreuse mcp   (MCP server on stdio)\nCharts with motion and sound, by data type. " + SITE);
-else run().catch((e) => die(e.message));
+else runTracked(cmd, rest, run).catch((e) => die(cmd === "render" && !e.quiet ? e.stack || e.message : e.message));

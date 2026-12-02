@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { sound } from "../lib/sound";
 import { CHARTS, byId } from "../lib/registry";
 import { FAMILIES } from "../lib/types";
 import { ChartFrame } from "../components/ChartFrame";
+import { track, chartProps } from "../lib/track";
 
 export function ChartPage() {
   const { id = "" } = useParams(); const m = byId.get(id); const [copied, setCopied] = useState(false);
+  useEffect(() => { if (m) track("chart.viewed", chartProps(m)); else track("chart.not_found", { chart_id: id }); }, [id]);
   if (!m) return <main className="wrap page-h"><h1>No chart called "{id}"</h1><p><Link to="/charts">See all charts</Link></p></main>;
   const fam = FAMILIES.find((f) => f.id === m.family)!, same = CHARTS.filter((c) => c.family === m.family && c.id !== m.id).slice(0, 12);
   const spec = { chart: m.id, data: `/charts/${m.id}.data.json`, title: m.title, subtitle: m.subtitle, fields: m.fields.map((f) => f.name) };
@@ -19,7 +21,7 @@ export function ChartPage() {
           <div className="getcode"><b>Get the code</b>
             {m.tier === "pro" ? <><p>Included in <Link to="/pricing">Pro</Link> ($49 once). Installs from your Pro access:</p><code>npx chartreuse add {m.id}</code></>
               : <><p>Free and open source (MIT). Installs as source you own.</p>
-                <button type="button" className="cr-chip" onClick={() => { navigator.clipboard?.writeText(`npx chartreuse add ${m.id}`); setCopied(true); sound.pop(2); }}>{copied ? "Copied" : `npx chartreuse add ${m.id}`}</button></>}
+                <button type="button" className="cr-chip" onClick={() => { navigator.clipboard?.writeText(`npx chartreuse add ${m.id}`); setCopied(true); sound.pop(2); track("code.copied", { ...chartProps(m), surface: "chart_page" }); }}>{copied ? "Copied" : `npx chartreuse add ${m.id}`}</button></>}
           </div>
           <div><b>Use it when</b><ul>{m.useWhen.map((u) => <li key={u}>{u}</li>)}</ul></div>
           <div><b>Avoid it when</b><ul>{m.avoidWhen.map((u) => <li key={u}>{u}</li>)}</ul></div>

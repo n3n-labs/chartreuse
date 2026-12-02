@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CHARTS } from "../lib/registry";
 import { ChartFrame } from "../components/ChartFrame";
 import { sound } from "../lib/sound";
+import { track, checkoutUrl } from "../lib/track";
 
 // One price, paid once, through Polar (merchant of record: card, Apple Pay, Google Pay, tax, receipts). Buying adds the
 // buyer's GitHub account to the private Pro repo. The checkout link is set at build time; until then the button waits.
@@ -13,6 +14,7 @@ const SHOW = ["bar-race", "archipelago", "galton-board"];
 export function Pricing() {
   const [copied, setCopied] = useState(false);
   const cmd = "npx chartreuse add dumbbell";
+  useEffect(() => track("pricing.viewed", { checkout_open: Boolean(CHECKOUT) }), []);
   return (
     <main className="wrap">
       <header className="page-h"><h1>Free to start. $49 for everything.</h1>
@@ -21,12 +23,12 @@ export function Pricing() {
         <section className="plan">
           <h2>Free</h2><p className="price">$0</p>
           <ul><li>{free} charts across all ten data types</li><li>Ready-made themes, dark and light</li><li>MP4 and PNG export with a small Chartreuse mark</li><li>MIT licence, CLI, registry and MCP server for agents</li></ul>
-          <button type="button" className="cr-buy ghost" onClick={() => { navigator.clipboard?.writeText(cmd); setCopied(true); sound.pop(3); }}>{copied ? "Copied" : cmd}</button>
+          <button type="button" className="cr-buy ghost" onClick={() => { navigator.clipboard?.writeText(cmd); setCopied(true); sound.pop(3); track("code.copied", { chart_id: "dumbbell", tier: "free", surface: "pricing" }); }}>{copied ? "Copied" : cmd}</button>
         </section>
         <section className="plan hot">
           <h2>Pro</h2><p className="price">$49 <small>once</small></p>
           <ul><li>All {CHARTS.length} charts: bar race, annotations, physics, imagined maps, data art</li><li>Clean MP4 and PNG export, no mark</li><li>Brand theme builder: your colours and fonts on every chart</li><li>MIT once bought: change it, ship it, publish it</li><li>Refund within 14 days, no questions</li></ul>
-          {CHECKOUT ? <a className="cr-buy" href={CHECKOUT} onClick={() => sound.chime()}>Buy Pro · $49</a> : <span className="cr-buy" aria-disabled="true">Opens at launch</span>}
+          {CHECKOUT ? <a className="cr-buy" href={CHECKOUT} onClick={(e) => { e.currentTarget.href = checkoutUrl(CHECKOUT); sound.chime(); }}>Buy Pro · $49</a> : <span className="cr-buy" aria-disabled="true">Opens at launch</span>}
         </section>
       </div>
       <h2 className="sec">What Pro adds</h2>
@@ -37,6 +39,7 @@ export function Pricing() {
         <details><summary>How do I get it after paying?</summary><p>Checkout asks for your GitHub username and adds you to the private Pro repo. Accept the invite; <code>npx chartreuse add</code> then installs Pro charts with your GitHub login.</p></details>
         <details><summary>Can my agent use it?</summary><p>Yes. Agents read the catalogue (<a href="/llms.txt">llms.txt</a>) and install charts with the CLI or the MCP server, using the same GitHub login.</p></details>
         <details><summary>Who handles payment?</summary><p>Polar: cards, Apple Pay, Google Pay, sales tax and VAT, receipts and refunds.</p></details>
+        <details><summary>Do you track me?</summary><p>No cookies and no names. The site counts visits, searches and clicks without cookies; the CLI and MCP server send anonymous usage counts (turn them off with <code>CHARTREUSE_TELEMETRY=0</code>). Details: <Link to="/privacy">Privacy</Link>.</p></details>
         <details><summary>Is the data included?</summary><p>Each example uses real public data with its source and licence named on the chart. Swap in your own rows with the same fields.</p></details>
       </section>
       <p style={{ padding: "8px 0 48px" }}><Link to="/charts">See all {CHARTS.length} charts</Link></p>
