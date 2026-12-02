@@ -1,8 +1,8 @@
 import type { Sound } from "./types";
-import { LEGACY, Throttle, bus, clamp01, resolveTheme, voice, type Role, type SoundTheme } from "./soundsynth";
+import { LEGACY, Throttle, bus, clamp01, resolveTheme, voice, type Role, type SoundTheme, type Where } from "./soundsynth";
 
 // Synthesised in the browser (Web Audio): no files. Off until the viewer turns it on (browsers block sound before a tap).
-// Charts call roles (appear, highlight, step, land, reveal, done) or the old names (whoosh, pop, tick, plink, chime), which
+// Charts call roles (appear, highlight, step, land, reveal, done, tap, roll) or the old names (whoosh, pop, tick, plink, chime), which
 // map onto them. The set that plays follows the page's look at play time (src/lib/soundsynth.ts: soft, bold, quiet).
 // `chartreuse render` puts an array at window.__crSoundLog: every sound that would play is recorded there with its
 // clock time, even with sound off, and synthesised into the video's sound track afterwards.
@@ -26,7 +26,7 @@ export function soundTheme(): SoundTheme {
 const throttle = new Throttle();
 function emit(role: Role, args: unknown[] = []) {
   const now = performance.now(), theme = soundTheme();
-  if (!throttle.allow(role, theme, now)) return;
+  if (!throttle.allow(role, theme, now, args)) return;
   const log = typeof window !== "undefined" ? (window as any).__crSoundLog : null;
   if (Array.isArray(log)) log.push({ t: now, role, theme, args });
   if (!state.on || role === "speak") return; const c = ac(); if (!c || !out) return;
@@ -43,7 +43,9 @@ export const sound: Sound = {
   appear: () => emit("appear"),
   highlight: (i = 0) => emit("highlight", [i]),
   step: () => emit("step"),
-  land: (intensity = 0.6) => emit("land", [clamp01(intensity)]),
+  land: (intensity = 0.6, where?: Where) => emit("land", where ? [clamp01(intensity), where] : [clamp01(intensity)]),
+  tap: (x?: number) => emit("tap", typeof x === "number" ? [{ x }] : []),
+  roll: (amount: number, x?: number) => emit("roll", typeof x === "number" ? [clamp01(amount, 0), { x }] : [clamp01(amount, 0)]),
   reveal: () => emit("reveal"),
   done: () => emit("done"),
   // the old names

@@ -77,7 +77,9 @@ export type Sound = {
   appear: () => void;            // a chart or a group of marks comes in
   highlight: (i?: number) => void; // a mark is picked or hovered (i picks the note)
   step: () => void;              // one step of Play, a slider, a count-in
-  land: (intensity?: number) => void; // something lands or collides (0..1: impact speed sets pitch and loudness)
+  land: (intensity?: number, where?: { x?: number; fill?: number; settle?: boolean }) => void; // something lands or collides (0..1: impact speed); x 0..1 places it in stereo, settle = comes to rest, fill = how full that spot is
+  tap: (x?: number) => void;     // one small mark placed among many (waffle squares); x 0..1 across the chart
+  roll: (amount: number, x?: number) => void; // things are moving: call each frame (throttled), amount 0..1 of them moving
   reveal: () => void;            // a hidden layer or an answer is shown
   done: () => void;              // the motion finished, or a toggle was set
   pop: (i?: number) => void;     // hover a mark

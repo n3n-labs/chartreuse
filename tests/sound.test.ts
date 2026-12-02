@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { build } from "esbuild";
-import { LEGACY, Throttle, LAND_MAX, resolveTheme, audible, clamp01, penta, ROLES } from "../src/lib/soundsynth.ts";
+import { LEGACY, Throttle, LAND_MAX, resolveTheme, audible, clamp01, penta, ROLES, whereOf, rngFor } from "../src/lib/soundsynth.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 
@@ -59,8 +59,26 @@ test("sound records every event with its clock time and set, even with sound off
     const { sound } = await import("data:text/javascript;base64," + Buffer.from(r.outputFiles[0].text).toString("base64"));
     assert.equal(sound.on, false);
     sound.whoosh(); now = 5; sound.pop(3); now = 10; sound.tick(); now = 20; sound.tick(); // the second tick is throttled
-    now = 500; attrs.tone = "bold"; sound.plink(2); now = 600; sound.chime(); sound.reveal(); sound.land(0.3); now = 900; sound.play([1, 2, 3]);
-    assert.deepEqual(log.map((e) => [e.t, e.role, e.theme]), [[0, "appear", "soft"], [5, "highlight", "soft"], [10, "step", "soft"], [500, "land", "bold"], [600, "done", "bold"], [600, "reveal", "bold"], [600, "land", "bold"], [900, "play", "bold"]]);
+    now = 500; attrs.tone = "bold"; sound.plink(2); now = 600; sound.chime(); sound.reveal(); sound.land(0.3); now = 900; sound.play([1, 2, 3]); now = 1000; sound.land(0.5, { x: 0.25, settle: true }); sound.tap(0.9); sound.roll(2, 0.4);
+    assert.deepEqual(log.map((e) => [e.t, e.role, e.theme]), [[0, "appear", "soft"], [5, "highlight", "soft"], [10, "step", "soft"], [500, "land", "bold"], [600, "done", "bold"], [600, "reveal", "bold"], [600, "land", "bold"], [900, "play", "bold"], [1000, "land", "bold"], [1000, "tap", "bold"], [1000, "roll", "bold"]]);
+    assert.deepEqual(log[8].args, [0.5, { x: 0.25, settle: true }]); assert.deepEqual(log[9].args, [{ x: 0.9 }]); assert.deepEqual(log[10].args, [1, { x: 0.4 }]);
     assert.deepEqual(log[1].args, [3]); assert.deepEqual(log[3].args, [1]); assert.deepEqual(log[7].args, [[1, 2, 3]]);
   } finally { g.window = saved.window; g.document = saved.document; g.getComputedStyle = saved.getComputedStyle; Object.defineProperty(g, "performance", { value: saved.perf, configurable: true }); }
+});
+
+test("settling landings have their own budget, so a patter of peg hits never swallows them", () => {
+  const t = new Throttle(); let pegs = 0, settles = 0;
+  for (let ms = 0; ms < 200; ms += 5) { if (t.allow("land", "soft", ms, [0.3, { x: 0.5 }])) pegs++; if (ms % 40 === 0 && t.allow("land", "soft", ms + 1, [0.6, { settle: true, fill: 0.2 }])) settles++; }
+  assert.equal(pegs, LAND_MAX); assert.equal(settles, 5);
+  const r = new Throttle(); assert.equal(r.allow("roll", "soft", 0, [1]), true); assert.equal(r.allow("roll", "soft", 50, [1]), false); assert.equal(r.allow("roll", "soft", 95, [1]), true);
+});
+
+test("where: x and settle ride along; textures stay out of quiet; hits vary but repeat exactly", () => {
+  assert.deepEqual(whereOf([0.6, { x: 0.2, settle: true, fill: 0.5 }]), { x: 0.2, settle: true, fill: 0.5 });
+  assert.deepEqual(whereOf([0.6]), {});
+  assert.equal(audible("tap", "quiet", [{ x: 0.1 }]), false); assert.equal(audible("roll", "quiet", [1]), false);
+  assert.equal(audible("roll", "soft", [0]), false); assert.equal(audible("roll", "soft", [0.5]), true); assert.equal(audible("tap", "soft", []), true);
+  const a = rngFor(1.234, "land", [0.5]), b = rngFor(1.234, "land", [0.5]), c = rngFor(1.235, "land", [0.5]);
+  const xs = [a(), a(), a()]; assert.deepEqual(xs, [b(), b(), b()]); assert.notEqual(xs[0], c());
+  assert.ok(xs.every((x) => x >= 0 && x < 1));
 });

@@ -2,25 +2,32 @@
 // The same voices play live on the site (src/lib/sound.ts) and offline into a video's sound track (`chartreuse render`),
 // so a video sounds exactly like the page. Only type imports here: the tests load this file in Node.
 //
-// Roles (what happened, not how it sounds):
+// Roles (what happened, not how it sounds); land, tap and roll take a Where ({ x, fill, settle }) for stereo and settling:
 //   appear     a chart or a big group of marks comes in          (old name: whoosh)
 //   highlight  a mark is picked or hovered; i picks the note      (old name: pop)
 //   step       one step of a Play scrubber, a slider, a count-in (old name: tick)
 //   land       something lands or collides; intensity 0..1      (old name: plink)
 //   reveal     a hidden layer or an answer is shown
 //   done       the motion finished, or a toggle was set          (old name: chime)
+//   tap        one small mark placed among many (waffle squares, dots); x is where
+//   roll       things are moving (call every frame or so; throttled): amount 0..1 of them moving, x where
 //   play       sonify a series as notes; speak reads aloud (live only, never in video)
-// Themes: soft "paper and wood", bold "glass and click", quiet (the ink theme: fewer, lower, softer).
+// Themes: soft "paper and wood" up close (tactile, ASMR: wooden beads, paper taps, rolling grit, a small room; no tunes),
+// bold "glass and click", quiet (the ink theme: fewer, lower, softer).
 
-export type Role = "appear" | "highlight" | "step" | "land" | "reveal" | "done" | "play" | "speak";
+export type Role = "appear" | "highlight" | "step" | "land" | "reveal" | "done" | "tap" | "roll" | "play" | "speak";
 export type SoundTheme = "soft" | "bold" | "quiet";
 export type SoundEvent = { t: number; role: Role; theme: SoundTheme; args: unknown[] };
-export const ROLES: Role[] = ["appear", "highlight", "step", "land", "reveal", "done", "play", "speak"];
+// where and how: x is the mark's position across the chart (0 left .. 1 right: the sound sits there in stereo);
+// settle marks a landing that comes to rest (a ball in its bin); fill (0..1) is how full that place already is
+export type Where = { x?: number; fill?: number; settle?: boolean };
+export const ROLES: Role[] = ["appear", "highlight", "step", "land", "reveal", "done", "tap", "roll", "play", "speak"];
 export const THEMES: SoundTheme[] = ["soft", "bold", "quiet"];
 
 // the 189 charts' old names, mapped to roles (arguments carried over: plink's speed becomes land's intensity)
 export const LEGACY: Record<string, Role> = { whoosh: "appear", pop: "highlight", tick: "step", plink: "land", chime: "done" };
 export const clamp01 = (v: unknown, dflt = 0.6) => { const n = typeof v === "number" && Number.isFinite(v) ? v : dflt; return Math.max(0, Math.min(1, n)); };
+export const whereOf = (args: unknown[]): Where => (args.find((a) => a && typeof a === "object" && !Array.isArray(a)) as Where) ?? {};
 
 // Which set plays: a theme's own --sound-theme token wins; then the ink theme (data-theme-name="ink") is quiet;
 // then the page's tone (data-tone on <html>, else the theme file's --tone token); soft by default.
@@ -31,24 +38,27 @@ export function resolveTheme(o: { token?: string | null; themeName?: string | nu
 }
 
 // Never roar: a minimum gap per role (quiet waits longer), and at most a few landings in any short window.
-const GAP: Record<Role, number> = { appear: 150, highlight: 35, step: 25, land: 30, reveal: 120, done: 250, play: 0, speak: 0 };
-const QUIET_GAP: Partial<Record<Role, number>> = { highlight: 90, step: 90, land: 120 };
+// Settling landings (a ball coming to rest) have their own budget, so a patter of peg hits never swallows them.
+const GAP: Record<Role | "settle", number> = { appear: 150, highlight: 35, step: 25, land: 30, settle: 25, reveal: 120, done: 250, tap: 28, roll: 90, play: 0, speak: 0 };
+const QUIET_GAP: Partial<Record<Role | "settle", number>> = { highlight: 90, step: 90, land: 120, settle: 120 };
 export const LAND_WINDOW = 200, LAND_MAX = 5;
 export class Throttle {
-  private last = new Map<Role, number>(); private lands: number[] = [];
-  allow(role: Role, theme: SoundTheme, now: number): boolean {
-    const gap = (theme === "quiet" ? QUIET_GAP[role] : undefined) ?? GAP[role], prev = this.last.get(role);
+  private last = new Map<string, number>(); private lands = new Map<string, number[]>();
+  allow(role: Role, theme: SoundTheme, now: number, args: unknown[] = []): boolean {
+    const key = role === "land" && whereOf(args).settle ? "settle" : role;
+    const gap = (theme === "quiet" ? QUIET_GAP[key] : undefined) ?? GAP[key], prev = this.last.get(key);
     if (gap && prev != null && now - prev < gap && now >= prev) return false;
-    if (role === "land") { this.lands = this.lands.filter((x) => now - x < LAND_WINDOW && now >= x); if (this.lands.length >= LAND_MAX) return false; this.lands.push(now); }
-    this.last.set(role, now); return true;
+    if (role === "land") { const l = (this.lands.get(key) ?? []).filter((x) => now - x < LAND_WINDOW && now >= x); if (l.length >= LAND_MAX) { this.lands.set(key, l); return false; } l.push(now); this.lands.set(key, l); }
+    this.last.set(key, now); return true;
   }
 }
 
-// What a theme does with a role: quiet leaves out the big gestures and the faintest landings.
+// What a theme does with a role: quiet leaves out the big gestures, the textures and the faintest landings.
 export function audible(role: Role, theme: SoundTheme, args: unknown[] = []): boolean {
   if (role === "speak") return false; // speech is the browser's own voice, not synthesised here
-  if (theme === "quiet" && (role === "appear" || role === "reveal")) return false;
+  if (theme === "quiet" && (role === "appear" || role === "reveal" || role === "tap" || role === "roll")) return false;
   if (theme === "quiet" && role === "land" && clamp01(args[0]) < 0.25) return false;
+  if (role === "roll" && clamp01(args[0], 0) <= 0.02) return false;
   if (role === "play" && !(Array.isArray(args[0]) && args[0].length)) return false;
   return true;
 }
@@ -67,20 +77,64 @@ function noiseBuf(c: C) {
   NOISE.set(c, b); return b;
 }
 function env(c: C, t: number, peak: number, attack: number, decay: number) {
-  const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + attack);
+  // gain and frequency start at their first value: a node's defaults (gain 1) would leak a full-scale first sample when a
+  // source starts between samples, before the automation's first event
+  const g = c.createGain(); g.gain.value = 0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + attack);
   g.gain.exponentialRampToValueAtTime(Math.max(1e-5, peak * 1e-3), t + attack + decay); return g;
 }
 function sine(c: C, out: Out, t: number, f: number, peak: number, decay: number, attack = 0.002, type: OscillatorType = "sine") {
-  const o = c.createOscillator(), g = env(c, t, peak, attack, decay); o.type = type; o.frequency.setValueAtTime(f, t);
+  const o = c.createOscillator(), g = env(c, t, peak, attack, decay); o.type = type; o.frequency.value = f; o.frequency.setValueAtTime(f, t);
   o.connect(g).connect(out); o.start(t); o.stop(t + attack + decay + 0.02);
 }
 function noise(c: C, out: Out, t: number, o: { dur: number; peak: number; type: BiquadFilterType; f0: number; f1?: number; q?: number; attack?: number; offset?: number }) {
   const s = c.createBufferSource(), f = c.createBiquadFilter(), g = env(c, t, o.peak, o.attack ?? 0.002, o.dur);
-  s.buffer = noiseBuf(c); f.type = o.type; f.Q.value = o.q ?? 1; f.frequency.setValueAtTime(o.f0, t);
+  s.buffer = noiseBuf(c); f.type = o.type; f.Q.value = o.q ?? 1; f.frequency.value = o.f0; f.frequency.setValueAtTime(o.f0, t);
   if (o.f1) f.frequency.exponentialRampToValueAtTime(o.f1, t + o.dur);
   s.connect(f).connect(g).connect(out); s.start(t, o.offset ?? 0); s.stop(t + (o.attack ?? 0.002) + o.dur + 0.02);
 }
-// paper and wood: a marimba bar (partials 1, 3.93, 9.2; the high ones die fast) and a woodblock
+// a little seeded randomness per hit, so no two hits are the same yet a video renders the same every time
+export function rngFor(t: number, role: string, args: unknown[]) {
+  let h = 2166136261 >>> 0; const k = `${Math.round(t * 48000)}|${role}|${JSON.stringify(args)}`;
+  for (let i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return () => { h = (h + 0x6d2b79f5) >>> 0; let x = Math.imul(h ^ (h >>> 15), 1 | h); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+}
+type R = () => number; const vary = (r: R, amt: number) => 1 + (r() * 2 - 1) * amt;
+
+// ---- paper and wood, close up (soft) ------------------------------------------------------------------------------
+// a modal hit: a soft noise excitation (no hard edge) ringing a few resonant modes, like a wooden bead on a peg
+function modal(c: C, out: Out, t: number, r: R, o: { f: number; peak: number; bright: number; ratios?: number[]; q?: number; dur?: number }) {
+  const s = c.createBufferSource(), g = env(c, t, 1, 0.002, o.dur ?? 0.006), lp = c.createBiquadFilter(), sum = c.createGain();
+  s.buffer = noiseBuf(c); lp.type = "lowpass"; lp.frequency.value = 3500 + 4000 * o.bright; lp.Q.value = 0.5; sum.gain.value = o.peak;
+  s.connect(g); const ratios = o.ratios ?? [1, 1.58, 2.31, 0.42];
+  ratios.forEach((k, i) => { const f = c.createBiquadFilter(), m = c.createGain(); f.type = "bandpass"; f.frequency.value = Math.min(16000, o.f * k * vary(r, i ? 0.03 : 0));
+    f.Q.value = (o.q ?? 22) * (i === 3 ? 0.35 : 1 - i * 0.18) * vary(r, 0.15); m.gain.value = [1, 0.55 * o.bright + 0.15, 0.35 * o.bright, 0.5][i] ?? 0.2; g.connect(f).connect(m).connect(sum); });
+  sum.connect(lp).connect(out); s.start(t, r() * 0.8); s.stop(t + 0.12);
+}
+// a ball coming to rest: a soft thud and a click, then two or three ever-smaller rebounds; duller as the place fills
+function settle(c: C, out: Out, t: number, r: R, peak: number, fill: number) {
+  const dull = 1 - 0.55 * fill, f = 1900 * dull * vary(r, 0.07), p = peak * (1 - 0.45 * fill);
+  noise(c, out, t, { dur: 0.03, peak: p * 0.5, type: "lowpass", f0: 700 * dull + 200, q: 0.6, attack: 0.003, offset: r() * 0.8 });
+  modal(c, out, t, r, { f, peak: p, bright: 0.6 * dull });
+  let dt = 0.034 * vary(r, 0.15), a = 0.42;
+  for (let k = 0; k < (fill > 0.6 ? 2 : 3); k++) { modal(c, out, t + dt, r, { f: f * vary(r, 0.04), peak: p * a, bright: 0.5 * dull }); dt += 0.034 * (0.7 ** (k + 1)) * vary(r, 0.15); a *= 0.42; }
+}
+// a fingertip tap on paper: a short low-passed rustle with a soft body under it
+function paperTap(c: C, out: Out, t: number, r: R, peak: number) {
+  noise(c, out, t, { dur: 0.014 * vary(r, 0.3), peak: peak * vary(r, 0.2), type: "lowpass", f0: 1700 * vary(r, 0.25), q: 0.8, attack: 0.002, offset: r() * 0.8 });
+  sine(c, out, t, 165 * vary(r, 0.12), peak * 0.6, 0.03, 0.003);
+}
+// rolling and brushing: a cloud of tiny grains (bead-on-wood grit) over a faint low rumble, about 200 ms long
+function grains(c: C, out: Out, t: number, r: R, amount: number, peak: number, hi = false) {
+  const n = Math.round(3 + amount * 14);
+  for (let i = 0; i < n; i++) noise(c, out, t + r() * 0.2, { dur: 0.003 + r() * 0.005, peak: peak * (0.3 + 0.7 * r()), type: "bandpass", f0: (hi ? 3500 : 1300) + r() * (hi ? 4000 : 3200), q: 1.5 + r() * 1.5, attack: 0.0015, offset: r() * 0.9 });
+  if (!hi) noise(c, out, t, { dur: 0.16, peak: peak * 0.35 * amount, type: "lowpass", f0: 380, q: 0.7, attack: 0.06, offset: r() * 0.7 });
+}
+// a sheet sliding over paper: a slow swell of soft broadband rustle with a little grit
+function paperSlide(c: C, out: Out, t: number, r: R, peak: number) {
+  noise(c, out, t, { dur: 0.34, peak, type: "bandpass", f0: 1000 * vary(r, 0.1), f1: 2300 * vary(r, 0.1), q: 0.6, attack: 0.12, offset: r() * 0.5 });
+  grains(c, out, t + 0.06, r, 0.3, peak * 0.5);
+}
+// a marimba bar (partials 1, 3.93, 9.2): only for play(values), where notes are the point
 function marimba(c: C, out: Out, t: number, f: number, peak: number) {
   const d = Math.max(0.18, Math.min(0.6, 0.42 * Math.sqrt(440 / f)));
   sine(c, out, t, f, peak * 0.78, d, 0.003);
@@ -88,52 +142,62 @@ function marimba(c: C, out: Out, t: number, f: number, peak: number) {
   sine(c, out, t, f * 9.2, peak * 0.04, d * 0.08, 0.001);
   noise(c, out, t, { dur: 0.012, peak: peak * 0.1, type: "lowpass", f0: 2200, q: 0.7, offset: 0.1 });
 }
-function woodblock(c: C, out: Out, t: number, f: number, peak: number) {
-  sine(c, out, t, f, peak * 0.7, 0.06, 0.001);
-  sine(c, out, t, f * 2.76, peak * 0.2, 0.03, 0.001);
-  noise(c, out, t, { dur: 0.008, peak: peak * 0.25, type: "bandpass", f0: f * 1.6, q: 3, offset: 0.3 });
-}
-// glass and click: an FM bell (inharmonic ratio, bright attack that mellows) and a short UI click
+// ---- glass and click (bold) -----------------------------------------------------------------------------------------
+// an FM bell (inharmonic ratio, bright attack that mellows)
 function bell(c: C, out: Out, t: number, f: number, peak: number, dur: number, ratio = 3.5, index = 1.6) {
   const car = c.createOscillator(), mod = c.createOscillator(), dev = c.createGain(), g = env(c, t, peak * 0.8, 0.002, dur);
+  car.frequency.value = f; mod.frequency.value = f * ratio; dev.gain.value = f * index;
   car.frequency.setValueAtTime(f, t); mod.frequency.setValueAtTime(f * ratio, t);
   dev.gain.setValueAtTime(f * index, t); dev.gain.exponentialRampToValueAtTime(f * index * 0.05, t + dur * 0.6);
   mod.connect(dev).connect(car.frequency); car.connect(g).connect(out);
   car.start(t); mod.start(t); car.stop(t + dur + 0.03); mod.stop(t + dur + 0.03);
   sine(c, out, t, f * 2.76, peak * 0.12, dur * 0.35, 0.001); // a glassy shimmer on top
 }
+// a soft glass tick: a short ringing glass tone (heard for about 70 ms) over a low-mid thump, with a tiny bright edge
 function click(c: C, out: Out, t: number, peak: number) {
-  sine(c, out, t, 3100, peak * 0.4, 0.012, 0.0005);
-  sine(c, out, t, 1250, peak * 0.45, 0.06, 0.001); // a little body under the tick, so it reads as a key, not a pin
-  noise(c, out, t, { dur: 0.006, peak: peak * 0.45, type: "highpass", f0: 5000, q: 0.7, attack: 0.0005, offset: 0.5 });
+  sine(c, out, t, 1760, peak * 0.42, 0.3, 0.003);
+  sine(c, out, t, 1760 * 1.5, peak * 0.12, 0.18, 0.003); // a fifth above, so the ring reads as glass rather than a beep
+  sine(c, out, t, 1760 * 2.76, peak * 0.06, 0.05, 0.002);
+  sine(c, out, t, 240, peak * 0.36, 0.16, 0.006);
+  noise(c, out, t, { dur: 0.005, peak: peak * 0.12, type: "highpass", f0: 6000, q: 0.7, attack: 0.001, offset: 0.5 });
 }
 
 // Peak levels (before the master limiter): the loudest role sits near 0.3 so many voices together stay clean.
-const LV = { appear: 0.16, highlight: 0.26, step: 0.13, land: 0.28, reveal: 0.18, done: 0.24, play: 0.22 };
+const LV = { appear: 0.16, highlight: 0.26, step: 0.13, land: 0.28, reveal: 0.18, done: 0.24, tap: 0.12, roll: 0.1, play: 0.22 };
 const QUIET = 0.55; // the quiet set, about 5 dB down
 
-// Trims in dB, measured (offline peak per voice) so every role sits at its target peak: big moments about -15 dBFS,
-// a mark -16, a step -21 (small), and the quiet set 5 dB under that. Re-measure if a voice changes.
-const TRIM: Record<SoundTheme, Partial<Record<Role, number>>> = {
-  soft: { appear: 0.4, highlight: 1.9, step: 6.0, land: 2.2, reveal: 4.1, done: -4.2, play: -5.5 },
-  bold: { appear: 3.4, highlight: 4.0, step: 2.4, land: 4.1, reveal: -2.6, done: -5.9, play: -3.9 },
-  quiet: { highlight: -0.5, step: 3.8, land: 1.9, done: -5.0, play: -5.7 },
+// Trims in dB, measured (offline peak per voice, scratch script) so each role sits at its target peak. Soft is close and
+// gentle: landings -17 dBFS, a settle -16, a mark -17, a step -21, a tap -23, rolling -18.5 (a bed under the hits), appear and reveal -19.
+// Bold: big moments -15, a mark -16, a step -17 (a click-only video must still reach -18 LUFS), a tap -25. Quiet: 5 dB under.
+// Measured at least 0.2 s into a render, several hits each (they vary): scratchpad voices3.mjs in the week2-sound2 notes.
+const TRIM: Record<SoundTheme, Partial<Record<Role | "settle", number>>> = {
+  soft: { appear: -0.3, highlight: 2.4, step: -1.3, land: 8.1, settle: 8.4, reveal: -4.2, done: 11.0, tap: 0.6, roll: 7.6, play: -1.5 },
+  bold: { appear: 4.4, highlight: -2.1, step: 1.8, land: -1.6, settle: -0.1, reveal: -2.1, done: -3.6, tap: 3.2, roll: 1.5, play: -0.5 },
+  quiet: { highlight: -4.6, step: -2.9, land: -3.1, settle: -2.2, done: -2.0, play: -1.6 },
 };
 
 export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role, args: unknown[] = []): number {
   if (!audible(role, theme, args)) return 0;
-  const a0 = args[0], out = c.createGain(); out.gain.value = 10 ** ((TRIM[theme][role] ?? 0) / 20); out.connect(dest);
+  const a0 = args[0], w = whereOf(args), key = role === "land" && w.settle ? "settle" : role, r = rngFor(t, role, args);
+  const out = c.createGain(); out.gain.value = 10 ** ((TRIM[theme][key] ?? 0) / 20);
+  if (typeof w.x === "number" && Number.isFinite(w.x) && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = (Math.max(0, Math.min(1, w.x)) * 2 - 1) * 0.75; out.connect(p).connect(dest); }
+  else out.connect(dest);
   if (theme === "soft") switch (role) {
-    case "appear": // a soft pencil scratch: three short strokes of band-passed noise
-      [0, 0.055, 0.115].forEach((d, k) => noise(c, out, t + d, { dur: 0.08, peak: LV.appear * [0.8, 1, 0.65][k], type: "bandpass", f0: [3200, 2600, 3600][k], f1: [2500, 3300, 2800][k], q: 1.4, attack: 0.018, offset: 0.2 * k }));
-      return 0.25;
-    case "highlight": marimba(c, out, t, penta(523.25, typeof a0 === "number" ? a0 : 0), LV.highlight); return 0.45;
-    case "step": woodblock(c, out, t, 1760, LV.step); return 0.06;
-    case "land": { const x = clamp01(a0); marimba(c, out, t, 262 * 2 ** (x * 1.25), LV.land * (0.35 + 0.65 * x)); return 0.5; }
-    case "reveal": // a paper flick: a bright noise snap sweeping down, with a soft low thump
-      noise(c, out, t, { dur: 0.1, peak: LV.reveal, type: "bandpass", f0: 5200, f1: 1400, q: 0.9, attack: 0.002, offset: 0.6 });
-      sine(c, out, t, 150, LV.reveal * 0.5, 0.05, 0.002); return 0.12;
-    case "done": marimba(c, out, t, 523.25, LV.done); marimba(c, out, t + 0.09, 783.99, LV.done * 0.8); return 0.6;
+    case "appear": paperSlide(c, out, t, r, LV.appear); return 0.45;
+    case "highlight": // a bead set down on paper: a small click over a soft tap
+      modal(c, out, t, r, { f: 1500 * (1 + ((((typeof a0 === "number" ? a0 : 0) | 0) % 8 + 8) % 8) * 0.06), peak: LV.highlight * 0.6, bright: 0.6 });
+      paperTap(c, out, t, r, LV.highlight * 0.6); return 0.1;
+    case "step": paperTap(c, out, t, r, LV.step); modal(c, out, t + 0.002, r, { f: 900 * vary(r, 0.04), peak: LV.step * 0.35, bright: 0.4, q: 11 }); return 0.08; // a knock on the desk
+    case "land": { const x = clamp01(a0), tt = t + r() * 0.008;
+      if (w.settle) settle(c, out, tt, r, LV.land, clamp01(w.fill, 0));
+      else modal(c, out, tt, r, { f: 2300 * 2 ** (x * 0.5) * vary(r, 0.08), peak: LV.land * (0.3 + 0.7 * x) * vary(r, 0.2), bright: 0.35 + 0.6 * x });
+      return 0.15; }
+    case "reveal": // a soft paper flick: a rustle sweeping down, with a low thump
+      noise(c, out, t, { dur: 0.11, peak: LV.reveal, type: "bandpass", f0: 3800, f1: 1100, q: 0.8, attack: 0.004, offset: r() * 0.6 });
+      sine(c, out, t, 140, LV.reveal * 0.5, 0.05, 0.004); return 0.14;
+    case "done": settle(c, out, t, r, LV.done, 0.35); return 0.2; // the last piece coming to rest, no tune
+    case "tap": paperTap(c, out, t + r() * 0.006, r, LV.tap); return 0.04;
+    case "roll": grains(c, out, t, r, clamp01(a0, 0), LV.roll); return 0.2;
     case "play": return notes(c, out, t, a0 as number[], (tt, f) => marimba(c, out, tt, f, LV.play), 261.63);
   }
   if (theme === "bold") switch (role) {
@@ -142,9 +206,12 @@ export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role,
       bell(c, out, t + 0.1, 2093, LV.appear * 0.35, 0.3, 3.5, 0.8); return 0.4;
     case "highlight": bell(c, out, t, penta(1046.5, typeof a0 === "number" ? a0 : 0), LV.highlight * 0.85, 0.28); return 0.3;
     case "step": click(c, out, t, LV.step * 1.15); return 0.02;
-    case "land": { const x = clamp01(a0); bell(c, out, t, 660 * 2 ** (x * 1.1), LV.land * (0.35 + 0.65 * x) * 0.85, 0.18 + 0.12 * x, 3.5, 1.2); return 0.3; }
+    case "land": { const x = clamp01(a0), fill = w.settle ? clamp01(w.fill, 0) : 0;
+      bell(c, out, t, 660 * 2 ** (x * 1.1) * (1 - 0.3 * fill) * vary(r, 0.03), LV.land * (0.35 + 0.65 * x) * 0.85 * (1 - 0.4 * fill), 0.18 + 0.12 * x, 3.5, 1.2); return 0.3; }
     case "reveal": bell(c, out, t, 1318.5, LV.reveal * 0.8, 0.22); bell(c, out, t + 0.06, 1975.5, LV.reveal * 0.7, 0.3); return 0.36;
     case "done": [1046.5, 1318.5, 1568].forEach((f, k) => bell(c, out, t + k * 0.07, f, LV.done * [0.85, 0.7, 0.65][k], 0.75, 3.5, 1.2)); return 0.9;
+    case "tap": click(c, out, t, LV.tap * 0.6); return 0.02;
+    case "roll": grains(c, out, t, r, clamp01(a0, 0) * 0.6, LV.roll * 0.6, true); return 0.2;
     case "play": return notes(c, out, t, a0 as number[], (tt, f) => bell(c, out, tt, f, LV.play * 0.85, 0.35), 523.25);
   }
   switch (role) { // quiet: low, soft sines with slow attacks
@@ -165,26 +232,46 @@ function notes(c: C, out: Out, t: number, values: number[], hit: (t: number, f: 
   return v.length * PLAY_GAP + 0.4;
 }
 
-// the master bus: gain into a gentle limiter, so stacked voices never clip
+// the master bus: a small, close room (a short synthesised reverb, mostly dry) into a soft clipper, so stacked voices
+// never clip. The room's impulse is decaying, darkened noise from a fixed seed: the same room live and in video.
+function roomIR(c: C) {
+  const n = Math.round(c.sampleRate * 0.35), b = c.createBuffer(2, n, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const x = b.getChannelData(ch); let s = 0x9e3779b9 ^ (ch * 0x85ebca6b), lp = 0;
+    for (let i = 0; i < n; i++) { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; const w = ((s >>> 0) / 4294967296) * 2 - 1; lp += (w - lp) * 0.35; x[i] = lp * Math.exp(-i / (c.sampleRate * 0.07)); }
+    let e = 0; for (let i = 0; i < n; i++) e += x[i] * x[i]; const k = 1 / Math.sqrt(e); for (let i = 0; i < n; i++) x[i] *= k; } // unit energy
+  return b;
+}
 export function bus(c: C, dest: AudioNode = c.destination) {
-  const g = c.createGain(), lim = c.createDynamicsCompressor();
-  g.gain.value = 1; lim.threshold.value = -10; lim.knee.value = 6; lim.ratio.value = 8; lim.attack.value = 0.002; lim.release.value = 0.12;
-  g.connect(lim).connect(dest); return g;
+  // the safety stage is a soft clipper (exactly linear up to -6 dBFS, then rounding off towards 0 dBFS), not a compressor:
+  // Chrome's compressor adds make-up gain that swells in over time, which made levels drift with when a sound started
+  const g = c.createGain(), lim = c.createWaveShaper(), room = c.createConvolver(), wet = c.createGain(), N = 2048, curve = new Float32Array(N);
+  for (let i = 0; i < N; i++) { const x = (i / (N - 1)) * 2 - 1, a = Math.abs(x); curve[i] = Math.sign(x) * (a <= 0.5 ? a : 0.5 + 0.5 * Math.tanh((a - 0.5) / 0.5)); }
+  lim.curve = curve; lim.oversample = "2x";
+  room.normalize = false; room.buffer = roomIR(c); wet.gain.value = 0.12;
+  g.connect(lim); g.connect(room).connect(wet).connect(lim); lim.connect(dest); return g;
+}
+// a faint room tone under a whole video in the soft set (about -60 dBFS): the air of a quiet desk, not hiss
+function roomTone(c: C, out: Out, seconds: number) {
+  [0.93, 1.07].forEach((rate, i) => { const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = noiseBuf(c); s.loop = true; s.playbackRate.value = rate; f.type = "lowpass"; f.frequency.value = 520 + i * 260; f.Q.value = 0.5; g.gain.value = 0.004;
+    s.connect(f).connect(g).connect(out); s.start(0, i * 0.37); s.stop(seconds); });
 }
 
 // ---- video: the recorded events, rendered offline with the same voices --------------------------------------------
 // events' t is in ms on the page's clock; `shift` moves them (the recorder shows a frame one tick after its clock time)
 export async function renderTrack(events: SoundEvent[], seconds: number, { sampleRate = 48000, shift = 0 } = {}): Promise<AudioBuffer> {
-  const len = Math.max(1, Math.ceil(seconds * sampleRate)); const c = new OfflineAudioContext(1, len, sampleRate), out = bus(c);
+  const len = Math.max(1, Math.ceil(seconds * sampleRate)); const c = new OfflineAudioContext(2, len, sampleRate), out = bus(c);
+  if (events.some((e) => e.theme === "soft" && audible(e.role, e.theme, e.args))) roomTone(c, out, seconds);
   for (const e of events) { const t = Math.max(0, (e.t + shift) / 1000); if (t < seconds) voice(c, out, t, e.theme, e.role, e.args); }
   return c.startRendering();
 }
-// 16-bit PCM WAV of channel 0
+// 16-bit PCM WAV, stereo (mono buffers are written to both channels)
 export function wav(b: AudioBuffer): Uint8Array {
-  const x = b.getChannelData(0), n = x.length, sr = b.sampleRate, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const L = b.getChannelData(0), Rt = b.numberOfChannels > 1 ? b.getChannelData(1) : L, n = L.length, sr = b.sampleRate, buf = new ArrayBuffer(44 + n * 4), v = new DataView(buf);
   const str = (o: number, s: string) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
-  str(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); str(8, "WAVE"); str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, "data"); v.setUint32(40, n * 2, true);
-  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.round(Math.max(-1, Math.min(1, x[i])) * 32767), true);
+  str(0, "RIFF"); v.setUint32(4, 36 + n * 4, true); str(8, "WAVE"); str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); str(36, "data"); v.setUint32(40, n * 4, true);
+  const q = (x: number) => Math.round(Math.max(-1, Math.min(1, x)) * 32767);
+  for (let i = 0; i < n; i++) { v.setInt16(44 + i * 4, q(L[i]), true); v.setInt16(46 + i * 4, q(Rt[i]), true); }
   return new Uint8Array(buf);
 }

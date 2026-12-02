@@ -327,7 +327,7 @@ export async function render(argv) {
     const real = errors.filter((e) => !/fonts\.g|net::ERR/.test(e));
     if (real.length) console.error(`page errors:\n  ${real.slice(0, 5).join("\n  ")}`);
     const secs = (frames / fps).toFixed(1);
-    console.log(`${basename(out)}  ${W}x${H}  ${format === "mp4" ? `${frames} frames, ${secs} s, ${snd ? `sound: ${snd.count} events (${Object.entries(snd.roles).map(([k, v]) => `${v} ${k}`).join(", ")}), ${snd.lufs == null ? "no audible sound" : `${snd.lufs.toFixed(1)} LUFS`}` : "silent"}` : `at ${((atMs ?? t) / 1000).toFixed(1)} s`}${source === false ? "  ·  no credit line" : `  ·  credit: ${source ?? meta.source.publisher}`}${mark ? `  ·  "Made with Chartreuse" mark (Pro renders are clean)` : ""}`);
+    console.log(`${basename(out)}  ${W}x${H}  ${format === "mp4" ? `${frames} frames, ${secs} s, ${snd ? `sound: ${snd.count} events (${Object.entries(snd.roles).map(([k, v]) => `${v} ${k}`).join(", ")}), ${snd.lufs == null ? "no audible sound" : `${snd.lufs.toFixed(1)} LUFS, peak ${snd.peak?.toFixed(1)} dBFS`}` : "silent"}` : `at ${((atMs ?? t) / 1000).toFixed(1)} s`}${source === false ? "  ·  no credit line" : `  ·  credit: ${source ?? meta.source.publisher}`}${mark ? `  ·  "Made with Chartreuse" mark (Pro renders are clean)` : ""}`);
     console.log(`  ${out}`);
   } finally {
     if (ff) { try { ff.stdin.destroy(); ff.kill("SIGKILL"); } catch {} }

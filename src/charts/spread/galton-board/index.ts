@@ -57,6 +57,9 @@ const render: ChartRender = (ctx) => {
   const drop = () => {
     cancelAnimationFrame(raf); dots.style("opacity", 0);
     const gap = 26, rowT = 62, fallT = 260, t0 = performance.now(), landed = new Uint8Array(balls.length);
+    // sound: a bead click on each peg (placed left to right in stereo), a settle as each ball lands (duller as its bin fills),
+    // and a soft rolling texture while balls are moving
+    const row = new Int8Array(balls.length).fill(-1), inBin = new Array(n).fill(0), most = Math.max(1, ...binData.map((d) => d.list.length));
     const at = (b: Ball, t: number): [number, number] | null => {
       const u = t - b.i * gap; if (u < 0) return null;
       const k = Math.floor(u / rowT);
@@ -67,9 +70,12 @@ const render: ChartRender = (ctx) => {
     };
     const frame = (now: number) => {
       const t = now - t0; let done = true;
+      let moving = 0, sx = 0;
       balls.forEach((b, i) => { const p = at(b, t); if (!p) { done = false; return; } const el = nodes[i]; el.style.opacity = "1"; el.setAttribute("cx", p[0].toFixed(1)); el.setAttribute("cy", p[1].toFixed(1));
-        if (t - b.i * gap >= rows * rowT + fallT) { if (!landed[i]) { landed[i] = 1; if (i % 6 === 0) ctx.sound.plink(0.4 + b.b / n); } } else done = false; });
-      if (done) { ctx.sound.chime(); return; }
+        const k = Math.floor((t - b.i * gap) / rowT); if (k < rows && k > row[i]) { row[i] = k; ctx.sound.land(0.25 + 0.3 * (k / rows), { x: p[0] / W }); }
+        if (t - b.i * gap >= rows * rowT + fallT) { if (!landed[i]) { landed[i] = 1; inBin[b.b]++; ctx.sound.land(0.6, { x: p[0] / W, settle: true, fill: (inBin[b.b] - 1) / most }); } } else { done = false; moving++; sx += p[0]; } });
+      if (moving) ctx.sound.roll(Math.min(1, moving / 14), sx / moving / W);
+      if (done) { ctx.sound.done(); return; }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
