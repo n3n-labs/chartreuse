@@ -17,7 +17,7 @@ export function focusOnHover<E extends d3.BaseType, D>(sel: d3.Selection<E, D, a
 
 /** A row of colour keys. */
 export function legend(ctx: Ctx, g: d3.Selection<any, any, any, any>, items: string[], x = 0, y = 0, gap = 150) {
-  const L = g.append("g").attr("transform", `translate(${x},${y})`).selectAll("g").data(items).join("g").attr("transform", (_d, i) => `translate(${i * gap},0)`);
+  const L = g.append("g").attr("class", "cr-legend").attr("transform", `translate(${x},${y})`).selectAll("g").data(items).join("g").attr("transform", (_d, i) => `translate(${i * gap},0)`);
   L.append("rect").attr("width", 10).attr("height", 10).attr("rx", 3).attr("y", -9).style("fill", (_d, i) => ctx.ink(i));
   L.append("text").attr("class", "lab").attr("x", 15).text((d) => clip(d, Math.floor(gap / 7)));
   return L;

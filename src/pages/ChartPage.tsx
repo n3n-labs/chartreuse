@@ -23,6 +23,7 @@ export function ChartPage() {
               : <><p>Free and open source (MIT). Installs as source you own.</p>
                 <button type="button" className="cr-chip" onClick={() => { navigator.clipboard?.writeText(`npx chartreuse add ${m.id}`); setCopied(true); sound.pop(2); track("code.copied", { ...chartProps(m), surface: "chart_page" }); }}>{copied ? "Copied" : `npx chartreuse add ${m.id}`}</button></>}
           </div>
+          <p><Link className="cr-chip" to={`/studio/${m.id}`}>Open in Studio</Link></p>
           <div><b>Use it when</b><ul>{m.useWhen.map((u) => <li key={u}>{u}</li>)}</ul></div>
           <div><b>Avoid it when</b><ul>{m.avoidWhen.map((u) => <li key={u}>{u}</li>)}</ul></div>
           <div><b>Fields</b><ul>{m.fields.map((f) => <li key={f.name}><code>{f.name}</code> ({f.type}): {f.description}</li>)}</ul></div>

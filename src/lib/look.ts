@@ -1,0 +1,344 @@
+// A look: everything about how a chart is shown, in one JSON shape (docs/look-format.md), set in the Studio (/studio) and
+// used by `chartreuse render --look look.json` and mount(el, render, { meta, data, look }). It never edits a chart file:
+//   - theme, tone, paper, pattern and mode are the page's attributes and theme file (src/lib/themeswitch.ts on the site,
+//     the --theme/--tone/--paper/--pattern/--mode flags in a render);
+//   - type, frame and annotations are CSS scoped to one frame (lookCss), with !important where a render's own page CSS or
+//     a chart's inline style would otherwise win (weights, title sizes, show/hide);
+//   - chart text sizes are a post-render pass (scaleText): every SVG text's own size, from the chart's inline style or the
+//     stylesheet, is kept in data-cr-fs and multiplied from that, so re-applying never compounds and a redraw that sets a
+//     new size is picked up as the new original.
+// No runtime imports: Node (the CLI, the tests) loads this file as it is.
+
+export const LOOK_VERSION = 1;
+export const TONES = ["soft", "bold"] as const;
+export const MODES = ["dark", "light"] as const;
+export const PAPERS = ["warm", "cream", "frost", "steel", "own"] as const;
+export const PATTERNS = ["none", "page-dots", "card-dots", "graph"] as const;
+export const SOUND_THEMES = ["auto", "soft", "bold", "quiet"] as const;
+export const WEIGHTS = [300, 400, 500, 600, 700, 800, 900] as const;
+
+/** Google Fonts the Studio offers. `roles`: where each can be used. The first four are the tones' own (docs/theme-format.md). */
+export const FONTS: { name: string; css: string; roles: ("display" | "body" | "hand")[] }[] = [
+  { name: "Inter", css: "Inter:opsz,wght@14..32,300..900", roles: ["display", "body"] },
+  { name: "Hanken Grotesk", css: "Hanken+Grotesk:wght@300..900", roles: ["display", "body"] },
+  { name: "Geist", css: "Geist:wght@300..900", roles: ["display", "body"] },
+  { name: "Shantell Sans", css: "Shantell+Sans:wght@300..800", roles: ["hand"] },
+  { name: "Space Grotesk", css: "Space+Grotesk:wght@300..700", roles: ["display", "body"] },
+  { name: "DM Sans", css: "DM+Sans:wght@300..900", roles: ["display", "body"] },
+  { name: "Manrope", css: "Manrope:wght@300..800", roles: ["display", "body"] },
+  { name: "Archivo", css: "Archivo:wght@300..900", roles: ["display", "body"] },
+  { name: "IBM Plex Sans", css: "IBM+Plex+Sans:wght@300;400;500;600;700", roles: ["display", "body"] },
+  { name: "Fraunces", css: "Fraunces:wght@300..900", roles: ["display"] },
+  { name: "Playfair Display", css: "Playfair+Display:wght@400..900", roles: ["display"] },
+  { name: "Source Serif 4", css: "Source+Serif+4:wght@300..900", roles: ["display", "body"] },
+  { name: "Caveat", css: "Caveat:wght@400..700", roles: ["hand"] },
+  { name: "Patrick Hand", css: "Patrick+Hand", roles: ["hand"] },
+];
+const FALLBACK = { display: "system-ui, sans-serif", body: "system-ui, sans-serif", hand: '"Comic Neue", "Segoe Print", cursive' };
+
+/** Output size presets (WxH in pixels of the video or image). */
+export const SIZES = [
+  { id: "9:16", label: "9:16 phone", size: "1080x1920" },
+  { id: "4:5", label: "4:5 portrait", size: "1080x1350" },
+  { id: "1:1", label: "1:1 square", size: "1080x1080" },
+  { id: "16:9", label: "16:9 landscape", size: "1920x1080" },
+  { id: "5:2", label: "5:2 X Article cover", size: "1500x600" },
+] as const;
+
+export type Tone = (typeof TONES)[number];
+export type Mode = (typeof MODES)[number];
+export type Paper = (typeof PAPERS)[number];
+export type Pattern = (typeof PATTERNS)[number];
+export type SoundTheme = (typeof SOUND_THEMES)[number];
+
+export type Look = {
+  v: 1;
+  theme: string;               // a theme preset or file name: iroshizuku (default), ink, newsprint, mono, neon, sorbet, blueprint
+  tone: Tone;
+  paper: Paper;                // "own": the theme's own paper
+  pattern: Pattern;
+  mode: Mode;
+  text: {
+    title: number | null;      // px of the output image; null: the frame's default for the size
+    subtitle: number | null;   // the how-to-read line, px of the output image
+    labels: number;            // scale of labels, axis ticks and other chart text (1 = the chart's own size)
+    values: number;            // scale of values (text.v)
+    big: number;               // scale of display numbers (text.big)
+    weights: { title: number | null; labels: number | null; values: number | null }; // 300-900; null: the theme's
+    fonts: { display: string; body: string; hand: string };                         // a FONTS name, or "" for the tone's own
+    eyebrowSpacing: number | null; // letter-spacing of the eyebrow, em; null: 0.18
+  };
+  frame: {
+    size: string;              // "WxH" of the output, e.g. "1080x1920"
+    padding: number | null;    // px of the output image; null: the default for the size
+    radius: number;            // card corner radius, px of the output; > 0 sets the card on the paper with that margin
+    title: boolean; howToRead: boolean; eyebrow: boolean;
+    citation: boolean;         // only your own data can drop its credit; the example's source always stays
+    legend: boolean;           // legends drawn with kit.legend (class cr-legend)
+    detail: boolean;           // the detail strip under a chart on a web page (videos never show it)
+    watermark: boolean;        // Studio preview of the "Made with Chartreuse" mark (renders: free charts have it, Pro are clean)
+  };
+  motion: { speed: number; sound: boolean; soundTheme: SoundTheme };
+  annotations: boolean;        // underline, highlighter, badge, arrows, notes (the eyebrow has its own switch)
+};
+
+export const DEFAULT_LOOK: Look = {
+  v: 1, theme: "iroshizuku", tone: "soft", paper: "warm", pattern: "none", mode: "dark",
+  text: { title: null, subtitle: null, labels: 1, values: 1, big: 1, weights: { title: null, labels: null, values: null }, fonts: { display: "", body: "", hand: "" }, eyebrowSpacing: null },
+  frame: { size: "1080x1920", padding: null, radius: 0, title: true, howToRead: true, eyebrow: true, citation: true, legend: true, detail: true, watermark: true },
+  motion: { speed: 1, sound: false, soundTheme: "auto" },
+  annotations: true,
+};
+
+const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
+export const defaultLook = () => clone(DEFAULT_LOOK);
+
+// ---------- validation ----------
+
+type Rule =
+  | { t: "enum"; of: readonly (string | number)[] }
+  | { t: "num"; min: number; max: number; nullable?: boolean; int?: boolean }
+  | { t: "bool" } | { t: "font"; role: "display" | "body" | "hand" } | { t: "name" } | { t: "size" } | { t: "weight" } | { t: "one" };
+const R = {
+  enum: (of: readonly (string | number)[]): Rule => ({ t: "enum", of }),
+  num: (min: number, max: number, nullable = false, int = false): Rule => ({ t: "num", min, max, nullable, int }),
+  bool: { t: "bool" } as Rule,
+};
+const SCHEMA: Record<string, unknown> = {
+  v: { t: "one" }, theme: { t: "name" }, tone: R.enum(TONES), paper: R.enum(PAPERS), pattern: R.enum(PATTERNS), mode: R.enum(MODES),
+  text: {
+    title: R.num(12, 240, true), subtitle: R.num(8, 120, true), labels: R.num(0.5, 3), values: R.num(0.5, 3), big: R.num(0.5, 3),
+    weights: { title: { t: "weight" }, labels: { t: "weight" }, values: { t: "weight" } },
+    fonts: { display: { t: "font", role: "display" }, body: { t: "font", role: "body" }, hand: { t: "font", role: "hand" } },
+    eyebrowSpacing: R.num(0, 0.6, true),
+  },
+  frame: { size: { t: "size" }, padding: R.num(0, 400, true), radius: R.num(0, 200), title: R.bool, howToRead: R.bool, eyebrow: R.bool, citation: R.bool, legend: R.bool, detail: R.bool, watermark: R.bool },
+  motion: { speed: R.num(0.25, 4), sound: R.bool, soundTheme: R.enum(SOUND_THEMES) },
+  annotations: R.bool,
+};
+const isRule = (x: unknown): x is Rule => !!x && typeof x === "object" && "t" in (x as object) && typeof (x as Rule).t === "string";
+const near = (k: string, keys: string[]) => keys.find((x) => x.toLowerCase() === k.toLowerCase()) ?? keys.find((x) => x.toLowerCase().startsWith(k.toLowerCase().slice(0, 3)));
+
+/** Parse a size "1080x1920" (also "1080×1920"): [w, h] or null. Both even, 200 to 4096. */
+export function parseSize(s: unknown): [number, number] | null {
+  const m = typeof s === "string" ? s.trim().match(/^(\d{3,4})\s*[x×]\s*(\d{3,4})$/i) : null; if (!m) return null;
+  const w = +m[1], h = +m[2]; return w >= 200 && h >= 200 && w <= 4096 && h <= 4096 && w % 2 === 0 && h % 2 === 0 ? [w, h] : null;
+}
+
+function check(rule: Rule, v: unknown, path: string, errs: string[]): unknown {
+  const bad = (want: string) => { errs.push(`${path}: ${want}, not ${JSON.stringify(v)}`); return undefined; };
+  switch (rule.t) {
+    case "one": return v === 1 ? 1 : bad("is 1 (this format's version)");
+    case "bool": return typeof v === "boolean" ? v : bad("is true or false");
+    case "enum": return rule.of.includes(v as never) ? v : bad(`is one of ${rule.of.join(", ")}`);
+    case "name": return typeof v === "string" && /^[\w.-]{1,60}$/.test(v) ? v.replace(/\.css$/, "") : bad("is a theme name like iroshizuku, ink or newsprint");
+    case "size": return parseSize(v) ? (v as string).replace("×", "x").replace(/\s/g, "") : bad('is "WxH" in pixels, both even, 200 to 4096 (e.g. "1080x1920")');
+    case "weight": return v === null || WEIGHTS.includes(v as never) ? v : bad(`is null or one of ${WEIGHTS.join(", ")}`);
+    case "font": { if (v === "") return v; const f = FONTS.find((x) => x.name === v && x.roles.includes(rule.role));
+      return f ? v : bad(`is "" (the tone's own) or one of ${FONTS.filter((x) => x.roles.includes(rule.role)).map((x) => x.name).join(", ")}`); }
+    case "num": if (v === null && rule.nullable) return null;
+      return typeof v === "number" && Number.isFinite(v) && v >= rule.min && v <= rule.max ? v : bad(`is a number from ${rule.min} to ${rule.max}${rule.nullable ? " (or null for the default)" : ""}`);
+  }
+}
+function walk(schema: Record<string, unknown>, input: unknown, out: Record<string, unknown>, path: string, errs: string[]) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) { errs.push(`${path || "look"}: is an object`); return; }
+  for (const [k, v] of Object.entries(input as Record<string, unknown>)) {
+    const p = path ? `${path}.${k}` : k, s = schema[k];
+    if (s === undefined) { const n = near(k, Object.keys(schema)); errs.push(`${p}: unknown key${n ? ` (did you mean ${path ? `${path}.` : ""}${n}?)` : ""}`); continue; }
+    if (isRule(s)) { const r = check(s, v, p, errs); if (r !== undefined) out[k] = r; }
+    else walk(s as Record<string, unknown>, v, out[k] as Record<string, unknown>, p, errs);
+  }
+}
+
+/** Check a look (any keys may be left out: they take the defaults). Returns the full look and every problem found; on a
+ *  problem that key keeps its default. */
+export function validateLook(input: unknown): { look: Look; errors: string[] } {
+  const look = defaultLook(), errors: string[] = [];
+  walk(SCHEMA, input, look as unknown as Record<string, unknown>, "", errors);
+  return { look, errors };
+}
+/** The look, defaults filled in; problems are dropped (use validateLook to see them). */
+export const resolveLook = (input: unknown): Look => validateLook(input ?? {}).look;
+
+// ---------- links ----------
+
+/** Only what differs from the default look (a short, readable look.json). */
+export function lookDiff(look: Look, base: Look = DEFAULT_LOOK): Partial<Look> {
+  const d = (a: any, b: any): any => {
+    if (a && typeof a === "object" && !Array.isArray(a)) { const o: any = {}; for (const k of Object.keys(a)) { const x = d(a[k], b?.[k]); if (x !== undefined) o[k] = x; } return Object.keys(o).length ? o : undefined; }
+    return a === b ? undefined : a;
+  };
+  return { v: 1, ...(d(look, base) ?? {}) };
+}
+const b64 = { enc: (s: string) => { const bytes = new TextEncoder().encode(s); let bin = ""; bytes.forEach((c) => (bin += String.fromCharCode(c))); return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); },
+  dec: (s: string) => { const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)); return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))); } };
+/** For ?look=: base64url of the JSON of what differs from the default. */
+export const encodeLook = (look: Look) => b64.enc(JSON.stringify(lookDiff(look)));
+/** Reads ?look= (base64url, or plain JSON). */
+export function decodeLook(s: string): { look: Look; errors: string[] } {
+  let json: unknown;
+  try { json = JSON.parse(s.trim().startsWith("{") ? s : b64.dec(s)); } catch { return { look: defaultLook(), errors: ["look: the link's look couldn't be read (not base64 JSON)"] }; }
+  return validateLook(json);
+}
+
+// ---------- applying ----------
+
+/** The frame defaults a render uses for a size (CSS px at 1.5 device pixels per CSS px; mirrors pageHtml in cli/render.mjs). */
+export function videoDefaults(w: number, h: number) {
+  const portrait = h > w, sq = h === w;
+  return { title: portrait ? 34 : sq ? 28 : 30, subtitle: portrait ? 17 : 15, padding: portrait ? 40 : 32, gap: portrait ? 28 : 18 };
+}
+export const RENDER_DPR = 1.5;
+
+export type ApplyOpts = { dpr?: number; video?: boolean };
+const q = (f: string) => `"${f}"`;
+const px = (v: number, dpr: number) => `${+(v / dpr).toFixed(2)}px`;
+
+/** The CSS for one frame, scoped to `sel`. Pure (the tests use it). */
+export function lookCss(look: Look, sel: string, { dpr = 1, video = false }: ApplyOpts = {}): string {
+  const t = look.text, f = look.frame, out: string[] = [], I = " !important";
+  const vars: string[] = [];
+  if (t.fonts.display) vars.push(`--f-display: ${q(t.fonts.display)}, ${FALLBACK.display}`);
+  if (t.fonts.body) vars.push(`--f-body: ${q(t.fonts.body)}, ${FALLBACK.body}`);
+  if (t.fonts.hand) vars.push(`--f-hand: ${q(t.fonts.hand)}, ${FALLBACK.hand}`);
+  if (vars.length) out.push(`${sel} { ${vars.join("; ")}; }`);
+  if (t.fonts.hand) out.push(`:root:not([data-tone="bold"]) ${sel} { --cr-note-font: ${q(t.fonts.hand)}, ${FALLBACK.hand}; }`);
+  const title = [t.title != null && `font-size: ${px(t.title, dpr)}${I}`, t.weights.title != null && `font-weight: ${t.weights.title}${I}`].filter(Boolean);
+  if (title.length) out.push(`${sel} .cr-title { ${title.join("; ")}; }`);
+  if (t.subtitle != null) out.push(`${sel} .cr-sub { font-size: ${px(t.subtitle, dpr)}${I}; }`);
+  if (t.eyebrowSpacing != null) out.push(`${sel} .cr-n-eyebrow, ${sel} svg text.cr-n-eye { letter-spacing: ${t.eyebrowSpacing}em${I}; }`);
+  if (t.weights.labels != null) out.push(`${sel} .cr-viz svg text:not(.v):not(.big):not([class*="cr-n"]) { font-weight: ${t.weights.labels}${I}; }`);
+  if (t.weights.values != null) out.push(`${sel} .cr-viz svg text.v, ${sel} .cr-viz svg text.big { font-weight: ${t.weights.values}${I}; }`);
+  if (f.padding != null) { const p = px(f.padding, dpr); out.push(`${sel} { padding: ${p} ${p} ${video ? `calc(${p} + 22px)` : p}${I}; }`); }
+  if (f.radius > 0) {
+    out.push(`${sel} { border-radius: ${px(f.radius, dpr)}${I}; }`);
+    if (video) out.push(`${sel} { inset: ${px(f.radius, dpr)}${I}; } *:has(> ${sel}) { background: var(--paper)${I}; }`,
+      `${sel} ~ .cr-mark, ${sel} ~ .st-mark { right: calc(16px + ${px(f.radius, dpr)})${I}; bottom: calc(12px + ${px(f.radius, dpr)})${I}; }`); // the mark stays on the card
+  }
+  const hide = (s: string) => out.push(`${s.split(",").map((x) => `${sel} ${x.trim()}`).join(", ")} { display: none${I}; }`);
+  if (!f.title) hide(".cr-title");
+  if (!f.howToRead) hide(".cr-sub");
+  if (!f.eyebrow) hide(".cr-n-eyebrow, svg text.cr-n-eye");
+  if (!f.title && !f.howToRead && !f.eyebrow) hide(".cr-head");
+  if (!f.citation) hide(".cr-cite");
+  if (!f.legend) hide(".cr-legend");
+  if (!f.detail) hide(".cr-detail");
+  if (!look.annotations) hide(".cr-n");
+  return out.join("\n");
+}
+
+/** The Google Fonts stylesheet for the look's chosen fonts, or "" when it uses the tones' own (already loaded). */
+export function fontHref(look: Look): string {
+  const names = [...new Set(Object.values(look.text.fonts).filter(Boolean))], fams = names.map((n) => FONTS.find((f) => f.name === n)?.css).filter(Boolean);
+  return fams.length ? `https://fonts.googleapis.com/css2?${fams.map((c) => `family=${c}`).join("&")}&display=block` : "";
+}
+/** Puts the look's fonts on the page and resolves when they have loaded (or failed: system fonts then). */
+export function loadLookFonts(look: Look): Promise<void> {
+  if (typeof document === "undefined") return Promise.resolve();
+  const href = fontHref(look); let link = document.getElementById("cr-look-fonts") as HTMLLinkElement | null;
+  if (!href) return Promise.resolve();
+  if (link?.getAttribute("href") === href) return document.fonts?.ready.then(() => {}) ?? Promise.resolve();
+  if (!link) { link = document.createElement("link"); link.id = "cr-look-fonts"; link.rel = "stylesheet"; document.head.appendChild(link); }
+  const l = link;
+  return new Promise<void>((res) => { l.onload = l.onerror = () => res(); l.href = href; })
+    .then(() => Promise.all([...new Set(Object.values(look.text.fonts).filter(Boolean))].flatMap((n) => [400, 700].map((w) => document.fonts.load(`${w} 24px "${n}"`).catch(() => [])))))
+    .then(() => {});
+}
+
+// ----- the text-size pass -----
+
+/** The minimum an element needs for the pass (an SVG text in the page, or a stand-in in the tests). */
+export type TextEl = { style: { fontSize: string }; classList: { contains(c: string): boolean } & Iterable<string>; getAttribute(n: string): string | null; setAttribute(n: string, v: string): void; removeAttribute(n: string): void };
+/** Which scale a text takes, by its class: big, v (values), annotations (never), else labels (labels, ticks, other text). */
+export function textScale(el: TextEl, t: Look["text"]): number {
+  if (el.classList.contains("big")) return t.big;
+  if (el.classList.contains("v")) return t.values;
+  for (const c of el.classList) if (c.startsWith("cr-n")) return 1;
+  return t.labels;
+}
+const num = (s: string) => { const m = s.trim().match(/^(-?[\d.]+)(px|em|rem|%|pt)?$/); return m ? { n: +m[1], u: m[2] ?? "px" } : null; };
+/** Scale one text from its own size. Its own size is the chart's inline font-size, else the stylesheet's (`computed`), kept in
+ *  data-cr-fs; data-cr-fs-set holds what we wrote, so a chart that redraws with a new size is seen and taken as the new
+ *  original. Returns true when it wrote. Never compounds: the size is always original × k. */
+export function scaleTextEl(el: TextEl, k: number, computed: () => string): boolean {
+  const cur = el.style.fontSize, set = el.getAttribute("data-cr-fs-set"), stored = el.getAttribute("data-cr-fs");
+  const ours = stored != null && set != null && cur === set;
+  const orig = ours ? stored! : cur || "";
+  const inline = ours ? el.getAttribute("data-cr-fs-inline") === "1" : !!cur;
+  if (k === 1) {
+    if (!ours) { if (stored != null) { el.removeAttribute("data-cr-fs"); el.removeAttribute("data-cr-fs-set"); el.removeAttribute("data-cr-fs-inline"); } return false; }
+    el.style.fontSize = inline ? orig : ""; el.removeAttribute("data-cr-fs"); el.removeAttribute("data-cr-fs-set"); el.removeAttribute("data-cr-fs-inline"); return true;
+  }
+  const base = orig || computed(), p = num(base); if (!p) return false;
+  const next = `${+(p.n * k).toFixed(3)}${p.u}`;
+  if (ours && cur === next) return false;
+  el.setAttribute("data-cr-fs", base); el.setAttribute("data-cr-fs-inline", inline ? "1" : "0");
+  el.style.fontSize = next; el.setAttribute("data-cr-fs-set", el.style.fontSize);
+  return true;
+}
+/** Run the pass over every SVG text in `root` (texts, and tspans that set their own size). */
+export function scaleText(root: Element, t: Look["text"]) {
+  root.querySelectorAll(".cr-viz svg text, .cr-viz svg tspan").forEach((n) => {
+    const el = n as unknown as SVGTextElement;
+    if (el.tagName.toLowerCase() === "tspan" && !el.style.fontSize) return;
+    scaleTextEl(el as unknown as TextEl, textScale(el as unknown as TextEl, t), () => getComputedStyle(el).fontSize);
+  });
+}
+
+let uid = 0;
+export type LookHandle = { update: (look: Look | object) => void; scan: () => void; stop: () => void; look: () => Look };
+/** Apply a look to a chart frame (the element mount() draws into, class cr-frame). Re-applies text sizes whenever the chart
+ *  redraws. `dpr`: output pixels per CSS px (1.5 in a render and the Studio; 1 on a web page, where look px are CSS px). */
+export function applyLook(frame: HTMLElement, input: Look | object, opts: ApplyOpts = {}): LookHandle {
+  let look = resolveLook(input);
+  const id = String(++uid), sel = `.cr-frame[data-look="${id}"]`;
+  frame.dataset.look = id;
+  const style = document.createElement("style"); style.id = `cr-look-${id}`; document.head.appendChild(style);
+  const root = document.documentElement;
+  const put = () => {
+    style.textContent = lookCss(look, sel, opts);
+    if (look.motion.soundTheme !== "auto") root.style.setProperty("--sound-theme", look.motion.soundTheme); else root.style.removeProperty("--sound-theme");
+    loadLookFonts(look);
+    scaleText(frame, look.text);
+  };
+  // only what changed: added drawings, and texts whose style or class changed (a fading row doesn't rescan the chart)
+  const one = (n: Element) => { const el = n as unknown as TextEl & SVGElement; if (!n.closest(".cr-viz svg")) return;
+    if (n.tagName.toLowerCase() === "tspan" && !(el as SVGElement).style.fontSize) return;
+    scaleTextEl(el, textScale(el, look.text), () => getComputedStyle(n).fontSize); };
+  const mo = typeof MutationObserver === "undefined" ? null : new MutationObserver((ms) => {
+    for (const m of ms) {
+      if (m.type === "childList") m.addedNodes.forEach((n) => { if (!(n instanceof Element)) return; if (/^(text|tspan)$/i.test(n.tagName)) one(n); n.querySelectorAll("text, tspan").forEach(one); });
+      else if (m.target instanceof Element && /^(text|tspan)$/i.test(m.target.tagName)) one(m.target);
+    }
+  });
+  mo?.observe(frame, { subtree: true, childList: true, attributes: true, attributeFilter: ["style", "class"] });
+  put();
+  return {
+    update(next: Look | object) { look = resolveLook(next); put(); },
+    scan: () => scaleText(frame, look.text),
+    stop() { mo?.disconnect(); style.remove(); if (frame.dataset.look === id) delete frame.dataset.look; },
+    look: () => look,
+  };
+}
+
+/** Narrow a chart until it fits the frame's height (what a render does: charts scale with their width). */
+export function fitToFrame(el: HTMLElement) {
+  const viz = el.querySelector(".cr-viz") as HTMLElement | null, head = el.querySelector(".cr-head") as HTMLElement | null; if (!viz) return 1;
+  viz.style.width = "";
+  const cs = getComputedStyle(el), headH = head && getComputedStyle(head).display !== "none" ? head.offsetHeight + parseFloat(cs.rowGap || "0") : 0;
+  const avail = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - headH;
+  const full = viz.clientWidth; let k = 1;
+  for (let i = 0; i < 4 && viz.scrollHeight > avail + 1; i++) { k *= avail / viz.scrollHeight; viz.style.width = Math.floor(full * k) + "px"; }
+  return k;
+}
+
+/** The look's site flags, as a render takes them (for a command line). */
+export function renderFlags(look: Look): string[] {
+  const o: string[] = [];
+  if (look.theme !== "iroshizuku") o.push(`--theme ${look.theme}`);
+  if (look.tone !== "soft") o.push(`--tone ${look.tone}`);
+  if (look.paper !== "own" && look.paper !== "warm") o.push(`--paper ${look.paper}`);
+  if (look.pattern !== "none") o.push(`--pattern ${look.pattern}`);
+  if (look.mode !== "dark") o.push(`--mode ${look.mode}`);
+  return o;
+}

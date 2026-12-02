@@ -29,7 +29,9 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4 or P
   --format mp4|png           default mp4 (H.264, 30 fps, with sound: AAC 48 kHz, levelled to about -18 LUFS)
   --silent                   MP4 without a sound track
   --sound-theme soft|bold|quiet   the sound set (default: follows the tone and theme: soft = paper and wood, bold = glass and click, ink = quiet)
-  --size 1080x1920|1920x1080|1080x1080   default 1080x1920 (phone, 9:16)
+  --size WxH                 output pixels, both even, 200-4096: 1080x1920 (default, 9:16), 1080x1350, 1080x1080, 1920x1080, 1500x600
+  --look look.json           a Studio look (docs/look-format.md): type sizes and weights, fonts, frame, speed, and the theme,
+                             tone, paper, pattern, mode, size and sound; flags you give override it. Make one: chartreuse studio <id>
   --seconds N                video length; default: until the motion settles (Play steps run through first) plus 1.5 s
   --at S                     PNG: the frame at S seconds instead of the settled final frame
   --theme file.css|name      a theme in the Chartreuse theme format, or chartreuse/themes/<name>.css
@@ -46,6 +48,21 @@ Every render credits its data, small, bottom-left: the example's source (CC BY a
 Free charts carry a small "Made with Chartreuse" mark, bottom-right; Pro renders are clean.`;
 
 const die = (m) => { const e = new Error(m); e.quiet = true; throw e; };
+const parseWxH = (s) => { const m = String(s).match(/^(\d+)x(\d+)$/), w = +m?.[1], h = +m?.[2]; return m && w >= 200 && h >= 200 && w <= 4096 && h <= 4096 && w % 2 === 0 && h % 2 === 0 ? [w, h] : null; };
+
+// --look: read and check the file with the project's own chartreuse/lib/look.ts (the code the page applies it with)
+async function loadLook(file, lib) {
+  const p = resolve(file); if (!existsSync(p)) die(`No look file at ${p}`);
+  let json; try { json = JSON.parse(readFileSync(p, "utf8")); } catch (e) { die(`${file} is not valid JSON: ${e.message}`); }
+  const src = join(lib, "look.ts");
+  if (!existsSync(src) || !readFileSync(join(lib, "mount.ts"), "utf8").includes("applyLook")) die("--look needs a newer core (chartreuse/lib/look.ts). Update it: npx chartreuse add <chart> --overwrite");
+  let esbuild; try { esbuild = await import("esbuild"); } catch { die("chartreuse render needs esbuild: npm i -D esbuild"); }
+  const r = await esbuild.build({ entryPoints: [src], bundle: true, write: false, format: "esm", platform: "neutral", logLevel: "silent" });
+  const { validateLook } = await import("data:text/javascript;base64," + Buffer.from(r.outputFiles[0].text).toString("base64"));
+  const { look, errors } = validateLook(json);
+  if (errors.length) die(`${file} has ${errors.length === 1 ? "a problem" : `${errors.length} problems`}:\n  ${errors.join("\n  ")}\nThe format is in docs/look-format.md; the Studio makes valid ones (chartreuse studio <id>).`);
+  return look;
+}
 
 function parse(argv) {
   const o = { _: [] }, bool = new Set(["no-title", "no-play", "no-source", "illustrative", "help", "keep", "silent"]);
@@ -156,8 +173,10 @@ body::after { display: none; }
 }
 
 // the bundle's entry: mount the chart when the recorder says so (after fonts), then fit it to the frame
-const entry = (lib, chart, autoplay, title) => `
-import { mount } from ${JSON.stringify(join(lib, "mount"))};
+const entry = (lib, chart, autoplay, title, look = false) => `
+import { mount } from ${JSON.stringify(join(lib, "mount"))};${look ? `
+import { loadLookFonts } from ${JSON.stringify(join(lib, "look"))};
+window.__crLookFonts = () => loadLookFonts(window.__crLook);` : ""}
 import render from ${JSON.stringify(join(chart, "index"))};
 import meta from ${JSON.stringify(join(chart, "meta.json"))};
 import example from ${JSON.stringify(join(chart, "data.json"))};
@@ -166,6 +185,7 @@ window.__crPlay = (every) => { window.__crEvery = every; release(); }; window.__
 window.__crStart = () => {
   const el = document.getElementById("chart");
   mount(el, render, { meta: { ...meta, ...(window.__crMetaPatch || {}) }, data: window.__crData ?? example, title: ${title}, source: window.__crSource === undefined ? meta.source : window.__crSource,
+    ${look ? `look: window.__crLook, lookOpts: { dpr: ${DPR}, video: true },` : ""}
     autoplay: ${autoplay} ? { after: () => gate, get every() { return window.__crEvery; }, onDone: () => { window.__crPlayed = true; } } : undefined });
   const viz = el.querySelector(".cr-viz"), head = el.querySelector(".cr-head"), cs = getComputedStyle(el);
   const avail = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (head ? head.offsetHeight + parseFloat(cs.rowGap || "0") : 0);
@@ -181,9 +201,19 @@ export async function render(argv) {
   const id = o._[0], root = resolve(o.dir || "."), chart = join(root, "chartreuse", "charts", id), lib = join(root, "chartreuse", "lib");
   if (!existsSync(join(chart, "index.ts"))) die(`No chart "${id}" in ${join(root, "chartreuse", "charts")}. Add it first: npx chartreuse add ${id}`);
   if (!existsSync(join(lib, "mount.ts"))) die(`No chartreuse/lib/mount.ts in ${root}. Run npx chartreuse add ${id} (it installs the core too).`);
+  // a Studio look fills in every flag you didn't give (flags win); its type, frame and speed are applied in the page
+  const look = o.look ? await loadLook(o.look, lib) : null;
+  if (look) {
+    if (o.theme == null && look.theme !== "iroshizuku") o.theme = look.theme;
+    o.tone ??= look.tone; o.mode ??= look.mode; o.size ??= look.frame.size; o.sound ??= look.motion.sound;
+    if (o.paper == null && look.paper !== "own") o.paper = look.paper;
+    if (o.pattern == null && look.pattern !== "none") o.pattern = look.pattern;
+    if (o["sound-theme"] == null && look.motion.soundTheme !== "auto") o["sound-theme"] = look.motion.soundTheme;
+    if (!look.frame.citation) { if (o.data) { if (o.source == null) o["no-source"] ??= true; } else { look.frame.citation = true; console.error("note: the look hides the source line, but the example's data keeps its credit (its licence asks for it). Only your own --data can drop it."); } }
+  }
   const format = String(o.format || (o.out && /\.png$/i.test(o.out) ? "png" : "mp4")).toLowerCase();
   if (!["mp4", "png"].includes(format)) die(`--format is mp4 or png, not ${format}`);
-  const size = SIZES[o.size || "1080x1920"]; if (!size) die(`--size is one of ${Object.keys(SIZES).join(", ")}`);
+  const size = SIZES[o.size || "1080x1920"] ?? parseWxH(o.size); if (!size) die(`--size is WxH in pixels, both even, 200 to 4096: ${Object.keys(SIZES).join(", ")}, 1080x1350, 1500x600 …`);
   const mode = o.mode || "dark"; if (!["dark", "light"].includes(mode)) die("--mode is dark or light");
   const fps = Math.max(1, Math.min(60, +(o.fps || 30))), sub = Math.max(1, Math.round(1000 / fps / TICK)), step = 1000 / fps;
   const seconds = o.seconds != null ? +o.seconds : null; if (seconds != null && !(seconds > 0)) die("--seconds is a positive number");
@@ -222,7 +252,7 @@ export async function render(argv) {
   const nodePaths = [join(root, "node_modules"), join(PKG_ROOT, "node_modules")];
   let js;
   try {
-    const r = await esbuild.build({ stdin: { contents: entry(lib, chart, autoplay, o["no-title"] ? "false" : "true") + (audio ? synthEntry(lib) : ""), resolveDir: root, loader: "js" },
+    const r = await esbuild.build({ stdin: { contents: entry(lib, chart, autoplay, o["no-title"] ? "false" : "true", !!look) + (audio ? synthEntry(lib) : ""), resolveDir: root, loader: "js" },
       bundle: true, write: false, format: "iife", platform: "browser", target: "chrome110", nodePaths, logLevel: "silent", loader: { ".json": "json" } });
     js = r.outputFiles[0].text;
   } catch (e) {
@@ -247,12 +277,13 @@ export async function render(argv) {
     if (data) await page.evaluate((d) => { window.__crData = d; }, data);
     if (source !== null) await page.evaluate((s) => { window.__crSource = s; }, source);
     if (patch) await page.evaluate((m) => { window.__crMetaPatch = m; }, patch);
+    if (look) { await page.evaluate((l) => { window.__crLook = l; }, look); await Promise.race([page.evaluate(() => window.__crLookFonts()), new Promise((r) => setTimeout(r, 5000))]); }
     const info = await page.evaluate(() => window.__crStart());
     if (info.err) die(`${id} couldn't draw: ${info.err}`);
     const cdp = await page.context().newCDPSession(page);
     const clip = { x: 0, y: 0, width: w, height: h, scale: DPR }; // without the clip's scale, CDP captures at CSS size
     const shot = async (fmt = "png") => Buffer.from((await cdp.send("Page.captureScreenshot", fmt === "png" ? { format: "png", optimizeForSpeed: true, clip } : { format: "jpeg", quality: 60, optimizeForSpeed: true, clip: { ...clip, scale: 1 } })).data, "base64");
-    const tick = () => page.evaluate(([n, t]) => { let s; for (let i = 0; i < n; i++) s = window.__crClock.tick(t); return s; }, [sub, step / sub]);
+    const tick = () => page.evaluate(([n, t]) => { let s; for (let i = 0; i < n; i++) s = window.__crClock.tick(t); return s; }, [sub, step / sub * (look?.motion.speed ?? 1)]); // a look's speed: chart time runs faster or slower than video time
 
     // 3. the timeline: entry motion → (Play steps) → settle → hold
     // Play steps: 700 ms each like the site's Play button, quicker when there are many, so the video stays under about 40 s
