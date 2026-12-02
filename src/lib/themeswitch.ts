@@ -83,5 +83,14 @@ export function useDark() {
   return d;
 }
 
+// a link can carry a look: ?theme=neon&tone=bold&paper=cream&pattern=graph (applied, and remembered)
+if (typeof location !== "undefined") {
+  const q = new URLSearchParams(location.search), o: Partial<Look> = {};
+  if (PRESET_CSS[q.get("theme") || ""]) o.preset = q.get("theme")!;
+  if (q.get("tone") === "soft" || q.get("tone") === "bold") o.tone = q.get("tone") as Tone;
+  if (q.has("paper") && (q.get("paper") === "own" || PAPERS.some((p) => p.name === q.get("paper")))) o.paper = q.get("paper") === "own" ? "" : q.get("paper")!;
+  if ((PATTERNS as readonly string[]).includes(q.get("pattern") || "")) o.pattern = q.get("pattern") as Pattern;
+  if (Object.keys(o).length) look = { ...look, ...(o.tone && !("paper" in o) ? { paper: toneDefaultPaper(o.tone) } : {}), ...o };
+}
 applyAttrs();
 if (look.preset !== DEFAULT_PRESET) applyCss(presetCss(look.preset));

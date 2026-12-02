@@ -5,7 +5,7 @@
 .cr-picker .cr-chip { display: inline-flex; align-items: center; gap: 6px; }
 .cr-sw { display: inline-flex; gap: 2px; } .cr-sw i { width: 8px; height: 14px; border-radius: 3px; display: block; }
 .cr-sw.big { gap: 4px; padding: 6px; border-radius: 10px; } .cr-sw.big i { width: 22px; height: 28px; border-radius: 6px; }
-.cr-paper { width: 14px; height: 14px; border-radius: 4px; border: 3px solid; display: inline-block; }
+.cr-paper { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--muted); display: inline-block; }
 .cr-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; padding-block: 8px; }
 .cr-preset { text-align: left; display: grid; gap: 6px; padding: 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); font: inherit; cursor: pointer; transition: border-color .15s, transform .15s; }
 .cr-preset:hover { border-color: var(--muted); transform: translateY(-2px); }

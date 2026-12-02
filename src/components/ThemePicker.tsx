@@ -18,7 +18,7 @@ export function ThemePicker({ themes = true }: { themes?: boolean }) {
       <div className="cr-picker" role="group" aria-label="Tone"><span className="cr-picker-l">Tone</span>
         {(["soft", "bold"] as Tone[]).map((t) => chip(look.tone === t, t === "soft" ? "Soft" : "Bold", () => setLook({ tone: t }), t))}</div>
       <div className="cr-picker" role="group" aria-label="Paper"><span className="cr-picker-l">Paper</span>
-        {PAPERS.map((p) => chip(look.paper === p.name, <><span className="cr-paper" aria-hidden="true" style={{ background: p[dark ? "dark" : "light"].surface, borderColor: p[dark ? "dark" : "light"].paper }} />{p.label}</>, () => setLook({ paper: p.name }), p.name))}
+        {PAPERS.map((p) => chip(look.paper === p.name, <><span className="cr-paper" aria-hidden="true" style={{ background: p[dark ? "dark" : "light"].surface }} />{p.label}</>, () => setLook({ paper: p.name }), p.name))}
         {chip(look.paper === "", "Theme's own", () => setLook({ paper: "" }), "own")}</div>
       <div className="cr-picker" role="group" aria-label="Pattern"><span className="cr-picker-l">Pattern</span>
         {PATTERNS.map((p) => chip(look.pattern === p, PATTERN_LABEL[p], () => setLook({ pattern: p }), p))}</div>
