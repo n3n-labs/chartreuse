@@ -60,7 +60,8 @@ function main() {
   const files: Record<string, string> = { iroshizuku: iroshizuku() };
   for (const p of PRESETS) { const t = makeTheme(p); files[t.name] = t.css.replace(/\/\* chartreuse theme: [^*]*\*\//, `/* chartreuse theme: ${t.name} · ${p.blurb} */`); }
   const matrix: PaperRow[] = [];
-  for (const [name, css] of Object.entries(files)) { const o = paperOverrides(parseThemeCss(css)); files[name] = css + o.css; matrix.push(...o.rows); }
+  files.iroshizuku += paperOverrides(parseThemeCss(files.iroshizuku)).css; // makeTheme's css already carries its overrides
+  for (const css of Object.values(files)) matrix.push(...paperOverrides(parseThemeCss(css)).rows);
   let bad = 0;
   for (const [name, css] of Object.entries(files)) {
     const r = checkTheme(parseThemeCss(css), LENIENT[name] || []); // check the file as written, not the object that made it

@@ -3,6 +3,7 @@
 // The CLI uses the same code as cli/themegen.mjs, emitted from this file by scripts/themes.ts (types stripped).
 //
 //   makeTheme({ brand: ["#hex", ...1-3], name, fonts?, tone? }) -> { soft: {dark, light}, bold: {dark, light}, css, report }
+//   papersCss(), paperOverrides(theme): backgrounds (data-paper, data-pattern) and the theme's per-paper ink overrides
 //   checkTheme({ soft: {dark, light}, bold: {dark, light} }) -> report of every check, in both tones and both modes
 //
 // Every theme has two tones, each in dark and light (four token sets). Bold: deeper, saturated inks, every fill >= 3:1 on
@@ -311,7 +312,7 @@ export function makeTheme(o              )        {
   const report = checkTheme(sets);
   const comment = `chartreuse theme: ${name} · from ${brand.join(", ")}${fonts.body || fonts.display ? ` · fonts ${[fonts.display, fonts.body, fonts.mono].filter(Boolean).join(", ")}` : ""} · ${report.ok ? "all checks pass" : "some checks fail"}`;
   const th = { ...sets, name, tone: tone        , imports: imports ? [imports] : [] };
-  return { ...th, css: themeCss({ ...th, comment }), report };
+  return { ...th, css: themeCss({ ...th, comment }) + paperOverrides(th).css, report }; // with its per-paper overrides
 }
 export const slug = (s        ) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "brand";
 
@@ -416,34 +417,49 @@ export function papersCss()         {
 }
 
                                                                                                                                                        
+/** One token set moved onto a paper: the paper's page and text tokens, and inks deepened (or lightened in dark) only as
+ *  far as the paper needs: lines >= 3:1, fills at the tone's floor. `inks` holds just the ink tokens. */
+export function onPaper(t        , paper       , mode      )                                                                     {
+  const surf = paper[mode].surface, dir = mode === "dark" ? 1 : -1, floor = t.tone === "bold" ? LIMITS.bold : LIMITS.soft;
+  const inks                         = {}; let changed = false;
+  INKS.forEach((k, i) => {
+    let fill = t[k], line = t[LINES[i]] || fill;
+    if (contrast(fill, surf) < floor) { const [L, C, H] = oklch(fill); fill = snapContrast(L, C, H, [surf], floor + 0.05, dir); }
+    if (contrast(line, surf) < LIMITS.line) { const [L, C, H] = oklch(line); line = snapContrast(L, C, H, [surf], LIMITS.line + 0.05, dir); }
+    if (fill !== t[k] || line !== (t[LINES[i]] || t[k])) changed = true;
+    inks[k] = fill; inks[LINES[i]] = line;
+  });
+  // brand and error colours: re-snapped only where they passed on the theme's own page and fail on this paper
+  const pg = [paper[mode].paper, paper[mode].surface], was = (c        ) => Math.min(contrast(c, t.paper), contrast(c, t.surface)) >= LIMITS.text;
+  for (const k of ["brand", "brand-2", "fail"]         ) if (t[k] && was(t[k]) && Math.min(...pg.map((b) => contrast(t[k], b))) < LIMITS.text) {
+    const [L, C, H] = oklch(t[k]); inks[k] = snapContrast(L, C, H, pg, LIMITS.text + 0.1, dir); changed = true;
+    if (k === "brand" && contrast(t["brand-ink"], inks.brand) < LIMITS.text) inks["brand-ink"] = [paper[mode].surface, paper[mode].fg, "#ffffff", "#111111"].sort((a, b) => contrast(b, inks.brand) - contrast(a, inks.brand))[0];
+  }
+  const own                         = {};
+  for (const k of PAPER_TOKENS) own[k] = paper[mode][k];
+  return { tokens: { ...t, ...own, ...inks }          , inks, changed };
+}
 /** Per-paper overrides for a theme, so its line shades stay >= 3:1 (and fills at the tone's floor) on every paper; and
  *  the matrix of what each combination measures after the overrides. */
 export function paperOverrides(th                                          )                                    {
   const def       = th.tone === "bold" ? "bold" : "soft", other       = def === "soft" ? "bold" : "soft";
   const css           = [], rows             = [];
   for (const p of PAPERS) for (const mode of MODES) {
-    const surf = p[mode].surface, dir = mode === "dark" ? 1 : -1;
-    const fixed                                                = {}; let changed = false;
+    const moved = Object.fromEntries(TONES.map((tone) => [tone, onPaper({ ...th[tone][mode], tone }, p, mode)]))                                            ;
     for (const tone of TONES) {
-      const t = th[tone][mode], o                         = {};
-      INKS.forEach((k, i) => {
-        const floor = tone === "bold" ? LIMITS.bold : LIMITS.soft;
-        let fill = t[k], line = t[LINES[i]] || fill;
-        if (contrast(fill, surf) < floor) { const [L, C, H] = oklch(fill); fill = snapContrast(L, C, H, [surf], floor + 0.05, dir); }
-        if (contrast(line, surf) < LIMITS.line) { const [L, C, H] = oklch(line); line = snapContrast(L, C, H, [surf], LIMITS.line + 0.05, dir); }
-        if (fill !== t[k] || line !== (t[LINES[i]] || t[k])) changed = true;
-        o[k] = fill; o[LINES[i]] = line;
-      });
-      fixed[tone] = o;
-      const pt = { ...t, ...p[mode], ...o, tone }                     , cs = checkSet(pt, mode), v = (id        ) => cs.find((c) => c.id === id) .value;
+      const cs = checkSet(moved[tone].tokens, mode), v = (id        ) => cs.find((c) => c.id === id) .value;
       rows.push({ theme: th.name, paper: p.name, tone, mode, fill: v("fill-contrast"), line: v("line-contrast"), cvd: Math.min(v("cvd-protan"), v("cvd-deutan")), normal: v("normal"), text: v("text-contrast") });
     }
-    if (!changed) continue;
+    if (!TONES.some((tone) => moved[tone].changed)) continue;
     for (const tone of [def, other]) {
-      const s = `[data-paper="${p.name}"]${tone === other ? `[data-tone="${other}"]` : ""}`;
-      const body = Object.entries(fixed[tone] ).map(([k, v]) => `--${k}: ${v};`).join(" ");
-      css.push(...twice(mode === "light" ? LIGHT_SEL(s) : DARK_SEL(s), body));
+      const sel = `[data-paper="${p.name}"]${tone === other ? `[data-tone="${other}"]` : ""}`;
+      css.push(...twice(mode === "light" ? LIGHT_SEL(sel) : DARK_SEL(sel), Object.entries(moved[tone].inks).map(([k, v]) => `--${k}: ${v};`).join(" ")));
     }
   }
   return { css: css.length ? `/* line shades (and fills where the tone needs it) kept readable on each paper */\n${css.join("\n")}\n` : "", rows };
+}
+/** A theme's four sets moved onto one paper (the CLI's --paper: the file then stands alone on that paper). */
+export function themeOnPaper(th          , paperName        )           {
+  const p = PAPERS.find((x) => x.name === paperName); if (!p) throw new Error(`No paper "${paperName}". Papers: ${PAPERS.map((x) => x.name).join(", ")}.`);
+  return Object.fromEntries(TONES.map((tone) => [tone, Object.fromEntries(MODES.map((m) => [m, onPaper({ ...th[tone][m], tone }, p, m).tokens]))]))            ;
 }
