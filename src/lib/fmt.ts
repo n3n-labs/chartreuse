@@ -37,6 +37,7 @@ export function fieldOf(meta: MetaLike, name: string): FieldLike | undefined {
 const plain = (v: number) => fmt(v);
 const compact = (v: number) => { const a = Math.abs(v); if (a < 1000) return plain(v);
   return d3.format(a >= 1e3 && a < 1e4 ? ".2~s" : ".3~s")(v).replace("G", "B"); };
+const count = (v: number) => { const a = Math.abs(v); return a >= 1e6 ? plain(v) : a >= 10 ? d3.format(",.0f")(v) : d3.format(".2~f")(v); };
 const decimal = (v: number) => { const a = Math.abs(v); if (a === 0) return "0"; if (a >= 1000) return plain(v);
   if (a >= 1) return d3.format(".3~g")(v); const s = d3.format(".2~r")(v); return /e/.test(s) ? d3.format(".2~e")(v) : s; };
 
@@ -47,15 +48,16 @@ export function fieldFmt(meta: MetaLike, name: string, fallback: { unit?: string
   if (!format && unit === "%") format = "percent";
   if (!format && CUR[unit]) format = "currency";
   const sym = format === "currency" ? CUR[unit] ?? "" : "";
-  const word = format === "percent" || unit === "%" ? "" : sym ? "" : unit;
-  const base = format === "decimal" ? decimal : format === "compact" || format === "currency" ? compact : plain;
+  const glued = /^[°‰′″]/.test(unit) && format !== "percent"; // symbol units print with the number: 1.2°C
+  const word = format === "percent" || unit === "%" || sym || glued ? "" : unit;
+  const base = format === "decimal" ? decimal : format === "compact" || format === "currency" ? compact : format === "count" ? count : plain;
   const short = (v: number) => { if (v == null || !Number.isFinite(v)) return "–";
     if (format === "percent") return base(v) + "%";
     if (format === "currency") return (v < 0 ? "−" : "") + (sym || "") + base(Math.abs(v)) + (sym ? "" : unit ? " " + unit : "");
-    return base(v); };
+    return base(v) + (glued ? unit : ""); };
   const full = ((v: number) => { const s = short(v); if (s === "–" || !word || format === "currency") return s;
-    return /^[°′″‰]/.test(word) ? s + word : `${s} ${word}`; }) as NumFmt;
-  full.short = short; full.unit = unit; full.word = format === "currency" && sym ? "" : word; full.format = format; full.field = f;
+    return `${s} ${word}`; }) as NumFmt;
+  full.short = short; full.unit = unit; full.word = word; full.format = format; full.field = f;
   return full;
 }
 
