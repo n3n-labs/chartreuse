@@ -22,7 +22,7 @@
   "motion": "The arcs draw themselves in the order the finals were played; the team circles pop up along the line.",
   "sound": "A pop per arc on hover, lower for South American winners; a pop per final while playing.",
   "tags": ["network", "links", "football", "World Cup", "sport", "history", "rivalry"],
-  "mobile": "desktop", "mobileNote": "16 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "List of FIFA World Cup finals", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
   "note": "1950 had no final; the deciding match of its final group (Uruguay 2–1 Brazil) is shown. West Germany and Germany are kept apart as FIFA records them."
 }

@@ -1,14 +1,16 @@
 import * as d3 from "d3";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-50m.json";
-import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import type { ChartRender, Ctx } from "../../../lib/types";
+import { bind, dur, num, fillRow } from "../../../lib/kit";
 
 type Row = { id: string; name: string; t: number };
 type Data = { world: number; rows: Row[] };
 
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Data, W = 600, CW = 150, CH = 150, g = ctx.svg(W, 2 * (CH + 44) + 8);
+  // phones (docs/mobile.md): two shapes a row instead of four, each cell as tall as the height allows
+  const D = ctx.data as Data, narrow = ctx.width < 520, NC = narrow ? 2 : 4, NR = Math.ceil(D.rows.length / NC), W = narrow ? 340 : 600, CW = W / NC;
+  const CH = narrow ? fillRow(ctx, W, NR, NR * 44 + 8, 120, 200) : 150, g = ctx.svg(W, NR * (CH + 44) + 8);
   const feats = new Map((feature(world as any, (world as any).objects.countries) as any).features.map((f: any) => [f.id, f]));
   // each shape gets its own equal-area projection centred on itself, so shapes keep their true form
   const items = D.rows.map((r, i) => { const f: any = feats.get(r.id), [lon, lat] = d3.geoCentroid(f);
@@ -20,7 +22,7 @@ const render: ChartRender = (ctx) => {
   const target = () => { const v = (x: (typeof items)[number]) => (by === "coffee" ? x.t : x.land);
     const perUnit = d3.min(items, (x) => { const [[x0, y0], [x1, y1]] = d3.geoPath(d3.geoAzimuthalEqualArea().rotate(x.proj.rotate()).scale(100)).bounds(x.f), fit = Math.min((CW - 14) / (x1 - x0), (CH - 10) / (y1 - y0)); return (x.a100 * fit * fit) / v(x); })!;
     return (x: (typeof items)[number]) => 100 * Math.sqrt((perUnit * v(x)) / x.a100); };
-  const cellX = (i: number) => (i % 4) * CW, cellY = (i: number) => Math.floor(i / 4) * (CH + 44);
+  const cellX = (i: number) => (i % NC) * CW, cellY = (i: number) => Math.floor(i / NC) * (CH + 44);
   const cell = g.selectAll("g.c").data(items).join("g").attr("class", "c").attr("transform", (d) => `translate(${cellX(d.i)},${cellY(d.i)})`);
   cell.append("rect").attr("width", CW - 6).attr("height", CH + 36).attr("rx", 10).style("fill", "var(--hl)").style("opacity", 0.55);
   const shape = cell.append("path").style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 0.6);
@@ -29,7 +31,7 @@ const render: ChartRender = (ctx) => {
       return (k) => { p.scale(from + (to - from) * k); const [[x0, y0], [x1, y1]] = d3.geoPath(p).bounds(d.f); p.translate([(CW - 6) / 2 - (x0 + x1) / 2 + p.translate()[0], CH - 4 - y1 + p.translate()[1]]); return d3.geoPath(p)(d.f)!; }; }); };
   draw();
   cell.append("text").attr("class", "lab").attr("x", (CW - 6) / 2).attr("y", CH + 14).attr("text-anchor", "middle").style("font-size", "12px").style("font-weight", 700).text((d) => d.name);
-  const val = cell.append("text").attr("class", "v").attr("x", (CW - 6) / 2).attr("y", CH + 29).attr("text-anchor", "middle").style("font-size", "10.5px");
+  const val = cell.append("text").attr("class", "v").attr("x", (CW - 6) / 2).attr("y", CH + 29).attr("text-anchor", "middle").style("font-size", narrow ? "12px" : "10.5px");
   const label = () => val.text((d) => (by === "coffee" ? f(d.t) : `${d3.format(",")(Math.round(d.land * 6371 ** 2 / 1000) * 1000)} km²`));
   label();
   const info = (d: (typeof items)[number]) => ({ label: d.name, value: f(d.t), note: D.world ? `${(d.t / D.world * 100).toFixed(1)} in every 100 of the world's ${f(D.world)}` : "" });

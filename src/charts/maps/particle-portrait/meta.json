@@ -19,7 +19,7 @@
   "motion": "The particles drift in from a loose cloud and settle into their countries; switching view sends them flying to their continent's pile and back.",
   "sound": "A whoosh as the particles move, a pop on hover pitched by continent.",
   "tags": ["particles", "unit chart", "dot map", "data art", "population", "world", "generative"],
-  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
   "source": { "title": "Population", "publisher": "Our World in Data (UN World Population Prospects 2024)", "url": "https://ourworldindata.org/grapher/population", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Dots are rounded per country, so countries under 2.5 million people get none; places too small for the 1:110m map (such as Singapore and Hong Kong) are drawn at their coordinates. Positions inside a country are random, not where people live."
 }

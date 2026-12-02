@@ -21,7 +21,7 @@
   "motion": "The ribbons pour in from left to right when the chart comes into view; the bars of each stage appear as the flow reaches them.",
   "sound": "A soft whoosh as the flow pours in; a pop pitched by source on hover; a tick per country while playing.",
   "tags": ["flow", "energy", "electricity", "stages", "volume", "alluvial", "climate"],
-  "mobile": "desktop", "mobileNote": "Smallest labels are 5.4 px on a 390 px phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Energy dataset (electricity generation by source)", "publisher": "Our World in Data (Ember, Energy Institute Statistical Review of World Energy)", "url": "https://github.com/owid/energy-data", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "\"Bioenergy and other\" is OWID's other renewables including bioenergy; \"Rest of world\" is the world total minus the six countries shown."
 }

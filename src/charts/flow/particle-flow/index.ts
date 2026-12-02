@@ -9,7 +9,9 @@ type P = { route: number; j: number; pts: [number, number][]; heatFrom: number; 
 const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909)), ((s ^= s >>> 16) >>> 0) / 4294967296);
 
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Data, R = D.routes, W = 600, H = 440, top = 34, atm = [128, 218] as const, ground = 360, x0 = 24, x1 = 420;
+  // phones (docs/mobile.md): the sky full width, and the numbered routes as two columns of rows under the ground instead of beside it
+  const D = ctx.data as Data, R = D.routes, narrow = ctx.width < 520, W = narrow ? 340 : 600, top = 34, atm = [128, 218] as const, ground = 360, x0 = narrow ? 8 : 24, x1 = narrow ? 330 : 420;
+  const LY = ground + 56, IH = 58, H = narrow ? LY + 30 + Math.ceil(R.length / 2) * IH + 44 : 440;
   const g = ctx.svg(W, H), rand = rng(5);
   const SUN = 2, HEAT = 1; // ink for the incoming flow and for what it turns into
   const f = num(ctx, "share"), fi = num(ctx, "incomingWm2"), list = (k: string, d: string) => String(hint<string>(ctx, k) ?? d).split(";").map((x) => x.trim());
@@ -24,7 +26,7 @@ const render: ChartRender = (ctx) => {
   [[bands[0], top - 10], [bands[1] ?? "", atm[0] + 16], [bands[2] ?? "", ground + 17]].forEach(([t, y]) => g.append("text").attr("class", "lab").attr("x", 8).attr("y", y as number).style("font-weight", 700).style("font-size", "11px").style("fill", "var(--muted)").text(t as string));
 
   // lanes: each route gets a share of the width; each particle is one step (per) of the total
-  const lane = d3.scaleLinear().domain([0, total]).range([x0 + 90, x1]);
+  const lane = d3.scaleLinear().domain([0, total]).range([x0 + (narrow ? 60 : 90), x1]);
   let acc = 0; const lanes = R.map((r) => { const a = lane(acc), b = lane(acc + r.share); acc += r.share; return [a, b] as [number, number]; });
   const yA = (atm[0] + atm[1]) / 2;
   const ps: P[] = [];
@@ -46,16 +48,18 @@ const render: ChartRender = (ctx) => {
   place(0.37);
 
   // legend: numbered routes with their share, and the two colours
-  const lg = g.append("g").attr("transform", `translate(${x1 + 26},${top + 6})`);
-  [[kinds[0], SUN], [kinds[1] ?? "", HEAT]].forEach(([t, k], i) => { const r = lg.append("g").attr("transform", `translate(${i * 78},0)`); r.append("circle").attr("r", 4).attr("cy", -4).style("fill", ctx.ink(k as number)); r.append("text").attr("class", "lab").attr("x", 8).style("font-size", "10.5px").text(t as string); });
-  const item = lg.selectAll("g.it").data(R).join("g").attr("class", "it").attr("transform", (_r, i) => `translate(0,${30 + i * 50})`);
+  const lg = g.append("g").attr("transform", narrow ? `translate(4,${LY})` : `translate(${x1 + 26},${top + 6})`);
+  [[kinds[0], SUN], [kinds[1] ?? "", HEAT]].forEach(([t, k], i) => { const r = lg.append("g").attr("transform", `translate(${i * (narrow ? 120 : 78)},0)`); r.append("circle").attr("r", 4).attr("cy", -4).style("fill", ctx.ink(k as number)); r.append("text").attr("class", "lab").attr("x", 8).style("font-size", narrow ? "11px" : "10.5px").text(t as string); });
+  const item = lg.selectAll("g.it").data(R).join("g").attr("class", "it").attr("transform", (_r, i) => (narrow ? `translate(${(i % 2) * 170},${30 + Math.floor(i / 2) * IH})` : `translate(0,${30 + i * 50})`));
   item.append("text").attr("class", "big").style("font-size", "20px").text((r) => f.short(r.share)).style("fill", (r) => ctx.ink(r.absorbedIn ? HEAT : SUN));
-  item.append("text").attr("class", "lab").attr("y", 15).style("font-size", "10.5px").each(function (r) { const words = r.label.split(" "), t = d3.select(this); let line1 = "", line2 = "";
+  item.append("text").attr("class", "lab").attr("y", 15).style("font-size", narrow ? "11px" : "10.5px").each(function (r) { const words = r.label.split(" "), t = d3.select(this); let line1 = "", line2 = "";
     for (const w of words) (line1.length + w.length < 26 && !line2 ? (line1 += (line1 ? " " : "") + w) : (line2 += (line2 ? " " : "") + w));
-    t.append("tspan").attr("x", 0).text(line1); if (line2) t.append("tspan").attr("x", 0).attr("dy", 12).text(line2); });
+    t.append("tspan").attr("x", 0).text(line1); if (line2) t.append("tspan").attr("x", 0).attr("dy", narrow ? 13 : 12).text(line2); });
   const foot = g.append("text").attr("class", "lab").attr("x", 8).attr("y", H - 30).style("font-size", "11px").style("fill", "var(--muted)");
   const absorbed = d3.sum(R, (r) => (r.absorbedIn ? r.share : 0)), dotOf = hint<string>(ctx, "dotOf");
-  foot.append("tspan").text(`Each dot is ${f(per)}${dotOf ? " " + dotOf : ""}${D.incomingWm2 != null ? `, ${fi(D.incomingWm2)} on average` : ""}.`);
+  const first = `Each dot is ${f(per)}${dotOf ? " " + dotOf : ""}${D.incomingWm2 != null ? `, ${fi(D.incomingWm2)} on average` : ""}.`, cut = first.indexOf(" ", first.length / 2);
+  if (narrow && cut > 0) { foot.attr("y", H - 44); foot.append("tspan").text(first.slice(0, cut)); foot.append("tspan").attr("x", 8).attr("dy", 15).text(first.slice(cut + 1)); }
+  else foot.append("tspan").text(first);
   foot.append("tspan").attr("x", 8).attr("dy", 15).text(`${f(absorbed)} ${hint<string>(ctx, "absorbed") ?? "is taken in and passed on"}.`);
 
   const info = (r: Route) => ({ label: r.label, value: f(r.share), note: `${D.incomingWm2 != null ? fi((r.share / total) * D.incomingWm2) + " · " : ""}${r.path.join(" → ")}` });

@@ -1,12 +1,39 @@
 import * as d3 from "d3";
-import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import type { ChartRender, Ctx } from "../../../lib/types";
+import { bind, dur, num, hint, fillRow } from "../../../lib/kit";
 
 type Data = { place: string; years: [number, number]; states: string[]; definitions: string[]; days: number[]; counts: number[][] };
 type Edge = { a: number; b: number; n: number; p: number; d: string; lx: number; ly: number; head: string };
 
+// phones (docs/mobile.md): the same transitions as a grid, one row per state (where a day starts) and one column per next state; each cell's
+// ink is as strong as the share, the number inside; the days in each state sit at the row's end
+function phone(ctx: Ctx, D: Data) {
+  const S = D.states, n = S.length, W = 340, fd = num(ctx, "days"), step = hint<string>(ctx, "step") ?? "step", out = (a: number) => d3.sum(D.counts[a]);
+  const L = 74, top = 54, cw = (W - L - 4) / n, ch = fillRow(ctx, W, n, top + 74, Math.max(48, cw * 0.8), 120), H = top + n * ch + 74, g = ctx.svg(W, H);
+  g.append("text").attr("class", "lab").attr("x", L + (n * cw) / 2).attr("y", 14).attr("text-anchor", "middle").style("font-size", "12px").style("fill", "var(--muted)").text(`next ${step} →`);
+  g.selectAll("text.col").data(S).join("text").attr("class", "lab").attr("x", (_s, j) => L + j * cw + cw / 2).attr("y", top - 10).attr("text-anchor", "middle").style("font-size", "12px").style("font-weight", 700).style("fill", (_s, j) => ctx.ink(j)).text((s) => s);
+  const row = g.selectAll("g.r").data(S).join("g").attr("class", "r").attr("transform", (_s, i) => `translate(0,${top + i * ch})`);
+  row.append("text").attr("class", "lab").attr("x", L - 8).attr("y", ch / 2 - 2).attr("text-anchor", "end").style("font-size", "12px").style("font-weight", 700).style("fill", (_s, i) => ctx.ink(i)).text((s) => s);
+  row.append("text").attr("class", "v").attr("x", L - 8).attr("y", ch / 2 + 13).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text((_s, i) => fd.short(D.days[i]));
+  const cells = S.flatMap((_s, a) => S.map((_t, b) => ({ a, b, n: D.counts[a][b], p: D.counts[a][b] / (out(a) || 1) })));
+  const cell = g.append("g").selectAll("g").data(cells).join("g").attr("transform", (c) => `translate(${L + c.b * cw},${top + c.a * ch})`);
+  cell.append("rect").attr("x", 2).attr("y", 2).attr("width", cw - 4).attr("height", ch - 4).attr("rx", 6).style("fill", (c) => `color-mix(in oklab, ${ctx.ink(c.a)} ${Math.round(8 + c.p * 92)}%, var(--surface))`);
+  cell.append("text").attr("class", "v").attr("x", cw / 2).attr("y", ch / 2 + 5).attr("text-anchor", "middle").style("font-size", "14px").style("font-weight", 700).style("pointer-events", "none")
+    .style("fill", (c) => (c.p > 0.5 ? "var(--surface)" : "var(--fg)")).text((c) => (c.n ? `${Math.round(c.p * 100)}%` : "–"));
+  const note = [`Each row adds up to 100%: after a ${S[0].toLowerCase()} ${step},`, `the next is ${S[0].toLowerCase()} ${Math.round((D.counts[0][0] / out(0)) * 100)}% of the time`];
+  note.forEach((t, i) => g.append("text").attr("x", 2).attr("y", top + n * ch + 26 + i * 18).style("font-size", "12px").text(t));
+  const say = (c: (typeof cells)[number]) => ({ label: `${S[c.a]} → ${S[c.b]}`, value: `${Math.round(c.p * 100)}% of the time`, note: `after ${fd.short(out(c.a))} ${S[c.a].toLowerCase()} ${step}s, ${fd.short(c.n)} were followed by a ${S[c.b].toLowerCase()} ${step}` });
+  bind(ctx, cell, say, (c) => c.b);
+  const light = (a: number | null) => cell.style("opacity", (c) => (a == null || c.a === a ? 1 : 0.3));
+  ctx.play(n, (i) => { light(i); const t = cells.filter((c) => c.a === i).sort((x, y) => y.p - x.p);
+    ctx.detail({ label: `After a ${S[i].toLowerCase()} ${step}`, value: t.map((c) => `${S[c.b].toLowerCase()} ${Math.round(c.p * 100)}%`).join(" · "), note: D.definitions?.[i] }); ctx.sound.tick(); }, S.map((s) => `After ${s.toLowerCase()}`));
+  ctx.onEnter(() => { cell.style("opacity", 0).transition().delay((c) => dur(ctx, c.a * 120 + c.b * 60)).duration(dur(ctx, 400)).style("opacity", 1); ctx.sound.chime(); });
+}
+
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Data, S = D.states, W = 600, H = 480, g = ctx.svg(W, H);
+  const D = ctx.data as Data, S = D.states;
+  if (ctx.width < 520) return phone(ctx, D);
+  const W = 600, H = 480, g = ctx.svg(W, H);
   const C = [300, 250], four = S.length === 4, fd = num(ctx, "days"), step = hint<string>(ctx, "step") ?? "step";
   // four states sit in a diamond; any other number round a circle
   const pos: [number, number][] = four ? [[150, 250], [300, 118], [450, 250], [300, 380]] : S.map((_s, i) => { const a = (i / S.length) * 2 * Math.PI + Math.PI; return [C[0] + Math.cos(a) * 150, C[1] + Math.sin(a) * 132]; });

@@ -66,7 +66,7 @@
     "log scale",
     "USGS"
   ],
-  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": {
     "title": "Earthquake catalogue (ComCat), magnitude 6.5+, 1 January to 31 December 2025",
     "publisher": "USGS Earthquake Hazards Program",

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num, fillH } from "../../../lib/kit";
 
 type Crop = { crop: string; year: number; worldTonnes: number };
 type Link = { crop: string; country: string; tonnes: number };
@@ -8,7 +8,8 @@ type Data = { crops: Crop[]; links: Link[] };
 type L2 = Link & { share: number; ci: number; y0: number; y1: number; h: number };
 
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Data, W = 600, H = 470, top = 30, bot = H - 14, xL = 150, xR = 420, NW = 14;
+  // phones (docs/mobile.md): 340 wide, the two columns closer, the crop notes at 11px, and the height filled when given
+  const D = ctx.data as Data, narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 520, 760) : 470, top = 30, bot = H - 14, xL = narrow ? 112 : 150, xR = narrow ? 226 : 420, NW = narrow ? 12 : 14;
   const g = ctx.svg(W, H);
   const ft = num(ctx, "worldTonnes"), fl = num(ctx, "tonnes");
   // crops ordered so countries shared by two crops sit between them: each next crop is the one sharing most countries with the last
@@ -34,15 +35,15 @@ const render: ChartRender = (ctx) => {
   const cg = g.append("g").selectAll("g").data(crops).join("g");
   cg.append("rect").attr("x", xL).attr("y", (_c, i) => cy[i]).attr("width", NW).attr("height", 100 * k).attr("rx", 3).style("fill", (_c, i) => ctx.ink(i)).style("opacity", 0.22);
   cg.append("rect").attr("x", xL).attr("y", (_c, i) => cy[i]).attr("width", NW).attr("height", (c) => d3.sum(links.filter((l) => l.crop === c.crop), (l) => l.h)).attr("rx", 3).style("fill", (_c, i) => ctx.ink(i));
-  cg.append("text").attr("class", "lab").attr("x", xL - 10).attr("y", (_c, i) => cy[i] + 12).attr("text-anchor", "end").style("font-weight", 700).style("font-size", "14px").text((c) => c.crop)
-    .append("tspan").attr("class", "v").style("font-weight", 400).style("font-size", "10px").style("fill", "var(--muted)").text((c) => ` ${c.year}`);
-  cg.append("text").attr("class", "v").attr("x", xL - 10).attr("y", (_c, i) => cy[i] + 27).attr("text-anchor", "end").style("font-size", "10.5px").style("fill", "var(--muted)").text((c) => ft(c.worldTonnes));
-  cg.append("text").attr("class", "v").attr("x", xL - 10).attr("y", (_c, i) => cy[i] + 41).attr("text-anchor", "end").style("font-size", "10.5px")
+  cg.append("text").attr("class", "lab").attr("x", xL - 10).attr("y", (_c, i) => cy[i] + 12).attr("text-anchor", "end").style("font-weight", 700).style("font-size", narrow ? "13px" : "14px").text((c) => c.crop)
+    .append("tspan").attr("class", "v").style("font-weight", 400).style("font-size", narrow ? "11px" : "10px").style("fill", "var(--muted)").text((c) => (narrow ? "" : ` ${c.year}`));
+  cg.append("text").attr("class", "v").attr("x", xL - 10).attr("y", (_c, i) => cy[i] + 27).attr("text-anchor", "end").style("font-size", narrow ? "11px" : "10.5px").style("fill", "var(--muted)").text((c) => (narrow ? ft.short(c.worldTonnes) : ft(c.worldTonnes)));
+  cg.append("text").attr("class", "v").attr("x", xL - 10).attr("y", (_c, i) => cy[i] + 41).attr("text-anchor", "end").style("font-size", narrow ? "11px" : "10.5px")
     .text((c) => `${topN(c)}: ${Math.round(d3.sum(links.filter((l) => l.crop === c.crop), (l) => l.share))}%`);
-  cg.append("text").attr("class", "lab").attr("x", xL + NW + 6).attr("y", (_c, i) => cy[i] + 100 * k - 5).style("font-size", "10px").style("fill", "var(--muted)").text("everyone else");
+  cg.append("text").attr("class", "lab").attr("x", xL + NW + 6).attr("y", (_c, i) => cy[i] + 100 * k - 5).style("font-size", narrow ? "11px" : "10px").style("fill", "var(--muted)").text("everyone else");
   const rg = g.append("g").selectAll("g").data(countries).join("g");
   rg.append("rect").attr("x", xR).attr("y", (_n, i) => ry[i]).attr("width", NW).attr("height", (_n, i) => ch[i]).attr("rx", 3).style("fill", "var(--fg-2)");
-  rg.append("text").attr("class", "lab").attr("x", xR + NW + 8).attr("y", (_n, i) => ry[i] + ch[i] / 2 + 4).style("font-weight", 600).text((n) => n.replace("Cote d'Ivoire", "Côte d'Ivoire"));
+  rg.append("text").attr("class", "lab").attr("x", xR + NW + 8).attr("y", (_n, i) => ry[i] + ch[i] / 2 + 4).style("font-weight", 600).text((n) => { const t = n.replace("Cote d'Ivoire", "Côte d'Ivoire"); return narrow ? t.replace(/ Republic$/, " Rep.").replace(/^United States.*/, "USA") : t; });
 
   const pct = (v: number) => `${v < 10 ? v.toFixed(1) : Math.round(v)}%`;
   bind(ctx, rib, (l) => ({ label: `${l.country}: ${l.crop.toLowerCase()}`, value: `${pct(l.share)} of the world total`, note: `${fl(l.tonnes)} in ${crops[l.ci].year}` }), (l) => l.ci);

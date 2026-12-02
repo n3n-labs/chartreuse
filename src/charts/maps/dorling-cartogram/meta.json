@@ -49,7 +49,7 @@
     "renewables",
     "circles"
   ],
-  "mobile": "desktop", "mobileNote": "3 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "16:9",
   "source": {
     "title": "Solar power generation",
     "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)",
