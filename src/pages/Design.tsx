@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import md from "../../docs/design-language.md?raw";
 import "./themes.css";
+import { AnnotationsDemo } from "../components/AnnotationsDemo";
 
 // The design language, from the same file agents read (docs/design-language.md), plus a live strip of the current inks.
 const inline = (s: string): ReactNode[] => s.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).map((p, i) =>
@@ -14,7 +15,7 @@ function render(text: string) {
     if (line.startsWith("- ")) { list.push(line.slice(2)); continue; }
     flush();
     if (line.startsWith("# ")) continue; // the page has its own heading
-    if (line.startsWith("## ")) out.push(<h2 key={out.length}>{line.slice(3)}</h2>);
+    if (line.startsWith("## ")) { out.push(<h2 key={out.length}>{line.slice(3)}</h2>); if (line === "## Annotations") out.push(<AnnotationsDemo key={out.length} />); }
     else if (line.trim()) out.push(<p key={out.length}>{inline(line)}</p>);
   }
   flush();
