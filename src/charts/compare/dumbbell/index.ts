@@ -9,7 +9,7 @@ const render: ChartRender = (ctx) => {
   const W = 600, H = 44 + d.length * 40, L = 200, g = ctx.svg(W, H);
   const f = num(ctx, "y2023"), sg = (v: number) => `${v >= 0 ? "+" : "−"}${f.short(Math.abs(v))}`, sgf = (v: number) => `${v >= 0 ? "+" : "−"}${f(Math.abs(v))}`;
   const x = d3.scaleLinear().domain(domainFor(ctx, d.flatMap((r) => [r.y1950, r.y2023]), "y2023", { zero: false })).range([L, W - 24 - 7 * Math.max(...d.map((r) => sg(r.y2023 - r.y1950).length))]);
-  axisX(g, x, H - 14, 6, (v) => f.short(v));
+  axisX(g, x, H - 14, 5, (v) => f.short(v));
   const row = g.selectAll("g.r").data(d).join("g").attr("class", "r").attr("transform", (_r, i) => `translate(0,${26 + i * 40})`);
   row.append("text").attr("class", "lab").attr("y", 4).text((r) => r.region);
   const line = row.append("line").attr("x1", (r) => x(r.y1950)).attr("x2", (r) => x(r.y2023)).style("stroke", ctx.rest).attr("stroke-width", 4).attr("stroke-linecap", "round");
