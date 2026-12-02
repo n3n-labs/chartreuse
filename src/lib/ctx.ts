@@ -21,7 +21,7 @@ export const tip = {
   hide() { tipNode().classList.remove("on"); },
 };
 
-export type FrameHooks = { setDetail: (d: Detail) => void; setPlay: (p: { steps: number; onStep: (i: number) => void; labels?: string[] } | null) => void };
+export type FrameHooks = { setDetail: (d: Detail) => void; setPlay: (p: { steps: number; onStep: (i: number) => void; labels?: string[] } | null) => void; height?: number };
 
 export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta, data: unknown, hooks: FrameHooks): Ctx {
   watchLines(el); // strokes and small dots in var(--cN) draw in the deeper line shade (src/lib/lines.ts)
@@ -34,7 +34,7 @@ export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta,
   io.observe(el); addEventListener("scroll", check, { passive: true }); setTimeout(check, 60);
   const tokens = () => Object.fromEntries([0, 1, 2, 3, 4, 5].flatMap((i) => [[`ink${i}`, css(`--c${i + 1}`)], [`line${i}`, css(`--c${i + 1}-line`) || css(`--c${i + 1}`)]]).concat([["fg", css("--fg")], ["muted", css("--muted")], ["grid", css("--grid")], ["rest", css("--rest")], ["surface", css("--surface")], ["paper", css("--paper")], ["fail", css("--fail")]]));
   const ctx: Ctx = {
-    el, data, meta, width: el.clientWidth || 600, reduced: RM.matches,
+    el, data, meta, width: el.clientWidth || 600, height: hooks.height, reduced: RM.matches,
     ink: (i: number) => `var(--c${((((i | 0) % 6) + 6) % 6) + 1})`, line: (i: number) => `var(--c${((((i | 0) % 6) + 6) % 6) + 1}-line, var(--c${((((i | 0) % 6) + 6) % 6) + 1}))`, rest: "var(--rest)",
     get tokens() { return tokens(); },
     fmt,
