@@ -83,6 +83,12 @@ Pro gives your GitHub account access to a private repo; `npx chartreuse add` and
 - `/charts/<id>.md`: one page per chart (use/avoid, fields, source); `/catalog.json`: everything as JSON.
 - `/for/<type>/`: one answer page per data type; `/compare/`: how Chartreuse compares with Recharts, Chart.js, D3, Flourish and Datawrapper.
 
+## Telemetry
+
+The CLI and the MCP server send anonymous usage counts so we can see which charts people use: the command or tool, chart ids, format, size, tone, paper and pattern, success or an error class, duration, the Chartreuse version, OS family, Node major version, whether an agent ran it, and a random id kept in `~/.config/chartreuse/id`. Never your data, file paths, usernames, tokens or host names. A notice prints on first run.
+
+Turn it off with `CHARTREUSE_TELEMETRY=0`; `DO_NOT_TRACK=1` and `CI=true` turn it off too. The site uses PostHog without cookies. Full list: [docs/metrics.md](docs/metrics.md) and `/privacy` on the site.
+
 ## Develop
 
 `npm run dev` (site on http://127.0.0.1:5274), `npm run catalog` (validates every chart, writes the agent files), `npm test`, `npm run build`. Adding a chart: [AGENTS.md](AGENTS.md).

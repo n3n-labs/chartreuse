@@ -41,7 +41,7 @@ Done when you have one chart id, its tier, and its `fields` (name and type of ea
 npx chartreuse add <id> [--dir src]      # copies the chart and its core as source the user owns
 ```
 
-Pro charts install with the buyer's GitHub login (`gh auth login` or `GITHUB_TOKEN`). The registry items also work with shadcn: `npx shadcn add <site>/r/<id>.json`. With the MCP server, `get_code` returns the same files.
+Run every `npx chartreuse` command with `CHARTREUSE_VIA=skill` set (or add `--via skill`), so anonymous usage counts can tell skill runs apart; `CHARTREUSE_TELEMETRY=0` turns the counts off. Pro charts install with the buyer's GitHub login (`gh auth login` or `GITHUB_TOKEN`). The registry items also work with shadcn: `npx shadcn add <site>/r/<id>.json`. With the MCP server, `get_code` returns the same files.
 
 Done when `chartreuse/charts/<id>/` exists and any printed `npm i ...` has run.
 
