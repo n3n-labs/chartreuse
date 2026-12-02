@@ -1,107 +1,97 @@
-# Chartreuse launch plan (2026-12-01)
+# Chartreuse launch plan (agreed with Neha, 2026-12-01)
 
-## The model: open core, pay once
+## Goal
 
-**Recommendation: open core, not pure OSS like unDraw, and not a subscription.**
+**Reach, plus Neha using Chartreuse in her own posts and videos, plus a minimal proof that people will pay.**
 
-- **unDraw-style (all free, no account)** gets reach and backlinks but no income. unDraw's owner funds it from other work.
-- **Subscription** fits a hosted service with running costs. Chartreuse is code you copy into your project, and buyers in this market pay once: Tailwind Plus, Motion+ and the shadcn "Pro" block kits (Magic UI, Aceternity) are all one-time.
-- **Open core** gives both: 134 everyday charts free under MIT bring traffic, GitHub stars and, most of all, **agents**. An agent picks the free option it can install without asking. The 66 signature charts nobody else has are what people pay for.
+- She learns marketing by doing it.
+- Low admin beats every other wish: everything is set up once and then runs without upkeep.
 
-## Free vs Pro: the rule
+## Who it's for
 
-- **Free (134):** every form a person expects from a chart library: bars, lines, areas, scatter, maps, trees, flows, distributions, text. Every data type keeps at least 6 free charts, so nobody gets stuck.
-- **Pro (66):** the signature forms: physics (marble race, galton board, gravity sort, physics drop), imagined places (archipelago, kingdom map, metro map, weather map), guess-and-reveal and scrolly story mechanics, generative data art, and expert forms (horizon, hive plot, UpSet, raincloud, word tree).
-- **Warming stripes stays free on purpose.** It is the best-known data-art chart and a good hook.
+1. Creators and writers first.
+2. Developers making videos with AI agents.
 
-Each chart's `meta.json` has `"tier": "free" | "pro"`. Moving a chart between tiers means changing that one field.
+It is built for agents: an agent picks the chart, installs it, and renders the output.
 
-## Pricing
+## The offer
 
-| Plan | Price | Who |
+| | Free | Pro |
 |---|---|---|
-| Free | $0 | 134 charts, MIT, CLI, registry, MCP |
-| Pro | **$129 once** | 1 person, all 200, unlimited projects incl. client work, future Pro charts included |
-| Team | **$399 once** | up to 10 people, one key each, company invoice |
+| Charts | 134 everyday forms, all ten data types | +66 signature forms (physics, imagined places, guess and reveal, data art, expert forms) |
+| Outputs | live chart code | **finished outputs**: PNG and MP4 (9:16, 16:9) from your data, rendered on your own machine by your own agent |
+| Licence | MIT | MIT once bought (buyers may publish it) |
+| Price | $0 | **$49 once**, USD, one price |
+| Delivery | public repo, npm, registry | Polar grants access to a private GitHub repo |
 
-Reasoning:
+## Pricing decisions
 
-- The Pro kits it sits next to run about $129–299 one-time. A new brand with 66 charts should launch at the low end.
-- Raise the price as the Pro set grows (say $149 at 100 Pro charts). Early buyers keep everything they paid for.
-- Optional: a launch week at $99.
+- **$49 one-time.** It keeps the "under fifty, no approval needed" feel. It sits 4–6 times under the developer kits ($199–299) and at the top of creator assets ($19–49).
+- At $49 Polar keeps about 6–8% (5% + 50¢ worst case, +1.5% on non-US cards), so you take home about $45–46 a sale.
+- **Left out on purpose:**
+  - no tiers or team plan;
+  - no discount codes or launch deals;
+  - no prices by country;
+  - no several currencies;
+  - no price tests.
+- **Check at setup:** whether Polar adds tax on top of the price or includes it. The aim is that the buyer sees one price and the EU VAT doesn't come out of the $49.
+- Raise the price when the Pro set reaches about 100 charts. Earlier buyers keep what they have.
 
-## Payment: Polar
+## Payment and delivery: Polar, once
 
-Polar acts as merchant of record, so it handles:
+Polar is the merchant of record. It handles:
 
-- card payment;
-- sales tax and VAT worldwide, which matters because Neha would otherwise have to register for tax in each country;
-- invoices and refunds;
-- a licence key it issues automatically.
+- card, Apple Pay and Google Pay;
+- tax worldwide;
+- receipts.
 
-Its fee is about 4% + 40¢ per sale. Lemon Squeezy (about 5% + 50¢) is the fallback. Stripe alone would leave the tax with her.
+It also grants buyers access to the private Pro repo. Refunds are approved with no questions, and a refund removes repo access automatically; test that in the Polar sandbox before launch.
 
-The Worker checks each key with Polar's server-side validate call (`POST /v1/license-keys/validate`, organisation token). It also checks that the key belongs to the Pro benefit. Answers are cached for an hour; a Polar outage is never cached as a refusal.
+- Disputes cost about $15 each, so the refund policy is stated plainly on the page.
+- **No licence server.** The earlier Worker in `worker/` is replaced by GitHub repo access.
+- No support email, no Discord, and issues off on the Pro repo. There's an FAQ instead.
 
-## How usage is handled
+## Channels
 
-- **No metering.** Buyers get unlimited projects, installs and renders, and the code runs on their side, so we have no running cost per use.
-- **One daily cap per key** (1,000 installs a day, `DAILY_LIMIT`). It stops a leaked key from becoming a public download source.
-- **Revoking a key in Polar** (a refund, or a leaked key) cuts it off within an hour.
-- **Honest limit:** the live site shows Pro charts working, so their compiled code reaches every visitor's browser. The licence sells the clean source, updates and agent installs, as Tailwind Plus does. Don't spend effort on obfuscation.
+- **Sell:** only on Chartreuse's own site, through Polar.
+- **Not using:** Etsy (buyers expect $3–10 Canva/After Effects files), Shopify (monthly fee, no tax handling, no traffic) and Envato (After Effects subscription market).
+- **Later, maybe:** the Remotion Store. Its buyers are exactly ours, but it needs a Remotion add-on that has to be maintained.
 
-## Agent access (built)
+## Agent discovery (one-time listings)
 
-| Channel | What it gives |
+1. **Training data, which builds over months:**
+   - the public open-source repo, with a README that says which chart for which data;
+   - GitHub topics;
+   - npm keywords;
+   - the HN launch;
+   - original chart posts on r/dataisbeautiful;
+   - Neha's n3n posts.
+2. **Search at answer time, which works straight away:** answer pages such as "best animated chart library for video", one per data type, and fair comparisons. `llms.txt` and the per-chart `.md` pages already exist.
+3. **Directories:**
+   - the official MCP registry, Smithery and Glama;
+   - Context7;
+   - skills.sh (the Chartreuse skill);
+   - the Claude directory (a plugin with the skill and the MCP server);
+   - the shadcn registry.
+4. **Free first.** Agents recommend what they can install without paying. The MCP `get_code` tool offers a free chart of the same data type when asked for a Pro one.
+
+## Build (about 3 weeks, then hands off)
+
+- **Week 1:**
+  - `chartreuse render <id> --data rows.csv --format mp4|png --size 1080x1920`, run locally with Playwright;
+  - the agent skill;
+  - drop the Worker and switch Pro delivery to the repo;
+  - pin all versions;
+  - the answer pages.
+- **Week 2 (Neha, about an hour):** a Polar account (bank and ID check) and the product at $49 with GitHub repo access; a domain; the private Pro repo. Then I deploy the static site to Cloudflare, push the public repo, publish to npm, and submit the directory listings.
+- **Week 3:** warm-up chart posts on X, then Show HN on a Tuesday or Wednesday morning (US time). Neha answers comments that day. After launch, a write-up of what worked.
+
+## 90-day review
+
+| Buyers | Do |
 |---|---|
-| `/llms.txt`, `/llms-full.txt`, `/charts/<id>.md` | the catalogue, use/avoid lists and fields, open to every agent (including Pro charts, so agents can recommend them) |
-| `/r/index.json`, `/r/<id>.json` | shadcn-format registry items: `npx shadcn add <url>` works; Pro items at `/api/r/<id>.json` with `Authorization: Bearer <key>` |
-| `npx chartreuse add <id>` | the CLI: core plus chart as source, prints the npm deps and a `mount()` snippet; `login <key>` for Pro |
-| MCP server (`npm run mcp`) | `suggest_charts`, `profile_data`, `get_chart`, `get_example_data`, `get_code`. For a Pro chart without a key, `get_code` explains the licence and suggests a free chart of the same type. |
+| 30+ (about $1,380 kept) | keep it; raise the price at about 100 Pro charts |
+| 10–30 | the price is fine and the reach isn't: more posts, no discount |
+| under 10 after HN and two pushes | make it all free, unDraw-style, and keep it for reach |
 
-## What is built and tested locally
-
-- Tier on every chart.
-- Pro badge, "Get the code" panel and `/pricing`.
-- `mount()`, so a chart can be used without React.
-- Registry builder (`npm run registry`):
-  - free items go to `public/r`;
-  - Pro items go only to `dist-pro/r`, which is gitignored.
-- CLI.
-- Licence Worker (`worker/handler.ts`, 9 tests), run inside the dev server with the test key `dev-pro-key`.
-- MIT `LICENSE` and a draft `LICENSE-PRO.md`.
-- `scripts/export-oss.mjs`, which writes the public repo without the Pro charts.
-
-Tested end to end in a throwaway project:
-
-1. list;
-2. add a free chart;
-3. a Pro chart refused without a key;
-4. a wrong key refused;
-5. login;
-6. Pro installs;
-7. all four charts draw from `mount()` alone (Jev 0.91).
-
-## What Neha does (nothing here has happened yet)
-
-1. **Name and domain.** Check that `chartreuse` is free on npm. If not, use `@chartreuse/cli` or another name. Buy a domain (chartreuse.dev / .ink / getchartreuse.com).
-2. **Polar account:**
-   - create the organisation and two products (Pro $129, Team $399) with a licence key benefit;
-   - copy the organisation id, benefit id and an organisation access token with `license_keys:write`;
-   - test the whole flow in the Polar sandbox first.
-3. **Cloudflare** (she already uses it for R2):
-   - create the private R2 bucket `chartreuse-pro` and a KV namespace;
-   - `wrangler secret put` POLAR_TOKEN / POLAR_ORG_ID / POLAR_BENEFIT_ID;
-   - build with `CHARTREUSE_SITE=https://<domain> VITE_POLAR_CHECKOUT_PERSONAL=… VITE_POLAR_CHECKOUT_TEAM=… npm run build`;
-   - upload `dist-pro/r/*` to the bucket;
-   - `wrangler deploy`.
-4. **Public repo:** run `node scripts/export-oss.mjs ../chartreuse-oss` and push it to a new public GitHub repo. This private repo stays the source.
-5. **Publish the CLI to npm**, with the default `SITE` in `cli/chartreuse.mjs` set to the domain.
-6. **Legal pass** on `LICENSE-PRO.md`, a terms page and a privacy page. Polar's checkout covers buyer terms for payment.
-7. **Launch posts:** X (her account) and Show HN; later, listings in the shadcn registry directory and MCP directories.
-
-## Open decisions
-
-1. "Every Pro chart we add" is a lifetime-updates promise. The alternative is one year of updates, then a renewal at a discount. **Recommendation: keep lifetime at launch.**
-2. Team at $399 for 10 people, or per-seat pricing. **Recommendation: flat $399.**
-3. A hosted render API (PNG/MP4 export for Substack and video) would be the one metered, monthly product. **Recommendation: later, once Pro sells.**
+Also count GitHub stars (target 500) and Chartreuse charts in Neha's posts and videos (target 6+).
