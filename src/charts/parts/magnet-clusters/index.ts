@@ -5,10 +5,9 @@ import { bind, dur, num, fillH } from "../../../lib/kit";
 type Data = { groups: string[]; countries: [string, number, number][]; year: number };
 type N = { name: string; gi: number; pop: number; r: number; x: number; y: number; vx?: number; vy?: number };
 
-const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909)), ((s ^= s >>> 16) >>> 0) / 4294967296);
-
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Data, G = D.groups, rand = rng(5);
+  // physics settings (meta.physics): gravity is the magnets' pull, drag the force simulation's velocity decay, size the dots, seed the scatter
+  const P = ctx.physics({ seed: 5, drag: 0.4 }), D = ctx.data as Data, G = D.groups, rand = P.rand;
   // phones (docs/mobile.md): the magnets in a 2 × 2 grid on a 340-wide drawing, each with its cluster and its numbers under it
   const narrow = ctx.width < 520, W = narrow ? 340 : 600, cols = narrow ? Math.min(2, G.length) : G.length, rowsN = Math.ceil(G.length / cols);
   const rowH = narrow ? Math.max(270, fillH(ctx, W, rowsN * 280) / rowsN) : 420, H = rowsN * rowH, col = W / cols;
@@ -17,11 +16,11 @@ const render: ChartRender = (ctx) => {
   const in100 = (v: number) => `${((v / (total || 1)) * 100).toFixed(0)} in 100${f.word ? ` ${f.word}` : ""}`;
   const maxPop = d3.max(D.countries, (c) => c[2])!;
   let byPeople = true;
-  const radius = (n: N) => (byPeople ? Math.max(1.3, (narrow ? 25 : 30) * Math.sqrt(n.pop / maxPop)) : narrow ? 3.6 : 4.6);
+  const radius = (n: N) => P.size * (byPeople ? Math.max(1.3, (narrow ? 25 : 30) * Math.sqrt(n.pop / maxPop)) : narrow ? 3.6 : 4.6);
   const nodes: N[] = D.countries.map(([name, gi, pop]) => ({ name, gi, pop, r: 0, x: mx(gi) + (rand() - 0.5) * 60, y: cyOf(gi) + (rand() - 0.5) * 60 }));
   nodes.forEach((n) => (n.r = radius(n)));
-  const sim = d3.forceSimulation<N>(nodes).force("x", d3.forceX<N>((n) => mx(n.gi)).strength(0.09)).force("y", d3.forceY<N>((n) => cyOf(n.gi)).strength(0.09))
-    .force("c", d3.forceCollide<N>((n) => n.r + 0.8).iterations(2)).alphaDecay(0.03).stop();
+  const sim = d3.forceSimulation<N>(nodes).force("x", d3.forceX<N>((n) => mx(n.gi)).strength(0.09 * P.gravity)).force("y", d3.forceY<N>((n) => cyOf(n.gi)).strength(0.09 * P.gravity))
+    .force("c", d3.forceCollide<N>((n) => n.r + 0.8).iterations(2)).alphaDecay(0.03).velocityDecay(P.drag).stop();
   for (let i = 0; i < 320; i++) sim.tick();
 
   const g = ctx.svg(W, H);

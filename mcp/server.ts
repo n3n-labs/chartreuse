@@ -49,9 +49,11 @@ server.tool("suggest_charts", "Rank charts for what you want to show, in plain w
 server.tool("profile_data", "Describe a data sample: each field's type (number, category, year, date, place, text), how many distinct values, whether numbers look like shares of a whole, and which data types fit.",
   { data_sample: z.string().describe("CSV or a JSON array of rows") }, async ({ data_sample }) => text(profile(data_sample)));
 
-server.tool("get_chart", "One chart's full page as Markdown (use/avoid, fields, interactions, motion, sound, example spec, source) plus its manifest.",
+server.tool("get_chart", "One chart's full page as Markdown (use/avoid, fields, interactions, motion, sound, physics settings, example spec, source) plus its manifest.",
   { id: z.string() }, async ({ id }) => { const m = await manifest(id); if (!m) return text(`No chart "${id}". Call suggest_charts or list_families first.`);
-    return text(`${await chartMarkdown(id)}\n\n## Manifest\n\`\`\`json\n${JSON.stringify(m, null, 2)}\n\`\`\`\n\nLive: ${SITE}/charts/${id}`); });
+    // physics charts: the settings a look or `render --physics key=value` can change (docs/look-format.md)
+    const phys = m.physics?.length ? `\n\n## Physics settings\nSupported keys: ${m.physics.join(", ")}. gravity, size and count multiply the chart's own (gravity 0.2-3, size 0.5-2, count 0.25-2); restitution, friction and drag are 0-1; seed is a whole number (the same seed gives the same video). Set them in a look's \`physics\` or with \`npx chartreuse render ${id} --physics gravity=2 --physics restitution=0.8\`.` : "";
+    return text(`${await chartMarkdown(id)}${phys}\n\n## Manifest\n\`\`\`json\n${JSON.stringify(m, null, 2)}\n\`\`\`\n\nLive: ${SITE}/charts/${id}`); });
 
 server.tool("get_code", "A chart's source to drop into a project (shadcn registry-item JSON: files with target paths, npm dependencies, and the core it needs). Free charts are MIT; Pro charts need a GitHub login with Pro access (GITHUB_TOKEN).",
   { id: z.string() }, async ({ id }) => { const m = await manifest(id); if (!m) return text(`No chart "${id}".`);

@@ -246,6 +246,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Drop again pours them back in
 - Motion: Bubbles drop into the pit and settle with Matter.js physics when the chart comes into view; dragging wakes the simulation, which goes back to sleep once everything is still.
 - Sound: A plink when bubbles bump, louder for harder knocks; a whoosh as they pour in; a pop when you grab one. (sound is off until the viewer turns it on)
+- Physics settings: gravity, restitution, friction, drag, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
 ```json
@@ -458,6 +459,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play lights one country at a time
 - Motion: Coins drop onto every stack at once, one by one with a small bounce, so the poorest stacks finish almost at once while Switzerland keeps climbing.
 - Sound: A clink for every other coin on the tallest stack, a pop on hover, a tick per step. (sound is off until the viewer turns it on)
+- Physics settings: gravity (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
 ```json
@@ -878,6 +880,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Drop again releases them all
 - Motion: All ten balls are released together and accelerate at their world's real gravity (scaled to the screen), so Jupiter lands in half a second and Pluto takes about three.
 - Sound: A plink as each ball lands, higher for stronger gravity; a chime when the last one lands. (sound is off until the viewer turns it on)
+- Physics settings: gravity, size (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
 ```json
@@ -1191,6 +1194,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Race again restarts the countdown
 - Motion: A three-second countdown, then the marbles accelerate together and roll, spinning, at their relative speeds; the race freezes as the cheetah reaches the finish.
 - Sound: A tick for each count, a whoosh at the start, a chime at the finish, a pop on hover. (sound is off until the viewer turns it on)
+- Physics settings: gravity, size (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
 ```json
@@ -1781,6 +1785,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play steps through the rows
 - Motion: Each spring stretches out from the wall, overshoots its value and bounces back to settle, one after another.
 - Sound: A plink as each spring lets go, rising row by row; a tick per step. (sound is off until the viewer turns it on)
+- Physics settings: restitution (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
 ```json
@@ -4649,6 +4654,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play lights one group at a time
 - Motion: Dots start scattered like iron filings, then a force simulation pulls each to its magnet; switching the sizing makes the clusters swell or shrink and repack.
 - Sound: A whoosh as the magnets switch on, a chime when the clusters settle, a pop on hover. (sound is off until the viewer turns it on)
+- Physics settings: gravity, drag, size, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
 ```json
@@ -4869,6 +4875,7 @@ Live: /charts/parliament · Manifest: /charts/parliament.json · Tags: parliamen
 - Drop again replays the simulation
 - Motion: A Matter.js simulation drops the balls in award order, so the year counter runs from 1901 as the piles grow; the balls settle and the engine stops.
 - Sound: A soft plink every forty balls as they fall, a chime when the piles settle, a pop on hover pitched by prize. (sound is off until the viewer turns it on)
+- Physics settings: gravity, restitution, friction, drag, size, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
 ```json
@@ -4926,6 +4933,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Drop again replays the pile
 - Motion: A Matter.js simulation drops a block every few frames into each tray; small piles finish quickly while the US pile keeps growing, then everything settles where the resting frame shows it.
 - Sound: A soft plink as blocks land, a chime when the piles settle, a pop on hover. (sound is off until the viewer turns it on)
+- Physics settings: gravity, restitution, friction, drag, size, count, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
 ```json
@@ -5130,6 +5138,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play pours the jars year by year from 2014
 - Motion: When the chart comes into view grains rain into every jar, bottom rows first, while the level and the number count up; each Play step pours in new grains or sifts the top ones away.
 - Sound: A whoosh as the sand pours in, a tick for each year while playing, a pop on hover. (sound is off until the viewer turns it on)
+- Physics settings: gravity, size, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
 ```json
@@ -7795,6 +7804,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Drop again replays the board
 - Motion: Balls are released in a random order and bounce peg by peg down a path that makes exactly the right number of right turns to reach their bin, then drop onto the pile.
 - Sound: A soft plink as balls land, pitched by bin; a chime when the last ball lands. (sound is off until the viewer turns it on)
+- Physics settings: gravity, restitution, size, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
 ```json

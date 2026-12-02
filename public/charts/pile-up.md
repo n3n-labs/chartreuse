@@ -35,6 +35,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Drop again replays the pile
 - Motion: A Matter.js simulation drops a block every few frames into each tray; small piles finish quickly while the US pile keeps growing, then everything settles where the resting frame shows it.
 - Sound: A soft plink as blocks land, a chime when the piles settle, a pop on hover. (sound is off until the viewer turns it on)
+- Physics settings: gravity, restitution, friction, drag, size, count, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
 ```json

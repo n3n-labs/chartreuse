@@ -5,6 +5,7 @@ import { FAMILIES, type ChartMeta } from "../lib/types";
 import { mount } from "../lib/mount";
 import { applyLook, decodeLook, defaultLook, encodeLook, fitToFrame, lookDiff, parseSize, resolveLook, videoDefaults,
   DEFAULT_LOOK, FONTS, PATTERNS, RENDER_DPR, SIZES, SOUND_THEMES, WEIGHTS, type Look, type LookHandle } from "../lib/look";
+import { PHYSICS, type PhysicsKey, type PhysicsValues } from "../lib/look";
 import { parseRows, toCsv, type Parsed } from "../lib/rows";
 import { PRESETS, getLook as getSiteLook, setLook as setSiteLook } from "../lib/themeswitch";
 import { PAPERS } from "../lib/themegen";
@@ -59,6 +60,7 @@ export function Studio() {
   const [paste, setPaste] = useState(""), [parsed, setParsed] = useState<Parsed | null>(null), [mine, setMine] = useState<unknown>(null), [credit, setCredit] = useState("");
   const [format, setFormat] = useState<"mp4" | "gif" | "png">(() => (q.get("format") === "png" ? "png" : q.get("format") === "gif" ? "gif" : "mp4")); // ?format=png: the preview shows the resting chart
   const [said, setSaid] = useState("");
+  const [own_, setOwn] = useState<PhysicsValues | null>(null); // the chart's own physics values, shown as "auto"
 
   // every change goes through here: one undo step per change, slider drags coalesce into one
   const commit = (next: Look, key = "") => {
@@ -123,7 +125,7 @@ export function Studio() {
 
       <div className="st-grid">
         <section className="st-preview" aria-label="Preview">
-          <Stage meta={meta} look={look} data={mine} source={own ? (look.frame.citation ? (credit.trim() || "your data") : false) : meta.source} nonce={nonce} play={format !== "png"} />
+          <Stage meta={meta} look={look} data={mine} source={own ? (look.frame.citation ? (credit.trim() || "your data") : false) : meta.source} nonce={nonce} play={format !== "png"} onPhysics={setOwn} />
           <div className="st-bar">
             <span className="st-px"><b>{W} × {H} px</b>{look.frame.watermark && meta.tier === "free" ? " · free charts carry the mark; Pro renders are clean" : ""}</span>
             <span className="cr-spacer" />
@@ -192,6 +194,8 @@ export function Studio() {
             </div>
           </Group>
 
+          {meta.physics?.length ? <PhysicsGroup keys={meta.physics} look={look} own={own_} edit={edit} /> : null}
+
           <Group title="Data" onReset={clearData} resetLabel="Use the example">
             <p className="st-note">Paste CSV with a header line, or JSON, with the fields <code>{meta.fields.map((f) => f.name).join(", ")}</code>. It stays in this browser.</p>
             <label className="st-l" htmlFor="paste">Your rows</label>
@@ -230,7 +234,8 @@ export function Studio() {
 
 // ---------- the preview: the chart at the output's real CSS size (as a render draws it), scaled to fit ----------
 // play: step through the chart's Play steps after its entry motion, as an MP4 render does (a PNG is the resting chart)
-function Stage({ meta, look, data, source, nonce, play }: { meta: ChartMeta; look: Look; data: unknown; source: ChartMeta["source"] | string | false; nonce: number; play: boolean }) {
+function Stage({ meta, look, data, source, nonce, play, onPhysics }: { meta: ChartMeta; look: Look; data: unknown; source: ChartMeta["source"] | string | false; nonce: number; play: boolean; onPhysics?: (own: PhysicsValues) => void }) {
+  const physKey = meta.physics?.length ? JSON.stringify(look.physics) : ""; // a physics change re-runs the simulation
   const [W, H] = parseSize(look.frame.size) ?? [1080, 1920], w = W / RENDER_DPR, h = H / RENDER_DPR, d = videoDefaults(w, h);
   const box = useRef<HTMLDivElement>(null), frame = useRef<HTMLDivElement>(null), handle = useRef<LookHandle | null>(null), lookRef = useRef(look);
   const [room, setRoom] = useState({ w: 600, h: 700 }); lookRef.current = look;
@@ -242,11 +247,12 @@ function Stage({ meta, look, data, source, nonce, play }: { meta: ChartMeta; loo
   useEffect(() => {
     let dead = false, stop = () => {};
     loadChart(meta.id).then((m) => { if (dead || !m || !frame.current) return; const el = frame.current;
-      stop = mount(el, m.render, { meta, data: data ?? m.data, source, autoplay: play ? { after: () => new Promise((r) => setTimeout(r, 1600)), every: 700 } : undefined });
+      stop = mount(el, m.render, { meta, data: data ?? m.data, source, autoplay: play ? { after: () => new Promise((r) => setTimeout(r, 1600)), every: 700 } : undefined,
+        physics: lookRef.current.physics, onPhysics });
       handle.current = applyLook(el, lookRef.current, { dpr: RENDER_DPR, video: true });
       refit(); document.fonts?.ready.then(refit); });
     return () => { dead = true; handle.current?.stop(); handle.current = null; stop(); };
-  }, [meta, data, source, look.frame.size, siteKey, nonce, play]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [meta, data, source, look.frame.size, siteKey, nonce, play, physKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!handle.current) return; handle.current.update(look); refit(); document.fonts?.ready.then(refit); }, [look]); // eslint-disable-line react-hooks/exhaustive-deps
   const vars = { width: w, height: h, transform: `scale(${k})`, "--st-p": `${d.padding}px`, "--st-t": `${d.title}px`, "--st-s": `${d.subtitle}px`, "--st-gap": `${d.gap}px`, "--st-markw": look.frame.watermark ? "204px" : "32px" } as React.CSSProperties;
   return (
@@ -258,6 +264,20 @@ function Stage({ meta, look, data, source, nonce, play }: { meta: ChartMeta; loo
         </div>
       </div>
     </div>
+  );
+}
+
+// ---------- physics (charts with meta.physics): only the settings the chart reads; a change re-runs the drop ----------
+function PhysicsGroup({ keys, look, own, edit }: { keys: PhysicsKey[]; look: Look; own: PhysicsValues | null; edit: (fn: (l: Look) => void, key?: string) => void }) {
+  const set = (k: PhysicsKey, v: number | null) => edit((l) => { (l.physics as Record<PhysicsKey, number | null>)[k] = PHYSICS[k].own ? v : v ?? 1; }, `ph-${k}`);
+  return (
+    <Group title="Physics" onReset={() => edit((l) => { l.physics = defaultLook().physics; })}>
+      {keys.map((k) => { const s = PHYSICS[k], seed = k === "seed";
+        return <Slider key={k} id={`ph-${k}`} label={s.label} unit={s.unit} min={s.min} max={seed ? 9999 : s.max} step={s.step} value={look.physics[k]}
+          auto={s.own ? (own ? +own[k].toFixed(3) : undefined) : undefined} onChange={(v) => set(k, v)} />; })}
+      {keys.includes("seed") && <div className="st-row st-inline"><button type="button" className="cr-chip" onClick={() => set("seed", Math.floor(Math.random() * 10000))}>New seed</button></div>}
+      <p className="st-note">Empty fields use the chart's own value. The same seed gives the same drop, so a video can be made again.</p>
+    </Group>
   );
 }
 

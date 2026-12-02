@@ -30,6 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play lights one country at a time
 - Motion: Coins drop onto every stack at once, one by one with a small bounce, so the poorest stacks finish almost at once while Switzerland keeps climbing.
 - Sound: A clink for every other coin on the tallest stack, a pop on hover, a tick per step. (sound is off until the viewer turns it on)
+- Physics settings: gravity (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
 ```json

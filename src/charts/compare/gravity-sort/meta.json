@@ -3,6 +3,7 @@
   "name": "Gravity sort",
   "family": "compare",
   "tier": "pro",
+  "physics": ["gravity", "size"],
   "summary": "Use a gravity sort to rank items by letting them race: each item falls at a speed set by its value, so they land in order and settle along a number line.",
   "title": "A ball dropped on Jupiter lands first: it pulls 2.4 times harder than Earth",
   "subtitle": "Surface gravity of the planets, the Moon and Pluto, m/s²",

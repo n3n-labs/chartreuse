@@ -3,6 +3,7 @@
   "name": "Bubble pit",
   "family": "compare",
   "tier": "pro",
+  "physics": ["gravity", "restitution", "friction", "drag", "seed"],
   "summary": "Use a bubble pit to show sizes as bubbles readers can grab: each item is a bubble whose area is its value, and they tumble, stack and bump like real balls.",
   "title": "China and India alone have 2.3 billion people online",
   "subtitle": "Internet users in the 16 countries with the most, latest year (2024 or 2025); bubble area is people",

@@ -61,6 +61,9 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
   --size WxH                 output pixels, both even, 200-4096: 1080x1920 (default, 9:16), 1080x1350, 1080x1080, 1920x1080, 1500x600
   --look look.json           a Studio look (docs/look-format.md): type sizes and weights, fonts, frame, speed, and the theme,
                              tone, paper, pattern, mode, size and sound; flags you give override it. Make one: chartreuse studio <id>
+  --physics key=value        physics charts (repeatable): gravity=0.2-3 (×), restitution=0-1 (bounciness), friction=0-1,
+                             drag=0-1, size=0.5-2 (×), count=0.25-2 (×), seed=N (same seed, same video); over the look's.
+                             A chart reads only the keys its meta.physics lists (get_chart shows them)
   --seconds N                video length; default: until the motion settles (Play steps run through first) plus 1.5 s
   --at S                     PNG: the frame at S seconds instead of the settled final frame
   --theme file.css|name      a theme in the Chartreuse theme format, or chartreuse/themes/<name>.css
@@ -80,14 +83,17 @@ const die = (m) => { const e = new Error(m); e.quiet = true; throw e; };
 const parseWxH = (s) => { const m = String(s).match(/^(\d+)x(\d+)$/), w = +m?.[1], h = +m?.[2]; return m && w >= 200 && h >= 200 && w <= 4096 && h <= 4096 && w % 2 === 0 && h % 2 === 0 ? [w, h] : null; };
 
 // --look: read and check the file with the project's own chartreuse/lib/look.ts (the code the page applies it with)
+async function lookLib(lib, flag = "--look") {
+  const src = join(lib, "look.ts");
+  if (!existsSync(src) || !readFileSync(join(lib, "mount.ts"), "utf8").includes("applyLook")) die(`${flag} needs a newer core (chartreuse/lib/look.ts). Update it: npx chartreuse add <chart> --overwrite`);
+  let esbuild; try { esbuild = await import("esbuild"); } catch { die("chartreuse render needs esbuild: npm i -D esbuild"); }
+  const r = await esbuild.build({ entryPoints: [src], bundle: true, write: false, format: "esm", platform: "neutral", logLevel: "silent" });
+  return import("data:text/javascript;base64," + Buffer.from(r.outputFiles[0].text).toString("base64"));
+}
 async function loadLook(file, lib) {
   const p = resolve(file); if (!existsSync(p)) die(`No look file at ${p}`);
   let json; try { json = JSON.parse(readFileSync(p, "utf8")); } catch (e) { die(`${file} is not valid JSON: ${e.message}`); }
-  const src = join(lib, "look.ts");
-  if (!existsSync(src) || !readFileSync(join(lib, "mount.ts"), "utf8").includes("applyLook")) die("--look needs a newer core (chartreuse/lib/look.ts). Update it: npx chartreuse add <chart> --overwrite");
-  let esbuild; try { esbuild = await import("esbuild"); } catch { die("chartreuse render needs esbuild: npm i -D esbuild"); }
-  const r = await esbuild.build({ entryPoints: [src], bundle: true, write: false, format: "esm", platform: "neutral", logLevel: "silent" });
-  const { validateLook } = await import("data:text/javascript;base64," + Buffer.from(r.outputFiles[0].text).toString("base64"));
+  const { validateLook } = await lookLib(lib);
   const { look, errors } = validateLook(json);
   if (errors.length) die(`${file} has ${errors.length === 1 ? "a problem" : `${errors.length} problems`}:\n  ${errors.join("\n  ")}\nThe format is in docs/look-format.md; the Studio makes valid ones (chartreuse studio <id>).`);
   return look;
@@ -98,7 +104,7 @@ function parse(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]; if (!a.startsWith("--")) { o._.push(a); continue; }
     let [k, v] = a.slice(2).split(/=(.*)/s); if (v === undefined && !bool.has(k)) v = argv[++i];
-    if (k === "unit" || (k === "format" && /=/.test(v ?? ""))) (o[k === "unit" ? "unit" : "fieldFormat"] ??= []).push(v ?? ""); else o[k] = v ?? true;
+    if (k === "unit" || k === "physics" || (k === "format" && /=/.test(v ?? ""))) (o[k === "format" ? "fieldFormat" : k] ??= []).push(v ?? ""); else o[k] = v ?? true;
   }
   return o;
 }
@@ -255,7 +261,7 @@ const space = (el) => { const head = el.querySelector(".cr-head"), cs = getCompu
 window.__crStart = () => {
   const el = document.getElementById("chart");
   mount(el, render, { meta: { ...meta, ...(window.__crMetaPatch || {}) }, data: window.__crData ?? example, title: ${title}, source: window.__crSource === undefined ? meta.source : window.__crSource,
-    ${look ? `look: window.__crLook, lookOpts: { dpr: ${DPR}, video: true },` : ""}
+    ${look ? `look: window.__crLook, lookOpts: { dpr: ${DPR}, video: true },` : ""} physics: window.__crPhysics,
     autoplay: ${autoplay} ? { after: () => gate, get every() { return window.__crEvery; }, onDone: () => { window.__crPlayed = true; } } : undefined,
     height: () => { fitTitle(el); return space(el); } }); // the drawing may fill the height left (ctx.height)
   const avail = space(el), viz = el.querySelector(".cr-viz");
@@ -291,6 +297,14 @@ export async function render(argv) {
   const out = resolve(o.out || `${id}.${format}`);
   const meta = JSON.parse(readFileSync(join(chart, "meta.json"), "utf8")), example = JSON.parse(readFileSync(join(chart, "data.json"), "utf8"));
   const data = o.data ? await loadData(o.data, meta, example) : null;
+  // physics charts: the look's physics, with --physics key=value flags on top; the chart reads only the keys meta.physics lists
+  let physics = look?.physics ?? null;
+  if (o.physics?.length) {
+    const L = await lookLib(lib, "--physics"); if (!L.physicsFlags || !readFileSync(join(lib, "mount.ts"), "utf8").includes("physics")) die("--physics needs a newer core. Update it: npx chartreuse add " + id + " --overwrite");
+    const r = L.physicsFlags(o.physics, physics ?? undefined); if (r.errors.length) die(`--physics: ${r.errors.join("; ")}`); physics = r.physics;
+    const unused = o.physics.map((s) => String(s).split("=")[0].trim().replace(/^(bounciness|bounce)$/i, "restitution")).filter((k) => !(meta.physics || []).includes(k));
+    if (unused.length) console.error(`note: ${id} doesn't read ${unused.join(", ")}${meta.physics?.length ? ` (its physics settings: ${meta.physics.join(", ")})` : " (it has no physics settings)"}.`);
+  }
   // the credit line: the example's own source, or the user's words for their data (never the example's source on user data)
   if (!o.data && (o.source != null || o["no-source"])) die(`--source and --no-source are for your own data (--data). The example's data keeps its source: ${meta.source.publisher} (${meta.source.license}).`);
   if (o.source === true || o.source === "") die('--source needs the text of the credit, e.g. --source "Source: Eurostat, 2025"');
@@ -353,6 +367,7 @@ export async function render(argv) {
     if (data) await page.evaluate((d) => { window.__crData = d; }, data);
     if (source !== null) await page.evaluate((s) => { window.__crSource = s; }, source);
     if (patch) await page.evaluate((m) => { window.__crMetaPatch = m; }, patch);
+    if (physics) await page.evaluate((p) => { window.__crPhysics = p; }, physics);
     if (look) { await page.evaluate((l) => { window.__crLook = l; }, look); await Promise.race([page.evaluate(() => window.__crLookFonts()), new Promise((r) => setTimeout(r, 5000))]); }
     const info = await page.evaluate(() => window.__crStart());
     if (info.err) die(`${id} couldn't draw: ${info.err}`);

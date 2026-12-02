@@ -54,6 +54,7 @@ export type ChartMeta = {
   // its own phone layout; desktop = best on a wider screen. ratios: the formats it passes at; bestRatio: the one it suits most
   mobile?: MobileFit; mobileNote?: string; mobileChecked?: string; ratios?: Ratio[]; bestRatio?: Ratio;
   hints?: Record<string, number | string>; // optional design constants tied to the data (a reference line's value); charts skip them when absent
+  physics?: import("./look").PhysicsKey[]; // physics charts: the settings it reads with ctx.physics (gravity, restitution, friction, drag, size, count, seed)
   annotations?: { kind: "underline" | "highlight" | "badge" | "arrow" | "callout" | "eyebrow"; on: string }[]; // what the chart marks with ctx.note, for agents
 };
 
@@ -81,6 +82,9 @@ export type Ctx = {
   button: (label: string, onClick: (b: HTMLButtonElement) => void, pressed?: boolean) => HTMLButtonElement;
   onEnter: (fn: () => void) => void; // run once when the chart scrolls into view (resting frame is drawn first)
   note: import("./annotate").Annotate; // underline, highlight, badge, arrow, callout, eyebrow (src/lib/annotate.ts)
+  // physics charts: the look's physics settings for the keys in meta.physics, the chart's own `defaults` for the rest
+  // (gravity, size, count are multipliers, 1 = as drawn; rand is seeded by `seed`, so the same seed gives the same drop)
+  physics: (defaults?: import("./look").PhysicsDefaults) => import("./look").PhysicsValues;
 };
 export type Cleanup = void | (() => void);
 export type ChartRender = (ctx: Ctx) => Cleanup;

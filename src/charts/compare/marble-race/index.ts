@@ -9,7 +9,7 @@ const render: ChartRender = (ctx) => {
   // phones (docs/mobile.md): a 340-wide drawing, each animal's name above its lane so lanes get the full width, the key
   // wrapping and the caption on two lines; lanes fill the height
   const narrow = ctx.width < 520, W = narrow ? 340 : 600, top = narrow ? 96 : 70, lane = narrow ? fillRow(ctx, W, D.length, top + 34, 44, 80) : 38;
-  const H = top + D.length * lane + (narrow ? 34 : 30), x0 = narrow ? 14 : 118, x1 = narrow ? 304 : 560, mr = narrow ? 10 : 9;
+  const H = top + D.length * lane + (narrow ? 34 : 30), x0 = narrow ? 14 : 118, x1 = narrow ? 304 : 560, P = ctx.physics(), mr = (narrow ? 10 : 9) * Math.min(P.size, (lane - 8) / 20); // physics settings (meta.physics): marble size, gravity for the pace
   const x = d3.scaleLinear().domain([0, D[0].high]).range([x0, x1]);
   const g = ctx.svg(W, H);
   const range = (d: Row) => (d.low === d.high ? f(d.high) : `${f.short(d.low)}–${f(d.high)}`);
@@ -50,7 +50,7 @@ const render: ChartRender = (ctx) => {
     cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = [];
     marble.attr("transform", `translate(${x0},0)`); swirl.attr("transform", "rotate(0)"); trail.attr("width", 0); val.style("opacity", 0);
     ["3", "2", "1"].forEach((t, i) => timers.push(window.setTimeout(() => { cd.text(t).style("opacity", 0.9).transition().duration(450).style("opacity", 0); ctx.sound.tick(); }, i * 500)));
-    timers.push(window.setTimeout(() => { ctx.sound.whoosh(); const t0 = performance.now(), T = 3200;
+    timers.push(window.setTimeout(() => { ctx.sound.whoosh(); const t0 = performance.now(), T = 3200 / Math.sqrt(P.gravity);
       const frame = (now: number) => { const u = Math.min(1, (now - t0) / T);
         marble.attr("transform", (d) => `translate(${pos(d, u)},0)`); swirl.attr("transform", (d) => `rotate(${((pos(d, u) - x0) / mr) * 57.3})`); trail.attr("width", (d) => pos(d, u) - x0);
         if (u < 1) raf = requestAnimationFrame(frame); else { val.transition().duration(300).style("opacity", 1); ctx.sound.chime(); ctx.detail(info(D[0])); } };

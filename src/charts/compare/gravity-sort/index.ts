@@ -13,7 +13,8 @@ const render: ChartRender = (ctx) => {
   // the real-world notes (× Earth, a 10 m drop) only while the field is still in the hint's unit
   const ph = hint<Physics>(ctx, "physics"), PH = ph && ph.unit === f.unit ? ph : null;
   // K: px/s² per unit, scaled so the strongest ball always falls at the same pace (86 for the example's m/s²)
-  const W = 600, H = 400, floor = 330, r = 12, y0 = 78, K = 1990 / top;
+  // physics settings (meta.physics): gravity speeds every fall alike (the landing order is the data's), size the balls
+  const P = ctx.physics(), W = 600, H = 400, floor = 330, r = 12 * P.size, y0 = 78, K = (1990 / top) * P.gravity;
   const x = d3.scaleLinear().domain(domainFor(ctx, D.map((d) => d.gravity), "gravity")).range([40, W - 30]);
   const g = ctx.svg(W, H);
 

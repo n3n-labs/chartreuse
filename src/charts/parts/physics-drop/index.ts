@@ -7,16 +7,18 @@ import { bind } from "../../../lib/kit";
 type Laureate = [string, number, number, string];
 type Data = { categories: string[]; laureates: Laureate[] };
 
-const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909)), ((s ^= s >>> 16) >>> 0) / 4294967296);
+// the chart's own physics; the look's physics settings (meta.physics) change them
+const OWN = { seed: 11, restitution: 0.25, friction: 0.02, drag: 0.012 };
 const GENDER: Record<string, string> = { w: "Woman", m: "Man", o: "Organisation" };
 const SHORT = ["Physics", "Chemistry", "Medicine", "Literature", "Peace", "Economics"];
 
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, L = D.laureates.slice().sort((a, b) => a[1] - b[1] || a[2] - b[2]);
   // phones (docs/mobile.md): a 340-wide drawing with smaller balls and taller bins, short names, women on two lines
-  const narrow = ctx.width < 520, W = narrow ? 340 : 600, bw = W / 6, r = narrow ? 3.3 : 4.8, pad = narrow ? 4 : 7, top = 64;
-  const most = d3.max(d3.rollup(L, (v) => v.length, (l) => l[2]).values()) || 1, prN = Math.floor((bw - pad * 2 - r) / (2 * r));
-  const floor = narrow ? Math.max(300, top + 30 + Math.ceil(most / prN) * r * Math.sqrt(3) * 1.12) : 384, H = floor + 86;
+  const P = ctx.physics(OWN), narrow = ctx.width < 520, W = narrow ? 340 : 600, bw = W / 6, r0 = narrow ? 3.3 : 4.8, r = r0 * P.size, pad = narrow ? 4 : 7, top = 64;
+  const most = d3.max(d3.rollup(L, (v) => v.length, (l) => l[2]).values()) || 1, prN = Math.floor((bw - pad * 2 - r0) / (2 * r0));
+  // bigger balls (physics size above 1): the bins grow to the height the fullest pile settles to
+  const floor = Math.max(narrow ? Math.max(300, top + 30 + Math.ceil(most / prN) * r0 * Math.sqrt(3) * 1.12) : 384, P.size > 1 ? top + 30 + (most * Math.PI * r * r) / (bw * 0.95) : 0), H = floor + 86;
   const g = ctx.svg(W, H), { Engine, Bodies, Composite, Events } = Matter;
   const fill = (l: Laureate) => (l[3] === "w" ? ctx.ink(0) : l[3] === "o" ? ctx.ink(1) : ctx.rest);
 
@@ -60,9 +62,10 @@ const render: ChartRender = (ctx) => {
   let raf = 0, eng: Matter.Engine | null = null;
   const drop = () => {
     cancelAnimationFrame(raf); if (eng) Engine.clear(eng);
-    const e = (eng = Engine.create({ enableSleeping: true, positionIterations: 8 })), rand = rng(11);
+    const e = (eng = Engine.create({ enableSleeping: true, positionIterations: 8 })), rand = ctx.physics(OWN).rand;
+    e.gravity.y = P.gravity;
     const wall = (x: number, y: number, w: number, h: number) => Bodies.rectangle(x, y, w, h, { isStatic: true, friction: 0.2 });
-    Composite.add(e.world, [wall(W / 2, floor + 40, W + 40, 80), ...d3.range(7).map((i) => wall(i * bw, (top - 60 + floor) / 2, 8, floor - top + 60))]);
+    Composite.add(e.world, [wall(W / 2, floor + 40, W + 40, 80), ...d3.range(7).map((i) => (i % 6 ? wall(i * bw, (top - 400 + floor) / 2, 8, floor - top + 400) : wall(i ? W + 16 : -16, (top - 400 + floor) / 2, 40, floor - top + 400)))]); // tall, thick outer walls (unseen): no ball jumps out
     const body: (Matter.Body | null)[] = L.map(() => null);
     // sound: each ball's first touch is a settle (placed in stereo, duller as its bin fills); later knocks are light
     // landings from the impact speed (at most one every 60 ms); a soft rolling texture while balls move
@@ -77,7 +80,7 @@ const render: ChartRender = (ctx) => {
     let k = 0, calm = 0;
     const frame = () => {
       for (let s = 0; s < 6 && k < L.length; s++, k++) { const l = L[k], x0 = l[2] * bw + pad + r + rand() * (bw - 2 * pad - 2 * r);
-        const b = Bodies.circle(x0, top - 30 - rand() * 20, r, { restitution: 0.25, friction: 0.02, frictionAir: 0.012, slop: 0.02 }); body[k] = b; idx.set(b.id, k); Composite.add(e.world, b); nodes[k].style.opacity = "1";
+        const b = Bodies.circle(x0, top - 30 - rand() * 20, r, { restitution: P.restitution, friction: P.friction, frictionAir: P.drag, slop: 0.02 }); body[k] = b; idx.set(b.id, k); Composite.add(e.world, b); nodes[k].style.opacity = "1";
         if (k % 40 === 0) yr.text(`${l[1]}`); }
       Engine.update(e, 1000 / 60);
       let moving = 0, sx = 0;

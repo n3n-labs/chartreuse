@@ -5,6 +5,7 @@ import { watchLines } from "./lines";
 import { fitText } from "./textfit";
 import { fmt } from "./fmt";
 import { makeNote } from "./annotate";
+import { resolvePhysics, type Physics, type PhysicsValues } from "./look";
 
 const RM = typeof matchMedia !== "undefined" ? matchMedia("(prefers-reduced-motion: reduce)") : ({ matches: false } as MediaQueryList);
 export const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -21,7 +22,9 @@ export const tip = {
   hide() { tipNode().classList.remove("on"); },
 };
 
-export type FrameHooks = { setDetail: (d: Detail) => void; setPlay: (p: { steps: number; onStep: (i: number) => void; labels?: string[] } | null) => void; height?: number };
+// physics: the look's physics settings; onPhysics: told the values the chart starts from (the Studio shows them as "auto")
+export type FrameHooks = { setDetail: (d: Detail) => void; setPlay: (p: { steps: number; onStep: (i: number) => void; labels?: string[] } | null) => void; height?: number;
+  physics?: Partial<Physics>; onPhysics?: (own: PhysicsValues) => void };
 
 export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta, data: unknown, hooks: FrameHooks): Ctx {
   watchLines(el); // strokes and small dots in var(--cN) draw in the deeper line shade (src/lib/lines.ts)
@@ -48,6 +51,7 @@ export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta,
       if (pressed != null) b.setAttribute("aria-pressed", String(pressed)); b.addEventListener("click", () => { sound.chime(); onClick(b); }); controls.appendChild(b); return b; },
     onEnter: (fn) => { enter.push(fn); },
     note: null as unknown as Ctx["note"],
+    physics: (d = {}) => { hooks.onPhysics?.(resolvePhysics(undefined, meta.physics, d)); return resolvePhysics(hooks.physics, meta.physics, d); },
   };
   ctx.note = makeNote(ctx); if (meta.eyebrow) ctx.note.eyebrow(meta.eyebrow);
   return ctx;

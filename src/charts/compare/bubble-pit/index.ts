@@ -17,11 +17,13 @@ const render: ChartRender = (ctx) => {
   const rOf = (u: number) => 163.5 * Math.sqrt(Math.max(0, u) / sum);
   const g = ctx.svg(W, H);
 
+  // physics settings (meta.physics); the seed shifts where each bubble is dropped from (0: the chart's own spots)
+  const P = ctx.physics({ seed: 0, restitution: 0.55, friction: 0.04, drag: 0.012 });
   const build = () => {
-    const e = Engine.create({ enableSleeping: true });
+    const e = Engine.create({ enableSleeping: true }); e.gravity.y = P.gravity;
     const st = { isStatic: true, friction: 0.1 };
     Composite.add(e.world, [Bodies.rectangle(W / 2, H + 37, W + 200, 80, st), Bodies.rectangle(-30, H / 2 - 200, 60, H + 400, st), Bodies.rectangle(W + 30, H / 2 - 200, 60, H + 400, st)]);
-    const bodies = C.map((c, i) => Bodies.circle(70 + ((i * 137) % (W - 140)), -rOf(c.users) - i * 70, rOf(c.users), { restitution: 0.55, friction: 0.04, frictionAir: 0.012, density: 0.001 }));
+    const bodies = C.map((c, i) => Bodies.circle(70 + ((i * 137 + (P.seed % 9973) * 53) % (W - 140)), -rOf(c.users) - i * 70, rOf(c.users), { restitution: P.restitution, friction: P.friction, frictionAir: P.drag, density: 0.001 }));
     Composite.add(e.world, bodies);
     return { e, bodies };
   };

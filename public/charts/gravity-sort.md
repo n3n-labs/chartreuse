@@ -30,6 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Drop again releases them all
 - Motion: All ten balls are released together and accelerate at their world's real gravity (scaled to the screen), so Jupiter lands in half a second and Pluto takes about three.
 - Sound: A plink as each ball lands, higher for stronger gravity; a chime when the last one lands. (sound is off until the viewer turns it on)
+- Physics settings: gravity, size (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
 ```json

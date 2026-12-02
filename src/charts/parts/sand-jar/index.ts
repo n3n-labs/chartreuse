@@ -5,13 +5,12 @@ import { bind, dur, num, domainFor, fillH } from "../../../lib/kit";
 type Place = { place: string; shares: (number | null)[] };
 type Data = { years: number[]; places: Place[] };
 
-const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909)), ((s ^= s >>> 16) >>> 0) / 4294967296);
-
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Data, Y = D.years, last = Y.length - 1, rand = rng(3);
+  // physics settings (meta.physics): gravity speeds the pour, size the grains, seed their scatter
+  const P = ctx.physics({ seed: 3 }), D = ctx.data as Data, Y = D.years, last = Y.length - 1, rand = P.rand, tk = 1 / Math.sqrt(P.gravity);
   // phones (docs/mobile.md): a 340-wide drawing with the jars in rows of four, wider jars, the note in two lines
   const narrow = ctx.width < 520, nc = narrow ? Math.min(4, D.places.length) : D.places.length, nr = Math.ceil(D.places.length / nc);
-  const W = narrow ? 340 : 600, jw = narrow ? 60 : 48, gap = narrow ? (W - 16 - jw * nc) / Math.max(1, nc - 1) : (W - 16 - jw * D.places.length) / (D.places.length - 1 + 0.6), top = narrow ? 100 : 96, gs = 3.3;
+  const W = narrow ? 340 : 600, jw = narrow ? 60 : 48, gap = narrow ? (W - 16 - jw * nc) / Math.max(1, nc - 1) : (W - 16 - jw * D.places.length) / (D.places.length - 1 + 0.6), top = narrow ? 100 : 96, gs = 3.3 * P.size;
   const bottom = narrow ? top + Math.max(150, Math.min(260, (fillH(ctx, W, 100 + nr * 230) - top - 40) / nr - 62)) : 350, rowH = bottom - top + 62, H = narrow ? bottom + (nr - 1) * rowH + 40 : 430;
   const g = ctx.svg(W, H);
   const f = num(ctx, "shares"), all = D.places.flatMap((p) => p.shares.filter((v): v is number => v != null));
@@ -29,7 +28,7 @@ const render: ChartRender = (ctx) => {
   const per = Math.floor((jw - 6) / gs), rowsMax = Math.ceil((bottom - top) / gs);
   const fillR = jar.append("rect").attr("x", 3).attr("width", jw - 6).attr("rx", 3).style("fill", ink).style("opacity", 0.22);
   const grains = jar.append("g").selectAll("circle").data((p) => d3.range(per * rowsMax).map((k) => ({ p, row: Math.floor(k / per), x: 3 + gs / 2 + (k % per) * gs + (rand() - 0.5) * 1.4, y: bottom - 4 - gs / 2 - Math.floor(k / per) * gs + (rand() - 0.5) * 1.2, o: 0.45 + rand() * 0.55 })))
-    .join("circle").attr("cx", (q) => q.x).attr("cy", (q) => q.y).attr("r", 1.35).style("fill", (q) => ink(q.p)).style("fill-opacity", (q) => q.o);
+    .join("circle").attr("cx", (q) => q.x).attr("cy", (q) => q.y).attr("r", 1.35 * P.size).style("fill", (q) => ink(q.p)).style("fill-opacity", (q) => q.o);
   // glass: body, rim, shine
   const glass = `M2,${top} L2,${bottom - 10} Q2,${bottom} 12,${bottom} L${jw - 12},${bottom} Q${jw - 2},${bottom} ${jw - 2},${bottom - 10} L${jw - 2},${top}`;
   jar.append("path").attr("d", glass).style("fill", "none").style("stroke", "var(--muted)").attr("stroke-width", 1.8).attr("stroke-linejoin", "round");
@@ -55,7 +54,7 @@ const render: ChartRender = (ctx) => {
     fillR.transition().duration(ms).ease(d3.easeCubicOut).attr("y", lvl).attr("height", (p) => bottom - 4 - lvl(p));
     val.transition().duration(ms).attr("y", (p) => lvl(p) - 7).tween("text", function (p) { const el = this as SVGTextElement, a = shownV.get(p) ?? 0, b = share(p, i); shownV.set(p, b); return (t) => { el.textContent = f.short(a + (b - a) * t); }; });
     grains.each(function (q) { const show = q.y >= lvl(q.p) - 1, el = d3.select(this), was = !fromEmpty && el.style("opacity") !== "0";
-      if (show && !was) el.interrupt().style("opacity", 1).attr("cy", top - 20).transition().delay(ms ? q.row * 9 + Math.random() * 120 : 0).duration(ms ? 420 : 0).ease(d3.easeQuadIn).attr("cy", q.y);
+      if (show && !was) el.interrupt().style("opacity", 1).attr("cy", top - 20).transition().delay(ms ? (q.row * 9 + rand() * 120) * tk : 0).duration(ms ? 420 * tk : 0).ease(d3.easeQuadIn).attr("cy", q.y);
       else if (!show) el.interrupt().transition().duration(ms ? 200 : 0).style("opacity", 0).attr("cy", q.y);
       else el.interrupt().attr("cy", q.y).style("opacity", 1); });
   };

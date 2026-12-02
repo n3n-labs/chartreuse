@@ -6,25 +6,27 @@ import { bind, num } from "../../../lib/kit";
 type Group = { name: string; objects: number };
 type Data = { year: number; world: number; groups: Group[]; past: { year: number; world: number }[] };
 
-const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909)), ((s ^= s >>> 16) >>> 0) / 4294967296);
+// the chart's own physics; the look's physics settings (meta.physics) change them. count: more or fewer blocks for the same total
+const OWN = { seed: 7, restitution: 0, friction: 1, drag: 0.04 };
 
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, G = D.groups, { Engine, Bodies, Composite, Events } = Matter;
   // phones (docs/mobile.md): a 340-wide drawing, narrower trays, every other tray's name a line lower so neighbours never touch
-  const narrow = ctx.width < 520, W = narrow ? 340 : 600, floor = 300, s = 9, Z0 = narrow ? 110 : 250, H = narrow ? 420 : 376;
+  const PH = ctx.physics(OWN), narrow = ctx.width < 520, W = narrow ? 340 : 600, floor = 300, s = 9 * PH.size, Z0 = narrow ? 110 : 250, H = narrow ? 420 : 376;
   const zw = G.map((_g, i) => (i === 0 ? Z0 : (W - Z0) / (G.length - 1))), zx: number[] = []; zw.reduce((a, w) => (zx.push(a + w / 2), a + w), 0);
   const f = num(ctx, "objects"), tot = d3.sum(G, (x) => x.objects) || 1;
   // one block is a nice round amount that keeps the pile near 240 blocks (20 objects in the example)
-  const PER = [1, 2, 5].flatMap((m) => d3.range(-6, 13).map((e) => m * 10 ** e)).sort((a, b) => a - b).find((p) => tot / p <= 240) ?? tot / 240;
+  const PER = ([1, 2, 5].flatMap((m) => d3.range(-6, 13).map((e) => m * 10 ** e)).sort((a, b) => a - b).find((p) => tot / p <= 240) ?? tot / 240) / PH.count;
   const counts = G.map((x) => Math.max(1, Math.round(x.objects / PER)));
   const colour = (i: number) => (i === G.length - 1 ? ctx.rest : ctx.ink(i));
 
   // one world, built the same way every time, so the live drop ends where the resting frame is drawn
   const world = () => {
-    const e = Engine.create({ enableSleeping: true, positionIterations: 10 }), rand = rng(7);
+    const e = Engine.create({ enableSleeping: true, positionIterations: 10 }), rand = ctx.physics(OWN).rand;
+    e.gravity.y = PH.gravity;
     Composite.add(e.world, [Bodies.rectangle(W / 2, floor + 40, W + 200, 80, { isStatic: true, friction: 1 }), ...[0, ...zw.map((_w, i) => zx[i] + zw[i] / 2)].map((x) => Bodies.rectangle(x, floor - 14, 6, 28, { isStatic: true, friction: 1 }))]);
     const bodies: { b: Matter.Body; gi: number }[] = [], spawned = G.map(() => 0);
-    const step = (f: number) => { if (f % 3 === 0) counts.forEach((c, i) => { if (spawned[i] < c) { const b = Bodies.rectangle(zx[i] + (rand() - 0.5) * 8, -10 - rand() * 10, s, s, { friction: 1, frictionStatic: 10, frictionAir: 0.04, restitution: 0, slop: 0.01, angle: rand() * Math.PI, chamfer: { radius: 1.5 } }); Composite.add(e.world, b); bodies.push({ b, gi: i }); spawned[i]++; } });
+    const step = (f: number) => { if (f % 3 === 0) counts.forEach((c, i) => { if (spawned[i] < c) { const b = Bodies.rectangle(zx[i] + (rand() - 0.5) * 8, -10 - rand() * 10, s, s, { friction: PH.friction, frictionStatic: 10, frictionAir: PH.drag, restitution: PH.restitution, slop: 0.01, angle: rand() * Math.PI, chamfer: { radius: 1.5 } }); Composite.add(e.world, b); bodies.push({ b, gi: i }); spawned[i]++; } });
       Engine.update(e, 1000 / 60); return spawned.every((v, i) => v === counts[i]) && bodies.every((x) => x.b.isSleeping); };
     return { e, bodies, step };
   };

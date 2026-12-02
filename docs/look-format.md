@@ -45,9 +45,28 @@ Every key is optional: a missing key takes its default, so a look file usually h
     "sound": false,             // a sound track in the video
     "soundTheme": "auto"        // auto (follows the tone) | soft | bold | quiet
   },
-  "annotations": true           // underlines, highlighter, badges, arrows and notes (the eyebrow has its own switch)
+  "annotations": true,          // underlines, highlighter, badges, arrows and notes (the eyebrow has its own switch)
+  "physics": {                  // physics charts only; each reads the keys its meta.physics lists (see below)
+    "gravity": 1,               // 0.2-3, × the chart's own
+    "restitution": null,        // bounciness, 0-1; null: the chart's own
+    "friction": null,           // 0-1; null: the chart's own
+    "drag": null,               // air drag, 0-1; null: the chart's own
+    "size": 1,                  // ball or particle size, 0.5-2, × the chart's own
+    "count": 1,                 // how many balls or blocks, 0.25-2, × the chart's own (where the count isn't the data)
+    "seed": null                // a whole number; null: the chart's own. The same seed gives the same result
+  }
 }
 ```
+
+## Physics
+
+Physics charts list the settings they read in `meta.physics` (galton-board: gravity, restitution, size, seed; physics-drop: gravity, restitution, friction, drag, size, seed; pile-up: all seven; others fewer). The Studio's Physics section shows only those, and a change re-runs the simulation; MCP `get_chart` lists them. A chart reads them with `ctx.physics({ seed, restitution, friction, drag })`, its own defaults in, the look's values out (plus `rand`, a random number generator seeded by `seed`); at the defaults it looks as it always did.
+
+```bash
+npx chartreuse render galton-board --physics gravity=2 --physics restitution=0.8 --format mp4
+```
+
+`--physics key=value` is repeatable, goes over the look's `physics`, and takes `own` to go back to the chart's own value. Renders run on a fixed clock with seeded randomness, so the same settings and seed give the same video.
 
 Fonts (Google Fonts, loaded only when chosen): display and body: Inter, Hanken Grotesk, Geist, Space Grotesk, DM Sans, Manrope, Archivo, IBM Plex Sans, Source Serif 4; display only: Fraunces, Playfair Display; hand: Shantell Sans, Caveat, Patrick Hand.
 

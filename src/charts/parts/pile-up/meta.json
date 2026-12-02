@@ -3,6 +3,7 @@
   "name": "Pile-up",
   "family": "parts",
   "tier": "pro",
+  "physics": ["gravity", "restitution", "friction", "drag", "size", "count", "seed"],
   "summary": "Use a pile-up to make one group's dominance physical: blocks fall into a pile per group and settle, so one heap towering over the rest tells the story before any number is read.",
   "title": "The United States launched more than four in five objects sent to space in 2025",
   "subtitle": "Objects launched into outer space by the launching country, 2025; one block is 20 objects",

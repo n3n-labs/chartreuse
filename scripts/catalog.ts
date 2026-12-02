@@ -9,6 +9,8 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { FAMILIES as FAMS } from "../src/lib/types.ts";
+import { PHYSICS_KEYS as PK } from "../src/lib/look.ts";
+const PHYSICS_KEYS: readonly string[] = PK;
 
 const FAMILIES: Record<string, string> = Object.fromEntries(FAMS.map((f) => [f.id, f.name]));
 const FIELD_TYPES = ["number", "category", "date", "year", "place", "text", "id"];
@@ -52,6 +54,7 @@ export function loadAll() {
       if (s.url && !/^https:\/\//.test(s.url)) p("source.url must be an https link");
       if (/neha|n3n/i.test(JSON.stringify(s))) p("source must be public data, not Neha's own datasets");
       checkMobile(m).forEach(p);
+      if (m.physics != null && (!Array.isArray(m.physics) || !m.physics.length || m.physics.some((k: any) => !PHYSICS_KEYS.includes(k)))) p(`physics: a list of the settings the chart reads, from ${PHYSICS_KEYS.join(", ")}`);
       try { const data = JSON.parse(readFileSync(join(d, "data.json"), "utf8")); if (data == null || (Array.isArray(data) && !data.length)) p("data.json is empty"); m.__data = data; } catch (e) { if (existsSync(join(d, "data.json"))) p(`data.json is not valid JSON: ${(e as Error).message}`); }
       out.push(m); } }
   const seen = new Map<string, number>(); out.forEach((m) => seen.set(m.id, (seen.get(m.id) || 0) + 1)); for (const [id, n] of seen) if (n > 1) problems.push({ id, problem: "duplicate id" });
@@ -80,7 +83,7 @@ ${m.fields.map((f: any) => `- \`${f.name}\` (${f.type}${f.unit ? `, unit "${f.un
 ## Interactions, motion, sound
 ${m.interactions.map((x: string) => `- ${x}`).join("\n")}
 - Motion: ${m.motion}
-- Sound: ${m.sound} (sound is off until the viewer turns it on)
+- Sound: ${m.sound} (sound is off until the viewer turns it on)${m.physics?.length ? `\n- Physics settings: ${m.physics.join(", ")} (the Studio's Physics section, a look's \`physics\`, or \`render --physics key=value\`; docs/look-format.md)` : ""}
 
 ## Example spec
 \`\`\`json

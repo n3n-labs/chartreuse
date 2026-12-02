@@ -5,10 +5,9 @@ import { bind, axisX, num } from "../../../lib/kit";
 type Row = { country: string; value: number };
 type Data = { year: number; countries: Row[] };
 
-const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909)), ((s ^= s >>> 16) >>> 0) / 4294967296);
-
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Data, rand = rng(23);
+  // physics settings (meta.physics): gravity speeds the drop, restitution is the hop off each peg, size the balls, seed the order
+  const P = ctx.physics({ seed: 23, restitution: 0.5 }), D = ctx.data as Data, rand = P.rand, hop = 7 * (P.restitution / 0.5) ** 2, tk = 1 / Math.sqrt(P.gravity);
   const f = num(ctx, "value");
   // bins of a round width giving about 17 bins across the data (two years for the example)
   const vmin = d3.min(D.countries, (c) => c.value)!, vmax = d3.max(D.countries, (c) => c.value)!;
@@ -16,7 +15,7 @@ const render: ChartRender = (ctx) => {
   const n = Math.max(2, Math.round((hi - lo) / st)), rows = n - 1; // n bins; n-1 rows of pegs
   const edge = (b: number) => lo + b * st, binLab = (b: number) => `${f.short(edge(b))}–${f.short(edge(b + 1))}`;
   const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, the notes under the axis on their own lines
-  const W = narrow ? 340 : 600, H = narrow ? 488 : 470, x0 = narrow ? 14 : 40, bw = (W - 2 * x0) / n, cx = x0 + (n / 2) * bw, py0 = 30, dy = 14, binTop = py0 + rows * dy + 14, floor = 404, r = 3.3;
+  const W = narrow ? 340 : 600, H = narrow ? 488 : 470, x0 = narrow ? 14 : 40, bw = (W - 2 * x0) / n, cx = x0 + (n / 2) * bw, py0 = 30, dy = 14, binTop = py0 + rows * dy + 14, floor = 404, r = 3.3 * P.size;
   const g = ctx.svg(W, H);
   const binOf = (v: number) => Math.max(0, Math.min(n - 1, Math.floor((v - lo) / st)));
   const x = d3.scaleLinear().domain([lo, hi]).range([x0, W - x0]);
@@ -61,7 +60,7 @@ const render: ChartRender = (ctx) => {
   let raf = 0;
   const drop = () => {
     cancelAnimationFrame(raf); dots.style("opacity", 0);
-    const gap = 26, rowT = 62, fallT = 260, t0 = performance.now(), landed = new Uint8Array(balls.length);
+    const gap = 26 * tk, rowT = 62 * tk, fallT = 260 * tk, t0 = performance.now(), landed = new Uint8Array(balls.length);
     // sound: a bead click on each peg (placed left to right in stereo), a settle as each ball lands (duller as its bin fills),
     // and a soft rolling texture while balls are moving
     const row = new Int8Array(balls.length).fill(-1), inBin = new Array(n).fill(0), most = Math.max(1, ...binData.map((d) => d.list.length));
@@ -69,7 +68,7 @@ const render: ChartRender = (ctx) => {
       const u = t - b.i * gap; if (u < 0) return null;
       const k = Math.floor(u / rowT);
       if (k < rows) { let R = 0; for (let j = 0; j < k; j++) R += +b.turns[j]; const f = (u - k * rowT) / rowT, xa = cx + (R - k / 2) * bw, xb = cx + (R + +b.turns[k] - (k + 1) / 2) * bw;
-        return [xa + (xb - xa) * f, py0 - 5 + k * dy + dy * f - Math.sin(Math.PI * f) * 7]; }
+        return [xa + (xb - xa) * f, py0 - 5 + k * dy + dy * f - Math.sin(Math.PI * f) * hop]; }
       const f = Math.min(1, (u - rows * rowT) / fallT), xs = cx + (b.b - rows / 2) * bw, ys = py0 - 5 + rows * dy;
       return [xs + (b.fx - xs) * f, ys + (b.fy - ys) * f * f];
     };

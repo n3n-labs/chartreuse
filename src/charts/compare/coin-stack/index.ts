@@ -6,6 +6,7 @@ type Row = { country: string; usd: number; year: number };
 
 const render: ChartRender = (ctx) => {
   const D = (ctx.data as Row[]).slice().sort((a, b) => b.usd - a.usd);
+  const tk = 1 / Math.sqrt(ctx.physics().gravity); // physics setting (meta.physics): stronger gravity, quicker drops
   // phones (docs/mobile.md): each stack lies on its side as a row, the country (and its coin count) above it, the amount at its end;
   // rows fill the height they are given
   const narrow = ctx.width < 520, RH = narrow ? fillRow(ctx, 340, D.length, 34, 54, 90) : 0, CL = 6;
@@ -51,10 +52,10 @@ const render: ChartRender = (ctx) => {
 
   // coins drop onto every stack at once, one by one
   ctx.onEnter(() => {
-    const per = 90;
+    const per = 90 * tk;
     coin.attr("transform", (c) => at(c, 160)).style("opacity", 0)
       .transition().delay((c) => c.j * per).duration(0).style("opacity", 1)
-      .transition().duration(dur(ctx, 260)).ease(d3.easeBounceOut).attr("transform", (c) => at(c))
+      .transition().duration(dur(ctx, 260 * tk)).ease(d3.easeBounceOut).attr("transform", (c) => at(c))
       .on("end", (c) => { if (c.d === D[0] && c.j % 2 === 0) ctx.sound.plink(0.25 + c.j / 40); });
     stack.selectAll("text.v").style("opacity", 0).transition().delay((d: any) => Math.ceil(d.usd / COIN) * per + 200).duration(300).style("opacity", 1);
   });

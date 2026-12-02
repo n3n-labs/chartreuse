@@ -34,6 +34,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Drop again pours them back in
 - Motion: Bubbles drop into the pit and settle with Matter.js physics when the chart comes into view; dragging wakes the simulation, which goes back to sleep once everything is still.
 - Sound: A plink when bubbles bump, louder for harder knocks; a whoosh as they pour in; a pop when you grab one. (sound is off until the viewer turns it on)
+- Physics settings: gravity, restitution, friction, drag, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
 ```json
