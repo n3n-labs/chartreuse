@@ -11,8 +11,9 @@
   "avoidWhen": ["several series overlap (use lines, or a stacked area if they add up)", "values go below zero", "the baseline can't be zero"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "gw", "type": "number", "description": "cumulative installed solar capacity, gigawatts" }
+    { "name": "gw", "type": "number", "description": "cumulative installed solar capacity, gigawatts", "unit": "GW", "format": "count" }
   ],
+  "hints": { "compareYear": 2010 },
   "interactions": ["move along the area to read any year and its growth on the year before", "Play fills the area year by year"],
   "motion": "The area rises from the baseline while the headline number counts up.",
   "sound": "A pop pitched by the value as the reader moves; a tick per year while playing.",

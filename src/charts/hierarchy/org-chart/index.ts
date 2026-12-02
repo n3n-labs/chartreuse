@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Org = { name: string; short: string; docs: number; children?: Org[] };
 
@@ -13,7 +13,8 @@ const render: ChartRender = (ctx) => {
   const rows = Math.ceil(kids.length / cols), top = 8, rowY = (r: number) => top + RH + 44 + r * (bh + 40), H = rowY(rows - 1) + bh + 8;
   const g = ctx.svg(W, H);
   const bx = (i: number) => 4 + (i % cols) * (bw + gap), by = (i: number) => rowY(Math.floor(i / cols));
-  const share = (o: Org) => o.docs / root.docs;
+  const f = num(ctx, "docs"), period = hint<string>(ctx, "period"), inP = period ? ` in ${period}` : "";
+  const share = (o: Org) => Math.max(0, Math.min(1, o.docs / root.docs || 0));
   // connectors: a trunk from the department down the middle, a bus over each row, a drop to each box
   // a trunk from the department to the first row's bus, then a riser in the gap beside the middle box down to each later row
   const xg = bx(Math.floor(cols / 2)) + bw + gap / 2, conn: string[] = [`M${W / 2},${top + RH}V${rowY(0) - 20}`];
@@ -27,9 +28,9 @@ const render: ChartRender = (ctx) => {
   // the department
   const rootG = g.append("g").attr("transform", `translate(${(W - RW) / 2},${top})`);
   rootG.append("rect").attr("width", RW).attr("height", RH).attr("rx", 12).style("fill", "var(--fg)");
-  rootG.append("text").attr("x", RW / 2).attr("y", 26).attr("text-anchor", "middle").style("font-size", "15px").style("font-weight", 800).style("fill", "var(--surface)").text("Department of Commerce");
-  rootG.append("text").attr("x", RW / 2).attr("y", 46).attr("text-anchor", "middle").attr("class", "v").style("font-size", "11px").style("fill", "var(--surface)").text(`${d3.format(",")(root.docs)} documents in 2025`);
-  bind(ctx, rootG, () => ({ label: root.name, value: `${d3.format(",")(root.docs)} Federal Register documents`, note: "2025, including those of its agencies" }), () => 5);
+  rootG.append("text").attr("x", RW / 2).attr("y", 26).attr("text-anchor", "middle").style("font-size", "15px").style("font-weight", 800).style("fill", "var(--surface)").text(hint<string>(ctx, "rootLabel") ?? root.name);
+  rootG.append("text").attr("x", RW / 2).attr("y", 46).attr("text-anchor", "middle").attr("class", "v").style("font-size", "11px").style("fill", "var(--surface)").text(`${f(root.docs)}${inP}`);
+  bind(ctx, rootG, () => ({ label: root.name, value: f(root.docs), note: `${period ? period + ", " : ""}including those of the units below` }), () => 5);
   // agency boxes: short name, full name, a bar for its share of the department's documents
   const box = g.append("g").selectAll("g").data(kids).join("g").attr("transform", (_k, i) => `translate(${bx(i)},${by(i)})`);
   const ci = (o: Org) => { const i = kids.indexOf(o); return i < 2 ? i : 2; }; // the two giants get their own inks, the rest share one
@@ -41,8 +42,8 @@ const render: ChartRender = (ctx) => {
   });
   box.append("rect").attr("x", 10).attr("y", bh - 18).attr("height", 6).attr("rx", 3).attr("width", bw - 20).style("fill", "var(--grid)");
   const bar = box.append("rect").attr("x", 10).attr("y", bh - 18).attr("height", 6).attr("rx", 3).style("fill", (o) => ctx.ink(ci(o))).attr("width", (o) => Math.max(2, share(o) * (bw - 20)));
-  box.append("text").attr("class", "v").attr("x", bw - 10).attr("y", bh - 24).attr("text-anchor", "end").style("font-size", "11px").text((o) => d3.format(",")(o.docs));
-  const info = (o: Org) => ({ label: o.name, value: `${d3.format(",")(o.docs)} documents in 2025`, note: `${(share(o) * 100).toFixed(1)}% of the department's` });
+  box.append("text").attr("class", "v").attr("x", bw - 10).attr("y", bh - 24).attr("text-anchor", "end").style("font-size", "11px").text((o) => f.short(o.docs));
+  const info = (o: Org) => ({ label: o.name, value: `${f(o.docs)}${inP}`, note: `${(share(o) * 100).toFixed(1)}% of the total` });
   bind(ctx, box, info, (o) => Math.min(5, kids.indexOf(o)));
   box.on("pointerenter.l", function () { d3.select(this).select("rect.card").attr("stroke-width", 3); }).on("pointerleave.l", function (_e, o) { d3.select(this).select("rect.card").attr("stroke-width", ci(o) < 2 ? 2 : 1.2); });
   ctx.play(kids.length, (i) => { box.style("opacity", (_o, j) => (j === i ? 1 : 0.3)); ctx.detail(info(kids[i])); }, kids.map((o) => o.short));

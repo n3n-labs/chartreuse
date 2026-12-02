@@ -31,12 +31,16 @@
     {
       "name": "usd",
       "type": "number",
-      "description": "GDP, billion current US dollars"
+      "description": "GDP, billion current US dollars",
+      "unit": "billion USD",
+      "format": "count"
     },
     {
       "name": "worldBn",
       "type": "number",
-      "description": "world GDP, billion US dollars"
+      "description": "world GDP, billion US dollars",
+      "unit": "billion USD",
+      "format": "count"
     }
   ],
   "interactions": [

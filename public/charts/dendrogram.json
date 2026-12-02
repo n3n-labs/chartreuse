@@ -26,12 +26,17 @@
     {
       "name": "months",
       "type": "number",
-      "description": "a leaf's 12 monthly mean temperatures in 2024, °C"
+      "description": "a leaf's 12 monthly mean temperatures in 2024, °C",
+      "unit": "°C",
+      "format": "decimal"
     },
     {
       "name": "height",
       "type": "number",
-      "description": "an inner node: the average distance between the two groups it joins"
+      "description": "an inner node: the average distance between the two groups it joins",
+      "unit": "°C",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "children",
@@ -39,6 +44,11 @@
       "description": "an inner node's two subtrees"
     }
   ],
+  "hints": {
+    "pivot": 15,
+    "noun": "cities",
+    "period": "2024"
+  },
   "interactions": [
     "hover or tap a city to read its months and its closest twin",
     "hover a join to read who merges there and how far apart they are",

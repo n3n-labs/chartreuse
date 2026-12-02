@@ -36,12 +36,16 @@
     {
       "name": "heightM",
       "type": "number",
-      "description": "architectural height, metres"
+      "description": "architectural height, metres",
+      "unit": "m",
+      "format": "count"
     },
     {
       "name": "floors",
       "type": "number",
-      "description": "floors above ground"
+      "description": "floors above ground",
+      "unit": "floors",
+      "format": "count"
     },
     {
       "name": "built",

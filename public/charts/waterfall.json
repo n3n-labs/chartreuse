@@ -26,12 +26,16 @@
     {
       "name": "y2013",
       "type": "number",
-      "description": "population in 2013, people"
+      "description": "population in 2013, people",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "y2023",
       "type": "number",
-      "description": "population in 2023, people"
+      "description": "population in 2023, people",
+      "unit": "people",
+      "format": "count"
     }
   ],
   "interactions": [

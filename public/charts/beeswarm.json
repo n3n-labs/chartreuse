@@ -36,7 +36,9 @@
     {
       "name": "rows[].tonnes",
       "type": "number",
-      "description": "CO₂ emissions per person, tonnes"
+      "description": "CO₂ emissions per person, tonnes",
+      "unit": "tonnes",
+      "format": "count"
     }
   ],
   "interactions": [

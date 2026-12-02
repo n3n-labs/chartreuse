@@ -11,15 +11,16 @@
   "avoidWhen": ["the two measures need to be read together (use a scatter)", "the switch changes the set of items, not just their order", "more than two framings (use small multiples)"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "world", "type": "number", "description": "the world's total and per-person emissions, for the reference line" },
+    { "name": "world", "type": "number", "description": "the world's total and per-person emissions, for the reference line", "unit": "tonnes", "format": "compact" },
     { "name": "countries[].country", "type": "category", "description": "the country" },
-    { "name": "countries[].total", "type": "number", "description": "CO2 emitted, tonnes" },
-    { "name": "countries[].perPerson", "type": "number", "description": "CO2 emitted per person, tonnes" }
+    { "name": "countries[].total", "type": "number", "description": "CO2 emitted, tonnes", "unit": "tonnes", "format": "compact" },
+    { "name": "countries[].perPerson", "type": "number", "description": "CO2 emitted per person, tonnes", "unit": "tonnes", "format": "decimal" }
   ],
   "interactions": ["Total and Per person switch the comparison", "hover or tap a bar to read both measures"],
   "motion": "On switching, bars resize to the new scale and slide to their new rank, so you can follow each country.",
   "sound": "A whoosh on the switch, a pop on hover pitched by rank.",
   "tags": ["toggle", "switch", "per capita", "ranking", "reframe", "climate", "co2", "emissions"],
+  "hints": { "highlight": ["China", "United States", "India", "Saudi Arabia"] },
   "mobile": "desktop", "mobileNote": "3 labels are cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Annual CO2 emissions and CO2 emissions per capita", "publisher": "Our World in Data (Global Carbon Budget)", "url": "https://ourworldindata.org/grapher/co-emissions-per-capita", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Territorial emissions: CO2 released inside each country, not counting what its imports cause abroad."

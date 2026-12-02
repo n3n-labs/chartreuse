@@ -26,17 +26,23 @@
     {
       "name": "solar",
       "type": "number",
-      "description": "solar electricity, TWh"
+      "description": "solar electricity, TWh",
+      "unit": "TWh",
+      "format": "count"
     },
     {
       "name": "wind",
       "type": "number",
-      "description": "wind electricity, TWh"
+      "description": "wind electricity, TWh",
+      "unit": "TWh",
+      "format": "count"
     },
     {
       "name": "hydro",
       "type": "number",
-      "description": "hydroelectricity, TWh"
+      "description": "hydroelectricity, TWh",
+      "unit": "TWh",
+      "format": "count"
     }
   ],
   "interactions": [

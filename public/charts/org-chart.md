@@ -21,8 +21,10 @@
 ## Fields (data.json)
 - `name` (category): the unit's full name
 - `short` (category): its short name or acronym
-- `docs` (number): Federal Register documents in 2025 that list this unit
+- `docs` (number, unit "documents", format count): Federal Register documents in 2025 that list this unit
 - `children` (id): the units beneath it
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a box to read its full name and count

@@ -22,7 +22,9 @@
 - `year` (year): year of the estimate
 - `rows` (id): list of { country, pm25 }
 - `country` (place): a country, or World
-- `pm25` (number): population-weighted mean annual PM2.5 exposure, µg/m³
+- `pm25` (number, unit "µg/m³", format decimal): population-weighted mean annual PM2.5 exposure, µg/m³
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read its value, how many times the guideline it is, and its band

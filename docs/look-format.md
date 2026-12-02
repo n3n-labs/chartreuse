@@ -1,0 +1,76 @@
+# Look format (Studio, `chartreuse render --look`, `mount({ look })`)
+
+A look is how a chart is shown: theme, type, frame and motion, in one JSON file. Make one in the Studio (`/studio/<id>`, or `npx chartreuse studio <id>` for the link), then render with it:
+
+```bash
+npx chartreuse render dumbbell --look look.json --format mp4 --size 1080x1920
+```
+
+A look never edits a chart file. The code is `src/lib/look.ts` (installed with the core as `chartreuse/lib/look.ts`); the site, `mount()` and `chartreuse render` all apply it with the same functions.
+
+## Shape
+
+Every key is optional: a missing key takes its default, so a look file usually holds only what you changed. `v` is the format's version.
+
+```jsonc
+{
+  "v": 1,
+  "theme": "iroshizuku",        // a ready-made theme (iroshizuku, ink, newsprint, mono, neon, sorbet, blueprint) or chartreuse/themes/<name>.css
+  "tone": "soft",               // soft | bold
+  "paper": "warm",              // warm | cream | frost | steel | own (the theme's own)
+  "pattern": "none",            // none | page-dots | card-dots | graph (page-dots go on the card in a video)
+  "mode": "dark",               // dark | light
+  "text": {
+    "title": null,              // px of the output image, 12-240; null: the frame's default for the size (51 at 9:16, 42 at 1:1, 45 at 16:9)
+    "subtitle": null,           // the how-to-read line, px of the output image, 8-120; null: 26 at 9:16, else 23
+    "labels": 1,                // scale of labels, axis ticks and other chart text, 0.5-3 (1 = the chart's own size)
+    "values": 1,                // scale of values (text.v), 0.5-3
+    "big": 1,                   // scale of display numbers (text.big), 0.5-3
+    "weights": { "title": null, "labels": null, "values": null },   // 300 | 400 | … | 900; null: the theme's
+    "fonts": { "display": "", "body": "", "hand": "" },            // "" (the tone's own) or a name from the list below
+    "eyebrowSpacing": null      // letter-spacing of the eyebrow, em, 0-0.6; null: 0.18
+  },
+  "frame": {
+    "size": "1080x1920",        // "WxH" of the output, both even, 200-4096
+    "padding": null,            // px of the output image, 0-400; null: 60 at 9:16, else 48
+    "radius": 0,                // px; above 0 the card sits on the paper with that margin and those corners
+    "title": true, "howToRead": true, "eyebrow": true,
+    "citation": true,           // the source line; only your own data (--data) can drop it
+    "legend": true,             // legends drawn with kit.legend (class cr-legend)
+    "detail": true,             // the detail strip on web pages (videos never show it)
+    "watermark": true           // the Studio's preview of the "Made with Chartreuse" mark (free renders have it, Pro are clean)
+  },
+  "motion": {
+    "speed": 1,                 // 0.25-3: chart time against video time (2 = twice as fast, half as long); sounds follow it
+    "sound": false,             // a sound track in the video
+    "soundTheme": "auto"        // auto (follows the tone) | soft | bold | quiet
+  },
+  "annotations": true           // underlines, highlighter, badges, arrows and notes (the eyebrow has its own switch)
+}
+```
+
+Fonts (Google Fonts, loaded only when chosen): display and body: Inter, Hanken Grotesk, Geist, Space Grotesk, DM Sans, Manrope, Archivo, IBM Plex Sans, Source Serif 4; display only: Fraunces, Playfair Display; hand: Shantell Sans, Caveat, Patrick Hand.
+
+**Pixels.** Sizes in px are pixels of the output image. A render draws at 1.5 device pixels per CSS pixel (1080 wide = 720 CSS px), so a 72 px title is 48 CSS px on the page. `mount()` on a web page takes `lookOpts: { dpr }` (default 1: look px are CSS px).
+
+## With the CLI
+
+- `--look look.json` fills in every flag you don't give: `--theme`, `--tone`, `--paper`, `--pattern`, `--mode`, `--size`, and the sound (`motion.sound`, `motion.soundTheme`). **Flags you give win**: `--look look.json --mode light` renders light whatever the look says.
+- Type, frame, annotations and speed are applied in the page by `look.ts`.
+- The file is checked before anything renders, and every problem is listed with its path: `text.labels: is a number from 0.5 to 3, not 9`, `text.titel: unknown key (did you mean text.title?)`.
+- A look that hides the source line on the example's data keeps it (the licence asks for the credit) and says so; with `--data` it drops it like `--no-source`.
+- `npx chartreuse studio <id> [--look look.json]` prints the Studio link with that look, to tweak it further.
+
+## In code
+
+```ts
+import { mount } from "./chartreuse/lib/mount";
+import look from "./look.json";
+mount(el, render, { meta, data, look });                 // look px are CSS px
+```
+
+`applyLook(frame, look, { dpr, video })` returns `{ update, scan, stop }` for live changes (the Studio uses it); `validateLook(json)` returns `{ look, errors }`; `encodeLook`/`decodeLook` are the `?look=` link (base64url of what differs from the default).
+
+## How the text sizes work
+
+Frame text (title, how-to-read, eyebrow) is CSS scoped to the frame. Chart text is drawn by each chart, often with an inline `font-size`, so the look scales it after drawing: every SVG text's own size (the chart's inline size, or the stylesheet's for its class) is kept in `data-cr-fs`, and the text gets that size times the scale for its class (`big`, `v`, else labels; annotations keep theirs). What the look wrote is kept in `data-cr-fs-set`, so re-applying never compounds, and a chart that redraws a text with a new size is seen and scaled from the new size. A MutationObserver re-applies it on every redraw. Weights are CSS (`!important`, so they win over a chart's inline weight). Canvas charts draw their own text: the scales don't reach it.

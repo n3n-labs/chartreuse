@@ -31,17 +31,23 @@
     {
       "name": "smallKm",
       "type": "number",
-      "description": "the smaller body's diameter, km"
+      "description": "the smaller body's diameter, km",
+      "unit": "km",
+      "format": "count"
     },
     {
       "name": "bigKm",
       "type": "number",
-      "description": "the larger body's diameter, km (null for the Sun, which uses the volume ratio)"
+      "description": "the larger body's diameter, km (null for the Sun, which uses the volume ratio)",
+      "unit": "km",
+      "format": "count"
     },
     {
       "name": "count",
       "type": "number",
-      "description": "how many of the smaller fit in the larger, by volume"
+      "description": "how many of the smaller fit in the larger, by volume",
+      "unit": "fit",
+      "format": "count"
     }
   ],
   "interactions": [

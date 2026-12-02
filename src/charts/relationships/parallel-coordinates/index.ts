@@ -1,25 +1,24 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, clip } from "../../../lib/kit";
 
-type Row = { body: string; mass: number; diameter: number; density: number; gravity: number; dayHours: number; distance: number; yearDays: number; temp: number; moons: number };
-type K = Exclude<keyof Row, "body">;
-const AX: { k: K; name: string; unit: string; scale: "log" | "lin" | "sym"; fmt: (v: number) => string }[] = [
-  { k: "distance", name: "From Sun", unit: "million km", scale: "log", fmt: (v) => `${d3.format(",")(v)} million km` },
-  { k: "diameter", name: "Diameter", unit: "km", scale: "log", fmt: (v) => `${d3.format(",")(v)} km` },
-  { k: "mass", name: "Mass", unit: "10²⁴ kg", scale: "log", fmt: (v) => `${v} × 10²⁴ kg` },
-  { k: "density", name: "Density", unit: "kg/m³", scale: "lin", fmt: (v) => `${d3.format(",")(v)} kg/m³` },
-  { k: "gravity", name: "Gravity", unit: "m/s²", scale: "lin", fmt: (v) => `${v} m/s²` },
-  { k: "dayHours", name: "Day", unit: "hours", scale: "log", fmt: (v) => `${d3.format(",")(v)} hours` },
-  { k: "yearDays", name: "Year", unit: "Earth days", scale: "log", fmt: (v) => `${d3.format(",")(v)} days` },
-  { k: "temp", name: "Temp.", unit: "°C", scale: "lin", fmt: (v) => `${v}°C` },
-  { k: "moons", name: "Moons", unit: "known", scale: "sym", fmt: (v) => `${v} moons` },
-];
+type Row = Record<string, number> & { body: string };
+type K = string;
+// short axis names for the example's fields; any other number field is named from its description
+const NAMES: Record<string, string> = { distance: "From Sun", diameter: "Diameter", mass: "Mass", density: "Density", gravity: "Gravity", dayHours: "Day", yearDays: "Year", temp: "Temp.", moons: "Moons" };
+type Axis = { k: K; name: string; unit: string; scale: "log" | "lin" | "sym"; fmt: (v: number) => string; f: ReturnType<typeof num> };
 const GROUP: Record<string, number> = { Mercury: 0, Venus: 0, Earth: 0, Mars: 0, Jupiter: 1, Saturn: 1, Uranus: 2, Neptune: 2, Pluto: 3 };
 const GNAME = ["Rocky planets", "Gas giants", "Ice giants", "Dwarf planet"];
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
+  // one axis per number field in the meta: log when the values span a lot, symlog when they start at 0
+  const AX: Axis[] = ctx.meta.fields.filter((fl) => fl.type === "number" && d.some((r) => Number.isFinite(r[fl.name]))).map((fl) => {
+    const f = num(ctx, fl.name), vs = d.map((r) => r[fl.name]).filter(Number.isFinite), lo = d3.min(vs)!, hi = d3.max(vs)!;
+    const scale: Axis["scale"] = lo > 0 && hi / lo >= 50 ? "log" : lo === 0 && hi >= 20 ? "sym" : "lin";
+    const desc = (fl.description || fl.name).split(/, |\(/)[0].trim();
+    return { k: fl.name, name: NAMES[fl.name] ?? clip(desc.charAt(0).toUpperCase() + desc.slice(1), 10), unit: f.unit, scale, fmt: (v: number) => f(v), f };
+  });
   const W = 600, H = 420, L = 74, R = 22, T = 52, B = 44, g = ctx.svg(W, H);
   const x = d3.scalePoint<K>().domain(AX.map((a) => a.k)).range([L, W - R]);
   const y = new Map<K, d3.ScaleContinuousNumeric<number, number>>();
@@ -33,10 +32,11 @@ const render: ChartRender = (ctx) => {
   ax.append("line").attr("y1", T).attr("y2", H - B).style("stroke", "var(--line)").attr("stroke-width", 1.5);
   ax.append("text").attr("class", "lab").attr("y", T - 26).attr("text-anchor", "middle").style("font-size", "11.5px").style("font-weight", 700).text((a) => a.name);
   ax.append("text").attr("y", T - 13).attr("text-anchor", "middle").style("font-size", "9px").text((a) => a.unit + (a.scale === "log" ? ", log" : ""));
-  const ends = (a: (typeof AX)[number]) => (y.get(a.k)!.domain() as number[]);
-  const short = (v: number) => (Math.abs(v) >= 1000 ? d3.format(".2s")(v).replace("G", "B") : d3.format(".3~g")(v));
-  ax.filter((_a, i) => i > 0).append("text").attr("class", "v").attr("y", H - B + 14).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text((a) => short(ends(a)[0]));
-  ax.filter((_a, i) => i > 0).append("text").attr("class", "v").attr("y", T - 3).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text((a) => short(ends(a)[1]));
+  const ends = (a: Axis) => (y.get(a.k)!.domain() as number[]);
+  const compact = (v: number) => (Math.abs(v) >= 1000 ? d3.format(".2s")(v).replace("G", "B") : Math.abs(v) > 0 && Math.abs(v) < 0.01 ? d3.format(".1~e")(v) : d3.format(".3~g")(v));
+  const short = (a: Axis, v: number) => { const s = a.f.short(v); return s.length <= 6 ? s : a.f.format === "percent" ? compact(v) + "%" : compact(v); };
+  ax.filter((_a, i) => i > 0).append("text").attr("class", "v").attr("y", H - B + 14).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text((a) => short(a, ends(a)[0]));
+  ax.filter((_a, i) => i > 0).append("text").attr("class", "v").attr("y", T - 3).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text((a) => short(a, ends(a)[1]));
   // the lines
   const paths = g.append("g").style("fill", "none").selectAll("path").data(d).join("path").attr("d", line)
     .style("stroke", (r) => ctx.ink(GROUP[r.body] ?? 4)).attr("stroke-width", 2.4).style("stroke-opacity", 0.85).attr("stroke-linejoin", "round");
@@ -50,7 +50,7 @@ const render: ChartRender = (ctx) => {
   const lg = g.append("g").attr("transform", `translate(${L},${H - 12})`).selectAll("g").data(GNAME).join("g").attr("transform", (_n, i) => `translate(${i * 120},0)`);
   lg.append("rect").attr("width", 14).attr("height", 3).attr("y", -5).style("fill", (_n, i) => ctx.ink(i));
   lg.append("text").attr("x", 19).style("font-size", "10.5px").text((n) => n);
-  const info = (r: Row) => ({ label: r.body, value: `${AX[3].fmt(r.density)} · ${AX[4].fmt(r.gravity)}`, note: `${AX[1].fmt(r.diameter)} wide · day ${AX[5].fmt(r.dayHours)} · ${r.moons} moons` });
+  const info = (r: Row) => ({ label: r.body, value: AX.slice(0, 2).map((a) => `${a.name} ${a.fmt(r[a.k])}`).join(" · "), note: AX.slice(2).map((a) => `${a.name} ${a.fmt(r[a.k])}`).join(" · ") });
   bind(ctx, paths, info, (r) => GROUP[r.body] ?? 4);
   bind(ctx, names, (l) => info(l.r), (l) => GROUP[l.r.body] ?? 4);
   // brushing: drag on any axis to keep only the lines that pass through every brushed range

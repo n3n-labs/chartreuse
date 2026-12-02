@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur } from "../../../lib/kit";
+import { bind, axisX, dur, num } from "../../../lib/kit";
 
 type Data = { years: number[]; countries: { name: string; gdp: (number | null)[] }[] };
 
@@ -19,7 +19,8 @@ const render: ChartRender = (ctx) => {
   ends.append("text").attr("class", "lab n").style("font-size", "11px").style("font-weight", 600).style("fill", (_c, i) => ctx.ink(i));
   ends.append("text").attr("class", "v m").attr("x", 0).style("font-size", "11px");
   const baseDots = g.append("g").selectAll("circle").data(countries).join("circle").attr("r", 4).style("fill", (_c, i) => ctx.ink(i)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
-  const mult = (v: number) => (v >= 200 ? `×${(v / 100).toFixed(v >= 1000 ? 0 : 1)}` : `+${Math.round(v - 100)}%`);
+  // growth as a multiple of the base year (an index has no unit of its own, so no "%": ×1.9 rather than +91%)
+  const mult = (v: number) => `×${(v / 100).toFixed(v >= 1000 ? 0 : v >= 200 ? 1 : 2)}`;
   const draw = (t: number) => {
     const all = countries.flatMap((c) => idx(c).filter((v): v is number => v != null));
     y.domain([Math.min(60, d3.min(all)!), Math.max(200, d3.max(all)!) * 1.08]);
@@ -40,9 +41,14 @@ const render: ChartRender = (ctx) => {
     ends.select("text.m").attr("x", 76).text((_c, i) => mult(pos.find((p) => p.i === i)!.v));
   };
   draw(0);
-  bind(ctx, paths, (c) => { const v = idx(c)[years.length - 1]!; return { label: c.name, value: `${Math.round(v)} in ${years[years.length - 1]} (${base} = 100)`, note: `real GDP ${mult(v)} since ${base}` }; }, (c) => countries.indexOf(c));
-  const setBase = (b: number) => { if (b === base) return; base = b; ctx.sound.whoosh(); draw(dur(ctx, 700)); btns.forEach((bt) => bt.setAttribute("aria-pressed", String(+bt.textContent!.slice(0, 4) === base))); };
-  const btns = [1990, 2000, 2010].map((b) => ctx.button(`${b} = 100`, () => setBase(b), b === base));
+  const f = num(ctx, "gdp"), yl = years[years.length - 1];
+  bind(ctx, paths, (c) => { const v = idx(c)[years.length - 1]!, raw = c.gdp[years.length - 1]; return { label: c.name, value: `${Math.round(v)} in ${yl} (${base} = 100)`, note: `${mult(v)} since ${base}${raw == null ? "" : `; ${f(raw)} in ${yl}`}` }; }, (c) => countries.indexOf(c));
+  const setBase = (b: number) => { if (b === base) return; base = b; ctx.sound.whoosh(); draw(dur(ctx, 700)); btns.forEach((bt, k) => bt.setAttribute("aria-pressed", String(bases[k] === base))); };
+  // base-year buttons at round years inside the data (1990, 2000, 2010 for the example)
+  const lastBase = years[Math.max(0, years.length - 5)];
+  let bases = d3.ticks(years[0], lastBase, 3).filter((v) => years.includes(v));
+  if (bases.length < 2) bases = [...new Set([years[0], years[Math.floor((years.length - 5) / 2)] ?? years[0], lastBase])];
+  const btns = bases.map((b) => ctx.button(`${b} = 100`, () => setBase(b), b === base));
   // click or drag on the chart to rebase at any year
   g.append("rect").attr("x", L).attr("y", T).attr("width", W - R - L).attr("height", H - B - T).style("fill", "transparent").style("cursor", "ew-resize").lower()
     .on("click", (e: MouseEvent) => setBase(Math.max(years[0], Math.min(years[years.length - 5], Math.round(x.invert(d3.pointer(e, g.node())[0]))))));

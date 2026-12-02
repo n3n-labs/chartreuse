@@ -26,12 +26,16 @@
     {
       "name": "women",
       "type": "number",
-      "description": "life expectancy at birth for women, years"
+      "description": "life expectancy at birth for women, years",
+      "unit": "years",
+      "format": "decimal"
     },
     {
       "name": "men",
       "type": "number",
-      "description": "life expectancy at birth for men, years"
+      "description": "life expectancy at birth for men, years",
+      "unit": "years",
+      "format": "decimal"
     }
   ],
   "interactions": [

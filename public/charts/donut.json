@@ -26,12 +26,16 @@
     {
       "name": "then",
       "type": "number",
-      "description": "production in 1961, tonnes"
+      "description": "production in 1961, tonnes",
+      "unit": "tonnes",
+      "format": "count"
     },
     {
       "name": "now",
       "type": "number",
-      "description": "production in 2024, tonnes"
+      "description": "production in 2024, tonnes",
+      "unit": "tonnes",
+      "format": "count"
     }
   ],
   "interactions": [

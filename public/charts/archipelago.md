@@ -20,7 +20,9 @@
 
 ## Fields (data.json)
 - `country` (category): the island's name
-- `population` (number): people; sets the island's area
+- `population` (number, unit "people", format count): people; sets the island's area
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap an island to read its population

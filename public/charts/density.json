@@ -36,9 +36,14 @@
     {
       "name": "rows[].years",
       "type": "number",
-      "description": "life expectancy at birth, years"
+      "description": "life expectancy at birth, years",
+      "unit": "years",
+      "format": "decimal"
     }
   ],
+  "hints": {
+    "marker": 65
+  },
   "interactions": [
     "drag the marker, or click the chart, to read the share of countries below any age",
     "hover a curve for its median and range",

@@ -12,7 +12,7 @@
   "fields": [
     { "name": "years", "type": "year", "description": "the shared time axis" },
     { "name": "series[].name", "type": "category", "description": "the country or the world" },
-    { "name": "series[].values", "type": "number", "description": "% of electricity from solar, one per year" }
+    { "name": "series[].values", "type": "number", "description": "% of electricity from solar, one per year", "unit": "%", "format": "percent" }
   ],
   "interactions": ["hover or tap a sparkline to read its first and last value and its biggest jump", "Play lights one sentence at a time"],
   "motion": "Each sparkline draws on in reading order, with its end dot landing last.",

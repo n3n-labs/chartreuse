@@ -20,9 +20,11 @@
 
 ## Fields (data.json)
 - `groups` (category): the six country groups, in ink order
-- `matrix` (number): matrix[i][j]: laureates born in group i and affiliated with group j when awarded
-- `laureates` (number): laureates counted
+- `matrix` (number, unit "laureates", format count): matrix[i][j]: laureates born in group i and affiliated with group j when awarded
+- `laureates` (number, unit "laureates", format count): laureates counted
 - `years` (year): first and last award year in the data
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a ribbon to read a flow and its reverse

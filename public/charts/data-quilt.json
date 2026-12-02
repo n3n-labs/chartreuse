@@ -26,7 +26,9 @@
     {
       "name": "years[].months",
       "type": "number",
-      "description": "twelve monthly mean total sunspot numbers, January to December"
+      "description": "twelve monthly mean total sunspot numbers, January to December",
+      "unit": "sunspots",
+      "format": "decimal"
     }
   ],
   "interactions": [

@@ -21,7 +21,9 @@
 ## Fields (data.json)
 - `system` (category): the AI system
 - `date` (date): publication date
-- `flop` (number): training compute, FLOP
+- `flop` (number, unit "FLOP", format compact): training compute, FLOP
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read the compute and how many times Theseus it is

@@ -11,7 +11,7 @@
   "avoidWhen": ["exact values must be read (use bars with labels)", "the groups are nearly equal", "the unit would be fractional for most groups"],
   "fields": [
     { "name": "method", "type": "category", "description": "how the planets were discovered (small methods folded into Other)" },
-    { "name": "planets", "type": "number", "description": "confirmed planets found that way" }
+    { "name": "planets", "type": "number", "description": "confirmed planets found that way", "unit": "planets", "format": "count" }
   ],
   "interactions": ["hover or tap a tower to read its count and share", "Play visits each tower in turn"],
   "motion": "Cubes drop onto the floor layer by layer, bouncing slightly, while the total counts up.",

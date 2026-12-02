@@ -24,19 +24,21 @@
       "description": "World Bank income groups, poorest first"
     },
     {
-      "name": "countries[0]",
+      "name": "countries[][0]",
       "type": "place",
       "description": "country"
     },
     {
-      "name": "countries[1]",
+      "name": "countries[][1]",
       "type": "id",
       "description": "index into groups"
     },
     {
-      "name": "countries[2]",
+      "name": "countries[][2]",
       "type": "number",
-      "description": "population"
+      "description": "population",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "year",

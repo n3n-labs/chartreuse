@@ -1,12 +1,10 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Row = { branch: string; sector: string; tonnes: number };
 type Data = { year: number; branches: Row[] };
 
-const SHORT: Record<string, string> = { "Electricity and heat": "Electricity & heat", "Manufacturing and construction": "Manufacturing", "Fugitive emissions": "Fugitive leaks", "Other fuel burning": "Other fuel burning",
-  "Aviation and shipping": "Aviation & shipping", Agriculture: "Farming", "Industrial processes": "Industry", "Land use and forestry": "Land use" };
 
 const render: ChartRender = (ctx) => {
   const { year, branches } = ctx.data as Data;
@@ -14,7 +12,13 @@ const render: ChartRender = (ctx) => {
   const groups = d3.groups(branches, (b) => b.branch).map(([name, rows]) => ({ name, rows: rows.sort((a, b) => b.tonnes - a.tonnes), t: d3.sum(rows, (r) => r.tonnes) })).sort((a, b) => b.t - a.t);
   const W = 600, H = 400, g = ctx.svg(W, H);
   const k = 150 / total, x0 = 14, x1 = 118, x2 = 236, x3 = 300, x4 = 396, mid = 200;
-  const Gt = (t: number) => `${(t / 1e9).toFixed(1)} Gt`;
+  // short names from the hint "short" ("Long name=Short; …"); numbers on the mouths in one scale picked from the data
+  const SHORT: Record<string, string> = Object.fromEntries(String(hint<string>(ctx, "short") ?? "").split(";").map((x) => x.split("=").map((y) => y.trim())).filter((x) => x.length === 2 && x[0]));
+  const f = num(ctx, "tonnes"), what = hint<string>(ctx, "what"), widthIs = hint<string>(ctx, "widthIs") ?? "amount";
+  const e3 = f.format === "percent" || f.format === "currency" ? 0 : Math.max(0, Math.min(4, Math.floor(Math.log10(d3.max(branches, (b) => b.tonnes) || 1) / 3)));
+  const div = 1000 ** e3, scaleName = ["", "thousand", "million", "billion", "trillion"][e3];
+  const Gt = e3 ? (t: number) => d3.format(t / div < 10 ? ".1f" : ",.0f")(t / div) : f.short;
+  const inUnits = [scaleName, f.word].filter(Boolean).join(" ");
   // outlets: one per sector, stacked with room for a label each
   const outs: (Row & { y0: number; y1: number; gi: number })[] = [];
   let yy = 26; groups.forEach((gr, gi) => { gr.rows.forEach((r) => { const w = r.tonnes * k; outs.push({ ...r, y0: yy, y1: yy + w, gi }); yy += w + Math.max(5, 19 - w); }); yy += 8; });
@@ -25,7 +29,7 @@ const render: ChartRender = (ctx) => {
   const ch: Ch[] = [];
   // trunk
   const t0 = mid - 75;
-  ch.push({ id: "trunk", label: `All greenhouse gases, ${year}`, t: total, d: ribbon(x0, t0 + 40, t0 + 190, x1, t0, t0 + 150), mid: `M${x0},${mid + 40}C${(x0 + x1) / 2},${mid + 40} ${(x0 + x1) / 2},${mid} ${x1},${mid}`, gi: -1, level: 0 });
+  ch.push({ id: "trunk", label: `All${what ? " " + what : ""}, ${year}`, t: total, d: ribbon(x0, t0 + 40, t0 + 190, x1, t0, t0 + 150), mid: `M${x0},${mid + 40}C${(x0 + x1) / 2},${mid + 40} ${(x0 + x1) / 2},${mid} ${x1},${mid}`, gi: -1, level: 0 });
   // first fork: the five big branches; second fork: energy's seven channels
   let s = t0;
   groups.forEach((gr, gi) => { const mine = outs.filter((o) => o.gi === gi), w = gr.t * k, c = (mine[0].y0 + mine[mine.length - 1].y1) / 2, b0 = c - w / 2;
@@ -47,11 +51,11 @@ const render: ChartRender = (ctx) => {
   lab.append("text").attr("class", "v").attr("x", W - x4 - 40).attr("text-anchor", "end").style("font-size", "10.5px").text((o) => Gt(o.tonnes));
   g.selectAll("text.grp").data(groups.filter((gr) => gr.rows.length > 1)).join("text").attr("class", "lab").attr("x", (x2 + x3) / 2).attr("y", (gr) => { const c = ch.find((c) => c.level === 1 && c.id === gr.name)!; return c.cy! - (gr.t * k) / 2 - 5; })
     .attr("text-anchor", "middle").style("font-size", "10.5px").style("font-weight", 700).style("letter-spacing", "0.06em").text((gr) => gr.name.toUpperCase());
-  g.append("text").attr("class", "big").attr("x", x0).attr("y", t0 - 24).style("font-size", "22px").text(Gt(total));
-  g.append("text").attr("class", "lab").attr("x", x0).attr("y", t0 - 8).style("font-size", "11px").text(`of greenhouse gases, ${year}`);
-  g.append("text").attr("x", x0).attr("y", t0 + 206).style("font-size", "10px").text("river width = emissions (CO₂e)");
+  g.append("text").attr("class", "big").attr("x", x0).attr("y", t0 - 24).style("font-size", "22px").text(f(total));
+  g.append("text").attr("class", "lab").attr("x", x0).attr("y", t0 - 8).style("font-size", "11px").text(`${what ? "of " + what + ", " : "in "}${year}`);
+  g.append("text").attr("x", x0).attr("y", t0 + 206).style("font-size", "10px").text(`river width = ${widthIs}${inUnits ? `; numbers in ${inUnits}` : ""}`);
 
-  const info = (c: Ch) => ({ label: c.label, value: `${Gt(c.t)} CO₂-equivalent`, note: `${((c.t / total) * 100).toFixed(1)}% of the world's emissions in ${year}` });
+  const info = (c: Ch) => ({ label: c.label, value: f(c.t), note: `${((c.t / total) * 100).toFixed(1)}% of the total in ${year}` });
   bind(ctx, C, info, (c) => Math.max(0, c.gi));
   C.on("pointerenter.hl", (_e, c) => C.style("opacity", (o) => (o === c || o.level < c.level && (o.gi === c.gi || o.gi < 0) ? 1 : 0.35))).on("pointerleave.hl", () => C.style("opacity", 1));
   const leaves = ch.filter((c) => c.level === 2);

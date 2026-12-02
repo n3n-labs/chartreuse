@@ -12,7 +12,7 @@
   "fields": [
     { "name": "city", "type": "place", "description": "the city" },
     { "name": "date", "type": "date", "description": "the July day" },
-    { "name": "tmax", "type": "number", "description": "the day's maximum temperature, °C" }
+    { "name": "tmax", "type": "number", "description": "the day's maximum temperature, °C", "unit": "°C", "format": "decimal" }
   ],
   "interactions": ["'Draw 40 July days' runs the draws again", "Play scrubs through the same 40 days one at a time", "hover or tap a city's dot for that day's value"],
   "motion": "Three dots jump to a new day's temperatures every 0.65 seconds for 40 draws, then stop; ghost ticks build up the distribution.",

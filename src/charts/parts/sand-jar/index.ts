@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, domainFor } from "../../../lib/kit";
 
 type Place = { place: string; shares: (number | null)[] };
 type Data = { years: number[]; places: Place[] };
@@ -11,12 +11,13 @@ const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, Y = D.years, last = Y.length - 1, rand = rng(3);
   const W = 600, H = 430, jw = 48, gap = (W - 16 - jw * D.places.length) / (D.places.length - 1 + 0.6), top = 96, bottom = 350, gs = 3.3;
   const g = ctx.svg(W, H);
-  const y = d3.scaleLinear().domain([0, 30]).range([bottom - 4, top + 14]);
+  const f = num(ctx, "shares"), all = D.places.flatMap((p) => p.shares.filter((v): v is number => v != null));
+  const y = d3.scaleLinear().domain(domainFor(ctx, all, "shares")).range([bottom - 4, top + 14]), guides = y.ticks(3).filter((v) => v > 0);
   const jx = (i: number) => 8 + i * (jw + gap) + (i === D.places.length - 1 ? gap * 0.6 : 0);
   const isWorld = (p: Place) => p.place === "World";
 
-  // faint guide lines at 10, 20 and 30%
-  [10, 20, 30].forEach((v) => { g.append("line").attr("x1", 0).attr("x2", W).attr("y1", y(v)).attr("y2", y(v)).style("stroke", "var(--grid)").attr("stroke-dasharray", "2 4");
+  // faint guide lines at nice steps of the data (10, 20 and 30% in the example)
+  guides.forEach((v) => { g.append("line").attr("x1", 0).attr("x2", W).attr("y1", y(v)).attr("y2", y(v)).style("stroke", "var(--grid)").attr("stroke-dasharray", "2 4");
   });
 
   const jar = g.selectAll("g.j").data(D.places).join("g").attr("class", "j").attr("transform", (_p, i) => `translate(${jx(i)},0)`);
@@ -35,18 +36,19 @@ const render: ChartRender = (ctx) => {
   jar.append("text").attr("class", "lab").attr("x", jw / 2).attr("y", bottom + 18).attr("text-anchor", "middle").style("font-size", "11.5px").style("font-weight", (p) => (isWorld(p) ? 700 : 500))
     .each(function (p) { const w = p.place.split(" "), t = d3.select(this); if (w.length > 1 && p.place.length > 8) { t.append("tspan").attr("x", jw / 2).text(w[0]); t.append("tspan").attr("x", jw / 2).attr("dy", 13).text(w.slice(1).join(" ")); } else t.text(p.place); });
   const yearT = g.append("text").attr("class", "big").attr("x", 0).attr("y", 34).style("font-size", "30px");
-  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 52).style("font-size", "11px").style("fill", "var(--muted)").text("the level of sand is solar’s share of all the electricity made that year; dashed lines at 10, 20 and 30%");
+  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 52).style("font-size", "11px").style("fill", "var(--muted)").text(`the level of sand is each jar’s value that year; dashed lines at ${guides.map(f.short).join(", ")}`);
 
   const share = (p: Place, i: number) => p.shares[i] ?? 0;
-  const info = (p: Place, i: number) => { const a = p.shares.find((v) => v != null) ?? 0; return { label: `${p.place}, ${Y[i]}`, value: `${share(p, i)}% of electricity from solar`, note: `${a}% in ${Y[0]}` }; };
+  const info = (p: Place, i: number) => { const a = p.shares.find((v) => v != null) ?? 0; return { label: `${p.place}, ${Y[i]}`, value: f(share(p, i)), note: `${f.short(a)} in ${Y[0]}` }; };
   let cur = last;
+  const shownV = new Map<Place, number>();
   bind(ctx, jar, (p) => info(p, cur), (p) => D.places.indexOf(p));
 
   const set = (i: number, ms: number, fromEmpty = false) => {
     cur = i; yearT.text(`${Y[i]}`);
     const lvl = (p: Place) => y(share(p, i));
     fillR.transition().duration(ms).ease(d3.easeCubicOut).attr("y", lvl).attr("height", (p) => bottom - 4 - lvl(p));
-    val.transition().duration(ms).attr("y", (p) => lvl(p) - 7).tween("text", function (p) { const el = this as SVGTextElement, a = parseFloat(el.textContent || "0") || 0, b = share(p, i); return (t) => { el.textContent = `${(a + (b - a) * t).toFixed(1)}%`; }; });
+    val.transition().duration(ms).attr("y", (p) => lvl(p) - 7).tween("text", function (p) { const el = this as SVGTextElement, a = shownV.get(p) ?? 0, b = share(p, i); shownV.set(p, b); return (t) => { el.textContent = f.short(a + (b - a) * t); }; });
     grains.each(function (q) { const show = q.y >= lvl(q.p) - 1, el = d3.select(this), was = !fromEmpty && el.style("opacity") !== "0";
       if (show && !was) el.interrupt().style("opacity", 1).attr("cy", top - 20).transition().delay(ms ? q.row * 9 + Math.random() * 120 : 0).duration(ms ? 420 : 0).ease(d3.easeQuadIn).attr("cy", q.y);
       else if (!show) el.interrupt().transition().duration(ms ? 200 : 0).style("opacity", 0).attr("cy", q.y);
@@ -54,6 +56,6 @@ const render: ChartRender = (ctx) => {
   };
   set(last, 0);
   ctx.play(Y.length, (i) => { set(i, dur(ctx, 600)); ctx.sound.tick(); const p = D.places[0]; ctx.detail(info(p, i)); }, Y.map(String));
-  ctx.onEnter(() => { grains.style("opacity", 0); fillR.attr("y", bottom - 4).attr("height", 0); val.text("0.0%"); ctx.sound.whoosh(); set(last, dur(ctx, 900), true); });
+  ctx.onEnter(() => { grains.style("opacity", 0); fillR.attr("y", bottom - 4).attr("height", 0); val.text(f.short(0)); shownV.clear(); ctx.sound.whoosh(); set(last, dur(ctx, 900), true); });
 };
 export default render;

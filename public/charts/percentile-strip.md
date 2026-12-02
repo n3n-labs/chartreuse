@@ -22,7 +22,9 @@
 - `year` (year): the year shown
 - `rows[].country` (place): the country
 - `rows[].code` (id): ISO 3166 alpha-3 code
-- `rows[].gdp` (number): GDP per person, PPP, current international $
+- `rows[].gdp` (number, unit "USD", format currency): GDP per person, PPP, current international $
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap any tick to read the country and its percentile

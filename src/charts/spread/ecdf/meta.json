@@ -13,8 +13,9 @@
     { "name": "years", "type": "year", "description": "the years compared" },
     { "name": "rows[].year", "type": "year", "description": "the year of the value" },
     { "name": "rows[].country", "type": "place", "description": "the country" },
-    { "name": "rows[].share", "type": "number", "description": "share of people using the internet, %" }
+    { "name": "rows[].share", "type": "number", "description": "share of people using the internet, %", "unit": "%", "format": "percent" }
   ],
+  "hints": { "cut": 50 },
   "interactions": ["move across the chart to slide the dashed line and read the share of countries below it in each year", "hover a staircase for that year's median", "Play steps through the years"],
   "motion": "The three staircases draw on one after another, then the reading line appears at 50%.",
   "sound": "A whoosh as each year draws; a tick every 5 points as the reading line moves.",

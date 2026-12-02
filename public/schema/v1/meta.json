@@ -123,6 +123,27 @@
           },
           "description": {
             "type": "string"
+          },
+          "unit": {
+            "type": "string",
+            "description": "how a number reads to people: %, people, USD, °C; required for number fields"
+          },
+          "format": {
+            "enum": [
+              "percent",
+              "count",
+              "decimal",
+              "currency",
+              "compact"
+            ]
+          },
+          "fixed": {
+            "type": "boolean",
+            "description": "a position or identifier, not an amount"
+          },
+          "percentOnly": {
+            "type": "boolean",
+            "description": "the chart only works for shares of a whole; format must be percent"
           }
         }
       }

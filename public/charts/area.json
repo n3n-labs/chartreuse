@@ -26,9 +26,14 @@
     {
       "name": "gw",
       "type": "number",
-      "description": "cumulative installed solar capacity, gigawatts"
+      "description": "cumulative installed solar capacity, gigawatts",
+      "unit": "GW",
+      "format": "count"
     }
   ],
+  "hints": {
+    "compareYear": 2010
+  },
   "interactions": [
     "move along the area to read any year and its growth on the year before",
     "Play fills the area year by year"

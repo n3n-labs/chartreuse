@@ -31,7 +31,9 @@
     {
       "name": "people",
       "type": "number",
-      "description": "population"
+      "description": "population",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "year",
@@ -39,6 +41,9 @@
       "description": "the year measured"
     }
   ],
+  "hints": {
+    "noun": "countries"
+  },
   "interactions": [
     "hover or tap a country to read its population and shares",
     "hover or tap a continent's ring for its total",

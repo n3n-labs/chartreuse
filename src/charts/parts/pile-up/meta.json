@@ -11,11 +11,11 @@
   "avoidWhen": ["the groups are close in size (use bars)", "values are not counts of things", "more than six groups"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year shown" },
-    { "name": "world", "type": "number", "description": "objects launched worldwide that year" },
+    { "name": "world", "type": "number", "description": "objects launched worldwide that year", "unit": "objects", "format": "count" },
     { "name": "groups[].name", "type": "place", "description": "launching country, or everyone else" },
-    { "name": "groups[].objects", "type": "number", "description": "objects launched" },
+    { "name": "groups[].objects", "type": "number", "description": "objects launched", "unit": "objects", "format": "count" },
     { "name": "past[].year", "type": "year", "description": "earlier years" },
-    { "name": "past[].world", "type": "number", "description": "objects launched worldwide" }
+    { "name": "past[].world", "type": "number", "description": "objects launched worldwide", "unit": "objects", "format": "count" }
   ],
   "interactions": ["hover or tap a block or a name to read the count and share", "hover a small bar for that year's world total", "Play lights one country at a time", "Drop again replays the pile"],
   "motion": "A Matter.js simulation drops a block every few frames into each tray; small piles finish quickly while the US pile keeps growing, then everything settles where the resting frame shows it.",

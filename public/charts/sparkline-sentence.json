@@ -31,7 +31,9 @@
     {
       "name": "series[].values",
       "type": "number",
-      "description": "% of electricity from solar, one per year"
+      "description": "% of electricity from solar, one per year",
+      "unit": "%",
+      "format": "percent"
     }
   ],
   "interactions": [

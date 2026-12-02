@@ -21,7 +21,9 @@
     {
       "name": "total",
       "type": "number",
-      "description": "confirmed planets in the archive"
+      "description": "confirmed planets in the archive",
+      "unit": "planets",
+      "format": "count"
     },
     {
       "name": "sets",

@@ -20,8 +20,10 @@
 
 ## Fields (data.json)
 - `country` (place): the country
-- `y1970` (number): children per woman in 1970
-- `y2023` (number): children per woman in 2023
+- `y1970` (number, unit "births per woman", format decimal): children per woman in 1970
+- `y2023` (number, unit "births per woman", format decimal): children per woman in 2023
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read both rates and the change

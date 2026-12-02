@@ -22,7 +22,9 @@
 - `name` (text): the laureate
 - `category` (category): the prize
 - `year` (year): the award year
-- `age` (number): award year minus birth year
+- `age` (number, unit "years", format count): award year minus birth year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a violin for its median, middle half, youngest and oldest

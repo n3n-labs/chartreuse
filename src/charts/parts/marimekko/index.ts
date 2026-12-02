@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 const SRC = ["Coal", "Gas", "Hydro", "Nuclear", "Wind and solar", "Other"] as const;
 type Row = { continent: string } & Record<(typeof SRC)[number], number>;
@@ -9,7 +9,7 @@ type Data = { year: number; continents: Row[] };
 const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t.fg).l < d3.lab(t.paper).l; const dark = fgDark ? "var(--fg)" : "var(--paper)", light = fgDark ? "var(--paper)" : "var(--fg)"; return d3.lab(t[`ink${i}`] || t.fg).l > 60 ? dark : light; };
 
 const render: ChartRender = (ctx) => {
-  const { year, continents } = ctx.data as Data;
+  const { year, continents } = ctx.data as Data, f = num(ctx, "Coal");
   const W = 600, L = 34, R = W - 6, top = 46, ch = 300, H = top + ch + 96, g = ctx.svg(W, H);
   const tot = (r: Row) => d3.sum(SRC, (s) => r[s]), world = d3.sum(continents, tot);
   const x = d3.scaleLinear().domain([0, world]).range([L, R]), y = d3.scaleLinear().domain([0, 1]).range([top + ch, top]);
@@ -43,12 +43,12 @@ const render: ChartRender = (ctx) => {
     t.append("tspan").attr("class", "v").attr("x", wide ? cx : null).attr("dy", wide ? 16 : 0).attr("dx", wide ? 0 : 5).style("font-size", "10px").style("fill", "var(--muted)").text(`${Math.round((c.t / world) * 100)}%`);
   });
 
-  const info = (d: Cell) => ({ label: `${d.c.r.continent}: ${d.s}`, value: `${ctx.fmt(d.c.r[d.s])} TWh`, note: `${Math.round((d.y1 - d.y0) * 100)}% of ${d.c.r.continent}'s electricity · ${((d.c.r[d.s] / world) * 100).toFixed(1)}% of the world's, ${year}` });
+  const info = (d: Cell) => ({ label: `${d.c.r.continent}: ${d.s}`, value: f(d.c.r[d.s]), note: `${Math.round((d.y1 - d.y0) * 100)}% of ${d.c.r.continent}'s total · ${((d.c.r[d.s] / world) * 100).toFixed(1)}% of all, ${year}` });
   bind(ctx, cell, info, (d) => d.k);
   const focus = (f: (d: Cell) => boolean) => cell.style("opacity", (d) => (f(d) ? 1 : 0.25));
   cell.on("pointerenter.f", (_e, d) => focus((q) => q.k === d.k)).on("pointerleave.f", () => cell.style("opacity", 1));
   key.style("cursor", "pointer").on("pointerenter", (_e, s) => focus((q) => q.s === s)).on("pointerleave", () => cell.style("opacity", 1));
-  ctx.play(cols.length, (i) => { focus((q) => q.c.i === i); const c = cols[i]; ctx.detail({ label: c.r.continent, value: `${ctx.fmt(c.t)} TWh`, note: `${Math.round((c.t / world) * 100)}% of the world's electricity, ${year}` }); }, cols.map((c) => c.r.continent));
+  ctx.play(cols.length, (i) => { focus((q) => q.c.i === i); const c = cols[i]; ctx.detail({ label: c.r.continent, value: f(c.t), note: `${Math.round((c.t / world) * 100)}% of all, ${year}` }); }, cols.map((c) => c.r.continent));
 
   ctx.onEnter(() => {
     // each column fills upwards, one after another, widest first

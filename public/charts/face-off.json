@@ -26,12 +26,16 @@
     {
       "name": "india",
       "type": "number",
-      "description": "India's population, people"
+      "description": "India's population, people",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "china",
       "type": "number",
-      "description": "China's population, people"
+      "description": "China's population, people",
+      "unit": "people",
+      "format": "count"
     }
   ],
   "interactions": [

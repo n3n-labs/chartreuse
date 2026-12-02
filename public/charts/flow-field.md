@@ -21,11 +21,13 @@
 ## Fields (data.json)
 - `year` (year): calendar year
 - `quakes[].place` (place): USGS place description
-- `quakes[].mag` (number): magnitude
-- `quakes[].lon` (number): longitude, degrees
-- `quakes[].lat` (number): latitude, degrees
-- `quakes[].depth` (number): depth, km
+- `quakes[].mag` (number, unit "magnitude", format decimal): magnitude
+- `quakes[].lon` (number, unit "°", format decimal): longitude, degrees
+- `quakes[].lat` (number, unit "°", format decimal): latitude, degrees
+- `quakes[].depth` (number, unit "km", format count): depth, km
 - `quakes[].date` (date): date, UTC
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read the place, magnitude, date and depth

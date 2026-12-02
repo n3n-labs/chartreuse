@@ -11,8 +11,10 @@
   "avoidWhen": ["the series is short enough to show whole", "a printed or static view", "the reader shouldn't have to explore to see the point"],
   "fields": [
     { "name": "start", "type": "date", "description": "the first day; points count days from here" },
-    { "name": "record", "type": "number", "description": "the record low and high in the full daily data, with their dates" },
-    { "name": "points", "type": "number", "description": "pairs of [days since start, extent in million km²], every other day" }
+    { "name": "record.low.extent", "type": "number", "description": "the record low and high in the full daily data, with their dates", "unit": "million km²", "format": "decimal" },
+    { "name": "record.high.extent", "type": "number", "description": "the record high in the full daily data", "unit": "million km²", "format": "decimal" },
+    { "name": "points[][0]", "type": "number", "description": "days since start", "unit": "days", "format": "count", "fixed": true },
+    { "name": "points[][1]", "type": "number", "description": "pairs of [days since start, extent in million km²], every other day", "unit": "million km²", "format": "decimal" }
   ],
   "interactions": ["drag across the strip to zoom; drag the window to pan", "presets jump to all years, 2012, or the last 12 months", "hover the main chart to read any day", "Play steps through the years one at a time"],
   "motion": "The view opens on the whole record, then the window glides in to the last ten years.",

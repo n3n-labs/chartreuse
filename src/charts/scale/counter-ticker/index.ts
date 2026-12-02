@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num as numFmt, domainFor } from "../../../lib/kit";
 
 type D = { year: number; births: number; deaths: number; history: { year: number; births: number; deaths: number }[] };
 const SEC = 365 * 24 * 3600;
@@ -26,16 +26,19 @@ const render: ChartRender = (ctx) => {
   const since = g.append("text").attr("class", "v").attr("x", W - 10).attr("y", FY + FH - 10).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)");
   // the small history chart
   const HY = 290, HH = 66, h = D.history, x = d3.scaleLinear().domain(d3.extent(h, (r) => r.year) as [number, number]).range([40, W - 70]);
-  const y = d3.scaleLinear().domain([0, 160e6]).range([HY + HH, HY]);
-  g.append("text").attr("class", "lab").attr("x", 0).attr("y", HY - 10).style("font-size", "11px").text("Births and deaths per year, millions");
-  [0, 80e6, 160e6].forEach((v) => { g.append("line").attr("x1", 40).attr("x2", W - 70).attr("y1", y(v)).attr("y2", y(v)).style("stroke", "var(--grid)"); g.append("text").attr("class", "v").attr("x", 34).attr("y", y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(v / 1e6); });
+  const fh = numFmt(ctx, "history");
+  const y = d3.scaleLinear().domain(domainFor(ctx, h.flatMap((r) => [r.births, r.deaths]), "history")).range([HY + HH, HY]);
+  // tick labels in millions (or thousands, or as they are) to suit the data
+  const top = y.domain()[1], div = top >= 1e7 ? 1e6 : top >= 1e4 ? 1e3 : 1, divName = div === 1e6 ? ", millions" : div === 1e3 ? ", thousands" : "";
+  g.append("text").attr("class", "lab").attr("x", 0).attr("y", HY - 10).style("font-size", "11px").text(`Births and deaths per year${divName}`);
+  [0, top / 2, top].forEach((v) => { g.append("line").attr("x1", 40).attr("x2", W - 70).attr("y1", y(v)).attr("y2", y(v)).style("stroke", "var(--grid)"); g.append("text").attr("class", "v").attr("x", 34).attr("y", y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(d3.format("~g")(+(v / div).toPrecision(3))); });
   const lines = (["births", "deaths"] as const).map((k, i) => {
     const p = g.append("path").attr("d", d3.line<any>().x((r) => x(r.year)).y((r) => y(r[k]))(h)).style("fill", "none").style("stroke", ctx.ink(i)).attr("stroke-width", 2.5);
     const pts = g.append("g").selectAll("circle").data(h).join("circle").attr("cx", (r) => x(r.year)).attr("cy", (r) => y(r[k])).attr("r", 3.5).style("fill", ctx.ink(i));
-    bind(ctx, pts, (r) => ({ label: `${r.year}`, value: `${(r[k] / 1e6).toFixed(1)} million ${k}` }), () => i * 3);
+    bind(ctx, pts, (r) => ({ label: `${r.year}`, value: `${fh(r[k])} (${k})` }), () => i * 3);
     g.append("text").attr("class", "lab").attr("x", W - 64).attr("y", y(h[h.length - 1][k]) + 4).style("font-size", "11px").style("fill", ctx.ink(i)).text(k);
     return p; });
-  [h[0].year, 1990, h[h.length - 1].year].forEach((yr) => g.append("text").attr("class", "v").attr("x", x(yr)).attr("y", HY + HH + 14).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(yr));
+  [h[0].year, h[Math.floor(h.length / 2)].year, h[h.length - 1].year].forEach((yr) => g.append("text").attr("class", "v").attr("x", x(yr)).attr("y", HY + HH + 14).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(yr));
   // the clock
   let t0 = performance.now(), nb = 0, nd = 0, raf = 0;
   const add = (kind: 0 | 1) => {

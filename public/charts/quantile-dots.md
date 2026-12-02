@@ -21,8 +21,10 @@
 ## Fields (data.json)
 - `from` (date): first day of the period
 - `to` (date): last day of the period
-- `quakes` (number): earthquakes in the period
-- `gapsHours` (number): hours between consecutive quakes
+- `quakes` (number, unit "earthquakes", format count): earthquakes in the period
+- `gapsHours` (number, unit "hours", format decimal): hours between consecutive quakes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - move across the chart to slide the threshold and count the dots

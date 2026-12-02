@@ -20,11 +20,13 @@
 
 ## Fields (data.json)
 - `place` (place): USGS place description
-- `mag` (number): moment magnitude
+- `mag` (number, unit "magnitude", format decimal): moment magnitude
 - `date` (date): date, UTC
-- `lon` (number): longitude
-- `lat` (number): latitude
-- `depth` (number): depth, km
+- `lon` (number, unit "°", format decimal): longitude
+- `lat` (number, unit "°", format decimal): latitude
+- `depth` (number, unit "km", format count): depth, km
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a circle to read the quake and its share of the energy

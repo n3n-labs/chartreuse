@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Row = { code: string; country: string; gold: number; silver: number; bronze: number };
 const MEDALS = ["gold", "silver", "bronze"] as const;
@@ -10,8 +10,9 @@ const NAME: Record<Medal, string> = { gold: "Gold", silver: "Silver", bronze: "B
 const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t.fg).l < d3.lab(t.paper).l; const dark = fgDark ? "var(--fg)" : "var(--paper)", light = fgDark ? "var(--paper)" : "var(--fg)"; return d3.lab(t[`ink${i}`] || t.fg).l > 60 ? dark : light; };
 
 const render: ChartRender = (ctx) => {
-  const d = ctx.data as Row[];
-  const W = ctx.width < 520 ? 340 : 600, L = 112, R = 46, rh = 27, top = 30, H = top + d.length * rh + 26, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
+  const d = ctx.data as Row[], f = num(ctx, "gold");
+  const W = narrow ? 340 : 600, L = 112, R = 46, rh = 27, top = 30, H = top + d.length * rh + 26, g = ctx.svg(W, H);
   const on: Record<Medal, boolean> = { gold: true, silver: true, bronze: true };
   let pct = false;
   const x = d3.scaleLinear().range([L, W - R]);
@@ -32,24 +33,24 @@ const render: ChartRender = (ctx) => {
     grid.selectAll("*").remove();
     const ticks = pct ? [0, 0.25, 0.5, 0.75, 1] : x.ticks(5);
     grid.selectAll("line").data(ticks).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", top - 4).attr("y2", H - 22).style("stroke", "var(--grid)");
-    grid.selectAll("text").data(ticks).join("text").attr("class", "v").attr("x", (t) => x(t)).attr("y", H - 6).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((t) => (pct ? `${t * 100}%` : `${t}`));
+    grid.selectAll("text").data(ticks).join("text").attr("class", "v").attr("x", (t) => x(t)).attr("y", H - 6).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((t) => (pct ? `${t * 100}%` : f.short(t)));
     const T = (sel: any) => (ms ? sel.transition().duration(ms).ease(d3.easeCubicInOut) : sel);
     T(seg.data((r) => segs(r))).attr("x", (s: Seg) => x(s.x0)).attr("width", (s: Seg) => Math.max(0, x(s.x1) - x(s.x0) - (s.x1 > s.x0 ? 1.5 : 0)));
-    inner.data((r) => segs(r)).text((s) => (pct ? `${Math.round((s.x1 - s.x0) * 100)}` : `${s.r[s.m]}`));
+    inner.data((r) => segs(r)).text((s) => (pct ? `${Math.round((s.x1 - s.x0) * 100)}` : f.short(s.r[s.m])));
     T(inner).attr("x", (s: Seg) => (x(s.x0) + x(s.x1)) / 2)
       .style("opacity", (s: Seg) => (x(s.x1) - x(s.x0) > 20 ? 1 : 0));
-    total.text((r) => (pct ? "" : `${MEDALS.reduce((s, m) => s + (on[m] ? r[m] : 0), 0)}`));
+    total.text((r) => (pct ? "" : f.short(MEDALS.reduce((s, m) => s + (on[m] ? r[m] : 0), 0))));
     T(total).attr("x", (r: Row) => x(segs(r)[2].x1) + 6);
   };
   draw(0);
 
-  bind(ctx, seg, (s) => { const all = s.r.gold + s.r.silver + s.r.bronze; return { label: `${s.r.country}: ${NAME[s.m]}`, value: `${s.r[s.m]} medals`, note: `${Math.round(s.r[s.m] / all * 100)}% of its ${all} medals` }; }, (s) => s.k);
+  bind(ctx, seg, (s) => { const all = s.r.gold + s.r.silver + s.r.bronze; return { label: `${s.r.country}: ${NAME[s.m]}`, value: f(s.r[s.m]), note: `${Math.round(s.r[s.m] / all * 100)}% of its ${f(all)}` }; }, (s) => s.k);
   const key = MEDALS.map((m, k) => { const b = ctx.button(NAME[m], (el) => { on[m] = !on[m]; if (!MEDALS.some((q) => on[q])) on[m] = true; el.setAttribute("aria-pressed", String(on[m])); draw(dur(ctx, 600)); }, true);
     b.style.borderLeft = `10px solid ${ctx.ink(k)}`; return b; });
   void key;
   ctx.button("Show as % of each country", (b) => { pct = !pct; b.setAttribute("aria-pressed", String(pct)); ctx.sound.whoosh(); draw(dur(ctx, 700)); }, false);
 
-  ctx.play(d.length, (i) => { row.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); const r = d[i]; ctx.detail({ label: r.country, value: `${r.gold + r.silver + r.bronze} medals`, note: `${r.gold} gold · ${r.silver} silver · ${r.bronze} bronze` }); }, d.map((r) => r.country));
+  ctx.play(d.length, (i) => { row.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); const r = d[i]; ctx.detail({ label: r.country, value: f(r.gold + r.silver + r.bronze), note: `${f.short(r.gold)} gold · ${f.short(r.silver)} silver · ${f.short(r.bronze)} bronze` }); }, d.map((r) => r.country));
 
   ctx.onEnter(() => {
     seg.attr("width", 0).attr("x", L).transition().duration(dur(ctx, 700)).delay((s) => s.k * 260 + d.indexOf(s.r) * 30).ease(d3.easeCubicOut)

@@ -20,8 +20,10 @@
 
 ## Fields (data.json)
 - `year` (year): the year
-- `month` (number): the month, 1 to 12
-- `anomaly` (number): difference from the 1951–1980 average for that month, °C
+- `month` (number, unit "month", format count): the month, 1 to 12
+- `anomaly` (number, unit "°C", format decimal): difference from the 1951–1980 average for that month, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a ridge for the decade's average and range

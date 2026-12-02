@@ -20,8 +20,10 @@
 
 ## Fields (data.json)
 - `steps[].date` (date): the day a new rate took effect
-- `steps[].wage` (number): the rate, US dollars per hour
+- `steps[].wage` (number, unit "USD per hour", format decimal): the rate, US dollars per hour
 - `last` (date): the last month in the source, where the line ends
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a stretch to read the rate, the rise and how long it held

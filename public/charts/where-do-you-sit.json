@@ -31,9 +31,15 @@
     {
       "name": "countries[].kg",
       "type": "number",
-      "description": "meat supplied for food per person per year, kg"
+      "description": "meat supplied for food per person per year, kg",
+      "unit": "kg",
+      "format": "decimal"
     }
   ],
+  "hints": {
+    "you": 47,
+    "youLabel": "Your meat a year"
+  },
   "interactions": [
     "drag the slider to set your grams of meat a week",
     "hover or tap a dot to read a country"

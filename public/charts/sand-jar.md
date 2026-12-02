@@ -21,7 +21,9 @@
 ## Fields (data.json)
 - `years` (year): the years, in order
 - `places[].place` (place): country, or World
-- `places[].shares` (number): solar share of electricity, %, one per year
+- `places[].shares` (number, unit "%", format percent): solar share of electricity, %, one per year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a jar to read its share and its 2014 starting point

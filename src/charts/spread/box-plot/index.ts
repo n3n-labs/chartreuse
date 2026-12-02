@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, hint } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; share: number };
 type Data = { year: number; rows: Row[] };
@@ -8,6 +8,7 @@ type Data = { year: number; rows: Row[] };
 const CONT = ["Asia", "Europe", "Africa", "North America", "South America", "Oceania"];
 
 const render: ChartRender = (ctx) => {
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
   const { rows } = ctx.data as Data;
   // five numbers per continent; whiskers reach the furthest point within 1.5 box-lengths, the rest are outliers
   const groups = CONT.map((c, ci) => {
@@ -16,12 +17,15 @@ const render: ChartRender = (ctx) => {
     const inn = v.filter((r) => r.share >= q1 - k && r.share <= q3 + k);
     return { c, ci, n: v.length, q1, q2, q3, lo: inn[0].share, hi: inn[inn.length - 1].share, out: v.filter((r) => !inn.includes(r)) };
   }).sort((a, b) => b.q2 - a.q2);
-  const W = ctx.width < 520 ? 340 : 600, // phones (docs/mobile.md): a 340-wide drawing
-    row = 50, T = 30, L = 120, R = 22, H = T + groups.length * row + 30, g = ctx.svg(W, H);
-  const x = d3.scaleLinear().domain([0, 100]).range([L, W - R]);
-  axisX(g, x, H - 22, 5, (v) => `${v}%`);
-  g.append("g").selectAll("line").data([0, 25, 50, 75, 100]).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", T - 10).attr("y2", H - 32).style("stroke", "var(--grid)");
-  g.append("text").attr("class", "lab").attr("x", x(50)).attr("y", 12).attr("text-anchor", "middle").style("font-size", "11px").text("half the people online");
+  const W = narrow ? 340 : 600, row = 50, T = 30, L = 120, R = 22, H = T + groups.length * row + 30, g = ctx.svg(W, H);
+  const f = num(ctx, "share"), dom = domainFor(ctx, rows.map((r) => r.share), "share", { whole: true });
+  const x = d3.scaleLinear().domain(dom).range([L, W - R]);
+  const ticks = f.format === "percent" && dom[0] === 0 && dom[1] === 100 ? [0, 25, 50, 75, 100] : x.ticks(5);
+  axisX(g, x, H - 22, 5, (v) => f.short(v));
+  g.append("g").selectAll("line").data(ticks).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", T - 10).attr("y2", H - 32).style("stroke", "var(--grid)");
+  // a reference line from the example (half the people online), only while the field is still a percentage
+  const ref = hint<number>(ctx, "refLine"), refLab = hint<string>(ctx, "refLabel");
+  if (ref != null && f.format === "percent" && ref >= dom[0] && ref <= dom[1] && refLab) g.append("text").attr("class", "lab").attr("x", x(ref)).attr("y", 12).attr("text-anchor", "middle").style("font-size", "11px").text(refLab);
   const G = g.selectAll("g.b").data(groups).join("g").attr("class", "b").attr("transform", (_d, i) => `translate(0,${T + i * row + row / 2})`);
   G.append("text").attr("class", "lab").attr("x", 0).attr("y", 4).style("font-weight", 600).text((d) => d.c);
   G.append("text").attr("class", "v").attr("x", 0).attr("y", 18).style("font-size", "10px").style("fill", "var(--muted)").text((d) => `${d.n} countries`);
@@ -30,11 +34,11 @@ const render: ChartRender = (ctx) => {
   const box = G.append("rect").attr("x", (d) => x(d.q1)).attr("width", (d) => x(d.q3) - x(d.q1)).attr("y", -13).attr("height", 26).attr("rx", 5)
     .style("fill", (d) => ctx.ink(d.ci)).style("fill-opacity", 0.22).style("stroke", (d) => ctx.ink(d.ci)).attr("stroke-width", 1.5);
   const medl = G.append("line").attr("x1", (d) => x(d.q2)).attr("x2", (d) => x(d.q2)).attr("y1", -13).attr("y2", 13).style("stroke", (d) => ctx.ink(d.ci)).attr("stroke-width", 3.5).attr("stroke-linecap", "round");
-  G.append("text").attr("class", "v").attr("x", (d) => x(d.q2)).attr("y", -17).attr("text-anchor", "middle").style("font-size", "10px").text((d) => `${Math.round(d.q2)}%`);
+  G.append("text").attr("class", "v").attr("x", (d) => x(d.q2)).attr("y", -17).attr("text-anchor", "middle").style("font-size", "10px").text((d) => f.short(d.q2));
   const out = G.selectAll("circle").data((d) => d.out.map((r) => ({ r, d }))).join("circle").attr("cx", (e) => x(e.r.share)).attr("r", 3.5)
     .style("fill", "var(--surface)").style("stroke", (e) => ctx.ink(e.d.ci)).attr("stroke-width", 1.5);
-  bind(ctx, out, (e) => ({ label: e.r.country, value: `${e.r.share}% online`, note: `an outlier in ${e.d.c}` }), (e) => e.d.ci);
-  const info = (d: (typeof groups)[number]) => ({ label: d.c, value: `median ${d.q2.toFixed(0)}% online`, note: `middle half ${d.q1.toFixed(0)}–${d.q3.toFixed(0)}%, whiskers ${d.lo}–${d.hi}%` });
+  bind(ctx, out, (e) => ({ label: e.r.country, value: f(e.r.share), note: `an outlier in ${e.d.c}` }), (e) => e.d.ci);
+  const info = (d: (typeof groups)[number]) => ({ label: d.c, value: `median ${f(d.q2)}`, note: `middle half ${f.short(d.q1)}–${f.short(d.q3)}, whiskers ${f.short(d.lo)}–${f.short(d.hi)}` });
   bind(ctx, box, info, (d) => d.ci);
   ctx.play(groups.length, (i) => { G.style("opacity", (_d, j) => (j === i ? 1 : 0.25)); ctx.detail(info(groups[i])); }, groups.map((d) => d.c));
   ctx.onEnter(() => {

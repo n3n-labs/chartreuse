@@ -26,7 +26,9 @@
     {
       "name": "gravity",
       "type": "number",
-      "description": "surface gravity, m/s²"
+      "description": "surface gravity, m/s²",
+      "unit": "m/s²",
+      "format": "decimal"
     }
   ],
   "interactions": [
@@ -45,6 +47,31 @@
     "gravity",
     "dot plot"
   ],
+  "hints": {
+    "groups": [
+      "Rocky planets",
+      "Gas giants",
+      "Ice giants",
+      "Moon and Pluto"
+    ],
+    "groupOf": {
+      "Mercury": 0,
+      "Venus": 0,
+      "Earth": 0,
+      "Mars": 0,
+      "Jupiter": 1,
+      "Saturn": 1,
+      "Uranus": 2,
+      "Neptune": 2,
+      "Moon": 3,
+      "Pluto": 3
+    },
+    "physics": {
+      "unit": "m/s²",
+      "earth": 9.8,
+      "drop": 10
+    }
+  },
   "mobile": "desktop",
   "mobileNote": "4 labels overlap on a phone",
   "mobileChecked": "2026-12-02",

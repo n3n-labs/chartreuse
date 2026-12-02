@@ -20,7 +20,9 @@
 
 ## Fields (data.json)
 - `year` (year): calendar year
-- `anomaly` (number): global surface temperature minus the 1951–1980 average, °C
+- `anomaly` (number, unit "°C", format decimal): global surface temperature minus the 1951–1980 average, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a stripe to read the year and its difference

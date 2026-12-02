@@ -36,7 +36,9 @@
     {
       "name": "people",
       "type": "number",
-      "description": "total population"
+      "description": "total population",
+      "unit": "people",
+      "format": "count"
     }
   ],
   "interactions": [

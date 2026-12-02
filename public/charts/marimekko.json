@@ -26,32 +26,44 @@
     {
       "name": "Coal",
       "type": "number",
-      "description": "electricity from coal, TWh"
+      "description": "electricity from coal, TWh",
+      "unit": "TWh",
+      "format": "count"
     },
     {
       "name": "Gas",
       "type": "number",
-      "description": "electricity from gas, TWh"
+      "description": "electricity from gas, TWh",
+      "unit": "TWh",
+      "format": "count"
     },
     {
       "name": "Hydro",
       "type": "number",
-      "description": "electricity from hydropower, TWh"
+      "description": "electricity from hydropower, TWh",
+      "unit": "TWh",
+      "format": "count"
     },
     {
       "name": "Nuclear",
       "type": "number",
-      "description": "electricity from nuclear, TWh"
+      "description": "electricity from nuclear, TWh",
+      "unit": "TWh",
+      "format": "count"
     },
     {
       "name": "Wind and solar",
       "type": "number",
-      "description": "electricity from wind and solar, TWh"
+      "description": "electricity from wind and solar, TWh",
+      "unit": "TWh",
+      "format": "count"
     },
     {
       "name": "Other",
       "type": "number",
-      "description": "oil, bioenergy and other renewables, TWh"
+      "description": "oil, bioenergy and other renewables, TWh",
+      "unit": "TWh",
+      "format": "count"
     }
   ],
   "interactions": [

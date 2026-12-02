@@ -22,7 +22,9 @@
 - `place` (place): the country, or the world
 - `code` (id): World Bank code (ISO alpha-3, WLD for the world)
 - `year` (year): the year of the estimate
-- `people` (number): total population
+- `people` (number, unit "people", format count): total population
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag the Zoom slider to glide between stops

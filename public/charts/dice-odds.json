@@ -21,22 +21,32 @@
     {
       "name": "dice",
       "type": "number",
-      "description": "dice per throw (12)"
+      "description": "dice per throw (12)",
+      "unit": "dice",
+      "format": "count",
+      "fixed": true
     },
     {
       "name": "throws",
       "type": "number",
-      "description": "total throws (26,306)"
+      "description": "total throws (26,306)",
+      "unit": "throws",
+      "format": "count"
     },
     {
       "name": "counts[].fives",
       "type": "number",
-      "description": "dice showing a 5 or a 6 in a throw; the last row is 10 or more"
+      "description": "dice showing a 5 or a 6 in a throw; the last row is 10 or more",
+      "unit": "dice showing 5 or 6",
+      "format": "count",
+      "fixed": true
     },
     {
       "name": "counts[].throws",
       "type": "number",
-      "description": "how many throws had that count"
+      "description": "how many throws had that count",
+      "unit": "throws",
+      "format": "count"
     }
   ],
   "interactions": [

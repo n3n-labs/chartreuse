@@ -20,9 +20,11 @@
 
 ## Fields (data.json)
 - `country` (category): the item and its label
-- `men` (number): mean height of 18-year-old men, cm
-- `women` (number): mean height of 18-year-old women, cm
+- `men` (number, unit "cm", format decimal): mean height of 18-year-old men, cm
+- `women` (number, unit "cm", format decimal): mean height of 18-year-old women, cm
 - `year` (year): birth year of the cohort
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot or a name to read both heights and the gap

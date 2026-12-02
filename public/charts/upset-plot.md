@@ -19,9 +19,11 @@
 - you need the members, not the counts
 
 ## Fields (data.json)
-- `total` (number): confirmed planets in the archive
+- `total` (number, unit "planets", format count): confirmed planets in the archive
 - `sets` (text): each method with how many planets it has detected (name, size)
 - `combos` (text): each exact combination of methods with its planet count (sets, count)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a column or bar to read that combination

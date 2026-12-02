@@ -31,37 +31,51 @@
     {
       "name": "coal",
       "type": "number",
-      "description": "share of electricity from coal, %"
+      "description": "share of electricity from coal, %",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "gas",
       "type": "number",
-      "description": "share from gas, %"
+      "description": "share from gas, %",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "oil",
       "type": "number",
-      "description": "share from oil, %"
+      "description": "share from oil, %",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "nuclear",
       "type": "number",
-      "description": "share from nuclear, %"
+      "description": "share from nuclear, %",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "hydro",
       "type": "number",
-      "description": "share from hydropower, %"
+      "description": "share from hydropower, %",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "wind",
       "type": "number",
-      "description": "share from wind, %"
+      "description": "share from wind, %",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "solar",
       "type": "number",
-      "description": "share from solar, %"
+      "description": "share from solar, %",
+      "unit": "%",
+      "format": "percent"
     }
   ],
   "interactions": [

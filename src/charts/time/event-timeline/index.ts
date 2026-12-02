@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Ev = { date: string; mag: number; place: string; lat: number; lon: number };
 
@@ -11,11 +11,16 @@ const render: ChartRender = (ctx) => {
   const P = d3.utcParse("%Y-%m-%d");
   const ev = (ctx.data as Ev[]).map((e, i) => ({ ...e, i, t: P(e.date)!, name: short(e.place) }));
   const W = 600, T = 30, B = 20, H = 640, ax = 92, g = ctx.svg(W, H);
-  const y = d3.scaleUtc().domain([P("1900-01-01")!, P("2027-01-01")!]).range([T, H - B]);
-  const r = d3.scaleLinear().domain([8.5, 9.5]).range([5, 15]);
+  // time runs over the data's decades; dot size over the data's range of values
+  const [t0, t1] = d3.extent(ev, (e) => e.t) as [Date, Date], dec0 = Math.floor(t0.getUTCFullYear() / 10) * 10, dec1 = Math.ceil((t1.getUTCFullYear() + 1) / 10) * 10;
+  const y = d3.scaleUtc().domain([P(`${dec0}-01-01`)!, P(`${dec1}-01-01`)!]).range([T, H - B]);
+  const f = num(ctx, "mag"), [m0, m1] = d3.extent(ev, (e) => e.mag) as [number, number], K = (v: number) => (m1 > m0 ? (v - m0) / (m1 - m0) : 0.5);
+  const r = (v: number) => 5 + K(v) * 10;
+  // the energy note is only for earthquake magnitudes (a hint names the comparison magnitude)
+  const eFrom = f.unit === "magnitude" ? hint<number>(ctx, "energyFrom") : undefined;
   // the axis: a spine with decade ticks on the left
   g.append("line").attr("x1", ax).attr("x2", ax).attr("y1", T - 10).attr("y2", H - B + 6).style("stroke", "var(--line)").attr("stroke-width", 2);
-  const decades = d3.range(1900, 2030, 10);
+  const decades = d3.range(dec0, dec1 + 1, 10);
   g.append("g").selectAll("text").data(decades).join("text").attr("class", "v").attr("x", ax - 14).attr("y", (v) => y(P(`${v}-01-01`)!) + 4).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text((v) => `${v}`);
   g.append("g").selectAll("line").data(decades).join("line").attr("x1", ax - 6).attr("x2", ax).attr("y1", (v) => y(P(`${v}-01-01`)!)).attr("y2", (v) => y(P(`${v}-01-01`)!)).style("stroke", "var(--line)");
   // the longest quiet spell, typed by code
@@ -37,15 +42,15 @@ const render: ChartRender = (ctx) => {
   const ripples = G.append("circle").attr("cx", ax).attr("cy", (e) => y(e.t)).attr("r", (e) => r(e.mag)).style("fill", "none").style("stroke", ctx.ink(1)).style("opacity", 0).style("pointer-events", "none");
   const dots = G.append("circle").attr("cx", ax).attr("cy", (e) => y(e.t)).attr("r", (e) => r(e.mag)).style("fill", (e) => (e === top ? ctx.ink(1) : ctx.ink(0))).style("fill-opacity", 0.85).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
   const lab = G.append("text").attr("x", lx).attr("y", (e) => pos[e.i] + 4).style("font-size", "12px");
-  lab.append("tspan").attr("class", "v").style("font-weight", 700).text((e) => `${e.t.getUTCFullYear()}  M${e.mag.toFixed(1)}  `);
+  lab.append("tspan").attr("class", "v").style("font-weight", 700).text((e) => `${e.t.getUTCFullYear()}  ${f.short(e.mag)}  `);
   lab.append("tspan").attr("class", "lab").style("fill", "var(--fg-2)").text((e) => e.name);
-  const info = (e: (typeof ev)[number]) => ({ label: `${d3.utcFormat("%-d %B %Y")(e.t)}`, value: `Magnitude ${e.mag.toFixed(1)}`, note: `${e.place}; ${(10 ** (1.5 * (e.mag - 8.5))).toFixed(1)}× the energy of an M8.5` });
-  bind(ctx, G, info, (e) => Math.round((e.mag - 8.5) * 8));
-  const ripple = (e: (typeof ev)[number]) => { ripples.filter((q) => q === e).style("opacity", 0.9).attr("r", r(e.mag)).transition().duration(dur(ctx, 900)).ease(d3.easeCubicOut).attr("r", r(e.mag) * 3.2).style("opacity", 0); ctx.sound.plink(1 + (e.mag - 8.5) * 6); };
+  const info = (e: (typeof ev)[number]) => ({ label: `${d3.utcFormat("%-d %B %Y")(e.t)}`, value: f(e.mag), note: eFrom != null ? `${e.place}; ${(10 ** (1.5 * (e.mag - eFrom))).toFixed(1)}× the energy of an M${eFrom}` : e.place });
+  bind(ctx, G, info, (e) => Math.round(K(e.mag) * 7));
+  const ripple = (e: (typeof ev)[number]) => { ripples.filter((q) => q === e).style("opacity", 0.9).attr("r", r(e.mag)).transition().duration(dur(ctx, 900)).ease(d3.easeCubicOut).attr("r", r(e.mag) * 3.2).style("opacity", 0); ctx.sound.plink(1 + K(e.mag) * 6); };
   G.on("pointerenter.r", (_e, e) => ripple(e));
   ctx.play(ev.length, (i) => { G.style("opacity", (e) => (e.i <= i ? 1 : 0.25)); ripple(ev[i]); ctx.detail(info(ev[i])); }, ev.map((e) => `${e.t.getUTCFullYear()}`));
   ctx.onEnter(() => {
-    dots.attr("r", 0).transition().delay((e) => e.i * dur(ctx, 110)).duration(dur(ctx, 450)).ease(d3.easeBackOut.overshoot(2)).attr("r", (e) => r(e.mag)).on("start", (e) => { if (e.mag >= 9) ripple(e); });
+    dots.attr("r", 0).transition().delay((e) => e.i * dur(ctx, 110)).duration(dur(ctx, 450)).ease(d3.easeBackOut.overshoot(2)).attr("r", (e) => r(e.mag)).on("start", (e) => { if (K(e.mag) >= 0.5) ripple(e); });
     lab.style("opacity", 0).transition().delay((e) => e.i * dur(ctx, 110) + dur(ctx, 200)).duration(dur(ctx, 300)).style("opacity", 1);
   });
 };

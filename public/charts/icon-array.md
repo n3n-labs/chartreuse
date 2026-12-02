@@ -20,10 +20,12 @@
 
 ## Fields (data.json)
 - `decade` (year): the decade's first year
-- `women` (number): prizes to women that decade
-- `prizes` (number): prizes to people that decade
-- `all` (number): the same two counts over every year
+- `women` (number, unit "prizes", format count): prizes to women that decade
+- `prizes` (number, unit "prizes", format count): prizes to people that decade
+- `all` (number, unit "prizes", format count): the same two counts over every year
 - `through` (year): the last award year counted
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a figure to read the share

@@ -2,14 +2,18 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-110m.json";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint } from "../../../lib/kit";
 
 type C = { id: string; name: string; before: number; after: number };
-const shade = (ctx: Ctx, v: number) => `color-mix(in oklab, ${ctx.ink(2)} ${Math.round(8 + (v / 100) * 92)}%, var(--surface))`;
+// k: 0..1 along the legend's range
+const shade = (ctx: Ctx, k: number) => `color-mix(in oklab, ${ctx.ink(2)} ${Math.round(8 + Math.max(0, Math.min(1, k)) * 92)}%, var(--surface))`;
 
 const render: ChartRender = (ctx) => {
   const D = ctx.data as { before: number; after: number; world: { before: number; after: number }; countries: C[] };
   const by = new Map(D.countries.map((c) => [c.id, c]));
+  // the colour range comes from the data (0–100 when the values are shares); the word after values ("online") from hints
+  const f = num(ctx, "before"), fw = num(ctx, "world"), word = hint<string>(ctx, "word"), sfx = word ? ` ${word}` : "";
+  const [lo, hi] = domainFor(ctx, D.countries.flatMap((c) => [c.before, c.after]), "before", { whole: true }), K = (v: number) => (v - lo) / (hi - lo || 1);
   const W = 600, MH = 300, T = 40, H = T + MH + 44, g = ctx.svg(W, H);
   const geo = feature(world as any, (world as any).objects.countries) as any;
   geo.features = geo.features.filter((f: any) => f.id !== "010"); // no Antarctica
@@ -19,20 +23,20 @@ const render: ChartRender = (ctx) => {
   const clipA = defs.append("clipPath").attr("id", `ba-a-${uid}`).append("rect").attr("x", 0).attr("y", 0).attr("height", H);
   const clipB = defs.append("clipPath").attr("id", `ba-b-${uid}`).append("rect").attr("y", 0).attr("height", H);
   const layer = (key: "before" | "after", clip: string) => g.append("g").attr("clip-path", `url(#${clip})`).selectAll("path").data(geo.features).join("path").attr("d", path as any)
-    .style("fill", (f: any) => { const c = by.get(f.id); return c ? shade(ctx, c[key]) : ctx.rest; }).style("stroke", "var(--surface)").attr("stroke-width", 0.5);
+    .style("fill", (f: any) => { const c = by.get(f.id); return c ? shade(ctx, K(c[key])) : ctx.rest; }).style("stroke", "var(--surface)").attr("stroke-width", 0.5);
   const A = layer("before", `ba-a-${uid}`), B = layer("after", `ba-b-${uid}`);
-  const info = (f: any) => { const c = by.get(f.id); return c ? { label: c.name, value: `${c.before}% → ${c.after}% online`, note: `${D.before} → ${D.after}` } : { label: f.properties.name, value: "no data for both years" }; };
-  bind(ctx, A as any, info, (f: any) => Math.round((by.get(f.id)?.before ?? 0) / 15));
-  bind(ctx, B as any, info, (f: any) => Math.round((by.get(f.id)?.after ?? 0) / 15));
+  const info = (f: any) => { const c = by.get(f.id); return c ? { label: c.name, value: `${f.short(c.before)} → ${f(c.after)}${sfx}`, note: `${D.before} → ${D.after}` } : { label: f.properties.name, value: "no data for both years" }; };
+  bind(ctx, A as any, info, (f: any) => Math.round(K(by.get(f.id)?.before ?? lo) * 6));
+  bind(ctx, B as any, info, (f: any) => Math.round(K(by.get(f.id)?.after ?? lo) * 6));
   // year labels
   const yl = g.append("text").attr("class", "big").attr("x", 8).attr("y", 26).style("font-size", "22px").text(`${D.before}`);
-  g.append("text").attr("class", "v").attr("x", 70).attr("y", 25).style("font-size", "12px").style("fill", "var(--muted)").text(`world ${D.world.before}%`);
+  g.append("text").attr("class", "v").attr("x", 70).attr("y", 25).style("font-size", "12px").style("fill", "var(--muted)").text(`world ${fw.short(D.world.before)}`);
   g.append("text").attr("class", "big").attr("x", W - 8).attr("y", 26).attr("text-anchor", "end").style("font-size", "22px").text(`${D.after}`);
-  g.append("text").attr("class", "v").attr("x", W - 70).attr("y", 25).attr("text-anchor", "end").style("font-size", "12px").style("fill", "var(--muted)").text(`world ${D.world.after}%`);
+  g.append("text").attr("class", "v").attr("x", W - 70).attr("y", 25).attr("text-anchor", "end").style("font-size", "12px").style("fill", "var(--muted)").text(`world ${fw.short(D.world.after)}`);
   // legend
   const lg = g.append("g").attr("transform", `translate(${W / 2 - 120},${H - 18})`);
-  [0, 20, 40, 60, 80, 100].forEach((v, i) => { lg.append("rect").attr("x", i * 40).attr("y", -10).attr("width", 40).attr("height", 10).style("fill", shade(ctx, v)); lg.append("text").attr("class", "v").attr("x", i * 40).attr("y", 12).style("font-size", "10px").style("fill", "var(--muted)").text(`${v}%`); });
-  lg.append("text").attr("class", "lab").attr("x", -8).attr("y", -1).attr("text-anchor", "end").style("font-size", "11px").text("online");
+  d3.range(6).map((i) => lo + (i * (hi - lo)) / 5).forEach((v, i) => { lg.append("rect").attr("x", i * 40).attr("y", -10).attr("width", 40).attr("height", 10).style("fill", shade(ctx, i / 5)); lg.append("text").attr("class", "v").attr("x", i * 40).attr("y", 12).style("font-size", "10px").style("fill", "var(--muted)").text(f.short(v)); });
+  lg.append("text").attr("class", "lab").attr("x", -8).attr("y", -1).attr("text-anchor", "end").style("font-size", "11px").text(word ?? f.word);
   // divider
   const div = g.append("g").style("cursor", "ew-resize").style("touch-action", "none");
   div.append("line").attr("y1", T - 6).attr("y2", T + MH).style("stroke", "var(--fg)").attr("stroke-width", 2);
@@ -47,8 +51,8 @@ const render: ChartRender = (ctx) => {
   set(W / 2, true);
   div.call(d3.drag<SVGGElement, unknown>().on("drag", (e) => set(e.x)) as any);
   const go = (to: number) => { const from = at, tw = document.createElement("i"); d3.select(tw).transition().duration(dur(ctx, 700)).ease(d3.easeCubicInOut).tween("s", () => (t: number) => set(from + (to - from) * t)); if (ctx.reduced) set(to); };
-  ctx.button(`${D.before}`, () => { go(W); ctx.detail({ label: `${D.before}`, value: `${D.world.before}% of the world online` }); });
-  ctx.button(`${D.after}`, () => { go(0); ctx.detail({ label: `${D.after}`, value: `${D.world.after}% of the world online` }); });
+  ctx.button(`${D.before}`, () => { go(W); ctx.detail({ label: `${D.before}`, value: `world: ${fw(D.world.before)}${sfx}` }); });
+  ctx.button(`${D.after}`, () => { go(0); ctx.detail({ label: `${D.after}`, value: `world: ${fw(D.world.after)}${sfx}` }); });
   ctx.onEnter(() => { set(W, true); const tw = document.createElement("i"); d3.select(tw).transition().delay(dur(ctx, 300)).duration(dur(ctx, 1600)).ease(d3.easeCubicInOut).tween("s", () => (t: number) => set(W - (W / 2) * t, true)); });
 };
 export default render;

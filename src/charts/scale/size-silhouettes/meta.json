@@ -10,10 +10,10 @@
   "useWhen": ["physical objects whose size people can picture", "2 to 10 items where the shape helps recognition", "the gap between the biggest and the rest is the story"],
   "avoidWhen": ["the quantities are not physical sizes", "exact differences of a few per cent matter (use a dot plot)", "the real shapes matter more than the heights (use photos or real outlines)"],
   "fields": [
-    { "name": "rank", "type": "number", "description": "rank by height" },
+    { "name": "rank", "type": "number", "description": "rank by height", "unit": "rank", "format": "count", "fixed": true },
     { "name": "building", "type": "category", "description": "the building" },
-    { "name": "metres", "type": "number", "description": "architectural height, metres; sets the tower's height" },
-    { "name": "floors", "type": "number", "description": "floors above ground" },
+    { "name": "metres", "type": "number", "description": "architectural height, metres; sets the tower's height", "unit": "m", "format": "count" },
+    { "name": "floors", "type": "number", "description": "floors above ground", "unit": "floors", "format": "count" },
     { "name": "city", "type": "place", "description": "the city" },
     { "name": "country", "type": "place", "description": "the country" },
     { "name": "year", "type": "year", "description": "the year completed" }

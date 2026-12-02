@@ -21,7 +21,9 @@
     {
       "name": "totalWords",
       "type": "number",
-      "description": "words in the text"
+      "description": "words in the text",
+      "unit": "words",
+      "format": "count"
     },
     {
       "name": "rows[].word",
@@ -31,7 +33,9 @@
     {
       "name": "rows[].count",
       "type": "number",
-      "description": "times it appears"
+      "description": "times it appears",
+      "unit": "times",
+      "format": "count"
     },
     {
       "name": "names[].word",
@@ -41,7 +45,9 @@
     {
       "name": "names[].count",
       "type": "number",
-      "description": "times it appears"
+      "description": "times it appears",
+      "unit": "times",
+      "format": "count"
     }
   ],
   "interactions": [

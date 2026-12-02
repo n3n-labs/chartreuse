@@ -26,7 +26,9 @@
     {
       "name": "tonnes",
       "type": "number",
-      "description": "plastic waste, tonnes"
+      "description": "plastic waste, tonnes",
+      "unit": "tonnes",
+      "format": "count"
     },
     {
       "name": "year",
@@ -62,6 +64,10 @@
     "url": "https://ourworldindata.org/grapher/global-plastic-fate",
     "license": "CC BY 4.0",
     "retrieved": "2026-12-01"
+  },
+  "hints": {
+    "headlineVerb": "was recycled",
+    "restNote": "the rest was buried, burned or lost to the environment"
   },
   "note": "Mismanaged includes waste dumped, burned in the open or leaked into the environment."
 }

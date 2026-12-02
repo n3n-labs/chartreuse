@@ -26,7 +26,9 @@
     {
       "name": "months",
       "type": "number",
-      "description": "twelve monthly rainfall totals, January to December, mm"
+      "description": "twelve monthly rainfall totals, January to December, mm",
+      "unit": "mm",
+      "format": "count"
     }
   ],
   "interactions": [
@@ -46,6 +48,10 @@
     "monsoon",
     "cities"
   ],
+  "hints": {
+    "period": 2024,
+    "compare": "London"
+  },
   "mobile": "desktop",
   "mobileNote": "12 labels overlap on a phone",
   "mobileChecked": "2026-12-02",

@@ -19,10 +19,12 @@
 - only two or three items (use a face-off or a big number)
 
 ## Fields (data.json)
-- `people` (number): laureates in the source with a known birth (people, not organisations)
+- `people` (number, unit "laureates", format count): laureates in the source with a known birth (people, not organisations)
 - `rows` (id): list of { country, prizes }
 - `country` (place): country of birth, by today's borders
-- `prizes` (number): Nobel prizes won by people born there (a laureate with two prizes counts twice)
+- `prizes` (number, unit "prizes", format count): Nobel prizes won by people born there (a laureate with two prizes counts twice)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a lollipop to read its count

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Row = { year: number; anomaly: number };
 
@@ -12,6 +12,9 @@ const render: ChartRender = (ctx) => {
   const op = (a: number) => 0.06 + 0.94 * Math.sqrt(Math.min(1, Math.abs(a) / maxAbs));
   const col = (a: number) => (a < 0 ? ctx.ink(0) : ctx.ink(1));
   const g = ctx.svg(W, H);
+  const f = num(ctx, "anomaly"), sv = (v: number) => (v > 0 ? "+" : "") + f(v);
+  // the words for the baseline and the ends come from meta.hints (the example: "1951–1980 average", "warmest", "coldest")
+  const baseline = hint<string>(ctx, "baseline"), hiW = hint<string>(ctx, "high") ?? "highest", loW = hint<string>(ctx, "low") ?? "lowest";
 
   // the stripes
   const stripe = g.append("g").selectAll("rect").data(D).join("rect").attr("x", (d) => x(d.year)!).attr("width", x.bandwidth() + 0.6).attr("y", top).attr("height", sh)
@@ -21,8 +24,8 @@ const render: ChartRender = (ctx) => {
   const barsG = g.append("g").style("opacity", 0).style("pointer-events", "none");
   barsG.append("rect").attr("x", 0).attr("y", top).attr("width", W).attr("height", sh).style("fill", "var(--surface)").style("opacity", 0.55);
   barsG.selectAll("rect.b").data(D).join("rect").attr("class", "b").attr("x", (d) => x(d.year)! + 0.4).attr("width", Math.max(1, x.bandwidth() - 0.8)).attr("y", (d) => Math.min(y(0), y(d.anomaly))).attr("height", (d) => Math.abs(y(d.anomaly) - y(0))).style("fill", (d) => col(d.anomaly));
-  [-0.5, 0, 0.5, 1].forEach((v) => { barsG.append("line").attr("x1", 0).attr("x2", W).attr("y1", y(v)).attr("y2", y(v)).style("stroke", "var(--fg)").style("opacity", v === 0 ? 0.6 : 0.15);
-    barsG.append("text").attr("class", "v").attr("x", 4).attr("y", y(v) - 3).style("font-size", "10px").text(`${v > 0 ? "+" : ""}${v}°C`); });
+  y.ticks(4).forEach((v) => { barsG.append("line").attr("x1", 0).attr("x2", W).attr("y1", y(v)).attr("y2", y(v)).style("stroke", "var(--fg)").style("opacity", v === 0 ? 0.6 : 0.15);
+    barsG.append("text").attr("class", "v").attr("x", 4).attr("y", y(v) - 3).style("font-size", "10px").text(`${v > 0 ? "+" : ""}${f.short(v)}`); });
 
   // years under the stripes
   const ticks = D.filter((d) => d.year % 20 === 0 || d.year === D[N - 1].year);
@@ -31,12 +34,12 @@ const render: ChartRender = (ctx) => {
   // the warmest year, marked
   const hot = d3.greatest(D, (d) => d.anomaly)!;
   g.append("path").attr("d", `M${x(hot.year)! + x.bandwidth() / 2},${top + sh + 22} l-5,9 l10,0Z`).style("fill", ctx.ink(1));
-  g.append("text").attr("class", "lab").attr("x", x(hot.year)! + x.bandwidth() / 2).attr("y", top + sh + 46).attr("text-anchor", "end").style("font-size", "11.5px").style("font-weight", 700).text(`${hot.year}, warmest: +${hot.anomaly}°C`);
+  g.append("text").attr("class", "lab").attr("x", x(hot.year)! + x.bandwidth() / 2).attr("y", top + sh + 46).attr("text-anchor", "end").style("font-size", "11.5px").style("font-weight", 700).text(`${hot.year}, ${hiW}: ${sv(hot.anomaly)}`);
   const cold = d3.least(D, (d) => d.anomaly)!;
-  g.append("text").attr("class", "lab").attr("x", 0).attr("y", top + sh + 46).style("font-size", "11.5px").style("fill", "var(--muted)").text(`coldest: ${cold.year}, ${cold.anomaly}°C`);
-  g.append("text").attr("class", "lab").attr("x", 0).attr("y", top + sh + 62).style("font-size", "11px").style("fill", "var(--muted)").text("compared with the 1951–1980 average; blue cooler, orange warmer");
+  g.append("text").attr("class", "lab").attr("x", 0).attr("y", top + sh + 46).style("font-size", "11.5px").style("fill", "var(--muted)").text(`${loW}: ${cold.year}, ${sv(cold.anomaly)}`);
+  g.append("text").attr("class", "lab").attr("x", 0).attr("y", top + sh + 62).style("font-size", "11px").style("fill", "var(--muted)").text(baseline ? `compared with the ${baseline}; blue below it, orange above` : "blue below zero, orange above");
 
-  const info = (d: Row) => ({ label: `${d.year}`, value: `${d.anomaly > 0 ? "+" : ""}${d.anomaly}°C`, note: "global surface temperature vs the 1951–1980 average" });
+  const info = (d: Row) => ({ label: `${d.year}`, value: sv(d.anomaly), note: baseline ? `against the ${baseline}` : undefined });
   bind(ctx, stripe, info, (d) => Math.round(((d.anomaly + maxAbs) / (2 * maxAbs)) * 7));
   const ring = g.append("rect").attr("y", top - 2).attr("height", sh + 4).attr("width", x.bandwidth() + 3).attr("rx", 1.5).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 1.5).style("opacity", 0);
   const labels = D.map((d) => `${d.year}`);

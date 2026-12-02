@@ -26,7 +26,9 @@
     {
       "name": "steps[].wage",
       "type": "number",
-      "description": "the rate, US dollars per hour"
+      "description": "the rate, US dollars per hour",
+      "unit": "USD per hour",
+      "format": "decimal"
     },
     {
       "name": "last",

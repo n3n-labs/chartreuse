@@ -21,9 +21,11 @@
 ## Fields (data.json)
 - `fips` (id): state FIPS code, matching us-atlas
 - `state` (place): the state or DC
-- `p2020` (number): April 2020 estimates base, people
-- `p2024` (number): 1 July 2024 estimate, people
-- `pct` (number): change, %
+- `p2020` (number, unit "people", format count): April 2020 estimates base, people
+- `p2024` (number, unit "people", format count): 1 July 2024 estimate, people
+- `pct` (number, unit "%", format percent): change, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a state or its dot to read the change; the two light together

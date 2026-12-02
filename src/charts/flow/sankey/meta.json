@@ -14,8 +14,9 @@
     { "name": "sources", "type": "category", "description": "the middle stage: six groups of generation sources, in ink order" },
     { "name": "lowCarbon", "type": "category", "description": "the sources counted as low-carbon in the last stage" },
     { "name": "countries[].country", "type": "place", "description": "the first stage: six largest generators and the rest of the world" },
-    { "name": "countries[].<source>", "type": "number", "description": "terawatt-hours generated from that source in that country" }
+    { "name": "countries[].<source>", "type": "number", "description": "terawatt-hours generated from that source in that country", "unit": "TWh", "format": "count" }
   ],
+  "hints": { "heads": "Country; Source; Kind", "kinds": "Fossil fuels; Low-carbon" },
   "interactions": ["hover or tap a ribbon to read its terawatt-hours and share of the world", "hover a bar to light every ribbon through it", "Play follows one country's electricity to fossil or low-carbon"],
   "motion": "The ribbons pour in from left to right when the chart comes into view; the bars of each stage appear as the flow reaches them.",
   "sound": "A soft whoosh as the flow pours in; a pop pitched by source on hover; a tick per country while playing.",

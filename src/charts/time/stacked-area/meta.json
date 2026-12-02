@@ -11,12 +11,12 @@
   "avoidWhen": ["readers must compare the middle bands exactly (use lines or small multiples)", "parts don't add up", "more than six parts"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "coal", "type": "number", "description": "electricity from coal, TWh" },
-    { "name": "gas", "type": "number", "description": "electricity from gas, TWh" },
-    { "name": "nuclear", "type": "number", "description": "electricity from nuclear, TWh" },
-    { "name": "hydro", "type": "number", "description": "electricity from hydropower, TWh" },
-    { "name": "windSolar", "type": "number", "description": "electricity from wind plus solar, TWh" },
-    { "name": "other", "type": "number", "description": "oil, bioenergy and other renewables, TWh" }
+    { "name": "coal", "type": "number", "description": "electricity from coal, TWh", "unit": "TWh", "format": "count" },
+    { "name": "gas", "type": "number", "description": "electricity from gas, TWh", "unit": "TWh", "format": "count" },
+    { "name": "nuclear", "type": "number", "description": "electricity from nuclear, TWh", "unit": "TWh", "format": "count" },
+    { "name": "hydro", "type": "number", "description": "electricity from hydropower, TWh", "unit": "TWh", "format": "count" },
+    { "name": "windSolar", "type": "number", "description": "electricity from wind plus solar, TWh", "unit": "TWh", "format": "count" },
+    { "name": "other", "type": "number", "description": "oil, bioenergy and other renewables, TWh", "unit": "TWh", "format": "count" }
   ],
   "interactions": ["hover a band to read its value and share in any year", "the legend buttons switch sources off and on; the rest re-stack", "Play steps through the years"],
   "motion": "Bands rise from the baseline one after another, coal first; switching a source off re-stacks the rest smoothly.",

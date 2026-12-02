@@ -26,14 +26,23 @@
     {
       "name": "month",
       "type": "number",
-      "description": "the month, 1 to 12"
+      "description": "the month, 1 to 12",
+      "unit": "month",
+      "format": "count",
+      "fixed": true
     },
     {
       "name": "anomaly",
       "type": "number",
-      "description": "difference from the 1951–1980 average for that month, °C"
+      "description": "difference from the 1951–1980 average for that month, °C",
+      "unit": "°C",
+      "format": "decimal"
     }
   ],
+  "hints": {
+    "zeroLabel": "1951–1980 average",
+    "before": 1980
+  },
   "interactions": [
     "hover or tap a ridge for the decade's average and range",
     "Play adds one decade at a time, its average played as a note"

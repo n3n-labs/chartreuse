@@ -21,7 +21,7 @@
 ## Fields (data.json)
 - `id` (id): HURDAT2 storm code
 - `name` (category): storm name
-- `pts` (number): track points: [longitude, latitude, wind in knots, yyyymmdd]
+- `pts` (number, unit "° and knots", format decimal): track points: [longitude, latitude, wind in knots, yyyymmdd]
 
 ## Interactions, motion, sound
 - hover or tap a track to read the storm, its peak and its dates

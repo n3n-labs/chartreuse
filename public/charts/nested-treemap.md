@@ -21,8 +21,10 @@
 ## Fields (data.json)
 - `country` (place): the country, or a continent's smaller economies folded together
 - `continent` (category): the group
-- `usd` (number): GDP, billion current US dollars
-- `worldBn` (number): world GDP, billion US dollars
+- `usd` (number, unit "billion USD", format count): GDP, billion current US dollars
+- `worldBn` (number, unit "billion USD", format count): world GDP, billion US dollars
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a tile to read its GDP and its share of the world and of its continent

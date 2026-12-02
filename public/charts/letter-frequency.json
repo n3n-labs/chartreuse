@@ -26,17 +26,23 @@
     {
       "name": "books[].counts",
       "type": "number",
-      "description": "times each letter a to z appears (accents removed, case ignored)"
+      "description": "times each letter a to z appears (accents removed, case ignored)",
+      "unit": "letters",
+      "format": "count"
     },
     {
       "name": "books[].letters",
       "type": "number",
-      "description": "all letters counted"
+      "description": "all letters counted",
+      "unit": "letters",
+      "format": "count"
     },
     {
       "name": "books[].words",
       "type": "number",
-      "description": "words counted"
+      "description": "words counted",
+      "unit": "words",
+      "format": "count"
     }
   ],
   "interactions": [

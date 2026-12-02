@@ -1,0 +1,137 @@
+{
+ "_about": "Exceptions to the units audit, each with its reason. percentText: substrings of text that may show % because the chart computes shares of the data's own total (not the data's unit). unitText: data text that contains a unit word. axes: an axis that by design does not follow the amounts (counts of rows, probabilities).",
+ "donut": {
+  "percentText": [
+   "%"
+  ],
+  "why": "slice labels and the centre are each slice's share of the ring's own total"
+ },
+ "marimekko": {
+  "percentText": [
+   "%"
+  ],
+  "why": "a 100% chart: axis and cells are each column's own mix"
+ },
+ "spine-plot": {
+  "percentText": [
+   "%"
+  ],
+  "why": "a 100% chart: survived / (survived + died) per column"
+ },
+ "stacked-100": {
+  "percentText": [
+   "%"
+  ],
+  "why": "a 100% chart: each part of its bar's total"
+ },
+ "treemap": {
+  "percentText": [
+   "%"
+  ],
+  "why": "tile labels are each tile's share of the total"
+ },
+ "voronoi-treemap": {
+  "percentText": [
+   "%"
+  ],
+  "why": "key shares are each group's share of the total"
+ },
+ "nested-squares": {
+  "percentText": [
+   "of the one above"
+  ],
+  "why": "each level as a share of the one above"
+ },
+ "receipt": {
+  "percentText": [
+   "% of the bill is"
+  ],
+  "why": "the top line as a share of the summed bill"
+ },
+ "parliament": {
+  "percentText": [
+   "%"
+  ],
+  "why": "seat and vote shares, computed from seats and votesCast"
+ },
+ "bipartite": {
+  "percentText": [
+   "top three: "
+  ],
+  "why": "each item's top three's share of its own total"
+ },
+ "plumbing": {
+  "percentText": [
+   " · "
+  ],
+  "why": "each route's share of the total"
+ },
+ "sankey": {
+  "percentText": [
+   "%"
+  ],
+  "why": "node labels show each node's share of the flow"
+ },
+ "state-transitions": {
+  "percentText": [
+   "%"
+  ],
+  "why": "edge labels are transition probabilities computed from counts"
+ },
+ "indented-tree": {
+  "percentText": [
+   " · "
+  ],
+  "why": "each branch's share of the root's total"
+ },
+ "nested-treemap": {
+  "percentText": [
+   " · "
+  ],
+  "why": "each group's share of the total"
+ },
+ "zoomable-pack": {
+  "percentText": [
+   " · "
+  ],
+  "why": "each node's share of the total"
+ },
+ "ecdf": {
+  "percentText": [
+   "%"
+  ],
+  "axes": true,
+  "why": "the y axis is the share of rows at or below a value (0-100% by definition); x follows the data"
+ },
+ "dice-odds": {
+  "percentText": [
+   "%"
+  ],
+  "axes": true,
+  "why": "the y axis is probability, computed from the counts"
+ },
+ "fan-chart": {
+  "percentText": [
+   "95%",
+   "80%"
+  ],
+  "why": "the prediction-interval levels, not the data's unit"
+ },
+ "histogram": {
+  "axes": true,
+  "why": "the y axis counts rows per bin, which doesn't change with the values' unit (x does)"
+ },
+ "morph": {
+  "axes": true,
+  "why": "no number field: its axis counts rows"
+ },
+ "ranked-table": {
+  "unitText": [
+   " km E of",
+   " km SSW of",
+   " km SSE of",
+   " km "
+  ],
+  "why": "USGS place names in the data (\"140 km E of Petropavlovsk\")"
+ }
+}

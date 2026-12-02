@@ -45,8 +45,12 @@ The rules every Chartreuse theme keeps, for people and for agents. A theme chang
 
 ## Sound
 
-- **Off until the viewer turns it on.** Sound is synthesised in the browser and silent by default.
-- Once on, it marks moments, not frames: a soft pop on a mark, a tick on a step, a chime on a toggle.
+- **Off until the viewer turns it on.** Sound is synthesised in code (Web Audio, no audio files) and silent by default. Videos from `chartreuse render` carry the same sounds (`--silent` for none).
+- **Roles, not noises.** Charts say what happened and the theme decides how it sounds: `appear` (a chart or group comes in), `highlight` (a mark is picked), `step` (a Play step, a slider), `land(intensity, { x, settle, fill })` (something lands or collides; impact speed sets pitch and loudness; `settle` when it comes to rest, `fill` how full that spot already is), `reveal` (a hidden layer is shown), `done` (the motion finished, a toggle was set), `tap(x)` (one small mark placed among many), `roll(amount, x)` (things are moving; call it each frame, it is throttled), plus `play(values)` (a series as notes) and `speak` (read aloud; never in videos). The old names map onto them: whoosh → appear, pop → highlight, tick → step, plink → land, chime → done.
+- **Three sets, following the look.** **Soft** is paper and wood heard up close, tactile rather than tonal (ASMR): wooden-bead clicks on pegs, each one slightly different in pitch, timing and colour; a ball settling with two or three ever-smaller rebounds, duller as its bin fills; a soft rolling grit while things move; fingertip taps on paper as squares land; a sheet sliding as a chart appears; a paper flick for a reveal; a small, close room under it all. No tunes (only `play(values)` uses notes). **Bold** is glass and click: crisp short clicks and glassy bell chimes. **Quiet** (the ink theme) plays fewer, lower, softer sounds: no appear or reveal, and only the firmer landings. The set follows `data-tone` on `<html>` at play time; a theme can choose one with `--sound-theme: soft|bold|quiet`.
+- **Where it happens.** Pass `x` (0 left to 1 right) and the sound sits there in stereo.
+- **One sound per meaningful event, never per frame.** Repeats are throttled per role, and bursts of landings are capped (at most five in 200 ms), so a hundred balls patter instead of roar; settling balls have their own budget.
+- **Gentle and even.** No hard edges: hits start with a soft 2 ms attack. Every sound is trimmed to a set peak for its role (Soft: a landing -17 dBFS, a settle -16, a step -21, a tap -23; Bold: big moments -15, a step -17), through a soft clipper that leaves everything under -6 dBFS untouched. Videos are levelled towards -18 LUFS (sparse, tactile tracks land between -21 and -18) with peaks under -1.5 dBFS, limiting only rare stacked hits.
 
 ## Interaction
 

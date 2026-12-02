@@ -31,7 +31,9 @@
     {
       "name": "countries[].tonnes",
       "type": "number",
-      "description": "CO₂ emitted that year, tonnes; sets the tower's height"
+      "description": "CO₂ emitted that year, tonnes; sets the tower's height",
+      "unit": "tonnes",
+      "format": "count"
     }
   ],
   "interactions": [
@@ -50,6 +52,9 @@
     "co2",
     "emissions"
   ],
+  "hints": {
+    "floor": 250000000
+  },
   "mobile": "desktop",
   "mobileNote": "3 labels overlap on a phone",
   "mobileChecked": "2026-12-02",

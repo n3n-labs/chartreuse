@@ -26,12 +26,16 @@
     {
       "name": "y2010",
       "type": "number",
-      "description": "share of people online in 2010, %"
+      "description": "share of people online in 2010, %",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "latest",
       "type": "number",
-      "description": "share of people online in the latest year, %"
+      "description": "share of people online in the latest year, %",
+      "unit": "%",
+      "format": "percent"
     },
     {
       "name": "latestYear",
@@ -53,6 +57,9 @@
     "technology",
     "two points"
   ],
+  "hints": {
+    "focus": "India"
+  },
   "mobile": "desktop",
   "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
   "mobileChecked": "2026-12-02",

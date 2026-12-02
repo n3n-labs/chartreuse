@@ -22,9 +22,11 @@
 - `building` (category): building name
 - `city` (place): city
 - `country` (place): country
-- `heightM` (number): architectural height, metres
-- `floors` (number): floors above ground
+- `heightM` (number, unit "m", format count): architectural height, metres
+- `floors` (number, unit "floors", format count): floors above ground
 - `built` (year): year completed
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a tower to read its height, floors and year; it lifts slightly

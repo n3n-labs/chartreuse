@@ -1,25 +1,26 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, clip, dur } from "../../../lib/kit";
+import { bind, clip, dur, num, hint } from "../../../lib/kit";
 
-const SRC = ["Coal", "Gas", "Hydro", "Nuclear", "Wind and solar", "Other"] as const;
-type Country = { name: string; mix: Record<(typeof SRC)[number], number> };
+type Country = { name: string; mix: Record<string, number> };
 type Data = { year: number; continents: { name: string; children: Country[] }[] };
 type N = d3.HierarchyRectangularNode<any> & { t?: { x0: number; x1: number; y0: number; y1: number } };
 const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t.fg).l < d3.lab(t.paper).l; const dark = fgDark ? "var(--fg)" : "var(--paper)", light = fgDark ? "var(--paper)" : "var(--fg)"; return d3.lab(t[`ink${i}`] || t.fg).l > 60 ? dark : light; };
 
 const render: ChartRender = (ctx) => {
   const { year, continents } = ctx.data as Data;
+  // the parts of each mix, in the order the data gives them (ink order; past six they share the rest colour)
+  const SRC = [...new Set(continents.flatMap((c) => c.children.flatMap((k) => Object.keys(k.mix))))], f = num(ctx, "mix");
   const W = 600, top = 26, PH = 420, H = top + PH, g = ctx.svg(W, H);
-  const tree = { name: "World", children: continents.map((c) => ({ name: c.name, children: c.children.map((k) => ({ name: k.name, children: SRC.map((s) => ({ name: s, v: k.mix[s] })) })) })) };
+  const heads = String(hint<string>(ctx, "heads") ?? "All; Group; Item; Part").split(";").map((x) => x.trim());
+  const tree = { name: heads[0], children: continents.map((c) => ({ name: c.name, children: c.children.map((k) => ({ name: k.name, children: SRC.map((s) => ({ name: s, v: k.mix[s] ?? 0 })) })) })) };
   const root = d3.partition<any>().size([PH, 4])(  /* no padding: it would also eat the 1-unit column width; gaps come from the -2/-1 below */ d3.hierarchy<any>(tree).sum((d: any) => d.v || 0).sort((a, b) => (b.depth === 3 ? 0 : (b.value || 0) - (a.value || 0)))) as N;
   const total = root.value!;
   const colW = W / 4;
   // columns header
-  const heads = ["World", "Continent", "Country", "Source"];
   const head = g.append("g").selectAll("text").data(heads).join("text").attr("class", "v").attr("y", 14).style("font-size", "10px").style("fill", "var(--muted)").style("letter-spacing", "0.08em").text((h) => h.toUpperCase());
   const si = (n: N) => SRC.indexOf(n.data.name);
-  const fill = (n: N) => (n.depth === 3 ? ctx.ink(si(n)) : ctx.rest);
+  const fill = (n: N) => (n.depth === 3 && si(n) < 6 ? ctx.ink(si(n)) : ctx.rest);
   const all = root.descendants() as N[];
   let focus: N = root;
   const target = (p: N) => all.forEach((d) => { d.t = { x0: ((d.x0 - p.x0) / (p.x1 - p.x0)) * PH, x1: ((d.x1 - p.x0) / (p.x1 - p.x0)) * PH, y0: (d.y0 - p.depth) * colW, y1: (d.y1 - p.depth) * colW }; });
@@ -29,11 +30,11 @@ const render: ChartRender = (ctx) => {
   const cell = g.append("g").attr("transform", `translate(0,${top})`).append("g").attr("clip-path", `url(#ic-${uid})`).selectAll("g").data(all).join("g").attr("transform", (d) => `translate(${d.t!.y0},${d.t!.x0})`);
   const rect = cell.append("rect").attr("width", (d) => Math.max(0, d.t!.y1 - d.t!.y0 - 2)).attr("height", (d) => Math.max(0, d.t!.x1 - d.t!.x0 - 1)).attr("rx", 3).style("fill", fill)
     .style("fill-opacity", (d) => (d.depth === 3 ? 0.95 : d.depth === 0 ? 0.35 : d.depth === 1 ? 0.75 : 0.5));
-  const txtCol = (d: N) => (d.depth === 3 ? onInk(ctx, si(d)) : "var(--fg)");
+  const txtCol = (d: N) => (d.depth === 3 && si(d) < 6 ? onInk(ctx, si(d)) : "var(--fg)");
   const name = cell.append("text").attr("class", "lab").attr("x", 6).attr("y", 14).style("font-weight", (d) => (d.depth < 3 ? 600 : 500)).style("pointer-events", "none").style("fill", txtCol)
     .text((d) => clip(d.data.name, 20));
   const val = cell.append("text").attr("class", "v").attr("x", 6).attr("y", 27).style("font-size", "10px").style("pointer-events", "none").style("fill", txtCol)
-    .text((d) => `${ctx.fmt(d.value!)} TWh`);
+    .text((d) => clip(f(d.value!), 22));
   const show = () => { name.style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 15 && d.t!.y0 >= 0 ? 1 : 0)); val.style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 30 && d.t!.y0 >= 0 ? 1 : 0)); };
   show();
 
@@ -48,11 +49,11 @@ const render: ChartRender = (ctx) => {
     ctx.sound.whoosh();
   };
   head.attr("x", (_h, i) => i * colW + 6);
-  const info = (d: N) => { const parent = d.parent as N | null; return { label: d.depth === 3 ? `${d.parent!.data.name}: ${d.data.name}` : d.data.name, value: `${ctx.fmt(d.value!)} TWh`, note: `${((d.value! / total) * 100).toFixed(1)}% of the world's electricity${parent && parent.depth > 0 ? ` · ${((d.value! / parent.value!) * 100).toFixed(0)}% of ${parent.data.name}'s` : ""}, ${year}` }; };
-  bind(ctx, cell, info, (d) => (d.depth === 3 ? si(d) : d.depth));
+  const info = (d: N) => { const parent = d.parent as N | null; return { label: d.depth === 3 ? `${d.parent!.data.name}: ${d.data.name}` : d.data.name, value: f(d.value!), note: `${((d.value! / total) * 100).toFixed(1)}% of the total${parent && parent.depth > 0 ? ` · ${((d.value! / parent.value!) * 100).toFixed(0)}% of ${parent.data.name}'s` : ""}, ${year}` }; };
+  bind(ctx, cell, info, (d) => (d.depth === 3 ? Math.min(5, si(d)) : d.depth));
   cell.on("click.zoom", (_e, d) => zoom(d.depth === 3 ? (d.parent as N) : d));
   const steps = (root.children || []) as N[];
-  ctx.play(steps.length + 1, (i) => { focus = root; zoom(i < steps.length ? steps[i] : root); }, [...steps.map((n) => n.data.name), "World"]);
+  ctx.play(steps.length + 1, (i) => { focus = root; zoom(i < steps.length ? steps[i] : root); }, [...steps.map((n) => n.data.name), heads[0]]);
 
   ctx.onEnter(() => {
     // columns slide in from the left, one level at a time

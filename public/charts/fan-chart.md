@@ -20,11 +20,13 @@
 
 ## Fields (data.json)
 - `year` (year): the year
-- `median` (number): the estimate, then the medium-variant projection, billions
-- `lo80` (number): lower bound of the 80% prediction interval, billions (projections only)
-- `hi80` (number): upper bound of the 80% prediction interval, billions
-- `lo95` (number): lower bound of the 95% prediction interval, billions
-- `hi95` (number): upper bound of the 95% prediction interval, billions
+- `median` (number, unit "billion people", format decimal): the estimate, then the medium-variant projection, billions
+- `lo80` (number, unit "billion people", format decimal): lower bound of the 80% prediction interval, billions (projections only)
+- `hi80` (number, unit "billion people", format decimal): upper bound of the 80% prediction interval, billions
+- `lo95` (number, unit "billion people", format decimal): lower bound of the 95% prediction interval, billions
+- `hi95` (number, unit "billion people", format decimal): upper bound of the 95% prediction interval, billions
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - move along the chart to read any year and its ranges

@@ -23,10 +23,10 @@
 - `stars[].con` (category): the constellation
 - `stars[].name` (text): the star's proper name, if it has one
 - `stars[].bayer` (text): the Bayer letter (α, β, …)
-- `stars[].ra` (number): right ascension, degrees
-- `stars[].dec` (number): declination, degrees
-- `stars[].mag` (number): apparent visual magnitude; lower is brighter; sets the dot's size
-- `stars[].bv` (number): B−V colour index
+- `stars[].ra` (number, unit "°", format decimal): right ascension, degrees
+- `stars[].dec` (number, unit "°", format decimal): declination, degrees
+- `stars[].mag` (number, unit "magnitude", format decimal): apparent visual magnitude; lower is brighter; sets the dot's size
+- `stars[].bv` (number, unit "B−V index", format decimal): B−V colour index
 - `lines[].con` (category): the constellation a line belongs to
 - `lines[].stars` (id): the Hipparcos numbers the line joins, in order
 

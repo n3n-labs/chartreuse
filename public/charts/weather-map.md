@@ -22,9 +22,11 @@
 - `year` (year): the survey year
 - `countries[].country` (place): the country
 - `countries[].iso3` (id): ISO 3166 alpha-3 code
-- `countries[].score` (number): life satisfaction, 0–10 (Cantril ladder)
-- `countries[].lon` (number): longitude of the country's main landmass centroid
-- `countries[].lat` (number): latitude of the country's main landmass centroid
+- `countries[].score` (number, unit "points (0–10)", format decimal): life satisfaction, 0–10 (Cantril ladder)
+- `countries[].lon` (number, unit "°", format decimal): longitude of the country's main landmass centroid
+- `countries[].lat` (number, unit "°", format decimal): latitude of the country's main landmass centroid
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read a country's score

@@ -20,10 +20,10 @@
 
 ## Fields (data.json)
 - `planet` (category): the planet's letter, b to h
-- `au` (number): orbit's semi-major axis, astronomical units; sets the ring
-- `radius` (number): planet radius, Earth radii; sets the dot
-- `days` (number): orbital period, Earth days; sets the speed
-- `insolation` (number): starlight received, relative to Earth; sets the colour
+- `au` (number, unit "AU", format decimal): orbit's semi-major axis, astronomical units; sets the ring
+- `radius` (number, unit "Earth radii", format decimal): planet radius, Earth radii; sets the dot
+- `days` (number, unit "days", format decimal): orbital period, Earth days; sets the speed
+- `insolation` (number, unit "× Earth", format decimal): starlight received, relative to Earth; sets the colour
 
 ## Interactions, motion, sound
 - hover or tap a planet or its row to read its orbit, size, year and sunlight

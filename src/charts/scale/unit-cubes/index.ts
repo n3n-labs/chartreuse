@@ -1,14 +1,17 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Row = { method: string; planets: number };
 
-const PER = 10, SIDE = 5; // one cube = 10 planets; towers are 5 × 5 cubes per layer
+const SIDE = 5; // towers are 5 × 5 cubes per layer
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
-  const total = d3.sum(d, (r) => r.planets), nf = d3.format(",");
+  const total = d3.sum(d, (r) => r.planets), f = num(ctx, "planets"), nf = (v: number) => f.short(v);
+  // one cube = a round 1, 2 or 5 × 10ⁿ, so the biggest tower has at most about 500 cubes (10 in the example)
+  const step = (d3.max(d, (r) => r.planets) || 1) / 500, e = 10 ** Math.floor(Math.log10(step)), PER = [1, 2, 5, 10].map((m) => m * e).find((u) => u >= step * 0.999)!;
+  const in100 = (v: number) => { const p = (v / total) * 100; return `${p >= 10 ? Math.round(p) : p >= 1 ? p.toFixed(1) : p.toFixed(2)} in every 100`; };
   const W = 600, H = 420, g = ctx.svg(W, H);
   const s = 8.5, cx = s * 0.866, cy = s * 0.5, base = H - 70;
   const colW = W / d.length;
@@ -28,16 +31,16 @@ const render: ChartRender = (ctx) => {
   C.selectAll("path").style("stroke", "var(--surface)").attr("stroke-width", 0.5);
   // labels under each tower; counts on top
   T.append("text").attr("class", "lab").attr("x", (t) => t.ox).attr("y", base + 36).attr("text-anchor", "middle").style("font-weight", 600).style("font-size", "11.5px").text((t) => t.method);
-  T.append("text").attr("class", "v").attr("x", (t) => t.ox).attr("y", base + 51).attr("text-anchor", "middle").style("font-size", "10.5px").text((t) => `${nf(t.planets)} planets`);
-  const topY = (t: (typeof towers)[number]) => d3.min(t.cubes, (c) => c.y)! - cy - 8;
+  T.append("text").attr("class", "v").attr("x", (t) => t.ox).attr("y", base + 51).attr("text-anchor", "middle").style("font-size", "10.5px").text((t) => f(t.planets));
+  const topY = (t: (typeof towers)[number]) => (d3.min(t.cubes, (c) => c.y) ?? base - SIDE * cy * 2 + s) - cy - 8;
   T.append("text").attr("class", "v").attr("x", (t) => t.ox).attr("y", topY).attr("text-anchor", "middle").style("font-size", "10.5px").style("fill", "var(--muted)").text((t) => `${t.n} cubes`);
   const count = g.append("text").attr("class", "big").attr("x", 14).attr("y", 40).style("font-size", "34px").text(nf(total));
-  g.append("text").attr("class", "lab").attr("x", 14).attr("y", 60).text("confirmed exoplanets");
+  g.append("text").attr("class", "lab").attr("x", 14).attr("y", 60).text(f.word ? `${f.word} in all` : "in all");
   const k = g.append("g").attr("transform", `translate(${W - 150},34)`);
   const kc = face({ x: 0, y: 0 }); k.append("path").attr("d", kc.left).style("fill", "var(--fg-2)").style("fill-opacity", 0.6); k.append("path").attr("d", kc.right).style("fill", "var(--fg-2)").style("fill-opacity", 0.8); k.append("path").attr("d", kc.top).style("fill", "var(--fg-2)");
-  k.append("text").attr("x", 14).attr("y", 6).style("font-size", "11px").text(`one cube = ${PER} planets`);
+  k.append("text").attr("x", 14).attr("y", 6).style("font-size", "11px").text(`one cube = ${f(PER)}`);
 
-  const info = (t: (typeof towers)[number]) => ({ label: t.method, value: `${nf(t.planets)} planets found`, note: `${((t.planets / total) * 100).toFixed(1)}% of all · ${t.n} cubes in ${t.layers} layers` });
+  const info = (t: (typeof towers)[number]) => ({ label: t.method, value: f(t.planets), note: `${in100(t.planets)} · ${t.n} cubes in ${t.layers} layers` });
   bind(ctx, T, info, (t) => t.ti);
   T.on("pointerenter.hl", (_e, t) => T.style("opacity", (o) => (o === t ? 1 : 0.35))).on("pointerleave.hl", () => T.style("opacity", 1));
   ctx.play(towers.length, (i) => { T.style("opacity", (_t, j) => (j === i ? 1 : 0.3)); ctx.detail(info(towers[i])); }, towers.map((t) => t.method));

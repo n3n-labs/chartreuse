@@ -20,13 +20,15 @@
 
 ## Fields (data.json)
 - `month` (date): month and year
-- `army` (number): average size of the army that month
-- `disease` (number): deaths from zymotic (preventable) disease
-- `wounds` (number): deaths from wounds
-- `other` (number): deaths from all other causes
-- `diseaseRate` (number): annual death rate from disease, per 1,000
-- `woundsRate` (number): annual death rate from wounds, per 1,000
-- `otherRate` (number): annual death rate from other causes, per 1,000
+- `army` (number, unit "soldiers", format count): average size of the army that month
+- `disease` (number, unit "deaths", format count): deaths from zymotic (preventable) disease
+- `wounds` (number, unit "deaths", format count): deaths from wounds
+- `other` (number, unit "deaths", format count): deaths from all other causes
+- `diseaseRate` (number, unit "per 1,000", format decimal): annual death rate from disease, per 1,000
+- `woundsRate` (number, unit "per 1,000", format decimal): annual death rate from wounds, per 1,000
+- `otherRate` (number, unit "per 1,000", format decimal): annual death rate from other causes, per 1,000
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a wedge to read that month's three rates and the deaths behind them

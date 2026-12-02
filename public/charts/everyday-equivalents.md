@@ -21,8 +21,10 @@
 ## Fields (data.json)
 - `thing` (category): the everyday activity
 - `unit` (category): what is counted
-- `tonnesEach` (number): tonnes of CO₂ (or CO₂-equivalent) per unit, from the EPA
-- `perTonne` (number): units per tonne of CO₂ (1 ÷ tonnesEach)
+- `tonnesEach` (number, unit "tonnes CO₂", format decimal): tonnes of CO₂ (or CO₂-equivalent) per unit, from the EPA
+- `perTonne` (number, unit "per tonne", format decimal): units per tonne of CO₂ (1 ÷ tonnesEach)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - choose 1 kilogram, 1 tonne or 1,000 tonnes

@@ -31,7 +31,9 @@
     {
       "name": "age",
       "type": "number",
-      "description": "award year minus birth year"
+      "description": "award year minus birth year",
+      "unit": "years",
+      "format": "count"
     }
   ],
   "interactions": [

@@ -26,7 +26,9 @@
     {
       "name": "users",
       "type": "number",
-      "description": "people who used the internet in the last three months, world"
+      "description": "people who used the internet in the last three months, world",
+      "unit": "people",
+      "format": "count"
     }
   ],
   "interactions": [
@@ -58,8 +60,8 @@
       "on": "the latest total, with an up arrow"
     }
   ],
-  "mobile": "adapts",
-  "mobileNote": "Draws its own phone layout below 520px",
+  "mobile": "desktop",
+  "mobileNote": "1 label overlap on a phone",
   "mobileChecked": "2026-12-02",
   "ratios": [
     "16:9"
@@ -71,6 +73,10 @@
     "url": "https://ourworldindata.org/grapher/number-of-internet-users",
     "license": "CC BY 4.0",
     "retrieved": "2026-12-02"
+  },
+  "eyebrow": "The world online",
+  "hints": {
+    "lead": "Internet use grew"
   },
   "note": "An internet user is anyone who used the internet from any device in the last three months. The 2025 world figure is the World Bank's estimate."
 }

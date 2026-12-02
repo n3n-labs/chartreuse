@@ -11,9 +11,9 @@
   "avoidWhen": ["you care about words, not letters (use word frequency)", "there is no reference to compare with and the order means nothing", "the text is very short (shares are noisy)"],
   "fields": [
     { "name": "books[].title", "type": "category", "description": "the novel" },
-    { "name": "books[].counts", "type": "number", "description": "times each letter a to z appears (accents removed, case ignored)" },
-    { "name": "books[].letters", "type": "number", "description": "all letters counted" },
-    { "name": "books[].words", "type": "number", "description": "words counted" }
+    { "name": "books[].counts", "type": "number", "description": "times each letter a to z appears (accents removed, case ignored)", "unit": "letters", "format": "count" },
+    { "name": "books[].letters", "type": "number", "description": "all letters counted", "unit": "letters", "format": "count" },
+    { "name": "books[].words", "type": "number", "description": "words counted", "unit": "words", "format": "count" }
   ],
   "interactions": ["hover or tap a bar to read the share and count", "sort a to z or by how common each letter is in Pride and Prejudice", "Play spells through the alphabet, sounding both shares"],
   "motion": "The bars grow letter by letter; then the missing e is called out.",

@@ -19,9 +19,11 @@
 - many series to compare
 
 ## Fields (data.json)
-- `hour` (number): hour of the day, UTC (0 to 23)
-- `weekday` (number): average page views in that hour on Monday to Friday
-- `weekend` (number): average page views in that hour on Saturday and Sunday
+- `hour` (number, unit "hour (UTC)", format count): hour of the day, UTC (0 to 23)
+- `weekday` (number, unit "page views", format count): average page views in that hour on Monday to Friday
+- `weekend` (number, unit "page views", format count): average page views in that hour on Saturday and Sunday
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a wedge to read that hour's weekday and weekend views

@@ -1,18 +1,20 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Row = { place: string; code: string; year: number; people: number };
 
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as Row[]).slice().sort((a, b) => a.people - b.people);
   const W = 600, top = 74, rowH = 34, H = top + 28 + d.length * rowH + 24, L = 104, R = 78, g = ctx.svg(W, H);
-  const nf = d3.format(","), short = (v: number) => (v >= 1e9 ? `${(v / 1e9).toFixed(2)} bn` : v >= 1e6 ? `${(v / 1e6).toFixed(1)} m` : nf(Math.round(v)));
-  // the overview: every stop on one log line
-  const lg = d3.scaleLog().domain([5e3, 1.5e10]).range([24, W - 24]);
+  const fp = num(ctx, "people"), nf = d3.format(",");
+  const short = (v: number) => (v >= 1e9 ? `${(v / 1e9).toFixed(2)} bn` : v >= 1e6 ? `${(v / 1e6).toFixed(1)} m` : v >= 100 ? nf(Math.round(v)) : d3.format(".3~g")(v));
+  // the overview: every stop on one log line, over the data's own range
+  const pos0 = d.map((r) => r.people).filter((v) => v > 0), lo = d3.min(pos0) ?? 1, hi = d3.max(pos0) ?? 10;
+  const lg = d3.scaleLog().domain([lo / 2, hi * 1.5]).range([24, W - 24]);
   g.append("line").attr("x1", lg.range()[0]).attr("x2", lg.range()[1]).attr("y1", 34).attr("y2", 34).style("stroke", "var(--line)").attr("stroke-width", 2);
-  const dec = [1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10];
-  g.selectAll("text.dec").data(dec).join("text").attr("x", (v) => lg(v)).attr("y", 58).attr("text-anchor", "middle").style("font-size", "9px").style("font-family", "var(--f-mono)").text((v) => (v >= 1e9 ? `${v / 1e9} bn` : v >= 1e6 ? `${v / 1e6} m` : `${v / 1e3}k`));
+  const decs = d3.range(Math.ceil(Math.log10(lo / 2)), Math.floor(Math.log10(hi * 1.5)) + 1).map((e) => 10 ** e), dec = decs.filter((_v, i) => i % Math.ceil(decs.length / 8) === 0);
+  g.selectAll("text.dec").data(dec).join("text").attr("x", (v) => lg(v)).attr("y", 58).attr("text-anchor", "middle").style("font-size", "9px").style("font-family", "var(--f-mono)").text((v) => (v >= 1e9 ? `${v / 1e9} bn` : v >= 1e6 ? `${v / 1e6} m` : v >= 1e3 ? `${v / 1e3}k` : `${v}`));
   g.selectAll("line.dec").data(dec).join("line").attr("x1", (v) => lg(v)).attr("x2", (v) => lg(v)).attr("y1", 30).attr("y2", 38).style("stroke", "var(--muted)");
   const stops = g.append("g").selectAll("g").data(d).join("g").attr("transform", (r) => `translate(${lg(r.people)},34)`);
   stops.append("circle").attr("r", 5).style("fill", "var(--surface)").style("stroke", ctx.ink(0)).attr("stroke-width", 2);
@@ -37,9 +39,9 @@ const render: ChartRender = (ctx) => {
     const v = Math.exp(Math.log(d[a].people) * (1 - f) + Math.log(d[b].people) * f); // glide in log space
     const max = v * 1.08; x.domain([0, max]);
     lens.attr("x", lg(v / 3)).attr("width", lg(v * 1.08) - lg(v / 3));
-    zoomLab.text(`Zoomed to 0 – ${short(max)} people (a plain, linear scale)`);
+    zoomLab.text(`Zoomed to 0 – ${short(max)}${fp.word ? ` ${fp.word}` : ""} (a plain, linear scale)`);
     grid.selectAll("line").data(x.ticks(4)).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", top + 22).attr("y2", H - 20).style("stroke", "var(--grid)");
-    grid.selectAll("text").data(x.ticks(4)).join("text").attr("x", (t) => x(t)).attr("y", H - 6).attr("text-anchor", "middle").style("font-size", "9px").style("font-family", "var(--f-mono)").text((t) => (t >= 1e9 ? `${+(t / 1e9).toFixed(2)} bn` : t >= 1e6 ? `${+(t / 1e6).toFixed(1)} m` : nf(t)));
+    grid.selectAll("text").data(x.ticks(4)).join("text").attr("x", (t) => x(t)).attr("y", H - 6).attr("text-anchor", "middle").style("font-size", "9px").style("font-family", "var(--f-mono)").text((t) => (t >= 1e9 ? `${+(t / 1e9).toFixed(2)} bn` : t >= 1e6 ? `${+(t / 1e6).toFixed(1)} m` : t >= 1 ? nf(t) : d3.format("~g")(t)));
     const near = Math.round(p);
     bar.attr("width", (r) => Math.max(0.8, Math.min(x(r.people), W - R + 30) - L)).style("fill", (_r, i) => (i === near ? ctx.ink(0) : i < near ? ctx.rest : `color-mix(in oklab, ${ctx.ink(0)} 35%, var(--surface))`));
     val.attr("x", (r) => (r.people > max ? W - R + 6 : Math.max(x(r.people), L) + 6)).text((r) => (r.people > max ? `→ ${nf(Math.round(r.people / max))}×` : short(r.people)))
@@ -53,7 +55,7 @@ const render: ChartRender = (ctx) => {
   const input = slider.append("input").attr("type", "range").attr("min", 0).attr("max", d.length - 1).attr("step", 0.01).attr("value", pos).style("flex", "1").attr("aria-label", "Zoom between the stops");
   let lastStop = Math.round(pos);
   input.on("input", function () { const p = +(this as HTMLInputElement).value; draw(p); const s = Math.round(p); if (s !== lastStop) { lastStop = s; ctx.sound.tick(); ctx.detail(info(d[s])); } });
-  const info = (r: Row) => ({ label: r.place, value: `${nf(r.people)} people`, note: `${r.year} · ${r.people / d[0].people < 10 ? (r.people / d[0].people).toFixed(1) : nf(Math.round(r.people / d[0].people))}× ${d[0].place}` });
+  const info = (r: Row) => ({ label: r.place, value: fp(r.people), note: `${r.year} · ${r.people / d[0].people < 10 ? (r.people / d[0].people).toFixed(1) : nf(Math.round(r.people / d[0].people))}× ${d[0].place}` });
   bind(ctx, row, info, (r) => d.indexOf(r));
   bind(ctx, stops, info, (r) => d.indexOf(r));
   const glide = (to: number, ms: number) => { const from = pos; input.property("value", to); if (!ms) return draw(to); g.interrupt().transition().duration(ms).ease(d3.easeCubicInOut).tween("z", () => (t) => draw(from + (to - from) * t)); };

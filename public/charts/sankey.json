@@ -41,9 +41,15 @@
     {
       "name": "countries[].<source>",
       "type": "number",
-      "description": "terawatt-hours generated from that source in that country"
+      "description": "terawatt-hours generated from that source in that country",
+      "unit": "TWh",
+      "format": "count"
     }
   ],
+  "hints": {
+    "heads": "Country; Source; Kind",
+    "kinds": "Fossil fuels; Low-carbon"
+  },
   "interactions": [
     "hover or tap a ribbon to read its terawatt-hours and share of the world",
     "hover a bar to light every ribbon through it",

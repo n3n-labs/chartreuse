@@ -21,7 +21,9 @@
     {
       "name": "world.users",
       "type": "number",
-      "description": "internet users worldwide"
+      "description": "internet users worldwide",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "world.year",
@@ -36,7 +38,9 @@
     {
       "name": "countries[].users",
       "type": "number",
-      "description": "people using the internet"
+      "description": "people using the internet",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "countries[].year",
@@ -61,6 +65,32 @@
     "internet",
     "technology"
   ],
+  "hints": {
+    "groups": [
+      "Asia",
+      "Americas",
+      "Europe",
+      "Africa"
+    ],
+    "groupOf": {
+      "China": 0,
+      "India": 0,
+      "Indonesia": 0,
+      "Pakistan": 0,
+      "Japan": 0,
+      "Bangladesh": 0,
+      "Vietnam": 0,
+      "Iran": 0,
+      "Philippines": 0,
+      "United States": 1,
+      "Brazil": 1,
+      "Mexico": 1,
+      "Russia": 2,
+      "Germany": 2,
+      "Nigeria": 3,
+      "Egypt": 3
+    }
+  },
   "mobile": "desktop",
   "mobileNote": "9 labels overlap on a phone",
   "mobileChecked": "2026-12-02",

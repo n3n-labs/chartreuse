@@ -21,7 +21,9 @@
 ## Fields (data.json)
 - `years` (year): the time steps
 - `countries[].name` (category): every country that was ever in the top ten
-- `countries[].mt` (number): CO₂ emissions, million tonnes, one per year
+- `countries[].mt` (number, unit "million tonnes", format count): CO₂ emissions, million tonnes, one per year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - Play races through the years; the slider jumps to any year

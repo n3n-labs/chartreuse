@@ -22,9 +22,11 @@
 - `staves` (category): the five parts of the book
 - `columns` (text): the order of values in each sentence row
 - `sentences[][0] stave` (id): which stave the sentence is in
-- `sentences[][1] score` (number): sum of AFINN scores of its words (negative is darker)
-- `sentences[][2] words` (number): number of words; sets the bar's width
+- `sentences[][1] score` (number, unit "AFINN score", format decimal): sum of AFINN scores of its words (negative is darker)
+- `sentences[][2] words` (number, unit "words", format count): number of words; sets the bar's width
 - `sentences[][3] text` (text): the sentence's opening words
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read the sentence and its score

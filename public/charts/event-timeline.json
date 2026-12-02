@@ -26,7 +26,9 @@
     {
       "name": "mag",
       "type": "number",
-      "description": "moment magnitude"
+      "description": "moment magnitude",
+      "unit": "magnitude",
+      "format": "decimal"
     },
     {
       "name": "place",
@@ -36,14 +38,23 @@
     {
       "name": "lat",
       "type": "number",
-      "description": "latitude of the epicentre"
+      "description": "latitude of the epicentre",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "lon",
       "type": "number",
-      "description": "longitude of the epicentre"
+      "description": "longitude of the epicentre",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
     }
   ],
+  "hints": {
+    "energyFrom": 8.5
+  },
   "interactions": [
     "hover or tap an event to read its date, magnitude and energy",
     "Play walks through the quakes in order, each with a ripple"

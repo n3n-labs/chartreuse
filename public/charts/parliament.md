@@ -20,10 +20,12 @@
 
 ## Fields (data.json)
 - `party` (category): the party, with small parties folded into Others
-- `seats` (number): seats won
-- `votes` (number): votes won
+- `seats` (number, unit "seats", format count): seats won
+- `votes` (number, unit "votes", format count): votes won
 - `members` (text): who is inside Others
-- `votesCast` (number): all votes cast, for vote shares
+- `votesCast` (number, unit "votes", format count): all votes cast, for vote shares
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a seat to read its party's seats and vote share

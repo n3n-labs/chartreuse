@@ -19,10 +19,12 @@
 - readers need a formal test (show the statistics)
 
 ## Fields (data.json)
-- `dice` (number): dice per throw (12)
-- `throws` (number): total throws (26,306)
-- `counts[].fives` (number): dice showing a 5 or a 6 in a throw; the last row is 10 or more
-- `counts[].throws` (number): how many throws had that count
+- `dice` (number, unit "dice", format count): dice per throw (12)
+- `throws` (number, unit "throws", format count): total throws (26,306)
+- `counts[].fives` (number, unit "dice showing 5 or 6", format count): dice showing a 5 or a 6 in a throw; the last row is 10 or more
+- `counts[].throws` (number, unit "throws", format count): how many throws had that count
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - Roll 12 dice tumbles a throw and adds it to your tally

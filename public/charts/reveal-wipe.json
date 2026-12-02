@@ -31,7 +31,9 @@
     {
       "name": "fates[].tonnes",
       "type": "number",
-      "description": "tonnes of plastic waste"
+      "description": "tonnes of plastic waste",
+      "unit": "tonnes",
+      "format": "count"
     }
   ],
   "interactions": [
@@ -51,6 +53,9 @@
     "recycling",
     "waste"
   ],
+  "hints": {
+    "question": "How much of the world's plastic waste gets recycled?"
+  },
   "mobile": "desktop",
   "mobileNote": "1 label is cut off at the drawing's edge",
   "mobileChecked": "2026-12-02",

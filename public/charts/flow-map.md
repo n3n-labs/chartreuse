@@ -21,10 +21,12 @@
 ## Fields (data.json)
 - `airports` (place): airport name to [longitude, latitude]
 - `routes.kind` (category): domestic or international
-- `routes.rank` (number): rank within its list
+- `routes.rank` (number, unit "rank", format count): rank within its list
 - `routes.a` (place): first airport
 - `routes.b` (place): second airport
-- `routes.seats` (number): scheduled seats both ways, 2025
+- `routes.seats` (number, unit "seats", format count): scheduled seats both ways, 2025
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap an arc to read the route and its seats

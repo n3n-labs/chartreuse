@@ -12,14 +12,15 @@ import { cite, citeText, type CiteSource } from "./cite";
 import { toTables, tableHtml } from "./table";
 import { sound } from "./sound";
 import type { ChartMeta, ChartRender, Detail } from "./types";
+import { applyLook, type Look, type ApplyOpts } from "./look"; // a Studio look: type, frame and motion (src/lib/look.ts)
 
 // autoplay (used by `chartreuse render`): step through the chart's Play steps by themselves, once, every `every` ms, starting
 // when `after` resolves (default: straight away); `onDone` runs after the last step. Charts without steps ignore it.
 export type Autoplay = { after?: () => Promise<unknown>; every?: number; onDone?: () => void };
 // height: the height the drawing may fill (a number, or a function called once the title is in place), passed to the chart as ctx.height
-export type MountOptions = { meta: ChartMeta; data: unknown; title?: boolean; autoplay?: boolean | Autoplay; source?: CiteSource; height?: number | (() => number) };
+export type MountOptions = { meta: ChartMeta; data: unknown; title?: boolean; autoplay?: boolean | Autoplay; source?: CiteSource; look?: Look | object; lookOpts?: ApplyOpts; height?: number | (() => number) }; // look: a look.json (docs/look-format.md)
 
-export function mount(el: HTMLElement, render: ChartRender, { meta, data, title = true, autoplay, source = meta.source, height }: MountOptions): () => void {
+export function mount(el: HTMLElement, render: ChartRender, { meta, data, title = true, autoplay, source = meta.source, look, lookOpts, height }: MountOptions): () => void {
   el.innerHTML = ""; el.classList.add("cr-frame");
   const h = (tag: string, cls: string, text = "") => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
   if (title) { const head = h("header", "cr-head"); head.append(h("h3", "cr-title", meta.title), h("p", "cr-sub", meta.howToRead)); el.append(head); }
@@ -51,8 +52,9 @@ export function mount(el: HTMLElement, render: ChartRender, { meta, data, title 
   };
   bar.append(tbtn);
   el.append(viz, table, credit, ctl, detail, bar);
-  let cleanup: void | (() => void);
+  let cleanup: void | (() => void); const lk = look ? applyLook(el, look, lookOpts) : null;
   try { const ctx = makeCtx(viz, ctl, meta, data, { setDetail, setPlay, height: typeof height === "function" ? height() : height }); ctx.onEnter(() => cr.play(viz)); cleanup = render(ctx); }
   catch (e) { viz.append(h("p", "cr-err", `This chart couldn't draw: ${(e as Error).message}`)); cr.play(); }
-  return () => { clearInterval(timer); cr.destroy(); if (typeof cleanup === "function") cleanup(); el.innerHTML = ""; };
+  lk?.scan();
+  return () => { lk?.stop(); clearInterval(timer); cr.destroy(); if (typeof cleanup === "function") cleanup(); el.innerHTML = ""; };
 }

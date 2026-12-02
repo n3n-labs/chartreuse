@@ -12,7 +12,7 @@
   "fields": [
     { "name": "sources", "type": "category", "description": "the eight electricity sources, in the order of shares" },
     { "name": "years[].year", "type": "year", "description": "the year" },
-    { "name": "years[].shares", "type": "number", "description": "% of electricity from each source that year" }
+    { "name": "years[].shares", "type": "number", "description": "% of electricity from each source that year", "unit": "%", "format": "percent" }
   ],
   "interactions": ["hover or tap a dot to read that year's three biggest sources and how much the mix moved", "Play walks a ring along the curve year by year"],
   "motion": "The curve draws itself through time, with each year's dot appearing as the line reaches it, then arrows show the direction.",

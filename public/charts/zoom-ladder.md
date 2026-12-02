@@ -20,9 +20,11 @@
 
 ## Fields (data.json)
 - `thing` (category): what is measured
-- `metres` (number): its length, height, width or distance, metres
+- `metres` (number, unit "m", format count): its length, height, width or distance, metres
 - `asListed` (text): the value as the source lists it, with its SI prefix
 - `description` (text): the source's description, shortened
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - click or tap a rung to zoom to it

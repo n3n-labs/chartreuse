@@ -31,7 +31,10 @@
     {
       "name": "hits.<word>[].pos",
       "type": "number",
-      "description": "how far through the book, 0 to 1"
+      "description": "how far through the book, 0 to 1",
+      "unit": "of the book",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "hits.<word>[].left",

@@ -1,22 +1,21 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind } from "../../../lib/kit";
+import { bind, num } from "../../../lib/kit";
 
 type Row = { animal: string; group: string; low: number; high: number };
-const GROUPS = ["Mammals", "Birds", "Reptiles"];
-
 const render: ChartRender = (ctx) => {
   const D = (ctx.data as Row[]).slice().sort((a, b) => b.high - a.high);
+  const GROUPS = Array.from(new Set((ctx.data as Row[]).map((d) => d.group))).slice(0, 6), f = num(ctx, "high"), lead = D[0].animal;
   const lane = 38, top = 70, W = 600, H = top + D.length * lane + 30, x0 = 118, x1 = 560, mr = 9;
   const x = d3.scaleLinear().domain([0, D[0].high]).range([x0, x1]);
   const g = ctx.svg(W, H);
-  const range = (d: Row) => (d.low === d.high ? `${d.high} km/h` : `${d.low}–${d.high} km/h`);
+  const range = (d: Row) => (d.low === d.high ? f(d.high) : `${f.short(d.low)}–${f(d.high)}`);
   const col = (d: Row) => ctx.ink(Math.max(0, GROUPS.indexOf(d.group)));
 
   // legend and caption
   const key = g.append("g").attr("transform", "translate(0,20)");
   GROUPS.forEach((t, i) => { const k = key.append("g").attr("transform", `translate(${i * 86},0)`); k.append("circle").attr("r", 5).attr("cy", -4).style("fill", ctx.ink(i)); k.append("text").attr("class", "lab").attr("x", 9).style("font-size", "11px").text(t); });
-  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 42).style("font-size", "11px").style("fill", "var(--muted)").text("Everyone starts together; the picture freezes as the cheetah crosses the line.");
+  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 42).style("font-size", "11px").style("fill", "var(--muted)").text(`Everyone starts together; the picture freezes as the ${lead.toLowerCase()} crosses the line.`);
 
   // finish line: a chequered strip
   const fin = g.append("g").attr("transform", `translate(${x1 + mr + 2},${top - 6})`);
@@ -32,10 +31,10 @@ const render: ChartRender = (ctx) => {
   marble.append("circle").attr("r", mr).style("fill", col);
   const swirl = marble.append("path").attr("d", `M${-mr + 2},0 C${-mr / 2},${-mr} ${mr / 2},${mr} ${mr - 2},0`).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 2).style("opacity", 0.75).attr("transform", (d) => `rotate(${((x(d.high) - x0) / mr) * 57.3})`);
   marble.append("circle").attr("r", 2.4).attr("cx", -3).attr("cy", -3).style("fill", "var(--surface)").style("opacity", 0.5);
-  const val = row.append("text").attr("class", "v").attr("x", (d) => x(d.high) + mr + 5).attr("y", 4).style("font-size", "11px").text((d) => `${d.high}`)
+  const val = row.append("text").attr("class", "v").attr("x", (d) => x(d.high) + mr + 5).attr("y", 4).style("font-size", "11px").text((d) => f.short(d.high))
     .attr("text-anchor", (d) => (x(d.high) + mr + 50 > x1 ? "end" : "start")).attr("dx", (d) => (x(d.high) + mr + 50 > x1 ? -2 * mr - 10 : 0));
-  g.append("text").attr("class", "lab").attr("x", x1).attr("y", H - 6).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text("top speed, km/h; the faint bar is the range reported");
-  const info = (d: Row) => ({ label: d.animal, value: range(d), note: `${d.group} · ${((d.high / D[0].high) * 100).toFixed(0)}% of the cheetah's top speed` });
+  g.append("text").attr("class", "lab").attr("x", x1).attr("y", H - 6).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text(`${f.word ? f.word + "; " : ""}the faint bar is the range reported`);
+  const info = (d: Row) => ({ label: d.animal, value: range(d), note: `${d.group} · ${d === D[0] ? "the fastest" : `${f(D[0].high - d.high)} behind the ${lead.toLowerCase()}`}` });
   bind(ctx, row, info, (d) => D.indexOf(d));
   ctx.play(D.length, (i) => { row.style("opacity", (_d, j) => (j === i ? 1 : 0.3)); ctx.detail(info(D[i])); ctx.sound.tick(); }, D.map((d) => d.animal));
 

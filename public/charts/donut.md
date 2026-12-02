@@ -20,8 +20,10 @@
 
 ## Fields (data.json)
 - `animal` (category): the kind of meat
-- `then` (number): production in 1961, tonnes
-- `now` (number): production in 2024, tonnes
+- `then` (number, unit "tonnes", format count): production in 1961, tonnes
+- `now` (number, unit "tonnes", format count): production in 2024, tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a slice to read its tonnes, share and growth

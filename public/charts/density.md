@@ -22,7 +22,9 @@
 - `years` (year): the two years compared
 - `rows[].year` (year): the year of the value
 - `rows[].country` (place): the country
-- `rows[].years` (number): life expectancy at birth, years
+- `rows[].years` (number, unit "years", format decimal): life expectancy at birth, years
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag the marker, or click the chart, to read the share of countries below any age

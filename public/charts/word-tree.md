@@ -20,9 +20,11 @@
 
 ## Fields (data.json)
 - `root` (text): the root word
-- `total` (number): how often the root appears
+- `total` (number, unit "times", format count): how often the root appears
 - `rows[].phrase` (text): up to three words that followed the root, within a clause
-- `rows[].count` (number): how often that exact continuation appears
+- `rows[].count` (number, unit "times", format count): how often that exact continuation appears
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a word to read the phrase so far and its count

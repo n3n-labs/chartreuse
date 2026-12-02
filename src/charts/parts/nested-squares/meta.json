@@ -11,8 +11,8 @@
   "avoidWhen": ["the parts are siblings, not nested (use a treemap or bars)", "readers need every level in one static view", "the chain has more than about six steps"],
   "fields": [
     { "name": "level", "type": "category", "description": "the whole at this step" },
-    { "name": "km3", "type": "number", "description": "water volume, cubic kilometres" },
-    { "name": "otherKm3", "type": "number", "description": "the volume in this square that is not in the next one" },
+    { "name": "km3", "type": "number", "description": "water volume, cubic kilometres", "unit": "km³", "format": "count" },
+    { "name": "otherKm3", "type": "number", "description": "the volume in this square that is not in the next one", "unit": "km³", "format": "count" },
     { "name": "otherNote", "type": "text", "description": "what that remainder is" }
   ],
   "interactions": ["hover or tap a square or a step to read its volume and share", "tap a step on the ladder, or a square, to zoom to it", "Play zooms down the chain from all water to rivers"],

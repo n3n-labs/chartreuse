@@ -20,11 +20,13 @@
 
 ## Fields (data.json)
 - `city` (place): the city
-- `min` (number): lowest daily minimum temperature of 2024, °C
+- `min` (number, unit "°C", format decimal): lowest daily minimum temperature of 2024, °C
 - `minDate` (date): the day of the minimum
-- `max` (number): highest daily maximum temperature of 2024, °C
+- `max` (number, unit "°C", format decimal): highest daily maximum temperature of 2024, °C
 - `maxDate` (date): the day of the maximum
-- `mean` (number): mean of the daily mean temperatures in 2024, °C
+- `mean` (number, unit "°C", format decimal): mean of the daily mean temperatures in 2024, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a city to read its extremes, their dates and its mean

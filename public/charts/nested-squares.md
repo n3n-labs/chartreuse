@@ -20,9 +20,11 @@
 
 ## Fields (data.json)
 - `level` (category): the whole at this step
-- `km3` (number): water volume, cubic kilometres
-- `otherKm3` (number): the volume in this square that is not in the next one
+- `km3` (number, unit "km³", format count): water volume, cubic kilometres
+- `otherKm3` (number, unit "km³", format count): the volume in this square that is not in the next one
 - `otherNote` (text): what that remainder is
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a square or a step to read its volume and share

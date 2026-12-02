@@ -20,7 +20,9 @@
 
 ## Fields (data.json)
 - `year` (year): the year
-- `cost` (number): module price, US dollars per watt, 2024 prices
+- `cost` (number, unit "USD per watt", format decimal): module price, US dollars per watt, 2024 prices
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - Previous and Next move through the captions

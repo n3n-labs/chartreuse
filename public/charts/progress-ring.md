@@ -20,7 +20,7 @@
 
 ## Fields (data.json)
 - `year` (year): the year
-- `share` (number): people using the internet, % of population
+- `share` (number, unit "%", format percent, must stay a percentage): people using the internet, % of population
 
 ## Interactions, motion, sound
 - hover or tap a year's bar to read it; tap to turn the ring to that year

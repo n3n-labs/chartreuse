@@ -20,7 +20,9 @@
 
 ## Fields (data.json)
 - `year` (year): the year
-- `ppm` (number): annual mean CO₂ mole fraction, parts per million
+- `ppm` (number, unit "ppm", format decimal): annual mean CO₂ mole fraction, parts per million
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap along the line to set the number to that year

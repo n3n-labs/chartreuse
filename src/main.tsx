@@ -13,6 +13,7 @@ import { Design } from "./pages/Design";
 import { Privacy, Watermark } from "./pages/Privacy";
 import { useTrackChange } from "./lib/track"; // analytics: no-op without VITE_POSTHOG_KEY (docs/metrics.md)
 import { useLook } from "./lib/themeswitch";
+import { Studio } from "./pages/Studio";
 import "./lib/themeswitch"; // applies the remembered theme, tone, paper and pattern
 import { sound, onSound } from "./lib/sound";
 import { CHARTS } from "./lib/registry";
@@ -28,7 +29,7 @@ function Top() {
   return (
     <div className="cr-top"><div className="wrap">
       <Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link>
-      <nav className="cr-nav"><NavLink to="/" end>Search</NavLink><NavLink to="/charts">All {CHARTS.length}</NavLink><NavLink to="/themes">Themes</NavLink><NavLink to="/pricing">Pricing</NavLink><a href="/llms.txt">For agents</a></nav>
+      <nav className="cr-nav"><NavLink to="/" end>Search</NavLink><NavLink to="/charts">All {CHARTS.length}</NavLink><NavLink to="/themes">Themes</NavLink><NavLink to="/studio">Studio</NavLink><NavLink to="/pricing">Pricing</NavLink><a href="/llms.txt">For agents</a></nav>
       <span className="cr-spacer" />
       <button type="button" className="cr-chip" aria-pressed={on} onClick={() => { sound.on = !on; if (!on) sound.chime(); }}>{on ? "♪ Sound on" : "♪ Sound off"}</button>
       <button type="button" className="cr-chip" onClick={() => { setTheme(dark ? "light" : "dark"); sound.tick(); }}>{dark ? "☀ Light" : "☾ Dark"}</button>
@@ -53,6 +54,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/design" element={<Design />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/m" element={<Watermark />} />
+        <Route path="/studio/:id?" element={<Studio />} />
       </Routes>
       <footer className="foot wrap">Chartreuse · charts with motion and sound, for people and agents · colours: Iroshizuku inks · every example uses real public data with its source · <a href="/guides/animated-charts-for-video/">Animated charts for video</a> · <a href="/compare/">Compare</a> · <a href="/llms.txt">llms.txt</a> · <a href="/catalog.json">catalog.json</a> · <a href="/privacy">Privacy</a></footer>
     </BrowserRouter>

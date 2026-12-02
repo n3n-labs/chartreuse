@@ -20,9 +20,11 @@
 
 ## Fields (data.json)
 - `year` (year): the year
-- `anomaly` (number): best estimate, °C above the 1861–1890 average
-- `lower` (number): lower bound of the 95% range, °C
-- `upper` (number): upper bound of the 95% range, °C
+- `anomaly` (number, unit "°C", format decimal): best estimate, °C above the 1861–1890 average
+- `lower` (number, unit "°C", format decimal): lower bound of the 95% range, °C
+- `upper` (number, unit "°C", format decimal): upper bound of the 95% range, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap anywhere along the years to read the estimate and its range

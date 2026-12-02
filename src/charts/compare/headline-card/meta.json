@@ -11,7 +11,7 @@
   "avoidWhen": ["several numbers matter equally (use bars or a ranked table)", "the trend has turns that need explaining (use an annotated line)", "the headline would claim more than the data shows"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "users", "type": "number", "description": "people who used the internet in the last three months, world" }
+    { "name": "users", "type": "number", "description": "people who used the internet in the last three months, world", "unit": "people", "format": "count" }
   ],
   "interactions": ["hover or tap along the line to set the badge to that year", "Play steps through every year from 2005"],
   "motion": "The headline's key word is underlined by hand, the line draws itself with its dots popping in, then the badge pops in with a small spring.",
@@ -22,7 +22,9 @@
     { "kind": "underline", "on": "the one word that carries the claim" },
     { "kind": "badge", "on": "the latest total, with an up arrow" }
   ],
-  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Number of people using the Internet", "publisher": "Our World in Data (International Telecommunication Union, via the World Bank's World Development Indicators)", "url": "https://ourworldindata.org/grapher/number-of-internet-users", "license": "CC BY 4.0", "retrieved": "2026-12-02" },
+  "eyebrow": "The world online",
+  "hints": { "lead": "Internet use grew" },
   "note": "An internet user is anyone who used the internet from any device in the last three months. The 2025 world figure is the World Bank's estimate."
 }

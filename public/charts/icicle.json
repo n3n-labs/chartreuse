@@ -31,7 +31,9 @@
     {
       "name": "continents[].children[].mix",
       "type": "number",
-      "description": "electricity by source (Coal, Gas, Hydro, Nuclear, Wind and solar, Other), TWh"
+      "description": "electricity by source (Coal, Gas, Hydro, Nuclear, Wind and solar, Other), TWh",
+      "unit": "TWh",
+      "format": "count"
     },
     {
       "name": "year",
@@ -39,6 +41,9 @@
       "description": "the year measured"
     }
   ],
+  "hints": {
+    "heads": "World; Continent; Country; Source"
+  },
   "interactions": [
     "hover or tap a box to read its TWh and shares",
     "tap a box to zoom into it; tap it again to step back out",

@@ -26,12 +26,16 @@
     {
       "name": "count",
       "type": "number",
-      "description": "earthquakes of magnitude 4.5 or more that day"
+      "description": "earthquakes of magnitude 4.5 or more that day",
+      "unit": "earthquakes",
+      "format": "count"
     },
     {
       "name": "maxMag",
       "type": "number",
-      "description": "the strongest magnitude that day"
+      "description": "the strongest magnitude that day",
+      "unit": "magnitude",
+      "format": "decimal"
     },
     {
       "name": "place",

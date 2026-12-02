@@ -36,7 +36,9 @@
     {
       "name": "bands[].values",
       "type": "number",
-      "description": "temperature anomaly, °C, one per year"
+      "description": "temperature anomaly, °C, one per year",
+      "unit": "°C",
+      "format": "decimal"
     }
   ],
   "interactions": [

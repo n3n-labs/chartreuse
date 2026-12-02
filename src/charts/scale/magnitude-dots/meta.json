@@ -31,27 +31,27 @@
     {
       "name": "rows.China",
       "type": "number",
-      "description": "electric cars on the road in China"
+      "description": "electric cars on the road in China", "unit": "cars", "format": "count"
     },
     {
       "name": "rows.Europe",
       "type": "number",
-      "description": "in Europe"
+      "description": "in Europe", "unit": "cars", "format": "count"
     },
     {
       "name": "rows.United States",
       "type": "number",
-      "description": "in the United States"
+      "description": "in the United States", "unit": "cars", "format": "count"
     },
     {
       "name": "rows.Rest of the world",
       "type": "number",
-      "description": "the world total minus the three"
+      "description": "the world total minus the three", "unit": "cars", "format": "count"
     },
     {
       "name": "rows.world",
       "type": "number",
-      "description": "world total"
+      "description": "world total", "unit": "cars", "format": "count"
     }
   ],
   "interactions": [

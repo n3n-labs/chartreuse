@@ -20,7 +20,9 @@
 
 ## Fields (data.json)
 - `[month][].year` (year): one list per month, January first; the year
-- `[month][].extent` (number): monthly mean Arctic sea ice extent, million km²
+- `[month][].extent` (number, unit "million km²", format decimal): monthly mean Arctic sea ice extent, million km²
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover a panel to see that year's value in every month

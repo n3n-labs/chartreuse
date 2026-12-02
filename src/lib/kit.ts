@@ -1,5 +1,6 @@
 import * as d3 from "d3";
 import type { Ctx } from "./types";
+import { fieldFmt, niceDomain, fieldOf, type NumFmt, type NumberFormat } from "./fmt";
 
 // Shared behaviour, so every chart feels the same: one way to hover, one legend, one axis style.
 
@@ -17,7 +18,7 @@ export function focusOnHover<E extends d3.BaseType, D>(sel: d3.Selection<E, D, a
 
 /** A row of colour keys. */
 export function legend(ctx: Ctx, g: d3.Selection<any, any, any, any>, items: string[], x = 0, y = 0, gap = 150) {
-  const L = g.append("g").attr("transform", `translate(${x},${y})`).selectAll("g").data(items).join("g").attr("transform", (_d, i) => `translate(${i * gap},0)`);
+  const L = g.append("g").attr("class", "cr-legend").attr("transform", `translate(${x},${y})`).selectAll("g").data(items).join("g").attr("transform", (_d, i) => `translate(${i * gap},0)`);
   L.append("rect").attr("width", 10).attr("height", 10).attr("rx", 3).attr("y", -9).style("fill", (_d, i) => ctx.ink(i));
   L.append("text").attr("class", "lab").attr("x", 15).text((d) => clip(d, Math.floor(gap / 7)));
   return L;
@@ -37,3 +38,12 @@ export const clip = (s: string, n: number) => (s.length > n ? s.slice(0, Math.ma
 export const ease = d3.easeCubicOut;
 /** Duration in ms, 0 when the viewer prefers less motion. */
 export const dur = (ctx: Ctx, ms = 650) => (ctx.reduced ? 0 : ms);
+
+/** A formatter for a number field, from the chart's effective meta (units and formats travel with the data, not the example):
+ *  num(ctx, "share")(34) → "34%" or "34 orders"; .short(v) without the unit word for ticks; .unit, .word, .format. */
+export const num = (ctx: Ctx, field: string, fallback?: { unit?: string; format?: NumberFormat }): NumFmt => fieldFmt(ctx.meta, field, fallback);
+/** A nice domain from the data itself. { zero } (default true) includes 0; { whole } allows 0–100, only for a percent field whose
+ *  values all fit. Never pass the example's maxima. */
+export const domainFor = (ctx: Ctx, values: Iterable<number>, field: string, opts?: { zero?: boolean; whole?: boolean; nice?: boolean }) => niceDomain(values, fieldOf(ctx.meta, field), opts);
+/** An optional design hint a buyer can set in meta (e.g. a reference line); undefined when absent, so the chart skips it. */
+export const hint = <T = number>(ctx: Ctx, key: string): T | undefined => (ctx.meta as any).hints?.[key];

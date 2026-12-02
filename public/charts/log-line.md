@@ -20,7 +20,9 @@
 
 ## Fields (data.json)
 - `year` (year): the year the chip was released
-- `transistors` (number): transistors on the largest microprocessor of that year
+- `transistors` (number, unit "transistors", format compact): transistors on the largest microprocessor of that year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - buttons switch between log and linear scale

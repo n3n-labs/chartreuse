@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num as numFmt } from "../../../lib/kit";
 
 type Row = { fips: string; state: string; mig: number; per1000: number };
 
@@ -22,6 +22,8 @@ const tint = (ctx: Ctx, v: number, max: number) => `color-mix(in oklab, ${ctx.in
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[], by = new Map(d.map((r) => [r.fips, r]));
   const W = 600, R = 26, dx = R * Math.sqrt(3), dy = R * 1.5, ox = 44, oy = 34, g = ctx.svg(W, oy + 7 * dy + R + 50);
+  const fm = numFmt(ctx, "mig"), fr = numFmt(ctx, "per1000"), sg = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "");
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1), maxRate = d3.max(d, (r) => Math.abs(r.per1000)) || 1;
   let mode: "rate" | "people" = "rate";
   const val = (r: Row) => (mode === "rate" ? r.per1000 : r.mig), max = () => d3.max(d, (r) => Math.abs(val(r)))! * 0.8;
   const cells = GRID.map(([fips, ab, c, r]) => ({ r: by.get(fips)!, ab, x: ox + (c + (r & 1 ? 0.5 : 0)) * dx, y: oy + r * dy }));
@@ -29,7 +31,9 @@ const render: ChartRender = (ctx) => {
   const shape = tile.append("path").attr("d", hex(R - 1.2)).style("stroke", "var(--surface)").attr("stroke-width", 1);
   const ab = tile.append("text").attr("text-anchor", "middle").attr("y", -2).style("font-size", "11px").style("font-weight", 700).style("pointer-events", "none").text((c) => c.ab);
   const num = tile.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 11).style("font-size", "9.5px").style("pointer-events", "none");
-  const fmtV = (r: Row) => (mode === "rate" ? (Math.round(r.per1000) === 0 ? "0" : `${r.per1000 > 0 ? "+" : ""}${Math.round(r.per1000)}`) : `${r.mig > 0 ? "+" : "−"}${d3.format(".2~s")(Math.abs(r.mig)).replace("M", "m")}`);
+  // short tile numbers: the rate in its own format, totals of 1,000 or more as 523k / 1.2m
+  const shortN = (v: number) => (Math.abs(v) >= 1000 ? d3.format(".2~s")(Math.abs(v)).replace("M", "m").replace("G", "bn") : fm.short(Math.abs(v)));
+  const fmtV = (r: Row) => (mode === "rate" ? `${sg(r.per1000)}${fr.short(Math.abs(r.per1000))}` : `${sg(r.mig)}${shortN(r.mig)}`);
   const paint = (t = 0) => {
     const m = max();
     shape.transition().duration(t).style("fill", (c) => tint(ctx, val(c.r), m));
@@ -38,23 +42,23 @@ const render: ChartRender = (ctx) => {
     ab.style("fill", (c) => (dark(c) ? "var(--surface)" : "var(--fg)")); num.style("fill", (c) => (dark(c) ? "var(--surface)" : "var(--fg-2)")).text((c) => fmtV(c.r));
   };
   paint();
-  const info = (r: Row) => ({ label: r.state, value: `${r.mig > 0 ? "+" : "−"}${d3.format(",")(Math.abs(r.mig))} people`, note: `${r.per1000 > 0 ? "+" : ""}${r.per1000} per 1,000 residents, moving to or from other states, 2020–2024` });
+  const info = (r: Row) => ({ label: r.state, value: `${sg(r.mig)}${fm(Math.abs(r.mig))}`, note: `${sg(r.per1000)}${fr(Math.abs(r.per1000))}` });
   const rank = d.slice().sort((a, b) => b.mig - a.mig);
   bind(ctx, tile, (c) => info(c.r), (c) => (c.r.mig > 0 ? 4 : 1));
   // key
   const ky = oy + 7 * dy + R + 22, unit = g.append("text").attr("x", W - 20).attr("y", ky + 4).attr("text-anchor", "end").style("font-size", "10.5px");
   const kx = d3.scaleLinear().domain([-1, 1]).range([W / 2 - 130, W / 2 + 130]), steps = d3.range(-1, 1.001, 0.25);
   const key = g.append("g").selectAll("rect").data(steps).join("rect").attr("x", (s) => kx(s) - 15).attr("y", ky - 6).attr("width", 30).attr("height", 10).attr("rx", 2);
-  g.append("text").attr("x", kx(-1) - 22).attr("y", ky + 3).attr("text-anchor", "end").style("font-size", "10.5px").text("lost people");
+  g.append("text").attr("x", kx(-1) - 22).attr("y", ky + 3).attr("text-anchor", "end").style("font-size", "10.5px").text("lost");
   g.append("text").attr("x", kx(1) + 22).attr("y", ky + 3).style("font-size", "10.5px").text("gained");
-  const relabel = () => { const m = max(); key.style("fill", (s) => tint(ctx, s * m, m)); unit.text(mode === "rate" ? "per 1,000 residents" : "people"); };
+  const relabel = () => { const m = max(); key.style("fill", (s) => tint(ctx, s * m, m)); unit.text(mode === "rate" ? fr.word : fm.word); };
   relabel();
-  ctx.button("Per 1,000 residents", (b) => { mode = "rate"; b.setAttribute("aria-pressed", "true"); other.setAttribute("aria-pressed", "false"); paint(dur(ctx, 500)); relabel(); }, true);
-  const other = ctx.button("Number of people", (b) => { mode = "people"; b.setAttribute("aria-pressed", "true"); b.previousElementSibling?.setAttribute("aria-pressed", "false"); paint(dur(ctx, 500)); relabel(); }, false);
+  ctx.button(fr.word ? cap(fr.word) : "Rate", (b) => { mode = "rate"; b.setAttribute("aria-pressed", "true"); other.setAttribute("aria-pressed", "false"); paint(dur(ctx, 500)); relabel(); }, true);
+  const other = ctx.button(fm.word ? `Number of ${fm.word}` : "Total", (b) => { mode = "people"; b.setAttribute("aria-pressed", "true"); b.previousElementSibling?.setAttribute("aria-pressed", "false"); paint(dur(ctx, 500)); relabel(); }, false);
   ctx.play(rank.length, (i) => { tile.style("opacity", (c) => (c.r === rank[i] ? 1 : 0.3)); ctx.detail(info(rank[i])); }, rank.map((r) => r.state));
   ctx.onEnter(() => {
     // tiles flip up from the coasts inwards: biggest movers first
-    tile.attr("transform", (c) => `translate(${c.x},${c.y}) scale(0.01)`).transition().delay((c) => (1 - Math.abs(c.r.per1000) / 50) * dur(ctx, 900)).duration(dur(ctx, 500)).ease(d3.easeBackOut.overshoot(1.6))
+    tile.attr("transform", (c) => `translate(${c.x},${c.y}) scale(0.01)`).transition().delay((c) => (1 - Math.abs(c.r.per1000) / maxRate) * dur(ctx, 900)).duration(dur(ctx, 500)).ease(d3.easeBackOut.overshoot(1.6))
       .attr("transform", (c) => `translate(${c.x},${c.y}) scale(1)`);
     ctx.sound.whoosh();
   });

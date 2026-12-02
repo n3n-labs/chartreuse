@@ -20,11 +20,13 @@
 
 ## Fields (data.json)
 - `country` (category): the item
-- `gdp` (number): GDP per person, PPP, constant 2021 international $
-- `electricity` (number): share of people with electricity, %
-- `internet` (number): share of people using the internet, %
-- `lifeExp` (number): life expectancy at birth, years
-- `fertility` (number): births per woman
+- `gdp` (number, unit "USD", format currency): GDP per person, PPP, constant 2021 international $
+- `electricity` (number, unit "%", format percent): share of people with electricity, %
+- `internet` (number, unit "%", format percent): share of people using the internet, %
+- `lifeExp` (number, unit "years", format decimal): life expectancy at birth, years
+- `fertility` (number, unit "births per woman", format decimal): births per woman
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a dot to read it and ring the same country in every panel

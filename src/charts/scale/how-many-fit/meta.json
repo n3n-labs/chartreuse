@@ -12,9 +12,9 @@
   "fields": [
     { "name": "small", "type": "category", "description": "the smaller body" },
     { "name": "big", "type": "category", "description": "the larger body" },
-    { "name": "smallKm", "type": "number", "description": "the smaller body's diameter, km" },
-    { "name": "bigKm", "type": "number", "description": "the larger body's diameter, km (null for the Sun, which uses the volume ratio)" },
-    { "name": "count", "type": "number", "description": "how many of the smaller fit in the larger, by volume" }
+    { "name": "smallKm", "type": "number", "description": "the smaller body's diameter, km", "unit": "km", "format": "count" },
+    { "name": "bigKm", "type": "number", "description": "the larger body's diameter, km (null for the Sun, which uses the volume ratio)", "unit": "km", "format": "count" },
+    { "name": "count", "type": "number", "description": "how many of the smaller fit in the larger, by volume", "unit": "fit", "format": "count" }
   ],
   "interactions": ["click or tap a comparison in the list to pour it", "hover the big circle to read its size", "Play pours each comparison in turn"],
   "motion": "Dots pour in from the bottom while the counter climbs, so the number is felt before it is read.",

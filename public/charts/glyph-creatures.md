@@ -20,12 +20,14 @@
 
 ## Fields (data.json)
 - `body` (category): planet or dwarf planet
-- `diameterKm` (number): diameter, km
-- `moons` (number): number of known moons
-- `dayHours` (number): length of a solar day, hours
-- `meanTempC` (number): mean temperature, °C
-- `distanceFromSunMillionKm` (number): mean distance from the Sun, million km
+- `diameterKm` (number, unit "km", format count): diameter, km
+- `moons` (number, unit "moons", format count): number of known moons
+- `dayHours` (number, unit "hours", format decimal): length of a solar day, hours
+- `meanTempC` (number, unit "°C", format decimal): mean temperature, °C
+- `distanceFromSunMillionKm` (number, unit "million km", format decimal): mean distance from the Sun, million km
 - `rings` (category): whether it has a ring system
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a creature to read its numbers; it wiggles

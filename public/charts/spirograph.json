@@ -31,7 +31,9 @@
     {
       "name": "months",
       "type": "number",
-      "description": "the monthly mean total sunspot number for each month of the cycle"
+      "description": "the monthly mean total sunspot number for each month of the cycle",
+      "unit": "sunspots",
+      "format": "decimal"
     }
   ],
   "interactions": [

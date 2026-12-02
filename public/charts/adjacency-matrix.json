@@ -31,12 +31,16 @@
     {
       "name": "tele, jury",
       "type": "number",
-      "description": "matrix[row][column]: points given, 0 to 12"
+      "description": "matrix[row][column]: points given, 0 to 12",
+      "unit": "points",
+      "format": "count"
     },
     {
       "name": "totals",
       "type": "number",
-      "description": "each finalist's jury, televote and total points"
+      "description": "each finalist's jury, televote and total points",
+      "unit": "points",
+      "format": "count"
     }
   ],
   "interactions": [

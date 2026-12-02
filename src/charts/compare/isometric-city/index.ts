@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, legend } from "../../../lib/kit";
+import { bind, dur, legend, num, hint } from "../../../lib/kit";
 
 type Row = { country: string; tonnes: number };
 type Data = { year: number; countries: Row[] };
@@ -19,6 +19,9 @@ const render: ChartRender = (ctx) => {
   // biggest at the back, so the towers never hide the small ones
   const cells = d3.cross(d3.range(N), d3.range(N)).sort((a, b) => a[0] + a[1] - (b[0] + b[1]) || a[0] - b[0]);
   const h = d3.scaleLinear().domain([0, d[0].tonnes]).range([0, 262]);
+  // one floor per nice step of the data: the hint's step when it gives the tallest tower a sensible number of floors, else ~50 floors
+  const nf = num(ctx, "tonnes"), hs = hint(ctx, "floor"), top0 = d[0].tonnes;
+  const step = hs && top0 / hs >= 5 && top0 / hs <= 120 ? hs : d3.tickStep(0, top0, 50) || top0;
   const B = d.map((r, k) => { const [i, j] = cells[k]; const ox = cx + (i - j) * (tw / 2), oy = base + (i + j) * (th / 2) + th / 2 - fh / 2; return { ...r, k, i, j, ox, oy, hh: h(r.tonnes), cont: CONT[r.country] || "Other" }; });
   // the ground: a diamond of streets
   const gp = (i: number, j: number) => [cx + (i - j) * (tw / 2), base + (i + j) * (th / 2)] as [number, number];
@@ -28,8 +31,8 @@ const render: ChartRender = (ctx) => {
   const faces = (b: (typeof B)[number], hh: number) => { const { ox, oy } = b, T = [ox, oy], R = [ox + fw / 2, oy + fh / 2], Bt = [ox, oy + fh], L = [ox - fw / 2, oy + fh / 2];
     const up = (p: number[]) => [p[0], p[1] - hh];
     const poly = (ps: number[][]) => "M" + ps.map((p) => p.join(",")).join("L") + "Z";
-    // a floor line every 250 million tonnes
-    let floors = ""; for (let t = 2.5e8; t < b.tonnes; t += 2.5e8) { const yk = h(t) * (hh / Math.max(b.hh, 1e-6)); floors += `M${L[0]},${L[1] - yk}L${Bt[0]},${Bt[1] - yk}L${R[0]},${R[1] - yk}`; }
+    // a floor line every step
+    let floors = ""; for (let t = step; t < b.tonnes; t += step) { const yk = h(t) * (hh / Math.max(b.hh, 1e-6)); floors += `M${L[0]},${L[1] - yk}L${Bt[0]},${Bt[1] - yk}L${R[0]},${R[1] - yk}`; }
     return { left: poly([L, Bt, up(Bt), up(L)]), right: poly([Bt, R, up(R), up(Bt)]), top: poly([up(T), up(R), up(Bt), up(L)]), floors };
   };
   const bld = g.selectAll("g.b").data(B).join("g").attr("class", "b");
@@ -45,11 +48,11 @@ const render: ChartRender = (ctx) => {
   // name tags on the pavement in front of each tower, and the value on its roof
   const tag = g.append("g").style("pointer-events", "none").selectAll("g").data(B).join("g").attr("transform", (b) => `translate(${b.ox},${b.oy + fh + 13})`);
   tag.append("text").attr("class", "lab").attr("text-anchor", "middle").style("font-size", "10.5px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3px").text((b) => SHORT[b.country] || b.country);
-  const roof = g.append("g").style("pointer-events", "none").selectAll("text").data(B.filter((b) => b.k < 4)).join("text").attr("class", "v").attr("x", (b) => b.ox).attr("y", (b) => b.oy - b.hh - 6).attr("text-anchor", "middle").style("font-size", "11px").text((b) => `${(b.tonnes / 1e9).toFixed(1)} Gt`);
+  const roof = g.append("g").style("pointer-events", "none").selectAll("text").data(B.filter((b) => b.k < 4)).join("text").attr("class", "v").attr("x", (b) => b.ox).attr("y", (b) => b.oy - b.hh - 6).attr("text-anchor", "middle").style("font-size", "11px").text((b) => nf.short(b.tonnes));
   legend(ctx, g, conts, 14, H - 10, 98);
-  g.append("text").attr("x", 14).attr("y", 20).style("font-size", "10px").text("each floor = 250 million tonnes of CO₂");
+  g.append("text").attr("x", 14).attr("y", 20).style("font-size", "10px").text(`each floor = ${nf(step)}`);
 
-  const info = (b: (typeof B)[number]) => ({ label: b.country, value: `${(b.tonnes / 1e9).toFixed(2)} billion tonnes of CO₂`, note: `${b.cont} · rank ${b.k + 1} in ${year}` });
+  const info = (b: (typeof B)[number]) => ({ label: b.country, value: nf(b.tonnes), note: `${b.cont} · rank ${b.k + 1} in ${year}` });
   bind(ctx, bld, info, (b) => b.k);
   bld.on("pointerenter.hl", (_e, b) => bld.style("opacity", (o) => (o === b ? 1 : 0.35))).on("pointerleave.hl", () => bld.style("opacity", 1));
   ctx.play(B.length, (i) => { bld.style("opacity", (o) => (o.k === i ? 1 : 0.3)); ctx.detail(info(B[i])); }, B.map((b) => b.country));

@@ -21,7 +21,9 @@
 ## Fields (data.json)
 - `id` (id): ISO 3166-1 numeric code
 - `name` (place): the country
-- `t` (number): CO2 emitted in 2024, tonnes
+- `t` (number, unit "tonnes", format count): CO2 emitted in 2024, tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a country to read its emissions and light its dots

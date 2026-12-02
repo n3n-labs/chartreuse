@@ -12,14 +12,15 @@
   "fields": [
     { "name": "year", "type": "year", "description": "the latest year of the index" },
     { "name": "regions[].region", "type": "category", "description": "World, a region or a habitat" },
-    { "name": "regions[].change", "type": "number", "description": "average change since 1970, %" },
-    { "name": "regions[].low", "type": "number", "description": "lower end of the confidence interval, %" },
-    { "name": "regions[].high", "type": "number", "description": "upper end of the confidence interval, %" }
+    { "name": "regions[].change", "type": "number", "description": "average change since 1970, %", "unit": "%", "format": "percent" },
+    { "name": "regions[].low", "type": "number", "description": "lower end of the confidence interval, %", "unit": "%", "format": "percent" },
+    { "name": "regions[].high", "type": "number", "description": "upper end of the confidence interval, %", "unit": "%", "format": "percent" }
   ],
   "interactions": ["hover or tap a row to read the change and its likely range", "Show uncertainty toggles the confidence bands", "Play steps through the rows"],
   "motion": "Each spring stretches out from the wall, overshoots its value and bounces back to settle, one after another.",
   "sound": "A plink as each spring lets go, rising row by row; a tick per step.",
   "tags": ["bars", "springs", "change", "decline", "wildlife", "biodiversity", "animals", "nature"],
+  "hints": { "from": 1970, "caption": "average change in monitored wildlife populations, 1970 to {year}" },
   "mobile": "works", "mobileNote": "Reads on a 390px phone as drawn", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Living Planet Index", "publisher": "Our World in Data (WWF and Zoological Society of London, Living Planet Report 2024)", "url": "https://ourworldindata.org/grapher/global-living-planet-index", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "The index is the average relative change across monitored populations of mammals, birds, fish, reptiles and amphibians, not the share of animals lost; a few steep declines can pull the average down."

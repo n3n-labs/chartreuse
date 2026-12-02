@@ -31,12 +31,16 @@
     {
       "name": "gdp",
       "type": "number",
-      "description": "GDP per person, international $ at 2021 prices (PPP)"
+      "description": "GDP per person, international $ at 2021 prices (PPP)",
+      "unit": "USD",
+      "format": "currency"
     },
     {
       "name": "meat",
       "type": "number",
-      "description": "meat available for eating per person, kg a year"
+      "description": "meat available for eating per person, kg a year",
+      "unit": "kg",
+      "format": "decimal"
     }
   ],
   "interactions": [

@@ -19,11 +19,13 @@
 - more than about 25 items
 
 ## Fields (data.json)
-- `world.users` (number): internet users worldwide
+- `world.users` (number, unit "people", format count): internet users worldwide
 - `world.year` (year): year of the world total
 - `countries[].country` (place): country
-- `countries[].users` (number): people using the internet
+- `countries[].users` (number, unit "people", format count): people using the internet
 - `countries[].year` (year): latest year with data
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag or fling a bubble to bump the rest

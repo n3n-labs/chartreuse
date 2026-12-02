@@ -21,7 +21,9 @@
 ## Fields (data.json)
 - `city` (place): the city
 - `date` (date): the July day
-- `tmax` (number): the day's maximum temperature, °C
+- `tmax` (number, unit "°C", format decimal): the day's maximum temperature, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - 'Draw 40 July days' runs the draws again

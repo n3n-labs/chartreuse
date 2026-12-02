@@ -31,7 +31,9 @@
     {
       "name": "flop",
       "type": "number",
-      "description": "training compute, FLOP"
+      "description": "training compute, FLOP",
+      "unit": "FLOP",
+      "format": "compact"
     }
   ],
   "interactions": [

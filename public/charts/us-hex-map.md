@@ -21,8 +21,10 @@
 ## Fields (data.json)
 - `fips` (id): state FIPS code
 - `state` (place): the state or DC
-- `mig` (number): net domestic migration, people, April 2020 to July 2024
-- `per1000` (number): the same per 1,000 residents of 2020
+- `mig` (number, unit "people", format count): net domestic migration, people, April 2020 to July 2024
+- `per1000` (number, unit "per 1,000", format decimal): the same per 1,000 residents of 2020
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a hexagon to read the state's gain or loss

@@ -11,8 +11,8 @@
   "avoidWhen": ["the values are amounts that should start at zero (use bars)", "more than three values per row", "the change over time matters more than the gap (use a dumbbell)"],
   "fields": [
     { "name": "country", "type": "category", "description": "the row" },
-    { "name": "women", "type": "number", "description": "life expectancy at birth for women, years" },
-    { "name": "men", "type": "number", "description": "life expectancy at birth for men, years" }
+    { "name": "women", "type": "number", "description": "life expectancy at birth for women, years", "unit": "years", "format": "decimal" },
+    { "name": "men", "type": "number", "description": "life expectancy at birth for men, years", "unit": "years", "format": "decimal" }
   ],
   "interactions": ["hover or tap a row to read both values and the gap", "the sort buttons reorder the rows", "Play steps through the rows"],
   "motion": "The two dots in each row start together and part to their values, so the gap opens up as you watch.",

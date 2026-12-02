@@ -31,7 +31,9 @@
     {
       "name": "countries[].gdp",
       "type": "number",
-      "description": "GDP in constant 2015 US dollars, billions, one per year; the chart rebases it"
+      "description": "GDP in constant 2015 US dollars, billions, one per year; the chart rebases it",
+      "unit": "billion USD",
+      "format": "count"
     }
   ],
   "interactions": [

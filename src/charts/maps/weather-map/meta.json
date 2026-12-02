@@ -13,9 +13,9 @@
     { "name": "year", "type": "year", "description": "the survey year" },
     { "name": "countries[].country", "type": "place", "description": "the country" },
     { "name": "countries[].iso3", "type": "id", "description": "ISO 3166 alpha-3 code" },
-    { "name": "countries[].score", "type": "number", "description": "life satisfaction, 0–10 (Cantril ladder)" },
-    { "name": "countries[].lon", "type": "number", "description": "longitude of the country's main landmass centroid" },
-    { "name": "countries[].lat", "type": "number", "description": "latitude of the country's main landmass centroid" }
+    { "name": "countries[].score", "type": "number", "description": "life satisfaction, 0–10 (Cantril ladder)", "unit": "points (0–10)", "format": "decimal" },
+    { "name": "countries[].lon", "type": "number", "description": "longitude of the country's main landmass centroid", "unit": "°", "format": "decimal", "fixed": true },
+    { "name": "countries[].lat", "type": "number", "description": "latitude of the country's main landmass centroid", "unit": "°", "format": "decimal", "fixed": true }
   ],
   "interactions": ["hover or tap a dot to read a country's score", "hover an H or L to read the high or low", "Play visits the highs, then the lows"],
   "motion": "The isobars trace themselves across the map like a forecast being drawn, then the highs and lows drop into place.",

@@ -26,7 +26,9 @@
     {
       "name": "world",
       "type": "number",
-      "description": "the world's total and per-person emissions, for the reference line"
+      "description": "the world's total and per-person emissions, for the reference line",
+      "unit": "tonnes",
+      "format": "compact"
     },
     {
       "name": "countries[].country",
@@ -36,12 +38,16 @@
     {
       "name": "countries[].total",
       "type": "number",
-      "description": "CO2 emitted, tonnes"
+      "description": "CO2 emitted, tonnes",
+      "unit": "tonnes",
+      "format": "compact"
     },
     {
       "name": "countries[].perPerson",
       "type": "number",
-      "description": "CO2 emitted per person, tonnes"
+      "description": "CO2 emitted per person, tonnes",
+      "unit": "tonnes",
+      "format": "decimal"
     }
   ],
   "interactions": [
@@ -60,6 +66,14 @@
     "co2",
     "emissions"
   ],
+  "hints": {
+    "highlight": [
+      "China",
+      "United States",
+      "India",
+      "Saudi Arabia"
+    ]
+  },
   "mobile": "desktop",
   "mobileNote": "3 labels are cut off at the drawing's edge",
   "mobileChecked": "2026-12-02",

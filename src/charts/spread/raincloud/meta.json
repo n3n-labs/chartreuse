@@ -13,7 +13,7 @@
     { "name": "year", "type": "year", "description": "the year shown" },
     { "name": "rows[].country", "type": "place", "description": "the country" },
     { "name": "rows[].continent", "type": "category", "description": "the group" },
-    { "name": "rows[].years", "type": "number", "description": "life expectancy at birth, years" }
+    { "name": "rows[].years", "type": "number", "description": "life expectancy at birth, years", "unit": "years", "format": "decimal" }
   ],
   "interactions": ["hover or tap a cloud for its median and range", "hover a raindrop to read the country", "Play steps through the continents"],
   "motion": "Clouds swell up from their baselines, then the countries fall as rain into place.",

@@ -6,7 +6,7 @@
 - Free (MIT): install with `npx chartreuse add small-multiple-lines`, or registry item `/r/small-multiple-lines.json`
 - Example: **Internet use climbed everywhere, but some countries got there twenty years later** (Share of people using the internet, %, 1990 to 2023, twelve countries)
 - How to read it: Each panel is one country in blue, over the other eleven in grey; the dashed line is half the population.
-- Phone: Works on mobile (Reads on a 390px phone as drawn) · Video formats: 16:9 (best 16:9)
+- Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - more than about 5 series would tangle on one chart
@@ -21,7 +21,9 @@
 ## Fields (data.json)
 - `years` (year): the shared time axis
 - `countries[].name` (category): the country
-- `countries[].values` (number): % of people using the internet, one per year (null where missing)
+- `countries[].values` (number, unit "%", format percent): % of people using the internet, one per year (null where missing)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - move across any panel to move a marker in every panel at that year

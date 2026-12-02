@@ -21,7 +21,9 @@
 ## Fields (data.json)
 - `years` (year): the shared time axis
 - `series[].name` (category): the country or the world
-- `series[].values` (number): births per woman, one per year
+- `series[].values` (number, unit "births per woman", format decimal): births per woman, one per year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover a grey line to read it; tap it to put it in focus

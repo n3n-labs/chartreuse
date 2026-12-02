@@ -20,10 +20,12 @@
 
 ## Fields (data.json)
 - `decades[].decade` (year): the first year of the decade
-- `decades[].births` (number): people born in the decade (in)
-- `decades[].deaths` (number): people who died in the decade (out)
-- `decades[].projectedYears` (number): how many of the decade's years are projections
+- `decades[].births` (number, unit "people", format count): people born in the decade (in)
+- `decades[].deaths` (number, unit "people", format count): people who died in the decade (out)
+- `decades[].projectedYears` (number, unit "years", format count): how many of the decade's years are projections
 - `lastEstimate` (year): the last year of estimates
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a decade to read births, deaths and the net change

@@ -20,7 +20,9 @@
 
 ## Fields (data.json)
 - `country` (place): a G20 country
-- `kg` (number): meat available for consumption, kg per person per year
+- `kg` (number, unit "kg", format decimal): meat available for consumption, kg per person per year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read it against India

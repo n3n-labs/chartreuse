@@ -13,8 +13,9 @@
     { "name": "years", "type": "year", "description": "the two years compared" },
     { "name": "rows[].year", "type": "year", "description": "the year of the value" },
     { "name": "rows[].country", "type": "place", "description": "the country" },
-    { "name": "rows[].years", "type": "number", "description": "life expectancy at birth, years" }
+    { "name": "rows[].years", "type": "number", "description": "life expectancy at birth, years", "unit": "years", "format": "decimal" }
   ],
+  "hints": { "marker": 65 },
   "interactions": ["drag the marker, or click the chart, to read the share of countries below any age", "hover a curve for its median and range", "Play moves the marker from 40 to 80 years"],
   "motion": "The 2023 curve slides out of the 1950 shape to its own place, carrying the marker with it.",
   "sound": "A whoosh as the curve moves; a tick for each whole year the marker passes.",

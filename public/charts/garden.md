@@ -21,10 +21,12 @@
 ## Fields (data.json)
 - `country` (category): the nation
 - `code` (id): the IOC country code shown under the plant
-- `gold` (number): gold medals; one flower each
-- `silver` (number): silver medals
-- `bronze` (number): bronze medals
-- `total` (number): all medals; sets the plant's height
+- `gold` (number, unit "medals", format count): gold medals; one flower each
+- `silver` (number, unit "medals", format count): silver medals
+- `bronze` (number, unit "medals", format count): bronze medals
+- `total` (number, unit "medals", format count): all medals; sets the plant's height
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a plant to read its medals

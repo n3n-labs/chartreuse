@@ -11,8 +11,8 @@
   "avoidWhen": ["you have many time points (use a line or a slope)", "the two values are in different units", "only one item changes (use a big number)"],
   "fields": [
     { "name": "region", "type": "category", "description": "the item" },
-    { "name": "y1950", "type": "number", "description": "the start value, years" },
-    { "name": "y2023", "type": "number", "description": "the end value, years" }
+    { "name": "y1950", "type": "number", "description": "the start value, years", "unit": "years", "format": "decimal" },
+    { "name": "y2023", "type": "number", "description": "the end value, years", "unit": "years", "format": "decimal" }
   ],
   "interactions": ["hover or tap a row to read both values and the gain", "Play steps through the regions"],
   "motion": "The filled dot travels from the start to the end value when the chart comes into view, drawing the gain.",

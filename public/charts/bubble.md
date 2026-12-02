@@ -21,9 +21,11 @@
 ## Fields (data.json)
 - `country` (category): the item
 - `continent` (category): colour group
-- `fertility` (number): children per woman (total fertility rate)
-- `lifeExp` (number): life expectancy at birth, years
-- `population` (number): people; sets the bubble's area
+- `fertility` (number, unit "births per woman", format decimal): children per woman (total fertility rate)
+- `lifeExp` (number, unit "years", format decimal): life expectancy at birth, years
+- `population` (number, unit "people", format count): people; sets the bubble's area
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bubble to read all three measures

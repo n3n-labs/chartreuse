@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { axisX, gridY, dur } from "../../../lib/kit";
+import { axisX, gridY, dur, num, domainFor } from "../../../lib/kit";
 
 type Data = { start: string; record: { low: { date: string; extent: number }; high: { date: string; extent: number } }; points: [number, number][] };
 
@@ -8,14 +8,16 @@ const render: ChartRender = (ctx) => {
   const { start, record, points } = ctx.data as Data;
   const t0 = Date.parse(start + "T00:00:00Z");
   const d = points.map(([k, v]) => ({ t: new Date(t0 + k * 864e5), v }));
-  const W = 600, L = 34, R = 14, T = 20, mainH = 250, gap = 44, ctxH = 64, H = T + mainH + gap + ctxH + 24, g = ctx.svg(W, H);
+  const f = num(ctx, "points[][1]"), yd = domainFor(ctx, [...d.map((p) => p.v), record.low.extent, record.high.extent], "points[][1]", { zero: false });
+  const L = Math.max(34, 10 + 6 * d3.max(d3.scaleLinear().domain(yd).ticks(5), (v) => f.short(v).length)!);
+  const W = 600, R = 14, T = 20, mainH = 250, gap = 44, ctxH = 64, H = T + mainH + gap + ctxH + 24, g = ctx.svg(W, H);
   const full = d3.extent(d, (p) => p.t) as [Date, Date];
   const x = d3.scaleUtc().domain(full).range([L, W - R]), x2 = d3.scaleUtc().domain(full).range([L, W - R]);
-  const y = d3.scaleLinear().domain([2, 17]).range([T + mainH, T]), y2 = d3.scaleLinear().domain([2, 17]).range([T + mainH + gap + ctxH, T + mainH + gap]);
+  const y = d3.scaleLinear().domain(yd).range([T + mainH, T]), y2 = d3.scaleLinear().domain(yd).range([T + mainH + gap + ctxH, T + mainH + gap]);
   const uid = Math.random().toString(36).slice(2, 8);
   g.append("clipPath").attr("id", `bz-${uid}`).append("rect").attr("x", L).attr("y", T - 6).attr("width", W - L - R).attr("height", mainH + 12);
-  gridY(g, y, L, W - L - R, 5, (v) => `${v}`);
-  g.append("text").attr("x", 2).attr("y", T - 8).style("font-size", "10px").text("million km²");
+  gridY(g, y, L, W - L - R, 5, f.short);
+  g.append("text").attr("x", 2).attr("y", T - 8).style("font-size", "10px").text(f.word);
   const xa = g.append("g");
   const main = g.append("g").attr("clip-path", `url(#bz-${uid})`);
   const line = d3.line<(typeof d)[number]>().x((p) => x(p.t)).y((p) => y(p.v));
@@ -24,10 +26,10 @@ const render: ChartRender = (ctx) => {
   const lowT = new Date(record.low.date + "T00:00:00Z");
   const lowG = main.append("g");
   lowG.append("circle").attr("r", 5).style("fill", ctx.ink(1)).style("stroke", "var(--surface)").attr("stroke-width", 2);
-  const lowL = lowG.append("text").attr("class", "lab").style("font-size", "11px").style("font-weight", 700).text(`Record low: ${record.low.extent} on ${d3.utcFormat("%-d %b %Y")(lowT)}`);
+  const lowL = lowG.append("text").attr("class", "lab").style("font-size", "11px").style("font-weight", 700).text(`Record low: ${f.short(record.low.extent)} on ${d3.utcFormat("%-d %b %Y")(lowT)}`);
   // context strip with the brush
   const cg = g.append("g");
-  cg.append("path").attr("d", d3.area<(typeof d)[number]>().x((p) => x2(p.t)).y0(y2(2)).y1((p) => y2(p.v))(d)).style("fill", ctx.ink(0)).style("opacity", 0.35);
+  cg.append("path").attr("d", d3.area<(typeof d)[number]>().x((p) => x2(p.t)).y0(y2(yd[0])).y1((p) => y2(p.v))(d)).style("fill", ctx.ink(0)).style("opacity", 0.35);
   cg.append("circle").attr("cx", x2(lowT)).attr("cy", y2(record.low.extent)).attr("r", 3).style("fill", ctx.ink(1));
   axisX(cg, x2, T + mainH + gap + ctxH + 4, 8, d3.utcFormat("%Y") as any);
   g.append("text").attr("x", L).attr("y", T + mainH + gap - 8).style("font-size", "10px").text("Drag across this strip to zoom; drag the window to pan");
@@ -45,7 +47,7 @@ const render: ChartRender = (ctx) => {
   const bG = cg.append("g").attr("class", "brush").call(brush);
   bG.selectAll(".selection").style("fill", ctx.ink(0)).style("fill-opacity", 0.2).style("stroke", ctx.ink(0));
   const summary = () => { const [a, b] = x.domain(), w = d.filter((p) => p.t >= a && p.t <= b); if (!w.length) return; const lo = w.reduce((m, p) => (p.v < m.v ? p : m)), hi = w.reduce((m, p) => (p.v > m.v ? p : m));
-    ctx.detail({ label: `${d3.utcFormat("%b %Y")(a)} to ${d3.utcFormat("%b %Y")(b)}`, value: `${lo.v} to ${hi.v} million km²`, note: `lowest ${d3.utcFormat("%-d %b %Y")(lo.t)}` }); };
+    ctx.detail({ label: `${d3.utcFormat("%b %Y")(a)} to ${d3.utcFormat("%b %Y")(b)}`, value: `${f.short(lo.v)} to ${f(hi.v)}`, note: `lowest ${d3.utcFormat("%-d %b %Y")(lo.t)}` }); };
   const zoomTo = (a: Date, b: Date, t: number) => { bG.transition().duration(t).call(brush.move as any, [x2(a), x2(b)]); x.domain([a, b]); redraw(t); summary(); };
   // hover the main chart: snap to the nearest day in the data
   const bis = d3.bisector((p: (typeof d)[number]) => p.t).center;
@@ -55,13 +57,14 @@ const render: ChartRender = (ctx) => {
   let last = -1;
   g.append("rect").attr("x", L).attr("y", T).attr("width", W - L - R).attr("height", mainH).style("fill", "transparent").style("cursor", "crosshair")
     .on("pointermove pointerdown", (e: PointerEvent) => { const i = bis(d, x.invert(d3.pointer(e, g.node())[0])), p = d[i]; hov.style("opacity", 1); hov.select("line").attr("x1", x(p.t)).attr("x2", x(p.t)); hov.select("circle").attr("cx", x(p.t)).attr("cy", y(p.v));
-      ctx.tip.show(`${d3.utcFormat("%-d %B %Y")(p.t)}<br><b>${p.v} million km²</b>`, e); ctx.detail({ label: d3.utcFormat("%-d %B %Y")(p.t), value: `${p.v} million km²`, note: `${(p.v - record.low.extent).toFixed(2)} above the record low` });
+      ctx.tip.show(`${d3.utcFormat("%-d %B %Y")(p.t)}<br><b>${f(p.v)}</b>`, e); ctx.detail({ label: d3.utcFormat("%-d %B %Y")(p.t), value: f(p.v), note: `${f(p.v - record.low.extent)} above the record low` });
       if (i !== last) { last = i; if (i % 3 === 0) ctx.sound.tick(); } })
     .on("pointerleave", () => { hov.style("opacity", 0); ctx.tip.hide(); last = -1; });
   // presets
   const yr = (y0: number, y1: number) => [new Date(Date.UTC(y0, 0, 1)), new Date(Date.UTC(y1, 0, 1))] as [Date, Date];
   ctx.button("All years", () => zoomTo(full[0], full[1], dur(ctx, 800)));
-  ctx.button("2012, the record low", () => { const [a, b] = yr(2012, 2013); zoomTo(a, b, dur(ctx, 800)); });
+  const lowY = lowT.getUTCFullYear();
+  ctx.button(`${lowY}, the record low`, () => { const [a, b] = yr(lowY, lowY + 1); zoomTo(a, b, dur(ctx, 800)); });
   ctx.button("The last 12 months", () => zoomTo(new Date(+full[1] - 365 * 864e5), full[1], dur(ctx, 800)));
   // Play: one year at a time
   const years = d3.range(full[0].getUTCFullYear() + 1, full[1].getUTCFullYear() + 1);

@@ -26,7 +26,9 @@
     {
       "name": "fromSun",
       "type": "number",
-      "description": "mean distance from the Sun, million km (for the Moon: from Earth)"
+      "description": "mean distance from the Sun, million km (for the Moon: from Earth)",
+      "unit": "million km",
+      "format": "decimal"
     }
   ],
   "interactions": [

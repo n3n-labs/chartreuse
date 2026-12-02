@@ -13,7 +13,7 @@
     { "name": "chapters", "type": "category", "description": "the chapter titles, in order" },
     { "name": "columns", "type": "text", "description": "the order of values in each sentence row" },
     { "name": "sentences[][0] chapter", "type": "id", "description": "the chapter it is in" },
-    { "name": "sentences[][1] words", "type": "number", "description": "its length in words" },
+    { "name": "sentences[][1] words", "type": "number", "description": "its length in words", "unit": "words", "format": "count" },
     { "name": "sentences[][2] text", "type": "text", "description": "its opening words" }
   ],
   "interactions": ["hover or tap a sentence to read its length and opening", "Play steps through the chapters and plays each one's long sentences as a melody"],

@@ -36,7 +36,9 @@
     {
       "name": "ha",
       "type": "number",
-      "description": "net change in forest area, hectares a year (negative is loss)"
+      "description": "net change in forest area, hectares a year (negative is loss)",
+      "unit": "hectares",
+      "format": "count"
     }
   ],
   "interactions": [
@@ -54,6 +56,12 @@
     "nature",
     "climate"
   ],
+  "hints": {
+    "sides": {
+      "gain": "Forest gained",
+      "loss": "Forest lost"
+    }
+  },
   "mobile": "desktop",
   "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
   "mobileChecked": "2026-12-02",

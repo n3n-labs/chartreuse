@@ -14,7 +14,7 @@
     { "name": "title", "type": "text", "description": "the book" },
     { "name": "author", "type": "text", "description": "the author, surname first" },
     { "name": "authorBorn", "type": "year", "description": "the author's birth year, sets the colour" },
-    { "name": "downloads", "type": "number", "description": "downloads in the last 30 days, sets the type size" },
+    { "name": "downloads", "type": "number", "description": "downloads in the last 30 days, sets the type size", "unit": "downloads", "format": "count" },
     { "name": "line", "type": "text", "description": "the novel's first sentence, from its text (long ones cut with …)" }
   ],
   "interactions": ["hover or tap a card for the book and its downloads", "click a card to hear its line read aloud", "Play reads the twelve lines aloud, most downloaded first"],

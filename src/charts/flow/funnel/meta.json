@@ -11,13 +11,13 @@
   "avoidWhen": ["items can skip or return to stages (use a Sankey or state transitions)", "stages are not nested subsets of each other", "you want to compare several funnels (use grouped bars)"],
   "fields": [
     { "name": "stages[].stage", "type": "category", "description": "the stage, in order" },
-    { "name": "stages[].count", "type": "number", "description": "signals that reached it" },
+    { "name": "stages[].count", "type": "number", "description": "signals that reached it", "unit": "signals", "format": "count" },
     { "name": "stages[].detail", "type": "text", "description": "what the stage means" },
     { "name": "stages[].lost", "type": "text", "description": "why the others dropped out before it" },
     { "name": "planets[].name", "type": "id", "description": "each planet that reached the last stage" },
-    { "name": "planets[].radius", "type": "number", "description": "radius, Earth = 1" },
-    { "name": "planets[].insolation", "type": "number", "description": "sunlight received, Earth = 1" },
-    { "name": "planets[].periodDays", "type": "number", "description": "length of its year, days" }
+    { "name": "planets[].radius", "type": "number", "description": "radius, Earth = 1", "unit": "× Earth", "format": "decimal", "fixed": true },
+    { "name": "planets[].insolation", "type": "number", "description": "sunlight received, Earth = 1", "unit": "× Earth", "format": "decimal", "fixed": true },
+    { "name": "planets[].periodDays", "type": "number", "description": "length of its year, days", "unit": "days", "format": "decimal", "fixed": true }
   ],
   "interactions": ["hover or tap a stage to read its count", "hover a planet to read its size, sunlight and year", "Play walks down the stages"],
   "motion": "The stages pour in one under the other, each narrower than the last; the ten survivors pop out at the bottom.",

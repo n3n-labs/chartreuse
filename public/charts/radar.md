@@ -21,13 +21,15 @@
 ## Fields (data.json)
 - `country` (category): the item; 'World' is drawn dashed as a reference
 - `year` (year): the year of the data
-- `coal` (number): share of electricity from coal, %
-- `gas` (number): share from gas, %
-- `oil` (number): share from oil, %
-- `nuclear` (number): share from nuclear, %
-- `hydro` (number): share from hydropower, %
-- `wind` (number): share from wind, %
-- `solar` (number): share from solar, %
+- `coal` (number, unit "%", format percent): share of electricity from coal, %
+- `gas` (number, unit "%", format percent): share from gas, %
+- `oil` (number, unit "%", format percent): share from oil, %
+- `nuclear` (number, unit "%", format percent): share from nuclear, %
+- `hydro` (number, unit "%", format percent): share from hydropower, %
+- `wind` (number, unit "%", format percent): share from wind, %
+- `solar` (number, unit "%", format percent): share from solar, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover a country in the list to bring its shape forward; click to pin it

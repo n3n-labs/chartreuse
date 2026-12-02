@@ -14,7 +14,7 @@ const SHORT = ["Physics", "Chemistry", "Medicine", "Literature", "Peace", "Econo
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, L = D.laureates.slice().sort((a, b) => a[1] - b[1] || a[2] - b[2]);
   const W = 600, H = 470, top = 64, floor = 384, bw = W / 6, r = 4.8, pad = 7;
-  const g = ctx.svg(W, H), { Engine, Bodies, Composite } = Matter;
+  const g = ctx.svg(W, H), { Engine, Bodies, Composite, Events } = Matter;
   const fill = (l: Laureate) => (l[3] === "w" ? ctx.ink(0) : l[3] === "o" ? ctx.ink(1) : ctx.rest);
 
   // the resting frame: each bin hex-packed in award order, oldest at the bottom
@@ -61,17 +61,27 @@ const render: ChartRender = (ctx) => {
     const wall = (x: number, y: number, w: number, h: number) => Bodies.rectangle(x, y, w, h, { isStatic: true, friction: 0.2 });
     Composite.add(e.world, [wall(W / 2, floor + 40, W + 40, 80), ...d3.range(7).map((i) => wall(i * bw, (top - 60 + floor) / 2, 8, floor - top + 60))]);
     const body: (Matter.Body | null)[] = L.map(() => null);
+    // sound: each ball's first touch is a settle (placed in stereo, duller as its bin fills); later knocks are light
+    // landings from the impact speed (at most one every 60 ms); a soft rolling texture while balls move
+    const idx = new Map<number, number>(), touched = new Uint8Array(L.length), per = d3.rollup(L, (v) => v.length, (l) => l[2]), got = new Map<number, number>();
+    let lastLand = -1e9;
+    Events.on(e, "collisionStart", (ev) => { const now = performance.now(); let v = 0, vx = W / 2;
+      for (const p of ev.pairs) for (const bd of [p.bodyA, p.bodyB]) { const i = idx.get(bd.id); if (i == null) continue;
+        if (!touched[i]) { touched[i] = 1; const bin = L[i][2], n = (got.get(bin) ?? 0) + 1; got.set(bin, n); ctx.sound.land(0.6, { x: bd.position.x / W, settle: true, fill: (n - 1) / (per.get(bin) ?? 1) }); continue; }
+        const s = Math.hypot(p.bodyA.velocity.x - p.bodyB.velocity.x, p.bodyA.velocity.y - p.bodyB.velocity.y); if (s > v) { v = s; vx = bd.position.x; } }
+      if (v > 1 && now - lastLand >= 60) { lastLand = now; ctx.sound.land(Math.min(1, v / 10), { x: vx / W }); } });
     dots.style("opacity", 0);
     let k = 0, calm = 0;
     const frame = () => {
       for (let s = 0; s < 6 && k < L.length; s++, k++) { const l = L[k], x0 = l[2] * bw + pad + r + rand() * (bw - 2 * pad - 2 * r);
-        const b = Bodies.circle(x0, top - 30 - rand() * 20, r, { restitution: 0.25, friction: 0.02, frictionAir: 0.012, slop: 0.02 }); body[k] = b; Composite.add(e.world, b); nodes[k].style.opacity = "1";
-        if (k % 40 === 0) { ctx.sound.plink(0.6); yr.text(`${l[1]}`); } }
+        const b = Bodies.circle(x0, top - 30 - rand() * 20, r, { restitution: 0.25, friction: 0.02, frictionAir: 0.012, slop: 0.02 }); body[k] = b; idx.set(b.id, k); Composite.add(e.world, b); nodes[k].style.opacity = "1";
+        if (k % 40 === 0) yr.text(`${l[1]}`); }
       Engine.update(e, 1000 / 60);
-      let moving = 0;
-      for (let i = 0; i < k; i++) { const b = body[i]!; if (b.isSleeping) continue; moving++; nodes[i].setAttribute("cx", b.position.x.toFixed(1)); nodes[i].setAttribute("cy", b.position.y.toFixed(1)); }
+      let moving = 0, sx = 0;
+      for (let i = 0; i < k; i++) { const b = body[i]!; if (b.isSleeping) continue; moving++; sx += b.position.x; nodes[i].setAttribute("cx", b.position.x.toFixed(1)); nodes[i].setAttribute("cy", b.position.y.toFixed(1)); }
+      if (moving) ctx.sound.roll(Math.min(1, moving / 30), sx / moving / W);
       calm = k === L.length && moving < 8 ? calm + 1 : 0;
-      if (calm > 30 || (k === L.length && moving === 0)) { yr.text(`${L[0][1]}–${L[L.length - 1][1]}`); ctx.sound.chime(); Engine.clear(e); eng = null; return; }
+      if (calm > 30 || (k === L.length && moving === 0)) { yr.text(`${L[0][1]}–${L[L.length - 1][1]}`); ctx.sound.done(); Engine.clear(e); eng = null; return; }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);

@@ -36,7 +36,9 @@
     {
       "name": "v",
       "type": "number",
-      "description": "renewables' share of electricity, %"
+      "description": "renewables' share of electricity, %",
+      "unit": "%",
+      "format": "percent"
     }
   ],
   "interactions": [

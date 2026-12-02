@@ -17,6 +17,9 @@
     "exact trends per country (use a line chart)",
     "still images or print"
   ],
+  "hints": {
+    "mark": 20
+  },
   "fields": [
     {
       "name": "years",
@@ -36,7 +39,9 @@
     {
       "name": "rows.v",
       "type": "number",
-      "description": "share of adults obese per year, %"
+      "description": "share of adults obese per year, %",
+      "unit": "%",
+      "format": "percent"
     }
   ],
   "interactions": [

@@ -21,7 +21,7 @@
 ## Fields (data.json)
 - `words` (category): the key words, in ink order
 - `hits.<word>[].at` (category): the letter or chapter it appears in
-- `hits.<word>[].pos` (number): how far through the book, 0 to 1
+- `hits.<word>[].pos` (number, unit "of the book", format decimal): how far through the book, 0 to 1
 - `hits.<word>[].left` (text): the words before
 - `hits.<word>[].word` (text): the word as written
 - `hits.<word>[].right` (text): the words after

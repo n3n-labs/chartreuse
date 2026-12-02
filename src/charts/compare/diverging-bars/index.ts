@@ -1,27 +1,30 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Row = { country: string; ha: number };
 type Data = { year: number; rows: Row[] };
 
 const SHORT: Record<string, string> = { "Democratic Republic of Congo": "DR Congo" };
-const mha = (v: number) => `${v > 0 ? "+" : "−"}${Math.abs(v / 1e6).toFixed(2)}m ha`;
-const kha = (v: number) => (Math.abs(v) >= 1e6 ? `${v > 0 ? "+" : "−"}${(Math.abs(v) / 1e6).toFixed(1)}m` : `${v > 0 ? "+" : "−"}${Math.round(Math.abs(v) / 1e3)}k`);
 
 const render: ChartRender = (ctx) => {
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
   const { rows } = ctx.data as Data;
   const d = rows.slice().sort((a, b) => b.ha - a.ha);
-  // phones (docs/mobile.md): a 340-wide drawing with more room for the end values
-  const narrow = ctx.width < 520, RH = 24, top = 40, W = narrow ? 340 : 600, H = top + d.length * RH + 28, g = ctx.svg(W, H);
-  const x = d3.scaleLinear().domain([d3.min(d, (r) => r.ha)! * (narrow ? 1.3 : 1.02), d3.max(d, (r) => r.ha)! * (narrow ? 1.6 : 1.14)]).range([18, W - 18]);
+  const f = num(ctx, "ha"), sg = (v: number) => `${v > 0 ? "+" : "−"}${f.short(Math.abs(v))}`;
+  const mha = (v: number) => `${v > 0 ? "+" : "−"}${f(Math.abs(v))}`;
+  // the side headings ("Forest gained", "Forest lost" for the example) come from meta.hints
+  const sides = hint<{ gain: string; loss: string }>(ctx, "sides") ?? { gain: "Gains", loss: "Losses" };
+  const RH = 24, top = 40, W = narrow ? 340 : 600, H = top + d.length * RH + 28, g = ctx.svg(W, H);
+  const hiV = d3.max(d, (r) => r.ha)!, padR = hiV > 0 ? sg(hiV).length * 6.2 + 8 : 0; // room for the biggest gain's value
+  const x = d3.scaleLinear().domain([Math.min(0, d3.min(d, (r) => r.ha)! * 1.02), Math.max(0, hiV)]).range([18, W - 18 - padR]);
   const x0 = x(0);
   // headers either side of zero
-  g.append("text").attr("class", "lab").attr("x", x0 + 8).attr("y", 16).style("font-size", "12px").style("font-weight", 700).style("fill", ctx.ink(2)).text("Forest gained →");
-  g.append("text").attr("class", "lab").attr("x", x0 - 8).attr("y", 16).attr("text-anchor", "end").style("font-size", "12px").style("font-weight", 700).style("fill", ctx.ink(1)).text("← Forest lost");
-  [-3e6, -2e6, -1e6, 1e6].filter((t) => x(t) > 18 && x(t) < W - 18).forEach((t) => {
+  g.append("text").attr("class", "lab").attr("x", x0 + 8).attr("y", 16).style("font-size", "12px").style("font-weight", 700).style("fill", ctx.ink(2)).text(`${sides.gain} →`);
+  g.append("text").attr("class", "lab").attr("x", x0 - 8).attr("y", 16).attr("text-anchor", "end").style("font-size", "12px").style("font-weight", 700).style("fill", ctx.ink(1)).text(`← ${sides.loss}`);
+  x.ticks(5).filter((t) => t !== 0).filter((t) => x(t) > 18 + sg(t).length * 3 && x(t) < W - 18 - sg(t).length * 3).forEach((t) => {
     g.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", top - 8).attr("y2", H - 22).style("stroke", "var(--grid)").attr("stroke-dasharray", "2 4");
-    g.append("text").attr("class", "v").attr("x", x(t)).attr("y", H - 8).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(`${t > 0 ? "+" : "−"}${Math.abs(t / 1e6)}m ha`);
+    g.append("text").attr("class", "v").attr("x", x(t)).attr("y", H - 8).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(sg(t));
   });
   g.append("line").attr("x1", x0).attr("x2", x0).attr("y1", top - 8).attr("y2", H - 22).style("stroke", "var(--muted)").attr("stroke-width", 1.2);
   // a hairline between gainers and losers
@@ -33,10 +36,10 @@ const render: ChartRender = (ctx) => {
   // names sit on the opposite side of zero; values at the bar's end
   row.append("text").attr("class", "lab").attr("x", (r) => (r.ha > 0 ? x0 - 8 : x0 + 8)).attr("y", RH / 2 + 4).attr("text-anchor", (r) => (r.ha > 0 ? "end" : "start")).style("font-size", "12px").text((r) => SHORT[r.country] ?? r.country);
   const val = row.append("text").attr("class", "v").attr("y", RH / 2 + 4).style("font-size", "10.5px")
-    .attr("x", (r) => (r.ha > 0 ? x(r.ha) + 5 : x(r.ha) - 5)).attr("text-anchor", (r) => (r.ha > 0 ? "start" : "end")).text((r) => kha(r.ha));
+    .attr("x", (r) => (r.ha > 0 ? x(r.ha) + 5 : x(r.ha) - 5)).attr("text-anchor", (r) => (r.ha > 0 ? "start" : "end")).text((r) => sg(r.ha));
   // Brazil's bar is long enough to carry its value inside
   val.filter((r) => x(r.ha) < 60).attr("x", (r) => x(r.ha) + 6).attr("text-anchor", "start").style("fill", "var(--surface)");
-  const info = (r: Row) => ({ label: r.country, value: `${mha(r.ha)} a year`, note: r.ha > 0 ? "net forest gain" : "net forest loss" });
+  const info = (r: Row) => ({ label: r.country, value: mha(r.ha), note: r.ha > 0 ? `net gain` : `net loss` });
   bind(ctx, row, info, (r) => d.indexOf(r));
   row.on("pointerenter.f", function () { row.style("opacity", 0.35); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));
   ctx.play(d.length, (i) => { row.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((r) => SHORT[r.country] ?? r.country));

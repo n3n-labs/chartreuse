@@ -12,10 +12,10 @@
   "fields": [
     { "name": "year", "type": "year", "description": "calendar year" },
     { "name": "quakes[].place", "type": "place", "description": "USGS place description" },
-    { "name": "quakes[].mag", "type": "number", "description": "magnitude" },
-    { "name": "quakes[].lon", "type": "number", "description": "longitude, degrees" },
-    { "name": "quakes[].lat", "type": "number", "description": "latitude, degrees" },
-    { "name": "quakes[].depth", "type": "number", "description": "depth, km" },
+    { "name": "quakes[].mag", "type": "number", "description": "magnitude", "unit": "magnitude", "format": "decimal" },
+    { "name": "quakes[].lon", "type": "number", "description": "longitude, degrees", "unit": "°", "format": "decimal", "fixed": true },
+    { "name": "quakes[].lat", "type": "number", "description": "latitude, degrees", "unit": "°", "format": "decimal", "fixed": true },
+    { "name": "quakes[].depth", "type": "number", "description": "depth, km", "unit": "km", "format": "count" },
     { "name": "quakes[].date", "type": "date", "description": "date, UTC" }
   ],
   "interactions": ["hover or tap a dot to read the place, magnitude, date and depth", "Play steps through the months"],

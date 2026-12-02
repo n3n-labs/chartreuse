@@ -22,10 +22,12 @@
 - `episodes[].type` (category): El Niño or La Niña
 - `episodes[].start` (date): first month of the episode (centre month of the first season)
 - `episodes[].end` (date): last month of the episode
-- `episodes[].seasons` (number): overlapping three-month seasons in the episode
-- `episodes[].peak` (number): the strongest Oceanic Niño Index value, °C
+- `episodes[].seasons` (number, unit "seasons", format count): overlapping three-month seasons in the episode
+- `episodes[].peak` (number, unit "°C", format decimal): the strongest Oceanic Niño Index value, °C
 - `episodes[].ongoing` (category): true when the episode was still running in the latest data
 - `last` (date): the latest month in the data
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read its dates, length and peak

@@ -20,8 +20,10 @@
 
 ## Fields (data.json)
 - `level` (category): the store of water
-- `km3` (number): volume, cubic kilometres; sets the ball's size
+- `km3` (number, unit "km³", format count): volume, cubic kilometres; sets the ball's size
 - `note` (text): how a total was made, where it is a sum
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a circle to read its volume and ball width

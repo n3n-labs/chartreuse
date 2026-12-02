@@ -23,7 +23,12 @@ export type Ratio = (typeof RATIOS)[number];
 export type MobileFit = "works" | "adapts" | "desktop";
 
 export type FieldType = "number" | "category" | "date" | "year" | "place" | "text" | "id";
-export type Field = { name: string; type: FieldType; description: string };
+export type NumberFormat = "percent" | "count" | "decimal" | "currency" | "compact";
+// unit: how a number field reads to people ("%", "people", "USD", "°C", "orders"); every number field has one. format: how
+// numbers print (fieldFmt in src/lib/fmt.ts). Both describe the example; a buyer's meta (or `render --unit/--format`) changes them.
+// fixed: a position or identifier (latitude, rank, row index), not an amount: data in another unit doesn't rescale it.
+// percentOnly: the chart only works for shares of a whole (0–100), so this field must stay format "percent".
+export type Field = { name: string; type: FieldType; description: string; unit?: string; format?: NumberFormat; fixed?: boolean; percentOnly?: boolean };
 
 export type ChartMeta = {
   id: string;                    // kebab-case, unique, the folder name
@@ -48,6 +53,7 @@ export type ChartMeta = {
   // phones and video formats (docs/mobile.md; required in the catalogue): works = reads on a 390px phone as drawn; adapts = draws
   // its own phone layout; desktop = best on a wider screen. ratios: the formats it passes at; bestRatio: the one it suits most
   mobile?: MobileFit; mobileNote?: string; mobileChecked?: string; ratios?: Ratio[]; bestRatio?: Ratio;
+  hints?: Record<string, number | string>; // optional design constants tied to the data (a reference line's value); charts skip them when absent
   annotations?: { kind: "underline" | "highlight" | "badge" | "arrow" | "callout" | "eyebrow"; on: string }[]; // what the chart marks with ctx.note, for agents
 };
 
@@ -81,6 +87,15 @@ export type ChartRender = (ctx: Ctx) => Cleanup;
 
 export type Sound = {
   on: boolean;
+  // roles (src/lib/soundsynth.ts): use these in new charts; the names below map onto them
+  appear: () => void;            // a chart or a group of marks comes in
+  highlight: (i?: number) => void; // a mark is picked or hovered (i picks the note)
+  step: () => void;              // one step of Play, a slider, a count-in
+  land: (intensity?: number, where?: { x?: number; fill?: number; settle?: boolean }) => void; // something lands or collides (0..1: impact speed); x 0..1 places it in stereo, settle = comes to rest, fill = how full that spot is
+  tap: (x?: number) => void;     // one small mark placed among many (waffle squares); x 0..1 across the chart
+  roll: (amount: number, x?: number) => void; // things are moving: call each frame (throttled), amount 0..1 of them moving
+  reveal: () => void;            // a hidden layer or an answer is shown
+  done: () => void;              // the motion finished, or a toggle was set
   pop: (i?: number) => void;     // hover a mark
   tick: () => void;              // a slider or a step
   chime: () => void;             // a toggle, a reveal

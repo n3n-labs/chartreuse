@@ -31,9 +31,15 @@
     {
       "name": "countries[].values",
       "type": "number",
-      "description": "% of people using the internet, one per year (null where missing)"
+      "description": "% of people using the internet, one per year (null where missing)",
+      "unit": "%",
+      "format": "percent"
     }
   ],
+  "hints": {
+    "refLine": 50,
+    "refLabel": "half the population online"
+  },
   "interactions": [
     "move across any panel to move a marker in every panel at that year",
     "hover a panel to read that country's value and when it passed half",
@@ -49,8 +55,8 @@
     "internet",
     "comparison"
   ],
-  "mobile": "works",
-  "mobileNote": "Reads on a 390px phone as drawn",
+  "mobile": "desktop",
+  "mobileNote": "1 label overlap on a phone",
   "mobileChecked": "2026-12-02",
   "ratios": [
     "16:9"

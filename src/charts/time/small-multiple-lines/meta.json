@@ -12,12 +12,13 @@
   "fields": [
     { "name": "years", "type": "year", "description": "the shared time axis" },
     { "name": "countries[].name", "type": "category", "description": "the country" },
-    { "name": "countries[].values", "type": "number", "description": "% of people using the internet, one per year (null where missing)" }
+    { "name": "countries[].values", "type": "number", "description": "% of people using the internet, one per year (null where missing)", "unit": "%", "format": "percent" }
   ],
+  "hints": { "refLine": 50, "refLabel": "half the population online" },
   "interactions": ["move across any panel to move a marker in every panel at that year", "hover a panel to read that country's value and when it passed half", "Play steps through the years"],
   "motion": "Each country's line draws on in turn, from the most connected to the least.",
   "sound": "A soft pop on a panel; a tick per year while playing.",
   "tags": ["small multiples", "trellis", "facets", "technology", "internet", "comparison"],
-  "mobile": "works", "mobileNote": "Reads on a 390px phone as drawn", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Individuals using the Internet (% of population), IT.NET.USER.ZS", "publisher": "World Bank, World Development Indicators (International Telecommunication Union)", "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS", "license": "CC BY 4.0", "retrieved": "2026-12-01" }
 }

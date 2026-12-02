@@ -22,7 +22,9 @@
 - `years` (year): the four years shown
 - `rows.id` (id): ISO 3166-1 numeric code
 - `rows.name` (place): the country
-- `rows.v` (number): share online in each year, % (null when missing)
+- `rows.v` (number, unit "%", format percent): share online in each year, % (null when missing)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a country to read all four years; it is ringed on every map

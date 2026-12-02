@@ -26,12 +26,16 @@
     {
       "name": "millionKm",
       "type": "number",
-      "description": "mean distance from the Sun, million km; sets how far down it sits"
+      "description": "mean distance from the Sun, million km; sets how far down it sits",
+      "unit": "million km",
+      "format": "decimal"
     },
     {
       "name": "diameterKm",
       "type": "number",
-      "description": "diameter, km; sets its true size in pixels"
+      "description": "diameter, km; sets its true size in pixels",
+      "unit": "km",
+      "format": "count"
     }
   ],
   "interactions": [

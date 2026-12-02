@@ -31,12 +31,16 @@
     {
       "name": "survived",
       "type": "number",
-      "description": "people who survived"
+      "description": "people who survived",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "died",
       "type": "number",
-      "description": "people who died"
+      "description": "people who died",
+      "unit": "people",
+      "format": "count"
     }
   ],
   "interactions": [
@@ -69,6 +73,17 @@
     "url": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/Titanic.html",
     "license": "Public domain (1912 inquiry figures)",
     "retrieved": "2026-12-01"
+  },
+  "hints": {
+    "groupNames": {
+      "1st": "First class",
+      "2nd": "Second class",
+      "3rd": "Third class"
+    },
+    "sexNames": {
+      "Female": "Women and girls",
+      "Male": "Men and boys"
+    }
   },
   "note": "The 1912 Board of Trade counts; later research revises some numbers slightly."
 }

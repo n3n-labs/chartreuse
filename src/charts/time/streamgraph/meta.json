@@ -11,11 +11,11 @@
   "avoidWhen": ["readers need exact totals (the baseline moves)", "values can be negative", "only two or three time points"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "poultry", "type": "number", "description": "poultry meat, million tonnes" },
-    { "name": "pig", "type": "number", "description": "pig meat, million tonnes" },
-    { "name": "beef", "type": "number", "description": "beef and buffalo meat, million tonnes" },
-    { "name": "sheepGoat", "type": "number", "description": "sheep and goat meat, million tonnes" },
-    { "name": "other", "type": "number", "description": "game, horse and camel meat, million tonnes" }
+    { "name": "poultry", "type": "number", "description": "poultry meat, million tonnes", "unit": "million tonnes", "format": "decimal" },
+    { "name": "pig", "type": "number", "description": "pig meat, million tonnes", "unit": "million tonnes", "format": "decimal" },
+    { "name": "beef", "type": "number", "description": "beef and buffalo meat, million tonnes", "unit": "million tonnes", "format": "decimal" },
+    { "name": "sheepGoat", "type": "number", "description": "sheep and goat meat, million tonnes", "unit": "million tonnes", "format": "decimal" },
+    { "name": "other", "type": "number", "description": "game, horse and camel meat, million tonnes", "unit": "million tonnes", "format": "decimal" }
   ],
   "interactions": ["hover a stream to read its tonnes and share in any year", "Play sweeps a line through the years and names the leader"],
   "motion": "The streams swell outward from the centre line one after another; labels fade in once they settle.",

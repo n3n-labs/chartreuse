@@ -31,7 +31,9 @@
     {
       "name": "women",
       "type": "number",
-      "description": "share of members of parliament (lower or single house) who are women, %"
+      "description": "share of members of parliament (lower or single house) who are women, %",
+      "unit": "%",
+      "format": "percent"
     }
   ],
   "interactions": [
@@ -51,6 +53,10 @@
     "gender",
     "playful"
   ],
+  "hints": {
+    "surface": 50,
+    "surfaceLabel": "Parity"
+  },
   "mobile": "desktop",
   "mobileNote": "13 labels overlap on a phone",
   "mobileChecked": "2026-12-02",

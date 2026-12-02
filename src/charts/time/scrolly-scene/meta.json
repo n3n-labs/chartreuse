@@ -11,7 +11,7 @@
   "avoidWhen": ["readers need to compare beats side by side (use small multiples)", "the story fits one annotation", "the page is printed or exported as a still"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "objects", "type": "number", "description": "objects launched into Earth orbit or beyond that year" }
+    { "name": "objects", "type": "number", "description": "objects launched into Earth orbit or beyond that year", "unit": "objects", "format": "count" }
   ],
   "interactions": ["scroll the caption box to move through the scenes", "Play steps through the scenes", "hover or tap a bar to read its year"],
   "motion": "Bars light up for each scene's years, and the vertical scale rescales smoothly when the numbers outgrow it.",

@@ -21,8 +21,10 @@
 ## Fields (data.json)
 - `continents[].name` (category): the continent
 - `continents[].children[].name` (place): a country, or the rest of the continent
-- `continents[].children[].mix` (number): electricity by source (Coal, Gas, Hydro, Nuclear, Wind and solar, Other), TWh
+- `continents[].children[].mix` (number, unit "TWh", format count): electricity by source (Coal, Gas, Hydro, Nuclear, Wind and solar, Other), TWh
 - `year` (year): the year measured
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a box to read its TWh and shares

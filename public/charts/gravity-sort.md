@@ -20,7 +20,9 @@
 
 ## Fields (data.json)
 - `body` (category): planet, moon or dwarf planet
-- `gravity` (number): surface gravity, m/s²
+- `gravity` (number, unit "m/s²", format decimal): surface gravity, m/s²
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a ball to read its gravity and how long a 10 m drop takes

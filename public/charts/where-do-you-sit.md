@@ -21,7 +21,9 @@
 ## Fields (data.json)
 - `year` (year): the year of the supply figures
 - `countries[].country` (place): the country
-- `countries[].kg` (number): meat supplied for food per person per year, kg
+- `countries[].kg` (number, unit "kg", format decimal): meat supplied for food per person per year, kg
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag the slider to set your grams of meat a week

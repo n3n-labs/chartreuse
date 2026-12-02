@@ -31,7 +31,7 @@
     {
       "name": "routes.rank",
       "type": "number",
-      "description": "rank within its list"
+      "description": "rank within its list", "unit": "rank", "format": "count", "fixed": true
     },
     {
       "name": "routes.a",
@@ -46,7 +46,7 @@
     {
       "name": "routes.seats",
       "type": "number",
-      "description": "scheduled seats both ways, 2025"
+      "description": "scheduled seats both ways, 2025", "unit": "seats", "format": "count"
     }
   ],
   "interactions": [

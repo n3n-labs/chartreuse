@@ -31,7 +31,9 @@
     {
       "name": "value",
       "type": "number",
-      "description": "a genus's number of living species"
+      "description": "a genus's number of living species",
+      "unit": "species",
+      "format": "count"
     },
     {
       "name": "example",
@@ -44,6 +46,10 @@
       "description": "the taxa below"
     }
   ],
+  "hints": {
+    "leafNoun": "genera",
+    "groupNames": "Caniformia=dog-like (Caniformia); Feliformia=cat-like (Feliformia)"
+  },
   "interactions": [
     "hover or tap a genus to read its species count and an example",
     "hover a family's dot or band to light its genera",

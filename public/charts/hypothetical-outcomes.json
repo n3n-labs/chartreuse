@@ -31,7 +31,9 @@
     {
       "name": "tmax",
       "type": "number",
-      "description": "the day's maximum temperature, °C"
+      "description": "the day's maximum temperature, °C",
+      "unit": "°C",
+      "format": "decimal"
     }
   ],
   "interactions": [

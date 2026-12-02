@@ -31,12 +31,16 @@
     {
       "name": "gdp",
       "type": "number",
-      "description": "GDP per person, international $ at 2021 prices (PPP)"
+      "description": "GDP per person, international $ at 2021 prices (PPP)",
+      "unit": "USD",
+      "format": "currency"
     },
     {
       "name": "co2",
       "type": "number",
-      "description": "fossil and industry CO2 emissions per person, tonnes"
+      "description": "fossil and industry CO2 emissions per person, tonnes",
+      "unit": "tonnes",
+      "format": "count"
     }
   ],
   "interactions": [

@@ -20,15 +20,17 @@
 
 ## Fields (data.json)
 - `body` (category): the planet or dwarf planet
-- `distance` (number): mean distance from the Sun, million km
-- `diameter` (number): equatorial diameter, km
-- `mass` (number): mass, 10^24 kg
-- `density` (number): mean density, kg/m3
-- `gravity` (number): surface gravity, m/s2
-- `dayHours` (number): length of a day (sunrise to sunrise), hours
-- `yearDays` (number): orbital period, Earth days
-- `temp` (number): mean temperature, °C
-- `moons` (number): number of known moons
+- `distance` (number, unit "million km", format decimal): mean distance from the Sun, million km
+- `diameter` (number, unit "km", format count): equatorial diameter, km
+- `mass` (number, unit "× 10²⁴ kg", format decimal): mass, 10^24 kg
+- `density` (number, unit "kg/m³", format count): mean density, kg/m3
+- `gravity` (number, unit "m/s²", format decimal): surface gravity, m/s2
+- `dayHours` (number, unit "hours", format decimal): length of a day (sunrise to sunrise), hours
+- `yearDays` (number, unit "days", format decimal): orbital period, Earth days
+- `temp` (number, unit "°C", format decimal): mean temperature, °C
+- `moons` (number, unit "moons", format count): number of known moons
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a line or a name to read that world

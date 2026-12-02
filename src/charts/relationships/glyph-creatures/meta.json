@@ -11,11 +11,11 @@
   "avoidWhen": ["readers need to compare one measure precisely (use bars)", "many items (glyphs get hard to scan)", "the mapping of parts to measures would feel arbitrary or silly for the topic"],
   "fields": [
     { "name": "body", "type": "category", "description": "planet or dwarf planet" },
-    { "name": "diameterKm", "type": "number", "description": "diameter, km" },
-    { "name": "moons", "type": "number", "description": "number of known moons" },
-    { "name": "dayHours", "type": "number", "description": "length of a solar day, hours" },
-    { "name": "meanTempC", "type": "number", "description": "mean temperature, °C" },
-    { "name": "distanceFromSunMillionKm", "type": "number", "description": "mean distance from the Sun, million km" },
+    { "name": "diameterKm", "type": "number", "description": "diameter, km", "unit": "km", "format": "count" },
+    { "name": "moons", "type": "number", "description": "number of known moons", "unit": "moons", "format": "count" },
+    { "name": "dayHours", "type": "number", "description": "length of a solar day, hours", "unit": "hours", "format": "decimal" },
+    { "name": "meanTempC", "type": "number", "description": "mean temperature, °C", "unit": "°C", "format": "decimal" },
+    { "name": "distanceFromSunMillionKm", "type": "number", "description": "mean distance from the Sun, million km", "unit": "million km", "format": "decimal" },
     { "name": "rings", "type": "category", "description": "whether it has a ring system" }
   ],
   "interactions": ["hover or tap a creature to read its numbers; it wiggles", "Play visits each world from the Sun outwards"],

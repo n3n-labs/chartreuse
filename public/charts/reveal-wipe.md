@@ -21,7 +21,9 @@
 ## Fields (data.json)
 - `year` (year): the year of the estimate
 - `fates[].fate` (category): what happened to the waste
-- `fates[].tonnes` (number): tonnes of plastic waste
+- `fates[].tonnes` (number, unit "tonnes", format count): tonnes of plastic waste
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - drag the curtain handle to wipe

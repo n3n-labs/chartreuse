@@ -20,12 +20,14 @@
 
 ## Fields (data.json)
 - `country` (place): country
-- `happiness` (number): average life evaluation, 0 to 10 (Cantril ladder)
+- `happiness` (number, unit "points (0–10)", format decimal): average life evaluation, 0 to 10 (Cantril ladder)
 - `happinessYear` (year): year of the happiness score
-- `lifeExpectancy` (number): life expectancy at birth, years
+- `lifeExpectancy` (number, unit "years", format decimal): life expectancy at birth, years
 - `lifeYear` (year): year of the life expectancy
-- `gdpPerCapita` (number): GDP per person, international $ at 2021 prices (PPP)
+- `gdpPerCapita` (number, unit "USD", format currency): GDP per person, international $ at 2021 prices (PPP)
 - `gdpYear` (year): year of GDP per person
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - sort the faces by happiness, life expectancy or income

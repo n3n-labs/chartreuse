@@ -31,9 +31,14 @@
     {
       "name": "countries[].gdp",
       "type": "number",
-      "description": "GDP in current US dollars, billions, one per year; the rank is computed from it"
+      "description": "GDP in current US dollars, billions, one per year; the rank is computed from it",
+      "unit": "billion USD",
+      "format": "count"
     }
   ],
+  "hints": {
+    "watch": "China, India"
+  },
   "interactions": [
     "hover a line to light it and read its start and end rank",
     "hover a dot for that year's rank and GDP",

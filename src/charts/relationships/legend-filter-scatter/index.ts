@@ -10,12 +10,15 @@ const render: ChartRender = (ctx) => {
   const D = ctx.data as Data;
   const pts = D.rows.map(([name, m, period, mass, year]) => ({ name, m, period, mass, year }));
   const W = 600, H = 420, M = { t: 24, r: 14, b: 40, l: 46 }, g = ctx.svg(W, H);
-  const x = d3.scaleLog().domain([0.05, 1e9]).range([M.l, W - M.r]).clamp(true);
-  const y = d3.scaleLog().domain([0.01, 3e4]).range([H - M.b, M.t]).clamp(true);
-  const gx = [1, 100, 1e4, 1e6, 1e8], gy = [0.01, 0.1, 1, 10, 100, 1000, 1e4];
+  // log axes over the data's own range (positive values), with the yardsticks kept in view
+  const ext = (vs: number[]) => { const p = vs.filter((v) => v > 0); return [(d3.min(p) ?? 1) / 2, (d3.max(p) ?? 10) * 2] as [number, number]; };
+  const x = d3.scaleLog().domain(ext([...pts.map((p) => p.period), ...REF.map((r) => r.period)])).range([M.l, W - M.r]).clamp(true);
+  const y = d3.scaleLog().domain(ext([...pts.map((p) => p.mass), ...REF.map((r) => r.mass)])).range([H - M.b, M.t]).clamp(true);
+  const pow = (s: typeof x, every: number) => { const [a, b] = s.domain(), t = d3.range(Math.ceil(Math.log10(a)), Math.floor(Math.log10(b)) + 1).map((e) => 10 ** e); const k = Math.max(every, Math.ceil(t.length / 7)); return t.filter((_v, i) => i % k === 0); };
+  const gx = pow(x, 2), gy = pow(y, 1);
   g.append("g").selectAll("line").data(gy).join("line").attr("x1", M.l).attr("x2", W - M.r).attr("y1", (v) => y(v)).attr("y2", (v) => y(v)).style("stroke", "var(--grid)");
   g.append("g").selectAll("text").data(gy).join("text").attr("class", "v").attr("x", M.l - 6).attr("y", (v) => y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text((v) => (v < 1 ? `${v}` : d3.format("~s")(v)));
-  g.append("g").selectAll("text").data(gx).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", H - M.b + 16).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => d3.format("~s")(v));
+  g.append("g").selectAll("text").data(gx).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", H - M.b + 16).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => (v < 1 ? `${v}` : d3.format("~s")(v)));
   g.append("text").attr("x", W - M.r).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text("days to go once round its star (log) →");
   g.append("text").attr("x", 6).attr("y", 12).style("font-size", "11px").text("↑ mass, Earths (log)");
   // rare methods drawn last so they sit on top of the transit crowd

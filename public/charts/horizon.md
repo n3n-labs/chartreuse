@@ -22,7 +22,9 @@
 - `years` (year): the shared time axis
 - `bands[].key` (category): the latitude band, as named by NASA
 - `bands[].name` (category): a plain name for the band
-- `bands[].values` (number): temperature anomaly, °C, one per year
+- `bands[].values` (number, unit "°C", format decimal): temperature anomaly, °C, one per year
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - move across any row to read every band's anomaly in that year

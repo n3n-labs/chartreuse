@@ -1,13 +1,16 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type F = { food: string; kgCO2e: number };
 const PAIRS: [string, string][] = [["Dark Chocolate", "Poultry Meat"], ["Pig Meat", "Cheese"], ["Fish (farmed)", "Coffee"], ["Tofu", "Rice"], ["Milk", "Soy milk"], ["Bananas", "Tomatoes"], ["Rice", "Eggs"]];
 
 const render: ChartRender = (ctx) => {
   const all = (ctx.data as F[]).slice().sort((a, b) => a.kgCO2e - b.kgCO2e), by = new Map(all.map((f) => [f.food, f]));
-  const pairs = PAIRS.filter(([a, b]) => by.has(a) && by.has(b)).map(([a, b]) => [by.get(a)!, by.get(b)!] as [F, F]);
+  let pairs = PAIRS.filter(([a, b]) => by.has(a) && by.has(b)).map(([a, b]) => [by.get(a)!, by.get(b)!] as [F, F]);
+  // other data: seven pairs spread across the range, a few places apart so they are close enough to be a real question
+  if (!pairs.length && all.length > 1) pairs = d3.range(Math.min(7, all.length - 1)).map((i) => { const n = all.length, a = (i * 5) % n, b = (a + Math.min(3, n - 1)) % n; return (i % 2 ? [all[a], all[b]] : [all[b], all[a]]) as [F, F]; });
+  const f = num(ctx, "kgCO2e");
   const W = 600, H = 360, g = ctx.svg(W, H), CW = 250, CH = 170, CY = 50, gap = W - 2 * CW - 40;
   const q = g.append("text").attr("class", "lab").attr("x", 20).attr("y", 24).style("font-size", "14px").style("font-weight", 600).style("fill", "var(--fg)");
   const scoreT = g.append("text").attr("class", "v").attr("x", W - 20).attr("y", 24).attr("text-anchor", "end").style("font-size", "12px");
@@ -21,19 +24,21 @@ const render: ChartRender = (ctx) => {
   const mark = cards.append("text").attr("class", "lab").attr("x", CW / 2).attr("y", CH - 16).attr("text-anchor", "middle").style("font-size", "12px").style("font-weight", 600);
   g.append("text").attr("class", "big").attr("x", W / 2).attr("y", CY + CH / 2 + 8).attr("text-anchor", "middle").style("font-size", "18px").style("fill", "var(--muted)").text("or");
   const why = g.append("text").attr("class", "lab").attr("x", W / 2).attr("y", CY + CH + 28).attr("text-anchor", "middle").style("font-size", "13px");
-  // the strip: every food on a log scale
-  const SY = 310, x = d3.scaleLog().domain([0.3, 120]).range([30, W - 30]);
+  // the strip: every item on a log scale, its range and 1-2-5 ticks from the data
+  const pos = all.map((r) => r.kgCO2e).filter((v) => v > 0), lo = (d3.min(pos) ?? 1) * 0.7, hi = (d3.max(pos) ?? 10) * 1.2;
+  const SY = 310, x = d3.scaleLog().domain([lo, hi]).range([30, W - 30]).clamp(true);
   g.append("line").attr("x1", 30).attr("x2", W - 30).attr("y1", SY).attr("y2", SY).style("stroke", "var(--grid)").attr("stroke-width", 2);
-  [0.5, 1, 2, 5, 10, 20, 50, 100].forEach((v) => g.append("text").attr("class", "v").attr("x", x(v)).attr("y", SY + 22).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(v));
-  g.append("text").attr("class", "lab").attr("x", 30).attr("y", SY + 40).style("font-size", "10px").style("fill", "var(--muted)").text("kg CO2e per kg of food, log scale; each dot is one of 38 foods");
+  const tks = d3.range(Math.floor(Math.log10(lo)), Math.ceil(Math.log10(hi)) + 1).flatMap((e) => [1, 2, 5].map((m) => m * 10 ** e)).filter((v) => v >= lo && v <= hi);
+  tks.forEach((v) => g.append("text").attr("class", "v").attr("x", x(v)).attr("y", SY + 22).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(f.short(v)));
+  g.append("text").attr("class", "lab").attr("x", 30).attr("y", SY + 40).style("font-size", "10px").style("fill", "var(--muted)").text(`${f.word ? f.word + ", " : ""}log scale; each dot is one of ${all.length}`);
   const dots = g.append("g").selectAll("circle").data(all).join("circle").attr("cx", (f) => x(f.kgCO2e)).attr("cy", SY).attr("r", 5).style("fill", ctx.rest).style("stroke", "var(--surface)");
-  bind(ctx, dots, (f) => ({ label: f.food, value: `${f.kgCO2e} kg CO2e per kg` }), (f) => all.indexOf(f) % 8);
+  bind(ctx, dots, (r) => ({ label: r.food, value: f(r.kgCO2e) }), (r) => all.indexOf(r) % 8);
   const tags = g.append("g").selectAll("text").data([0, 1]).join("text").attr("class", "lab").attr("text-anchor", "middle").style("font-size", "11px").style("font-weight", 700).style("fill", (i) => ctx.ink(i));
-  const top = 100, h = d3.scaleSqrt().domain([0, top]).range([0, CH]);
+  const top = d3.max(all, (r) => r.kgCO2e) || 1, h = d3.scaleSqrt().domain([0, top]).range([0, CH]).clamp(true);
   let qi = 0, answered = false, score = 0, tries = 0;
   const ask = (i: number) => {
     qi = i; answered = false; const [a, b] = pairs[i];
-    q.text(`${i + 1} of ${pairs.length}: which has the bigger footprint per kilo?`); scoreT.text(tries ? `${score} / ${tries} right` : "");
+    q.text(`${i + 1} of ${pairs.length}: ${hint<string>(ctx, "question") ?? "which is bigger?"}`); scoreT.text(tries ? `${score} / ${tries} right` : "");
     name.text((k) => (k ? b : a).food); val.text(""); mark.text("tap to choose"); why.text("");
     fillR.interrupt().attr("y", CH).attr("height", 0); face.style("stroke", "var(--line)");
     dots.style("fill", ctx.rest).attr("r", 5); tags.text("");
@@ -43,17 +48,17 @@ const render: ChartRender = (ctx) => {
     if (pick != null) { tries++; if (right) score++; if (!quiet) right ? ctx.sound.chime() : ctx.sound.pop(0); }
     scoreT.text(tries ? `${score} / ${tries} right` : "");
     fillR.transition().duration(dur(ctx, 800)).ease(d3.easeCubicOut).attr("y", (k) => CH - h(p[k].kgCO2e)).attr("height", (k) => h(p[k].kgCO2e));
-    val.text((k) => `${p[k].kgCO2e} kg CO2e`);
+    val.text((k) => f(p[k].kgCO2e));
     mark.text((k) => (k === big ? (pick == null ? "bigger" : right ? "bigger: you got it" : "bigger") : pick === k ? "your pick" : ""));
     face.style("stroke", (k) => (k === big ? ctx.ink(k) : "var(--line)"));
     const ratio = p[big].kgCO2e / p[1 - big].kgCO2e;
-    why.text(ratio < 1.15 ? `Almost a tie: ${p[big].food} is only ${Math.round((ratio - 1) * 100)}% higher` : `${p[big].food} emits ${ratio.toFixed(1)}× as much per kilo as ${p[1 - big].food.toLowerCase()}`);
+    why.text(ratio < 1.15 ? `Almost a tie: ${p[big].food} is only ${ratio.toFixed(2)}× ${p[1 - big].food.toLowerCase()}` : `${p[big].food} is ${ratio.toFixed(1)}× ${p[1 - big].food.toLowerCase()}`);
     dots.style("fill", (f) => (f === p[0] ? ctx.ink(0) : f === p[1] ? ctx.ink(1) : ctx.rest)).attr("r", (f) => (f === p[0] || f === p[1] ? 7 : 5));
     dots.filter((f) => f === p[0] || f === p[1]).raise();
     const xa = x(p[0].kgCO2e), xb = x(p[1].kgCO2e), close = Math.abs(xa - xb) < 90;
     tags.text((k) => p[k].food).attr("x", (k) => x(p[k].kgCO2e)).attr("y", (k) => (close && k === 1 ? SY + 0 - 26 : SY - 13)).attr("dy", (k) => (close && k === 1 ? 0 : 0));
     if (close) tags.attr("y", (k) => (k === 0 ? SY - 13 : SY - 28));
-    ctx.detail({ label: `${p[big].food} vs ${p[1 - big].food}`, value: `${p[big].kgCO2e} vs ${p[1 - big].kgCO2e} kg CO2e per kg`, note: pick == null ? undefined : right ? "Right" : "Not this time" });
+    ctx.detail({ label: `${p[big].food} vs ${p[1 - big].food}`, value: `${f.short(p[big].kgCO2e)} vs ${f(p[1 - big].kgCO2e)}`, note: pick == null ? undefined : right ? "Right" : "Not this time" });
   };
   cards.on("click", (_e, k) => reveal(k)).on("pointerenter", function (_e, k) { if (!answered) { d3.select(this).select("rect").style("stroke", ctx.ink(k)); ctx.sound.pop(k * 4); } })
     .on("pointerleave", function () { if (!answered) d3.select(this).select("rect").style("stroke", "var(--line)"); });

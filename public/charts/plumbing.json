@@ -31,24 +31,37 @@
     {
       "name": "regions[].mismanaged",
       "type": "number",
-      "description": "littered or mismanaged, million tonnes"
+      "description": "littered or mismanaged, million tonnes",
+      "unit": "million tonnes",
+      "format": "decimal"
     },
     {
       "name": "regions[].landfilled",
       "type": "number",
-      "description": "sent to landfill, million tonnes"
+      "description": "sent to landfill, million tonnes",
+      "unit": "million tonnes",
+      "format": "decimal"
     },
     {
       "name": "regions[].incinerated",
       "type": "number",
-      "description": "incinerated, million tonnes"
+      "description": "incinerated, million tonnes",
+      "unit": "million tonnes",
+      "format": "decimal"
     },
     {
       "name": "regions[].recycled",
       "type": "number",
-      "description": "recycled, million tonnes"
+      "description": "recycled, million tonnes",
+      "unit": "million tonnes",
+      "format": "decimal"
     }
   ],
+  "hints": {
+    "names": "Recycled; Landfilled; Burned; Leaked",
+    "verbs": "comes out of the end as recycled plastic; drains into managed landfill; goes up the chimney in incinerators; leaks out: littered, dumped or burned in the open",
+    "what": "plastic waste"
+  },
   "interactions": [
     "hover or tap a pipe, a drip or the smoke to read its tonnes and share",
     "Play runs the pipe for each region in turn"

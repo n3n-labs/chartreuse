@@ -11,9 +11,9 @@
   "avoidWhen": ["the rate is uneven and the average would mislead", "readers need the totals, not the speed", "the page is a still image or printed"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year the rates come from" },
-    { "name": "births", "type": "number", "description": "babies born in the world that year" },
-    { "name": "deaths", "type": "number", "description": "deaths in the world that year" },
-    { "name": "history", "type": "number", "description": "births and deaths by decade since 1950, for the small chart" }
+    { "name": "births", "type": "number", "description": "babies born in the world that year", "unit": "people", "format": "count" },
+    { "name": "deaths", "type": "number", "description": "deaths in the world that year", "unit": "people", "format": "count" },
+    { "name": "history", "type": "number", "description": "births and deaths by decade since 1950, for the small chart", "unit": "people", "format": "count" }
   ],
   "interactions": ["watch the counters", "Restart sets them back to zero", "hover or tap the small chart's points to read a year"],
   "motion": "A dot pops in for every birth and every death at the real average rate; the small chart draws on once.",

@@ -20,11 +20,13 @@
 
 ## Fields (data.json)
 - `date` (date): publication date
-- `value` (number): the measured Hubble constant, km/s/Mpc
-- `lo` (number): value minus its reported uncertainty
-- `hi` (number): value plus its reported uncertainty
+- `value` (number, unit "km/s/Mpc", format decimal): the measured Hubble constant, km/s/Mpc
+- `lo` (number, unit "km/s/Mpc", format decimal): value minus its reported uncertainty
+- `hi` (number, unit "km/s/Mpc", format decimal): value plus its reported uncertainty
 - `observer` (text): the team or instrument
 - `group` (category): the kind of method, sets the colour
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row for the team, value and range

@@ -11,7 +11,7 @@
   "avoidWhen": ["the value changes continuously (use a plain line)", "there are hundreds of tiny changes", "you want to compare many series"],
   "fields": [
     { "name": "steps[].date", "type": "date", "description": "the day a new rate took effect" },
-    { "name": "steps[].wage", "type": "number", "description": "the rate, US dollars per hour" },
+    { "name": "steps[].wage", "type": "number", "description": "the rate, US dollars per hour", "unit": "USD per hour", "format": "decimal" },
     { "name": "last", "type": "date", "description": "the last month in the source, where the line ends" }
   ],
   "interactions": ["hover or tap a stretch to read the rate, the rise and how long it held", "Play steps through every change"],

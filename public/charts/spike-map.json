@@ -31,22 +31,32 @@
     {
       "name": "p2025",
       "type": "number",
-      "description": "1 July 2025 estimate, people"
+      "description": "1 July 2025 estimate, people",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "p2020",
       "type": "number",
-      "description": "2020 census, people"
+      "description": "2020 census, people",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "lat",
       "type": "number",
-      "description": "latitude"
+      "description": "latitude",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
     },
     {
       "name": "lon",
       "type": "number",
-      "description": "longitude"
+      "description": "longitude",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
     }
   ],
   "interactions": [

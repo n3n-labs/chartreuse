@@ -26,17 +26,23 @@
     {
       "name": "women",
       "type": "number",
-      "description": "prizes to women that decade"
+      "description": "prizes to women that decade",
+      "unit": "prizes",
+      "format": "count"
     },
     {
       "name": "prizes",
       "type": "number",
-      "description": "prizes to people that decade"
+      "description": "prizes to people that decade",
+      "unit": "prizes",
+      "format": "count"
     },
     {
       "name": "all",
       "type": "number",
-      "description": "the same two counts over every year"
+      "description": "the same two counts over every year",
+      "unit": "prizes",
+      "format": "count"
     },
     {
       "name": "through",
@@ -75,6 +81,9 @@
     "url": "https://www.nobelprize.org/about/developer-zone-2/",
     "license": "CC0 1.0",
     "retrieved": "2026-12-01"
+  },
+  "hints": {
+    "from": 1901
   },
   "note": "Counts prizes to people (organisations left out); shares are rounded to whole figures. The 2020s run to 2026."
 }

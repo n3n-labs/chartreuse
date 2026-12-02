@@ -20,8 +20,10 @@
 
 ## Fields (data.json)
 - `year` (year): the step; points are joined in this order
-- `ppm` (number): annual mean CO2 at Mauna Loa, parts per million
-- `anomaly` (number): global mean near-surface temperature vs 1861–1890, °C
+- `ppm` (number, unit "ppm", format decimal): annual mean CO2 at Mauna Loa, parts per million
+- `anomaly` (number, unit "°C", format decimal): global mean near-surface temperature vs 1861–1890, °C
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a year to read both measures

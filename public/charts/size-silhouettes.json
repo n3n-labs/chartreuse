@@ -21,7 +21,10 @@
     {
       "name": "rank",
       "type": "number",
-      "description": "rank by height"
+      "description": "rank by height",
+      "unit": "rank",
+      "format": "count",
+      "fixed": true
     },
     {
       "name": "building",
@@ -31,12 +34,16 @@
     {
       "name": "metres",
       "type": "number",
-      "description": "architectural height, metres; sets the tower's height"
+      "description": "architectural height, metres; sets the tower's height",
+      "unit": "m",
+      "format": "count"
     },
     {
       "name": "floors",
       "type": "number",
-      "description": "floors above ground"
+      "description": "floors above ground",
+      "unit": "floors",
+      "format": "count"
     },
     {
       "name": "city",

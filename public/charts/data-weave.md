@@ -20,7 +20,9 @@
 
 ## Fields (data.json)
 - `year` (year): the year (one upright thread)
-- `months` (number): the 12 monthly anomalies, January to December, °C against 1951 to 1980
+- `months` (number, unit "°C", format decimal): the 12 monthly anomalies, January to December, °C against 1951 to 1980
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a crossing to read that month

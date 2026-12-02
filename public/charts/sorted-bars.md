@@ -20,7 +20,9 @@
 
 ## Fields (data.json)
 - `country` (category): the item; "World" is drawn as the reference bar
-- `share` (number): share of electricity from renewables, %
+- `share` (number, unit "%", format percent): share of electricity from renewables, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read its share against the world average

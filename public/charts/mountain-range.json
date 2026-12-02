@@ -26,7 +26,9 @@
     {
       "name": "sunspots",
       "type": "number",
-      "description": "mean of that year's monthly sunspot numbers"
+      "description": "mean of that year's monthly sunspot numbers",
+      "unit": "sunspots",
+      "format": "decimal"
     }
   ],
   "interactions": [

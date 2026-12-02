@@ -21,8 +21,11 @@
 ## Fields (data.json)
 - `country` (place): the country, or the rest of a continent folded together
 - `continent` (category): the group that sets the shade
-- `tonnes` (number): CO₂ emitted, tonnes
-- `count` (number): how many countries a folded tile holds
+- `tonnes` (number, unit "tonnes", format count): CO₂ emitted, tonnes
+- `world` (number, unit "tonnes", format count): the world total the shares are of
+- `count` (number, unit "countries", format count): how many countries a folded tile holds
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a tile to read its emissions and share

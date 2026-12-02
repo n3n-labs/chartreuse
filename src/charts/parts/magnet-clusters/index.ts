@@ -1,17 +1,17 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Data = { groups: string[]; countries: [string, number, number][]; year: number };
 type N = { name: string; gi: number; pop: number; r: number; x: number; y: number; vx?: number; vy?: number };
 
 const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909)), ((s ^= s >>> 16) >>> 0) / 4294967296);
-const people = (v: number) => (v >= 1e9 ? `${(v / 1e9).toFixed(2)} billion` : v >= 1e6 ? `${(v / 1e6).toFixed(1)} million` : d3.format(",")(v));
 
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, G = D.groups, rand = rng(5);
   const W = 600, H = 420, cy = 232, col = W / G.length, mx = (i: number) => col * i + col / 2;
-  const total = d3.sum(D.countries, (c) => c[2]);
+  const total = d3.sum(D.countries, (c) => c[2]), f = num(ctx, "countries[][2]"), people = (v: number) => f(v);
+  const in100 = (v: number) => `${((v / (total || 1)) * 100).toFixed(0)} in 100${f.word ? ` ${f.word}` : ""}`;
   const maxPop = d3.max(D.countries, (c) => c[2])!;
   let byPeople = true;
   const radius = (n: N) => (byPeople ? Math.max(1.3, 30 * Math.sqrt(n.pop / maxPop)) : 4.6);
@@ -28,7 +28,7 @@ const render: ChartRender = (ctx) => {
   mag.append("path").attr("d", "M-30.5,28 h13 v8 h-13Z M17.5,28 h13 v8 h-13Z").style("fill", "var(--muted)");
 
   const dot = g.append("g").selectAll("circle").data(nodes).join("circle").attr("cx", (n) => n.x).attr("cy", (n) => n.y).attr("r", (n) => n.r).style("fill", (n) => ctx.ink(n.gi)).style("stroke", "var(--surface)").attr("stroke-width", 0.7);
-  bind(ctx, dot, (n) => ({ label: n.name, value: `${people(n.pop)} people`, note: G[n.gi] }), (n) => n.gi);
+  bind(ctx, dot, (n) => ({ label: n.name, value: people(n.pop), note: G[n.gi] }), (n) => n.gi);
 
   // labels under each cluster
   const stats = G.map((t, i) => { const s = nodes.filter((n) => n.gi === i); return { t, i, n: s.length, pop: d3.sum(s, (x) => x.pop) }; });
@@ -36,9 +36,12 @@ const render: ChartRender = (ctx) => {
   lab.append("text").attr("class", "lab").attr("text-anchor", "middle").style("font-weight", 700).style("font-size", "12px").text((s) => s.t);
   const big = lab.append("text").attr("class", "big").attr("text-anchor", "middle").attr("y", 26).style("font-size", "22px").style("fill", (s) => ctx.ink(s.i));
   const small = lab.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 43).style("font-size", "11px").style("fill", "var(--muted)");
-  const words = () => { big.text((s) => (byPeople ? `${((s.pop / total) * 100).toFixed(0)}%` : `${s.n}`)); small.text((s) => (byPeople ? `of people · ${s.n} countries` : `countries · ${((s.pop / total) * 100).toFixed(0)}% of people`)); };
+  const pc = (v: number) => ((v / (total || 1)) * 100).toFixed(0);
+  // shares of the total as "8 in 100", so they read right whatever the unit
+  const words = () => { big.text(null); big.each(function (s) { const t = d3.select(this); t.append("tspan").text(byPeople ? pc(s.pop) : `${s.n}`); if (byPeople) t.append("tspan").style("font-size", "13px").text(" in 100"); });
+    small.text((s) => (byPeople ? `${f.word ? `${f.word} · ` : ""}${s.n} countries` : `countries · ${in100(s.pop)}`)); };
   words();
-  bind(ctx, lab, (s) => ({ label: s.t, value: `${s.n} countries, ${people(s.pop)} people`, note: `${((s.pop / total) * 100).toFixed(1)}% of the people in these ${nodes.length} countries` }), (s) => s.i);
+  bind(ctx, lab, (s) => ({ label: s.t, value: `${s.n} countries, ${people(s.pop)}`, note: `${in100(s.pop)} in these ${nodes.length} countries` }), (s) => s.i);
 
   const place = () => dot.attr("cx", (n) => n.x).attr("cy", (n) => n.y).attr("r", (n) => n.r);
   sim.on("tick", place).on("end", () => ctx.sound.chime());
@@ -48,7 +51,7 @@ const render: ChartRender = (ctx) => {
   const b1 = ctx.button("Size by people", () => { b1.setAttribute("aria-pressed", "true"); b2.setAttribute("aria-pressed", "false"); mode(true); }, true);
   const b2 = ctx.button("One dot per country", () => { b1.setAttribute("aria-pressed", "false"); b2.setAttribute("aria-pressed", "true"); mode(false); }, false);
 
-  ctx.play(G.length, (i) => { dot.style("opacity", (n) => (n.gi === i ? 1 : 0.15)); lab.style("opacity", (_s, j) => (j === i ? 1 : 0.35)); const s = stats[i]; ctx.detail({ label: s.t, value: `${s.n} countries`, note: `${people(s.pop)} people` }); ctx.sound.tick(); }, G);
+  ctx.play(G.length, (i) => { dot.style("opacity", (n) => (n.gi === i ? 1 : 0.15)); lab.style("opacity", (_s, j) => (j === i ? 1 : 0.35)); const s = stats[i]; ctx.detail({ label: s.t, value: `${s.n} countries`, note: people(s.pop) }); ctx.sound.tick(); }, G);
   // on enter: filings scattered across the field, then the magnets switch on
   ctx.onEnter(() => { nodes.forEach((n) => { n.x = 20 + rand() * (W - 40); n.y = 130 + rand() * 180; }); place(); dot.style("opacity", 0).transition().duration(dur(ctx, 300)).style("opacity", 1); ctx.sound.whoosh(); setTimeout(() => pull(1), dur(ctx, 450)); });
   return () => sim.stop();

@@ -14,6 +14,7 @@ import { SITE, ghToken, PRO_HELP } from "./pro.mjs";
 import { theme } from "./theme.mjs";
 import { takeVia, runTracked } from "./telemetry.mjs"; // anonymous usage counts; off with CHARTREUSE_TELEMETRY=0 (README "Telemetry")
 const [cmd, ...rest] = takeVia(process.argv.slice(2));
+import { studio } from "./studio.mjs";
 const flags = Object.fromEntries(rest.filter((a) => a.startsWith("--")).map((a) => { const [k, v] = a.slice(2).split("="); return [k, v ?? true]; }));
 const args = rest.filter((a, i) => !a.startsWith("--") && !(rest[i - 1] === "--dir" || rest[i - 1] === "--type"));
 if (rest.includes("--dir")) flags.dir = rest[rest.indexOf("--dir") + 1];
@@ -59,6 +60,6 @@ async function mcp() {
 }
 
 const render = () => import("./render.mjs").then((m) => m.render(rest));
-const run = { list, add, render, mcp, theme: () => theme(rest) }[cmd];
-if (!run) console.log("chartreuse list [--type <data type>] [--free | --pro]\nchartreuse add <names…> [--dir src] [--overwrite]\nchartreuse render <name> [--format mp4|png] [--size 1080x1920] (--help)\nchartreuse theme --preset <name> | --from \"#hex,#hex\" (Pro)\nchartreuse mcp   (MCP server on stdio)\nCharts with motion and sound, by data type. " + SITE);
+const run = { list, add, render, mcp, theme: () => theme(rest), studio: async () => studio(rest) }[cmd];
+if (!run) console.log("chartreuse list [--type <data type>] [--free | --pro]\nchartreuse add <names…> [--dir src] [--overwrite]\nchartreuse render <name> [--format mp4|png] [--size 1080x1920] (--help)\nchartreuse theme --preset <name> | --from \"#hex,#hex\" (Pro)\nchartreuse studio <name> [--look look.json]   (the Studio link: tweak type, size and motion before you record)\nchartreuse mcp   (MCP server on stdio)\nCharts with motion and sound, by data type. " + SITE);
 else runTracked(cmd, rest, run).catch((e) => die(cmd === "render" && !e.quiet ? e.stack || e.message : e.message));

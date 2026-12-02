@@ -31,17 +31,23 @@
     {
       "name": "p2020",
       "type": "number",
-      "description": "April 2020 estimates base, people"
+      "description": "April 2020 estimates base, people",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "p2024",
       "type": "number",
-      "description": "1 July 2024 estimate, people"
+      "description": "1 July 2024 estimate, people",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "pct",
       "type": "number",
-      "description": "change, %"
+      "description": "change, %",
+      "unit": "%",
+      "format": "percent"
     }
   ],
   "interactions": [

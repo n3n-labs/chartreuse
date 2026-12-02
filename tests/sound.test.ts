@@ -1,0 +1,93 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { build } from "esbuild";
+import { LEGACY, Throttle, LAND_MAX, resolveTheme, audible, clamp01, penta, ROLES, whereOf, rngFor } from "../src/lib/soundsynth.ts";
+
+const root = new URL("..", import.meta.url).pathname;
+
+test("old names map onto roles", () => {
+  assert.deepEqual(LEGACY, { whoosh: "appear", pop: "highlight", tick: "step", plink: "land", chime: "done" });
+  for (const r of Object.values(LEGACY)) assert.ok((ROLES as string[]).includes(r));
+  assert.equal(clamp01(1.4), 1); assert.equal(clamp01(-2), 0); assert.equal(clamp01(undefined), 0.6); assert.equal(clamp01(NaN, 0.3), 0.3);
+});
+
+test("the sound set follows the page: token, then ink, then data-tone, then the theme's --tone", () => {
+  assert.equal(resolveTheme({}), "soft");
+  assert.equal(resolveTheme({ tone: "bold" }), "bold");
+  assert.equal(resolveTheme({ tone: "soft", toneToken: "bold" }), "soft");
+  assert.equal(resolveTheme({ toneToken: " bold" }), "bold");
+  assert.equal(resolveTheme({ themeName: "ink", tone: "bold" }), "quiet");
+  assert.equal(resolveTheme({ token: " quiet", tone: "bold" }), "quiet");
+  assert.equal(resolveTheme({ token: "'bold'" }), "bold");
+  assert.equal(resolveTheme({ token: "loud", tone: "bold" }), "bold"); // unknown token: ignored
+});
+
+test("quiet plays fewer sounds; speak is never synthesised", () => {
+  assert.equal(audible("appear", "quiet"), false);
+  assert.equal(audible("reveal", "quiet"), false);
+  assert.equal(audible("land", "quiet", [0.1]), false);
+  assert.equal(audible("land", "quiet", [0.8]), true);
+  assert.equal(audible("appear", "soft"), true);
+  assert.equal(audible("speak", "bold", ["hi"]), false);
+  assert.equal(audible("play", "soft", [[]]), false);
+  assert.ok(Math.abs(penta(440, 5) - 880) < 1e-9);
+});
+
+test("throttle: a gap per role, quiet waits longer, and a burst of landings is capped", () => {
+  const t = new Throttle();
+  assert.equal(t.allow("step", "soft", 0), true);
+  assert.equal(t.allow("step", "soft", 10), false);
+  assert.equal(t.allow("step", "soft", 30), true);
+  assert.equal(t.allow("highlight", "soft", 30), true); // roles don't block each other
+  const q = new Throttle();
+  assert.equal(q.allow("step", "quiet", 0), true);
+  assert.equal(q.allow("step", "quiet", 50), false);
+  const l = new Throttle(); let n = 0;
+  for (let ms = 0; ms < 200; ms += 31) if (l.allow("land", "soft", ms)) n++;
+  assert.equal(n, LAND_MAX); // 7 tries in 200 ms, 5 allowed
+  const p = new Throttle();
+  assert.equal(p.allow("play", "soft", 0) && p.allow("play", "soft", 0), true); // play isn't throttled
+});
+
+test("sound records every event with its clock time and set, even with sound off; old names record as roles", async () => {
+  const r = await build({ entryPoints: [root + "src/lib/sound.ts"], bundle: true, write: false, format: "esm", platform: "neutral", logLevel: "silent" });
+  let now = 0; const log: any[] = [], attrs: Record<string, string> = {};
+  const g = globalThis as any, saved = { window: g.window, document: g.document, getComputedStyle: g.getComputedStyle, perf: g.performance };
+  g.window = { __crSoundLog: log }; g.document = { documentElement: { dataset: attrs } }; g.getComputedStyle = () => ({ getPropertyValue: () => "" });
+  Object.defineProperty(g, "performance", { value: { now: () => now }, configurable: true });
+  try {
+    const { sound } = await import("data:text/javascript;base64," + Buffer.from(r.outputFiles[0].text).toString("base64"));
+    assert.equal(sound.on, false);
+    sound.whoosh(); now = 5; sound.pop(3); now = 10; sound.tick(); now = 20; sound.tick(); // the second tick is throttled
+    now = 500; attrs.tone = "bold"; sound.plink(2); now = 600; sound.chime(); sound.reveal(); sound.land(0.3); now = 900; sound.play([1, 2, 3]); now = 1000; sound.land(0.5, { x: 0.25, settle: true }); sound.tap(0.9); sound.roll(2, 0.4);
+    assert.deepEqual(log.map((e) => [e.t, e.role, e.theme]), [[0, "appear", "soft"], [5, "highlight", "soft"], [10, "step", "soft"], [500, "land", "bold"], [600, "done", "bold"], [600, "reveal", "bold"], [600, "land", "bold"], [900, "play", "bold"], [1000, "land", "bold"], [1000, "tap", "bold"], [1000, "roll", "bold"]]);
+    assert.deepEqual(log[8].args, [0.5, { x: 0.25, settle: true }]); assert.deepEqual(log[9].args, [{ x: 0.9 }]); assert.deepEqual(log[10].args, [1, { x: 0.4 }]);
+    assert.deepEqual(log[1].args, [3]); assert.deepEqual(log[3].args, [1]); assert.deepEqual(log[7].args, [[1, 2, 3]]);
+  } finally { g.window = saved.window; g.document = saved.document; g.getComputedStyle = saved.getComputedStyle; Object.defineProperty(g, "performance", { value: saved.perf, configurable: true }); }
+});
+
+test("settling landings have their own budget, so a patter of peg hits never swallows them", () => {
+  const t = new Throttle(); let pegs = 0, settles = 0;
+  for (let ms = 0; ms < 200; ms += 5) { if (t.allow("land", "soft", ms, [0.3, { x: 0.5 }])) pegs++; if (ms % 40 === 0 && t.allow("land", "soft", ms + 1, [0.6, { settle: true, fill: 0.2 }])) settles++; }
+  assert.equal(pegs, LAND_MAX); assert.equal(settles, 5);
+  const r = new Throttle(); assert.equal(r.allow("roll", "soft", 0, [1]), true); assert.equal(r.allow("roll", "soft", 50, [1]), false); assert.equal(r.allow("roll", "soft", 95, [1]), true);
+});
+
+test("where: x and settle ride along; textures stay out of quiet; hits vary but repeat exactly", () => {
+  assert.deepEqual(whereOf([0.6, { x: 0.2, settle: true, fill: 0.5 }]), { x: 0.2, settle: true, fill: 0.5 });
+  assert.deepEqual(whereOf([0.6]), {});
+  assert.equal(audible("tap", "quiet", [{ x: 0.1 }]), false); assert.equal(audible("roll", "quiet", [1]), false);
+  assert.equal(audible("roll", "soft", [0]), false); assert.equal(audible("roll", "soft", [0.5]), true); assert.equal(audible("tap", "soft", []), true);
+  const a = rngFor(1.234, "land", [0.5]), b = rngFor(1.234, "land", [0.5]), c = rngFor(1.235, "land", [0.5]);
+  const xs = [a(), a(), a()]; assert.deepEqual(xs, [b(), b(), b()]); assert.notEqual(xs[0], c());
+  assert.ok(xs.every((x) => x >= 0 && x < 1));
+});
+
+test("speed: gaps hold in real time, so 2x chart time never stacks steps into noise", () => {
+  const t = new Throttle();
+  assert.equal(t.allow("step", "soft", 0, [], 2), true);
+  assert.equal(t.allow("step", "soft", 40, [], 2), false); // 40 chart ms at 2x = 20 real ms, under the 25 ms gap
+  assert.equal(t.allow("step", "soft", 52, [], 2), true);
+  const h = new Throttle();
+  assert.equal(h.allow("step", "soft", 0, [], 0.5), true); assert.equal(h.allow("step", "soft", 13, [], 0.5), true); // 26 real ms
+});

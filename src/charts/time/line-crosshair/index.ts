@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, gridY, dur } from "../../../lib/kit";
+import { bind, axisX, gridY, dur, num, domainFor, hint } from "../../../lib/kit";
 
 type Data = { years: number[]; series: { name: string; values: (number | null)[] }[] };
 
@@ -18,19 +18,23 @@ const render: ChartRender = (ctx) => {
   // phones (docs/mobile.md): a 340-wide drawing, as tall as a portrait video frame allows
   const W = ctx.width < 520 ? 340 : 600, H = ctx.width < 520 && ctx.height ? Math.round(Math.max(350, Math.min(620, (ctx.height * W) / ctx.width - 4))) : 350, L = 34, R = 104, T = 18, B = 30, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain(d3.extent(years) as [number, number]).range([L, W - R]);
-  const max = d3.max(series, (s) => d3.max(s.values, (v) => v ?? 0))!;
-  const y = d3.scaleLinear().domain([0, Math.ceil(max / 50) * 50]).range([H - B, T]);
-  gridY(g, y, L, W - R - L, 4);
-  axisX(g, x, H - B + 4, W < 600 ? 4 : 7, (v) => `${v}`);
-  // one subscription per person
-  g.append("line").attr("x1", L).attr("x2", W - R).attr("y1", y(100)).attr("y2", y(100)).style("stroke", "var(--muted)").attr("stroke-dasharray", "3 4");
-  g.append("text").attr("x", L + 4).attr("y", y(100) - 6).style("font-size", "10px").text("one per person");
+  const f = num(ctx, "values");
+  const y = d3.scaleLinear().domain(domainFor(ctx, series.flatMap((s) => s.values.filter((v): v is number => v != null)), "values")).range([H - B, T]);
+  gridY(g, y, L, W - R - L, 4, (v) => f.short(v));
+  axisX(g, x, H - B + 4, 7, (v) => `${v}`);
+  // an optional reference line from meta.hints (the example: 100 per 100 people, "one per person"), drawn only while the field
+  // keeps the unit the hint was written for and the value is inside the axis
+  const ref = hint<number>(ctx, "refLine"), refLabel = hint<string>(ctx, "refLabel"), refUnit = hint<string>(ctx, "refUnit");
+  if (ref != null && (!refUnit || refUnit === f.unit) && ref >= y.domain()[0] && ref <= y.domain()[1]) {
+    g.append("line").attr("x1", L).attr("x2", W - R).attr("y1", y(ref)).attr("y2", y(ref)).style("stroke", "var(--muted)").attr("stroke-dasharray", "3 4");
+    if (refLabel) g.append("text").attr("x", L + 4).attr("y", y(ref) - 6).style("font-size", "10px").text(refLabel);
+  }
   const line = d3.line<number | null>().defined((v) => v != null).x((_v, i) => x(years[i])).y((v) => y(v!)).curve(d3.curveMonotoneX);
   // where the source skips years, a faint dashed bridge joins the known points (nothing is filled in)
   const known = (s: Data["series"][number]) => s.values.map((v, i) => [x(years[i]), v == null ? null : y(v)] as const).filter((p) => p[1] != null) as [number, number][];
   g.append("g").selectAll("path").data(series).join("path").attr("d", (s) => d3.line()(known(s))).style("fill", "none").style("stroke", (_s, i) => ctx.ink(i)).attr("stroke-width", 1.5).attr("stroke-dasharray", "2 4").style("opacity", 0.7);
   const paths = g.append("g").selectAll("path").data(series).join("path").attr("d", (s) => line(s.values)).style("fill", "none").style("stroke", (_s, i) => ctx.ink(i)).attr("stroke-width", (s) => (s.name === "World" ? 3.5 : 2.2)).attr("stroke-linecap", "round");
-  bind(ctx, paths, (s) => ({ label: s.name, value: `${s.values[s.values.length - 1]} per 100 people in ${years[years.length - 1]}`, note: `${s.values.find((v) => v != null)} in ${years[0]}` }), (s) => series.indexOf(s));
+  bind(ctx, paths, (s) => ({ label: s.name, value: `${f(s.values[s.values.length - 1]!)} in ${years[years.length - 1]}`, note: `${f(s.values.find((v) => v != null)!)} in ${years[0]}` }), (s) => series.indexOf(s));
   // end labels, dodged
   const last = series.map((s) => y(s.values[s.values.length - 1] ?? 0));
   const ly = dodge(last, 14, T, H - B);
@@ -56,11 +60,11 @@ const render: ChartRender = (ctx) => {
     dots.attr("cx", px).attr("cy", (s) => (s.values[i] == null ? -99 : y(s.values[i]!))).style("opacity", (s) => (s.values[i] == null ? 0 : 1));
     const order = series.map((s, k) => ({ s, k })).sort((a, b) => (b.s.values[i] ?? -1) - (a.s.values[i] ?? -1));
     rows.attr("transform", (s) => `translate(0,${38 + order.findIndex((o) => o.s === s) * 16})`);
-    rowName.text((s) => s.name); rowVal.text((s) => (s.values[i] == null ? "–" : `${s.values[i]}`));
+    rowName.text((s) => s.name); rowVal.text((s) => (s.values[i] == null ? "–" : f.short(s.values[i]!)));
     cardYear.text(`${yr}`);
     const cx = px + 14 + 156 > W - R ? px - 14 - 156 : px + 14; card.attr("transform", `translate(${cx},${T})`);
     const top = order[0];
-    ctx.detail({ label: `${yr}`, value: `${top.s.name}: ${top.s.values[i]} per 100`, note: `World: ${series[0].values[i] ?? "–"} per 100 people` });
+    ctx.detail({ label: `${yr}`, value: `${top.s.name}: ${top.s.values[i] == null ? "–" : f(top.s.values[i]!)}`, note: `${series[0].name}: ${series[0].values[i] == null ? "–" : f(series[0].values[i]!)}` });
     if (sound) ctx.sound.tick();
   };
   const idx = (px: number) => Math.max(0, Math.min(years.length - 1, Math.round(x.invert(px) - years[0])));

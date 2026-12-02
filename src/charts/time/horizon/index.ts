@@ -1,12 +1,17 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { axisX, dur } from "../../../lib/kit";
+import { axisX, dur, num } from "../../../lib/kit";
 
 type Data = { years: number[]; bands: { key: string; name: string; values: number[] }[] };
-const STEP = 0.75, LAYERS = 4; // each fold holds 0.75 °C; four folds reach 3 °C
+const LAYERS = 4;
+// each fold holds one nice step of the data (0.75 °C for the example), so four folds reach about the largest value
+const niceStep = (raw: number) => { if (!(raw > 0)) return 1; const p = 10 ** Math.floor(Math.log10(raw)), m = raw / p;
+  return p * [1, 1.5, 2, 2.5, 3, 4, 5, 7.5, 10].reduce((a, b) => (Math.abs(Math.log(b / m)) < Math.abs(Math.log(a / m)) ? b : a)); };
 
 const render: ChartRender = (ctx) => {
   const { years, bands } = ctx.data as Data;
+  const f = num(ctx, "values"), sg = (v: number) => (v > 0 ? "+" : ""), sv = (v: number) => sg(v) + f.short(v), fv = (v: number) => sg(v) + f(v);
+  const STEP = niceStep(d3.max(bands, (b) => d3.max(b.values, (v) => Math.abs(v)))! / LAYERS);
   const W = 600, rowH = 36, gap = 4, L = 150, R = 12, T = 34, H = T + bands.length * (rowH + gap) + 30, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain(d3.extent(years) as [number, number]).range([L, W - R]);
   const y = d3.scaleLinear().domain([0, STEP]).range([rowH, 0]);
@@ -16,8 +21,8 @@ const render: ChartRender = (ctx) => {
   const lg = g.append("g").attr("transform", `translate(${L},10)`);
   const swatch = [...d3.range(LAYERS).map((k) => ({ k, warm: false })).reverse(), ...d3.range(LAYERS).map((k) => ({ k, warm: true }))];
   lg.selectAll("rect").data(swatch).join("rect").attr("x", (_s, i) => i * 22).attr("width", 20).attr("height", 10).attr("rx", 2).style("fill", (s) => (s.warm ? ctx.ink(1) : ctx.ink(0))).style("opacity", (s) => 0.25 + s.k * 0.23);
-  lg.append("text").attr("x", -6).attr("y", 9).attr("text-anchor", "end").style("font-size", "10px").text("cooler");
-  lg.append("text").attr("x", swatch.length * 22 + 4).attr("y", 9).style("font-size", "10px").text(`warmer, each shade ${STEP} °C`);
+  lg.append("text").attr("x", -6).attr("y", 9).attr("text-anchor", "end").style("font-size", "10px").text("below 0");
+  lg.append("text").attr("x", swatch.length * 22 + 4).attr("y", 9).style("font-size", "10px").text(`above 0, each shade ${f(STEP)}`);
   const rows = g.selectAll("g.row").data(bands).join("g").attr("class", "row").attr("transform", (_b, i) => `translate(0,${T + i * (rowH + gap)})`);
   rows.append("rect").attr("x", L).attr("width", W - L - R).attr("height", rowH).style("fill", "var(--grid)").style("opacity", 0.35);
   const layer = (vals: number[], k: number, sign: 1 | -1) => d3.area<number>().x((_v, i) => x(years[i])).y0(rowH).y1((v) => y(Math.max(0, Math.min(STEP, sign * v - k * STEP)))).curve(d3.curveStep)(vals);
@@ -34,10 +39,10 @@ const render: ChartRender = (ctx) => {
   const at = (j: number, band?: Data["bands"][number], e?: Event) => {
     const px = x(years[j]), right = px > W - 90;
     cur.style("opacity", 1).select("line").attr("x1", px).attr("x2", px);
-    vals.attr("x", px + (right ? -6 : 6)).attr("text-anchor", right ? "end" : "start").text((b) => `${b.values[j] > 0 ? "+" : ""}${b.values[j].toFixed(2)}`);
-    const b = band ?? bands[0];
-    ctx.detail({ label: `${b.name}, ${years[j]}`, value: `${b.values[j] > 0 ? "+" : ""}${b.values[j].toFixed(2)} °C`, note: `world average that year: ${(d3.mean(bands, (q) => q.values[j])! > 0 ? "+" : "")}${d3.mean(bands, (q) => q.values[j])!.toFixed(2)} °C across bands (unweighted)` });
-    if (e && band) ctx.tip.show(`${band.name}, ${years[j]}<br><b>${band.values[j] > 0 ? "+" : ""}${band.values[j].toFixed(2)} °C</b><br>versus 1951–1980`, e);
+    vals.attr("x", px + (right ? -6 : 6)).attr("text-anchor", right ? "end" : "start").text((b) => sv(b.values[j]));
+    const b = band ?? bands[0], avg = d3.mean(bands, (q) => q.values[j])!;
+    ctx.detail({ label: `${b.name}, ${years[j]}`, value: fv(b.values[j]), note: `average across all rows that year: ${fv(avg)} (unweighted)` });
+    if (e && band) ctx.tip.show(`${band.name}, ${years[j]}<br><b>${fv(band.values[j])}</b>`, e);
     if (j !== last) { last = j; if (band) ctx.sound.pop(bands.indexOf(band)); }
   };
   rows.append("rect").attr("x", L).attr("width", W - L - R).attr("height", rowH).style("fill", "transparent").style("cursor", "crosshair")

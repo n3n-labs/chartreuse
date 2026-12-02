@@ -21,10 +21,12 @@
 ## Fields (data.json)
 - `crops[].crop` (category): the left column
 - `crops[].year` (year): the year of the figures
-- `crops[].worldTonnes` (number): world production, tonnes
+- `crops[].worldTonnes` (number, unit "tonnes", format count): world production, tonnes
 - `links[].crop` (category): the crop a link starts from
 - `links[].country` (place): the producer it runs to
-- `links[].tonnes` (number): tonnes that country produced
+- `links[].tonnes` (number, unit "tonnes", format count): tonnes that country produced
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a ribbon to read a country's share

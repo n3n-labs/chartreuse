@@ -22,7 +22,9 @@
 - `year` (year): the year shown
 - `rows[].country` (place): the country
 - `rows[].continent` (category): the group
-- `rows[].years` (number): life expectancy at birth, years
+- `rows[].years` (number, unit "years", format decimal): life expectancy at birth, years
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a cloud for its median and range

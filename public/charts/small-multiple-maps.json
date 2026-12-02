@@ -36,7 +36,9 @@
     {
       "name": "rows.v",
       "type": "number",
-      "description": "share online in each year, % (null when missing)"
+      "description": "share online in each year, % (null when missing)",
+      "unit": "%",
+      "format": "percent"
     }
   ],
   "interactions": [

@@ -22,7 +22,9 @@
 - `years` (year): the years compared
 - `rows[].year` (year): the year of the value
 - `rows[].country` (place): the country
-- `rows[].share` (number): share of people using the internet, %
+- `rows[].share` (number, unit "%", format percent): share of people using the internet, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - move across the chart to slide the dashed line and read the share of countries below it in each year

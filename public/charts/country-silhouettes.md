@@ -19,10 +19,12 @@
 - exact comparison (use sorted bars)
 
 ## Fields (data.json)
-- `world` (number): world production, tonnes
+- `world` (number, unit "tonnes", format count): world production, tonnes
 - `rows.id` (id): ISO 3166-1 numeric code
 - `rows.name` (place): the country
-- `rows.t` (number): green coffee produced, tonnes
+- `rows.t` (number, unit "tonnes", format count): green coffee produced, tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a country to read its harvest and share

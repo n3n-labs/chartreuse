@@ -23,7 +23,9 @@
 - `sources` (category): the middle stage: six groups of generation sources, in ink order
 - `lowCarbon` (category): the sources counted as low-carbon in the last stage
 - `countries[].country` (place): the first stage: six largest generators and the rest of the world
-- `countries[].<source>` (number): terawatt-hours generated from that source in that country
+- `countries[].<source>` (number, unit "TWh", format count): terawatt-hours generated from that source in that country
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a ribbon to read its terawatt-hours and share of the world

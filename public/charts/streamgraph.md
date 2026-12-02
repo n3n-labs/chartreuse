@@ -20,11 +20,13 @@
 
 ## Fields (data.json)
 - `year` (year): the year
-- `poultry` (number): poultry meat, million tonnes
-- `pig` (number): pig meat, million tonnes
-- `beef` (number): beef and buffalo meat, million tonnes
-- `sheepGoat` (number): sheep and goat meat, million tonnes
-- `other` (number): game, horse and camel meat, million tonnes
+- `poultry` (number, unit "million tonnes", format decimal): poultry meat, million tonnes
+- `pig` (number, unit "million tonnes", format decimal): pig meat, million tonnes
+- `beef` (number, unit "million tonnes", format decimal): beef and buffalo meat, million tonnes
+- `sheepGoat` (number, unit "million tonnes", format decimal): sheep and goat meat, million tonnes
+- `other` (number, unit "million tonnes", format decimal): game, horse and camel meat, million tonnes
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover a stream to read its tonnes and share in any year

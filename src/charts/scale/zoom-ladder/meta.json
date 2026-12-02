@@ -11,7 +11,7 @@
   "avoidWhen": ["the values sit within one or two orders of magnitude (use bars)", "readers must compare many values at once (use a log axis)", "there are no familiar things to anchor each step"],
   "fields": [
     { "name": "thing", "type": "category", "description": "what is measured" },
-    { "name": "metres", "type": "number", "description": "its length, height, width or distance, metres" },
+    { "name": "metres", "type": "number", "description": "its length, height, width or distance, metres", "unit": "m", "format": "count" },
     { "name": "asListed", "type": "text", "description": "the value as the source lists it, with its SI prefix" },
     { "name": "description", "type": "text", "description": "the source's description, shortened" }
   ],

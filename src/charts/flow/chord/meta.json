@@ -11,10 +11,11 @@
   "avoidWhen": ["the flow has stages (use a Sankey)", "readers must compare small ribbons precisely (use a matrix)", "there are more than about 8 groups"],
   "fields": [
     { "name": "groups", "type": "category", "description": "the six country groups, in ink order" },
-    { "name": "matrix", "type": "number", "description": "matrix[i][j]: laureates born in group i and affiliated with group j when awarded" },
-    { "name": "laureates", "type": "number", "description": "laureates counted" },
+    { "name": "matrix", "type": "number", "description": "matrix[i][j]: laureates born in group i and affiliated with group j when awarded", "unit": "laureates", "format": "count" },
+    { "name": "laureates", "type": "number", "description": "laureates counted", "unit": "laureates", "format": "count" },
     { "name": "years", "type": "year", "description": "first and last award year in the data" }
   ],
+  "hints": { "outWord": "born", "inWord": "worked" },
   "interactions": ["hover or tap a ribbon to read a flow and its reverse", "hover an arc to light that group's flows", "Play visits each group"],
   "motion": "The arcs grow into the ring, then the ribbons fade in group by group.",
   "sound": "A chime as the ribbons arrive; a pop pitched by birth group on hover; a tick per group while playing.",

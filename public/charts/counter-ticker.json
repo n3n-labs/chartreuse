@@ -26,17 +26,23 @@
     {
       "name": "births",
       "type": "number",
-      "description": "babies born in the world that year"
+      "description": "babies born in the world that year",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "deaths",
       "type": "number",
-      "description": "deaths in the world that year"
+      "description": "deaths in the world that year",
+      "unit": "people",
+      "format": "count"
     },
     {
       "name": "history",
       "type": "number",
-      "description": "births and deaths by decade since 1950, for the small chart"
+      "description": "births and deaths by decade since 1950, for the small chart",
+      "unit": "people",
+      "format": "count"
     }
   ],
   "interactions": [

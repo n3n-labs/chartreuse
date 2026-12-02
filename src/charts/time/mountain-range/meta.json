@@ -11,7 +11,7 @@
   "avoidWhen": ["the series has no peaks worth naming", "several series must be compared (use lines)", "values can be negative"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "sunspots", "type": "number", "description": "mean of that year's monthly sunspot numbers" }
+    { "name": "sunspots", "type": "number", "description": "mean of that year's monthly sunspot numbers", "unit": "sunspots", "format": "decimal" }
   ],
   "interactions": ["hover or tap anywhere on the range to read a year", "Play climbs from summit to summit", "Hear the summits plays each peak as a note"],
   "motion": "The range is revealed from west to east like dawn crossing it, flags popping up on each summit as the light reaches them, and the snow settles last.",

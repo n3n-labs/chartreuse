@@ -21,17 +21,24 @@
     {
       "name": "hour",
       "type": "number",
-      "description": "hour of the day, UTC (0 to 23)"
+      "description": "hour of the day, UTC (0 to 23)",
+      "unit": "hour (UTC)",
+      "format": "count",
+      "fixed": true
     },
     {
       "name": "weekday",
       "type": "number",
-      "description": "average page views in that hour on Monday to Friday"
+      "description": "average page views in that hour on Monday to Friday",
+      "unit": "page views",
+      "format": "count"
     },
     {
       "name": "weekend",
       "type": "number",
-      "description": "average page views in that hour on Saturday and Sunday"
+      "description": "average page views in that hour on Saturday and Sunday",
+      "unit": "page views",
+      "format": "count"
     }
   ],
   "interactions": [

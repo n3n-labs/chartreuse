@@ -11,8 +11,8 @@
   "avoidWhen": ["the parts do not add up to the change", "the order of steps implies a sequence that did not happen", "the shares of a total matter more than its change (use a treemap or stacked bar)"],
   "fields": [
     { "name": "region", "type": "category", "description": "a UN continent, or World" },
-    { "name": "y2013", "type": "number", "description": "population in 2013, people" },
-    { "name": "y2023", "type": "number", "description": "population in 2023, people" }
+    { "name": "y2013", "type": "number", "description": "population in 2013, people", "unit": "people", "format": "count" },
+    { "name": "y2023", "type": "number", "description": "population in 2023, people", "unit": "people", "format": "count" }
   ],
   "interactions": ["hover or tap a block to read its change and share of the world's growth", "Play builds the waterfall one step at a time"],
   "motion": "The blocks drop in one after another and settle, like bricks stacking from the 2013 total to the 2023 total.",

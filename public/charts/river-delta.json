@@ -36,9 +36,16 @@
     {
       "name": "branches[].tonnes",
       "type": "number",
-      "description": "emissions, tonnes of CO₂-equivalent; sets the channel's width"
+      "description": "emissions, tonnes of CO₂-equivalent; sets the channel's width",
+      "unit": "tonnes",
+      "format": "count"
     }
   ],
+  "hints": {
+    "what": "greenhouse gases",
+    "widthIs": "emissions (CO₂e)",
+    "short": "Electricity and heat=Electricity & heat; Manufacturing and construction=Manufacturing; Fugitive emissions=Fugitive leaks; Aviation and shipping=Aviation & shipping; Agriculture=Farming; Industrial processes=Industry; Land use and forestry=Land use"
+  },
   "interactions": [
     "hover or tap a channel to read its emissions and share",
     "Play follows each channel out to sea"

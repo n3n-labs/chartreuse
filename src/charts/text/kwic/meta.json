@@ -12,7 +12,7 @@
   "fields": [
     { "name": "words", "type": "category", "description": "the key words, in ink order" },
     { "name": "hits.<word>[].at", "type": "category", "description": "the letter or chapter it appears in" },
-    { "name": "hits.<word>[].pos", "type": "number", "description": "how far through the book, 0 to 1" },
+    { "name": "hits.<word>[].pos", "type": "number", "description": "how far through the book, 0 to 1", "unit": "of the book", "format": "decimal", "fixed": true },
     { "name": "hits.<word>[].left", "type": "text", "description": "the words before" },
     { "name": "hits.<word>[].word", "type": "text", "description": "the word as written" },
     { "name": "hits.<word>[].right", "type": "text", "description": "the words after" }

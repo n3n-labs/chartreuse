@@ -20,7 +20,9 @@
 
 ## Fields (data.json)
 - `years[].year` (year): calendar year
-- `years[].months` (number): twelve monthly mean total sunspot numbers, January to December
+- `years[].months` (number, unit "sunspots", format decimal): twelve monthly mean total sunspot numbers, January to December
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a patch to read the year's average and busiest month

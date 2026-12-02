@@ -21,7 +21,9 @@
 ## Fields (data.json)
 - `year` (year): the year of the emissions
 - `countries[].country` (category): the country; one tower each
-- `countries[].tonnes` (number): CO₂ emitted that year, tonnes; sets the tower's height
+- `countries[].tonnes` (number, unit "tonnes", format count): CO₂ emitted that year, tonnes; sets the tower's height
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a tower to read its emissions

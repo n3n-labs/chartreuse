@@ -36,9 +36,15 @@
     {
       "name": "rows[].share",
       "type": "number",
-      "description": "share of people online, %"
+      "description": "share of people online, %",
+      "unit": "%",
+      "format": "percent"
     }
   ],
+  "hints": {
+    "refLine": 50,
+    "refLabel": "half the people online"
+  },
   "interactions": [
     "hover or tap a box for its quartiles",
     "hover an outlier to see which country it is",

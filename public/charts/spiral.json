@@ -26,7 +26,9 @@
     {
       "name": "months",
       "type": "number",
-      "description": "one list per year of twelve monthly means, ppm (null where not yet measured); the chart computes each month's distance from its centred 12-month average"
+      "description": "one list per year of twelve monthly means, ppm (null where not yet measured); the chart computes each month's distance from its centred 12-month average",
+      "unit": "ppm",
+      "format": "decimal"
     }
   ],
   "interactions": [

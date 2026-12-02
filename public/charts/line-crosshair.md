@@ -21,7 +21,9 @@
 ## Fields (data.json)
 - `years` (year): the shared time axis
 - `series[].name` (category): the country or region
-- `series[].values` (number): subscriptions per 100 people, one per year (null where missing)
+- `series[].values` (number, unit "per 100 people", format decimal): subscriptions per 100 people, one per year (null where missing)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - move or drag across the chart to move the crosshair and read every series

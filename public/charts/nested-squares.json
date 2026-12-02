@@ -26,12 +26,16 @@
     {
       "name": "km3",
       "type": "number",
-      "description": "water volume, cubic kilometres"
+      "description": "water volume, cubic kilometres",
+      "unit": "km³",
+      "format": "count"
     },
     {
       "name": "otherKm3",
       "type": "number",
-      "description": "the volume in this square that is not in the next one"
+      "description": "the volume in this square that is not in the next one",
+      "unit": "km³",
+      "format": "count"
     },
     {
       "name": "otherNote",

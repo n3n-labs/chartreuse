@@ -36,7 +36,9 @@
     {
       "name": "population",
       "type": "number",
-      "description": "people, 2023"
+      "description": "people, 2023",
+      "unit": "people",
+      "format": "count"
     }
   ],
   "interactions": [

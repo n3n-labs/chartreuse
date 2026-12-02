@@ -11,12 +11,13 @@
   "avoidWhen": ["several parts (use a donut or a bar)", "comparing many rings side by side (use bars)", "the share can exceed 100%"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "share", "type": "number", "description": "people using the internet, % of population" }
+    { "name": "share", "type": "number", "description": "people using the internet, % of population", "unit": "%", "format": "percent", "percentOnly": true }
   ],
   "interactions": ["hover or tap a year's bar to read it; tap to turn the ring to that year", "Play steps through the years and the ring follows"],
   "motion": "The ring sweeps from empty to the latest share while the number counts up; year bars rise in a row beside it.",
   "sound": "A chime when the ring lands; a tick per year while playing; a pop on hover.",
   "tags": ["progress", "ring", "radial", "kpi", "single share", "internet", "technology", "gauge"],
+  "hints": { "headline": ["Almost three in four people", "now use the internet"], "caption": "of people online" },
   "mobile": "desktop", "mobileNote": "2 labels are cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Individuals using the Internet (% of population), World (IT.NET.USER.ZS)", "publisher": "World Bank World Development Indicators (International Telecommunication Union)", "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS", "license": "CC BY 4.0", "retrieved": "2026-12-01" }
 }

@@ -11,11 +11,13 @@ import { join } from "node:path";
 import { homedir, platform } from "node:os";
 
 export const KEY_PLACEHOLDER = "phc_REPLACE"; // the launch build replaces this with the PostHog project key (public by design)
-const POSTHOG_KEY = "phc_REPLACE";
+const POSTHOG_KEY = "phc_mcQe3U5x7VUBbQ3sSugSgTYpPH6HNYNv7r6FLhePfZc5"; // PostHog project 783802 (US), public write-only key
 const TIMEOUT_MS = 1500;
 const OFF = /^(0|false|off|no)$/i, ON = /^(1|true|yes|on)$/i;
 
 const VERSION = (() => { try { return JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version || "0.0.0"; } catch { return "0.0.0"; } })();
+
+const IN_REPO = existsSync(new URL("../.git", import.meta.url));
 
 /** Why telemetry is on or off, from the environment alone. */
 export function status(env = process.env) {
@@ -25,6 +27,8 @@ export function status(env = process.env) {
   if (ON.test(env.CI || "")) return { on: false, reason: "CI" };
   if (ON.test(env.CHARTREUSE_INTERNAL || "")) return { on: false, reason: "CHARTREUSE_INTERNAL" };
   if (!key || key === KEY_PLACEHOLDER) return { on: false, reason: "no key" };
+  // Running from the Chartreuse source (a git checkout), not an installed package: development, never counted.
+  if (IN_REPO && !ON.test(env.CHARTREUSE_TELEMETRY_FORCE || "")) return { on: false, reason: "source checkout" };
   return { on: true, reason: "", key, host: (env.CHARTREUSE_POSTHOG_HOST || "https://us.i.posthog.com").replace(/\/$/, "") };
 }
 

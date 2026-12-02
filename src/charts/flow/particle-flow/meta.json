@@ -10,12 +10,13 @@
   "useWhen": ["things move through a small set of states and you want the motion felt", "counts can be shown as units (dots) of equal size", "there are 3 to 8 routes"],
   "avoidWhen": ["readers need exact values at a glance (use a Sankey or bars)", "the page must work without motion (the still frame is only a snapshot)", "there are many states or routes"],
   "fields": [
-    { "name": "incomingWm2", "type": "number", "description": "average sunlight at the top of the atmosphere, watts per square metre" },
+    { "name": "incomingWm2", "type": "number", "description": "average sunlight at the top of the atmosphere, watts per square metre", "unit": "W/m²", "format": "decimal" },
     { "name": "routes[].label", "type": "category", "description": "the route a share of sunlight takes" },
-    { "name": "routes[].share", "type": "number", "description": "percent of incoming sunlight taking it; one dot each" },
+    { "name": "routes[].share", "type": "number", "description": "percent of incoming sunlight taking it; one dot each", "unit": "%", "format": "percent" },
     { "name": "routes[].path", "type": "category", "description": "the states it passes through" },
     { "name": "routes[].absorbedIn", "type": "category", "description": "where sunlight turns to heat, or null if reflected" }
   ],
+  "hints": { "bands": "Space; Atmosphere; Surface: land and ocean", "kinds": "Sunlight; Heat (infrared)", "dotOf": "of the sunlight reaching Earth", "absorbed": "is absorbed, and the same amount leaves again as heat" },
   "interactions": ["hover or tap a dot, a route or a legend entry to light that route", "Play steps through the six routes", "the button pauses or restarts the flow"],
   "motion": "The dots pop in, then drift slowly and steadily along their routes, changing colour where sunlight becomes heat. Reduced motion shows one still moment.",
   "sound": "A whoosh as the flow starts; a pop on hover; a tick per route while playing.",

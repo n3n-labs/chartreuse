@@ -21,7 +21,9 @@
 ## Fields (data.json)
 - `year` (year): the launch year
 - `parts[].country` (category): the launching country, or everyone else
-- `parts[].objects` (number): objects launched into space (satellites, probes, crewed spacecraft)
+- `parts[].objects` (number, unit "objects", format count): objects launched into space (satellites, probes, crewed spacecraft)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a bar to read the count and the share

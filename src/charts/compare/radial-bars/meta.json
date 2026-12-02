@@ -10,11 +10,11 @@
   "useWhen": ["a striking ranking of 5 to 15 items for a poster, a slide or a video", "one or two items dominate and the rest trail off", "the round shape suits the subject (clocks, cycles, a cup)"],
   "avoidWhen": ["values must be compared precisely (outer rings look longer than inner rings for the same value; use sorted bars)", "many items, which makes rings too thin", "the order of items is not by size"],
   "fields": [
-    { "name": "world", "type": "number", "description": "world production, tonnes" },
+    { "name": "world", "type": "number", "description": "world production, tonnes", "unit": "tonnes", "format": "count" },
     { "name": "year", "type": "year", "description": "the harvest year" },
     { "name": "countries", "type": "id", "description": "list of { country, tonnes }" },
     { "name": "country", "type": "place", "description": "the grower" },
-    { "name": "tonnes", "type": "number", "description": "green coffee production, tonnes" }
+    { "name": "tonnes", "type": "number", "description": "green coffee production, tonnes", "unit": "tonnes", "format": "count" }
   ],
   "interactions": ["hover or tap a ring to read tonnes and share of the world", "Play steps from the biggest grower to the smallest"],
   "motion": "Every bar sweeps round from twelve o'clock, outermost first, like a dial filling.",

@@ -21,7 +21,9 @@
 ## Fields (data.json)
 - `country` (category): the country
 - `year` (year): the year of the estimate
-- `women` (number): share of members of parliament (lower or single house) who are women, %
+- `women` (number, unit "%", format percent): share of members of parliament (lower or single house) who are women, %
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a diver or boat to read the share and the gap to parity

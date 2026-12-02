@@ -11,7 +11,7 @@
   "avoidWhen": ["readers must compare close values exactly (use sorted bars)", "the items have no sense of size", "more than about 20 items"],
   "fields": [
     { "name": "country", "type": "category", "description": "the island's name" },
-    { "name": "population", "type": "number", "description": "people; sets the island's area" }
+    { "name": "population", "type": "number", "description": "people; sets the island's area", "unit": "people", "format": "count" }
   ],
   "interactions": ["hover or tap an island to read its population", "Play sails from the biggest island to the smallest"],
   "motion": "Islands rise out of the sea one by one, biggest first; the coast breathes slowly.",
