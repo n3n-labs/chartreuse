@@ -16,6 +16,7 @@
     { "name": "decades[].projectedYears", "type": "number", "description": "how many of the decade's years are projections", "unit": "years", "format": "count", "fixed": true },
     { "name": "lastEstimate", "type": "year", "description": "the last year of estimates" }
   ],
+  "hints": { "inWord": "born", "outWord": "died", "inNoun": "births", "outNoun": "deaths", "projection": "UN projection" },
   "interactions": ["hover or tap a decade to read births, deaths and the net change", "Play steps through the decades and plays births and deaths as two notes"],
   "motion": "Births grow up from the line and deaths grow down, decade by decade; then the net line appears.",
   "sound": "A whoosh as the bars grow; a pop on hover; two notes per decade while playing, births then deaths.",

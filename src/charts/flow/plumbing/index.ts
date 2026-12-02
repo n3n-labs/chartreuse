@@ -1,21 +1,20 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Region = { region: string; mismanaged: number; landfilled: number; incinerated: number; recycled: number };
 type Data = { year: number; unit: string; regions: Region[] };
 type Part = { key: "recycled" | "landfilled" | "incinerated" | "mismanaged"; name: string; ink: number; verb: string };
 
-const PARTS: Part[] = [
-  { key: "recycled", name: "Recycled", ink: 0, verb: "comes out of the end as recycled plastic" },
-  { key: "landfilled", name: "Landfilled", ink: 1, verb: "drains into managed landfill" },
-  { key: "incinerated", name: "Burned", ink: 2, verb: "goes up the chimney in incinerators" },
-  { key: "mismanaged", name: "Leaked", ink: 3, verb: "leaks out: littered, dumped or burned in the open" },
-];
+// the four ways out, in drawing order; their names and verbs come from the meta's hints ("names", "verbs": "a; b; c; d")
+const KEYS: Part["key"][] = ["recycled", "landfilled", "incinerated", "mismanaged"];
+const VERBS = ["comes out of the end", "drains away", "goes up the chimney", "leaks out"];
 
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, W = 600, H = 430, cy = 190, X = { in: 30, leak: 160, drain: 300, chim: 440, out: 572 }, MAXW = 84;
-  const g = ctx.svg(W, H);
+  const g = ctx.svg(W, H), f = num(ctx, "recycled"), list = (k: string) => String(hint<string>(ctx, k) ?? "").split(";").map((x) => x.trim());
+  const names = list("names"), verbs = list("verbs"), what = hint<string>(ctx, "what");
+  const PARTS: Part[] = KEYS.map((key, i) => ({ key, ink: i, name: names[i] || key[0].toUpperCase() + key.slice(1), verb: verbs[i] || VERBS[i] }));
   const total = (r: Region) => r.mismanaged + r.landfilled + r.incinerated + r.recycled;
   const pct = (r: Region, k: Part["key"]) => Math.round((r[k] / total(r)) * 100);
   const geo = (r: Region) => { const k = MAXW / total(r); return { w0: total(r) * k, w1: (total(r) - r.mismanaged) * k, w2: (r.incinerated + r.recycled) * k, w3: r.recycled * k, wm: r.mismanaged * k, wl: r.landfilled * k, wi: r.incinerated * k }; };
@@ -50,8 +49,8 @@ const render: ChartRender = (ctx) => {
     T(puddle).attr("rx", 14 + G.wm * 1.4).attr("ry", 4 + G.wm * 0.25);
     T(smoke).attr("r", (i: number) => Math.max(2, G.wi * (0.5 + i * 0.2)));
     T(flange).attr("y", cy - G.w3 / 2 - 6).attr("height", G.w3 + 12);
-    big.attr("y", cy - G.w0 / 2 - 34).text(`${ctx.fmt(total(r))} Mt`); bigSub.attr("y", cy - G.w0 / 2 - 16).text(`plastic waste, ${r.region === "World" ? "the world" : r.region}, ${D.year}`);
-    PARTS.forEach((p) => { L[p.key].a.text(p.name); L[p.key].b.text(`${ctx.fmt(r[p.key])} Mt · ${pct(r, p.key)}%`); });
+    big.attr("y", cy - G.w0 / 2 - 34).text(f(total(r))); bigSub.attr("y", cy - G.w0 / 2 - 16).text([what, r.region === "World" ? "the world" : r.region, D.year].filter((x) => x != null && x !== "").join(", "));
+    PARTS.forEach((p) => { L[p.key].a.text(p.name); L[p.key].b.text(`${f.short(r[p.key])} · ${pct(r, p.key)}%`); });
     L.recycled.t.attr("y", cy + G.w3 / 2 + 24);
   };
   draw(cur);
@@ -62,7 +61,7 @@ const render: ChartRender = (ctx) => {
   wall.attr("d", wallPath(cur));
   const redraw = (r: Region, ms: number) => { cur = r; draw(r, ms); (ms ? wall.transition().duration(ms) : wall).attr("d", wallPath(r)); };
 
-  const info = (p: Part) => () => ({ label: `${p.name}: ${cur.region}`, value: `${ctx.fmt(cur[p.key])} million tonnes · ${pct(cur, p.key)}%`, note: `of every 100 tonnes, ${pct(cur, p.key)} ${p.verb}` });
+  const info = (p: Part) => () => ({ label: `${p.name}: ${cur.region}`, value: `${f(cur[p.key])} · ${pct(cur, p.key)}%`, note: `of every 100, ${pct(cur, p.key)} ${p.verb}` });
   bind(ctx, flow, info(PARTS[0]), () => 0); bind(ctx, flange, info(PARTS[0]), () => 0);
   bind(ctx, drain, info(PARTS[1]), () => 1); bind(ctx, tank, info(PARTS[1]), () => 1);
   bind(ctx, chimney, info(PARTS[2]), () => 2); bind(ctx, smoke, info(PARTS[2]), () => 2);
@@ -70,7 +69,7 @@ const render: ChartRender = (ctx) => {
   drip.style("pointer-events", "stroke");
 
   ctx.play(D.regions.length, (i) => { redraw(D.regions[i], dur(ctx, 600)); const r = D.regions[i];
-    ctx.detail({ label: r.region, value: `${pct(r, "recycled")}% recycled`, note: `${pct(r, "mismanaged")}% leaked · ${ctx.fmt(total(r))} Mt in all` }); ctx.sound.tick(); }, D.regions.map((r) => r.region));
+    ctx.detail({ label: r.region, value: `${PARTS[0].name} · ${pct(r, "recycled")}%`, note: `${PARTS[3].name} · ${pct(r, "mismanaged")}% · ${f(total(r))} in all` }); ctx.sound.tick(); }, D.regions.map((r) => r.region));
 
   // ambient: the leak drips and the smoke rises, slowly; stopped in the cleanup
   let raf = 0;
