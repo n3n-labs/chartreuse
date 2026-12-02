@@ -14,7 +14,7 @@ const SHORT = ["Physics", "Chemistry", "Medicine", "Literature", "Peace", "Econo
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, L = D.laureates.slice().sort((a, b) => a[1] - b[1] || a[2] - b[2]);
   const W = 600, H = 470, top = 64, floor = 384, bw = W / 6, r = 4.8, pad = 7;
-  const g = ctx.svg(W, H), { Engine, Bodies, Composite } = Matter;
+  const g = ctx.svg(W, H), { Engine, Bodies, Composite, Events } = Matter;
   const fill = (l: Laureate) => (l[3] === "w" ? ctx.ink(0) : l[3] === "o" ? ctx.ink(1) : ctx.rest);
 
   // the resting frame: each bin hex-packed in award order, oldest at the bottom
@@ -61,17 +61,22 @@ const render: ChartRender = (ctx) => {
     const wall = (x: number, y: number, w: number, h: number) => Bodies.rectangle(x, y, w, h, { isStatic: true, friction: 0.2 });
     Composite.add(e.world, [wall(W / 2, floor + 40, W + 40, 80), ...d3.range(7).map((i) => wall(i * bw, (top - 60 + floor) / 2, 8, floor - top + 60))]);
     const body: (Matter.Body | null)[] = L.map(() => null);
+    // a landing sound per real impact, pitch and loudness from the impact speed; at most one every 60 ms
+    let lastLand = -1e9;
+    Events.on(e, "collisionStart", (ev) => { const now = performance.now(); if (now - lastLand < 60) return; let v = 0;
+      for (const p of ev.pairs) v = Math.max(v, Math.hypot(p.bodyA.velocity.x - p.bodyB.velocity.x, p.bodyA.velocity.y - p.bodyB.velocity.y));
+      if (v > 1) { lastLand = now; ctx.sound.land(Math.min(1, v / 10)); } });
     dots.style("opacity", 0);
     let k = 0, calm = 0;
     const frame = () => {
       for (let s = 0; s < 6 && k < L.length; s++, k++) { const l = L[k], x0 = l[2] * bw + pad + r + rand() * (bw - 2 * pad - 2 * r);
         const b = Bodies.circle(x0, top - 30 - rand() * 20, r, { restitution: 0.25, friction: 0.02, frictionAir: 0.012, slop: 0.02 }); body[k] = b; Composite.add(e.world, b); nodes[k].style.opacity = "1";
-        if (k % 40 === 0) { ctx.sound.plink(0.6); yr.text(`${l[1]}`); } }
+        if (k % 40 === 0) yr.text(`${l[1]}`); }
       Engine.update(e, 1000 / 60);
       let moving = 0;
       for (let i = 0; i < k; i++) { const b = body[i]!; if (b.isSleeping) continue; moving++; nodes[i].setAttribute("cx", b.position.x.toFixed(1)); nodes[i].setAttribute("cy", b.position.y.toFixed(1)); }
       calm = k === L.length && moving < 8 ? calm + 1 : 0;
-      if (calm > 30 || (k === L.length && moving === 0)) { yr.text(`${L[0][1]}–${L[L.length - 1][1]}`); ctx.sound.chime(); Engine.clear(e); eng = null; return; }
+      if (calm > 30 || (k === L.length && moving === 0)) { yr.text(`${L[0][1]}–${L[L.length - 1][1]}`); ctx.sound.done(); Engine.clear(e); eng = null; return; }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);

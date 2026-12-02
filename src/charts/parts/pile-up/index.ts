@@ -10,7 +10,7 @@ const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ M
 const PER = 20; // objects per block
 
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Data, G = D.groups, { Engine, Bodies, Composite } = Matter;
+  const D = ctx.data as Data, G = D.groups, { Engine, Bodies, Composite, Events } = Matter;
   const W = 600, H = 376, floor = 300, s = 9;
   const zw = G.map((_g, i) => (i === 0 ? 250 : (W - 250) / (G.length - 1))), zx: number[] = []; zw.reduce((a, w) => (zx.push(a + w / 2), a + w), 0);
   const counts = G.map((x) => Math.max(1, Math.round(x.objects / PER)));
@@ -68,12 +68,15 @@ const render: ChartRender = (ctx) => {
   let raf = 0, live: ReturnType<typeof world> | null = null;
   const drop = () => {
     cancelAnimationFrame(raf); if (live) Engine.clear(live.e);
-    const w = (live = world()); blk.style("opacity", 0); let f = 0;
+    const w = (live = world()); blk.style("opacity", 0); let f = 0, lastLand = -1e9;
+    // a landing sound per real impact, pitch and loudness from the impact speed; at most one every 60 ms
+    Events.on(w.e, "collisionStart", (ev) => { const now = performance.now(); if (now - lastLand < 60) return; let v = 0;
+      for (const p of ev.pairs) v = Math.max(v, Math.hypot(p.bodyA.velocity.x - p.bodyB.velocity.x, p.bodyA.velocity.y - p.bodyB.velocity.y));
+      if (v > 1) { lastLand = now; ctx.sound.land(Math.min(1, v / 10)); } });
     const frame = () => {
       const done = w.step(f++);
       w.bodies.forEach((x, i) => { const el = nodes[i]; if (!el || x.b.isSleeping) return; el.style.opacity = x.b.position.y < 100 ? "0" : "1"; el.setAttribute("transform", tf({ x: x.b.position.x, y: x.b.position.y, a: x.b.angle })); });
-      if (f % 18 === 0) ctx.sound.plink(0.3);
-      if (done || f > 1500) { w.bodies.forEach((x, i) => { const el = nodes[i]; if (el) { el.style.opacity = "1"; el.setAttribute("transform", tf({ x: x.b.position.x, y: x.b.position.y, a: x.b.angle })); } }); Engine.clear(w.e); live = null; ctx.sound.chime(); return; }
+      if (done || f > 1500) { w.bodies.forEach((x, i) => { const el = nodes[i]; if (el) { el.style.opacity = "1"; el.setAttribute("transform", tf({ x: x.b.position.x, y: x.b.position.y, a: x.b.angle })); } }); Engine.clear(w.e); live = null; ctx.sound.done(); return; }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);

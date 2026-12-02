@@ -7,7 +7,7 @@ const root = new URL("..", import.meta.url).pathname;
 
 test("old names map onto roles", () => {
   assert.deepEqual(LEGACY, { whoosh: "appear", pop: "highlight", tick: "step", plink: "land", chime: "done" });
-  for (const r of Object.values(LEGACY)) assert.ok(ROLES.includes(r));
+  for (const r of Object.values(LEGACY)) assert.ok((ROLES as string[]).includes(r));
   assert.equal(clamp01(1.4), 1); assert.equal(clamp01(-2), 0); assert.equal(clamp01(undefined), 0.6); assert.equal(clamp01(NaN, 0.3), 0.3);
 });
 
