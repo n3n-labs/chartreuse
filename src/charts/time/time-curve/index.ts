@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num, fillH } from "../../../lib/kit";
 
 type Data = { sources: string[]; years: { year: number; shares: number[] }[] };
 
@@ -23,7 +23,8 @@ const render: ChartRender = (ctx) => {
   if (P[0][0] > P[P.length - 1][0]) P = P.map(([a, b]) => [-a, b]); // time runs left to right
   if (P[0][1] < 0) P = P.map(([a, b]) => [a, -b]);
   const xs = d3.extent(P, (p) => p[0]) as [number, number], ys = d3.extent(P, (p) => p[1]) as [number, number];
-  const W = 600, M = 46, H = Math.round(Math.max(300, Math.min(480, ((ys[1] - ys[0]) * (W - 2 * M)) / (xs[1] - xs[0]) + 2 * M + 30))), g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing that fills the height
+  const W = narrow ? 340 : 600, M = narrow ? 30 : 46, H = narrow ? fillH(ctx, W, 400) : Math.round(Math.max(300, Math.min(480, ((ys[1] - ys[0]) * (W - 2 * M)) / (xs[1] - xs[0]) + 2 * M + 30))), g = ctx.svg(W, H);
   const k = Math.min((W - 2 * M) / (xs[1] - xs[0]), (H - 2 * M - 30) / (ys[1] - ys[0])); // same scale on both axes keeps distances true
   const px = (p: [number, number]) => (W - (xs[1] - xs[0]) * k) / 2 + (p[0] - xs[0]) * k, py = (p: [number, number]) => 30 + (H - 30 - (ys[1] - ys[0]) * k) / 2 + (p[1] - ys[0]) * k;
   const pts = years.map((y, i) => ({ ...y, i, x: px(P[i]), y: py(P[i]) }));
@@ -47,9 +48,9 @@ const render: ChartRender = (ctx) => {
   const placed: { x: number; y: number }[] = [];
   const want = pts.filter((p) => p.i === 0 || p.i === pts.length - 1 || p.year % 5 === 0 || (back && (p === back || p.i === back.i - 1)));
   const labs = want.filter((p) => { const ok = placed.every((q) => Math.abs(q.x - p.x) > 30 || Math.abs(q.y - p.y) > 14); if (ok) placed.push({ x: p.x, y: p.y }); return ok; });
-  g.append("g").selectAll("text").data(labs).join("text").attr("class", "v").attr("x", (p) => p.x + 9).attr("y", (p) => p.y - 8).style("font-size", "11px").style("font-weight", (p) => ([0, pts.length - 1].includes(p.i) ? 700 : 500)).text((p) => `${p.year}`);
-  if (back && near) g.append("text").attr("class", "lab").attr("x", W / 2).attr("y", 18).attr("text-anchor", "middle").style("font-size", "12px").style("font-weight", 600).text(`In ${back.year} the mix stepped back towards ${near.year}'s`);
-  g.append("text").attr("x", W / 2).attr("y", H - 6).attr("text-anchor", "middle").style("font-size", "10px").text(`Close points are similar mixes of ${sources.length} parts; the axes have no units.`);
+  g.append("g").selectAll("text").data(labs).join("text").attr("class", "v").attr("x", (p) => (p.x + 40 > W ? p.x - 9 : p.x + 9)).attr("text-anchor", (p) => (p.x + 40 > W ? "end" : "start")).attr("y", (p) => p.y - 8).style("font-size", "11px").style("font-weight", (p) => ([0, pts.length - 1].includes(p.i) ? 700 : 500)).text((p) => `${p.year}`);
+  if (back && near) g.append("text").attr("class", "lab").attr("x", W / 2).attr("y", 18).attr("text-anchor", "middle").style("font-size", "12px").style("font-weight", 600).text(narrow ? `${back.year} stepped back towards ${near.year}` : `In ${back.year} the mix stepped back towards ${near.year}'s`);
+  g.append("text").attr("x", W / 2).attr("y", H - 6).attr("text-anchor", "middle").style("font-size", "10px").text(narrow ? `Close points: similar mixes; no units` : `Close points are similar mixes of ${sources.length} parts; the axes have no units.`);
   const marker = g.append("circle").attr("r", 11).style("fill", "none").style("stroke", ctx.ink(1)).attr("stroke-width", 3).style("opacity", 0).style("pointer-events", "none");
   ctx.play(pts.length, (i) => { const p = pts[i]; marker.style("opacity", 1).transition().duration(dur(ctx, 400)).attr("cx", p.x).attr("cy", p.y); ctx.detail({ label: `${p.year}`, value: top3(p), note: p.i ? (() => { const j = d3.maxIndex(p.shares, (v, k) => Math.abs(v - pts[0].shares[k])), dv = p.shares[j] - pts[0].shares[j]; return `biggest change since ${pts[0].year}: ${sources[j]} ${dv >= 0 ? "+" : ""}${f.short(dv)}`; })() : "the starting mix" }); }, pts.map((p) => `${p.year}`));
   ctx.onEnter(() => {

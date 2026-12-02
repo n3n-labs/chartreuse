@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, fillRow } from "../../../lib/kit";
 
 type Data = { years: number[]; countries: { name: string; gdp: number[] }[] };
 const INK = ["United States", "China", "Japan", "Germany", "India", "United Kingdom"];
@@ -11,10 +11,12 @@ const render: ChartRender = (ctx) => {
   // rank among these ten in every year (1 = largest)
   const rank = countries.map(() => years.map(() => 0));
   years.forEach((_y, j) => countries.map((c, i) => ({ i, v: c.gdp[j] })).sort((a, b) => b.v - a.v).forEach((o, r) => (rank[o.i][j] = r + 1)));
-  const W = 600, rowH = 30, T = 34, H = T + n * rowH + 10, L = 108, R = 108, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, rank numbers on the left, short names on the right, rows fill the height
+  const SHORT: Record<string, string> = { "United States": "US", "United Kingdom": "UK" }, nm = (s: string) => (narrow ? SHORT[s] ?? s : s);
+  const W = narrow ? 340 : 600, rowH = narrow ? fillRow(ctx, 340, n, 44, 30, 60) : 30, T = 34, H = T + n * rowH + 10, L = narrow ? 26 : 108, R = narrow ? 84 : 108, g = ctx.svg(W, H);
   const x = d3.scalePoint<number>().domain(years).range([L, W - R]);
   const y = (r: number) => T + (r - 1) * rowH + rowH / 2;
-  g.append("g").selectAll("text").data(years).join("text").attr("class", "v").attr("x", (v) => x(v)!).attr("y", T - 14).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => `${v}`);
+  g.append("g").selectAll("text").data(years).join("text").attr("class", "v").attr("x", (v) => x(v)!).attr("y", T - 14).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => (narrow ? `’${String(v).slice(2)}` : `${v}`));
   g.append("g").selectAll("line").data(years).join("line").attr("x1", (v) => x(v)!).attr("x2", (v) => x(v)!).attr("y1", T - 4).attr("y2", H - 10).style("stroke", "var(--grid)");
   const col = (c: { name: string }) => (INK.includes(c.name) ? ctx.ink(INK.indexOf(c.name)) : ctx.rest);
   const line = d3.line<number>().x((_r, j) => x(years[j])!).y((r) => y(r)).curve(d3.curveBumpX);
@@ -24,8 +26,8 @@ const render: ChartRender = (ctx) => {
   const G = g.append("g").selectAll("g").data(rows).join("g");
   const paths = G.append("path").attr("d", (c) => line(c.ranks)).style("fill", "none").style("stroke", col).attr("stroke-width", (c) => (INK.includes(c.name) ? 4 : 3)).attr("stroke-linecap", "round");
   const dots = G.selectAll("circle").data((c) => c.ranks.map((r, j) => ({ c, r, j }))).join("circle").attr("cx", (p) => x(years[p.j])!).attr("cy", (p) => y(p.r)).attr("r", 5).style("fill", (p) => col(p.c)).style("stroke", "var(--surface)").attr("stroke-width", 2);
-  G.append("text").attr("class", "lab").attr("x", L - 12).attr("y", (c) => y(c.ranks[0]) + 4).attr("text-anchor", "end").style("font-size", "11px").text((c) => `${c.name} ${c.ranks[0]}`);
-  G.append("text").attr("class", "lab").attr("x", W - R + 12).attr("y", (c) => y(c.ranks[c.ranks.length - 1]) + 4).style("font-size", "11px").style("font-weight", (c) => (INK.includes(c.name) ? 700 : 400)).text((c) => `${c.ranks[c.ranks.length - 1]} ${c.name}`);
+  G.append("text").attr("class", "lab").attr("x", L - (narrow ? 10 : 12)).attr("y", (c) => y(c.ranks[0]) + 4).attr("text-anchor", "end").style("font-size", "11px").text((c) => (narrow ? `${c.ranks[0]}` : `${c.name} ${c.ranks[0]}`));
+  G.append("text").attr("class", "lab").attr("x", W - R + (narrow ? 10 : 12)).attr("y", (c) => y(c.ranks[c.ranks.length - 1]) + 4).style("font-size", "11px").style("font-weight", (c) => (INK.includes(c.name) ? 700 : 400)).text((c) => `${c.ranks[c.ranks.length - 1]} ${nm(c.name)}`);
   const f = num(ctx, "gdp"), fmtT = f.unit === "billion USD" ? (b: number) => (b >= 1000 ? `$${(b / 1000).toFixed(1)} trillion` : `$${b} billion`) : (b: number) => f(b);
   bind(ctx, dots, (p) => ({ label: `${p.c.name}, ${years[p.j]}`, value: `#${p.r} of ${n}`, note: `${fmtT(p.c.gdp[p.j])}` }), (p) => p.r);
   bind(ctx, paths, (c) => ({ label: c.name, value: `#${c.ranks[0]} in ${years[0]} → #${c.ranks[c.ranks.length - 1]} in ${years[years.length - 1]}`, note: `${fmtT(c.gdp[0])} → ${fmtT(c.gdp[c.gdp.length - 1])}` }), (c) => c.i);

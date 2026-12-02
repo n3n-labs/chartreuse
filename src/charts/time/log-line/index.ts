@@ -1,13 +1,13 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, domainFor } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, fillH } from "../../../lib/kit";
 
 type Row = { year: number; transistors: number };
 
 const render: ChartRender = (ctx) => {
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
   const d = ctx.data as Row[];
-  const W = narrow ? 340 : 600, H = 350, R = 24, T = 40, B = 30, g = ctx.svg(W, H);
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 350) : 350, R = 24, T = 40, B = 30, g = ctx.svg(W, H);
   // least-squares fit of log2(transistors) on year: the slope gives the doubling time
   const mx = d3.mean(d, (r) => r.year)!, my = d3.mean(d, (r) => Math.log2(r.transistors))!;
   const slope = d3.sum(d, (r) => (r.year - mx) * (Math.log2(r.transistors) - my)) / d3.sum(d, (r) => (r.year - mx) ** 2);
@@ -49,8 +49,8 @@ const render: ChartRender = (ctx) => {
     path.transition().duration(t).ease(d3.easeCubicInOut).attr("d", line()(d));
     trend.transition().duration(t).ease(d3.easeCubicInOut).attr("d", line()(trendData.filter((r) => log || r.transistors < yLin.domain()[1] * 1.08)));
     dots.transition().duration(t).ease(d3.easeCubicInOut).attr("cx", (r) => x(r.year)).attr("cy", (r) => y()(r.transistors));
-    note.text(log ? `Doubling about every ${slope ? (1 / slope).toFixed(1) : "–"} years: a straight line on a log scale` : `On a linear scale, fifty years of doubling hide in the corner`);
-    sub.text(log ? `each gridline is ${ctx.fmt(10 ** eStep)} times the one below` : `everything before ${d.find((r) => yLin(r.transistors) < H - B - 3)?.year ?? y1} sits on the floor`);
+    note.text(narrow ? (log ? `Doubling every ${slope ? (1 / slope).toFixed(1) : "–"} years` : `Decades of doubling hide low`) : log ? `Doubling about every ${slope ? (1 / slope).toFixed(1) : "–"} years: a straight line on a log scale` : `On a linear scale, fifty years of doubling hide in the corner`);
+    sub.text(narrow ? (log ? `each line: ${ctx.fmt(10 ** eStep)}× the one below` : `early years sit on the floor`) : log ? `each gridline is ${ctx.fmt(10 ** eStep)} times the one below` : `everything before ${d.find((r) => yLin(r.transistors) < H - B - 3)?.year ?? y1} sits on the floor`);
   };
   layout(0);
   const bLog = ctx.button("Log scale", () => { if (log) return; log = true; sync(); }, true);

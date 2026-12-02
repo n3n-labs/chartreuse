@@ -1,17 +1,18 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, gridY, dur, num, hint } from "../../../lib/kit";
+import { bind, axisX, gridY, dur, num, hint, fillH } from "../../../lib/kit";
 
 type Row = { year: number; anomaly: number };
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
-  const W = 600, H = 430, R = 18, T = 26, B = 30, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, more room above and below, callouts stacked so none overlap
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 470) : 430, R = narrow ? 10 : 18, T = 26, B = 30, g = ctx.svg(W, H);
   // y: the data's range plus room above and below for the callouts (0 kept in view for the bars)
   const f = num(ctx, "anomaly"), sg = (v: number) => `${v > 0 ? "+" : ""}${f.short(v)}`, sgf = (v: number) => `${v > 0 ? "+" : ""}${f(v)}`;
   const [dlo, dhi] = d3.extent(d, (r) => r.anomaly) as [number, number], lo0 = Math.min(0, dlo), hi0 = Math.max(0, dhi), sp = hi0 - lo0 || 1;
-  const y = d3.scaleLinear().domain([lo0 - 0.28 * sp, hi0 + 0.19 * sp]).range([H - B, T]);
-  const L = Math.max(40, 12 + 6 * d3.max(y.ticks(5), (t) => sg(t).length)!);
+  const y = d3.scaleLinear().domain([lo0 - (narrow ? 0.42 : 0.28) * sp, hi0 + (narrow ? 0.3 : 0.19) * sp]).range([H - B, T]);
+  const L = Math.max(40, 12 + (narrow ? 7.2 : 6) * d3.max(y.ticks(5), (t) => sg(t).length)!);
   const x = d3.scaleLinear().domain(d3.extent(d, (r) => r.year) as [number, number]).range([L, W - R]);
   const [ylo, yhi] = y.domain(), yAt = (p: number) => ylo + p * (yhi - ylo); // p: share of the height from the bottom
   gridY(g, y, L, W - L - R, 5, sg);
@@ -41,6 +42,12 @@ const render: ChartRender = (ctx) => {
   }
   notes.push({ r: warmest, ly: yAt(0.97), side: -1, t: `${warmest.year}: the ${hiW} year`, s: base ? `${sg(warmest.anomaly)} above${rel}` : sgf(warmest.anomaly) });
   notes.sort((a, b) => a.r.year - b.r.year);
+  if (narrow) { // each callout on its own two lines: upper ones stacked down from the top, lower ones up from the bottom; anchored towards the middle
+    const midV = (ylo + yhi) / 2, up = notes.filter((n) => n.ly >= midV).sort((a, b) => b.ly - a.ly), dn = notes.filter((n) => n.ly < midV).sort((a, b) => a.ly - b.ly);
+    up.forEach((n, k) => { if (k) n.ly = Math.min(n.ly, y.invert(y(up[k - 1].ly) + 32)); });
+    dn.forEach((n, k) => { if (k) n.ly = Math.max(n.ly, y.invert(y(dn[k - 1].ly) - 32)); });
+    notes.forEach((n) => (n.side = x(n.r.year) < W / 2 ? 1 : -1));
+  }
   const N = g.append("g").selectAll("g").data(notes).join("g");
   N.append("path").attr("d", (n) => { const px = x(n.r.year), py = y(n.r.anomaly), above = n.ly > n.r.anomaly; return `M${px},${py + (above ? -6 : 6)} L${px},${y(n.ly) + (above ? 4 : -12)}`; })
     .style("fill", "none").style("stroke", "var(--muted)");

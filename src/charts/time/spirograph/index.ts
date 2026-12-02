@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num, fillRow } from "../../../lib/kit";
 
 type Cycle = { cycle: number; start: string; months: number[] };
 const TURN = 132; // months per full turn of the pen: an eleven-year cycle
@@ -8,7 +8,8 @@ const TURN = 132; // months per full turn of the pen: an eleven-year cycle
 const render: ChartRender = (ctx) => {
   const f = num(ctx, "months");
   const cs = ctx.data as Cycle[], max = d3.max(cs, (c) => d3.max(c.months)!)!;
-  const W = 600, PW = 200, PH = 196, H = 2 * PH + 8, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): two columns of 170, rows fill the height
+  const COLS = narrow ? 2 : 3, W = narrow ? 340 : 600, PW = W / COLS, PH = narrow ? fillRow(ctx, W, Math.ceil(cs.length / COLS), 8, 196, 240) : 196, H = Math.ceil(cs.length / COLS) * PH + 8, g = ctx.svg(W, H);
   const Rb = 26, loop = d3.scaleLinear().domain([0, max]).range([3, 60]);
   const ym = (c: Cycle, k: number) => { const [y, m] = c.start.split("-").map(Number), t = y * 12 + (m - 1) + k; return `${d3.timeFormat("%b")(new Date(2000, t % 12, 1))} ${Math.floor(t / 12)}`; };
   // the pen: circles once per 132 months, loops once a year, loop size = sunspots
@@ -17,7 +18,7 @@ const render: ChartRender = (ctx) => {
     const a = (k / TURN) * Math.PI * 2 - Math.PI / 2, b = (k / 12) * Math.PI * 2, L = loop(v), out = Rb + L * (0.5 - 0.5 * Math.cos(b)), side = L * 0.42 * Math.sin(b);
     return [Math.cos(a) * out - Math.sin(a) * side, Math.sin(a) * out + Math.cos(a) * side] as [number, number]; };
   const curve = (c: Cycle) => d3.range(0, c.months.length - 1 + 1e-9, 0.25).map((k) => pen(c, k));
-  const home = (i: number) => [PW * (i % 3) + PW / 2, PH * Math.floor(i / 3) + PH / 2 + 4] as [number, number];
+  const home = (i: number) => [PW * (i % COLS) + PW / 2, PH * Math.floor(i / COLS) + PH / 2 + 4] as [number, number];
   const flower = g.selectAll("g.f").data(cs).join("g").attr("class", "f").attr("transform", (_c, i) => `translate(${home(i)}) scale(1)`);
   flower.append("circle").attr("r", Rb).style("fill", "none").style("stroke", "var(--grid)").attr("stroke-dasharray", "2 4");
   const path = flower.append("path").attr("d", (c) => d3.line().curve(d3.curveCatmullRom)(curve(c))).style("fill", "none").style("stroke", (_c, i) => ctx.ink(i)).attr("stroke-width", 1.3).attr("vector-effect", "non-scaling-stroke").attr("stroke-linejoin", "round").style("opacity", 0.9);

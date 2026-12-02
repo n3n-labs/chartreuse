@@ -1,12 +1,13 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, domainFor } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, fillH } from "../../../lib/kit";
 
 type Row = { year: number; sunspots: number };
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
-  const W = 600, H = 360, L = 30, R = 12, top = 46, base = H - 34, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing that fills the height
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 380) : 360, L = narrow ? 34 : 30, R = 12, top = 46, base = H - 34, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain(d3.extent(d, (r) => r.year) as [number, number]).range([L, W - R]);
   const f = num(ctx, "sunspots"), dom = domainFor(ctx, d.map((r) => r.sunspots), "sunspots");
   const y = d3.scaleLinear().domain(dom).range([base, top]);
@@ -37,15 +38,15 @@ const render: ChartRender = (ctx) => {
   F.append("line").attr("y1", 0).attr("y2", -14).style("stroke", "var(--fg-2)").attr("stroke-width", 1);
   F.append("path").attr("d", "M0,-14 L8,-11 L0,-8Z").style("fill", (p) => (p.sunspots === d3.max(peaks, (q) => q.sunspots) ? ctx.ink(1) : "var(--fg-2)"));
   const room = new Set<number>();
-  peaks.slice().sort((a, b) => b.sunspots - a.sunspots).forEach((p) => { if (![...room].some((yr) => Math.abs(x(yr) - x(p.year)) < 30)) room.add(p.year); });
-  F.filter((p) => room.has(p.year)).append("text").attr("class", "v").attr("y", -18).attr("x", 0).attr("text-anchor", "middle").style("font-size", "9.5px").text((p) => p.year);
+  peaks.slice().sort((a, b) => b.sunspots - a.sunspots).forEach((p) => { if (![...room].some((yr) => Math.abs(x(yr) - x(p.year)) < (narrow ? 40 : 30))) room.add(p.year); });
+  F.filter((p) => room.has(p.year) && !(narrow && p === d3.greatest(peaks, (q) => q.sunspots))).append("text").attr("class", "v").attr("y", -18).attr("x", 0).attr("text-anchor", "middle").style("font-size", "9.5px").text((p) => p.year);
   // a sun over the tallest summit
   const best = peaks.reduce((a, b) => (b.sunspots > a.sunspots ? b : a));
   const sun = g.append("g").attr("transform", `translate(${x(best.year)},${top - 18})`);
   sun.append("circle").attr("r", 9).style("fill", ctx.ink(1));
   sun.selectAll("line").data(d3.range(8)).join("line").attr("x1", (k) => Math.cos((k * Math.PI) / 4) * 12).attr("y1", (k) => Math.sin((k * Math.PI) / 4) * 12).attr("x2", (k) => Math.cos((k * Math.PI) / 4) * 16).attr("y2", (k) => Math.sin((k * Math.PI) / 4) * 16).style("stroke", ctx.ink(1)).attr("stroke-width", 1.6).attr("stroke-linecap", "round");
-  g.append("text").attr("class", "lab").attr("x", x(best.year) + 22).attr("y", top - 14).style("font-weight", 700).text(`${best.year}: ${f.short(best.sunspots)}`);
-  g.append("text").attr("x", L).attr("y", 14).style("font-size", "10px").text(`${f.word ? f.word + " each year" : "each year's value"} · pale range: 11-year average`);
+  const bR = x(best.year) + 90 > W; g.append("text").attr("class", "lab").attr("x", x(best.year) + (bR ? -22 : 22)).attr("text-anchor", bR ? "end" : "start").attr("y", top - 14).style("font-weight", 700).text(`${best.year}: ${f.short(best.sunspots)}`);
+  g.append("text").attr("x", L).attr("y", 14).style("font-size", "10px").text(narrow ? "pale range: 11-year average" : `${f.word ? f.word + " each year" : "each year's value"} · pale range: 11-year average`);
 
   // hover any year
   const hair = g.append("line").attr("y1", top).attr("y2", base).style("stroke", "var(--fg)").attr("stroke-dasharray", "2 3").style("opacity", 0);

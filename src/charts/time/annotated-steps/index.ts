@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num } from "../../../lib/kit";
+import { bind, axisX, dur, num, fillH } from "../../../lib/kit";
 
 type Row = { year: number; cost: number };
 
@@ -28,7 +28,8 @@ const render: ChartRender = (ctx) => {
   if (big.r > 1) { const p = d[big.a], q = d[big.b]; caps.push({ from: p.year, to: q.year, head: down ? "The big drop" : "The big jump", text: `${f(p.cost)} in ${p.year}, ${f(q.cost)} in ${q.year}: ${times(p.cost, q.cost)} times ${moreLess} in ${q.year - p.year} years.` }); }
   caps.push({ from: last.year - 1, to: last.year, head: `${last.year}: ${f(last.cost)}`, text: `About ${times(first.cost, last.cost)} times ${moreLess} than in ${first.year}.` });
   caps.sort((a, b) => a.to - b.to || a.from - b.from);
-  const W = 600, H = 350, L = 48, R = 20, T = 14, B = 110, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, the caption wraps to two lines, the plot fills the height
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 400) : 350, L = narrow ? 40 : 48, R = narrow ? 12 : 20, T = 14, B = narrow ? 128 : 110, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain([first.year, last.year]).range([L, W - R]);
   // log scale over the data, with a little room; gridlines at the powers of ten inside it
   const pos = d.map((r) => r.cost).filter((v) => v > 0), lo = (d3.min(pos) ?? 1) / 1.6, hi = (d3.max(pos) ?? 10) * 1.6;
@@ -47,7 +48,7 @@ const render: ChartRender = (ctx) => {
   const spot = g.append("circle").attr("r", 7).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 2.5).style("pointer-events", "none");
   // the caption panel under the axis
   const CY = H - B + 34;
-  g.append("rect").attr("x", 0).attr("y", CY).attr("width", W).attr("height", 70).attr("rx", 12).style("fill", "var(--hl)");
+  g.append("rect").attr("x", 0).attr("y", CY).attr("width", W).attr("height", narrow ? 92 : 70).attr("rx", 12).style("fill", "var(--hl)");
   const cap = g.append("g").attr("transform", `translate(16,${CY + 26})`);
   const capN = cap.append("text").attr("class", "v").style("font-size", "11px").style("fill", "var(--muted)");
   const capH = cap.append("text").attr("class", "lab").attr("x", 44).style("font-size", "15px").style("font-weight", 700).style("fill", "var(--fg)");
@@ -60,7 +61,11 @@ const render: ChartRender = (ctx) => {
     hl.transition().duration(t).attr("d", line(seg)!);
     spot.transition().duration(t).ease(d3.easeCubicInOut).attr("cx", x(end.year)).attr("cy", y(end.cost));
     pts.style("fill", (r) => (r.year >= c.from && r.year <= c.to ? ctx.ink(0) : ctx.rest));
-    capN.text(`${cur + 1} / ${caps.length}`); capH.text(c.head); capT.text(c.text);
+    capN.text(`${cur + 1} / ${caps.length}`); capH.text(c.head);
+    if (narrow) { // two lines of at most ~44 characters (a local helper: the caption is the only wrapped text)
+      const w = c.text.split(" "), a: string[] = []; let k = 0; while (k < w.length && [...a, w[k]].join(" ").length <= 44) a.push(w[k++]);
+      capT.text(null); capT.append("tspan").attr("x", 0).text(a.join(" ")); capT.append("tspan").attr("x", 0).attr("dy", 17).text(w.slice(k).join(" "));
+    } else capT.text(c.text);
     if (ctx.reduced) cap.attr("opacity", 1);
     else cap.attr("opacity", 0).attr("transform", `translate(40,${CY + 26})`).transition().duration(350).attr("opacity", 1).attr("transform", `translate(16,${CY + 26})`);
     if (!quiet) { ctx.sound.tick(); ctx.detail({ label: c.head, value: `${f(end.cost)} in ${end.year}`, note: c.text }); }

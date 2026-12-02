@@ -8,7 +8,8 @@ const MON = ["January", "February", "March", "April", "May", "June", "July", "Au
 
 const render: ChartRender = (ctx) => {
   const Y = (ctx.data as Data).years, first = Y[0].year;
-  const W = 600, left = 50, top = 74, gap = 5, ps = (W - left - gap * 9) / 10, H = top + Math.ceil((Y[Y.length - 1].year - Math.floor(first / 10) * 10 + 1) / 10) * (ps + gap) + 14;
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide quilt, shorter header
+  const W = narrow ? 340 : 600, left = narrow ? 44 : 50, top = 74, gap = narrow ? 3 : 5, ps = (W - left - gap * 9) / 10, H = top + Math.ceil((Y[Y.length - 1].year - Math.floor(first / 10) * 10 + 1) / 10) * (ps + gap) + 14;
   const vmax = d3.max(Y, (y) => d3.max(y.months, (v) => v ?? 0))! || 1, f = num(ctx, "months");
   const shade = d3.scalePow().exponent(0.75).domain([0, vmax]).range([0.05, 1]);
   const cw = (ps - 8) / 3, ch = (ps - 8) / 4;           // 12 months: 3 across, 4 down
@@ -17,11 +18,11 @@ const render: ChartRender = (ctx) => {
   const pos = (yr: number) => ({ x: left + (yr % 10) * (ps + gap), y: top + Math.floor((yr - dec0) / 10) * (ps + gap) });
 
   // header: a swatch strip and column digits
-  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 14).style("font-size", "11px").style("fill", "var(--muted)").text(`one patch per year, one stitch per month; deeper thread, ${f.word ? `more ${f.word}` : "higher value"}`);
+  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 14).style("font-size", "11px").style("fill", "var(--muted)").text(narrow ? "a patch per year, a stitch per month" : `one patch per year, one stitch per month; deeper thread, ${f.word ? `more ${f.word}` : "higher value"}`);
   const sw = g.append("g").attr("transform", "translate(0,24)");
   d3.ticks(0, vmax, 5).slice(0, 7).forEach((v, i) => { sw.append("rect").attr("x", i * 34).attr("width", 30).attr("height", 9).attr("rx", 2).style("fill", ctx.ink(0)).style("fill-opacity", shade(v));
     sw.append("text").attr("class", "v").attr("x", i * 34 + 15).attr("y", 21).attr("text-anchor", "middle").style("font-size", "9.5px").style("fill", "var(--muted)").text(f.short(v)); });
-  d3.range(10).forEach((k) => g.append("text").attr("class", "v").attr("x", left + k * (ps + gap) + ps / 2).attr("y", top - 6).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(`…${k}`));
+  d3.range(10).forEach((k) => g.append("text").attr("class", "v").attr("x", left + k * (ps + gap) + ps / 2).attr("y", top - 6).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(narrow ? `${k}` : `…${k}`));
   d3.range(dec0, Y[Y.length - 1].year + 1, 10).forEach((d) => g.append("text").attr("class", "v").attr("x", left - 8).attr("y", pos(d).y + ps / 2 + 4).attr("text-anchor", "end").style("font-size", "11px").text(`${d}s`));
 
   // patches: a cloth square, a stitched border, twelve basket-weave stitches
