@@ -89,8 +89,8 @@ function marimba(c: C, out: Out, t: number, f: number, peak: number) {
   noise(c, out, t, { dur: 0.012, peak: peak * 0.1, type: "lowpass", f0: 2200, q: 0.7, offset: 0.1 });
 }
 function woodblock(c: C, out: Out, t: number, f: number, peak: number) {
-  sine(c, out, t, f, peak * 0.7, 0.045, 0.001);
-  sine(c, out, t, f * 2.76, peak * 0.2, 0.025, 0.001);
+  sine(c, out, t, f, peak * 0.7, 0.06, 0.001);
+  sine(c, out, t, f * 2.76, peak * 0.2, 0.03, 0.001);
   noise(c, out, t, { dur: 0.008, peak: peak * 0.25, type: "bandpass", f0: f * 1.6, q: 3, offset: 0.3 });
 }
 // glass and click: an FM bell (inharmonic ratio, bright attack that mellows) and a short UI click
@@ -103,7 +103,8 @@ function bell(c: C, out: Out, t: number, f: number, peak: number, dur: number, r
   sine(c, out, t, f * 2.76, peak * 0.12, dur * 0.35, 0.001); // a glassy shimmer on top
 }
 function click(c: C, out: Out, t: number, peak: number) {
-  sine(c, out, t, 3100, peak * 0.55, 0.012, 0.0005);
+  sine(c, out, t, 3100, peak * 0.4, 0.012, 0.0005);
+  sine(c, out, t, 1250, peak * 0.45, 0.06, 0.001); // a little body under the tick, so it reads as a key, not a pin
   noise(c, out, t, { dur: 0.006, peak: peak * 0.45, type: "highpass", f0: 5000, q: 0.7, attack: 0.0005, offset: 0.5 });
 }
 
@@ -111,9 +112,17 @@ function click(c: C, out: Out, t: number, peak: number) {
 const LV = { appear: 0.16, highlight: 0.26, step: 0.13, land: 0.28, reveal: 0.18, done: 0.24, play: 0.22 };
 const QUIET = 0.55; // the quiet set, about 5 dB down
 
-export function voice(c: C, out: Out, t: number, theme: SoundTheme, role: Role, args: unknown[] = []): number {
+// Trims in dB, measured (offline peak per voice) so every role sits at its target peak: big moments about -15 dBFS,
+// a mark -16, a step -21 (small), and the quiet set 5 dB under that. Re-measure if a voice changes.
+const TRIM: Record<SoundTheme, Partial<Record<Role, number>>> = {
+  soft: { appear: 0.4, highlight: 1.9, step: 6.0, land: 2.2, reveal: 4.1, done: -4.2, play: -5.5 },
+  bold: { appear: 3.4, highlight: 4.0, step: 2.4, land: 4.1, reveal: -2.6, done: -5.9, play: -3.9 },
+  quiet: { highlight: -0.5, step: 3.8, land: 1.9, done: -5.0, play: -5.7 },
+};
+
+export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role, args: unknown[] = []): number {
   if (!audible(role, theme, args)) return 0;
-  const a0 = args[0];
+  const a0 = args[0], out = c.createGain(); out.gain.value = 10 ** ((TRIM[theme][role] ?? 0) / 20); out.connect(dest);
   if (theme === "soft") switch (role) {
     case "appear": // a soft pencil scratch: three short strokes of band-passed noise
       [0, 0.055, 0.115].forEach((d, k) => noise(c, out, t + d, { dur: 0.08, peak: LV.appear * [0.8, 1, 0.65][k], type: "bandpass", f0: [3200, 2600, 3600][k], f1: [2500, 3300, 2800][k], q: 1.4, attack: 0.018, offset: 0.2 * k }));
