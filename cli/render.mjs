@@ -125,7 +125,7 @@ function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark }) {
   const portrait = h > w, sq = h === w;
   const T = portrait ? 34 : sq ? 28 : 30, S = portrait ? 17 : 15, P = portrait ? 40 : 32;
   return `<!doctype html><html data-theme="${mode}"${attrs}><head><meta charset="utf-8"><meta name="viewport" content="width=${w}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist:wght@400..800&family=Geist+Mono:wght@400;500;600&family=Shantell+Sans:wght@400..700&display=block">
 <style>${css}</style>${theme ? `<style>${theme}</style>` : ""}${papers ? `<style>${papers}</style>` : ""}
 <style>
 html, body { margin: 0; width: ${w}px; height: ${h}px; overflow: hidden; background: var(--surface); }

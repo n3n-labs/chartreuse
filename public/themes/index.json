@@ -11,6 +11,10 @@
       "url": "/themes/iroshizuku.css"
     },
     {
+      "name": "ink",
+      "url": "/themes/ink.css"
+    },
+    {
       "name": "newsprint",
       "url": "/themes/newsprint.css"
     },
