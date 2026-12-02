@@ -57,7 +57,7 @@ export function Studio() {
   const look = hist.stack[hist.i];
   const [nonce, setNonce] = useState(0);
   const [paste, setPaste] = useState(""), [parsed, setParsed] = useState<Parsed | null>(null), [mine, setMine] = useState<unknown>(null), [credit, setCredit] = useState("");
-  const [format, setFormat] = useState<"mp4" | "png">("mp4");
+  const [format, setFormat] = useState<"mp4" | "png">(() => (q.get("format") === "png" ? "png" : "mp4")); // ?format=png: the preview shows the resting chart
   const [said, setSaid] = useState("");
 
   // every change goes through here: one undo step per change, slider drags coalesce into one
@@ -123,7 +123,7 @@ export function Studio() {
 
       <div className="st-grid">
         <section className="st-preview" aria-label="Preview">
-          <Stage meta={meta} look={look} data={mine} source={own ? (look.frame.citation ? (credit.trim() || "your data") : false) : meta.source} nonce={nonce} />
+          <Stage meta={meta} look={look} data={mine} source={own ? (look.frame.citation ? (credit.trim() || "your data") : false) : meta.source} nonce={nonce} play={format === "mp4"} />
           <div className="st-bar">
             <span className="st-px"><b>{W} × {H} px</b>{look.frame.watermark && meta.tier === "free" ? " · free charts carry the mark; Pro renders are clean" : ""}</span>
             <span className="cr-spacer" />
@@ -176,17 +176,18 @@ export function Studio() {
               <Toggle label="Eyebrow" on={look.frame.eyebrow} set={(v) => edit((l) => { l.frame.eyebrow = v; })} />
               <Toggle label="Annotations" on={look.annotations} set={(v) => edit((l) => { l.annotations = v; })} />
               <Toggle label="Legend" on={look.frame.legend} set={(v) => edit((l) => { l.frame.legend = v; })} />
-              <Toggle label="Source line" on={look.frame.citation || !own} disabled={!own} why="The example's data keeps its credit (its licence asks for it). Paste your own rows to drop it." set={(v) => edit((l) => { l.frame.citation = v; })} />
-              <Toggle label="Detail strip (web pages)" on={look.frame.detail} set={(v) => edit((l) => { l.frame.detail = v; })} />
+              <Toggle label="Source line" on={look.frame.citation || !own} disabled={!own} why="source-why" set={(v) => edit((l) => { l.frame.citation = v; })} />
+              <Toggle label="Detail strip (web)" on={look.frame.detail} set={(v) => edit((l) => { l.frame.detail = v; })} />
               <Toggle label="Watermark preview" on={look.frame.watermark} set={(v) => edit((l) => { l.frame.watermark = v; })} />
             </fieldset>
+            {!own && <p className="st-note" id="source-why">The source line stays on the example's data: its licence asks for the credit. Paste your own rows to drop it.</p>}
           </Group>
 
           <Group title="Motion and sound" onReset={() => reset("motion")}>
             <Slider id="speed" label="Speed" unit="×" min={0.25} max={4} step={0.05} value={look.motion.speed} onChange={(v) => edit((l) => { l.motion.speed = v ?? 1; }, "speed")} />
             <Toggle label="Sound in the video" on={look.motion.sound} set={(v) => { edit((l) => { l.motion.sound = v; }); sound.on = v; }} />
             <div className="st-row st-inline">
-              <Select id="sset" label="Sound set" value={look.motion.soundTheme} options={SOUND_THEMES.map((s) => [s, s === "auto" ? "Follows the tone" : s[0].toUpperCase() + s.slice(1)])} onChange={(v) => edit((l) => { l.motion.soundTheme = v as Look["motion"]["soundTheme"]; })} />
+              <Select id="sset" label="Sound set" value={look.motion.soundTheme} options={SOUND_THEMES.map((s) => [s, s === "auto" ? "Auto (tone)" : s[0].toUpperCase() + s.slice(1)])} onChange={(v) => edit((l) => { l.motion.soundTheme = v as Look["motion"]["soundTheme"]; })} />
               <button type="button" className="cr-chip" onClick={() => { const t = look.motion.soundTheme === "auto" ? look.tone : look.motion.soundTheme; const p = (soundLib as any).previewSound; if (p) p("highlight", t); else { const was = sound.on; sound.on = true; sound.chime(); sound.on = was; } }}>Hear it</button>
             </div>
           </Group>
@@ -228,7 +229,8 @@ export function Studio() {
 }
 
 // ---------- the preview: the chart at the output's real CSS size (as a render draws it), scaled to fit ----------
-function Stage({ meta, look, data, source, nonce }: { meta: ChartMeta; look: Look; data: unknown; source: ChartMeta["source"] | string | false; nonce: number }) {
+// play: step through the chart's Play steps after its entry motion, as an MP4 render does (a PNG is the resting chart)
+function Stage({ meta, look, data, source, nonce, play }: { meta: ChartMeta; look: Look; data: unknown; source: ChartMeta["source"] | string | false; nonce: number; play: boolean }) {
   const [W, H] = parseSize(look.frame.size) ?? [1080, 1920], w = W / RENDER_DPR, h = H / RENDER_DPR, d = videoDefaults(w, h);
   const box = useRef<HTMLDivElement>(null), frame = useRef<HTMLDivElement>(null), handle = useRef<LookHandle | null>(null), lookRef = useRef(look);
   const [room, setRoom] = useState({ w: 600, h: 700 }); lookRef.current = look;
@@ -240,11 +242,11 @@ function Stage({ meta, look, data, source, nonce }: { meta: ChartMeta; look: Loo
   useEffect(() => {
     let dead = false, stop = () => {};
     loadChart(meta.id).then((m) => { if (dead || !m || !frame.current) return; const el = frame.current;
-      stop = mount(el, m.render, { meta, data: data ?? m.data, source, autoplay: { after: () => new Promise((r) => setTimeout(r, 1600)), every: 700 } });
+      stop = mount(el, m.render, { meta, data: data ?? m.data, source, autoplay: play ? { after: () => new Promise((r) => setTimeout(r, 1600)), every: 700 } : undefined });
       handle.current = applyLook(el, lookRef.current, { dpr: RENDER_DPR, video: true });
       refit(); document.fonts?.ready.then(refit); });
     return () => { dead = true; handle.current?.stop(); handle.current = null; stop(); };
-  }, [meta, data, source, look.frame.size, siteKey, nonce]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [meta, data, source, look.frame.size, siteKey, nonce, play]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!handle.current) return; handle.current.update(look); refit(); document.fonts?.ready.then(refit); }, [look]); // eslint-disable-line react-hooks/exhaustive-deps
   const vars = { width: w, height: h, transform: `scale(${k})`, "--st-p": `${d.padding}px`, "--st-t": `${d.title}px`, "--st-s": `${d.subtitle}px`, "--st-gap": `${d.gap}px`, "--st-markw": look.frame.watermark ? "204px" : "32px" } as React.CSSProperties;
   return (
@@ -290,8 +292,9 @@ function Seg({ label, value, options, onChange }: { label: string; value: string
   return (<div className="st-row"><span className="st-lab" id={`seg-${label}`}>{label}</span><div className="st-seg" role="group" aria-labelledby={`seg-${label}`}>
     {options.map(([v, l]) => <button key={v} type="button" className="cr-chip" aria-pressed={value === v} onClick={() => { onChange(v); sound.tick(); }}>{l}</button>)}</div></div>);
 }
+// why: the id of the text that says why it is off
 function Toggle({ label, on, set, disabled, why }: { label: string; on: boolean; set: (v: boolean) => void; disabled?: boolean; why?: string }) {
-  return (<label className="st-tog" title={disabled ? why : undefined}><input type="checkbox" role="switch" checked={on} disabled={disabled} onChange={(e) => set(e.target.checked)} aria-description={disabled ? why : undefined} /><span>{label}</span>{disabled && why ? <small className="st-why">{why}</small> : null}</label>);
+  return (<label className="st-tog"><input type="checkbox" role="switch" checked={on} disabled={disabled} onChange={(e) => set(e.target.checked)} aria-describedby={disabled ? why : undefined} /><span>{label}</span></label>);
 }
 function SizeFields({ w, h, onChange }: { w: number; h: number; onChange: (w: number, h: number) => void }) {
   const [a, setA] = useState(String(w)), [b, setB] = useState(String(h));

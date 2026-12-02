@@ -10,7 +10,7 @@
 .st input[aria-invalid="true"] { border-color: var(--fail); }
 .st-warn { border: 1px solid var(--fail); color: var(--fg); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
 
-.st-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-areas: "preview panel" "get panel"; gap: 20px 24px; align-items: start; }
+.st-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-areas: "preview panel" "get panel"; grid-template-rows: auto 1fr; gap: 20px 24px; align-items: start; }
 .st-preview { grid-area: preview; position: sticky; top: 72px; display: grid; gap: 10px; }
 .st-panel { grid-area: panel; display: grid; gap: 12px; }
 .st-get { grid-area: get; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; display: grid; gap: 10px; }
@@ -63,10 +63,9 @@
 .st-inline > .st-row { grid-column: 1; }
 .st-toggles { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
 .st-toggles legend { margin-bottom: 6px; }
-.st-tog { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 500 13px var(--f-body); color: var(--fg); cursor: pointer; min-height: 32px; }
+.st-tog { display: flex; align-items: center; gap: 8px; font: 500 13px var(--f-body); color: var(--fg); cursor: pointer; min-height: 32px; }
 .st-tog input { width: 18px; height: 18px; accent-color: var(--brand); margin: 0; cursor: pointer; }
 .st-tog input:disabled, .st-tog input:disabled + span { cursor: default; opacity: .6; }
-.st-why { flex-basis: 100%; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
 .st-note { margin: 0; font-size: 13px; color: var(--fg-2); }
 .st-note code, .st-get code { font: 12px var(--f-mono); background: var(--hl); border-radius: 6px; padding: 1px 5px; overflow-wrap: anywhere; }
 .st-err { margin: 0; padding-left: 18px; color: var(--fail); font-size: 13px; } .st-err-s { color: var(--fail); font-size: 12px; }
@@ -80,4 +79,4 @@
 .st-main:hover { color: var(--paper); }
 .st-said { margin: 0; min-height: 1.2em; font-size: 13px; color: var(--brand); }
 .st-json { font: 12px/1.45 var(--f-mono); white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 0; }
-@media (max-width: 420px) { .st-row, .st-slider { grid-template-columns: minmax(0, 1fr); } .st-slider .st-num { justify-self: start; } .st-toggles { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 359px) { .st-row, .st-slider { grid-template-columns: minmax(0, 1fr); } .st-slider .st-num { justify-self: start; } .st-toggles { grid-template-columns: minmax(0, 1fr); } }

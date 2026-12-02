@@ -212,7 +212,8 @@ export function lookCss(look: Look, sel: string, { dpr = 1, video = false }: App
   if (f.padding != null) { const p = px(f.padding, dpr); out.push(`${sel} { padding: ${p} ${p} ${video ? `calc(${p} + 22px)` : p}${I}; }`); }
   if (f.radius > 0) {
     out.push(`${sel} { border-radius: ${px(f.radius, dpr)}${I}; }`);
-    if (video) out.push(`${sel} { inset: ${px(f.radius, dpr)}${I}; } *:has(> ${sel}) { background: var(--paper)${I}; }`);
+    if (video) out.push(`${sel} { inset: ${px(f.radius, dpr)}${I}; } *:has(> ${sel}) { background: var(--paper)${I}; }`,
+      `${sel} ~ .cr-mark, ${sel} ~ .st-mark { right: calc(16px + ${px(f.radius, dpr)})${I}; bottom: calc(12px + ${px(f.radius, dpr)})${I}; }`); // the mark stays on the card
   }
   const hide = (s: string) => out.push(`${s.split(",").map((x) => `${sel} ${x.trim()}`).join(", ")} { display: none${I}; }`);
   if (!f.title) hide(".cr-title");
