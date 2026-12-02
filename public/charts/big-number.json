@@ -50,6 +50,11 @@
       "on": "the change on the year before, with an up or down arrow"
     }
   ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Mauna Loa CO₂ annual mean data (co2_annmean_mlo)",
     "publisher": "NOAA Global Monitoring Laboratory (Lan, Tans and Thoning); Scripps Institution of Oceanography (Keeling)",

@@ -44,6 +44,11 @@
     "temperature",
     "global warming"
   ],
+  "mobile": "desktop",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "GISS Surface Temperature Analysis (GISTEMP v4), global land-ocean annual means (GLB.Ts+dSST)",
     "publisher": "NASA Goddard Institute for Space Studies",

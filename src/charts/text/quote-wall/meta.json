@@ -21,6 +21,7 @@
   "motion": "Cards rise and fade in one by one, most downloaded first.",
   "sound": "A pop as each card arrives; the lines are read aloud on click and while playing.",
   "tags": ["text", "quotes", "books", "literature", "first lines", "reading", "masonry"],
+  "mobile": "desktop", "mobileNote": "18 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Project Gutenberg eBooks and download counts (via the Gutendex catalogue API)", "publisher": "Project Gutenberg", "url": "https://www.gutenberg.org/ebooks/search/?sort_order=downloads", "license": "Public domain texts in the USA (Project Gutenberg License); catalogue data free to use", "retrieved": "2026-12-01" },
   "note": "Download counts are for the 30 days before retrieval. Frankenstein's first line opens Walton's first letter; Crime and Punishment and Metamorphosis are English translations."
 }

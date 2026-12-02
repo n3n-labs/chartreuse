@@ -48,6 +48,13 @@
     "emissions",
     "CO2"
   ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Annual CO₂ emissions",
     "publisher": "Our World in Data (Global Carbon Budget, Global Carbon Project)",

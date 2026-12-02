@@ -54,6 +54,13 @@
     "environment",
     "cities"
   ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "World Development Indicators: PM2.5 air pollution, mean annual exposure (EN.ATM.PM25.MC.M3)",
     "publisher": "World Bank",

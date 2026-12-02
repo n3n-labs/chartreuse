@@ -19,6 +19,7 @@
   "motion": "Clouds swell up from their baselines, then the countries fall as rain into place.",
   "sound": "A whoosh as the rain falls; a soft pop on hover, pitched by continent.",
   "tags": ["distribution", "raincloud", "violin", "box plot", "raw data", "life expectancy", "health"],
+  "mobile": "desktop", "mobileNote": "6 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Life expectancy", "publisher": "Our World in Data (UN World Population Prospects; Human Mortality Database; Zijdeman et al.)", "url": "https://ourworldindata.org/grapher/life-expectancy", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Countries and territories count once each. Continents follow Our World in Data's grouping.",
   "reference": { "title": "Raincloud plots: a multi-platform tool for robust data visualization", "author": "Allen, Poggiali, Whitaker, Marshall, van Langen and Kievit", "url": "https://doi.org/10.12688/wellcomeopenres.15191.2" }

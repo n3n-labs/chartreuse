@@ -61,6 +61,11 @@
     "internet",
     "technology"
   ],
+  "mobile": "desktop",
+  "mobileNote": "9 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Number of people using the Internet",
     "publisher": "Our World in Data (International Telecommunication Union via World Bank)",

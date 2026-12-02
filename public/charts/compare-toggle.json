@@ -60,6 +60,13 @@
     "co2",
     "emissions"
   ],
+  "mobile": "desktop",
+  "mobileNote": "3 labels are cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Annual CO2 emissions and CO2 emissions per capita",
     "publisher": "Our World in Data (Global Carbon Budget)",

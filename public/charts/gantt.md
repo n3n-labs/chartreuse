@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add gantt`, or registry item `/r/gantt.json`
 - Example: **Since 1990 the Pacific has spent about half its months in El Niño or La Niña** (El Niño and La Niña episodes by the Oceanic Niño Index, January 1990 to September 2026)
 - How to read it: Each bar is one episode from its first to its last month; orange is El Niño, blue La Niña, and darker bars peaked stronger.
+- Phone: Not recommended for mobile (24 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - each item has a start and an end

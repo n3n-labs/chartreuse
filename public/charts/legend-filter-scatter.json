@@ -46,6 +46,11 @@
     "exoplanets",
     "astronomy"
   ],
+  "mobile": "desktop",
+  "mobileNote": "2 labels are cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Planetary Systems Composite Parameters (pl_orbper, pl_bmasse, discoverymethod)",
     "publisher": "NASA Exoplanet Archive, NASA Exoplanet Science Institute (Caltech/IPAC)",

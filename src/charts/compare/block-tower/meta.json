@@ -21,6 +21,7 @@
   "motion": "Blocks drop in layer by layer across all ten towers and wobble briefly as they land, so the city rises and the tallest keeps building after the rest stop.",
   "sound": "A soft plink as each layer lands, rising in pitch; a pop on hover.",
   "tags": ["stacked units", "height", "isotype", "cities", "architecture", "skyscrapers"],
+  "mobile": "desktop", "mobileNote": "10 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "List of tallest buildings", "publisher": "Wikipedia (from the Council on Tall Buildings and Urban Habitat)", "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
   "note": "Heights are architectural heights, including spires but not antennas. The top block of each tower is the part left over after whole 50 m blocks."
 }

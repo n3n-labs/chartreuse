@@ -18,6 +18,7 @@
   "motion": "The path draws itself year by year from 1959, so the climb happens in time, not all at once.",
   "sound": "A pop on hover, higher for later years; a tick per year while playing; the button sonifies the warming.",
   "tags": ["connected scatter", "path", "two measures over time", "climate", "co2", "temperature", "global warming"],
+  "mobile": "desktop", "mobileNote": "4 labels are cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Mauna Loa CO2 annual mean data; global temperature anomaly (HadCRUT5)", "publisher": "NOAA Global Monitoring Laboratory; Met Office Hadley Centre via Our World in Data", "url": "https://gml.noaa.gov/ccgg/trends/data.html", "license": "Public domain (NOAA); CC BY 4.0 (Our World in Data)", "retrieved": "2026-12-01" },
   "note": "Temperature: https://ourworldindata.org/grapher/temperature-anomaly. A yearly anomaly above 1.5°C is not the same as breaching the Paris limit, which is a 20-year average."
 }

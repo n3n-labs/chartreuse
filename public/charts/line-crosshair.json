@@ -49,6 +49,11 @@
     "technology",
     "phones"
   ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "9:16",
   "source": {
     "title": "Mobile phone subscriptions per 100 people",
     "publisher": "Our World in Data (International Telecommunication Union via World Bank)",

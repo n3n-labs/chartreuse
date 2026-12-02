@@ -61,6 +61,13 @@
     "animals",
     "nature"
   ],
+  "mobile": "works",
+  "mobileNote": "Reads on a 390px phone as drawn",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Living Planet Index",
     "publisher": "Our World in Data (WWF and Zoological Society of London, Living Planet Report 2024)",

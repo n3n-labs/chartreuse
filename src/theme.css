@@ -127,7 +127,7 @@ h2.sec { font: 700 26px var(--f-display); letter-spacing: -.01em; margin: 24px 0
 .cr-viz { position: relative; min-height: 120px; }
 /* phones: a chart draws at the card's width (src/lib/textfit.ts keeps its SVG text at 11 px or more, docs/mobile.md);
    anything a chart draws wider than the card scrolls sideways inside it (the page never does) */
-@media (max-width: 640px) { .cr-viz { overflow-x: auto; overscroll-behavior-x: contain; } .cr-viz.cr-wide > svg, .cr-viz.cr-wide > canvas { min-width: 600px; } .cr-wide-note { display: block; } .cr-frame { padding: 16px; } .cr-frame .cr-title { font-size: 20px; } }
+@media (max-width: 640px) { .cr-viz { overflow-x: auto; overscroll-behavior-x: contain; } .cr-viz.cr-wide > svg, .cr-viz.cr-wide > canvas { min-width: 600px; } .cr-frame .cr-wide-note { display: block; } .cr-frame { padding: 16px; } .cr-frame .cr-title { font-size: 20px; } }
 .cr-viz svg text { font-family: var(--f-body); fill: var(--muted); font-size: 11px; }
 .cr-viz svg text.v { font-family: var(--f-mono); fill: var(--fg); font-weight: 500; }
 .cr-viz svg text.lab { fill: var(--fg-2); font-size: 12px; }

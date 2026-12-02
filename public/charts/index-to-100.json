@@ -49,6 +49,13 @@
     "GDP",
     "log scale"
   ],
+  "mobile": "desktop",
+  "mobileNote": "6 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "GDP (constant 2015 US$), NY.GDP.MKTP.KD",
     "publisher": "World Bank, World Development Indicators",

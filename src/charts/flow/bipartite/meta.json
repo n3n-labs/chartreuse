@@ -21,6 +21,7 @@
   "motion": "The ribbons draw across from the crops to the growers one after another.",
   "sound": "A whoosh as the ribbons cross; a pop on hover pitched by crop; a tick per crop while playing.",
   "tags": ["bipartite", "links", "two columns", "food", "agriculture", "coffee", "trade"],
+  "mobile": "desktop", "mobileNote": "8 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Coffee, cocoa bean, banana and avocado production", "publisher": "Our World in Data, from the Food and Agriculture Organization of the United Nations (FAOSTAT)", "url": "https://ourworldindata.org/grapher/coffee-bean-production", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Shares are of each crop's own world total, so the four crops fill the same height whatever their tonnes. Coffee is green coffee beans."
 }

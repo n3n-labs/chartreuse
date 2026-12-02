@@ -60,6 +60,13 @@
     "demography",
     "projection"
   ],
+  "mobile": "desktop",
+  "mobileNote": "2 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Births and deaths, projected to 2100",
     "publisher": "Our World in Data, from UN World Population Prospects",

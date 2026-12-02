@@ -48,6 +48,13 @@
     "internet",
     "Wikipedia"
   ],
+  "mobile": "desktop",
+  "mobileNote": "2 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Wikimedia Pageviews API, aggregate hourly views of en.wikipedia (agent: user)",
     "publisher": "Wikimedia Foundation",

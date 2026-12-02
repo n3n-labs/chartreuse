@@ -52,6 +52,11 @@
     "space",
     "emptiness"
   ],
+  "mobile": "desktop",
+  "mobileNote": "29 labels are cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Planetary Fact Sheet and Sun Fact Sheet",
     "publisher": "NASA Space Science Data Coordinated Archive (NSSDCA)",

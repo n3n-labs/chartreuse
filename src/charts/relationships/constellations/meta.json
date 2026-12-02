@@ -25,6 +25,7 @@
   "motion": "Stars come out brightest first, as at dusk; then the figures are drawn and the hexagon appears; the brightest stars twinkle quietly.",
   "sound": "A soft pop as the brightest stars appear and on hover, pitched by brightness; a chime when the hexagon closes.",
   "tags": ["stars", "constellations", "night sky", "network", "astronomy", "space", "playful"],
+  "mobile": "works", "mobileNote": "Reads on a 390px phone as drawn", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "d3-celestial star and constellation data", "publisher": "Olaf Frohn, d3-celestial (from the Hipparcos and Yale Bright Star catalogues)", "url": "https://github.com/ofrohn/d3-celestial", "license": "BSD-3-Clause", "retrieved": "2026-12-01" },
   "note": "Stereographic projection centred near Orion, east to the left as seen from the ground. Stars outside the six stick figures are not shown."
 }

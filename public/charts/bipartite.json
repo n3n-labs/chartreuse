@@ -65,6 +65,13 @@
     "coffee",
     "trade"
   ],
+  "mobile": "desktop",
+  "mobileNote": "8 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Coffee, cocoa bean, banana and avocado production",
     "publisher": "Our World in Data, from the Food and Agriculture Organization of the United Nations (FAOSTAT)",

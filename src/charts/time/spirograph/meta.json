@@ -18,6 +18,7 @@
   "motion": "The pens trace all six flowers at once, month by month, like a spirograph turning.",
   "sound": "Play plays each cycle's sunspot numbers as a short rising and falling melody; a pop on hover.",
   "tags": ["spirograph", "cycles", "data art", "petals", "sun", "sunspots", "space", "generative"],
+  "mobile": "desktop", "mobileNote": "4 labels are cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Monthly mean total sunspot number (SN v2.0)", "publisher": "WDC-SILSO, Royal Observatory of Belgium, Brussels", "url": "https://www.sidc.be/SILSO/datafiles", "license": "CC BY-NC 4.0", "retrieved": "2026-12-01" },
   "note": "Cycle start months are SILSO's smoothed minima; cycle 25 is still running, so its flower is not closed yet.",
   "reference": { "title": "Spirograph (the drawing toy)", "author": "Denys Fisher", "url": "https://en.wikipedia.org/wiki/Spirograph" }

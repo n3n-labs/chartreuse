@@ -18,6 +18,7 @@
   "motion": "The view opens on the whole record, then the window glides in to the last ten years.",
   "sound": "A whoosh when a zoom settles; a soft tick while reading days.",
   "tags": ["zoom", "brush", "focus and context", "climate", "Arctic", "sea ice", "daily"],
+  "mobile": "desktop", "mobileNote": "6 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Sea Ice Index, version 4 (G02135), daily Northern Hemisphere extent", "publisher": "National Snow and Ice Data Center (NSIDC), with NOAA", "url": "https://nsidc.org/data/g02135/versions/4", "license": "Free to use with citation (NSIDC data policy)", "retrieved": "2026-12-01" },
   "note": "Before August 1987 the satellite measured every other day, and the chart keeps every other day throughout to stay light; the record low is from the full daily data. The extent counts ocean with at least 15% ice."
 }

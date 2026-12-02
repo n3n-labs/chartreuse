@@ -44,6 +44,7 @@
     "CO2",
     "Keeling curve"
   ],
+  "mobile": "desktop", "mobileNote": "5 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": {
     "title": "Trends in atmospheric carbon dioxide, Mauna Loa monthly means",
     "publisher": "NOAA Global Monitoring Laboratory and Scripps Institution of Oceanography",

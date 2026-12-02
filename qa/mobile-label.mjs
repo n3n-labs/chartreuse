@@ -10,8 +10,10 @@ const SAY = { readable: "labels are hard to read or overlap", main: "the chart i
 const MIN = 0.4, MEAN = 0.6; // a view passes Jev when no answer is under MIN and the answers average MEAN or more
 
 // Jev's four answers for one view: { pass, mean, worst: question key }
+// On the phone page the "cut off" question is left to the measurement: Jev reads the site's one-line source (an ellipsis
+// by design) and the screenshot's crop as cut off (checked by eye on line-crosshair and donut, 2026-12-02).
 export function view(jev, v) {
-  const a = Object.entries(jev || {}).filter(([k]) => k.startsWith(v + ".")).map(([k, p]) => [k.split(".")[1], p]);
+  const a = Object.entries(jev || {}).filter(([k]) => k.startsWith(v + ".") && !(v === "phone" && k.endsWith(".cut"))).map(([k, p]) => [k.split(".")[1], p]);
   if (!a.length) return null;
   const mean = a.reduce((s, [, p]) => s + p, 0) / a.length, [worst, low] = a.reduce((m, x) => (x[1] < m[1] ? x : m));
   return { pass: low >= MIN && mean >= MEAN, mean, worst, low };
@@ -23,9 +25,9 @@ export function label(id, r, hasLayout) {
   const mobile = measured && jevOk ? (hasLayout ? "adapts" : "works") : "desktop";
   const mobileNote = mobile === "works" ? "Reads on a 390px phone as drawn" : mobile === "adapts" ? "Draws its own phone layout below 520px" :
     !measured ? r.reason : `On a phone ${SAY[ph.worst]} (checked by eye)`;
-  const views = Object.entries(RATIOS).map(([k, v]) => [k, view(r.jev, v)]).filter(([, x]) => x);
   const sp = space916(r.export); r.space916 = sp;
-  const ratios = views.filter(([k, x]) => x.pass && (k !== "9:16" || sp.ok)).map(([k]) => k);
+  const views = Object.entries(RATIOS).map(([k, v]) => [k, view(r.jev, v)]).filter(([, x]) => x).map(([k, x]) => [k, { ...x, pass: x.pass && (k !== "9:16" || sp.ok) }]);
+  const ratios = views.filter(([, x]) => x.pass).map(([k]) => k);
   const best = views.slice().sort((a, b) => b[1].pass - a[1].pass || b[1].mean - a[1].mean)[0];
   return { mobile, mobileNote: mobileNote.slice(0, 140), ratios, bestRatio: best ? best[0] : "16:9" };
 }

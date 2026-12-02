@@ -54,6 +54,13 @@
       "on": "\"warmest\" in the note"
     }
   ],
+  "mobile": "desktop",
+  "mobileNote": "1 label overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "GISS Surface Temperature Analysis (GISTEMP v4), global land-ocean annual means",
     "publisher": "NASA Goddard Institute for Space Studies",

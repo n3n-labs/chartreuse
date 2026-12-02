@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add bubble-pit`, or registry item `/api/r/bubble-pit.json`
 - Example: **China and India alone have 2.3 billion people online** (Internet users in the 16 countries with the most, latest year (2024 or 2025); bubble area is people)
 - How to read it: Each bubble's area is the number of people online in one country, coloured by region; drag one to shove the others.
+- Phone: Not recommended for mobile (9 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - a playful look at 5 to 20 sizes

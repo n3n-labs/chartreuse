@@ -22,6 +22,7 @@
     { "kind": "underline", "on": "the one word that carries the claim" },
     { "kind": "badge", "on": "the latest total, with an up arrow" }
   ],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Number of people using the Internet", "publisher": "Our World in Data (International Telecommunication Union, via the World Bank's World Development Indicators)", "url": "https://ourworldindata.org/grapher/number-of-internet-users", "license": "CC BY 4.0", "retrieved": "2026-12-02" },
   "note": "An internet user is anyone who used the internet from any device in the last three months. The 2025 world figure is the World Bank's estimate."
 }

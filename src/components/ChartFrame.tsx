@@ -9,6 +9,16 @@ import { FAMILIES, type ChartMeta, type Detail } from "../lib/types";
 
 const famName = (id: string) => FAMILIES.find((f) => f.id === id)?.name ?? id;
 
+// "Works on mobile" / "Adapts to mobile" / "Not recommended for mobile" (docs/mobile.md); the reason shows on hover, focus or tap
+const MOB = { works: "Works on mobile", adapts: "Adapts to mobile", desktop: "Not recommended for mobile" } as const;
+function MobileLabel({ meta }: { meta: ChartMeta }) {
+  const [open, setOpen] = useState(false), fit = meta.mobile!, label = MOB[fit], ok = fit !== "desktop";
+  const note = `${meta.mobileNote ?? ""}${meta.ratios?.length ? ` Video formats: ${meta.ratios.join(", ")} (best ${meta.bestRatio}).` : ""}`.trim();
+  return <><button type="button" className="cr-mob" data-ok={ok} title={note} aria-expanded={open} aria-label={`${label}: ${note}`} onClick={() => setOpen(!open)}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" />{ok ? <path d="m9.5 12 2 2 3-3.5" /> : <path d="m10 10 4 4m0-4-4 4" />}</svg>{label}</button>
+    {open && <span className="cr-mob-note" role="note">{note}</span>}</>;
+}
+
 // One chart, live. `compact` is the card in a grid (rendered only once near the viewport); full is the chart's own page.
 export function ChartFrame({ meta, compact = false, eager = false }: { meta: ChartMeta; compact?: boolean; eager?: boolean }) {
   const host = useRef<HTMLDivElement>(null), viz = useRef<HTMLDivElement>(null), ctl = useRef<HTMLDivElement>(null), credit = useRef<HTMLDivElement>(null);
@@ -41,11 +51,12 @@ export function ChartFrame({ meta, compact = false, eager = false }: { meta: Cha
   return (
     <article ref={host} className={compact ? "cr-card" : "cr-frame"} data-family={meta.family}>
       <header className="cr-head">
-        <div className="cr-eyebrow"><span className="cr-dot" data-f={meta.family} />{compact ? <Link to={`/charts/${meta.id}`} className="cr-name">{meta.name}</Link> : <span className="cr-name">{meta.name}</span>}<span className="cr-fam">{famName(meta.family)}</span>{meta.tier === "pro" && <Link to="/pricing" className="cr-pro" title="Included in Pro">Pro</Link>}</div>
+        <div className="cr-eyebrow"><span className="cr-dot" data-f={meta.family} />{compact ? <Link to={`/charts/${meta.id}`} className="cr-name">{meta.name}</Link> : <span className="cr-name">{meta.name}</span>}<span className="cr-fam">{famName(meta.family)}</span>{meta.tier === "pro" && <Link to="/pricing" className="cr-pro" title="Included in Pro">Pro</Link>}{meta.mobile && <MobileLabel meta={meta} />}</div>
         <h3 className="cr-title">{meta.title}</h3>
         <p className="cr-sub">{meta.howToRead}</p>
       </header>
-      <div ref={viz} className="cr-viz" hidden={table} />
+      {meta.mobile === "desktop" && <p className="cr-wide-note">Best on a wider screen: scroll sideways, turn your phone, or open the Table.</p>}
+      <div ref={viz} className={meta.mobile === "desktop" ? "cr-viz cr-wide" : "cr-viz"} hidden={table} />
       {table && <div className="cr-table" role="region" tabIndex={0} aria-label={`Data table: ${meta.title}`} dangerouslySetInnerHTML={{ __html: tableMarkup }} />}
       {err && <p className="cr-err">This chart couldn't draw: {err}</p>}
       <div ref={credit} className="cr-cite" />

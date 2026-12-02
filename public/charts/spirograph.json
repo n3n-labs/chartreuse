@@ -51,6 +51,13 @@
     "space",
     "generative"
   ],
+  "mobile": "desktop",
+  "mobileNote": "4 labels are cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Monthly mean total sunspot number (SN v2.0)",
     "publisher": "WDC-SILSO, Royal Observatory of Belgium, Brussels",

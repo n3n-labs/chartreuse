@@ -53,6 +53,13 @@
     "Arctic",
     "warming"
   ],
+  "mobile": "desktop",
+  "mobileNote": "8 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "GISS Surface Temperature Analysis (GISTEMP v4), zonal annual means",
     "publisher": "NASA Goddard Institute for Space Studies",

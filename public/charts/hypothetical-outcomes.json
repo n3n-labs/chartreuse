@@ -50,6 +50,13 @@
     "cities",
     "probability"
   ],
+  "mobile": "desktop",
+  "mobileNote": "3 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Historical Weather API (ERA5 reanalysis), daily maximum 2 m temperature",
     "publisher": "Open-Meteo (Copernicus Climate Change Service ERA5)",

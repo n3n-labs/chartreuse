@@ -55,6 +55,13 @@
     "weather",
     "noaa"
   ],
+  "mobile": "desktop",
+  "mobileNote": "40 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Federal Register API: agencies and documents search (publication year 2025)",
     "publisher": "Office of the Federal Register, US National Archives",

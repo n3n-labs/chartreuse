@@ -22,6 +22,7 @@
   "motion": "Rings are drawn on day by day like ink on a card; Turn over flips the postcard on its vertical axis.",
   "sound": "A pop on hover pitched by magnitude, a whoosh when the card turns, a tick per day.",
   "tags": ["dear data", "hand-drawn", "postcard", "personal data", "sketchy", "earthquakes", "week", "generative"],
+  "mobile": "desktop", "mobileNote": "3 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Earthquakes, magnitude 2.5+, past 7 days (GeoJSON feed)", "publisher": "US Geological Survey, Earthquake Hazards Program", "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
   "note": "Days are rolling 24-hour blocks counted back from when the feed was produced, in UTC. Outside the US the feed is complete only from about magnitude 4.5.",
   "reference": { "title": "Dear Data", "author": "Giorgia Lupi and Stefanie Posavec", "url": "https://www.dear-data.com/" }

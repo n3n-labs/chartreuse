@@ -22,6 +22,7 @@
   "motion": "The creatures hop in one by one from Mercury outwards and their fur fluffs up; now and then one quietly blinks.",
   "sound": "A pop as each creature lands and on hover, pitched by its order from the Sun.",
   "tags": ["glyphs", "multivariate", "data art", "space", "planets", "playful", "isotype"],
+  "mobile": "desktop", "mobileNote": "16 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Planetary Fact Sheet (metric)", "publisher": "NASA Space Science Data Coordinated Archive", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
   "note": "Body size uses a log scale so Pluto stays visible next to Jupiter; leg length also uses a log scale. Moon counts change as new moons are confirmed. The eyes and smiles carry no data.",
   "reference": { "title": "Chernoff faces and data glyphs", "author": "Herman Chernoff (1973) and others", "url": "https://en.wikipedia.org/wiki/Glyph_(data_visualization)" }

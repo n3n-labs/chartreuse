@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add small-multiple-lines`, or registry item `/r/small-multiple-lines.json`
 - Example: **Internet use climbed everywhere, but some countries got there twenty years later** (Share of people using the internet, %, 1990 to 2023, twelve countries)
 - How to read it: Each panel is one country in blue, over the other eleven in grey; the dashed line is half the population.
+- Phone: Works on mobile (Reads on a 390px phone as drawn) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - more than about 5 series would tangle on one chart

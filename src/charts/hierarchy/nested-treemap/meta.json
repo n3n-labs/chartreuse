@@ -19,6 +19,7 @@
   "motion": "Continent boxes appear one by one, then their countries pour into them from the top, biggest first.",
   "sound": "A tick as each continent box appears; a soft pop on hover, pitched by continent.",
   "tags": ["nested treemap", "treemap", "hierarchy", "gdp", "economy", "countries", "continents", "money"],
+  "mobile": "desktop", "mobileNote": "45 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "GDP (current US$), NY.GDP.MKTP.CD; continents from Our World in Data", "publisher": "World Bank World Development Indicators", "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Shares are of the World Bank's world total; a few economies with no 2024 figure are missing, so the tiles add to 99%."
 }

@@ -55,6 +55,11 @@
     "science",
     "history"
   ],
+  "mobile": "desktop",
+  "mobileNote": "61 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Nobel Prize API v2.1, nobelPrizes endpoint",
     "publisher": "Nobel Prize Outreach",

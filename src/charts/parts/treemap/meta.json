@@ -19,6 +19,7 @@
   "motion": "Tiles grow out from their corners, biggest first, so the giants land before the long tail.",
   "sound": "A tick as the first few giants land; a soft pop on hover, pitched by continent.",
   "tags": ["part to whole", "treemap", "area", "carbon", "co2", "climate", "emissions", "countries"],
+  "mobile": "desktop", "mobileNote": "27 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Annual CO₂ emissions", "publisher": "Our World in Data (Global Carbon Budget, Global Carbon Project)", "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Shares are of the world total, which also counts international aviation and shipping, so the tiles add to slightly less than 100%. 2025 figures are the Global Carbon Project's latest estimates."
 }

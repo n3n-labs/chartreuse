@@ -62,6 +62,11 @@
     "gender",
     "history"
   ],
+  "mobile": "desktop",
+  "mobileNote": "14 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "9:16",
   "source": {
     "title": "Nobel Prize API v2.1: nobelPrizes and laureates",
     "publisher": "Nobel Prize Outreach",

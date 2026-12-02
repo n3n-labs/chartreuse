@@ -49,6 +49,13 @@
     "GDP",
     "overtake"
   ],
+  "mobile": "desktop",
+  "mobileNote": "6 labels are cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "GDP (current US$), NY.GDP.MKTP.CD",
     "publisher": "World Bank, World Development Indicators",

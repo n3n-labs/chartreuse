@@ -55,6 +55,13 @@
     "cities",
     "weather"
   ],
+  "mobile": "desktop",
+  "mobileNote": "41 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Historical Weather API: daily mean 2 m temperature, 2024 (ERA5 reanalysis)",
     "publisher": "Open-Meteo (Copernicus Climate Change Service ERA5)",

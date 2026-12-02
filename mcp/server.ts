@@ -25,20 +25,24 @@ server.tool("list_families", "The data types Chartreuse groups its charts by, wi
     free: c.charts.filter((x: any) => x.family === id && x.tier === "free").length })));
 });
 
-server.tool("suggest_charts", "Rank charts for what you want to show, in plain words, optionally with a sample of your data (CSV or JSON rows). Returns the best fits with why, tier (free or Pro), and the data profile.",
+server.tool("suggest_charts", "Rank charts for what you want to show, in plain words, optionally with a sample of your data (CSV or JSON rows). Returns the best fits with why, tier (free or Pro), mobile (works | adapts | desktop: whether it reads on a phone), ratios and best_ratio (the video formats it passes at), and the data profile.",
   { need: z.string().describe("what the reader should see or take away, e.g. 'how each region's life expectancy changed between two years'"),
     data_sample: z.string().optional().describe("a few rows of your data as CSV or a JSON array"), limit: z.number().int().min(1).max(20).optional(),
-    verbose: z.boolean().optional().describe("include use/avoid lists and fields (default: compact id, name, why, summary)") },
-  async ({ need, data_sample, limit = 6, verbose = false }) => {
+    verbose: z.boolean().optional().describe("include use/avoid lists and fields (default: compact id, name, why, summary)"),
+    mobile_only: z.boolean().optional().describe("only charts that work on a phone (mobile: works or adapts): for mobile posts and phone video"),
+    ratio: z.enum(["16:9", "1:1", "4:5", "9:16"]).optional().describe("only charts that pass at this video or image format, e.g. 9:16 for reels") },
+  async ({ need, data_sample, limit = 6, verbose = false, mobile_only = false, ratio }) => {
     const all = await allManifests();
     const prof = data_sample ? profile(data_sample) : null;
     const q = [need, ...(prof?.cues ?? [])].join(" ");
     let hits = search(q, all);
     if (prof) hits = hits.map((h) => ({ ...h, score: h.score + (prof.families.includes(h.meta.family) ? 4 : 0) })).sort((a, b) => b.score - a.score);
+    if (mobile_only) hits = hits.filter((h) => h.meta.mobile === "works" || h.meta.mobile === "adapts");
+    if (ratio) hits = hits.filter((h) => h.meta.ratios?.includes(ratio));
     const top = hits.slice(0, limit);
-    if (!verbose) return text({ ...(prof ? { profile_families: prof.families } : {}), suggestions: top.map((h) => ({ id: h.meta.id, name: h.meta.name, why: h.why, summary: h.meta.summary, tier: h.meta.tier,
+    if (!verbose) return text({ ...(prof ? { profile_families: prof.families } : {}), suggestions: top.map((h) => ({ id: h.meta.id, name: h.meta.name, why: h.why, summary: h.meta.summary, tier: h.meta.tier, mobile_ok: h.meta.mobile === "works" || h.meta.mobile === "adapts", mobile: h.meta.mobile, ratios: h.meta.ratios, best_ratio: h.meta.bestRatio,
       shape: h.meta.fields.map((f) => `${f.name}:${f.type}`).join(", ") })), next: "get_chart {id} for use/avoid, fields and an example; or call again with verbose:true" });
-    return text({ profile: prof, suggestions: top.map((h) => ({ id: h.meta.id, name: h.meta.name, family: h.meta.family, tier: h.meta.tier, summary: h.meta.summary, why: h.why,
+    return text({ profile: prof, suggestions: top.map((h) => ({ id: h.meta.id, name: h.meta.name, family: h.meta.family, tier: h.meta.tier, mobile_ok: h.meta.mobile === "works" || h.meta.mobile === "adapts", mobile: h.meta.mobile, mobile_note: h.meta.mobileNote, ratios: h.meta.ratios, best_ratio: h.meta.bestRatio, summary: h.meta.summary, why: h.why,
       useWhen: h.meta.useWhen, avoidWhen: h.meta.avoidWhen, fields: h.meta.fields, live: `${SITE}/charts/${h.meta.id}`, markdown: `${SITE}/charts/${h.meta.id}.md` })) });
   });
 

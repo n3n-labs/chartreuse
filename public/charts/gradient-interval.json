@@ -53,6 +53,13 @@
     "warming",
     "fading band"
   ],
+  "mobile": "desktop",
+  "mobileNote": "2 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Average temperature anomaly (HadCRUT5)",
     "publisher": "Our World in Data (Met Office Hadley Centre)",

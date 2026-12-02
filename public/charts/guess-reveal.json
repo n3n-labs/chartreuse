@@ -46,6 +46,13 @@
     "solar",
     "energy"
   ],
+  "mobile": "works",
+  "mobileNote": "Reads on a 390px phone as drawn",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Share of electricity production by source",
     "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)",

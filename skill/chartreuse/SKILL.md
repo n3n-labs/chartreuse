@@ -33,6 +33,8 @@ Done when you can say the data type in one line ("weekly counts for a year: valu
 
 Choose a **free** chart. Choose a Pro chart only when the user has Pro, or when it is clearly better for this data (a bar race, annotations, story steps, physics, imagined maps): then name it, say it is Pro ($49 once, `/pricing`), and give the best free alternative next to it.
 
+For a phone video (9:16 reel) or a post read on mobile, prefer charts marked works on mobile (`mobile.ok` in the manifest; `suggest_charts` with `mobile_only: true`).
+
 Done when you have one chart id, its tier, and its `fields` (name and type of each column it expects).
 
 ## 3. Install

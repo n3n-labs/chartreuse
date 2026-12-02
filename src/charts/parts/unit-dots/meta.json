@@ -20,6 +20,7 @@
   "motion": "Dots burst out of one tight cluster and settle into groups with a force layout; each regroup sends them flowing to their new cluster.",
   "sound": "A whoosh on each regroup, a chime when the dots first settle, a soft pop on hover.",
   "tags": ["unit chart", "dot plot", "count", "force layout", "regroup", "earthquakes", "science", "part to whole"],
+  "mobile": "desktop", "mobileNote": "1 label is cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Earthquake catalog (ComCat), magnitude 6 and above, 2024", "publisher": "U.S. Geological Survey", "url": "https://earthquake.usgs.gov/earthquakes/search/", "license": "Public domain (U.S. Government work)", "retrieved": "2026-12-01" },
   "note": "Depth bands follow the usual shallow (under 70 km), intermediate and deep split."
 }

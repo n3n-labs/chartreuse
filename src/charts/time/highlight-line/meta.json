@@ -18,6 +18,7 @@
   "motion": "The grey crowd fades in, then the focused line draws on over it; switching focus slides the ink to the new line.",
   "sound": "A pop on hover; a chime when the focus changes; a tick per year while playing.",
   "tags": ["highlight", "focus", "one line", "spaghetti", "population", "births", "demography"],
+  "mobile": "desktop", "mobileNote": "3 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Fertility rate: children per woman", "publisher": "Our World in Data (UN World Population Prospects)", "url": "https://ourworldindata.org/grapher/children-born-per-woman", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "In 2023 only Macao and Hong Kong, both territories, were lower than South Korea in this dataset."
 }

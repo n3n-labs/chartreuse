@@ -57,6 +57,13 @@
     "diet",
     "nested"
   ],
+  "mobile": "desktop",
+  "mobileNote": "23 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Dietary composition by country (calories per person per day)",
     "publisher": "Our World in Data (UN Food and Agriculture Organization, Food Balances)",

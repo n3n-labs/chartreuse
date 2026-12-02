@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add diverging-bars`, or registry item `/r/diverging-bars.json`
 - Example: **Brazil loses twice as much forest each year as China gains** (Net change in forest area, hectares a year, FAO's 2025 estimate; the eight biggest gains and the eight biggest losses)
 - How to read it: Bars to the right are countries whose forests grew; bars to the left are countries whose forests shrank, net of any regrowth.
+- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - values have a meaningful zero and can go either way: gains and losses, above and below a target, for and against

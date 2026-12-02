@@ -55,6 +55,13 @@
     "births",
     "deaths"
   ],
+  "mobile": "desktop",
+  "mobileNote": "2 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Number of births and deaths per year",
     "publisher": "Our World in Data (UN World Population Prospects 2024)",

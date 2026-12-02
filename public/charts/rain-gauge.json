@@ -49,6 +49,13 @@
     "water",
     "geography"
   ],
+  "mobile": "desktop",
+  "mobileNote": "2 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Average precipitation in depth (mm per year), AG.LND.PRCP.MM",
     "publisher": "World Bank (Food and Agriculture Organization AQUASTAT)",

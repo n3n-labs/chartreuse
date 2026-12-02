@@ -21,6 +21,7 @@
   "motion": "Each range stretches out from the city's mean to both extremes, widest first.",
   "sound": "A whoosh as the ranges open; a pop pitched by row on hover; a tick per step while playing.",
   "tags": ["range bars", "floating bars", "min max", "temperature", "weather", "climate", "cities"],
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Historical Weather API (ERA5 and ERA5-Land reanalysis), daily temperature_2m_min, _max and _mean, 2024", "publisher": "Open-Meteo (Copernicus Climate Change Service data)", "url": "https://open-meteo.com/en/docs/historical-weather-api", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Reanalysis values are for a grid cell around each city centre, so they can differ from a single weather station's record."
 }

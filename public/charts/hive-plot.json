@@ -50,6 +50,11 @@
     "technology",
     "D3"
   ],
+  "mobile": "desktop",
+  "mobileNote": "21 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "d3 7.9.0 and its module packages (package.json dependencies)",
     "publisher": "D3 project, via the npm registry",

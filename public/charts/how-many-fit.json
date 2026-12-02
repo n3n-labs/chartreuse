@@ -61,6 +61,13 @@
     "scale",
     "unit chart"
   ],
+  "mobile": "desktop",
+  "mobileNote": "3 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Planetary Fact Sheet and Sun Fact Sheet",
     "publisher": "NASA Space Science Data Coordinated Archive (NSSDCA)",

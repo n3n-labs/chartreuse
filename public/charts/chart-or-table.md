@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add chart-or-table`, or registry item `/api/r/chart-or-table.json`
 - Example: **The US and China tied on 40 golds at Paris 2024; the US won 35 more medals in all** (Gold, silver and bronze medals won at the Paris 2024 Olympic Games, top 15 by golds)
 - How to read it: Each bar stacks one team's gold, silver and bronze; switch to Table for the exact counts, and sort either view by golds or total.
+- Phone: Not recommended for mobile (6 labels are cut off at the drawing's edge) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - readers need both the pattern and the precise values

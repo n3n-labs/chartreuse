@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add slope-chart`, or registry item `/r/slope-chart.json`
 - Example: **India went from 1 in 13 people online in 2010 to nearly 2 in 3** (Share of the population using the internet, %, 2010 and 2024, selected large countries and the world)
 - How to read it: Each line joins a country's 2010 share (left) to its 2024 share (right); steeper lines are faster growth, and India is in blue.
+- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - exactly two time points or two conditions per item

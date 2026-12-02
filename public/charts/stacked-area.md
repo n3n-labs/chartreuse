@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add stacked-area`, or registry item `/r/stacked-area.json`
 - Example: **Wind and solar overtook hydropower in 2024 and now trail only coal and gas** (World electricity generation by source, terawatt-hours, 1985 to 2025)
 - How to read it: Each band is one source; its thickness is that source's electricity and the top edge is the world total.
+- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - parts add up to a meaningful total

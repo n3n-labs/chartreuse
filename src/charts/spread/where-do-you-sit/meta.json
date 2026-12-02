@@ -18,6 +18,7 @@
   "motion": "Countries drop into the swarm from the left; your dot glides to its place as you slide.",
   "sound": "A tick each time your dot passes another country, a pop on hover.",
   "tags": ["you are here", "personal", "slider", "distribution", "beeswarm", "food", "meat"],
+  "mobile": "desktop", "mobileNote": "1 label is cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Meat supply per person", "publisher": "Our World in Data (FAO Food Balances)", "url": "https://ourworldindata.org/grapher/meat-supply-per-person", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Supply is meat available for food at retail, including what is wasted at home, so it is higher than what people eat."
 }

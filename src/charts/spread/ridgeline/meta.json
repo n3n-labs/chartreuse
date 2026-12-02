@@ -18,6 +18,7 @@
   "motion": "Ridges rise out of their baselines one decade after another, oldest first.",
   "sound": "A soft pop on hover, pitched by decade; while playing, each decade's average plays as a rising note.",
   "tags": ["distribution", "density", "climate", "temperature", "warming", "decades", "joyplot"],
+  "mobile": "desktop", "mobileNote": "16 labels are cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "GISS Surface Temperature Analysis (GISTEMP v4), global land-ocean monthly means", "publisher": "NASA Goddard Institute for Space Studies", "url": "https://data.giss.nasa.gov/gistemp/", "license": "Public domain (U.S. Government)", "retrieved": "2026-12-01" },
   "note": "The 2020s ridge holds the 82 months from January 2020 to October 2026."
 }

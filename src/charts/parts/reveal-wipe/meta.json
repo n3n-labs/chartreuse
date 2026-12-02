@@ -18,6 +18,7 @@
   "motion": "A striped curtain slides off the bar from left to right; each share counts up as it is uncovered.",
   "sound": "A whoosh as the curtain moves and a chime when the recycled share appears.",
   "tags": ["reveal", "wipe", "curtain", "suspense", "share", "plastic", "recycling", "waste"],
+  "mobile": "desktop", "mobileNote": "1 label is cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Global plastic waste by fate", "publisher": "Our World in Data (OECD Global Plastics Outlook)", "url": "https://ourworldindata.org/grapher/plastic-fate", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Mismanaged waste includes plastic that is littered, dumped or burned in the open."
 }

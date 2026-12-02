@@ -20,6 +20,7 @@
   "motion": "Seats fill the chamber from left to right like members filing in; switching modes ripples the new colours across the benches.",
   "sound": "A tick as each party's block starts filling, a chime when the chamber is full, a whoosh on the switch.",
   "tags": ["parliament", "hemicycle", "election", "seats", "politics", "uk", "majority", "part to whole"],
+  "mobile": "desktop", "mobileNote": "10 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "2024 United Kingdom general election, summary of seats returned", "publisher": "Wikipedia (House of Commons Library results)", "url": "https://en.wikipedia.org/wiki/2024_United_Kingdom_general_election", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
   "note": "Seats if seats followed votes are a simple national proportional share of the 650 seats (largest remainder), not a forecast of any real system. Others includes the Speaker and parties that won no seats."
 }

@@ -47,6 +47,11 @@
     "climate",
     "carbon footprint"
   ],
+  "mobile": "desktop",
+  "mobileNote": "8 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Greenhouse gas emissions per kilogram of food product",
     "publisher": "Our World in Data (Poore and Nemecek, 2018, Science)",

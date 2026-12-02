@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add state-transitions`, or registry item `/api/r/state-transitions.json`
 - Example: **In Seattle, three dry days in four are followed by another dry day** (What tomorrow brings, given today's weather, Seattle–Tacoma airport, every day 2016–2025)
 - How to read it: Each circle is a kind of day, sized by how often it happened; an arrow's width is the chance the next day is the state it points to, and loops mean the weather stayed the same.
+- Phone: Not recommended for mobile (4 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - you have a transition matrix or a Markov chain

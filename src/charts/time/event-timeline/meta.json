@@ -20,6 +20,7 @@
   "motion": "Dots drop onto the line in order with a little bounce; the very largest send out a ripple.",
   "sound": "A plink pitched by magnitude with each ripple; a pop on hover.",
   "tags": ["timeline", "events", "dates", "history", "earthquakes", "science"],
+  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Earthquake Catalog (ComCat), events M8.5+ since 1900", "publisher": "US Geological Survey Earthquake Hazards Program", "url": "https://earthquake.usgs.gov/fdsnws/event/1/", "license": "Public domain (US government data)", "retrieved": "2026-12-01" },
   "note": "Magnitudes before the 1970s are later estimates; each step of one magnitude releases about 32 times the energy."
 }

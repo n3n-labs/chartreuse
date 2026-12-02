@@ -50,6 +50,13 @@
     "temperature",
     "global warming"
   ],
+  "mobile": "desktop",
+  "mobileNote": "4 labels are cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Mauna Loa CO2 annual mean data; global temperature anomaly (HadCRUT5)",
     "publisher": "NOAA Global Monitoring Laboratory; Met Office Hadley Centre via Our World in Data",

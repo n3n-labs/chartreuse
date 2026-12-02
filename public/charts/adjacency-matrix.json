@@ -56,6 +56,11 @@
     "music",
     "voting blocs"
   ],
+  "mobile": "desktop",
+  "mobileNote": "79 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Eurovision Song Contest 2026: detailed voting results of the final",
     "publisher": "Wikipedia, citing the European Broadcasting Union",

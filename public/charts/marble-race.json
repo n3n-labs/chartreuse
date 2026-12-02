@@ -55,6 +55,13 @@
     "nature",
     "playful"
   ],
+  "mobile": "desktop",
+  "mobileNote": "1 label overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Fastest animals",
     "publisher": "Wikipedia",

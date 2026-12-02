@@ -21,6 +21,7 @@
   "motion": "The ticks rise along the strip in reading order, as if the book were being read; lines fade in when the word changes.",
   "sound": "A whoosh as the ticks appear; a chime when you pick a word; a pop on hover; a tick per word while playing.",
   "tags": ["concordance", "KWIC", "text", "close reading", "literature", "Frankenstein", "words", "corpus"],
+  "mobile": "desktop", "mobileNote": "70 labels are cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Frankenstein; or, The Modern Prometheus by Mary Wollstonecraft Shelley (eBook #84)", "publisher": "Project Gutenberg", "url": "https://www.gutenberg.org/ebooks/84", "license": "Public domain", "retrieved": "2026-12-01" },
   "note": "Counts include plurals (fiends, monsters) and every sense of the word: some uses of \"creature\" and \"wretch\" are about other people, Victor included."
 }

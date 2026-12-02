@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add euler`, or registry item `/api/r/euler.json`
 - Example: **Every EU country is in the Council of Europe, and all but four are in NATO** (Current members of the European Union (27), NATO (32) and the Council of Europe (46); circle area is proportional to members)
 - How to read it: Each dot is a country sitting in exactly the circles it belongs to; the EU circle sits wholly inside the Council of Europe, and NATO reaches outside it to North America.
+- Phone: Not recommended for mobile (3 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - two or three sets, where containment and overlap are the story

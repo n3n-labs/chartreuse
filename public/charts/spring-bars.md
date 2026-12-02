@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add spring-bars`, or registry item `/api/r/spring-bars.json`
 - Example: **Monitored wildlife populations shrank by 73% on average since 1970** (Living Planet Index, average change in population size since 1970, %, 2022)
 - How to read it: Each spring is pulled from the 1970 wall to the average change in one region's or habitat's monitored populations; longer springs are steeper declines.
+- Phone: Works on mobile (Reads on a 390px phone as drawn) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - one value per item, all on one side of zero

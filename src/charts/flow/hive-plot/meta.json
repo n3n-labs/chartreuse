@@ -18,6 +18,7 @@
   "motion": "The modules pop onto their axes from the centre out, then each dependency draws itself across.",
   "sound": "A chime as the plot builds; a pop on hover pitched by axis; a tick per axis while playing.",
   "tags": ["network", "dependencies", "software", "graph", "roles", "technology", "D3"],
+  "mobile": "desktop", "mobileNote": "21 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "d3 7.9.0 and its module packages (package.json dependencies)", "publisher": "D3 project, via the npm registry", "url": "https://github.com/d3/d3", "license": "ISC", "retrieved": "2026-12-01" },
   "note": "Only links between D3's own modules are shown; the five stand-alone modules use none of the others and none of the others use them.",
   "reference": { "title": "Hive plots: rational approach to visualizing networks", "author": "Martin Krzywinski", "url": "https://hiveplot.com/" }

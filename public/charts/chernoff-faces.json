@@ -70,6 +70,11 @@
     "economics",
     "health"
   ],
+  "mobile": "desktop",
+  "mobileNote": "24 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Self-reported life satisfaction; Life expectancy; GDP per capita, PPP",
     "publisher": "Our World in Data (World Happiness Report; UN World Population Prospects; World Bank)",

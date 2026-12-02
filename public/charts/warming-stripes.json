@@ -45,6 +45,11 @@
     "global warming",
     "time series"
   ],
+  "mobile": "desktop",
+  "mobileNote": "2 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "GISS Surface Temperature Analysis (GISTEMP v4), global annual means",
     "publisher": "NASA Goddard Institute for Space Studies",

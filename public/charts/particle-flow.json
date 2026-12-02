@@ -61,6 +61,13 @@
     "physics",
     "flow"
   ],
+  "mobile": "desktop",
+  "mobileNote": "6 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Climate and Earth's Energy Budget",
     "publisher": "NASA Earth Observatory",

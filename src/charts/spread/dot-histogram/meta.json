@@ -18,6 +18,7 @@
   "motion": "Dots drop and bounce into their stacks in award order, from 1901 to today; the median lines appear last.",
   "sound": "A soft pop on hover, pitched by era; a chime when the medians appear.",
   "tags": ["distribution", "dot plot", "Wilkinson", "Nobel", "physics", "age", "science"],
+  "mobile": "desktop", "mobileNote": "5 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Nobel Prize API v2.1: laureates in Physics", "publisher": "Nobel Prize Outreach", "url": "https://api.nobelprize.org/2.1/laureates?nobelPrizeCategory=phy", "license": "CC0 1.0", "retrieved": "2026-12-01" },
   "note": "Age is the award year minus the birth year, so it can be one year off. John Bardeen, who won twice, appears twice."
 }

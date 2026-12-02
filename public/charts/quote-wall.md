@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add quote-wall`, or registry item `/api/r/quote-wall.json`
 - Example: **Project Gutenberg's most downloaded book opens: “It is a truth universally acknowledged”** (Opening sentences of twelve of Project Gutenberg's most downloaded novels; text size shows downloads in the last 30 days)
 - How to read it: Each card is one novel's first sentence; bigger type means more downloads, and the colour says when the author was born.
+- Phone: Not recommended for mobile (18 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - the words themselves are the data (quotes, reviews, survey answers)

@@ -51,6 +51,13 @@
     "chicken",
     "then and now"
   ],
+  "mobile": "desktop",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Global meat production by livestock type",
     "publisher": "Our World in Data (UN Food and Agriculture Organization)",

@@ -19,6 +19,7 @@
   "motion": "Ticks grow out of the strip's centre line, then the named countries drop their pins one by one.",
   "sound": "A pop as each named country appears; a soft pop on hover, higher for richer countries.",
   "tags": ["percentiles", "rank", "income", "GDP", "inequality", "economy", "distribution"],
+  "mobile": "desktop", "mobileNote": "15 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "GDP per capita, PPP (current international $), NY.GDP.PCAP.PP.CD", "publisher": "World Bank, World Development Indicators", "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Percentiles are of countries, each counted once, not of people; a country's average hides the spread inside it."
 }

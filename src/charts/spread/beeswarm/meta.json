@@ -19,6 +19,7 @@
   "motion": "The swarm bursts out from the median line and settles into place, low emitters first.",
   "sound": "A whoosh as the swarm spreads; a soft pop on hover, pitched by continent.",
   "tags": ["distribution", "swarm", "dots", "climate", "emissions", "carbon", "countries"],
+  "mobile": "desktop", "mobileNote": "3 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Per capita CO₂ emissions", "publisher": "Our World in Data (Global Carbon Budget)", "url": "https://ourworldindata.org/grapher/co-emissions-per-capita", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Territorial emissions from fossil fuels and cement; land use and imported goods are not counted. Continents follow Our World in Data's grouping."
 }

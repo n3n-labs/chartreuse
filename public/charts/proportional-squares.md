@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add proportional-squares`, or registry item `/r/proportional-squares.json`
 - Example: **Oil, coal and gas still supplied 87% of the world's energy in 2024** (World primary energy by source, 2024, terawatt-hours (substitution method))
 - How to read it: Each square's area is one source's energy, all sharing the bottom-left corner; fossil fuels are the three biggest.
+- Phone: Not recommended for mobile (9 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - a few amounts of very different size

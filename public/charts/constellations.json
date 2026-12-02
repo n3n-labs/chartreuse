@@ -85,6 +85,11 @@
     "space",
     "playful"
   ],
+  "mobile": "works",
+  "mobileNote": "Reads on a 390px phone as drawn",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "d3-celestial star and constellation data",
     "publisher": "Olaf Frohn, d3-celestial (from the Hipparcos and Yale Bright Star catalogues)",

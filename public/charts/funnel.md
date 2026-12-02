@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add funnel`, or registry item `/r/funnel.json`
 - Example: **Of 9,564 signals Kepler flagged, ten are Earth-sized planets in temperate orbits** (Kepler Objects of Interest by stage, NASA Exoplanet Archive cumulative table)
 - How to read it: Each bar's width is how many signals reached that stage; the pipes between them show what was lost and why.
+- Phone: Not recommended for mobile (6 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - every item passes through the same ordered stages

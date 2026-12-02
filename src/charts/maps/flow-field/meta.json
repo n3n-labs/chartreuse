@@ -22,6 +22,7 @@
   "motion": "The strokes grow along the field from their seeds over about two seconds, then the quakes appear, smallest first.",
   "sound": "A whoosh as the strokes grow, a chime when the last quake appears, a tick per month while playing.",
   "tags": ["flow field", "generative art", "data art", "earthquakes", "geology", "map", "Ring of Fire"],
+  "mobile": "desktop", "mobileNote": "1 label is cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "USGS Earthquake Catalog (FDSN event web service), M6+ for 2025", "publisher": "U.S. Geological Survey", "url": "https://earthquake.usgs.gov/fdsnws/event/1/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
   "note": "The current is invented: noise plus a swirl around each quake. Only the dots and the size of each swirl carry data. Land outlines from Natural Earth via world-atlas."
 }

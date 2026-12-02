@@ -51,6 +51,11 @@
     "recycling",
     "waste"
   ],
+  "mobile": "desktop",
+  "mobileNote": "1 label is cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Global plastic waste by fate",
     "publisher": "Our World in Data (OECD Global Plastics Outlook)",

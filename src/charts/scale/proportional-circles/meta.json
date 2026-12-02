@@ -49,6 +49,7 @@
     "size",
     "scale"
   ],
+  "mobile": "desktop", "mobileNote": "10 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": {
     "title": "Planetary Fact Sheet - Metric",
     "publisher": "NASA Goddard Space Flight Center, NSSDCA",

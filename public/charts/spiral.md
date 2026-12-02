@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add spiral`, or registry item `/api/r/spiral.json`
 - Example: **Every year the air's carbon dioxide peaks in May and bottoms out in October** (Monthly mean carbon dioxide at Mauna Loa, Hawaii, against its own 12-month running average, ppm, 1959 to 2026)
 - How to read it: The spiral winds out one ring per year from 1959 at the centre; each month is coloured by how far it sits above (orange) or below (blue) the average of the year around it.
+- Phone: Not recommended for mobile (5 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - a long series with a strong yearly (or daily, weekly) cycle

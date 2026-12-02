@@ -18,6 +18,7 @@
   "motion": "Each year's words slide into place row by row, oldest first.",
   "sound": "A tick per year as the words arrive; Play reads the words aloud.",
   "tags": ["text", "language", "words", "timeline", "culture", "AI", "internet"],
+  "mobile": "desktop", "mobileNote": "1 label is cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Word of the year (Oxford, Collins English Dictionary and Merriam-Webster tables)", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Word_of_the_year", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
   "note": "Oxford chose no single word for 2020; Merriam-Webster had not named a 2026 word when this was retrieved. The theme colours are our grouping, not the dictionaries'."
 }

@@ -21,6 +21,7 @@
   "motion": "The flow fills the pipe, the drain and chimney extend, and the puddle spreads; then the leak drips and the smoke rises slowly. The pipe reshapes for each region.",
   "sound": "A whoosh as the pipe fills; a pop on hover; a tick per region while playing.",
   "tags": ["losses", "leaks", "waste", "plastic", "recycling", "environment", "flow"],
+  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Plastic waste by disposal method (plastic-fate)", "publisher": "Our World in Data, from OECD Global Plastics Outlook", "url": "https://ourworldindata.org/grapher/plastic-fate", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Widths show shares of each region's own total, so regions of different size fill the same pipe; the total is printed at the inlet. \"Leaked\" is OECD's littered and mismanaged waste, including open burning and dumping."
 }

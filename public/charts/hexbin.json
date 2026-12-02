@@ -56,6 +56,13 @@
     "ring of fire",
     "geology"
   ],
+  "mobile": "desktop",
+  "mobileNote": "4 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "ANSS Comprehensive Earthquake Catalog (FDSN event web service)",
     "publisher": "US Geological Survey Earthquake Hazards Program",

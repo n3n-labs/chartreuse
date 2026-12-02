@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add change-arrows`, or registry item `/api/r/change-arrows.json`
 - Example: **South Korea's fertility fell from 4.5 children per woman in 1970 to 0.7** (Total fertility rate, children per woman, 1970 and 2023, twelve countries)
 - How to read it: Each arrow runs from a country's 1970 rate to its 2023 rate; blue arrows end below the 2.1 replacement level, orange ones above it.
+- Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - each item has an old and a new value and the direction matters

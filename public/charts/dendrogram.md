@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add dendrogram`, or registry item `/r/dendrogram.json`
 - Example: **Climate twins: London pairs with Paris, Mumbai with Singapore, Sydney with Cape Town** (20 cities clustered by their monthly mean temperatures in 2024; branch depth is the average gap between groups, °C)
 - How to read it: Cities joined by a short branch on the right have similar years; the further left two branches meet, the more their climates differ.
+- Phone: Not recommended for mobile (41 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - items were clustered and the merge order and distances matter

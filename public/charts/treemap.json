@@ -56,6 +56,11 @@
     "emissions",
     "countries"
   ],
+  "mobile": "desktop",
+  "mobileNote": "27 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Annual CO₂ emissions",
     "publisher": "Our World in Data (Global Carbon Budget, Global Carbon Project)",

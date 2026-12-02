@@ -18,6 +18,7 @@
   "motion": "Lines draw on from the base year; rebasing swings every line to meet at 100 in the new year.",
   "sound": "A whoosh when the base year changes; a pop on hover.",
   "tags": ["index", "rebased", "growth", "economy", "GDP", "log scale"],
+  "mobile": "desktop", "mobileNote": "6 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "GDP (constant 2015 US$), NY.GDP.MKTP.KD", "publisher": "World Bank, World Development Indicators", "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Real GDP, so inflation is removed; it measures the size of the economy, not living standards per person."
 }

@@ -50,6 +50,11 @@
     "history",
     "playful"
   ],
+  "mobile": "desktop",
+  "mobileNote": "4 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "9:16",
   "source": {
     "title": "Doomsday Clock: timeline",
     "publisher": "Wikipedia (from the Bulletin of the Atomic Scientists)",

@@ -57,6 +57,13 @@
     "coal",
     "countries"
   ],
+  "mobile": "desktop",
+  "mobileNote": "8 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Energy dataset (electricity generation by source); continents from Our World in Data",
     "publisher": "Our World in Data (Ember, Energy Institute Statistical Review of World Energy)",

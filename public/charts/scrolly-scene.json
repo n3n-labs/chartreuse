@@ -45,6 +45,13 @@
     "satellites",
     "launches"
   ],
+  "mobile": "desktop",
+  "mobileNote": "12 labels are cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Annual number of objects launched into outer space",
     "publisher": "Our World in Data (United Nations Office for Outer Space Affairs)",

@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add index-to-100`, or registry item `/api/r/index-to-100.json`
 - Example: **China's economy grew seventeen-fold since 1990; Japan's grew by a third** (Real GDP (constant 2015 US dollars), indexed to 100 in the start year, 1990 to 2023, log scale)
 - How to read it: Every line starts at 100 in the base year; 200 means the economy doubled since then, whatever its size.
+- Phone: Not recommended for mobile (6 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - series differ hugely in size but growth is the question

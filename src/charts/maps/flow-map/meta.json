@@ -64,6 +64,7 @@
     "arcs",
     "origin destination"
   ],
+  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": {
     "title": "List of busiest passenger flight routes (OAG seat counts, 2025)",
     "publisher": "Wikipedia, from OAG",

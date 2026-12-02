@@ -20,6 +20,7 @@
   "motion": "On switching, bars resize to the new scale and slide to their new rank, so you can follow each country.",
   "sound": "A whoosh on the switch, a pop on hover pitched by rank.",
   "tags": ["toggle", "switch", "per capita", "ranking", "reframe", "climate", "co2", "emissions"],
+  "mobile": "desktop", "mobileNote": "3 labels are cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Annual CO2 emissions and CO2 emissions per capita", "publisher": "Our World in Data (Global Carbon Budget)", "url": "https://ourworldindata.org/grapher/co-emissions-per-capita", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Territorial emissions: CO2 released inside each country, not counting what its imports cause abroad."
 }

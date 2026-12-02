@@ -18,6 +18,7 @@
   "motion": "Bars grow from the left on arrival; opening an order slides its families out from under it.",
   "sound": "A whoosh on arrival; a chime when an order opens and a tick when it closes; a pop on hover.",
   "tags": ["indented tree", "outline", "collapsible", "hierarchy", "animals", "mammals", "biodiversity"],
+  "mobile": "desktop", "mobileNote": "15 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Mammal Diversity Database (mdd.csv)", "publisher": "American Society of Mammalogists, Mammal Diversity Database", "url": "https://www.mammaldiversity.org/", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Living species only. In this taxonomy whales and dolphins sit inside Artiodactyla, with hippos and other even-toed hoofed mammals. Common names for orders are added for reading."
 }

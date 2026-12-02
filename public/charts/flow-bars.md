@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add flow-bars`, or registry item `/api/r/flow-bars.json`
 - Example: **Deaths are projected to outnumber births worldwide from the 2080s** (People born and people who died worldwide, per decade, 1950s–2090s; UN medium projection after 2023)
 - How to read it: Bars above the line are births in each decade and bars below are deaths; the dotted line is the net change, which crosses zero in the 2080s.
+- Phone: Not recommended for mobile (2 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - each stage has an inflow and an outflow

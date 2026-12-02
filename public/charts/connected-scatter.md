@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add connected-scatter`, or registry item `/api/r/connected-scatter.json`
 - Example: **CO2 has risen every year since 1959, and in 2024 the world ran 1.5°C above the late 1800s** (Yearly mean CO2 at Mauna Loa (ppm) and global surface temperature anomaly vs 1861–1890 (°C), 1959–2025)
 - How to read it: Each dot is a year, joined in order from 1959 at bottom left to 2025 at top right; filled dots mark each decade.
+- Phone: Not recommended for mobile (4 labels are cut off at the drawing's edge) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - two measures change over the same years and their joint path is the story

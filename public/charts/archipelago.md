@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add archipelago`, or registry item `/api/r/archipelago.json`
 - Example: **The twelve most populous countries, drawn as islands** (Population, 2023; island area is proportional to people)
 - How to read it: Each island's area is one country's population; India and China are the two continents.
+- Phone: Works on mobile (Reads on a 390px phone as drawn) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - a playful, memorable view of 5 to 20 sizes

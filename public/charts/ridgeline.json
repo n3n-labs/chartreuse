@@ -49,6 +49,13 @@
     "decades",
     "joyplot"
   ],
+  "mobile": "desktop",
+  "mobileNote": "16 labels are cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "GISS Surface Temperature Analysis (GISTEMP v4), global land-ocean monthly means",
     "publisher": "NASA Goddard Institute for Space Studies",

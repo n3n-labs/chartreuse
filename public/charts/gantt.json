@@ -68,6 +68,13 @@
     "El Niño",
     "ocean"
   ],
+  "mobile": "desktop",
+  "mobileNote": "24 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Oceanic Niño Index (ONI), 3-month running mean of ERSST.v5 Niño 3.4 anomalies",
     "publisher": "NOAA Climate Prediction Center",

@@ -18,5 +18,6 @@
   "motion": "Each country's line draws on in turn, from the most connected to the least.",
   "sound": "A soft pop on a panel; a tick per year while playing.",
   "tags": ["small multiples", "trellis", "facets", "technology", "internet", "comparison"],
+  "mobile": "works", "mobileNote": "Reads on a 390px phone as drawn", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Individuals using the Internet (% of population), IT.NET.USER.ZS", "publisher": "World Bank, World Development Indicators (International Telecommunication Union)", "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS", "license": "CC BY 4.0", "retrieved": "2026-12-01" }
 }

@@ -17,6 +17,7 @@
   "motion": "Methods arrive one after another, the crowded transit cloud first and the rare imaging finds last; filtered dots shrink away and grow back.",
   "sound": "A pop per method as it arrives and on every chip; a pop on hover pitched by method.",
   "tags": ["filter", "legend", "chips", "toggle", "groups", "space", "exoplanets", "astronomy"],
+  "mobile": "desktop", "mobileNote": "2 labels are cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Planetary Systems Composite Parameters (pl_orbper, pl_bmasse, discoverymethod)", "publisher": "NASA Exoplanet Archive, NASA Exoplanet Science Institute (Caltech/IPAC)", "url": "https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html", "license": "Public (NASA; acknowledgement requested)", "retrieved": "2026-12-01" },
   "note": "Only planets whose mass is measured (true mass or minimum mass, M sin i), not estimated from radius. Median orbit: 5.4 days for transit planets, 308 days for radial-velocity planets. Earth and Jupiter markers use NASA's Planetary Fact Sheet."
 }

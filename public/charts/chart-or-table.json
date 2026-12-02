@@ -60,6 +60,13 @@
     "sport",
     "medals"
   ],
+  "mobile": "desktop",
+  "mobileNote": "6 labels are cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "2024 Summer Olympics medal table",
     "publisher": "Wikipedia (from the International Olympic Committee's official medal table)",

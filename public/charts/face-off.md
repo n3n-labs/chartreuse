@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add face-off`, or registry item `/api/r/face-off.json`
 - Example: **India has overtaken China as the world's most populous country** (Population, billions, 1960 to 2025; press Play to watch the lead change)
 - How to read it: Each circle's area is one country's population in the year shown; the ribbon sits on the bigger one with its lead.
+- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - exactly two items, and which is bigger is the point

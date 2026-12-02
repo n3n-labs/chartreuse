@@ -22,222 +22,222 @@ How to choose a chart: decide what data you have first (values per item (`compar
 - Colours: six Iroshizuku inks in a fixed order, never more than six; sound off until the viewer turns it on; motion subtle.
 
 ## Values per item (`compare`)
-- [Archipelago](/charts/archipelago.md) (Pro): Use an archipelago to make sizes feel like places: each item is an island whose land area is its value.
-- [Back-to-back bars](/charts/back-to-back-bars.md): Use back-to-back bars (a population pyramid) to compare two groups across the same ordered categories, mirrored on a shared spine.
-- [Big number](/charts/big-number.md): Use a big number when one value is the story: state it large, show its change, and keep a small trend for context.
-- [Block tower](/charts/block-tower.md) (Pro): Use a block tower to show heights or totals as stacks of equal blocks, so readers can count units as well as compare heights.
-- [Bubble pit](/charts/bubble-pit.md) (Pro): Use a bubble pit to show sizes as bubbles readers can grab: each item is a bubble whose area is its value, and they tumble, stack and bump like real balls.
-- [Bullet chart](/charts/bullet-chart.md): Use a bullet chart to show a value against a target, with shaded bands that say how good or bad it is.
-- [Change arrows](/charts/change-arrows.md) (Pro): Use change arrows to show each item moving from an old value to a new one, so direction and distance read at once.
-- [Chart or table](/charts/chart-or-table.md) (Pro): Use a chart-or-table switch when some readers want the shape and others want the exact numbers: one toggle, the same rows, the same order.
-- [Coin stack](/charts/coin-stack.md) (Pro): Use coin stacks to show money per item as piles of coins, so the gap between rich and poor reads as a tower beside a sliver.
-- [Compare toggle](/charts/compare-toggle.md) (Pro): Use a compare toggle to switch one chart between two fair ways of measuring, so readers see how the ranking flips.
-- [Deviation dots](/charts/deviation-dots.md) (Pro): Use deviation dots to show each value as its distance above or below an average or baseline line.
-- [Diverging bars](/charts/diverging-bars.md): Use diverging bars when values can be positive or negative, so gains and losses push away from zero in opposite directions.
-- [Dot plot](/charts/dot-plot.md): Use a dot plot to compare two or three values per item on one shared scale, with less ink than bars.
-- [Dumbbell](/charts/dumbbell.md): Use a dumbbell to show one change per item: where each started, where it ended, and the gap between.
-- [Face-off](/charts/face-off.md) (Pro): Use a face-off when the whole story is two numbers: two sized circles side by side, the winner marked with its margin.
-- [Garden](/charts/garden.md) (Pro): Use a garden to show two linked counts per item: each plant's height is one value and its flowers count a standout outcome within it.
-- [Gravity sort](/charts/gravity-sort.md) (Pro): Use a gravity sort to rank items by letting them race: each item falls at a speed set by its value, so they land in order and settle along a number line.
-- [Grouped bars](/charts/grouped-bars.md): Use grouped bars to compare two to four series within each item, side by side on one baseline.
-- [Headline card](/charts/headline-card.md): Use a headline card when one number and one claim make the point: an eyebrow, a headline with one underlined word, a stat badge and the trend behind it.
-- [One bar in colour](/charts/highlight-bar.md) (Pro): Use one bar in colour when the title is about a single item: grey out the rest so the eye goes straight to it.
-- [Isometric city](/charts/isometric-city.md) (Pro): Use an isometric city to make a set of totals feel like a skyline: each item is a tower whose height is its value.
-- [Lollipop](/charts/lollipop.md): Use a lollipop to rank items like a bar chart with less ink, so the values (the dots) stand out.
-- [Marble race](/charts/marble-race.md) (Pro): Use a marble race to compare speeds or rates: every marble starts together and rolls at its value, and the frame freezes when the fastest crosses the line, so distance covered reads as a bar.
-- [Nightingale rose](/charts/nightingale-rose.md) (Pro): Use a Nightingale rose to compare a value across the months of a cycle, with wedge size showing the value, so seasonal peaks jump out.
-- [Which is bigger?](/charts/quiz-card.md) (Pro): Use a which-is-bigger quiz to make readers commit to a guess between two items before showing the real values and where both sit among the rest.
-- [Radial bars](/charts/radial-bars.md) (Pro): Use radial bars for an eye-catching ranking: bars bent into rings, the longest on the outside.
-- [Rain gauge](/charts/rain-gauge.md) (Pro): Use rain gauges to show amounts that accumulate, like rainfall or savings: drops fall into a cylinder per item until the water reaches its value.
-- [Range bars](/charts/range-bars.md): Use range bars to show each item's minimum to maximum with a typical value marked, so spread and centre read together.
-- [Ranked table](/charts/ranked-table.md) (Pro): Use a ranked table when readers need exact values and several attributes per item, with inline bars and rank badges to keep the order visible.
-- [Sea depths](/charts/sea-depths.md) (Pro): Use sea depths to show how far each item sits below a target: the target is the water's surface, and each item hangs at its gap below it.
-- [Slope chart](/charts/slope-chart.md): Use a slope chart to compare each item at two moments, so both the change and any re-ordering show as the tilt and crossing of lines.
-- [Small-multiple bars](/charts/small-multiple-bars.md): Use small-multiple bars to repeat one simple bar chart per group, so shapes can be compared across groups at a glance.
-- [Sorted bars](/charts/sorted-bars.md): Use sorted bars to rank items by one value so the order and the gaps read at a glance.
-- [Spring bars](/charts/spring-bars.md) (Pro): Use spring bars for a bar chart with bounce: each bar is a spring pulled from a wall to its value, overshooting and settling as it arrives.
-- [Waterfall](/charts/waterfall.md): Use a waterfall to show how a starting total becomes an ending total through a series of gains and losses.
+- [Archipelago](/charts/archipelago.md) (Pro): Use an archipelago to make sizes feel like places: each item is an island whose land area is its value. Works on mobile; formats 16:9.
+- [Back-to-back bars](/charts/back-to-back-bars.md): Use back-to-back bars (a population pyramid) to compare two groups across the same ordered categories, mirrored on a shared spine. Not recommended for mobile; formats 16:9.
+- [Big number](/charts/big-number.md): Use a big number when one value is the story: state it large, show its change, and keep a small trend for context. Adapts to mobile; formats none.
+- [Block tower](/charts/block-tower.md) (Pro): Use a block tower to show heights or totals as stacks of equal blocks, so readers can count units as well as compare heights. Not recommended for mobile; formats 16:9.
+- [Bubble pit](/charts/bubble-pit.md) (Pro): Use a bubble pit to show sizes as bubbles readers can grab: each item is a bubble whose area is its value, and they tumble, stack and bump like real balls. Not recommended for mobile; formats none.
+- [Bullet chart](/charts/bullet-chart.md): Use a bullet chart to show a value against a target, with shaded bands that say how good or bad it is. Adapts to mobile; formats 16:9.
+- [Change arrows](/charts/change-arrows.md) (Pro): Use change arrows to show each item moving from an old value to a new one, so direction and distance read at once. Not recommended for mobile; formats 16:9.
+- [Chart or table](/charts/chart-or-table.md) (Pro): Use a chart-or-table switch when some readers want the shape and others want the exact numbers: one toggle, the same rows, the same order. Not recommended for mobile; formats 16:9.
+- [Coin stack](/charts/coin-stack.md) (Pro): Use coin stacks to show money per item as piles of coins, so the gap between rich and poor reads as a tower beside a sliver. Not recommended for mobile; formats none.
+- [Compare toggle](/charts/compare-toggle.md) (Pro): Use a compare toggle to switch one chart between two fair ways of measuring, so readers see how the ranking flips. Not recommended for mobile; formats 16:9.
+- [Deviation dots](/charts/deviation-dots.md) (Pro): Use deviation dots to show each value as its distance above or below an average or baseline line. Not recommended for mobile; formats none.
+- [Diverging bars](/charts/diverging-bars.md): Use diverging bars when values can be positive or negative, so gains and losses push away from zero in opposite directions. Not recommended for mobile; formats 16:9.
+- [Dot plot](/charts/dot-plot.md): Use a dot plot to compare two or three values per item on one shared scale, with less ink than bars. Adapts to mobile; formats 16:9.
+- [Dumbbell](/charts/dumbbell.md): Use a dumbbell to show one change per item: where each started, where it ended, and the gap between. Adapts to mobile; formats 16:9.
+- [Face-off](/charts/face-off.md) (Pro): Use a face-off when the whole story is two numbers: two sized circles side by side, the winner marked with its margin. Not recommended for mobile; formats 16:9.
+- [Garden](/charts/garden.md) (Pro): Use a garden to show two linked counts per item: each plant's height is one value and its flowers count a standout outcome within it. Not recommended for mobile; formats none.
+- [Gravity sort](/charts/gravity-sort.md) (Pro): Use a gravity sort to rank items by letting them race: each item falls at a speed set by its value, so they land in order and settle along a number line. Not recommended for mobile; formats none.
+- [Grouped bars](/charts/grouped-bars.md): Use grouped bars to compare two to four series within each item, side by side on one baseline. Not recommended for mobile; formats 16:9.
+- [Headline card](/charts/headline-card.md): Use a headline card when one number and one claim make the point: an eyebrow, a headline with one underlined word, a stat badge and the trend behind it. Adapts to mobile; formats 16:9.
+- [One bar in colour](/charts/highlight-bar.md) (Pro): Use one bar in colour when the title is about a single item: grey out the rest so the eye goes straight to it. Not recommended for mobile; formats 16:9.
+- [Isometric city](/charts/isometric-city.md) (Pro): Use an isometric city to make a set of totals feel like a skyline: each item is a tower whose height is its value. Not recommended for mobile; formats 16:9.
+- [Lollipop](/charts/lollipop.md): Use a lollipop to rank items like a bar chart with less ink, so the values (the dots) stand out. Adapts to mobile; formats 16:9.
+- [Marble race](/charts/marble-race.md) (Pro): Use a marble race to compare speeds or rates: every marble starts together and rolls at its value, and the frame freezes when the fastest crosses the line, so distance covered reads as a bar. Not recommended for mobile; formats 16:9.
+- [Nightingale rose](/charts/nightingale-rose.md) (Pro): Use a Nightingale rose to compare a value across the months of a cycle, with wedge size showing the value, so seasonal peaks jump out. Not recommended for mobile; formats none.
+- [Which is bigger?](/charts/quiz-card.md) (Pro): Use a which-is-bigger quiz to make readers commit to a guess between two items before showing the real values and where both sit among the rest. Not recommended for mobile; formats none.
+- [Radial bars](/charts/radial-bars.md) (Pro): Use radial bars for an eye-catching ranking: bars bent into rings, the longest on the outside. Not recommended for mobile; formats 16:9.
+- [Rain gauge](/charts/rain-gauge.md) (Pro): Use rain gauges to show amounts that accumulate, like rainfall or savings: drops fall into a cylinder per item until the water reaches its value. Not recommended for mobile; formats 16:9.
+- [Range bars](/charts/range-bars.md): Use range bars to show each item's minimum to maximum with a typical value marked, so spread and centre read together. Not recommended for mobile; formats 16:9.
+- [Ranked table](/charts/ranked-table.md) (Pro): Use a ranked table when readers need exact values and several attributes per item, with inline bars and rank badges to keep the order visible. Not recommended for mobile; formats none.
+- [Sea depths](/charts/sea-depths.md) (Pro): Use sea depths to show how far each item sits below a target: the target is the water's surface, and each item hangs at its gap below it. Not recommended for mobile; formats none.
+- [Slope chart](/charts/slope-chart.md): Use a slope chart to compare each item at two moments, so both the change and any re-ordering show as the tilt and crossing of lines. Not recommended for mobile; formats 16:9.
+- [Small-multiple bars](/charts/small-multiple-bars.md): Use small-multiple bars to repeat one simple bar chart per group, so shapes can be compared across groups at a glance. Not recommended for mobile; formats 16:9.
+- [Sorted bars](/charts/sorted-bars.md): Use sorted bars to rank items by one value so the order and the gaps read at a glance. Adapts to mobile; formats 16:9.
+- [Spring bars](/charts/spring-bars.md) (Pro): Use spring bars for a bar chart with bounce: each bar is a spring pulled from a wall to its value, overshooting and settling as it arrives. Works on mobile; formats 16:9.
+- [Waterfall](/charts/waterfall.md): Use a waterfall to show how a starting total becomes an ending total through a series of gains and losses. Not recommended for mobile; formats 16:9.
 
 ## Shares of a total (`parts`)
-- [Balance scale](/charts/balance-scale.md) (Pro): Use a balance scale to compare two totals that add up to one whole: the beam tips towards the heavier side, and stepping through years shows when it tips the other way.
-- [Donut with one highlight](/charts/donut.md): Use a donut with one highlight when a whole has at most five parts and one of them is the story: pull it out, grey the rest.
-- [Icon array](/charts/icon-array.md) (Pro): Use an icon array to turn a percentage into people: 100 figures with the share filled, read as 'so many in 100'.
-- [Isotype rows](/charts/isotype.md) (Pro): Use isotype rows to make counts countable: each pictogram stands for a fixed amount, repeated in rows, never stretched.
-- [Kingdom map](/charts/kingdom-map.md) (Pro): Use a kingdom map to turn shares of one whole into territories on an invented continent, so the biggest share reads as the biggest realm.
-- [Magnet clusters](/charts/magnet-clusters.md) (Pro): Use magnet clusters to sort items into groups you can see: each item is a dot pulled to its group's magnet, and switching what a dot weighs re-sorts the story.
-- [Marimekko](/charts/marimekko.md) (Pro): Use a marimekko to show two shares at once: each column's width is its share of the total, and its stack is its own mix.
-- [Nested squares](/charts/nested-squares.md) (Pro): Use nested squares when each part is a slice of the one around it: a chain of ever-smaller wholes, zoomed one step at a time.
-- [Parliament](/charts/parliament.md) (Pro): Use a parliament chart to show seats in a chamber: one dot per seat in a hemicycle, coloured by party, with the majority line marked.
-- [Physics drop](/charts/physics-drop.md) (Pro): Use a physics drop to count things into groups: one ball per item falls into its group's bin, so the piles are the totals and every ball can be read.
-- [Pile-up](/charts/pile-up.md) (Pro): Use a pile-up to make one group's dominance physical: blocks fall into a pile per group and settle, so one heap towering over the rest tells the story before any number is read.
-- [Progress ring](/charts/progress-ring.md): Use a progress ring to show one share of one whole, big and at a glance, with the number in the centre.
-- [Receipt](/charts/receipt.md) (Pro): Use a receipt to itemise a total line by line, the way a till does: every part listed with its amount, adding up to the bill.
-- [Reveal wipe](/charts/reveal-wipe.md) (Pro): Use a reveal wipe to hold back one answer behind a curtain, so readers pause and guess before the real value appears.
-- [Sand jar](/charts/sand-jar.md) (Pro): Use sand jars to show shares or levels that fill up over time: each jar fills with grains to its value, and stepping through years pours more in.
-- [Share or count](/charts/share-or-count.md) (Pro): Use a share-or-count switch when the same parts tell two stories: raw counts show the scale, % of total shows who dominates.
-- [Spine plot](/charts/spine-plot.md) (Pro): Use a spine plot to show two-way shares: each group is one 100% bar, as wide as the group is big, split by the outcome.
-- [100% stacked bar](/charts/stacked-100.md): Use a 100% stacked bar to split one total into a few shares, read left to right like a ruler.
-- [Stacked bars](/charts/stacked-bars.md): Use stacked bars to compare totals across items and see what each total is made of, with a switch to compare the mix instead.
-- [Treemap](/charts/treemap.md): Use a treemap to show many parts of one total at once: each rectangle's area is its value, shaded by group.
-- [One dot per item](/charts/unit-dots.md) (Pro): Use one dot per item when the whole is a countable set: every dot is a real thing, and regrouping them shows the shares.
-- [Voronoi treemap](/charts/voronoi-treemap.md) (Pro): Use a Voronoi treemap to show nested shares as organic cells inside a circle: each cell's area is its value, grouped by colour.
-- [Waffle](/charts/waffle.md): Use a waffle to show shares as countable squares: 100 squares, each one per cent of the whole.
+- [Balance scale](/charts/balance-scale.md) (Pro): Use a balance scale to compare two totals that add up to one whole: the beam tips towards the heavier side, and stepping through years shows when it tips the other way. Not recommended for mobile; formats 16:9.
+- [Donut with one highlight](/charts/donut.md): Use a donut with one highlight when a whole has at most five parts and one of them is the story: pull it out, grey the rest. Not recommended for mobile; formats 16:9.
+- [Icon array](/charts/icon-array.md) (Pro): Use an icon array to turn a percentage into people: 100 figures with the share filled, read as 'so many in 100'. Not recommended for mobile; formats 16:9.
+- [Isotype rows](/charts/isotype.md) (Pro): Use isotype rows to make counts countable: each pictogram stands for a fixed amount, repeated in rows, never stretched. Not recommended for mobile; formats 16:9.
+- [Kingdom map](/charts/kingdom-map.md) (Pro): Use a kingdom map to turn shares of one whole into territories on an invented continent, so the biggest share reads as the biggest realm. Not recommended for mobile; formats 16:9.
+- [Magnet clusters](/charts/magnet-clusters.md) (Pro): Use magnet clusters to sort items into groups you can see: each item is a dot pulled to its group's magnet, and switching what a dot weighs re-sorts the story. Not recommended for mobile; formats 16:9.
+- [Marimekko](/charts/marimekko.md) (Pro): Use a marimekko to show two shares at once: each column's width is its share of the total, and its stack is its own mix. Not recommended for mobile; formats 16:9.
+- [Nested squares](/charts/nested-squares.md) (Pro): Use nested squares when each part is a slice of the one around it: a chain of ever-smaller wholes, zoomed one step at a time. Not recommended for mobile; formats 16:9.
+- [Parliament](/charts/parliament.md) (Pro): Use a parliament chart to show seats in a chamber: one dot per seat in a hemicycle, coloured by party, with the majority line marked. Not recommended for mobile; formats 16:9.
+- [Physics drop](/charts/physics-drop.md) (Pro): Use a physics drop to count things into groups: one ball per item falls into its group's bin, so the piles are the totals and every ball can be read. Not recommended for mobile; formats none.
+- [Pile-up](/charts/pile-up.md) (Pro): Use a pile-up to make one group's dominance physical: blocks fall into a pile per group and settle, so one heap towering over the rest tells the story before any number is read. Not recommended for mobile; formats 16:9.
+- [Progress ring](/charts/progress-ring.md): Use a progress ring to show one share of one whole, big and at a glance, with the number in the centre. Not recommended for mobile; formats 16:9.
+- [Receipt](/charts/receipt.md) (Pro): Use a receipt to itemise a total line by line, the way a till does: every part listed with its amount, adding up to the bill. Not recommended for mobile; formats none.
+- [Reveal wipe](/charts/reveal-wipe.md) (Pro): Use a reveal wipe to hold back one answer behind a curtain, so readers pause and guess before the real value appears. Not recommended for mobile; formats none.
+- [Sand jar](/charts/sand-jar.md) (Pro): Use sand jars to show shares or levels that fill up over time: each jar fills with grains to its value, and stepping through years pours more in. Not recommended for mobile; formats 16:9.
+- [Share or count](/charts/share-or-count.md) (Pro): Use a share-or-count switch when the same parts tell two stories: raw counts show the scale, % of total shows who dominates. Not recommended for mobile; formats 16:9.
+- [Spine plot](/charts/spine-plot.md) (Pro): Use a spine plot to show two-way shares: each group is one 100% bar, as wide as the group is big, split by the outcome. Not recommended for mobile; formats 16:9.
+- [100% stacked bar](/charts/stacked-100.md): Use a 100% stacked bar to split one total into a few shares, read left to right like a ruler. Not recommended for mobile; formats 16:9.
+- [Stacked bars](/charts/stacked-bars.md): Use stacked bars to compare totals across items and see what each total is made of, with a switch to compare the mix instead. Not recommended for mobile; formats 16:9.
+- [Treemap](/charts/treemap.md): Use a treemap to show many parts of one total at once: each rectangle's area is its value, shaded by group. Not recommended for mobile; formats none.
+- [One dot per item](/charts/unit-dots.md) (Pro): Use one dot per item when the whole is a countable set: every dot is a real thing, and regrouping them shows the shares. Not recommended for mobile; formats none.
+- [Voronoi treemap](/charts/voronoi-treemap.md) (Pro): Use a Voronoi treemap to show nested shares as organic cells inside a circle: each cell's area is its value, grouped by colour. Not recommended for mobile; formats 16:9.
+- [Waffle](/charts/waffle.md): Use a waffle to show shares as countable squares: 100 squares, each one per cent of the whole. Adapts to mobile; formats 16:9.
 
 ## Values over time (`time`)
-- [Annotated line](/charts/annotated-line.md) (Pro): Use an annotated line to tell a story along a trend: a few callouts mark the moments that explain its shape.
-- [Annotated steps](/charts/annotated-steps.md) (Pro): Use annotated steps when the captions lead: each caption slides a highlight to the stretch of data it talks about.
-- [Area](/charts/area.md): Use an area chart to show how one total grows or shrinks over time, when the amount under the line matters.
-- [Bar race](/charts/bar-race.md) (Pro): Use a bar race to show a ranking re-forming year by year, when the drama of overtaking is the point.
-- [Before and after slider](/charts/before-after-slider.md) (Pro): Use a before-and-after slider to lay two states of the same picture on top of each other and let readers drag between them.
-- [Drag to zoom](/charts/brush-zoom.md) (Pro): Use drag to zoom when a long, dense series hides detail: a small context strip shows everything, and the window you drag sets the main view.
-- [Bump chart](/charts/bump-chart.md) (Pro): Use a bump chart to show how ranks change over time, when who overtakes whom matters more than by how much.
-- [Calendar quilt](/charts/calendar-quilt.md): Use a calendar quilt to show one value per day laid out like a calendar, so weeks, months and unusual days stand out.
-- [Callout](/charts/callout.md) (Pro): Use a callout to point straight at the one value that matters, with an arrow and a sentence, so nobody misses it.
-- [Contour lines](/charts/contour-lines.md) (Pro): Use contour lines (stacked ridgelines) to show the same yearly shape repeated many times, like a record sleeve, so both the cycle and its drift show at once.
-- [Cycle plot](/charts/cycle-plot.md) (Pro): Use a cycle plot to separate a seasonal pattern from the long trend: one small line per month (or weekday) across the years, side by side.
-- [Data quilt](/charts/data-quilt.md) (Pro): Use a data quilt to lay out a long monthly or daily record as a patterned cloth, one patch per period, so cycles show up as a rhythm in the weave.
-- [Data weave](/charts/data-weave.md) (Pro): Use a data weave to turn a grid of values into cloth: one thread per row and per column, with each crossing going over or under by a rule on the data.
-- [Event timeline](/charts/event-timeline.md) (Pro): Use an event timeline to place dated events on one line, so clusters, gaps and order are clear and every event keeps its label.
-- [Game board](/charts/game-board.md) (Pro): Use a game board to show a value that jumps up and down over time: the squares are the scale, ladders are big jumps up and snakes are big falls.
-- [Time ranges](/charts/gantt.md): Use time ranges (a Gantt chart) to show when each item started and ended, so lengths, overlaps and gaps are visible at once.
-- [Guess, then reveal](/charts/guess-reveal.md) (Pro): Use a guess-then-reveal chart when the real trend will surprise people: they draw what they expect, then see the truth beside it.
-- [One line in focus](/charts/highlight-line.md) (Pro): Use one line in focus to tell one series' story against the crowd: the hero in ink, every other series in grey.
-- [Horizon chart](/charts/horizon.md) (Pro): Use a horizon chart to fit many time series into little height: each area is cut into bands and folded, so darker means further from zero.
-- [Index to 100](/charts/index-to-100.md) (Pro): Use an index to 100 to compare growth between series of very different sizes: each is divided by its own value in a start year.
-- [Line with crosshair](/charts/line-crosshair.md): Use a line chart with a crosshair when readers need to read every series at the same moment, not just see the shapes.
-- [Linear or log](/charts/log-line.md): Use a linear-or-log toggle for exponential growth: the log scale shows the steady rate, the linear scale shows the size.
-- [Bars to dots](/charts/morph.md) (Pro): Use a bars-to-dots morph when a total hides real units: the bar shows how many, the dots show who and when.
-- [Mountain range](/charts/mountain-range.md) (Pro): Use a mountain range to show a long series with repeating peaks: each peak becomes a summit, so the eye counts cycles and spots the tallest.
-- [24-hour clock](/charts/radial-clock.md) (Pro): Use a 24-hour clock to show activity around the hours of a day, so the rhythm of night and day reads like a clock face.
-- [Scrollytelling scene](/charts/scrolly-scene.md) (Pro): Use a scrollytelling scene when one chart should change step by step as the reader scrolls through short captions.
-- [Small-multiple lines](/charts/small-multiple-lines.md): Use small-multiple lines to compare the shape of many series, one small chart each on a shared scale.
-- [Sparklines in a sentence](/charts/sparkline-sentence.md) (Pro): Use sparklines in a sentence to put a trend right beside the words that describe it, word-sized and on one shared scale.
-- [Spiral timeline](/charts/spiral.md) (Pro): Use a spiral timeline to wind a long monthly series into one ring per year, so the same month lines up on a spoke and a yearly cycle shows as a pattern.
-- [Spirograph](/charts/spirograph.md) (Pro): Use a spirograph to draw a cyclical series as looping petals, one loop per period, so strong and weak cycles look like different flowers.
-- [Stacked area](/charts/stacked-area.md): Use a stacked area to show how a total and its parts change over time, when the parts add up to the whole.
-- [Step line](/charts/step-line.md): Use a step line for values that hold flat and then jump, such as rates, prices and rules set by decision.
-- [Story steps](/charts/story-steps.md) (Pro): Use story steps to walk a reader through one chart in numbered stops, lighting one part of it at a time.
-- [Streamgraph](/charts/streamgraph.md) (Pro): Use a streamgraph to show the rise and fall of several parts over a long time, when the overall shape matters more than exact values.
-- [Time curve](/charts/time-curve.md) (Pro): Use a time curve to show how a many-sided state drifts, stalls or loops back: each moment is a point, and similar moments sit close together.
-- [Warming stripes](/charts/warming-stripes.md): Use warming stripes to show a long run of years as one band of colour, so a trend is felt at a glance with no axis to read.
+- [Annotated line](/charts/annotated-line.md) (Pro): Use an annotated line to tell a story along a trend: a few callouts mark the moments that explain its shape. Not recommended for mobile; formats 16:9.
+- [Annotated steps](/charts/annotated-steps.md) (Pro): Use annotated steps when the captions lead: each caption slides a highlight to the stretch of data it talks about. Not recommended for mobile; formats 16:9.
+- [Area](/charts/area.md): Use an area chart to show how one total grows or shrinks over time, when the amount under the line matters. Adapts to mobile; formats 16:9.
+- [Bar race](/charts/bar-race.md) (Pro): Use a bar race to show a ranking re-forming year by year, when the drama of overtaking is the point. Adapts to mobile; formats 16:9.
+- [Before and after slider](/charts/before-after-slider.md) (Pro): Use a before-and-after slider to lay two states of the same picture on top of each other and let readers drag between them. Not recommended for mobile; formats 16:9.
+- [Drag to zoom](/charts/brush-zoom.md) (Pro): Use drag to zoom when a long, dense series hides detail: a small context strip shows everything, and the window you drag sets the main view. Not recommended for mobile; formats 16:9.
+- [Bump chart](/charts/bump-chart.md) (Pro): Use a bump chart to show how ranks change over time, when who overtakes whom matters more than by how much. Not recommended for mobile; formats 16:9.
+- [Calendar quilt](/charts/calendar-quilt.md): Use a calendar quilt to show one value per day laid out like a calendar, so weeks, months and unusual days stand out. Not recommended for mobile; formats none.
+- [Callout](/charts/callout.md) (Pro): Use a callout to point straight at the one value that matters, with an arrow and a sentence, so nobody misses it. Not recommended for mobile; formats 16:9.
+- [Contour lines](/charts/contour-lines.md) (Pro): Use contour lines (stacked ridgelines) to show the same yearly shape repeated many times, like a record sleeve, so both the cycle and its drift show at once. Not recommended for mobile; formats none.
+- [Cycle plot](/charts/cycle-plot.md) (Pro): Use a cycle plot to separate a seasonal pattern from the long trend: one small line per month (or weekday) across the years, side by side. Not recommended for mobile; formats 16:9.
+- [Data quilt](/charts/data-quilt.md) (Pro): Use a data quilt to lay out a long monthly or daily record as a patterned cloth, one patch per period, so cycles show up as a rhythm in the weave. Not recommended for mobile; formats none.
+- [Data weave](/charts/data-weave.md) (Pro): Use a data weave to turn a grid of values into cloth: one thread per row and per column, with each crossing going over or under by a rule on the data. Not recommended for mobile; formats none.
+- [Event timeline](/charts/event-timeline.md) (Pro): Use an event timeline to place dated events on one line, so clusters, gaps and order are clear and every event keeps its label. Not recommended for mobile; formats none.
+- [Game board](/charts/game-board.md) (Pro): Use a game board to show a value that jumps up and down over time: the squares are the scale, ladders are big jumps up and snakes are big falls. Not recommended for mobile; formats none.
+- [Time ranges](/charts/gantt.md): Use time ranges (a Gantt chart) to show when each item started and ended, so lengths, overlaps and gaps are visible at once. Not recommended for mobile; formats 16:9.
+- [Guess, then reveal](/charts/guess-reveal.md) (Pro): Use a guess-then-reveal chart when the real trend will surprise people: they draw what they expect, then see the truth beside it. Works on mobile; formats 16:9.
+- [One line in focus](/charts/highlight-line.md) (Pro): Use one line in focus to tell one series' story against the crowd: the hero in ink, every other series in grey. Not recommended for mobile; formats 16:9.
+- [Horizon chart](/charts/horizon.md) (Pro): Use a horizon chart to fit many time series into little height: each area is cut into bands and folded, so darker means further from zero. Not recommended for mobile; formats 16:9.
+- [Index to 100](/charts/index-to-100.md) (Pro): Use an index to 100 to compare growth between series of very different sizes: each is divided by its own value in a start year. Not recommended for mobile; formats 16:9.
+- [Line with crosshair](/charts/line-crosshair.md): Use a line chart with a crosshair when readers need to read every series at the same moment, not just see the shapes. Adapts to mobile; formats none.
+- [Linear or log](/charts/log-line.md): Use a linear-or-log toggle for exponential growth: the log scale shows the steady rate, the linear scale shows the size. Not recommended for mobile; formats 16:9.
+- [Bars to dots](/charts/morph.md) (Pro): Use a bars-to-dots morph when a total hides real units: the bar shows how many, the dots show who and when. Not recommended for mobile; formats 16:9.
+- [Mountain range](/charts/mountain-range.md) (Pro): Use a mountain range to show a long series with repeating peaks: each peak becomes a summit, so the eye counts cycles and spots the tallest. Not recommended for mobile; formats 16:9.
+- [24-hour clock](/charts/radial-clock.md) (Pro): Use a 24-hour clock to show activity around the hours of a day, so the rhythm of night and day reads like a clock face. Not recommended for mobile; formats 16:9.
+- [Scrollytelling scene](/charts/scrolly-scene.md) (Pro): Use a scrollytelling scene when one chart should change step by step as the reader scrolls through short captions. Not recommended for mobile; formats 16:9.
+- [Small-multiple lines](/charts/small-multiple-lines.md): Use small-multiple lines to compare the shape of many series, one small chart each on a shared scale. Works on mobile; formats 16:9.
+- [Sparklines in a sentence](/charts/sparkline-sentence.md) (Pro): Use sparklines in a sentence to put a trend right beside the words that describe it, word-sized and on one shared scale. Not recommended for mobile; formats none.
+- [Spiral timeline](/charts/spiral.md) (Pro): Use a spiral timeline to wind a long monthly series into one ring per year, so the same month lines up on a spoke and a yearly cycle shows as a pattern. Not recommended for mobile; formats 16:9.
+- [Spirograph](/charts/spirograph.md) (Pro): Use a spirograph to draw a cyclical series as looping petals, one loop per period, so strong and weak cycles look like different flowers. Not recommended for mobile; formats 16:9.
+- [Stacked area](/charts/stacked-area.md): Use a stacked area to show how a total and its parts change over time, when the parts add up to the whole. Not recommended for mobile; formats 16:9.
+- [Step line](/charts/step-line.md): Use a step line for values that hold flat and then jump, such as rates, prices and rules set by decision. Not recommended for mobile; formats none.
+- [Story steps](/charts/story-steps.md) (Pro): Use story steps to walk a reader through one chart in numbered stops, lighting one part of it at a time. Not recommended for mobile; formats 16:9.
+- [Streamgraph](/charts/streamgraph.md) (Pro): Use a streamgraph to show the rise and fall of several parts over a long time, when the overall shape matters more than exact values. Not recommended for mobile; formats 16:9.
+- [Time curve](/charts/time-curve.md) (Pro): Use a time curve to show how a many-sided state drifts, stalls or loops back: each moment is a point, and similar moments sit close together. Not recommended for mobile; formats 16:9.
+- [Warming stripes](/charts/warming-stripes.md): Use warming stripes to show a long run of years as one band of colour, so a trend is felt at a glance with no axis to read. Not recommended for mobile; formats none.
 
 ## Several measures per item (`relationships`)
-- [Bubble](/charts/bubble.md): Use a bubble chart when a scatter needs a third measure, shown as each dot's area, usually how big or how many.
-- [Chernoff faces](/charts/chernoff-faces.md) (Pro): Use Chernoff faces to show three or four measures per item as features of a face, for a quick, human read of which items are alike and which stand out; fun, not exact.
-- [Connected scatter](/charts/connected-scatter.md) (Pro): Use a connected scatter to trace how two measures moved together over time, one point per year joined in order.
-- [Constellations](/charts/constellations.md) (Pro): Use constellations to show items as stars joined by their relationships: dot size carries a value, the lines carry who connects to whom.
-- [Correlation heatmap](/charts/correlation-heatmap.md): Use a correlation heatmap to scan how every pair in a set of measures moves together, then open the pairs that matter.
-- [Proportional Euler](/charts/euler.md) (Pro): Use a proportional Euler diagram to show two or three sets whose circles are sized to their members and overlap only where members are shared.
-- [Glyph creatures](/charts/glyph-creatures.md) (Pro): Use glyph creatures to show several measures per item at once: each item becomes a small creature whose body parts are its values, so outliers jump out as odd-looking animals.
-- [Hexbin](/charts/hexbin.md): Use a hexbin when thousands of points pile on top of each other: count them into hexagons and show each count as size and depth of colour.
-- [Labelled scatter](/charts/labelled-scatter.md) (Pro): Use a labelled scatter when there are few enough items (up to about 40) that every point deserves its name on the chart.
-- [Filter chips](/charts/legend-filter-scatter.md) (Pro): Use filter chips on a scatter when several groups overlap: each chip is both the legend and a switch that takes its group in or out.
-- [Orbit system](/charts/orbit-system.md) (Pro): Use an orbit system to show items with two measures at once: distance from the centre is one value, the size of each planet is another, and speed can carry a third.
-- [Parallel coordinates](/charts/parallel-coordinates.md): Use parallel coordinates to compare many measures per item at once: each item is a line crossing one vertical axis per measure, and you can brush axes to filter.
-- [Quadrant](/charts/quadrant.md) (Pro): Use a quadrant chart to sort items into four named groups by two measures, each split at a meaningful line.
-- [Radar](/charts/radar.md) (Pro): Use a radar chart to compare the shape of a few items' profiles across 5 to 8 measures on the same scale.
-- [Scatter](/charts/scatter.md): Use a scatter to show how two measures relate across many items, and to spot the ones that break the pattern.
-- [Scatter matrix](/charts/scatter-matrix.md): Use a scatter matrix to see the shape of every pairwise relationship in a handful of measures at once, and follow one item through all of them.
-- [Scatter with a trend](/charts/trend-scatter.md) (Pro): Use a scatter with a fitted line when you want to state how strongly two measures move together, and show who sits far from the trend.
-- [UpSet plot](/charts/upset-plot.md) (Pro): Use an UpSet plot to count every overlap between more than three sets, as bars over a dot matrix, where a Venn diagram would tangle.
+- [Bubble](/charts/bubble.md): Use a bubble chart when a scatter needs a third measure, shown as each dot's area, usually how big or how many. Not recommended for mobile; formats none.
+- [Chernoff faces](/charts/chernoff-faces.md) (Pro): Use Chernoff faces to show three or four measures per item as features of a face, for a quick, human read of which items are alike and which stand out; fun, not exact. Not recommended for mobile; formats none.
+- [Connected scatter](/charts/connected-scatter.md) (Pro): Use a connected scatter to trace how two measures moved together over time, one point per year joined in order. Not recommended for mobile; formats 16:9.
+- [Constellations](/charts/constellations.md) (Pro): Use constellations to show items as stars joined by their relationships: dot size carries a value, the lines carry who connects to whom. Works on mobile; formats none.
+- [Correlation heatmap](/charts/correlation-heatmap.md): Use a correlation heatmap to scan how every pair in a set of measures moves together, then open the pairs that matter. Not recommended for mobile; formats 16:9.
+- [Proportional Euler](/charts/euler.md) (Pro): Use a proportional Euler diagram to show two or three sets whose circles are sized to their members and overlap only where members are shared. Not recommended for mobile; formats 16:9.
+- [Glyph creatures](/charts/glyph-creatures.md) (Pro): Use glyph creatures to show several measures per item at once: each item becomes a small creature whose body parts are its values, so outliers jump out as odd-looking animals. Not recommended for mobile; formats none.
+- [Hexbin](/charts/hexbin.md): Use a hexbin when thousands of points pile on top of each other: count them into hexagons and show each count as size and depth of colour. Not recommended for mobile; formats 16:9.
+- [Labelled scatter](/charts/labelled-scatter.md) (Pro): Use a labelled scatter when there are few enough items (up to about 40) that every point deserves its name on the chart. Not recommended for mobile; formats none.
+- [Filter chips](/charts/legend-filter-scatter.md) (Pro): Use filter chips on a scatter when several groups overlap: each chip is both the legend and a switch that takes its group in or out. Not recommended for mobile; formats none.
+- [Orbit system](/charts/orbit-system.md) (Pro): Use an orbit system to show items with two measures at once: distance from the centre is one value, the size of each planet is another, and speed can carry a third. Not recommended for mobile; formats 16:9.
+- [Parallel coordinates](/charts/parallel-coordinates.md): Use parallel coordinates to compare many measures per item at once: each item is a line crossing one vertical axis per measure, and you can brush axes to filter. Not recommended for mobile; formats none.
+- [Quadrant](/charts/quadrant.md) (Pro): Use a quadrant chart to sort items into four named groups by two measures, each split at a meaningful line. Not recommended for mobile; formats 16:9.
+- [Radar](/charts/radar.md) (Pro): Use a radar chart to compare the shape of a few items' profiles across 5 to 8 measures on the same scale. Not recommended for mobile; formats 16:9.
+- [Scatter](/charts/scatter.md): Use a scatter to show how two measures relate across many items, and to spot the ones that break the pattern. Not recommended for mobile; formats 16:9.
+- [Scatter matrix](/charts/scatter-matrix.md): Use a scatter matrix to see the shape of every pairwise relationship in a handful of measures at once, and follow one item through all of them. Not recommended for mobile; formats 16:9.
+- [Scatter with a trend](/charts/trend-scatter.md) (Pro): Use a scatter with a fitted line when you want to state how strongly two measures move together, and show who sits far from the trend. Not recommended for mobile; formats 16:9.
+- [UpSet plot](/charts/upset-plot.md) (Pro): Use an UpSet plot to count every overlap between more than three sets, as bars over a dot matrix, where a Venn diagram would tangle. Not recommended for mobile; formats 16:9.
 
 ## Many values of one measure (`spread`)
-- [Beeswarm](/charts/beeswarm.md) (Pro): Use a beeswarm to show every item of a distribution as its own dot along one value axis, packed so none overlap.
-- [Box plot](/charts/box-plot.md): Use a box plot to compare the middle, the spread and the outliers of several groups at once.
-- [Density curve](/charts/density.md): Use a density curve to show the smooth shape of a distribution, with a marker readers can drag to ask 'how many are below this?'.
-- [Dice odds](/charts/dice-odds.md) (Pro): Use dice odds to set real outcomes beside the odds of pure chance, and let readers roll their own to feel how close luck gets.
-- [Dot histogram](/charts/dot-histogram.md) (Pro): Use a dot histogram (Wilkinson dot plot) to show a distribution where every item is a countable dot stacked into its bin.
-- [Cumulative distribution](/charts/ecdf.md) (Pro): Use a cumulative distribution (ECDF) to show the share of items at or below every value, and to compare whole distributions without choosing bins.
-- [Error bars](/charts/error-bars.md): Use error bars to show estimates with their uncertainty, so readers can see which differences are real and which are noise.
-- [Fan chart](/charts/fan-chart.md) (Pro): Use a fan chart to show a forecast whose uncertainty widens with time: a central line inside nested bands.
-- [Galton board](/charts/galton-board.md) (Pro): Use a Galton board to build a histogram one item at a time: each ball bounces down the pegs into its bin, so the shape of the distribution grows in front of the reader.
-- [Gradient interval](/charts/gradient-interval.md) (Pro): Use a gradient interval to show uncertainty as a band that fades towards its edges, dark where the true value most likely lies.
-- [Histogram](/charts/histogram.md): Use a histogram to show the shape of one distribution: how many items fall in each equal-width bin, with the median marked.
-- [Hypothetical outcomes](/charts/hypothetical-outcomes.md) (Pro): Use hypothetical outcome plots to show uncertainty as a run of possible worlds: each frame is one draw, and the odds emerge as you watch.
-- [Percentile strip](/charts/percentile-strip.md) (Pro): Use a percentile strip to show where particular items fall within a whole distribution: one tick per item over shaded percentile bands.
-- [Quantile dots](/charts/quantile-dots.md) (Pro): Use quantile dots to turn a distribution into odds people can count: 20 dots, each standing for 5% of outcomes.
-- [Raincloud](/charts/raincloud.md) (Pro): Use a raincloud to show a distribution three ways at once: a half-violin cloud for the shape, a box for the summary and raw dots as rain.
-- [Ridgeline](/charts/ridgeline.md) (Pro): Use a ridgeline to show how a distribution shifts across many ordered groups: stacked densities that overlap like mountain ridges.
-- [Strip plot](/charts/strip-plot.md): Use a strip plot to show every value in a few groups as jittered dots, with each group's median marked.
-- [Violin](/charts/violin.md): Use a violin to compare the full shape of several distributions: each is a mirrored density, wide where values crowd.
-- [Where do you sit?](/charts/where-do-you-sit.md) (Pro): Use a where-do-you-sit chart to let readers place themselves among real values with a slider, so a distribution becomes personal.
+- [Beeswarm](/charts/beeswarm.md) (Pro): Use a beeswarm to show every item of a distribution as its own dot along one value axis, packed so none overlap. Not recommended for mobile; formats 16:9.
+- [Box plot](/charts/box-plot.md): Use a box plot to compare the middle, the spread and the outliers of several groups at once. Adapts to mobile; formats 16:9.
+- [Density curve](/charts/density.md): Use a density curve to show the smooth shape of a distribution, with a marker readers can drag to ask 'how many are below this?'. Not recommended for mobile; formats 16:9.
+- [Dice odds](/charts/dice-odds.md) (Pro): Use dice odds to set real outcomes beside the odds of pure chance, and let readers roll their own to feel how close luck gets. Not recommended for mobile; formats 16:9.
+- [Dot histogram](/charts/dot-histogram.md) (Pro): Use a dot histogram (Wilkinson dot plot) to show a distribution where every item is a countable dot stacked into its bin. Not recommended for mobile; formats none.
+- [Cumulative distribution](/charts/ecdf.md) (Pro): Use a cumulative distribution (ECDF) to show the share of items at or below every value, and to compare whole distributions without choosing bins. Not recommended for mobile; formats 16:9.
+- [Error bars](/charts/error-bars.md): Use error bars to show estimates with their uncertainty, so readers can see which differences are real and which are noise. Not recommended for mobile; formats none.
+- [Fan chart](/charts/fan-chart.md) (Pro): Use a fan chart to show a forecast whose uncertainty widens with time: a central line inside nested bands. Not recommended for mobile; formats 16:9.
+- [Galton board](/charts/galton-board.md) (Pro): Use a Galton board to build a histogram one item at a time: each ball bounces down the pegs into its bin, so the shape of the distribution grows in front of the reader. Not recommended for mobile; formats 16:9.
+- [Gradient interval](/charts/gradient-interval.md) (Pro): Use a gradient interval to show uncertainty as a band that fades towards its edges, dark where the true value most likely lies. Not recommended for mobile; formats 16:9.
+- [Histogram](/charts/histogram.md): Use a histogram to show the shape of one distribution: how many items fall in each equal-width bin, with the median marked. Not recommended for mobile; formats 16:9.
+- [Hypothetical outcomes](/charts/hypothetical-outcomes.md) (Pro): Use hypothetical outcome plots to show uncertainty as a run of possible worlds: each frame is one draw, and the odds emerge as you watch. Not recommended for mobile; formats 16:9.
+- [Percentile strip](/charts/percentile-strip.md) (Pro): Use a percentile strip to show where particular items fall within a whole distribution: one tick per item over shaded percentile bands. Not recommended for mobile; formats 16:9.
+- [Quantile dots](/charts/quantile-dots.md) (Pro): Use quantile dots to turn a distribution into odds people can count: 20 dots, each standing for 5% of outcomes. Not recommended for mobile; formats none.
+- [Raincloud](/charts/raincloud.md) (Pro): Use a raincloud to show a distribution three ways at once: a half-violin cloud for the shape, a box for the summary and raw dots as rain. Not recommended for mobile; formats 16:9.
+- [Ridgeline](/charts/ridgeline.md) (Pro): Use a ridgeline to show how a distribution shifts across many ordered groups: stacked densities that overlap like mountain ridges. Not recommended for mobile; formats 16:9.
+- [Strip plot](/charts/strip-plot.md): Use a strip plot to show every value in a few groups as jittered dots, with each group's median marked. Adapts to mobile; formats 16:9.
+- [Violin](/charts/violin.md): Use a violin to compare the full shape of several distributions: each is a mirrored density, wide where values crowd. Not recommended for mobile; formats 16:9.
+- [Where do you sit?](/charts/where-do-you-sit.md) (Pro): Use a where-do-you-sit chart to let readers place themselves among real values with a slider, so a distribution becomes personal. Not recommended for mobile; formats 16:9.
 
 ## Movement between stages (`flow`)
-- [Adjacency matrix](/charts/adjacency-matrix.md): Use an adjacency matrix to show who links to whom in a dense network: one row and one column per node, a filled cell for each link, and reordering to reveal clusters.
-- [Alluvial](/charts/alluvial.md) (Pro): Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to.
-- [Arc diagram](/charts/arc-diagram.md) (Pro): Use an arc diagram to show links between items laid out on one line, when the order of the items carries meaning.
-- [Two-column links](/charts/bipartite.md) (Pro): Use a two-column link chart (a bipartite graph) to show which items on the left connect to which items on the right, and how strongly.
-- [Chord](/charts/chord.md): Use a chord diagram to show flows between a handful of groups in both directions, around a circle.
-- [Edge bundling](/charts/edge-bundling.md) (Pro): Use hierarchical edge bundling to show many links between items that sit in a hierarchy: items go round a circle by group, and links bend along the tree so they gather into bundles.
-- [Flow bars](/charts/flow-bars.md) (Pro): Use flow bars to show what comes in and what goes out at each stage as a pair of bars, so the net change is the gap between them.
-- [Force network](/charts/force-network.md): Use a force network to show who connects to whom when the shape of the web matters more than exact positions; readers can drag it apart.
-- [Funnel](/charts/funnel.md): Use a funnel to show how many survive each step of a process, and where most of them drop out.
-- [Hive plot](/charts/hive-plot.md) (Pro): Use a hive plot to show a network whose nodes fall into a few types: each type gets an axis, so the layout is fixed and comparable rather than a hairball.
-- [Metro map](/charts/metro-map.md) (Pro): Use a metro map to show journeys through stages: each item is a coloured line, each stage a station, and where two lines meet is an interchange.
-- [Particle flow](/charts/particle-flow.md) (Pro): Use a particle flow to show units moving between states, so readers see both the routes and how many take each one.
-- [Plumbing](/charts/plumbing.md) (Pro): Use a plumbing diagram to show one flow that loses volume along the way, with each leak drawn where and how the value escapes.
-- [River delta](/charts/river-delta.md) (Pro): Use a river delta to show one total splitting into branches and sub-branches: each channel's width is its share of the flow.
-- [Sankey](/charts/sankey.md): Use a Sankey to show how a total splits and merges across two or more stages, with each ribbon's width as its volume.
-- [State transitions](/charts/state-transitions.md) (Pro): Use a state-transition diagram to show a transition matrix as arrows: how likely each state is to lead to each other state next.
+- [Adjacency matrix](/charts/adjacency-matrix.md): Use an adjacency matrix to show who links to whom in a dense network: one row and one column per node, a filled cell for each link, and reordering to reveal clusters. Not recommended for mobile; formats none.
+- [Alluvial](/charts/alluvial.md) (Pro): Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to. Not recommended for mobile; formats 16:9.
+- [Arc diagram](/charts/arc-diagram.md) (Pro): Use an arc diagram to show links between items laid out on one line, when the order of the items carries meaning. Not recommended for mobile; formats 16:9.
+- [Two-column links](/charts/bipartite.md) (Pro): Use a two-column link chart (a bipartite graph) to show which items on the left connect to which items on the right, and how strongly. Not recommended for mobile; formats 16:9.
+- [Chord](/charts/chord.md): Use a chord diagram to show flows between a handful of groups in both directions, around a circle. Not recommended for mobile; formats 16:9.
+- [Edge bundling](/charts/edge-bundling.md) (Pro): Use hierarchical edge bundling to show many links between items that sit in a hierarchy: items go round a circle by group, and links bend along the tree so they gather into bundles. Not recommended for mobile; formats none.
+- [Flow bars](/charts/flow-bars.md) (Pro): Use flow bars to show what comes in and what goes out at each stage as a pair of bars, so the net change is the gap between them. Not recommended for mobile; formats 16:9.
+- [Force network](/charts/force-network.md): Use a force network to show who connects to whom when the shape of the web matters more than exact positions; readers can drag it apart. Not recommended for mobile; formats none.
+- [Funnel](/charts/funnel.md): Use a funnel to show how many survive each step of a process, and where most of them drop out. Not recommended for mobile; formats 16:9.
+- [Hive plot](/charts/hive-plot.md) (Pro): Use a hive plot to show a network whose nodes fall into a few types: each type gets an axis, so the layout is fixed and comparable rather than a hairball. Not recommended for mobile; formats none.
+- [Metro map](/charts/metro-map.md) (Pro): Use a metro map to show journeys through stages: each item is a coloured line, each stage a station, and where two lines meet is an interchange. Not recommended for mobile; formats 16:9.
+- [Particle flow](/charts/particle-flow.md) (Pro): Use a particle flow to show units moving between states, so readers see both the routes and how many take each one. Not recommended for mobile; formats 16:9.
+- [Plumbing](/charts/plumbing.md) (Pro): Use a plumbing diagram to show one flow that loses volume along the way, with each leak drawn where and how the value escapes. Not recommended for mobile; formats 16:9.
+- [River delta](/charts/river-delta.md) (Pro): Use a river delta to show one total splitting into branches and sub-branches: each channel's width is its share of the flow. Not recommended for mobile; formats 16:9.
+- [Sankey](/charts/sankey.md): Use a Sankey to show how a total splits and merges across two or more stages, with each ribbon's width as its volume. Not recommended for mobile; formats 16:9.
+- [State transitions](/charts/state-transitions.md) (Pro): Use a state-transition diagram to show a transition matrix as arrows: how likely each state is to lead to each other state next. Not recommended for mobile; formats none.
 
 ## Groups within groups (`hierarchy`)
-- [Circle packing](/charts/circle-packing.md): Use circle packing to show a hierarchy by size as circles inside circles: groups hold their members, each circle's area its value.
-- [Collapsible tree](/charts/collapsible-tree.md): Use a collapsible tree when a hierarchy is too big to show at once: start with the top levels and let readers open only the branches they care about.
-- [Dendrogram](/charts/dendrogram.md): Use a dendrogram to show a cluster tree: which items are most alike, in what order groups merge, and how far apart they are when they do.
-- [Icicle](/charts/icicle.md): Use an icicle to show a hierarchy as stacked rectangles by level: each level is a column, each box as tall as its share; click to zoom.
-- [Indented tree](/charts/indented-tree.md) (Pro): Use an indented tree to show a hierarchy as an outline people can scan and open, with a value bar on every row.
-- [Nested treemap](/charts/nested-treemap.md) (Pro): Use a nested treemap to show a two-level hierarchy by size: groups as bordered boxes, their members as tiles inside.
-- [Org chart](/charts/org-chart.md) (Pro): Use an org chart to show who sits under whom as boxes joined top-down, with one small measure per box when it helps.
-- [Radial tree](/charts/radial-tree.md) (Pro): Use a radial tree to fit a wide hierarchy (dozens to a few hundred leaves) into a square, with the root in the centre and the leaves around the rim.
-- [Sunburst](/charts/sunburst.md): Use a sunburst to show nested shares as rings: the inner ring is the groups, the outer ring their members; click to zoom into one group.
-- [Zoomable pack](/charts/zoomable-pack.md) (Pro): Use a zoomable circle pack to show a two- or three-level hierarchy of sizes, with click to zoom so the small members stay readable.
+- [Circle packing](/charts/circle-packing.md): Use circle packing to show a hierarchy by size as circles inside circles: groups hold their members, each circle's area its value. Not recommended for mobile; formats none.
+- [Collapsible tree](/charts/collapsible-tree.md): Use a collapsible tree when a hierarchy is too big to show at once: start with the top levels and let readers open only the branches they care about. Not recommended for mobile; formats none.
+- [Dendrogram](/charts/dendrogram.md): Use a dendrogram to show a cluster tree: which items are most alike, in what order groups merge, and how far apart they are when they do. Not recommended for mobile; formats 16:9.
+- [Icicle](/charts/icicle.md): Use an icicle to show a hierarchy as stacked rectangles by level: each level is a column, each box as tall as its share; click to zoom. Not recommended for mobile; formats 16:9.
+- [Indented tree](/charts/indented-tree.md) (Pro): Use an indented tree to show a hierarchy as an outline people can scan and open, with a value bar on every row. Not recommended for mobile; formats none.
+- [Nested treemap](/charts/nested-treemap.md) (Pro): Use a nested treemap to show a two-level hierarchy by size: groups as bordered boxes, their members as tiles inside. Not recommended for mobile; formats none.
+- [Org chart](/charts/org-chart.md) (Pro): Use an org chart to show who sits under whom as boxes joined top-down, with one small measure per box when it helps. Not recommended for mobile; formats 16:9.
+- [Radial tree](/charts/radial-tree.md) (Pro): Use a radial tree to fit a wide hierarchy (dozens to a few hundred leaves) into a square, with the root in the centre and the leaves around the rim. Not recommended for mobile; formats none.
+- [Sunburst](/charts/sunburst.md): Use a sunburst to show nested shares as rings: the inner ring is the groups, the outer ring their members; click to zoom into one group. Not recommended for mobile; formats 16:9.
+- [Zoomable pack](/charts/zoomable-pack.md) (Pro): Use a zoomable circle pack to show a two- or three-level hierarchy of sizes, with click to zoom so the small members stay readable. Not recommended for mobile; formats 16:9.
 
 ## Values by place (`maps`)
-- [Bivariate map](/charts/bivariate-map.md) (Pro): Use a bivariate map to colour places by two measures at once with a 3×3 key, when the link between them is the story.
-- [Bubble map](/charts/bubble-map.md): Use a bubble map to show amounts at places, with each circle's area set by the amount, when totals matter more than territory.
-- [Country silhouettes](/charts/country-silhouettes.md) (Pro): Use country silhouettes to draw each country's real outline scaled to a value, side by side, so the amounts carry the shapes people know.
-- [Dorling cartogram](/charts/dorling-cartogram.md) (Pro): Use a Dorling cartogram to redraw countries as circles sized by a total, kept near their place on the map.
-- [Dot density](/charts/dot-density.md) (Pro): Use a dot density map to show a total as countable dots scattered inside each area, so amounts feel physical.
-- [Flow field](/charts/flow-field.md) (Pro): Use a flow field to turn point data into a texture: thousands of strokes follow a current that swirls around each data point, so clusters become storms you can see from across a room.
-- [Flow map](/charts/flow-map.md): Use a flow map to show volumes moving between places, with curved lines whose width is the volume.
-- [Latitude strip](/charts/latitude-strip.md) (Pro): Use a latitude strip to total a map's values in bands of latitude, drawn beside the map at the same heights.
-- [Map with a year slider](/charts/map-year-slider.md) (Pro): Use a map with a year slider to play a choropleth through time, so the spread of a change across countries can be watched.
-- [Particle portrait](/charts/particle-portrait.md) (Pro): Use a particle portrait when one dot per unit can draw a recognisable shape: the data itself paints the picture, then regroups to show the totals.
-- [Route lines](/charts/route-lines.md) (Pro): Use route lines to draw paths across a map in the order they happened, when the journey itself is the data.
-- [Dear Data card](/charts/self-portrait.md) (Pro): Use a Dear Data card to draw one week of small events by hand, one mark per event, with the key on the back like a postcard.
-- [Small-multiple maps](/charts/small-multiple-maps.md): Use small-multiple maps to show the same map for several years or measures side by side, so change reads at a glance.
-- [Spike map](/charts/spike-map.md) (Pro): Use a spike map to show amounts at many places with height instead of area, so crowded points stay readable.
-- [Spinning globe](/charts/spinning-globe.md) (Pro): Use a spinning globe to show a value per country as a real sphere, with no map projection stretching the poles.
-- [US choropleth](/charts/us-choropleth.md): Use a US choropleth to show one rate per state, with a strip of dots underneath so the small north-eastern states can be read too.
-- [US hex map](/charts/us-hex-map.md) (Pro): Use a US hex map to give every state the same space, so Rhode Island counts as much as Texas, when each state is one equal unit of the story.
-- [Weather map](/charts/weather-map.md) (Pro): Use a weather map to show a value that varies over places as a pressure field: isobars join equal values, and H and L mark the regional highs and lows.
-- [World choropleth](/charts/world-choropleth.md): Use a world choropleth to show one rate or share per country, coloured in shades of one ink, when where it happens is the story.
-- [World tile grid](/charts/world-tile-grid.md) (Pro): Use a world tile grid to give every country one equal square roughly where it is, so small nations count as much as large ones.
+- [Bivariate map](/charts/bivariate-map.md) (Pro): Use a bivariate map to colour places by two measures at once with a 3×3 key, when the link between them is the story. Not recommended for mobile; formats 16:9.
+- [Bubble map](/charts/bubble-map.md): Use a bubble map to show amounts at places, with each circle's area set by the amount, when totals matter more than territory. Adapts to mobile; formats 16:9.
+- [Country silhouettes](/charts/country-silhouettes.md) (Pro): Use country silhouettes to draw each country's real outline scaled to a value, side by side, so the amounts carry the shapes people know. Not recommended for mobile; formats 16:9.
+- [Dorling cartogram](/charts/dorling-cartogram.md) (Pro): Use a Dorling cartogram to redraw countries as circles sized by a total, kept near their place on the map. Not recommended for mobile; formats 16:9.
+- [Dot density](/charts/dot-density.md) (Pro): Use a dot density map to show a total as countable dots scattered inside each area, so amounts feel physical. Not recommended for mobile; formats none.
+- [Flow field](/charts/flow-field.md) (Pro): Use a flow field to turn point data into a texture: thousands of strokes follow a current that swirls around each data point, so clusters become storms you can see from across a room. Not recommended for mobile; formats 16:9.
+- [Flow map](/charts/flow-map.md): Use a flow map to show volumes moving between places, with curved lines whose width is the volume. Not recommended for mobile; formats 16:9.
+- [Latitude strip](/charts/latitude-strip.md) (Pro): Use a latitude strip to total a map's values in bands of latitude, drawn beside the map at the same heights. Not recommended for mobile; formats 16:9.
+- [Map with a year slider](/charts/map-year-slider.md) (Pro): Use a map with a year slider to play a choropleth through time, so the spread of a change across countries can be watched. Not recommended for mobile; formats 16:9.
+- [Particle portrait](/charts/particle-portrait.md) (Pro): Use a particle portrait when one dot per unit can draw a recognisable shape: the data itself paints the picture, then regroups to show the totals. Not recommended for mobile; formats 16:9.
+- [Route lines](/charts/route-lines.md) (Pro): Use route lines to draw paths across a map in the order they happened, when the journey itself is the data. Not recommended for mobile; formats 16:9.
+- [Dear Data card](/charts/self-portrait.md) (Pro): Use a Dear Data card to draw one week of small events by hand, one mark per event, with the key on the back like a postcard. Not recommended for mobile; formats none.
+- [Small-multiple maps](/charts/small-multiple-maps.md): Use small-multiple maps to show the same map for several years or measures side by side, so change reads at a glance. Not recommended for mobile; formats 16:9.
+- [Spike map](/charts/spike-map.md) (Pro): Use a spike map to show amounts at many places with height instead of area, so crowded points stay readable. Not recommended for mobile; formats none.
+- [Spinning globe](/charts/spinning-globe.md) (Pro): Use a spinning globe to show a value per country as a real sphere, with no map projection stretching the poles. Not recommended for mobile; formats 16:9.
+- [US choropleth](/charts/us-choropleth.md): Use a US choropleth to show one rate per state, with a strip of dots underneath so the small north-eastern states can be read too. Not recommended for mobile; formats 16:9.
+- [US hex map](/charts/us-hex-map.md) (Pro): Use a US hex map to give every state the same space, so Rhode Island counts as much as Texas, when each state is one equal unit of the story. Not recommended for mobile; formats none.
+- [Weather map](/charts/weather-map.md) (Pro): Use a weather map to show a value that varies over places as a pressure field: isobars join equal values, and H and L mark the regional highs and lows. Not recommended for mobile; formats 16:9.
+- [World choropleth](/charts/world-choropleth.md): Use a world choropleth to show one rate or share per country, coloured in shades of one ink, when where it happens is the story. Adapts to mobile; formats 16:9.
+- [World tile grid](/charts/world-tile-grid.md) (Pro): Use a world tile grid to give every country one equal square roughly where it is, so small nations count as much as large ones. Not recommended for mobile; formats none.
 
 ## One very big or small number (`scale`)
-- [Counter ticker](/charts/counter-ticker.md) (Pro): Use a counter ticker to turn a yearly total into a rate people can feel, counting up live at its real speed per second.
-- [Everyday equivalents](/charts/everyday-equivalents.md) (Pro): Use everyday equivalents to restate one abstract number as familiar things, so a reader can feel how much it is.
-- [Explorable](/charts/explorable.md) (Pro): Use an explorable when the reader should own one input: drag a number in a sentence and the chart recomputes from real data.
-- [How many fit](/charts/how-many-fit.md) (Pro): Use a how-many-fit chart to make a ratio of sizes countable: pour the smaller thing into the bigger one and count them as they land.
-- [Log bars](/charts/log-bars.md): Use log bars to compare values that span many orders of magnitude, where each step on the axis multiplies by ten.
-- [Magnitude dots](/charts/magnitude-dots.md) (Pro): Use magnitude dots to show totals as dots that each stand for a fixed amount, so millions become countable.
-- [Nested circles](/charts/nested-circles.md): Use nested circles to compare sizes that differ hugely: draw each as a circle standing on the same floor, small inside big, so the eye reads the steps down.
-- [Proportional circles](/charts/proportional-circles.md): Use proportional circles to compare sizes as nested discs standing on one point, so each smaller value sits inside the larger.
-- [Proportional squares](/charts/proportional-squares.md): Use proportional squares to compare amounts as squares sharing one corner, so each area can be seen inside the next.
-- [Scale journey](/charts/scale-journey.md) (Pro): Use a scale journey to compare values across many orders of magnitude: the stops sit on a log line, and a slider zooms a plain linear view from one stop to the next.
-- [Scroll-length scale](/charts/scroll-length.md) (Pro): Use a scroll-length scale when the distance itself is the story: the page is drawn to scale and the reader has to scroll the whole way.
-- [Size silhouettes](/charts/size-silhouettes.md) (Pro): Use size silhouettes to compare physical sizes directly: draw each object to the same scale, side by side on one ground line.
-- [Unit cubes](/charts/unit-cubes.md) (Pro): Use unit cubes to make a large count tangible: stack one small cube per fixed number of things, so the total becomes a pile you can see.
-- [Zoom ladder](/charts/zoom-ladder.md) (Pro): Use a zoom ladder, after Powers of Ten, to walk a reader across many orders of magnitude one familiar thing at a time, each about ten times bigger than the last.
+- [Counter ticker](/charts/counter-ticker.md) (Pro): Use a counter ticker to turn a yearly total into a rate people can feel, counting up live at its real speed per second. Not recommended for mobile; formats 16:9.
+- [Everyday equivalents](/charts/everyday-equivalents.md) (Pro): Use everyday equivalents to restate one abstract number as familiar things, so a reader can feel how much it is. Not recommended for mobile; formats 16:9.
+- [Explorable](/charts/explorable.md) (Pro): Use an explorable when the reader should own one input: drag a number in a sentence and the chart recomputes from real data. Not recommended for mobile; formats 16:9.
+- [How many fit](/charts/how-many-fit.md) (Pro): Use a how-many-fit chart to make a ratio of sizes countable: pour the smaller thing into the bigger one and count them as they land. Not recommended for mobile; formats 16:9.
+- [Log bars](/charts/log-bars.md): Use log bars to compare values that span many orders of magnitude, where each step on the axis multiplies by ten. Not recommended for mobile; formats 16:9.
+- [Magnitude dots](/charts/magnitude-dots.md) (Pro): Use magnitude dots to show totals as dots that each stand for a fixed amount, so millions become countable. Not recommended for mobile; formats none.
+- [Nested circles](/charts/nested-circles.md): Use nested circles to compare sizes that differ hugely: draw each as a circle standing on the same floor, small inside big, so the eye reads the steps down. Not recommended for mobile; formats 16:9.
+- [Proportional circles](/charts/proportional-circles.md): Use proportional circles to compare sizes as nested discs standing on one point, so each smaller value sits inside the larger. Not recommended for mobile; formats 16:9.
+- [Proportional squares](/charts/proportional-squares.md): Use proportional squares to compare amounts as squares sharing one corner, so each area can be seen inside the next. Not recommended for mobile; formats 16:9.
+- [Scale journey](/charts/scale-journey.md) (Pro): Use a scale journey to compare values across many orders of magnitude: the stops sit on a log line, and a slider zooms a plain linear view from one stop to the next. Not recommended for mobile; formats 16:9.
+- [Scroll-length scale](/charts/scroll-length.md) (Pro): Use a scroll-length scale when the distance itself is the story: the page is drawn to scale and the reader has to scroll the whole way. Not recommended for mobile; formats none.
+- [Size silhouettes](/charts/size-silhouettes.md) (Pro): Use size silhouettes to compare physical sizes directly: draw each object to the same scale, side by side on one ground line. Not recommended for mobile; formats 16:9.
+- [Unit cubes](/charts/unit-cubes.md) (Pro): Use unit cubes to make a large count tangible: stack one small cube per fixed number of things, so the total becomes a pile you can see. Not recommended for mobile; formats none.
+- [Zoom ladder](/charts/zoom-ladder.md) (Pro): Use a zoom ladder, after Powers of Ten, to walk a reader across many orders of magnitude one familiar thing at a time, each about ten times bigger than the last. Not recommended for mobile; formats none.
 
 ## Words and text (`text`)
-- [Diff view](/charts/diff-view.md) (Pro): Use a diff view to show how a text changed between two versions: what was kept, cut and added, word by word.
-- [Highlighted text](/charts/highlighted-text.md) (Pro): Use highlighted text to show a passage in full with words or phrases marked by category, so readers see both the pattern and the words themselves.
-- [Key word in context](/charts/kwic.md) (Pro): Use a key-word-in-context view (a concordance) to line up every use of a word with the words around it, so patterns in how it is used jump out.
-- [Letter frequency](/charts/letter-frequency.md): Use a letter-frequency chart to show how often each letter appears in a text, usually against a reference text so the differences stand out.
-- [Quote wall](/charts/quote-wall.md) (Pro): Use a quote wall to show many short quotes at once, each card sized by a measure and coloured by its source or theme.
-- [Sentence lengths](/charts/sentence-lengths.md): Use a sentence-length chart to show the rhythm of a text: every sentence as a bar, in reading order, as tall as its word count.
-- [Sentiment strip](/charts/sentiment-strip.md) (Pro): Use a sentiment strip to show how the mood of a text moves from start to end: every sentence as a thin bar, coloured by its sentiment score.
-- [Text timeline](/charts/text-timeline.md) (Pro): Use a text timeline to place words or phrases along time, so the language of each period can be read in order.
-- [Word frequency](/charts/word-frequency.md): Use word frequency bars to show the most used words in a text, sorted, once the common little words are removed.
-- [Word tree](/charts/word-tree.md) (Pro): Use a word tree to show what follows a word in a text: branches split wherever the next words differ, sized by how often each path appears.
+- [Diff view](/charts/diff-view.md) (Pro): Use a diff view to show how a text changed between two versions: what was kept, cut and added, word by word. Not recommended for mobile; formats none.
+- [Highlighted text](/charts/highlighted-text.md) (Pro): Use highlighted text to show a passage in full with words or phrases marked by category, so readers see both the pattern and the words themselves. Not recommended for mobile; formats none.
+- [Key word in context](/charts/kwic.md) (Pro): Use a key-word-in-context view (a concordance) to line up every use of a word with the words around it, so patterns in how it is used jump out. Not recommended for mobile; formats none.
+- [Letter frequency](/charts/letter-frequency.md): Use a letter-frequency chart to show how often each letter appears in a text, usually against a reference text so the differences stand out. Not recommended for mobile; formats none.
+- [Quote wall](/charts/quote-wall.md) (Pro): Use a quote wall to show many short quotes at once, each card sized by a measure and coloured by its source or theme. Not recommended for mobile; formats none.
+- [Sentence lengths](/charts/sentence-lengths.md): Use a sentence-length chart to show the rhythm of a text: every sentence as a bar, in reading order, as tall as its word count. Not recommended for mobile; formats none.
+- [Sentiment strip](/charts/sentiment-strip.md) (Pro): Use a sentiment strip to show how the mood of a text moves from start to end: every sentence as a thin bar, coloured by its sentiment score. Not recommended for mobile; formats 16:9.
+- [Text timeline](/charts/text-timeline.md) (Pro): Use a text timeline to place words or phrases along time, so the language of each period can be read in order. Not recommended for mobile; formats 16:9.
+- [Word frequency](/charts/word-frequency.md): Use word frequency bars to show the most used words in a text, sorted, once the common little words are removed. Not recommended for mobile; formats 16:9.
+- [Word tree](/charts/word-tree.md) (Pro): Use a word tree to show what follows a word in a text: branches split wherever the next words differ, sized by how often each path appears. Not recommended for mobile; formats none.

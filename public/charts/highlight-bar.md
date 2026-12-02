@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add highlight-bar`, or registry item `/api/r/highlight-bar.json`
 - Example: **India eats less meat per person than any other G20 country** (Meat available for consumption, kilograms per person per year, G20 countries, 2024)
 - How to read it: Each bar is a country; only India is in colour, and the note says what its 8 kilograms a year means.
+- Phone: Not recommended for mobile (25 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - the message is about one item among many

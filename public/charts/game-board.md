@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add game-board`, or registry item `/api/r/game-board.json`
 - Example: **The Doomsday Clock has slid down 19 snakes and climbed only 8 ladders, and now sits 85 seconds from midnight** (Doomsday Clock settings by the Bulletin of the Atomic Scientists, 1947–2026, time to midnight)
 - How to read it: Each square is 30 seconds to midnight, counting up from midnight at the bottom left; the pawn is the latest setting.
+- Phone: Not recommended for mobile (4 labels overlap on a phone) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - one measure on a bounded scale that jumps both ways

@@ -54,6 +54,13 @@
     "economy",
     "distribution"
   ],
+  "mobile": "desktop",
+  "mobileNote": "15 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "GDP per capita, PPP (current international $), NY.GDP.PCAP.PP.CD",
     "publisher": "World Bank, World Development Indicators",

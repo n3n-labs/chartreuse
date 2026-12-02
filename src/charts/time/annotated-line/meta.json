@@ -18,6 +18,7 @@
   "sound": "A tick as each callout appears; a pop pitched by temperature on hover; a chime per callout on the tour.",
   "tags": ["annotation", "callouts", "storytelling", "climate", "temperature", "warming"],
   "annotations": [{"kind": "underline", "on": "\"warmest\" in the record year's note"}],
+  "mobile": "desktop", "mobileNote": "9 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "GISS Surface Temperature Analysis (GISTEMP v4), global annual means", "publisher": "NASA Goddard Institute for Space Studies", "url": "https://data.giss.nasa.gov/gistemp/", "license": "Public domain (NASA data)", "retrieved": "2026-12-01" },
   "note": "The coldest and warmest years and each callout's value are computed from the data; the eruption and El Niño labels are the widely documented causes of those years' swings."
 }

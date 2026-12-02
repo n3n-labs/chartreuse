@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add mountain-range`, or registry item `/api/r/mountain-range.json`
 - Example: **The Sun's sunspots rise to a summit about every 11 years; the tallest came in 1957** (Yearly mean sunspot number, 1749–2025)
 - How to read it: The skyline is the number of sunspots each year; every flag marks a solar maximum, and the summits capped in snow topped 200.
+- Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - a long series that rises and falls in cycles

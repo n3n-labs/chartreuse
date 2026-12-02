@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add small-multiple-maps`, or registry item `/r/small-multiple-maps.json`
 - Example: **In 2000 two countries had most people online; by 2023, 141 did** (Share of people using the internet, by country, 2000, 2008, 2016 and 2023, %)
 - How to read it: Each map is one year in the same colours; darker countries have more people online.
+- Phone: Not recommended for mobile (4 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - the same measure at 2 to 6 moments

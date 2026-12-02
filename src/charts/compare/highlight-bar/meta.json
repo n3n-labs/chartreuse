@@ -17,6 +17,7 @@
   "motion": "The grey bars rise together; a beat later India's rises and takes its colour, then the arrow draws on.",
   "sound": "A chime as the coloured bar arrives; a pop pitched by rank on hover.",
   "tags": ["highlight", "one bar", "annotation", "bar chart", "food", "meat", "diet"],
+  "mobile": "desktop", "mobileNote": "25 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Meat supply per person (FAO Food Balances)", "publisher": "Our World in Data", "url": "https://ourworldindata.org/grapher/meat-supply-per-person", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "This is meat available to eat (supply), not what people actually ate; waste in shops and homes is not subtracted."
 }

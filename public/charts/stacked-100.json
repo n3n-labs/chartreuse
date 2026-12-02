@@ -49,6 +49,13 @@
     "recycling",
     "environment"
   ],
+  "mobile": "desktop",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Global plastic waste by fate",
     "publisher": "Our World in Data (OECD Global Plastics Outlook)",

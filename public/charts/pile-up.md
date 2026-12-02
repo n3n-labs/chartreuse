@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add pile-up`, or registry item `/api/r/pile-up.json`
 - Example: **The United States launched more than four in five objects sent to space in 2025** (Objects launched into outer space by the launching country, 2025; one block is 20 objects)
 - How to read it: Each block is 20 objects launched; each tray is one country, and the bars at top right are the world's yearly totals since 2015.
+- Phone: Not recommended for mobile (8 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - one or two groups dwarf the rest

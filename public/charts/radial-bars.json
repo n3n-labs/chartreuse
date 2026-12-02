@@ -59,6 +59,13 @@
     "food",
     "agriculture"
   ],
+  "mobile": "desktop",
+  "mobileNote": "12 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Coffee bean production (FAO, FAOSTAT Production)",
     "publisher": "Our World in Data",

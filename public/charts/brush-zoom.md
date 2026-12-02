@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add brush-zoom`, or registry item `/api/r/brush-zoom.json`
 - Example: **Arctic sea ice melts and refreezes every year, and hit its lowest point in September 2012** (Daily Arctic sea ice extent, million km², October 1978 to November 2026 (every other day))
 - How to read it: The strip at the bottom is the whole record; the window in it sets the main chart above, where each wave is one year's melt and refreeze.
+- Phone: Not recommended for mobile (6 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - thousands of points over a long time

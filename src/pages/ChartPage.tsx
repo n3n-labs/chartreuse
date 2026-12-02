@@ -23,6 +23,8 @@ export function ChartPage() {
               : <><p>Free and open source (MIT). Installs as source you own.</p>
                 <button type="button" className="cr-chip" onClick={() => { navigator.clipboard?.writeText(`npx chartreuse add ${m.id}`); setCopied(true); sound.pop(2); track("code.copied", { ...chartProps(m), surface: "chart_page" }); }}>{copied ? "Copied" : `npx chartreuse add ${m.id}`}</button></>}
           </div>
+          {m.mobile && <div><b>Phones and video</b><p style={{ margin: "6px 0 0" }}>{m.mobile === "works" ? "Works on mobile" : m.mobile === "adapts" ? "Adapts to mobile: it draws its own phone layout" : "Not recommended for mobile: best on a wider screen"}. {m.mobileNote}</p>
+            <p style={{ margin: "6px 0 0" }}>Video formats: {m.ratios?.length ? <>{m.ratios.join(", ")} (best {m.bestRatio})</> : "none passed the check"}. <code>npx chartreuse render {m.id} --size {({ "16:9": "1920x1080", "1:1": "1080x1080", "4:5": "1080x1350", "9:16": "1080x1920" } as const)[m.bestRatio ?? "16:9"]}</code></p></div>}
           <div><b>Use it when</b><ul>{m.useWhen.map((u) => <li key={u}>{u}</li>)}</ul></div>
           <div><b>Avoid it when</b><ul>{m.avoidWhen.map((u) => <li key={u}>{u}</li>)}</ul></div>
           <div><b>Fields</b><ul>{m.fields.map((f) => <li key={f.name}><code>{f.name}</code> ({f.type}): {f.description}</li>)}</ul></div>

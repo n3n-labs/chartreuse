@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add density`, or registry item `/r/density.json`
 - Example: **The typical country's life expectancy rose from 49 years in 1950 to 75 in 2023** (Distribution of countries by life expectancy at birth, years, 1950 and 2023)
 - How to read it: Each curve is high where many countries share a life expectancy; drag the marker to read the share of countries below it in each year.
+- Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - one or two distributions with dozens of values or more

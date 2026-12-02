@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add big-number`, or registry item `/r/big-number.json`
 - Example: **Carbon dioxide in the air reached a record 427 parts per million in 2025** (Annual mean CO₂ at Mauna Loa Observatory, Hawaii, parts per million (ppm), 1959–2025)
 - How to read it: The large figure is the latest yearly average; the badge is the rise on the year before, and the line underneath is every year since 1959.
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - one number matters more than any chart of it

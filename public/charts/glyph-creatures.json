@@ -69,6 +69,11 @@
     "playful",
     "isotype"
   ],
+  "mobile": "desktop",
+  "mobileNote": "16 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Planetary Fact Sheet (metric)",
     "publisher": "NASA Space Science Data Coordinated Archive",

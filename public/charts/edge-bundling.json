@@ -51,6 +51,11 @@
     "bundling",
     "technology"
   ],
+  "mobile": "desktop",
+  "mobileNote": "2 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Flare class hierarchy and dependencies (flare.json, flare-dependencies.json)",
     "publisher": "vega-datasets (from the Flare toolkit by the UC Berkeley Visualization Lab)",

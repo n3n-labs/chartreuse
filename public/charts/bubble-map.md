@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add bubble-map`, or registry item `/r/bubble-map.json`
 - Example: **One Kamchatka quake released 85% of the energy of 2025's big earthquakes** (Earthquakes of magnitude 6.5 or more, 2025; circle area is energy released)
 - How to read it: Each circle is one earthquake; its area is the energy it released, so a magnitude 8.8 dwarfs a 7.
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - totals or counts at points or places

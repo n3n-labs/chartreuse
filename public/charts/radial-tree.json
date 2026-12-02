@@ -61,6 +61,11 @@
     "carnivores",
     "biology"
   ],
+  "mobile": "desktop",
+  "mobileNote": "400 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Mammal Diversity Database (mdd.csv)",
     "publisher": "American Society of Mammalogists, Mammal Diversity Database",

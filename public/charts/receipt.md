@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add receipt`, or registry item `/api/r/receipt.json`
 - Example: **A third of the planet's greenhouse gas bill comes from electricity and heat** (World greenhouse gas emissions by sector, 2023, billion tonnes of CO₂ equivalent)
 - How to read it: Each line is one sector with its emissions; the thin bars compare each line with the biggest, and the total is the year's bill.
+- Phone: Not recommended for mobile (3 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - a total that people pay or owe, split into named items

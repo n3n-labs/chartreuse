@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add ecdf`, or registry item `/api/r/ecdf.json`
 - Example: **In 2005, 86% of countries had fewer than half their people online; by 2023, 22%** (Share of countries (y) whose share of people using the internet is at or below each value (x), 2005, 2015 and 2023)
 - How to read it: Each staircase climbs one step per country; a curve further right means more countries online, and the dashed line reads off the share of countries below any level.
+- Phone: Not recommended for mobile (2 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - comparing two to four whole distributions

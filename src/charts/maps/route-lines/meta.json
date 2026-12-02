@@ -50,6 +50,7 @@
     "tracks",
     "NOAA"
   ],
+  "mobile": "desktop", "mobileNote": "1 label is cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": {
     "title": "Atlantic hurricane database (HURDAT2), 1851–2025",
     "publisher": "NOAA National Hurricane Center",

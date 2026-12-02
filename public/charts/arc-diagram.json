@@ -70,6 +70,13 @@
     "history",
     "rivalry"
   ],
+  "mobile": "desktop",
+  "mobileNote": "16 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "List of FIFA World Cup finals",
     "publisher": "Wikipedia",

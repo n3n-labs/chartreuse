@@ -21,6 +21,7 @@
   "motion": "A Matter.js simulation drops a block every few frames into each tray; small piles finish quickly while the US pile keeps growing, then everything settles where the resting frame shows it.",
   "sound": "A soft plink as blocks land, a chime when the piles settle, a pop on hover.",
   "tags": ["physics", "Matter.js", "unit chart", "pile", "space", "satellites", "dominance"],
+  "mobile": "desktop", "mobileNote": "8 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Annual number of objects launched into outer space", "publisher": "Our World in Data (United Nations Office for Outer Space Affairs)", "url": "https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Blocks are rounded to the nearest 20 objects (at least one block per tray); the counts under the trays are exact."
 }

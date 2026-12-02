@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add constellations`, or registry item `/api/r/constellations.json`
 - Example: **Six of the sky's brightest stars ring Orion as the Winter Hexagon, and Sirius outshines them all** (Stars of Orion, Canis Major, Canis Minor, Taurus, Gemini and Auriga, apparent magnitude (lower is brighter))
 - How to read it: Each dot is a star sized by its brightness, joined into its constellation's traditional figure; the dashed ring is the Winter Hexagon.
+- Phone: Works on mobile (Reads on a 390px phone as drawn) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - a small network where each node also has a value

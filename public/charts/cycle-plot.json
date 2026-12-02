@@ -43,6 +43,13 @@
     "Arctic",
     "sea ice"
   ],
+  "mobile": "desktop",
+  "mobileNote": "12 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Sea Ice Index, version 4 (G02135), monthly Northern Hemisphere extent",
     "publisher": "National Snow and Ice Data Center (NSIDC), with NOAA",

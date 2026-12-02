@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add glyph-creatures`, or registry item `/api/r/glyph-creatures.json`
 - Example: **Saturn is the furriest planet: every hair is one of its 274 moons** (The planets and Pluto as creatures: size, moons, length of day and rings)
 - How to read it: Each creature is one world: its body grows with diameter (log scale), it has one hair per moon, longer legs for a longer day, and a halo if it has rings.
+- Phone: Not recommended for mobile (16 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - 3 to 5 measures per item, for 4 to 16 items

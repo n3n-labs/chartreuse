@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add quantile-dots`, or registry item `/api/r/quantile-dots.json`
 - Example: **Half the time, the next magnitude 4.5+ earthquake comes within an hour** (Time between one magnitude 4.5+ earthquake and the next, anywhere on Earth, 1 November to 1 December 2026)
 - How to read it: Each of the 20 dots is 5% of the waits; count the dots left of any time to get the chance the wait is that short.
+- Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - telling people the odds of a wait, a delay or a forecast

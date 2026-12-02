@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add country-silhouettes`, or registry item `/api/r/country-silhouettes.json`
 - Example: **Brazil grows almost a third of the world's coffee** (Green coffee beans produced in 2023, tonnes; the eight biggest growers)
 - How to read it: Each outline's area is the coffee that country grew; switch to land to see how small Vietnam is for its harvest.
+- Phone: Not recommended for mobile (8 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - a handful of countries readers recognise by shape

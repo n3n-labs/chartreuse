@@ -44,6 +44,11 @@
     "seasonal cycle",
     "Keeling curve"
   ],
+  "mobile": "desktop",
+  "mobileNote": "1 label overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Mauna Loa CO₂ monthly mean data",
     "publisher": "NOAA Global Monitoring Laboratory (Scripps Institution of Oceanography before 1974)",

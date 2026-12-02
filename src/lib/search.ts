@@ -38,6 +38,8 @@ export function search(q: string, all: ChartMeta[]): Hit[] {
   const fams = [...strong.map(([, f, why]) => ({ f, why })), ...CUES.filter(([re]) => re.test(query)).map(([, f, why]) => ({ f, why }))];
   // numbers and topic words say little about the form: only words of 3+ letters count
   const words = query.split(/[^a-z%]+/).filter((w) => w.length > 2 && !STOP.has(w));
+  // a phone, a reel or a vertical video: charts marked "works on mobile" (meta.mobile, docs/mobile.md) rise
+  const phone = /\b(phones?|mobile|reels?|vertical|9:16|shorts|tiktok)\b/i.test(query);
   return all.map((m) => {
     const hay = { name: m.name.toLowerCase(), sum: (m.summary + " " + m.useWhen.join(" ")).toLowerCase(), tags: m.tags.join(" ").toLowerCase(), fields: m.fields.map((f) => f.type + " " + f.name).join(" ").toLowerCase() };
     // the data type a query asks for outweighs stray word matches (a topic word like "Kurzweil" says nothing about the form)
@@ -46,6 +48,8 @@ export function search(q: string, all: ChartMeta[]): Hit[] {
     const fam = fams.find((x) => x.f === m.family); if (fam) s += 10 - fams.indexOf(fam);
     if (hay.name === query) s += 20;
     const b = boost.get(m.id); if (b) s += b.s;
-    return { meta: m, score: s, why: b ? b.why : fam ? `Because ${fam.why}` : words.length ? `Matches "${words.slice(0, 3).join(", ")}"` : "" };
+    const fits = m.mobile === "works" || m.mobile === "adapts";
+    if (phone && fits) s += 8 + (m.ratios?.includes("9:16") ? 2 : 0);
+    return { meta: m, score: s, why: b ? b.why : fam ? `Because ${fam.why}` : phone && fits ? "Because it works on mobile" : words.length ? `Matches "${words.slice(0, 3).join(", ")}"` : "" };
   }).filter((h) => h.score > 0).sort((a, b) => b.score - a.score);
 }

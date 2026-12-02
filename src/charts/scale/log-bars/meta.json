@@ -50,6 +50,7 @@
     "technology",
     "bars"
   ],
+  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": {
     "title": "Computation used to train notable artificial intelligence systems",
     "publisher": "Our World in Data (Epoch AI)",

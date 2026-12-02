@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add small-multiple-bars`, or registry item `/r/small-multiple-bars.json`
 - Example: **Mumbai got more rain in July 2024 than London did all year** (Monthly rainfall, millimetres, 2024, six cities)
 - How to read it: Each panel is one city's twelve months of rain on the same scale; the orange bar is its wettest month.
+- Phone: Not recommended for mobile (12 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - the same small chart for 4 to 16 groups

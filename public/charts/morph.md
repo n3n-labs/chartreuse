@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add morph`, or registry item `/api/r/morph.json`
 - Example: **More than half of the 70 Nobel Prizes won by women came after 2000** (Nobel Prizes awarded to women, by category, 1903 to 2026; one dot per prize)
 - How to read it: Bars count prizes per category; press Dots and each bar breaks into one dot per prize, placed at its year.
+- Phone: Not recommended for mobile (2 labels are cut off at the drawing's edge) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - the total is small enough to show every unit (under about 300)

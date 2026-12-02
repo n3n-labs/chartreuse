@@ -17,6 +17,7 @@
   "motion": "Bars stretch and shrink live as you drag; a preset glides the speed to its value.",
   "sound": "A tick each time a bar crosses into a new unit (hours, days, years), a chime on presets.",
   "tags": ["explorable", "what if", "reactive document", "bret victor", "space", "planets", "distance", "speed"],
+  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Planetary Fact Sheet", "publisher": "NASA Space Science Data Coordinated Archive", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
   "note": "Gaps are the difference between mean orbital distances (orbits taken as circles, planets lined up), so they are the shortest possible straight-line trips; real missions curve and take longer.",
   "reference": { "title": "Explorable Explanations", "author": "Bret Victor", "url": "https://worrydream.com/ExplorableExplanations/" }

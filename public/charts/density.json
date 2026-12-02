@@ -55,6 +55,13 @@
     "threshold",
     "slider"
   ],
+  "mobile": "desktop",
+  "mobileNote": "1 label overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Life expectancy",
     "publisher": "Our World in Data (UN World Population Prospects; Human Mortality Database; Zijdeman et al.)",

@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add parallel-coordinates`, or registry item `/r/parallel-coordinates.json`
 - Example: **The giants top almost every axis, but Earth is the densest world** (Nine measures for the eight planets and Pluto; each axis runs from the smallest value at the bottom to the largest at the top)
 - How to read it: Each line is one world crossing nine axes; lines that stay high are big on everything, and a line that dips stands out on that measure.
+- Phone: Not recommended for mobile (35 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - 5 to 12 measures per item and you want profiles, not single pairs

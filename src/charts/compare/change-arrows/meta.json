@@ -18,6 +18,7 @@
   "motion": "The arrows shoot from their 1970 values to their 2023 values, one after another.",
   "sound": "A whoosh as the arrows fly; a pop pitched by row on hover; a tick per step while playing.",
   "tags": ["arrow chart", "change", "before and after", "direction", "fertility", "population", "demography"],
+  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Fertility rate: children per woman (UN World Population Prospects 2024)", "publisher": "Our World in Data", "url": "https://ourworldindata.org/grapher/children-per-woman-un", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Replacement level is about 2.1 in countries with low child mortality; it is higher where more children die young."
 }

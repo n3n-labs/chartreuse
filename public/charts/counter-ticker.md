@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add counter-ticker`, or registry item `/api/r/counter-ticker.json`
 - Example: **About four babies are born every second, and two people die** (World births and deaths, 2023, counted at their average rate per second since you opened this page)
 - How to read it: The counters start when the chart appears and tick at 2023's average rate; each dot is one person.
+- Phone: Not recommended for mobile (2 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - a yearly or daily total is too big to feel

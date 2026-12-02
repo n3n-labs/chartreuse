@@ -19,6 +19,7 @@
   "motion": "The water arrives from upstream and fills the delta left to right; afterwards a faint current keeps drifting downstream.",
   "sound": "A whoosh when the water reaches the sea; a soft pop on hover; a tick per channel while playing.",
   "tags": ["river", "delta", "flow", "split", "tree", "sankey", "climate", "emissions", "greenhouse gases"],
+  "mobile": "desktop", "mobileNote": "17 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Greenhouse gas emissions by sector", "publisher": "Our World in Data (Climate Watch)", "url": "https://ourworldindata.org/grapher/ghg-emissions-by-sector", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Energy covers every channel from fuel burning and fuel leaks; Climate Watch counts aviation and shipping separately from transport. Land use is net, after forests' uptake."
 }

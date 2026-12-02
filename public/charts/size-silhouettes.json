@@ -69,6 +69,13 @@
     "cities",
     "architecture"
   ],
+  "mobile": "desktop",
+  "mobileNote": "18 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "List of tallest buildings",
     "publisher": "Wikipedia (from the Council on Tall Buildings and Urban Habitat)",

@@ -51,6 +51,11 @@
     "gender",
     "playful"
   ],
+  "mobile": "desktop",
+  "mobileNote": "13 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "9:16",
   "source": {
     "title": "Share of women in parliament",
     "publisher": "Our World in Data (V-Dem)",

@@ -19,6 +19,7 @@
   "motion": "Dots rise from the floor to their places, poorest first, so the upward slope draws itself; the callout labels fade in last.",
   "sound": "A whoosh as the dots rise; a pop on hover pitched by continent; a tick on each key item.",
   "tags": ["scatter", "correlation", "two measures", "outliers", "log scale", "climate", "emissions"],
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "CO2 emissions per capita; GDP per capita, PPP (constant 2021 international $)", "publisher": "Our World in Data (Global Carbon Budget 2026; World Bank)", "url": "https://ourworldindata.org/grapher/co-emissions-per-capita", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Territorial emissions from fossil fuels and industry; they exclude land use and emissions embedded in imports."
 }

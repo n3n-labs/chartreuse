@@ -56,6 +56,11 @@
     "space",
     "science"
   ],
+  "mobile": "desktop",
+  "mobileNote": "59 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Orders of magnitude (length)",
     "publisher": "Wikipedia",

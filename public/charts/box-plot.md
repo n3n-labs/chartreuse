@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add box-plot`, or registry item `/r/box-plot.json`
 - Example: **In the typical European country 92% of people are online; in the typical African one, 38%** (Share of people who used the internet in the last three months, by country, 2023)
 - How to read it: Each box holds the middle half of a continent's countries, the thick line is the median, whiskers reach the rest and hollow dots are outliers.
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - comparing 3 to 12 groups of numbers

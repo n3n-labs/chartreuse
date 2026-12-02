@@ -75,6 +75,13 @@
     "exoplanets",
     "Kepler"
   ],
+  "mobile": "desktop",
+  "mobileNote": "6 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Kepler Objects of Interest, cumulative table",
     "publisher": "NASA Exoplanet Archive (NASA Exoplanet Science Institute, Caltech/IPAC)",

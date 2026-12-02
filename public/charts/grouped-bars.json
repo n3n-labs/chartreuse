@@ -55,6 +55,13 @@
     "hydro",
     "electricity"
   ],
+  "mobile": "desktop",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Energy dataset (solar_electricity, wind_electricity, hydro_electricity), from Ember and the Energy Institute",
     "publisher": "Our World in Data",

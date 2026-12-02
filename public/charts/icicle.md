@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add icicle`, or registry item `/r/icicle.json`
 - Example: **China alone makes a third of the world's electricity, most of it from coal** (Electricity generation by continent, biggest countries and source, 2024, TWh)
 - How to read it: Read left to right from the world to continents, countries and sources; each box's height is its electricity. Tap a box to zoom into it.
+- Phone: Not recommended for mobile (8 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - three or more levels of a hierarchy

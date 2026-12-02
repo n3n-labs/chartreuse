@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add text-timeline`, or registry item `/api/r/text-timeline.json`
 - Example: **A pandemic, then AI: what three dictionaries chose as words of the year** (Words of the year from Oxford, Collins and Merriam-Webster, 2013 to 2026)
 - How to read it: Read down for time and across for the three dictionaries; each pill is one year's word, coloured by what it is about.
+- Phone: Not recommended for mobile (1 label is cut off at the drawing's edge) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - the data is short text with a date (headlines, slogans, firsts, words of the year)

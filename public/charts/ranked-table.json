@@ -65,6 +65,11 @@
     "science",
     "logarithmic"
   ],
+  "mobile": "desktop",
+  "mobileNote": "11 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "ANSS Comprehensive Earthquake Catalog (ComCat), event query: 2025, magnitude 7+",
     "publisher": "US Geological Survey Earthquake Hazards Program",

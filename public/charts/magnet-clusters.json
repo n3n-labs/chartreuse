@@ -61,6 +61,13 @@
     "population",
     "economics"
   ],
+  "mobile": "desktop",
+  "mobileNote": "7 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "World Bank country classifications and Population, total (SP.POP.TOTL)",
     "publisher": "World Bank (World Development Indicators API)",

@@ -64,6 +64,13 @@
     "environment",
     "flow"
   ],
+  "mobile": "desktop",
+  "mobileNote": "1 label overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Plastic waste by disposal method (plastic-fate)",
     "publisher": "Our World in Data, from OECD Global Plastics Outlook",

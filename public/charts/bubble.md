@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add bubble`, or registry item `/r/bubble.json`
 - Example: **Where families are small, lives are long** (Children per woman and life expectancy at birth, 2023; bubble area is population; 160 countries over 1 million people)
 - How to read it: Each bubble is a country: left means fewer children, higher means longer lives, and bigger bubbles hold more people.
+- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - each item has two measures plus a size worth seeing

@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add zoom-ladder`, or registry item `/api/r/zoom-ladder.json`
 - Example: **From a water molecule to the visible universe is a climb of more than 36 powers of ten** (Lengths of 30 things, from 280 picometres to 870 yottametres, in metres)
 - How to read it: The window zooms so each thing fills it; the ladder on the right lists every rung, smallest at the bottom, with its power of ten.
+- Phone: Not recommended for mobile (59 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - sizes or distances that span many orders of magnitude

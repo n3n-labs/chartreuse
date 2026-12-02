@@ -56,6 +56,13 @@
     "emissions",
     "greenhouse gases"
   ],
+  "mobile": "desktop",
+  "mobileNote": "17 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Greenhouse gas emissions by sector",
     "publisher": "Our World in Data (Climate Watch)",

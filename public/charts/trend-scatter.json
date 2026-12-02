@@ -56,6 +56,13 @@
     "meat",
     "income"
   ],
+  "mobile": "desktop",
+  "mobileNote": "3 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Meat supply per person; GDP per capita, PPP",
     "publisher": "Our World in Data (FAO Food Balances; World Bank)",

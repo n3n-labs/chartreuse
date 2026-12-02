@@ -18,7 +18,7 @@ const ROOT = new URL("..", import.meta.url).pathname, DIST = join(ROOT, "dist");
 const SITE = (process.env.CHARTREUSE_SITE || "http://127.0.0.1:5274").replace(/\/$/, "");
 const REPO = "https://github.com/neha-nupoor/chartreuse";
 
-type Meta = { id: string; name: string; family: string; tier: "free" | "pro"; summary: string; title: string; subtitle: string; howToRead: string;
+type Meta = { mobile?: "works" | "adapts" | "desktop"; mobileNote?: string; ratios?: string[]; bestRatio?: string; id: string; name: string; family: string; tier: "free" | "pro"; summary: string; title: string; subtitle: string; howToRead: string;
   useWhen: string[]; avoidWhen: string[]; fields: { name: string; type: string; description: string }[]; interactions: string[]; motion: string; sound: string;
   tags: string[]; source: { title: string; publisher: string; url: string; license: string; retrieved: string }; note?: string };
 
@@ -56,8 +56,8 @@ function chartPage(m: Meta, all: Meta[]): Page {
   const desc = `${m.summary} ${tierLabel(m)}. Example: ${m.title}.`.slice(0, 300);
   const body = `<main class="wrap static">
 <header class="page-h"><p style="font:500 13px var(--f-mono)"><a href="/for/${fam.id}/">${esc(fam.name)}</a> / ${esc(m.name)}</p><h1>${esc(m.name)}</h1><p>${esc(m.summary)}</p></header>
-<div class="two"><section class="cr-frame"><p class="cr-eyebrow">${esc(tierLabel(m))} · ${esc(fam.name)}</p><h2 class="cr-title">${esc(m.title)}</h2><p class="cr-sub">${esc(m.subtitle)}</p>
-<p>${esc(m.howToRead)}</p><p>Motion: ${esc(m.motion)}</p><p>Sound: ${esc(m.sound)} Sound is off until the viewer turns it on.</p>
+<div class="two"><section class="cr-frame"><p class="cr-eyebrow">${esc(tierLabel(m))} · ${esc(fam.name)} · <span title="${esc(m.mobileNote ?? "")}">${m.mobile === "works" ? "Works on mobile" : m.mobile === "adapts" ? "Adapts to mobile" : "Not recommended for mobile"}</span></p><h2 class="cr-title">${esc(m.title)}</h2><p class="cr-sub">${esc(m.subtitle)}</p>
+<p>${esc(m.howToRead)}</p><p>On phones: ${m.mobile === "works" ? "works on mobile" : m.mobile === "adapts" ? "adapts to mobile with its own phone layout" : "best on a wider screen"}${m.mobileNote ? ` (${esc(m.mobileNote)})` : ""}. Video formats: ${m.ratios?.length ? `${esc(m.ratios.join(", "))}, best ${esc(m.bestRatio ?? "")}` : "best kept to the page"}.</p><p>Motion: ${esc(m.motion)}</p><p>Sound: ${esc(m.sound)} Sound is off until the viewer turns it on.</p>
 <p>Source: <a href="${esc(m.source.url)}">${esc(m.source.title)}</a>, ${esc(m.source.publisher)} (${esc(m.source.license)}), retrieved ${esc(m.source.retrieved)}.${m.note ? ` ${esc(m.note)}` : ""}</p>
 ${dataTable(m)}</section>
 <aside class="side"><div class="getcode"><b>Get the code</b><p>${m.tier === "pro" ? `Included in <a href="/pricing">Pro</a> ($49 once). Installs with the GitHub login that has Pro access.` : "Free and open source (MIT). Installs as source you own."}</p><code>npx chartreuse add ${esc(m.id)}</code></div>

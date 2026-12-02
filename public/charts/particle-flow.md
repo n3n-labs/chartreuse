@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add particle-flow`, or registry item `/api/r/particle-flow.json`
 - Example: **Of every 100 units of sunlight reaching Earth, 29 bounce straight back to space** (Earth's energy budget, global average, percent of incoming sunlight)
 - How to read it: Each dot is 1% of the sunlight arriving at the top of the atmosphere; it turns from sunlight to heat where it is absorbed, then rises back to space.
+- Phone: Not recommended for mobile (6 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - things move through a small set of states and you want the motion felt

@@ -18,6 +18,7 @@
   "motion": "The bundles fade in package by package around the ring.",
   "sound": "A whoosh as the bundles appear; a pop on hover pitched by package; a tick per package while playing.",
   "tags": ["network", "hierarchy", "dependencies", "software", "imports", "circle", "bundling", "technology"],
+  "mobile": "desktop", "mobileNote": "2 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Flare class hierarchy and dependencies (flare.json, flare-dependencies.json)", "publisher": "vega-datasets (from the Flare toolkit by the UC Berkeley Visualization Lab)", "url": "https://github.com/vega/vega-datasets", "license": "BSD-3-Clause", "retrieved": "2026-12-01" },
   "reference": { "title": "Hierarchical Edge Bundles: Visualization of Adjacency Relations in Hierarchical Data", "author": "Danny Holten", "url": "https://ieeexplore.ieee.org/document/4015425" }
 }

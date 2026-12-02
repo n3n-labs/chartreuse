@@ -19,6 +19,7 @@
   "motion": "A dot pops in for every birth and every death at the real average rate; the small chart draws on once.",
   "sound": "A soft high pop for each birth and a lower one for each death, only when sound is on.",
   "tags": ["live counter", "per second", "rate", "ticker", "population", "births", "deaths"],
+  "mobile": "desktop", "mobileNote": "2 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Number of births and deaths per year", "publisher": "Our World in Data (UN World Population Prospects 2024)", "url": "https://ourworldindata.org/grapher/number-of-births-per-year", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "The counter spreads 2023's totals evenly over the year's 31,536,000 seconds; real births and deaths arrive unevenly."
 }

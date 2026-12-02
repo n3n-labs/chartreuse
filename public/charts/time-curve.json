@@ -49,6 +49,13 @@
     "electricity",
     "Germany"
   ],
+  "mobile": "desktop",
+  "mobileNote": "3 labels are cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Share of electricity production by source",
     "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)",

@@ -46,6 +46,13 @@
     "nato",
     "geopolitics"
   ],
+  "mobile": "desktop",
+  "mobileNote": "3 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Member of (P463) statements for the European Union, NATO and the Council of Europe, without an end date",
     "publisher": "Wikidata (Wikimedia Foundation)",

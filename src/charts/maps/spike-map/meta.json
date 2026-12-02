@@ -63,6 +63,7 @@
     "proportional symbols",
     "census"
   ],
+  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": {
     "title": "List of United States cities by population (2025 estimates, 2020 census, coordinates)",
     "publisher": "Wikipedia, from US Census Bureau estimates",

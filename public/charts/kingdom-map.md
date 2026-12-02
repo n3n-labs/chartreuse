@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add kingdom-map`, or registry item `/api/r/kingdom-map.json`
 - Example: **Coal still rules a third of the world's electricity, and solar's young realm has just passed wind's** (Share of world electricity generation by source, %, 2025)
 - How to read it: Each territory's land area is its share of the world's electricity; the crowned realm is the largest.
+- Phone: Not recommended for mobile (7 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - shares of one whole, 3 to 7 parts

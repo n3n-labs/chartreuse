@@ -55,6 +55,13 @@
     "world",
     "generative"
   ],
+  "mobile": "desktop",
+  "mobileNote": "1 label overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Population",
     "publisher": "Our World in Data (UN World Population Prospects 2024)",

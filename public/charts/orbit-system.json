@@ -61,6 +61,13 @@
     "space",
     "astronomy"
   ],
+  "mobile": "desktop",
+  "mobileNote": "5 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Planetary Systems table (TRAPPIST-1, default parameter set)",
     "publisher": "NASA Exoplanet Archive (NASA / Caltech-IPAC)",

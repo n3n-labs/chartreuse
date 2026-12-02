@@ -56,6 +56,13 @@
     "climate",
     "renewables"
   ],
+  "mobile": "desktop",
+  "mobileNote": "3 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Share of electricity production from fossil fuels; Share of electricity production from low-carbon sources",
     "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)",

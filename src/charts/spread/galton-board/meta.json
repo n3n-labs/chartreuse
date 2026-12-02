@@ -18,6 +18,7 @@
   "motion": "Balls are released in a random order and bounce peg by peg down a path that makes exactly the right number of right turns to reach their bin, then drop onto the pile.",
   "sound": "A soft plink as balls land, pitched by bin; a chime when the last ball lands.",
   "tags": ["Galton board", "bean machine", "histogram", "distribution", "life expectancy", "health"],
+  "mobile": "desktop", "mobileNote": "7 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Life expectancy at birth", "publisher": "Our World in Data (UN World Population Prospects 2024)", "url": "https://ourworldindata.org/grapher/life-expectancy", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "The bounces are drawn, not random: each ball's left and right turns are shuffled but always add up to its country's real bin.",
   "reference": { "title": "Galton board", "author": "Francis Galton (1889)", "url": "https://en.wikipedia.org/wiki/Galton_board" }

@@ -66,6 +66,13 @@
     "world",
     "playful"
   ],
+  "mobile": "desktop",
+  "mobileNote": "4 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Self-reported life satisfaction",
     "publisher": "Our World in Data (World Happiness Report, Gallup World Poll)",

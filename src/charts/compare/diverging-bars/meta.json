@@ -19,6 +19,7 @@
   "motion": "Bars grow out of the zero line, gains to the right and losses to the left, the largest changes first.",
   "sound": "A whoosh as the bars grow; a pop pitched by row on hover.",
   "tags": ["diverging bars", "gains and losses", "positive and negative", "forests", "deforestation", "nature", "climate"],
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Annual change in forest area (FAO Global Forest Resources Assessment)", "publisher": "Our World in Data", "url": "https://ourworldindata.org/grapher/annual-change-forest-area", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Net change is new forest minus forest lost, so a country can clear old forest and still show a gain from plantations."
 }

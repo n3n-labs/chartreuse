@@ -85,6 +85,11 @@
     "planets",
     "solar system"
   ],
+  "mobile": "desktop",
+  "mobileNote": "35 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Planetary Fact Sheet (metric)",
     "publisher": "NASA Goddard Space Flight Center, NSSDCA",

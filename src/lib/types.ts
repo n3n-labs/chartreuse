@@ -18,6 +18,10 @@ export const FAMILIES = [
 ] as const;
 export type FamilyId = (typeof FAMILIES)[number]["id"];
 
+export const RATIOS = ["16:9", "1:1", "4:5", "9:16"] as const;
+export type Ratio = (typeof RATIOS)[number];
+export type MobileFit = "works" | "adapts" | "desktop";
+
 export type FieldType = "number" | "category" | "date" | "year" | "place" | "text" | "id";
 export type Field = { name: string; type: FieldType; description: string };
 
@@ -41,6 +45,9 @@ export type ChartMeta = {
   note?: string;                 // caveat on the data
   reference?: { title: string; author: string; url: string }; // published work that inspired it (linked, never copied)
   eyebrow?: string;              // small tracked caps above the title ("The world online"); drawn by ctx.note.eyebrow
+  // phones and video formats (docs/mobile.md; required in the catalogue): works = reads on a 390px phone as drawn; adapts = draws
+  // its own phone layout; desktop = best on a wider screen. ratios: the formats it passes at; bestRatio: the one it suits most
+  mobile?: MobileFit; mobileNote?: string; mobileChecked?: string; ratios?: Ratio[]; bestRatio?: Ratio;
   annotations?: { kind: "underline" | "highlight" | "badge" | "arrow" | "callout" | "eyebrow"; on: string }[]; // what the chart marks with ctx.note, for agents
 };
 
@@ -51,6 +58,7 @@ export type Ctx = {
   data: any;                     // data.json
   meta: ChartMeta;
   width: number;                 // el's width in px at render time
+  height?: number;               // the height the drawing may fill, when the host knows it (portrait video renders); fill it on phones (docs/mobile.md)
   reduced: boolean;              // prefers-reduced-motion: render the final state, no animation
   ink: (i: number) => string;    // categorical colour i (0-5), a CSS var string; never more than six
   line: (i: number) => string;   // ink i's line shade for strokes and small dots (strokes in ink(i) get it automatically)

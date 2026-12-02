@@ -46,6 +46,13 @@
     "space",
     "sunspots"
   ],
+  "mobile": "desktop",
+  "mobileNote": "1 label overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Observed solar cycle indices",
     "publisher": "NOAA Space Weather Prediction Center (from SILSO, Royal Observatory of Belgium)",

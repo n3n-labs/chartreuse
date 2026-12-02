@@ -67,6 +67,11 @@
     "words",
     "corpus"
   ],
+  "mobile": "desktop",
+  "mobileNote": "70 labels are cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "9:16",
   "source": {
     "title": "Frankenstein; or, The Modern Prometheus by Mary Wollstonecraft Shelley (eBook #84)",
     "publisher": "Project Gutenberg",

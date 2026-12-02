@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add error-bars`, or registry item `/r/error-bars.json`
 - Example: **Two ways of measuring how fast the universe expands still disagree** (Published measurements of the Hubble constant since 2013, km/s per megaparsec, with their reported uncertainty)
 - How to read it: Each row is one published measurement: the dot is the value and the bar its uncertainty; the two shaded columns are Planck's and SH0ES's results, which no longer overlap.
+- Phone: Not recommended for mobile (2 labels are cut off at the drawing's edge) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - each estimate comes with an interval (a margin of error, a standard deviation, a range)

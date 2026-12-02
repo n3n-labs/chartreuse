@@ -18,6 +18,7 @@
   "motion": "The line draws on from 1938 at an even pace, and each step's dot appears as the line reaches it.",
   "sound": "A soft pop on each stretch; a tick per change while playing.",
   "tags": ["step", "rates", "prices", "policy", "wages", "history"],
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Federal Minimum Hourly Wage for Nonfarm Workers for the United States (FEDMINNFRWG)", "publisher": "Federal Reserve Bank of St. Louis, FRED (US Department of Labor)", "url": "https://fred.stlouisfed.org/series/FEDMINNFRWG", "license": "Public domain (US government data)", "retrieved": "2026-12-01" },
   "note": "Nominal dollars; many states and cities set higher minimums."
 }

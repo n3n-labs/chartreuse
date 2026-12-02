@@ -63,6 +63,13 @@
     "population",
     "prediction interval"
   ],
+  "mobile": "desktop",
+  "mobileNote": "2 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "World Population Prospects 2024: total population by sex (probabilistic projections)",
     "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",

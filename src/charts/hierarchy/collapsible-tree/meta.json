@@ -19,6 +19,7 @@
   "motion": "Branches slide out from the node you click and fold back into it when closed; the page grows to fit.",
   "sound": "A chime when a branch opens and a tick when it closes; a pop on hover pitched by prize.",
   "tags": ["collapsible tree", "expandable", "drill down", "hierarchy", "nobel prize", "science", "history"],
+  "mobile": "desktop", "mobileNote": "61 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Nobel Prize API v2.1, nobelPrizes endpoint", "publisher": "Nobel Prize Outreach", "url": "https://www.nobelprize.org/about/developer-zone-2/", "license": "CC0 1.0 (data)", "retrieved": "2026-12-01" },
   "note": "Counts are awards, so people who won twice (such as Marie Curie) count twice; the Peace Prize includes organisations. Years with no award add nothing."
 }

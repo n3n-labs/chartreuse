@@ -52,6 +52,12 @@
         "playful",
         "population"
       ],
+      "mobile": "works",
+      "mobileNote": "Reads on a 390px phone as drawn",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/archipelago",
       "markdown": "/charts/archipelago.md",
       "manifest": "/charts/archipelago.json"
@@ -108,6 +114,12 @@
         "population",
         "demography"
       ],
+      "mobile": "desktop",
+      "mobileNote": "16 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/back-to-back-bars",
       "markdown": "/charts/back-to-back-bars.md",
       "manifest": "/charts/back-to-back-bars.json"
@@ -149,6 +161,10 @@
         "climate",
         "Keeling curve"
       ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/big-number",
       "markdown": "/charts/big-number.md",
       "manifest": "/charts/big-number.json"
@@ -209,6 +225,12 @@
         "architecture",
         "skyscrapers"
       ],
+      "mobile": "desktop",
+      "mobileNote": "10 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/block-tower",
       "markdown": "/charts/block-tower.md",
       "manifest": "/charts/block-tower.json"
@@ -265,6 +287,10 @@
         "internet",
         "technology"
       ],
+      "mobile": "desktop",
+      "mobileNote": "9 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/bubble-pit",
       "markdown": "/charts/bubble-pit.md",
       "manifest": "/charts/bubble-pit.json"
@@ -316,6 +342,12 @@
         "environment",
         "cities"
       ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/bullet-chart",
       "markdown": "/charts/bullet-chart.md",
       "manifest": "/charts/bullet-chart.json"
@@ -362,6 +394,12 @@
         "population",
         "demography"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/change-arrows",
       "markdown": "/charts/change-arrows.md",
       "manifest": "/charts/change-arrows.json"
@@ -418,6 +456,12 @@
         "sport",
         "medals"
       ],
+      "mobile": "desktop",
+      "mobileNote": "6 labels are cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/chart-or-table",
       "markdown": "/charts/chart-or-table.md",
       "manifest": "/charts/chart-or-table.json"
@@ -463,6 +507,10 @@
         "unit chart",
         "economics"
       ],
+      "mobile": "desktop",
+      "mobileNote": "12 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/coin-stack",
       "markdown": "/charts/coin-stack.md",
       "manifest": "/charts/coin-stack.json"
@@ -520,6 +568,12 @@
         "co2",
         "emissions"
       ],
+      "mobile": "desktop",
+      "mobileNote": "3 labels are cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/compare-toggle",
       "markdown": "/charts/compare-toggle.md",
       "manifest": "/charts/compare-toggle.json"
@@ -561,6 +615,10 @@
         "temperature",
         "global warming"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/deviation-dots",
       "markdown": "/charts/deviation-dots.md",
       "manifest": "/charts/deviation-dots.json"
@@ -612,6 +670,12 @@
         "nature",
         "climate"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/diverging-bars",
       "markdown": "/charts/diverging-bars.md",
       "manifest": "/charts/diverging-bars.json"
@@ -657,6 +721,12 @@
         "health",
         "two values"
       ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/dot-plot",
       "markdown": "/charts/dot-plot.md",
       "manifest": "/charts/dot-plot.json"
@@ -701,6 +771,12 @@
         "two values",
         "comparison"
       ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/dumbbell",
       "markdown": "/charts/dumbbell.md",
       "manifest": "/charts/dumbbell.json"
@@ -747,6 +823,12 @@
         "India",
         "China"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/face-off",
       "markdown": "/charts/face-off.md",
       "manifest": "/charts/face-off.json"
@@ -809,6 +891,10 @@
         "sport",
         "playful"
       ],
+      "mobile": "desktop",
+      "mobileNote": "13 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/garden",
       "markdown": "/charts/garden.md",
       "manifest": "/charts/garden.json"
@@ -850,6 +936,10 @@
         "gravity",
         "dot plot"
       ],
+      "mobile": "desktop",
+      "mobileNote": "4 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/gravity-sort",
       "markdown": "/charts/gravity-sort.md",
       "manifest": "/charts/gravity-sort.json"
@@ -901,6 +991,12 @@
         "hydro",
         "electricity"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/grouped-bars",
       "markdown": "/charts/grouped-bars.md",
       "manifest": "/charts/grouped-bars.json"
@@ -942,6 +1038,12 @@
         "social card",
         "internet"
       ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/headline-card",
       "markdown": "/charts/headline-card.md",
       "manifest": "/charts/headline-card.json"
@@ -983,6 +1085,12 @@
         "meat",
         "diet"
       ],
+      "mobile": "desktop",
+      "mobileNote": "25 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/highlight-bar",
       "markdown": "/charts/highlight-bar.md",
       "manifest": "/charts/highlight-bar.json"
@@ -1030,6 +1138,12 @@
         "co2",
         "emissions"
       ],
+      "mobile": "desktop",
+      "mobileNote": "3 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/isometric-city",
       "markdown": "/charts/isometric-city.md",
       "manifest": "/charts/isometric-city.json"
@@ -1080,6 +1194,12 @@
         "history",
         "count"
       ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/lollipop",
       "markdown": "/charts/lollipop.md",
       "manifest": "/charts/lollipop.json"
@@ -1131,6 +1251,12 @@
         "nature",
         "playful"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/marble-race",
       "markdown": "/charts/marble-race.md",
       "manifest": "/charts/marble-race.json"
@@ -1202,6 +1328,10 @@
         "Florence Nightingale",
         "seasonal"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/nightingale-rose",
       "markdown": "/charts/nightingale-rose.md",
       "manifest": "/charts/nightingale-rose.json"
@@ -1244,6 +1374,10 @@
         "climate",
         "carbon footprint"
       ],
+      "mobile": "desktop",
+      "mobileNote": "8 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/quiz-card",
       "markdown": "/charts/quiz-card.md",
       "manifest": "/charts/quiz-card.json"
@@ -1300,6 +1434,12 @@
         "food",
         "agriculture"
       ],
+      "mobile": "desktop",
+      "mobileNote": "12 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/radial-bars",
       "markdown": "/charts/radial-bars.md",
       "manifest": "/charts/radial-bars.json"
@@ -1346,6 +1486,12 @@
         "water",
         "geography"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/rain-gauge",
       "markdown": "/charts/rain-gauge.md",
       "manifest": "/charts/rain-gauge.json"
@@ -1407,6 +1553,12 @@
         "climate",
         "cities"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/range-bars",
       "markdown": "/charts/range-bars.md",
       "manifest": "/charts/range-bars.json"
@@ -1468,6 +1620,10 @@
         "science",
         "logarithmic"
       ],
+      "mobile": "desktop",
+      "mobileNote": "11 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/ranked-table",
       "markdown": "/charts/ranked-table.md",
       "manifest": "/charts/ranked-table.json"
@@ -1516,6 +1672,10 @@
         "gender",
         "playful"
       ],
+      "mobile": "desktop",
+      "mobileNote": "13 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "9:16",
       "page": "/charts/sea-depths",
       "markdown": "/charts/sea-depths.md",
       "manifest": "/charts/sea-depths.json"
@@ -1566,6 +1726,12 @@
         "technology",
         "two points"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/slope-chart",
       "markdown": "/charts/slope-chart.md",
       "manifest": "/charts/slope-chart.json"
@@ -1608,6 +1774,12 @@
         "monsoon",
         "cities"
       ],
+      "mobile": "desktop",
+      "mobileNote": "12 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/small-multiple-bars",
       "markdown": "/charts/small-multiple-bars.md",
       "manifest": "/charts/small-multiple-bars.json"
@@ -1649,6 +1821,12 @@
         "electricity",
         "climate"
       ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/sorted-bars",
       "markdown": "/charts/sorted-bars.md",
       "manifest": "/charts/sorted-bars.json"
@@ -1706,6 +1884,12 @@
         "animals",
         "nature"
       ],
+      "mobile": "works",
+      "mobileNote": "Reads on a 390px phone as drawn",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/spring-bars",
       "markdown": "/charts/spring-bars.md",
       "manifest": "/charts/spring-bars.json"
@@ -1751,6 +1935,12 @@
         "population",
         "continents"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/waterfall",
       "markdown": "/charts/waterfall.md",
       "manifest": "/charts/waterfall.json"
@@ -1802,6 +1992,10 @@
         "music",
         "voting blocs"
       ],
+      "mobile": "desktop",
+      "mobileNote": "79 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/adjacency-matrix",
       "markdown": "/charts/adjacency-matrix.md",
       "manifest": "/charts/adjacency-matrix.json"
@@ -1857,6 +2051,12 @@
         "electricity",
         "transition"
       ],
+      "mobile": "desktop",
+      "mobileNote": "Smallest labels are 5.9 px on a 390 px phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/alluvial",
       "markdown": "/charts/alluvial.md",
       "manifest": "/charts/alluvial.json"
@@ -1923,6 +2123,12 @@
         "history",
         "rivalry"
       ],
+      "mobile": "desktop",
+      "mobileNote": "16 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/arc-diagram",
       "markdown": "/charts/arc-diagram.md",
       "manifest": "/charts/arc-diagram.json"
@@ -1984,6 +2190,12 @@
         "coffee",
         "trade"
       ],
+      "mobile": "desktop",
+      "mobileNote": "8 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/bipartite",
       "markdown": "/charts/bipartite.md",
       "manifest": "/charts/bipartite.json"
@@ -2035,6 +2247,12 @@
         "science",
         "brain drain"
       ],
+      "mobile": "desktop",
+      "mobileNote": "12 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/chord",
       "markdown": "/charts/chord.md",
       "manifest": "/charts/chord.json"
@@ -2082,6 +2300,10 @@
         "bundling",
         "technology"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/edge-bundling",
       "markdown": "/charts/edge-bundling.md",
       "manifest": "/charts/edge-bundling.json"
@@ -2139,6 +2361,12 @@
         "demography",
         "projection"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/flow-bars",
       "markdown": "/charts/flow-bars.md",
       "manifest": "/charts/flow-bars.json"
@@ -2200,6 +2428,10 @@
         "draggable",
         "physics"
       ],
+      "mobile": "desktop",
+      "mobileNote": "5 labels are cut off at the drawing's edge",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/force-network",
       "markdown": "/charts/force-network.md",
       "manifest": "/charts/force-network.json"
@@ -2271,6 +2503,12 @@
         "exoplanets",
         "Kepler"
       ],
+      "mobile": "desktop",
+      "mobileNote": "6 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/funnel",
       "markdown": "/charts/funnel.md",
       "manifest": "/charts/funnel.json"
@@ -2317,6 +2555,10 @@
         "technology",
         "D3"
       ],
+      "mobile": "desktop",
+      "mobileNote": "21 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/hive-plot",
       "markdown": "/charts/hive-plot.md",
       "manifest": "/charts/hive-plot.json"
@@ -2385,6 +2627,12 @@
         "sport",
         "playful"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/metro-map",
       "markdown": "/charts/metro-map.md",
       "manifest": "/charts/metro-map.json"
@@ -2442,6 +2690,12 @@
         "physics",
         "flow"
       ],
+      "mobile": "desktop",
+      "mobileNote": "6 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/particle-flow",
       "markdown": "/charts/particle-flow.md",
       "manifest": "/charts/particle-flow.json"
@@ -2503,6 +2757,12 @@
         "environment",
         "flow"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/plumbing",
       "markdown": "/charts/plumbing.md",
       "manifest": "/charts/plumbing.json"
@@ -2556,6 +2816,12 @@
         "emissions",
         "greenhouse gases"
       ],
+      "mobile": "desktop",
+      "mobileNote": "17 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/river-delta",
       "markdown": "/charts/river-delta.md",
       "manifest": "/charts/river-delta.json"
@@ -2612,6 +2878,12 @@
         "alluvial",
         "climate"
       ],
+      "mobile": "desktop",
+      "mobileNote": "Smallest labels are 5.4 px on a 390 px phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/sankey",
       "markdown": "/charts/sankey.md",
       "manifest": "/charts/sankey.json"
@@ -2668,6 +2940,10 @@
         "probability",
         "climate"
       ],
+      "mobile": "desktop",
+      "mobileNote": "4 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/state-transitions",
       "markdown": "/charts/state-transitions.md",
       "manifest": "/charts/state-transitions.json"
@@ -2719,6 +2995,10 @@
         "continents",
         "people"
       ],
+      "mobile": "desktop",
+      "mobileNote": "15 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/circle-packing",
       "markdown": "/charts/circle-packing.md",
       "manifest": "/charts/circle-packing.json"
@@ -2770,6 +3050,10 @@
         "science",
         "history"
       ],
+      "mobile": "desktop",
+      "mobileNote": "61 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/collapsible-tree",
       "markdown": "/charts/collapsible-tree.md",
       "manifest": "/charts/collapsible-tree.json"
@@ -2821,6 +3105,12 @@
         "cities",
         "weather"
       ],
+      "mobile": "desktop",
+      "mobileNote": "41 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/dendrogram",
       "markdown": "/charts/dendrogram.md",
       "manifest": "/charts/dendrogram.json"
@@ -2874,6 +3164,12 @@
         "coal",
         "countries"
       ],
+      "mobile": "desktop",
+      "mobileNote": "8 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/icicle",
       "markdown": "/charts/icicle.md",
       "manifest": "/charts/icicle.json"
@@ -2920,6 +3216,10 @@
         "mammals",
         "biodiversity"
       ],
+      "mobile": "desktop",
+      "mobileNote": "15 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/indented-tree",
       "markdown": "/charts/indented-tree.md",
       "manifest": "/charts/indented-tree.json"
@@ -2972,6 +3272,10 @@
         "continents",
         "money"
       ],
+      "mobile": "desktop",
+      "mobileNote": "45 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/nested-treemap",
       "markdown": "/charts/nested-treemap.md",
       "manifest": "/charts/nested-treemap.json"
@@ -3024,6 +3328,12 @@
         "weather",
         "noaa"
       ],
+      "mobile": "desktop",
+      "mobileNote": "40 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/org-chart",
       "markdown": "/charts/org-chart.md",
       "manifest": "/charts/org-chart.json"
@@ -3081,6 +3391,10 @@
         "carnivores",
         "biology"
       ],
+      "mobile": "desktop",
+      "mobileNote": "400 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/radial-tree",
       "markdown": "/charts/radial-tree.md",
       "manifest": "/charts/radial-tree.json"
@@ -3134,6 +3448,12 @@
         "climate",
         "land"
       ],
+      "mobile": "desktop",
+      "mobileNote": "28 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/sunburst",
       "markdown": "/charts/sunburst.md",
       "manifest": "/charts/sunburst.json"
@@ -3180,6 +3500,12 @@
         "emissions",
         "co2"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/zoomable-pack",
       "markdown": "/charts/zoomable-pack.md",
       "manifest": "/charts/zoomable-pack.json"
@@ -3232,6 +3558,12 @@
         "inequality",
         "3x3 key"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label is cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/bivariate-map",
       "markdown": "/charts/bivariate-map.md",
       "manifest": "/charts/bivariate-map.json"
@@ -3293,6 +3625,12 @@
         "log scale",
         "USGS"
       ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/bubble-map",
       "markdown": "/charts/bubble-map.md",
       "manifest": "/charts/bubble-map.json"
@@ -3344,6 +3682,12 @@
         "proportional area",
         "countries"
       ],
+      "mobile": "desktop",
+      "mobileNote": "8 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/country-silhouettes",
       "markdown": "/charts/country-silhouettes.md",
       "manifest": "/charts/country-silhouettes.json"
@@ -3390,6 +3734,12 @@
         "renewables",
         "circles"
       ],
+      "mobile": "desktop",
+      "mobileNote": "3 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/dorling-cartogram",
       "markdown": "/charts/dorling-cartogram.md",
       "manifest": "/charts/dorling-cartogram.json"
@@ -3436,6 +3786,10 @@
         "unit dots",
         "countable"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/dot-density",
       "markdown": "/charts/dot-density.md",
       "manifest": "/charts/dot-density.json"
@@ -3502,6 +3856,12 @@
         "map",
         "Ring of Fire"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label is cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/flow-field",
       "markdown": "/charts/flow-field.md",
       "manifest": "/charts/flow-field.json"
@@ -3563,6 +3923,12 @@
         "arcs",
         "origin destination"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/flow-map",
       "markdown": "/charts/flow-map.md",
       "manifest": "/charts/flow-map.json"
@@ -3609,6 +3975,12 @@
         "USGS",
         "strip"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/latitude-strip",
       "markdown": "/charts/latitude-strip.md",
       "manifest": "/charts/latitude-strip.json"
@@ -3660,6 +4032,12 @@
         "food",
         "change over time"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/map-year-slider",
       "markdown": "/charts/map-year-slider.md",
       "manifest": "/charts/map-year-slider.json"
@@ -3711,6 +4089,12 @@
         "world",
         "generative"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/particle-portrait",
       "markdown": "/charts/particle-portrait.md",
       "manifest": "/charts/particle-portrait.json"
@@ -3758,6 +4142,12 @@
         "tracks",
         "NOAA"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label is cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/route-lines",
       "markdown": "/charts/route-lines.md",
       "manifest": "/charts/route-lines.json"
@@ -3825,6 +4215,10 @@
         "week",
         "generative"
       ],
+      "mobile": "desktop",
+      "mobileNote": "3 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/self-portrait",
       "markdown": "/charts/self-portrait.md",
       "manifest": "/charts/self-portrait.json"
@@ -3875,6 +4269,12 @@
         "change over time",
         "choropleth"
       ],
+      "mobile": "desktop",
+      "mobileNote": "4 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/small-multiple-maps",
       "markdown": "/charts/small-multiple-maps.md",
       "manifest": "/charts/small-multiple-maps.json"
@@ -3935,6 +4335,10 @@
         "proportional symbols",
         "census"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/spike-map",
       "markdown": "/charts/spike-map.md",
       "manifest": "/charts/spike-map.json"
@@ -3982,6 +4386,12 @@
         "drag",
         "interactive"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/spinning-globe",
       "markdown": "/charts/spinning-globe.md",
       "manifest": "/charts/spinning-globe.json"
@@ -4038,6 +4448,12 @@
         "diverging colour",
         "census"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/us-choropleth",
       "markdown": "/charts/us-choropleth.md",
       "manifest": "/charts/us-choropleth.json"
@@ -4089,6 +4505,10 @@
         "diverging colour",
         "census"
       ],
+      "mobile": "desktop",
+      "mobileNote": "52 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/us-hex-map",
       "markdown": "/charts/us-hex-map.md",
       "manifest": "/charts/us-hex-map.json"
@@ -4151,6 +4571,12 @@
         "world",
         "playful"
       ],
+      "mobile": "desktop",
+      "mobileNote": "4 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/weather-map",
       "markdown": "/charts/weather-map.md",
       "manifest": "/charts/weather-map.json"
@@ -4203,6 +4629,12 @@
         "share",
         "sequential colour"
       ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/world-choropleth",
       "markdown": "/charts/world-choropleth.md",
       "manifest": "/charts/world-choropleth.json"
@@ -4264,6 +4696,10 @@
         "demography",
         "countries"
       ],
+      "mobile": "desktop",
+      "mobileNote": "196 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/world-tile-grid",
       "markdown": "/charts/world-tile-grid.md",
       "manifest": "/charts/world-tile-grid.json"
@@ -4315,6 +4751,12 @@
         "climate",
         "renewables"
       ],
+      "mobile": "desktop",
+      "mobileNote": "3 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/balance-scale",
       "markdown": "/charts/balance-scale.md",
       "manifest": "/charts/balance-scale.json"
@@ -4362,6 +4804,12 @@
         "chicken",
         "then and now"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/donut",
       "markdown": "/charts/donut.md",
       "manifest": "/charts/donut.json"
@@ -4420,6 +4868,12 @@
         "share",
         "frequency"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/icon-array",
       "markdown": "/charts/icon-array.md",
       "manifest": "/charts/icon-array.json"
@@ -4473,6 +4927,12 @@
         "history",
         "count"
       ],
+      "mobile": "desktop",
+      "mobileNote": "6 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/isotype",
       "markdown": "/charts/isotype.md",
       "manifest": "/charts/isotype.json"
@@ -4520,6 +4980,12 @@
         "electricity",
         "playful"
       ],
+      "mobile": "desktop",
+      "mobileNote": "7 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/kingdom-map",
       "markdown": "/charts/kingdom-map.md",
       "manifest": "/charts/kingdom-map.json"
@@ -4576,6 +5042,12 @@
         "population",
         "economics"
       ],
+      "mobile": "desktop",
+      "mobileNote": "7 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/magnet-clusters",
       "markdown": "/charts/magnet-clusters.md",
       "manifest": "/charts/magnet-clusters.json"
@@ -4644,6 +5116,12 @@
         "coal",
         "renewables"
       ],
+      "mobile": "desktop",
+      "mobileNote": "Smallest labels are 5.4 px on a 390 px phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/marimekko",
       "markdown": "/charts/marimekko.md",
       "manifest": "/charts/marimekko.json"
@@ -4696,6 +5174,12 @@
         "earth science",
         "rivers"
       ],
+      "mobile": "desktop",
+      "mobileNote": "11 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/nested-squares",
       "markdown": "/charts/nested-squares.md",
       "manifest": "/charts/nested-squares.json"
@@ -4753,6 +5237,12 @@
         "majority",
         "part to whole"
       ],
+      "mobile": "desktop",
+      "mobileNote": "10 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/parliament",
       "markdown": "/charts/parliament.md",
       "manifest": "/charts/parliament.json"
@@ -4810,6 +5300,10 @@
         "gender",
         "history"
       ],
+      "mobile": "desktop",
+      "mobileNote": "14 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "9:16",
       "page": "/charts/physics-drop",
       "markdown": "/charts/physics-drop.md",
       "manifest": "/charts/physics-drop.json"
@@ -4871,6 +5365,12 @@
         "satellites",
         "dominance"
       ],
+      "mobile": "desktop",
+      "mobileNote": "8 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/pile-up",
       "markdown": "/charts/pile-up.md",
       "manifest": "/charts/pile-up.json"
@@ -4913,6 +5413,12 @@
         "technology",
         "gauge"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels are cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/progress-ring",
       "markdown": "/charts/progress-ring.md",
       "manifest": "/charts/progress-ring.json"
@@ -4961,6 +5467,10 @@
         "greenhouse gas",
         "playful"
       ],
+      "mobile": "desktop",
+      "mobileNote": "3 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/receipt",
       "markdown": "/charts/receipt.md",
       "manifest": "/charts/receipt.json"
@@ -5008,6 +5518,10 @@
         "recycling",
         "waste"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label is cut off at the drawing's edge",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/reveal-wipe",
       "markdown": "/charts/reveal-wipe.md",
       "manifest": "/charts/reveal-wipe.json"
@@ -5055,6 +5569,12 @@
         "energy",
         "climate"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/sand-jar",
       "markdown": "/charts/sand-jar.md",
       "manifest": "/charts/sand-jar.json"
@@ -5102,6 +5622,12 @@
         "satellites",
         "technology"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels are cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/share-or-count",
       "markdown": "/charts/share-or-count.md",
       "manifest": "/charts/share-or-count.json"
@@ -5154,6 +5680,12 @@
         "survival",
         "part to whole"
       ],
+      "mobile": "desktop",
+      "mobileNote": "5 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/spine-plot",
       "markdown": "/charts/spine-plot.md",
       "manifest": "/charts/spine-plot.json"
@@ -5200,6 +5732,12 @@
         "recycling",
         "environment"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/stacked-100",
       "markdown": "/charts/stacked-100.md",
       "manifest": "/charts/stacked-100.json"
@@ -5256,6 +5794,12 @@
         "legend toggle",
         "percent"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/stacked-bars",
       "markdown": "/charts/stacked-bars.md",
       "manifest": "/charts/stacked-bars.json"
@@ -5308,6 +5852,10 @@
         "emissions",
         "countries"
       ],
+      "mobile": "desktop",
+      "mobileNote": "27 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/treemap",
       "markdown": "/charts/treemap.md",
       "manifest": "/charts/treemap.json"
@@ -5365,6 +5913,10 @@
         "science",
         "part to whole"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label is cut off at the drawing's edge",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/unit-dots",
       "markdown": "/charts/unit-dots.md",
       "manifest": "/charts/unit-dots.json"
@@ -5418,6 +5970,12 @@
         "diet",
         "nested"
       ],
+      "mobile": "desktop",
+      "mobileNote": "23 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/voronoi-treemap",
       "markdown": "/charts/voronoi-treemap.md",
       "manifest": "/charts/voronoi-treemap.json"
@@ -5464,6 +6022,12 @@
         "continents",
         "share"
       ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/waffle",
       "markdown": "/charts/waffle.md",
       "manifest": "/charts/waffle.json"
@@ -5520,6 +6084,10 @@
         "fertility",
         "life expectancy"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [],
+      "bestRatio": "9:16",
       "page": "/charts/bubble",
       "markdown": "/charts/bubble.md",
       "manifest": "/charts/bubble.json"
@@ -5586,6 +6154,10 @@
         "economics",
         "health"
       ],
+      "mobile": "desktop",
+      "mobileNote": "24 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/chernoff-faces",
       "markdown": "/charts/chernoff-faces.md",
       "manifest": "/charts/chernoff-faces.json"
@@ -5632,6 +6204,12 @@
         "temperature",
         "global warming"
       ],
+      "mobile": "desktop",
+      "mobileNote": "4 labels are cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/connected-scatter",
       "markdown": "/charts/connected-scatter.md",
       "manifest": "/charts/connected-scatter.json"
@@ -5713,6 +6291,10 @@
         "space",
         "playful"
       ],
+      "mobile": "works",
+      "mobileNote": "Reads on a 390px phone as drawn",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/constellations",
       "markdown": "/charts/constellations.md",
       "manifest": "/charts/constellations.json"
@@ -5788,6 +6370,12 @@
         "development",
         "world bank"
       ],
+      "mobile": "desktop",
+      "mobileNote": "15 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/correlation-heatmap",
       "markdown": "/charts/correlation-heatmap.md",
       "manifest": "/charts/correlation-heatmap.json"
@@ -5830,6 +6418,12 @@
         "nato",
         "geopolitics"
       ],
+      "mobile": "desktop",
+      "mobileNote": "3 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/euler",
       "markdown": "/charts/euler.md",
       "manifest": "/charts/euler.json"
@@ -5896,6 +6490,10 @@
         "playful",
         "isotype"
       ],
+      "mobile": "desktop",
+      "mobileNote": "16 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/glyph-creatures",
       "markdown": "/charts/glyph-creatures.md",
       "manifest": "/charts/glyph-creatures.json"
@@ -5948,6 +6546,12 @@
         "ring of fire",
         "geology"
       ],
+      "mobile": "desktop",
+      "mobileNote": "4 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/hexbin",
       "markdown": "/charts/hexbin.md",
       "manifest": "/charts/hexbin.json"
@@ -5999,6 +6603,10 @@
         "people",
         "health"
       ],
+      "mobile": "desktop",
+      "mobileNote": "26 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/labelled-scatter",
       "markdown": "/charts/labelled-scatter.md",
       "manifest": "/charts/labelled-scatter.json"
@@ -6041,6 +6649,10 @@
         "exoplanets",
         "astronomy"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels are cut off at the drawing's edge",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/legend-filter-scatter",
       "markdown": "/charts/legend-filter-scatter.md",
       "manifest": "/charts/legend-filter-scatter.json"
@@ -6098,6 +6710,12 @@
         "space",
         "astronomy"
       ],
+      "mobile": "desktop",
+      "mobileNote": "5 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/orbit-system",
       "markdown": "/charts/orbit-system.md",
       "manifest": "/charts/orbit-system.json"
@@ -6179,6 +6797,10 @@
         "planets",
         "solar system"
       ],
+      "mobile": "desktop",
+      "mobileNote": "35 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/parallel-coordinates",
       "markdown": "/charts/parallel-coordinates.md",
       "manifest": "/charts/parallel-coordinates.json"
@@ -6225,6 +6847,12 @@
         "electricity",
         "clean power"
       ],
+      "mobile": "desktop",
+      "mobileNote": "10 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/quadrant",
       "markdown": "/charts/quadrant.md",
       "manifest": "/charts/quadrant.json"
@@ -6301,6 +6929,12 @@
         "electricity mix",
         "renewables"
       ],
+      "mobile": "desktop",
+      "mobileNote": "6 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/radar",
       "markdown": "/charts/radar.md",
       "manifest": "/charts/radar.json"
@@ -6352,6 +6986,12 @@
         "climate",
         "emissions"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/scatter",
       "markdown": "/charts/scatter.md",
       "manifest": "/charts/scatter.json"
@@ -6413,6 +7053,12 @@
         "development",
         "electricity"
       ],
+      "mobile": "desktop",
+      "mobileNote": "12 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/scatter-matrix",
       "markdown": "/charts/scatter-matrix.md",
       "manifest": "/charts/scatter-matrix.json"
@@ -6465,6 +7111,12 @@
         "meat",
         "income"
       ],
+      "mobile": "desktop",
+      "mobileNote": "3 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/trend-scatter",
       "markdown": "/charts/trend-scatter.md",
       "manifest": "/charts/trend-scatter.json"
@@ -6511,6 +7163,12 @@
         "exoplanets",
         "astronomy"
       ],
+      "mobile": "desktop",
+      "mobileNote": "4 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/upset-plot",
       "markdown": "/charts/upset-plot.md",
       "manifest": "/charts/upset-plot.json"
@@ -6562,6 +7220,12 @@
         "births",
         "deaths"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/counter-ticker",
       "markdown": "/charts/counter-ticker.md",
       "manifest": "/charts/counter-ticker.json"
@@ -6614,6 +7278,12 @@
         "energy",
         "explainer"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/everyday-equivalents",
       "markdown": "/charts/everyday-equivalents.md",
       "manifest": "/charts/everyday-equivalents.json"
@@ -6656,6 +7326,12 @@
         "distance",
         "speed"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/explorable",
       "markdown": "/charts/explorable.md",
       "manifest": "/charts/explorable.json"
@@ -6713,6 +7389,12 @@
         "scale",
         "unit chart"
       ],
+      "mobile": "desktop",
+      "mobileNote": "3 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/how-many-fit",
       "markdown": "/charts/how-many-fit.md",
       "manifest": "/charts/how-many-fit.json"
@@ -6759,6 +7441,12 @@
         "technology",
         "bars"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/log-bars",
       "markdown": "/charts/log-bars.md",
       "manifest": "/charts/log-bars.json"
@@ -6825,6 +7513,10 @@
         "climate",
         "countable"
       ],
+      "mobile": "desktop",
+      "mobileNote": "4 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/magnitude-dots",
       "markdown": "/charts/magnitude-dots.md",
       "manifest": "/charts/magnitude-dots.json"
@@ -6872,6 +7564,12 @@
         "nature",
         "scale"
       ],
+      "mobile": "desktop",
+      "mobileNote": "7 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/nested-circles",
       "markdown": "/charts/nested-circles.md",
       "manifest": "/charts/nested-circles.json"
@@ -6918,6 +7616,12 @@
         "size",
         "scale"
       ],
+      "mobile": "desktop",
+      "mobileNote": "10 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/proportional-circles",
       "markdown": "/charts/proportional-circles.md",
       "manifest": "/charts/proportional-circles.json"
@@ -6959,6 +7663,12 @@
         "climate",
         "scale"
       ],
+      "mobile": "desktop",
+      "mobileNote": "9 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/proportional-squares",
       "markdown": "/charts/proportional-squares.md",
       "manifest": "/charts/proportional-squares.json"
@@ -7010,6 +7720,12 @@
         "countries",
         "scale"
       ],
+      "mobile": "desktop",
+      "mobileNote": "7 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/scale-journey",
       "markdown": "/charts/scale-journey.md",
       "manifest": "/charts/scale-journey.json"
@@ -7057,6 +7773,10 @@
         "space",
         "emptiness"
       ],
+      "mobile": "desktop",
+      "mobileNote": "29 labels are cut off at the drawing's edge",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/scroll-length",
       "markdown": "/charts/scroll-length.md",
       "manifest": "/charts/scroll-length.json"
@@ -7123,6 +7843,12 @@
         "cities",
         "architecture"
       ],
+      "mobile": "desktop",
+      "mobileNote": "18 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/size-silhouettes",
       "markdown": "/charts/size-silhouettes.md",
       "manifest": "/charts/size-silhouettes.json"
@@ -7165,6 +7891,10 @@
         "space",
         "astronomy"
       ],
+      "mobile": "desktop",
+      "mobileNote": "5 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/unit-cubes",
       "markdown": "/charts/unit-cubes.md",
       "manifest": "/charts/unit-cubes.json"
@@ -7217,6 +7947,10 @@
         "space",
         "science"
       ],
+      "mobile": "desktop",
+      "mobileNote": "59 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/zoom-ladder",
       "markdown": "/charts/zoom-ladder.md",
       "manifest": "/charts/zoom-ladder.json"
@@ -7268,6 +8002,12 @@
         "carbon",
         "countries"
       ],
+      "mobile": "desktop",
+      "mobileNote": "3 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/beeswarm",
       "markdown": "/charts/beeswarm.md",
       "manifest": "/charts/beeswarm.json"
@@ -7319,6 +8059,12 @@
         "comparison",
         "spread"
       ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/box-plot",
       "markdown": "/charts/box-plot.md",
       "manifest": "/charts/box-plot.json"
@@ -7370,6 +8116,12 @@
         "threshold",
         "slider"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/density",
       "markdown": "/charts/density.md",
       "manifest": "/charts/density.json"
@@ -7421,6 +8173,12 @@
         "history of science",
         "interactive"
       ],
+      "mobile": "desktop",
+      "mobileNote": "7 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/dice-odds",
       "markdown": "/charts/dice-odds.md",
       "manifest": "/charts/dice-odds.json"
@@ -7467,6 +8225,10 @@
         "age",
         "science"
       ],
+      "mobile": "desktop",
+      "mobileNote": "5 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/dot-histogram",
       "markdown": "/charts/dot-histogram.md",
       "manifest": "/charts/dot-histogram.json"
@@ -7518,6 +8280,12 @@
         "distribution",
         "change"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/ecdf",
       "markdown": "/charts/ecdf.md",
       "manifest": "/charts/ecdf.json"
@@ -7579,6 +8347,10 @@
         "Hubble tension",
         "science"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels are cut off at the drawing's edge",
+      "ratios": [],
+      "bestRatio": "9:16",
       "page": "/charts/error-bars",
       "markdown": "/charts/error-bars.md",
       "manifest": "/charts/error-bars.json"
@@ -7639,6 +8411,12 @@
         "population",
         "prediction interval"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/fan-chart",
       "markdown": "/charts/fan-chart.md",
       "manifest": "/charts/fan-chart.json"
@@ -7684,6 +8462,12 @@
         "life expectancy",
         "health"
       ],
+      "mobile": "desktop",
+      "mobileNote": "7 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/galton-board",
       "markdown": "/charts/galton-board.md",
       "manifest": "/charts/galton-board.json"
@@ -7734,6 +8518,12 @@
         "warming",
         "fading band"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/gradient-interval",
       "markdown": "/charts/gradient-interval.md",
       "manifest": "/charts/gradient-interval.json"
@@ -7779,6 +8569,12 @@
         "skew",
         "frequency"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label is cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/histogram",
       "markdown": "/charts/histogram.md",
       "manifest": "/charts/histogram.json"
@@ -7825,6 +8621,12 @@
         "cities",
         "probability"
       ],
+      "mobile": "desktop",
+      "mobileNote": "3 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/hypothetical-outcomes",
       "markdown": "/charts/hypothetical-outcomes.md",
       "manifest": "/charts/hypothetical-outcomes.json"
@@ -7876,6 +8678,12 @@
         "economy",
         "distribution"
       ],
+      "mobile": "desktop",
+      "mobileNote": "15 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/percentile-strip",
       "markdown": "/charts/percentile-strip.md",
       "manifest": "/charts/percentile-strip.json"
@@ -7926,6 +8734,10 @@
         "earthquakes",
         "waiting time"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/quantile-dots",
       "markdown": "/charts/quantile-dots.md",
       "manifest": "/charts/quantile-dots.json"
@@ -7977,6 +8789,12 @@
         "life expectancy",
         "health"
       ],
+      "mobile": "desktop",
+      "mobileNote": "6 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/raincloud",
       "markdown": "/charts/raincloud.md",
       "manifest": "/charts/raincloud.json"
@@ -8023,6 +8841,12 @@
         "decades",
         "joyplot"
       ],
+      "mobile": "desktop",
+      "mobileNote": "16 labels are cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/ridgeline",
       "markdown": "/charts/ridgeline.md",
       "manifest": "/charts/ridgeline.json"
@@ -8074,6 +8898,12 @@
         "electricity",
         "median"
       ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/strip-plot",
       "markdown": "/charts/strip-plot.md",
       "manifest": "/charts/strip-plot.json"
@@ -8125,6 +8955,12 @@
         "science",
         "history"
       ],
+      "mobile": "desktop",
+      "mobileNote": "11 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/violin",
       "markdown": "/charts/violin.md",
       "manifest": "/charts/violin.json"
@@ -8171,6 +9007,12 @@
         "food",
         "meat"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label is cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/where-do-you-sit",
       "markdown": "/charts/where-do-you-sit.md",
       "manifest": "/charts/where-do-you-sit.json"
@@ -8218,6 +9060,10 @@
         "Lincoln",
         "before and after"
       ],
+      "mobile": "desktop",
+      "mobileNote": "24 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/diff-view",
       "markdown": "/charts/diff-view.md",
       "manifest": "/charts/diff-view.json"
@@ -8270,6 +9116,10 @@
         "history",
         "close reading"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label is cut off at the drawing's edge",
+      "ratios": [],
+      "bestRatio": "9:16",
       "page": "/charts/highlighted-text",
       "markdown": "/charts/highlighted-text.md",
       "manifest": "/charts/highlighted-text.json"
@@ -8332,6 +9182,10 @@
         "words",
         "corpus"
       ],
+      "mobile": "desktop",
+      "mobileNote": "70 labels are cut off at the drawing's edge",
+      "ratios": [],
+      "bestRatio": "9:16",
       "page": "/charts/kwic",
       "markdown": "/charts/kwic.md",
       "manifest": "/charts/kwic.json"
@@ -8384,6 +9238,10 @@
         "literature",
         "cryptography"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels are cut off at the drawing's edge",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/letter-frequency",
       "markdown": "/charts/letter-frequency.md",
       "manifest": "/charts/letter-frequency.json"
@@ -8445,6 +9303,10 @@
         "reading",
         "masonry"
       ],
+      "mobile": "desktop",
+      "mobileNote": "18 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/quote-wall",
       "markdown": "/charts/quote-wall.md",
       "manifest": "/charts/quote-wall.json"
@@ -8502,6 +9364,10 @@
         "reading",
         "pacing"
       ],
+      "mobile": "desktop",
+      "mobileNote": "Smallest labels are 5.7 px on a 390 px phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/sentence-lengths",
       "markdown": "/charts/sentence-lengths.md",
       "manifest": "/charts/sentence-lengths.json"
@@ -8564,6 +9430,12 @@
         "story arc",
         "reading"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/sentiment-strip",
       "markdown": "/charts/sentiment-strip.md",
       "manifest": "/charts/sentiment-strip.json"
@@ -8610,6 +9482,12 @@
         "AI",
         "internet"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label is cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/text-timeline",
       "markdown": "/charts/text-timeline.md",
       "manifest": "/charts/text-timeline.json"
@@ -8666,6 +9544,12 @@
         "Frankenstein",
         "sorted bars"
       ],
+      "mobile": "desktop",
+      "mobileNote": "26 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/word-frequency",
       "markdown": "/charts/word-frequency.md",
       "manifest": "/charts/word-frequency.json"
@@ -8717,6 +9601,10 @@
         "literature",
         "Alice in Wonderland"
       ],
+      "mobile": "desktop",
+      "mobileNote": "15 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/word-tree",
       "markdown": "/charts/word-tree.md",
       "manifest": "/charts/word-tree.json"
@@ -8757,6 +9645,12 @@
         "temperature",
         "warming"
       ],
+      "mobile": "desktop",
+      "mobileNote": "9 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/annotated-line",
       "markdown": "/charts/annotated-line.md",
       "manifest": "/charts/annotated-line.json"
@@ -8799,6 +9693,12 @@
         "energy",
         "prices"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/annotated-steps",
       "markdown": "/charts/annotated-steps.md",
       "manifest": "/charts/annotated-steps.json"
@@ -8839,6 +9739,12 @@
         "solar",
         "climate"
       ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/area",
       "markdown": "/charts/area.md",
       "manifest": "/charts/area.json"
@@ -8884,6 +9790,12 @@
         "emissions",
         "CO2"
       ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/bar-race",
       "markdown": "/charts/bar-race.md",
       "manifest": "/charts/bar-race.json"
@@ -8950,6 +9862,12 @@
         "internet",
         "technology"
       ],
+      "mobile": "desktop",
+      "mobileNote": "Marks are too small to tap (median 4.8 px)",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/before-after-slider",
       "markdown": "/charts/before-after-slider.md",
       "manifest": "/charts/before-after-slider.json"
@@ -8996,6 +9914,12 @@
         "sea ice",
         "daily"
       ],
+      "mobile": "desktop",
+      "mobileNote": "6 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/brush-zoom",
       "markdown": "/charts/brush-zoom.md",
       "manifest": "/charts/brush-zoom.json"
@@ -9041,6 +9965,12 @@
         "GDP",
         "overtake"
       ],
+      "mobile": "desktop",
+      "mobileNote": "6 labels are cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/bump-chart",
       "markdown": "/charts/bump-chart.md",
       "manifest": "/charts/bump-chart.json"
@@ -9091,6 +10021,10 @@
         "earthquakes",
         "science"
       ],
+      "mobile": "desktop",
+      "mobileNote": "68 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/calendar-quilt",
       "markdown": "/charts/calendar-quilt.md",
       "manifest": "/charts/calendar-quilt.json"
@@ -9132,6 +10066,12 @@
         "temperature",
         "warming"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/callout",
       "markdown": "/charts/callout.md",
       "manifest": "/charts/callout.json"
@@ -9173,6 +10113,10 @@
         "seasonal cycle",
         "Keeling curve"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/contour-lines",
       "markdown": "/charts/contour-lines.md",
       "manifest": "/charts/contour-lines.json"
@@ -9213,6 +10157,12 @@
         "Arctic",
         "sea ice"
       ],
+      "mobile": "desktop",
+      "mobileNote": "12 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/cycle-plot",
       "markdown": "/charts/cycle-plot.md",
       "manifest": "/charts/cycle-plot.json"
@@ -9255,6 +10205,10 @@
         "Sun",
         "cycles"
       ],
+      "mobile": "desktop",
+      "mobileNote": "9 labels are cut off at the drawing's edge",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/data-quilt",
       "markdown": "/charts/data-quilt.md",
       "manifest": "/charts/data-quilt.json"
@@ -9296,6 +10250,10 @@
         "temperature",
         "generative"
       ],
+      "mobile": "desktop",
+      "mobileNote": "11 labels are cut off at the drawing's edge",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/data-weave",
       "markdown": "/charts/data-weave.md",
       "manifest": "/charts/data-weave.json"
@@ -9351,6 +10309,10 @@
         "earthquakes",
         "science"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [],
+      "bestRatio": "9:16",
       "page": "/charts/event-timeline",
       "markdown": "/charts/event-timeline.md",
       "manifest": "/charts/event-timeline.json"
@@ -9397,6 +10359,10 @@
         "history",
         "playful"
       ],
+      "mobile": "desktop",
+      "mobileNote": "4 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "9:16",
       "page": "/charts/game-board",
       "markdown": "/charts/game-board.md",
       "manifest": "/charts/game-board.json"
@@ -9462,6 +10428,12 @@
         "El Niño",
         "ocean"
       ],
+      "mobile": "desktop",
+      "mobileNote": "24 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/gantt",
       "markdown": "/charts/gantt.md",
       "manifest": "/charts/gantt.json"
@@ -9503,6 +10475,12 @@
         "solar",
         "energy"
       ],
+      "mobile": "works",
+      "mobileNote": "Reads on a 390px phone as drawn",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/guess-reveal",
       "markdown": "/charts/guess-reveal.md",
       "manifest": "/charts/guess-reveal.json"
@@ -9549,6 +10527,12 @@
         "births",
         "demography"
       ],
+      "mobile": "desktop",
+      "mobileNote": "3 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/highlight-line",
       "markdown": "/charts/highlight-line.md",
       "manifest": "/charts/highlight-line.json"
@@ -9599,6 +10583,12 @@
         "Arctic",
         "warming"
       ],
+      "mobile": "desktop",
+      "mobileNote": "8 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/horizon",
       "markdown": "/charts/horizon.md",
       "manifest": "/charts/horizon.json"
@@ -9644,6 +10634,12 @@
         "GDP",
         "log scale"
       ],
+      "mobile": "desktop",
+      "mobileNote": "6 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/index-to-100",
       "markdown": "/charts/index-to-100.md",
       "manifest": "/charts/index-to-100.json"
@@ -9689,6 +10685,10 @@
         "technology",
         "phones"
       ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [],
+      "bestRatio": "9:16",
       "page": "/charts/line-crosshair",
       "markdown": "/charts/line-crosshair.md",
       "manifest": "/charts/line-crosshair.json"
@@ -9729,6 +10729,12 @@
         "chips",
         "growth"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/log-line",
       "markdown": "/charts/log-line.md",
       "manifest": "/charts/log-line.json"
@@ -9776,6 +10782,12 @@
         "women",
         "history"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels are cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/morph",
       "markdown": "/charts/morph.md",
       "manifest": "/charts/morph.json"
@@ -9818,6 +10830,12 @@
         "space",
         "sunspots"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/mountain-range",
       "markdown": "/charts/mountain-range.md",
       "manifest": "/charts/mountain-range.json"
@@ -9863,6 +10881,12 @@
         "internet",
         "Wikipedia"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/radial-clock",
       "markdown": "/charts/radial-clock.md",
       "manifest": "/charts/radial-clock.json"
@@ -9904,6 +10928,12 @@
         "satellites",
         "launches"
       ],
+      "mobile": "desktop",
+      "mobileNote": "12 labels are cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/scrolly-scene",
       "markdown": "/charts/scrolly-scene.md",
       "manifest": "/charts/scrolly-scene.json"
@@ -9949,6 +10979,12 @@
         "internet",
         "comparison"
       ],
+      "mobile": "works",
+      "mobileNote": "Reads on a 390px phone as drawn",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/small-multiple-lines",
       "markdown": "/charts/small-multiple-lines.md",
       "manifest": "/charts/small-multiple-lines.json"
@@ -9994,6 +11030,10 @@
         "energy",
         "solar"
       ],
+      "mobile": "desktop",
+      "mobileNote": "Smallest labels are 10.9 px on a 390 px phone",
+      "ratios": [],
+      "bestRatio": "9:16",
       "page": "/charts/sparkline-sentence",
       "markdown": "/charts/sparkline-sentence.md",
       "manifest": "/charts/sparkline-sentence.json"
@@ -10035,6 +11075,12 @@
         "CO2",
         "Keeling curve"
       ],
+      "mobile": "desktop",
+      "mobileNote": "5 labels overlap on a phone",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/spiral",
       "markdown": "/charts/spiral.md",
       "manifest": "/charts/spiral.json"
@@ -10082,6 +11128,12 @@
         "space",
         "generative"
       ],
+      "mobile": "desktop",
+      "mobileNote": "4 labels are cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/spirograph",
       "markdown": "/charts/spirograph.md",
       "manifest": "/charts/spirograph.json"
@@ -10147,6 +11199,12 @@
         "electricity",
         "climate"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/stacked-area",
       "markdown": "/charts/stacked-area.md",
       "manifest": "/charts/stacked-area.json"
@@ -10192,6 +11250,10 @@
         "wages",
         "history"
       ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [],
+      "bestRatio": "9:16",
       "page": "/charts/step-line",
       "markdown": "/charts/step-line.md",
       "manifest": "/charts/step-line.json"
@@ -10233,6 +11295,12 @@
         "technology",
         "log scale"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label is cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/story-steps",
       "markdown": "/charts/story-steps.md",
       "manifest": "/charts/story-steps.json"
@@ -10293,6 +11361,12 @@
         "meat",
         "agriculture"
       ],
+      "mobile": "desktop",
+      "mobileNote": "1 label is cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/streamgraph",
       "markdown": "/charts/streamgraph.md",
       "manifest": "/charts/streamgraph.json"
@@ -10339,6 +11413,12 @@
         "electricity",
         "Germany"
       ],
+      "mobile": "desktop",
+      "mobileNote": "3 labels are cut off at the drawing's edge",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/time-curve",
       "markdown": "/charts/time-curve.md",
       "manifest": "/charts/time-curve.json"
@@ -10379,6 +11459,10 @@
         "global warming",
         "time series"
       ],
+      "mobile": "desktop",
+      "mobileNote": "2 labels overlap on a phone",
+      "ratios": [],
+      "bestRatio": "16:9",
       "page": "/charts/warming-stripes",
       "markdown": "/charts/warming-stripes.md",
       "manifest": "/charts/warming-stripes.json"

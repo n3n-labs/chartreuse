@@ -55,6 +55,11 @@
     "continents",
     "money"
   ],
+  "mobile": "desktop",
+  "mobileNote": "45 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "GDP (current US$), NY.GDP.MKTP.CD; continents from Our World in Data",
     "publisher": "World Bank World Development Indicators",

@@ -19,5 +19,6 @@
   "sound": "A soft pop on hover, pitched by row; a tick per step while playing.",
   "tags": ["before and after", "change", "gap", "two values", "comparison"],
   "annotations": [{"kind": "highlight", "on": "the biggest gain's number"}],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Life expectancy", "publisher": "Our World in Data (UN World Population Prospects, HMD, Zijdeman et al.)", "url": "https://ourworldindata.org/grapher/life-expectancy", "license": "CC BY 4.0", "retrieved": "2026-12-01" }
 }

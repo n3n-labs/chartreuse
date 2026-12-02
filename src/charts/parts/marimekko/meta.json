@@ -22,6 +22,7 @@
   "motion": "Columns fill from the bottom one after another, Asia first, so the width difference registers before the mix.",
   "sound": "A tick as each column starts to fill; a soft pop on hover, pitched by source.",
   "tags": ["marimekko", "mosaic", "mekko", "variable width", "part to whole", "energy", "electricity", "coal", "renewables"],
+  "mobile": "desktop", "mobileNote": "Smallest labels are 5.4 px on a 390 px phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Energy dataset (electricity generation by source)", "publisher": "Our World in Data (Ember, Energy Institute Statistical Review of World Energy)", "url": "https://github.com/owid/energy-data", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Continents are Our World in Data's aggregates; Other is oil, bioenergy and other renewables."
 }

@@ -61,6 +61,13 @@
     "majority",
     "part to whole"
   ],
+  "mobile": "desktop",
+  "mobileNote": "10 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "2024 United Kingdom general election, summary of seats returned",
     "publisher": "Wikipedia (House of Commons Library results)",

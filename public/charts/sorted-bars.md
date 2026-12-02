@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add sorted-bars`, or registry item `/r/sorted-bars.json`
 - Example: **Five G20 countries already make most of their electricity from renewables** (Share of electricity generated from renewables, G20 countries and the world, 2024, %)
 - How to read it: Each bar is one country's share of electricity from renewables; the orange bar is the world average.
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - one value per item and the ranking is the point

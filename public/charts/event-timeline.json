@@ -58,6 +58,11 @@
     "earthquakes",
     "science"
   ],
+  "mobile": "desktop",
+  "mobileNote": "1 label overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "9:16",
   "source": {
     "title": "Earthquake Catalog (ComCat), events M8.5+ since 1900",
     "publisher": "US Geological Survey Earthquake Hazards Program",

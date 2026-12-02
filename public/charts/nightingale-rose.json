@@ -74,6 +74,11 @@
     "Florence Nightingale",
     "seasonal"
   ],
+  "mobile": "desktop",
+  "mobileNote": "1 label overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Nightingale: Florence Nightingale's data on deaths from various causes in the Crimean War (HistData R package)",
     "publisher": "Rdatasets (Vincent Arel-Bundock), from HistData by Michael Friendly",

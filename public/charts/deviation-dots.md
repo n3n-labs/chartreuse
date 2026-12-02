@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add deviation-dots`, or registry item `/api/r/deviation-dots.json`
 - Example: **Every year after 1976 has been warmer than the mid-20th-century average** (Global surface temperature, difference from the 1951–1980 average, °C, 1880–2025)
 - How to read it: Each dot is one year: orange dots sit above the 1951–1980 average line, blue dots below it.
+- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - values are best read as above or below a reference (an average, a target, a baseline)

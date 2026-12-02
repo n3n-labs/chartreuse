@@ -19,6 +19,7 @@
   "motion": "On arrival the view starts zoomed in on Tuvalu and pulls back, smoothly in log space, until the whole world fills it.",
   "sound": "A tick as the slider passes each stop; a soft pop on hover; a tick per step while playing.",
   "tags": ["log scale", "orders of magnitude", "zoom", "slider", "population", "countries", "scale"],
+  "mobile": "desktop", "mobileNote": "7 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Population, total (SP.POP.TOTL)", "publisher": "World Bank, World Development Indicators", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "The slider moves through log space, so each stop-to-stop glide feels the same length however big the jump."
 }

@@ -49,6 +49,13 @@
     "health",
     "two values"
   ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "World Development Indicators: Life expectancy at birth, female and male (SP.DYN.LE00.FE.IN, SP.DYN.LE00.MA.IN)",
     "publisher": "World Bank (from UN World Population Prospects)",

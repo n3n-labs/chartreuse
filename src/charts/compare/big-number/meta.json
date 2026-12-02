@@ -18,5 +18,6 @@
   "sound": "A chime when the count lands; a pop on hover; a tick per year while playing.",
   "tags": ["big number", "KPI", "headline figure", "stat tile", "carbon dioxide", "climate", "Keeling curve"],
   "annotations": [{"kind": "badge", "on": "the change on the year before, with an up or down arrow"}],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Mauna Loa CO₂ annual mean data (co2_annmean_mlo)", "publisher": "NOAA Global Monitoring Laboratory (Lan, Tans and Thoning); Scripps Institution of Oceanography (Keeling)", "url": "https://gml.noaa.gov/ccgg/trends/data.html", "license": "Public domain (US government work); please cite NOAA GML", "retrieved": "2026-12-01" }
 }

@@ -55,6 +55,13 @@
     "climate",
     "emissions"
   ],
+  "mobile": "desktop",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "CO2 emissions per capita; GDP per capita, PPP (constant 2021 international $)",
     "publisher": "Our World in Data (Global Carbon Budget 2026; World Bank)",

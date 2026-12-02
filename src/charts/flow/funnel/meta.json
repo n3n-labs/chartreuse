@@ -23,6 +23,7 @@
   "motion": "The stages pour in one under the other, each narrower than the last; the ten survivors pop out at the bottom.",
   "sound": "A tick per stage as it fills; a chime when the last planet appears; a pop on hover.",
   "tags": ["drop-off", "conversion", "pipeline", "stages", "space", "exoplanets", "Kepler"],
+  "mobile": "desktop", "mobileNote": "6 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Kepler Objects of Interest, cumulative table", "publisher": "NASA Exoplanet Archive (NASA Exoplanet Science Institute, Caltech/IPAC)", "url": "https://exoplanetarchive.ipac.caltech.edu/docs/data.html", "license": "Public domain (NASA); acknowledgement requested", "retrieved": "2026-12-01" },
   "note": "\"Earth-sized\" means under 1.5 Earth radii and \"temperate\" means 0.25 to 2 times Earth's sunlight: simple cut-offs, not a full habitable-zone model. Sizes and sunlight are Kepler's catalogue values."
 }

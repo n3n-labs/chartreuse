@@ -19,6 +19,7 @@
   "motion": "Weldon's bars grow in from the left, then the fair-dice marks appear; each roll tumbles the dice through a few faces before settling, and your dots slide to their new shares.",
   "sound": "A tick as the dice tumble, a chime when they land, a whoosh for a thousand rolls, a pop on hover.",
   "tags": ["probability", "binomial", "chance", "experiment", "dice", "history of science", "interactive"],
+  "mobile": "desktop", "mobileNote": "7 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "WeldonDice: Weldon's dice data (R package vcd), via Rdatasets", "publisher": "Rdatasets (Vincent Arel-Bundock), from Pearson (1900) and the vcd package", "url": "https://vincentarelbundock.github.io/Rdatasets/csv/vcd/WeldonDice.csv", "license": "GPL-2", "retrieved": "2026-12-01" },
   "note": "Fair-dice odds are worked out from the binomial distribution with a 1 in 3 chance per die. Your rolls use the browser's random numbers and are not saved.",
   "reference": { "title": "Weldon's dice", "author": "W. F. R. Weldon; Karl Pearson (1900)", "url": "https://en.wikipedia.org/wiki/Weldon%27s_dice" }

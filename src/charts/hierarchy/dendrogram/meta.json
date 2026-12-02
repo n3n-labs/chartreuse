@@ -19,6 +19,7 @@
   "motion": "Branches grow from the cities back towards the root, in the order the clustering merged them.",
   "sound": "Soft ticks as the tree grows; a pop on hover, warmer cities higher; a tick per cut while playing.",
   "tags": ["dendrogram", "cluster tree", "hierarchical clustering", "similarity", "climate", "cities", "weather"],
+  "mobile": "desktop", "mobileNote": "41 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Historical Weather API: daily mean 2 m temperature, 2024 (ERA5 reanalysis)", "publisher": "Open-Meteo (Copernicus Climate Change Service ERA5)", "url": "https://open-meteo.com/en/docs/historical-weather-api", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Distance is the Euclidean distance between two cities' 12 monthly means; groups merge by average linkage. Sydney's and Cape Town's seasons are flipped, so they pair with each other rather than with northern cities of a similar average."
 }

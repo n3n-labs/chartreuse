@@ -49,6 +49,13 @@
     "internet",
     "comparison"
   ],
+  "mobile": "works",
+  "mobileNote": "Reads on a 390px phone as drawn",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Individuals using the Internet (% of population), IT.NET.USER.ZS",
     "publisher": "World Bank, World Development Indicators (International Telecommunication Union)",

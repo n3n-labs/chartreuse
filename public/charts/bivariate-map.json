@@ -56,6 +56,13 @@
     "inequality",
     "3x3 key"
   ],
+  "mobile": "desktop",
+  "mobileNote": "1 label is cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "GDP per capita, PPP (World Bank) and CO2 emissions per capita (Global Carbon Budget)",
     "publisher": "Our World in Data (World Bank; Global Carbon Budget 2025)",

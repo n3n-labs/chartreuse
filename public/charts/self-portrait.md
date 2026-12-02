@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add self-portrait`, or registry item `/api/r/self-portrait.json`
 - Example: **One week, 495 earthquakes: a magnitude 7.4 off Alaska set off a swarm of over a hundred** (Every earthquake of magnitude 2.5 or more worldwide, seven days to 1 December 2026; one hand-drawn ring per quake)
 - How to read it: Each column is one day and runs from midnight at the top to midnight at the bottom; ring size is magnitude, colour is depth. Turn the card over for the key.
+- Phone: Not recommended for mobile (3 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - a personal or small dataset of events over days or weeks

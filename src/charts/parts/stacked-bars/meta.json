@@ -20,6 +20,7 @@
   "motion": "Gold segments grow first, then silver, then bronze; toggles and the % switch restack the bars smoothly.",
   "sound": "A tick as each medal layer starts; a chime on toggles, a whoosh on the % switch, a pop on hover.",
   "tags": ["stacked bar", "part to whole", "olympics", "sport", "medals", "legend toggle", "percent"],
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "2024 Summer Olympics medal table", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/2024_Summer_Olympics_medal_table", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
   "note": "Ordered as the official table: by golds, then silvers. Twelve of the 92 teams (NOCs) that won at least one medal."
 }

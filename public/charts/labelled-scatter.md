@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add labelled-scatter`, or registry item `/api/r/labelled-scatter.json`
 - Example: **The Dutch are the tallest men and women; everywhere, men stand about 9 to 15 cm taller** (Mean adult height of men and women born in 1996, 32 countries, cm)
 - How to read it: Each dot is a country: further right means taller women, higher means taller men; the dashed lines mark men 10 and 14 cm taller.
+- Phone: Not recommended for mobile (26 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - 10 to 40 items that readers will look for by name

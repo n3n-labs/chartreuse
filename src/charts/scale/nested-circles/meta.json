@@ -18,6 +18,7 @@
   "motion": "The balls grow up from the floor one after another, biggest first, then the magnifier focuses on the three smallest.",
   "sound": "A rising plink as each ball appears; a soft pop on hover; a tick per step while playing.",
   "tags": ["nested circles", "proportional", "size", "water", "earth", "climate", "nature", "scale"],
+  "mobile": "desktop", "mobileNote": "7 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Where is Earth's water?", "publisher": "USGS Water Science School (after Shiklomanov, in Gleick 1993)", "url": "https://www.usgs.gov/water-science-school/science/where-earths-water", "license": "US Government work, public domain", "retrieved": "2026-12-01" },
   "note": "Circles are drawn as balls: diameter grows with the cube root of volume, as in the USGS's own picture. The two totals are sums of the USGS table's stores.",
   "reference": { "title": "How much water is there on Earth?", "author": "USGS Water Science School", "url": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth" }

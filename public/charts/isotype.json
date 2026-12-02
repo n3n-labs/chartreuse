@@ -56,6 +56,13 @@
     "history",
     "count"
   ],
+  "mobile": "desktop",
+  "mobileNote": "6 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Nobel Prize laureates (API v2.1)",
     "publisher": "Nobel Prize Outreach",

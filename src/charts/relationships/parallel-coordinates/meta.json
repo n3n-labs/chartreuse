@@ -25,6 +25,7 @@
   "motion": "Each world's line draws itself from left to right, one after another, nearest the Sun first.",
   "sound": "A whoosh as the lines draw; a pop on hover pitched by group; a tick when a brush ends.",
   "tags": ["parallel coordinates", "multivariate", "profiles", "brushing", "space", "planets", "solar system"],
+  "mobile": "desktop", "mobileNote": "35 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Planetary Fact Sheet (metric)", "publisher": "NASA Goddard Space Flight Center, NSSDCA", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
   "note": "Day is the solar day; Venus's is 2,802 hours and Mercury's 4,223 hours. Moon counts change as new ones are confirmed. Pluto is a dwarf planet, kept for comparison."
 }

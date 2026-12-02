@@ -19,6 +19,7 @@
   "motion": "The bars grow, then the highlighter passes over the text once in reading order.",
   "sound": "A whoosh as the highlighter starts; a chime when a group is pinned; a pop on hover; a tick per group while playing.",
   "tags": ["text", "highlight", "annotation", "speech", "rhetoric", "Lincoln", "history", "close reading"],
+  "mobile": "desktop", "mobileNote": "1 label is cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Gettysburg Address (Bliss copy)", "publisher": "Wikisource", "url": "https://en.wikisource.org/wiki/Gettysburg_Address_(Bliss_copy)", "license": "Public domain", "retrieved": "2026-12-01" },
   "note": "The five word groups are chosen for this example; every count is of the words as they appear. Hyphenated words count as two (battle-field)."
 }

@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add collapsible-tree`, or registry item `/r/collapsible-tree.json`
 - Example: **Medicine and physics have honoured the most Nobel laureates; economics, added in 1969, the fewest** (Every Nobel Prize laureate, 1901 to 2026, by prize and decade; 1,036 awards to people and organisations)
 - How to read it: Each prize branches into decades and each decade into its laureates; click a prize or a decade to open or close it, and the number beside it counts its laureates.
+- Phone: Not recommended for mobile (61 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - a hierarchy with hundreds or thousands of leaves

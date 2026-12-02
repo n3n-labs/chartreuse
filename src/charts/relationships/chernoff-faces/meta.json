@@ -22,6 +22,7 @@
   "motion": "The faces start straight-faced and their smiles or frowns arrive one by one; sorting slides the faces to their new places.",
   "sound": "A chime as the expressions arrive, a whoosh when re-sorting, a pop on hover.",
   "tags": ["Chernoff faces", "glyphs", "multivariate", "happiness", "wellbeing", "economics", "health"],
+  "mobile": "desktop", "mobileNote": "24 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Self-reported life satisfaction; Life expectancy; GDP per capita, PPP", "publisher": "Our World in Data (World Happiness Report; UN World Population Prospects; World Bank)", "url": "https://ourworldindata.org/grapher/happiness-cantril-ladder", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Happiness and GDP per person are the latest year available (2025); life expectancy is 2023. Brows follow the smile; noses carry no data.",
   "reference": { "title": "The use of faces to represent points in k-dimensional space graphically", "author": "Herman Chernoff (1973)", "url": "https://en.wikipedia.org/wiki/Chernoff_face" }

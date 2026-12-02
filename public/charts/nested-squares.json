@@ -56,6 +56,13 @@
     "earth science",
     "rivers"
   ],
+  "mobile": "desktop",
+  "mobileNote": "11 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Where is Earth's water? (Water Science School, after Shiklomanov 1993)",
     "publisher": "U.S. Geological Survey",

@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add coin-stack`, or registry item `/api/r/coin-stack.json`
 - Example: **Output per person in Switzerland is about 94 times Nigeria's** (GDP per person, current US dollars, 2025; each coin is $5,000)
 - How to read it: Each stack is one country's GDP per person in $5,000 coins; the top coin is cut to the remainder.
+- Phone: Not recommended for mobile (12 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - amounts of money per person, per item or per year

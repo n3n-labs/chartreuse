@@ -71,6 +71,11 @@
     "week",
     "generative"
   ],
+  "mobile": "desktop",
+  "mobileNote": "3 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Earthquakes, magnitude 2.5+, past 7 days (GeoJSON feed)",
     "publisher": "US Geological Survey, Earthquake Hazards Program",

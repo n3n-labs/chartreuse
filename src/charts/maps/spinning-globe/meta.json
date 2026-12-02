@@ -52,6 +52,7 @@
     "drag",
     "interactive"
   ],
+  "mobile": "desktop", "mobileNote": "2 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": {
     "title": "Annual temperature anomalies",
     "publisher": "Our World in Data (Copernicus Climate Change Service, ERA5)",

@@ -55,6 +55,11 @@
     "continents",
     "people"
   ],
+  "mobile": "desktop",
+  "mobileNote": "15 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Population; continents according to Our World in Data",
     "publisher": "Our World in Data (HYDE, Gapminder, UN World Population Prospects)",

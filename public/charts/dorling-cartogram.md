@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add dorling-cartogram`, or registry item `/api/r/dorling-cartogram.json`
 - Example: **China made more solar power than the next eight countries combined** (Electricity generated from solar, 2024, terawatt-hours; countries making at least 0.5 TWh)
 - How to read it: Each circle is a country near its real position; its area is the solar electricity it generated in 2024.
+- Phone: Not recommended for mobile (3 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - a total per country, where land area would mislead

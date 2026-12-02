@@ -18,6 +18,7 @@
   "motion": "Lines draw on left to right and the dots pop in as each year is reached.",
   "sound": "A pop pitched by rank on hover; a tick per year while playing.",
   "tags": ["bump", "rank", "ranking over time", "economy", "GDP", "overtake"],
+  "mobile": "desktop", "mobileNote": "6 labels are cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "GDP (current US$), NY.GDP.MKTP.CD", "publisher": "World Bank, World Development Indicators", "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Ranks are among these ten only, not the whole world; current dollars move with exchange rates."
 }

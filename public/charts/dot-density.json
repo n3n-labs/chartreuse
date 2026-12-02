@@ -49,6 +49,11 @@
     "unit dots",
     "countable"
   ],
+  "mobile": "desktop",
+  "mobileNote": "1 label overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Annual CO2 emissions",
     "publisher": "Our World in Data (Global Carbon Budget (2025))",

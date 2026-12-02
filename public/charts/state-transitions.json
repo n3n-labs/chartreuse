@@ -60,6 +60,11 @@
     "probability",
     "climate"
   ],
+  "mobile": "desktop",
+  "mobileNote": "4 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Global Historical Climatology Network daily, station USW00024233 (Seattle–Tacoma International Airport)",
     "publisher": "NOAA National Centers for Environmental Information",

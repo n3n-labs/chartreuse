@@ -45,6 +45,11 @@
     "space",
     "astronomy"
   ],
+  "mobile": "desktop",
+  "mobileNote": "5 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
   "source": {
     "title": "Planetary Systems Composite Parameters (count by discovery method)",
     "publisher": "NASA Exoplanet Archive (NASA / Caltech-IPAC)",

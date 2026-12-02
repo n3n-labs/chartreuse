@@ -20,6 +20,7 @@
   "motion": "Births grow up from the line and deaths grow down, decade by decade; then the net line appears.",
   "sound": "A whoosh as the bars grow; a pop on hover; two notes per decade while playing, births then deaths.",
   "tags": ["in and out", "inflow", "outflow", "population", "births", "deaths", "demography", "projection"],
+  "mobile": "desktop", "mobileNote": "2 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Births and deaths, projected to 2100", "publisher": "Our World in Data, from UN World Population Prospects", "url": "https://ourworldindata.org/grapher/births-and-deaths-projected-to-2100", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Decade totals are sums of the yearly figures. The 2020s mix estimates (to 2023) and projections; later decades are the UN medium projection, which is uncertain."
 }

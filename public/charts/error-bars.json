@@ -64,6 +64,11 @@
     "Hubble tension",
     "science"
   ],
+  "mobile": "desktop",
+  "mobileNote": "2 labels are cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "9:16",
   "source": {
     "title": "Hubble's law: table of measured values of the Hubble constant",
     "publisher": "Wikipedia",

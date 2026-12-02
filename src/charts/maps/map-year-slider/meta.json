@@ -54,6 +54,7 @@
     "food",
     "change over time"
   ],
+  "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": {
     "title": "Share of adults who are obese",
     "publisher": "Our World in Data (NCD Risk Factor Collaboration (NCD-RisC) via WHO Global Health Observatory)",

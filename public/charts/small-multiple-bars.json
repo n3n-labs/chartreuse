@@ -46,6 +46,13 @@
     "monsoon",
     "cities"
   ],
+  "mobile": "desktop",
+  "mobileNote": "12 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Historical Weather API (ERA5 and ERA5-Land reanalysis), daily precipitation_sum, 2024",
     "publisher": "Open-Meteo (Copernicus Climate Change Service data)",

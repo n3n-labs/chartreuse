@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add sea-depths`, or registry item `/api/r/sea-depths.json`
 - Example: **Only Rwanda and Mexico have surfaced at gender parity in parliament; Nigeria is 46 points down** (Share of members of parliament who are women, 14 countries, 2025, %; the surface is parity (50%))
 - How to read it: The surface is 50% women; each diver hangs as many points below it as that parliament falls short, and boats sit above it.
+- Phone: Not recommended for mobile (13 labels overlap on a phone) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - every item is measured against one shared target

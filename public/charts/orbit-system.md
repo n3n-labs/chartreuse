@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add orbit-system`, or registry item `/api/r/orbit-system.json`
 - Example: **TRAPPIST-1's seven Earth-sized worlds race round their star in years of 1.5 to 19 days** (The planets of TRAPPIST-1: distance from the star (au), size (Earth radii) and year length (days))
 - How to read it: Each ring is a planet's orbit, its distance from the star to scale; dot size is the planet's size, and they move at their real relative speeds.
+- Phone: Not recommended for mobile (5 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - a few items that share a centre, each with a distance and a size
