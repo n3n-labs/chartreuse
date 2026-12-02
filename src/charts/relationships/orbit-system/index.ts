@@ -1,11 +1,13 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Row = { planet: string; au: number; radius: number; days: number; insolation: number };
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
+  const fa = num(ctx, "au"), fr = num(ctx, "radius"), fd = num(ctx, "days"), fi = num(ctx, "insolation");
+  const star = hint<string>(ctx, "star"), nameOf = (p: Row) => (star ? `${star} ${p.planet}` : p.planet);
   const W = 600, H = 450, cx = 250, cy = H / 2, g = ctx.svg(W, H);
   const rO = d3.scaleLinear().domain([0, d3.max(d, (p) => p.au)!]).range([0, 205]);
   const rP = (r: number) => r * 7.5;
@@ -34,21 +36,21 @@ const render: ChartRender = (ctx) => {
   const tr = T.selectAll("g").data(d).join("g").attr("transform", (_p, i) => `translate(0,${20 + i * 21})`);
   tr.append("circle").attr("r", 4).attr("cx", 4).attr("cy", -4).style("fill", (p) => (warm(p) ? ctx.ink(1) : ctx.ink(0)));
   tr.append("text").attr("class", "lab").attr("x", 14).style("font-size", "11px").text((p) => p.planet);
-  tr.append("text").attr("class", "v").attr("x", 120).attr("text-anchor", "end").style("font-size", "11px").text((p) => `${p.days.toFixed(1)} days`);
+  tr.append("text").attr("class", "v").attr("x", 120).attr("text-anchor", "end").style("font-size", "11px").text((p) => fd(p.days));
   // key
   const k = g.append("g").attr("transform", `translate(${W - 128},${cy + 100})`);
   k.append("circle").attr("cx", 5).attr("r", 5).style("fill", ctx.ink(1)); k.append("text").attr("x", 14).attr("y", 4).style("font-size", "10.5px").text("more light than Earth");
   k.append("circle").attr("cx", 5).attr("cy", 16).attr("r", 5).style("fill", ctx.ink(0)); k.append("text").attr("x", 14).attr("y", 20).style("font-size", "10.5px").text("less light than Earth");
   g.append("circle").attr("cx", W - 122).attr("cy", cy + 72).attr("r", rP(1)).style("fill", "none").style("stroke", "var(--muted)").attr("stroke-dasharray", "2 2");
   g.append("text").attr("x", W - 110).attr("y", cy + 76).style("font-size", "10.5px").text("Earth's size");
-  g.append("text").attr("x", 14).attr("y", 18).style("font-size", "10px").text(`whole system is ${(d[d.length - 1].au * 2).toFixed(2)} au across; planets are drawn larger than their orbits`);
+  g.append("text").attr("x", 14).attr("y", 18).style("font-size", "10px").text(`whole system is ${fa(d3.max(d, (p) => p.au)! * 2)} across; planets are drawn larger than their orbits`);
 
-  const info = (p: Row) => ({ label: `TRAPPIST-1 ${p.planet}`, value: `${p.au.toFixed(4)} au from its star, ${p.radius.toFixed(2)} × Earth's size`, note: `a year of ${p.days.toFixed(2)} days; ${p.insolation.toFixed(2)} × Earth's sunlight` });
+  const info = (p: Row) => ({ label: nameOf(p), value: `${fa(p.au)} from its star, ${fr(p.radius)}`, note: `a year of ${fd(p.days)}; sunlight ${fi(p.insolation)}` });
   bind(ctx, P, info, (p) => d.indexOf(p));
   bind(ctx, tr, info, (p) => d.indexOf(p));
   const focus = (i: number | null) => { P.style("opacity", (_p, j) => (i === null || j === i ? 1 : 0.3)); orbit.style("stroke", (_p, j) => (j === i ? "var(--fg-2)" : "var(--line)")); };
   P.on("pointerenter.hl", (_e, p) => focus(d.indexOf(p))).on("pointerleave.hl", () => focus(null));
-  ctx.play(d.length, (i) => { focus(i); ctx.detail(info(d[i])); }, d.map((p) => `TRAPPIST-1 ${p.planet}`));
+  ctx.play(d.length, (i) => { focus(i); ctx.detail(info(d[i])); }, d.map(nameOf));
   // the planets orbit at their real relative speeds: planet b's 1.5-day year takes 4 seconds
   let raf = 0, run = true, t = 0, last = 0;
   const loop = (now: number) => { if (run) { t += ((now - last) / 4000) * d[0].days; place(t); } last = now; raf = requestAnimationFrame(loop); };

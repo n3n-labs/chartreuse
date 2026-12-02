@@ -32,8 +32,10 @@ const render: ChartRender = (ctx) => {
   g.append("path").attr("d", path({ type: "Sphere" } as any)!).style("fill", "var(--hl)").style("stroke", "var(--line)");
   g.append("path").attr("d", path(landF)!).style("fill", ctx.rest).style("opacity", 0.55);
   const pts = D.quakes.map(([lon, lat, m, mo]) => { const p = proj([lon, lat])!; return { x: p[0], y: p[1], m, mo }; });
-  const op = d3.scaleLog().domain([1, 120]).range([0.25, 1]).clamp(true);
-  const size = d3.scaleSqrt().domain([1, 120]).range([R * 0.55, R]).clamp(true);
+  // shade and size run up to the busiest hexagon of the whole window (about 120 quakes in the example)
+  const top = Math.max(2, d3.max(hexbin(pts, R), (b) => b.n) ?? 2);
+  const op = d3.scaleLog().domain([1, top]).range([0.25, 1]).clamp(true);
+  const size = d3.scaleSqrt().domain([1, top]).range([R * 0.55, R]).clamp(true);
   const layer = g.append("g");
   const draw = (upTo: number) => {
     const bins = hexbin(pts.filter((p) => p.mo <= upTo), R);
@@ -60,11 +62,13 @@ const render: ChartRender = (ctx) => {
   bind(ctx, ring, (b) => ({ label: b.place, value: `magnitude ${b.mag}`, note: b.time }), () => 5);
   // footer: count and key
   const foot = g.append("g").attr("transform", `translate(0,${H + 18})`);
-  const count = foot.append("text").attr("class", "v").style("font-size", "11px").text(`${d3.format(",")(D.quakes.length)} quakes of magnitude 4.5 or more`);
+  const count = foot.append("text").attr("class", "v").style("font-size", "11px").text(`${d3.format(",")(D.quakes.length)} quakes of magnitude ${d3.min(pts, (p) => p.m)?.toFixed(1) ?? "–"} or more`);
   const kx = W - 190;
   foot.append("text").attr("x", kx - 6).attr("text-anchor", "end").style("font-size", "10px").text("per hexagon");
-  [1, 5, 20, 100].forEach((n, i) => { foot.append("path").attr("transform", `translate(${kx + 8 + i * 46},-4)`).attr("d", hexPath(size(n))).style("fill", ctx.ink(1)).style("fill-opacity", op(n));
-    foot.append("text").attr("class", "v").attr("x", kx + 18 + i * 46).style("font-size", "10px").text(n === 100 ? "100+" : n); });
+  // key steps: 1, then roughly 1/25, 1/6 and 5/6 of the busiest hexagon, rounded
+  const keyN = [...new Set([1, ...[0.04, 0.17, 0.83].map((p) => { const v = top * p, e = 10 ** Math.floor(Math.log10(Math.max(1, v))); return Math.max(1, Math.round(v / e) * e); })])].sort((a, b) => a - b);
+  keyN.forEach((n, i) => { foot.append("path").attr("transform", `translate(${kx + 8 + i * 46},-4)`).attr("d", hexPath(size(n))).style("fill", ctx.ink(1)).style("fill-opacity", op(n));
+    foot.append("text").attr("class", "v").attr("x", kx + 18 + i * 46).style("font-size", "10px").text(i === keyN.length - 1 && n < top ? `${n}+` : n); });
   ctx.play(12, (i) => { hx = draw(i); const n = pts.filter((p) => p.mo <= i).length, m = pts.filter((p) => p.mo === i).length; count.text(`${d3.format(",")(n)} quakes by the end of ${MONTHS[i]}`); ctx.detail({ label: MONTHS[i], value: `${m} quakes that month`, note: `${d3.format(",")(n)} so far` }); }, MONTHS);
   ctx.onEnter(() => {
     // hexes appear in a sweep from west to east, like a day passing over the map

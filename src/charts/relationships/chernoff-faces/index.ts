@@ -1,20 +1,26 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Row = { country: string; happiness: number; happinessYear: number; lifeExpectancy: number; lifeYear: number; gdpPerCapita: number; gdpYear: number };
 
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Row[];
   const W = 600, cols = 4, cw = W / cols, chH = 150, top = 64, H = top + Math.ceil(D.length / cols) * chH;
-  const FW = d3.scaleLog().domain([1500, 80000]).range([30, 50]).clamp(true);        // face width: GDP per person
-  const SM = d3.scaleLinear().domain([1.5, 8]).range([-13, 13]).clamp(true);         // smile: happiness
-  const EY = d3.scaleLinear().domain([54, 85]).range([2.6, 8]).clamp(true);          // eyes: life expectancy
+  const fh = num(ctx, "happiness"), fl = num(ctx, "lifeExpectancy"), fg = num(ctx, "gdpPerCapita");
+  const ext = (k: "happiness" | "lifeExpectancy" | "gdpPerCapita"): [number, number] => { const [a, b] = d3.extent(D, (d) => d[k]) as [number, number]; return a === b ? [a - (Math.abs(a) || 1) * 0.1, b + (Math.abs(b) || 1) * 0.1] : [a, b]; };
+  const gx = ext("gdpPerCapita");
+  const FW = (gx[0] > 0 ? d3.scaleLog() : d3.scaleLinear()).domain(gx).range([30, 50]).clamp(true);   // face width: GDP per person in the example
+  const SM = d3.scaleLinear().domain(ext("happiness")).range([-13, 13]).clamp(true);                   // smile: happiness
+  const EY = d3.scaleLinear().domain(ext("lifeExpectancy")).range([2.6, 8]).clamp(true);               // eyes: life expectancy
   const g = ctx.svg(W, H);
-  const usd = (v: number) => `$${d3.format(",")(v)}`;
+  // a field's name for the key: the first clause of its description
+  const name = (f: typeof fh, k: string) => ((f.field as { description?: string } | undefined)?.description || k).split(/[,(]/)[0].trim();
+  // a compact number for the small line under each face
+  const tiny = (f: typeof fh, v: number) => { const s = f.short(v); return s.length <= 7 || f.format === "currency" ? s : d3.format(".3~s")(v).replace("G", "B"); };
 
   const key = g.append("g").attr("transform", "translate(0,16)");
-  [["Smile", "happiness (0–10)"], ["Eyes", "life expectancy"], ["Face width", "GDP per person"]].forEach(([a, b], i) => { const t = key.append("text").attr("class", "lab").attr("x", i * 190).style("font-size", "11px");
+  [["Smile", name(fh, "happiness")], ["Eyes", name(fl, "lifeExpectancy")], ["Face width", name(fg, "gdpPerCapita")]].forEach(([a, b], i) => { const t = key.append("text").attr("class", "lab").attr("x", i * 190).style("font-size", "11px");
     t.append("tspan").style("font-weight", 700).text(`${a}: `); t.append("tspan").style("fill", "var(--muted)").text(b); });
   g.append("text").attr("class", "lab").attr("x", 0).attr("y", 34).style("font-size", "11px").style("fill", "var(--muted)").text("A face reads at a glance but not exactly: hover a face for its numbers.");
 
@@ -30,8 +36,8 @@ const render: ChartRender = (ctx) => {
   face.append("path").attr("d", "M0,-4 L-3,4 L3,4Z").style("fill", "var(--fg)").style("opacity", 0.5);
   const lips = face.append("path").attr("d", (d) => mouth(d)).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 2.4).attr("stroke-linecap", "round");
   face.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", 64).style("font-weight", 700).style("font-size", "12px").text((d) => d.country);
-  face.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 78).style("font-size", "10px").style("fill", "var(--muted)").text((d) => `${d.happiness} · ${d.lifeExpectancy}y · $${Math.round(d.gdpPerCapita / 1000)}k`);
-  const info = (d: Row) => ({ label: d.country, value: `happiness ${d.happiness} of 10`, note: `life expectancy ${d.lifeExpectancy} years (${d.lifeYear}) · ${usd(d.gdpPerCapita)} GDP per person, PPP (${d.gdpYear})` });
+  face.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 78).style("font-size", "10px").style("fill", "var(--muted)").text((d) => `${tiny(fh, d.happiness)} · ${tiny(fl, d.lifeExpectancy)} · ${tiny(fg, d.gdpPerCapita)}`);
+  const info = (d: Row) => ({ label: d.country, value: `${name(fh, "happiness")}: ${fh(d.happiness)}`, note: `${name(fl, "lifeExpectancy")}: ${fl(d.lifeExpectancy)} (${d.lifeYear}) · ${name(fg, "gdpPerCapita")}: ${fg(d.gdpPerCapita)} (${d.gdpYear})` });
   bind(ctx, face, info, (d) => order.indexOf(d));
 
   const sortBy = (k: keyof Row, label: string) => { order = D.slice().sort((a, b) => (b[k] as number) - (a[k] as number)); face.transition().duration(dur(ctx, 700)).ease(d3.easeCubicInOut).attr("transform", at); ctx.sound.whoosh();

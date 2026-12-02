@@ -1,9 +1,13 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, domainFor } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; gdp: number; meat: number };
 const CALLOUTS = ["Mongolia", "Tonga", "United States", "Argentina", "India", "Bangladesh", "Sri Lanka", "Japan", "Nigeria"];
+
+// 1-3-10 ticks across a log scale's domain (every other one when crowded)
+const logTicks = (s: d3.ScaleContinuousNumeric<number, number>) => { const [a, b] = s.domain(), t = d3.range(Math.floor(Math.log10(a)), Math.ceil(Math.log10(b)) + 1).flatMap((e) => [10 ** e, 3 * 10 ** e]).filter((v) => v >= a && v <= b); return t.length > 7 ? t.filter((_v, i) => i % 2 === 0) : t; };
+const desc = (f: { field?: unknown }, k: string) => (f.field as { description?: string } | undefined)?.description || k;
 
 // Least squares of y on log10(x), with Pearson's r.
 function fit(d: Row[]) {
@@ -17,13 +21,18 @@ function fit(d: Row[]) {
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[], f = fit(d);
   const W = 600, H = 420, M = { t: 34, r: 16, b: 40, l: 40 }, g = ctx.svg(W, H);
-  const x = d3.scaleLog().domain([700, 150000]).range([M.l, W - M.r]);
-  const y = d3.scaleLinear().domain([0, 165]).range([H - M.b, M.t]);
-  g.append("g").selectAll("line").data([0, 40, 80, 120, 160]).join("line").attr("x1", M.l).attr("x2", W - M.r).attr("y1", (v) => y(v)).attr("y2", (v) => y(v)).style("stroke", "var(--grid)");
-  g.append("g").selectAll("text").data([0, 40, 80, 120, 160]).join("text").attr("class", "v").attr("x", M.l - 6).attr("y", (v) => y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text((v) => v);
-  g.append("g").selectAll("text").data([1000, 3000, 10000, 30000, 100000]).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", H - M.b + 16).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => `$${v / 1000}k`);
-  g.append("text").attr("x", W - M.r).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text("GDP per person, international $ (log) →");
-  g.append("text").attr("x", 6).attr("y", M.t - 14).style("font-size", "11px").text("↑ meat supplied per person, kg a year");
+  const fx = num(ctx, "gdp"), fy = num(ctx, "meat");
+  const xs = d.map((r) => r.gdp).filter((v) => v > 0), x = d3.scaleLog().domain([d3.min(xs)! / 1.3, d3.max(xs)! * 1.3]).range([M.l, W - M.r]);
+  const y = d3.scaleLinear().domain(domainFor(ctx, d.map((r) => r.meat), "meat")).range([H - M.b, M.t]);
+  const yt = y.ticks(4);
+  g.append("g").selectAll("line").data(yt).join("line").attr("x1", M.l).attr("x2", W - M.r).attr("y1", (v) => y(v)).attr("y2", (v) => y(v)).style("stroke", "var(--grid)");
+  g.append("g").selectAll("text").data(yt).join("text").attr("class", "v").attr("x", M.l - 6).attr("y", (v) => y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text((v) => fy.short(v));
+  g.append("g").selectAll("text").data(logTicks(x)).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", H - M.b + 16).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => fx.short(v));
+  // axis names from the fields' descriptions (arrows apart, so the words are the meta's own)
+  g.append("text").attr("x", W - M.r).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text("(log) →");
+  g.append("text").attr("x", W - M.r - 48).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text(desc(fx, "gdp"));
+  g.append("text").attr("x", 6).attr("y", M.t - 14).style("font-size", "11px").text("↑");
+  g.append("text").attr("x", 18).attr("y", M.t - 14).style("font-size", "11px").text(desc(fy, "meat"));
   const yv = (r: Row) => y(r.meat), yf = (r: Row) => y(f.at(r.gdp));
   // residual sticks (hidden until toggled)
   const sticks = g.append("g").selectAll("line").data(d).join("line").attr("x1", (r) => x(r.gdp)).attr("x2", (r) => x(r.gdp)).attr("y1", yf).attr("y2", yf)
@@ -35,9 +44,9 @@ const render: ChartRender = (ctx) => {
   const line = g.append("line").attr("x1", x(x0)).attr("x2", x(x1)).attr("y1", y(f.at(x0))).attr("y2", y(f.at(x1))).style("stroke", ctx.ink(1)).attr("stroke-width", 3).attr("stroke-linecap", "round");
   const badge = g.append("g").attr("transform", `translate(${M.l + 10},${M.t + 26})`);
   badge.append("text").attr("class", "big").style("font-size", "30px").text(`r = ${f.r.toFixed(2)}`);
-  badge.append("text").attr("y", 18).style("font-size", "11px").text(`each 10× richer ≈ +${f.b.toFixed(0)} kg of meat a year`);
+  badge.append("text").attr("y", 18).style("font-size", "11px").text(`each 10× along the x axis ≈ ${f.b >= 0 ? "+" : "−"}${fy(Math.abs(f.b))}`);
   const res = (r: Row) => r.meat - f.at(r.gdp);
-  bind(ctx, dots, (r) => ({ label: r.country, value: `${r.meat} kg a year`, note: `${Math.abs(res(r)).toFixed(0)} kg ${res(r) > 0 ? "above" : "below"} the trend at $${d3.format(",")(r.gdp)}` }), (r) => (res(r) > 0 ? 4 : 1));
+  bind(ctx, dots, (r) => ({ label: r.country, value: fy(r.meat), note: `${fy(Math.abs(res(r)))} ${res(r) > 0 ? "above" : "below"} the trend at ${fx(r.gdp)}` }), (r) => (res(r) > 0 ? 4 : 1));
   dots.on("pointerenter.k", function (_e, r) { d3.select(this).raise().style("fill-opacity", 1).attr("r", 6.5); sticks.filter((s) => s === r).attr("y2", yv); })
     .on("pointerleave.k", function (_e, r) { d3.select(this).style("fill-opacity", 0.55).attr("r", 4.2); if (!shown) sticks.filter((s) => s === r).attr("y2", yf); });
   // callouts on chosen outliers and anchors, left or right of the dot
@@ -56,7 +65,7 @@ const render: ChartRender = (ctx) => {
   let shown = false;
   ctx.button("Show gaps to the trend", (bt) => { shown = !shown; bt.setAttribute("aria-pressed", String(shown)); sticks.transition().duration(dur(ctx, 500)).attr("y2", shown ? yv : yf); }, false);
   const order = d.slice().sort((a, b) => res(b) - res(a)), steps = [...order.slice(0, 4), ...order.slice(-4).reverse()];
-  ctx.play(steps.length, (i) => { const r = steps[i]; dots.style("opacity", (k) => (k === r ? 1 : 0.25)); ctx.detail({ label: r.country, value: `${r.meat} kg a year`, note: `${Math.abs(res(r)).toFixed(0)} kg ${res(r) > 0 ? "above" : "below"} the trend` }); }, steps.map((r) => r.country));
+  ctx.play(steps.length, (i) => { const r = steps[i]; dots.style("opacity", (k) => (k === r ? 1 : 0.25)); ctx.detail({ label: r.country, value: fy(r.meat), note: `${fy(Math.abs(res(r)))} ${res(r) > 0 ? "above" : "below"} the trend` }); }, steps.map((r) => r.country));
   ctx.onEnter(() => {
     dots.style("opacity", 0).transition().duration(dur(ctx, 500)).delay((_r, i) => i * 3).style("opacity", 1);
     line.attr("x2", x(x0)).attr("y2", y(f.at(x0))).transition().delay(dur(ctx, 700)).duration(dur(ctx, 900)).ease(d3.easeCubicInOut).attr("x2", x(x1)).attr("y2", y(f.at(x1)));

@@ -1,15 +1,11 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint } from "../../../lib/kit";
 
 type Row = { country: string; lowCarbon: number; kwh: number };
 // The four corners, clockwise from top right. Ink order follows this list.
-const Q = [
-  { id: "both", name: "Plenty and clean", hint: "high use, mostly low-carbon" },
-  { id: "fossil", name: "Plenty, mostly fossil", hint: "high use, mostly coal, gas, oil" },
-  { id: "short", name: "Scarce and fossil", hint: "low use, mostly fossil" },
-  { id: "clean", name: "Scarce but clean", hint: "low use, mostly hydro and other low-carbon" },
-];
+// Corner names come from meta hints (q1Name, q1Note … q4Name, q4Note); without them, plain "high/low" names.
+const QIDS = ["both", "fossil", "short", "clean"];
 const CALLOUTS = ["Sweden", "France", "Brazil", "Canada", "Saudi Arabia", "United States", "China", "India", "Ethiopia", "Kenya", "Bangladesh", "Nigeria", "South Africa", "Germany"];
 
 type Box = { x: number; y: number; w: number; h: number };
@@ -18,41 +14,57 @@ const hits = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
   const W = 600, H = 470, M = { t: 30, r: 16, b: 40, l: 40 }, g = ctx.svg(W, H);
-  const x = d3.scaleLog().domain([25, 30000]).range([M.l, W - M.r]);
-  const y = d3.scaleLinear().domain([-16, 116]).range([H - M.b, M.t]); // headroom above 100% and below 0% for the corner names
-  const mx = d3.median(d, (r) => r.kwh)!, my = 50; // split: the median country's use, and half of power from low-carbon sources
+  const fx = num(ctx, "kwh"), fy = num(ctx, "lowCarbon");
+  const desc = (f: typeof fx, k: string) => (f.field as { description?: string } | undefined)?.description || k;
+  const xs = d.map((r) => r.kwh), xlo = d3.min(xs)!, xhi = d3.max(xs)!, logX = xlo > 0 && xhi / xlo > 30;
+  const x = (logX ? d3.scaleLog().domain([xlo / 1.4, xhi * 1.4]) : d3.scaleLinear().domain(domainFor(ctx, xs, "kwh", { zero: false }))).range([M.l, W - M.r]);
+  const [ylo, yhi] = domainFor(ctx, d.map((r) => r.lowCarbon), "lowCarbon", { whole: true }), pad = (yhi - ylo) * 0.16;
+  const y = d3.scaleLinear().domain([ylo - pad, yhi + pad]).range([H - M.b, M.t]); // headroom above and below the data's range for the corner names
+  // split: the median item on x; on y the meta's split (half, for shares) when it suits this data, else the median
+  const ySplit = hint(ctx, "ySplit"), ySplitUnit = hint<string>(ctx, "ySplitUnit");
+  const mx = d3.median(d, (r) => r.kwh)!, my = ySplit != null && (ySplitUnit == null || ySplitUnit === fy.unit) && ySplit > ylo && ySplit < yhi ? ySplit : d3.median(d, (r) => r.lowCarbon)!;
+  const Q = QIDS.map((id, i) => ({ id, name: hint<string>(ctx, `q${i + 1}Name`) ?? ["High, high", "High, low", "Low, low", "Low, high"][i], hint: hint<string>(ctx, `q${i + 1}Note`) ?? "" }));
   const qOf = (r: Row) => (r.kwh >= mx ? (r.lowCarbon >= my ? 0 : 1) : r.lowCarbon >= my ? 3 : 2);
   const n = Q.map((_q, i) => d.filter((r) => qOf(r) === i).length);
   // corner panels, faintly tinted
   const cx = x(mx), cy = y(my);
-  const top = y(100), bot = y(0);
+  const top = y(yhi), bot = y(ylo);
   const panels: [number, number, number, number][] = [[cx, top, W - M.r, cy], [cx, cy, W - M.r, bot], [M.l, cy, cx, bot], [M.l, top, cx, cy]];
   const pan = g.append("g").selectAll("rect").data(panels).join("rect").attr("x", (p) => p[0]).attr("y", (p) => p[1]).attr("width", (p) => p[2] - p[0]).attr("height", (p) => p[3] - p[1])
     .style("fill", (_p, i) => ctx.ink(i)).style("opacity", 0.06);
   // ticks
-  g.append("g").selectAll("text").data([30, 100, 300, 1000, 3000, 10000]).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", H - M.b + 18).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => d3.format(",")(v));
-  g.append("g").selectAll("text").data([0, 25, 50, 75, 100]).join("text").attr("class", "v").attr("x", M.l - 6).attr("y", (v) => y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text((v) => `${v}%`);
-  g.append("text").attr("x", W - M.r).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text("electricity generated per person, kWh a year (log) →");
-  g.append("text").attr("x", 6).attr("y", 12).style("font-size", "11px").text("↑ share from low-carbon sources (nuclear and renewables)");
+  // x ticks: 1-3-10 steps on a log axis, plain nice steps otherwise
+  const xt = logX ? d3.range(Math.floor(Math.log10(xlo / 1.4)), Math.ceil(Math.log10(xhi * 1.4)) + 1).flatMap((e) => [10 ** e, 3 * 10 ** e]).filter((v) => v >= x.domain()[0] && v <= x.domain()[1]) : x.ticks(6);
+  g.append("g").selectAll("text").data(xt.length > 7 ? xt.filter((_v, i) => i % 2 === 0) : xt).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", H - M.b + 18).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => fx.short(v));
+  const yt = fy.format === "percent" && ylo === 0 && yhi === 100 ? [0, 25, 50, 75, 100] : d3.scaleLinear().domain([ylo, yhi]).ticks(4);
+  g.append("g").selectAll("text").data(yt).join("text").attr("class", "v").attr("x", M.l - 6).attr("y", (v) => y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text((v) => fy.short(v));
+  // axis names from the fields' descriptions (arrows apart, so the words are the meta's own)
+  g.append("text").attr("x", W - M.r).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text(logX ? "(log) →" : "→");
+  g.append("text").attr("x", W - M.r - (logX ? 48 : 14)).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text(desc(fx, "kwh"));
+  g.append("text").attr("x", 6).attr("y", 12).style("font-size", "11px").text("↑");
+  g.append("text").attr("x", 18).attr("y", 12).style("font-size", "11px").text(desc(fy, "lowCarbon"));
   // the crosshair
   const vline = g.append("line").attr("x1", cx).attr("x2", cx).attr("y1", top).attr("y2", bot).style("stroke", "var(--muted)").attr("stroke-dasharray", "3 4");
   const hline = g.append("line").attr("x1", M.l).attr("x2", W - M.r).attr("y1", cy).attr("y2", cy).style("stroke", "var(--muted)").attr("stroke-dasharray", "3 4");
-  g.append("text").attr("class", "v").attr("x", cx).attr("text-anchor", "middle").attr("y", bot + 16).style("font-size", "10px").style("fill", "var(--muted)").text(`median ${d3.format(",")(Math.round(mx))} kWh`);
+  g.append("text").attr("class", "v").attr("x", cx).attr("text-anchor", "middle").attr("y", bot + 16).style("font-size", "10px").style("fill", "var(--muted)").text(`median ${fx(mx)}`);
   // corner labels (also buttons)
   const corner = [[W - M.r - 4, top - 22, "end"], [W - M.r - 4, bot + 16, "end"], [M.l + 4, bot + 16, "start"], [M.l + 4, top - 22, "start"]] as const;
   const cl = g.append("g").selectAll("g").data(Q).join("g").attr("transform", (_q, i) => `translate(${corner[i][0]},${corner[i][1]})`).style("cursor", "pointer");
   cl.append("text").attr("text-anchor", (_q, i) => corner[i][2]).style("font-size", "13px").style("font-weight", 700).style("fill", (_q, i) => ctx.ink(i)).text((q) => q.name);
-  cl.append("text").attr("class", "v").attr("y", 15).attr("text-anchor", (_q, i) => corner[i][2]).style("font-size", "10px").text((_q, i) => `${n[i]} of ${d.length} countries`);
+  cl.append("text").attr("class", "v").attr("y", 15).attr("text-anchor", (_q, i) => corner[i][2]).style("font-size", "10px").text((_q, i) => `${n[i]} of ${d.length}`);
   const taken: Box[] = Q.map((q, i) => { const w = q.name.length * 7.4; return { x: corner[i][2] === "end" ? corner[i][0] - w : corner[i][0], y: corner[i][1] - 13, w, h: 32 }; });
   // dots
   const dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.kwh)).attr("cy", (r) => y(r.lowCarbon)).attr("r", 5)
     .style("fill", (r) => ctx.ink(qOf(r))).style("stroke", "var(--surface)").attr("stroke-width", 1);
-  bind(ctx, dots, (r) => ({ label: r.country, value: `${r.lowCarbon}% low-carbon · ${d3.format(",")(r.kwh)} kWh per person`, note: Q[qOf(r)].name }), qOf);
+  bind(ctx, dots, (r) => ({ label: r.country, value: `${fy(r.lowCarbon)} · ${fx(r.kwh)}`, note: Q[qOf(r)].name }), qOf);
   // callouts without collisions
   const labs: { r: Row; x: number; y: number; a: string }[] = [];
   d.forEach((r) => taken.push({ x: x(r.kwh) - 4, y: y(r.lowCarbon) - 4, w: 8, h: 8 }));
-  for (const name of CALLOUTS) {
-    const r = d.find((k) => k.country === name); if (!r) continue;
+  // the example's named countries, or, for other data, the extremes on each axis
+  let picks = CALLOUTS.map((name) => d.find((k) => k.country === name)).filter((r): r is Row => !!r);
+  if (picks.length < 3) { const by = (k: "kwh" | "lowCarbon") => d.slice().sort((a, b) => a[k] - b[k]); picks = [...new Set([...by("kwh").slice(0, 3), ...by("kwh").slice(-3), ...by("lowCarbon").slice(0, 3), ...by("lowCarbon").slice(-3)])]; }
+  for (const r of picks) {
+    const name = r.country;
     const px = x(r.kwh), py = y(r.lowCarbon), w = name.length * 6.2 + 4;
     for (const [dx, dy, a] of [[8, 4, "start"], [-8, 4, "end"], [0, -9, "middle"], [0, 17, "middle"]] as const) {
       const bx = a === "start" ? px + dx : a === "end" ? px + dx - w : px - w / 2, b = { x: bx, y: py + dy - 10, w, h: 12 };
@@ -63,8 +75,8 @@ const render: ChartRender = (ctx) => {
   const lab = g.append("g").style("pointer-events", "none").selectAll("text").data(labs).join("text").attr("class", "lab").attr("x", (l) => l.x).attr("y", (l) => l.y).attr("text-anchor", (l) => l.a)
     .style("font-size", "10.5px").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((l) => l.r.country);
   const show = (i: number | null) => { dots.style("opacity", (r) => (i == null || qOf(r) === i ? 1 : 0.12)); pan.style("opacity", (_p, j) => (i === j ? 0.16 : 0.06)); lab.style("opacity", (l) => (i == null || qOf(l.r) === i ? 1 : 0.15)); };
-  cl.on("pointerenter", (_e, q) => { const i = Q.indexOf(q); show(i); ctx.sound.pop(i); ctx.detail({ label: q.name, value: `${n[i]} of ${d.length} countries`, note: q.hint }); }).on("pointerleave", () => show(null));
-  ctx.play(4, (i) => { show(i); ctx.detail({ label: Q[i].name, value: `${n[i]} of ${d.length} countries`, note: d.filter((r) => qOf(r) === i).sort((a, b) => b.kwh - a.kwh).slice(0, 4).map((r) => r.country).join(", ") }); }, Q.map((q) => q.name));
+  cl.on("pointerenter", (_e, q) => { const i = Q.indexOf(q); show(i); ctx.sound.pop(i); ctx.detail({ label: q.name, value: `${n[i]} of ${d.length}`, note: q.hint || undefined }); }).on("pointerleave", () => show(null));
+  ctx.play(4, (i) => { show(i); ctx.detail({ label: Q[i].name, value: `${n[i]} of ${d.length}`, note: d.filter((r) => qOf(r) === i).sort((a, b) => b.kwh - a.kwh).slice(0, 4).map((r) => r.country).join(", ") }); }, Q.map((q) => q.name));
   // motion: every dot starts on the crosshair and springs out to its corner
   ctx.onEnter(() => {
     dots.attr("cx", cx).attr("cy", cy).transition().duration(dur(ctx, 1000)).delay((_r, i) => (i % 20) * 22).ease(d3.easeBackOut.overshoot(1.2)).attr("cx", (r) => x(r.kwh)).attr("cy", (r) => y(r.lowCarbon));
