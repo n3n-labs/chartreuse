@@ -30,6 +30,7 @@ const chartCss = `/* Chartreuse chart styles: Iroshizuku inks, Graphite dark and
    (mount() does this). */\n${keep.join("\n")}\n.cr-frame { background: var(--surface); color: var(--fg); font: 15px/1.5 var(--f-body); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 12px; }\n`;
 
 const LIB = ["types.ts", "ctx.ts", "fmt.ts", "lines.ts", "kit.ts", "sound.ts", "cite.ts", "table.ts", "mount.ts", "annotate.ts"];
+LIB.push("look.ts"); // the Studio look (own line so other core additions merge cleanly)
 const core = { $schema: SCHEMA, name: "core", type: "registry:lib", title: "Chartreuse core",
   description: "The runtime every Chartreuse chart needs: the draw context, helpers, synthesised sound, mount() and the chart styles.",
   dependencies: [`d3@${ver("d3")}`], devDependencies: ["@types/d3"],
