@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, fillH } from "../../../lib/kit";
 
 type Match = { round: string; date: string; team1: string; team2: string; score: string; pens: string | null; winner: string };
 type Node = Match & { k: number; col: number; x: number; y: number; prev: (Node | null)[] };
@@ -10,9 +10,10 @@ const SHORT: Record<string, string> = { "Round of 16": "Last 16", "Quarter-final
 
 const render: ChartRender = (ctx) => {
   const ms = (ctx.data as Match[]).map((m, k) => ({ ...m, k })) as Node[];
-  const W = 600, H = 470, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): 340 wide, the rounds closer together with plain-case heads, the champion named under the final
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 520, 760) : 470, g = ctx.svg(W, H);
   const final = ms.find((m) => m.round === "Final")!, third = ms.find((m) => m.round.startsWith("Match for third"))!;
-  const colX = [150, 285, 405, 520];
+  const colX = narrow ? [124, 188, 248, 300] : [150, 285, 405, 520];
   // walk the bracket back from the final so every match sits between the two it came from
   const feeder = (m: Node, team: string) => ms.find((p) => ROUNDS.indexOf(p.round) === ROUNDS.indexOf(m.round) - 1 && (p.team1 === team || p.team2 === team)) || null;
   const leaves: Node[] = [];
@@ -53,7 +54,7 @@ const render: ChartRender = (ctx) => {
 
   // column heads
   const heads = [...ROUNDS.map((r, i) => ({ r, x: colX[i] }))];
-  g.selectAll("text.h").data(heads).join("text").attr("class", "lab").attr("x", (h) => h.x).attr("y", 22).attr("text-anchor", "middle").style("font-weight", 700).style("font-size", "11px").style("letter-spacing", "0.08em").text((h) => SHORT[h.r].toUpperCase());
+  g.selectAll("text.h").data(heads).join("text").attr("class", "lab").attr("x", (h) => h.x).attr("y", 22).attr("text-anchor", "middle").style("font-weight", 700).style("font-size", "11px").style("letter-spacing", narrow ? "0" : "0.08em").text((h) => (narrow ? SHORT[h.r] : SHORT[h.r].toUpperCase()));
   g.selectAll("line.h").data(heads).join("line").attr("x1", (h) => h.x).attr("x2", (h) => h.x).attr("y1", 32).attr("y2", H - 16).style("stroke", "var(--grid)").attr("stroke-dasharray", "2 4");
   // the lines: a halo, then the coloured track
   const L = g.append("g").selectAll("g").data(lines).join("g");
@@ -67,12 +68,12 @@ const render: ChartRender = (ctx) => {
   // interchanges: one pill per match, joining both lines
   const st = g.append("g").selectAll("g").data(ms).join("g").attr("transform", (m) => `translate(${m.x},${m.y})`);
   st.append("rect").attr("x", -7).attr("y", -11).attr("width", 14).attr("height", 22).attr("rx", 7).style("fill", "var(--surface)").style("stroke", "var(--fg)").attr("stroke-width", 2.2);
-  st.append("text").attr("class", "v").attr("x", (m) => (m === final ? 0 : 11)).attr("y", (m) => (m === final ? 26 : -10)).attr("text-anchor", (m) => (m === final ? "middle" : "start")).style("font-size", "10px").text((m) => m.score + (m.pens ? "*" : ""));
+  st.append("text").attr("class", "v").attr("x", (m) => (m === final ? 0 : 11)).attr("y", (m) => (m === final ? 26 : -10)).attr("text-anchor", (m) => (m === final ? "middle" : "start")).style("font-size", narrow ? "11px" : "10px").text((m) => m.score + (m.pens ? "*" : ""));
   st.filter((m) => m === final || m === third).append("text").attr("class", "lab").attr("x", 0).attr("y", (m) => (m === final ? -20 : 26)).attr("text-anchor", "middle").style("font-size", "11px").style("font-weight", 700).text((m) => (m === final ? "Final" : "Third place"));
-  g.append("text").attr("x", W - 10).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "10px").text("* won on penalties");
+  g.append("text").attr("x", W - 10).attr("y", H - 4).attr("text-anchor", "end").style("font-size", narrow ? "11px" : "10px").text("* won on penalties");
   // the champion's star
   g.append("path").attr("d", d3.symbol(d3.symbolStar, 150)()!).attr("transform", `translate(${final.x + 26},${final.y + off(final, final.winner)})`).style("fill", ctx.ink(0));
-  g.append("text").attr("class", "lab").attr("x", final.x + 38).attr("y", final.y + off(final, final.winner) + 4).style("font-weight", 700).text(final.winner);
+  g.append("text").attr("class", "lab").attr("x", narrow ? final.x : final.x + 38).attr("y", narrow ? final.y + 44 : final.y + off(final, final.winner) + 4).attr("text-anchor", narrow ? "middle" : "start").style("font-weight", 700).text(final.winner);
 
   bind(ctx, L, (l) => ({ label: l.team, value: l.out, note: l.stops.map((m) => `${SHORT[m.round]}: ${res(m)}`).join(" · ") }), (l) => teams.indexOf(l.team));
   L.on("pointerenter.hl", (_e, l) => L.style("opacity", (o) => (o === l ? 1 : 0.3))).on("pointerleave.hl", () => L.style("opacity", 1));

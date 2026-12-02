@@ -21,7 +21,7 @@
   "motion": "The dots pop in, then drift slowly and steadily along their routes, changing colour where sunlight becomes heat. Reduced motion shows one still moment.",
   "sound": "A whoosh as the flow starts; a pop on hover; a tick per route while playing.",
   "tags": ["particles", "states", "energy", "climate", "Earth", "sunlight", "physics", "flow"],
-  "mobile": "desktop", "mobileNote": "6 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Climate and Earth's Energy Budget", "publisher": "NASA Earth Observatory", "url": "https://earthobservatory.nasa.gov/features/EnergyBalance", "license": "Public domain (NASA)", "retrieved": "2026-12-01" },
   "note": "NASA gives the surface heat caught by greenhouse gases as \"a net 5-6 percent\"; 6 is used so the atmosphere's 59% of outgoing heat balances (23 + 25 + 5 + 6). Particle positions and timing are illustrative; only the counts carry data."
 }

@@ -11,7 +11,8 @@ const KEYS: Part["key"][] = ["recycled", "landfilled", "incinerated", "mismanage
 const VERBS = ["comes out of the end", "drains away", "goes up the chimney", "leaks out"];
 
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Data, W = 600, H = 430, cy = 190, X = { in: 30, leak: 160, drain: 300, chim: 440, out: 572 }, MAXW = 84;
+  // phones (docs/mobile.md): 340 wide, a slimmer pipe, and each way out labelled on two lines (name, then amount and share)
+  const narrow = ctx.width < 520, D = ctx.data as Data, W = narrow ? 340 : 600, H = 430, cy = 190, X = narrow ? { in: 10, leak: 98, drain: 174, chim: 246, out: 334 } : { in: 30, leak: 160, drain: 300, chim: 440, out: 572 }, MAXW = narrow ? 62 : 84;
   const g = ctx.svg(W, H), f = num(ctx, "recycled"), list = (k: string) => String(hint<string>(ctx, k) ?? "").split(";").map((x) => x.trim());
   const names = list("names"), verbs = list("verbs"), what = hint<string>(ctx, "what");
   const PARTS: Part[] = KEYS.map((key, i) => ({ key, ink: i, name: names[i] || key[0].toUpperCase() + key.slice(1), verb: verbs[i] || VERBS[i] }));
@@ -28,7 +29,7 @@ const render: ChartRender = (ctx) => {
   const wall = g.append("path").style("fill", "var(--grid)").style("stroke", "var(--muted)").attr("stroke-width", 1.2);
   const flow = g.append("path").style("fill", ctx.ink(0)).style("opacity", 0.9);
   const drain = g.append("rect").style("fill", ctx.ink(1)).style("opacity", 0.9);
-  const tank = g.append("rect").attr("x", X.drain - 70).attr("y", 330).attr("width", 140).attr("height", 52).attr("rx", 6).style("fill", ctx.ink(1)).style("opacity", 0.22).style("stroke", ctx.ink(1));
+  const tank = g.append("rect").attr("x", X.drain - (narrow ? 50 : 70)).attr("y", 330).attr("width", narrow ? 100 : 140).attr("height", 52).attr("rx", 6).style("fill", ctx.ink(1)).style("opacity", 0.22).style("stroke", ctx.ink(1));
   const chimney = g.append("rect").style("fill", ctx.ink(2)).style("opacity", 0.9);
   const drip = g.append("line").attr("x1", X.leak).attr("x2", X.leak).attr("y2", 372).style("stroke", ctx.ink(3)).attr("stroke-dasharray", "7 9").attr("stroke-linecap", "round");
   const puddle = g.append("ellipse").attr("cx", X.leak).attr("cy", 380).style("fill", ctx.ink(3)).style("opacity", 0.35);
@@ -38,8 +39,8 @@ const render: ChartRender = (ctx) => {
   const big = g.append("text").attr("class", "big").attr("x", X.in).style("font-size", "26px");
   const bigSub = g.append("text").attr("class", "lab").attr("x", X.in).style("font-size", "12px");
   const lab = (x: number, y: number, anchor: string) => { const t = g.append("text").attr("class", "lab").attr("x", x).attr("y", y).attr("text-anchor", anchor).style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 4);
-    const a = t.append("tspan").style("font-weight", 700); const b = t.append("tspan").attr("class", "v").attr("dx", 6); return { t, a, b }; };
-  const L = { mismanaged: lab(X.leak - 14, 300, "end"), landfilled: lab(X.drain, 404, "middle"), incinerated: lab(X.chim + 18, 92, "start"), recycled: lab(X.out, cy - 52, "end") };
+    const a = t.append("tspan").style("font-weight", 700); const b = t.append("tspan").attr("class", "v").attr("dx", narrow ? 0 : 6); if (narrow) b.attr("x", x).attr("dy", 15); return { t, a, b }; };
+  const L = { mismanaged: lab(X.leak - 14, 300, "end"), landfilled: lab(X.drain, narrow ? 398 : 404, "middle"), incinerated: lab(narrow ? X.chim - 12 : X.chim + 18, narrow ? 84 : 92, narrow ? "end" : "start"), recycled: lab(X.out, cy - 52, "end") };
 
   const draw = (r: Region, ms = 0) => { const G = geo(r), T = <S extends d3.Selection<any, any, any, any>>(s: S) => (ms ? (s.transition().duration(ms).ease(d3.easeCubicInOut) as any) : s);
     T(flow).attr("d", mainPath(r));
