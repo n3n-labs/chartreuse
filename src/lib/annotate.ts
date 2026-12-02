@@ -127,8 +127,8 @@ export function makeNote(ctx: Ctx): Annotate {
     const el = node(target), g = host(o, el), c = colour(o.ink);
     const s = g.append("path").attr("class", "cr-n-s").style("fill", "none").style("stroke", c).attr("stroke-width", 3.2).attr("stroke-linecap", "round");
     const b = g.append("path").attr("class", "cr-n-b").style("fill", "none").style("stroke", c).attr("stroke-width", 2.6).attr("stroke-linecap", "butt");
-    const place = () => { const k = boxOf(target, o.word), y = k.y + k.h + (o.offset ?? 3), r = rng(seedOf(k.x, k.y, k.w));
-      s.attr("d", stroke(k.x - 3, k.x + k.w + 5, y + 1, r)); b.attr("d", `M${k.x},${y} H${k.x + k.w}`); };
+    const place = () => { const k = boxOf(target, o.word), y = k.y + k.h + (o.offset ?? 0), r = rng(seedOf(k.x, k.y, k.w));
+      s.attr("d", stroke(k.x - 3, k.x + k.w + 5, y, r)); b.attr("d", `M${k.x},${y} H${k.x + k.w}`); };
     place(); afterFonts(g.node()!, place);
     const d = o.delay ?? 0; drawOn(s, d, ms(520)); drawOn(b, d, ms(420));
     return { g, remove: () => g.remove() };
@@ -171,10 +171,10 @@ export function makeNote(ctx: Ctx): Annotate {
       const arrowAt = (cx: number, cy: number, s: number) => dir === "up" ? `M${cx},${cy + s / 2} V${cy - s / 2} M${cx - s * 0.42},${cy - s * 0.08} L${cx},${cy - s / 2} L${cx + s * 0.42},${cy - s * 0.08}`
         : dir === "down" ? `M${cx},${cy - s / 2} V${cy + s / 2} M${cx - s * 0.42},${cy + s * 0.08} L${cx},${cy + s / 2} L${cx + s * 0.42},${cy + s * 0.08}` : "";
       let h: number;
-      if (stack) { const pad = 22; w = Math.max(vw, lw) + pad * 2; h = (dir ? ic + 8 : 0) + size + 30; const top = 16;
+      if (stack) { const pad = 22, top = 16, base = top + (dir ? ic + 8 : 0) + size * 0.78, lab = base + 19; w = Math.max(vw, lw) + pad * 2; h = lab + 15;
         icon.attr("d", arrowAt(0, top + ic / 2, ic));
-        v.attr("text-anchor", "middle").attr("x", 0).attr("y", top + (dir ? ic + 8 : 0) + size * 0.8);
-        l.attr("text-anchor", "middle").attr("x", 0).attr("y", h - 13);
+        v.attr("text-anchor", "middle").attr("x", 0).attr("y", base);
+        l.attr("text-anchor", "middle").attr("x", 0).attr("y", lab);
         rect.attr("x", -w / 2).attr("y", 0).attr("width", w).attr("height", h); }
       else { const pad = 13, gap = 7; h = Math.max(30, size + 14); w = pad + (ic ? ic + gap : 0) + vw + (lw ? gap + lw : 0) + pad;
         icon.attr("d", arrowAt(-w / 2 + pad + ic / 2, h / 2, ic));

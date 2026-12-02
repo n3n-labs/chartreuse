@@ -10,7 +10,9 @@ const FOLD = ["", "", "twofold", "threefold", "fourfold", "fivefold", "sixfold",
 
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as Row[]).slice().sort((a, b) => a.year - b.year), first = d[0], last = d[d.length - 1];
-  const W = 600, H = 390, L = 28, R = 28, T = 112, B = 34, g = ctx.svg(W, H).style("position", "relative");
+  // narrow screens get a narrower card with a two-line headline, so it reads at 375 px without scrolling sideways
+  const narrow = ctx.width < 520, W = narrow ? 400 : 600, H = narrow ? 440 : 390, L = 28, R = 28, T = narrow ? 150 : 112, B = 34;
+  const g = ctx.svg(W, H).style("position", "relative").style("min-width", narrow ? "0" : "");
   // graph paper behind the plot only (CSS, under no text that has to pass a contrast check), fading in from the top
   const paper = document.createElement("div");
   Object.assign(paper.style, { position: "absolute", left: "0", right: "0", top: `${(T - 14) / H * 100}%`, bottom: "0", pointerEvents: "none", borderRadius: "10px",
@@ -21,8 +23,9 @@ const render: ChartRender = (ctx) => {
   // eyebrow and headline: "almost sixfold" comes from the first and last years
   const k = last.users / first.users, n = Math.min(10, Math.round(k)), word = FOLD[n] || `${n}-fold`;
   ctx.note.eyebrow("The world online", { in: g, x: W / 2, y: 34, anchor: "middle" });
-  const head = g.append("text").attr("class", "big").attr("x", W / 2).attr("y", 76).attr("text-anchor", "middle").style("font-size", "32px").style("letter-spacing", "-0.02em")
-    .text(`Internet use grew ${k < n - 0.05 ? "almost " : ""}${word}`);
+  const head = g.append("text").attr("class", "big").attr("x", W / 2).attr("y", 76).attr("text-anchor", "middle").style("font-size", "32px").style("letter-spacing", "-0.02em");
+  const words = ["Internet use grew", `${k < n - 0.05 ? "almost " : ""}${word}`];
+  (narrow ? words : [words.join(" ")]).forEach((s, i) => head.append("tspan").attr("x", W / 2).attr("dy", i ? 38 : 0).text(s));
   ctx.note.underline(head, { word, ink: 0, delay: dur(ctx, 300) });
 
   // the line, with a dot every five years, on a soft area
@@ -33,11 +36,11 @@ const render: ChartRender = (ctx) => {
   const marks = d.filter((r) => (r.year - first.year) % 5 === 0 || r === last);
   const dots = g.append("g").selectAll("circle").data(marks).join("circle").attr("cx", (r) => x(r.year)).attr("cy", (r) => y(r.users)).attr("r", 4.5).style("fill", "var(--fg)").style("stroke", "var(--surface)").attr("stroke-width", 2);
   [first, last].forEach((r, i) => g.append("text").attr("class", "v").attr("x", x(r.year)).attr("y", H - 12).attr("text-anchor", i ? "end" : "start").style("font-size", "11px").style("fill", "var(--muted)").text(r.year));
-  g.append("text").attr("class", "lab").attr("x", x(first.year) + 2).attr("y", y(first.users) - 14).style("font-size", "11px").text(`${ctx.fmt(first.users)} in ${first.year}`);
+  g.append("text").attr("class", "lab").attr("x", x(first.year) + 4).attr("y", y(first.users) + 22).style("font-size", "11px").text(`${ctx.fmt(first.users)} in ${first.year}`);
   const cur = g.append("circle").attr("r", 6).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 2).style("opacity", 0);
 
   // the badge sits in the empty space above the early, low part of the line (never over the data)
-  const badge = ctx.note.badge(ctx.fmt(last.users), `people online in ${last.year}`, { arrow: "up", x: L + (W - L - R) * 0.3, y: T + 6, delay: dur(ctx, 1500) });
+  const badge = ctx.note.badge(ctx.fmt(last.users), `people online in ${last.year}`, { arrow: "up", x: L + (W - L - R) * (narrow ? 0.33 : 0.3), y: T + 6, size: narrow ? 26 : 30, delay: dur(ctx, 1500) });
   const show = (r: Row) => { badge.set(ctx.fmt(r.users), `people online in ${r.year}`, "up"); cur.attr("cx", x(r.year)).attr("cy", y(r.users)).style("opacity", r === last ? 0 : 1); };
 
   // read any year: a column per year
