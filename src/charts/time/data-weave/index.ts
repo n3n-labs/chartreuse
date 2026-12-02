@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, fillRow } from "../../../lib/kit";
 
 type Row = { year: number; months: number[] };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -13,7 +13,8 @@ const render: ChartRender = (ctx) => {
   // what zero means and the words for over and under come from hints (the example: warmer/cooler than the 1951–1980 average)
   const base = hint<string>(ctx, "baseline") ?? "zero", abv = `${hint<string>(ctx, "above") ?? "above"} ${base}`, blw = `${hint<string>(ctx, "below") ?? "below"} ${base}`;
   const yMeans = d.map((r) => d3.mean(r.months)!), mAbs = d3.max(yMeans, Math.abs) || 1, vAbs = d3.max(d, (r) => d3.max(r.months, Math.abs)) || 1;
-  const W = 600, L = 34, R = 6, T = 14, CW = (W - L - R) / d.length, CH = 24, H = T + 12 * CH + 34, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide loom, rows fill the height, labels every other decade when tight
+  const W = narrow ? 340 : 600, L = 34, R = 6, T = 14, CW = (W - L - R) / d.length, CH = narrow ? fillRow(ctx, W, 12, 48, 24, 44) : 24, H = T + 12 * CH + 34, g = ctx.svg(W, H);
   const xw = (i: number) => L + i * CW, yw = (m: number) => T + m * CH;
   const loom = g.append("g");
   // weft: one horizontal thread per month, in the resting colour
@@ -33,7 +34,7 @@ const render: ChartRender = (ctx) => {
   const hit = g.append("g").selectAll("rect").data(cells).join("rect").attr("x", (c) => xw(c.i)).attr("y", (c) => yw(c.m)).attr("width", CW).attr("height", CH).style("fill", "transparent");
   bind(ctx, hit, (c) => ({ label: `${MONTHS[c.m]} ${c.r.year}`, value: sign(c.v), note: c.v > 0 ? `${abv}: the year passes over` : `${blw}: the year passes under` }), (c) => Math.max(0, Math.min(7, Math.round(((c.v / vAbs + 1) / 2) * 7))));
   // decade marks under the cloth
-  const dec = d.map((r, i) => ({ r, i })).filter((o) => o.r.year % 10 === 0);
+  const dec = d.map((r, i) => ({ r, i })).filter((o) => o.r.year % (CW * 10 < 40 ? 20 : 10) === 0);
   g.selectAll("text.y").data(dec).join("text").attr("class", "v").attr("x", (o) => xw(o.i) + CW / 2).attr("y", H - 12).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((o) => o.r.year);
   const cool = cells.filter((c) => c.v <= 0), lastCool = cool.length ? cool.reduce((a, c) => (c.r.year > a.r.year || (c.r.year === a.r.year && c.m > a.m) ? c : a)) : null;
   if (lastCool) ctx.detail({ label: `Last month ${blw}`, value: `${MONTHS[lastCool.m]} ${lastCool.r.year}`, note: sign(lastCool.v) });

@@ -23,7 +23,7 @@
   "motion": "The divider sweeps once from 2005 to 2024 when the map comes into view, then rests in the middle.",
   "sound": "A tick as the divider crosses each tenth of the map, a chime at either end.",
   "tags": ["before and after", "swipe", "compare", "slider", "map", "internet", "technology"],
-  "mobile": "desktop", "mobileNote": "Marks are too small to tap (median 4.8 px)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Share of the population using the Internet", "publisher": "Our World in Data (International Telecommunication Union via World Bank)", "url": "https://ourworldindata.org/grapher/share-of-individuals-using-the-internet", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Countries without figures for both years are left grey."
 }

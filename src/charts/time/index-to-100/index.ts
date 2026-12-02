@@ -1,12 +1,13 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num } from "../../../lib/kit";
+import { bind, axisX, dur, num, fillH } from "../../../lib/kit";
 
 type Data = { years: number[]; countries: { name: string; gdp: (number | null)[] }[] };
 
 const render: ChartRender = (ctx) => {
   const { years, countries } = ctx.data as Data;
-  const W = 600, H = 360, L = 44, R = 118, T = 24, B = 34, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, end labels on two lines (name, multiple), the plot fills the height
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 400) : 360, L = narrow ? 36 : 44, R = narrow ? 62 : 118, T = 24, B = 34, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain(d3.extent(years) as [number, number]).range([L, W - R]);
   const y = d3.scaleLog().range([H - B, T]);
   let base = years[0];
@@ -35,10 +36,10 @@ const render: ChartRender = (ctx) => {
     ((t ? baseDots.transition().duration(t) : baseDots) as any).attr("cx", x(base)).attr("cy", y(100));
     // end labels, pushed apart
     const pos = countries.map((c, i) => ({ i, y: y(idx(c)[years.length - 1]!) + 4, v: idx(c)[years.length - 1]! })).sort((a, b) => a.y - b.y);
-    for (let k = 1; k < pos.length; k++) pos[k].y = Math.max(pos[k].y, pos[k - 1].y + 14);
+    for (let k = 1; k < pos.length; k++) pos[k].y = Math.max(pos[k].y, pos[k - 1].y + (narrow ? 27 : 14));
     ((t ? ends.transition().duration(t) : ends) as any).attr("transform", (_c: unknown, i: number) => `translate(${W - R + 8},${pos.find((p) => p.i === i)!.y})`);
     ends.select("text.n").text((c) => c.name.replace("United States", "US").replace("United Kingdom", "UK"));
-    ends.select("text.m").attr("x", 76).text((_c, i) => mult(pos.find((p) => p.i === i)!.v));
+    ends.select("text.m").attr("x", narrow ? 0 : 76).attr("y", narrow ? 13 : 0).text((_c, i) => mult(pos.find((p) => p.i === i)!.v));
   };
   draw(0);
   const f = num(ctx, "gdp"), yl = years[years.length - 1];

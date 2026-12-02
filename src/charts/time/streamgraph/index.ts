@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { axisX, dur, num } from "../../../lib/kit";
+import { axisX, dur, num, fillH } from "../../../lib/kit";
 
 type Row = { year: number } & Record<string, number>;
 // the example's streams keep their plain names; a buyer's own number columns become streams under their own keys
@@ -9,8 +9,10 @@ const NAMES: Record<string, string> = { poultry: "Chicken and other poultry", pi
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
   const KEYS = Object.keys(d[0] ?? {}).filter((k) => k !== "year" && typeof d[0][k] === "number").slice(0, 6);
-  const name = (k: string) => NAMES[k] ?? k, f = num(ctx, KEYS[0] ?? "value");
-  const W = 600, H = 360, L = 16, R = 16, T = 20, B = 30, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing, short stream names
+  const SHORT: Record<string, string> = { poultry: "Poultry", beef: "Beef", sheepGoat: "Lamb, goat", other: "Other" };
+  const name = (k: string) => NAMES[k] ?? k, nm = (k: string) => (narrow ? SHORT[k] ?? name(k) : name(k)), f = num(ctx, KEYS[0] ?? "value");
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 380) : 360, L = 16, R = 16, T = 20, B = 30, g = ctx.svg(W, H);
   const S = d3.stack<Row>().keys(KEYS as any).offset(d3.stackOffsetSilhouette).order(d3.stackOrderInsideOut)(d);
   const x = d3.scaleLinear().domain(d3.extent(d, (r) => r.year) as [number, number]).range([L, W - R]);
   const y = d3.scaleLinear().domain([d3.min(S, (s) => d3.min(s, (p) => p[0]))!, d3.max(S, (s) => d3.max(s, (p) => p[1]))!]).range([H - B, T]);
@@ -24,8 +26,8 @@ const render: ChartRender = (ctx) => {
   // labels sit where each stream is thickest and fits them
   const labs = S.map((s) => { let best = 0; s.forEach((p, i) => { if (p[1] - p[0] > s[best][1] - s[best][0]) best = i; });
     const p = s[Math.min(Math.max(best, 8), s.length - 8)], th = y(p[0]) - y(p[1]); return { key: s.key, x: x(p.data.year), y: (y(p[0]) + y(p[1])) / 2, th }; });
-  const lab = g.append("g").style("pointer-events", "none").selectAll("text").data(labs.filter((l) => l.th > 15)).join("text").attr("class", "lab").attr("x", (l) => l.x).attr("y", (l) => l.y + 4).attr("text-anchor", "middle")
-    .style("font-size", "12px").style("font-weight", 700).style("fill", "var(--surface)").text((l) => name(l.key));
+  const lab = g.append("g").style("pointer-events", "none").selectAll("text").data(labs.filter((l) => l.th > 15)).join("text").attr("class", "lab").attr("x", (l) => { const hw = nm(l.key).length * 3.8 + 4; return Math.max(L + hw, Math.min(W - R - hw, l.x)); }).attr("y", (l) => l.y + 4).attr("text-anchor", "middle")
+    .style("font-size", "12px").style("font-weight", 700).style("fill", "var(--surface)").text((l) => nm(l.key));
   const yearAt = (e: PointerEvent) => d[Math.max(0, Math.min(d.length - 1, Math.round(x.invert(d3.pointer(e, g.node())[0]) - d[0].year)))];
   const cursor = g.append("line").attr("y1", T).attr("y2", H - B).style("stroke", "var(--fg)").style("opacity", 0).style("pointer-events", "none");
   const read = (r: Row, k: string) => { const tot = KEYS.reduce((a, q) => a + r[q], 0), v = r[k as keyof Row];

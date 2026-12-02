@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, gridY, dur, num, domainFor, hint } from "../../../lib/kit";
+import { bind, axisX, gridY, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
 
 type Data = { years: number[]; series: { name: string; values: (number | null)[] }[] };
 
@@ -8,7 +8,8 @@ const render: ChartRender = (ctx) => {
   const { years, series } = ctx.data as Data;
   const f = num(ctx, "values"), yd = domainFor(ctx, series.flatMap((s) => s.values.filter((v): v is number => v != null)), "values");
   const L = Math.max(30, 10 + 6 * d3.max(d3.scaleLinear().domain(yd).ticks(4), (v) => f.short(v).length)!);
-  const W = 600, H = 350, R = 120, T = 20, B = 30, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, end labels spaced for 11 px text, the plot fills the height
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 380) : 350, R = narrow ? 88 : 120, T = 20, B = 30, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain(d3.extent(years) as [number, number]).range([L, W - R]);
   const y = d3.scaleLinear().domain(yd).range([H - B, T]);
   gridY(g, y, L, W - L - R, 4, f.short);
@@ -43,7 +44,7 @@ const render: ChartRender = (ctx) => {
     fName.attr("x", W - R + 8).attr("y", y(v1) + 4).text(s.name);
     // grey end labels only where they fit: never on top of the focus or each other (the rest read on hover)
     const taken = [y(v1)];
-    ends.style("opacity", (o) => { if (o === s) return 0; const oy = y(lastV(o)); if (taken.some((t) => Math.abs(t - oy) < 11)) return 0; taken.push(oy); return 0.8; });
+    ends.style("opacity", (o) => { if (o === s) return 0; const oy = y(lastV(o)); if (taken.some((t) => Math.abs(t - oy) < (narrow ? 15 : 11))) return 0; taken.push(oy); return 0.8; });
     paths.style("opacity", (o) => (o === s ? 0 : 1));
   };
   setFocus(focus);

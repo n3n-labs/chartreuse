@@ -28,21 +28,23 @@ const render: ChartRender = (ctx) => {
     bind(ctx, sp, () => ({ label: s.name, value: `${f.short(first(s))} in ${years[0]} → ${f.short(last(s))} in ${years[years.length - 1]}`, note: `largest rise in one year: ${f.format === "percent" ? `${rise.toFixed(1)} points` : f(rise)}` }), () => series.indexOf(s));
   };
   const b = (p: d3.Selection<HTMLElement, unknown, null, undefined>, t: string) => p.append("b").style("color", "var(--fg)").style("font-weight", 700).text(t);
-  const t = (p: d3.Selection<HTMLElement, unknown, null, undefined>, s: string) => p.append("span").text(s);
+  // on phones each word is its own span, so no span wraps across lines (a wrapped span's box covers both lines)
+  const t = (p: d3.Selection<HTMLElement, unknown, null, undefined>, s: string) => (ctx.width < 520 ? s.split(/(?<= )/).forEach((w) => p.append("span").text(w)) : p.append("span").text(s));
   // the furthest riser, then the others by their latest value (up to five more)
   const C = others.slice().sort((a, b) => last(b) - first(b) - (last(a) - first(a)))[0];
   const rest = others.filter((q) => q !== C).sort((a, b) => last(b) - last(a)), [A, N] = rest, trio = rest.slice(2, 5);
   const y0 = years[0], y1 = years[years.length - 1];
   // the paragraph, one sentence per span so Play can light them in turn
   const sentences: d3.Selection<HTMLElement, unknown, null, undefined>[] = [];
-  const sent = () => { const s = wrap.append("span").style("transition", "opacity .3s") as any; sentences.push(s); return s as d3.Selection<HTMLElement, unknown, null, undefined>; };
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): one sentence per line block, a 12 px footnote
+  const sent = () => { const s = wrap.append("span").style("transition", "opacity .3s").style("display", narrow ? "block" : "").style("margin-bottom", narrow ? "6px" : "") as any; sentences.push(s); return s as d3.Selection<HTMLElement, unknown, null, undefined>; };
   const the = (q: S) => (q.name === "World" ? "the world" : q.name), cap = (x: string) => x[0].toUpperCase() + x.slice(1);
   let s = sent(); t(s, `In ${y0}, ${the(W)} stood at `); b(s, f.short(first(W))); spark(s, W); t(s, `. By ${y1} it reached `); b(s, f.short(last(W))); t(s, ". ");
   if (C) { s = sent(); t(s, `${cap(the(C))} went furthest, from `); b(s, f.short(first(C))); t(s, " to "); b(s, f.short(last(C))); spark(s, C); t(s, ". "); }
   if (A && N) { s = sent(); t(s, cap(the(A))); spark(s, A); t(s, ` and ${the(N)}`); spark(s, N); t(s, last(A) === last(N) ? " both reached " : " reached "); b(s, last(A) === last(N) ? f.short(last(A)) : `${f.short(last(A))} and ${f.short(last(N))}`); t(s, ". "); }
   else if (A) { s = sent(); t(s, cap(the(A))); spark(s, A); t(s, " reached "); b(s, f.short(last(A))); t(s, ". "); }
   if (trio.length) { s = sent(); trio.forEach((q, k) => { t(s, k === 0 ? cap(the(q)) : k === trio.length - 1 ? ` and ${the(q)}` : `, ${the(q)}`); spark(s, q); if (k === 0) t(s, " stood at "); b(s, f.short(last(q))); }); t(s, "."); }
-  wrap.append("div").style("font-size", "11px").style("line-height", "1.4").style("color", "var(--muted)").style("margin-top", "10px").text(`Each word-sized line runs ${y0} to ${y1} on the same scale, ${f.short(dom[0])} to ${f.short(max)}.`);
+  wrap.append("div").style("font-size", narrow ? "12px" : "11px").style("line-height", "1.4").style("color", "var(--muted)").style("margin-top", "10px").text(`Each word-sized line runs ${y0} to ${y1} on the same scale, ${f.short(dom[0])} to ${f.short(max)}.`);
   ctx.play(sentences.length, (i) => { sentences.forEach((q, j) => q.style("opacity", j === i ? "1" : "0.3")); ctx.sound.chime(); ctx.detail({ label: `Sentence ${i + 1} of ${sentences.length}`, value: (sentences[i].node() as HTMLElement).textContent ?? "" }); }, sentences.map((_q, i) => `${i + 1}`));
   ctx.onEnter(() => sparks.forEach((sv, i) => { const p = sv.select<SVGPathElement>("path.sl"), n = p.node()!.getTotalLength();
     p.attr("stroke-dasharray", `${n} ${n}`).attr("stroke-dashoffset", n).transition().delay(i * 220).duration(dur(ctx, 700)).ease(d3.easeCubicOut).attr("stroke-dashoffset", 0).on("end", () => { p.attr("stroke-dasharray", null); ctx.sound.plink(1 + i); });

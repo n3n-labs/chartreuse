@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, fillRow } from "../../../lib/kit";
 
 type Ep = { type: string; start: string; end: string; seasons: number; peak: number; ongoing: boolean };
 type Data = { last: string; episodes: Ep[] };
@@ -15,17 +15,18 @@ const render: ChartRender = (ctx) => {
   const f = num(ctx, "peak"), fs = num(ctx, "seasons"), sg = (v: number) => `${v > 0 ? "+" : ""}${f.short(v)}`;
   // the timeline starts at a hinted month (1990 in the example) or January of the first episode's year
   const from = P(hint<string>(ctx, "start") ?? "") ?? d3.utcYear.floor(d3.min(eps, (e) => e.a)!);
-  const R = Math.max(100, 40 + 6.2 * d3.max(eps, (e) => `${sg(e.peak)}${e.ongoing ? " so far" : ""}`.length)!);
-  const rowH = 19, T = 42, L = 74, H = T + eps.length * rowH + 30, W = 600, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, rows fill the height, the share of time on its own line, a year every decade
+  const R = narrow ? Math.max(60, 44 + 6.6 * d3.max(eps, (e) => `${sg(e.peak)}${e.ongoing ? " so far" : ""}`.length)!) : Math.max(100, 40 + 6.2 * d3.max(eps, (e) => `${sg(e.peak)}${e.ongoing ? " so far" : ""}`.length)!);
+  const T = narrow ? 56 : 42, rowH = narrow ? fillRow(ctx, 340, eps.length, T + 30, 22, 34) : 19, L = narrow ? 56 : 74, H = T + eps.length * rowH + 30, W = narrow ? 340 : 600, g = ctx.svg(W, H);
   const x = d3.scaleUtc().domain([from, d3.utcMonth.offset(P(last)!, 6)]).range([L, W - R]);
   const col = (e: { k: number }) => tInk(e.k);
   // key and share of time
   const months = d3.sum(eps, (e) => d3.utcMonth.count(e.a, e.b)), total = d3.utcMonth.count(from, d3.utcMonth.offset(P(last)!, 1));
-  const key = g.append("g").attr("transform", `translate(${L},14)`);
-  types.map((t, k) => ({ k, t: hint<string>(ctx, t) ? `${t} (${hint<string>(ctx, t)})` : t })).forEach((k, i) => { key.append("rect").attr("x", i * 120).attr("y", -9).attr("width", 12).attr("height", 10).attr("rx", 3).style("fill", col(k)); key.append("text").attr("class", "lab").attr("x", i * 120 + 17).style("font-size", "11px").text(k.t); });
-  key.append("text").attr("class", "v").attr("x", W - L - 8).attr("text-anchor", "end").style("font-size", "11px").style("font-weight", 700).text(`${months} of ${total} months since ${from.getUTCFullYear()} in an episode`);
+  const key = g.append("g").attr("transform", `translate(${narrow ? 6 : L},14)`);
+  types.map((t, k) => ({ k, t: hint<string>(ctx, t) ? `${t} (${hint<string>(ctx, t)})` : t })).forEach((k, i) => { key.append("rect").attr("x", i * (narrow ? 150 : 120)).attr("y", -9).attr("width", 12).attr("height", 10).attr("rx", 3).style("fill", col(k)); key.append("text").attr("class", "lab").attr("x", i * (narrow ? 150 : 120) + 17).style("font-size", "11px").text(k.t); });
+  key.append("text").attr("class", "v").attr("x", narrow ? 0 : W - L - 8).attr("y", narrow ? 20 : 0).attr("text-anchor", narrow ? "start" : "end").style("font-size", "11px").style("font-weight", 700).text(narrow ? `${months} of ${total} months in an episode` : `${months} of ${total} months since ${from.getUTCFullYear()} in an episode`);
   // years down the page
-  const yrs = d3.utcYear.range(from, x.domain()[1]).filter((t) => t.getUTCFullYear() % 5 === 0);
+  const yrs = d3.utcYear.range(from, x.domain()[1]).filter((t) => t.getUTCFullYear() % (narrow ? 10 : 5) === 0);
   g.append("g").selectAll("line").data(yrs).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", T - 6).attr("y2", H - 26).style("stroke", "var(--grid)");
   g.append("g").selectAll("text").data(yrs).join("text").attr("class", "v").attr("x", (t) => x(t)).attr("y", H - 10).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((t) => `${t.getUTCFullYear()}`);
   const rows = g.selectAll("g.r").data(eps).join("g").attr("class", "r").attr("transform", (e) => `translate(0,${T + e.i * rowH})`);

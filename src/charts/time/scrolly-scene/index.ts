@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num } from "../../../lib/kit";
+import { bind, axisX, dur, num, fillH } from "../../../lib/kit";
 
 type Row = { year: number; objects: number };
 type Scene = { from: number; to: number; max: number; head: string; text: string };
@@ -26,7 +26,8 @@ const render: ChartRender = (ctx) => {
     { from: brk.year, to: (big ?? last).year, max: topMax, head: "The scale breaks", text: big ? `From ${brk.year} the values outgrow the old scale; ${big.year} is the first year past ${f.short(bigAt)} (${f.short(big.objects)}).` : `From ${brk.year} the values outgrow the old scale.` },
     { from: first.year, to: last.year, max: topMax, head: `${last.year}: ${f.short(last.objects)}`, text: n > 1 ? `More than the first ${n} years put together (${first.year}–${d[n - 1].year}).` : `The latest year, ${f(last.objects)}.` },
   ];
-  const W = 600, H = 300, L = 46, R = 14, T = 16, B = 28, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, one caption at a time with Previous / Next instead of a scroll box
+  const W = narrow ? 340 : 600, H = narrow ? Math.max(260, fillH(ctx, 340, 410, 640) - 150) : 300, L = narrow ? 40 : 46, R = 14, T = 16, B = 28, g = ctx.svg(W, H);
   const x = d3.scaleBand<number>().domain(d.map((r) => r.year)).range([L, W - R]).padding(0.15);
   const y = d3.scaleLinear().domain([0, topMax]).range([H - B, T]);
   const yAxis = g.append("g").attr("class", "gridl").attr("transform", `translate(${L},0)`);
@@ -39,16 +40,16 @@ const render: ChartRender = (ctx) => {
   const clipNote = g.append("text").attr("class", "lab").attr("x", W - R).attr("y", T + 4).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)");
   // the caption column: scroll it to move the scene
   const box = document.createElement("div");
-  box.style.cssText = "height:150px;overflow-y:auto;scroll-snap-type:y mandatory;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:8px;padding:0 4px;overscroll-behavior:contain";
+  box.style.cssText = narrow ? "border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:8px;padding:0 4px" : "height:150px;overflow-y:auto;scroll-snap-type:y mandatory;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:8px;padding:0 4px;overscroll-behavior:contain";
   const cards = scenes.map((s, i) => { const c = document.createElement("div");
-    c.style.cssText = "min-height:146px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:8px 4px;transition:opacity .3s";
-    c.innerHTML = `<span style="font:600 11px var(--f-mono);color:var(--muted)">${i + 1} / ${scenes.length}${i < scenes.length - 1 ? " · scroll ↓" : ""}</span><b style="font:700 20px var(--f-display);color:var(--fg)">${s.head}</b><span style="font-size:14px;color:var(--fg-2)">${s.text}</span>`;
+    c.style.cssText = narrow ? "display:flex;flex-direction:column;gap:4px;padding:8px 4px" : "min-height:146px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:8px 4px;transition:opacity .3s";
+    c.innerHTML = `<span style="font:600 11px var(--f-mono);color:var(--muted)">${i + 1} / ${scenes.length}${narrow ? "" : i < scenes.length - 1 ? " · scroll ↓" : ""}</span><b style="font:700 20px var(--f-display);color:var(--fg)">${s.head}</b><span style="font-size:14px;color:var(--fg-2)">${s.text}</span>`;
     box.appendChild(c); return c; });
   ctx.el.appendChild(box);
   let cur = -1;
   const show = (i: number, quiet = false) => {
     if (i === cur) return; const s = scenes[i], prevMax = y.domain()[1]; cur = i;
-    cards.forEach((c, j) => (c.style.opacity = j === i ? "1" : "0.3"));
+    cards.forEach((c, j) => (narrow ? (c.style.display = j === i ? "flex" : "none") : (c.style.opacity = j === i ? "1" : "0.3")));
     y.domain([0, s.max]); const t = dur(ctx, 800);
     if (prevMax !== s.max) { drawAxis(t); if (!quiet) ctx.sound.whoosh(); } else if (!quiet) ctx.sound.tick();
     bars.transition().duration(t).ease(d3.easeCubicInOut).attr("y", (r) => y(Math.min(r.objects, s.max))).attr("height", (r) => y(0) - y(Math.min(r.objects, s.max)))
@@ -58,9 +59,9 @@ const render: ChartRender = (ctx) => {
     ctx.detail({ label: s.head, value: s.text });
   };
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) show(cards.indexOf(e.target as HTMLDivElement)); }), { root: box, threshold: 0.6 });
-  cards.forEach((c) => io.observe(c));
+  if (narrow) { ctx.button("‹ Previous", () => show((cur + scenes.length - 1) % scenes.length)); ctx.button("Next ›", () => show((cur + 1) % scenes.length)); } else cards.forEach((c) => io.observe(c));
   show(0, true); ctx.detail(null);
-  ctx.play(scenes.length, (i) => { box.scrollTo({ top: cards[i].offsetTop - box.offsetTop, behavior: ctx.reduced ? "auto" : "smooth" }); show(i, true); }, scenes.map((s) => s.head));
+  ctx.play(scenes.length, (i) => { if (!narrow) box.scrollTo({ top: cards[i].offsetTop - box.offsetTop, behavior: ctx.reduced ? "auto" : "smooth" }); show(i, true); }, scenes.map((s) => s.head));
   ctx.onEnter(() => { bars.attr("height", 0).attr("y", y(0)).transition().duration(dur(ctx, 600)).delay((_r, i) => i * 8).attr("y", (r) => y(Math.min(r.objects, y.domain()[1]))).attr("height", (r) => y(0) - y(Math.min(r.objects, y.domain()[1]))); });
   return () => io.disconnect();
 };

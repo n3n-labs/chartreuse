@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { axisX, gridY, dur, num, domainFor } from "../../../lib/kit";
+import { axisX, gridY, dur, num, domainFor, fillH } from "../../../lib/kit";
 
 type Data = { start: string; record: { low: { date: string; extent: number }; high: { date: string; extent: number } }; points: [number, number][] };
 
@@ -10,7 +10,8 @@ const render: ChartRender = (ctx) => {
   const d = points.map(([k, v]) => ({ t: new Date(t0 + k * 864e5), v }));
   const f = num(ctx, "points[][1]"), yd = domainFor(ctx, [...d.map((p) => p.v), record.low.extent, record.high.extent], "points[][1]", { zero: false });
   const L = Math.max(34, 10 + 6 * d3.max(d3.scaleLinear().domain(yd).ticks(5), (v) => f.short(v).length)!);
-  const W = 600, R = 14, T = 20, mainH = 250, gap = 44, ctxH = 64, H = T + mainH + gap + ctxH + 24, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, the main plot fills the height, short dates and notes
+  const W = narrow ? 340 : 600, R = narrow ? 10 : 14, T = 20, gap = 44, ctxH = narrow ? 56 : 64, mainH = narrow ? fillH(ctx, 340, 400) - T - gap - ctxH - 24 : 250, H = T + mainH + gap + ctxH + 24, g = ctx.svg(W, H);
   const full = d3.extent(d, (p) => p.t) as [Date, Date];
   const x = d3.scaleUtc().domain(full).range([L, W - R]), x2 = d3.scaleUtc().domain(full).range([L, W - R]);
   const y = d3.scaleLinear().domain(yd).range([T + mainH, T]), y2 = d3.scaleLinear().domain(yd).range([T + mainH + gap + ctxH, T + mainH + gap]);
@@ -26,20 +27,20 @@ const render: ChartRender = (ctx) => {
   const lowT = new Date(record.low.date + "T00:00:00Z");
   const lowG = main.append("g");
   lowG.append("circle").attr("r", 5).style("fill", ctx.ink(1)).style("stroke", "var(--surface)").attr("stroke-width", 2);
-  const lowL = lowG.append("text").attr("class", "lab").style("font-size", "11px").style("font-weight", 700).text(`Record low: ${f.short(record.low.extent)} on ${d3.utcFormat("%-d %b %Y")(lowT)}`);
+  const lowL = lowG.append("text").attr("class", "lab").style("font-size", "11px").style("font-weight", 700).text(narrow ? `Low: ${f.short(record.low.extent)}, ${d3.utcFormat("%-d %b %Y")(lowT)}` : `Record low: ${f.short(record.low.extent)} on ${d3.utcFormat("%-d %b %Y")(lowT)}`);
   // context strip with the brush
   const cg = g.append("g");
   cg.append("path").attr("d", d3.area<(typeof d)[number]>().x((p) => x2(p.t)).y0(y2(yd[0])).y1((p) => y2(p.v))(d)).style("fill", ctx.ink(0)).style("opacity", 0.35);
   cg.append("circle").attr("cx", x2(lowT)).attr("cy", y2(record.low.extent)).attr("r", 3).style("fill", ctx.ink(1));
   axisX(cg, x2, T + mainH + gap + ctxH + 4, 8, d3.utcFormat("%Y") as any);
-  g.append("text").attr("x", L).attr("y", T + mainH + gap - 8).style("font-size", "10px").text("Drag across this strip to zoom; drag the window to pan");
+  g.append("text").attr("x", L).attr("y", T + mainH + gap - 8).style("font-size", "10px").text(narrow ? "Drag the strip to zoom" : "Drag across this strip to zoom; drag the window to pan");
   const redraw = (t = 0) => {
     xa.selectAll("*").remove();
     const span = +x.domain()[1] - +x.domain()[0];
-    axisX(xa, x, T + mainH + 4, 6, (span < 4e10 ? d3.utcFormat("%b %Y") : d3.utcFormat("%Y")) as any);
+    axisX(xa, x, T + mainH + 4, 6, (span < 4e10 ? d3.utcFormat(narrow ? "%b ’%y" : "%b %Y") : d3.utcFormat("%Y")) as any);
     path.transition().duration(t).attr("d", line(d));
     lowG.transition().duration(t).attr("transform", `translate(${x(lowT)},${y(record.low.extent)})`);
-    const right = x(lowT) > W - 220; lowL.attr("x", right ? -10 : 10).attr("y", 18).attr("text-anchor", right ? "end" : "start");
+    const right = x(lowT) > W - (narrow ? 150 : 220); lowG.style("opacity", x(lowT) >= L && x(lowT) <= W - R ? 1 : 0); lowL.attr("x", right ? -10 : 10).attr("y", 18).attr("text-anchor", right ? "end" : "start");
   };
   const brush = d3.brushX().extent([[L, T + mainH + gap], [W - R, T + mainH + gap + ctxH]])
     .on("brush end", (e: d3.D3BrushEvent<unknown>) => { if (!e.sourceEvent && e.type === "brush") return; const s = (e.selection as [number, number] | null) ?? [L, W - R];

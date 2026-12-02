@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { dur, num } from "../../../lib/kit";
+import { dur, num, fillH } from "../../../lib/kit";
 
 type Data = { start: number; months: (number | null)[][] };
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -9,7 +9,8 @@ const LONG = ["January", "February", "March", "April", "May", "June", "July", "A
 const render: ChartRender = (ctx) => {
   const { start, months } = ctx.data as Data;
   const f = num(ctx, "months"), sg = (v: number) => (v > 0 ? "+" : "");
-  const W = 600, H = 620, cx = W / 2, cy = 292, r0 = 46, r1 = 248, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide spiral, the unit word dropped from the centre, short notes
+  const W = narrow ? 340 : 600, r0 = narrow ? 40 : 46, r1 = narrow ? 140 : 248, cy = narrow ? r1 + 28 : 292, H = narrow ? Math.max(cy + r1 + 84, fillH(ctx, 340, 0, 660)) : 620, cx = W / 2, g = ctx.svg(W, H);
   // one cell per month, in order; its colour is how far it sits from the 12-month average centred on it
   const flat = months.flatMap((yr, y) => yr.map((v, m) => ({ y, m, year: start + y, v, k: y * 12 + m })));
   const val = (k: number) => flat[k]?.v ?? null;
@@ -30,7 +31,7 @@ const render: ChartRender = (ctx) => {
   const rest = (c: (typeof cells)[number]) => (c.dev == null ? 0.3 : op(Math.abs(c.dev)));
   // month spokes and names
   g.append("g").selectAll("line").data(d3.range(12)).join("line").attr("x1", (m) => cx + Math.cos(ang(m)) * r0).attr("y1", (m) => cy + Math.sin(ang(m)) * r0).attr("x2", (m) => cx + Math.cos(ang(m)) * (r1 + 8)).attr("y2", (m) => cy + Math.sin(ang(m)) * (r1 + 8)).style("stroke", "var(--grid)");
-  g.append("g").selectAll("text").data(d3.range(12)).join("text").attr("class", "lab").attr("x", (m) => cx + Math.cos(ang(m + 0.5)) * (r1 + 20)).attr("y", (m) => cy + Math.sin(ang(m + 0.5)) * (r1 + 20) + 4).attr("text-anchor", "middle").style("font-size", "11px").text((m) => MON[m]);
+  g.append("g").selectAll("text").data(d3.range(12)).join("text").attr("class", "lab").attr("x", (m) => cx + Math.cos(ang(m + 0.5)) * (r1 + (narrow ? 16 : 20))).attr("y", (m) => cy + Math.sin(ang(m + 0.5)) * (r1 + (narrow ? 16 : 20)) + 4).attr("text-anchor", "middle").style("font-size", "11px").text((m) => MON[m]);
   const paths = g.append("g").selectAll("path").data(cells).join("path").attr("d", cell).style("fill", (c) => (c.dev == null ? ctx.rest : c.dev > 0 ? ctx.ink(1) : ctx.ink(0))).style("opacity", rest);
   // which month is highest and lowest against its running average, on average (computed)
   const byM = d3.range(12).map((m) => d3.mean(cells.filter((c) => c.m === m && c.dev != null), (c) => c.dev!)!);
@@ -39,11 +40,11 @@ const render: ChartRender = (ctx) => {
   g.append("g").selectAll("text").data(months.map((_v, y) => start + y).filter((yr) => yr % 10 === 0)).join("text").attr("class", "v").attr("x", cx + 4).attr("y", (yr) => cy - rad(yr - start, 0) - 1)
     .style("font-size", "9px").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3px").style("pointer-events", "none").text((yr) => `${yr}`);
   const first = cells[0], last = cells[cells.length - 1];
-  g.append("text").attr("class", "big").attr("x", cx).attr("y", cy + 2).attr("text-anchor", "middle").style("font-size", "17px").text(`${f.short(first.v)}→${f.short(last.v)}`);
-  if (f.word) g.append("text").attr("x", cx).attr("y", cy + 15).attr("text-anchor", "middle").style("font-size", "9px").text(f.word);
-  g.append("text").attr("class", "lab").attr("x", 12).attr("y", H - 46).style("font-size", "11px").text(`Orange: above the running average, highest in ${LONG[hi]} on average.`);
-  g.append("text").attr("class", "lab").attr("x", 12).attr("y", H - 30).style("font-size", "11px").text(`Blue: below it, lowest in ${LONG[lo]} on average.`);
-  g.append("text").attr("x", 12).attr("y", H - 12).style("font-size", "10px").text(`Rings run from ${start} at the centre to ${last.year} at the edge; the level ${last.v >= first.v ? "rose" : "fell"} from ${f.short(first.v)} to ${f(last.v)}.`);
+  g.append("text").attr("class", "big").attr("x", cx).attr("y", cy + 2).attr("text-anchor", "middle").style("font-size", narrow ? "14px" : "17px").text(`${f.short(first.v)}→${f.short(last.v)}`);
+  if (f.word && !narrow) g.append("text").attr("x", cx).attr("y", cy + 15).attr("text-anchor", "middle").style("font-size", "9px").text(f.word);
+  g.append("text").attr("class", "lab").attr("x", 12).attr("y", H - 46).style("font-size", "11px").text(narrow ? `Orange: above the running average, peak ${MON[hi]}` : `Orange: above the running average, highest in ${LONG[hi]} on average.`);
+  g.append("text").attr("class", "lab").attr("x", 12).attr("y", H - 30).style("font-size", "11px").text(narrow ? `Blue: below it, lowest in ${MON[lo]}` : `Blue: below it, lowest in ${LONG[lo]} on average.`);
+  g.append("text").attr("x", 12).attr("y", H - 12).style("font-size", "10px").text(narrow ? `${start} at the centre, ${last.year} at the edge` : `Rings run from ${start} at the centre to ${last.year} at the edge; the level ${last.v >= first.v ? "rose" : "fell"} from ${f.short(first.v)} to ${f(last.v)}.`);
   // hover: find the cell under the pointer from its angle and radius
   const ring = g.append("path").style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 1.5).style("pointer-events", "none");
   let curK = -1;
