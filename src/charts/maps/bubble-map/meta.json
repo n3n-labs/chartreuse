@@ -17,6 +17,7 @@
     "hundreds of points overlap (use a hexbin or density)",
     "readers need exact values (use sorted bars)"
   ],
+  "hints": { "callouts": [{ "match": "Kamchatka Peninsula", "label": "Kamchatka" }, { "match": "Mandalay", "label": "Myanmar" }] },
   "fields": [
     {
       "name": "place",

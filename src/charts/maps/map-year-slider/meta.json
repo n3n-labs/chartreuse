@@ -17,6 +17,7 @@
     "exact trends per country (use a line chart)",
     "still images or print"
   ],
+  "hints": { "mark": 20 },
   "fields": [
     {
       "name": "years",

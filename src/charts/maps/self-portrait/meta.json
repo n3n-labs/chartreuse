@@ -9,6 +9,7 @@
   "howToRead": "Each column is one day and runs from midnight at the top to midnight at the bottom; ring size is magnitude, colour is depth. Turn the card over for the key.",
   "useWhen": ["a personal or small dataset of events over days or weeks", "the texture of the data matters more than exact values", "a warm, handmade tone suits the story (newsletters, posts, talks)"],
   "avoidWhen": ["readers must compare values precisely", "more than about a thousand marks", "a formal report needs a conventional chart"],
+  "hints": { "filled": 5, "depthBands": [70, 300] },
   "fields": [
     { "name": "generated", "type": "date", "description": "when the USGS feed was produced; the week ends here" },
     { "name": "quakes[].time", "type": "date", "description": "the quake's time, UTC" },

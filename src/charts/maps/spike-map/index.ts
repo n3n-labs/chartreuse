@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature, mesh } from "topojson-client";
 import us from "us-atlas/states-albers-10m.json";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type City = { city: string; st: string; p2025: number; p2020: number; lat: number; lon: number };
 
@@ -19,8 +19,9 @@ const render: ChartRender = (ctx) => {
   const spike = (c: { x: number; y: number; p2025: number }, s = 1) => `M${c.x - w},${c.y}L${c.x},${c.y - h(c.p2025) * s}L${c.x + w},${c.y}`;
   const sp = g.append("g").selectAll("path").data(cities).join("path").attr("d", (c) => spike(c))
     .style("fill", (c) => (c.grew ? ctx.ink(0) : ctx.ink(3))).style("fill-opacity", 0.4).style("stroke", (c) => (c.grew ? ctx.ink(0) : ctx.ink(3))).attr("stroke-width", 0.8).attr("stroke-linejoin", "round");
+  const f = num(ctx, "p2025");
   const pct = (c: City) => ((c.p2025 / c.p2020 - 1) * 100);
-  const info = (c: City) => ({ label: `${c.city}, ${c.st}`, value: `${ctx.fmt(c.p2025)} people in 2025`, note: `${pct(c) >= 0 ? "+" : ""}${pct(c).toFixed(1)}% since the 2020 census` });
+  const info = (c: City) => ({ label: `${c.city}, ${c.st}`, value: f(c.p2025), note: `${pct(c) >= 0 ? "+" : ""}${pct(c).toFixed(1)}% from ${f.short(c.p2020)}` });
   bind(ctx, sp, info, (c) => (c.grew ? 4 : 1));
   sp.on("pointerenter.lift", function () { d3.select(this).style("fill-opacity", 0.9).raise(); }).on("pointerleave.lift", function () { d3.select(this).style("fill-opacity", 0.4); });
   // the five tallest, named at their tips

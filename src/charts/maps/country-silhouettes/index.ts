@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-50m.json";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Row = { id: string; name: string; t: number };
 type Data = { world: number; rows: Row[] };
@@ -14,6 +14,7 @@ const render: ChartRender = (ctx) => {
   const items = D.rows.map((r, i) => { const f: any = feats.get(r.id), [lon, lat] = d3.geoCentroid(f);
     const proj = d3.geoAzimuthalEqualArea().rotate([-lon, -lat]).scale(100).translate([0, 0]), a100 = d3.geoPath(proj).area(f);
     return { ...r, i, f, proj, a100, land: d3.geoArea(f) }; });
+  const f = num(ctx, "t");
   let by: "coffee" | "land" = "coffee";
   // one px² per tonne (or per km² of land) for every shape, as large as it can be while every shape still fits its cell
   const target = () => { const v = (x: (typeof items)[number]) => (by === "coffee" ? x.t : x.land);
@@ -29,12 +30,12 @@ const render: ChartRender = (ctx) => {
   draw();
   cell.append("text").attr("class", "lab").attr("x", (CW - 6) / 2).attr("y", CH + 14).attr("text-anchor", "middle").style("font-size", "12px").style("font-weight", 700).text((d) => d.name);
   const val = cell.append("text").attr("class", "v").attr("x", (CW - 6) / 2).attr("y", CH + 29).attr("text-anchor", "middle").style("font-size", "10.5px");
-  const label = () => val.text((d) => (by === "coffee" ? `${(d.t / 1e6).toFixed(2)} Mt · ${(d.t / D.world * 100).toFixed(0)}%` : `${d3.format(",")(Math.round(d.land * 6371 ** 2 / 1000) * 1000)} km²`));
+  const label = () => val.text((d) => (by === "coffee" ? f(d.t) : `${d3.format(",")(Math.round(d.land * 6371 ** 2 / 1000) * 1000)} km²`));
   label();
-  const info = (d: (typeof items)[number]) => ({ label: d.name, value: `${d3.format(",")(Math.round(d.t))} tonnes of green coffee`, note: `${(d.t / D.world * 100).toFixed(1)}% of the world's 2023 harvest` });
+  const info = (d: (typeof items)[number]) => ({ label: d.name, value: f(d.t), note: D.world ? `${(d.t / D.world * 100).toFixed(1)} in every 100 of the world's ${f(D.world)}` : "" });
   bind(ctx, cell, info, (d) => d.i % 6);
   const set = (m: typeof by) => { by = m; draw(dur(ctx, 800)); label(); ctx.sound.whoosh(); };
-  const b1 = ctx.button("Sized by coffee", (b) => { set("coffee"); b.setAttribute("aria-pressed", "true"); b2.setAttribute("aria-pressed", "false"); }, true);
+  const b1 = ctx.button(`Sized by ${f.word || "value"}`, (b) => { set("coffee"); b.setAttribute("aria-pressed", "true"); b2.setAttribute("aria-pressed", "false"); }, true);
   const b2 = ctx.button("Sized by land", (b) => { set("land"); b.setAttribute("aria-pressed", "true"); b1.setAttribute("aria-pressed", "false"); }, false);
   ctx.play(items.length, (i) => { cell.style("opacity", (_d, j) => (j === i ? 1 : 0.35)); ctx.detail(info(items[i])); }, items.map((d) => d.name));
   ctx.onEnter(() => {
