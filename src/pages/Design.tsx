@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import md from "../../docs/design-language.md?raw";
 import "./themes.css";
+import { SoundDemo } from "../components/SoundDemo";
 
 // The design language, from the same file agents read (docs/design-language.md), plus a live strip of the current inks.
 const inline = (s: string): ReactNode[] => s.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).map((p, i) =>
@@ -33,6 +34,7 @@ export function Design() {
         <figure><svg width="44" height="56" viewBox="0 0 44 56" aria-hidden="true"><rect x="4" y="4" width="36" height="34" rx="6" fill="var(--rest)" /></svg><figcaption>rest</figcaption></figure>
         <p className="cr-note" style={{ flexBasis: "100%" }}>Fills use the ink; the line and dot under each use its line shade automatically. Change the look on <Link to="/themes">Themes</Link>.</p>
       </div>
+      <SoundDemo />
       <article className="cr-design">{render(md.split("\n").slice(md.split("\n").indexOf(intro) + 1).join("\n"))}</article>
     </main>
   );

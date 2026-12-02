@@ -140,7 +140,7 @@ function guidePage(all: Meta[]): Page {
 <h2 class="sec">5. Render it</h2><p>Chartreuse records a chart's motion frame by frame in a headless browser and joins the frames into an MP4 on your own machine:</p>
 <pre><code>npx chartreuse add bar-race
 npx chartreuse render bar-race --data rows.csv --format mp4 --size 1080x1920 --theme theme.css</code></pre>
-<p>The MP4 is silent; add voice and music in your editor. Free renders carry a small "Made with Chartreuse" mark; Pro renders are clean. <code>--format png</code> gives a still of the final frame.</p>
+<p>The MP4 carries the chart's own sounds (the same synthesised set the site plays, in the --tone's set; <code>--silent</code> for none); add voice and music in your editor. Free renders carry a small "Made with Chartreuse" mark; Pro renders are clean. <code>--format png</code> gives a still of the final frame.</p>
 <h2 class="sec">Charts that work well in video</h2><ul>${good.map(chartItem).join("")}</ul>
 <h2 class="sec">Other ways to do it</h2><ul><li><b>Remotion</b>: write the whole video in React, charts included. The better pick when the chart is one part of a longer programmatic video you already build in Remotion.</li>
 <li><b>Flourish</b>: a hosted editor with a bar chart race and story templates; record the screen or use its export. The better pick if you don't want to touch code.</li>

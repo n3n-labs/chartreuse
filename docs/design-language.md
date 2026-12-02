@@ -33,8 +33,11 @@ The rules every Chartreuse theme keeps, for people and for agents. A theme chang
 
 ## Sound
 
-- **Off until the viewer turns it on.** Sound is synthesised in the browser and silent by default.
-- Once on, it marks moments, not frames: a soft pop on a mark, a tick on a step, a chime on a toggle.
+- **Off until the viewer turns it on.** Sound is synthesised in code (Web Audio, no audio files) and silent by default. Videos from `chartreuse render` carry the same sounds (`--silent` for none).
+- **Roles, not noises.** Charts say what happened and the theme decides how it sounds: `appear` (a chart or group comes in), `highlight` (a mark is picked), `step` (a Play step, a slider), `land(intensity)` (something lands or collides; impact speed sets pitch and loudness), `reveal` (a hidden layer is shown), `done` (the motion finished, a toggle was set), plus `play(values)` (a series as notes) and `speak` (read aloud; never in videos). The old names map onto them: whoosh → appear, pop → highlight, tick → step, plink → land, chime → done.
+- **Three sets, following the look.** **Soft** is paper and wood: marimba and woodblock tones, a soft pencil scratch when a chart appears, a paper flick for a reveal. **Bold** is glass and click: crisp short clicks and glassy bell chimes. **Quiet** (the ink theme) plays fewer, lower, softer sounds: no appear or reveal, and only the firmer landings. The set follows `data-tone` on `<html>` at play time; a theme can choose one with `--sound-theme: soft|bold|quiet`.
+- **One sound per meaningful event, never per frame.** Repeats are throttled per role, and bursts of landings are capped (at most five in 200 ms), so a hundred balls patter instead of roar.
+- **Gentle and even.** Every sound is trimmed to the same peak for its role (big moments about -15 dBFS, a mark -16, a step -21), through a soft limiter, so nothing jumps out or clips. Videos are levelled to about -18 LUFS with peaks under -1.5 dBFS.
 
 ## Interaction
 
