@@ -1,13 +1,16 @@
 import * as d3 from "d3";
 import type { Ctx } from "./types";
 import { fieldFmt, niceDomain, fieldOf, type NumFmt, type NumberFormat } from "./fmt";
+import { react } from "./feel";
+export { impact, trails, spinner, settleInto, springEase, springOf } from "./feel"; // feel for physics charts (src/lib/feel.ts)
 
 // Shared behaviour, so every chart feels the same: one way to hover, one legend, one axis style.
 
-/** Hover or tap a mark: tooltip, the detail strip, a soft pop. `i` picks the pop's pitch. */
+/** Hover or tap a mark: tooltip, the detail strip, a soft pop, and the feel's spring (lean, ripple, jelly squish). `i` picks the pop's pitch. */
 export function bind<E extends d3.BaseType, D>(ctx: Ctx, sel: d3.Selection<E, D, any, any>, info: (d: D) => { label: string; value: string; note?: string }, i: (d: D) => number = () => 0) {
   const show = (e: Event, d: D) => { const x = info(d); ctx.tip.show(`${x.label}<br><b>${x.value}</b>${x.note ? `<br>${x.note}` : ""}`, e); ctx.detail(x); ctx.sound.pop(i(d)); };
   sel.style("cursor", "pointer").on("pointerenter", show).on("pointermove", (e: Event) => ctx.tip.move(e)).on("pointerleave", () => ctx.tip.hide()).on("click", show);
+  react(sel.nodes().filter(Boolean) as unknown as Element[]);
   return sel;
 }
 

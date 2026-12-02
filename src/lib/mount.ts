@@ -12,7 +12,7 @@ import { cite, citeText, type CiteSource } from "./cite";
 import { toTables, tableHtml } from "./table";
 import { sound } from "./sound";
 import type { ChartMeta, ChartRender, Detail } from "./types";
-import { applyLook, resolveLook, type Look, type ApplyOpts, type Physics, type PhysicsValues } from "./look"; // a Studio look: type, frame and motion (src/lib/look.ts)
+import { applyLook, resolveLook, type Look, type ApplyOpts, type Feel, type Physics, type PhysicsValues } from "./look"; // a Studio look: type, frame and motion (src/lib/look.ts)
 
 // autoplay (used by `chartreuse render`): step through the chart's Play steps by themselves, once, every `every` ms, starting
 // when `after` resolves (default: straight away); `onDone` runs after the last step. Charts without steps ignore it.
@@ -20,9 +20,9 @@ export type Autoplay = { after?: () => Promise<unknown>; every?: number; onDone?
 // height: the height the drawing may fill (a number, or a function called once the title is in place), passed to the chart as ctx.height
 // physics: physics settings over the look's (physics charts, meta.physics); onPhysics: told the chart's own starting values
 export type MountOptions = { meta: ChartMeta; data: unknown; title?: boolean; autoplay?: boolean | Autoplay; source?: CiteSource; look?: Look | object; lookOpts?: ApplyOpts; height?: number | (() => number);
-  physics?: Partial<Physics>; onPhysics?: (own: PhysicsValues) => void }; // look: a look.json (docs/look-format.md)
+  physics?: Partial<Physics>; onPhysics?: (own: PhysicsValues) => void; feel?: Partial<Feel> }; // look: a look.json (docs/look-format.md); feel: over the look's
 
-export function mount(el: HTMLElement, render: ChartRender, { meta, data, title = true, autoplay, source = meta.source, look, lookOpts, height, physics, onPhysics }: MountOptions): () => void {
+export function mount(el: HTMLElement, render: ChartRender, { meta, data, title = true, autoplay, source = meta.source, look, lookOpts, height, physics, onPhysics, feel }: MountOptions): () => void {
   el.innerHTML = ""; el.classList.add("cr-frame");
   if (meta.soundSet) document.documentElement.dataset.soundDefault = meta.soundSet; else delete document.documentElement.dataset.soundDefault; // the chart's own sound set, unless the page or theme picks one
   const h = (tag: string, cls: string, text = "") => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
@@ -55,10 +55,11 @@ export function mount(el: HTMLElement, render: ChartRender, { meta, data, title 
   };
   bar.append(tbtn);
   el.append(viz, table, credit, ctl, detail, bar);
-  let cleanup: void | (() => void); const lk = look ? applyLook(el, look, lookOpts) : null;
+  let cleanup: void | (() => void), stopFeel = () => {}; const lk = look ? applyLook(el, look, lookOpts) : null;
   try { const ctx = makeCtx(viz, ctl, meta, data, { setDetail, setPlay, height: typeof height === "function" ? height() : height,
-    physics: { ...(look ? resolveLook(look).physics : {}), ...(physics ?? {}) }, onPhysics }); ctx.onEnter(() => cr.play(viz)); cleanup = render(ctx); }
+    physics: { ...(look ? resolveLook(look).physics : {}), ...(physics ?? {}) }, onPhysics, feel: { ...(look ? resolveLook(look).feel : {}), ...(feel ?? {}) } });
+    stopFeel = (ctx as unknown as { _stop: () => void })._stop; ctx.onEnter(() => cr.play(viz)); cleanup = render(ctx); }
   catch (e) { viz.append(h("p", "cr-err", `This chart couldn't draw: ${(e as Error).message}`)); cr.play(); }
   lk?.scan();
-  return () => { lk?.stop(); clearInterval(timer); cr.destroy(); if (typeof cleanup === "function") cleanup(); el.innerHTML = ""; };
+  return () => { lk?.stop(); stopFeel(); clearInterval(timer); cr.destroy(); if (typeof cleanup === "function") cleanup(); el.innerHTML = ""; };
 }

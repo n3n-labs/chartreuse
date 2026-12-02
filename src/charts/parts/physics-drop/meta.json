@@ -3,7 +3,7 @@
   "name": "Physics drop",
   "family": "parts",
   "tier": "pro",
-  "physics": ["gravity", "restitution", "friction", "drag", "size", "seed"],
+  "physics": ["gravity", "restitution", "friction", "drag", "size", "seed", "spin", "trails"],
   "summary": "Use a physics drop to count things into groups: one ball per item falls into its group's bin, so the piles are the totals and every ball can be read.",
   "title": "Only 70 of 1,036 Nobel laureates have been women",
   "subtitle": "Nobel Prize laureates by prize, 1901–2026; one ball per award to a person or organisation",

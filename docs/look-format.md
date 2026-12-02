@@ -55,20 +55,34 @@ Every key is optional: a missing key takes its default, so a look file usually h
     "drag": null,               // air drag, 0-1; null: the chart's own
     "size": 1,                  // ball or particle size, 0.5-2, × the chart's own
     "count": 1,                 // how many balls or blocks, 0.25-2, × the chart's own (where the count isn't the data)
-    "seed": null                // a whole number; null: the chart's own. The same seed gives the same result
+    "seed": null,               // a whole number; null: the chart's own. The same seed gives the same result
+    "spin": 0,                  // 0-1: a stripe round each ball turns as it rolls; 0 off
+    "trails": 0                 // 0-1: a fading streak behind moving balls; 0 off
+  },
+  "feel": {                     // every chart (src/lib/feel.ts); see Feel below
+    "preset": "lively",         // calm | lively | toybox
+    "springiness": 0.5,         // 0-1: 0 the plain eases; above, transitions overshoot and settle on a spring (0.5 about 5%)
+    "wobble": 0.4,              // 0-1: hover lean and jiggle, the line wobble, the finishing pulse
+    "squash": 0.4               // 0-1: squash and stretch on pops, taps and impacts
   }
 }
 ```
 
 ## Physics
 
-Physics charts list the settings they read in `meta.physics` (galton-board: gravity, restitution, size, seed; physics-drop: gravity, restitution, friction, drag, size, seed; pile-up: all seven; others fewer). The Studio's Physics section shows only those, and a change re-runs the simulation; MCP `get_chart` lists them. A chart reads them with `ctx.physics({ seed, restitution, friction, drag })`, its own defaults in, the look's values out (plus `rand`, a random number generator seeded by `seed`); at the defaults it looks as it always did.
+Physics charts list the settings they read in `meta.physics` (galton-board: gravity, restitution, size, seed, spin, trails; physics-drop: gravity, restitution, friction, drag, size, seed, spin, trails; pile-up: all seven; others fewer). The Studio's Physics section shows only those, and a change re-runs the simulation; MCP `get_chart` lists them. A chart reads them with `ctx.physics({ seed, restitution, friction, drag })`, its own defaults in, the look's values out (plus `rand`, a random number generator seeded by `seed`); at the defaults it looks as it always did.
 
 ```bash
 npx chartreuse render galton-board --physics gravity=2 --physics restitution=0.8 --format mp4
 ```
 
 `--physics key=value` is repeatable, goes over the look's `physics`, and takes `own` to go back to the chart's own value. Renders run on a fixed clock with seeded randomness, so the same settings and seed give the same video.
+
+## Feel
+
+How marks move and react, on every chart: entries, updates and highlights run on a spring (bars overshoot a little and settle, dots pop with squash and stretch, lines draw on and wobble once), entering marks follow each other in a short domino with a soft click as each lands, hover leans and swells a mark with a ripple through its neighbours, a tap squishes it, and a soft pulse runs across the marks when the chart finishes. On physics charts, once the drop has settled you can grab and fling a ball, the balls bump and squash, double-tap (or shake the phone) to shake the chart, and everything springs back into its exact place; physics-drop's balls lock into their packed places after the drop.
+
+Presets: **Calm** (all 0: the plain eases, as before), **Lively** (the default), **Toy box** (bouncy rubber balls: it also sets `physics` restitution 0.92, friction 0.01, drag 0.003, spin 0.7, trails 0.5, and colours balls that encode nothing else in the theme's inks). Reduced motion always gets Calm. `mount(el, render, { meta, data, feel: { preset: "calm", springiness: 0, wobble: 0, squash: 0 } })` sets it without a look.
 
 Fonts (Google Fonts, loaded only when chosen): display and body: Inter, Hanken Grotesk, Geist, Space Grotesk, DM Sans, Manrope, Archivo, IBM Plex Sans, Source Serif 4; display only: Fraunces, Playfair Display; hand: Shantell Sans, Caveat, Patrick Hand.
 

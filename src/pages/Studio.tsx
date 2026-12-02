@@ -7,6 +7,7 @@ import { applyLook, decodeLook, defaultLook, encodeLook, fitToFrame, lookDiff, p
   DEFAULT_LOOK, FONTS, PATTERNS, RENDER_DPR, SIZES, SOUND_THEMES, WEIGHTS, type Look, type LookHandle } from "../lib/look";
 import { PHYSICS, type PhysicsKey, type PhysicsValues } from "../lib/look";
 import { SOUND_LEVELS } from "../lib/look";
+import { FEEL, FEELS, setFeel, type FeelName } from "../lib/look";
 import { estimate, sizeWarning, videoSeconds } from "../../cli/estimate.mjs";
 import { parseRows, toCsv, type Parsed } from "../lib/rows";
 import { PRESETS, getLook as getSiteLook, setLook as setSiteLook } from "../lib/themeswitch";
@@ -113,7 +114,7 @@ export function Studio() {
 
   const usePaste = async () => { const m = await loadChart(meta.id); const p = parseRows(paste, meta, m?.data); setParsed(p); if (!p.errors.length) { setMine(p.data); setNonce((n) => n + 1); sound.chime(); } };
   const clearData = () => { setMine(null); setParsed(null); setPaste(""); if (!look.frame.citation) edit((l) => { l.frame.citation = true; }); setNonce((n) => n + 1); };
-  const reset = (group: "look" | "text" | "frame" | "motion") => edit((l) => { const d = defaultLook();
+  const reset = (group: "look" | "text" | "frame" | "motion" | "feel") => edit((l) => { const d = defaultLook(); if (group === "feel") { setFeel(l, "lively"); return; }
     if (group === "look") Object.assign(l, { theme: d.theme, tone: d.tone, paper: d.paper, pattern: d.pattern, mode: d.mode });
     else if (group === "frame") { l.frame = d.frame; l.annotations = true; } else (l as any)[group] = (d as any)[group]; });
   const auto = videoDefaults(W, H);
@@ -204,6 +205,14 @@ export function Studio() {
             </div>
           </Group>
 
+          <Group title="Feel" onReset={() => reset("feel")}>
+            <Seg label="Preset" value={look.feel.preset} options={FEELS.map((f) => [f, FEEL[f].label])} onChange={(v) => edit((l) => { setFeel(l, v as FeelName); })} />
+            <Slider id="fe-spring" label="Springiness" unit="" min={0} max={1} step={0.05} value={look.feel.springiness} onChange={(v) => edit((l) => { l.feel.springiness = v ?? 0; }, "fe-spring")} />
+            <Slider id="fe-wobble" label="Wobble" unit="" min={0} max={1} step={0.05} value={look.feel.wobble} onChange={(v) => edit((l) => { l.feel.wobble = v ?? 0; }, "fe-wobble")} />
+            <Slider id="fe-squash" label="Squash" unit="" min={0} max={1} step={0.05} value={look.feel.squash} onChange={(v) => edit((l) => { l.feel.squash = v ?? 0; }, "fe-squash")} />
+            <p className="st-note">{RM ? "Your system asks for reduced motion, so this preview stays Calm. " : ""}Calm is still; Lively overshoots a little and settles; Toy box is bouncy rubber balls.{meta.physics?.length ? " When the chart settles, grab and fling a ball, or double-tap to shake it." : " Hover or tap a mark to feel it."}</p>
+          </Group>
+
           {meta.physics?.length ? <PhysicsGroup keys={meta.physics} look={look} own={own_} edit={edit} /> : null}
 
           <Group title="Data" onReset={clearData} resetLabel="Use the example">
@@ -246,7 +255,7 @@ export function Studio() {
 // ---------- the preview: the chart at the output's real CSS size (as a render draws it), scaled to fit ----------
 // play: step through the chart's Play steps after its entry motion, as an MP4 render does (a PNG is the resting chart)
 function Stage({ meta, look, data, source, nonce, play, onPhysics, onSteps }: { meta: ChartMeta; look: Look; data: unknown; source: ChartMeta["source"] | string | false; nonce: number; play: boolean; onPhysics?: (own: PhysicsValues) => void; onSteps?: (n: number) => void }) {
-  const physKey = meta.physics?.length ? JSON.stringify(look.physics) : ""; // a physics change re-runs the simulation
+  const physKey = (meta.physics?.length ? JSON.stringify(look.physics) : "") + JSON.stringify(look.feel); // a physics or feel change re-runs the chart
   const [W, H] = parseSize(look.frame.size) ?? [1080, 1920], w = W / RENDER_DPR, h = H / RENDER_DPR, d = videoDefaults(w, h);
   const box = useRef<HTMLDivElement>(null), frame = useRef<HTMLDivElement>(null), handle = useRef<LookHandle | null>(null), lookRef = useRef(look);
   const [room, setRoom] = useState({ w: 600, h: 700 }); lookRef.current = look;
@@ -259,7 +268,7 @@ function Stage({ meta, look, data, source, nonce, play, onPhysics, onSteps }: { 
     let dead = false, stop = () => {};
     loadChart(meta.id).then((m) => { if (dead || !m || !frame.current) return; const el = frame.current;
       stop = mount(el, m.render, { meta, data: data ?? m.data, source, autoplay: play ? { after: () => new Promise((r) => setTimeout(r, 1600)), every: 700 } : undefined,
-        physics: lookRef.current.physics, onPhysics });
+        physics: lookRef.current.physics, onPhysics, feel: lookRef.current.feel });
       handle.current = applyLook(el, lookRef.current, { dpr: RENDER_DPR, video: true });
       if (play) onSteps?.(+(el.dataset.steps || 0));
       refit(); document.fonts?.ready.then(refit); });
@@ -281,11 +290,13 @@ function Stage({ meta, look, data, source, nonce, play, onPhysics, onSteps }: { 
 
 // ---------- physics (charts with meta.physics): only the settings the chart reads; a change re-runs the drop ----------
 function PhysicsGroup({ keys, look, own, edit }: { keys: PhysicsKey[]; look: Look; own: PhysicsValues | null; edit: (fn: (l: Look) => void, key?: string) => void }) {
-  const set = (k: PhysicsKey, v: number | null) => edit((l) => { (l.physics as Record<PhysicsKey, number | null>)[k] = PHYSICS[k].own ? v : v ?? 1; }, `ph-${k}`);
+  const set = (k: PhysicsKey, v: number | null) => edit((l) => { (l.physics as Record<PhysicsKey, number | null>)[k] = PHYSICS[k].own ? v : v ?? (k === "spin" || k === "trails" ? 0 : 1); }, `ph-${k}`);
   return (
     <Group title="Physics" onReset={() => edit((l) => { l.physics = defaultLook().physics; })}>
+      <div className="st-row st-inline"><button type="button" className="cr-chip" aria-pressed={look.feel.preset === "toybox"} onClick={() => { edit((l) => { setFeel(l, "toybox"); }); sound.chime(); }}>Toy box</button>
+        <button type="button" className="cr-chip" onClick={() => edit((l) => { l.physics.restitution = 0.95; l.physics.drag = 0.002; l.physics.friction = 0.005; }, "ph-super")}>Super-ball</button></div>
       {keys.map((k) => { const s = PHYSICS[k], seed = k === "seed";
-        return <Slider key={k} id={`ph-${k}`} label={s.label} unit={s.unit} min={s.min} max={seed ? 9999 : s.max} step={s.step} value={look.physics[k]}
+        return <Slider key={k} id={`ph-${k}`} label={s.label} unit={s.unit} min={s.min} max={seed ? 9999 : s.max} step={s.step} value={look.physics[k]} marks={k === "restitution" ? [0.5, 0.95] : undefined}
           auto={s.own ? (own ? +own[k].toFixed(3) : undefined) : undefined} onChange={(v) => set(k, v)} />; })}
       {keys.includes("seed") && <div className="st-row st-inline"><button type="button" className="cr-chip" onClick={() => set("seed", Math.floor(Math.random() * 10000))}>New seed</button></div>}
       <p className="st-note">Empty fields use the chart's own value. The same seed gives the same drop, so a video can be made again.</p>
@@ -312,7 +323,7 @@ function Slider({ id, label, unit, min, max, step, value, auto, marks, onChange 
     <div className="st-row st-slider">
       <label htmlFor={id}>{label}{value == null && auto != null ? <span className="st-auto"> auto</span> : null}</label>
       <input id={id} type="range" min={min} max={max} step={step} value={shown} list={marks ? `${id}-marks` : undefined} aria-valuetext={`${shown}${unit === "×" ? " times" : ` ${unit}`}${value == null && auto != null ? ", automatic" : ""}`} onChange={(e) => onChange(+e.target.value)} />
-      {marks && <datalist id={`${id}-marks`}>{marks.map((m) => <option key={m} value={m} label={`${m}×`} />)}</datalist>}
+      {marks && <datalist id={`${id}-marks`}>{marks.map((m) => <option key={m} value={m} label={unit === "×" ? `${m}×` : String(m)} />)}</datalist>}
       <span className="st-num"><input type="number" min={min} max={max} step={step} value={txt} placeholder={auto != null ? String(auto) : undefined} aria-label={`${label} in ${unit === "×" ? "times its own size" : unit}${auto != null ? " (empty for automatic)" : ""}`}
         onChange={(e) => take(e.target.value)} onBlur={() => setTxt(value == null ? "" : String(value))} /><span aria-hidden="true">{unit}</span></span>
     </div>

@@ -31,6 +31,7 @@ const chartCss = `/* Chartreuse chart styles: Iroshizuku inks, Graphite dark and
 
 const LIB = ["types.ts", "ctx.ts", "fmt.ts", "lines.ts", "kit.ts", "sound.ts", "soundsynth.ts", "cite.ts", "table.ts", "mount.ts", "annotate.ts"];
 LIB.push("look.ts"); // the Studio look (own line so other core additions merge cleanly)
+LIB.push("feel.ts"); // springs, reactive marks, the toy box (src/lib/feel.ts)
 LIB.push("textfit.ts"); // phones: SVG text stays readable (docs/mobile.md)
 const core = { $schema: SCHEMA, name: "core", type: "registry:lib", title: "Chartreuse core",
   description: "The runtime every Chartreuse chart needs: the draw context, helpers, synthesised sound, mount() and the chart styles.",

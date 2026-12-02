@@ -86,6 +86,8 @@ export type Ctx = {
   // physics charts: the look's physics settings for the keys in meta.physics, the chart's own `defaults` for the rest
   // (gravity, size, count are multipliers, 1 = as drawn; rand is seeded by `seed`, so the same seed gives the same drop)
   physics: (defaults?: import("./look").PhysicsDefaults) => import("./look").PhysicsValues;
+  // the look's feel, 0-1 each (Calm under reduced motion); toy: the Toy box preset (playful inks for balls that encode nothing else)
+  feel: import("./feel").FeelValues;
 };
 export type Cleanup = void | (() => void);
 export type ChartRender = (ctx: Ctx) => Cleanup;

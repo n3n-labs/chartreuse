@@ -32,7 +32,7 @@
 - Drop again replays the simulation
 - Motion: A Matter.js simulation drops the balls in award order, so the year counter runs from 1901 as the piles grow; the balls settle and the engine stops.
 - Sound: A soft plink every forty balls as they fall, a chime when the piles settle, a pop on hover pitched by prize. (sound is off until the viewer turns it on)
-- Physics settings: gravity, restitution, friction, drag, size, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
+- Physics settings: gravity, restitution, friction, drag, size, seed, spin, trails (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
 ```json
