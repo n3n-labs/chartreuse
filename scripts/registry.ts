@@ -22,7 +22,7 @@ const css = readFileSync(join(SRC, "theme.css"), "utf8").split("\n");
 const keep: string[] = []; let inTokens = false;
 for (const l of css) {
   if (/^(:root|@media \(prefers-color-scheme)/.test(l)) inTokens = true;
-  if (inTokens || /^\.cr-|^@media \(max-width: 640px\) \{ \.cr-viz/.test(l) || /^@media \(prefers-reduced-motion/.test(l) || /^@keyframes cr-|^@media \(hover: hover\) \{ \.cr-/.test(l)) keep.push(l);
+  if (inTokens || /^\.cr-|^@media \(max-width: 640px\) \{ \.cr-(viz|table)/.test(l) || /^@media \(prefers-reduced-motion/.test(l) || /^@keyframes cr-|^@media \(hover: hover\) \{ \.cr-/.test(l)) keep.push(l);
   if (inTokens && /^\}/.test(l) || inTokens && /\} \}$/.test(l)) inTokens = false;
 }
 const chartCss = `/* Chartreuse chart styles: Iroshizuku inks, Graphite dark and warm-paper light. Load the fonts (Bricolage Grotesque,
