@@ -1,13 +1,16 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Row = { sector: string; tonnes: number; year: number };
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[], total = d3.sum(d, (r) => r.tonnes), year = d[0].year;
   const W = 600, px = 104, pw = 392, lh = 25, head = 96, H = head + d.length * lh + 150, g = ctx.svg(W, H);
-  const gt = (t: number) => (t / 1e9).toFixed(2);
+  const f = num(ctx, "tonnes");
+  // the example prints billions of tonnes with a "BN T CO₂e" column head; that only applies while the field is still tonnes
+  const sc = f.unit === "tonnes" ? hint<number>(ctx, "scale") : undefined, col = sc ? hint<string>(ctx, "column") : undefined;
+  const gt = (t: number) => (sc ? (t / sc).toFixed(2) : f.short(t));
   const bottom = H - 12;
   // the paper, with a torn zigzag foot
   const zig = d3.range(0, pw + 1, 12).map((x, i) => `${px + x},${bottom - (i % 2 ? 0 : 7)}`).reverse().join(" L");
@@ -15,10 +18,10 @@ const render: ChartRender = (ctx) => {
   const mono = (sel: d3.Selection<SVGTextElement, any, any, any>, size = 12) => sel.attr("class", "v").style("font-size", `${size}px`);
   const tx = px + 22, tr = px + pw - 22;
   const hdr = g.append("g");
-  mono(hdr.append("text").attr("x", px + pw / 2).attr("y", 34).attr("text-anchor", "middle"), 15).style("font-weight", 700).style("letter-spacing", "0.18em").text("PLANET EARTH");
-  mono(hdr.append("text").attr("x", px + pw / 2).attr("y", 54).attr("text-anchor", "middle"), 11).style("fill", "var(--muted)").text(`Greenhouse gases emitted, ${year}`);
+  mono(hdr.append("text").attr("x", px + pw / 2).attr("y", 34).attr("text-anchor", "middle"), 15).style("font-weight", 700).style("letter-spacing", "0.18em").text(hint<string>(ctx, "header") ?? "RECEIPT");
+  mono(hdr.append("text").attr("x", px + pw / 2).attr("y", 54).attr("text-anchor", "middle"), 11).style("fill", "var(--muted)").text(`${hint<string>(ctx, "what") ?? "Total"}, ${year}`);
   mono(hdr.append("text").attr("x", tx).attr("y", head - 12), 10).style("fill", "var(--muted)").text("ITEM");
-  mono(hdr.append("text").attr("x", tr).attr("y", head - 12).attr("text-anchor", "end"), 10).style("fill", "var(--muted)").text("BN T CO₂e");
+  mono(hdr.append("text").attr("x", tr).attr("y", head - 12).attr("text-anchor", "end"), 10).style("fill", "var(--muted)").text(col ?? (f.word || f.unit || "amount").toUpperCase());
   hdr.append("line").attr("x1", tx).attr("x2", tr).attr("y1", head - 4).attr("y2", head - 4).style("stroke", "var(--muted)").attr("stroke-dasharray", "3 3");
 
   // one line per sector: name, dot leader, amount, and a thin bar for its share
@@ -40,7 +43,7 @@ const render: ChartRender = (ctx) => {
   mono(totG.append("text").attr("x", tx).attr("y", 24), 10).style("fill", "var(--muted)").text(`${(d[0].tonnes / total * 100).toFixed(0)}% of the bill is ${d[0].sector.toLowerCase()}`);
   mono(g.append("text").attr("x", px + pw / 2).attr("y", bottom - 22).attr("text-anchor", "middle"), 10).style("fill", "var(--muted)").style("letter-spacing", "0.12em").text("NO REFUNDS · KEEP FOR YOUR RECORDS");
 
-  const info = (r: Row) => ({ label: r.sector, value: `${gt(r.tonnes)} billion tonnes CO₂e`, note: `${(r.tonnes / total * 100).toFixed(1)}% of the ${year} total` });
+  const info = (r: Row) => ({ label: r.sector, value: f(r.tonnes), note: `${(r.tonnes / total * 100).toFixed(1)}% of the ${year} total` });
   bind(ctx, line, info, (r) => d.indexOf(r));
   const hl = line.select("rect");
   line.on("pointerenter.h", function () { d3.select(this).select("rect").style("fill", "var(--hl)"); }).on("pointerleave.h", function () { d3.select(this).select("rect").style("fill", "transparent"); });

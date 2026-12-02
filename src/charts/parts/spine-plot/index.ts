@@ -1,16 +1,18 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Row = { class: string; sex: string; survived: number; died: number };
-const CLASSES = ["1st", "2nd", "3rd", "Crew"];
-const NICE: Record<string, string> = { "1st": "First class", "2nd": "Second class", "3rd": "Third class", Crew: "Crew" };
 const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t.fg).l < d3.lab(t.paper).l; const dark = fgDark ? "var(--fg)" : "var(--paper)", light = fgDark ? "var(--paper)" : "var(--fg)"; return d3.lab(t[`ink${i}`] || t.fg).l > 60 ? dark : light; };
 
 const render: ChartRender = (ctx) => {
-  const d = ctx.data as Row[];
+  const d = ctx.data as Row[], f = num(ctx, "survived");
+  // columns and filters come from the data, in its order; long names for them from the meta's hints
+  const CLASSES = [...new Set(d.map((r) => r.class))], SEXES = [...new Set(d.map((r) => r.sex))];
+  const gn = hint<Record<string, string>>(ctx, "groupNames") || {}, sn = hint<Record<string, string>>(ctx, "sexNames") || {};
+  const NICE = (c: string) => gn[c] ?? c, SEX = (s: string) => sn[s] ?? s;
   const W = 600, L = 40, R = W - 8, top = 34, ph = 250, gap = 6, H = top + ph + 64, g = ctx.svg(W, H);
-  let who: "All" | "Female" | "Male" = "All";
+  let who = "All";
   const y = d3.scaleLinear().domain([0, 1]).range([top + ph, top]);
   type Col = { cls: string; i: number; surv: number; died: number; n: number; x0: number; x1: number };
   const layout = (): Col[] => {
@@ -42,20 +44,21 @@ const render: ChartRender = (ctx) => {
     T(pct.data(cols)).attr("x", (c: Col) => (c.x0 + c.x1) / 2).attr("y", (c: Col) => Math.min(top + ph - 10, y(rate(c)) + 26));
     pct.text((c) => (c.x1 - c.x0 > 44 && rate(c) > 0.09 ? `${Math.round(rate(c) * 100)}%` : ""));
     T(name.data(cols)).attr("x", (c: Col) => Math.min(R - 30, (c.x0 + c.x1) / 2));
-    name.text((c) => (c.x1 - c.x0 > 90 ? NICE[c.cls] : c.cls));
+    name.text((c) => (c.x1 - c.x0 > 90 ? NICE(c.cls) : c.cls));
     T(cnt.data(cols)).attr("x", (c: Col) => Math.min(R - 30, (c.x0 + c.x1) / 2));
-    cnt.text((c) => `${c.n} aboard`);
+    cnt.text((c) => f(c.n));
     const N = d3.sum(cols, (c) => c.n), S = d3.sum(cols, (c) => c.surv);
-    totalLab.text(`${who === "All" ? "Everyone" : who === "Female" ? "Women and girls" : "Men and boys"}: ${S} of ${N} survived (${Math.round((S / N) * 100)}%)`);
+    totalLab.text(`${who === "All" ? "Everyone" : SEX(who)}: ${f.short(S)} of ${f.short(N)} survived (${Math.round((S / (N || 1)) * 100)}%)`);
   };
   draw(0);
 
-  const info = (c: Col) => ({ label: `${NICE[c.cls]}${who === "All" ? "" : who === "Female" ? ", women and girls" : ", men and boys"}`, value: `${c.surv} of ${c.n} survived`, note: `${Math.round(rate(c) * 100)}% survived · ${c.died} died` });
+  const info = (c: Col) => ({ label: `${NICE(c.cls)}${who === "All" ? "" : `, ${SEX(who).toLowerCase()}`}`, value: `${f.short(c.surv)} of ${f(c.n)} survived`, note: `${Math.round(rate(c) * 100)}% survived · ${f.short(c.died)} died` });
   bind(ctx, col, info, (c) => c.i);
   const btn: HTMLButtonElement[] = [];
-  const set = (w: typeof who) => { who = w; btn.forEach((b, i) => b.setAttribute("aria-pressed", String(["All", "Female", "Male"][i] === w))); draw(dur(ctx, 800)); };
-  btn.push(ctx.button("Everyone", () => set("All"), true), ctx.button("Women and girls", () => set("Female"), false), ctx.button("Men and boys", () => set("Male"), false));
-  ctx.play(cols.length, (i) => { col.style("opacity", (_c, j) => (j === i ? 1 : 0.3)); ctx.detail(info(cols[i])); }, CLASSES.map((c) => NICE[c]));
+  const WHO = ["All", ...SEXES];
+  const set = (w: string) => { who = w; btn.forEach((b, i) => b.setAttribute("aria-pressed", String(WHO[i] === w))); draw(dur(ctx, 800)); };
+  WHO.forEach((w, i) => btn.push(ctx.button(w === "All" ? "Everyone" : SEX(w), () => set(w), i === 0)));
+  ctx.play(cols.length, (i) => { col.style("opacity", (_c, j) => (j === i ? 1 : 0.3)); ctx.detail(info(cols[i])); }, CLASSES.map(NICE));
 
   ctx.onEnter(() => {
     // the survivors rise from the waterline, class by class

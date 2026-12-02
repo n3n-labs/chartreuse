@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num as numFmt } from "../../../lib/kit";
 
 type Row = { continent: string; people: number; year: number };
 
@@ -13,14 +13,14 @@ function squares(values: number[], n = 100) {
 
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as Row[]).slice().sort((a, b) => b.people - a.people), total = d3.sum(d, (r) => r.people);
-  const counts = squares(d.map((r) => r.people));
+  const counts = squares(d.map((r) => r.people)), f = numFmt(ctx, "people"), per = f.word ? ` ${f.word}` : "";
   const W = 600, H = 340, cell = 27, gap = 4, gx = 16, gy = 18, g = ctx.svg(W, H);
   // fill column by column, so each continent reads as one block
   const cells: { k: number; c: number; col: number; row: number }[] = [];
   counts.forEach((n, c) => { for (let j = 0; j < n; j++) { const k = cells.length; cells.push({ k, c, col: Math.floor(k / 10), row: k % 10 }); } });
   const sq = g.append("g").selectAll("rect").data(cells).join("rect").attr("x", (s) => gx + s.col * (cell + gap)).attr("y", (s) => gy + s.row * (cell + gap))
     .attr("width", cell).attr("height", cell).attr("rx", 6).style("fill", (s) => ctx.ink(s.c));
-  const info = (c: number) => ({ label: d[c].continent, value: `${counts[c]} in 100 people`, note: `${ctx.fmt(d[c].people)} people, ${(d[c].people / total * 100).toFixed(1)}% in ${d[c].year}` });
+  const info = (c: number) => ({ label: d[c].continent, value: `${counts[c]} in 100${per}`, note: `${f(d[c].people)}, ${(d[c].people / total * 100).toFixed(1)}% in ${d[c].year}` });
   bind(ctx, sq, (s) => info(s.c), (s) => s.c);
 
   // the key: one row per continent with its count of squares
@@ -28,9 +28,9 @@ const render: ChartRender = (ctx) => {
   row.append("rect").attr("width", 14).attr("height", 14).attr("rx", 4).attr("y", -12).style("fill", (_r, i) => ctx.ink(i));
   const num = row.append("text").attr("class", "big").attr("x", 26).attr("y", 4).style("font-size", "26px").text((_r, i) => counts[i]);
   row.append("text").attr("class", "lab").attr("x", 72).attr("y", -4).style("font-weight", 600).text((r) => r.continent);
-  row.append("text").attr("class", "lab").attr("x", 72).attr("y", 11).style("fill", "var(--muted)").text((r) => `${ctx.fmt(r.people)} people`);
+  row.append("text").attr("class", "lab").attr("x", 72).attr("y", 11).style("fill", "var(--muted)").text((r) => f(r.people));
   bind(ctx, row, (r) => info(d.indexOf(r)), (r) => d.indexOf(r));
-  g.append("text").attr("class", "lab").attr("x", gx).attr("y", H - 6).style("fill", "var(--muted)").text(`Each square is 1 in 100 people, about ${ctx.fmt(total / 100)}`);
+  g.append("text").attr("class", "lab").attr("x", gx).attr("y", H - 6).style("fill", "var(--muted)").text(`Each square is 1 in 100${per}, about ${f.short(total / 100)}`);
 
   const focus = (c: number | null) => { sq.style("opacity", (s) => (c == null || s.c === c ? 1 : 0.18)); row.style("opacity", (_r, i) => (c == null || i === c ? 1 : 0.4)); };
   sq.on("pointerenter.f", (_e, s) => focus(s.c)).on("pointerleave.f", () => focus(null));

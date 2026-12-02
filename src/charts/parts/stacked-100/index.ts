@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Row = { fate: string; tonnes: number; year: number };
 
@@ -8,7 +8,7 @@ type Row = { fate: string; tonnes: number; year: number };
 const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t.fg).l < d3.lab(t.paper).l; const dark = fgDark ? "var(--fg)" : "var(--paper)", light = fgDark ? "var(--paper)" : "var(--fg)"; return d3.lab(t[`ink${i}`] || t.fg).l > 60 ? dark : light; };
 
 const render: ChartRender = (ctx) => {
-  const d = ctx.data as Row[], total = d3.sum(d, (r) => r.tonnes);
+  const d = ctx.data as Row[], total = d3.sum(d, (r) => r.tonnes), f = num(ctx, "tonnes");
   const W = 600, H = 230, L = 10, R = W - 10, top = 92, bh = 62, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain([0, total]).range([L, R]);
   let acc = 0; const seg = d.map((r, i) => { const s = { ...r, i, x0: acc, x1: (acc += r.tonnes), share: r.tonnes / total }; return s; });
@@ -38,10 +38,11 @@ const render: ChartRender = (ctx) => {
   // the headline number
   const rec = seg[seg.length - 1];
   g.append("text").attr("class", "big").attr("x", L).attr("y", 40).style("font-size", "34px").text(`${(rec.share * 100).toFixed(1)}%`);
-  g.append("text").attr("class", "lab").attr("x", L + 102).attr("y", 30).text(`of ${ctx.fmt(total)} tonnes of plastic waste was recycled in ${d[0].year}`);
-  g.append("text").attr("class", "lab").attr("x", L + 102).attr("y", 46).style("fill", "var(--muted)").text("the rest was buried, burned or lost to the environment");
+  g.append("text").attr("class", "lab").attr("x", L + 102).attr("y", 30).text(`of ${f(total)} ${hint<string>(ctx, "headlineVerb") ?? `was ${rec.fate.toLowerCase()}`} in ${d[0].year}`);
+  const restNote = hint<string>(ctx, "restNote");
+  if (restNote) g.append("text").attr("class", "lab").attr("x", L + 102).attr("y", 46).style("fill", "var(--muted)").text(restNote);
 
-  const info = (s: (typeof seg)[number]) => ({ label: s.fate, value: `${ctx.fmt(s.tonnes)} tonnes`, note: `${(s.share * 100).toFixed(1)}% of plastic waste, ${s.year}` });
+  const info = (s: (typeof seg)[number]) => ({ label: s.fate, value: f(s.tonnes), note: `${(s.share * 100).toFixed(1)}% of the total, ${s.year}` });
   bind(ctx, parts, info, (s) => s.i);
   const focus = (i: number) => { parts.style("opacity", (s) => (s.i === i ? 1 : 0.3)); inside.style("opacity", (s) => (s.i === i ? 1 : 0.3)); };
   parts.on("pointerenter.f", (_e, s) => focus(s.i)).on("pointerleave.f", () => { parts.style("opacity", 1); inside.style("opacity", 1); });

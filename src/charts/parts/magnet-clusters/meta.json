@@ -11,9 +11,9 @@
   "avoidWhen": ["the exact size of each cluster matters (use bars)", "items belong to more than one group", "more than six groups"],
   "fields": [
     { "name": "groups", "type": "category", "description": "World Bank income groups, poorest first" },
-    { "name": "countries[0]", "type": "place", "description": "country" },
-    { "name": "countries[1]", "type": "id", "description": "index into groups" },
-    { "name": "countries[2]", "type": "number", "description": "population", "unit": "people", "format": "count" },
+    { "name": "countries[][0]", "type": "place", "description": "country" },
+    { "name": "countries[][1]", "type": "id", "description": "index into groups" },
+    { "name": "countries[][2]", "type": "number", "description": "population", "unit": "people", "format": "count" },
     { "name": "year", "type": "year", "description": "population year" }
   ],
   "interactions": ["switch between dot size by people and one dot per country", "hover or tap a dot to read the country", "hover a group's label for its totals", "Play lights one group at a time"],

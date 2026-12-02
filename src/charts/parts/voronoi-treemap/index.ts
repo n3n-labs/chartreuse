@@ -1,12 +1,11 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, clip, dur } from "../../../lib/kit";
+import { bind, clip, dur, num, hint } from "../../../lib/kit";
 
 type Food = { food: string; group: string; kcal: number };
 type Data = { year: number; foods: Food[] };
 type Pt = [number, number];
 
-const GROUPS = ["Grains", "Animal foods", "Plants", "Sugar and oils", "Other"];
 const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t.fg).l < d3.lab(t.paper).l; const dark = fgDark ? "var(--fg)" : "var(--paper)", light = fgDark ? "var(--paper)" : "var(--fg)"; return d3.lab(t[`ink${i}`] || t.fg).l > 60 ? dark : light; };
 const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909)), ((s ^= s >>> 16) >>> 0) / 4294967296);
 
@@ -42,7 +41,10 @@ function voronoiMap(outer: Pt[], values: number[], seed: number, iters = 260): P
 }
 
 const render: ChartRender = (ctx) => {
-  const { year, foods } = ctx.data as Data, total = d3.sum(foods, (f) => f.kcal);
+  const { year, foods } = ctx.data as Data, total = d3.sum(foods, (f) => f.kcal), fk = num(ctx, "kcal");
+  // groups in the hinted order, then any others in data order; at most five, so inks stay in range
+  const seen = [...new Set(foods.map((f) => f.group))], hinted = (hint<string[]>(ctx, "groups") || []).filter((n) => seen.includes(n));
+  const GROUPS = [...hinted, ...seen.filter((n) => !hinted.includes(n))].slice(0, 6);
   const W = 600, H = 440, cx = 236, cy = 226, R = 204, g = ctx.svg(W, H);
   const circle: Pt[] = d3.range(72).map((k) => [cx + Math.cos((k / 72) * Math.PI * 2) * R, cy + Math.sin((k / 72) * Math.PI * 2) * R]);
   const groups = GROUPS.map((name, gi) => ({ name, gi, items: foods.filter((f) => f.group === name) })).filter((gp) => gp.items.length);
@@ -62,21 +64,21 @@ const render: ChartRender = (ctx) => {
   const lab = root.selectAll("g.lab").data(cells.filter((c) => c.a > 1500)).join("g").attr("class", "lab").attr("transform", (c) => `translate(${c.c[0]},${c.c[1]})`).style("pointer-events", "none");
   lab.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", -2).style("font-weight", 600).style("font-size", (c) => (c.a > 6000 ? "13px" : "10px")).style("fill", (c) => onInk(ctx, c.gi))
     .text((c) => clip(c.f.food, Math.max(4, Math.floor(Math.sqrt(c.a) / 6))));
-  lab.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 11).style("font-size", (c) => (c.a > 6000 ? "11px" : "9px")).style("fill", (c) => onInk(ctx, c.gi)).text((c) => `${c.f.kcal}`);
+  lab.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 11).style("font-size", (c) => (c.a > 6000 ? "11px" : "9px")).style("fill", (c) => onInk(ctx, c.gi)).text((c) => fk.short(c.f.kcal));
 
   // key, with each group's calories
   const key = g.append("g").attr("transform", `translate(${cx + R + 30},${cy - 92})`).selectAll("g").data(groups).join("g").attr("transform", (_gp, i) => `translate(0,${i * 42})`).style("cursor", "pointer");
   key.append("rect").attr("width", 12).attr("height", 12).attr("rx", 3).attr("y", -10).style("fill", (gp) => ctx.ink(gp.gi));
   key.append("text").attr("class", "lab").attr("x", 20).style("font-weight", 600).text((gp) => gp.name);
-  key.append("text").attr("class", "v").attr("x", 20).attr("y", 15).style("font-size", "11px").style("fill", "var(--muted)").text((gp) => `${d3.sum(gp.items, (f) => f.kcal)} kcal · ${Math.round((d3.sum(gp.items, (f) => f.kcal) / total) * 100)}%`);
-  g.append("text").attr("class", "lab").attr("x", cx + R + 30).attr("y", cy + 132).style("fill", "var(--muted)").text(`${total} kcal a day in all`);
+  key.append("text").attr("class", "v").attr("x", 20).attr("y", 15).style("font-size", "11px").style("fill", "var(--muted)").text((gp) => `${fk.short(d3.sum(gp.items, (f) => f.kcal))} · ${Math.round((d3.sum(gp.items, (f) => f.kcal) / total) * 100)}%`);
+  g.append("text").attr("class", "lab").attr("x", cx + R + 30).attr("y", cy + 132).style("fill", "var(--muted)").text(`${fk(total)} in all`);
 
-  const info = (c: Cell) => ({ label: c.f.food, value: `${c.f.kcal} kcal per person a day`, note: `${((c.f.kcal / total) * 100).toFixed(1)}% of the world's calories · ${c.f.group}, ${year}` });
+  const info = (c: Cell) => ({ label: c.f.food, value: fk(c.f.kcal), note: `${((c.f.kcal / total) * 100).toFixed(1)}% of the total · ${c.f.group}, ${year}` });
   bind(ctx, cell, info, (c) => c.gi);
   const focus = (gi: number | null) => cell.style("opacity", (c) => (gi == null || c.gi === gi ? 1 : 0.25));
   cell.on("pointerenter.f", (_e, c) => focus(c.gi)).on("pointerleave.f", () => focus(null));
   key.on("pointerenter", (_e, gp) => focus(gp.gi)).on("pointerleave", () => focus(null));
-  ctx.play(groups.length, (i) => { focus(groups[i].gi); const s = d3.sum(groups[i].items, (f) => f.kcal); ctx.detail({ label: groups[i].name, value: `${s} kcal per person a day`, note: `${Math.round((s / total) * 100)}% of all calories` }); }, groups.map((gp) => gp.name));
+  ctx.play(groups.length, (i) => { focus(groups[i].gi); const s = d3.sum(groups[i].items, (f) => f.kcal); ctx.detail({ label: groups[i].name, value: fk(s), note: `${Math.round((s / total) * 100)}% of the total` }); }, groups.map((gp) => gp.name));
 
   ctx.onEnter(() => {
     // cells bloom out of their own centres, one food group at a time

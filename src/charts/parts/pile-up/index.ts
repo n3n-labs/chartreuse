@@ -1,18 +1,20 @@
 import * as d3 from "d3";
 import Matter from "matter-js";
 import type { ChartRender } from "../../../lib/types";
-import { bind } from "../../../lib/kit";
+import { bind, num } from "../../../lib/kit";
 
 type Group = { name: string; objects: number };
 type Data = { year: number; world: number; groups: Group[]; past: { year: number; world: number }[] };
 
 const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909)), ((s ^= s >>> 16) >>> 0) / 4294967296);
-const PER = 20; // objects per block
 
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, G = D.groups, { Engine, Bodies, Composite } = Matter;
   const W = 600, H = 376, floor = 300, s = 9;
   const zw = G.map((_g, i) => (i === 0 ? 250 : (W - 250) / (G.length - 1))), zx: number[] = []; zw.reduce((a, w) => (zx.push(a + w / 2), a + w), 0);
+  const f = num(ctx, "objects"), tot = d3.sum(G, (x) => x.objects) || 1;
+  // one block is a nice round amount that keeps the pile near 240 blocks (20 objects in the example)
+  const PER = [1, 2, 5].flatMap((m) => d3.range(-6, 13).map((e) => m * 10 ** e)).sort((a, b) => a - b).find((p) => tot / p <= 240) ?? tot / 240;
   const counts = G.map((x) => Math.max(1, Math.round(x.objects / PER)));
   const colour = (i: number) => (i === G.length - 1 ? ctx.rest : ctx.ink(i));
 
@@ -38,27 +40,27 @@ const render: ChartRender = (ctx) => {
   blk.append("rect").attr("x", -s / 2).attr("y", -s / 2).attr("width", s).attr("height", s).attr("rx", 1.5).style("fill", (p) => colour(p.gi));
   blk.append("line").attr("x1", -s / 2 + 1.5).attr("x2", s / 2 - 1.5).style("stroke", "var(--surface)").attr("stroke-width", 1).style("opacity", 0.7);
   const nodes = blk.nodes() as SVGGElement[];
-  const info = (i: number) => ({ label: `${G[i].name}, ${D.year}`, value: `${d3.format(",")(G[i].objects)} objects launched`, note: `${((G[i].objects / D.world) * 100).toFixed(1)}% of the world's ${d3.format(",")(D.world)}` });
+  const info = (i: number) => ({ label: `${G[i].name}, ${D.year}`, value: f(G[i].objects), note: `${((G[i].objects / (D.world || tot)) * 100).toFixed(1)}% of the world's ${f.short(D.world)}` });
   bind(ctx, blk, (p) => info(p.gi), (p) => p.gi);
 
   // names and counts under the trays
   const lab = g.append("g").selectAll("g").data(G).join("g").attr("transform", (_x, i) => `translate(${zx[i]},${floor + 20})`);
   lab.append("text").attr("class", "lab").attr("text-anchor", "middle").style("font-weight", 600).style("font-size", "11.5px").each(function (x) { const t = d3.select(this), w = x.name.split(" ");
     if (w.length > 1 && x.name.length > 9) { t.append("tspan").attr("x", 0).text(w[0]); t.append("tspan").attr("x", 0).attr("dy", 13).text(w.slice(1).join(" ")); } else t.text(x.name); });
-  lab.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", (x) => (x.name.split(" ").length > 1 && x.name.length > 9 ? 32 : 18)).style("font-size", "12px").style("fill", (_x, i) => (i === G.length - 1 ? "var(--muted)" : colour(i))).style("font-weight", 700).text((x) => d3.format(",")(x.objects));
+  lab.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", (x) => (x.name.split(" ").length > 1 && x.name.length > 9 ? 32 : 18)).style("font-size", "12px").style("fill", (_x, i) => (i === G.length - 1 ? "var(--muted)" : colour(i))).style("font-weight", 700).text((x) => f.short(x.objects));
   bind(ctx, lab, (x) => info(G.indexOf(x)), (x) => G.indexOf(x));
 
   // headline numbers and a key
-  g.append("text").attr("class", "big").attr("x", 0).attr("y", 32).style("font-size", "30px").text(d3.format(",")(D.world));
-  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 50).style("font-size", "11.5px").text(`objects launched into space in ${D.year}`);
+  g.append("text").attr("class", "big").attr("x", 0).attr("y", 32).style("font-size", "30px").text(f.short(D.world));
+  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 50).style("font-size", "11.5px").text(`${f.word ? `${f.word} ` : ""}in ${D.year}, worldwide`);
   const key = g.append("g").attr("transform", "translate(0,72)");
   key.append("rect").attr("width", s).attr("height", s).attr("rx", 1.5).attr("y", -8).style("fill", "var(--muted)");
-  key.append("text").attr("class", "lab").attr("x", 14).style("font-size", "11px").style("fill", "var(--muted)").text(`= ${PER} objects (satellites, probes, stages, crewed craft)`);
+  key.append("text").attr("class", "lab").attr("x", 14).style("font-size", "11px").style("fill", "var(--muted)").text(`= ${f(PER)}`);
 
   // the decade before: world launches per year, small bars at top right
   const P = D.past, bx = d3.scaleBand().domain(P.map((p) => `${p.year}`)).range([W - 200, W]).padding(0.25), by = d3.scaleLinear().domain([0, d3.max(P, (p) => p.world)!]).range([70, 14]);
   const bars = g.append("g").selectAll("rect").data(P).join("rect").attr("x", (p) => bx(`${p.year}`)!).attr("width", bx.bandwidth()).attr("y", (p) => by(p.world)).attr("height", (p) => 70 - by(p.world)).attr("rx", 1.5).style("fill", (p) => (p.year === D.year ? ctx.ink(0) : ctx.rest));
-  bind(ctx, bars, (p) => ({ label: `${p.year}`, value: `${d3.format(",")(p.world)} objects launched`, note: "whole world" }));
+  bind(ctx, bars, (p) => ({ label: `${p.year}`, value: f(p.world), note: "whole world" }));
   g.append("text").attr("class", "v").attr("x", W - 200).attr("y", 84).style("font-size", "10px").style("fill", "var(--muted)").text(`${P[0].year}`);
   g.append("text").attr("class", "v").attr("x", W).attr("y", 84).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(`${P[P.length - 1].year}`);
 
