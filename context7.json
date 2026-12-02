@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Chartreuse",
+  "description": "Chart library with motion and sound: 200 chart types grouped by data type, installed as source with a CLI, shadcn registry or MCP server, mounted with mount(el, render, { meta, data }).",
+  "folders": ["skill", "public/charts"],
+  "excludeFolders": ["node_modules", "dist", "dist-node", "qa", "tests", "docs"],
+  "excludeFiles": ["AGENTS.md"],
+  "rules": [
+    "Pick a chart by the data type first: compare, parts, time, relationships, spread, flow, hierarchy, maps, scale, text.",
+    "Install a chart with `npx chartreuse add <id>`; it copies source into chartreuse/ in the project.",
+    "Mount with mount(el, render, { meta, data }) and pass the user's real rows in the shape meta.fields describes; never invent data.",
+    "Use at most six colours, in the theme's fixed order; grey for marks that aren't highlighted.",
+    "Free charts are MIT; Pro charts ($49 once) install with a GitHub login that has access to the private Pro repo."
+  ]
+}
