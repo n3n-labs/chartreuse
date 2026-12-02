@@ -2,6 +2,7 @@
   "id": "density",
   "name": "Density curve",
   "family": "spread",
+  "tier": "free",
   "summary": "Use a density curve to show the smooth shape of a distribution, with a marker readers can drag to ask 'how many are below this?'.",
   "title": "The typical country's life expectancy rose from 49 years in 1950 to 75 in 2023",
   "subtitle": "Distribution of countries by life expectancy at birth, years, 1950 and 2023",

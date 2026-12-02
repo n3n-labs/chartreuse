@@ -2,6 +2,7 @@
   "id": "glyph-creatures",
   "name": "Glyph creatures",
   "family": "relationships",
+  "tier": "pro",
   "summary": "Use glyph creatures to show several measures per item at once: each item becomes a small creature whose body parts are its values, so outliers jump out as odd-looking animals.",
   "title": "Saturn is the furriest planet: every hair is one of its 274 moons",
   "subtitle": "The planets and Pluto as creatures: size, moons, length of day and rings",

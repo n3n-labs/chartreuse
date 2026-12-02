@@ -2,6 +2,7 @@
   "id": "grouped-bars",
   "name": "Grouped bars",
   "family": "compare",
+  "tier": "free",
   "summary": "Use grouped bars to compare two to four series within each item, side by side on one baseline.",
   "title": "China made more solar power in 2024 than the US, India and Germany combined",
   "subtitle": "Electricity generated from solar, wind and hydro, terawatt-hours (TWh), 2024",

@@ -2,6 +2,7 @@
   "id": "spike-map",
   "name": "Spike map",
   "family": "maps",
+  "tier": "free",
   "summary": "Use a spike map to show amounts at many places with height instead of area, so crowded points stay readable.",
   "title": "Seven in ten big US cities grew between 2020 and 2025",
   "subtitle": "Population of the 348 US cities with 100,000+ people, 2025 estimate; colour shows change since 2020",

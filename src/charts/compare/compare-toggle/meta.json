@@ -2,6 +2,7 @@
   "id": "compare-toggle",
   "name": "Compare toggle",
   "family": "compare",
+  "tier": "free",
   "summary": "Use a compare toggle to switch one chart between two fair ways of measuring, so readers see how the ranking flips.",
   "title": "China emits the most CO2, but of the ten biggest emitters Saudi Arabia emits the most per person",
   "subtitle": "Carbon dioxide from fossil fuels and industry, the ten largest emitters, 2025: total tonnes or tonnes per person",

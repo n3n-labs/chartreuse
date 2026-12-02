@@ -2,6 +2,7 @@
   "id": "rain-gauge",
   "name": "Rain gauge",
   "family": "compare",
+  "tier": "pro",
   "summary": "Use rain gauges to show amounts that accumulate, like rainfall or savings: drops fall into a cylinder per item until the water reaches its value.",
   "title": "Colombia gets about 180 times as much rain as Egypt",
   "subtitle": "Average precipitation in depth, mm per year",

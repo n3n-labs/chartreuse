@@ -1,0 +1,59 @@
+// Build the code registry: every chart as an installable item, in shadcn's registry-item format, so both
+// `npx chartreuse add <id>` and `npx shadcn add <url>` can install it.
+//   public/r/index.json     every item: name, tier, data type, title (free and Pro; Pro items list but carry no code)
+//   public/r/core.json      the runtime every chart needs (lib/*, mount, chartreuse.css), MIT
+//   public/r/<id>.json      free charts, MIT
+//   dist-pro/r/<id>.json    Pro charts: never in public/; uploaded to the private R2 bucket the licence Worker serves
+// The base address in registryDependencies comes from CHARTREUSE_SITE (set it to the real domain when building for launch).
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+
+const ROOT = new URL("..", import.meta.url).pathname, SRC = join(ROOT, "src");
+const SITE = (process.env.CHARTREUSE_SITE || "http://127.0.0.1:5274").replace(/\/$/, "");
+const PUB = join(ROOT, "public", "r"), PRO = join(ROOT, "dist-pro", "r");
+const SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
+const PKG = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+const ver = (name: string) => PKG.dependencies[name] ?? "latest";
+const file = (target: string, content: string) => ({ path: target, type: "registry:file", target, content });
+
+// the chart-facing part of the site's stylesheet: tokens (dark, light) and every .cr-* rule; not the site chrome
+const css = readFileSync(join(SRC, "theme.css"), "utf8").split("\n");
+const keep: string[] = []; let inTokens = false;
+for (const l of css) {
+  if (/^(:root|@media \(prefers-color-scheme)/.test(l)) inTokens = true;
+  if (inTokens || /^\.cr-|^@media \(max-width: 640px\) \{ \.cr-viz/.test(l) || /^@media \(prefers-reduced-motion/.test(l)) keep.push(l);
+  if (inTokens && /^\}/.test(l) || inTokens && /\} \}$/.test(l)) inTokens = false;
+}
+const chartCss = `/* Chartreuse chart styles: Iroshizuku inks, Graphite dark and warm-paper light. Load the fonts (Bricolage Grotesque,
+   Hanken Grotesk, Geist Mono) or the system fallbacks apply. Put the charts inside an element with class "cr-frame"
+   (mount() does this). */\n${keep.join("\n")}\n.cr-frame { background: var(--surface); color: var(--fg); font: 15px/1.5 var(--f-body); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 12px; }\n`;
+
+const LIB = ["types.ts", "ctx.ts", "kit.ts", "sound.ts", "mount.ts"];
+const core = { $schema: SCHEMA, name: "core", type: "registry:lib", title: "Chartreuse core",
+  description: "The runtime every Chartreuse chart needs: the draw context, helpers, synthesised sound, mount() and the chart styles.",
+  dependencies: [`d3@${ver("d3")}`], devDependencies: ["@types/d3"],
+  files: [...LIB.map((f) => file(`chartreuse/lib/${f}`, readFileSync(join(SRC, "lib", f), "utf8"))), file("chartreuse/chartreuse.css", chartCss)],
+  meta: { tier: "free", license: "MIT" } };
+
+mkdirSync(PUB, { recursive: true }); mkdirSync(PRO, { recursive: true });
+writeFileSync(join(PUB, "core.json"), JSON.stringify(core, null, 2));
+const index: unknown[] = []; let free = 0, pro = 0;
+for (const fam of readdirSync(join(SRC, "charts")).sort()) for (const id of readdirSync(join(SRC, "charts", fam)).sort()) {
+  const dir = join(SRC, "charts", fam, id); if (!existsSync(join(dir, "index.ts"))) continue;
+  const meta = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
+  const code = readFileSync(join(dir, "index.ts"), "utf8").replaceAll('from "../../../lib/', 'from "../../lib/');
+  const deps = [...new Set([...code.matchAll(/from "([^."][^"]*)"/g)].map((m) => m[1].split("/")[0].startsWith("@") ? m[1].split("/").slice(0, 2).join("/") : m[1].split("/")[0]))]
+    .filter((d) => d !== "d3").map((d) => `${d}@${ver(d)}`);
+  const item = { $schema: SCHEMA, name: id, type: "registry:block", title: meta.name, description: meta.summary,
+    dependencies: deps, registryDependencies: [`${SITE}/r/core.json`],
+    files: [file(`chartreuse/charts/${id}/index.ts`, code), file(`chartreuse/charts/${id}/meta.json`, readFileSync(join(dir, "meta.json"), "utf8")),
+      file(`chartreuse/charts/${id}/data.json`, readFileSync(join(dir, "data.json"), "utf8"))],
+    meta: { tier: meta.tier, family: meta.family, license: meta.tier === "pro" ? "Chartreuse Pro licence" : "MIT", data: meta.source } };
+  writeFileSync(join(meta.tier === "pro" ? PRO : PUB, `${id}.json`), JSON.stringify(item, null, 2));
+  meta.tier === "pro" ? pro++ : free++;
+  index.push({ name: id, title: meta.name, tier: meta.tier, family: meta.family, description: meta.summary,
+    url: meta.tier === "pro" ? `${SITE}/api/r/${id}.json` : `${SITE}/r/${id}.json` });
+}
+writeFileSync(join(PUB, "index.json"), JSON.stringify({ name: "chartreuse", homepage: SITE, core: `${SITE}/r/core.json`,
+  pro: "Pro items need a licence key: send it as 'Authorization: Bearer <key>' to the url listed.", items: index }, null, 2));
+console.log(`registry: ${free} free in public/r, ${pro} Pro in dist-pro/r, core ${(JSON.stringify(core).length / 1024).toFixed(0)} KB · base ${SITE}`);

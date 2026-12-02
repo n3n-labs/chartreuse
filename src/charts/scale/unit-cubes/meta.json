@@ -2,6 +2,7 @@
   "id": "unit-cubes",
   "name": "Unit cubes",
   "family": "scale",
+  "tier": "free",
   "summary": "Use unit cubes to make a large count tangible: stack one small cube per fixed number of things, so the total becomes a pile you can see.",
   "title": "Three in four of the 6,473 known exoplanets were found by the dip in starlight as they crossed their star",
   "subtitle": "Confirmed exoplanets by discovery method; one cube = 10 planets",

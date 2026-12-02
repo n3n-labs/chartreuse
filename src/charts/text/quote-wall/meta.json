@@ -2,6 +2,7 @@
   "id": "quote-wall",
   "name": "Quote wall",
   "family": "text",
+  "tier": "pro",
   "summary": "Use a quote wall to show many short quotes at once, each card sized by a measure and coloured by its source or theme.",
   "title": "Project Gutenberg's most downloaded book opens: “It is a truth universally acknowledged”",
   "subtitle": "Opening sentences of twelve of Project Gutenberg's most downloaded novels; text size shows downloads in the last 30 days",

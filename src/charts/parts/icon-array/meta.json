@@ -2,6 +2,7 @@
   "id": "icon-array",
   "name": "Icon array",
   "family": "parts",
+  "tier": "free",
   "summary": "Use an icon array to turn a percentage into people: 100 figures with the share filled, read as 'so many in 100'.",
   "title": "Seven in 100 Nobel Prizes have gone to women; in the 2020s it is one in five",
   "subtitle": "Nobel Prizes awarded to people that went to women, per 100 prizes, 1901 to 2026",

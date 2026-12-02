@@ -1,10 +1,12 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { sound } from "../lib/sound";
 import { CHARTS, byId } from "../lib/registry";
 import { FAMILIES } from "../lib/types";
 import { ChartFrame } from "../components/ChartFrame";
 
 export function ChartPage() {
-  const { id = "" } = useParams(); const m = byId.get(id);
+  const { id = "" } = useParams(); const m = byId.get(id); const [copied, setCopied] = useState(false);
   if (!m) return <main className="wrap page-h"><h1>No chart called "{id}"</h1><p><Link to="/charts">See all charts</Link></p></main>;
   const fam = FAMILIES.find((f) => f.id === m.family)!, same = CHARTS.filter((c) => c.family === m.family && c.id !== m.id).slice(0, 12);
   const spec = { chart: m.id, data: `/charts/${m.id}.data.json`, title: m.title, subtitle: m.subtitle, fields: m.fields.map((f) => f.name) };
@@ -14,6 +16,11 @@ export function ChartPage() {
       <div className="two">
         <ChartFrame meta={m} key={m.id} />
         <aside className="side">
+          <div className="getcode"><b>Get the code</b>
+            {m.tier === "pro" ? <><p>Included in <Link to="/pricing">Pro</Link>: install with your licence key.</p><code>npx chartreuse add {m.id}</code></>
+              : <><p>Free and open source (MIT). Installs as source you own.</p>
+                <button type="button" className="cr-chip" onClick={() => { navigator.clipboard?.writeText(`npx chartreuse add ${m.id}`); setCopied(true); sound.pop(2); }}>{copied ? "Copied" : `npx chartreuse add ${m.id}`}</button></>}
+          </div>
           <div><b>Use it when</b><ul>{m.useWhen.map((u) => <li key={u}>{u}</li>)}</ul></div>
           <div><b>Avoid it when</b><ul>{m.avoidWhen.map((u) => <li key={u}>{u}</li>)}</ul></div>
           <div><b>Fields</b><ul>{m.fields.map((f) => <li key={f.name}><code>{f.name}</code> ({f.type}): {f.description}</li>)}</ul></div>

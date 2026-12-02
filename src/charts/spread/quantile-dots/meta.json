@@ -2,6 +2,7 @@
   "id": "quantile-dots",
   "name": "Quantile dots",
   "family": "spread",
+  "tier": "pro",
   "summary": "Use quantile dots to turn a distribution into odds people can count: 20 dots, each standing for 5% of outcomes.",
   "title": "Half the time, the next magnitude 4.5+ earthquake comes within an hour",
   "subtitle": "Time between one magnitude 4.5+ earthquake and the next, anywhere on Earth, 1 November to 1 December 2026",

@@ -1,6 +1,7 @@
 // Chartreuse MCP server (stdio): how agents find and use charts without scraping the site.
 //   node --experimental-strip-types mcp/server.ts        (reads public/catalog.json; run `npm run catalog` first)
-// Tools: list_families, suggest_charts, profile_data, get_chart, get_example_data.
+// Tools: list_families, suggest_charts, profile_data, get_chart, get_example_data, get_code.
+// Env: CHARTREUSE_URL (the site), CHARTREUSE_KEY (a Pro licence key, for Pro charts' code).
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -34,7 +35,7 @@ server.tool("suggest_charts", "Rank charts for what you want to show, in plain w
     let hits = search(q, all);
     if (prof) hits = hits.map((h) => ({ ...h, score: h.score + (prof.families.includes(h.meta.family) ? 4 : 0) })).sort((a, b) => b.score - a.score);
     const top = hits.slice(0, limit);
-    if (!verbose) return text({ ...(prof ? { profile_families: prof.families } : {}), suggestions: top.map((h) => ({ id: h.meta.id, name: h.meta.name, why: h.why, summary: h.meta.summary,
+    if (!verbose) return text({ ...(prof ? { profile_families: prof.families } : {}), suggestions: top.map((h) => ({ id: h.meta.id, name: h.meta.name, why: h.why, summary: h.meta.summary, tier: h.meta.tier,
       shape: h.meta.fields.map((f) => `${f.name}:${f.type}`).join(", ") })), next: "get_chart {id} for use/avoid, fields and an example; or call again with verbose:true" });
     return text({ profile: prof, suggestions: top.map((h) => ({ id: h.meta.id, name: h.meta.name, family: h.meta.family, summary: h.meta.summary, why: h.why,
       useWhen: h.meta.useWhen, avoidWhen: h.meta.avoidWhen, fields: h.meta.fields, live: `${SITE}/charts/${h.meta.id}`, markdown: `${SITE}/charts/${h.meta.id}.md` })) });
@@ -46,6 +47,14 @@ server.tool("profile_data", "Describe a data sample: each field's type (number, 
 server.tool("get_chart", "One chart's full page as Markdown (use/avoid, fields, interactions, motion, sound, example spec, source) plus its manifest.",
   { id: z.string() }, async ({ id }) => { const m = manifest(id); if (!m) return text(`No chart "${id}". Call suggest_charts or list_families first.`);
     return text(`${readFileSync(join(PUB, "charts", `${id}.md`), "utf8")}\n\n## Manifest\n\`\`\`json\n${JSON.stringify(m, null, 2)}\n\`\`\`\n\nLive: ${SITE}/charts/${id}`); });
+
+server.tool("get_code", "A chart's source to drop into a project (shadcn registry-item JSON: files with target paths, npm dependencies, and the core it needs). Free charts are MIT; Pro charts need CHARTREUSE_KEY.",
+  { id: z.string() }, async ({ id }) => { const m = manifest(id); if (!m) return text(`No chart "${id}".`);
+    const local = join(PUB, "r", `${id}.json`);
+    if (m.tier !== "pro") return text(existsSync(local) ? readFileSync(local, "utf8") : await (await fetch(`${SITE}/r/${id}.json`)).text());
+    const key = process.env.CHARTREUSE_KEY;
+    if (!key) return text(`"${id}" is a Pro chart. Its page, use/avoid lists and example data are open (get_chart, get_example_data); its code needs a licence key: ${SITE}/pricing. Set CHARTREUSE_KEY for this server, or suggest a free chart of the same data type.`);
+    const r = await fetch(`${SITE}/api/r/${id}.json`, { headers: { authorization: `Bearer ${key}` } }); return text(await r.text()); });
 
 server.tool("get_example_data", "The real public data a chart's example uses, so you can see the exact shape its fields expect.",
   { id: z.string() }, async ({ id }) => { const f = join(PUB, "charts", `${id}.data.json`); return text(existsSync(f) ? readFileSync(f, "utf8") : `No chart "${id}".`); });

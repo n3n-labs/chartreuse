@@ -2,6 +2,7 @@
   "id": "big-number",
   "name": "Big number",
   "family": "compare",
+  "tier": "free",
   "summary": "Use a big number when one value is the story: state it large, show its change, and keep a small trend for context.",
   "title": "Carbon dioxide in the air reached a record 427 parts per million in 2025",
   "subtitle": "Annual mean CO₂ at Mauna Loa Observatory, Hawaii, parts per million (ppm), 1959–2025",

@@ -1,6 +1,6 @@
 # Chartreuse: rules for agents
 
-Chartreuse is a chart library with motion and sound, for people and agents. 200 chart types, grouped by **data type** (`src/lib/types.ts` → `FAMILIES`). Every chart is live with **real public data** and its source.
+Chartreuse is a chart library with motion and sound, for people and agents. 200 chart types, grouped by **data type** (`src/lib/types.ts` → `FAMILIES`). Every chart is live with **real public data** and its source. Each `meta.json` has `"tier": "free"` (MIT, in the public repo) or `"pro"` (licence key; never in the public repo or `public/`). Code ships as registry items (`npm run registry`), installed by `cli/chartreuse.mjs`; Pro items are served by `worker/handler.ts`. Launch plan: `docs/launch.md`.
 
 ## Add or change a chart
 

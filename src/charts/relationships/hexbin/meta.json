@@ -2,6 +2,7 @@
   "id": "hexbin",
   "name": "Hexbin",
   "family": "relationships",
+  "tier": "free",
   "summary": "Use a hexbin when thousands of points pile on top of each other: count them into hexagons and show each count as size and depth of colour.",
   "title": "A year of strong earthquakes draws the outline of the Pacific",
   "subtitle": "Earthquakes of magnitude 4.5 or more, 1 December 2025 to 29 November 2026, counted in equal-area hexagons roughly 750 km across",

@@ -2,6 +2,7 @@
   "id": "how-many-fit",
   "name": "How many fit",
   "family": "scale",
+  "tier": "pro",
   "summary": "Use a how-many-fit chart to make a ratio of sizes countable: pour the smaller thing into the bigger one and count them as they land.",
   "title": "About 1,400 Earths would fit inside Jupiter, and 1.3 million inside the Sun",
   "subtitle": "How many of a smaller body fit inside a bigger one, by volume",

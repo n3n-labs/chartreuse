@@ -2,6 +2,7 @@
   "id": "progress-ring",
   "name": "Progress ring",
   "family": "parts",
+  "tier": "free",
   "summary": "Use a progress ring to show one share of one whole, big and at a glance, with the number in the centre.",
   "title": "Almost three in four people now use the internet, up from one in six in 2005",
   "subtitle": "Share of the world's population using the internet, %, 2005 to 2025",

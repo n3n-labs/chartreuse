@@ -6,12 +6,13 @@
   "description": "Chartreuse: a chart library with motion and sound, built for people and agents.",
   "scripts": {
     "dev": "vite --port 5274 --strictPort",
-    "build": "npm run catalog && vite build",
+    "build": "npm run catalog && npm run registry && vite build",
     "catalog": "node --experimental-strip-types scripts/catalog.ts",
     "check": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "mcp": "node --experimental-strip-types --no-warnings mcp/server.ts",
-    "call": "node --experimental-strip-types --no-warnings mcp/call.ts"
+    "call": "node --experimental-strip-types --no-warnings mcp/call.ts",
+    "registry": "node --experimental-strip-types --no-warnings scripts/registry.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -38,5 +39,8 @@
     "playwright-core": "^1.65.1",
     "typescript": "5.5.4",
     "vite": "5.4.8"
+  },
+  "bin": {
+    "chartreuse": "cli/chartreuse.mjs"
   }
 }

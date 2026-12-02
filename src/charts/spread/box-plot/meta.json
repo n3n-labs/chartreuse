@@ -2,6 +2,7 @@
   "id": "box-plot",
   "name": "Box plot",
   "family": "spread",
+  "tier": "free",
   "summary": "Use a box plot to compare the middle, the spread and the outliers of several groups at once.",
   "title": "In the typical European country 92% of people are online; in the typical African one, 38%",
   "subtitle": "Share of people who used the internet in the last three months, by country, 2023",

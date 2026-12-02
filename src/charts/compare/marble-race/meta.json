@@ -2,6 +2,7 @@
   "id": "marble-race",
   "name": "Marble race",
   "family": "compare",
+  "tier": "pro",
   "summary": "Use a marble race to compare speeds or rates: every marble starts together and rolls at its value, and the frame freezes when the fastest crosses the line, so distance covered reads as a bar.",
   "title": "A cheetah outruns every other land animal, by about 24 km/h",
   "subtitle": "Top recorded running speeds of fast land animals, km/h",

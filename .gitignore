@@ -3,3 +3,6 @@ dist
 .DS_Store
 *.log
 qa/shots/
+dist-pro/
+public/r/
+.wrangler/

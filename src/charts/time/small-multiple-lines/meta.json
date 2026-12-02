@@ -2,6 +2,7 @@
   "id": "small-multiple-lines",
   "name": "Small-multiple lines",
   "family": "time",
+  "tier": "free",
   "summary": "Use small-multiple lines to compare the shape of many series, one small chart each on a shared scale.",
   "title": "Internet use climbed everywhere, but some countries got there twenty years later",
   "subtitle": "Share of people using the internet, %, 1990 to 2023, twelve countries",

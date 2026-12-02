@@ -2,6 +2,7 @@
   "id": "parallel-coordinates",
   "name": "Parallel coordinates",
   "family": "relationships",
+  "tier": "free",
   "summary": "Use parallel coordinates to compare many measures per item at once: each item is a line crossing one vertical axis per measure, and you can brush axes to filter.",
   "title": "The giants top almost every axis, but Earth is the densest world",
   "subtitle": "Nine measures for the eight planets and Pluto; each axis runs from the smallest value at the bottom to the largest at the top",

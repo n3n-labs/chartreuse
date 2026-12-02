@@ -2,6 +2,7 @@
   "id": "proportional-circles",
   "name": "Proportional circles",
   "family": "scale",
+  "tier": "free",
   "summary": "Use proportional circles to compare sizes as nested discs standing on one point, so each smaller value sits inside the larger.",
   "title": "Jupiter is eleven times as wide as Earth",
   "subtitle": "Equatorial diameter of the planets, the Moon and Pluto, km; discs drawn to scale",

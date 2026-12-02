@@ -95,4 +95,17 @@ h2.sec { font: 700 26px var(--f-display); letter-spacing: -.01em; margin: 24px 0
 .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
 .side ul { padding-left: 18px; margin: 6px 0; } .side pre { background: var(--hl); border-radius: 12px; padding: 12px; overflow: auto; font: 12px/1.5 var(--f-mono); max-height: 320px; }
 footer.foot { color: var(--muted); font-size: 13px; padding-block: 24px 48px; border-top: 1px solid var(--line); }
+/* tiers and pricing */
+.cr-pro { font: 600 10px var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--brand); border: 1px solid var(--brand); border-radius: 999px; padding: 2px 7px; text-decoration: none; }
+.getcode p { margin: 6px 0; color: var(--fg-2); } .getcode code { display: block; font: 12px var(--f-mono); background: var(--hl); border-radius: 10px; padding: 8px 10px; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; padding-block: 24px 8px; }
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.plan.hot { border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand) 14%, transparent); }
+.plan h2 { font: 700 20px var(--f-display); margin: 0; display: flex; align-items: center; gap: 8px; }
+.plan .price { font: 800 40px/1 var(--f-display); margin: 4px 0; } .plan .price small { font: 500 14px var(--f-body); color: var(--muted); }
+.plan ul { padding-left: 18px; margin: 0 0 8px; flex: 1; color: var(--fg-2); font-size: 14px; } .plan li { margin: 4px 0; }
+.cr-buy { display: block; text-align: center; font: 700 15px var(--f-body); background: var(--brand); color: var(--brand-ink); border: 1px solid var(--brand); border-radius: 999px; padding: 12px 16px; text-decoration: none; cursor: pointer; transition: transform .15s; }
+.cr-buy:hover { transform: translateY(-1px); } .cr-buy.ghost { background: transparent; color: var(--fg); border-color: var(--line); font: 500 13px var(--f-mono); }
+.cr-buy[aria-disabled="true"] { background: var(--hl); color: var(--muted); border-color: var(--line); cursor: default; transform: none; }
+.faq details { border-top: 1px solid var(--line); padding: 12px 0; } .faq summary { cursor: pointer; font-weight: 600; } .faq p { color: var(--fg-2); margin: 8px 0 0; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

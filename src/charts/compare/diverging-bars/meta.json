@@ -2,6 +2,7 @@
   "id": "diverging-bars",
   "name": "Diverging bars",
   "family": "compare",
+  "tier": "free",
   "summary": "Use diverging bars when values can be positive or negative, so gains and losses push away from zero in opposite directions.",
   "title": "Brazil loses twice as much forest each year as China gains",
   "subtitle": "Net change in forest area, hectares a year, FAO's 2025 estimate; the eight biggest gains and the eight biggest losses",

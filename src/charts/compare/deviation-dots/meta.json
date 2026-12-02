@@ -2,6 +2,7 @@
   "id": "deviation-dots",
   "name": "Deviation dots",
   "family": "compare",
+  "tier": "free",
   "summary": "Use deviation dots to show each value as its distance above or below an average or baseline line.",
   "title": "Every year after 1976 has been warmer than the mid-20th-century average",
   "subtitle": "Global surface temperature, difference from the 1951–1980 average, °C, 1880–2025",
