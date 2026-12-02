@@ -56,6 +56,7 @@ function load() {
     ph.init(KEY!, {
       api_host: HOST, defaults: "2026-08-30",
       cookieless_mode: "always",            // no cookies or storage; PostHog hashes the visit on its servers (enable it in project settings)
+      persistence: "memory",                // belt and braces: nothing in cookies or storage even if a setting changes
       person_profiles: "identified_only",   // we never identify anyone
       capture_pageview: "history_change", capture_pageleave: true,
       autocapture: false,                   // only the events in docs/metrics.md
