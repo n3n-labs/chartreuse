@@ -234,7 +234,7 @@ export function tableHtml(t: Tables, caption: string, fmt: Fmt, opts: { more?: s
     const rowHead = tb.cols.length > 1 && !tb.cols[0].num;
     const head = `<thead><tr>${tb.cols.map((c) => `<th scope="col"${c.num ? ` class="n"` : ""}>${esc(c.label)}</th>`).join("")}</tr></thead>`;
     const body = tb.rows.map((r) => `<tr>${r.map((v, i) => { const c = tb.cols[i], tag = i === 0 && rowHead ? `th scope="row"` : "td", end = i === 0 && rowHead ? "th" : "td";
-      return `<${tag}${c.num ? ` class="n"` : ""}>${esc(cell(v, c, fmt))}</${end}>`; }).join("")}</tr>`).join("");
+      const x = cell(v, c, fmt); return `<${tag}${c.num ? ` class="n"` : x.length > 40 ? ` class="t"` : ""}>${esc(x)}</${end}>`; }).join("")}</tr>`).join("");
     const cut = tb.total > tb.rows.length ? `<p class="cr-table-note">The first ${fmt(tb.rows.length)} of ${fmt(tb.total)} rows.${opts.more ? ` <a href="${esc(opts.more)}">All the data</a>` : ""}</p>` : "";
     const cap = `${esc(caption)}${tb.name && t.tables.length > 1 ? ` <span>(${esc(human(tb.name))})</span>` : ""}`;
     return `<table><caption>${cap}</caption>${head}<tbody>${body}</tbody></table>${cut}`;

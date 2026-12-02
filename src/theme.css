@@ -150,7 +150,7 @@ h2.sec { font: 700 26px var(--f-display); letter-spacing: -.01em; margin: 24px 0
 .cr-cite-card { position: absolute; left: -6px; top: calc(100% + 6px); width: max-content; max-width: min(380px, calc(100vw - 48px)); display: grid; gap: 2px; padding: 10px 12px 11px; background: var(--raise); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 28px -14px color-mix(in oklab, var(--fg) 45%, transparent); font: 400 12px/1.45 var(--f-body); color: var(--muted); overflow-wrap: anywhere; visibility: hidden; opacity: 0; clip-path: circle(0 at 9px -7px); transition: clip-path .32s cubic-bezier(.4, 0, .2, 1), opacity .2s, visibility 0s .32s; }
 .cr-cite-card::before { content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 9px; }
 .cr-cite-card b { color: var(--fg); font-weight: 600; } .cr-cite-card a { color: var(--brand); justify-self: start; margin-top: 4px; font-weight: 500; }
-.cr-cite.open .cr-cite-card, .cr-cite:has(:focus-visible) .cr-cite-card { visibility: visible; opacity: 1; clip-path: circle(160% at 9px -7px); transition: clip-path .5s cubic-bezier(.2, .8, .2, 1), opacity .15s, visibility 0s; }
+.cr-cite.open .cr-cite-card { visibility: visible; opacity: 1; clip-path: circle(160% at 9px -7px); transition: clip-path .5s cubic-bezier(.2, .8, .2, 1), opacity .15s, visibility 0s; }
 @media (hover: hover) { .cr-cite:hover .cr-cite-card { visibility: visible; opacity: 1; clip-path: circle(160% at 9px -7px); transition: clip-path .5s cubic-bezier(.2, .8, .2, 1) .08s, opacity .15s .08s, visibility 0s; } }
 @keyframes cr-bloom { 0% { transform: scale(0); } 55% { transform: scale(1.8); } 100% { transform: scale(1); } }
 @keyframes cr-ripple { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(3.4); } }
@@ -160,8 +160,8 @@ h2.sec { font: 700 26px var(--f-display); letter-spacing: -.01em; margin: 24px 0
 .cr-table { max-height: 440px; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .cr-card .cr-table { max-height: 300px; } .cr-table[hidden], .cr-viz[hidden] { display: none; }
 .cr-table table { border-collapse: separate; border-spacing: 0; width: 100%; font: 400 13px/1.4 var(--f-body); color: var(--fg-2); }
-.cr-table caption { caption-side: top; text-align: left; padding: 10px 12px 6px; font: 600 12px/1.4 var(--f-body); color: var(--muted); } .cr-table caption span { font-weight: 400; }
-.cr-table th, .cr-table td { padding: 6px 12px; border-bottom: 1px solid var(--grid); text-align: left; vertical-align: top; min-width: 6ch; max-width: 46ch; }
+.cr-table caption { caption-side: top; text-align: left; max-width: calc(100vw - 72px); padding: 10px 12px 6px; font: 600 12px/1.4 var(--f-body); color: var(--muted); } .cr-table caption span { font-weight: 400; }
+.cr-table th, .cr-table td { padding: 6px 12px; border-bottom: 1px solid var(--grid); text-align: left; vertical-align: top; white-space: nowrap; } .cr-table .t { white-space: normal; min-width: 24ch; max-width: 46ch; }
 .cr-table thead th { position: sticky; top: 0; z-index: 1; background: var(--raise); color: var(--fg); font-weight: 600; font-size: 12px; white-space: nowrap; border-bottom-color: var(--line); }
 .cr-table tbody th { color: var(--fg); font-weight: 500; }
 .cr-table .n { text-align: right; white-space: nowrap; font-family: var(--f-mono); font-variant-numeric: tabular-nums; } .cr-table thead th.n { font-family: var(--f-body); }

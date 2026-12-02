@@ -1,6 +1,6 @@
 // The small source line under every chart (ChartFrame, mount(), `chartreuse render`): "Source: Our World in Data · title".
 // It waits until the chart's own entry motion settles, then an ink dot blooms and the words write themselves in.
-// Hover, focus or tap opens the full citation (title, publisher, licence, date, link) in a card that grows out of the dot,
+// Hover, tap or Enter opens the full citation (title, publisher, licence, date, link) in a card that grows out of the dot,
 // below the line, so it never covers the chart and never moves the layout. Reduced motion: shown at once, no motion.
 // Styles: .cr-cite* in chartreuse.css.
 import type { ChartMeta } from "./types";
@@ -45,6 +45,7 @@ export function cite(host: HTMLElement, src: CiteSource) {
     const key = (e: KeyboardEvent) => { if (e.key === "Escape" && host.classList.contains("open")) { set(false); b.focus(); } };
     const away = (e: PointerEvent) => { if (!host.contains(e.target as Node)) set(false); };
     host.addEventListener("keydown", key); document.addEventListener("pointerdown", away);
+    host.addEventListener("focusout", (e) => { if (!host.contains(e.relatedTarget as Node)) set(false); }); // tabbing away closes it
     off.push(() => document.removeEventListener("pointerdown", away));
   }
   let mo: MutationObserver | null = null, t = 0, cap = 0;
