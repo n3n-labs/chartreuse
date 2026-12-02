@@ -822,7 +822,8 @@
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
-        "16:9"
+        "16:9",
+        "9:16"
       ],
       "bestRatio": "16:9",
       "page": "/charts/dumbbell",
@@ -1272,8 +1273,8 @@
         "history",
         "count"
       ],
-      "mobile": "adapts",
-      "mobileNote": "Draws its own phone layout below 520px",
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
       "ratios": [
         "16:9"
       ],
@@ -1948,8 +1949,8 @@
         "electricity",
         "climate"
       ],
-      "mobile": "adapts",
-      "mobileNote": "Draws its own phone layout below 520px",
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
       "ratios": [
         "16:9"
       ],
@@ -3855,8 +3856,8 @@
         "log scale",
         "USGS"
       ],
-      "mobile": "adapts",
-      "mobileNote": "Draws its own phone layout below 520px",
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
       "ratios": [
         "16:9"
       ],
@@ -4941,8 +4942,8 @@
         "share",
         "sequential colour"
       ],
-      "mobile": "adapts",
-      "mobileNote": "Draws its own phone layout below 520px",
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
       "ratios": [
         "16:9"
       ],
@@ -6737,7 +6738,9 @@
       ],
       "mobile": "works",
       "mobileNote": "Reads on a 390px phone as drawn",
-      "ratios": [],
+      "ratios": [
+        "16:9"
+      ],
       "bestRatio": "16:9",
       "page": "/charts/constellations",
       "markdown": "/charts/constellations.md",
@@ -9561,9 +9564,10 @@
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
-        "16:9"
+        "16:9",
+        "9:16"
       ],
-      "bestRatio": "16:9",
+      "bestRatio": "9:16",
       "page": "/charts/strip-plot",
       "markdown": "/charts/strip-plot.md",
       "manifest": "/charts/strip-plot.json"
@@ -10439,7 +10443,8 @@
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
-        "16:9"
+        "16:9",
+        "9:16"
       ],
       "bestRatio": "16:9",
       "page": "/charts/area",
@@ -10492,9 +10497,9 @@
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
-        "16:9"
+        "9:16"
       ],
-      "bestRatio": "16:9",
+      "bestRatio": "9:16",
       "page": "/charts/bar-race",
       "markdown": "/charts/bar-race.md",
       "manifest": "/charts/bar-race.json"
@@ -11231,8 +11236,8 @@
         "solar",
         "energy"
       ],
-      "mobile": "works",
-      "mobileNote": "Reads on a 390px phone as drawn",
+      "mobile": "desktop",
+      "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
       "ratios": [
         "16:9"
       ],
@@ -11451,7 +11456,10 @@
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
-      "ratios": [],
+      "ratios": [
+        "16:9",
+        "9:16"
+      ],
       "bestRatio": "9:16",
       "page": "/charts/line-crosshair",
       "markdown": "/charts/line-crosshair.md",

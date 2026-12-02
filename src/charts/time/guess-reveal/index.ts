@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, gridY, dur, num, domainFor, hint } from "../../../lib/kit";
+import { bind, axisX, gridY, dur, num, domainFor, hint, fillH, fillRow } from "../../../lib/kit";
 
 type Row = { year: number; solar: number };
 
@@ -11,7 +11,7 @@ const render: ChartRender = (ctx) => {
   const vmax = d3.max(d, (r) => r.solar) ?? 1, dom = domainFor(ctx, [0, vmax * 2.2], "solar");
   if (f.format === "percent" && vmax <= 100) dom[1] = Math.min(dom[1], 100);
   const L = Math.max(44, 12 + 6 * d3.max(d3.scaleLinear().domain(dom).ticks(4), (v) => f.short(v).length)!), tol = (dom[1] - dom[0]) * 0.075;
-  const W = 600, H = 360, R = 70, T = 30, B = 34, g = ctx.svg(W, H);
+  const W = 600, H = fillH(ctx, 600, 360), R = 70, T = 30, B = 34, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain([d[0].year, last.year]).range([L, W - R]);
   const y = d3.scaleLinear().domain(dom).range([H - B, T]);
   gridY(g, y, L, W - L - R, 4, f.short);

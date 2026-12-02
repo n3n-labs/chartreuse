@@ -6,7 +6,7 @@
 - Free (MIT): install with `npx chartreuse add world-choropleth`, or registry item `/r/world-choropleth.json`
 - Example: **Twenty countries make at least 90% of their electricity from renewables** (Share of electricity generated from renewable sources, by country, 2024, %)
 - How to read it: Darker countries make more of their electricity from wind, sun, water and other renewables; grey means no data.
-- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
+- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - one rate, share or per-person value per country

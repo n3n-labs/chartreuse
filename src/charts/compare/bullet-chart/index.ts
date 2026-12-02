@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint, domainFor } from "../../../lib/kit";
+import { bind, dur, num, hint, domainFor, fillH, fillRow } from "../../../lib/kit";
 
 type Row = { country: string; pm25: number };
 type Data = { year: number; rows: Row[] };
@@ -12,7 +12,7 @@ const render: ChartRender = (ctx) => {
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
   const { rows, year } = ctx.data as Data;
   const d = rows.slice().sort((a, b) => a.pm25 - b.pm25);
-  const RH = 26, top = 58, L = 112, R = 40, W = narrow ? 340 : 600, H = top + d.length * RH + 26, g = ctx.svg(W, H);
+  const RH = fillRow(ctx, narrow ? 340 : 600, d.length, 84, 26), top = 58, L = 112, R = 40, W = narrow ? 340 : 600, H = top + d.length * RH + 26, g = ctx.svg(W, H);
   const f = num(ctx, "pm25");
   // the target and its bands (the WHO guideline for the example) come from meta.hints, in the hint's own unit: drawn only while
   // the field is still in that unit. Without them, the bands are quiet even steps of the data's own range.

@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add bar-race`, or registry item `/api/r/bar-race.json`
 - Example: **China passed the United States as the largest CO₂ emitter in 2006** (Annual carbon dioxide emissions from fossil fuels and industry, top ten countries, million tonnes, 1950 to 2025)
 - How to read it: Each bar is one country's emissions that year; press Play to watch the top ten re-rank.
-- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 9:16 (best 9:16)
 
 ## Use it when
 - a ranking changes over many time steps

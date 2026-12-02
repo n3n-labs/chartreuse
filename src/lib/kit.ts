@@ -11,6 +11,12 @@ export function bind<E extends d3.BaseType, D>(ctx: Ctx, sel: d3.Selection<E, D,
   return sel;
 }
 
+/** Fill the height a host gives (ctx.height, set by portrait and video renders; docs/mobile.md): the viewBox height for a
+ *  drawing W units wide, never below H0 and at most `max`. Without ctx.height it is H0. */
+export function fillH(ctx: Ctx, W: number, H0: number, max = H0 * 3) { return ctx.height ? Math.round(Math.max(H0, Math.min(max, (ctx.height * W) / ctx.width - 6))) : H0; }
+/** Row pitch that fills ctx.height: `n` rows plus `extra` units of headers and axes, between `rh0` and `max`. */
+export function fillRow(ctx: Ctx, W: number, n: number, extra: number, rh0: number, max = rh0 * 2.2) { return ctx.height ? Math.max(rh0, Math.min(max, ((ctx.height * W) / ctx.width - 6 - extra) / n)) : rh0; }
+
 /** Fade every mark but the one under the pointer. */
 export function focusOnHover<E extends d3.BaseType, D>(sel: d3.Selection<E, D, any, any>, rest = 0.25) {
   sel.on("pointerenter.focus", function () { sel.style("opacity", rest); d3.select(this as any).style("opacity", 1); }).on("pointerleave.focus", () => sel.style("opacity", 1));

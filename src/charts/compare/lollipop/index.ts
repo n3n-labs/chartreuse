@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num as numFmt, domainFor } from "../../../lib/kit";
+import { bind, dur, num as numFmt, domainFor, fillH, fillRow } from "../../../lib/kit";
 
 type Row = { country: string; prizes: number };
 type Data = { people: number; rows: Row[] };
@@ -11,7 +11,7 @@ const render: ChartRender = (ctx) => {
   const { rows } = ctx.data as Data;
   const d = rows.slice().sort((a, b) => b.prizes - a.prizes);
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing, country names on two staggered rows
-  const W = narrow ? 340 : 600, H = narrow ? 350 : 330, L = 40, R = 14, top = 34, base = H - 50, g = ctx.svg(W, H);
+  const W = narrow ? 340 : 600, H = fillH(ctx, W, narrow ? 350 : 330), L = 40, R = 14, top = 34, base = H - 50, g = ctx.svg(W, H);
   const x = d3.scaleBand<string>().domain(d.map((r) => r.country)).range([L, W - R]).padding(0.3);
   const f = numFmt(ctx, "prizes"), short = (c: string) => SHORT[c] ?? c;
   const y = d3.scaleLinear().domain(domainFor(ctx, d.map((r) => r.prizes), "prizes")).range([base, top]);

@@ -19,7 +19,7 @@
   "motion": "Stems grow and each dot drops in from above, bouncing once as it lands, left to right.",
   "sound": "A plink as each dot lands, higher for bigger counts; a pop on hover.",
   "tags": ["lollipop", "ranking", "Nobel prize", "science", "history", "count"],
-  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Nobel Prize laureates (API v2.1, birth place: countryNow)", "publisher": "Nobel Prize Outreach", "url": "https://api.nobelprize.org/2.1/laureates", "license": "CC0 1.0", "retrieved": "2026-12-01" },
   "note": "Country of birth uses today's borders, so a laureate born in a city that has since changed country counts for its country today; organisations are left out."
 }

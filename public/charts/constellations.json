@@ -100,7 +100,9 @@
   "mobile": "works",
   "mobileNote": "Reads on a 390px phone as drawn",
   "mobileChecked": "2026-12-02",
-  "ratios": [],
+  "ratios": [
+    "16:9"
+  ],
   "bestRatio": "16:9",
   "source": {
     "title": "d3-celestial star and constellation data",

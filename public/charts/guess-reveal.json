@@ -51,8 +51,8 @@
     "solar",
     "energy"
   ],
-  "mobile": "works",
-  "mobileNote": "Reads on a 390px phone as drawn",
+  "mobile": "desktop",
+  "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
   "mobileChecked": "2026-12-02",
   "ratios": [
     "16:9"

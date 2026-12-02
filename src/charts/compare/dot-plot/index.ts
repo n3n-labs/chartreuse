@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, legend, num, domainFor } from "../../../lib/kit";
+import { bind, dur, legend, num, domainFor, fillH, fillRow } from "../../../lib/kit";
 
 type Row = { country: string; women: number; men: number };
 
@@ -10,7 +10,7 @@ const render: ChartRender = (ctx) => {
   const gap = (r: Row) => r.women - r.men;
   const f = num(ctx, "women"), sg = (v: number) => `${v >= 0 ? "+" : "−"}${f.short(Math.abs(v))}`;
   const R = Math.max(58, (d3.max(d, (r) => sg(gap(r)).length) ?? 0) * 6.6 + 14); // room for the gap column
-  const RH = 28, top = 46, L = 112, W = narrow ? 340 : 600, H = top + d.length * RH + 26, g = ctx.svg(W, H);
+  const RH = fillRow(ctx, narrow ? 340 : 600, d.length, 72, 28), top = 46, L = 112, W = narrow ? 340 : 600, H = top + d.length * RH + 26, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain(domainFor(ctx, d.flatMap((r) => [r.women, r.men]), "women", { zero: false })).range([L, W - R]);
   legend(ctx, g, ["Women", "Men"], L, 14, 90);
   g.append("text").attr("class", "lab").attr("x", W - 4).attr("y", 14).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text(`gap${f.word ? ", " + f.word : ""}`);

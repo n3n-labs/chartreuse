@@ -95,7 +95,9 @@ const SPACE = () => {
     const q = e.getBoundingClientRect(); if (q.width < 0.5 && q.height < 0.5) continue; t = Math.min(t, q.top); b = Math.max(b, q.bottom); l = Math.min(l, q.left); r = Math.max(r, q.right); }
   const head = document.querySelector("#chart .cr-head")?.getBoundingClientRect(), foot = [...document.querySelectorAll("#chart .cr-cite, .cr-mark")].map((e) => e.getBoundingClientRect()).filter((q) => q.height);
   const ft = foot.length ? Math.min(...foot.map((q) => q.top)) : H, fb = foot.length ? Math.max(...foot.map((q) => q.bottom)) : H, top = head ? head.top : t;
-  const emptyV = (top + Math.max(0, t - (head ? head.bottom : t)) + Math.max(0, ft - b) + (H - fb)) / H, emptyH = (Math.max(0, l) + Math.max(0, W - r)) / W;
+  // the outer padding (4.5% of the shorter side) and the footer's own line are not counted as blank
+  const cs = getComputedStyle(document.getElementById("chart")), pt = parseFloat(cs.paddingTop), pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight);
+  const emptyV = (Math.max(0, top - pt) + Math.max(0, t - (head ? head.bottom : t)) + Math.max(0, ft - b)) / H, emptyH = (Math.max(0, l - pl) + Math.max(0, W - pr - r)) / W;
   return { plotShare: +((b - t) / H).toFixed(3), emptyV: +emptyV.toFixed(3), emptyH: +emptyH.toFixed(3) };
 };
 

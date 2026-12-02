@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, domainFor } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, fillH, fillRow } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; share: number };
 type Data = { year: number; rows: Row[] };
@@ -13,7 +13,7 @@ const render: ChartRender = (ctx) => {
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
   const { year, rows } = ctx.data as Data;
   const groups = CONT.map((c, ci) => { const v = rows.filter((r) => r.continent === c); return { c, ci, v, med: d3.median(v, (r) => r.share)! }; }).sort((a, b) => b.med - a.med);
-  const W = narrow ? 340 : 600, row = 52, T = 34, L = 118, R = 20, H = T + groups.length * row + 26, g = ctx.svg(W, H), rnd = rng(11);
+  const W = narrow ? 340 : 600, row = fillRow(ctx, narrow ? 340 : 600, groups.length, 60, 52), T = 34, L = 118, R = 20, H = T + groups.length * row + 26, g = ctx.svg(W, H), rnd = rng(11);
   const f = num(ctx, "share"), dom = domainFor(ctx, rows.map((r) => r.share), "share", { whole: true });
   const x = d3.scaleLinear().domain(dom).range([L, W - R]);
   const ticks = f.format === "percent" && dom[0] === 0 && dom[1] === 100 ? [0, 25, 50, 75, 100] : x.ticks(5);

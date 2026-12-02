@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, domainFor, hint } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, hint, fillH, fillRow } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; share: number };
 type Data = { year: number; rows: Row[] };
@@ -17,7 +17,7 @@ const render: ChartRender = (ctx) => {
     const inn = v.filter((r) => r.share >= q1 - k && r.share <= q3 + k);
     return { c, ci, n: v.length, q1, q2, q3, lo: inn[0].share, hi: inn[inn.length - 1].share, out: v.filter((r) => !inn.includes(r)) };
   }).sort((a, b) => b.q2 - a.q2);
-  const W = narrow ? 340 : 600, row = 50, T = 30, L = 120, R = 22, H = T + groups.length * row + 30, g = ctx.svg(W, H);
+  const W = narrow ? 340 : 600, row = fillRow(ctx, narrow ? 340 : 600, groups.length, 60, 50), T = 30, L = 120, R = 22, H = T + groups.length * row + 30, g = ctx.svg(W, H);
   const f = num(ctx, "share"), dom = domainFor(ctx, rows.map((r) => r.share), "share", { whole: true });
   const x = d3.scaleLinear().domain(dom).range([L, W - R]);
   const ticks = f.format === "percent" && dom[0] === 0 && dom[1] === 100 ? [0, 25, 50, 75, 100] : x.ticks(5);

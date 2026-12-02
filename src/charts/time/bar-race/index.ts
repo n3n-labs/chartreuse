@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num, fillH, fillRow } from "../../../lib/kit";
 
 type Data = { years: number[]; countries: { name: string; mt: number[] }[] };
 const INK = ["China", "United States", "India", "Russia", "Japan", "Germany"];
@@ -11,7 +11,7 @@ const render: ChartRender = (ctx) => {
   const { years, countries } = ctx.data as Data, f = num(ctx, "mt");
   // inks follow the example's names when present, else the six biggest in the last year
   const ink = INK.some((n) => countries.some((c) => c.name === n)) ? INK : countries.slice().sort((a, b) => b.mt[years.length - 1] - a.mt[years.length - 1]).slice(0, 6).map((c) => c.name);
-  const W = narrow ? 340 : 600, barH = 26, T = 24, H = T + TOP * barH + (narrow ? 78 : 40), L = 112, R = 70, g = ctx.svg(W, H);
+  const W = narrow ? 340 : 600, barH = fillRow(ctx, narrow ? 340 : 600, TOP, narrow ? 102 : 64, 26), T = 24, H = T + TOP * barH + (narrow ? 78 : 40), L = 112, R = 70, g = ctx.svg(W, H);
   const x = d3.scaleLinear().range([L, W - R]);
   const col = (n: string) => (ink.includes(n) ? ctx.ink(ink.indexOf(n)) : ctx.rest);
   const axis = g.append("g");

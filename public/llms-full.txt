@@ -697,7 +697,7 @@ Live: /charts/dot-plot · Manifest: /charts/dot-plot.json · Tags: dot plot, Cle
 - Free (MIT): install with `npx chartreuse add dumbbell`, or registry item `/r/dumbbell.json`
 - Example: **Every region gained decades of life since 1950** (Life expectancy at birth, years, 1950 and 2023)
 - How to read it: Each line joins 1950 (hollow) to 2023 (filled) for one region; longer lines are bigger gains.
-- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 16:9)
 
 ## Use it when
 - each item has exactly two values (before and after, with and without)
@@ -1112,7 +1112,7 @@ Live: /charts/isometric-city · Manifest: /charts/isometric-city.json · Tags: i
 - Free (MIT): install with `npx chartreuse add lollipop`, or registry item `/r/lollipop.json`
 - Example: **People born in the US have won more Nobel prizes than those born in the UK, Germany and France combined** (Nobel prizes won by people, by country of birth (today's borders), 1901–2026, top 12)
 - How to read it: Each stem is one country; the dot's height is the number of prizes won by people born there, and the dashed line is the UK, Germany and France added together.
-- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
+- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - ranking 6 to 20 items by one count or amount
@@ -1703,7 +1703,7 @@ Live: /charts/small-multiple-bars · Manifest: /charts/small-multiple-bars.json 
 - Free (MIT): install with `npx chartreuse add sorted-bars`, or registry item `/r/sorted-bars.json`
 - Example: **Five G20 countries already make most of their electricity from renewables** (Share of electricity generated from renewables, G20 countries and the world, 2024, %)
 - How to read it: Each bar is one country's share of electricity from renewables; the orange bar is the world average.
-- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
+- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - one value per item and the ranking is the point
@@ -3330,7 +3330,7 @@ Live: /charts/bivariate-map · Manifest: /charts/bivariate-map.json · Tags: biv
 - Free (MIT): install with `npx chartreuse add bubble-map`, or registry item `/r/bubble-map.json`
 - Example: **One Kamchatka quake released 85% of the energy of 2025's big earthquakes** (Earthquakes of magnitude 6.5 or more, 2025; circle area is energy released)
 - How to read it: Each circle is one earthquake; its area is the energy it released, so a magnitude 8.8 dwarfs a 7.
-- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
+- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - totals or counts at points or places
@@ -4239,7 +4239,7 @@ Live: /charts/weather-map · Manifest: /charts/weather-map.json · Tags: weather
 - Free (MIT): install with `npx chartreuse add world-choropleth`, or registry item `/r/world-choropleth.json`
 - Example: **Twenty countries make at least 90% of their electricity from renewables** (Share of electricity generated from renewable sources, by country, 2024, %)
 - How to read it: Darker countries make more of their electricity from wind, sun, water and other renewables; grey means no data.
-- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
+- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - one rate, share or per-person value per country
@@ -5758,7 +5758,7 @@ Live: /charts/connected-scatter · Manifest: /charts/connected-scatter.json · T
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add constellations`, or registry item `/api/r/constellations.json`
 - Example: **Six of the sky's brightest stars ring Orion as the Winter Hexagon, and Sirius outshines them all** (Stars of Orion, Canis Major, Canis Minor, Taurus, Gemini and Auriga, apparent magnitude (lower is brighter))
 - How to read it: Each dot is a star sized by its brightness, joined into its constellation's traditional figure; the dashed ring is the Winter Hexagon.
-- Phone: Works on mobile (Reads on a 390px phone as drawn) · Video formats: none passed; closest 16:9
+- Phone: Works on mobile (Reads on a 390px phone as drawn) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - a small network where each node also has a value
@@ -8202,7 +8202,7 @@ Live: /charts/ridgeline · Manifest: /charts/ridgeline.json · Tags: distributio
 - Free (MIT): install with `npx chartreuse add strip-plot`, or registry item `/r/strip-plot.json`
 - Example: **South America's typical country makes two-thirds of its electricity from renewables** (Share of electricity from hydro, wind, solar, bioenergy and other renewables, by country, 2024)
 - How to read it: Each dot is a country; dots are spread up and down only so they don't hide each other, and the dark bar is the continent's median.
-- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
 - 2 to 8 groups with 10 to 100 values each
@@ -8998,7 +8998,7 @@ Live: /charts/annotated-steps · Manifest: /charts/annotated-steps.json · Tags:
 - Free (MIT): install with `npx chartreuse add area`, or registry item `/r/area.json`
 - Example: **The world's solar power capacity grew almost sixty-fold since 2010** (Installed solar photovoltaic capacity worldwide, gigawatts, 2000 to 2025)
 - How to read it: The height of the filled area is the solar capacity installed worldwide in that year.
-- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 16:9)
 
 ## Use it when
 - one series measured as an amount (not a rate)
@@ -9047,7 +9047,7 @@ Live: /charts/area · Manifest: /charts/area.json · Tags: area, growth, single 
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add bar-race`, or registry item `/api/r/bar-race.json`
 - Example: **China passed the United States as the largest CO₂ emitter in 2006** (Annual carbon dioxide emissions from fossil fuels and industry, top ten countries, million tonnes, 1950 to 2025)
 - How to read it: Each bar is one country's emissions that year; press Play to watch the top ten re-rank.
-- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 9:16 (best 9:16)
 
 ## Use it when
 - a ranking changes over many time steps
@@ -9741,7 +9741,7 @@ Live: /charts/gantt · Manifest: /charts/gantt.json · Tags: gantt, time ranges,
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add guess-reveal`, or registry item `/api/r/guess-reveal.json`
 - Example: **Solar went from a rounding error to almost a tenth of the world's electricity** (Solar's share of electricity generated worldwide, %, 2000 to 2025)
 - How to read it: The line stops in 2012; draw where you think it went, then press Show me to see the real line beside yours.
-- Phone: Works on mobile (Reads on a 390px phone as drawn) · Video formats: 16:9 (best 16:9)
+- Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - readers hold a belief about a trend that the data overturns
@@ -9955,7 +9955,7 @@ Live: /charts/index-to-100 · Manifest: /charts/index-to-100.json · Tags: index
 - Free (MIT): install with `npx chartreuse add line-crosshair`, or registry item `/r/line-crosshair.json`
 - Example: **There are now more mobile phone subscriptions than people** (Mobile phone subscriptions per 100 people, 1990 to 2023)
 - How to read it: Each line is one country or the world; move along the chart to read every line at that year.
-- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
 - 2 to 6 series share one unit and one time axis

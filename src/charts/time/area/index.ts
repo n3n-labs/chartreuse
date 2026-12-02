@@ -1,13 +1,13 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { axisX, gridY, dur, num, hint } from "../../../lib/kit";
+import { axisX, gridY, dur, num, hint, fillH, fillRow } from "../../../lib/kit";
 
 type Row = { year: number; gw: number };
 
 const render: ChartRender = (ctx) => {
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
   const d = ctx.data as Row[], f = num(ctx, "gw");
-  const W = narrow ? 340 : 600, H = 330, L = 44, R = 20, T = 56, B = 30, g = ctx.svg(W, H);
+  const W = narrow ? 340 : 600, H = fillH(ctx, W, 330), L = 44, R = 20, T = 56, B = 30, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain(d3.extent(d, (r) => r.year) as [number, number]).range([L, W - R]);
   const y = d3.scaleLinear().domain([0, d3.max(d, (r) => r.gw)!]).nice().range([H - B, T]);
   gridY(g, y, L, W - L - R, 4, f.short);

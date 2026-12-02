@@ -175,7 +175,7 @@ const CLOCK = () => {
 function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit, z = 1, dpr = DPR }) {
   // z: the frame's own sizes (title, padding, credit) shrink with a higher DPR so they keep the same size in the video
   const portrait = h > w, sq = h === w, q = (v) => +(v * z).toFixed(2);
-  const T = q(portrait ? 34 : sq ? 28 : 30), S = q(portrait ? 17 : 15), P = q(portrait ? 40 : 32);
+  const T = q(portrait ? 34 : sq ? 28 : 30), S = q(portrait ? 13.6 : 12), /* subtitle: 0.8x body */ P = q(portrait ? 40 : 32);
   // portrait (docs/mobile.md): the chart comes first. Title at most 2 lines, 60 px at 1080 wide, shrunk to fit down to 44 px
   // (a 3rd line only past that); subtitle at most 2 lines at body size; the source wraps to 2 lines, the mark sits under it
   const W = w * dpr, TCAP = +(W * 0.0556 / dpr).toFixed(2), TMIN = +(W * 0.0407 / dpr).toFixed(2);
@@ -188,7 +188,7 @@ function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit, z =
   const portraitCss = !portrait ? spaceCss : `
 #chart.cr-frame { padding: ${PP}px ${PP}px ${PP + q(56)}px; gap: ${q(18)}px; justify-content: flex-start; }
 #chart .cr-title { font-size: ${TCAP}px; line-height: 1.12; }
-#chart .cr-sub { font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#chart .cr-sub { font-size: 12px; color: var(--fg-2); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 #chart .cr-cite { left: ${PP}px; bottom: ${mark ? q(34) : q(12)}px; max-width: calc(100% - ${2 * PP}px); }
 #chart .cr-cite-btn { align-items: flex-start; } #chart .cr-cite-dot { margin-top: ${q(5)}px; }
 #chart .cr-cite-txt { white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }

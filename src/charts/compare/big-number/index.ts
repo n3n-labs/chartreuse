@@ -1,13 +1,13 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, fillH } from "../../../lib/kit";
 
 type Row = { year: number; ppm: number };
 
 const render: ChartRender = (ctx) => {
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
   const d = ctx.data as Row[];
-  const W = narrow ? 340 : 600, H = 330, g = ctx.svg(W, H), by = narrow ? 86 : 118, cy = narrow ? 114 : 148; // phones: a smaller headline
+  const W = narrow ? 340 : 600, H = fillH(ctx, W, 330), g = ctx.svg(W, H), by = narrow ? 86 : 118, cy = narrow ? 114 : 148; // phones: a smaller headline
   const first = d[0], f = num(ctx, "ppm"), gy = narrow ? 128 : 166; // phones: the "since" line under the badge
   // the headline keeps five significant digits (424.61); huge or symbol-led values use the field's own short form
   const head = (v: number) => (Math.abs(v) < 1e6 && f.format !== "currency" ? d3.format(",.5r")(v) + (f.format === "percent" ? "%" : "") : f.short(v));
