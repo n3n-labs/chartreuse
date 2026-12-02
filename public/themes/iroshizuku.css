@@ -1,0 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&family=Hanken+Grotesk:wght@400;500;700&family=Geist+Mono:wght@400;500;600&display=swap");
+/* chartreuse theme: iroshizuku · the default: graphite dark, warm paper light, lighter Iroshizuku inks */
+:root {
+  --paper: #1a1714; --surface: #211d19; --raise: #2a2520; --fg: #ede6da; --fg-2: #cfc6b8; --muted: #a39a8c; --grid: #2c2823; --line: #39322b; --rest: #4d463d; --hl: #29241f;
+  --c1: #708ce8; --c2: #d27831; --c3: #0eaa91; --c4: #9c7edd; --c5: #b98a07; --c6: #d56a8e; --fail: #f08a86;
+  --brand: #b5d44a; --brand-ink: #1a1714; --brand-2: #3fbfa6; --grain: .07;
+  --f-display: "Bricolage Grotesque", "Hanken Grotesk", system-ui, sans-serif; --f-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --r: 18px; color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --paper: #f6f3ec; --surface: #fbf9f4; --raise: #fffdf8; --fg: #1f1c18; --fg-2: #4a443c; --muted: #6f675c; --grid: #e3ddd0; --line: #d8d0c0; --rest: #d6cebf; --hl: #efe9dc;
+  --c1: #728de2; --c2: #d07c3d; --c3: #23a28c; --c4: #9d82db; --c5: #b68a1c; --c6: #d67192; --fail: #b32a28;
+  --brand: #5f8a14; --brand-ink: #fbf9f4; --brand-2: #037261; --grain: .045;
+  color-scheme: light;
+} }
+:root[data-theme="light"] {
+  --paper: #f6f3ec; --surface: #fbf9f4; --raise: #fffdf8; --fg: #1f1c18; --fg-2: #4a443c; --muted: #6f675c; --grid: #e3ddd0; --line: #d8d0c0; --rest: #d6cebf; --hl: #efe9dc;
+  --c1: #728de2; --c2: #d07c3d; --c3: #23a28c; --c4: #9d82db; --c5: #b68a1c; --c6: #d67192; --fail: #b32a28;
+  --brand: #5f8a14; --brand-ink: #fbf9f4; --brand-2: #037261; --grain: .045;
+  color-scheme: light;
+}

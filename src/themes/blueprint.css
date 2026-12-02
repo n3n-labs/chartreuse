@@ -1,0 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=DM+Mono:wght@400;500&display=swap");
+/* chartreuse theme: blueprint · Drafting-table blue paper, cyan lines, technical type. */
+:root {
+  --paper: #091d30; --surface: #0f2236; --raise: #162a3e; --fg: #daecff; --fg-2: #b3cce6; --muted: #86a5c5; --grid: #192c40; --line: #22364a; --rest: #3c5166; --hl: #15283c;
+  --c1: #6dc0ff; --c2: #b85e31; --c3: #6dba70; --c4: #c07bc4; --c5: #feb263; --c6: #0088a5; --fail: #ff7e77;
+  --brand: #4fc3f7; --brand-ink: #091d30; --brand-2: #fc9392; --grain: .07;
+  --f-display: "Archivo", system-ui, sans-serif; --f-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "DM Mono", ui-monospace, Menlo, monospace;
+  --r: 6px; color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --paper: #e5f2ff; --surface: #eff7ff; --raise: #f5faff; --fg: #0e1d2c; --fg-2: #364b61; --muted: #4b6785; --grid: #c6def9; --line: #b9d1eb; --rest: #b7cfe9; --hl: #d4e9ff;
+  --c1: #3a94d3; --c2: #883500; --c3: #418e47; --c4: #945198; --c5: #b46d10; --c6: #00566a; --fail: #b33736;
+  --brand: #00739b; --brand-ink: #ffffff; --brand-2: #ad4d4f; --grain: .045;
+  color-scheme: light;
+} }
+:root[data-theme="light"] {
+  --paper: #e5f2ff; --surface: #eff7ff; --raise: #f5faff; --fg: #0e1d2c; --fg-2: #364b61; --muted: #4b6785; --grid: #c6def9; --line: #b9d1eb; --rest: #b7cfe9; --hl: #d4e9ff;
+  --c1: #3a94d3; --c2: #883500; --c3: #418e47; --c4: #945198; --c5: #b46d10; --c6: #00566a; --fail: #b33736;
+  --brand: #00739b; --brand-ink: #ffffff; --brand-2: #ad4d4f; --grain: .045;
+  color-scheme: light;
+}

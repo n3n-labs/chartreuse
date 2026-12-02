@@ -1,0 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap");
+/* chartreuse theme: mono · Pure greys, monospaced headings, one signal orange. */
+:root {
+  --paper: #171717; --surface: #1c1c1c; --raise: #232323; --fg: #e9e9e9; --fg-2: #c9c9c9; --muted: #9e9e9e; --grid: #262626; --line: #2f2f2f; --rest: #494949; --hl: #222222;
+  --c1: #fe591e; --c2: #00a8d4; --c3: #ebbd57; --c4: #b180d4; --c5: #60ad64; --c6: #ffa5c8; --fail: #ff7e77;
+  --brand: #ff5a1f; --brand-ink: #171717; --brand-2: #00b0a6; --grain: .07;
+  --f-display: "Space Mono", system-ui, sans-serif; --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "Space Mono", ui-monospace, Menlo, monospace;
+  --r: 2px; color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --paper: #f3f3f3; --surface: #f9f9f9; --raise: #fdfdfd; --fg: #1c1c1c; --fg-2: #494949; --muted: #676767; --grid: #dedede; --line: #d1d1d1; --rest: #cfcfcf; --hl: #e9e9e9;
+  --c1: #f75212; --c2: #0081a3; --c3: #936e00; --c4: #633481; --c5: #045e17; --c6: #ad5078; --fail: #b33736;
+  --brand: #c73d00; --brand-ink: #ffffff; --brand-2: #007a73; --grain: .045;
+  color-scheme: light;
+} }
+:root[data-theme="light"] {
+  --paper: #f3f3f3; --surface: #f9f9f9; --raise: #fdfdfd; --fg: #1c1c1c; --fg-2: #494949; --muted: #676767; --grid: #dedede; --line: #d1d1d1; --rest: #cfcfcf; --hl: #e9e9e9;
+  --c1: #f75212; --c2: #0081a3; --c3: #936e00; --c4: #633481; --c5: #045e17; --c6: #ad5078; --fail: #b33736;
+  --brand: #c73d00; --brand-ink: #ffffff; --brand-2: #007a73; --grain: .045;
+  color-scheme: light;
+}

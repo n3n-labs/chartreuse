@@ -1,0 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+/* chartreuse theme: neon · Deep violet night with electric magenta, cyan and lime. */
+:root {
+  --paper: #0c0a18; --surface: #110f1d; --raise: #181525; --fg: #e9e7f9; --fg-2: #c8c6dc; --muted: #9693ae; --grid: #1a1827; --line: #222030; --rest: #3b394b; --hl: #161423;
+  --c1: #f650d1; --c2: #00e2cf; --c3: #d3ca00; --c4: #5978fd; --c5: #f9601f; --c6: #b6b4ff; --fail: #ff7e77;
+  --brand: #ff2bd6; --brand-ink: #0c0a18; --brand-2: #00e5ff; --grain: .07;
+  --f-display: "Space Grotesk", system-ui, sans-serif; --f-body: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --r: 14px; color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --paper: #f3f2ff; --surface: #f9f8ff; --raise: #fdfcff; --fg: #1b1a26; --fg-2: #484658; --muted: #67647d; --grid: #dedcf2; --line: #d1cfe5; --rest: #cecce2; --hl: #e9e7fd;
+  --c1: #ef49ca; --c2: #009b8e; --c3: #979000; --c4: #364acc; --c5: #8e2e00; --c6: #8a7bff; --fail: #b33736;
+  --brand: #cb00a9; --brand-ink: #ffffff; --brand-2: #007886; --grain: .045;
+  color-scheme: light;
+} }
+:root[data-theme="light"] {
+  --paper: #f3f2ff; --surface: #f9f8ff; --raise: #fdfcff; --fg: #1b1a26; --fg-2: #484658; --muted: #67647d; --grid: #dedcf2; --line: #d1cfe5; --rest: #cecce2; --hl: #e9e7fd;
+  --c1: #ef49ca; --c2: #009b8e; --c3: #979000; --c4: #364acc; --c5: #8e2e00; --c6: #8a7bff; --fail: #b33736;
+  --brand: #cb00a9; --brand-ink: #ffffff; --brand-2: #007886; --grain: .045;
+  color-scheme: light;
+}

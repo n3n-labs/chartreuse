@@ -1,0 +1,35 @@
+{
+  "default": "iroshizuku",
+  "themes": [
+    {
+      "name": "iroshizuku",
+      "blurb": "The default: graphite dark, warm paper light, Iroshizuku inks.",
+      "url": "/themes/iroshizuku.css"
+    },
+    {
+      "name": "newsprint",
+      "blurb": "Warm newsprint, serif type, inky blue and oxide red.",
+      "url": "/themes/newsprint.css"
+    },
+    {
+      "name": "mono",
+      "blurb": "Pure greys, monospaced headings, one signal orange.",
+      "url": "/themes/mono.css"
+    },
+    {
+      "name": "neon",
+      "blurb": "Deep violet night with electric magenta, cyan and lime.",
+      "url": "/themes/neon.css"
+    },
+    {
+      "name": "pastel",
+      "blurb": "Soft rose and sky, round corners, friendly type.",
+      "url": "/themes/pastel.css"
+    },
+    {
+      "name": "blueprint",
+      "blurb": "Drafting-table blue paper, cyan lines, technical type.",
+      "url": "/themes/blueprint.css"
+    }
+  ]
+}

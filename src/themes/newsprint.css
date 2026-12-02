@@ -1,0 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Source+Serif+4:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+/* chartreuse theme: newsprint · Warm newsprint, serif type, inky blue and oxide red. */
+:root {
+  --paper: #1a1710; --surface: #1f1c15; --raise: #27231c; --fg: #ede9e1; --fg-2: #cdc8bf; --muted: #a49e92; --grid: #29261e; --line: #322f27; --rest: #4c4941; --hl: #25221b;
+  --c1: #517abc; --c2: #c74d3c; --c3: #60d8eb; --c4: #7e903e; --c5: #c595db; --c6: #cec068; --fail: #ff7e77;
+  --brand: #5688c7; --brand-ink: #1a1710; --brand-2: #da5f4c; --grain: .07;
+  --f-display: "Playfair Display", system-ui, sans-serif; --f-body: "Source Serif 4", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --r: 4px; color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --paper: #f8f3e9; --surface: #fdf9ef; --raise: #fffcf7; --fg: #1e1b16; --fg-2: #4c4941; --muted: #6c675c; --grid: #e3ded4; --line: #d6d1c8; --rest: #d3cfc5; --hl: #eee9df;
+  --c1: #244b89; --c2: #b23a2a; --c3: #059eb1; --c4: #4c5a00; --c5: #8d5fa1; --c6: #96872d; --fail: #b33736;
+  --brand: #1d4e89; --brand-ink: #ffffff; --brand-2: #b23a2a; --grain: .045;
+  color-scheme: light;
+} }
+:root[data-theme="light"] {
+  --paper: #f8f3e9; --surface: #fdf9ef; --raise: #fffcf7; --fg: #1e1b16; --fg-2: #4c4941; --muted: #6c675c; --grid: #e3ded4; --line: #d6d1c8; --rest: #d3cfc5; --hl: #eee9df;
+  --c1: #244b89; --c2: #b23a2a; --c3: #059eb1; --c4: #4c5a00; --c5: #8d5fa1; --c6: #96872d; --fail: #b33736;
+  --brand: #1d4e89; --brand-ink: #ffffff; --brand-2: #b23a2a; --grain: .045;
+  color-scheme: light;
+}
