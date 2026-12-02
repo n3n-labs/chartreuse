@@ -19,7 +19,7 @@
   "motion": "A three-second countdown, then the marbles accelerate together and roll, spinning, at their relative speeds; the race freezes as the cheetah reaches the finish.",
   "sound": "A tick for each count, a whoosh at the start, a chime at the finish, a pop on hover.",
   "tags": ["race", "speed", "rank", "bar alternative", "animals", "nature", "playful"],
-  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
   "source": { "title": "Fastest animals", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Fastest_animals", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
   "note": "Top speeds of animals are hard to measure and sources disagree; marbles use the high end of each reported range, and the faint bar shows the range. Bears are the grizzly and American black bear, listed together."
 }

@@ -22,7 +22,7 @@
   "sound": "A whoosh as the rows deal in; a chime on toggle; a pop pitched by rank on hover.",
   "tags": ["ranked table", "table", "leaderboard", "inline bars", "earthquakes", "science", "logarithmic"],
   "hints": { "barsFrom": 6.5, "valueHead": "MAG" },
-  "mobile": "desktop", "mobileNote": "11 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "ANSS Comprehensive Earthquake Catalog (ComCat), event query: 2025, magnitude 7+", "publisher": "US Geological Survey Earthquake Hazards Program", "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2025-01-01&endtime=2026-01-01&minmagnitude=7", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
   "note": "Energy uses the standard rule that each whole step of magnitude is about 32 times the energy (10^1.5)."
 }

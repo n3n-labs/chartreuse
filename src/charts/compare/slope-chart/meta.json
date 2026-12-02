@@ -20,6 +20,6 @@
   "sound": "A whoosh as the lines tilt; a pop pitched by row on hover; a tick per step while playing.",
   "tags": ["slope chart", "slopegraph", "before and after", "internet", "technology", "two points"],
   "hints": { "focus": "India" },
-  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Share of the population using the internet (ITU, via World Bank WDI IT.NET.USER.ZS)", "publisher": "Our World in Data", "url": "https://ourworldindata.org/grapher/share-of-individuals-using-the-internet", "license": "CC BY 4.0", "retrieved": "2026-12-01" }
 }

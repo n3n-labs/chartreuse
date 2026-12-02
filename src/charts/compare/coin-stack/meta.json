@@ -18,7 +18,7 @@
   "motion": "Coins drop onto every stack at once, one by one with a small bounce, so the poorest stacks finish almost at once while Switzerland keeps climbing.",
   "sound": "A clink for every other coin on the tallest stack, a pop on hover, a tick per step.",
   "tags": ["money", "income", "inequality", "isotype", "unit chart", "economics"],
-  "mobile": "desktop", "mobileNote": "12 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "GDP per capita (current US$), NY.GDP.PCAP.CD", "publisher": "World Bank (World Development Indicators API)", "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "GDP per person at market exchange rates; it is output, not income in people's pockets, and it ignores differences in prices between countries."
 }

@@ -22,7 +22,7 @@
     { "kind": "underline", "on": "the one word that carries the claim" },
     { "kind": "badge", "on": "the latest total, with an up arrow" }
   ],
-  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Number of people using the Internet", "publisher": "Our World in Data (International Telecommunication Union, via the World Bank's World Development Indicators)", "url": "https://ourworldindata.org/grapher/number-of-internet-users", "license": "CC BY 4.0", "retrieved": "2026-12-02" },
   "eyebrow": "The world online",
   "hints": { "lead": "Internet use grew" },
