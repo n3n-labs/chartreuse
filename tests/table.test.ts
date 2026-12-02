@@ -36,9 +36,9 @@ test("waffle: flat rows keep their fields, and the year column reads as a year",
 
 test("a map: ids and names stay text, each year of the slider becomes a column", () => {
   const { data, meta } = load("maps/map-year-slider"), t = toTables(data, meta);
-  assert.deepEqual(labels(t), ["Id", "Name", ...data.years.map(String)]);
-  assert.equal(t.tables[0].rows[0][0], data.rows[0].id);
-  assert.equal(t.tables[0].rows[0][2], data.rows[0].v[0]);
+  assert.deepEqual(labels(t), ["Name", ...data.years.map(String), "Id"], "codes go last so names and values lead");
+  assert.equal(t.tables[0].rows[0][0], data.rows[0].name);
+  assert.equal(t.tables[0].rows[0][1], data.rows[0].v[0]);
   const w = load("maps/world-choropleth"), wt = toTables(w.data, w.meta);
   assert.equal(wt.tables[0].total, w.data.length);
 });

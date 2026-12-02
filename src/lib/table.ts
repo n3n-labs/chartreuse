@@ -134,7 +134,9 @@ function toTable(name: string, rows: Row[], meta?: ChartMeta, max = Infinity): T
   const keys: string[] = []; const seen = new Set<string>();
   for (const r of rows) for (const k of Object.keys(r)) if (!seen.has(k)) { seen.add(k); keys.push(k); }
   const types = new Map((meta?.fields ?? []).map((f) => [f.name.replace(/.*[.\]]\s*/, "").trim(), f.type]));
-  const live = keys.filter((k) => rows.some((r) => r[k] != null && r[k] !== ""));
+  // codes and ids (004, AFG) go last, so the name and the values lead, on a phone too
+  const idish = (k: string) => types.get(k) === "id" || /^(id|code|iso\d?|iso_?a\d|hip)$/i.test(k);
+  const live = keys.filter((k) => rows.some((r) => r[k] != null && r[k] !== "")).sort((a, b) => +idish(a) - +idish(b));
   const cols: Col[] = live.map((k) => {
     const vals = rows.map((r) => r[k]).filter((v) => v != null && v !== "");
     const num = vals.length > 0 && vals.every((v) => typeof v === "number");
