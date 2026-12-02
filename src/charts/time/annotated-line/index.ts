@@ -48,6 +48,8 @@ const render: ChartRender = (ctx) => {
       if (r.year !== cur) { cur = r.year; ctx.sound.pop(Math.max(0, Math.round((r.anomaly + 0.5) * 5))); } })
     .on("pointerleave", () => { hov.style("opacity", 0); ctx.tip.hide(); cur = -1; });
   N.raise();
+  // one underline: "warmest" in the record year's note, drawn once the line reaches it
+  ctx.note.underline(N.filter((n) => n.r === warmest).select("text.lab"), { word: "warmest", ink: 1, delay: dur(ctx, 2700) });
   bind(ctx, N, (n) => ({ label: n.t, value: `${n.r.anomaly > 0 ? "+" : ""}${n.r.anomaly} °C`, note: n.s }), (_n) => 5);
   // Play: a guided tour of the callouts
   ctx.play(notes.length, (i) => { N.style("opacity", (_n, j) => (j === i ? 1 : 0.2)); const n = notes[i]; ctx.detail({ label: n.t, value: `${n.r.anomaly > 0 ? "+" : ""}${n.r.anomaly} °C`, note: n.s }); ctx.sound.chime(); }, notes.map((n) => `${n.r.year}`));

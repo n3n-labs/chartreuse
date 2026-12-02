@@ -13,10 +13,8 @@ const render: ChartRender = (ctx) => {
   const big = g.append("text").attr("class", "big").attr("x", 24).attr("y", 118).style("font-size", "112px").style("letter-spacing", "-0.03em");
   const unit = g.append("text").attr("class", "lab").attr("y", 118).style("font-size", "20px").style("font-weight", 600).style("fill", "var(--fg)").text("ppm");
   const cap = g.append("text").attr("class", "lab").attr("x", 28).attr("y", 148).style("font-size", "13px");
-  // the change badge: a pill with an arrow
-  const badge = g.append("g").attr("transform", "translate(28,166)");
-  const pill = badge.append("rect").attr("height", 28).attr("rx", 14).style("fill", ctx.ink(1));
-  const pillT = badge.append("text").attr("class", "v").attr("x", 14).attr("y", 19).style("font-size", "13px").style("font-weight", 700).style("fill", "var(--surface)");
+  // the change badge: the black stat badge with a drawn arrow (ctx.note.badge), popping in once the count lands
+  const badge = ctx.note.badge("", "", { layout: "row", x: 28, y: 166, anchor: "start", size: 14, delay: dur(ctx, 1500) });
   const since = g.append("text").attr("class", "lab").attr("y", 185).style("font-size", "12px").style("fill", "var(--muted)");
   // a sparkline of every year since 1959 underneath, for context
   const sx = d3.scaleLinear().domain([first.year, d[d.length - 1].year]).range([28, W - 28]);
@@ -35,9 +33,8 @@ const render: ChartRender = (ctx) => {
     else write(r.ppm);
     cap.text(`carbon dioxide in the air at Mauna Loa, ${r.year} average`);
     const ch = prev ? r.ppm - prev.ppm : 0;
-    pillT.text(prev ? `▲ +${ch.toFixed(2)} on ${prev.year}` : "first full year");
-    pill.attr("width", (pillT.node() as SVGTextElement).getComputedTextLength() + 28);
-    since.attr("x", 28 + +pill.attr("width") + 12).text(`+${(r.ppm - first.ppm).toFixed(0)} ppm since ${first.year}`);
+    badge.set(prev ? `${ch >= 0 ? "+" : ""}${ch.toFixed(2)}` : "first", prev ? `ppm on ${prev.year}` : "full year", prev ? (ch >= 0 ? "up" : "down") : null);
+    since.attr("x", 28 + badge.width() + 12).text(`+${(r.ppm - first.ppm).toFixed(0)} ppm since ${first.year}`);
     dot.attr("cx", sx(r.year)).attr("cy", sy(r.ppm));
   };
   set(cur);
@@ -50,7 +47,6 @@ const render: ChartRender = (ctx) => {
     const L = (line.node() as SVGPathElement).getTotalLength();
     line.attr("stroke-dasharray", `${L} ${L}`).attr("stroke-dashoffset", L).transition().duration(dur(ctx, 1600)).ease(d3.easeCubicOut).attr("stroke-dashoffset", 0).on("end", () => { line.attr("stroke-dasharray", null); ctx.sound.chime(); });
     area.style("opacity", 0).transition().delay(dur(ctx, 900)).duration(dur(ctx, 700)).style("opacity", 0.12);
-    badge.style("opacity", 0).transition().delay(dur(ctx, 1500)).duration(300).style("opacity", 1);
   });
 };
 export default render;
