@@ -1,4 +1,4 @@
-import { PRESETS, inksOf, useLook, useDark } from "../lib/themeswitch";
+import { PRESETS, inksOf, patternsOf, swatchBg, useLook, useDark } from "../lib/themeswitch";
 import { PAPERS, PATTERNS, type Tone } from "../lib/themegen";
 import { sound } from "../lib/sound";
 import "../pages/themes.css";
@@ -14,7 +14,7 @@ export function ThemePicker({ themes = true }: { themes?: boolean }) {
   return (
     <div className="cr-look">
       {themes && <div className="cr-picker" role="group" aria-label="Theme"><span className="cr-picker-l">Theme</span>
-        {PRESETS.map((p) => chip(look.preset === p, <><span className="cr-sw" aria-hidden="true">{inksOf(p, look.tone, dark ? "dark" : "light").map((c, i) => <i key={i} style={{ background: c }} />)}</span>{p}</>, () => setLook({ preset: p }), p))}</div>}
+        {PRESETS.map((p) => chip(look.preset === p, <><span className="cr-sw" aria-hidden="true">{inksOf(p, look.tone, dark ? "dark" : "light").map((c, i) => <i key={i} style={swatchBg(c, patternsOf(p)[i])} />)}</span>{p}</>, () => setLook({ preset: p }), p))}</div>}
       <div className="cr-picker" role="group" aria-label="Tone"><span className="cr-picker-l">Tone</span>
         {(["soft", "bold"] as Tone[]).map((t) => chip(look.tone === t, t === "soft" ? "Soft" : "Bold", () => setLook({ tone: t }), t))}</div>
       <div className="cr-picker" role="group" aria-label="Paper"><span className="cr-picker-l">Paper</span>

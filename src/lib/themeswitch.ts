@@ -1,12 +1,15 @@
 // Site-wide look: a theme (src/themes/<name>.css), a tone (data-tone), a paper (data-paper) and a pattern (data-pattern),
 // all independent and remembered per viewer. A theme's CSS goes in one <style id="cr-theme"> after the site's stylesheet;
 // the tone, paper and pattern are attributes on <html> that every theme file and papers.css read.
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import "../themes/papers.css";
 import { PAPERS, PATTERNS, toneDefaultPaper, type Tone, type Pattern } from "./themegen";
+import { refreshPatterns } from "./lines";
 
 const RAW = import.meta.glob<string>("/src/themes/*.css", { query: "?raw", import: "default", eager: true });
-const ORDER = ["iroshizuku", "newsprint", "mono", "neon", "sorbet", "blueprint"];
+const ORDER = ["iroshizuku", "ink", "newsprint", "mono", "neon", "sorbet", "blueprint"];
+/** Themes whose own paper is part of the look: choosing one starts on "Theme's own" paper (ink: pure neutral greys). */
+export const OWN_PAPER = new Set(["ink"]);
 export const PRESET_CSS: Record<string, string> = Object.fromEntries(Object.entries(RAW).map(([p, css]) => [p.split("/").pop()!.replace(/\.css$/, ""), css]).filter(([n]) => n !== "papers"));
 export const PRESETS = Object.keys(PRESET_CSS).sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
 export const DEFAULT_PRESET = "iroshizuku";
@@ -33,6 +36,7 @@ export function applyCss(css: string | null) {
   let el = document.getElementById("cr-theme") as HTMLStyleElement | null;
   if (!css) el?.remove();
   else { if (!el) { el = document.createElement("style"); el.id = "cr-theme"; } el.textContent = css; document.head.appendChild(el); }
+  refreshPatterns(); // pattern fills and dashes follow the theme (src/lib/lines.ts)
   bump();
 }
 function applyAttrs() {
@@ -46,7 +50,8 @@ export const presetCss = (name: string) => (name === DEFAULT_PRESET ? null : PRE
 /** Change any part of the look, remember it and apply it. Choosing a tone also picks that tone's first paper. */
 export function setLook(p: Partial<Look>) {
   const next = { ...look, ...p };
-  if (p.tone && p.tone !== look.tone && !p.paper) next.paper = toneDefaultPaper(p.tone);
+  if (p.tone && p.tone !== look.tone && !p.paper) next.paper = OWN_PAPER.has(next.preset) ? "" : toneDefaultPaper(p.tone);
+  if (p.preset && p.preset !== look.preset && !("paper" in p) && OWN_PAPER.has(p.preset)) next.paper = "";
   const presetChanged = next.preset !== look.preset;
   look = next;
   put("cr.preset", look.preset); put("cr.tone", look.tone); put("cr.paper", look.paper || "own"); put("cr.pattern", look.pattern);
@@ -73,6 +78,17 @@ export function inksOf(name: string, tone: Tone, mode: "dark" | "light"): string
   const other = tone === own ? "" : mode === "dark" ? pick(new RegExp(`(?:^|\\n):root\\[data-tone="${tone}"\\]\\s*\\{([^}]*)\\}`)) : pick(new RegExp(`(?:^|\\n):root\\[data-tone="${tone}"\\]\\[data-theme="light"\\]\\s*\\{([^}]*)\\}`));
   return [1, 2, 3, 4, 5, 6].map((i) => (other + base).match(new RegExp(`--c${i}:\\s*([^;]+);`))?.[1].trim() ?? "transparent");
 }
+/** A preset's pattern per ink ("hatch" | "dots" | "cross" | ""), from its --cN-pattern tokens. */
+export function patternsOf(name: string): string[] {
+  const css = PRESET_CSS[name] || "";
+  return [1, 2, 3, 4, 5, 6].map((i) => css.match(new RegExp(`--c${i}-pattern:\\s*url\\(#cr-(\\w+)-${i}\\)`))?.[1] ?? "");
+}
+/** The swatch look of a pattern (CSS background layers over the ink), so swatches show what the charts draw. */
+export function swatchBg(color: string, kind: string): CSSProperties {
+  const s = "var(--surface)", stripe = (deg: number) => `repeating-linear-gradient(${deg}deg, transparent 0 3px, ${s} 3px 4.6px)`;
+  const img = kind === "hatch" ? stripe(45) : kind === "cross" ? `${stripe(45)}, ${stripe(-45)}` : kind === "dots" ? `radial-gradient(circle, ${s} 0 1.3px, transparent 1.6px)` : "";
+  return img ? { backgroundColor: color, backgroundImage: img, backgroundSize: kind === "dots" ? "6px 6px" : undefined } : { background: color };
+}
 /** Is the page in dark mode right now (data-theme, else the system setting)? */
 export function useDark() {
   const read = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : !matchMedia("(prefers-color-scheme: light)").matches; };
@@ -90,7 +106,7 @@ if (typeof location !== "undefined") {
   if (q.get("tone") === "soft" || q.get("tone") === "bold") o.tone = q.get("tone") as Tone;
   if (q.has("paper") && (q.get("paper") === "own" || PAPERS.some((p) => p.name === q.get("paper")))) o.paper = q.get("paper") === "own" ? "" : q.get("paper")!;
   if ((PATTERNS as readonly string[]).includes(q.get("pattern") || "")) o.pattern = q.get("pattern") as Pattern;
-  if (Object.keys(o).length) look = { ...look, ...(o.tone && !("paper" in o) ? { paper: toneDefaultPaper(o.tone) } : {}), ...o };
+  if (Object.keys(o).length) look = { ...look, ...(!("paper" in o) && (o.tone || o.preset) ? { paper: OWN_PAPER.has(o.preset ?? look.preset) ? "" : o.tone ? toneDefaultPaper(o.tone) : look.paper } : {}), ...o };
 }
 applyAttrs();
 if (look.preset !== DEFAULT_PRESET) applyCss(presetCss(look.preset));
