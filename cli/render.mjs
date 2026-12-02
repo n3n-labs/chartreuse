@@ -131,7 +131,7 @@ body::after { display: none; }
 #chart .cr-head { display: flex; flex-direction: column; gap: 8px; }
 #chart .cr-title { font-size: ${T}px; line-height: 1.15; margin: 0; }
 #chart .cr-sub { font-size: ${S}px; line-height: 1.4; color: var(--fg-2); }
-#chart .cr-viz { flex: none; overflow: visible; align-self: center; width: 100%; }
+#chart .cr-viz { flex: none; overflow: visible; align-self: center; width: 100%; max-width: 100%; }
 #chart .cr-viz > svg { min-width: 0 !important; }
 #chart .cr-ctl, #chart .cr-detail, #chart .cr-bar, .cr-tip { display: none !important; }
 .cr-mark { position: absolute; right: 16px; bottom: 12px; font: 600 13px/1 var(--f-body); color: var(--muted); display: flex; align-items: center; gap: 6px; letter-spacing: .01em; z-index: 5; }
@@ -154,9 +154,10 @@ window.__crStart = () => {
     autoplay: ${autoplay} ? { after: () => gate, get every() { return window.__crEvery; }, onDone: () => { window.__crPlayed = true; } } : undefined });
   const viz = el.querySelector(".cr-viz"), head = el.querySelector(".cr-head"), cs = getComputedStyle(el);
   const avail = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (head ? head.offsetHeight + parseFloat(cs.rowGap || "0") : 0);
-  const nat = viz.scrollHeight, k = Math.min(1, avail / Math.max(1, nat));
-  if (k < 1) viz.style.zoom = String(k);
-  return { steps: +(el.dataset.steps || 0), zoom: k, err: el.querySelector(".cr-err")?.textContent || "" };
+  // charts scale with their width (viewBox svg, aspect-ratio canvas): narrow the chart until it fits the height left
+  const full = viz.clientWidth; let k = 1;
+  for (let i = 0; i < 4 && viz.scrollHeight > avail + 1; i++) { k *= avail / viz.scrollHeight; viz.style.width = Math.floor(full * k) + "px"; }
+  return { steps: +(el.dataset.steps || 0), scale: k, err: el.querySelector(".cr-err")?.textContent || "" };
 };`;
 
 export async function render(argv) {
