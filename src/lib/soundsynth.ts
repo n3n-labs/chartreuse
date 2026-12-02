@@ -77,21 +77,24 @@ function noiseBuf(c: C) {
   for (let i = 0; i < x.length; i++) { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; x[i] = ((s >>> 0) / 4294967296) * 2 - 1; }
   NOISE.set(c, b); return b;
 }
+// ambient by default: every hit fades in over at least 5 ms (no clicks or sharp transients under a voice-over)
+export const MIN_ATTACK = 0.005;
 function env(c: C, t: number, peak: number, attack: number, decay: number) {
   // gain and frequency start at their first value: a node's defaults (gain 1) would leak a full-scale first sample when a
   // source starts between samples, before the automation's first event
+  attack = Math.max(MIN_ATTACK, attack);
   const g = c.createGain(); g.gain.value = 0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + attack);
   g.gain.exponentialRampToValueAtTime(Math.max(1e-5, peak * 1e-3), t + attack + decay); return g;
 }
 function sine(c: C, out: Out, t: number, f: number, peak: number, decay: number, attack = 0.002, type: OscillatorType = "sine") {
   const o = c.createOscillator(), g = env(c, t, peak, attack, decay); o.type = type; o.frequency.value = f; o.frequency.setValueAtTime(f, t);
-  o.connect(g).connect(out); o.start(t); o.stop(t + attack + decay + 0.02);
+  o.connect(g).connect(out); o.start(t); o.stop(t + Math.max(MIN_ATTACK, attack) + decay + 0.02);
 }
 function noise(c: C, out: Out, t: number, o: { dur: number; peak: number; type: BiquadFilterType; f0: number; f1?: number; q?: number; attack?: number; offset?: number }) {
   const s = c.createBufferSource(), f = c.createBiquadFilter(), g = env(c, t, o.peak, o.attack ?? 0.002, o.dur);
   s.buffer = noiseBuf(c); f.type = o.type; f.Q.value = o.q ?? 1; f.frequency.value = o.f0; f.frequency.setValueAtTime(o.f0, t);
   if (o.f1) f.frequency.exponentialRampToValueAtTime(o.f1, t + o.dur);
-  s.connect(f).connect(g).connect(out); s.start(t, o.offset ?? 0); s.stop(t + (o.attack ?? 0.002) + o.dur + 0.02);
+  s.connect(f).connect(g).connect(out); s.start(t, o.offset ?? 0); s.stop(t + Math.max(MIN_ATTACK, o.attack ?? 0.002) + o.dur + 0.02);
 }
 // a little seeded randomness per hit, so no two hits are the same yet a video renders the same every time
 export function rngFor(t: number, role: string, args: unknown[]) {
@@ -261,6 +264,16 @@ function notes(c: C, out: Out, t: number, values: number[], hit: (t: number, f: 
   return v.length * PLAY_GAP + 0.4;
 }
 
+// how loud sound plays, against the voices' calibrated level (normal: about -18 LUFS in a video). Ambient is the default:
+// sound sits under a voice-over and never startles. Videos are levelled to the same targets (cli/soundtrack.mjs).
+export const SOUND_LEVELS = { ambient: -12, soft: -6, normal: 0 } as const;
+export type SoundLevel = keyof typeof SOUND_LEVELS;
+export const levelGain = (level?: unknown, volume?: unknown) => {
+  const db = SOUND_LEVELS[level as SoundLevel] ?? SOUND_LEVELS.ambient;
+  const v = volume == null || volume === "" || !Number.isFinite(+(volume as number)) ? 1 : Math.max(0, Math.min(1, +(volume as number)));
+  return 10 ** (db / 20) * v;
+};
+
 // the master bus: a small, close room (a short synthesised reverb, mostly dry) into a soft clipper, so stacked voices
 // never clip. The room's impulse is decaying, darkened noise from a fixed seed: the same room live and in video.
 function roomIR(c: C) {
@@ -280,19 +293,12 @@ export function bus(c: C, dest: AudioNode = c.destination) {
   const dry = c.createGain(); dry.connect(lim); (g as any).dry = dry; // a path past the room, for sounds that must stay dry
   g.connect(lim); g.connect(room).connect(wet).connect(lim); lim.connect(dest); return g;
 }
-// a faint room tone under a whole video in the soft set (about -60 dBFS): the air of a quiet desk, not hiss
-function roomTone(c: C, out: Out, seconds: number) {
-  [0.93, 1.07].forEach((rate, i) => { const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
-    s.buffer = noiseBuf(c); s.loop = true; s.playbackRate.value = rate; f.type = "lowpass"; f.frequency.value = 520 + i * 260; f.Q.value = 0.5; g.gain.value = 0.004;
-    s.connect(f).connect(g).connect(out); s.start(0, i * 0.37); s.stop(seconds); });
-}
-
 // ---- video: the recorded events, rendered offline with the same voices --------------------------------------------
 // events' t is in ms on the page's clock; `shift` moves them (the recorder shows a frame one tick after its clock time)
 // speed: chart time against video time (a 2x video plays an event at chart time t at t / 2); sounds keep their own length
 export async function renderTrack(events: SoundEvent[], seconds: number, { sampleRate = 48000, shift = 0, speed = 1 } = {}): Promise<AudioBuffer> {
   const len = Math.max(1, Math.ceil(seconds * sampleRate)); const c = new OfflineAudioContext(2, len, sampleRate), out = bus(c);
-  if (events.some((e) => e.theme === "soft" && audible(e.role, e.theme, e.args))) roomTone(c, out, seconds);
+  // no room-tone bed under the track (it read as hiss under a voice-over): the room is only the bus's short reverb
   for (const e of events) { const t = Math.max(0, (e.t / (speed || 1) + shift) / 1000); if (t < seconds) voice(c, out, t, e.theme, e.role, e.args, e.pick); }
   return c.startRendering();
 }

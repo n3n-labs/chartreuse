@@ -1,18 +1,20 @@
 import type { Sound } from "./types";
-import { LEGACY, Throttle, bus, clamp01, resolveTheme, voice, whereOf, type Role, type SoundTheme, type Where } from "./soundsynth";
+import { LEGACY, Throttle, bus, clamp01, levelGain, resolveTheme, voice, whereOf, type Role, type SoundTheme, type Where } from "./soundsynth";
 
 // Synthesised in the browser (Web Audio): no files. Off until the viewer turns it on (browsers block sound before a tap).
 // Charts call roles (appear, highlight, step, land, reveal, done, tap, roll) or the old names (whoosh, pop, tick, plink, chime), which
 // map onto them. The set that plays follows the page's look at play time (src/lib/soundsynth.ts: soft, bold, quiet).
 // `chartreuse render` puts an array at window.__crSoundLog: every sound that would play is recorded there with its
 // clock time, even with sound off, and synthesised into the video's sound track afterwards.
-let ctx: AudioContext | null = null, out: AudioNode | null = null;
+let ctx: AudioContext | null = null, out: AudioNode | null = null, master: GainNode | null = null;
 const listeners = new Set<(on: boolean) => void>();
 const state = { on: false };
 try { state.on = localStorage.getItem("cr.sound") === "1"; } catch { /* private window */ }
 
 function ac() {
-  if (!ctx) { try { ctx = new (window.AudioContext || (window as any).webkitAudioContext)(); out = bus(ctx); } catch { return null; } }
+  if (!ctx) { try { ctx = new (window.AudioContext || (window as any).webkitAudioContext)(); master = ctx.createGain(); master.connect(ctx.destination); out = bus(ctx, master); } catch { return null; } }
+  // level and volume (a Studio look sets window.__crSoundLevel and __crSoundVolume): ambient by default
+  if (master) master.gain.value = levelGain(W().__crSoundLevel, W().__crSoundVolume);
   return ctx;
 }
 let cached: { at: number; theme: SoundTheme } | null = null;

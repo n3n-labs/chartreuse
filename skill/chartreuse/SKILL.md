@@ -76,7 +76,7 @@ npx chartreuse theme --from "#0f766e,#f59e0b"          # brand colours in, a che
 npx chartreuse render <id> --data rows.csv --format mp4 --size 1080x1920 --theme theme.css   # or --format gif | png
 ```
 
-`render` runs a headless browser on the user's machine and steps the chart's motion frame by frame into an MP4 with the chart's own sounds (AAC, levelled to about -18 LUFS; `--silent` for none), a looping silent GIF (`--format gif`: 15 fps, 1080 wide, shrunk to stay under 5 MB) or a PNG. Free renders carry a small "Made with Chartreuse" mark; Pro renders are clean. Common sizes: 1080x1920 (vertical video), 1920x1080, 1080x1080.
+`render` runs a headless browser on the user's machine and steps the chart's motion frame by frame into an MP4 with the chart's own sounds (AAC, ambient by default: about -30 LUFS so it sits under a voice-over; `--sound-level soft|normal` for -24 or -18, `--sound-volume 0-1`, `--silent` for none), a looping silent GIF (`--format gif`: 15 fps, 1080 wide, shrunk to stay under 5 MB, sped up to fit if it must; it warns before rendering) or a PNG. Free renders carry a small "Made with Chartreuse" mark; Pro renders are clean. Common sizes: 1080x1920 (vertical video), 1920x1080, 1080x1080.
 
 ## Design rules
 

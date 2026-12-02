@@ -6,6 +6,8 @@ import { mount } from "../lib/mount";
 import { applyLook, decodeLook, defaultLook, encodeLook, fitToFrame, lookDiff, parseSize, resolveLook, videoDefaults,
   DEFAULT_LOOK, FONTS, PATTERNS, RENDER_DPR, SIZES, SOUND_THEMES, WEIGHTS, type Look, type LookHandle } from "../lib/look";
 import { PHYSICS, type PhysicsKey, type PhysicsValues } from "../lib/look";
+import { SOUND_LEVELS } from "../lib/look";
+import { estimate, sizeWarning, videoSeconds } from "../../cli/estimate.mjs";
 import { parseRows, toCsv, type Parsed } from "../lib/rows";
 import { PRESETS, getLook as getSiteLook, setLook as setSiteLook } from "../lib/themeswitch";
 import { PAPERS } from "../lib/themegen";
@@ -61,6 +63,7 @@ export function Studio() {
   const [format, setFormat] = useState<"mp4" | "gif" | "png">(() => (q.get("format") === "png" ? "png" : q.get("format") === "gif" ? "gif" : "mp4")); // ?format=png: the preview shows the resting chart
   const [said, setSaid] = useState("");
   const [own_, setOwn] = useState<PhysicsValues | null>(null); // the chart's own physics values, shown as "auto"
+  const [steps, setSteps] = useState(0); // the chart's Play steps (from the preview), for the size estimate
 
   // every change goes through here: one undo step per change, slider drags coalesce into one
   const commit = (next: Look, key = "") => {
@@ -104,6 +107,9 @@ export function Studio() {
   const rowsCsv = Array.isArray(mine) ? toCsv(mine as Record<string, unknown>[]) : mine ? JSON.stringify(mine) : "";
   const prompt = `Render the Chartreuse chart "${meta.id}" (${meta.name}) as a ${W}×${H} ${format.toUpperCase()} with this look. In the project that has Chartreuse (\`npx chartreuse add ${meta.id}\` adds the chart and its core, including chartreuse/lib/look.ts), save the look JSON below as look.json${mine ? `, save the rows below as rows.${Array.isArray(mine) ? "csv" : "json"} (and use that name after --data)` : ""}, then run \`${cmd}\` and report the file it wrote. Flags given on the command line override the look; the look's format is documented in docs/look-format.md, and \`chartreuse render --help\` lists the flags. look.json:\n${JSON.stringify(lookDiff(look))}${mine ? `\nrows:\n${rowsCsv}` : ""}`;
   const own = !!mine;
+  const sizeWarn = format === "png" ? null : sizeWarning(estimate({ format, W, H, seconds: videoSeconds({ steps, speed: look.motion.speed }) }), format);
+  // live playback follows the look's level and volume (ambient by default)
+  useEffect(() => { const w = window as any; w.__crSoundLevel = look.motion.soundLevel; w.__crSoundVolume = look.motion.soundVolume; return () => { delete w.__crSoundLevel; delete w.__crSoundVolume; }; }, [look.motion.soundLevel, look.motion.soundVolume]);
 
   const usePaste = async () => { const m = await loadChart(meta.id); const p = parseRows(paste, meta, m?.data); setParsed(p); if (!p.errors.length) { setMine(p.data); setNonce((n) => n + 1); sound.chime(); } };
   const clearData = () => { setMine(null); setParsed(null); setPaste(""); if (!look.frame.citation) edit((l) => { l.frame.citation = true; }); setNonce((n) => n + 1); };
@@ -125,7 +131,7 @@ export function Studio() {
 
       <div className="st-grid">
         <section className="st-preview" aria-label="Preview">
-          <Stage meta={meta} look={look} data={mine} source={own ? (look.frame.citation ? (credit.trim() || "your data") : false) : meta.source} nonce={nonce} play={format !== "png"} onPhysics={setOwn} />
+          <Stage meta={meta} look={look} data={mine} source={own ? (look.frame.citation ? (credit.trim() || "your data") : false) : meta.source} nonce={nonce} play={format !== "png"} onPhysics={setOwn} onSteps={setSteps} />
           <div className="st-bar">
             <span className="st-px"><b>{W} × {H} px</b>{look.frame.watermark && meta.tier === "free" ? " · free charts carry the mark; Pro renders are clean" : ""}</span>
             <span className="cr-spacer" />
@@ -190,6 +196,10 @@ export function Studio() {
             <Toggle label="Sound in the video" on={look.motion.sound} set={(v) => { edit((l) => { l.motion.sound = v; }); sound.on = v; }} />
             <div className="st-row st-inline">
               <Select id="sset" label="Sound set" value={look.motion.soundTheme} options={SOUND_THEMES.map((s) => [s, s === "auto" ? "Auto (tone)" : s[0].toUpperCase() + s.slice(1)])} onChange={(v) => edit((l) => { l.motion.soundTheme = v as Look["motion"]["soundTheme"]; })} />
+              <Select id="slevel" label="Loudness" value={look.motion.soundLevel} options={SOUND_LEVELS.map((s) => [s, { ambient: "Ambient (under a voice-over)", soft: "Soft", normal: "Normal" }[s]])} onChange={(v) => edit((l) => { l.motion.soundLevel = v as Look["motion"]["soundLevel"]; })} />
+            </div>
+            <Slider id="svol" label="Volume" unit="×" min={0} max={1} step={0.05} marks={[0.5]} value={look.motion.soundVolume} onChange={(v) => edit((l) => { l.motion.soundVolume = v ?? 1; }, "svol")} />
+            <div className="st-row st-inline">
               <button type="button" className="cr-chip" onClick={() => { const t = look.motion.soundTheme === "auto" ? look.tone : look.motion.soundTheme; const p = (soundLib as any).previewSound; if (p) p("highlight", t); else { const was = sound.on; sound.on = true; sound.chime(); sound.on = was; } }}>Hear it</button>
             </div>
           </Group>
@@ -215,6 +225,7 @@ export function Studio() {
         <section className="st-get" aria-labelledby="get-h">
           <h2 id="get-h">Get it</h2>
           <Seg label="Format" value={format} options={[["mp4", "MP4 video"], ["gif", "GIF"], ["png", "PNG image"]]} onChange={(v) => setFormat(v as "mp4" | "gif" | "png")} />
+          {sizeWarn && <p className="st-warn" role="status">{sizeWarn}</p>}
           <p className="st-note">In your project, save the look as <code>look.json</code>{own ? <> and your rows as <code>{Array.isArray(mine) ? "rows.csv" : "rows.json"}</code></> : null}, then run:</p>
           <pre className="st-cmd" tabIndex={0} aria-label="Render command">{cmd}</pre>
           <div className="st-actions">
@@ -234,7 +245,7 @@ export function Studio() {
 
 // ---------- the preview: the chart at the output's real CSS size (as a render draws it), scaled to fit ----------
 // play: step through the chart's Play steps after its entry motion, as an MP4 render does (a PNG is the resting chart)
-function Stage({ meta, look, data, source, nonce, play, onPhysics }: { meta: ChartMeta; look: Look; data: unknown; source: ChartMeta["source"] | string | false; nonce: number; play: boolean; onPhysics?: (own: PhysicsValues) => void }) {
+function Stage({ meta, look, data, source, nonce, play, onPhysics, onSteps }: { meta: ChartMeta; look: Look; data: unknown; source: ChartMeta["source"] | string | false; nonce: number; play: boolean; onPhysics?: (own: PhysicsValues) => void; onSteps?: (n: number) => void }) {
   const physKey = meta.physics?.length ? JSON.stringify(look.physics) : ""; // a physics change re-runs the simulation
   const [W, H] = parseSize(look.frame.size) ?? [1080, 1920], w = W / RENDER_DPR, h = H / RENDER_DPR, d = videoDefaults(w, h);
   const box = useRef<HTMLDivElement>(null), frame = useRef<HTMLDivElement>(null), handle = useRef<LookHandle | null>(null), lookRef = useRef(look);
@@ -250,6 +261,7 @@ function Stage({ meta, look, data, source, nonce, play, onPhysics }: { meta: Cha
       stop = mount(el, m.render, { meta, data: data ?? m.data, source, autoplay: play ? { after: () => new Promise((r) => setTimeout(r, 1600)), every: 700 } : undefined,
         physics: lookRef.current.physics, onPhysics });
       handle.current = applyLook(el, lookRef.current, { dpr: RENDER_DPR, video: true });
+      if (play) onSteps?.(+(el.dataset.steps || 0));
       refit(); document.fonts?.ready.then(refit); });
     return () => { dead = true; handle.current?.stop(); handle.current = null; stop(); };
   }, [meta, data, source, look.frame.size, siteKey, nonce, play, physKey]); // eslint-disable-line react-hooks/exhaustive-deps
