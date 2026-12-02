@@ -26,7 +26,8 @@ const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 
 function mapAll(v: unknown, fn: (n: number) => number): unknown {
   if (typeof v === "number") return fn(v);
   if (Array.isArray(v)) return v.map((x) => mapAll(x, fn));
-  return v; // objects inside a leaf are left alone (they belong to other fields)
+  if (isObj(v)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, mapAll(x, fn)])); // a leaf that is an object of amounts ({ a: 812, b: 140 })
+  return v;
 }
 export function mapField(node: unknown, toks: Tok[], fn: (n: number) => number, keyName = ""): unknown {
   if (!toks.length) return mapAll(node, fn);
@@ -34,7 +35,7 @@ export function mapField(node: unknown, toks: Tok[], fn: (n: number) => number, 
   if (t.keys) { if (!isObj(node)) return node; const o = { ...node }; for (const k of t.keys) if (k in o) o[k] = mapField(o[k], rest, fn); return o; }
   if (t.each) return Array.isArray(node) ? node.map((x) => mapField(x, rest, fn)) : isObj(node) ? Object.fromEntries(Object.entries(node).map(([k, x]) => [k, mapField(x, rest, fn)])) : node;
   if (t.index != null) { if (!Array.isArray(node)) return node; const a = node.slice(); if (t.index < a.length) a[t.index] = mapField(a[t.index], rest, fn); return a; }
-  if (/^<.*>$|^\*$/.test(t.key)) return isObj(node) ? Object.fromEntries(Object.entries(node).map(([k, x]) => [k, typeof x === "number" || Array.isArray(x) ? mapField(x, rest, fn) : x])) : node;
+  if (/^<.*>$|^\*$/.test(t.key)) return isObj(node) ? Object.fromEntries(Object.entries(node).map(([k, x]) => [k, mapField(x, rest, fn)])) : node;
   if (Array.isArray(node)) return node.map((x) => mapField(x, toks, fn));
   if (isObj(node)) {
     if (t.key in node) return { ...node, [t.key]: mapField(node[t.key], rest, fn) };
