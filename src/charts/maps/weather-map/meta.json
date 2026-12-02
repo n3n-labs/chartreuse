@@ -21,7 +21,7 @@
   "motion": "The isobars trace themselves across the map like a forecast being drawn, then the highs and lows drop into place.",
   "sound": "A soft pop as each H and L lands and on hover; a tick per marker while playing.",
   "tags": ["weather map", "isobars", "contours", "interpolation", "happiness", "wellbeing", "world", "playful"],
-  "mobile": "desktop", "mobileNote": "4 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Self-reported life satisfaction", "publisher": "Our World in Data (World Happiness Report, Gallup World Poll)", "url": "https://ourworldindata.org/grapher/happiness-cantril-ladder", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Each country is a point at its main landmass's centroid (from Natural Earth via world-atlas); the lines between points are interpolated by inverse-distance weighting and are not measured. Six small countries not on the 1:110m map are left out."
 }

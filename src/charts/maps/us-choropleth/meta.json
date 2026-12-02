@@ -59,7 +59,7 @@
     "diverging colour",
     "census"
   ],
-  "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
   "source": {
     "title": "Annual estimates of the resident population for the United States, regions, states, DC and Puerto Rico (Vintage 2024, NST-EST2024-ALLDATA)",
     "publisher": "US Census Bureau, Population Estimates Program",
