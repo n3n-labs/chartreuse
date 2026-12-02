@@ -44,6 +44,12 @@
     "climate",
     "Keeling curve"
   ],
+  "annotations": [
+    {
+      "kind": "badge",
+      "on": "the change on the year before, with an up or down arrow"
+    }
+  ],
   "source": {
     "title": "Mauna Loa CO₂ annual mean data (co2_annmean_mlo)",
     "publisher": "NOAA Global Monitoring Laboratory (Lan, Tans and Thoning); Scripps Institution of Oceanography (Keeling)",

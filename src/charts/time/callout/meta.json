@@ -17,5 +17,6 @@
   "motion": "Bars rise left to right, then the arrow draws itself towards the record and the note fades in.",
   "sound": "A pop on hover, pitched by temperature; a chime when the arrow lands.",
   "tags": ["annotation", "arrow", "highlight", "record", "climate", "temperature", "warming"],
+  "annotations": [{"kind": "arrow", "on": "from the note to the record bar"}, {"kind": "underline", "on": "\"warmest\" in the note"}],
   "source": { "title": "GISS Surface Temperature Analysis (GISTEMP v4), global land-ocean annual means", "publisher": "NASA Goddard Institute for Space Studies", "url": "https://data.giss.nasa.gov/gistemp/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" }
 }

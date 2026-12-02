@@ -18,5 +18,6 @@
   "motion": "The filled dot travels from the start to the end value when the chart comes into view, drawing the gain.",
   "sound": "A soft pop on hover, pitched by row; a tick per step while playing.",
   "tags": ["before and after", "change", "gap", "two values", "comparison"],
+  "annotations": [{"kind": "highlight", "on": "the biggest gain's number"}],
   "source": { "title": "Life expectancy", "publisher": "Our World in Data (UN World Population Prospects, HMD, Zijdeman et al.)", "url": "https://ourworldindata.org/grapher/life-expectancy", "license": "CC BY 4.0", "retrieved": "2026-12-01" }
 }

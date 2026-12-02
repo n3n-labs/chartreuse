@@ -43,6 +43,12 @@
     "temperature",
     "warming"
   ],
+  "annotations": [
+    {
+      "kind": "underline",
+      "on": "\"warmest\" in the record year's note"
+    }
+  ],
   "source": {
     "title": "GISS Surface Temperature Analysis (GISTEMP v4), global annual means",
     "publisher": "NASA Goddard Institute for Space Studies",

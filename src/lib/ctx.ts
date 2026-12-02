@@ -3,6 +3,7 @@ import type { ChartMeta, Ctx, Detail } from "./types";
 import { sound } from "./sound";
 import { watchLines } from "./lines";
 import { fmt } from "./fmt";
+import { makeNote } from "./annotate";
 
 const RM = typeof matchMedia !== "undefined" ? matchMedia("(prefers-reduced-motion: reduce)") : ({ matches: false } as MediaQueryList);
 export const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -30,7 +31,7 @@ export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta,
   const check = () => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.85 && r.bottom > innerHeight * 0.15) fire(); };
   io.observe(el); addEventListener("scroll", check, { passive: true }); setTimeout(check, 60);
   const tokens = () => Object.fromEntries([0, 1, 2, 3, 4, 5].flatMap((i) => [[`ink${i}`, css(`--c${i + 1}`)], [`line${i}`, css(`--c${i + 1}-line`) || css(`--c${i + 1}`)]]).concat([["fg", css("--fg")], ["muted", css("--muted")], ["grid", css("--grid")], ["rest", css("--rest")], ["surface", css("--surface")], ["paper", css("--paper")], ["fail", css("--fail")]]));
-  return {
+  const ctx: Ctx = {
     el, data, meta, width: el.clientWidth || 600, reduced: RM.matches,
     ink: (i: number) => `var(--c${((((i | 0) % 6) + 6) % 6) + 1})`, line: (i: number) => `var(--c${((((i | 0) % 6) + 6) % 6) + 1}-line, var(--c${((((i | 0) % 6) + 6) % 6) + 1}))`, rest: "var(--rest)",
     get tokens() { return tokens(); },
@@ -44,5 +45,8 @@ export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta,
     button: (label, onClick, pressed) => { const b = document.createElement("button"); b.type = "button"; b.className = "cr-chip"; b.textContent = label;
       if (pressed != null) b.setAttribute("aria-pressed", String(pressed)); b.addEventListener("click", () => { sound.chime(); onClick(b); }); controls.appendChild(b); return b; },
     onEnter: (fn) => { enter.push(fn); },
+    note: null as unknown as Ctx["note"],
   };
+  ctx.note = makeNote(ctx); if (meta.eyebrow) ctx.note.eyebrow(meta.eyebrow);
+  return ctx;
 }

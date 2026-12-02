@@ -40,6 +40,8 @@ export type ChartMeta = {
   source: { title: string; publisher: string; url: string; license: string; retrieved: string };
   note?: string;                 // caveat on the data
   reference?: { title: string; author: string; url: string }; // published work that inspired it (linked, never copied)
+  eyebrow?: string;              // small tracked caps above the title ("The world online"); drawn by ctx.note.eyebrow
+  annotations?: { kind: "underline" | "highlight" | "badge" | "arrow" | "callout" | "eyebrow"; on: string }[]; // what the chart marks with ctx.note, for agents
 };
 
 export type Detail = { label: string; value: string; note?: string } | null;
@@ -64,6 +66,7 @@ export type Ctx = {
   controls: HTMLElement;         // a row under the chart for the chart's own toggles (use ctx.button)
   button: (label: string, onClick: (b: HTMLButtonElement) => void, pressed?: boolean) => HTMLButtonElement;
   onEnter: (fn: () => void) => void; // run once when the chart scrolls into view (resting frame is drawn first)
+  note: import("./annotate").Annotate; // underline, highlight, badge, arrow, callout, eyebrow (src/lib/annotate.ts)
 };
 export type Cleanup = void | (() => void);
 export type ChartRender = (ctx: Ctx) => Cleanup;

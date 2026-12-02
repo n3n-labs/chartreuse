@@ -44,6 +44,16 @@
     "temperature",
     "warming"
   ],
+  "annotations": [
+    {
+      "kind": "arrow",
+      "on": "from the note to the record bar"
+    },
+    {
+      "kind": "underline",
+      "on": "\"warmest\" in the note"
+    }
+  ],
   "source": {
     "title": "GISS Surface Temperature Analysis (GISTEMP v4), global land-ocean annual means",
     "publisher": "NASA Goddard Institute for Space Studies",

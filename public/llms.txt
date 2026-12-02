@@ -1,11 +1,11 @@
 # Chartreuse
 
-> A chart library with motion and sound, built for people and agents: 200 chart types grouped by data type, each live with real public data and its source.
+> A chart library with motion and sound, built for people and agents: 201 chart types grouped by data type, each live with real public data and its source.
 
 How to choose a chart: decide what data you have first (values per item (`compare`), shares of a total (`parts`), values over time (`time`), several measures per item (`relationships`), many values of one measure (`spread`), movement between stages (`flow`), groups within groups (`hierarchy`), values by place (`maps`), one very big or small number (`scale`), words and text (`text`)), then read the "use it when / avoid it when" of each chart in that type. Every chart has a Markdown page, a manifest (JSON) and example data.
 
 ## Use the code
-62 charts are free (MIT); 138 marked (Pro) come with Pro, $49 once ([pricing](/pricing)), which gives your GitHub account access to the private repo; Pro code is MIT once bought. Charts install as source into the project, with no runtime package:
+63 charts are free (MIT); 138 marked (Pro) come with Pro, $49 once ([pricing](/pricing)), which gives your GitHub account access to the private repo; Pro code is MIT once bought. Charts install as source into the project, with no runtime package:
 - CLI: `npx chartreuse add <id>` (Pro charts use your GitHub login: `gh auth login` or env `GITHUB_TOKEN`)
 - Registry (shadcn format): [/r/index.json](/r/index.json) lists every item; free items at `/r/<id>.json`; Pro items in the private GitHub repo named in the index
 - MCP server: `npx -y chartreuse mcp` (stdio), tools list_families, suggest_charts, profile_data, get_chart, get_example_data, get_code; listed as `io.github.neha-nupoor/chartreuse`
@@ -40,6 +40,7 @@ How to choose a chart: decide what data you have first (values per item (`compar
 - [Garden](/charts/garden.md) (Pro): Use a garden to show two linked counts per item: each plant's height is one value and its flowers count a standout outcome within it.
 - [Gravity sort](/charts/gravity-sort.md) (Pro): Use a gravity sort to rank items by letting them race: each item falls at a speed set by its value, so they land in order and settle along a number line.
 - [Grouped bars](/charts/grouped-bars.md): Use grouped bars to compare two to four series within each item, side by side on one baseline.
+- [Headline card](/charts/headline-card.md): Use a headline card when one number and one claim make the point: an eyebrow, a headline with one underlined word, a stat badge and the trend behind it.
 - [One bar in colour](/charts/highlight-bar.md) (Pro): Use one bar in colour when the title is about a single item: grey out the rest so the eye goes straight to it.
 - [Isometric city](/charts/isometric-city.md) (Pro): Use an isometric city to make a set of totals feel like a skyline: each item is a tower whose height is its value.
 - [Lollipop](/charts/lollipop.md): Use a lollipop to rank items like a bar chart with less ink, so the values (the dots) stand out.

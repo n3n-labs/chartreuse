@@ -47,6 +47,12 @@
     "two values",
     "comparison"
   ],
+  "annotations": [
+    {
+      "kind": "highlight",
+      "on": "the biggest gain's number"
+    }
+  ],
   "source": {
     "title": "Life expectancy",
     "publisher": "Our World in Data (UN World Population Prospects, HMD, Zijdeman et al.)",

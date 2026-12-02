@@ -1,7 +1,7 @@
 {
   "name": "Chartreuse",
   "version": "0.1.0",
-  "count": 200,
+  "count": 201,
   "families": {
     "compare": "Values per item",
     "parts": "Shares of a total",
@@ -904,6 +904,47 @@
       "page": "/charts/grouped-bars",
       "markdown": "/charts/grouped-bars.md",
       "manifest": "/charts/grouped-bars.json"
+    },
+    {
+      "id": "headline-card",
+      "name": "Headline card",
+      "family": "compare",
+      "tier": "free",
+      "summary": "Use a headline card when one number and one claim make the point: an eyebrow, a headline with one underlined word, a stat badge and the trend behind it.",
+      "useWhen": [
+        "a cover image for an article, a post or a slide",
+        "one headline number with its trend for context",
+        "readers glance for a second and must get the claim"
+      ],
+      "avoidWhen": [
+        "several numbers matter equally (use bars or a ranked table)",
+        "the trend has turns that need explaining (use an annotated line)",
+        "the headline would claim more than the data shows"
+      ],
+      "fields": [
+        {
+          "name": "year",
+          "type": "year",
+          "description": "the year"
+        },
+        {
+          "name": "users",
+          "type": "number",
+          "description": "people who used the internet in the last three months, world"
+        }
+      ],
+      "tags": [
+        "cover",
+        "headline",
+        "stat badge",
+        "annotation",
+        "underline",
+        "social card",
+        "internet"
+      ],
+      "page": "/charts/headline-card",
+      "markdown": "/charts/headline-card.md",
+      "manifest": "/charts/headline-card.json"
     },
     {
       "id": "highlight-bar",

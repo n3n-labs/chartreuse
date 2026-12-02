@@ -32,6 +32,17 @@ The rules every Chartreuse theme keeps, for people and for agents. A theme chang
 - **Animate once, subtly,** when the chart comes into view: grow, draw on, count up, settle. Nothing loops except a quiet ambient effect, which stops when the chart goes.
 - **Reduced motion gets none.** When the reader asks for reduced motion, charts show the final state only.
 
+## Annotations
+
+- **Annotations point; they never carry data.** `ctx.note` draws them in code (`src/lib/annotate.ts`): a marker underline, a highlighter, a stat badge, a hand-drawn arrow, a short hand-written note and an eyebrow. No images, no model-made text.
+- **One underline per chart,** under the one word that carries the claim, in an ink's line shade.
+- **Highlighter for at most one phrase,** behind words or a region, in `--cN-highlight` (a light tint of the ink); text over it stays at least 4.5:1.
+- **A badge for the single key number:** dark on light, light on dark, with a drawn arrow (never a typed glyph), the value in the display font and the label in tracked caps.
+- **Arrows and notes sit in empty space** and point at a mark; they never cover data. Keep notes to a few words.
+- **An eyebrow** is a few words of tracked caps above the title (`meta.eyebrow`, or `ctx.note.eyebrow`).
+- **Tone-aware, one API.** Soft draws them by hand: wobbly marker strokes, a slight tilt, notes in `--f-hand`. Bold draws them straight and crisp, notes in the body font.
+- **Motion:** each draws itself once after the chart's own entry (left to right, a sweep, a small spring); reduced motion shows them finished.
+
 ## Sound
 
 - **Off until the viewer turns it on.** Sound is synthesised in the browser and silent by default.
