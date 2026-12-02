@@ -136,6 +136,37 @@ h2.sec { font: 700 26px var(--f-display); letter-spacing: -.01em; margin: 24px 0
 .cr-fold { border-top: 1px dashed var(--line); padding-top: 8px; font-size: 13px; color: var(--fg-2); } .cr-fold summary { cursor: pointer; color: var(--muted); font-weight: 500; }
 .cr-fold p { margin: 6px 0; } .cr-src { font: 400 11px/1.5 var(--f-mono); color: var(--muted); overflow-wrap: anywhere; }
 .cr-err { color: var(--fail); font-size: 13px; }
+/* citation: the source line under every chart (src/lib/cite.ts). Muted text, small; once the chart settles an ink dot
+   blooms and the words write in; hover, focus or tap grows the full citation out of the dot, below the line */
+.cr-cite { position: relative; z-index: 3; display: flex; min-height: 18px; font: 500 11.5px/1.5 var(--f-body); color: var(--muted); }
+.cr-cite[hidden] { display: none; }
+.cr-cite-btn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; max-width: 100%; min-width: 0; color: var(--muted); border-radius: 6px; padding: 1px 4px 1px 0; }
+.cr-cite button.cr-cite-btn { cursor: pointer; } .cr-cite button.cr-cite-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.cr-cite-dot { position: relative; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); transition: transform .25s cubic-bezier(.3, 1.4, .5, 1); }
+.cr-cite-dot::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--brand); opacity: 0; }
+.cr-cite-txt { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .2s; }
+.cr-cite-who { font-weight: 600; }
+.cr-cite button.cr-cite-btn:hover .cr-cite-txt, .cr-cite.open .cr-cite-txt { color: var(--fg-2); } button.cr-cite-btn:hover .cr-cite-dot, .cr-cite.open .cr-cite-dot { transform: scale(1.35); }
+.cr-cite-card { position: absolute; left: -6px; top: calc(100% + 6px); width: max-content; max-width: min(380px, calc(100vw - 48px)); display: grid; gap: 2px; padding: 10px 12px 11px; background: var(--raise); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 28px -14px color-mix(in oklab, var(--fg) 45%, transparent); font: 400 12px/1.45 var(--f-body); color: var(--muted); overflow-wrap: anywhere; visibility: hidden; opacity: 0; clip-path: circle(0 at 9px -7px); transition: clip-path .32s cubic-bezier(.4, 0, .2, 1), opacity .2s, visibility 0s .32s; }
+.cr-cite-card::before { content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 9px; }
+.cr-cite-card b { color: var(--fg); font-weight: 600; } .cr-cite-card a { color: var(--brand); justify-self: start; margin-top: 4px; font-weight: 500; }
+.cr-cite.open .cr-cite-card, .cr-cite:has(:focus-visible) .cr-cite-card { visibility: visible; opacity: 1; clip-path: circle(160% at 9px -7px); transition: clip-path .5s cubic-bezier(.2, .8, .2, 1), opacity .15s, visibility 0s; }
+@media (hover: hover) { .cr-cite:hover .cr-cite-card { visibility: visible; opacity: 1; clip-path: circle(160% at 9px -7px); transition: clip-path .5s cubic-bezier(.2, .8, .2, 1) .08s, opacity .15s .08s, visibility 0s; } }
+@keyframes cr-bloom { 0% { transform: scale(0); } 55% { transform: scale(1.8); } 100% { transform: scale(1); } }
+@keyframes cr-ripple { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(3.4); } }
+@keyframes cr-write { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@media (prefers-reduced-motion: no-preference) { .cr-cite[data-state="wait"] .cr-cite-dot { transform: scale(0); } .cr-cite[data-state="wait"] .cr-cite-txt { opacity: 0; } .cr-cite[data-state="in"] .cr-cite-dot { animation: cr-bloom .6s cubic-bezier(.3, 1.3, .5, 1) both; } .cr-cite[data-state="in"] .cr-cite-dot::after { animation: cr-ripple 1s .25s ease-out both; } .cr-cite[data-state="in"] .cr-cite-txt { -webkit-mask-image: linear-gradient(90deg, black 40%, transparent 60%); mask-image: linear-gradient(90deg, black 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: cr-write 1.2s .3s cubic-bezier(.45, 0, .2, 1) both; } }
+/* table view: the chart's data in place of the drawing (src/lib/table.ts); scrolls inside the card, header stays */
+.cr-table { max-height: 440px; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.cr-card .cr-table { max-height: 300px; } .cr-table[hidden], .cr-viz[hidden] { display: none; }
+.cr-table table { border-collapse: separate; border-spacing: 0; width: 100%; font: 400 13px/1.4 var(--f-body); color: var(--fg-2); }
+.cr-table caption { caption-side: top; text-align: left; padding: 10px 12px 6px; font: 600 12px/1.4 var(--f-body); color: var(--muted); } .cr-table caption span { font-weight: 400; }
+.cr-table th, .cr-table td { padding: 6px 12px; border-bottom: 1px solid var(--grid); text-align: left; vertical-align: top; min-width: 6ch; max-width: 46ch; }
+.cr-table thead th { position: sticky; top: 0; z-index: 1; background: var(--raise); color: var(--fg); font-weight: 600; font-size: 12px; white-space: nowrap; border-bottom-color: var(--line); }
+.cr-table tbody th { color: var(--fg); font-weight: 500; }
+.cr-table .n { text-align: right; white-space: nowrap; font-family: var(--f-mono); font-variant-numeric: tabular-nums; } .cr-table thead th.n { font-family: var(--f-body); }
+.cr-table tbody tr:hover > * { background: var(--hl); }
+.cr-table-note { margin: 0; padding: 8px 12px; font: 400 12px/1.5 var(--f-body); color: var(--muted); } .cr-table-note span { font-family: var(--f-mono); color: var(--fg-2); }
 .cr-tip { position: fixed; z-index: 50; pointer-events: none; background: var(--fg); color: var(--paper); font: 500 12px/1.35 var(--f-body); padding: 7px 9px; border-radius: 10px; max-width: 260px; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; }
 .cr-tip.on { opacity: 1; transform: none; } .cr-tip b { font-family: var(--f-mono); }
 .filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-block: 16px 0; }
