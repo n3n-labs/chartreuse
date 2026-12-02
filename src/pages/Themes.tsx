@@ -4,7 +4,7 @@ import { byId } from "../lib/registry";
 import { ChartFrame } from "../components/ChartFrame";
 import { ThemePicker } from "../components/ThemePicker";
 import { makeTheme, isHex, TONES, MODES, type Report } from "../lib/themegen";
-import { applyCss, getLook, presetCss, PRESETS, blurbOf, inksOf, useLook, useDark, useThemeVersion, DEFAULT_PRESET, TONE_INFO } from "../lib/themeswitch";
+import { applyCss, getLook, presetCss, PRESETS, blurbOf, inksOf, patternsOf, swatchBg, useLook, useDark, useThemeVersion, DEFAULT_PRESET, TONE_INFO } from "../lib/themeswitch";
 import { sound } from "../lib/sound";
 import "./themes.css";
 
@@ -39,7 +39,7 @@ export function Themes() {
         <div className="cr-presets">
           {PRESETS.map((p) => (
             <button key={p} type="button" className="cr-preset" aria-pressed={!mine && look.preset === p} onClick={() => pick(p)}>
-              <span className="cr-sw big" aria-hidden="true" style={{ background: "var(--paper)" }}>{inksOf(p, look.tone, mode).map((c, i) => <i key={i} style={{ background: c }} />)}</span>
+              <span className="cr-sw big" aria-hidden="true" style={{ background: "var(--paper)" }}>{inksOf(p, look.tone, mode).map((c, i) => <i key={i} style={swatchBg(c, patternsOf(p)[i])} />)}</span>
               <b>{p}{p === DEFAULT_PRESET && <small>default</small>}</b><span>{blurbOf(p)}</span>
             </button>
           ))}

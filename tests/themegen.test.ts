@@ -98,3 +98,63 @@ test("cli/themegen.mjs is up to date with src/lib/themegen.ts", () => {
   const strip = (nodeModule as unknown as { stripTypeScriptTypes: (s: string) => string }).stripTypeScriptTypes;
   assert.ok(read("cli/themegen.mjs").includes(strip(read("src/lib/themegen.ts"))), "run: npm run themes");
 });
+
+// ---------- ink (black and white) and secondary encoding ----------
+import { want, lineLike, patternDefs } from "../src/lib/lines.ts";
+import { over, ENCODING_TOKENS, HIGHLIGHT_TOKENS, TONE_FONTS } from "../src/lib/themegen.ts";
+
+test("ink passes every check in both tones and modes, including any-pair separation and highlighters", () => {
+  const t = parseThemeCss(read("src/themes/ink.css")), r = checkTheme(t);
+  assert.deepEqual(hard(r), []);
+  for (const tone of TONES) for (const m of MODES) {
+    const ids = r.checks.filter((c) => c.tone === tone && c.mode === m).map((c) => c.id);
+    assert.ok(ids.includes("pairs") && ids.includes("highlight"), `${tone} ${m} ${ids}`);
+    const n = r.checks.find((c) => c.tone === tone && c.mode === m && c.id === "normal")!;
+    assert.ok(n.value >= LIMITS.normal, `neighbours stay at full strength: ${tone} ${m} ${n.value}`);
+  }
+  for (const row of paperOverrides(t).rows) assert.ok(row.pairs! >= row.pairsNeed!, `${row.paper} ${row.tone} ${row.mode} pairs ${row.pairs}`);
+});
+
+test("ink has no hue: every colour in the file is a neutral grey", () => {
+  const css = read("src/themes/ink.css");
+  const hexes = [...css.matchAll(/#([0-9a-f]{6})(?:[0-9a-f]{2})?\b/gi)].map((m) => m[1].toLowerCase());
+  assert.ok(hexes.length > 50);
+  for (const h of hexes) assert.ok(h.slice(0, 2) === h.slice(2, 4) && h.slice(2, 4) === h.slice(4, 6), `#${h} is not grey`);
+  const t = parseThemeCss(css);
+  assert.equal(t.bold.light.c1, "#161616"); // series 1 is the near-black emphasis on light
+  assert.ok(oklch(t.bold.dark.c1)[0] > oklch(t.bold.dark.c2)[0]); // and the near-white one on dark
+});
+
+test("patterns and dashes: only ink sets them, and the core applies them only when the theme does", () => {
+  for (const f of readdirSync(root + "src/themes").filter((f) => f.endsWith(".css") && f !== "papers.css")) {
+    const has = /--c\d-(pattern|dash):/.test(read("src/themes/" + f));
+    assert.equal(has, f === "ink.css", f);
+  }
+  const ink = parseThemeCss(read("src/themes/ink.css")).soft.light as Record<string, string>;
+  const set = (k: string) => new Set([1, 2, 3, 4, 5, 6].map(String).filter((n) => ink[`c${n}-${k}`]));
+  const on = { pattern: set("pattern"), dash: set("dash") }, off = { pattern: new Set<string>(), dash: new Set<string>() };
+  assert.deepEqual([...on.pattern], ["4", "5", "6"]); assert.deepEqual([...on.dash], ["4", "5", "6"]);
+  assert.equal(want("fill", false, "4", on), "var(--c4-pattern, var(--c4))");
+  assert.equal(want("fill", false, "4", off), "var(--c4)");           // other themes: big fills unchanged
+  assert.equal(want("fill", false, "1", on), "var(--c1)");            // solid inks stay solid under ink
+  assert.equal(want("fill", true, "4", on), "var(--c4-line, var(--c4))"); // small dots: line shade, no pattern
+  assert.equal(want("stroke", false, "5", on), "var(--c5-line, var(--c5))");
+  assert.ok(lineLike("path", "none") && lineLike("line", null) && !lineLike("rect", "var(--c4)"));
+  const defs = patternDefs();
+  for (const n of on.pattern) assert.ok(defs.includes(`id="${ink[`c${n}-pattern`].match(/#([\w-]+)/)![1]}"`), `paint server for c${n}`);
+});
+
+test("every preset: highlighters keep text >= 4.5:1, fonts follow the tone unless the theme owns its type", () => {
+  for (const f of readdirSync(root + "src/themes").filter((f) => f.endsWith(".css") && f !== "papers.css")) {
+    const t = parseThemeCss(read("src/themes/" + f));
+    for (const tone of TONES) for (const m of MODES) {
+      const s = t[tone][m];
+      for (const k of HIGHLIGHT_TOKENS) { assert.match(s[k]!, /^#[0-9a-f]{8}$/, `${f} ${tone} ${m} ${k}`); assert.ok(contrast(s.fg, over(s[k]!, s.surface)) >= LIMITS.text, `${f} ${tone} ${m} ${k}`); }
+      assert.match(s["f-hand"]!, /^"Shantell Sans"/, f);
+      if (!["newsprint.css", "mono.css", "blueprint.css"].includes(f)) {
+        assert.ok(s["f-display"].startsWith(`"${TONE_FONTS[tone].display}"`) && s["f-body"].startsWith(`"${TONE_FONTS[tone].body}"`) && s["f-mono"].startsWith(`"${TONE_FONTS[tone].mono}"`), `${f} ${tone} fonts`);
+      }
+    }
+  }
+  assert.equal(ENCODING_TOKENS.length, 12);
+});

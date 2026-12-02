@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { makeTheme, parseThemeCss, checkTheme, themeCss, paperOverrides, papersCss, themeOnPaper, formatReport, slug, PAPERS, PATTERNS } from "./themegen.mjs";
 import { hasPro, PRO_HELP, SITE } from "./pro.mjs";
 
-const PRESETS = ["iroshizuku", "newsprint", "mono", "neon", "sorbet", "blueprint"];
+const PRESETS = ["iroshizuku", "ink", "newsprint", "mono", "neon", "sorbet", "blueprint"];
 const LENIENT = { iroshizuku: ["brand-contrast", "brand-ink"] }; // the default keeps Neha's chosen light brand green
 const HELP = `chartreuse theme --preset <${PRESETS.join("|")}> [--tone soft|bold] [--paper <${PAPERS.map((p) => p.name).join("|")}>] [--pattern <${PATTERNS.join("|")}>] [--out path]
 chartreuse theme --from "#hex,#hex" [--tone soft|bold] [--font "Google Font"] [--name brand] [--paper …] [--pattern …] [--out path]   (Pro)

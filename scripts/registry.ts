@@ -25,8 +25,8 @@ for (const l of css) {
   if (inTokens || /^\.cr-|^@media \(max-width: 640px\) \{ \.cr-viz/.test(l) || /^@media \(prefers-reduced-motion/.test(l)) keep.push(l);
   if (inTokens && /^\}/.test(l) || inTokens && /\} \}$/.test(l)) inTokens = false;
 }
-const chartCss = `/* Chartreuse chart styles: Iroshizuku inks, Graphite dark and warm-paper light. Load the fonts (Bricolage Grotesque,
-   Hanken Grotesk, Geist Mono) or the system fallbacks apply. Put the charts inside an element with class "cr-frame"
+const chartCss = `/* Chartreuse chart styles: Iroshizuku inks, Graphite dark and warm-paper light. Load the fonts (Inter with optical size,
+   Hanken Grotesk, Geist, Geist Mono, Shantell Sans for annotations) or the system fallbacks apply. Put the charts inside an element with class "cr-frame"
    (mount() does this). */\n${keep.join("\n")}\n.cr-frame { background: var(--surface); color: var(--fg); font: 15px/1.5 var(--f-body); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 12px; }\n`;
 
 const LIB = ["types.ts", "ctx.ts", "lines.ts", "kit.ts", "sound.ts", "mount.ts"];
