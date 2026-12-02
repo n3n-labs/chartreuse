@@ -108,7 +108,7 @@ It also grants buyers access to the private Pro repo. Refunds are approved with 
   - drop the Worker and switch Pro delivery to the repo;
   - pin all versions;
   - the answer pages.
-- **Week 2 (Neha, about an hour):** a Polar account (bank and ID check) and the product at $49 with GitHub repo access; a domain; the private Pro repo. Then I deploy the static site to Cloudflare, push the public repo, publish to npm, and submit the directory listings.
+- **Week 2 (Neha, about an hour):** a Polar account (bank and ID check) and the product at $49 with GitHub repo access; the domain **chartreuse.dev** (chosen 2026-12-02; buy at Cloudflare Registrar, about $9 the first year then about $13/year, auto-renew on); the private Pro repo. Then I deploy the static site to Cloudflare, push the public repo, publish to npm, and submit the directory listings.
 - **Week 3:** warm-up chart posts on X, then Show HN on a Tuesday or Wednesday morning (US time). Neha answers comments that day. After launch, a write-up of what worked.
 
 ## 90-day review
