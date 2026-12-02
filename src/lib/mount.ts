@@ -17,7 +17,7 @@ import { applyLook, type Look, type ApplyOpts } from "./look"; // a Studio look:
 // autoplay (used by `chartreuse render`): step through the chart's Play steps by themselves, once, every `every` ms, starting
 // when `after` resolves (default: straight away); `onDone` runs after the last step. Charts without steps ignore it.
 export type Autoplay = { after?: () => Promise<unknown>; every?: number; onDone?: () => void };
-export type MountOptions = { meta: ChartMeta; data: unknown; title?: boolean; autoplay?: boolean | Autoplay; source?: CiteSource; look?: Look; lookOpts?: ApplyOpts };
+export type MountOptions = { meta: ChartMeta; data: unknown; title?: boolean; autoplay?: boolean | Autoplay; source?: CiteSource; look?: Look | object; lookOpts?: ApplyOpts }; // look: a look.json (docs/look-format.md)
 
 export function mount(el: HTMLElement, render: ChartRender, { meta, data, title = true, autoplay, source = meta.source, look, lookOpts }: MountOptions): () => void {
   el.innerHTML = ""; el.classList.add("cr-frame");

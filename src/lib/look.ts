@@ -285,10 +285,10 @@ export function scaleText(root: Element, t: Look["text"]) {
 }
 
 let uid = 0;
-export type LookHandle = { update: (look: Look) => void; scan: () => void; stop: () => void; look: () => Look };
+export type LookHandle = { update: (look: Look | object) => void; scan: () => void; stop: () => void; look: () => Look };
 /** Apply a look to a chart frame (the element mount() draws into, class cr-frame). Re-applies text sizes whenever the chart
  *  redraws. `dpr`: output pixels per CSS px (1.5 in a render and the Studio; 1 on a web page, where look px are CSS px). */
-export function applyLook(frame: HTMLElement, input: Look, opts: ApplyOpts = {}): LookHandle {
+export function applyLook(frame: HTMLElement, input: Look | object, opts: ApplyOpts = {}): LookHandle {
   let look = resolveLook(input);
   const id = String(++uid), sel = `.cr-frame[data-look="${id}"]`;
   frame.dataset.look = id;
@@ -313,7 +313,7 @@ export function applyLook(frame: HTMLElement, input: Look, opts: ApplyOpts = {})
   mo?.observe(frame, { subtree: true, childList: true, attributes: true, attributeFilter: ["style", "class"] });
   put();
   return {
-    update(next) { look = resolveLook(next); put(); },
+    update(next: Look | object) { look = resolveLook(next); put(); },
     scan: () => scaleText(frame, look.text),
     stop() { mo?.disconnect(); style.remove(); if (frame.dataset.look === id) delete frame.dataset.look; },
     look: () => look,
