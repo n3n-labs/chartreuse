@@ -51,8 +51,8 @@
     "age",
     "science"
   ],
-  "mobile": "desktop",
-  "mobileNote": "5 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [],
   "bestRatio": "16:9",

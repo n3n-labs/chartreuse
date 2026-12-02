@@ -58,8 +58,8 @@
     "earthquakes",
     "waiting time"
   ],
-  "mobile": "desktop",
-  "mobileNote": "1 label overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [],
   "bestRatio": "16:9",

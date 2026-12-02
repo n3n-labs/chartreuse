@@ -6,7 +6,7 @@
 - Free (MIT): install with `npx chartreuse add word-frequency`, or registry item `/r/word-frequency.json`
 - Example: **In Frankenstein, “father” comes up four times as often as “monster”** (The 20 most used words in Mary Shelley's Frankenstein (1818 text), and the names Victor gives his creation, counts)
 - How to read it: Each bar counts one word across the whole novel; the right-hand bars use the same scale for the creature's names.
-- Phone: Not recommended for mobile (26 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
 - a first look at what a text is about

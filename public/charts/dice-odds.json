@@ -66,13 +66,14 @@
     "history of science",
     "interactive"
   ],
-  "mobile": "desktop",
-  "mobileNote": "7 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [
-    "16:9"
+    "16:9",
+    "9:16"
   ],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "WeldonDice: Weldon's dice data (R package vcd), via Rdatasets",
     "publisher": "Rdatasets (Vincent Arel-Bundock), from Pearson (1900) and the vcd package",

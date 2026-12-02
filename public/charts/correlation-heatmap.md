@@ -6,7 +6,7 @@
 - Free (MIT): install with `npx chartreuse add correlation-heatmap`, or registry item `/r/correlation-heatmap.json`
 - Example: **Health, wealth and the internet move together; forest cover moves with none of them** (Spearman rank correlation between eight development measures across 174 countries, 2022)
 - How to read it: Each square is one pair of measures: blue squares rise together, warm squares move in opposite directions, and paler means weaker.
-- Phone: Not recommended for mobile (15 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - you have 4 to 15 numeric measures for the same items

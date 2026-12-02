@@ -62,13 +62,14 @@
       "loss": "Forest lost"
     }
   },
-  "mobile": "desktop",
-  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [
-    "16:9"
+    "16:9",
+    "9:16"
   ],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Annual change in forest area (FAO Global Forest Resources Assessment)",
     "publisher": "Our World in Data",

@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add size-silhouettes`, or registry item `/api/r/size-silhouettes.json`
 - Example: **Finished in 2010, the Burj Khalifa still stands 149 metres above the next-tallest building** (The world's eight tallest completed buildings, architectural height in metres)
 - How to read it: Each tower is drawn to the same scale on the same ground, its height to the tip; the faint lines inside mark every fifth floor.
-- Phone: Not recommended for mobile (18 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
 - physical objects whose size people can picture

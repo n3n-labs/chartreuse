@@ -57,10 +57,10 @@
     "question": "How much of the world's plastic waste gets recycled?"
   },
   "mobile": "desktop",
-  "mobileNote": "1 label is cut off at the drawing's edge",
+  "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
   "mobileChecked": "2026-12-02",
   "ratios": [],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Global plastic waste by fate",
     "publisher": "Our World in Data (OECD Global Plastics Outlook)",

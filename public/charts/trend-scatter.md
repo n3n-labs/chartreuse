@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add trend-scatter`, or registry item `/api/r/trend-scatter.json`
 - Example: **Meat eating rises with income, but South Asia eats far below the line and Mongolia far above** (Meat supplied for eating per person (kg a year) and GDP per person (international $, PPP), 2022, 180 countries)
 - How to read it: Each dot is a country; the line is the least-squares fit of meat on log income, and r says how tightly the dots follow it.
-- Phone: Not recommended for mobile (3 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - you want to state the strength of a relationship with a number

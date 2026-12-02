@@ -20,7 +20,7 @@
   "sound": "A pop as each food group blooms, pitched by group; a pop on hover.",
   "tags": ["voronoi treemap", "voronoi", "power diagram", "organic", "part to whole", "food", "calories", "diet", "nested"],
   "hints": { "groups": ["Grains", "Animal foods", "Plants", "Sugar and oils", "Other"] },
-  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Dietary composition by country (calories per person per day)", "publisher": "Our World in Data (UN Food and Agriculture Organization, Food Balances)", "url": "https://ourworldindata.org/grapher/dietary-composition-by-country", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Calories available for consumption, not eaten: food wasted at home is included. Cell areas are fitted by an iterative weighted Voronoi layout, accurate to within a few per cent.",
   "reference": { "title": "Computing Voronoi Treemaps", "author": "Arlind Nocaj and Ulrik Brandes", "url": "https://doi.org/10.1111/j.1467-8659.2012.03078.x" }

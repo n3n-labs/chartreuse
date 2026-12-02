@@ -70,8 +70,8 @@
     "history",
     "rivalry"
   ],
-  "mobile": "desktop",
-  "mobileNote": "16 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [
     "16:9"

@@ -76,11 +76,11 @@
     "barsFrom": 6.5,
     "valueHead": "MAG"
   },
-  "mobile": "desktop",
-  "mobileNote": "11 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "ANSS Comprehensive Earthquake Catalog (ComCat), event query: 2025, magnitude 7+",
     "publisher": "US Geological Survey Earthquake Hazards Program",

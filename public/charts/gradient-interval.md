@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add gradient-interval`, or registry item `/api/r/gradient-interval.json`
 - Example: **We know 2024's temperature four times more precisely than 1850's, and it was the hottest year** (Global surface temperature against the 1861–1890 average, °C, 1850–2025, with its 95% uncertainty)
 - How to read it: The line is the best estimate for each year; the shaded band fades from likely to unlikely, and it narrows as thermometers spread around the world.
-- Phone: Not recommended for mobile (2 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - an estimate with an uncertainty range that changes over time or across items

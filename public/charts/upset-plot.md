@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add upset-plot`, or registry item `/api/r/upset-plot.json`
 - Example: **Three in ten known exoplanets have been confirmed by more than one method** (6,473 confirmed exoplanets by the detection methods that have seen each one; the 12 largest combinations)
 - How to read it: Each column is one exact mix of methods: its dots show which, its bar how many planets; bars on the left count all planets each method has seen.
-- Phone: Not recommended for mobile (4 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 
 ## Use it when
 - 4 to 10 sets whose overlaps you want to count

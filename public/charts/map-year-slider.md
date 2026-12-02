@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add map-year-slider`, or registry item `/api/r/map-year-slider.json`
 - Example: **Countries where one adult in five is obese rose from 17 to 122 since 1990** (Share of adults (18+) with obesity, BMI 30 or more, by country, 1990–2022, %)
 - How to read it: Darker countries have more adults with obesity; press Play to watch the shades deepen from 1990 to 2022.
-- Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
 - one rate per country over many years

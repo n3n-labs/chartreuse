@@ -6,7 +6,7 @@
 - Free (MIT): install with `npx chartreuse add range-bars`, or registry item `/r/range-bars.json`
 - Example: **Yakutsk's 2024 swung 82 °C from coldest night to hottest day; Singapore's barely 13** (Lowest and highest temperature of 2024 and the year's mean, twelve cities, °C)
 - How to read it: Each bar runs from a city's coldest night (left) to its hottest day (right) in 2024; the ringed dot is the year's mean.
-- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - each item has a low, a high and a typical value

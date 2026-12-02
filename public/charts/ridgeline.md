@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add ridgeline`, or registry item `/api/r/ridgeline.json`
 - Example: **Every month since 2020 was warmer than any month before 1980** (Global surface temperature of each month against the 1951–1980 average, °C, grouped by decade, 1880 to October 2026)
 - How to read it: Each ridge is one decade's 120 months; ridges move right as months get warmer, and the 2020s sit wholly beyond the dashed line.
-- Phone: Not recommended for mobile (16 labels are cut off at the drawing's edge) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - one measure across 6 to 30 ordered groups (decades, months, ages)

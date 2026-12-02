@@ -65,13 +65,14 @@
     "Frankenstein",
     "sorted bars"
   ],
-  "mobile": "desktop",
-  "mobileNote": "26 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [
-    "16:9"
+    "16:9",
+    "9:16"
   ],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Frankenstein; or, the Modern Prometheus by Mary Wollstonecraft Shelley (eBook #84)",
     "publisher": "Project Gutenberg",

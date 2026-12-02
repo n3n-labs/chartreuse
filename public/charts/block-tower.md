@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add block-tower`, or registry item `/api/r/block-tower.json`
 - Example: **Half of the world's ten tallest buildings are in China** (Height of the ten tallest completed buildings, metres; each block is 50 m)
 - How to read it: Each tower is one building built from 50-metre blocks, coloured by country; the number on top is its height in metres.
-- Phone: Not recommended for mobile (10 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
 - values that are heights, counts or totals people can picture as stacks

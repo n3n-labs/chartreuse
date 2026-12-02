@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add unit-dots`, or registry item `/api/r/unit-dots.json`
 - Example: **Earth had 99 magnitude 6 earthquakes in 2024, and ten reached magnitude 7** (Every earthquake of magnitude 6 or more worldwide, 2024; dot size grows with magnitude)
 - How to read it: Each dot is one earthquake; the buttons regroup the same dots by magnitude, depth or season.
-- Phone: Not recommended for mobile (1 label is cut off at the drawing's edge) · Video formats: none passed; closest 16:9
+- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - the whole is a set of 20 to 500 real items

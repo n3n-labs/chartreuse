@@ -57,11 +57,11 @@
     "earthquakes",
     "science"
   ],
-  "mobile": "desktop",
-  "mobileNote": "68 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Earthquake Catalog (ComCat), events M4.5+ in 2024",
     "publisher": "US Geological Survey Earthquake Hazards Program",

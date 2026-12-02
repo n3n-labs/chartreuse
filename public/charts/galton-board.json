@@ -53,12 +53,12 @@
     "health"
   ],
   "mobile": "desktop",
-  "mobileNote": "7 labels overlap on a phone",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
   "mobileChecked": "2026-12-02",
   "ratios": [
     "16:9"
   ],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Life expectancy at birth",
     "publisher": "Our World in Data (UN World Population Prospects 2024)",

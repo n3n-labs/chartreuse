@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add radial-bars`, or registry item `/api/r/radial-bars.json`
 - Example: **Brazil and Vietnam grow almost half the world's coffee** (Green coffee production, million tonnes, 2024, the twelve largest growers)
 - How to read it: Each ring is a country, biggest on the outside; how far its bar sweeps round shows how much coffee it grew.
-- Phone: Not recommended for mobile (12 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 
 ## Use it when
 - a striking ranking of 5 to 15 items for a poster, a slide or a video

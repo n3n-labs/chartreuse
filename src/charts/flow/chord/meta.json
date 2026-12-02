@@ -20,7 +20,7 @@
   "motion": "The arcs grow into the ring, then the ribbons fade in group by group.",
   "sound": "A chime as the ribbons arrive; a pop pitched by birth group on hover; a tick per group while playing.",
   "tags": ["migration", "flows", "network", "circle", "Nobel prize", "science", "brain drain"],
-  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Nobel Prize laureates (API v2.1)", "publisher": "Nobel Prize Outreach", "url": "https://api.nobelprize.org/2.1/laureates", "license": "CC0 1.0", "retrieved": "2026-12-01" },
   "note": "Countries use today's borders. Laureates with no affiliation (most Peace and Literature prizes) are left out; each laureate counts once, at their first affiliated prize."
 }

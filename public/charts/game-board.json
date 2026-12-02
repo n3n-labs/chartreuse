@@ -55,10 +55,12 @@
     "history",
     "playful"
   ],
-  "mobile": "desktop",
-  "mobileNote": "4 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
-  "ratios": [],
+  "ratios": [
+    "9:16"
+  ],
   "bestRatio": "9:16",
   "source": {
     "title": "Doomsday Clock: timeline",

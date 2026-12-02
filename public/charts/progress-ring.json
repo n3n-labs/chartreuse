@@ -56,12 +56,12 @@
     "caption": "of people online"
   },
   "mobile": "desktop",
-  "mobileNote": "2 labels are cut off at the drawing's edge",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
   "mobileChecked": "2026-12-02",
   "ratios": [
     "16:9"
   ],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Individuals using the Internet (% of population), World (IT.NET.USER.ZS)",
     "publisher": "World Bank World Development Indicators (International Telecommunication Union)",

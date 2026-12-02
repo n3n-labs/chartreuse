@@ -78,13 +78,13 @@
     "development",
     "electricity"
   ],
-  "mobile": "desktop",
-  "mobileNote": "12 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [
     "16:9"
   ],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "World Development Indicators (NY.GDP.PCAP.PP.KD, EG.ELC.ACCS.ZS, IT.NET.USER.ZS, SP.DYN.LE00.IN, SP.DYN.TFRT.IN)",
     "publisher": "World Bank",

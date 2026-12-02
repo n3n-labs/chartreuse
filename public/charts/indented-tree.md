@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add indented-tree`, or registry item `/api/r/indented-tree.json`
 - Example: **Two in five mammal species are rodents, and more than one in five is a bat** (6,791 living mammal species by order and family; bars count species)
 - How to read it: Each row is an order of mammals with its species count; click an order to open its families, indented beneath it.
-- Phone: Not recommended for mobile (15 labels overlap on a phone) · Video formats: none passed; closest 16:9
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - a hierarchy with long names that people read like a list

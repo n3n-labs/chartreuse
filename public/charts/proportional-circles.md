@@ -6,7 +6,7 @@
 - Free (MIT): install with `npx chartreuse add proportional-circles`, or registry item `/r/proportional-circles.json`
 - Example: **Jupiter is eleven times as wide as Earth** (Equatorial diameter of the planets, the Moon and Pluto, km; discs drawn to scale)
 - How to read it: Each disc is a world at true relative size, all standing on the same ground point; the labels list them from largest down.
-- Phone: Not recommended for mobile (10 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - sizes spanning one or two orders of magnitude

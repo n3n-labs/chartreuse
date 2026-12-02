@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add dot-histogram`, or registry item `/api/r/dot-histogram.json`
 - Example: **Physics Nobel winners are getting older: the median age rose from 45 to 72** (Age of every Physics laureate in the year of the award, 1901 to 2026, stacked in two-year bins)
 - How to read it: Each dot is one laureate, coloured by when they won; the dashed lines mark each era's median age.
-- Phone: Not recommended for mobile (5 labels overlap on a phone) · Video formats: none passed; closest 16:9
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - 50 to 300 items, where each one is a person or thing worth hovering

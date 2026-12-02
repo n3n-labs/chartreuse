@@ -95,7 +95,7 @@
     "world bank"
   ],
   "mobile": "desktop",
-  "mobileNote": "15 labels overlap on a phone",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
   "mobileChecked": "2026-12-02",
   "ratios": [
     "16:9"

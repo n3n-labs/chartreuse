@@ -64,13 +64,14 @@
     "population",
     "demography"
   ],
-  "mobile": "desktop",
-  "mobileNote": "16 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [
-    "16:9"
+    "16:9",
+    "9:16"
   ],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "World Development Indicators: population by five-year age group and sex (SP.POP.xxxx.MA.5Y, SP.POP.xxxx.FE.5Y) and total population by sex",
     "publisher": "World Bank (from UN World Population Prospects)",

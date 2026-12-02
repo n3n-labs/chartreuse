@@ -58,11 +58,11 @@
     "mammals",
     "biodiversity"
   ],
-  "mobile": "desktop",
-  "mobileNote": "15 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Mammal Diversity Database (mdd.csv)",
     "publisher": "American Society of Mammalogists, Mammal Diversity Database",

@@ -6,7 +6,7 @@
 - Free (MIT): install with `npx chartreuse add waterfall`, or registry item `/r/waterfall.json`
 - Example: **Asia and Africa added nearly nine in ten of the world's 800 million new people since 2013** (World population, 2013 to 2023, and the change in each UN continent, people)
 - How to read it: Start at the 2013 total on the left; each green block is one continent's growth, stacked until they reach the 2023 total on the right.
-- Phone: Not recommended for mobile (2 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - a total changes because of several parts that add or subtract

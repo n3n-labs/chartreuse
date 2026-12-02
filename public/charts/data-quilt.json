@@ -48,11 +48,11 @@
     "Sun",
     "cycles"
   ],
-  "mobile": "desktop",
-  "mobileNote": "9 labels are cut off at the drawing's edge",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Monthly mean total sunspot number (SN v2.0)",
     "publisher": "SILSO, World Data Center, Royal Observatory of Belgium, Brussels",

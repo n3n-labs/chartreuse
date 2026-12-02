@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add arc-diagram`, or registry item `/api/r/arc-diagram.json`
 - Example: **23 World Cup finals, and only eight nations have ever won one** (Men's FIFA World Cup finals, winner and runner-up, 1930–2026)
 - How to read it: Each arc is one final, running from the winner to the runner-up; teams are ordered by finals played.
-- Phone: Not recommended for mobile (16 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - items have a natural order or ranking along one line

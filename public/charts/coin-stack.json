@@ -50,11 +50,14 @@
     "unit chart",
     "economics"
   ],
-  "mobile": "desktop",
-  "mobileNote": "12 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
-  "ratios": [],
-  "bestRatio": "16:9",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "9:16",
   "source": {
     "title": "GDP per capita (current US$), NY.GDP.PCAP.CD",
     "publisher": "World Bank (World Development Indicators API)",

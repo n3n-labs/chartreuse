@@ -52,7 +52,7 @@
     "environment"
   ],
   "mobile": "desktop",
-  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+  "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
   "mobileChecked": "2026-12-02",
   "ratios": [
     "16:9"

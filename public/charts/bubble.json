@@ -74,8 +74,10 @@
   "mobile": "desktop",
   "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
   "mobileChecked": "2026-12-02",
-  "ratios": [],
-  "bestRatio": "9:16",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "Fertility rate; life expectancy; population",
     "publisher": "Our World in Data (UN World Population Prospects 2024)",

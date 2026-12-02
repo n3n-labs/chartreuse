@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add word-tree`, or registry item `/api/r/word-tree.json`
 - Example: **In Alice in Wonderland, “I” is most often followed by “don't”** (The words that follow “I” in Lewis Carroll's Alice's Adventures in Wonderland (1865), within a clause)
 - How to read it: Read each branch left to right as a phrase; bigger words and thicker lines are more common, and only continuations used at least twice are shown.
-- Phone: Not recommended for mobile (15 labels overlap on a phone) · Video formats: none passed; closest 16:9
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - exploring how a word or phrase is used across a text

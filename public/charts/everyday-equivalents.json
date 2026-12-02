@@ -60,13 +60,14 @@
     "energy",
     "explainer"
   ],
-  "mobile": "desktop",
-  "mobileNote": "1 label overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [
-    "16:9"
+    "16:9",
+    "9:16"
   ],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Greenhouse Gas Equivalencies Calculator: calculations and references",
     "publisher": "US Environmental Protection Agency",

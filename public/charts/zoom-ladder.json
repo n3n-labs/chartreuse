@@ -59,10 +59,12 @@
     "science"
   ],
   "mobile": "desktop",
-  "mobileNote": "59 labels overlap on a phone",
+  "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
   "mobileChecked": "2026-12-02",
-  "ratios": [],
-  "bestRatio": "16:9",
+  "ratios": [
+    "9:16"
+  ],
+  "bestRatio": "9:16",
   "source": {
     "title": "Orders of magnitude (length)",
     "publisher": "Wikipedia",

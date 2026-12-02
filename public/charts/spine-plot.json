@@ -60,13 +60,14 @@
     "survival",
     "part to whole"
   ],
-  "mobile": "desktop",
-  "mobileNote": "5 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [
-    "16:9"
+    "16:9",
+    "9:16"
   ],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Titanic: survival of passengers on the Titanic (R datasets)",
     "publisher": "Rdatasets (British Board of Trade inquiry report, 1912, via Dawson 1995)",

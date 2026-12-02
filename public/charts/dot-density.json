@@ -51,11 +51,13 @@
     "unit dots",
     "countable"
   ],
-  "mobile": "desktop",
-  "mobileNote": "1 label overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
-  "ratios": [],
-  "bestRatio": "16:9",
+  "ratios": [
+    "9:16"
+  ],
+  "bestRatio": "9:16",
   "source": {
     "title": "Annual CO2 emissions",
     "publisher": "Our World in Data (Global Carbon Budget (2025))",

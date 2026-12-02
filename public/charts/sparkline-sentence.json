@@ -50,8 +50,8 @@
     "energy",
     "solar"
   ],
-  "mobile": "desktop",
-  "mobileNote": "Smallest labels are 10.9 px on a 390 px phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [],
   "bestRatio": "9:16",

@@ -47,10 +47,12 @@
     "astronomy"
   ],
   "mobile": "desktop",
-  "mobileNote": "2 labels are cut off at the drawing's edge",
+  "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
   "mobileChecked": "2026-12-02",
-  "ratios": [],
-  "bestRatio": "16:9",
+  "ratios": [
+    "9:16"
+  ],
+  "bestRatio": "9:16",
   "source": {
     "title": "Planetary Systems Composite Parameters (pl_orbper, pl_bmasse, discoverymethod)",
     "publisher": "NASA Exoplanet Archive, NASA Exoplanet Science Institute (Caltech/IPAC)",

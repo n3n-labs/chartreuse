@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add spinning-globe`, or registry item `/api/r/spinning-globe.json`
 - Example: **Almost every country was warmer than normal in 2024; half by more than 1 °C** (Average surface temperature in 2024 against each country's 1991–2020 average, °C)
 - How to read it: Deeper shades were further above their usual temperature in 2024; the second ink marks the three countries that were cooler.
-- Phone: Not recommended for mobile (2 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 
 ## Use it when
 - a playful, tactile view of a world map

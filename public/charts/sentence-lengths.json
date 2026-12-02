@@ -63,10 +63,10 @@
     "pacing"
   ],
   "mobile": "desktop",
-  "mobileNote": "Smallest labels are 5.7 px on a 390 px phone",
+  "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
   "mobileChecked": "2026-12-02",
   "ratios": [],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "A Tale of Two Cities by Charles Dickens (eBook #98)",
     "publisher": "Project Gutenberg",

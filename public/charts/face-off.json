@@ -53,8 +53,8 @@
     "India",
     "China"
   ],
-  "mobile": "desktop",
-  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [
     "16:9"

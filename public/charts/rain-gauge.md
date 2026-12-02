@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add rain-gauge`, or registry item `/api/r/rain-gauge.json`
 - Example: **Colombia gets about 180 times as much rain as Egypt** (Average precipitation in depth, mm per year)
 - How to read it: Each cylinder is one country, filled to the depth of rain and snow it gets in an average year; the marks are every 500 mm.
-- Phone: Not recommended for mobile (2 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - amounts that build up, such as rain, water use or savings

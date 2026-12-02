@@ -22,7 +22,7 @@
   "motion": "The panels fade in one after another, top left to bottom right.",
   "sound": "A whoosh as the panels appear; a pop on hover pitched by row.",
   "tags": ["splom", "scatter plot matrix", "pairs plot", "many measures", "linked highlighting", "development", "electricity"],
-  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "World Development Indicators (NY.GDP.PCAP.PP.KD, EG.ELC.ACCS.ZS, IT.NET.USER.ZS, SP.DYN.LE00.IN, SP.DYN.TFRT.IN)", "publisher": "World Bank", "url": "https://data.worldbank.org/indicator", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "87 of the 95 countries above $15,000 per person have electricity for at least 99.5% of people. r is Pearson's, with GDP on a log scale. The Central African Republic is left out: its 2022 values are a lone outlier in this release."
 }

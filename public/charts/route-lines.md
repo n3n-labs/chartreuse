@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add route-lines`, or registry item `/api/r/route-lines.json`
 - Example: **Three storms of 2025's Atlantic hurricane season reached category 5** (Tracks of all 13 named storms, 2025 Atlantic season, every six hours; thicker lines for stronger storms)
 - How to read it: Each line is one storm's path; the thickest lines reached category 5, and the ringed dots mark where each of those peaked.
-- Phone: Not recommended for mobile (1 label is cut off at the drawing's edge) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
 - paths or journeys with an order

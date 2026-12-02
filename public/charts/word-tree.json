@@ -58,11 +58,11 @@
     "literature",
     "Alice in Wonderland"
   ],
-  "mobile": "desktop",
-  "mobileNote": "15 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Alice's Adventures in Wonderland by Lewis Carroll (eBook #11)",
     "publisher": "Project Gutenberg",

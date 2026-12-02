@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add galton-board`, or registry item `/api/r/galton-board.json`
 - Example: **In half the world's countries, a newborn can expect to live past 75** (Life expectancy at birth, 2023; 236 countries and territories in two-year bins)
 - How to read it: Each ball is one country, landing in the bin for its life expectancy; the dashed line is the median.
-- Phone: Not recommended for mobile (7 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 9:16)
 
 ## Use it when
 - showing how one measure is spread across 50 to 500 items

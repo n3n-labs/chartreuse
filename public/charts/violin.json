@@ -57,13 +57,14 @@
     "science",
     "history"
   ],
-  "mobile": "desktop",
-  "mobileNote": "11 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [
-    "16:9"
+    "16:9",
+    "9:16"
   ],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Nobel Prize API v2.1: laureates",
     "publisher": "Nobel Prize Outreach",

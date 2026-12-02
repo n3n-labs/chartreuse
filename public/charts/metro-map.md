@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add metro-map`, or registry item `/api/r/metro-map.json`
 - Example: **Argentina rode the longest line of the 2022 World Cup, through two penalty shoot-outs** (2022 FIFA World Cup knockout stage, every match from the last 16 to the final)
 - How to read it: Each line is a team; every station is a match where two lines meet, and a line ends with a bar where its team went out.
-- Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
 - items pass through the same ordered stages

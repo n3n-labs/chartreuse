@@ -67,11 +67,13 @@
     "reading",
     "masonry"
   ],
-  "mobile": "desktop",
-  "mobileNote": "18 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
-  "ratios": [],
-  "bestRatio": "16:9",
+  "ratios": [
+    "9:16"
+  ],
+  "bestRatio": "9:16",
   "source": {
     "title": "Project Gutenberg eBooks and download counts (via the Gutendex catalogue API)",
     "publisher": "Project Gutenberg",

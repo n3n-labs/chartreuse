@@ -57,12 +57,12 @@
     "countries"
   ],
   "mobile": "desktop",
-  "mobileNote": "3 labels overlap on a phone",
+  "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
   "mobileChecked": "2026-12-02",
   "ratios": [
     "16:9"
   ],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Per capita CO₂ emissions",
     "publisher": "Our World in Data (Global Carbon Budget)",

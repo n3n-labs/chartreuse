@@ -62,11 +62,11 @@
     "literature",
     "cryptography"
   ],
-  "mobile": "desktop",
-  "mobileNote": "2 labels are cut off at the drawing's edge",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Gadsby by Ernest Vincent Wright (eBook #47342); Pride and Prejudice by Jane Austen (eBook #1342)",
     "publisher": "Project Gutenberg",

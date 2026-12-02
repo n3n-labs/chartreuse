@@ -74,13 +74,14 @@
       "Saudi Arabia"
     ]
   },
-  "mobile": "desktop",
-  "mobileNote": "3 labels are cut off at the drawing's edge",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [
-    "16:9"
+    "16:9",
+    "9:16"
   ],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Annual CO2 emissions and CO2 emissions per capita",
     "publisher": "Our World in Data (Global Carbon Budget)",

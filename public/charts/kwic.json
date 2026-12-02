@@ -71,7 +71,7 @@
     "corpus"
   ],
   "mobile": "desktop",
-  "mobileNote": "70 labels are cut off at the drawing's edge",
+  "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
   "mobileChecked": "2026-12-02",
   "ratios": [],
   "bestRatio": "9:16",

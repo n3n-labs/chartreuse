@@ -104,10 +104,10 @@
     "solar system"
   ],
   "mobile": "desktop",
-  "mobileNote": "35 labels overlap on a phone",
+  "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
   "mobileChecked": "2026-12-02",
   "ratios": [],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Planetary Fact Sheet (metric)",
     "publisher": "NASA Goddard Space Flight Center, NSSDCA",

@@ -6,7 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add sparkline-sentence`, or registry item `/api/r/sparkline-sentence.json`
 - Example: **Solar went from almost nothing to more than a fifth of Chile's electricity** (Share of electricity generated from solar, %, 2010 to 2024)
 - How to read it: Each tiny line beside a name is that country's solar share from 2010 to 2024, all on the same scale.
-- Phone: Not recommended for mobile (Smallest labels are 10.9 px on a 390 px phone) · Video formats: none passed; closest 9:16
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - the text carries the story and the trend backs it up

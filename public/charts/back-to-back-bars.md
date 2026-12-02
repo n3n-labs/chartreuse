@@ -6,7 +6,7 @@
 - Free (MIT): install with `npx chartreuse add back-to-back-bars`, or registry item `/r/back-to-back-bars.json`
 - Example: **Japan has three times as many people over 80 as under 5; Nigeria is its mirror image** (People by five-year age group and sex, 2023; switch between Japan and Nigeria)
 - How to read it: Men extend left and women right from the age labels in the middle, youngest at the bottom; each country has its own scale.
-- Phone: Not recommended for mobile (16 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
 - two groups share the same ordered categories (ages, income bands, survey answers)

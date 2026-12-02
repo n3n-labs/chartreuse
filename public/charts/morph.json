@@ -51,13 +51,14 @@
     "women",
     "history"
   ],
-  "mobile": "desktop",
-  "mobileNote": "2 labels are cut off at the drawing's edge",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [
-    "16:9"
+    "16:9",
+    "9:16"
   ],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Nobel Prize laureates, API v2.1",
     "publisher": "Nobel Prize Outreach",

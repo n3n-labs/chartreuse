@@ -84,13 +84,14 @@
     "coal",
     "renewables"
   ],
-  "mobile": "desktop",
-  "mobileNote": "Smallest labels are 5.4 px on a 390 px phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
   "ratios": [
-    "16:9"
+    "16:9",
+    "9:16"
   ],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Energy dataset (electricity generation by source)",
     "publisher": "Our World in Data (Ember, Energy Institute Statistical Review of World Energy)",

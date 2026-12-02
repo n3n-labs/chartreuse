@@ -67,12 +67,13 @@
     "clean power"
   ],
   "mobile": "desktop",
-  "mobileNote": "10 labels overlap on a phone",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
   "mobileChecked": "2026-12-02",
   "ratios": [
-    "16:9"
+    "16:9",
+    "9:16"
   ],
-  "bestRatio": "16:9",
+  "bestRatio": "9:16",
   "source": {
     "title": "Share of electricity from low-carbon sources; per capita electricity generation; population",
     "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy; UN WPP)",

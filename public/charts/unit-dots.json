@@ -97,9 +97,11 @@
     }
   },
   "mobile": "desktop",
-  "mobileNote": "1 label is cut off at the drawing's edge",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
   "mobileChecked": "2026-12-02",
-  "ratios": [],
+  "ratios": [
+    "16:9"
+  ],
   "bestRatio": "16:9",
   "source": {
     "title": "Earthquake catalog (ComCat), magnitude 6 and above, 2024",

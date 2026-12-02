@@ -47,10 +47,12 @@
     "space",
     "astronomy"
   ],
-  "mobile": "desktop",
-  "mobileNote": "5 labels overlap on a phone",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",
-  "ratios": [],
+  "ratios": [
+    "16:9"
+  ],
   "bestRatio": "16:9",
   "source": {
     "title": "Planetary Systems Composite Parameters (count by discovery method)",
