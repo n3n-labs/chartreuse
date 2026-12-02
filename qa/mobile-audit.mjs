@@ -116,7 +116,7 @@ async function phone(id) {
     box.y += sy; vb.y += sy; // boundingBox is relative to the viewport; a full-page clip is in page coordinates
     // the card down to the source line under the drawing: what a phone shows of the chart
     // hide the site's sticky header (it covered the card's top in the shot) and keep the whole card, so the axis isn't cut off
-    await page.addStyleTag({ content: "body > header, header.site, .site-h, nav, [data-sticky] { visibility: hidden !important; }" });
+    await page.addStyleTag({ content: ".cr-top { visibility: hidden !important; }" });
     await page.screenshot({ path: `${OUT}${id}-phone.jpg`, type: "jpeg", quality: 72, fullPage: true, clip: { x: box.x, y: box.y, width: box.width, height: box.height } });
     return { ...m, errors: errs };
   } catch (e) { return { error: String(e.message).slice(0, 200), errors: errs }; } finally { await ctx.close(); }
