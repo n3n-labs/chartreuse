@@ -18,7 +18,7 @@ const render: ChartRender = (ctx) => {
   const g = ctx.svg(W, H);
 
   // physics settings (meta.physics); the seed shifts where each bubble is dropped from (0: the chart's own spots)
-  const P = ctx.physics({ seed: 0, restitution: 0.55, friction: 0.04, drag: 0.012 });
+  const P = ctx.physics({ seed: 0, restitution: 0.65, friction: 0.04, drag: 0.012 });
   const build = () => {
     const e = Engine.create({ enableSleeping: true }); e.gravity.y = P.gravity;
     const st = { isStatic: true, friction: 0.1 };

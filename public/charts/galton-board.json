@@ -7,9 +7,7 @@
     "gravity",
     "restitution",
     "size",
-    "seed",
-    "spin",
-    "trails"
+    "seed"
   ],
   "summary": "Use a Galton board to build a histogram one item at a time: each ball bounces down the pegs into its bin, so the shape of the distribution grows in front of the reader.",
   "title": "In half the world's countries, a newborn can expect to live past 75",
@@ -50,7 +48,7 @@
     "Play lights one bin at a time",
     "Drop again replays the board"
   ],
-  "motion": "Balls are released in a random order and bounce peg by peg down a path that makes exactly the right number of right turns to reach their bin, then drop onto the pile.",
+  "motion": "Balls are released in a random order and bounce peg by peg down a path that makes exactly the right number of right turns to reach their bin, then drop onto the pile and bounce two or three times before they settle.",
   "sound": "A soft plink as balls land, pitched by bin; a chime when the last ball lands.",
   "tags": [
     "Galton board",

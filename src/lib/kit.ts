@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import type { Ctx } from "./types";
 import { fieldFmt, niceDomain, fieldOf, type NumFmt, type NumberFormat } from "./fmt";
 import { react } from "./feel";
-export { impact, trails, spinner, settleInto, springEase, springOf } from "./feel"; // feel for physics charts (src/lib/feel.ts)
+export { springEase, springOf } from "./feel"; // src/lib/feel.ts
 
 // Shared behaviour, so every chart feels the same: one way to hover, one legend, one axis style.
 

@@ -7,7 +7,7 @@ type Group = { name: string; objects: number };
 type Data = { year: number; world: number; groups: Group[]; past: { year: number; world: number }[] };
 
 // the chart's own physics; the look's physics settings (meta.physics) change them. count: more or fewer blocks for the same total
-const OWN = { seed: 7, restitution: 0, friction: 1, drag: 0.04 };
+const OWN = { seed: 7, restitution: 0.12, friction: 1, drag: 0.04 };
 
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, G = D.groups, { Engine, Bodies, Composite, Events } = Matter;

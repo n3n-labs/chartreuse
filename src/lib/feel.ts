@@ -2,17 +2,15 @@ import * as d3 from "d3";
 import type { Feel, PhysicsValues } from "./look";
 import type { Sound } from "./types";
 
-// Feel: how marks move and react, the same on every chart (the look's `feel`, docs/look-format.md). Visual ASMR: things
-// settle, snap, squish, cascade and complete.
-//   - springs: the shared d3 transitions (any chart's .transition() with a cubic, quad, back or similar ease) run on a
-//     spring that overshoots and settles; dots that grow from nothing pop with squash and stretch; lines draw on, then
-//     wobble once; entering marks follow each other in a short domino; each lands with a soft click (sound.tap)
-//   - reactive marks (kit.bind): hover leans, swells and settles back with a ripple through the neighbours; a tap is a jelly squish
-//   - a completion beat: a soft pulse across the marks, left to right, once the chart has finished moving
-//   - physics charts (meta.physics): once settled, grab and fling a ball; the balls bump and squash; double-tap or shake the
-//     phone to shake the chart; then everything springs back into its exact place
-// Calm (springiness, wobble and squash 0) is the old feel; reduced motion always gets Calm. Charts never call this file
-// directly except through kit (impact, trails, spinner, settleInto).
+// Feel: how marks move and react, the same on every chart (the look's `feel`, docs/look-format.md). Two settings:
+//   - hover (on by default): a hovered mark leans a little towards the pointer (at most about 2°), swells (at most about 4%)
+//     and settles back with no overshoot; its neighbours ripple, barely
+//   - springiness (0 = Calm, the default; Lively turns it on): the shared d3 transitions (any chart's .transition() with a
+//     cubic, quad, back or similar ease) run on a spring that overshoots at most about 1.5% and settles; entering marks
+//     follow each other in a short domino (15 ms a mark at most), each landing with a soft click (sound.tap). On physics
+//     charts (meta.physics), once settled, grab and fling a ball, double-tap or shake the phone to shake the chart, and
+//     everything springs back into its exact place
+// Reduced motion always gets Calm with no hover. Charts never call this file directly.
 
 // ---------- springs ----------
 export type Spring = { stiffness: number; damping: number; mass: number };
@@ -35,21 +33,20 @@ export function kick(s: Spring) {
   for (let i = 1; i <= 80; i++) peak = Math.max(peak, Math.abs(springX(s, (i / 80) * T, 0, 1)));
   return { T, at: (t: number) => springX(s, t, 0, 1) / peak };
 }
-/** The spring behind a feel's springiness (0-1): about 5% overshoot at 0.5 (Lively), 16% at 0.8 (Toy box). */
-export const springOf = (springiness: number): Spring => ({ stiffness: 170, mass: 1, damping: 2 * (1 - 0.62 * springiness) * Math.sqrt(170) });
-const wobbleOf = (wobble: number): Spring => ({ stiffness: 280, mass: 1, damping: 2 * (0.5 - 0.3 * wobble) * Math.sqrt(280) });
+/** The spring behind a feel's springiness (0-1): critically damped at 0, about 1.5% overshoot at 1 (the most it goes). */
+export const springOf = (springiness: number): Spring => ({ stiffness: 170, mass: 1, damping: 2 * (1 - 0.2 * Math.max(0, Math.min(1, springiness))) * Math.sqrt(170) });
 
 // ---------- one frame's feel ----------
-export type FeelValues = { springiness: number; wobble: number; squash: number; toy: boolean };
-type Live = FeelValues & { viz: HTMLElement; ease: ((t: number) => number) | null; wob: ReturnType<typeof kick>; spring: Spring;
-  marks: Element[]; entering: boolean; beaten: boolean; dead: boolean; raf: number; physical: boolean; phys: PhysicsValues; sound: Sound; toyOn: boolean; stops: (() => void)[] };
+export type FeelValues = { springiness: number; hover: boolean };
+type Live = FeelValues & { viz: HTMLElement; ease: ((t: number) => number) | null; spring: Spring;
+  marks: Element[]; entering: boolean; beaten: boolean; dead: boolean; raf: number; physical: boolean; phys: PhysicsValues; sound: Sound; playOn: boolean; stops: (() => void)[] };
 const LIVE = new WeakMap<Element, Live>();
 const liveAt = (n: unknown): Live | undefined => { const f = (n as Element | null)?.closest?.("[data-cr-feel]"); return f ? LIVE.get(f) : undefined; };
 
-/** A feel's working values (missing keys: Lively); reduced motion is Calm. */
+/** A feel's working values (missing keys: Calm, hover on); reduced motion is Calm with no hover. */
 export function feelValues(f: Partial<Feel> | undefined, reduced: boolean): FeelValues {
-  const d = { preset: "lively", springiness: 0.5, wobble: 0.4, squash: 0.4, ...(f ?? {}) };
-  return reduced ? { springiness: 0, wobble: 0, squash: 0, toy: false } : { springiness: d.springiness, wobble: d.wobble, squash: d.squash, toy: d.preset === "toybox" };
+  const d = { springiness: 0, hover: true, ...(f ?? {}) };
+  return reduced ? { springiness: 0, hover: false } : { springiness: Math.max(0, Math.min(1, d.springiness)), hover: d.hover !== false };
 }
 
 let lastTap = 0;
@@ -60,14 +57,14 @@ const snapTap = (L: Live, x?: number) => { const now = performance.now(); if (no
 export function startFeel(viz: HTMLElement, o: { feel?: Partial<Feel>; reduced: boolean; sound: Sound; physical: boolean; phys: PhysicsValues }) {
   patchD3();
   const v = feelValues(o.feel, o.reduced), spring = springOf(v.springiness);
-  const L: Live = { ...v, viz, spring, ease: v.springiness > 0 ? springEase(spring) : null, wob: kick(wobbleOf(v.wobble)), marks: [], entering: false, beaten: false, dead: false, raf: 0,
-    physical: o.physical, phys: o.phys, sound: o.sound, toyOn: false, stops: [] };
+  const L: Live = { ...v, viz, spring, ease: v.springiness > 0 ? springEase(spring) : null, marks: [], entering: false, beaten: false, dead: false, raf: 0,
+    physical: o.physical, phys: o.phys, sound: o.sound, playOn: false, stops: [] };
   viz.dataset.crFeel = ""; LIVE.set(viz, L);
   const sound = Object.create(o.sound, { done: { value: () => { o.sound.done(); beat(L); } } }) as Sound;
   return {
     values: v as FeelValues, sound,
     entered() { L.entering = true; watch(L); },
-    button() { if (!L.physical) return; L.toyOn = false; L.beaten = false; L.entering = true; L.stops.forEach((f) => f()); L.stops = []; watch(L); },
+    button() { if (!L.physical) return; L.playOn = false; L.beaten = false; L.entering = true; L.stops.forEach((f) => f()); L.stops = []; watch(L); },
     stop() { L.dead = true; cancelAnimationFrame(L.raf); L.stops.forEach((f) => f()); LIVE.delete(viz); },
   };
 }
@@ -89,7 +86,7 @@ function patchD3() {
   S.transition = function (this: any, name?: unknown) {
     const t = tr0.apply(this, arguments as any), L = name == null || typeof name === "string" ? live(t) : undefined; if (!L) return t;
     ease0.call(t, L.ease);
-    const n = this.size(); if (n > 1 && n <= 600) { t._crSt = Math.min(28, 260 / n); delay0.call(t, (_d: unknown, i: number) => i * t._crSt); } // a short domino
+    const n = this.size(); if (n > 1 && n <= 600) { t._crSt = Math.min(15, 260 / n); delay0.call(t, (_d: unknown, i: number) => i * t._crSt); } // a short domino
     if (L.entering) t.on("end.crsnap", function () { if (L.entering) snapTap(L); });
     return t;
   };
@@ -98,14 +95,13 @@ function patchD3() {
     return delay0.call(this, st && typeof v !== "function" ? (_d: unknown, i: number) => +(v as number) + i * st : v); };
   T.attr = function (this: any, name: string, value?: unknown) {
     const r = attr0.apply(this, arguments as any); if (arguments.length < 2) return r; const L = live(this); if (!L) return r;
-    if (name === "stroke-dashoffset") { wrap(this, attrTween0, attrTween0, name, "clamp"); if (L.wobble) this.on("end.crwob", function (this: Element) { lineWobble(this, L); }); }
+    if (name === "stroke-dashoffset") wrap(this, attrTween0, attrTween0, name, "clamp");
     else if (NONNEG.test(name)) wrap(this, attrTween0, attrTween0, name, "nonneg");
-    if (name === "r" && L.squash) this.on("start.crpop", function (this: Element) { if ((+(this.getAttribute("r") ?? 0) || 0) < 0.5) pop(this, L); });
     return r;
   };
   T.style = function (this: any, name: string, value?: unknown) {
     const r = style0.apply(this, arguments as any); if (arguments.length < 2) return r; const L = live(this);
-    if (L && name === "stroke-dashoffset") { wrap(this, styleTween0, styleTween0, name, "clamp"); if (L.wobble) this.on("end.crwob", function (this: Element) { lineWobble(this, L); }); }
+    if (L && name === "stroke-dashoffset") wrap(this, styleTween0, styleTween0, name, "clamp");
     return r;
   };
   // counters (.tween("text…"), textTween) never show a number past the real one
@@ -134,35 +130,22 @@ function fx(el: Element, pose: (t: number) => Pose, T: number, delay = 0) {
 }
 const sizeOf = (el: Element) => { try { const b = (el as SVGGraphicsElement).getBBox(); return Math.max(1, b.width, b.height); } catch { return 20; } };
 
-function pop(el: Element, L: Live) { const P = 0.32 * L.squash, k = L.wob; fx(el, (t) => { const s = k.at(t); return { sx: 1 - P * s, sy: 1 + P * s }; }, k.T); }
-function lineWobble(el: Element, L: Live) { const k = L.wob, A = Math.min(0.06, 14 / sizeOf(el)) * (0.5 + L.wobble); fx(el, (t) => ({ sy: 1 + A * k.at(t) }), k.T); }
-/** Hover: lean towards the pointer (lean -1..1), swell and settle back; `soft` < 1 for the ripple through neighbours. */
-function hover(el: Element, L: Live, lean: number, soft = 1, delay = 0) {
-  const k = L.wob, z = sizeOf(el), A = Math.min(0.16, 8 / z) * (0.4 + L.wobble) * soft, deg = lean * Math.min(9, 240 / z) * L.wobble * soft;
-  fx(el, (t) => { const s = k.at(t); return { sx: 1 + A * s, sy: 1 + A * s, rot: deg * s }; }, k.T, delay);
-}
-function jelly(el: Element, L: Live) { const k = L.wob, Q = (0.12 + 0.2 * L.squash) * Math.min(1, 40 / sizeOf(el)); fx(el, (t) => { const s = k.at(t); return { sx: 1 + Q * s, sy: 1 - Q * s }; }, k.T); }
-function squashAt(el: Element, L: Live, amount: number, angle: number) {
-  const k = L.wob, q = Math.min(0.45, 0.4 * L.squash * amount); if (q < 0.02) return;
-  fx(el, (t) => { const s = Math.max(-0.4, k.at(t)); return { ang: angle, sx: 1 - q * s, sy: 1 + 0.7 * q * s }; }, k.T);
-}
-function pulse(L: Live) {
-  if (!L.wobble) return;
-  let ms = L.marks.filter((m) => m.isConnected); if (ms.length > 800) { const st = ms.length / 800; ms = d3.range(800).map((i) => ms[Math.floor(i * st)]); }
-  const xs = ms.map((m) => { try { const b = (m as SVGGraphicsElement).getBBox(); return b.x + b.width / 2; } catch { return 0; } }), order = d3.range(ms.length).sort((a, b) => xs[a] - xs[b]);
-  const k = L.wob, gap = Math.min(18, 520 / Math.max(1, ms.length));
-  order.forEach((i, r) => { const A = Math.min(0.08, 5 / sizeOf(ms[i])) * (0.5 + L.wobble); fx(ms[i], (t) => { const s = k.at(t); return { sx: 1 + A * s, sy: 1 + A * s }; }, k.T, r * gap); });
+/** Hover: lean towards the pointer (lean -1..1, at most about 2°), swell (at most about 4%) and settle back with no
+ *  overshoot; `soft` < 1 for the ripple through neighbours. */
+const HOVER_T = 0.6, HOVER_PEAK = 0.11, rise = (t: number) => (t / HOVER_PEAK) * Math.exp(1 - t / HOVER_PEAK); // 0 → 1 → 0, never below 0
+function hover(el: Element, lean: number, soft = 1, delay = 0) {
+  const z = sizeOf(el), A = Math.min(0.04, 6 / z) * soft, deg = lean * Math.min(2, 80 / z) * soft;
+  fx(el, (t) => { const s = rise(t); return { sx: 1 + A * s, sy: 1 + A * s, rot: deg * s }; }, HOVER_T, delay);
 }
 
-/** kit.bind: hover and tap reactions on a chart's marks (and the marks the completion pulse and the toy box use). */
+/** kit.bind: hover reactions on a chart's marks (and the marks the physics play uses). */
 export function react(nodes: Element[]) {
   const L = liveAt(nodes[0]); if (!L) return;
   L.marks.push(...nodes);
-  if (!L.wobble && !L.squash) return;
+  if (!L.hover) return;
   nodes.forEach((el, i) => {
     el.addEventListener("pointerenter", (e) => { if ((el as any).__transition) return; const r = el.getBoundingClientRect(), lean = r.width ? Math.max(-1, Math.min(1, (((e as PointerEvent).clientX - r.left) / r.width - 0.5) * 2)) : 0;
-      hover(el, L, lean); for (const d of [-2, -1, 1, 2]) { const n = nodes[i + d]; if (n && !(n as any).__transition) hover(n, L, 0, 0.45 / Math.abs(d), 45 * Math.abs(d)); } });
-    el.addEventListener("pointerdown", () => { if (L.squash && !(el as any).__transition) jelly(el, L); });
+      hover(el, lean); for (const d of [-1, 1]) { const n = nodes[i + d]; if (n && !(n as any).__transition) hover(n, 0, 0.2, 40); } });
   });
 }
 
@@ -178,13 +161,12 @@ function watch(L: Live) {
 }
 function beat(L: Live) {
   if (L.dead || L.beaten) return; L.beaten = true; L.entering = false; cancelAnimationFrame(L.raf);
-  pulse(L);
-  if (L.physical && L.springiness > 0 && !L.toyOn) { L.toyOn = true; const svg = L.viz.querySelector("svg"); if (svg) L.stops.push(toy(L, svg)); }
+  if (L.physical && L.springiness > 0 && !L.playOn) { L.playOn = true; const svg = L.viz.querySelector("svg"); if (svg) L.stops.push(play(L, svg)); }
 }
 
-// ---------- the toy box: grab, fling, bump, shake, and back into place ----------
+// ---------- physics play (Lively): grab, fling, bump, shake, and back into place ----------
 type Ball = { el: SVGCircleElement; i: number; hx: number; hy: number; x: number; y: number; vx: number; vy: number; r: number; on: 0 | 1 | 2; t: number; sq: number };
-function toy(L: Live, svg: SVGSVGElement): () => void {
+function play(L: Live, svg: SVGSVGElement): () => void {
   const P = L.phys, g = 900 * P.gravity, e = Math.min(0.96, Math.max(0.2, P.restitution)), drag = Math.min(0.05, Math.max(0.002, P.drag)), sp = L.spring;
   let balls: Ball[] = [], byEl = new Map<Element, Ball>(), raf = 0, grab: Ball | null = null, since = 0, lastLand = 0, clock = 0, maxR = 4;
   const box = { l: 0, r: 0, f: 0, top: 0 }, gp = { x: 0, y: 0, vx: 0, vy: 0, t: 0 };
@@ -198,8 +180,7 @@ function toy(L: Live, svg: SVGSVGElement): () => void {
     box.l = d3.min(balls, (b) => b.hx - b.r)!; box.r = d3.max(balls, (b) => b.hx + b.r)!; box.f = d3.max(balls, (b) => b.hy + b.r)!; box.top = d3.min(balls, (b) => b.hy - b.r)! - 260; maxR = d3.max(balls, (b) => b.r)!;
   };
   const local = (b: Ball, ev: PointerEvent) => { const m = (b.el.parentNode as SVGGraphicsElement).getScreenCTM(); if (!m) return { x: b.x, y: b.y }; const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse()); return { x: p.x, y: p.y }; };
-  const hit = (b: Ball, speed: number, angle: number) => {
-    if (clock - b.sq > 0.11) { b.sq = clock; squashAt(b.el, L, Math.min(1, speed / 700), angle); }
+  const hit = (b: Ball, speed: number, _angle: number) => {
     if (speed > 90 && clock - lastLand > 0.07) { lastLand = clock; L.sound.land(Math.min(1, speed / 900), { x: (b.x - box.l) / Math.max(1, box.r - box.l) }); }
   };
   const step = () => {
@@ -245,7 +226,7 @@ function toy(L: Live, svg: SVGSVGElement): () => void {
   };
   const run = () => { if (!raf) raf = requestAnimationFrame(step); };
   const down = (ev: PointerEvent) => {
-    if (!L.toyOn) return; if (!raf) scan(); const b = byEl.get(ev.target as Element); if (!b) return;
+    if (!L.playOn) return; if (!raf) scan(); const b = byEl.get(ev.target as Element); if (!b) return;
     ev.preventDefault(); grab = b; b.on = 1; for (const o of balls) if (o.on === 2) o.on = 1;
     const p = local(b, ev); Object.assign(gp, { x: p.x, y: p.y, vx: 0, vy: 0, t: performance.now() }); since = 0;
     try { svg.setPointerCapture(ev.pointerId); } catch {}
@@ -257,7 +238,7 @@ function toy(L: Live, svg: SVGSVGElement): () => void {
   // shake: the chart jolts and the balls jump, then settle back
   let lastShake = -1e9, ax0 = 0;
   const shake = () => {
-    const now = performance.now(); if (!L.toyOn || now - lastShake < 900) return; lastShake = now;
+    const now = performance.now(); if (!L.playOn || now - lastShake < 900) return; lastShake = now;
     const s = { stiffness: 900, damping: 9, mass: 1 }, k = kick(s); fx(svg, (t) => ({ dx: 7 * k.at(t), rot: 0.6 * k.at(t + 0.02) }), k.T);
     if (!raf) scan(); const pick = d3.shuffle(balls.slice()).slice(0, 360);
     pick.forEach((b) => { b.on = 1; b.vy = -(240 + 380 * Math.random()) * Math.sqrt(P.gravity); b.vx = (Math.random() - 0.5) * 320; });
@@ -269,49 +250,4 @@ function toy(L: Live, svg: SVGSVGElement): () => void {
   return () => { cancelAnimationFrame(raf); raf = 0; svg.removeEventListener("pointerdown", down); svg.removeEventListener("pointermove", move); svg.removeEventListener("pointerup", up);
     svg.removeEventListener("pointercancel", up); svg.removeEventListener("dblclick", shake); window.removeEventListener("devicemotion", motion);
     for (const b of balls) if (b.on) { b.el.setAttribute("cx", String(b.hx)); b.el.setAttribute("cy", String(b.hy)); } };
-}
-
-// ---------- for physics charts (through kit) ----------
-type HasEl = { el: HTMLElement };
-/** A ball hits something: squash along the hit (angle in degrees, 0 = sideways, 90 = onto the floor), by speed 0-1. */
-export function impact(ctx: HasEl, el: Element, speed: number, angle = 90) { const L = LIVE.get(ctx.el); if (L?.squash) squashAt(el, L, speed, angle); }
-/** A fading streak behind each moving ball, under the balls (`layer`: the balls' group). amount 0-1, 0 off.
- *  Each frame: add(i, x, y) for the balls that moved, then draw(). */
-export function trails(layer: d3.Selection<any, any, any, any>, amount: number, width: number, color: string) {
-  if (!amount) return { add: (_i: number, _x: number, _y: number) => {}, draw: () => {}, clear: () => {} };
-  const n = Math.round(3 + amount * 9), hist = new Map<number, { f: number; p: number[] }>(), path = layer.insert("path", ":first-child").attr("fill", "none")
-    .style("stroke", color).style("stroke-opacity", 0.16 + 0.22 * amount).attr("stroke-width", width).attr("stroke-linecap", "round").attr("stroke-linejoin", "round").attr("pointer-events", "none");
-  let f = 0;
-  return {
-    add(i: number, x: number, y: number) { const h = hist.get(i) ?? { f, p: [] }; h.f = f; h.p.push(x, y); if (h.p.length > 2 * n) h.p.splice(0, 2); hist.set(i, h); },
-    draw() { let d = ""; for (const [i, h] of hist) { if (h.f !== f) { hist.delete(i); continue; } if (h.p.length < 4) continue; d += `M${h.p[0].toFixed(1)},${h.p[1].toFixed(1)}`; for (let k = 2; k < h.p.length; k += 2) d += `L${h.p[k].toFixed(1)},${h.p[k + 1].toFixed(1)}`; }
-      path.attr("d", d || null); f++; },
-    clear() { hist.clear(); path.attr("d", null); },
-  };
-}
-/** Spin: a stripe round each ball that turns as it rolls (amount 0-1, 0 off). Returns set(el, angle in radians). */
-export function spinner(sel: d3.Selection<any, any, any, any>, r: number, amount: number) {
-  if (!amount) return (_el: Element, _a: number) => {};
-  const c = 2 * Math.PI * r; sel.style("stroke", "var(--surface)").style("stroke-opacity", 0.35 + 0.35 * amount).attr("stroke-width", Math.max(0.6, r * 0.42)).attr("stroke-dasharray", `${(c * 0.18).toFixed(2)} ${(c * 0.32).toFixed(2)}`);
-  const k = 0.4 + 1.2 * amount;
-  return (el: Element, a: number) => el.setAttribute("stroke-dashoffset", (a * r * k).toFixed(2));
-}
-/** Perfect fit: spring circles from where they are to their exact places, in `order` (a domino), a soft click as each
- *  locks in. Calm moves them at once. Resolves when all have settled. */
-export function settleInto(ctx: HasEl, nodes: SVGCircleElement[], to: { x: number; y: number }[], order: number[] = nodes.map((_n, i) => i), alive: () => boolean = () => true): Promise<void> {
-  const L = LIVE.get(ctx.el);
-  if (!L || !L.springiness) { nodes.forEach((n, i) => { n.setAttribute("cx", String(to[i].x)); n.setAttribute("cy", String(to[i].y)); }); return Promise.resolve(); }
-  const s = L.spring, gap = Math.min(4, 900 / Math.max(1, nodes.length)), st = nodes.map((n) => ({ x: n.cx.baseVal.value, y: n.cy.baseVal.value, vx: 0, vy: 0, on: true }));
-  let t = 0, left = nodes.length;
-  return new Promise((res) => {
-    const frame = () => {
-      if (L.dead || !alive()) return res(); const dt = 1 / 60; t += dt;
-      order.forEach((i, r) => { const p = st[i]; if (!p.on || t * 1000 < r * gap) return;
-        p.vx += (-s.stiffness * (p.x - to[i].x) - s.damping * p.vx) * dt; p.vy += (-s.stiffness * (p.y - to[i].y) - s.damping * p.vy) * dt; p.x += p.vx * dt; p.y += p.vy * dt;
-        if (Math.abs(p.x - to[i].x) + Math.abs(p.y - to[i].y) < 0.2 && Math.hypot(p.vx, p.vy) < 5) { p.on = false; p.x = to[i].x; p.y = to[i].y; left--; snapTap(L); }
-        nodes[i].setAttribute("cx", p.x.toFixed(2)); nodes[i].setAttribute("cy", p.y.toFixed(2)); });
-      if (left > 0 && t < 8) requestAnimationFrame(frame); else { nodes.forEach((n, i) => { n.setAttribute("cx", String(to[i].x)); n.setAttribute("cy", String(to[i].y)); }); res(); }
-    };
-    requestAnimationFrame(frame);
-  });
 }

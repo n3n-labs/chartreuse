@@ -114,7 +114,7 @@ export function Studio() {
 
   const usePaste = async () => { const m = await loadChart(meta.id); const p = parseRows(paste, meta, m?.data); setParsed(p); if (!p.errors.length) { setMine(p.data); setNonce((n) => n + 1); sound.chime(); } };
   const clearData = () => { setMine(null); setParsed(null); setPaste(""); if (!look.frame.citation) edit((l) => { l.frame.citation = true; }); setNonce((n) => n + 1); };
-  const reset = (group: "look" | "text" | "frame" | "motion" | "feel") => edit((l) => { const d = defaultLook(); if (group === "feel") { setFeel(l, "lively"); return; }
+  const reset = (group: "look" | "text" | "frame" | "motion" | "feel") => edit((l) => { const d = defaultLook(); if (group === "feel") { l.feel = d.feel; return; }
     if (group === "look") Object.assign(l, { theme: d.theme, tone: d.tone, paper: d.paper, pattern: d.pattern, mode: d.mode });
     else if (group === "frame") { l.frame = d.frame; l.annotations = true; } else (l as any)[group] = (d as any)[group]; });
   const auto = videoDefaults(W, H);
@@ -207,10 +207,9 @@ export function Studio() {
 
           <Group title="Feel" onReset={() => reset("feel")}>
             <Seg label="Preset" value={look.feel.preset} options={FEELS.map((f) => [f, FEEL[f].label])} onChange={(v) => edit((l) => { setFeel(l, v as FeelName); })} />
-            <Slider id="fe-spring" label="Springiness" unit="" min={0} max={1} step={0.05} value={look.feel.springiness} onChange={(v) => edit((l) => { l.feel.springiness = v ?? 0; }, "fe-spring")} />
-            <Slider id="fe-wobble" label="Wobble" unit="" min={0} max={1} step={0.05} value={look.feel.wobble} onChange={(v) => edit((l) => { l.feel.wobble = v ?? 0; }, "fe-wobble")} />
-            <Slider id="fe-squash" label="Squash" unit="" min={0} max={1} step={0.05} value={look.feel.squash} onChange={(v) => edit((l) => { l.feel.squash = v ?? 0; }, "fe-squash")} />
-            <p className="st-note">{RM ? "Your system asks for reduced motion, so this preview stays Calm. " : ""}Calm is still; Lively overshoots a little and settles; Toy box is bouncy rubber balls.{meta.physics?.length ? " When the chart settles, grab and fling a ball, or double-tap to shake it." : " Hover or tap a mark to feel it."}</p>
+            <Slider id="fe-spring" label="Springiness" unit="" min={0} max={1} step={0.05} value={look.feel.springiness} onChange={(v) => edit((l) => { l.feel.springiness = v ?? 0; l.feel.preset = l.feel.springiness > 0 ? "lively" : "calm"; }, "fe-spring")} />
+            <Toggle label="Hover" on={look.feel.hover} set={(v) => edit((l) => { l.feel.hover = v; })} />
+            <p className="st-note">{RM ? "Your system asks for reduced motion, so this preview stays Calm. " : ""}Calm is still; Lively settles on a soft spring.{meta.physics?.length ? " With Lively, once the chart settles, grab and fling a ball, or double-tap to shake it." : ""} Hover: a mark leans and swells a little under the pointer.</p>
           </Group>
 
           {meta.physics?.length ? <PhysicsGroup keys={meta.physics} look={look} own={own_} edit={edit} /> : null}
@@ -290,13 +289,11 @@ function Stage({ meta, look, data, source, nonce, play, onPhysics, onSteps }: { 
 
 // ---------- physics (charts with meta.physics): only the settings the chart reads; a change re-runs the drop ----------
 function PhysicsGroup({ keys, look, own, edit }: { keys: PhysicsKey[]; look: Look; own: PhysicsValues | null; edit: (fn: (l: Look) => void, key?: string) => void }) {
-  const set = (k: PhysicsKey, v: number | null) => edit((l) => { (l.physics as Record<PhysicsKey, number | null>)[k] = PHYSICS[k].own ? v : v ?? (k === "spin" || k === "trails" ? 0 : 1); }, `ph-${k}`);
+  const set = (k: PhysicsKey, v: number | null) => edit((l) => { (l.physics as Record<PhysicsKey, number | null>)[k] = PHYSICS[k].own ? v : v ?? 1; }, `ph-${k}`);
   return (
     <Group title="Physics" onReset={() => edit((l) => { l.physics = defaultLook().physics; })}>
-      <div className="st-row st-inline"><button type="button" className="cr-chip" aria-pressed={look.feel.preset === "toybox"} onClick={() => { edit((l) => { setFeel(l, "toybox"); }); sound.chime(); }}>Toy box</button>
-        <button type="button" className="cr-chip" onClick={() => edit((l) => { l.physics.restitution = 0.95; l.physics.drag = 0.002; l.physics.friction = 0.005; }, "ph-super")}>Super-ball</button></div>
       {keys.map((k) => { const s = PHYSICS[k], seed = k === "seed";
-        return <Slider key={k} id={`ph-${k}`} label={s.label} unit={s.unit} min={s.min} max={seed ? 9999 : s.max} step={s.step} value={look.physics[k]} marks={k === "restitution" ? [0.5, 0.95] : undefined}
+        return <Slider key={k} id={`ph-${k}`} label={s.label} unit={s.unit} min={s.min} max={seed ? 9999 : s.max} step={s.step} value={look.physics[k]}
           auto={s.own ? (own ? +own[k].toFixed(3) : undefined) : undefined} onChange={(v) => set(k, v)} />; })}
       {keys.includes("seed") && <div className="st-row st-inline"><button type="button" className="cr-chip" onClick={() => set("seed", Math.floor(Math.random() * 10000))}>New seed</button></div>}
       <p className="st-note">Empty fields use the chart's own value. The same seed gives the same drop, so a video can be made again.</p>

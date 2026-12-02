@@ -9,9 +9,7 @@
     "friction",
     "drag",
     "size",
-    "seed",
-    "spin",
-    "trails"
+    "seed"
   ],
   "summary": "Use a physics drop to count things into groups: one ball per item falls into its group's bin, so the piles are the totals and every ball can be read.",
   "title": "Only 70 of 1,036 Nobel laureates have been women",
@@ -60,7 +58,7 @@
     "Play fills the bins decade by decade",
     "Drop again replays the simulation"
   ],
-  "motion": "A Matter.js simulation drops the balls in award order, so the year counter runs from 1901 as the piles grow; the balls settle and the engine stops.",
+  "motion": "A Matter.js simulation drops the balls in award order, so the year counter runs from 1901 as the piles grow; the balls bounce a few times, settle and the engine stops.",
   "sound": "A soft plink every forty balls as they fall, a chime when the piles settle, a pop on hover pitched by prize.",
   "tags": [
     "physics",

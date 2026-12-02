@@ -3,7 +3,7 @@
   "name": "Physics drop",
   "family": "parts",
   "tier": "pro",
-  "physics": ["gravity", "restitution", "friction", "drag", "size", "seed", "spin", "trails"],
+  "physics": ["gravity", "restitution", "friction", "drag", "size", "seed"],
   "summary": "Use a physics drop to count things into groups: one ball per item falls into its group's bin, so the piles are the totals and every ball can be read.",
   "title": "Only 70 of 1,036 Nobel laureates have been women",
   "subtitle": "Nobel Prize laureates by prize, 1901–2026; one ball per award to a person or organisation",
@@ -18,7 +18,7 @@
     { "name": "laureates[3]", "type": "category", "description": "w (woman), m (man) or o (organisation)" }
   ],
   "interactions": ["hover or tap a ball to read the laureate, prize and year", "hover a bin's label for its totals", "Play fills the bins decade by decade", "Drop again replays the simulation"],
-  "motion": "A Matter.js simulation drops the balls in award order, so the year counter runs from 1901 as the piles grow; the balls settle and the engine stops.",
+  "motion": "A Matter.js simulation drops the balls in award order, so the year counter runs from 1901 as the piles grow; the balls bounce a few times, settle and the engine stops.",
   "sound": "A soft plink every forty balls as they fall, a chime when the piles settle, a pop on hover pitched by prize.",
   "tags": ["physics", "Matter.js", "unit chart", "counts", "groups", "Nobel Prize", "gender", "history"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",

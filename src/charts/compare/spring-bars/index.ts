@@ -52,8 +52,8 @@ const render: ChartRender = (ctx) => {
 
   // spring in: stretch past the value, bounce back, settle
   ctx.onEnter(() => {
-    // physics setting (meta.physics): bounciness sets how much the springs wobble (0: none, 0.5: the chart's own, 1: the most)
-    const bo = ctx.physics({ restitution: 0.5 }).restitution, ease = bo < 0.02 ? d3.easeCubicOut : d3.easeElasticOut.amplitude(1).period(0.38 * (0.5 / bo) ** 0.6);
+    // physics setting (meta.physics): bounciness sets how much the springs wobble (0: none, 0.6: the chart's own, 1: the most)
+    const bo = ctx.physics({ restitution: 0.6 }).restitution, ease = bo < 0.02 ? d3.easeCubicOut : d3.easeElasticOut.amplitude(1).period(0.38 * (0.5 / bo) ** 0.6);
     coil.attr("d", spring(1)); bob.attr("cx", x0);
     coil.transition().delay((_r, i) => i * 90).duration(dur(ctx, 1400)).ease(ease).attrTween("d", (r) => (t) => spring((x0 - x(r.change)) * t || 1));
     bob.transition().delay((_r, i) => i * 90).duration(dur(ctx, 1400)).ease(ease).attr("cx", (r) => x(r.change)).on("start", (_r, i) => ctx.sound.plink(0.3 + i / 14));

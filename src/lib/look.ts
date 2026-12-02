@@ -93,8 +93,8 @@ export const DEFAULT_LOOK: Look = {
   frame: { size: "1080x1920", padding: null, radius: 0, title: true, howToRead: true, eyebrow: true, citation: true, legend: true, detail: true, watermark: true },
   motion: { speed: 1, sound: false, soundTheme: "auto", soundLevel: "ambient", soundVolume: 1 },
   annotations: true,
-  physics: { gravity: 1, restitution: null, friction: null, drag: null, size: 1, count: 1, seed: null, spin: 0, trails: 0 },
-  feel: { preset: "lively", springiness: 0.5, wobble: 0.4, squash: 0.4 },
+  physics: { gravity: 1, restitution: null, friction: null, drag: null, size: 1, count: 1, seed: null },
+  feel: { preset: "calm", springiness: 0, hover: true },
 };
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
@@ -105,7 +105,7 @@ export const defaultLook = () => clone(DEFAULT_LOOK);
 type Rule =
   | { t: "enum"; of: readonly (string | number)[] }
   | { t: "num"; min: number; max: number; nullable?: boolean; int?: boolean }
-  | { t: "bool" } | { t: "font"; role: "display" | "body" | "hand" } | { t: "name" } | { t: "size" } | { t: "weight" } | { t: "one" };
+  | { t: "bool" } | { t: "gone" } | { t: "font"; role: "display" | "body" | "hand" } | { t: "name" } | { t: "size" } | { t: "weight" } | { t: "one" };
 const R = {
   enum: (of: readonly (string | number)[]): Rule => ({ t: "enum", of }),
   num: (min: number, max: number, nullable = false, int = false): Rule => ({ t: "num", min, max, nullable, int }),
@@ -122,8 +122,8 @@ const SCHEMA: Record<string, unknown> = {
   frame: { size: { t: "size" }, padding: R.num(0, 400, true), radius: R.num(0, 200), title: R.bool, howToRead: R.bool, eyebrow: R.bool, citation: R.bool, legend: R.bool, detail: R.bool, watermark: R.bool },
   motion: { speed: R.num(0.25, 3), sound: R.bool, soundTheme: R.enum(SOUND_THEMES), soundLevel: R.enum(SOUND_LEVELS), soundVolume: R.num(0, 1) },
   annotations: R.bool,
-  physics: { gravity: R.num(0.2, 3), restitution: R.num(0, 1, true), friction: R.num(0, 1, true), drag: R.num(0, 1, true), size: R.num(0.5, 2), count: R.num(0.25, 2), seed: R.num(0, 2147483647, true, true), spin: R.num(0, 1), trails: R.num(0, 1) },
-  feel: { preset: R.enum(["calm", "lively", "toybox"]), springiness: R.num(0, 1), wobble: R.num(0, 1), squash: R.num(0, 1) },
+  physics: { gravity: R.num(0.2, 3), restitution: R.num(0, 1, true), friction: R.num(0, 1, true), drag: R.num(0, 1, true), size: R.num(0.5, 2), count: R.num(0.25, 2), seed: R.num(0, 2147483647, true, true), spin: { t: "gone" }, trails: { t: "gone" } }, // spin, trails: retired (Toy box), read and dropped
+  feel: { preset: R.enum(["calm", "lively"]), springiness: R.num(0, 1), hover: R.bool, wobble: { t: "gone" }, squash: { t: "gone" } }, // wobble, squash: retired
 };
 const isRule = (x: unknown): x is Rule => !!x && typeof x === "object" && "t" in (x as object) && typeof (x as Rule).t === "string";
 const near = (k: string, keys: string[]) => keys.find((x) => x.toLowerCase() === k.toLowerCase()) ?? keys.find((x) => x.toLowerCase().startsWith(k.toLowerCase().slice(0, 3)));
@@ -137,6 +137,7 @@ export function parseSize(s: unknown): [number, number] | null {
 function check(rule: Rule, v: unknown, path: string, errs: string[]): unknown {
   const bad = (want: string) => { errs.push(`${path}: ${want}, not ${JSON.stringify(v)}`); return undefined; };
   switch (rule.t) {
+    case "gone": return undefined; // a retired key: accepted and dropped
     case "one": return v === 1 ? 1 : bad("is 1 (this format's version)");
     case "bool": return typeof v === "boolean" ? v : bad("is true or false");
     case "enum": return rule.of.includes(v as never) ? v : bad(`is one of ${rule.of.join(", ")}`);
@@ -163,7 +164,11 @@ function walk(schema: Record<string, unknown>, input: unknown, out: Record<strin
  *  problem that key keeps its default. */
 export function validateLook(input: unknown): { look: Look; errors: string[] } {
   const look = defaultLook(), errors: string[] = [];
+  const toy = (input as { feel?: { preset?: unknown } } | null)?.feel?.preset === "toybox"; // the retired Toy box loads as Lively
+  if (toy) { const i = input as { feel: Record<string, unknown>; physics?: Record<string, unknown> }; input = { ...i, feel: { preset: "lively", ...(typeof i.feel.hover === "boolean" ? { hover: i.feel.hover } : {}) } };
+    if (i.physics) { const { restitution: _r, friction: _f, drag: _d, ...ph } = i.physics; (input as Record<string, unknown>).physics = ph; } }
   walk(SCHEMA, input, look as unknown as Record<string, unknown>, "", errors);
+  if (toy) setFeel(look, "lively");
   return { look, errors };
 }
 /** The look, defaults filled in; problems are dropped (use validateLook to see them). */
@@ -174,25 +179,22 @@ export const resolveLook = (input: unknown): Look => validateLook(input ?? {}).l
 // ctx.physics(defaults); keys it doesn't list keep the chart's own value. gravity, size and count multiply the chart's own;
 // restitution (bounciness), friction and drag are 0-1, null for the chart's own; seed is a whole number, null for the chart's
 // own. The same seed gives the same result (renders run on a fixed clock), so a video can be made again.
-// spin (a turning stripe on each ball) and trails (a fading streak behind moving balls) are 0-1, 0 off.
-export const PHYSICS_KEYS = ["gravity", "restitution", "friction", "drag", "size", "count", "seed", "spin", "trails"] as const;
+export const PHYSICS_KEYS = ["gravity", "restitution", "friction", "drag", "size", "count", "seed"] as const;
 export type PhysicsKey = (typeof PHYSICS_KEYS)[number];
-export type Physics = { gravity: number; restitution: number | null; friction: number | null; drag: number | null; size: number; count: number; seed: number | null; spin: number; trails: number };
+export type Physics = { gravity: number; restitution: number | null; friction: number | null; drag: number | null; size: number; count: number; seed: number | null };
 /** For the Studio and the docs: each key's label and range. `own`: null means the chart's own value. */
 export const PHYSICS: Record<PhysicsKey, { label: string; min: number; max: number; step: number; unit: string; own?: boolean }> = {
   gravity: { label: "Gravity", min: 0.2, max: 3, step: 0.05, unit: "×" },
-  restitution: { label: "Bounciness", min: 0, max: 1, step: 0.01, unit: "", own: true }, // 0.95: a super-ball
+  restitution: { label: "Bounciness", min: 0, max: 1, step: 0.01, unit: "", own: true },
   friction: { label: "Friction", min: 0, max: 1, step: 0.01, unit: "", own: true },
   drag: { label: "Air drag", min: 0, max: 1, step: 0.01, unit: "", own: true },
   size: { label: "Ball size", min: 0.5, max: 2, step: 0.05, unit: "×" },
   count: { label: "Count", min: 0.25, max: 2, step: 0.05, unit: "×" },
   seed: { label: "Random seed", min: 0, max: 2147483647, step: 1, unit: "", own: true },
-  spin: { label: "Spin", min: 0, max: 1, step: 0.05, unit: "" },
-  trails: { label: "Trails", min: 0, max: 1, step: 0.05, unit: "" },
 };
 /** The values a chart starts from, for the keys with no neutral value (restitution, friction, drag, seed). */
 export type PhysicsDefaults = { restitution?: number; friction?: number; drag?: number; seed?: number };
-export type PhysicsValues = { gravity: number; restitution: number; friction: number; drag: number; size: number; count: number; seed: number; spin: number; trails: number; rand: () => number };
+export type PhysicsValues = { gravity: number; restitution: number; friction: number; drag: number; size: number; count: number; seed: number; rand: () => number };
 /** A small seeded random number generator: the same seed gives the same numbers. */
 export const seeded = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909)), ((s ^= s >>> 16) >>> 0) / 4294967296);
 /** What a chart reads: the settings for the keys it supports (`keys`, its meta.physics), its own defaults for the rest. */
@@ -200,7 +202,7 @@ export function resolvePhysics(p: Partial<Physics> | undefined, keys: readonly s
   const on = (k: PhysicsKey) => !!keys?.includes(k), v = (k: PhysicsKey, own: number): number => (on(k) && p?.[k] != null ? (p[k] as number) : own);
   const seed = v("seed", d.seed ?? 1);
   return { gravity: v("gravity", 1), restitution: v("restitution", d.restitution ?? 0.5), friction: v("friction", d.friction ?? 0.1), drag: v("drag", d.drag ?? 0.01),
-    size: v("size", 1), count: v("count", 1), seed, spin: v("spin", 0), trails: v("trails", 0), rand: seeded(seed) };
+    size: v("size", 1), count: v("count", 1), seed, rand: seeded(seed) };
 }
 /** `--physics key=value` flags (repeatable) on top of a look's physics. "own" (or "null") sets a 0-1 key or the seed back to the chart's own. */
 export function physicsFlags(list: string[], base: Physics = DEFAULT_LOOK.physics): { physics: Physics; errors: string[] } {
@@ -212,21 +214,20 @@ export function physicsFlags(list: string[], base: Physics = DEFAULT_LOOK.physic
 }
 
 // ---------- feel ----------
-// How marks move and react, on every chart (src/lib/feel.ts): springiness (0 = the plain eases; above, entries, updates and
-// highlights run on a spring that overshoots and settles), wobble (hover lean and jiggle, the line wobble, the finishing
-// pulse) and squash (squash and stretch on pops, taps and impacts), each 0-1. Calm is the old feel (all 0); Lively is the
-// default; Toy box is bouncy rubber balls: it also sets the physics charts' bounciness, drag, spin and trails, and colours
-// balls that encode nothing else in the theme's inks. Reduced motion always gets Calm.
-export const FEELS = ["calm", "lively", "toybox"] as const;
+// How marks move and react, on every chart (src/lib/feel.ts): springiness 0-1 (0 = the plain eases; above, entries, updates
+// and highlights run on a spring that overshoots at most about 1.5% at 1) and hover (on by default: a hovered mark leans and
+// swells a little and settles back). Calm (springiness 0) is the default; Lively (springiness 1) is turned on in the Studio.
+// Reduced motion always gets Calm with no hover. Old looks with the retired "toybox" preset load as Lively; their wobble and
+// squash are dropped.
+export const FEELS = ["calm", "lively"] as const;
 export type FeelName = (typeof FEELS)[number];
-export type Feel = { preset: FeelName; springiness: number; wobble: number; squash: number };
-export const FEEL: Record<FeelName, { label: string; feel: Feel; physics: Pick<Physics, "restitution" | "friction" | "drag" | "spin" | "trails"> }> = {
-  calm: { label: "Calm", feel: { preset: "calm", springiness: 0, wobble: 0, squash: 0 }, physics: { restitution: null, friction: null, drag: null, spin: 0, trails: 0 } },
-  lively: { label: "Lively", feel: { preset: "lively", springiness: 0.5, wobble: 0.4, squash: 0.4 }, physics: { restitution: null, friction: null, drag: null, spin: 0, trails: 0 } },
-  toybox: { label: "Toy box", feel: { preset: "toybox", springiness: 0.8, wobble: 0.8, squash: 0.8 }, physics: { restitution: 0.92, friction: 0.01, drag: 0.003, spin: 0.7, trails: 0.5 } },
+export type Feel = { preset: FeelName; springiness: number; hover: boolean };
+export const FEEL: Record<FeelName, { label: string; feel: Feel; physics: Pick<Physics, "restitution" | "friction" | "drag"> }> = {
+  calm: { label: "Calm", feel: { preset: "calm", springiness: 0, hover: true }, physics: { restitution: null, friction: null, drag: null } },
+  lively: { label: "Lively", feel: { preset: "lively", springiness: 1, hover: true }, physics: { restitution: null, friction: null, drag: null } },
 };
-/** Set a look's feel to a preset (Toy box also sets the bouncy physics; Calm and Lively put those back to the chart's own). */
-export function setFeel(look: Look, name: FeelName) { look.feel = clone(FEEL[name].feel); Object.assign(look.physics, FEEL[name].physics); return look; }
+/** Set a look's feel to a preset, keeping its hover (the physics bounciness, friction and drag go back to the chart's own). */
+export function setFeel(look: Look, name: FeelName) { look.feel = { ...clone(FEEL[name].feel), hover: look.feel.hover }; Object.assign(look.physics, FEEL[name].physics); return look; }
 
 // ---------- links ----------
 
