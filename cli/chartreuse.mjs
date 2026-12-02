@@ -2,7 +2,7 @@
 // Chartreuse CLI: copy charts into your project as source you own (like shadcn). No dependencies; Node 18+.
 //   npx chartreuse list [--type compare] [--free | --pro]
 //   npx chartreuse add dumbbell waffle [--dir src] [--overwrite]
-//   npx chartreuse render dumbbell [--format mp4|png] [--size 1080x1920] [--data rows.csv] (cli/render.mjs; --help for all options)
+//   npx chartreuse render dumbbell [--format mp4|gif|png] [--size 1080x1920] [--data rows.csv] (cli/render.mjs; --help for all options)
 //   npx chartreuse mcp                     (the MCP server on stdio, for Claude, Cursor and other agents)
 //   npx chartreuse theme --preset newsprint | --from "#hex,#hex" [--font "Inter"] [--name brand]   (cli/theme.mjs)
 // Free charts and the core are MIT. Pro charts ($49 once, MIT once bought) come from the private GitHub repo that buying
@@ -61,5 +61,5 @@ async function mcp() {
 
 const render = () => import("./render.mjs").then((m) => m.render(rest));
 const run = { list, add, render, mcp, theme: () => theme(rest), studio: async () => studio(rest) }[cmd];
-if (!run) console.log("chartreuse list [--type <data type>] [--free | --pro]\nchartreuse add <names…> [--dir src] [--overwrite]\nchartreuse render <name> [--format mp4|png] [--size 1080x1920] (--help)\nchartreuse theme --preset <name> | --from \"#hex,#hex\" (Pro)\nchartreuse studio <name> [--look look.json]   (the Studio link: tweak type, size and motion before you record)\nchartreuse mcp   (MCP server on stdio)\nCharts with motion and sound, by data type. " + SITE);
+if (!run) console.log("chartreuse list [--type <data type>] [--free | --pro]\nchartreuse add <names…> [--dir src] [--overwrite]\nchartreuse render <name> [--format mp4|gif|png] [--size 1080x1920] (--help)\nchartreuse theme --preset <name> | --from \"#hex,#hex\" (Pro)\nchartreuse studio <name> [--look look.json]   (the Studio link: tweak type, size and motion before you record)\nchartreuse mcp   (MCP server on stdio)\nCharts with motion and sound, by data type. " + SITE);
 else runTracked(cmd, rest, run).catch((e) => die(cmd === "render" && !e.quiet ? e.stack || e.message : e.message));

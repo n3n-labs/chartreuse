@@ -73,10 +73,10 @@ Done when the chart renders with the user's rows and the title states what the d
 
 ```bash
 npx chartreuse theme --from "#0f766e,#f59e0b"          # brand colours in, a checked dark and light theme.css out
-npx chartreuse render <id> --data rows.csv --format mp4 --size 1080x1920 --theme theme.css   # or --format png
+npx chartreuse render <id> --data rows.csv --format mp4 --size 1080x1920 --theme theme.css   # or --format gif | png
 ```
 
-`render` runs a headless browser on the user's machine and steps the chart's motion frame by frame into an MP4 with the chart's own sounds (AAC, levelled to about -18 LUFS; `--silent` for none) or a PNG. Free renders carry a small "Made with Chartreuse" mark; Pro renders are clean. Common sizes: 1080x1920 (vertical video), 1920x1080, 1080x1080.
+`render` runs a headless browser on the user's machine and steps the chart's motion frame by frame into an MP4 with the chart's own sounds (AAC, levelled to about -18 LUFS; `--silent` for none), a looping silent GIF (`--format gif`: 15 fps, 1080 wide, shrunk to stay under 5 MB) or a PNG. Free renders carry a small "Made with Chartreuse" mark; Pro renders are clean. Common sizes: 1080x1920 (vertical video), 1920x1080, 1080x1080.
 
 ## Design rules
 

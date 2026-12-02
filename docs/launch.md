@@ -41,7 +41,7 @@ Rule for the split: a chart is free only if every free chart library already has
 
 ## Video and image export (no AI, no tokens, nothing on Neha's side)
 
-- `chartreuse render <id> --data rows.csv --format mp4|png --size 1080x1920 [--theme theme.css]` runs on the buyer's machine.
+- `chartreuse render <id> --data rows.csv --format mp4|gif|png --size 1080x1920 [--theme theme.css]` runs on the buyer's machine.
 - It opens a headless Chromium, steps the chart's motion frame by frame on a virtual clock, saves each frame, and joins them into an MP4 with ffmpeg (Remotion's method).
 - Charts get a recorder-controlled clock (about 2 days of work); physics charts already use a fixed timestep.
 - v1 is a silent MP4. Recording the synthesised sounds into the MP4 (with an OfflineAudioContext) comes in v2.

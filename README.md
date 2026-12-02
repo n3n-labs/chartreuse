@@ -64,14 +64,14 @@ mount(document.getElementById("chart")!, render, {
 
 Motion plays once when the chart scrolls into view; sound stays off until the viewer turns it on. Plain DOM, so it works in React, Vue, Svelte or a static page.
 
-**Video and themes:** `npx chartreuse render dumbbell --data rows.csv --format mp4 --size 1080x1920` records the chart's motion to an MP4 on your machine; `npx chartreuse theme --from "#0f766e,#f59e0b"` turns brand colours into a checked dark and light theme.
+**Video and themes:** `npx chartreuse render dumbbell --data rows.csv --format mp4 --size 1080x1920` records the chart's motion to an MP4 (or a looping GIF with `--format gif`) on your machine; `npx chartreuse theme --from "#0f766e,#f59e0b"` turns brand colours into a checked dark and light theme.
 
 ## Free and Pro
 
 | | Free | Pro ($49 once) |
 |---|---|---|
 | Charts | 62 everyday forms, in all ten data types | all 200: bar race, annotations, story steps, physics, imagined maps, data art |
-| Video and images | MP4 and PNG with a small "Made with Chartreuse" mark | clean MP4 and PNG |
+| Video and images | MP4, GIF and PNG with a small "Made with Chartreuse" mark | clean MP4, GIF and PNG |
 | Themes | ready-made themes, dark and light | brand-theme builder |
 | Licence | MIT | MIT once bought |
 

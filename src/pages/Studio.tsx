@@ -57,7 +57,7 @@ export function Studio() {
   const look = hist.stack[hist.i];
   const [nonce, setNonce] = useState(0);
   const [paste, setPaste] = useState(""), [parsed, setParsed] = useState<Parsed | null>(null), [mine, setMine] = useState<unknown>(null), [credit, setCredit] = useState("");
-  const [format, setFormat] = useState<"mp4" | "png">(() => (q.get("format") === "png" ? "png" : "mp4")); // ?format=png: the preview shows the resting chart
+  const [format, setFormat] = useState<"mp4" | "gif" | "png">(() => (q.get("format") === "png" ? "png" : q.get("format") === "gif" ? "gif" : "mp4")); // ?format=png: the preview shows the resting chart
   const [said, setSaid] = useState("");
 
   // every change goes through here: one undo step per change, slider drags coalesce into one
@@ -123,7 +123,7 @@ export function Studio() {
 
       <div className="st-grid">
         <section className="st-preview" aria-label="Preview">
-          <Stage meta={meta} look={look} data={mine} source={own ? (look.frame.citation ? (credit.trim() || "your data") : false) : meta.source} nonce={nonce} play={format === "mp4"} />
+          <Stage meta={meta} look={look} data={mine} source={own ? (look.frame.citation ? (credit.trim() || "your data") : false) : meta.source} nonce={nonce} play={format !== "png"} />
           <div className="st-bar">
             <span className="st-px"><b>{W} × {H} px</b>{look.frame.watermark && meta.tier === "free" ? " · free charts carry the mark; Pro renders are clean" : ""}</span>
             <span className="cr-spacer" />
@@ -210,7 +210,7 @@ export function Studio() {
 
         <section className="st-get" aria-labelledby="get-h">
           <h2 id="get-h">Get it</h2>
-          <Seg label="Format" value={format} options={[["mp4", "MP4 video"], ["png", "PNG image"]]} onChange={(v) => setFormat(v as "mp4" | "png")} />
+          <Seg label="Format" value={format} options={[["mp4", "MP4 video"], ["gif", "GIF"], ["png", "PNG image"]]} onChange={(v) => setFormat(v as "mp4" | "gif" | "png")} />
           <p className="st-note">In your project, save the look as <code>look.json</code>{own ? <> and your rows as <code>{Array.isArray(mine) ? "rows.csv" : "rows.json"}</code></> : null}, then run:</p>
           <pre className="st-cmd" tabIndex={0} aria-label="Render command">{cmd}</pre>
           <div className="st-actions">

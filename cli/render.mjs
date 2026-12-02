@@ -1,9 +1,9 @@
-// `npx chartreuse render <id>`: a chart from your project (chartreuse/charts/<id>/) as an MP4 or PNG, made on your machine.
+// `npx chartreuse render <id>`: a chart from your project (chartreuse/charts/<id>/) as an MP4, GIF or PNG, made on your machine.
 // How: esbuild bundles the chart with mount() into a page, headless Chromium (playwright-core) opens it on a virtual clock
 // (performance.now, Date, requestAnimationFrame, timers and CSS animations all follow it), the recorder advances the clock
-// one frame at a time and screenshots each frame, and ffmpeg (ffmpeg-static) joins them into an H.264 MP4. The sound
+// one frame at a time and screenshots each frame, and ffmpeg (ffmpeg-static) joins them into an H.264 MP4 (or a looping GIF). The sound
 // track: every sound the chart makes is recorded on that clock and synthesised offline with the site's voices (soundtrack.mjs).
-import { readFileSync, writeFileSync, existsSync, mkdtempSync, readdirSync, statSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, readdirSync, statSync, rmSync } from "node:fs";
 import { join, resolve, dirname, extname, basename } from "node:path";
 import { tmpdir } from "node:os";
 import { spawn } from "node:child_process";
@@ -19,8 +19,29 @@ const PHONE = 390;             // portrait (9:16, 4:5): laid out at a phone's CS
 const dprFor = (W, H) => (H > W ? W / PHONE : DPR);
 const TICK = 1000 / 60;        // the page runs at 60 Hz like a real screen (physics that step once per frame keep their speed)
 const HOLD = 1500, MIN_MS = 2000;
+const GIF_MAX = 5e6;            // a GIF over 5 MB is re-encoded once at 800 wide, then once at 12 fps
 
-export const HELP = `chartreuse render <id> [options]     a chart as an MP4 or PNG, made on your machine from chartreuse/charts/<id>/
+// GIF: two-pass ffmpeg (palettegen on the frame differences, then paletteuse with sierra2_4a dithering), loops forever
+function ffmpegRun(bin, args) {
+  return new Promise((res, rej) => { const p = spawn(bin, ["-y", "-loglevel", "error", ...args], { stdio: ["ignore", "ignore", "pipe"] }); let e = ""; p.stderr.on("data", (d) => (e += d));
+    p.on("error", () => rej(new Error("ffmpeg not found. It comes with Chartreuse (ffmpeg-static); reinstall with: npm i ffmpeg-static"))); p.on("close", (c) => (c ? rej(new Error(`ffmpeg failed: ${e.trim()}`)) : res())); });
+}
+async function encodeGif({ bin, frames, dir, fps, W, H, out }) {
+  const tries = [[Math.min(1080, W), fps], [Math.min(800, W), fps], [Math.min(800, W), Math.min(12, fps)]];
+  const palette = join(dir, "palette.png"); let n = 0, last;
+  for (const [w, f] of tries) {
+    n++;
+    const vf = `${f < fps ? `fps=${f},` : ""}scale=${w}:-2:flags=lanczos`, input = ["-framerate", String(fps), "-i", join(frames, "f%05d.png")];
+    await ffmpegRun(bin, [...input, "-vf", `${vf},palettegen=stats_mode=diff`, palette]);
+    await ffmpegRun(bin, [...input, "-i", palette, "-lavfi", `${vf}[x];[x][1:v]paletteuse=dither=sierra2_4a:diff_mode=rectangle`, "-loop", "0", "-an", out]);
+    last = { w, h: Math.round(w * H / W / 2) * 2, fps: f, bytes: statSync(out).size, tries: n };
+    if (last.bytes <= GIF_MAX) break;
+  }
+  if (last.bytes > GIF_MAX) console.error(`note: the GIF is still over ${GIF_MAX / 1e6} MB at ${last.w} wide and ${last.fps} fps; pass --seconds, --speed or a smaller --size to shorten it, or use --format mp4.`);
+  return last;
+}
+
+export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF or PNG, made on your machine from chartreuse/charts/<id>/
 
   --data rows.csv|rows.json  your rows, same fields as chartreuse/charts/<id>/data.json (CSV only for charts whose data is a list of rows)
   --source "text"            with --data: the credit line for your data (default "Source: your data")
@@ -31,7 +52,9 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4 or P
   --unit field=text          your data's unit for a number field, as readers see it ("orders", "people", "USD", "%"); repeat per field
   --format field=kind        (with "=") how that field's numbers print: count, decimal, percent, currency or compact; repeat per field
                              (scales, ticks and labels follow your data; units default to the example's, see meta.json fields)
-  --format mp4|png           default mp4 (H.264, 30 fps, with sound: AAC 48 kHz, levelled to about -18 LUFS)
+  --format mp4|gif|png       default mp4 (H.264, 30 fps, with sound: AAC 48 kHz, levelled to about -18 LUFS)
+                             gif: silent, loops forever, 15 fps, 1080 wide (keeps the aspect ratio); over 5 MB it is
+                             re-encoded once at 800 wide, then once at 12 fps; Play steps, --speed and the look still apply
   --silent                   MP4 without a sound track
   --speed N                  0.25-3: chart time against video time (2 = twice as fast, half as long; sounds follow); default 1 or the look's
   --sound-theme soft|bold|quiet   the sound set (default: follows the tone and theme: soft = paper and wood, bold = glass and click, ink = quiet)
@@ -47,9 +70,9 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4 or P
   --pattern none|page-dots|card-dots|graph   dot grid or Midori-style graph behind the chart
   --no-title                 the chart only, without its title and how-to-read line
   --no-play                  don't step through the chart's Play steps in the video
-  --fps N                    default 30
+  --fps N                    default 30 (GIF 15)
   --dir path                 the project folder that holds chartreuse/ (default: here)
-  --out file                 default <id>.mp4 or <id>.png
+  --out file                 default <id>.mp4, <id>.gif or <id>.png
 Every render credits its data, small, bottom-left: the example's source (CC BY and similar licences ask for it), or yours.
 Free charts carry a small "Made with Chartreuse" mark, bottom-right; Pro renders are clean.`;
 
@@ -258,11 +281,12 @@ export async function render(argv) {
     if (o["sound-theme"] == null && look.motion.soundTheme !== "auto") o["sound-theme"] = look.motion.soundTheme;
     if (!look.frame.citation) { if (o.data) { if (o.source == null) o["no-source"] ??= true; } else { look.frame.citation = true; console.error("note: the look hides the source line, but the example's data keeps its credit (its licence asks for it). Only your own --data can drop it."); } }
   }
-  const format = String(o.format || (o.out && /\.png$/i.test(o.out) ? "png" : "mp4")).toLowerCase();
-  if (!["mp4", "png"].includes(format)) die(`--format is mp4 or png, not ${format}`);
+  const format = String(o.format || (o.out && /\.(png|gif)$/i.exec(o.out)?.[1]) || "mp4").toLowerCase();
+  if (!["mp4", "gif", "png"].includes(format)) die(`--format is mp4, gif or png, not ${format}`);
+  const video = format !== "png"; // mp4 and gif share the frame capture
   const size = SIZES[o.size || "1080x1920"] ?? parseWxH(o.size); if (!size) die(`--size is WxH in pixels, both even, 200 to 4096: ${Object.keys(SIZES).join(", ")}, 1080x1350, 1500x600 …`);
   const mode = o.mode || "dark"; if (!["dark", "light"].includes(mode)) die("--mode is dark or light");
-  const fps = Math.max(1, Math.min(60, +(o.fps || 30))), sub = Math.max(1, Math.round(1000 / fps / TICK)), step = 1000 / fps;
+  const fps = Math.max(1, Math.min(60, +(o.fps || (format === "gif" ? 15 : 30)))), sub = Math.max(1, Math.round(1000 / fps / TICK)), step = 1000 / fps;
   const seconds = o.seconds != null ? +o.seconds : null; if (seconds != null && !(seconds > 0)) die("--seconds is a positive number");
   const out = resolve(o.out || `${id}.${format}`);
   const meta = JSON.parse(readFileSync(join(chart, "meta.json"), "utf8")), example = JSON.parse(readFileSync(join(chart, "data.json"), "utf8"));
@@ -286,7 +310,7 @@ export async function render(argv) {
   const papersFile = join(root, "chartreuse", "themes", "papers.css");
   const papers = (o.paper || o.pattern) ? (existsSync(papersFile) ? readFileSync(papersFile, "utf8") : die("No chartreuse/themes/papers.css; run npx chartreuse add <chart> --overwrite to update the core.")) : "";
   const mark = !(meta.tier === "pro" || (await hasPro()));
-  const autoplay = format === "mp4" && !o["no-play"];
+  const autoplay = video && !o["no-play"];
   const speed = o.speed != null ? +o.speed : (look?.motion.speed ?? 1);
   if (!(speed >= 0.25 && speed <= 3)) die("--speed is a number from 0.25 to 3");
   if (o.sound === false) o.silent = true; // a look file (or caller) can turn sound off
@@ -342,6 +366,8 @@ export async function render(argv) {
     const steps = autoplay ? info.steps : 0, every = Math.round(Math.max(300, Math.min(700, 30000 / Math.max(1, steps))));
     const cap = seconds != null ? seconds * 1000 : Math.min(60000 / Math.min(1, speed), (12000 + steps * every) / speed);
     const atMs = format === "png" && o.at != null ? +o.at * 1000 : null;
+    let gifFrames = 0; const gifDir = join(dir, "frames");
+    if (format === "gif") mkdirSync(gifDir);
     if (format === "mp4") {
       const bin = findFfmpeg(root);
       ff = spawn(bin, ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "png", "-framerate", String(fps), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
@@ -350,20 +376,20 @@ export async function render(argv) {
       ff.done = new Promise((res, rej) => { ff.on("error", () => rej(new Error("ffmpeg not found. It comes with Chartreuse (ffmpeg-static); reinstall with: npm i ffmpeg-static"))); ff.on("close", (c) => (c ? rej(new Error(`ffmpeg failed: ${ffErr.trim()}`)) : res())); });
       ff.done.catch(() => {});
     }
-    const write = (buf) => new Promise((res) => (ff.stdin.write(buf) ? res() : ff.stdin.once("drain", res)));
+    const write = format === "gif" ? async (buf) => writeFileSync(join(gifDir, `f${String(gifFrames++).padStart(5, "0")}.png`), buf) : (buf) => new Promise((res) => (ff.stdin.write(buf) ? res() : ff.stdin.once("drain", res)));
     let t = 0, frames = 0, phase = steps ? "enter" : "settle", idle = 0, same = 0, prev = null, holdLeft = Math.round(HOLD / step), last = null, settledAt = null;
     const idleNeed = Math.round(300 / step), sameNeed = Math.round(1500 / step);
     for (;;) {
       const s = await tick(); t += step;
-      const capture = format === "mp4" || frames % 10 === 0 || (atMs != null && t >= atMs);
-      const buf = capture ? await shot(format === "mp4" ? "png" : "jpeg") : null;
-      if (format === "mp4") await write(buf);
+      const capture = video || frames % 10 === 0 || (atMs != null && t >= atMs);
+      const buf = capture ? await shot(video ? "png" : "jpeg") : null;
+      if (video) await write(buf);
       frames++;
-      if (seconds != null && t >= seconds * 1000 && format === "mp4") break;
+      if (seconds != null && t >= seconds * 1000 && video) break;
       if (atMs != null) { if (t >= atMs) break; continue; }
       // settled: nothing scheduled for a moment, or (endless loops that draw nothing new) the picture stopped changing
       idle = s.busy ? 0 : idle + 1;
-      if (buf) { if (prev && buf.equals(prev)) same += format === "mp4" ? 1 : 10; else same = 0; prev = buf; }
+      if (buf) { if (prev && buf.equals(prev)) same += video ? 1 : 10; else same = 0; prev = buf; }
       const settled = idle >= idleNeed || same >= sameNeed;
       if (phase === "enter" && (settled || t >= 8000 / speed)) { await page.evaluate((e) => window.__crPlay(e), every); phase = "play"; idle = 0; same = 0; continue; }
       if (phase === "play") { if (await page.evaluate(() => window.__crPlayed)) { phase = "settle"; idle = 0; same = 0; } else if (t < cap) continue; else phase = "settle"; }
@@ -372,14 +398,15 @@ export async function render(argv) {
       if (t >= cap + HOLD) break;
     }
     if (format === "png") last = await shot("png");
-    let snd = null;
-    if (format === "mp4") { ff.stdin.end(); await ff.done; ff = null;
+    let snd = null, gif = null;
+    if (format === "gif") gif = await encodeGif({ bin: findFfmpeg(root), frames: gifDir, dir, fps, W, H, out });
+    else if (format === "mp4") { ff.stdin.end(); await ff.done; ff = null;
       if (audio) snd = await addSoundTrack({ page, bin: findFfmpeg(root), video: join(dir, "video.mp4"), out, dir, frames, fps, step, speed }); }
-    else writeFileSync(out, last);
+    else if (format === "png") writeFileSync(out, last);
     const real = errors.filter((e) => !/fonts\.g|net::ERR/.test(e));
     if (real.length) console.error(`page errors:\n  ${real.slice(0, 5).join("\n  ")}`);
     const secs = (frames / fps).toFixed(1);
-    console.log(`${basename(out)}  ${W}x${H}  ${format === "mp4" ? `${frames} frames, ${secs} s, ${snd ? `sound: ${snd.count} events (${Object.entries(snd.roles).map(([k, v]) => `${v} ${k}`).join(", ")}), ${snd.lufs == null ? "no audible sound" : `${snd.lufs.toFixed(1)} LUFS, peak ${snd.peak?.toFixed(1)} dBFS`}` : "silent"}` : `at ${((atMs ?? t) / 1000).toFixed(1)} s`}${source === false ? "  ·  no credit line" : `  ·  credit: ${source ?? meta.source.publisher}`}${mark ? `  ·  "Made with Chartreuse" mark (Pro renders are clean)` : ""}`);
+    console.log(`${basename(out)}  ${gif ? `${gif.w}x${gif.h}` : `${W}x${H}`}  ${gif ? `${Math.round(frames * gif.fps / fps)} frames at ${gif.fps} fps, ${secs} s, loops, silent, ${(gif.bytes / 1e6).toFixed(2)} MB${gif.tries > 1 ? ` (re-encoded to fit ${GIF_MAX / 1e6} MB)` : ""}` : format === "mp4" ? `${frames} frames, ${secs} s, ${snd ? `sound: ${snd.count} events (${Object.entries(snd.roles).map(([k, v]) => `${v} ${k}`).join(", ")}), ${snd.lufs == null ? "no audible sound" : `${snd.lufs.toFixed(1)} LUFS, peak ${snd.peak?.toFixed(1)} dBFS`}` : "silent"}` : `at ${((atMs ?? t) / 1000).toFixed(1)} s`}${source === false ? "  ·  no credit line" : `  ·  credit: ${source ?? meta.source.publisher}`}${mark ? `  ·  "Made with Chartreuse" mark (Pro renders are clean)` : ""}`);
     console.log(`  ${out}`);
   } finally {
     if (ff) { try { ff.stdin.destroy(); ff.kill("SIGKILL"); } catch {} }
