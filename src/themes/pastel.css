@@ -2,7 +2,7 @@
 /* chartreuse theme: pastel · Soft rose and sky, round corners, friendly type. */
 :root {
   --paper: #1c1518; --surface: #211a1d; --raise: #282124; --fg: #efe7ea; --fg-2: #cfc6ca; --muted: #a79ba0; --grid: #2b2427; --line: #342d30; --rest: #4e464a; --hl: #272023;
-  --c1: #f4a3ba; --c2: #92caff; --c3: #99732b; --c4: #b17db4; --c5: #68bf9b; --c6: #c68956; --fail: #ff7e77;
+  --c1: #f7a5bc; --c2: #92caff; --c3: #99732b; --c4: #b17db4; --c5: #68bf9b; --c6: #c68956; --fail: #ff7e77;
   --brand: #f4a6c1; --brand-ink: #1c1518; --brand-2: #a8d8ea; --grain: .07;
   --f-display: "Nunito", system-ui, sans-serif; --f-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "DM Mono", ui-monospace, Menlo, monospace;
   --r: 24px; color-scheme: dark;

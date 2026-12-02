@@ -2,7 +2,7 @@
 /* chartreuse theme: mono · Pure greys, monospaced headings, one signal orange. */
 :root {
   --paper: #171717; --surface: #1c1c1c; --raise: #232323; --fg: #e9e9e9; --fg-2: #c9c9c9; --muted: #9e9e9e; --grid: #262626; --line: #2f2f2f; --rest: #494949; --hl: #222222;
-  --c1: #fe591e; --c2: #00a8d4; --c3: #ebbd57; --c4: #b180d4; --c5: #60ad64; --c6: #ffa5c8; --fail: #ff7e77;
+  --c1: #ff5a1f; --c2: #00a8d4; --c3: #ebbd57; --c4: #b180d4; --c5: #60ad64; --c6: #ffa5c8; --fail: #ff7e77;
   --brand: #ff5a1f; --brand-ink: #171717; --brand-2: #00b0a6; --grain: .07;
   --f-display: "Space Mono", system-ui, sans-serif; --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "Space Mono", ui-monospace, Menlo, monospace;
   --r: 2px; color-scheme: dark;

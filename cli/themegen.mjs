@@ -185,7 +185,7 @@ function chooseInks(seeds          , surfaces                      , inkChroma  
       for (const mode of ["dark", "light"]          ) {
         const prev = chosen[mode];
         let top                                                    = null;
-        for (const L of L_GRID[mode]) {
+        for (const L of seedLch ? [seedLch[0], ...L_GRID[mode]] : L_GRID[mode]) { // a seed first tries its own lightness
           const hex = fromOklch(L, C, H), s = sw(hex);
           if (contrast(hex, surfaces[mode]) < LIMITS.ink + 0.05) continue;
           const last = prev[prev.length - 1];

@@ -2,7 +2,7 @@
 /* chartreuse theme: neon · Deep violet night with electric magenta, cyan and lime. */
 :root {
   --paper: #0c0a18; --surface: #110f1d; --raise: #181525; --fg: #e9e7f9; --fg-2: #c8c6dc; --muted: #9693ae; --grid: #1a1827; --line: #222030; --rest: #3b394b; --hl: #161423;
-  --c1: #fb24d2; --c2: #00e0da; --c3: #b4d500; --c4: #8688ff; --c5: #fa5d36; --c6: #0089a0; --fail: #ff7e77;
+  --c1: #ff2bd6; --c2: #00e9e3; --c3: #d4fb00; --c4: #8688ff; --c5: #fa5d36; --c6: #00aac6; --fail: #ff7e77;
   --brand: #ff2bd6; --brand-ink: #0c0a18; --brand-2: #00e5ff; --grain: .07;
   --f-display: "Space Grotesk", system-ui, sans-serif; --f-body: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --r: 14px; color-scheme: dark;
