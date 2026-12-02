@@ -30,6 +30,7 @@ Reference charts to copy the style of: `src/charts/compare/dumbbell` (a plain fo
 - **Motion is subtle:** draw the final state first (the page is complete at rest), then animate once in `ctx.onEnter(...)`: grow, draw on, count up, settle. Use `dur(ctx, ms)` so reduced motion gets none. Never loop motion except quiet ambient effects (a coastline breathing), and stop them in the cleanup.
 - **Sound:** `ctx.sound.pop/tick/chime/plink/whoosh/play`; it is silent until the viewer turns sound on, so call it freely at the right moments (not on every frame).
 - **Copy:** `title` states the finding in sentence case; `howToRead` is one sentence; `summary` starts "Use a … to/when …". Plain British English, no exclamation marks.
+- **Units come from the data:** every number field in `meta.json` has a `unit` (as readers see it) and a `format` (percent, count, decimal, currency, compact). Print numbers with `num(ctx, field)` and size scales with `domainFor(ctx, values, field)` (`src/lib/kit.ts`): never type the example's unit, a fixed 0–100, a fixed maximum or the example's topic into index.ts. Constants tied to the example (a reference line, a target) go in `meta.hints` and draw only when present. `npm run qa:units -- <id>` checks a chart with rescaled data.
 
 ## Check before you finish
 
