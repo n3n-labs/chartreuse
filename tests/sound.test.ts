@@ -82,3 +82,12 @@ test("where: x and settle ride along; textures stay out of quiet; hits vary but 
   const xs = [a(), a(), a()]; assert.deepEqual(xs, [b(), b(), b()]); assert.notEqual(xs[0], c());
   assert.ok(xs.every((x) => x >= 0 && x < 1));
 });
+
+test("speed: gaps hold in real time, so 2x chart time never stacks steps into noise", () => {
+  const t = new Throttle();
+  assert.equal(t.allow("step", "soft", 0, [], 2), true);
+  assert.equal(t.allow("step", "soft", 40, [], 2), false); // 40 chart ms at 2x = 20 real ms, under the 25 ms gap
+  assert.equal(t.allow("step", "soft", 52, [], 2), true);
+  const h = new Throttle();
+  assert.equal(h.allow("step", "soft", 0, [], 0.5), true); assert.equal(h.allow("step", "soft", 13, [], 0.5), true); // 26 real ms
+});

@@ -31,6 +31,7 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4 or P
                              (scales, ticks and labels follow your data; units default to the example's, see meta.json fields)
   --format mp4|png           default mp4 (H.264, 30 fps, with sound: AAC 48 kHz, levelled to about -18 LUFS)
   --silent                   MP4 without a sound track
+  --speed N                  0.25-3: chart time against video time (2 = twice as fast, half as long; sounds follow); default 1 or the look's
   --sound-theme soft|bold|quiet   the sound set (default: follows the tone and theme: soft = paper and wood, bold = glass and click, ink = quiet)
   --size WxH                 output pixels, both even, 200-4096: 1080x1920 (default, 9:16), 1080x1350, 1080x1080, 1920x1080, 1500x600
   --look look.json           a Studio look (docs/look-format.md): type sizes and weights, fonts, frame, speed, and the theme,
@@ -261,6 +262,8 @@ export async function render(argv) {
   const papers = (o.paper || o.pattern) ? (existsSync(papersFile) ? readFileSync(papersFile, "utf8") : die("No chartreuse/themes/papers.css; run npx chartreuse add <chart> --overwrite to update the core.")) : "";
   const mark = !(meta.tier === "pro" || (await hasPro()));
   const autoplay = format === "mp4" && !o["no-play"];
+  const speed = o.speed != null ? +o.speed : (look?.motion.speed ?? 1);
+  if (!(speed >= 0.25 && speed <= 3)) die("--speed is a number from 0.25 to 3");
   if (o.sound === false) o.silent = true; // a look file (or caller) can turn sound off
   const soundSet = o["sound-theme"] && o["sound-theme"] !== "auto" ? o["sound-theme"] : null;
   if (soundSet && !["soft", "bold", "quiet"].includes(soundSet)) die("--sound-theme is one of soft, bold, quiet");
@@ -293,6 +296,7 @@ export async function render(argv) {
     const errors = []; page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
     await page.addInitScript(CLOCK);
     if (audio) await page.addInitScript(startLog);
+    if (audio) await page.addInitScript((v) => { window.__crSoundSpeed = v; }, speed);
     if (audio && soundSet) await page.addInitScript((v) => { addEventListener("DOMContentLoaded", () => document.documentElement.style.setProperty("--sound-theme", v)); }, soundSet);
     await page.goto("file://" + html, { waitUntil: "load", timeout: 30000 }).catch(() => {}); // fonts may be offline: system fonts then
     await Promise.race([page.evaluate(() => document.fonts.ready.then(() => 1)), new Promise((r) => setTimeout(r, 5000))]);
@@ -305,12 +309,12 @@ export async function render(argv) {
     const cdp = await page.context().newCDPSession(page);
     const clip = { x: 0, y: 0, width: w, height: h, scale: DPR }; // without the clip's scale, CDP captures at CSS size
     const shot = async (fmt = "png") => Buffer.from((await cdp.send("Page.captureScreenshot", fmt === "png" ? { format: "png", optimizeForSpeed: true, clip } : { format: "jpeg", quality: 60, optimizeForSpeed: true, clip: { ...clip, scale: 1 } })).data, "base64");
-    const tick = () => page.evaluate(([n, t]) => { let s; for (let i = 0; i < n; i++) s = window.__crClock.tick(t); return s; }, [sub, step / sub * (look?.motion.speed ?? 1)]); // a look's speed: chart time runs faster or slower than video time
+    const tick = () => page.evaluate(([n, t]) => { let s; for (let i = 0; i < n; i++) s = window.__crClock.tick(t); return s; }, [sub, step / sub * speed]); // a look's speed: chart time runs faster or slower than video time
 
     // 3. the timeline: entry motion → (Play steps) → settle → hold
     // Play steps: 700 ms each like the site's Play button, quicker when there are many, so the video stays under about 40 s
     const steps = autoplay ? info.steps : 0, every = Math.round(Math.max(300, Math.min(700, 30000 / Math.max(1, steps))));
-    const cap = seconds != null ? seconds * 1000 : Math.min(60000, 12000 + steps * every);
+    const cap = seconds != null ? seconds * 1000 : Math.min(60000 / Math.min(1, speed), (12000 + steps * every) / speed);
     const atMs = format === "png" && o.at != null ? +o.at * 1000 : null;
     if (format === "mp4") {
       const bin = findFfmpeg(root);
@@ -335,7 +339,7 @@ export async function render(argv) {
       idle = s.busy ? 0 : idle + 1;
       if (buf) { if (prev && buf.equals(prev)) same += format === "mp4" ? 1 : 10; else same = 0; prev = buf; }
       const settled = idle >= idleNeed || same >= sameNeed;
-      if (phase === "enter" && (settled || t >= 8000)) { await page.evaluate((e) => window.__crPlay(e), every); phase = "play"; idle = 0; same = 0; continue; }
+      if (phase === "enter" && (settled || t >= 8000 / speed)) { await page.evaluate((e) => window.__crPlay(e), every); phase = "play"; idle = 0; same = 0; continue; }
       if (phase === "play") { if (await page.evaluate(() => window.__crPlayed)) { phase = "settle"; idle = 0; same = 0; } else if (t < cap) continue; else phase = "settle"; }
       if (phase === "settle" && (settled || t >= cap) && t >= Math.min(MIN_MS - HOLD, cap)) { phase = "hold"; settledAt = t; if (format === "png") break; }
       if (phase === "hold" && (seconds == null) && --holdLeft <= 0) break;
@@ -344,7 +348,7 @@ export async function render(argv) {
     if (format === "png") last = await shot("png");
     let snd = null;
     if (format === "mp4") { ff.stdin.end(); await ff.done; ff = null;
-      if (audio) snd = await addSoundTrack({ page, bin: findFfmpeg(root), video: join(dir, "video.mp4"), out, dir, frames, fps, step }); }
+      if (audio) snd = await addSoundTrack({ page, bin: findFfmpeg(root), video: join(dir, "video.mp4"), out, dir, frames, fps, step, speed }); }
     else writeFileSync(out, last);
     const real = errors.filter((e) => !/fonts\.g|net::ERR/.test(e));
     if (real.length) console.error(`page errors:\n  ${real.slice(0, 5).join("\n  ")}`);

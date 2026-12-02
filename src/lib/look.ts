@@ -113,7 +113,7 @@ const SCHEMA: Record<string, unknown> = {
     eyebrowSpacing: R.num(0, 0.6, true),
   },
   frame: { size: { t: "size" }, padding: R.num(0, 400, true), radius: R.num(0, 200), title: R.bool, howToRead: R.bool, eyebrow: R.bool, citation: R.bool, legend: R.bool, detail: R.bool, watermark: R.bool },
-  motion: { speed: R.num(0.25, 4), sound: R.bool, soundTheme: R.enum(SOUND_THEMES) },
+  motion: { speed: R.num(0.25, 3), sound: R.bool, soundTheme: R.enum(SOUND_THEMES) },
   annotations: R.bool,
 };
 const isRule = (x: unknown): x is Rule => !!x && typeof x === "object" && "t" in (x as object) && typeof (x as Rule).t === "string";

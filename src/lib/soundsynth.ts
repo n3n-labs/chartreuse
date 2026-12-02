@@ -17,10 +17,10 @@
 
 export type Role = "appear" | "highlight" | "step" | "land" | "reveal" | "done" | "tap" | "roll" | "play" | "speak";
 export type SoundTheme = "soft" | "bold" | "quiet";
-export type SoundEvent = { t: number; role: Role; theme: SoundTheme; args: unknown[] };
+export type SoundEvent = { t: number; role: Role; theme: SoundTheme; args: unknown[]; pick?: string };
 // where and how: x is the mark's position across the chart (0 left .. 1 right: the sound sits there in stereo);
 // settle marks a landing that comes to rest (a ball in its bin); fill (0..1) is how full that place already is
-export type Where = { x?: number; fill?: number; settle?: boolean };
+export type Where = { x?: number; fill?: number; settle?: boolean; tock?: boolean }; // tock: the second beat of a clock's tick-tock
 export const ROLES: Role[] = ["appear", "highlight", "step", "land", "reveal", "done", "tap", "roll", "play", "speak"];
 export const THEMES: SoundTheme[] = ["soft", "bold", "quiet"];
 
@@ -44,11 +44,12 @@ const QUIET_GAP: Partial<Record<Role | "settle", number>> = { highlight: 90, ste
 export const LAND_WINDOW = 200, LAND_MAX = 5;
 export class Throttle {
   private last = new Map<string, number>(); private lands = new Map<string, number[]>();
-  allow(role: Role, theme: SoundTheme, now: number, args: unknown[] = []): boolean {
+  // speed: how fast chart time runs against real (or video) time; gaps are kept in real time, so 2x never stacks into noise
+  allow(role: Role, theme: SoundTheme, now: number, args: unknown[] = [], speed = 1): boolean {
     const key = role === "land" && whereOf(args).settle ? "settle" : role;
-    const gap = (theme === "quiet" ? QUIET_GAP[key] : undefined) ?? GAP[key], prev = this.last.get(key);
+    const k = Math.max(0.25, Math.min(4, speed || 1)), gap = ((theme === "quiet" ? QUIET_GAP[key] : undefined) ?? GAP[key]) * k, prev = this.last.get(key);
     if (gap && prev != null && now - prev < gap && now >= prev) return false;
-    if (role === "land") { const l = (this.lands.get(key) ?? []).filter((x) => now - x < LAND_WINDOW && now >= x); if (l.length >= LAND_MAX) { this.lands.set(key, l); return false; } l.push(now); this.lands.set(key, l); }
+    if (role === "land") { const l = (this.lands.get(key) ?? []).filter((x) => now - x < LAND_WINDOW * k && now >= x); if (l.length >= LAND_MAX) { this.lands.set(key, l); return false; } l.push(now); this.lands.set(key, l); }
     this.last.set(key, now); return true;
   }
 }
@@ -118,6 +119,13 @@ function settle(c: C, out: Out, t: number, r: R, peak: number, fill: number) {
   let dt = 0.034 * vary(r, 0.15), a = 0.42;
   for (let k = 0; k < (fill > 0.6 ? 2 : 3); k++) { modal(c, out, t + dt, r, { f: f * vary(r, 0.04), peak: p * a, bright: 0.5 * dull }); dt += 0.034 * (0.7 ** (k + 1)) * vary(r, 0.15); a *= 0.42; }
 }
+// a clock's second hand: a dry, very short escapement tick (a few stiff metal modes) with a faint wooden tock body;
+// tick and tock differ only slightly (a little lower and rounder on the tock)
+function clockTick(c: C, out: Out, t: number, r: R, peak: number, tock: boolean) {
+  const f = (tock ? 2950 : 3400) * vary(r, 0.015);
+  modal(c, out, t, r, { f, peak, bright: 0.85, ratios: [1, 1.73, 2.61, 0.38], q: 26, dur: 0.0016 });
+  noise(c, out, t + 0.0008, { dur: 0.006, peak: peak * (tock ? 0.3 : 0.22), type: "bandpass", f0: tock ? 820 : 1000, q: 2.2, attack: 0.001, offset: r() * 0.8 });
+}
 // a fingertip tap on paper: a short low-passed rustle with a soft body under it
 function paperTap(c: C, out: Out, t: number, r: R, peak: number) {
   noise(c, out, t, { dur: 0.014 * vary(r, 0.3), peak: peak * vary(r, 0.2), type: "lowpass", f0: 1700 * vary(r, 0.25), q: 0.8, attack: 0.002, offset: r() * 0.8 });
@@ -171,13 +179,34 @@ const QUIET = 0.55; // the quiet set, about 5 dB down
 // Bold: big moments -15, a mark -16, a step -17 (a click-only video must still reach -18 LUFS), a tap -25. Quiet: 5 dB under.
 // Measured at least 0.2 s into a render, several hits each (they vary): scratchpad voices3.mjs in the week2-sound2 notes.
 const TRIM: Record<SoundTheme, Partial<Record<Role | "settle", number>>> = {
-  soft: { appear: -0.3, highlight: 2.4, step: -1.3, land: 8.1, settle: 8.4, reveal: -4.2, done: 11.0, tap: 0.6, roll: 7.6, play: -1.5 },
+  soft: { appear: -0.3, highlight: 2.4, step: 13.5, land: 8.1, settle: 8.4, reveal: -4.2, done: 11.0, tap: 0.6, roll: 7.6, play: -1.5 },
   bold: { appear: 4.4, highlight: -2.1, step: 1.8, land: -1.6, settle: -0.1, reveal: -2.1, done: -3.6, tap: 3.2, roll: 1.5, play: -0.5 },
   quiet: { highlight: -4.6, step: -2.9, land: -3.1, settle: -2.2, done: -2.0, play: -1.6 },
 };
 
-export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role, args: unknown[] = []): number {
+// Sounds a Studio look can pick per role (look.motion.sounds), each borrowed from a set's own calibrated voice, so
+// levels stay even. "auto" (or nothing) plays the set's own; "none" is silent.
+export type Pick = { label: string; roles: Role[]; as: [SoundTheme, Role, ((a: unknown[]) => unknown[])?] | null };
+export const PICK_ROLES = ["appear", "step", "land", "reveal", "done"] as const;
+export const PICKS: Record<string, Pick> = {
+  clock: { label: "Clock tick", roles: ["step", "land", "done"], as: ["soft", "step"] },
+  "paper-tap": { label: "Paper tap", roles: ["step", "land"], as: ["soft", "tap", (a) => [whereOf(a)]] },
+  bead: { label: "Wooden bead", roles: ["step", "land"], as: ["soft", "land", (a) => [typeof a[0] === "number" ? a[0] : 0.7, { x: whereOf(a).x }]] },
+  settle: { label: "Bead settling", roles: ["land", "done"], as: ["soft", "land", (a) => [0.6, { ...whereOf(a), settle: true }]] },
+  "paper-slide": { label: "Paper slide", roles: ["appear", "reveal"], as: ["soft", "appear"] },
+  "paper-flick": { label: "Paper flick", roles: ["reveal", "appear"], as: ["soft", "reveal"] },
+  "glass-tick": { label: "Glass tick", roles: ["step", "land"], as: ["bold", "step"] },
+  bell: { label: "Glass bell", roles: ["land", "reveal", "done"], as: ["bold", "land", (a) => [typeof a[0] === "number" ? a[0] : 0.8, { x: whereOf(a).x }]] },
+  "glass-swipe": { label: "Glass swipe", roles: ["appear", "reveal"], as: ["bold", "appear"] },
+  chime: { label: "Bell chord", roles: ["done", "reveal"], as: ["bold", "done"] },
+  none: { label: "None", roles: ["appear", "step", "land", "reveal", "done"], as: null },
+};
+export const picksFor = (role: Role) => Object.entries(PICKS).filter(([, p]) => p.roles.includes(role)).map(([id, p]) => ({ id, label: p.label }));
+
+export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role, args: unknown[] = [], pick?: string): number {
+  if (pick && pick !== "auto") { const p = PICKS[pick]; if (!p) return voice(c, dest, t, theme, role, args); if (!p.as) return 0; const [th, ro, f] = p.as; return voice(c, dest, t, th, ro, f ? f(args) : args); }
   if (!audible(role, theme, args)) return 0;
+  if (theme === "soft" && role === "step" && (dest as any).dry) dest = (dest as any).dry; // the clock tick stays dry, out of the room
   const a0 = args[0], w = whereOf(args), key = role === "land" && w.settle ? "settle" : role, r = rngFor(t, role, args);
   const out = c.createGain(); out.gain.value = 10 ** ((TRIM[theme][key] ?? 0) / 20);
   if (typeof w.x === "number" && Number.isFinite(w.x) && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = (Math.max(0, Math.min(1, w.x)) * 2 - 1) * 0.75; out.connect(p).connect(dest); }
@@ -187,7 +216,7 @@ export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role,
     case "highlight": // a bead set down on paper: a small click over a soft tap
       modal(c, out, t, r, { f: 1500 * (1 + ((((typeof a0 === "number" ? a0 : 0) | 0) % 8 + 8) % 8) * 0.06), peak: LV.highlight * 0.6, bright: 0.6 });
       paperTap(c, out, t, r, LV.highlight * 0.6); return 0.1;
-    case "step": paperTap(c, out, t, r, LV.step); modal(c, out, t + 0.002, r, { f: 900 * vary(r, 0.04), peak: LV.step * 0.35, bright: 0.4, q: 11 }); return 0.08; // a knock on the desk
+    case "step": clockTick(c, out, t, r, LV.step, !!w.tock); return 0.02; // a clock's second hand: each Play step, slider move or count-in
     case "land": { const x = clamp01(a0), tt = t + r() * 0.008;
       if (w.settle) settle(c, out, tt, r, LV.land, clamp01(w.fill, 0));
       else modal(c, out, tt, r, { f: 2300 * 2 ** (x * 0.5) * vary(r, 0.08), peak: LV.land * (0.3 + 0.7 * x) * vary(r, 0.2), bright: 0.35 + 0.6 * x });
@@ -248,6 +277,7 @@ export function bus(c: C, dest: AudioNode = c.destination) {
   for (let i = 0; i < N; i++) { const x = (i / (N - 1)) * 2 - 1, a = Math.abs(x); curve[i] = Math.sign(x) * (a <= 0.5 ? a : 0.5 + 0.5 * Math.tanh((a - 0.5) / 0.5)); }
   lim.curve = curve; lim.oversample = "2x";
   room.normalize = false; room.buffer = roomIR(c); wet.gain.value = 0.12;
+  const dry = c.createGain(); dry.connect(lim); (g as any).dry = dry; // a path past the room, for sounds that must stay dry
   g.connect(lim); g.connect(room).connect(wet).connect(lim); lim.connect(dest); return g;
 }
 // a faint room tone under a whole video in the soft set (about -60 dBFS): the air of a quiet desk, not hiss
@@ -259,10 +289,11 @@ function roomTone(c: C, out: Out, seconds: number) {
 
 // ---- video: the recorded events, rendered offline with the same voices --------------------------------------------
 // events' t is in ms on the page's clock; `shift` moves them (the recorder shows a frame one tick after its clock time)
-export async function renderTrack(events: SoundEvent[], seconds: number, { sampleRate = 48000, shift = 0 } = {}): Promise<AudioBuffer> {
+// speed: chart time against video time (a 2x video plays an event at chart time t at t / 2); sounds keep their own length
+export async function renderTrack(events: SoundEvent[], seconds: number, { sampleRate = 48000, shift = 0, speed = 1 } = {}): Promise<AudioBuffer> {
   const len = Math.max(1, Math.ceil(seconds * sampleRate)); const c = new OfflineAudioContext(2, len, sampleRate), out = bus(c);
   if (events.some((e) => e.theme === "soft" && audible(e.role, e.theme, e.args))) roomTone(c, out, seconds);
-  for (const e of events) { const t = Math.max(0, (e.t + shift) / 1000); if (t < seconds) voice(c, out, t, e.theme, e.role, e.args); }
+  for (const e of events) { const t = Math.max(0, (e.t / (speed || 1) + shift) / 1000); if (t < seconds) voice(c, out, t, e.theme, e.role, e.args, e.pick); }
   return c.startRendering();
 }
 // 16-bit PCM WAV, stereo (mono buffers are written to both channels)
