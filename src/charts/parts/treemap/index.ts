@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, clip, dur, num, hint } from "../../../lib/kit";
+import { bind, clip, dur, num, hint, fillH } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; tonnes: number; count?: number };
 type Data = { year: number; world: number; countries: Row[] };
@@ -14,14 +14,15 @@ const render: ChartRender = (ctx) => {
   const byTot = d3.rollups(countries, (v) => d3.sum(v, (r) => r.tonnes), (r) => r.continent).sort((a, b) => b[1] - a[1]).map(([c]) => c);
   const hinted = (hint<string[]>(ctx, "groups") || []).filter((c) => byTot.includes(c));
   const CONT = [...hinted, ...byTot.filter((c) => !hinted.includes(c))].slice(0, 6);
-  const W = 600, H = 420, top = 34, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide, taller treemap that fills the height it is given; the key in rows of three
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 540, 700) : 420, top = narrow ? 52 : 34, g = ctx.svg(W, H);
   const root = d3.hierarchy<any>({ children: countries }).sum((r: any) => r.tonnes || 0).sort((a, b) => (b.value || 0) - (a.value || 0));
   d3.treemap<any>().size([W, H - top]).paddingInner(2).round(true).tile(d3.treemapSquarify.ratio(1.2))(root);
   const leaves = root.leaves() as d3.HierarchyRectangularNode<Row>[];
   const ci = (r: Row) => CONT.indexOf(r.continent), fillOf = (r: Row) => (ci(r) >= 0 ? ctx.ink(ci(r)) : ctx.rest);
 
   // key: continents in ink order, also a filter
-  const key = g.append("g").selectAll("g").data(CONT).join("g").attr("transform", (_c, i) => `translate(${i * 100},12)`).style("cursor", "pointer");
+  const key = g.append("g").selectAll("g").data(CONT).join("g").attr("transform", (_c, i) => (narrow ? `translate(${(i % 3) * 114},${12 + Math.floor(i / 3) * 20})` : `translate(${i * 100},12)`)).style("cursor", "pointer");
   key.append("rect").attr("width", 10).attr("height", 10).attr("rx", 3).attr("y", -9).style("fill", (_c, i) => ctx.ink(i));
   key.append("text").attr("class", "lab").attr("x", 15).text((c) => c);
 
@@ -33,6 +34,7 @@ const render: ChartRender = (ctx) => {
     const w = n.x1 - n.x0, h = n.y1 - n.y0, t = d3.select(this), col = ci(n.data) >= 0 ? onInk(ctx, ci(n.data)) : "var(--fg)", share = n.data.tonnes / world;
     if (w < 34 || h < 18) return;
     const big = w > 120 && h > 70, fs = big ? 14 : 11;
+    if (narrow && n.data.country.length > Math.floor((w - 10) / (fs * 0.6))) return; // phones: whole names only; tap the rest
     t.append("text").attr("class", "lab").attr("x", 6).attr("y", fs + 4).style("font-size", `${fs}px`).style("font-weight", 600).style("fill", col).style("pointer-events", "none").text(clip(n.data.country, Math.floor((w - 10) / (fs * 0.58))));
     if (h > 36 && w > 40) t.append("text").attr("class", big ? "big" : "v").attr("x", 6).attr("y", big ? fs + 34 : fs + 18).style("font-size", big ? "26px" : "10px").style("fill", col).style("pointer-events", "none").text(`${(share * 100).toFixed(share >= 0.1 ? 0 : 1)}%`);
   });

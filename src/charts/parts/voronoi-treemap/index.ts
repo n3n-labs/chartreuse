@@ -45,7 +45,9 @@ const render: ChartRender = (ctx) => {
   // groups in the hinted order, then any others in data order; at most five, so inks stay in range
   const seen = [...new Set(foods.map((f) => f.group))], hinted = (hint<string[]>(ctx, "groups") || []).filter((n) => seen.includes(n));
   const GROUPS = [...hinted, ...seen.filter((n) => !hinted.includes(n))].slice(0, 6);
-  const W = 600, H = 440, cx = 236, cy = 226, R = 204, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide drawing, the circle centred on top, the key in two columns under it
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, R = narrow ? 164 : 204, cx = narrow ? W / 2 : 236, cy = narrow ? R + 6 : 226;
+  const nG = new Set(foods.map((f) => f.group)).size, H = narrow ? cy + R + 34 + Math.ceil(Math.min(6, nG) / 2) * 42 + 8 : 440, g = ctx.svg(W, H);
   const circle: Pt[] = d3.range(72).map((k) => [cx + Math.cos((k / 72) * Math.PI * 2) * R, cy + Math.sin((k / 72) * Math.PI * 2) * R]);
   const groups = GROUPS.map((name, gi) => ({ name, gi, items: foods.filter((f) => f.group === name) })).filter((gp) => gp.items.length);
   const gPolys = voronoiMap(circle, groups.map((gp) => d3.sum(gp.items, (f) => f.kcal)), 11);
@@ -61,17 +63,17 @@ const render: ChartRender = (ctx) => {
   root.selectAll("path.grp").data(gPolys).join("path").attr("class", "grp").attr("d", (p) => line(p)).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 4).attr("stroke-linejoin", "round").style("pointer-events", "none");
   root.append("circle").attr("cx", cx).attr("cy", cy).attr("r", R + 1).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 4).style("pointer-events", "none");
   // labels where the cell has room
-  const lab = root.selectAll("g.lab").data(cells.filter((c) => c.a > 1500)).join("g").attr("class", "lab").attr("transform", (c) => `translate(${c.c[0]},${c.c[1]})`).style("pointer-events", "none");
+  const lab = root.selectAll("g.lab").data(cells.filter((c) => (narrow ? c.a > 2000 && c.f.food.length <= Math.max(4, Math.floor(Math.sqrt(c.a) / 6)) : c.a > 1500))).join("g").attr("class", "lab").attr("transform", (c) => `translate(${c.c[0]},${c.c[1]})`).style("pointer-events", "none");
   lab.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", -2).style("font-weight", 600).style("font-size", (c) => (c.a > 6000 ? "13px" : "10px")).style("fill", (c) => onInk(ctx, c.gi))
     .text((c) => clip(c.f.food, Math.max(4, Math.floor(Math.sqrt(c.a) / 6))));
   lab.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 11).style("font-size", (c) => (c.a > 6000 ? "11px" : "9px")).style("fill", (c) => onInk(ctx, c.gi)).text((c) => fk.short(c.f.kcal));
 
   // key, with each group's calories
-  const key = g.append("g").attr("transform", `translate(${cx + R + 30},${cy - 92})`).selectAll("g").data(groups).join("g").attr("transform", (_gp, i) => `translate(0,${i * 42})`).style("cursor", "pointer");
+  const key = g.append("g").attr("transform", narrow ? `translate(4,${cy + R + 34})` : `translate(${cx + R + 30},${cy - 92})`).selectAll("g").data(groups).join("g").attr("transform", (_gp, i) => (narrow ? `translate(${(i % 2) * 170},${Math.floor(i / 2) * 42})` : `translate(0,${i * 42})`)).style("cursor", "pointer");
   key.append("rect").attr("width", 12).attr("height", 12).attr("rx", 3).attr("y", -10).style("fill", (gp) => ctx.ink(gp.gi));
   key.append("text").attr("class", "lab").attr("x", 20).style("font-weight", 600).text((gp) => gp.name);
   key.append("text").attr("class", "v").attr("x", 20).attr("y", 15).style("font-size", "11px").style("fill", "var(--muted)").text((gp) => `${fk.short(d3.sum(gp.items, (f) => f.kcal))} · ${Math.round((d3.sum(gp.items, (f) => f.kcal) / total) * 100)}%`);
-  g.append("text").attr("class", "lab").attr("x", cx + R + 30).attr("y", cy + 132).style("fill", "var(--muted)").text(`${fk(total)} in all`);
+  g.append("text").attr("class", "lab").attr("x", narrow ? 4 : cx + R + 30).attr("y", narrow ? cy + R + 34 + Math.ceil(groups.length / 2) * 42 : cy + 132).style("fill", "var(--muted)").text(`${fk(total)} in all`);
 
   const info = (c: Cell) => ({ label: c.f.food, value: fk(c.f.kcal), note: `${((c.f.kcal / total) * 100).toFixed(1)}% of the total · ${c.f.group}, ${year}` });
   bind(ctx, cell, info, (c) => c.gi);

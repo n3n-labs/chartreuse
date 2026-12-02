@@ -19,7 +19,7 @@
   "motion": "The survivors' share rises from the bottom class by class; switching groups slides the columns to their new widths and heights.",
   "sound": "A tick as each class rises, a chime on the group buttons, a pop on hover.",
   "tags": ["spine plot", "mosaic", "two-way", "rates", "history", "titanic", "survival", "part to whole"],
-  "mobile": "desktop", "mobileNote": "5 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Titanic: survival of passengers on the Titanic (R datasets)", "publisher": "Rdatasets (British Board of Trade inquiry report, 1912, via Dawson 1995)", "url": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/Titanic.html", "license": "Public domain (1912 inquiry figures)", "retrieved": "2026-12-01" },
   "hints": { "groupNames": { "1st": "First class", "2nd": "Second class", "3rd": "Third class" }, "sexNames": { "Female": "Women and girls", "Male": "Men and boys" } },
   "note": "The 1912 Board of Trade counts; later research revises some numbers slightly."

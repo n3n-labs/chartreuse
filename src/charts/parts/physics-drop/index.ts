@@ -13,7 +13,10 @@ const SHORT = ["Physics", "Chemistry", "Medicine", "Literature", "Peace", "Econo
 
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, L = D.laureates.slice().sort((a, b) => a[1] - b[1] || a[2] - b[2]);
-  const W = 600, H = 470, top = 64, floor = 384, bw = W / 6, r = 4.8, pad = 7;
+  // phones (docs/mobile.md): a 340-wide drawing with smaller balls and taller bins, short names, women on two lines
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, bw = W / 6, r = narrow ? 3.3 : 4.8, pad = narrow ? 4 : 7, top = 64;
+  const most = d3.max(d3.rollup(L, (v) => v.length, (l) => l[2]).values()) || 1, prN = Math.floor((bw - pad * 2 - r) / (2 * r));
+  const floor = narrow ? Math.max(300, top + 30 + Math.ceil(most / prN) * r * Math.sqrt(3) * 1.12) : 384, H = floor + 86;
   const g = ctx.svg(W, H), { Engine, Bodies, Composite, Events } = Matter;
   const fill = (l: Laureate) => (l[3] === "w" ? ctx.ink(0) : l[3] === "o" ? ctx.ink(1) : ctx.rest);
 
@@ -35,15 +38,15 @@ const render: ChartRender = (ctx) => {
   // labels under each bin: name, total, women
   const stats = D.categories.map((c, i) => { const s = L.filter((l) => l[2] === i); return { c, i, n: s.length, w: s.filter((l) => l[3] === "w").length, o: s.filter((l) => l[3] === "o").length }; });
   const lab = g.append("g").selectAll("g").data(stats).join("g").attr("transform", (s) => `translate(${s.i * bw + bw / 2},${floor + 20})`);
-  lab.append("text").attr("class", "lab").attr("text-anchor", "middle").style("font-weight", 600).style("font-size", "12px").text((s) => SHORT[s.i]);
+  lab.append("text").attr("class", "lab").attr("text-anchor", "middle").style("font-weight", 600).style("font-size", "12px").text((s) => (narrow ? SHORT[s.i].slice(0, 5).replace(/^(Physi|Chemi|Medic|Liter|Econo)$/, (m) => m.slice(0, 4) + ".") : SHORT[s.i]));
   lab.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 18).style("font-size", "12px").text((s) => `${s.n}`);
-  lab.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 34).style("font-size", "11px").style("fill", ctx.ink(0)).text((s) => `${s.w} ${s.w === 1 ? "woman" : "women"}`);
-  lab.filter((s) => s.o > 0).append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 49).style("font-size", "11px").style("fill", ctx.ink(1)).text((s) => `${s.o} orgs`);
+  lab.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 34).style("font-size", "11px").style("fill", ctx.ink(0)).text((s) => (narrow ? `${s.w} ♀` : `${s.w} ${s.w === 1 ? "woman" : "women"}`));
+  lab.filter((s) => s.o > 0).append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 49).style("font-size", "11px").style("fill", ctx.ink(1)).text((s) => (narrow ? `${s.o} org` : `${s.o} orgs`));
   bind(ctx, lab, (s) => ({ label: s.c, value: `${s.n} laureates`, note: `${s.w} women, ${s.n - s.w - s.o} men${s.o ? `, ${s.o} organisations` : ""}` }), (s) => s.i);
 
   // legend and the year counter
   const key = g.append("g").attr("transform", "translate(2,18)");
-  [["Women", ctx.ink(0)], ["Men", ctx.rest], ["Organisations", ctx.ink(1)]].forEach(([t, c], i) => { const k = key.append("g").attr("transform", `translate(${i * 78},0)`);
+  [["Women", ctx.ink(0)], ["Men", ctx.rest], ["Organisations", ctx.ink(1)]].forEach(([t, c], i) => { const k = key.append("g").attr("transform", narrow ? `translate(${(i % 2) * 70},${Math.floor(i / 2) * 18})` : `translate(${i * 78},0)`);
     k.append("circle").attr("r", 5).attr("cy", -4).style("fill", c); k.append("text").attr("class", "lab").attr("x", 9).style("font-size", "11.5px").text(t); });
   const yr = g.append("text").attr("class", "big").attr("x", W - 2).attr("y", 30).attr("text-anchor", "end").style("font-size", "26px").text(`${L[0][1]}–${L[L.length - 1][1]}`);
   g.append("text").attr("class", "lab").attr("x", W - 2).attr("y", 46).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text("one ball per laureate");

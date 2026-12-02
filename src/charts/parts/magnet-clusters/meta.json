@@ -20,7 +20,7 @@
   "motion": "Dots start scattered like iron filings, then a force simulation pulls each to its magnet; switching the sizing makes the clusters swell or shrink and repack.",
   "sound": "A whoosh as the magnets switch on, a chime when the clusters settle, a pop on hover.",
   "tags": ["force", "clusters", "groups", "beeswarm", "income", "population", "economics"],
-  "mobile": "desktop", "mobileNote": "7 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "World Bank country classifications and Population, total (SP.POP.TOTL)", "publisher": "World Bank (World Development Indicators API)", "url": "https://api.worldbank.org/v2/country?format=json&per_page=400", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Shares are of the 217 economies the World Bank classifies and reports a population for. Group thresholds are set each July by gross national income per person."
 }

@@ -14,14 +14,15 @@ const render: ChartRender = (ctx) => {
   const catIndex = (nd: HN) => cats.indexOf((nd.depth === 0 ? cats[0] : (nd.ancestors().find((a) => a.depth === 1) as HN)));
   let uid = 0;
   root.descendants().forEach((nd: HN) => { nd.uid = ++uid; if (nd.depth >= 1 && nd.children) { nd._children = nd.children as HN[]; nd.children = undefined; } });
-  const W = 600, DY = 19, COL = [8, 108, 240, 330], svg = ctx.svg(W, 200);
+  // phones (docs/mobile.md): a 340-wide tree with tighter columns; an open row drops its count (its children show it) so labels never run into them
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, DY = narrow ? 24 : 19, COL = narrow ? [6, 20, 134, 196] : [8, 108, 240, 330], svg = ctx.svg(W, 200);
   const g = svg.append("g"), gl = g.append("g").style("fill", "none"), gn = g.append("g");
   const tree = d3.tree<Node | Leaf>().nodeSize([DY, 1]);
   const label = (nd: HN) => {
-    if (nd.depth === 0) return "Nobel Prizes";
+    if (nd.depth === 0) return narrow ? "" : "Nobel Prizes";
     if (nd.depth === 1) return `${SHORT[nd.data.name] ?? nd.data.name}`;
     if (nd.depth === 2) return nd.data.name;
-    const l = nd.data as Leaf; return clip(`${l.name}, ${l.year}`, 44);
+    const l = nd.data as Leaf; return clip(`${l.name}, ${l.year}`, narrow ? 22 : 44);
   };
   const countOf = (nd: HN) => (nd.depth === 3 ? 1 : (nd.value ?? 0));
   const r = (nd: HN) => (nd.depth === 3 ? 2.6 : nd.depth === 0 ? 6 : 3 + Math.sqrt(countOf(nd)) * 0.45);
@@ -41,7 +42,7 @@ const render: ChartRender = (ctx) => {
       .style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text(label);
     enter.append("text").attr("class", "v").attr("dy", "0.32em").style("font-size", "10px");
     const merged = enter.merge(node);
-    merged.select("text.v").attr("x", (nd) => r(nd) + 5 + label(nd).length * (nd.depth === 1 ? 7.4 : 6.2) + 6).text((nd) => (nd.depth > 0 && nd.depth < 3 ? `${countOf(nd)}${nd._children ? " +" : ""}` : ""));
+    merged.select("text.v").attr("x", (nd) => r(nd) + 5 + label(nd).length * (nd.depth === 1 ? 7.4 : 6.2) + 6).text((nd) => (nd.depth > 0 && nd.depth < 3 && !(narrow && nd.children) ? `${countOf(nd)}${nd._children ? " +" : ""}` : ""));
     merged.style("cursor", (nd) => (nd.depth > 0 && nd.depth < 3 ? "pointer" : "default"));
     merged.transition(t).attr("transform", (nd) => `translate(${nd.y},${nd.x})`).style("opacity", 1);
     node.exit().transition(t).attr("transform", () => `translate(${source.y},${source.x})`).style("opacity", 0).remove();

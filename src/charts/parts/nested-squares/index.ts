@@ -1,13 +1,15 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num, fillRow } from "../../../lib/kit";
 
 const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t.fg).l < d3.lab(t.paper).l; const dark = fgDark ? "var(--fg)" : "var(--paper)", light = fgDark ? "var(--paper)" : "var(--fg)"; return d3.lab(t[`ink${i}`] || t.fg).l > 60 ? dark : light; };
 type Level = { level: string; km3: number; otherKm3?: number; otherNote?: string };
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Level[], f = num(ctx, "km3");
-  const W = 600, H = 372, x0 = 16, y0 = 20, S = 330, base = y0 + S, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): the square full width on a 340-wide drawing, the ladder of levels under it
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, x0 = narrow ? 8 : 16, y0 = 20, S = narrow ? 324 : 330, base = y0 + S;
+  const LH = narrow ? fillRow(ctx, W, d.length, base + 26, 58, 80) : 66, H = narrow ? base + 26 + d.length * LH : 372, g = ctx.svg(W, H);
   const side = d.map((l) => S * Math.sqrt(l.km3 / d[0].km3));
   const pctOf = (i: number) => (i === 0 ? 100 : (d[i].km3 / d[i - 1].km3) * 100);
   const pctTxt = (p: number) => (p >= 10 ? p.toFixed(0) : p >= 1 ? p.toFixed(1) : p.toPrecision(2)) + "%";
@@ -25,8 +27,8 @@ const render: ChartRender = (ctx) => {
   const hereV = g.append("text").attr("class", "v").attr("x", x0 + 12).attr("y", y0 + 38).style("font-size", "11px").style("pointer-events", "none");
 
   // the ladder of levels on the right: also the way to zoom
-  const px = x0 + S + 26;
-  const step = g.append("g").selectAll("g").data(d).join("g").attr("transform", (_l, i) => `translate(${px},${y0 + 14 + i * 66})`).style("cursor", "pointer");
+  const px = narrow ? x0 + 8 : x0 + S + 26;
+  const step = g.append("g").selectAll("g").data(d).join("g").attr("transform", (_l, i) => `translate(${px},${(narrow ? base + 34 : y0 + 14) + i * LH})`).style("cursor", "pointer");
   step.append("rect").attr("x", -8).attr("y", -16).attr("width", W - px).attr("height", 58).attr("rx", 8).style("fill", "transparent");
   step.append("rect").attr("width", 12).attr("height", 12).attr("rx", 3).attr("y", -10).style("fill", (_l, i) => ctx.ink(i));
   step.append("text").attr("class", "lab").attr("x", 20).style("font-weight", 600).text((l) => l.level);
@@ -36,7 +38,10 @@ const render: ChartRender = (ctx) => {
   let cur = 0, z = 1;
   const place = (zz: number, k: number) => {
     zoomG.attr("transform", `translate(${x0},${base}) scale(${zz}) translate(${-x0},${-base})`);
-    if (k >= 0 && k + 1 < d.length) { const s = side[k + 1] * zz; innerName.attr("x", x0 + s + 10).attr("y", base - s - 12).text(d[k + 1].level); innerPct.attr("x", x0 + s + 10).attr("y", base - s + 12).text(pctTxt(pctOf(k + 1))).append("tspan").attr("x", x0 + s + 10).attr("dy", 14).style("font-size", "11px").text("of the one above"); inner.style("opacity", s > S * 0.75 ? 0 : 1); innerName.style("fill", onInk(ctx, k)); innerPct.style("fill", onInk(ctx, k)); }
+    if (k >= 0 && k + 1 < d.length) { const s = side[k + 1] * zz;
+      // phones: when the name would run past the edge, it sits inside the inner square's top instead
+      const inside = narrow && x0 + s + 10 + Math.max(d[k + 1].level.length * 7.4, 100) > W, ix = inside ? x0 + 8 : x0 + s + 10, iy = inside ? base - s + 20 : base - s - 12, ik = inside ? k + 1 : k;
+      innerName.attr("x", ix).attr("y", iy).text(d[k + 1].level); innerPct.attr("x", ix).attr("y", iy + 24).text(pctTxt(pctOf(k + 1))).append("tspan").attr("x", ix).attr("dy", 14).style("font-size", narrow ? "13px" : "11px").text("of the one above"); inner.style("opacity", s > S * 0.75 ? 0 : 1); innerName.style("fill", onInk(ctx, ik)); innerPct.style("fill", onInk(ctx, ik)); }
     else inner.style("opacity", 0);
   };
   const go = (k: number, ms: number) => {

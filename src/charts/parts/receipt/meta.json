@@ -18,7 +18,7 @@
   "motion": "The receipt prints like a till: each line appears in turn with its bar, then the total counts up.",
   "sound": "A till tick per printed line and a chime on the total; a pop on hover.",
   "tags": ["receipt", "itemised", "bill", "list", "part to whole", "climate", "emissions", "greenhouse gas", "playful"],
-  "mobile": "desktop", "mobileNote": "3 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
   "source": { "title": "Greenhouse gas emissions by sector", "publisher": "Our World in Data (Climate Watch)", "url": "https://ourworldindata.org/grapher/ghg-emissions-by-sector", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "hints": { "header": "PLANET EARTH", "what": "Greenhouse gases emitted", "column": "BN T CO₂e", "scale": 1e9 },
   "note": "CO₂ equivalent weights methane and nitrous oxide by their 100-year warming effect. The receipt's paper is decoration; only the amounts carry data."

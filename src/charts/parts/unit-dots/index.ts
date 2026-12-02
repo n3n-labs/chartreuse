@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, fillH } from "../../../lib/kit";
 
 type Quake = { place: string; mag: number; depth: number; date: string; tsunami: number };
 type Node = Quake & { i: number; r: number; x: number; y: number; vx?: number; vy?: number };
@@ -24,10 +24,11 @@ const render: ChartRender = (ctx) => {
   ];
   // dot size grows with the value across the data's range (4.5 to 9.3 px for magnitudes 6 to 7.5 in the example)
   const [m0, m1] = d3.extent(quakes, (q) => q.mag) as [number, number], rOf = (m: number) => 4.5 + ((m - m0) / (m1 - m0 || 1)) * 4.8;
-  const W = 600, H = 360, cy = 200, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide, taller drawing so the groups have room side by side
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 440, 620) : 360, cy = narrow ? 90 + (H - 90) / 2 : 200, g = ctx.svg(W, H);
   const nodes: Node[] = quakes.map((q, i) => ({ ...q, i, r: rOf(q.mag), x: W / 2 + Math.cos(i) * 60, y: cy + Math.sin(i * 1.7) * 60 }));
   let view = 0;
-  const cx = (k: number, n: number) => 40 + ((W - 80) * (k + 0.5)) / n;
+  const cx = (k: number, n: number) => (narrow ? 8 : 40) + ((W - (narrow ? 16 : 80)) * (k + 0.5)) / n;
   const sim = d3.forceSimulation<Node>(nodes).force("x", d3.forceX<Node>((n) => cx(VIEWS[view].of(n), VIEWS[view].groups.length)).strength(0.09))
     .force("y", d3.forceY<Node>(cy).strength(0.08)).force("c", d3.forceCollide<Node>((n) => n.r + 1.2).iterations(2)).alphaDecay(0.03).stop();
   for (let k = 0; k < 260; k++) sim.tick();

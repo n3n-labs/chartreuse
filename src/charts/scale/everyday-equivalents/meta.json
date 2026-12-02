@@ -19,7 +19,7 @@
   "motion": "Rows slide in one by one and every number counts up from zero; switching the amount counts them again.",
   "sound": "A chime when you switch the amount; a soft pop on hover; a tick per row while playing.",
   "tags": ["equivalents", "restating numbers", "isotype", "co2", "carbon", "climate", "energy", "explainer"],
-  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Greenhouse Gas Equivalencies Calculator: calculations and references", "publisher": "US Environmental Protection Agency", "url": "https://www.epa.gov/energy/greenhouse-gases-equivalencies-calculator-calculations-and-references", "license": "US Government work, public domain", "retrieved": "2026-12-01" },
   "note": "Factors are US averages for 2022 (the US electricity mix for phone charging, the average US car and home). The tree row is the CO₂ one urban tree seedling takes up in a year, averaged over its first ten years."
 }

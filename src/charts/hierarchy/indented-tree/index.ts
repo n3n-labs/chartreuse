@@ -13,11 +13,16 @@ const render: ChartRender = (ctx) => {
   const share = (v: number, of: number) => `${((v / of) * 100).toFixed(v / of < 0.01 ? 1 : 0)}%`;
   const valText = (nd: d3.HierarchyNode<Node>) => `${f.short(nd.value!)}${nd.depth === 1 ? ` · ${share(nd.value!, total)}` : ""}`;
   const open = new Set<d3.HierarchyNode<Node>>();
-  const W = 600, RH = 20, X = 18, BX = 300, BW = Math.min(230, W - BX - 10 - 6.4 * d3.max(root.descendants().slice(1), (nd) => valText(nd).length)!), svg = ctx.svg(W, 200), g = svg.append("g");
+  // phones (docs/mobile.md): a 340-wide outline, taller rows to tap, bars from the middle, plain names left to the tooltip
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, RH = narrow ? 23 : 20, X = narrow ? 14 : 18, BX = narrow ? 150 : 300, BW = Math.min(230, W - BX - 10 - 6.4 * d3.max(root.descendants().slice(1), (nd) => valText(nd).length)!), svg = ctx.svg(W, 200), g = svg.append("g");
   const x = d3.scaleLinear().domain([0, orders[0].value!]).range([0, BW]);
   const rank = new Map(orders.map((o, i) => [o, i]));
   const ink = (nd: d3.HierarchyNode<Node>) => { const o = nd.depth === 1 ? nd : nd.parent!; const i = rank.get(o)!; return i < 5 ? ctx.ink(i) : ctx.rest; };
-  const visible = () => { const out: d3.HierarchyNode<Node>[] = [root]; for (const o of orders) { out.push(o); if (open.has(o)) out.push(...(o.children ?? [])); } return out; };
+  // phones: one level at a time: the list of top-level rows, or one opened row with its 20 biggest children (tap it again to go back)
+  const visible = () => { const out: d3.HierarchyNode<Node>[] = [root];
+    if (narrow) { const fit = ctx.height ? Math.max(8, Math.floor(((ctx.height * W) / ctx.width - 40) / RH) - 1) : 28, o = orders.find((q) => open.has(q));
+      if (o) return [root, o, ...(o.children ?? []).slice(0, Math.min(20, fit - 2))]; return [root, ...orders.slice(0, fit - 1)]; }
+    for (const o of orders) { out.push(o); if (open.has(o)) out.push(...(o.children ?? [])); } return out; };
   const head = g.append("g");
   head.append("text").attr("x", BX).attr("y", -8).style("font-size", "10px").text(hint<string>(ctx, "barsShow") ?? f.word ?? "");
   const draw = (focusNode?: d3.HierarchyNode<Node>) => {
@@ -30,7 +35,7 @@ const render: ChartRender = (ctx) => {
     en.append("text").attr("class", "lab").attr("x", (nd) => nd.depth * X).attr("y", RH / 2 + 4).style("font-size", (nd) => (nd.depth === 2 ? "11px" : "12px")).style("font-weight", (nd) => (nd.depth < 2 ? 700 : 400))
       .text((nd) => (nd.depth === 0 ? `All ${rootName.toLowerCase()}` : nd.data.name));
     en.append("text").attr("x", (nd) => nd.depth * X + (nd.depth === 0 ? 76 : nd.data.name.length * 7.2 + 6)).attr("y", RH / 2 + 4).style("font-size", "10.5px")
-      .text((nd) => (nd.depth === 1 && COMMON[nd.data.name] ? COMMON[nd.data.name] : ""))
+      .text((nd) => (nd.depth === 1 && COMMON[nd.data.name] && !narrow ? COMMON[nd.data.name] : ""))
       .each(function (nd) { const el = this as SVGTextElement, room = BX - 8 - (nd.depth * X + nd.data.name.length * 7.2 + 6); let t = el.textContent || ""; while (t.length > 3 && t.length * 5.6 > room) t = t.slice(0, -2); if (t !== el.textContent) el.textContent = t.replace(/[ ,]+$/, "") + "…"; });
     en.append("rect").attr("class", "bar").attr("x", BX).attr("y", 5).attr("height", RH - 10).attr("rx", 2).style("fill", (nd) => (nd.depth === 0 ? "var(--fg)" : ink(nd))).style("opacity", (nd) => (nd.depth === 2 ? 0.6 : 0.9)).attr("width", 0);
     en.append("text").attr("class", "v").attr("y", RH / 2 + 4).style("font-size", "10.5px");
@@ -47,7 +52,7 @@ const render: ChartRender = (ctx) => {
     all.on("click.toggle", (_e, nd) => { if (nd.depth !== 1) return; if (open.has(nd)) { open.delete(nd); ctx.sound.tick(); } else { open.add(nd); ctx.sound.chime(); } draw(nd); });
   };
   // start with the row the hint "open" names (bats: the surprise of the outline), else the first
-  open.add(orders[hint<number>(ctx, "open") ?? 0] ?? orders[0]);
+  if (!narrow) open.add(orders[hint<number>(ctx, "open") ?? 0] ?? orders[0]);
   draw();
   ctx.play(Math.min(6, orders.length), (i) => { open.clear(); open.add(orders[i]); draw(orders[i]); const o = orders[i]; ctx.detail({ label: COMMON[o.data.name] ? `${o.data.name} (${COMMON[o.data.name]})` : o.data.name, value: f(o.value!), note: `${share(o.value!, total)} of the total${o.children?.length ? `; biggest of its ${lv2}: ${o.children[0].data.name}` : ""}` }); }, orders.slice(0, 6).map((o) => o.data.name));
   ctx.onEnter(() => {

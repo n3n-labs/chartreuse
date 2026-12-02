@@ -1,7 +1,7 @@
 import * as d3 from "d3";
 import { createNoise2D } from "simplex-noise";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, fillH } from "../../../lib/kit";
 
 type Src = { source: string; share: number };
 type Data = { year: number; sources: Src[] };
@@ -14,19 +14,20 @@ const render: ChartRender = (ctx) => {
   const d = sources.slice().sort((a, b) => b.share - a.share);
   const total = d3.sum(d, (s) => s.share), f = num(ctx, "share"), realm = hint<string>(ctx, "realm");
   const ofAll = (v: number) => `${d3.format(".3~g")((v / (total || 1)) * 100)}% of the total`;
-  const W = 600, H = 430, g = ctx.svg(W, H), noise = createNoise2D(rng(11)), rand = rng(5);
-  const cx = W / 2, cy = H / 2 + 6;
+  // phones (docs/mobile.md): a 340-wide, taller island that fills the height it is given; names only where they fit (tap the rest)
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 500, 640) : 430, g = ctx.svg(W, H), noise = createNoise2D(rng(11)), rand = rng(5);
+  const cx = W / 2, cy = H / 2 + 6, rx = narrow ? 146 : 262, ry = narrow ? H / 2 - 50 : 172;
   // the continent: a noisy oval
   const coastPts: [number, number][] = d3.range(0, Math.PI * 2, Math.PI / 90).map((a) => {
     const k = 1 + 0.13 * noise(Math.cos(a) * 1.6, Math.sin(a) * 1.6) + 0.05 * noise(Math.cos(a) * 5, Math.sin(a) * 5);
-    return [cx + Math.cos(a) * 262 * k, cy + Math.sin(a) * 172 * k];
+    return [cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k];
   });
   // land cells on a 4px grid
   const S = 4, gw = Math.ceil(W / S), gh = Math.ceil(H / S);
   const land: number[] = [];
   for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) if (d3.polygonContains(coastPts, [i * S + S / 2, j * S + S / 2])) land.push(j * gw + i);
   // sites: one capital per source, then a weighted (power) diagram tuned until each area matches its share
-  const sites = d.map((s, i) => { let x = 0, y = 0; do { x = cx + (rand() - 0.5) * 420; y = cy + (rand() - 0.5) * 260; } while (!d3.polygonContains(coastPts, [x, y])); return { ...s, i, x, y, w: 0, target: (s.share / total) * land.length }; });
+  const sites = d.map((s, i) => { let x = 0, y = 0; do { x = cx + (rand() - 0.5) * rx * 1.6; y = cy + (rand() - 0.5) * ry * 1.5; } while (!d3.polygonContains(coastPts, [x, y])); return { ...s, i, x, y, w: 0, target: (s.share / total) * land.length }; });
   const owner = new Int16Array(gw * gh).fill(-1);
   const assign = () => { for (const c of land) { const px = (c % gw) * S + S / 2, py = Math.floor(c / gw) * S + S / 2; let best = 0, bd = Infinity;
     for (const s of sites) { const v = (px - s.x) ** 2 + (py - s.y) ** 2 - s.w; if (v < bd) { bd = v; best = s.i; } } owner[c] = best; } };
@@ -69,10 +70,11 @@ const render: ChartRender = (ctx) => {
   T.append("path").attr("d", (t) => t.d).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 0.8).attr("stroke-dasharray", "1 3").style("opacity", 0.55);
   g.append("path").attr("d", coast).style("fill", "none").style("stroke", "var(--fg-2)").attr("stroke-width", 1.2);
   // capitals and names, typed by code
-  const lab = g.append("g").selectAll("g").data(terr).join("g").attr("transform", (t) => `translate(${t.lx},${t.ly})`).style("pointer-events", "none");
+  const name = (t: (typeof terr)[number]) => (t.source.startsWith("Oil") ? "Oil & other" : t.source);
+  const fits = (t: (typeof terr)[number]) => !narrow || name(t).length * (t.room > 30 ? 10.5 : 8.5) <= 2 * t.room + 18;
+  const lab = g.append("g").selectAll("g").data(terr.filter(fits)).join("g").attr("transform", (t) => `translate(${t.lx},${t.ly})`).style("pointer-events", "none");
   lab.filter((t) => t.i === 0).append("path").attr("d", "M-9,-16 L-9,-24 L-4.5,-20 L0,-27 L4.5,-20 L9,-24 L9,-16Z").style("fill", "var(--surface)").style("stroke", "var(--fg)").attr("stroke-width", 1);
   lab.filter((t) => t.i > 0).append("path").attr("d", "M-5,-14 L-5,-20 L-2.5,-17.5 L0,-21 L2.5,-17.5 L5,-20 L5,-14Z").style("fill", "var(--surface)").style("opacity", 0.9);
-  const name = (t: (typeof terr)[number]) => (t.source.startsWith("Oil") ? "Oil & other" : t.source);
   lab.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", 0).style("font-weight", 700).style("fill", "var(--fg)").style("font-size", (t) => `${t.room > 30 ? 15 : 12}px`).style("letter-spacing", "0.06em").text((t) => name(t).toUpperCase());
   lab.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", (t) => (t.room > 30 ? 16 : 13)).style("font-size", "11px").text((t) => f.short(t.share));
   // a compass rose

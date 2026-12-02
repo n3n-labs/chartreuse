@@ -18,7 +18,7 @@
   "motion": "The ring sweeps round, then the poultry slice slides out; switching years morphs the slices in place.",
   "sound": "A pop as the slice slides out, a chime on the year buttons, a whoosh while playing.",
   "tags": ["donut", "pie", "highlight", "part to whole", "food", "meat", "chicken", "then and now"],
-  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Global meat production by livestock type", "publisher": "Our World in Data (UN Food and Agriculture Organization)", "url": "https://ourworldindata.org/grapher/global-meat-production-by-livestock-type", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Other is game, horse and camel meat."
 }

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, fillRow } from "../../../lib/kit";
 
 type Node = { name?: string; months?: number[]; height?: number; children?: Node[] };
 const MON = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -8,7 +8,8 @@ const MON = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 const render: ChartRender = (ctx) => {
   const root = d3.hierarchy<Node>(ctx.data as Node);
   const leaves = root.leaves(), n = leaves.length;
-  const W = 600, T = 34, rowH = 19, H = T + n * rowH + 30, X0 = 14, X1 = 318, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide drawing with a narrower tree, a short axis note and the group count under the axis
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, T = 34, rowH = narrow ? fillRow(ctx, 340, n, T + 44, 19, 30) : 19, H = T + n * rowH + (narrow ? 44 : 30), X0 = narrow ? 8 : 14, X1 = narrow ? 108 : 318, g = ctx.svg(W, H);
   const hmax = root.data.height!, fm = num(ctx, "months"), noun = hint<string>(ctx, "noun") ?? "items", period = hint<string>(ctx, "period");
   // distances are in the months' own unit; the strips' colour turns at the hint "pivot" (15 °C in the example), else at the median
   const dist = (v: number) => (fm.word ? `${fm.short(v)} ${fm.word}` : fm.short(v)) + " apart";
@@ -20,13 +21,13 @@ const render: ChartRender = (ctx) => {
   root.eachAfter((nd) => { if (nd.children) (nd as any).y = d3.mean(nd.children, (c) => (c as any).y); });
   const Y = (nd: d3.HierarchyNode<Node>) => (nd as any).y as number;
   // distance axis
-  const ticks = x.ticks(5);
-  g.append("g").selectAll("line").data(ticks).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", T - 6).attr("y2", H - 26).style("stroke", "var(--grid)");
-  g.append("g").selectAll("text").data(ticks).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", H - 12).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => v);
-  g.append("text").attr("x", X1).attr("y", T - 14).attr("text-anchor", "end").style("font-size", "10.5px").text(`← less alike (${fm.unit ? fm.unit + " " : ""}apart, average linkage)`);
+  const ticks = x.ticks(narrow ? 3 : 5), AY = narrow ? H - 40 : H - 26;
+  g.append("g").selectAll("line").data(ticks).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", T - 6).attr("y2", AY).style("stroke", "var(--grid)");
+  g.append("g").selectAll("text").data(ticks).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", AY + 14).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => v);
+  g.append("text").attr("x", X1).attr("y", T - 14).attr("text-anchor", "end").style("font-size", "10.5px").text(narrow ? "← less alike" : `← less alike (${fm.unit ? fm.unit + " " : ""}apart, average linkage)`);
   // the month header over the strips
-  const SX = 452, cw = (W - SX - 4) / 12;
-  g.append("g").selectAll("text").data(MON).join("text").attr("class", "v").attr("x", (_m, i) => SX + i * cw + cw / 2).attr("y", T - 6).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text((m) => m);
+  const SX = narrow ? 214 : 452, cw = (W - SX - 4) / 12;
+  if (!narrow) g.append("g").selectAll("text").data(MON).join("text").attr("class", "v").attr("x", (_m, i) => SX + i * cw + cw / 2).attr("y", T - 6).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text((m) => m);
   // links as elbows
   const links = root.links();
   const link = g.append("g").style("fill", "none").selectAll("path").data(links).join("path")
@@ -44,15 +45,15 @@ const render: ChartRender = (ctx) => {
   g.append("text").attr("x", SX - 6).attr("y", T - 6).attr("text-anchor", "end").style("font-size", "9px").text("year");
   // clusters at a cut: every subtree whose own height is below the cut and whose parent's is above
   const cutFor = (k: number) => { const hs = root.descendants().filter((nd) => nd.children).map((nd) => nd.data.height!).sort((a, b) => b - a); return (hs[k - 2] + (hs[k - 1] ?? 0)) / 2; };
-  const cutLine = g.append("line").attr("y1", T - 6).attr("y2", H - 26).style("stroke", "var(--fg)").attr("stroke-dasharray", "4 4").style("opacity", 0);
-  const cutLab = g.append("text").attr("class", "v").attr("y", H - 30).style("font-size", "10px").style("fill", "var(--fg)");
+  const cutLine = g.append("line").attr("y1", T - 6).attr("y2", AY).style("stroke", "var(--fg)").attr("stroke-dasharray", "4 4").style("opacity", 0);
+  const cutLab = g.append("text").attr("class", "v").attr("y", narrow ? H - 4 : H - 30).style("font-size", "10px").style("fill", "var(--fg)");
   const colourBy = (k: number) => {
     const cut = cutFor(k), heads = root.descendants().filter((nd) => (nd.data.height ?? 0) < cut && (!nd.parent || nd.parent.data.height! >= cut));
     const of = new Map<d3.HierarchyNode<Node>, number>(); heads.sort((a, b) => Y(a) - Y(b)).forEach((h, i) => h.descendants().forEach((dd) => of.set(dd, i)));
     link.transition().duration(dur(ctx, 400)).style("stroke", (l) => (of.has(l.target) ? ctx.ink(of.get(l.target)! % 6) : "var(--muted)"));
     lname.transition().duration(dur(ctx, 400)).style("fill", (l) => ctx.ink(of.get(l)! % 6));
     cutLine.style("opacity", 0.7).transition().duration(dur(ctx, 400)).attr("x1", x(cut)).attr("x2", x(cut));
-    cutLab.attr("x", x(cut) + 4).text(`${k} groups`);
+    cutLab.attr("x", narrow ? X0 : x(cut) + 4).text(narrow ? `dashed line: ${k} groups` : `${k} groups`);
     return heads;
   };
   const members = (nd: d3.HierarchyNode<Node>) => nd.leaves().map((l) => l.data.name).join(", ");

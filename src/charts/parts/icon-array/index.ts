@@ -10,7 +10,8 @@ const FIG = "M0,-10a3.6,3.6 0 1,0 0.01,0Z M-6,10v-6.5a6,6 0 0 1 12,0v6.5Z";
 
 const render: ChartRender = (ctx) => {
   const { through, all, decades } = ctx.data as Data;
-  const W = 600, H = 330, cols = 10, sx = 26, sy = 29, gx = 22, gy = 30, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): the 100 figures on top of a 340-wide drawing, the number and the decade strip under them
+  const narrow = ctx.width < 520, oy = narrow ? 290 : 0, W = narrow ? 340 : 600, H = 330 + oy, cols = 10, sx = 26, sy = 29, gx = narrow ? 44 : 22, gy = narrow ? 8 : 30, g = ctx.svg(W, H);
   const per100 = (w: number, n: number) => (n ? Math.round((w / n) * 100) : 0);
   const f = num(ctx, "prizes"), of = f.word ? ` ${f.word}` : "", from = hint<number>(ctx, "from") ?? decades[0]?.decade, span = `${from} to ${through}`;
   // 100 figures in a 10 × 10 block, filled row by row from the top left
@@ -21,18 +22,18 @@ const render: ChartRender = (ctx) => {
   fig.style("fill", (c) => (c.k < n ? ctx.ink(0) : ctx.rest)).style("opacity", (c) => (c.k < n ? 1 : 0.6));
 
   // the number, big
-  const tx = 310;
-  const big = g.append("text").attr("class", "big").attr("x", tx).attr("y", 78).style("font-size", "56px").text(`${n}`);
-  const in100 = g.append("text").attr("class", "lab").attr("x", tx + 72).attr("y", 62).style("font-size", "16px").style("font-weight", 600).text(`in 100${of}`);
-  const what = g.append("text").attr("class", "lab").attr("x", tx + 72).attr("y", 80).style("fill", "var(--muted)").text(`went to women, ${label}`);
+  const tx = narrow ? 8 : 310;
+  const big = g.append("text").attr("class", "big").attr("x", tx).attr("y", oy + 78).style("font-size", "56px").text(`${n}`);
+  const in100 = g.append("text").attr("class", "lab").attr("x", tx + 72).attr("y", oy + 62).style("font-size", "16px").style("font-weight", 600).text(`in 100${of}`);
+  const what = g.append("text").attr("class", "lab").attr("x", tx + 72).attr("y", oy + 80).style("fill", "var(--muted)").text(`went to women, ${label}`);
 
   // decades as a strip of small columns: also the way to choose one
-  const bx = d3.scaleBand<number>().domain(decades.map((d) => d.decade)).range([tx, W - 8]).padding(0.22), by = d3.scaleLinear().domain([0, d3.max(decades, (d) => per100(d.women, d.prizes)) || 1]).nice().range([272, 140]);
+  const bx = d3.scaleBand<number>().domain(decades.map((d) => d.decade)).range([tx, W - 8]).padding(0.22), by = d3.scaleLinear().domain([0, d3.max(decades, (d) => per100(d.women, d.prizes)) || 1]).nice().range([oy + 272, oy + 140]);
   const col = g.append("g").selectAll("rect").data(decades).join("rect").attr("x", (d) => bx(d.decade)!).attr("width", bx.bandwidth()).attr("rx", 2)
     .attr("y", (d) => by(per100(d.women, d.prizes))).attr("height", (d) => by(0) - by(per100(d.women, d.prizes))).style("fill", ctx.rest);
-  g.append("g").selectAll("text").data(decades.filter((_d, i) => i % 3 === 0 || i === decades.length - 1)).join("text").attr("class", "v").attr("x", (d) => bx(d.decade)! + bx.bandwidth() / 2).attr("y", 288)
+  g.append("g").selectAll("text").data(decades.filter((_d, i) => i % 3 === 0 || i === decades.length - 1)).join("text").attr("class", "v").attr("x", (d) => bx(d.decade)! + bx.bandwidth() / 2).attr("y", oy + 288)
     .attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((d) => `${d.decade}s`);
-  g.append("text").attr("class", "lab").attr("x", tx).attr("y", 124).style("fill", "var(--muted)").text(`Women per 100${of}, by decade`);
+  g.append("text").attr("class", "lab").attr("x", tx).attr("y", oy + 124).style("fill", "var(--muted)").text(`Women per 100${of}, by decade`);
   const valTop = g.append("g").selectAll("text").data(decades).join("text").attr("class", "v").attr("x", (d) => bx(d.decade)! + bx.bandwidth() / 2).attr("y", (d) => by(per100(d.women, d.prizes)) - 4)
     .attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text((d) => per100(d.women, d.prizes));
 

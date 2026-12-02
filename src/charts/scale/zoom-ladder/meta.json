@@ -19,7 +19,7 @@
   "motion": "On arrival the view zooms out smoothly from a water molecule to the tallest-known human; every step after that is a continuous logarithmic zoom.",
   "sound": "A whoosh when you jump to a rung; a tick per step while playing; a soft pop on hover.",
   "tags": ["powers of ten", "orders of magnitude", "zoom", "log scale", "size", "distance", "space", "science"],
-  "mobile": "desktop", "mobileNote": "59 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
   "source": { "title": "Orders of magnitude (length)", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(length)", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
   "note": "Each thing is drawn as a circle as wide as its length, standing on a shared floor. Distances (Earth to the Sun, to Andromeda) are drawn the same way, as widths.",
   "reference": { "title": "Powers of Ten", "author": "Charles and Ray Eames", "url": "https://www.eamesoffice.com/the-work/powers-of-ten/" }

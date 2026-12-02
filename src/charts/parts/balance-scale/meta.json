@@ -19,7 +19,7 @@
   "motion": "The beam swings to its tilt with a springy overshoot whenever the year or place changes, the way a real scale settles.",
   "sound": "A whoosh as the scale first swings, a tick for each year while playing, a chime on a new place.",
   "tags": ["two parts", "balance", "tipping point", "energy", "electricity", "climate", "renewables"],
-  "mobile": "desktop", "mobileNote": "3 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Share of electricity production from fossil fuels; Share of electricity production from low-carbon sources", "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)", "url": "https://ourworldindata.org/grapher/share-electricity-low-carbon", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "The two shares can add to slightly under 100% where a little electricity comes from other sources. The tilt is capped at 20 degrees."
 }

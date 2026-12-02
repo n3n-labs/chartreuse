@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, fillH } from "../../../lib/kit";
 
 type Row = { class: string; sex: string; survived: number; died: number };
 const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t.fg).l < d3.lab(t.paper).l; const dark = fgDark ? "var(--fg)" : "var(--paper)", light = fgDark ? "var(--paper)" : "var(--fg)"; return d3.lab(t[`ink${i}`] || t.fg).l > 60 ? dark : light; };
@@ -11,7 +11,9 @@ const render: ChartRender = (ctx) => {
   const CLASSES = [...new Set(d.map((r) => r.class))], SEXES = [...new Set(d.map((r) => r.sex))];
   const gn = hint<Record<string, string>>(ctx, "groupNames") || {}, sn = hint<Record<string, string>>(ctx, "sexNames") || {};
   const NICE = (c: string) => gn[c] ?? c, SEX = (s: string) => sn[s] ?? s;
-  const W = 600, L = 40, R = W - 8, top = 34, ph = 250, gap = 6, H = top + ph + 64, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide drawing, the total on its own line, counts without their word, a taller plot when there is height
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, L = narrow ? 36 : 40, R = W - 8, top = narrow ? 52 : 34, gap = narrow ? 4 : 6;
+  const ph = narrow ? fillH(ctx, W, 250 + top + 64, 560) - top - 64 : 250, H = top + ph + 64, g = ctx.svg(W, H);
   let who = "All";
   const y = d3.scaleLinear().domain([0, 1]).range([top + ph, top]);
   type Col = { cls: string; i: number; surv: number; died: number; n: number; x0: number; x1: number };
@@ -26,7 +28,7 @@ const render: ChartRender = (ctx) => {
   g.append("g").selectAll("text").data([0, 0.25, 0.5, 0.75, 1]).join("text").attr("class", "v").attr("x", L - 6).attr("y", (t) => y(t) + 4).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text((t) => `${t * 100}%`);
   const key = g.append("g").attr("transform", `translate(${L},14)`);
   [["Survived", ctx.ink(0)], ["Died", ctx.rest]].forEach(([t, c], i) => { const k = key.append("g").attr("transform", `translate(${i * 100},0)`); k.append("rect").attr("width", 10).attr("height", 10).attr("rx", 3).attr("y", -9).style("fill", c); k.append("text").attr("class", "lab").attr("x", 15).text(t); });
-  const totalLab = key.append("text").attr("class", "lab").attr("x", R - L).attr("text-anchor", "end").style("fill", "var(--muted)");
+  const totalLab = key.append("text").attr("class", "lab").attr("x", narrow ? 0 : R - L).attr("y", narrow ? 20 : 0).attr("text-anchor", narrow ? "start" : "end").style("fill", "var(--muted)");
 
   const col = g.append("g").selectAll("g").data(cols).join("g");
   const surv = col.append("rect").attr("rx", 3).style("fill", ctx.ink(0));
@@ -42,11 +44,11 @@ const render: ChartRender = (ctx) => {
     T(surv.data(cols)).attr("x", (c: Col) => c.x0).attr("width", (c: Col) => Math.max(0, c.x1 - c.x0)).attr("y", (c: Col) => y(rate(c))).attr("height", (c: Col) => y(0) - y(rate(c)));
     T(died.data(cols)).attr("x", (c: Col) => c.x0).attr("width", (c: Col) => Math.max(0, c.x1 - c.x0)).attr("y", top).attr("height", (c: Col) => Math.max(0, y(rate(c)) - top - 2));
     T(pct.data(cols)).attr("x", (c: Col) => (c.x0 + c.x1) / 2).attr("y", (c: Col) => Math.min(top + ph - 10, y(rate(c)) + 26));
-    pct.text((c) => (c.x1 - c.x0 > 44 && rate(c) > 0.09 ? `${Math.round(rate(c) * 100)}%` : ""));
+    pct.text((c) => (c.x1 - c.x0 > (narrow ? 36 : 44) && rate(c) > 0.09 ? `${Math.round(rate(c) * 100)}%` : "")).style("font-size", narrow ? "16px" : "20px");
     T(name.data(cols)).attr("x", (c: Col) => Math.min(R - 30, (c.x0 + c.x1) / 2));
     name.text((c) => (c.x1 - c.x0 > 90 ? NICE(c.cls) : c.cls));
     T(cnt.data(cols)).attr("x", (c: Col) => Math.min(R - 30, (c.x0 + c.x1) / 2));
-    cnt.text((c) => f(c.n));
+    cnt.text((c) => (narrow ? f.short(c.n) : f(c.n)));
     const N = d3.sum(cols, (c) => c.n), S = d3.sum(cols, (c) => c.surv);
     totalLab.text(`${who === "All" ? "Everyone" : SEX(who)}: ${f.short(S)} of ${f.short(N)} survived (${Math.round((S / (N || 1)) * 100)}%)`);
   };

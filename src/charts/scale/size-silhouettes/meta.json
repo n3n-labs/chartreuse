@@ -22,7 +22,7 @@
   "motion": "The towers rise out of the ground one after another, tallest first.",
   "sound": "A soft pop as each tower rises and on hover, pitched by rank; a tick per tower while playing.",
   "tags": ["silhouettes", "to scale", "size comparison", "buildings", "skyscrapers", "cities", "architecture"],
-  "mobile": "desktop", "mobileNote": "18 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "List of tallest buildings", "publisher": "Wikipedia (from the Council on Tall Buildings and Urban Habitat)", "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
   "note": "The outlines are generic setback towers drawn by code; only the height and floor count carry data."
 }

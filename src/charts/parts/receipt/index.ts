@@ -6,7 +6,8 @@ type Row = { sector: string; tonnes: number; year: number };
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[], total = d3.sum(d, (r) => r.tonnes), year = d[0].year;
-  const W = 600, px = 104, pw = 392, lh = 25, head = 96, H = head + d.length * lh + 150, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): the receipt takes the full 340-wide drawing
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, px = narrow ? 4 : 104, pw = narrow ? 332 : 392, lh = 25, head = 96, H = head + d.length * lh + 150, g = ctx.svg(W, H);
   const f = num(ctx, "tonnes");
   // the example prints billions of tonnes with a "BN T CO₂e" column head; that only applies while the field is still tonnes
   const sc = f.unit === "tonnes" ? hint<number>(ctx, "scale") : undefined, col = sc ? hint<string>(ctx, "column") : undefined;

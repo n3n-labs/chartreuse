@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, clip, dur, num, hint } from "../../../lib/kit";
+import { bind, clip, dur, num, hint, fillH } from "../../../lib/kit";
 
 type Country = { name: string; mix: Record<string, number> };
 type Data = { year: number; continents: { name: string; children: Country[] }[] };
@@ -11,12 +11,13 @@ const render: ChartRender = (ctx) => {
   const { year, continents } = ctx.data as Data;
   // the parts of each mix, in the order the data gives them (ink order; past six they share the rest colour)
   const SRC = [...new Set(continents.flatMap((c) => c.children.flatMap((k) => Object.keys(k.mix))))], f = num(ctx, "mix");
-  const W = 600, top = 26, PH = 420, H = top + PH, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): two levels at a time on a 340-wide drawing (tap a box to drill in, tap again to go back up), taller when there is height
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, top = 26, PH = narrow ? fillH(ctx, W, 520, 700) - top : 420, H = top + PH, g = ctx.svg(W, H), cols = narrow ? 2 : 4;
   const heads = String(hint<string>(ctx, "heads") ?? "All; Group; Item; Part").split(";").map((x) => x.trim());
   const tree = { name: heads[0], children: continents.map((c) => ({ name: c.name, children: c.children.map((k) => ({ name: k.name, children: SRC.map((s) => ({ name: s, v: k.mix[s] ?? 0 })) })) })) };
   const root = d3.partition<any>().size([PH, 4])(  /* no padding: it would also eat the 1-unit column width; gaps come from the -2/-1 below */ d3.hierarchy<any>(tree).sum((d: any) => d.v || 0).sort((a, b) => (b.depth === 3 ? 0 : (b.value || 0) - (a.value || 0)))) as N;
   const total = root.value!;
-  const colW = W / 4;
+  const colW = W / cols;
   // columns header
   const head = g.append("g").selectAll("text").data(heads).join("text").attr("class", "v").attr("y", 14).style("font-size", "10px").style("fill", "var(--muted)").style("letter-spacing", "0.08em").text((h) => h.toUpperCase());
   const si = (n: N) => SRC.indexOf(n.data.name);
@@ -35,7 +36,8 @@ const render: ChartRender = (ctx) => {
     .text((d) => clip(d.data.name, 20));
   const val = cell.append("text").attr("class", "v").attr("x", 6).attr("y", 27).style("font-size", "10px").style("pointer-events", "none").style("fill", txtCol)
     .text((d) => clip(f(d.value!), 22));
-  const show = () => { name.style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 15 && d.t!.y0 >= 0 ? 1 : 0)); val.style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 30 && d.t!.y0 >= 0 ? 1 : 0)); };
+  const inView = (d: N) => d.t!.y0 >= 0 && d.t!.y0 < W - 1 && (!narrow || d.t!.x1 - d.t!.x0 > 22); // phones: names only in boxes tall enough
+  const show = () => { name.style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 15 && inView(d) ? 1 : 0)); val.style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 30 && inView(d) ? 1 : 0)); };
   show();
 
   const zoom = (p: N) => {
@@ -43,12 +45,12 @@ const render: ChartRender = (ctx) => {
     const t = g.transition().duration(dur(ctx, 750)).ease(d3.easeCubicInOut);
     cell.transition(t as any).attr("transform", (d) => `translate(${d.t!.y0},${d.t!.x0})`);
     rect.transition(t as any).attr("height", (d) => Math.max(0, d.t!.x1 - d.t!.x0 - 1));
-    name.transition(t as any).style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 15 && d.t!.y0 >= 0 ? 1 : 0));
-    val.transition(t as any).style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 30 && d.t!.y0 >= 0 ? 1 : 0));
-    head.text((h, i) => (heads[i + focus.depth] || "").toUpperCase()).attr("x", (_h, i) => i * colW + 6).style("opacity", (_h, i) => (i + focus.depth < 4 ? 1 : 0));
+    name.transition(t as any).style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 15 && inView(d) ? 1 : 0));
+    val.transition(t as any).style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 30 && inView(d) ? 1 : 0));
+    head.text((h, i) => (heads[i + focus.depth] || "").toUpperCase()).attr("x", (_h, i) => i * colW + 6).style("opacity", (_h, i) => (i + focus.depth < 4 && i < cols ? 1 : 0));
     ctx.sound.whoosh();
   };
-  head.attr("x", (_h, i) => i * colW + 6);
+  head.attr("x", (_h, i) => i * colW + 6).style("opacity", (_h, i) => (i < cols ? 1 : 0));
   const info = (d: N) => { const parent = d.parent as N | null; return { label: d.depth === 3 ? `${d.parent!.data.name}: ${d.data.name}` : d.data.name, value: f(d.value!), note: `${((d.value! / total) * 100).toFixed(1)}% of the total${parent && parent.depth > 0 ? ` · ${((d.value! / parent.value!) * 100).toFixed(0)}% of ${parent.data.name}'s` : ""}, ${year}` }; };
   bind(ctx, cell, info, (d) => (d.depth === 3 ? Math.min(5, si(d)) : d.depth));
   cell.on("click.zoom", (_e, d) => zoom(d.depth === 3 ? (d.parent as N) : d));
@@ -58,8 +60,8 @@ const render: ChartRender = (ctx) => {
   ctx.onEnter(() => {
     // columns slide in from the left, one level at a time
     rect.attr("width", 0).transition().duration(dur(ctx, 500)).delay((d) => d.depth * 260).ease(d3.easeCubicOut).attr("width", (d) => Math.max(0, d.t!.y1 - d.t!.y0 - 2)).on("start", (d, i) => { if (i === 0 || d.depth === 0) ctx.sound.tick(); });
-    name.style("opacity", 0).transition().delay((d) => dur(ctx, d.depth * 260 + 400)).duration(dur(ctx, 250)).style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 15 ? 1 : 0));
-    val.style("opacity", 0).transition().delay((d) => dur(ctx, d.depth * 260 + 400)).duration(dur(ctx, 250)).style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 30 ? 1 : 0));
+    name.style("opacity", 0).transition().delay((d) => dur(ctx, d.depth * 260 + 400)).duration(dur(ctx, 250)).style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 15 && inView(d) ? 1 : 0));
+    val.style("opacity", 0).transition().delay((d) => dur(ctx, d.depth * 260 + 400)).duration(dur(ctx, 250)).style("opacity", (d) => (d.t!.x1 - d.t!.x0 > 30 && inView(d) ? 1 : 0));
   });
 };
 export default render;

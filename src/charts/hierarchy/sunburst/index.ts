@@ -12,7 +12,8 @@ const render: ChartRender = (ctx) => {
   const { year, countries } = ctx.data as Data;
   // the inner ring's groups in the order the data gives them, in ink order
   const CONT = [...new Set(countries.map((r) => r.continent))], f = num(ctx, "km2"), rootName = hint<string>(ctx, "rootName") ?? "All";
-  const W = 600, H = 460, cx = 300, cy = 232, ring = 72, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide sunburst, labels only on wider arcs; tap a ring to zoom in a level, the centre to go back
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, ring = narrow ? 55 : 72, H = narrow ? 6 * ring + 12 : 460, cx = W / 2, cy = narrow ? H / 2 : 232, g = ctx.svg(W, H);
   const tree = { name: rootName, children: CONT.map((c) => ({ name: c, children: countries.filter((r) => r.continent === c).map((r) => ({ name: r.country, km2: r.km2 })) })) };
   const root = d3.partition<any>().size([2 * Math.PI, 3])(d3.hierarchy<any>(tree).sum((d: any) => d.km2 || 0).sort((a, b) => (b.value || 0) - (a.value || 0))) as P;
   const total = root.value!;
@@ -21,7 +22,7 @@ const render: ChartRender = (ctx) => {
   const arc = d3.arc<Box>().startAngle((b) => b.x0).endAngle((b) => b.x1).padAngle((b) => Math.min((b.x1 - b.x0) / 2, 0.006)).padRadius(ring * 1.5)
     .innerRadius((b) => b.y0 * ring).outerRadius((b) => Math.max(b.y0 * ring, b.y1 * ring - 2)).cornerRadius(3);
   const visible = (b: Box) => b.y1 <= 3 && b.y0 >= 1 && b.x1 > b.x0;
-  const labelOn = (b: Box) => b.y1 <= 3 && b.y0 >= 1 && (b.y1 - b.y0) * (b.x1 - b.x0) > 0.05;
+  const labelOn = (b: Box) => b.y1 <= 3 && b.y0 >= 1 && (b.y1 - b.y0) * (b.x1 - b.x0) > (narrow ? 0.1 : 0.05) && (!narrow || (b.x1 - b.x0) * (b.y0 + 0.15) * ring >= 21);
   const labelT = (b: Box) => { const x = (((b.x0 + b.x1) / 2) * 180) / Math.PI, y = ((b.y0 + b.y1) / 2) * ring; return `rotate(${x - 90}) translate(${y},0) rotate(${x < 180 ? 0 : 180})`; };
 
   const G = g.append("g").attr("transform", `translate(${cx},${cy})`);
@@ -30,7 +31,7 @@ const render: ChartRender = (ctx) => {
     .attr("pointer-events", (n) => (visible(n.cur!) ? "auto" : "none")).style("opacity", (n) => (visible(n.cur!) ? 1 : 0)).attr("d", (n) => arc(n.cur!));
   const label = G.append("g").attr("pointer-events", "none").attr("text-anchor", "middle").selectAll("text").data(nodes).join("text").attr("class", "lab").attr("dy", "0.35em")
     .style("font-size", (n) => (n.depth === 1 ? "11px" : "10px")).style("font-weight", (n) => (n.depth === 1 ? 700 : 500)).style("fill", (n) => onInk(ctx, Math.min(5, ci(n))))
-    .style("opacity", (n) => (labelOn(n.cur!) ? 1 : 0)).attr("transform", (n) => labelT(n.cur!)).text((n) => clip(n.data.name, n.depth === 1 ? 12 : 12));
+    .style("opacity", (n) => (labelOn(n.cur!) ? 1 : 0)).attr("transform", (n) => labelT(n.cur!)).text((n) => (narrow ? (n.data.name.length <= 10 ? n.data.name : "") : clip(n.data.name, 12))); // phones: whole names only
   // the centre: what is in focus, and the way back out
   const hub = G.append("circle").attr("r", ring - 4).style("fill", "var(--surface)").style("cursor", "pointer");
   const hubBig = G.append("text").attr("class", "big").attr("text-anchor", "middle").attr("y", 4).style("font-size", "21px").style("pointer-events", "none");
@@ -39,7 +40,7 @@ const render: ChartRender = (ctx) => {
   const hubB = G.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", 44).style("fill", "var(--muted)").style("font-size", "10px").style("pointer-events", "none");
   let focusN: P = root;
   const hubText = (n: P) => { const big = f.short(n.value!);
-    hubT.text(n.depth ? n.data.name : hint<string>(ctx, "hubTitle") ?? rootName); hubBig.text(big).style("font-size", `${Math.min(21, 118 / (big.length * 0.6))}px`);
+    hubT.text(n.depth ? n.data.name : hint<string>(ctx, "hubTitle") ?? rootName); hubBig.text(big).style("font-size", `${Math.min(21, (narrow ? 92 : 118) / (big.length * 0.6))}px`);
     hubS.text(n.depth ? `${f.word ? f.word + ", " : ""}${((n.value! / total) * 100).toFixed(1)}% of all` : `${f.word ? f.word + " " : ""}in ${year}`); hubB.text(n.depth ? "tap here: back" : "tap a ring to zoom"); };
   hubText(root);
 
