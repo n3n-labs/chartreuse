@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor, hint } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
 
 type Row = { country: string; y2010: number; latest: number; latestYear: number };
 
@@ -21,7 +21,8 @@ const render: ChartRender = (ctx) => {
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
   const d = ctx.data as Row[];
   const yr = d[0].latestYear;
-  const W = narrow ? 340 : 600, H = 440, top = 44, bot = H - 20, xa = 190, xb = 410, g = ctx.svg(W, H);
+  // phones: the 2010 column carries values only and names sit on the right, so the slopes keep most of the width
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 480, 760) : 440, top = 44, bot = H - 20, xa = narrow ? 50 : 190, xb = narrow ? 200 : 410, g = ctx.svg(W, H), gap = narrow ? 16 : 13;
   const f = num(ctx, "latest"), pct = f.format === "percent";
   const y = d3.scaleLinear().domain(domainFor(ctx, d.flatMap((r) => [r.y2010, r.latest]), "latest", { whole: true })).range([bot, top]);
   const focus = hint<string>(ctx, "focus");
@@ -33,8 +34,8 @@ const render: ChartRender = (ctx) => {
     g.append("line").attr("x1", x).attr("x2", x).attr("y1", top - 6).attr("y2", bot).style("stroke", "var(--grid)").attr("stroke-width", 1.5);
     g.append("text").attr("class", "v").attr("x", x).attr("y", top - 18).attr("text-anchor", "middle").style("font-size", "13px").style("font-weight", 700).text(t);
   });
-  y.ticks(2).forEach((t) => g.append("text").attr("class", "v").attr("x", (xa + xb) / 2).attr("y", y(t) + 3).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text(f.short(t)));
-  const ly = dodge(d.map((r) => y(r.y2010)), 13, top, bot), ry = dodge(d.map((r) => y(r.latest)), 13, top, bot);
+  if (!narrow) y.ticks(2).forEach((t) => g.append("text").attr("class", "v").attr("x", (xa + xb) / 2).attr("y", y(t) + 3).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text(f.short(t)));
+  const ly = dodge(d.map((r) => y(r.y2010)), gap, top, bot), ry = dodge(d.map((r) => y(r.latest)), gap, top, bot);
   // draw grey lines first, the highlighted ones on top
   const order = d.slice().sort((a, b) => (hl(a) || world(a) ? 1 : 0) - (hl(b) || world(b) ? 1 : 0));
   const item = g.selectAll("g.s").data(order).join("g").attr("class", "s");
@@ -44,7 +45,7 @@ const render: ChartRender = (ctx) => {
   const end = item.append("circle").attr("cx", xb).attr("cy", (r) => y(r.latest)).attr("r", 4.5).style("fill", colour);
   const strong = (r: Row) => (hl(r) || world(r) ? "var(--fg)" : null);
   item.append("text").attr("class", "lab").attr("x", xa - 10).attr("y", (r) => ly[d.indexOf(r)] + 4).attr("text-anchor", "end").style("font-size", "11px").style("fill", strong).style("font-weight", (r) => (hl(r) || world(r) ? 700 : 400))
-    .text((r) => `${r.country} ${f.short(pct ? Math.round(r.y2010) : r.y2010)}`);
+    .text((r) => `${narrow ? "" : r.country + " "}${f.short(pct ? Math.round(r.y2010) : r.y2010)}`);
   const rl = item.append("text").attr("class", "lab").attr("x", xb + 10).attr("y", (r) => ry[d.indexOf(r)] + 4).style("font-size", "11px").style("fill", strong).style("font-weight", (r) => (hl(r) || world(r) ? 700 : 400))
     .text((r) => `${f.short(pct ? Math.round(r.latest) : r.latest)} ${r.country}`);
   // fat invisible hit lines

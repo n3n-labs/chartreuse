@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, fillRow } from "../../../lib/kit";
 
 type C = { country: string; total: number; perPerson: number };
 
@@ -10,16 +10,18 @@ const render: ChartRender = (ctx) => {
   // rows to colour (four named emitters in the example) come from meta.hints; without it, the four largest totals
   const KEY = hint<string[]>(ctx, "highlight") ?? d.slice().sort((a, b) => b.total - a.total).slice(0, 4).map((c) => c.country);
   const ft = num(ctx, "total"), fp = num(ctx, "perPerson"), unitOf = (f: typeof ft) => (f.word ? `, ${f.word}` : "");
-  const W = 600, RH = 30, T = 44, L = 120, R = 70, H = T + d.length * RH + 12, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): each name above its bar so bars get the full width; rows fill the height
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, T = 44, RH = narrow ? fillRow(ctx, W, d.length, T + 12, 38, 70) : 30, L = narrow ? 2 : 120, R = narrow ? 56 : 70, H = T + d.length * RH + 12, g = ctx.svg(W, H);
+  const NH = narrow ? 17 : 0, by = narrow ? NH + 1 : 5, bh = narrow ? RH - NH - 6 : RH - 10, vy = narrow ? by + bh / 2 + 4 : RH / 2 + 4;
   const x = d3.scaleLinear().range([L, W - R]);
   const colour = (c: C) => (KEY.includes(c.country) ? ctx.ink(KEY.indexOf(c.country)) : ctx.rest);
   const head = g.append("text").attr("class", "lab").attr("x", L).attr("y", 18).style("font-size", "13px").style("font-weight", 600).style("fill", "var(--fg)");
   const ref = g.append("g"); const refL = ref.append("line").attr("y1", T - 8).attr("y2", H - 8).style("stroke", "var(--fg)").attr("stroke-dasharray", "3 3").style("opacity", 0.6);
   const refT = ref.append("text").attr("class", "v").attr("y", T - 12).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)");
   const row = g.selectAll("g.r").data(d, (c: any) => c.country).join("g").attr("class", "r");
-  row.append("text").attr("class", "lab").attr("x", L - 8).attr("y", RH / 2 + 4).attr("text-anchor", "end").style("font-size", "12px").style("font-weight", (c) => (KEY.includes(c.country) ? 700 : 400)).text((c) => c.country);
-  const bar = row.append("rect").attr("x", L).attr("y", 5).attr("height", RH - 10).attr("rx", 4).style("fill", colour);
-  const val = row.append("text").attr("class", "v").attr("y", RH / 2 + 4).style("font-size", "11px");
+  row.append("text").attr("class", "lab").attr("x", narrow ? L : L - 8).attr("y", narrow ? 13 : RH / 2 + 4).attr("text-anchor", narrow ? "start" : "end").style("font-size", "12px").style("font-weight", (c) => (KEY.includes(c.country) ? 700 : 400)).text((c) => c.country);
+  const bar = row.append("rect").attr("x", L).attr("y", by).attr("height", bh).attr("rx", 4).style("fill", colour);
+  const val = row.append("text").attr("class", "v").attr("y", vy).style("font-size", "11px");
   bind(ctx, row, (c) => ({ label: c.country, value: ft(c.total), note: `${fp(c.perPerson)} per person` }), (c) => d.indexOf(c));
   let mode: "total" | "per" = "total";
   const set = (m: typeof mode, t: number) => {

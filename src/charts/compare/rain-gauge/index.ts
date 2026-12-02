@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor } from "../../../lib/kit";
+import { bind, dur, num, domainFor, fillH } from "../../../lib/kit";
 
 type Row = { country: string; mm: number; year: number };
 
@@ -8,12 +8,14 @@ const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ M
 
 const render: ChartRender = (ctx) => {
   const D = (ctx.data as Row[]).slice().sort((a, b) => b.mm - a.mm);
-  const top = 118, bottom = 368, cloudY = 66;
+  // phones (docs/mobile.md): the gauges in two rows on a 340-wide drawing so names fit under them, the height filled
+  const narrow = ctx.width < 520, H = narrow ? fillH(ctx, 340, 600, 900) : 450, top = 118, bottom = narrow ? top + (H - 240) / 2 : 368, cloudY = 66;
   const f = num(ctx, "mm"), dom = domainFor(ctx, D.map((d) => d.mm), "mm");
   const y = d3.scaleLinear().domain(dom).range([bottom, top]), tks = y.ticks(7);
   // the scale's labels set the left margin (44 in the example), so long numbers stay inside
-  const W = 600, left = Math.max(44, 14 + 6.2 * d3.max(tks, (v) => f.short(v).length)!), H = 450, step = (W - left) / D.length, cw = Math.min(38, step - 4);
-  const cx = (i: number) => left + i * step + step / 2;
+  const W = narrow ? 340 : 600, left = Math.max(44, 14 + (narrow ? 7 : 6.2) * d3.max(tks, (v) => f.short(v).length)!), per = narrow ? Math.ceil(D.length / 2) : D.length;
+  const step = (W - left) / per, cw = Math.min(38, step - 4), rowOff = bottom - top + 74;
+  const cx = (i: number) => left + (i % per) * step + step / 2, off = (i: number) => Math.floor(i / per) * rowOff;
   const g = ctx.svg(W, H), rand = rng(9), driest = D[D.length - 1], wettest = D[0];
 
   // a cloud bank across the top, drawn from overlapping circles
@@ -25,9 +27,9 @@ const render: ChartRender = (ctx) => {
   if (D[0].year) g.append("text").attr("class", "v").attr("x", W).attr("y", 16).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text(String(D[0].year));
 
   // scale at the left
-  tks.forEach((v) => { g.append("text").attr("class", "v").attr("x", left - 8).attr("y", y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(f.short(v)); });
+  [0, ...(narrow ? [rowOff] : [])].forEach((o) => tks.forEach((v) => { g.append("text").attr("class", "v").attr("x", left - 8).attr("y", y(v) + 3 + o).attr("text-anchor", "end").style("font-size", narrow ? "11px" : "10px").style("fill", "var(--muted)").text(f.short(v)); }));
 
-  const cyl = g.selectAll("g.c").data(D).join("g").attr("class", "c").attr("transform", (_d, i) => `translate(${cx(i)},0)`);
+  const cyl = g.selectAll("g.c").data(D).join("g").attr("class", "c").attr("transform", (_d, i) => `translate(${cx(i)},${off(i)})`);
   const water = cyl.append("rect").attr("x", -cw / 2 + 2).attr("width", cw - 4).attr("y", (d) => y(d.mm)).attr("height", (d) => bottom - y(d.mm)).style("fill", ctx.ink(0)).style("opacity", 0.55);
   const surf = cyl.append("ellipse").attr("rx", cw / 2 - 2).attr("ry", 3).attr("cy", (d) => y(d.mm)).style("fill", ctx.ink(0)).style("opacity", 0.9);
   // glass, graduations, base
@@ -52,9 +54,9 @@ const render: ChartRender = (ctx) => {
       const u = Math.min(1, (now - t0) / T), e = d3.easeCubicInOut(u), dt = Math.min(50, now - last); last = now;
       const lvl = (d: Row) => y(d.mm * e);
       water.attr("y", lvl).attr("height", (d) => bottom - lvl(d)); surf.attr("cy", lvl);
-      if (u < 0.92) D.forEach((d, i) => { acc[i] += Math.max(0.45, (d.mm / wettest.mm) * 28) * (dt / 1000); while (acc[i] >= 1) { acc[i] -= 1; drops.push({ i, x: cx(i) + (rand() - 0.5) * (cw - 12), y: cloudY + 8, v: 0.25 + rand() * 0.1 }); } });
+      if (u < 0.92) D.forEach((d, i) => { acc[i] += Math.max(0.45, (d.mm / wettest.mm) * 28) * (dt / 1000); while (acc[i] >= 1) { acc[i] -= 1; drops.push({ i, x: cx(i) + (rand() - 0.5) * (cw - 12), y: (off(i) ? off(i) + top - 30 : cloudY + 8), v: 0.25 + rand() * 0.1 }); } });
       let p = "";
-      for (let k = drops.length - 1; k >= 0; k--) { const q = drops[k]; q.y += q.v * dt; const stop = lvl(D[q.i]); if (q.y >= stop) { drops.splice(k, 1); continue; } p += `M${q.x.toFixed(1)},${q.y.toFixed(1)}l0,${-7}`; }
+      for (let k = drops.length - 1; k >= 0; k--) { const q = drops[k]; q.y += q.v * dt; const stop = lvl(D[q.i]) + off(q.i); if (q.y >= stop) { drops.splice(k, 1); continue; } p += `M${q.x.toFixed(1)},${q.y.toFixed(1)}l0,${-7}`; }
       rainPath.attr("d", p || null);
       if (u >= 1 && !drops.length) { val.transition().duration(300).style("opacity", 1); ctx.sound.chime(); return; }
       raf = requestAnimationFrame(frame);

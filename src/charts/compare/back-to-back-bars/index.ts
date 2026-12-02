@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num, fillRow } from "../../../lib/kit";
 
 type Row = { age: string; men: number; women: number };
 type Data = Record<string, Row[]>;
@@ -10,16 +10,18 @@ const render: ChartRender = (ctx) => {
   const names = Object.keys(data), f = num(ctx, "men");
   let cur = names[0];
   const ages = data[cur].map((r) => r.age);
-  const RH = 19, top = 40, mid = 300, gapW = 25, W = 600, H = top + ages.length * RH + 30, g = ctx.svg(W, H);
-  const span = mid - gapW - 30;
+  // phones (docs/mobile.md): a 340-wide drawing, the place name above the Men / Women heads, one guide a side, rows fill the height
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, top = narrow ? 56 : 40, RH = narrow ? fillRow(ctx, W, ages.length, top + 30, 17, 34) : 19;
+  const mid = W / 2, gapW = narrow ? 20 : 25, H = top + ages.length * RH + 30, g = ctx.svg(W, H);
+  const span = mid - gapW - (narrow ? 8 : 30);
   const x = d3.scaleLinear().range([0, span]);
   const yOf = (i: number) => top + (ages.length - 1 - i) * RH; // oldest at the top
-  g.append("text").attr("class", "lab").attr("x", mid - gapW).attr("y", 18).attr("text-anchor", "end").style("font-size", "13px").style("font-weight", 700).style("fill", ctx.ink(0)).text("Men");
-  g.append("text").attr("class", "lab").attr("x", mid + gapW).attr("y", 18).style("font-size", "13px").style("font-weight", 700).style("fill", ctx.ink(1)).text("Women");
+  g.append("text").attr("class", "lab").attr("x", mid - gapW).attr("y", narrow ? 46 : 18).attr("text-anchor", "end").style("font-size", "13px").style("font-weight", 700).style("fill", ctx.ink(0)).text("Men");
+  g.append("text").attr("class", "lab").attr("x", mid + gapW).attr("y", narrow ? 46 : 18).style("font-size", "13px").style("font-weight", 700).style("fill", ctx.ink(1)).text("Women");
   const title = g.append("text").attr("class", "big").attr("x", 8).attr("y", 26).style("font-size", "22px");
   const axis = g.append("g");
   // age labels in the spine
-  ages.forEach((a, i) => g.append("text").attr("class", "v").attr("x", mid).attr("y", yOf(i) + RH / 2 + 3).attr("text-anchor", "middle").style("font-size", "9.5px").style("fill", "var(--muted)").text(a));
+  ages.forEach((a, i) => g.append("text").attr("class", "v").attr("x", mid).attr("y", yOf(i) + RH / 2 + 3).attr("text-anchor", "middle").style("font-size", narrow ? "11px" : "9.5px").style("fill", "var(--muted)").text(a));
   const row = g.selectAll("g.r").data(ages).join("g").attr("class", "r").attr("transform", (_a, i) => `translate(0,${yOf(i)})`);
   row.append("rect").attr("x", 0).attr("width", W).attr("height", RH).style("fill", "transparent");
   const men = row.append("rect").attr("y", 1.5).attr("height", RH - 3).attr("rx", 2).style("fill", ctx.ink(0));
@@ -33,7 +35,7 @@ const render: ChartRender = (ctx) => {
     tr(women).attr("width", (_a: string, i: number) => x(rs[i].women));
     title.text(cur);
     axis.selectAll("*").remove();
-    const ticks = x.ticks(3).filter((t) => t > 0);
+    const all = x.ticks(3).filter((t) => t > 0), ticks = narrow ? [all.reduce((a, t) => (Math.abs(t - x.domain()[1] / 2) < Math.abs(a - x.domain()[1] / 2) ? t : a), all[0])] : all;
     ticks.forEach((t) => [mid - gapW - x(t), mid + gapW + x(t)].forEach((px) => {
       axis.append("line").attr("x1", px).attr("x2", px).attr("y1", top).attr("y2", H - 24).style("stroke", "var(--grid)").attr("stroke-dasharray", "2 4");
       axis.append("text").attr("class", "v").attr("x", px).attr("y", H - 10).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(f.short(t));

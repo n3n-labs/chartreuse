@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num, fillRow } from "../../../lib/kit";
 
 type Row = { region: string; y2013: number; y2023: number };
 type Step = { name: string[]; kind: "total" | "step"; from: number; to: number; row?: Row };
@@ -19,7 +19,11 @@ const render: ChartRender = (ctx) => {
   let run = world.y2013;
   parts.forEach((r) => { const ch = r.y2023 - r.y2013; steps.push({ name: LINES[r.region] ?? [r.region], kind: "step", from: run, to: run + ch, row: r }); run += ch; });
   steps.push({ name: ["World", "2023"], kind: "total", from: 0, to: world.y2023 });
-  const W = ctx.width < 520 ? 340 : 600, // phones (docs/mobile.md): a 340-wide drawing
+  const growth = world.y2023 - world.y2013;
+  const per100 = (v: number) => (growth ? `${Math.round((v / growth) * 100)} in every 100 of the world's change` : undefined);
+  const info = (s: Step) => (s.kind === "total" ? { label: s.name.join(" "), value: f(s.to) } : { label: s.row!.region, value: full(s.to - s.from), note: per100(s.to - s.from) });
+  if (ctx.width < 520) return phone(ctx, steps, info, bn, mn, growth, parts);
+  const W = 600,
     H = 360, L = 48, R = 8, top = 30, base = H - 52, g = ctx.svg(W, H);
   const x = d3.scaleBand<number>().domain(d3.range(steps.length)).range([L, W - R]).padding(0.26);
   // the axis starts just below the lowest running total so the steps are visible (7 billion in the example); the zig-zag on the totals says so
@@ -47,9 +51,6 @@ const render: ChartRender = (ctx) => {
     .style("font-size", "11px").style("font-weight", (s) => (s.kind === "total" ? 700 : 500)).text((s) => (s.kind === "total" ? bn(s.to) : mn(s.to - s.from)));
   const lab = col.append("text").attr("class", "lab").attr("x", x.bandwidth() / 2).attr("y", base + 16).attr("text-anchor", "middle").style("font-size", "11px").style("font-weight", (s) => (s.kind === "total" ? 700 : 400));
   lab.selectAll("tspan").data((s) => s.name).join("tspan").attr("x", x.bandwidth() / 2).attr("dy", (_t, i) => (i ? 13 : 0)).text((t) => t);
-  const growth = world.y2023 - world.y2013;
-  const per100 = (v: number) => (growth ? `${Math.round((v / growth) * 100)} in every 100 of the world's change` : undefined);
-  const info = (s: Step) => (s.kind === "total" ? { label: s.name.join(" "), value: f(s.to) } : { label: s.row!.region, value: full(s.to - s.from), note: per100(s.to - s.from) });
   bind(ctx, col, info, (s) => steps.indexOf(s));
   col.on("pointerenter.f", function () { col.style("opacity", 0.35); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => col.style("opacity", 1));
   ctx.play(steps.length, (i) => { col.style("opacity", (_s, j) => (j <= i ? 1 : 0.15)); ctx.detail(info(steps[i])); }, steps.map((s) => s.name.join(" ")));
@@ -64,4 +65,41 @@ const render: ChartRender = (ctx) => {
     conn.style("opacity", 0).transition().delay(steps.length * gap).duration(300).style("opacity", 1);
   });
 };
+
+// phones (docs/mobile.md): the waterfall runs top to bottom, one row per step, the name above its bar and the change at
+// its end; rows fill the height they are given
+function phone(ctx: Parameters<ChartRender>[0], steps: Step[], info: (s: Step) => { label: string; value: string; note?: string }, bn: (v: number) => string, mn: (v: number) => string, growth: number, parts: Row[]) {
+  const W = 340, top = 6, RH = fillRow(ctx, W, steps.length, top + 30, 40, 84), H = top + steps.length * RH + 26, L = 4, R = 52, g = ctx.svg(W, H);
+  const ends = steps.flatMap((s) => (s.kind === "total" ? [s.to] : [s.from, s.to])), vlo = d3.min(ends)!, vhi = d3.max(ends)!, pad = (vhi - vlo || Math.abs(vhi) || 1) * 0.25;
+  const x = d3.scaleLinear().domain([Math.max(0, vlo - pad), vhi + pad * 0.2]).nice().range([L, W - R]), broken = x.domain()[0] > 0;
+  const bh = Math.min(RH * 0.5, RH - 20), by = RH - bh - 3;
+  x.ticks(3).forEach((t) => {
+    g.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", top).attr("y2", H - 22).style("stroke", "var(--grid)").attr("stroke-dasharray", "2 4");
+    g.append("text").attr("class", "v").attr("x", x(t)).attr("y", H - 6).attr("text-anchor", x(t) < L + 16 ? "start" : "middle").style("font-size", "11px").style("fill", "var(--muted)").text(bn(t));
+  });
+  const a = (s: Step) => (s.kind === "total" ? x.range()[0] : x(Math.min(s.from, s.to))), b = (s: Step) => (s.kind === "total" ? x(s.to) : x(Math.max(s.from, s.to)));
+  const fill = (s: Step) => (s.kind === "total" ? "var(--fg)" : s.to >= s.from ? ctx.ink(2) : ctx.ink(1));
+  // dashed connectors from each bar's end down to the next bar
+  const conn = g.append("g");
+  steps.slice(0, -1).forEach((s, i) => conn.append("line").attr("x1", x(s.to)).attr("x2", x(s.to)).attr("y1", top + i * RH + by + bh).attr("y2", top + (i + 1) * RH + by).style("stroke", "var(--muted)").attr("stroke-dasharray", "2 2"));
+  const row = g.selectAll("g.r").data(steps).join("g").attr("class", "r").attr("transform", (_s, i) => `translate(0,${top + i * RH})`);
+  row.append("rect").attr("x", 0).attr("width", W).attr("height", RH).style("fill", "transparent");
+  row.append("text").attr("class", "lab").attr("x", L).attr("y", by - 5).style("font-size", "12px").style("font-weight", (s) => (s.kind === "total" ? 700 : 400)).text((s) => s.row?.region ?? s.name.join(" "));
+  const bar = row.append("rect").attr("y", by).attr("height", bh).attr("rx", 2).style("fill", fill).style("opacity", (s) => (s.kind === "total" ? 0.85 : 1)).attr("x", a).attr("width", (s) => Math.max(1.5, b(s) - a(s)));
+  // the axis starts above zero: a zig-zag on the totals says so
+  row.filter((s) => broken && s.kind === "total").append("path").attr("d", `M${L + 8},${by - 1} l-4,${bh / 4} l4,${bh / 4} l-4,${bh / 4} l4,${bh / 4 + 1}`).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 3);
+  const val = row.append("text").attr("class", "v").attr("x", (s) => b(s) + 5).attr("y", by + bh / 2 + 4).style("font-size", "12px").style("font-weight", (s) => (s.kind === "total" ? 700 : 500)).text((s) => (s.kind === "total" ? bn(s.to) : mn(s.to - s.from)));
+  bind(ctx, row, info, (s) => steps.indexOf(s));
+  row.on("pointerenter.f", function () { row.style("opacity", 0.35); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));
+  ctx.play(steps.length, (i) => { row.style("opacity", (_s, j) => (j <= i ? 1 : 0.15)); ctx.detail(info(steps[i])); }, steps.map((s) => s.name.join(" ")));
+  const aa = parts.slice(0, 2), share = d3.sum(aa, (r) => r.y2023 - r.y2013) / growth;
+  ctx.detail({ label: `${aa.map((r) => r.region).join(" and ")}`, value: growth ? `${Math.round(share * 100)} in every 100 of the world's change` : mn(0), note: `${mn(growth)}, 2013 to 2023` });
+  ctx.onEnter(() => {
+    const T = dur(ctx, 500), gap = 220;
+    bar.style("opacity", 0).attr("transform", "translate(-16,0)").transition().duration(T).delay((_s, i) => i * gap).ease(d3.easeBackOut.overshoot(1.6))
+      .style("opacity", (s) => (s.kind === "total" ? 0.85 : 1)).attr("transform", "translate(0,0)").on("start", (_s, i) => (i === steps.length - 1 ? ctx.sound.chime() : ctx.sound.tick()));
+    val.style("opacity", 0).transition().duration(200).delay((_s, i) => i * gap + T).style("opacity", 1);
+    conn.style("opacity", 0).transition().delay(steps.length * gap).duration(300).style("opacity", 1);
+  });
+}
 export default render;

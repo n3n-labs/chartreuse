@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num as numFmt } from "../../../lib/kit";
+import { bind, dur, num as numFmt, fillH } from "../../../lib/kit";
 
 type Row = { year: number; india: number; china: number };
 type Key = "india" | "china";
@@ -16,12 +16,14 @@ const render: ChartRender = (ctx) => {
   const top = d3.max(d, (q) => Math.max(q[A.key], q[B.key])) || 1, [sc, sw] = top >= 1e9 ? [1e9, " billion"] : top >= 1e6 ? [1e6, " million"] : [1, ""];
   const dg = Math.max(0, 3 - Math.floor(Math.log10(top / sc)));
   const big = (v: number) => (f.format === "percent" || f.format === "currency" ? f.short(v) : `${(v / sc).toFixed(dg)}${sw}`);
-  const W = 600, H = 380, cy = 190, cx = [160, 440], g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide drawing with smaller circles under the year, names and numbers clear of the ribbon; fills the height
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 330, 560) : 380, RM = narrow ? 74 : 118;
+  const cy = narrow ? 74 + (H - 74) / 2 : 190, cx = narrow ? [88, 252] : [160, 440], g = ctx.svg(W, H);
   const max = top;
-  const r = d3.scaleSqrt().domain([0, max]).range([0, 118]); // area ∝ people
+  const r = d3.scaleSqrt().domain([0, max]).range([0, RM]); // area ∝ people
   const cross = d.find((q, i) => i > 0 && q[A.key] > q[B.key] && d[i - 1][A.key] <= d[i - 1][B.key]);
   let cur = d.length - 1;
-  const yearT = g.append("text").attr("class", "big").attr("x", W / 2).attr("y", 44).attr("text-anchor", "middle").style("font-size", "34px");
+  const yearT = g.append("text").attr("class", "big").attr("x", W / 2).attr("y", 44).attr("text-anchor", "middle").style("font-size", narrow ? "30px" : "34px");
   g.append("text").attr("class", "lab").attr("x", W / 2).attr("y", 64).attr("text-anchor", "middle").style("font-size", "11px").style("fill", "var(--muted)").text(`circle area = ${f.word || "value"}`);
   // a quiet "vs" between the two
   g.append("text").attr("class", "lab").attr("x", W / 2).attr("y", cy + 6).attr("text-anchor", "middle").style("font-size", "16px").style("font-style", "italic").style("fill", "var(--muted)").text("vs");
@@ -29,8 +31,8 @@ const render: ChartRender = (ctx) => {
   // a faint ring at the largest size either ever reached, for scale
   side.append("circle").attr("r", (s) => r(d3.max(d, (q) => q[s.key])!)).style("fill", "none").style("stroke", "var(--grid)").attr("stroke-dasharray", "3 4");
   const disc = side.append("circle").style("fill", (_s, i) => ctx.ink(i)).style("stroke", "var(--surface)").attr("stroke-width", 2);
-  side.append("text").attr("class", "lab").attr("y", -140).attr("text-anchor", "middle").style("font-size", "15px").style("font-weight", 700).style("fill", "var(--fg)").text((s) => s.name);
-  const num = side.append("text").attr("class", "v").attr("y", 152).attr("text-anchor", "middle").style("font-size", "18px");
+  side.append("text").attr("class", "lab").attr("y", -RM - 22).attr("text-anchor", "middle").style("font-size", "15px").style("font-weight", 700).style("fill", "var(--fg)").text((s) => s.name);
+  const num = side.append("text").attr("class", "v").attr("y", RM + 34).attr("text-anchor", "middle").style("font-size", "18px");
   // the winner's badge: a small ribbon with the margin
   const badge = side.append("g").attr("class", "badge");
   badge.append("rect").attr("x", -62).attr("y", -12).attr("width", 124).attr("height", 24).attr("rx", 12).style("fill", "var(--fg)");

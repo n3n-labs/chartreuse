@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, fillRow } from "../../../lib/kit";
 
 type Row = { country: string; ha: number };
 type Data = { year: number; rows: Row[] };
@@ -15,14 +15,15 @@ const render: ChartRender = (ctx) => {
   const mha = (v: number) => `${v > 0 ? "+" : "−"}${f(Math.abs(v))}`;
   // the side headings ("Forest gained", "Forest lost" for the example) come from meta.hints
   const sides = hint<{ gain: string; loss: string }>(ctx, "sides") ?? { gain: "Gains", loss: "Losses" };
-  const RH = 24, top = 40, W = narrow ? 340 : 600, H = top + d.length * RH + 28, g = ctx.svg(W, H);
-  const hiV = d3.max(d, (r) => r.ha)!, padR = hiV > 0 ? sg(hiV).length * 6.2 + 8 : 0; // room for the biggest gain's value
+  const W = narrow ? 340 : 600, top = 40, RH = narrow ? fillRow(ctx, W, d.length, top + 38, 28, 60) : 24, H = top + d.length * RH + 28, g = ctx.svg(W, H);
+  const hiV = d3.max(d, (r) => r.ha)!, padR = hiV > 0 ? sg(hiV).length * (narrow ? 7 : 6.2) + 8 : 0; // room for the biggest gain's value
   const x = d3.scaleLinear().domain([Math.min(0, d3.min(d, (r) => r.ha)! * 1.02), Math.max(0, hiV)]).range([18, W - 18 - padR]);
   const x0 = x(0);
   // headers either side of zero
   g.append("text").attr("class", "lab").attr("x", x0 + 8).attr("y", 16).style("font-size", "12px").style("font-weight", 700).style("fill", ctx.ink(2)).text(`${sides.gain} →`);
   g.append("text").attr("class", "lab").attr("x", x0 - 8).attr("y", 16).attr("text-anchor", "end").style("font-size", "12px").style("font-weight", 700).style("fill", ctx.ink(1)).text(`← ${sides.loss}`);
-  x.ticks(5).filter((t) => t !== 0).filter((t) => x(t) > 18 + sg(t).length * 3 && x(t) < W - 18 - sg(t).length * 3).forEach((t) => {
+  // phones: ticks at least a label apart
+  x.ticks(narrow ? 3 : 5).filter((t) => t !== 0).filter((t) => x(t) > 18 + sg(t).length * 3 && x(t) < W - 18 - sg(t).length * 3).filter((t, i, a) => !narrow || i === 0 || Math.abs(x(t) - x(a[i - 1])) > (sg(t).length + 2) * 6.6).forEach((t) => {
     g.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", top - 8).attr("y2", H - 22).style("stroke", "var(--grid)").attr("stroke-dasharray", "2 4");
     g.append("text").attr("class", "v").attr("x", x(t)).attr("y", H - 8).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(sg(t));
   });
@@ -35,7 +36,7 @@ const render: ChartRender = (ctx) => {
     .attr("x", (r) => Math.min(x0, x(r.ha))).attr("width", (r) => Math.abs(x(r.ha) - x0)).style("fill", (r) => (r.ha > 0 ? ctx.ink(2) : ctx.ink(1)));
   // names sit on the opposite side of zero; values at the bar's end
   row.append("text").attr("class", "lab").attr("x", (r) => (r.ha > 0 ? x0 - 8 : x0 + 8)).attr("y", RH / 2 + 4).attr("text-anchor", (r) => (r.ha > 0 ? "end" : "start")).style("font-size", "12px").text((r) => SHORT[r.country] ?? r.country);
-  const val = row.append("text").attr("class", "v").attr("y", RH / 2 + 4).style("font-size", "10.5px")
+  const val = row.append("text").attr("class", "v").attr("y", RH / 2 + 4).style("font-size", narrow ? "11px" : "10.5px")
     .attr("x", (r) => (r.ha > 0 ? x(r.ha) + 5 : x(r.ha) - 5)).attr("text-anchor", (r) => (r.ha > 0 ? "start" : "end")).text((r) => sg(r.ha));
   // Brazil's bar is long enough to carry its value inside
   val.filter((r) => x(r.ha) < 60).attr("x", (r) => x(r.ha) + 6).attr("text-anchor", "start").style("fill", "var(--surface)");

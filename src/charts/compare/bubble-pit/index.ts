@@ -1,7 +1,7 @@
 import * as d3 from "d3";
 import Matter from "matter-js";
 import type { ChartRender } from "../../../lib/types";
-import { bind, clip, num, hint } from "../../../lib/kit";
+import { bind, clip, num, hint, fillH } from "../../../lib/kit";
 
 type Row = { country: string; users: number; year: number };
 type Data = { world: { year: number; users: number }; countries: Row[] };
@@ -9,12 +9,14 @@ type Data = { world: { year: number; users: number }; countries: Row[] };
 
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, C = D.countries, { Engine, Bodies, Composite, Body, Events, Sleeping } = Matter;
-  const W = 600, H = 440, rim = 78;
+  // phones (docs/mobile.md): a 340-wide pit, taller to fill the height, with the header on three short lines; a bubble
+  // names itself only when its name fits at 11 px, the rest are read by tapping
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 470, 640) : 440, rim = narrow ? 118 : 78;
   // colour groups (regions for the example) come from meta.hints; without them every bubble shares one ink
   const REGIONS = hint<string[]>(ctx, "groups") ?? [], REGION = hint<Record<string, number>>(ctx, "groupOf") ?? {};
   const f = num(ctx, "users"), sum = d3.sum(C, (c) => c.users) || 1, share = (v: number) => (v / D.world.users) * 100;
   // bubble area is a share of the total, so the pit fills the same way at any magnitude
-  const rOf = (u: number) => 163.5 * Math.sqrt(Math.max(0, u) / sum);
+  const rOf = (u: number) => 163.5 * (narrow ? 1.3 : 1) * Math.sqrt(((W - 6) * (H - rim)) / (594 * 362)) * Math.sqrt(Math.max(0, u) / sum);
   const g = ctx.svg(W, H);
 
   const build = () => {
@@ -32,16 +34,18 @@ const render: ChartRender = (ctx) => {
   // pit walls and a header
   g.append("path").attr("d", `M3,${rim} L3,${H - 3} L${W - 3},${H - 3} L${W - 3},${rim}`).style("fill", "none").style("stroke", "var(--line)").attr("stroke-width", 4).attr("stroke-linecap", "round").attr("stroke-linejoin", "round");
   g.append("text").attr("class", "big").attr("x", 0).attr("y", 30).style("font-size", "28px").text(f(sum));
-  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 48).style("font-size", "11.5px").text(`in these ${C.length} countries, of ${f(D.world.users)} worldwide in ${D.world.year}`);
-  const key = g.append("g").attr("transform", `translate(${W - 290},26)`);
+  (narrow ? [`in these ${C.length} countries,`, `of ${f(D.world.users)} worldwide in ${D.world.year}`] : [`in these ${C.length} countries, of ${f(D.world.users)} worldwide in ${D.world.year}`])
+    .forEach((t, j) => g.append("text").attr("class", "lab").attr("x", narrow && j ? 0 : 0).attr("y", 48 + j * 15).style("font-size", "11.5px").text(t));
+  const key = g.append("g").attr("transform", narrow ? "translate(4,96)" : `translate(${W - 290},26)`);
   REGIONS.forEach((t, i) => { const kk = key.append("g").attr("transform", `translate(${i * 74},0)`); kk.append("circle").attr("r", 5).attr("cy", -4).style("fill", ctx.ink(i)); kk.append("text").attr("class", "lab").attr("x", 9).style("font-size", "11px").text(t); });
-  g.append("text").attr("class", "lab").attr("x", W).attr("y", 48).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text("drag a bubble to shove the others");
+  if (!narrow) g.append("text").attr("class", "lab").attr("x", W).attr("y", 48).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text("drag a bubble to shove the others");
 
   const bub = g.append("g").selectAll("g").data(C).join("g").attr("transform", (_c, i) => `translate(${rest[i].x},${rest[i].y})`);
   bub.append("circle").attr("r", (c) => rOf(c.users) - 1).style("fill", (c) => ctx.ink(REGION[c.country] ?? 0)).style("fill-opacity", 0.22).style("stroke", (c) => ctx.ink(REGION[c.country] ?? 0)).attr("stroke-width", 2);
-  bub.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", (c) => (rOf(c.users) > 30 ? -2 : 4)).style("font-weight", 700).style("font-size", (c) => `${Math.min(14, Math.max(9, rOf(c.users) / 3.4))}px`)
+  const fits = (c: Row) => !narrow || 2 * rOf(c.users) - 6 >= c.country.length * 6.8;
+  bub.filter(fits).append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", (c) => (rOf(c.users) > 30 ? -2 : 4)).style("font-weight", 700).style("font-size", (c) => `${Math.min(14, Math.max(9, rOf(c.users) / 3.4))}px`)
     .text((c) => clip(c.country, Math.floor((2 * rOf(c.users)) / (Math.min(14, Math.max(9, rOf(c.users) / 3.4)) * 0.6))));
-  bub.filter((c) => rOf(c.users) > 30).append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 13).style("font-size", (c) => `${Math.min(13, Math.max(9.5, rOf(c.users) / 4))}px`).text((c) => f.short(c.users));
+  bub.filter((c) => rOf(c.users) > 30 && fits(c)).append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 13).style("font-size", (c) => `${Math.min(13, Math.max(9.5, rOf(c.users) / 4))}px`).text((c) => f.short(c.users));
   const info = (c: Row) => ({ label: `${c.country}, ${c.year}`, value: f(c.users), note: f.format === "percent" ? undefined : `${share(c.users).toFixed(1)} of every 100 worldwide` });
   bind(ctx, bub, info, (c) => C.indexOf(c));
   ctx.play(C.length, (i) => { bub.style("opacity", (_c, j) => (j === i ? 1 : 0.3)); ctx.detail(info(C[i])); ctx.sound.tick(); }, C.map((c) => c.country));

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, fillH } from "../../../lib/kit";
 
 type City = { city: string; months: number[] };
 type Cell = { c: City; m: number; v: number };
@@ -8,8 +8,10 @@ const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct
 
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as City[]).slice().sort((a, b) => d3.max(b.months)! - d3.max(a.months)!);
-  const cols = 3, W = 600, PW = W / cols, PH = 160, H = Math.ceil(d.length / cols) * PH + 6, g = ctx.svg(W, H);
-  const pad = { l: 10, r: 10, t: 40, b: 22 }, f = num(ctx, "months"), per = hint<string | number>(ctx, "period"), when = (m: string) => (per != null ? `${m} ${per}` : m);
+  // phones (docs/mobile.md): two panels a row on a 340-wide drawing, each panel's total on its own line; panels fill the height
+  const narrow = ctx.width < 520, cols = narrow ? 2 : 3, W = narrow ? 340 : 600, PW = W / cols, nr = Math.ceil(d.length / cols);
+  const PH = narrow ? Math.max(170, (fillH(ctx, W, 170 * nr + 6, 300 * nr) - 6) / nr) : 160, H = nr * PH + 6, g = ctx.svg(W, H);
+  const pad = { l: 10, r: 10, t: narrow ? 58 : 40, b: 22 }, f = num(ctx, "months"), per = hint<string | number>(ctx, "period"), when = (m: string) => (per != null ? `${m} ${per}` : m);
   let shared = true;
   const gmax = d3.max(d, (c) => d3.max(c.months))!;
   const x = d3.scaleBand<number>().domain(d3.range(12)).range([pad.l, PW - pad.r]).padding(0.18);
@@ -17,7 +19,7 @@ const render: ChartRender = (ctx) => {
   const panel = g.selectAll("g.p").data(d).join("g").attr("class", "p").attr("transform", (_c, i) => `translate(${(i % cols) * PW},${Math.floor(i / cols) * PH})`);
   panel.append("rect").attr("x", 4).attr("y", 4).attr("width", PW - 8).attr("height", PH - 8).attr("rx", 10).style("fill", "var(--hl)").style("opacity", 0.5);
   panel.append("text").attr("class", "lab").attr("x", pad.l + 2).attr("y", 22).style("font-size", "13px").style("font-weight", 700).style("fill", "var(--fg)").text((c) => c.city);
-  panel.append("text").attr("class", "v").attr("x", PW - pad.r - 2).attr("y", 22).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text((c) => `${f(d3.sum(c.months))} in all`);
+  panel.append("text").attr("class", "v").attr("x", narrow ? pad.l + 2 : PW - pad.r - 2).attr("y", narrow ? 38 : 22).attr("text-anchor", narrow ? "start" : "end").style("font-size", "10px").style("fill", "var(--muted)").text((c) => `${f(d3.sum(c.months))} in all`);
   const scaleLab = panel.append("text").attr("class", "v").attr("x", pad.l + 2).attr("y", pad.t - 4).style("font-size", "9px").style("fill", "var(--muted)");
   const top = panel.append("line").attr("x1", pad.l).attr("x2", PW - pad.r).style("stroke", "var(--grid)").attr("stroke-dasharray", "2 3");
   panel.append("line").attr("x1", pad.l).attr("x2", PW - pad.r).attr("y1", PH - pad.b).attr("y2", PH - pad.b).style("stroke", "var(--line)");

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, fillH } from "../../../lib/kit";
 
 type Row = { year: number; users: number };
 
@@ -11,7 +11,7 @@ const FOLD = ["", "", "twofold", "threefold", "fourfold", "fivefold", "sixfold",
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as Row[]).slice().sort((a, b) => a.year - b.year), first = d[0], last = d[d.length - 1];
   // narrow screens get a narrower card with a two-line headline, so it reads at 375 px without scrolling sideways
-  const narrow = ctx.width < 520, W = narrow ? 400 : 600, H = narrow ? 440 : 390, L = 28, R = 28, T = narrow ? 150 : 112, B = 34;
+  const narrow = ctx.width < 520, W = narrow ? 400 : 600, H = narrow ? fillH(ctx, 400, 440, 900) : 390, L = 28, R = 28, T = narrow ? 150 : 112, B = 34;
   const g = ctx.svg(W, H).style("position", "relative").style("min-width", narrow ? "0" : "");
   // graph paper behind the plot only (CSS, under no text that has to pass a contrast check), fading in from the top
   const paper = document.createElement("div");
@@ -42,7 +42,8 @@ const render: ChartRender = (ctx) => {
 
   // the badge sits in the empty space above the early, low part of the line (never over the data)
   const sub = (r: Row) => `${hint<string>(ctx, "badge") ?? f.word} in ${r.year}`.trim();
-  const badge = ctx.note.badge(f.short(last.users), sub(last), { arrow: up ? "up" : "down", x: L + (W - L - R) * (narrow ? 0.33 : 0.3), y: T + 6, size: narrow ? 26 : 30, delay: dur(ctx, 1500) });
+  const badge = ctx.note.badge(f.short(last.users), sub(last), narrow ? { arrow: up ? "up" : "down", x: L + (W - L - R) * 0.3, y: T + 6, size: 22, delay: dur(ctx, 1500) } // phones: a smaller number, so it never runs into its words
+    : { arrow: up ? "up" : "down", x: L + (W - L - R) * 0.3, y: T + 6, size: 30, delay: dur(ctx, 1500) });
   const show = (r: Row) => { badge.set(f.short(r.users), sub(r), up ? "up" : "down"); cur.attr("cx", x(r.year)).attr("cy", y(r.users)).style("opacity", r === last ? 0 : 1); };
 
   // read any year: a column per year

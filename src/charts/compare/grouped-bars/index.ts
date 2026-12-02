@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num as numFmt } from "../../../lib/kit";
+import { bind, dur, num as numFmt, fillRow } from "../../../lib/kit";
 
 type Row = { country: string; solar: number; wind: number; hydro: number };
 const KEYS = ["solar", "wind", "hydro"] as const;
@@ -10,23 +10,33 @@ const NAME: Record<Key, string> = { solar: "Solar", wind: "Wind", hydro: "Hydro"
 const render: ChartRender = (ctx) => {
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
   const d = ctx.data as Row[], f = numFmt(ctx, "solar");
-  const W = narrow ? 340 : 600, H = 340, L = 44, R = 10, top = 22, base = H - 40, g = ctx.svg(W, H);
+  // phones: groups become rows (the name above, one bar per source under it, values at the bar ends); rows fill the height
+  const RH = narrow ? fillRow(ctx, 340, d.length, 30, 70, 130) : 0, NH = 18;
+  const W = narrow ? 340 : 600, H = narrow ? 8 + d.length * RH + 22 : 340, L = narrow ? 2 : 44, R = narrow ? 50 : 10, top = 22, base = H - 40, g = ctx.svg(W, H);
+  const xs = d3.scaleLinear().range([L, W - R]);
   const on = new Set<Key>(KEYS);
   const x0 = d3.scaleBand<string>().domain(d.map((r) => r.country)).range([L, W - R]).paddingInner(0.22).paddingOuter(0.05);
   const x1 = d3.scaleBand<Key>().domain(KEYS as any).range([0, x0.bandwidth()]).padding(0.08);
   const y = d3.scaleLinear().range([base, top]);
   const grid = g.append("g");
   const flat = d.flatMap((r) => KEYS.map((k) => ({ r, k, v: r[k] })));
-  const grp = g.selectAll("g.grp").data(d).join("g").attr("class", "grp").attr("transform", (r) => `translate(${x0(r.country)},0)`);
-  grp.append("text").attr("class", "lab").attr("x", x0.bandwidth() / 2).attr("y", base + 18).attr("text-anchor", "middle").style("font-size", "12px").text((r) => (r.country === "United States" ? "US" : r.country));
+  const grp = g.selectAll("g.grp").data(d).join("g").attr("class", "grp").attr("transform", (r, i) => (narrow ? `translate(0,${8 + i * RH})` : `translate(${x0(r.country)},0)`));
+  grp.append("text").attr("class", "lab").attr("x", narrow ? L : x0.bandwidth() / 2).attr("y", narrow ? 13 : base + 18).attr("text-anchor", narrow ? "start" : "middle").style("font-size", "12px").text((r) => (r.country === "United States" ? "US" : r.country));
   const bar = grp.selectAll("rect.b").data((r) => KEYS.map((k) => ({ r, k, v: r[k] }))).join("rect").attr("class", "b").attr("rx", 3)
     .style("fill", (q) => ctx.ink(KEYS.indexOf(q.k)));
-  const num = grp.selectAll("text.n").data((r) => KEYS.map((k) => ({ r, k, v: r[k] }))).join("text").attr("class", "v n").attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)");
+  const num = grp.selectAll("text.n").data((r) => KEYS.map((k) => ({ r, k, v: r[k] }))).join("text").attr("class", "v n").attr("text-anchor", "middle").style("font-size", narrow ? "11px" : "9px").style("fill", "var(--muted)");
   const layout = (T = 0) => {
     const ks = KEYS.filter((k) => on.has(k));
     x1.domain(ks as any);
     y.domain([0, (d3.max(flat.filter((q) => on.has(q.k)), (q) => q.v) || 1) * 1.08]).nice();
     grid.selectAll("*").remove();
+    if (narrow) {
+      x1.range([NH, RH - 8]); xs.domain(y.domain());
+      const tr = (s: any) => (T ? s.transition().duration(T).ease(d3.easeCubicInOut) : s);
+      tr(bar).attr("x", L).attr("y", (q: any) => (on.has(q.k) ? x1(q.k)! : NH)).attr("height", (q: any) => (on.has(q.k) ? x1.bandwidth() : 0)).attr("width", (q: any) => (on.has(q.k) ? Math.max(2, xs(q.v) - L) : 0));
+      tr(num).attr("text-anchor", "start").attr("x", (q: any) => xs(q.v) + 5).attr("y", (q: any) => (on.has(q.k) ? x1(q.k)! + x1.bandwidth() / 2 + 4 : NH)).style("opacity", (q: any) => (on.has(q.k) ? 1 : 0)).text((q: any) => f.short(q.v));
+      return;
+    }
     y.ticks(5).forEach((t) => {
       grid.append("line").attr("x1", L).attr("x2", W - R).attr("y1", y(t)).attr("y2", y(t)).style("stroke", "var(--grid)").attr("stroke-dasharray", t ? "2 4" : "none");
       grid.append("text").attr("class", "v").attr("x", L - 6).attr("y", y(t) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(f.short(t));
@@ -54,7 +64,8 @@ const render: ChartRender = (ctx) => {
   });
   ctx.play(d.length, (i) => { grp.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); const r = d[i]; ctx.detail({ label: r.country, value: KEYS.map((k) => `${NAME[k]} ${f.short(r[k])}`).join(" · ") + (f.word ? ` ${f.word}` : "") }); }, d.map((r) => r.country));
   ctx.onEnter(() => {
-    bar.attr("y", base).attr("height", 0).transition().duration(dur(ctx, 800)).delay((q: any) => d.indexOf(q.r) * 90 + KEYS.indexOf(q.k) * 60).ease(d3.easeCubicOut)
+    if (narrow) bar.attr("width", 0).transition().duration(dur(ctx, 800)).delay((q: any) => d.indexOf(q.r) * 90 + KEYS.indexOf(q.k) * 60).ease(d3.easeCubicOut).attr("width", (q: any) => Math.max(2, xs(q.v) - L));
+    else bar.attr("y", base).attr("height", 0).transition().duration(dur(ctx, 800)).delay((q: any) => d.indexOf(q.r) * 90 + KEYS.indexOf(q.k) * 60).ease(d3.easeCubicOut)
       .attr("y", (q: any) => y(q.v)).attr("height", (q: any) => base - y(q.v));
     ctx.sound.whoosh();
   });

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, clip, dur, num, hint } from "../../../lib/kit";
+import { bind, clip, dur, num, hint, fillRow } from "../../../lib/kit";
 
 type Row = { place: string; mag: number; depth: number; date: string; tsunami: number; url: string };
 
@@ -10,8 +10,11 @@ const fmtDate = d3.utcFormat("%e %b");
 
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as Row[]).slice().sort((a, b) => b.mag - a.mag || a.date.localeCompare(b.date));
-  const RH = 25, top = 36, W = 600, H = top + d.length * RH + 8, g = ctx.svg(W, H);
-  const C = { rank: 16, place: 38, date: 262, depth: 330, bar: 384, barW: 168, val: 596 };
+  // phones (docs/mobile.md): two lines a row on a 340-wide drawing, the place and value on the first, date, depth and the bar
+  // on the second; rows fill the height
+  const narrow = ctx.width < 520, top = 36, W = narrow ? 340 : 600, RH = narrow ? fillRow(ctx, W, d.length, top + 8, 40, 64) : 25, H = top + d.length * RH + 8, g = ctx.svg(W, H);
+  const L2 = narrow ? 16 : 0; // the second line's offset
+  const C = narrow ? { rank: 14, place: 32, date: 32, depth: 92, bar: 168, barW: 168, val: 336 } : { rank: 16, place: 38, date: 262, depth: 330, bar: 384, barW: 168, val: 596 };
   const top1 = d[0], f = num(ctx, "mag"), fd = num(ctx, "depth");
   // energy bars only make sense for earthquake magnitudes; any other unit gets plain bars of its value
   const isMag = f.unit === "magnitude";
@@ -22,23 +25,23 @@ const render: ChartRender = (ctx) => {
   const len = (r: Row) => (mode === "energy" ? energy(r.mag) : top1.mag - from ? (r.mag - from) / (top1.mag - from) : 1) * C.barW;
   // header
   const hd = g.append("g").style("font-size", "10px");
-  [["#", C.rank, "middle"], ["Where", C.place, "start"], ["Date", C.date, "start"], ["Depth", C.depth, "start"]].forEach(([t, x, a]) =>
+  (narrow ? [["#", C.rank, "middle"], ["Where", C.place, "start"]] : [["#", C.rank, "middle"], ["Where", C.place, "start"], ["Date", C.date, "start"], ["Depth", C.depth, "start"]]).forEach(([t, x, a]) =>
     hd.append("text").attr("class", "lab").attr("x", x as number).attr("y", 16).attr("text-anchor", a as string).style("font-size", "10px").style("fill", "var(--muted)").style("letter-spacing", "0.06em").text(String(t).toUpperCase()));
-  const barHead = hd.append("text").attr("class", "lab").attr("x", C.bar).attr("y", 16).style("font-size", "10px").style("fill", "var(--muted)").style("letter-spacing", "0.06em");
+  const barHead = hd.append("text").attr("class", "lab").attr("x", narrow ? 90 : C.bar).attr("y", 16).style("font-size", "10px").style("fill", "var(--muted)").style("letter-spacing", "0.06em");
   hd.append("text").attr("class", "lab").attr("x", C.val).attr("y", 16).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").style("letter-spacing", "0.06em").text((isMag ? hint<string>(ctx, "valueHead") : undefined) ?? clip((f.word || "value").toUpperCase(), 10));
   g.append("line").attr("x1", 0).attr("x2", W).attr("y1", top - 8).attr("y2", top - 8).style("stroke", "var(--line)");
   const row = g.selectAll("g.r").data(d).join("g").attr("class", "r").attr("transform", (_r, i) => `translate(0,${top + i * RH})`);
-  row.append("rect").attr("x", 0).attr("width", W).attr("y", -4).attr("height", RH).attr("rx", 6).style("fill", (_r, i) => (i % 2 ? "transparent" : "var(--hl)")).style("opacity", 0.55);
+  row.append("rect").attr("x", 0).attr("width", W).attr("y", -4).attr("height", narrow ? RH - 2 : RH).attr("rx", 6).style("fill", (_r, i) => (i % 2 ? "transparent" : "var(--hl)")).style("opacity", 0.55);
   // rank badges: medal colour for the top one, quiet for the rest
   const rank = (r: Row) => d.filter((q) => q.mag > r.mag).length + 1; // ties share a rank
   row.append("circle").attr("cx", C.rank).attr("cy", RH / 2 - 4).attr("r", 10).style("fill", (r) => (rank(r) === 1 ? ctx.ink(4) : rank(r) <= 3 ? ctx.ink(4) : "var(--raise)"))
     .style("opacity", (r) => (rank(r) === 1 ? 1 : rank(r) <= 3 ? 0.55 : 1)).style("stroke", "var(--line)");
   row.append("text").attr("class", "v").attr("x", C.rank).attr("y", RH / 2).attr("text-anchor", "middle").style("font-size", "10px").style("font-weight", 700).text((r) => rank(r));
-  row.append("text").attr("class", "lab").attr("x", C.place).attr("y", RH / 2).style("font-size", "12px").style("fill", "var(--fg)").text((r) => clip(tidy(r.place), 33));
-  row.append("text").attr("class", "v").attr("x", C.date).attr("y", RH / 2).style("font-size", "10.5px").style("fill", "var(--muted)").text((r) => fmtDate(new Date(r.date)));
-  row.append("text").attr("class", "v").attr("x", C.depth).attr("y", RH / 2).style("font-size", "10.5px").style("fill", "var(--muted)").text((r) => fd(Math.round(r.depth)));
-  row.append("rect").attr("x", C.bar).attr("y", RH / 2 - 9).attr("width", C.barW).attr("height", 7).attr("rx", 3.5).style("fill", "var(--grid)");
-  const bar = row.append("rect").attr("x", C.bar).attr("y", RH / 2 - 9).attr("height", 7).attr("rx", 3.5).style("fill", (r) => (r === top1 ? ctx.ink(1) : ctx.ink(0)));
+  row.append("text").attr("class", "lab").attr("x", C.place).attr("y", RH / 2).style("font-size", "12px").style("fill", "var(--fg)").text((r) => clip(tidy(r.place), narrow ? 34 : 33));
+  row.append("text").attr("class", "v").attr("x", C.date).attr("y", RH / 2 + L2).style("font-size", narrow ? "11px" : "10.5px").style("fill", "var(--muted)").text((r) => fmtDate(new Date(r.date)));
+  row.append("text").attr("class", "v").attr("x", C.depth).attr("y", RH / 2 + L2).style("font-size", narrow ? "11px" : "10.5px").style("fill", "var(--muted)").text((r) => fd(Math.round(r.depth)));
+  row.append("rect").attr("x", C.bar).attr("y", RH / 2 - 9 + L2).attr("width", C.barW).attr("height", 7).attr("rx", 3.5).style("fill", "var(--grid)");
+  const bar = row.append("rect").attr("x", C.bar).attr("y", RH / 2 - 9 + L2).attr("height", 7).attr("rx", 3.5).style("fill", (r) => (r === top1 ? ctx.ink(1) : ctx.ink(0)));
   row.append("text").attr("class", "v").attr("x", C.val).attr("y", RH / 2).attr("text-anchor", "end").style("font-size", "12px").style("font-weight", 700).text((r) => f.short(r.mag));
   const draw = (T = 0) => {
     barHead.text(mode === "energy" ? "ENERGY, SHARE OF #1" : `${clip((f.word || "value").toUpperCase(), 12)}${from ? " FROM " + f.short(from) : ""}`);
