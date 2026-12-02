@@ -10,6 +10,9 @@ import { Pricing } from "./pages/Pricing";
 import { Static } from "./pages/Static";
 import { Themes } from "./pages/Themes";
 import { Design } from "./pages/Design";
+import { Privacy, Watermark } from "./pages/Privacy";
+import { useTrackChange } from "./lib/track"; // analytics: no-op without VITE_POSTHOG_KEY (docs/metrics.md)
+import { useLook } from "./lib/themeswitch";
 import "./lib/themeswitch"; // applies the remembered theme, tone, paper and pattern
 import { sound, onSound } from "./lib/sound";
 import { CHARTS } from "./lib/registry";
@@ -20,6 +23,8 @@ function Top() {
   const [theme, setTheme] = useState(() => { try { return localStorage.getItem("cr.theme") || ""; } catch { return ""; } });
   useEffect(() => { if (theme) document.documentElement.dataset.theme = theme; else delete document.documentElement.dataset.theme; try { localStorage.setItem("cr.theme", theme); } catch {} }, [theme]);
   const dark = theme ? theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
+  const [look] = useLook(); useTrackChange("theme.changed", { theme: look.preset, tone: look.tone, paper: look.paper || "own", pattern: look.pattern, mode: theme || "system" });
+  useTrackChange("sound.toggled", { on });
   return (
     <div className="cr-top"><div className="wrap">
       <Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link>
@@ -46,8 +51,10 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/compare" element={<Static />} />
         <Route path="/themes" element={<Themes />} />
         <Route path="/design" element={<Design />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/m" element={<Watermark />} />
       </Routes>
-      <footer className="foot wrap">Chartreuse · charts with motion and sound, for people and agents · colours: Iroshizuku inks · every example uses real public data with its source · <a href="/guides/animated-charts-for-video/">Animated charts for video</a> · <a href="/compare/">Compare</a> · <a href="/llms.txt">llms.txt</a> · <a href="/catalog.json">catalog.json</a></footer>
+      <footer className="foot wrap">Chartreuse · charts with motion and sound, for people and agents · colours: Iroshizuku inks · every example uses real public data with its source · <a href="/guides/animated-charts-for-video/">Animated charts for video</a> · <a href="/compare/">Compare</a> · <a href="/llms.txt">llms.txt</a> · <a href="/catalog.json">catalog.json</a> · <a href="/privacy">Privacy</a></footer>
     </BrowserRouter>
   </StrictMode>,
 );

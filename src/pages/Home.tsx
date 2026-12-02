@@ -5,6 +5,7 @@ import { search } from "../lib/search";
 import { sound } from "../lib/sound";
 import { FAMILIES } from "../lib/types";
 import { ChartFrame } from "../components/ChartFrame";
+import { trackSearch } from "../lib/track";
 
 const EXAMPLES = ["I have weekly counts for a year", "show before and after for each country", "what share each group makes up", "something playful with physics", "a fantasy map of my data", "how big is a trillion", "the odds of success", "how people flow through a funnel", "words people use most"];
 
@@ -36,6 +37,7 @@ export function Home() {
   const featured = useMemo(() => [...CHARTS].sort(() => Math.random() - .5).slice(0, 6), []);
   useEffect(() => { const t = setTimeout(() => setParams(q ? { q } : {}, { replace: true }), 300); return () => clearTimeout(t); }, [q]);
   useEffect(() => { if (hits.length) sound.pop(hits.length); }, [hits.map((h) => h.meta.id).join()]);
+  useEffect(() => trackSearch(q, hits), [q]); // search.performed once typing pauses
   // typewriter placeholder, cycling the examples
   useEffect(() => { let i = 0, j = 0, dir = 1, t: number; const step = () => { const s = EXAMPLES[i]; j += dir; setPh(s.slice(0, j));
       if (j === s.length) { dir = -1; t = window.setTimeout(step, 1600); return; } if (j === 0) { dir = 1; i = (i + 1) % EXAMPLES.length; } t = window.setTimeout(step, dir > 0 ? 55 : 22); };
