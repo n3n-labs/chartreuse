@@ -1,0 +1,47 @@
+/* Chartreuse backgrounds: data-paper="warm|cream|frost|steel" and data-pattern="none|page-dots|card-dots|graph" on <html>. Load after the theme. */
+/* warm: Warm paper by day, graphite by night. The default. */
+:root[data-paper="warm"] {
+  --paper: #1a1714; --surface: #211d19; --raise: #2a2520; --grid: #2c2823; --line: #39322b; --rest: #4d463d; --hl: #29241f; --fg: #ede6da; --fg-2: #cfc6b8; --muted: #a39a8c; --pattern-dot: #38352e; --pattern-grid: #273131; --pattern-grid-tile: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'14'%20height%3D'14'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M1.75%20.5H12.25M.5%201.75V12.25'%20stroke%3D'%23273131'%20stroke-width%3D'1'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E");
+}
+@media (prefers-color-scheme: light) { :root[data-paper="warm"]:not([data-theme="dark"]) {
+  --paper: #f6f3ec; --surface: #fbf9f4; --raise: #fffdf8; --grid: #e3ddd0; --line: #d8d0c0; --rest: #d6cebf; --hl: #efe9dc; --fg: #1f1c18; --fg-2: #4a443c; --muted: #6f675c; --pattern-dot: #e0dad3; --pattern-grid: #d6e3e3; --pattern-grid-tile: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'14'%20height%3D'14'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M1.75%20.5H12.25M.5%201.75V12.25'%20stroke%3D'%23d6e3e3'%20stroke-width%3D'1'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E");
+} }
+:root[data-paper="warm"][data-theme="light"] {
+  --paper: #f6f3ec; --surface: #fbf9f4; --raise: #fffdf8; --grid: #e3ddd0; --line: #d8d0c0; --rest: #d6cebf; --hl: #efe9dc; --fg: #1f1c18; --fg-2: #4a443c; --muted: #6f675c; --pattern-dot: #e0dad3; --pattern-grid: #d6e3e3; --pattern-grid-tile: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'14'%20height%3D'14'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M1.75%20.5H12.25M.5%201.75V12.25'%20stroke%3D'%23d6e3e3'%20stroke-width%3D'1'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E");
+}
+/* cream: Notebook cream with carbon text (Midori-matched); amber dusk at night. */
+:root[data-paper="cream"] {
+  --paper: #16130d; --surface: #211c13; --raise: #2a2418; --grid: #25221b; --line: #2e2a23; --rest: #48443c; --hl: #211e17; --fg: #f1e4c4; --fg-2: #d8cbac; --muted: #b5a682; --pattern-dot: #3a372c; --pattern-grid: #343b37; --pattern-grid-tile: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'14'%20height%3D'14'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M1.75%20.5H12.25M.5%201.75V12.25'%20stroke%3D'%23343b37'%20stroke-width%3D'1'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E");
+}
+@media (prefers-color-scheme: light) { :root[data-paper="cream"]:not([data-theme="dark"]) {
+  --paper: #f2ecdd; --surface: #f7f2e6; --raise: #fff5dd; --grid: #e1d7bf; --line: #d4cab3; --rest: #d1c8b0; --hl: #ebe2ca; --fg: #1d1b18; --fg-2: #383633; --muted: #6b6255; --pattern-dot: #d4d4c6; --pattern-grid: #d6dcd6; --pattern-grid-tile: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'14'%20height%3D'14'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M1.75%20.5H12.25M.5%201.75V12.25'%20stroke%3D'%23d6dcd6'%20stroke-width%3D'1'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E");
+} }
+:root[data-paper="cream"][data-theme="light"] {
+  --paper: #f2ecdd; --surface: #f7f2e6; --raise: #fff5dd; --grid: #e1d7bf; --line: #d4cab3; --rest: #d1c8b0; --hl: #ebe2ca; --fg: #1d1b18; --fg-2: #383633; --muted: #6b6255; --pattern-dot: #d4d4c6; --pattern-grid: #d6dcd6; --pattern-grid-tile: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'14'%20height%3D'14'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M1.75%20.5H12.25M.5%201.75V12.25'%20stroke%3D'%23d6dcd6'%20stroke-width%3D'1'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E");
+}
+/* frost: Cool white by day, slate by night. */
+:root[data-paper="frost"] {
+  --paper: #0e1115; --surface: #161a20; --raise: #1a1d22; --grid: #1c2025; --line: #25282d; --rest: #3e4247; --hl: #181c20; --fg: #e9edf2; --fg-2: #caced3; --muted: #98a2ae; --pattern-dot: #262c35; --pattern-grid: #242e2e; --pattern-grid-tile: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'14'%20height%3D'14'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M1.75%20.5H12.25M.5%201.75V12.25'%20stroke%3D'%23242e2e'%20stroke-width%3D'1'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E");
+}
+@media (prefers-color-scheme: light) { :root[data-paper="frost"]:not([data-theme="dark"]) {
+  --paper: #f3f5f8; --surface: #ffffff; --raise: #fefeff; --grid: #dde0e5; --line: #d0d3d8; --rest: #ced1d6; --hl: #e8ebf0; --fg: #0e1217; --fg-2: #2c3036; --muted: #5b6470; --pattern-dot: #d5dbe3; --pattern-grid: #dbe8e7; --pattern-grid-tile: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'14'%20height%3D'14'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M1.75%20.5H12.25M.5%201.75V12.25'%20stroke%3D'%23dbe8e7'%20stroke-width%3D'1'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E");
+} }
+:root[data-paper="frost"][data-theme="light"] {
+  --paper: #f3f5f8; --surface: #ffffff; --raise: #fefeff; --grid: #dde0e5; --line: #d0d3d8; --rest: #ced1d6; --hl: #e8ebf0; --fg: #0e1217; --fg-2: #2c3036; --muted: #5b6470; --pattern-dot: #d5dbe3; --pattern-grid: #dbe8e7; --pattern-grid-tile: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'14'%20height%3D'14'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M1.75%20.5H12.25M.5%201.75V12.25'%20stroke%3D'%23dbe8e7'%20stroke-width%3D'1'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E");
+}
+/* steel: Steel grey-blue by day, deep-sea navy (Shin-kai) by night. */
+:root[data-paper="steel"] {
+  --paper: #101722; --surface: #18212f; --raise: #1c2431; --grid: #1e2633; --line: #272f3c; --rest: #404957; --hl: #1a222f; --fg: #e6ebf2; --fg-2: #c7ccd3; --muted: #94a1ab; --pattern-dot: #26324a; --pattern-grid: #2a3434; --pattern-grid-tile: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'14'%20height%3D'14'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M1.75%20.5H12.25M.5%201.75V12.25'%20stroke%3D'%232a3434'%20stroke-width%3D'1'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E");
+}
+@media (prefers-color-scheme: light) { :root[data-paper="steel"]:not([data-theme="dark"]) {
+  --paper: #e9edf2; --surface: #f6f8fb; --raise: #f0f7ff; --grid: #d2d9e0; --line: #c5ccd3; --rest: #c3c9d1; --hl: #dde3eb; --fg: #101722; --fg-2: #2a323e; --muted: #55606e; --pattern-dot: #cfd6df; --pattern-grid: #d4e1e0; --pattern-grid-tile: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'14'%20height%3D'14'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M1.75%20.5H12.25M.5%201.75V12.25'%20stroke%3D'%23d4e1e0'%20stroke-width%3D'1'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E");
+} }
+:root[data-paper="steel"][data-theme="light"] {
+  --paper: #e9edf2; --surface: #f6f8fb; --raise: #f0f7ff; --grid: #d2d9e0; --line: #c5ccd3; --rest: #c3c9d1; --hl: #dde3eb; --fg: #101722; --fg-2: #2a323e; --muted: #55606e; --pattern-dot: #cfd6df; --pattern-grid: #d4e1e0; --pattern-grid-tile: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'14'%20height%3D'14'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M1.75%20.5H12.25M.5%201.75V12.25'%20stroke%3D'%23d4e1e0'%20stroke-width%3D'1'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E");
+}
+/* patterns: drawn with CSS backgrounds, never inside a chart; dots ~1.1px every 16px; graph squares 14px whose lines stop short of each crossing */
+:root { --pattern-dot: color-mix(in oklab, var(--fg) 14%, var(--surface)); --pattern-grid: color-mix(in oklab, var(--fg) 12%, var(--surface)); }
+:root[data-pattern="page-dots"] body { background-image: radial-gradient(circle, var(--pattern-dot) 0 1.1px, transparent 1.4px); background-size: 16px 16px; }
+:root[data-pattern="card-dots"] .cr-card, :root[data-pattern="card-dots"] .cr-frame { background-image: radial-gradient(circle, var(--pattern-dot) 0 1.1px, transparent 1.4px); background-size: 16px 16px; }
+:root[data-pattern="graph"] .cr-card, :root[data-pattern="graph"] .cr-frame { background-image: linear-gradient(var(--pattern-grid) 1px, transparent 1px), linear-gradient(90deg, var(--pattern-grid) 1px, transparent 1px); background-size: 14px 14px; }
+:root[data-pattern="graph"][data-paper] .cr-card, :root[data-pattern="graph"][data-paper] .cr-frame { background-image: var(--pattern-grid-tile); background-size: auto; }

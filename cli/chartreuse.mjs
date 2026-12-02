@@ -4,12 +4,14 @@
 //   npx chartreuse add dumbbell waffle [--dir src] [--overwrite]
 //   npx chartreuse render dumbbell [--format mp4|png] [--size 1080x1920] [--data rows.csv] (cli/render.mjs; --help for all options)
 //   npx chartreuse mcp                     (the MCP server on stdio, for Claude, Cursor and other agents)
+//   npx chartreuse theme --preset newsprint | --from "#hex,#hex" [--font "Inter"] [--name brand]   (cli/theme.mjs)
 // Free charts and the core are MIT. Pro charts ($49 once, MIT once bought) come from the private GitHub repo that buying
 // Pro gives your GitHub account access to; the CLI reads them with your GitHub login (GITHUB_TOKEN, or `gh auth token`).
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 import { SITE, ghToken, PRO_HELP } from "./pro.mjs";
+import { theme } from "./theme.mjs";
 const [cmd, ...rest] = process.argv.slice(2);
 const flags = Object.fromEntries(rest.filter((a) => a.startsWith("--")).map((a) => { const [k, v] = a.slice(2).split("="); return [k, v ?? true]; }));
 const args = rest.filter((a, i) => !a.startsWith("--") && !(rest[i - 1] === "--dir" || rest[i - 1] === "--type"));
@@ -55,6 +57,6 @@ async function mcp() {
 }
 
 const render = () => import("./render.mjs").then((m) => m.render(rest)).catch((e) => die(e.quiet ? e.message : e.stack || e.message));
-const run = { list, add, render, mcp }[cmd];
-if (!run) console.log("chartreuse list [--type <data type>] [--free | --pro]\nchartreuse add <names…> [--dir src] [--overwrite]\nchartreuse render <name> [--format mp4|png] [--size 1080x1920] (--help)\nchartreuse mcp   (MCP server on stdio)\nCharts with motion and sound, by data type. " + SITE);
+const run = { list, add, render, mcp, theme: () => theme(rest) }[cmd];
+if (!run) console.log("chartreuse list [--type <data type>] [--free | --pro]\nchartreuse add <names…> [--dir src] [--overwrite]\nchartreuse render <name> [--format mp4|png] [--size 1080x1920] (--help)\nchartreuse theme --preset <name> | --from \"#hex,#hex\" (Pro)\nchartreuse mcp   (MCP server on stdio)\nCharts with motion and sound, by data type. " + SITE);
 else run().catch((e) => die(e.message));

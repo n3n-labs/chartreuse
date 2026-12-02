@@ -25,6 +25,9 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4 or P
   --at S                     PNG: the frame at S seconds instead of the settled final frame
   --theme file.css|name      a theme in the Chartreuse theme format, or chartreuse/themes/<name>.css
   --mode dark|light          default dark
+  --tone soft|bold           the theme's tone (default: the theme's own, soft for the built-ins)
+  --paper warm|cream|frost|steel   background (needs chartreuse/themes/papers.css, installed with the core)
+  --pattern none|page-dots|card-dots|graph   dot grid or Midori-style graph behind the chart
   --no-title                 the chart only, without its title and how-to-read line
   --no-play                  don't step through the chart's Play steps in the video
   --fps N                    default 30
@@ -118,12 +121,12 @@ const CLOCK = () => {
   };
 };
 
-function pageHtml({ css, theme, mode, w, h, js, mark }) {
+function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark }) {
   const portrait = h > w, sq = h === w;
   const T = portrait ? 34 : sq ? 28 : 30, S = portrait ? 17 : 15, P = portrait ? 40 : 32;
-  return `<!doctype html><html data-theme="${mode}"><head><meta charset="utf-8"><meta name="viewport" content="width=${w}">
+  return `<!doctype html><html data-theme="${mode}"${attrs}><head><meta charset="utf-8"><meta name="viewport" content="width=${w}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=block">
-<style>${css}</style>${theme ? `<style>${theme}</style>` : ""}
+<style>${css}</style>${theme ? `<style>${theme}</style>` : ""}${papers ? `<style>${papers}</style>` : ""}
 <style>
 html, body { margin: 0; width: ${w}px; height: ${h}px; overflow: hidden; background: var(--surface); }
 body::after { display: none; }
@@ -177,6 +180,11 @@ export async function render(argv) {
   const data = o.data ? await loadData(o.data, meta, example) : null;
   const css = existsSync(join(root, "chartreuse", "chartreuse.css")) ? readFileSync(join(root, "chartreuse", "chartreuse.css"), "utf8") : die("No chartreuse/chartreuse.css; run npx chartreuse add again.");
   const theme = themeCss(o.theme, root);
+  const pick = (k, ok) => { if (o[k] == null) return ""; if (!ok.includes(o[k])) die(`--${k} is one of ${ok.join(", ")}`); return ` data-${k}="${o[k]}"`; };
+  if (o.pattern === "page-dots") o.pattern = "card-dots"; // a video has no page around the card: the dots go on the frame
+  const attrs = pick("tone", ["soft", "bold"]) + pick("paper", ["warm", "cream", "frost", "steel"]) + pick("pattern", ["none", "page-dots", "card-dots", "graph"]);
+  const papersFile = join(root, "chartreuse", "themes", "papers.css");
+  const papers = (o.paper || o.pattern) ? (existsSync(papersFile) ? readFileSync(papersFile, "utf8") : die("No chartreuse/themes/papers.css; run npx chartreuse add <chart> --overwrite to update the core.")) : "";
   const mark = !(meta.tier === "pro" || (await hasPro()));
   const autoplay = format === "mp4" && !o["no-play"];
   if (autoplay && !readFileSync(join(lib, "mount.ts"), "utf8").includes("autoplay")) console.error("note: your chartreuse/lib/mount.ts predates autoplay, so Play steps won't run in the video. Update it: npx chartreuse add " + id + " --overwrite");
@@ -196,7 +204,7 @@ export async function render(argv) {
   }
   const [W, H] = size, w = W / DPR, h = H / DPR;
   const dir = mkdtempSync(join(tmpdir(), "chartreuse-render-")), html = join(dir, "index.html");
-  writeFileSync(html, pageHtml({ css, theme, mode, w, h, js, mark }));
+  writeFileSync(html, pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark }));
 
   // 2. browser on the virtual clock
   const browser = await launch(pw);

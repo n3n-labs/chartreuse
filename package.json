@@ -56,7 +56,7 @@
   },
   "scripts": {
     "dev": "vite --port 5274 --strictPort",
-    "build": "npm run catalog && npm run registry && vite build && npm run pages && npm run build:node",
+    "build": "npm run catalog && npm run themes && npm run registry && vite build && npm run pages && npm run build:node",
     "catalog": "node --experimental-strip-types scripts/catalog.ts",
     "check": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
@@ -65,7 +65,8 @@
     "registry": "node --experimental-strip-types --no-warnings scripts/registry.ts",
     "pages": "node --experimental-strip-types --no-warnings scripts/pages.ts",
     "build:node": "node --experimental-strip-types --no-warnings scripts/build-node.ts",
-    "prepack": "npm run build:node"
+    "prepack": "npm run build:node",
+    "themes": "node --experimental-strip-types --no-warnings scripts/themes.ts"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
