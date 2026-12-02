@@ -13,6 +13,14 @@
 // deutan (6-8 would need a secondary encoding, so it fails here) and >= 15 under normal vision, for fills and for lines;
 // fill and line contrast as above; text tokens >= 4.5:1 on every background. Tritan is simulated but not gated (Neha,
 // 2026-12-02). Keep this file to erasable TypeScript (no enums, no namespaces).
+// Secondary encoding (the ink preset): a theme may give inks a pattern fill (--cN-pattern: url(#cr-hatch-N) etc., the
+// paint servers src/lib/lines.ts puts on the page) and a dash for their lines (--cN-dash). Then every pair of inks, not
+// just neighbours, is checked: the same encoding needs ΔE >= 15 (normal) and >= 8 (protan, deutan); a different encoding
+// needs ΔE >= 8 (LIMITS.encoded: the design language allows 6-8 only with a secondary encoding). Neighbour checks stay.
+// Fonts belong to the tone (Neha, 2026-12-02): Soft = Inter (display optical size) / Hanken Grotesk / Geist Mono, Bold =
+// Geist / Geist / Geist Mono; --f-hand = Shantell Sans (annotations only). A theme's own fonts override both tones.
+// Highlighters: --cN-highlight is each line shade as a translucent #rrggbbaa wash; text (--fg) on it over the surface and
+// the paper keeps >= 4.5:1.
 
 export type Mode = "dark" | "light";
 export type Tone = "soft" | "bold";
@@ -21,9 +29,15 @@ export const MODES: Mode[] = ["dark", "light"];
 export const COLOR_TOKENS = ["paper", "surface", "raise", "fg", "fg-2", "muted", "grid", "line", "rest", "hl", "c1", "c2", "c3", "c4", "c5", "c6",
   "c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line", "fail", "brand", "brand-ink", "brand-2"] as const;
 export type ColorToken = (typeof COLOR_TOKENS)[number];
-/** The tokens that change with the tone; everything else (paper, text, brand, fonts) is shared by both tones. */
-export const TONE_TOKENS = ["c1", "c2", "c3", "c4", "c5", "c6", "c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line", "tone"] as const;
-export type Tokens = Record<ColorToken, string> & { tone: Tone; grain: string; "f-display": string; "f-body": string; "f-mono": string; r: string };
+/** The tokens that change with the tone; everything else (paper, text, brand) is shared by both tones. */
+export const TONE_TOKENS = ["c1", "c2", "c3", "c4", "c5", "c6", "c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line", "tone", "f-display", "f-body", "f-mono", "f-hand"] as const;
+/** Optional secondary encoding per ink: a pattern paint for fills and a dash for lines (both tones, both modes). */
+export const ENCODING_TOKENS = ["c1-pattern", "c2-pattern", "c3-pattern", "c4-pattern", "c5-pattern", "c6-pattern", "c1-dash", "c2-dash", "c3-dash", "c4-dash", "c5-dash", "c6-dash"] as const;
+/** Translucent highlighter per ink (#rrggbbaa), for annotations. */
+export const HIGHLIGHT_TOKENS = ["c1-highlight", "c2-highlight", "c3-highlight", "c4-highlight", "c5-highlight", "c6-highlight"] as const;
+export const FONT_TOKENS = ["f-display", "f-body", "f-mono", "f-hand"] as const;
+export type Tokens = Record<ColorToken, string> & { tone: Tone; grain: string; "f-display": string; "f-body": string; "f-mono": string; "f-hand"?: string; r: string }
+  & Partial<Record<(typeof ENCODING_TOKENS)[number] | (typeof HIGHLIGHT_TOKENS)[number], string>>;
 export type ToneSets = Record<Tone, Record<Mode, Tokens>>;
 export type Fonts = { display?: string; body?: string; mono?: string };
 export type ThemeOptions = {
@@ -36,11 +50,11 @@ export type ThemeOptions = {
   radius?: number;               // corner radius in px (default 18)
 };
 export type Check = { tone: Tone; mode: Mode; id: string; label: string; value: number; need: number; level: "pass" | "warn" | "fail"; detail: string };
-export type Worst = { cvd: number; normal: number; fill: number; line: number; text: number };
+export type Worst = { cvd: number; normal: number; fill: number; line: number; text: number; pairs?: number; highlight?: number };
 export type Report = { ok: boolean; checks: Check[]; worst: Record<string, Worst> }; // worst["soft light"] etc.
 export type Theme = ToneSets & { name: string; tone: Tone; css: string; report: Report; imports: string[] };
 
-export const LIMITS = { cvd: 8, normal: 15, bold: 3, soft: 2, line: 3, text: 4.5 } as const;
+export const LIMITS = { cvd: 8, normal: 15, bold: 3, soft: 2, line: 3, text: 4.5, encoded: 8 } as const;
 const INKS = ["c1", "c2", "c3", "c4", "c5", "c6"] as const;
 const LINES = ["c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line"] as const;
 
@@ -86,6 +100,12 @@ export function fromOklch(L: number, C: number, H: number): string {
 const lum = (h: string) => { const [r, g, b] = toLin(h); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 /** WCAG 2 contrast ratio, 1-21. */
 export function contrast(a: string, b: string) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+/** A #rrggbbaa (or #rrggbb) colour laid over an opaque background, as #rrggbb (sRGB-space alpha blend, like browsers). */
+export function over(top: string, bg: string): string {
+  const s = String(top).trim().replace(/^#/, ""), a = s.length === 8 ? parseInt(s.slice(6), 16) / 255 : 1;
+  const f = parseHex("#" + s.slice(0, 6)), b = parseHex(bg);
+  return "#" + f.map((c, i) => hx(c * a + b[i] * (1 - a))).join("");
+}
 export type Cvd = "protan" | "deutan" | "tritan";
 /** The deficiencies the checks gate on. Tritan (blue-yellow, rare) is simulated but not checked (Neha, 2026-12-02). */
 export const CVDS: Cvd[] = ["protan", "deutan"];
@@ -128,6 +148,24 @@ export function checkSet(t: Tokens, mode: Mode): Check[] {
   let tw = Infinity, tp = "";
   for (const fg of ["fg", "fg-2", "muted"] as const) for (const bg of bgs) { const v = contrast(t[fg], t[bg]); if (v < tw) { tw = v; tp = `${fg} on ${bg}`; } }
   add("text-contrast", "Text against backgrounds", tw, LIMITS.text, `lowest ${tp}`);
+  // secondary encoding: every pair, not just neighbours; a different pattern (fills) or dash (lines) relaxes the floor
+  const enc = (i: number, kind: "pattern" | "dash") => { const v = (t as Record<string, string | undefined>)[`c${i + 1}-${kind}`]; return v && v !== "none" ? v : ""; };
+  if (INKS.some((_, i) => enc(i, "pattern") || enc(i, "dash"))) {
+    let worst = Infinity, at = "", val = 0, need = 0;
+    for (const [name, inks] of sets) for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) {
+      const kind = name === "fills" ? "pattern" : "dash", same = enc(i, kind) === enc(j, kind);
+      for (const k of [undefined, ...CVDS]) {
+        const d = deltaE(inks[i], inks[j], k), n = same ? (k ? LIMITS.cvd : LIMITS.normal) : LIMITS.encoded;
+        if (d / n < worst) { worst = d / n; val = d; need = n; at = `c${i + 1}-c${j + 1} ${name}${k ? ` (${k})` : ""}${same ? "" : ` · told apart by ${kind}`}`; }
+      }
+    }
+    out.push({ tone, mode, id: "pairs", label: "Any two inks apart (or by pattern/dash)", value: r2(val), need, level: val >= need ? "pass" : "fail", detail: `closest ${at}` });
+  }
+  if (HIGHLIGHT_TOKENS.some((k) => t[k])) {
+    let hw = Infinity, hp = "";
+    HIGHLIGHT_TOKENS.forEach((k, i) => { const h = t[k]; if (!h) return; for (const bg of ["surface", "paper"] as const) { const v = contrast(t.fg, over(h, t[bg])); if (v < hw) { hw = v; hp = `fg on c${i + 1}-highlight over ${bg}`; } } });
+    add("highlight", "Text on highlighters", hw, LIMITS.text, `lowest ${hp}`);
+  }
   add("brand-contrast", "Brand links against the page", Math.min(contrast(t.brand, t.paper), contrast(t.brand, t.surface)), LIMITS.text, "brand on paper and surface");
   add("brand-ink", "Text on brand buttons", contrast(t["brand-ink"], t.brand), LIMITS.text, "brand-ink on brand");
   add("fail-contrast", "Error text against the surface", contrast(t.fail, t.surface), LIMITS.text, "fail on surface");
@@ -141,6 +179,9 @@ export function checkTheme(th: ToneSets, lenient: string[] = []): Report {
   for (const tone of TONES) for (const m of MODES) {
     const w = (f: (s: string) => boolean) => Math.min(...checks.filter((c) => c.tone === tone && c.mode === m && f(c.id)).map((c) => c.value));
     worst[`${tone} ${m}`] = { cvd: w((s) => s.startsWith("cvd-")), normal: w((s) => s === "normal"), fill: w((s) => s === "fill-contrast"), line: w((s) => s === "line-contrast"), text: w((s) => /text|brand|fail/.test(s)) };
+    const has = (id: string) => checks.some((c) => c.tone === tone && c.mode === m && c.id === id);
+    if (has("pairs")) worst[`${tone} ${m}`].pairs = w((s) => s === "pairs");
+    if (has("highlight")) worst[`${tone} ${m}`].highlight = w((s) => s === "highlight");
   }
   return { ok: checks.every((c) => c.level !== "fail"), checks, worst };
 }
@@ -165,6 +206,25 @@ function snapContrast(L: number, C: number, H: number, bgs: string[], need: numb
   for (let i = 0; i < 200 && Math.min(...bgs.map((b) => contrast(hex, b))) < need; i++) { L += dir * 0.005; hex = fromOklch(L, C, H); }
   return hex;
 }
+
+/** Each line shade (else ink) as a translucent highlighter, #rrggbbaa: ~30% in light mode, ~28% in dark, thinned until
+ *  --fg on it, over the surface and the paper, keeps >= 4.5:1. */
+export function highlights(t: Tokens, mode: Mode): Record<string, string> {
+  const o: Record<string, string> = {};
+  INKS.forEach((k, i) => {
+    const c = t[LINES[i]] || t[k];
+    let a = mode === "light" ? 0.3 : 0.28, h = "";
+    for (; a >= 0.08; a -= 0.02) { h = c + hx(a); if (Math.min(contrast(t.fg, over(h, t.surface)), contrast(t.fg, over(h, t.paper))) >= LIMITS.text + 0.1) break; }
+    o[`${k}-highlight`] = h;
+  });
+  return o;
+}
+/** The fonts of each tone (Neha, 2026-12-02), and the annotation hand. */
+export const TONE_FONTS: Record<Tone, { display: string; body: string; mono: string }> = {
+  soft: { display: "Inter", body: "Hanken Grotesk", mono: "Geist Mono" },
+  bold: { display: "Geist", body: "Geist", mono: "Geist Mono" },
+};
+export const HAND_FONT = "Shantell Sans";
 
 function neutrals(mode: Mode, hue: number, chroma: number, shift: number) {
   const n = NEUTRAL[mode], o: Record<string, string> = {};
@@ -266,16 +326,23 @@ function brandChrome(seed: string, mode: Mode, t: Record<string, string>) {
   return { brand, ink: ink.c };
 }
 
-const FALLBACK = { display: 'system-ui, sans-serif', body: 'system-ui, -apple-system, "Segoe UI", sans-serif', mono: 'ui-monospace, Menlo, monospace' };
+const FALLBACK = { display: 'system-ui, sans-serif', body: 'system-ui, -apple-system, "Segoe UI", sans-serif', mono: 'ui-monospace, Menlo, monospace', hand: '"Comic Neue", "Segoe Print", system-ui, sans-serif' };
 const fam = (name: string | undefined, fb: string) => (name ? `"${name.replace(/["\\]/g, "")}", ${fb}` : "");
-export const DEFAULT_FONTS = { display: '"Bricolage Grotesque", "Hanken Grotesk", system-ui, sans-serif', body: '"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif', mono: '"Geist Mono", ui-monospace, Menlo, monospace' };
-// Google Fonts that need explicit weights to get bold; everything else is asked for by name only (always valid)
-const WEIGHTS: Record<string, string> = { "Inter": "400;500;700;800", "Space Grotesk": "400;500;700", "Fraunces": "400;600;800", "IBM Plex Sans": "400;500;700", "IBM Plex Mono": "400;500;600", "Source Serif 4": "400;600;700", "Libre Franklin": "400;500;700;800", "DM Sans": "400;500;700", "DM Mono": "400;500", "Space Mono": "400;700", "Manrope": "400;500;700;800", "Work Sans": "400;500;700;800", "JetBrains Mono": "400;500;700", "Playfair Display": "400;700;800", "Nunito": "400;600;800", "Archivo": "400;500;700;800", "Bricolage Grotesque": "400;700;800", "Hanken Grotesk": "400;500;700", "Geist Mono": "400;500;600" };
+/** A tone's font tokens, with the theme's own families (if any) in place of the tone's. */
+export function fontTokens(tone: Tone, own: Fonts = {}): Record<(typeof FONT_TOKENS)[number], string> {
+  const d = TONE_FONTS[tone];
+  return { "f-display": fam(own.display || own.body || d.display, FALLBACK.display), "f-body": fam(own.body || d.body, FALLBACK.body), "f-mono": fam(own.mono || d.mono, FALLBACK.mono), "f-hand": fam(HAND_FONT, FALLBACK.hand) };
+}
+export const DEFAULT_FONTS = { display: fam(TONE_FONTS.soft.display, FALLBACK.display), body: fam(TONE_FONTS.soft.body, FALLBACK.body), mono: fam(TONE_FONTS.soft.mono, FALLBACK.mono) };
+/** Every Google Fonts family a theme needs: both tones' (or the theme's own) plus the hand. */
+export const themeFamilies = (own: Fonts = {}) => [...new Set(TONES.flatMap((t) => [own.display || own.body || TONE_FONTS[t].display, own.body || TONE_FONTS[t].body, own.mono || TONE_FONTS[t].mono]).concat(HAND_FONT))];
+// Google Fonts axis specs (weights, and Inter's optical size so headings get the display cut); others by name only
+const WEIGHTS: Record<string, string> = { "Inter": "opsz,wght@14..32,400..800", "Geist": "wght@400..800", "Shantell Sans": "wght@400..700", "Space Grotesk": "400;500;700", "Fraunces": "400;600;800", "IBM Plex Sans": "400;500;700", "IBM Plex Mono": "400;500;600", "Source Serif 4": "400;600;700", "Libre Franklin": "400;500;700;800", "DM Sans": "400;500;700", "DM Mono": "400;500", "Space Mono": "400;700", "Manrope": "400;500;700;800", "Work Sans": "400;500;700;800", "JetBrains Mono": "400;500;700", "Playfair Display": "400;700;800", "Nunito": "400;600;800", "Archivo": "400;500;700;800", "Bricolage Grotesque": "400;700;800", "Hanken Grotesk": "400;500;700", "Geist Mono": "400;500;600" };
 /** The @import line for these Google Fonts families ("" for none). */
 export function fontImport(names: string[]): string {
   const u = [...new Set(names.filter(Boolean))];
   if (!u.length) return "";
-  const q = u.map((n) => "family=" + n.trim().replace(/ +/g, "+") + (WEIGHTS[n.trim()] ? `:wght@${WEIGHTS[n.trim()]}` : "")).join("&");
+  const q = u.map((n) => "family=" + n.trim().replace(/ +/g, "+") + (WEIGHTS[n.trim()] ? `:${WEIGHTS[n.trim()].includes("@") ? "" : "wght@"}${WEIGHTS[n.trim()]}` : "")).join("&");
   return `@import url("https://fonts.googleapis.com/css2?${q}&display=swap");`;
 }
 
@@ -292,21 +359,20 @@ export function makeTheme(o: ThemeOptions): Theme {
   const surfaces = { dark: base.dark.surface, light: base.light.surface };
   const bold = boldInks(seeds, surfaces, o.inkChroma ?? 0.15), soft = softInks(bold, surfaces);
   const fonts = o.fonts || {};
-  const f = { display: fam(fonts.display || fonts.body, FALLBACK.display) || DEFAULT_FONTS.display, body: fam(fonts.body, FALLBACK.body) || DEFAULT_FONTS.body, mono: fam(fonts.mono, FALLBACK.mono) || DEFAULT_FONTS.mono };
   for (const mode of MODES) {
     const m = base[mode];
     m.fail = snapContrast(mode === "dark" ? 0.74 : 0.52, 0.16, 25, [m.surface, m.paper], LIMITS.text + 0.1, mode === "dark" ? 1 : -1);
     const b1 = brandChrome(seeds[0], mode, m); m.brand = b1.brand; m["brand-ink"] = b1.ink;
     m["brand-2"] = brandChrome(seeds[1] ?? fromOklch(oklch(seeds[0])[0], Math.max(0.1, C0), (H0 + 150) % 360), mode, m).brand;
-    Object.assign(m, { grain: mode === "dark" ? ".07" : ".045", "f-display": f.display, "f-body": f.body, "f-mono": f.mono, r: `${o.radius ?? 18}px` });
+    Object.assign(m, { grain: mode === "dark" ? ".07" : ".045", r: `${o.radius ?? 18}px` });
   }
   const set = (tone: Tone, mode: Mode, fills: Pick[]): Tokens => {
-    const t = { ...base[mode], tone } as Record<string, string>;
+    const t = { ...base[mode], ...fontTokens(tone, fonts), tone } as Record<string, string>;
     fills.forEach((p, i) => { t[`c${i + 1}`] = p.hex; t[`c${i + 1}-line`] = bold[mode][i].hex; }); // lines are always Bold's inks
-    return t as unknown as Tokens;
+    return { ...t, ...highlights(t as unknown as Tokens, mode) } as unknown as Tokens;
   };
   const sets: ToneSets = { soft: { dark: set("soft", "dark", soft.dark), light: set("soft", "light", soft.light) }, bold: { dark: set("bold", "dark", bold.dark), light: set("bold", "light", bold.light) } };
-  const imports = fontImport([fonts.display || "", fonts.body || "", fonts.mono || ""]);
+  const imports = fontImport(themeFamilies(fonts));
   const name = slug(o.name || "brand"), tone = o.tone === "bold" ? "bold" : "soft";
   const report = checkTheme(sets);
   const comment = `chartreuse theme: ${name} · from ${brand.join(", ")}${fonts.body || fonts.display ? ` · fonts ${[fonts.display, fonts.body, fonts.mono].filter(Boolean).join(", ")}` : ""} · ${report.ok ? "all checks pass" : "some checks fail"}`;
@@ -318,17 +384,20 @@ export const slug = (s: string) => String(s).toLowerCase().replace(/[^a-z0-9]+/g
 // ---------- the theme file (docs/theme-format.md) ----------
 const BASE_ORDER = [["paper", "surface", "raise", "fg", "fg-2", "muted", "grid", "line", "rest", "hl"], ["c1", "c2", "c3", "c4", "c5", "c6", "fail"],
   ["c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line"], ["brand", "brand-ink", "brand-2", "grain", "tone"]];
-const decl = (t: Tokens, ks: readonly string[]) => ks.map((k) => `--${k}: ${(t as Record<string, string>)[k]};`).join(" ");
+const decl = (t: Tokens, ks: readonly string[]) => ks.filter((k) => (t as Record<string, string>)[k] != null).map((k) => `--${k}: ${(t as Record<string, string>)[k]};`).join(" ");
+const has = (t: Tokens, ks: readonly string[]) => ks.some((k) => (t as Record<string, string>)[k] != null);
 const block = (sel: string, lines: string[], media = false) => media
   ? [`@media (prefers-color-scheme: light) { ${sel} {`, ...lines.map((l) => "  " + l), "} }"] : [`${sel} {`, ...lines.map((l) => "  " + l), "}"];
 /** The CSS text of a theme: the default tone in :root (dark) and the light blocks, the other tone under data-tone. */
 export function themeCss(th: ToneSets & { name: string; tone?: Tone; imports?: string[]; comment?: string }): string {
   const tone: Tone = th.tone === "bold" ? "bold" : "soft", other: Tone = tone === "soft" ? "bold" : "soft";
   const d = th[tone].dark, l = th[tone].light, od = th[other].dark, ol = th[other].light;
-  const light = [...BASE_ORDER.map((ks) => decl(l, ks)), "color-scheme: light;"];
-  const tl = (t: Tokens) => [decl(t, ["c1", "c2", "c3", "c4", "c5", "c6"]), decl(t, ["c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line"]), decl(t, ["tone"])];
-  return [...(th.imports || []), `/* ${th.comment || `chartreuse theme: ${th.name}`} */`, `/* tone: ${tone} by default; data-tone="${other}" on <html> switches to ${other}. Lines and small dots use --cN-line. */`,
-    ...block(":root", [...BASE_ORDER.map((ks) => decl(d, ks)), decl(d, ["f-display", "f-body", "f-mono"]), `--r: ${d.r}; color-scheme: dark;`]),
+  const hl = (t: Tokens) => (has(t, HIGHLIGHT_TOKENS) ? [decl(t, HIGHLIGHT_TOKENS)] : []);
+  const light = [...BASE_ORDER.map((ks) => decl(l, ks)), ...hl(l), "color-scheme: light;"];
+  const tl = (t: Tokens) => [decl(t, ["c1", "c2", "c3", "c4", "c5", "c6"]), decl(t, ["c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line"]), ...hl(t), decl(t, [...FONT_TOKENS, "tone"])];
+  const encoded = has(d, ENCODING_TOKENS);
+  return [...(th.imports || []), `/* ${th.comment || `chartreuse theme: ${th.name}`} */`, `/* tone: ${tone} by default; data-tone="${other}" on <html> switches to ${other}. Lines and small dots use --cN-line.${encoded ? " Fills with --cN-pattern and lines with --cN-dash get them from the core (src/lib/lines.ts)." : ""} */`,
+    ...block(":root", [...BASE_ORDER.map((ks) => decl(d, ks)), ...hl(d), ...(encoded ? [decl(d, ENCODING_TOKENS)] : []), decl(d, FONT_TOKENS), `--r: ${d.r}; color-scheme: dark;`]),
     ...block(':root:not([data-theme="dark"])', light, true),
     ...block(':root[data-theme="light"]', light),
     ...block(`:root[data-tone="${other}"]`, tl(od)),
@@ -424,7 +493,7 @@ export function papersCss(): string {
   return out.join("\n");
 }
 
-export type PaperRow = { theme: string; paper: string; tone: Tone; mode: Mode; fill: number; line: number; cvd: number; normal: number; text: number };
+export type PaperRow = { theme: string; paper: string; tone: Tone; mode: Mode; fill: number; line: number; cvd: number; normal: number; text: number; pairs?: number; pairsNeed?: number; highlight?: number };
 /** One token set moved onto a paper: the paper's page and text tokens, and inks deepened (or lightened in dark) only as
  *  far as the paper needs: lines >= 3:1, fills at the tone's floor. `inks` holds just the ink tokens. */
 export function onPaper(t: Tokens, paper: Paper, mode: Mode): { tokens: Tokens; inks: Record<string, string>; changed: boolean } {
@@ -445,7 +514,9 @@ export function onPaper(t: Tokens, paper: Paper, mode: Mode): { tokens: Tokens; 
   }
   const own: Record<string, string> = {};
   for (const k of PAPER_TOKENS) own[k] = paper[mode][k];
-  return { tokens: { ...t, ...own, ...inks } as Tokens, inks, changed };
+  const moved = { ...t, ...own, ...inks } as Tokens;
+  if (has(t, HIGHLIGHT_TOKENS)) for (const [k, v] of Object.entries(highlights(moved, mode))) if (v !== (t as Record<string, string>)[k]) { inks[k] = v; (moved as Record<string, string>)[k] = v; changed = true; }
+  return { tokens: moved, inks, changed };
 }
 /** Per-paper overrides for a theme, so its line shades stay >= 3:1 (and fills at the tone's floor) on every paper; and
  *  the matrix of what each combination measures after the overrides. */
@@ -456,7 +527,9 @@ export function paperOverrides(th: ToneSets & { name: string; tone?: Tone }): { 
     const moved = Object.fromEntries(TONES.map((tone) => [tone, onPaper({ ...th[tone][mode], tone }, p, mode)])) as Record<Tone, ReturnType<typeof onPaper>>;
     for (const tone of TONES) {
       const cs = checkSet(moved[tone].tokens, mode), v = (id: string) => cs.find((c) => c.id === id)!.value;
-      rows.push({ theme: th.name, paper: p.name, tone, mode, fill: v("fill-contrast"), line: v("line-contrast"), cvd: Math.min(v("cvd-protan"), v("cvd-deutan")), normal: v("normal"), text: v("text-contrast") });
+      const pr = cs.find((c) => c.id === "pairs"), hc = cs.find((c) => c.id === "highlight");
+      rows.push({ theme: th.name, paper: p.name, tone, mode, fill: v("fill-contrast"), line: v("line-contrast"), cvd: Math.min(v("cvd-protan"), v("cvd-deutan")), normal: v("normal"), text: v("text-contrast"),
+        ...(pr ? { pairs: pr.value, pairsNeed: pr.need } : {}), ...(hc ? { highlight: hc.value } : {}) });
     }
     if (!TONES.some((tone) => moved[tone].changed)) continue;
     for (const tone of [def, other]) {
