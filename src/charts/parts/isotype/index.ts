@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num, fillRow } from "../../../lib/kit";
 
 type Cat = { category: string; women: number; men: number };
 type Data = { through: number; categories: Cat[] };
@@ -15,7 +15,10 @@ const render: ChartRender = (ctx) => {
   const f = num(ctx, "women"), maxN = d3.max(d, (c) => c.women + c.men) || 1;
   // each pictogram stands for a nice round amount, so the longest row holds at most 24 figures (10 prizes in the example)
   const PER = [1, 2, 5].flatMap((m) => d3.range(-6, 13).map((e) => m * 10 ** e)).sort((a, b) => a - b).find((p) => maxN / p <= 24) ?? maxN / 24;
-  const W = 600, L = 158, step = 17.4, rh = 48, top = 40, H = top + d.length * rh + 18, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide drawing, each name and its count above its row of figures, figures narrower to fit
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, L = narrow ? 0 : 158, top = 40;
+  const most = d3.max(d, (c) => Math.ceil((c.women + c.men) / PER - 0.04)) || 1, step = narrow ? Math.min(17.4, (W - 16) / most) : 17.4, sc = narrow ? Math.min(1, step / 15) : 1;
+  const rh = narrow ? fillRow(ctx, W, d.length, top + 18, 64, 90) : 48, fy = narrow ? rh - 8 : 34, H = top + d.length * rh + 18, g = ctx.svg(W, H);
   const uid = Math.random().toString(36).slice(2, 7);
   type Icon = { c: Cat; row: number; j: number; woman: boolean; frac: number };
   // women first, then men; a cut-off pictogram stands for the remainder (Neurath's own trick)
@@ -28,17 +31,17 @@ const render: ChartRender = (ctx) => {
   const key = g.append("g").attr("transform", `translate(${L},14)`);
   [["Women", ctx.ink(0)], ["Men", ctx.rest]].forEach(([t, col], i) => { const k = key.append("g").attr("transform", `translate(${i * 90},0)`);
     k.append("path").attr("d", PERSON).attr("transform", "translate(6,6) scale(0.62)").style("fill", col); k.append("text").attr("class", "lab").attr("x", 16).attr("y", 4).text(t); });
-  key.append("text").attr("class", "lab").attr("x", 200).attr("y", 4).style("fill", "var(--muted)").text(`Each figure = ${f(PER)}`);
+  key.append("text").attr("class", "lab").attr("x", narrow ? 170 : 200).attr("y", 4).style("fill", "var(--muted)").text(`Each figure = ${f(PER)}`);
 
   const row = g.selectAll("g.row").data(d).join("g").attr("class", "row").attr("transform", (_c, i) => `translate(0,${top + i * rh})`);
   row.append("text").attr("class", "lab").attr("y", 18).style("font-weight", 600).text((c) => c.category);
-  row.append("text").attr("class", "v").attr("y", 34).style("font-size", "11px").style("fill", "var(--muted)")
+  row.append("text").attr("class", "v").attr("y", narrow ? 32 : 34).style("font-size", "11px").style("fill", "var(--muted)")
     .text((c) => `${f.short(c.women)} of ${f.short(c.women + c.men)} · ${in100(c)} in 100`);
   // clip paths for the partial figures
   const defs = g.append("defs");
   icons.filter((ic) => ic.frac < 1).forEach((ic) => defs.append("clipPath").attr("id", `iso-${uid}-${ic.row}-${ic.j}`).append("rect").attr("x", -8).attr("y", -30).attr("width", 16 * ic.frac).attr("height", 34));
   const fig = g.append("g").selectAll("path").data(icons).join("path").attr("d", PERSON)
-    .attr("transform", (ic) => `translate(${L + 8 + ic.j * step},${top + ic.row * rh + 34})`)
+    .attr("transform", (ic) => `translate(${L + 8 + ic.j * step},${top + ic.row * rh + fy})${sc < 1 ? ` scale(${sc})` : ""}`)
     .attr("clip-path", (ic) => (ic.frac < 1 ? `url(#iso-${uid}-${ic.row}-${ic.j})` : null)).style("fill", (ic) => (ic.woman ? ctx.ink(0) : ctx.rest));
   const info = (c: Cat) => ({ label: c.category, value: `${f.short(c.women)} of ${f(c.women + c.men)} to women`, note: `${in100(c)} in 100 · up to ${through}` });
   bind(ctx, fig, (ic) => ({ ...info(ic.c), label: `${ic.c.category}: ${ic.woman ? "women" : "men"}` }), (ic) => (ic.woman ? 0 : 3));

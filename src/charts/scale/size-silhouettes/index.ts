@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor } from "../../../lib/kit";
+import { bind, dur, num, domainFor, fillH } from "../../../lib/kit";
 
 type Row = { rank: number; building: string; metres: number; floors: number; city: string; country: string; year: number };
 
@@ -8,13 +8,14 @@ type Row = { rank: number; building: string; metres: number; floors: number; cit
 const wrap = (s: string, n: number) => s.split(" ").reduce<string[]>((ls, w) => { const l = ls[ls.length - 1]; if (l !== undefined && (l + " " + w).length <= n) ls[ls.length - 1] = l + " " + w; else ls.push(w); return ls; }, []);
 
 const render: ChartRender = (ctx) => {
-  const d = ctx.data as Row[];
-  const W = 600, H = 470, L = 38, base = H - 92, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): the five tallest on a 340-wide drawing, each named under its tower (city and year in the tooltip)
+  const narrow = ctx.width < 520, all = ctx.data as Row[], d = narrow ? all.slice().sort((a, b) => b.metres - a.metres).slice(0, 5) : all;
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 470, 640) : 470, L = narrow ? 34 : 38, base = H - (narrow ? 58 : 92), g = ctx.svg(W, H);
   const fm = num(ctx, "metres"), ff = num(ctx, "floors"), tallest = d3.greatest(d, (r) => r.metres)!;
   const y = d3.scaleLinear().domain(domainFor(ctx, d.map((r) => r.metres), "metres")).range([base, 14]);
   const x = d3.scaleBand<number>().domain(d.map((r) => r.rank)).range([L, W - 4]).paddingInner(0.18);
   // gridlines at nice steps of the data; the unit printed once at the top when its numbers would be too wide to carry it
-  const yt = y.ticks(9).filter((v) => v > 0), wide = d3.max(yt, (v) => fm(v).length)! > 6;
+  const yt = y.ticks(narrow ? 5 : 9).filter((v) => v > 0), wide = narrow || d3.max(yt, (v) => fm(v).length)! > 6;
   yt.forEach((v) => { g.append("line").attr("x1", L - 4).attr("x2", W).attr("y1", y(v)).attr("y2", y(v)).style("stroke", "var(--grid)");
     g.append("text").attr("x", L - 8).attr("y", y(v) + 3).attr("text-anchor", "end").style("font-size", "9.5px").style("font-family", "var(--f-mono)").text(wide ? fm.short(v) : fm(v)); });
   if (wide && fm.word) g.append("text").attr("x", 2).attr("y", 8).style("font-size", "9.5px").text(fm.word);
@@ -31,9 +32,9 @@ const render: ChartRender = (ctx) => {
     .style("stroke", "var(--surface)").attr("stroke-width", 0.6).style("opacity", 0.5).style("pointer-events", "none");
   B.append("text").attr("class", "v").attr("x", x.bandwidth() / 2).attr("y", (r) => y(r.metres) - base - 6).attr("text-anchor", "middle").style("font-size", "10.5px").style("font-weight", 600).text((r) => fm.short(r.metres >= 100 ? Math.round(r.metres) : r.metres));
   const lab = B.append("text").attr("class", "lab").attr("y", 16).attr("text-anchor", "middle").style("font-size", "10px").style("font-weight", 600);
-  lab.each(function (r) { const t = d3.select(this); wrap(r.building, 12).slice(0, 3).forEach((l, i) => t.append("tspan").attr("x", x.bandwidth() / 2).attr("dy", i ? 12 : 0).text(l)); });
-  B.append("text").attr("x", x.bandwidth() / 2).attr("y", 16 + 3 * 12 + 4).attr("text-anchor", "middle").style("font-size", "9.5px").text((r) => r.city);
-  B.append("text").attr("x", x.bandwidth() / 2).attr("y", 16 + 4 * 12 + 4).attr("text-anchor", "middle").style("font-size", "9px").style("font-family", "var(--f-mono)").text((r) => r.year);
+  lab.each(function (r) { const t = d3.select(this); wrap(r.building, narrow ? 8 : 12).slice(0, 3).forEach((l, i) => t.append("tspan").attr("x", x.bandwidth() / 2).attr("dy", i ? 12 : 0).text(l)); });
+  if (!narrow) B.append("text").attr("x", x.bandwidth() / 2).attr("y", 16 + 3 * 12 + 4).attr("text-anchor", "middle").style("font-size", "9.5px").text((r) => r.city);
+  if (!narrow) B.append("text").attr("x", x.bandwidth() / 2).attr("y", 16 + 4 * 12 + 4).attr("text-anchor", "middle").style("font-size", "9px").style("font-family", "var(--f-mono)").text((r) => r.year);
 
   const info = (r: Row) => ({ label: `${r.building}, ${r.city}`, value: `${fm(r.metres)} tall, ${ff(r.floors)}`, note: `${r.country} · completed ${r.year}${r === tallest ? " · the tallest" : ` · ${(r.metres / tallest.metres).toFixed(2)} × ${tallest.building}'s height`}` });
   bind(ctx, B, info, (r) => r.rank - 1);

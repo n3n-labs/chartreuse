@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor } from "../../../lib/kit";
+import { bind, dur, num, domainFor, fillH } from "../../../lib/kit";
 
 type Place = { place: string; shares: (number | null)[] };
 type Data = { years: number[]; places: Place[] };
@@ -9,18 +9,21 @@ const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ M
 
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, Y = D.years, last = Y.length - 1, rand = rng(3);
-  const W = 600, H = 430, jw = 48, gap = (W - 16 - jw * D.places.length) / (D.places.length - 1 + 0.6), top = 96, bottom = 350, gs = 3.3;
+  // phones (docs/mobile.md): a 340-wide drawing with the jars in rows of four, wider jars, the note in two lines
+  const narrow = ctx.width < 520, nc = narrow ? Math.min(4, D.places.length) : D.places.length, nr = Math.ceil(D.places.length / nc);
+  const W = narrow ? 340 : 600, jw = narrow ? 60 : 48, gap = narrow ? (W - 16 - jw * nc) / Math.max(1, nc - 1) : (W - 16 - jw * D.places.length) / (D.places.length - 1 + 0.6), top = narrow ? 100 : 96, gs = 3.3;
+  const bottom = narrow ? top + Math.max(150, Math.min(260, (fillH(ctx, W, 100 + nr * 230) - top - 40) / nr - 62)) : 350, rowH = bottom - top + 62, H = narrow ? bottom + (nr - 1) * rowH + 40 : 430;
   const g = ctx.svg(W, H);
   const f = num(ctx, "shares"), all = D.places.flatMap((p) => p.shares.filter((v): v is number => v != null));
   const y = d3.scaleLinear().domain(domainFor(ctx, all, "shares")).range([bottom - 4, top + 14]), guides = y.ticks(3).filter((v) => v > 0);
-  const jx = (i: number) => 8 + i * (jw + gap) + (i === D.places.length - 1 ? gap * 0.6 : 0);
+  const jx = (i: number) => (narrow ? 8 + (i % nc) * (jw + gap) : 8 + i * (jw + gap) + (i === D.places.length - 1 ? gap * 0.6 : 0)), oy = (i: number) => (narrow ? Math.floor(i / nc) * rowH : 0);
   const isWorld = (p: Place) => p.place === "World";
 
   // faint guide lines at nice steps of the data (10, 20 and 30% in the example)
-  guides.forEach((v) => { g.append("line").attr("x1", 0).attr("x2", W).attr("y1", y(v)).attr("y2", y(v)).style("stroke", "var(--grid)").attr("stroke-dasharray", "2 4");
-  });
+  d3.range(narrow ? nr : 1).forEach((t) => guides.forEach((v) => { g.append("line").attr("x1", 0).attr("x2", W).attr("y1", y(v) + t * rowH).attr("y2", y(v) + t * rowH).style("stroke", "var(--grid)").attr("stroke-dasharray", "2 4");
+  }));
 
-  const jar = g.selectAll("g.j").data(D.places).join("g").attr("class", "j").attr("transform", (_p, i) => `translate(${jx(i)},0)`);
+  const jar = g.selectAll("g.j").data(D.places).join("g").attr("class", "j").attr("transform", (_p, i) => `translate(${jx(i)},${oy(i)})`);
   const ink = (p: Place) => (isWorld(p) ? ctx.ink(1) : ctx.ink(0));
   // the sand: a soft fill plus a pool of grains, filled bottom-up row by row
   const per = Math.floor((jw - 6) / gs), rowsMax = Math.ceil((bottom - top) / gs);
@@ -36,7 +39,9 @@ const render: ChartRender = (ctx) => {
   jar.append("text").attr("class", "lab").attr("x", jw / 2).attr("y", bottom + 18).attr("text-anchor", "middle").style("font-size", "11.5px").style("font-weight", (p) => (isWorld(p) ? 700 : 500))
     .each(function (p) { const w = p.place.split(" "), t = d3.select(this); if (w.length > 1 && p.place.length > 8) { t.append("tspan").attr("x", jw / 2).text(w[0]); t.append("tspan").attr("x", jw / 2).attr("dy", 13).text(w.slice(1).join(" ")); } else t.text(p.place); });
   const yearT = g.append("text").attr("class", "big").attr("x", 0).attr("y", 34).style("font-size", "30px");
-  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 52).style("font-size", "11px").style("fill", "var(--muted)").text(`the level of sand is each jar’s value that year; dashed lines at ${guides.map(f.short).join(", ")}`);
+  const note = g.append("text").attr("class", "lab").attr("x", 0).attr("y", 52).style("font-size", "11px").style("fill", "var(--muted)");
+  if (narrow) { note.append("tspan").attr("x", 0).text("the level of sand is each jar’s value that year;"); note.append("tspan").attr("x", 0).attr("dy", 15).text(`dashed lines at ${guides.map(f.short).join(", ")}`); }
+  else note.text(`the level of sand is each jar’s value that year; dashed lines at ${guides.map(f.short).join(", ")}`);
 
   const share = (p: Place, i: number) => p.shares[i] ?? 0;
   const info = (p: Place, i: number) => { const a = p.shares.find((v) => v != null) ?? 0; return { label: `${p.place}, ${Y[i]}`, value: f(share(p, i)), note: `${f.short(a)} in ${Y[0]}` }; };

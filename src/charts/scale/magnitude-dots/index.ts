@@ -14,13 +14,15 @@ const render: ChartRender = (ctx) => {
   // one dot = a round 1, 2 or 5 × 10ⁿ, so the biggest block holds at most about 60 dots
   const maxV = d3.max(D.rows, (r) => d3.max(PLACES, (p) => r[p])) || 1, step = maxV / 60, e = 10 ** Math.floor(Math.log10(step));
   const UNIT = [1, 2, 5, 10].map((m) => m * e).find((u) => u >= step)!;
-  const W = 600, BW = PER * SP, GAP = (W - PLACES.length * BW) / Math.max(1, PLACES.length - 1), base = 214, g = ctx.svg(W, base + 46);
+  // phones (docs/mobile.md): the blocks two to a row on a 340-wide drawing, the key under the caption
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, BW = PER * SP, nc = narrow ? Math.min(2, PLACES.length) : PLACES.length, GAP = (W - nc * BW) / Math.max(1, nc - 1);
+  const tall = Math.ceil((maxV / UNIT) / PER) * SP, base = narrow ? 92 + tall : 214, rowH = tall + 58, nr = Math.ceil(PLACES.length / nc), g = ctx.svg(W, base + 46 + (nr - 1) * rowH);
   let yi = D.rows.length - 1;
   const n = (p: string, i = yi) => Math.round(D.rows[i][p] / UNIT);
   const big = g.append("text").attr("class", "big").attr("x", 0).attr("y", 34).style("font-size", "34px");
   const cap = g.append("text").attr("class", "lab").attr("x", 0).attr("y", 54).style("font-size", "12px");
   // one block per place; dots stack up from the floor, nine to a row
-  const blocks = g.selectAll("g.b").data(PLACES).join("g").attr("class", "b").attr("transform", (_p, i) => `translate(${i * (BW + GAP)},0)`);
+  const blocks = g.selectAll("g.b").data(PLACES).join("g").attr("class", "b").attr("transform", (_p, i) => `translate(${(i % nc) * (BW + GAP)},${Math.floor(i / nc) * rowH})`);
   blocks.append("line").attr("x1", 0).attr("x2", BW - 4).attr("y1", base + 4).attr("y2", base + 4).style("stroke", "var(--muted)");
   blocks.append("text").attr("class", "lab").attr("y", base + 22).style("font-size", "12px").style("font-weight", 600).text((p) => p);
   const cnt = blocks.append("text").attr("class", "v").attr("y", base + 37).style("font-size", "10.5px");
@@ -41,8 +43,8 @@ const render: ChartRender = (ctx) => {
   draw();
   // hover reads the whole block, not a single dot
   bind(ctx, blocks, (p) => ({ label: `${p}, ${D.rows[yi].year}`, value: f(D.rows[yi][p]), note: `${Math.round((D.rows[yi][p] / D.rows[yi].world) * 100)} in every 100 of the ${desc}; ${n(p)} dots` }), (p) => PLACES.indexOf(p));
-  g.append("g").attr("transform", `translate(${W - 4},30)`).call((k) => { const kt = k.append("text").attr("text-anchor", "end").style("font-size", "11px").text(`= ${f(UNIT)} (rounded)`);
-    const tw = (kt.node() as SVGTextElement).getComputedTextLength?.() || 140; k.append("circle").attr("cx", -tw - 9).attr("cy", -4).attr("r", 5.2).style("fill", "var(--muted)"); });
+  g.append("g").attr("transform", narrow ? `translate(0,74)` : `translate(${W - 4},30)`).call((k) => { const kt = k.append("text").attr("text-anchor", narrow ? "start" : "end").attr("x", narrow ? 16 : 0).style("font-size", "11px").text(`= ${f(UNIT)} (rounded)`);
+    const tw = (kt.node() as SVGTextElement).getComputedTextLength?.() || 140; k.append("circle").attr("cx", narrow ? 5 : -tw - 9).attr("cy", -4).attr("r", 5.2).style("fill", "var(--muted)"); });
   ctx.play(D.years.length, (i) => { yi = i; draw(dur(ctx, 500)); ctx.sound.tick(); ctx.detail({ label: `${D.years[i]}`, value: f(D.rows[i].world), note: PLACES.map((p) => `${p} ${f.short(n(p, i) * UNIT)}`).join(" · ") }); }, D.years.map(String));
   ctx.onEnter(() => {
     // the fleet fills up year by year, ending at today

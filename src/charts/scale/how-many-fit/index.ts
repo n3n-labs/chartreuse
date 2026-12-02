@@ -6,7 +6,10 @@ type Row = { small: string; big: string; smallKm: number; bigKm: number | null; 
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
-  const W = 600, H = 400, cx = 200, cy = 206, R = 172, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): the circle on top of a 340-wide drawing, the count, the unit to scale and the list under it
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, avail = narrow && ctx.height ? (ctx.height * W) / ctx.width - 8 : Infinity;
+  const R = narrow ? Math.max(90, Math.min(150, (avail - 234 - d.length * 30) / 2)) : 172, cx = narrow ? W / 2 : 200, cy = narrow ? R + 28 : 206, oy = narrow ? 2 * R + 20 : 0;
+  const H = narrow ? oy + 214 + d.length * 30 : 400, g = ctx.svg(W, H);
   const fk = num(ctx, "bigKm"), fc = num(ctx, "count"), nf = (v: number) => fc.short(v);
   // one dot per body, or per a round 10, 100, 1,000 … when there would be more than 2,000 dots
   const unitOf = (r: Row) => (r.count > 2000 ? 10 ** Math.ceil(Math.log10(r.count / 2000)) : 1);
@@ -20,16 +23,16 @@ const render: ChartRender = (ctx) => {
   const dots = g.append("g").attr("transform", `translate(${cx},${cy})`);
   const bigName = g.append("text").attr("class", "lab").attr("x", cx).attr("y", cy - R - 10).attr("text-anchor", "middle").style("font-weight", 700).style("font-size", "13px");
   // the right panel: the count, the unit to scale, and the list of comparisons
-  const px = 400;
-  const count = g.append("text").attr("class", "big").attr("x", px).attr("y", 56).style("font-size", "34px");
-  const what = g.append("text").attr("class", "lab").attr("x", px).attr("y", 78).style("font-size", "12px");
-  const unitNote = g.append("text").attr("x", px).attr("y", 96).style("font-size", "10.5px");
-  const scaleG = g.append("g").attr("transform", `translate(${px},152)`);
+  const px = narrow ? 4 : 400;
+  const count = g.append("text").attr("class", "big").attr("x", px).attr("y", oy + 56).style("font-size", "34px");
+  const what = g.append("text").attr("class", "lab").attr("x", px).attr("y", oy + 78).style("font-size", "12px");
+  const unitNote = g.append("text").attr("x", px).attr("y", oy + 96).style("font-size", "10.5px");
+  const scaleG = g.append("g").attr("transform", `translate(${px},${oy + 152})`);
   const scaleDot = scaleG.append("circle").attr("cx", 48).style("fill", ctx.ink(0));
-  const scaleTxt = scaleG.append("text").attr("x", 104).attr("y", -2).style("font-size", "10.5px");
-  const scaleTxt2 = scaleG.append("text").attr("x", 104).attr("y", 12).style("font-size", "10.5px");
-  const list = g.append("g").attr("transform", `translate(${px},228)`).selectAll("g").data(d).join("g").attr("transform", (_r, i) => `translate(0,${i * 28})`);
-  list.append("rect").attr("x", -8).attr("y", -16).attr("width", W - px).attr("height", 26).attr("rx", 8).style("fill", "transparent");
+  const scaleTxt = scaleG.append("text").attr("x", 104).attr("y", narrow ? -6 : -2).style("font-size", narrow ? "12px" : "10.5px");
+  const scaleTxt2 = scaleG.append("text").attr("x", 104).attr("y", narrow ? 14 : 12).style("font-size", narrow ? "12px" : "10.5px");
+  const list = g.append("g").attr("transform", `translate(${px},${oy + 228})`).selectAll("g").data(d).join("g").attr("transform", (_r, i) => `translate(0,${i * (narrow ? 30 : 28)})`);
+  list.append("rect").attr("x", narrow ? -4 : -8).attr("y", -18).attr("width", W - px).attr("height", 28).attr("rx", 8).style("fill", "transparent");
   const lt = list.append("text").attr("class", "lab").style("font-size", "11.5px").text((r) => `${r.small}s in ${r.big}`);
   list.append("text").attr("class", "v").attr("x", W - px - 14).attr("text-anchor", "end").style("font-size", "11px").text((r) => nf(r.count >= 100 ? Math.round(r.count) : r.count));
   let cur = 0;

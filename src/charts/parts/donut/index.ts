@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num, fillRow } from "../../../lib/kit";
 
 type Part = { animal: string; then: number; now: number };
 type Data = { thenYear: number; nowYear: number; parts: Part[] };
@@ -8,7 +8,9 @@ type Data = { thenYear: number; nowYear: number; parts: Part[] };
 const render: ChartRender = (ctx) => {
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
   const { thenYear, nowYear, parts } = ctx.data as Data;
-  const W = narrow ? 340 : 600, H = 350, cx = 300, cy = 182, R = 122, r0 = 74, pull = 14, g = ctx.svg(W, H);
+  // phones: the ring centred and as wide as the drawing allows, one row per part under it, rows taller when there is height to fill
+  const W = narrow ? 340 : 600, R = narrow ? 128 : 122, r0 = narrow ? 80 : 74, pull = 14, cx = narrow ? W / 2 : 300, cy = narrow ? R + pull + 6 : 182;
+  const RH = narrow ? fillRow(ctx, W, parts.length, cy + R + 30, 28, 44) : 24, H = narrow ? cy + R + 30 + parts.length * RH : 350, g = ctx.svg(W, H);
   const hi = 0; // the part that matters: the first row
   const f = num(ctx, "now");
   let key: "then" | "now" = "now";
@@ -32,10 +34,10 @@ const render: ChartRender = (ctx) => {
     const tot = d3.sum(parts, (p) => p[key]);
     if (narrow) {
       const rowsG = labG.selectAll<SVGGElement, d3.PieArcDatum<Part>>("g").data(arcs, (a) => a.data.animal).join((en) => { const e = en.append("g"); e.append("rect"); e.append("text").attr("class", "lab n"); e.append("text").attr("class", "v p"); return e; })
-        .attr("transform", (_a, i) => `translate(${-W / 2 + 24},${R + 40 + i * 24})`);
+        .attr("transform", (_a, i) => `translate(${-W / 2 + 8},${R + 44 + i * RH})`);
       rowsG.select("rect").attr("y", -10).attr("width", 12).attr("height", 12).attr("rx", 3).style("fill", (a) => (a.index === hi ? ctx.ink(0) : ctx.rest)).style("fill-opacity", (a) => (a.index === hi ? 1 : 1 - a.index * 0.13));
       rowsG.select("text.n").attr("x", 20).style("font-weight", (a) => (a.index === hi ? 700 : 500)).text((a) => a.data.animal);
-      rowsG.select("text.p").attr("x", W - 48).attr("text-anchor", "end").style("font-size", "12px").style("fill", (a) => (a.index === hi ? ctx.ink(0) : "var(--fg)")).text((a) => `${(a.data[key] / tot * 100).toFixed(1)}%`);
+      rowsG.select("text.p").attr("x", W - 16).attr("text-anchor", "end").style("font-size", "12px").style("fill", (a) => (a.index === hi ? ctx.ink(0) : "var(--fg)")).text((a) => `${(a.data[key] / tot * 100).toFixed(1)}%`);
       const h = parts[hi][key] / tot; center.text(`${Math.round(h * 100)}%`); centerLab.text(`${parts[hi].animal.toLowerCase()}, ${key === "now" ? nowYear : thenYear}`);
       return;
     }

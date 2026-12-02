@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, clip, dur, num } from "../../../lib/kit";
+import { bind, clip, dur, num, fillH } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; usd: number };
 type Data = { year: number; worldBn?: number; countries: Row[] };
@@ -14,7 +14,8 @@ const render: ChartRender = (ctx) => {
   // groups in the data, biggest first, in ink order
   const CONT = d3.groups(countries, (r) => r.continent).map(([c, rs]) => ({ c, t: d3.sum(rs, (r) => r.usd) })).sort((a, b) => b.t - a.t).map((x) => x.c);
   const worldBn = (ctx.data as Data).worldBn ?? d3.sum(countries, (r) => r.usd);
-  const W = 600, H = 460, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide, taller treemap that fills the height it is given; labels only in tiles they fit
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 560, 720) : 460, g = ctx.svg(W, H);
   const tree = { name: "All", children: CONT.map((c) => ({ name: c, children: countries.filter((r) => r.continent === c) })) };
   const root = d3.hierarchy<any>(tree).sum((d: any) => d.usd || 0).sort((a, b) => (b.value || 0) - (a.value || 0));
   d3.treemap<any>().size([W, H]).paddingOuter(3).paddingTop(20).paddingInner(2).round(true).tile(d3.treemapSquarify.ratio(1.1))(root);
@@ -33,8 +34,9 @@ const render: ChartRender = (ctx) => {
     .style("fill-opacity", (n) => (/smaller|other|rest of/i.test(n.data.country) ? 0.45 : 0.95));
   leaf.each(function (n) {
     const w = n.x1 - n.x0, h = n.y1 - n.y0, t = d3.select(this), col = onInk(ctx, Math.min(5, ci(n)));
-    if (w < 30 || h < 16) return;
-    const fs = w > 110 && h > 50 ? 13 : 10;
+    if (w < (narrow ? 36 : 30) || h < (narrow ? 18 : 16)) return;
+    const fs = w > 110 && h > 50 ? 13 : narrow ? 11 : 10;
+    if (narrow && n.data.country.length > Math.floor((w - 8) / (fs * 0.62))) return; // phones: whole names only; tap the rest
     t.append("text").attr("class", "lab").attr("x", 5).attr("y", fs + 3).style("font-size", `${fs}px`).style("font-weight", 600).style("fill", col).style("pointer-events", "none").text(clip(n.data.country, Math.floor((w - 8) / (fs * 0.6))));
     const vt = isMoney ? money(n.data.usd) : f.short(n.data.usd);
     if (h > 34 && w > 10 + vt.length * (fs - 1) * 0.62) t.append("text").attr("class", "v").attr("x", 5).attr("y", fs + 17).style("font-size", `${fs - 1}px`).style("fill", col).style("pointer-events", "none").text(vt);

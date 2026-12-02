@@ -19,7 +19,7 @@
   "sound": "A whoosh as the curtain moves and a chime when the recycled share appears.",
   "tags": ["reveal", "wipe", "curtain", "suspense", "share", "plastic", "recycling", "waste"],
   "hints": { "question": "How much of the world's plastic waste gets recycled?" },
-  "mobile": "desktop", "mobileNote": "1 label is cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Global plastic waste by fate", "publisher": "Our World in Data (OECD Global Plastics Outlook)", "url": "https://ourworldindata.org/grapher/plastic-fate", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Mismanaged waste includes plastic that is littered, dumped or burned in the open."
 }

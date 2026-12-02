@@ -44,11 +44,17 @@ const render: ChartRender = (ctx) => {
   B.append("text").attr("x", 18).attr("y", 13).style("font", "11px var(--f-body)").style("fill", "var(--muted)")
     .text((r) => (!same ? (r === first ? fs(r.diameterKm) : `${fd(r.millionKm)} · ${fs(r.diameterKm)}`) : r === first && !r.millionKm ? `${sizePx(r).toFixed(1)} px wide at this scale` : `${fd(r.millionKm)} · ${sizePx(r).toFixed(3)} px wide`));
   svg.append("text").attr("x", lx).attr("y", total - 30).attr("text-anchor", "middle").style("font", "12px var(--f-body)").style("fill", "var(--muted)").text(`You have reached ${last.body}.`);
-  const hint = svg.append("text").attr("x", lx + 18).attr("y", top + 60).style("font", "600 12px var(--f-body)").style("fill", ctx.ink(0)).text(`Scroll down ↓ (every pixel is ${pxText})`);
+  const hint = svg.append("text").attr("x", lx + 18).attr("y", top + 60).style("font", "600 12px var(--f-body)").style("fill", ctx.ink(0));
+  // phones: the hint in two lines so it fits beside the road
+  if (Wd < 520) { hint.append("tspan").attr("x", lx + 18).text("Scroll down ↓"); hint.append("tspan").attr("x", lx + 18).attr("dy", 16).text(`every pixel is ${pxText}`); }
+  else hint.text(`Scroll down ↓ (every pixel is ${pxText})`);
 
   // the reading follows the middle of the window
   let passed = 0;
+  // labels scrolled out of the window are hidden, so none sits cut off at its edge (and phones draw less)
+  const texts = svg.selectAll<SVGTextElement, unknown>("text");
   const update = () => { const n = wrap.node()!, mid = n.scrollTop + VH / 2, v = Math.max(0, (mid - top) * perPx);
+    const wr = n.getBoundingClientRect(); texts.style("visibility", function () { const r = this.getBoundingClientRect(); return r.top >= wr.top - 1 && r.bottom <= wr.bottom + 1 ? null : "hidden"; });
     readL.text(v < perPx * 4 ? `At ${the(first.body)}` : `${fd(+d3.format(".3~r")(v))} from ${the(first.body)}`);
     const k = d.filter((r) => y(r) <= mid).length; readR.text(k >= d.length ? `past ${last.body}` : `next: ${d[Math.max(1, k)].body}`);
     if (k !== passed) { if (k > passed) ctx.sound.pop(k); passed = k; } };

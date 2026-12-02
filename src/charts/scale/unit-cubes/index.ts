@@ -12,8 +12,9 @@ const render: ChartRender = (ctx) => {
   // one cube = a round 1, 2 or 5 × 10ⁿ, so the biggest tower has at most about 500 cubes (10 in the example)
   const step = (d3.max(d, (r) => r.planets) || 1) / 500, e = 10 ** Math.floor(Math.log10(step)), PER = [1, 2, 5, 10].map((m) => m * e).find((u) => u >= step * 0.999)!;
   const in100 = (v: number) => { const p = (v / total) * 100; return `${p >= 10 ? Math.round(p) : p >= 1 ? p.toFixed(1) : p.toFixed(2)} in every 100`; };
-  const W = 600, H = 420, g = ctx.svg(W, H);
-  const s = 8.5, cx = s * 0.866, cy = s * 0.5, base = H - 70;
+  // phones (docs/mobile.md): a 340-wide drawing with smaller cubes, two-word names in two lines, counts without their word
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? 380 : 420, g = ctx.svg(W, H);
+  const s = narrow ? 6.8 : 8.5, cx = s * 0.866, cy = s * 0.5, base = H - 70;
   const colW = W / d.length;
   // each tower: cubes stacked layer by layer, painted back to front
   const towers = d.map((r, ti) => { const n = Math.round(r.planets / PER), ox = colW * ti + colW / 2, cubes: { ti: number; k: number; x: number; y: number; z: number }[] = [];
@@ -30,8 +31,10 @@ const render: ChartRender = (ctx) => {
   C.append("path").attr("d", (c) => face(c).top).style("fill", (c) => ctx.ink(c.ti));
   C.selectAll("path").style("stroke", "var(--surface)").attr("stroke-width", 0.5);
   // labels under each tower; counts on top
-  T.append("text").attr("class", "lab").attr("x", (t) => t.ox).attr("y", base + 36).attr("text-anchor", "middle").style("font-weight", 600).style("font-size", "11.5px").text((t) => t.method);
-  T.append("text").attr("class", "v").attr("x", (t) => t.ox).attr("y", base + 51).attr("text-anchor", "middle").style("font-size", "10.5px").text((t) => f(t.planets));
+  const two = (m: string) => (narrow && m.includes(" ") ? [m.slice(0, m.indexOf(" ")), m.slice(m.indexOf(" ") + 1)] : [m]);
+  T.append("text").attr("class", "lab").attr("y", base + 36).attr("text-anchor", "middle").style("font-weight", 600).style("font-size", "11.5px")
+    .each(function (t) { const el = d3.select(this); two(t.method).forEach((l, i) => el.append("tspan").attr("x", t.ox).attr("dy", i ? 13 : 0).text(l)); });
+  T.append("text").attr("class", "v").attr("x", (t) => t.ox).attr("y", base + (narrow ? 64 : 51)).attr("text-anchor", "middle").style("font-size", "10.5px").text((t) => (narrow ? nf(t.planets) : f(t.planets)));
   const topY = (t: (typeof towers)[number]) => (d3.min(t.cubes, (c) => c.y) ?? base - SIDE * cy * 2 + s) - cy - 8;
   T.append("text").attr("class", "v").attr("x", (t) => t.ox).attr("y", topY).attr("text-anchor", "middle").style("font-size", "10.5px").style("fill", "var(--muted)").text((t) => `${t.n} cubes`);
   const count = g.append("text").attr("class", "big").attr("x", 14).attr("y", 40).style("font-size", "34px").text(nf(total));

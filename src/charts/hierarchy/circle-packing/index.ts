@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, clip, dur, num, hint } from "../../../lib/kit";
+import { bind, clip, dur, num, hint, fillH } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; people: number };
 type Data = { year: number; countries: Row[] };
@@ -8,7 +8,8 @@ const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t
 
 const render: ChartRender = (ctx) => {
   const { year, countries } = ctx.data as Data;
-  const W = 600, H = 560, g = ctx.svg(W, H), f = num(ctx, "people"), noun = hint<string>(ctx, "noun") ?? "items";
+  // phones (docs/mobile.md): a 340-wide pack that fills the height it is given; names only in circles big enough for 11 px text
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 360, 520) : 560, g = ctx.svg(W, H), f = num(ctx, "people"), noun = hint<string>(ctx, "noun") ?? "items";
   // groups in the data, biggest first, in ink order (past six they share the rest colour)
   const CONT = d3.groups(countries, (r) => r.continent).map(([c, rs]) => ({ c, t: d3.sum(rs, (r) => r.people) })).sort((a, b) => b.t - a.t).map((x) => x.c);
   const ink = (i: number) => (i >= 0 && i < 6 ? ctx.ink(i) : ctx.rest);
@@ -37,10 +38,11 @@ const render: ChartRender = (ctx) => {
   const leaves = root.leaves() as d3.HierarchyCircularNode<any>[];
   const node = g.append("g").selectAll("g").data(leaves).join("g").attr("transform", (n) => `translate(${n.x},${n.y})`);
   const dot = node.append("circle").attr("r", (n) => n.r).style("fill", (n) => ink(ci(n))).style("fill-opacity", 0.9);
-  node.filter((n) => n.r > 17).each(function (n) {
-    const t = d3.select(this), col = onInk(ctx, Math.min(5, ci(n))), fs = Math.min(15, Math.max(9, n.r / 3.4));
+  node.filter((n) => n.r > (narrow ? 19 : 17)).each(function (n) {
+    const t = d3.select(this), col = onInk(ctx, Math.min(5, ci(n))), fs = Math.min(15, Math.max(narrow ? 11 : 9, n.r / 3.4));
+    if (narrow && n.data.country.length > Math.floor((n.r * 2 - 6) / (fs * 0.6))) return; // phones: whole names only; tap the rest
     t.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", n.r > 28 ? -1 : fs / 3).style("font-size", `${fs}px`).style("font-weight", 600).style("fill", col).style("pointer-events", "none").text(clip(n.data.country, Math.floor((n.r * 2 - 4) / (fs * 0.58))));
-    if (n.r > 28) t.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", fs).style("font-size", `${fs * 0.8}px`).style("fill", col).style("pointer-events", "none").text(f.short(n.data.people));
+    if (n.r > (narrow ? 32 : 28)) t.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", fs).style("font-size", `${fs * 0.8}px`).style("fill", col).style("pointer-events", "none").text(f.short(n.data.people));
   });
   const info = (n: d3.HierarchyCircularNode<any>) => ({ label: n.data.country, value: f(n.data.people), note: `${((n.data.people / total) * 100).toFixed(1)}% of the total · ${((n.data.people / n.parent!.value!) * 100).toFixed(0)}% of ${n.parent!.data.name}, ${year}` });
   bind(ctx, node, info, (n) => Math.min(5, ci(n)));

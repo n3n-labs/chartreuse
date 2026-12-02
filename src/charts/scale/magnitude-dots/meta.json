@@ -69,7 +69,7 @@
     "climate",
     "countable"
   ],
-  "mobile": "desktop", "mobileNote": "4 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": {
     "title": "Electric car stocks",
     "publisher": "Our World in Data (International Energy Agency, Global EV Outlook (2026))",

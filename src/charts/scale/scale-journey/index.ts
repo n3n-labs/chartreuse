@@ -1,12 +1,13 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num, fillRow } from "../../../lib/kit";
 
 type Row = { place: string; code: string; year: number; people: number };
 
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as Row[]).slice().sort((a, b) => a.people - b.people);
-  const W = 600, top = 74, rowH = 34, H = top + 28 + d.length * rowH + 24, L = 104, R = 78, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide drawing; on the overview line only the stop in view is named (tap a stop or a row to move)
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, top = 74, rowH = narrow ? fillRow(ctx, 340, d.length, top + 52, 34, 50) : 34, H = top + 28 + d.length * rowH + 24, L = narrow ? 92 : 104, R = narrow ? 58 : 78, g = ctx.svg(W, H);
   const fp = num(ctx, "people"), nf = d3.format(",");
   const short = (v: number) => (v >= 1e9 ? `${(v / 1e9).toFixed(2)} bn` : v >= 1e6 ? `${(v / 1e6).toFixed(1)} m` : v >= 100 ? nf(Math.round(v)) : d3.format(".3~g")(v));
   // the overview: every stop on one log line, over the data's own range
@@ -20,10 +21,10 @@ const render: ChartRender = (ctx) => {
   stops.append("circle").attr("r", 5).style("fill", "var(--surface)").style("stroke", ctx.ink(0)).attr("stroke-width", 2);
   stops.append("text").attr("class", "lab").attr("y", -10).attr("text-anchor", "middle").style("font-size", "10px").text((r) => (r.place.length > 10 ? r.code : r.place));
   const lens = g.append("rect").attr("y", 24).attr("height", 20).attr("rx", 10).style("fill", ctx.ink(0)).style("opacity", 0.18);
-  g.append("text").attr("x", 24).attr("y", 12).style("font-size", "10px").text("every stop, on a log line (each tick 10× the last)");
+  g.append("text").attr("x", narrow ? 0 : 24).attr("y", 12).style("font-size", "10px").text(narrow ? "every stop, on a log line (ticks 10× apart)" : "every stop, on a log line (each tick 10× the last)");
   // the zoomed view: a plain linear scale from zero to just past the current stop
   const x = d3.scaleLinear().range([L, W - R]);
-  const zoomLab = g.append("text").attr("class", "lab").attr("x", L).attr("y", top + 12).style("font-size", "11px").style("font-weight", 700);
+  const zoomLab = g.append("text").attr("class", "lab").attr("x", narrow ? 0 : L).attr("y", top + 12).style("font-size", "11px").style("font-weight", 700);
   const grid = g.append("g");
   const row = g.append("g").selectAll("g").data(d).join("g").attr("transform", (_r, i) => `translate(0,${top + 28 + i * rowH})`);
   row.append("rect").attr("x", 0).attr("y", 0).attr("width", W).attr("height", rowH - 4).style("fill", "transparent");
@@ -39,7 +40,7 @@ const render: ChartRender = (ctx) => {
     const v = Math.exp(Math.log(d[a].people) * (1 - f) + Math.log(d[b].people) * f); // glide in log space
     const max = v * 1.08; x.domain([0, max]);
     lens.attr("x", lg(v / 3)).attr("width", lg(v * 1.08) - lg(v / 3));
-    zoomLab.text(`Zoomed to 0 – ${short(max)}${fp.word ? ` ${fp.word}` : ""} (a plain, linear scale)`);
+    zoomLab.text(`Zoomed to 0 – ${short(max)}${fp.word ? ` ${fp.word}` : ""}${narrow ? ", linear" : " (a plain, linear scale)"}`);
     grid.selectAll("line").data(x.ticks(4)).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", top + 22).attr("y2", H - 20).style("stroke", "var(--grid)");
     grid.selectAll("text").data(x.ticks(4)).join("text").attr("x", (t) => x(t)).attr("y", H - 6).attr("text-anchor", "middle").style("font-size", "9px").style("font-family", "var(--f-mono)").text((t) => (t >= 1e9 ? `${+(t / 1e9).toFixed(2)} bn` : t >= 1e6 ? `${+(t / 1e6).toFixed(1)} m` : t >= 1 ? nf(t) : d3.format("~g")(t)));
     const near = Math.round(p);
@@ -47,6 +48,7 @@ const render: ChartRender = (ctx) => {
     val.attr("x", (r) => (r.people > max ? W - R + 6 : Math.max(x(r.people), L) + 6)).text((r) => (r.people > max ? `→ ${nf(Math.round(r.people / max))}×` : short(r.people)))
       .style("fill", (r) => (r.people > max ? "var(--muted)" : null));
     stops.select("circle").style("fill", (_r, i) => (i === near ? ctx.ink(0) : "var(--surface)"));
+    if (narrow) stops.select("text").style("opacity", (_r, i) => (i === near ? 1 : 0));
   };
   draw(pos);
   // the slider: drag to zoom between stops

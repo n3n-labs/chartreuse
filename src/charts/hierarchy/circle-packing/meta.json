@@ -20,7 +20,7 @@
   "motion": "Continents open like bubbles one after another, then their countries pop in, biggest first.",
   "sound": "A pop as each continent opens, pitched by continent; a pop on hover.",
   "tags": ["circle packing", "bubbles", "hierarchy", "population", "countries", "continents", "people"],
-  "mobile": "desktop", "mobileNote": "15 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Population; continents according to Our World in Data", "publisher": "Our World in Data (HYDE, Gapminder, UN World Population Prospects)", "url": "https://ourworldindata.org/grapher/population", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Countries and territories with at least 100,000 people."
 }

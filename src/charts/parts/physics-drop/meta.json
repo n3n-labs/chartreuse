@@ -20,7 +20,7 @@
   "motion": "A Matter.js simulation drops the balls in award order, so the year counter runs from 1901 as the piles grow; the balls settle and the engine stops.",
   "sound": "A soft plink every forty balls as they fall, a chime when the piles settle, a pop on hover pitched by prize.",
   "tags": ["physics", "Matter.js", "unit chart", "counts", "groups", "Nobel Prize", "gender", "history"],
-  "mobile": "desktop", "mobileNote": "14 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Nobel Prize API v2.1: nobelPrizes and laureates", "publisher": "Nobel Prize Outreach", "url": "https://api.nobelprize.org/2.1/nobelPrizes", "license": "CC0 1.0", "retrieved": "2026-12-01" },
   "note": "A laureate who won twice (Marie Curie, Linus Pauling, John Bardeen, Frederick Sanger, the Red Cross, UNHCR) is one ball per award. Economics is the Sveriges Riksbank Prize, awarded since 1969."
 }
