@@ -10,10 +10,10 @@ Every theme has **two tones, Soft and Bold, each in dark and light** (four token
 |---|---|---|
 | `data-theme` | `dark`, `light` | the viewer's system setting |
 | `data-tone` | `soft`, `bold` | the file's own default tone (`--tone` in its `:root`; `soft` for every built-in theme) |
-| `data-paper` | `warm`, `cream` (Soft papers), `frost`, `steel` (Bold papers) | the theme's own paper tokens (iroshizuku's = warm) |
+| `data-paper` | `warm`, `cream` (Soft papers), `frost`, `steel` (Bold papers) | the theme's own paper tokens (iroshizuku's = warm; ink's = neutral grey: light #f2f2f2 page, #fafafa card, #161616 text; dark #111111 page, #181818 card, #ededed text) |
 | `data-pattern` | `none`, `page-dots`, `card-dots`, `graph` | `none` |
 
-Choosing a tone in a UI picks its first paper (Soft: warm, Bold: frost); any paper can still be chosen.
+Choosing a tone in a UI picks its first paper (Soft: warm, Bold: frost); any paper can still be chosen. Choosing ink picks its own neutral paper (the site's switcher does; `OWN_PAPER` in `src/lib/themeswitch.ts`).
 
 ## The theme file
 
@@ -26,12 +26,14 @@ Choosing a tone in a UI picks its first paper (Soft: warm, Bold: frost); any pap
   --c1: …; … --c6: …; --fail: …;
   --c1-line: …; … --c6-line: …;
   --brand: …; --brand-ink: …; --brand-2: …; --grain: …; --tone: soft;
-  --f-display: …; --f-body: …; --f-mono: …;
+  --c1-highlight: #rrggbbaa; … --c6-highlight: …;
+  --c4-pattern: url(#cr-hatch-4); --c4-dash: 6 3; …   /* optional: secondary encoding (ink) */
+  --f-display: …; --f-body: …; --f-mono: …; --f-hand: …;
   --r: 18px; color-scheme: dark;
 }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { /* light, default tone */ } }
 :root[data-theme="light"] { /* light, default tone, repeated */ }
-:root[data-tone="bold"] { /* dark, other tone: only --c1…--c6, --c1-line…--c6-line, --tone */ }
+:root[data-tone="bold"] { /* dark, other tone: only --c1…--c6, --c1-line…--c6-line, --cN-highlight, the four fonts, --tone */ }
 @media (prefers-color-scheme: light) { :root[data-tone="bold"]:not([data-theme="dark"]) { /* light, other tone */ } }
 :root[data-tone="bold"][data-theme="light"] { /* light, other tone, repeated */ }
 /* per-paper overrides: ink and line shades (and brand/fail where needed) that keep the checks on that paper */
@@ -42,7 +44,10 @@ Choosing a tone in a UI picks its first paper (Soft: warm, Bold: frost); any pap
 
 - `--c1`…`--c6` are the series inks (fills) in fixed order; `--rest` is for marks that aren't highlighted; text never uses an ink.
 - `--c1-line`…`--c6-line` are each ink's **line shade**, used for strokes, thin bars and small dots (the core applies them automatically: `src/lib/lines.ts`). If a theme omits them, `var(--cN-line, var(--cN))` falls back to the ink. In Bold they equal the inks; in Soft they are Bold's inks.
-- Checks every set passes: neighbouring inks ΔE ≥ 8 (OKLab ×100) under protan and deutan simulation and ≥ 15 under normal vision, for fills and for lines; Bold fills ≥ 3:1 on the card; Soft fills ≥ 2:1; line shades ≥ 3:1; text ≥ 4.5:1. (Tritan is not gated.)
+- `--c1-highlight`…`--c6-highlight` are translucent highlighter washes (`#rrggbbaa`): each line shade at ~30% (light) or ~28% (dark), thinned until `--fg` on it, laid over the surface and over the paper, keeps ≥ 4.5:1. For annotations (highlighter marks behind text), never for data.
+- **Fonts belong to the tone.** Soft: `--f-display` "Inter" (load it with the `opsz` axis: `family=Inter:opsz,wght@14..32,400..800`; browsers pick the display cut for large text by themselves, `font-optical-sizing: auto`), `--f-body` "Hanken Grotesk", `--f-mono` "Geist Mono". Bold: "Geist", "Geist", "Geist Mono". Every theme also sets `--f-hand` "Shantell Sans", used only by annotations, never body text. A theme whose type is its point keeps its own families in both tones: newsprint (Playfair Display, Source Serif 4, IBM Plex Mono), mono (Space Mono, IBM Plex Sans), blueprint (Archivo, DM Mono). Theme files `@import` every family they use.
+- **Secondary encoding (optional; the ink preset uses it).** `--cN-pattern: url(#cr-hatch-N) | url(#cr-dots-N) | url(#cr-cross-N)` fills that ink's big marks with a pattern, and `--cN-dash: <dasharray>` dashes its lines. The core does it, only while the theme sets them (`src/lib/lines.ts`): it puts the paint servers in one hidden `<svg id="cr-patterns">` (6 px tiles: the ink with `--surface` stripes, dots or crosses), rewrites big fills from `var(--cN)` to `var(--cN-pattern, var(--cN))`, and sets `stroke-dasharray: var(--cN-dash)` on lines (`line`, `polyline`, shapes with no fill) unless the chart set its own dash. Small dots and thin bars keep the line shade, unpatterned. Canvas charts don't get patterns. After swapping theme CSS on a live page, call `refreshPatterns()`.
+- Checks every set passes: neighbouring inks ΔE ≥ 8 (OKLab ×100) under protan and deutan simulation and ≥ 15 under normal vision, for fills and for lines; Bold fills ≥ 3:1 on the card; Soft fills ≥ 2:1; line shades ≥ 3:1; text ≥ 4.5:1. (Tritan is not gated.) Text on every highlighter ≥ 4.5:1. With a secondary encoding, also **every pair** of inks (not just neighbours): the same pattern (fills) or dash (lines) needs ΔE ≥ 15 normal and ≥ 8 protan/deutan; a different one needs ΔE ≥ 8 (`LIMITS.encoded`).
 - Fonts: a theme may start with an `@import` of a Google Fonts stylesheet, as its first line.
 - Built-in themes live in `src/themes/<name>.css` (generated by `npm run themes`); `iroshizuku` is the default, Soft by default, and `src/theme.css`'s tokens are generated from it.
 

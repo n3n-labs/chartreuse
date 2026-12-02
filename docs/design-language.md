@@ -11,6 +11,7 @@ The rules every Chartreuse theme keeps, for people and for agents. A theme chang
 - **Two tones.** Every theme comes Soft and Bold, each in dark and light. **Bold**: deeper, saturated inks, every fill at least 3:1 on the card. **Soft**: lighter pastel fills (at least 2:1; they work as filled shapes with dark labels) and, for each ink, a deeper **line shade** (`--cN-line`, at least 3:1).
 - **Lines and small dots use the line shade, automatically.** Any stroke in `var(--cN)`, and any dot or bar thinner than about 6 px, draws in `var(--cN-line)`; big fills keep the ink. Charts don't do anything for this (`src/lib/lines.ts`); `ctx.line(i)` and `tokens.line0..5` are there for canvas.
 - **Readable by colour-blind readers.** Neighbouring inks stay at least ΔE 8 apart (OKLab ×100) under simulated protanopia and deuteranopia, and at least ΔE 15 under normal vision, for fills and for lines, in every tone and mode.
+- **A secondary encoding where colour runs out.** Inks closer than that (ΔE 8, never less) are allowed only with a second channel: a pattern on fills (hatch, dots, cross-hatch) and a dash on lines, applied by the core from the theme's tokens. A theme that uses it is checked on every pair of inks, not just neighbours. The ink theme (black and white) is the example: three solid greys a lightness step apart, three patterned ones in between.
 - **Readable contrast.** Line shades are at least 3:1 against the card on every paper; text tokens are at least 4.5:1 against every background they sit on.
 - **Brand colour is for the frame, not the data.** `--brand` marks links, buttons and the selected value; series use the inks.
 
@@ -22,7 +23,7 @@ The rules every Chartreuse theme keeps, for people and for agents. A theme chang
 
 ## Type
 
-- Three families: `--f-display` for titles and big numbers, `--f-body` for labels and prose, `--f-mono` for values and axes.
+- Three families: `--f-display` for titles and big numbers, `--f-body` for labels and prose, `--f-mono` for values and axes; a fourth, `--f-hand`, only for annotations. They come with the tone: Soft is Inter (display cut) / Hanken Grotesk / Geist Mono, Bold is Geist / Geist / Geist Mono, both with Shantell Sans as the hand; a theme whose type is its point (newsprint, mono, blueprint) keeps its own.
 - Titles state the finding in sentence case. One sentence says how to read the chart. Plain British English, no exclamation marks.
 
 ## Motion
@@ -45,6 +46,6 @@ The rules every Chartreuse theme keeps, for people and for agents. A theme chang
 ## Themes
 
 - A theme is one CSS file of tokens for dark and light (format: `docs/theme-format.md`). Load it after `chartreuse.css`.
-- Ready-made: iroshizuku (the default, Soft), newsprint, mono, neon, sorbet, blueprint. `npx chartreuse theme --preset <name> [--tone bold] [--paper cream] [--pattern page-dots]` writes one.
+- Ready-made: iroshizuku (the default, Soft), ink (black and white), newsprint, mono, neon, sorbet, blueprint. `npx chartreuse theme --preset <name> [--tone bold] [--paper cream] [--pattern page-dots]` writes one.
 - Pro builds your own from 1 to 3 brand colours: `npx chartreuse theme --from "#hex,#hex" --name brand`. It makes both tones, moves the inks until every check above passes in dark and light on every paper, and prints the checks.
 - On the page: `data-tone="soft|bold"`, `data-paper="warm|cream|frost|steel"`, `data-pattern="none|page-dots|card-dots|graph"` and `data-theme="dark|light"` on `<html>`.
