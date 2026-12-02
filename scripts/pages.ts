@@ -127,7 +127,7 @@ function pricingPage(all: Meta[]): Page {
 
 function guidePage(all: Meta[]): Page {
   const pick = (ids: string[]) => ids.map((id) => all.find((m) => m.id === id)).filter(Boolean) as Meta[];
-  const good = pick(["bar-race", "line-crosshair", "dumbbell", "waffle", "stacked-100", "warming-stripes", "scale-journey", "choropleth"]);
+  const good = pick(["bar-race", "line-crosshair", "dumbbell", "waffle", "stacked-100", "warming-stripes", "scale-journey", "world-choropleth"]);
   const body = `<main class="wrap static"><header class="page-h"><p style="font:500 13px var(--f-mono)">Guide</p><h1>Animated charts for video</h1>
 <p>How to turn a dataset into a short chart video for a post, a reel or an explainer, with Chartreuse or anything else.</p></header>
 <section class="side" style="padding-block:24px 48px">
