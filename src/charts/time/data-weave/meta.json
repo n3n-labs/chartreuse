@@ -13,6 +13,7 @@
     { "name": "year", "type": "year", "description": "the year (one upright thread)" },
     { "name": "months", "type": "number", "description": "the 12 monthly anomalies, January to December, °C against 1951 to 1980", "unit": "°C", "format": "decimal" }
   ],
+  "hints": { "baseline": "the 1951–1980 average", "above": "warmer than", "below": "cooler than" },
   "interactions": ["hover or tap a crossing to read that month", "Play walks through the decades"],
   "motion": "The upright threads are laid on the loom one after another from 1950, as if being woven.",
   "sound": "A pop on hover pitched by temperature, a tick per decade.",

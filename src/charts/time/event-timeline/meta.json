@@ -16,6 +16,7 @@
     { "name": "lat", "type": "number", "description": "latitude of the epicentre", "unit": "°", "format": "decimal", "fixed": true },
     { "name": "lon", "type": "number", "description": "longitude of the epicentre", "unit": "°", "format": "decimal", "fixed": true }
   ],
+  "hints": { "energyFrom": 8.5 },
   "interactions": ["hover or tap an event to read its date, magnitude and energy", "Play walks through the quakes in order, each with a ripple"],
   "motion": "Dots drop onto the line in order with a little bounce; the very largest send out a ripple.",
   "sound": "A plink pitched by magnitude with each ripple; a pop on hover.",

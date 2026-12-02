@@ -1,35 +1,41 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur } from "../../../lib/kit";
+import { bind, axisX, dur, num } from "../../../lib/kit";
 
 type Row = { year: number; objects: number };
 type Scene = { from: number; to: number; max: number; head: string; text: string };
 
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as Row[]).slice().sort((a, b) => a.year - b.year);
-  const first = d[0], last = d[d.length - 1], get = (y: number) => d.find((r) => r.year === y)!;
-  const race = d.filter((r) => r.year < 1975).reduce((m, r) => (r.objects > m.objects ? r : m), d[0]);
-  const mid = d.filter((r) => r.year >= 1975 && r.year <= 2012), midMean = Math.round(d3.mean(mid, (r) => r.objects)!);
-  const k1000 = d.find((r) => r.objects >= 1000)!;
+  const f = num(ctx, "objects"), first = d[0], last = d[d.length - 1], N = d.length;
+  // the story comes from the data: an early climb (the first quarter of the years), a middle stretch, then the year the values
+  // outgrow everything before by a fifth or more (the scale breaks), and the latest year against the first ones put together
+  const q = Math.max(1, Math.ceil(N / 4));
+  const race = d.slice(0, q).reduce((m, r) => (r.objects > m.objects ? r : m), d[0]);
+  let bi = -1; for (let i = q, mx = d3.max(d.slice(0, q), (r) => r.objects)!; i < N; i++) { if (d[i].objects > mx * 1.2) { bi = i; break; } mx = Math.max(mx, d[i].objects); }
+  if (bi < 0) bi = Math.max(q, Math.min(N - 1, Math.floor(N * 0.8)));
+  const brk = d[bi], lowMax = d3.nice(0, d3.max(d.slice(0, bi), (r) => r.objects) ?? brk.objects, 4)[1] || 1, topMax = Math.max(last.objects, d3.max(d, (r) => r.objects)!) * 1.08;
+  const mid = d.slice(q, bi), midMean = d3.mean(mid, (r) => r.objects);
+  const bigAt = lowMax * 5, big = d.slice(bi).find((r) => r.objects >= bigAt);
   // how many of the first years add up to less than the latest year alone
   let acc = 0, n = 0; for (const r of d) { if (acc + r.objects > last.objects) break; acc += r.objects; n++; }
   const scenes: Scene[] = [
-    { from: first.year, to: first.year, max: 200, head: `${first.year}`, text: `The space age begins: ${first.objects} objects reach orbit all year.` },
-    { from: first.year, to: 1974, max: 200, head: "The space race", text: `Launches climb fast, peaking at ${race.objects} in ${race.year}.` },
-    { from: 1975, to: 2012, max: 200, head: "Forty quiet years", text: `About ${midMean} a year from 1975 to 2012, give or take.` },
-    { from: 2013, to: k1000.year, max: last.objects * 1.08, head: "The scale breaks", text: `Small satellites arrive; ${k1000.year} is the first year past a thousand (${d3.format(",")(k1000.objects)}).` },
-    { from: first.year, to: last.year, max: last.objects * 1.08, head: `${last.year}: ${d3.format(",")(last.objects)}`, text: `More than the first ${n} years of spaceflight put together (${first.year}–${first.year + n - 1}).` },
+    { from: first.year, to: first.year, max: lowMax, head: `${first.year}`, text: `It starts at ${f(first.objects)}.` },
+    { from: first.year, to: d[q - 1].year, max: lowMax, head: "The early climb", text: `It climbs fast, peaking at ${f.short(race.objects)} in ${race.year}.` },
+    ...(mid.length ? [{ from: mid[0].year, to: mid[mid.length - 1].year, max: lowMax, head: `${mid[mid.length - 1].year - mid[0].year + 1} steadier years`, text: `About ${f.short(midMean!)} a year from ${mid[0].year} to ${mid[mid.length - 1].year}, give or take.` }] : []),
+    { from: brk.year, to: (big ?? last).year, max: topMax, head: "The scale breaks", text: big ? `From ${brk.year} the values outgrow the old scale; ${big.year} is the first year past ${f.short(bigAt)} (${f.short(big.objects)}).` : `From ${brk.year} the values outgrow the old scale.` },
+    { from: first.year, to: last.year, max: topMax, head: `${last.year}: ${f.short(last.objects)}`, text: n > 1 ? `More than the first ${n} years put together (${first.year}–${d[n - 1].year}).` : `The latest year, ${f(last.objects)}.` },
   ];
   const W = 600, H = 300, L = 46, R = 14, T = 16, B = 28, g = ctx.svg(W, H);
   const x = d3.scaleBand<number>().domain(d.map((r) => r.year)).range([L, W - R]).padding(0.15);
-  const y = d3.scaleLinear().domain([0, scenes[4].max]).range([H - B, T]);
+  const y = d3.scaleLinear().domain([0, topMax]).range([H - B, T]);
   const yAxis = g.append("g").attr("class", "gridl").attr("transform", `translate(${L},0)`);
-  const drawAxis = (t: number) => { yAxis.transition().duration(t).call(d3.axisLeft(y).ticks(4).tickSize(-(W - L - R)).tickPadding(6).tickFormat(d3.format(",")) as any).call((a) => a.select(".domain").remove()); };
+  const drawAxis = (t: number) => { yAxis.transition().duration(t).call(d3.axisLeft(y).ticks(4).tickSize(-(W - L - R)).tickPadding(6).tickFormat((v) => f.short(+v)) as any).call((a) => a.select(".domain").remove()); };
   drawAxis(0);
   axisX(g, d3.scaleLinear().domain([first.year, last.year]).range([x(first.year)! + x.bandwidth() / 2, x(last.year)! + x.bandwidth() / 2]), H - B + 4, 7, (v) => `${v}`);
   const bars = g.append("g").selectAll("rect").data(d).join("rect").attr("x", (r) => x(r.year)!).attr("width", x.bandwidth()).attr("rx", 1.5)
     .attr("y", (r) => y(r.objects)).attr("height", (r) => y(0) - y(r.objects)).style("fill", ctx.ink(0));
-  bind(ctx, bars, (r) => ({ label: `${r.year}`, value: `${d3.format(",")(r.objects)} objects launched` }), (r) => Math.min(7, Math.floor(Math.log2(r.objects + 1))));
+  bind(ctx, bars, (r) => ({ label: `${r.year}`, value: f(r.objects) }), (r) => Math.max(0, Math.min(7, Math.floor((r.objects / topMax) * 8))));
   const clipNote = g.append("text").attr("class", "lab").attr("x", W - R).attr("y", T + 4).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)");
   // the caption column: scroll it to move the scene
   const box = document.createElement("div");

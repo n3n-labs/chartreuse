@@ -18,6 +18,7 @@
     { "name": "episodes[].ongoing", "type": "category", "description": "true when the episode was still running in the latest data" },
     { "name": "last", "type": "date", "description": "the latest month in the data" }
   ],
+  "hints": { "start": "1990-01", "El Niño": "warm", "La Niña": "cool" },
   "interactions": ["hover or tap a bar to read its dates, length and peak", "Play steps through the episodes in order"],
   "motion": "Bars grow from their start month, one episode after another down the page.",
   "sound": "A pop on hover, higher for El Niño than La Niña; a tick per episode while playing.",

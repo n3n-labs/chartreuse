@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Data = { years: number[]; countries: { name: string; gdp: number[] }[] };
 const INK = ["United States", "China", "Japan", "Germany", "India", "United Kingdom"];
@@ -26,12 +26,14 @@ const render: ChartRender = (ctx) => {
   const dots = G.selectAll("circle").data((c) => c.ranks.map((r, j) => ({ c, r, j }))).join("circle").attr("cx", (p) => x(years[p.j])!).attr("cy", (p) => y(p.r)).attr("r", 5).style("fill", (p) => col(p.c)).style("stroke", "var(--surface)").attr("stroke-width", 2);
   G.append("text").attr("class", "lab").attr("x", L - 12).attr("y", (c) => y(c.ranks[0]) + 4).attr("text-anchor", "end").style("font-size", "11px").text((c) => `${c.name} ${c.ranks[0]}`);
   G.append("text").attr("class", "lab").attr("x", W - R + 12).attr("y", (c) => y(c.ranks[c.ranks.length - 1]) + 4).style("font-size", "11px").style("font-weight", (c) => (INK.includes(c.name) ? 700 : 400)).text((c) => `${c.ranks[c.ranks.length - 1]} ${c.name}`);
-  const fmtT = (b: number) => (b >= 1000 ? `$${(b / 1000).toFixed(1)} trillion` : `$${b} billion`);
-  bind(ctx, dots, (p) => ({ label: `${p.c.name}, ${years[p.j]}`, value: `#${p.r} of ${n}`, note: `GDP ${fmtT(p.c.gdp[p.j])}` }), (p) => p.r);
-  bind(ctx, paths, (c) => ({ label: c.name, value: `#${c.ranks[0]} in ${years[0]} → #${c.ranks[c.ranks.length - 1]} in ${years[years.length - 1]}`, note: `GDP ${fmtT(c.gdp[0])} → ${fmtT(c.gdp[c.gdp.length - 1])}` }), (c) => c.i);
+  const f = num(ctx, "gdp"), fmtT = f.unit === "billion USD" ? (b: number) => (b >= 1000 ? `$${(b / 1000).toFixed(1)} trillion` : `$${b} billion`) : (b: number) => f(b);
+  bind(ctx, dots, (p) => ({ label: `${p.c.name}, ${years[p.j]}`, value: `#${p.r} of ${n}`, note: `${fmtT(p.c.gdp[p.j])}` }), (p) => p.r);
+  bind(ctx, paths, (c) => ({ label: c.name, value: `#${c.ranks[0]} in ${years[0]} → #${c.ranks[c.ranks.length - 1]} in ${years[years.length - 1]}`, note: `${fmtT(c.gdp[0])} → ${fmtT(c.gdp[c.gdp.length - 1])}` }), (c) => c.i);
   G.on("pointerenter.focus", function () { G.style("opacity", 0.18); d3.select(this).style("opacity", 1); }).on("pointerleave.focus", () => G.style("opacity", 1));
+  // the Play note follows the series named in hints (China and India in the example)
+  const watch = (hint<string>(ctx, "watch") ?? "").split(",").map((s) => rows.find((c) => c.name === s.trim())).filter((c): c is (typeof rows)[number] => !!c);
   // Play: one year at a time, the ranks in that column light up
-  ctx.play(years.length, (j) => { dots.attr("r", (p) => (p.j === j ? 8 : 4)); const top = rows.find((c) => c.ranks[j] === 2)!; ctx.detail({ label: `${years[j]}`, value: `${rows.find((c) => c.ranks[j] === 1)!.name} first, ${top.name} second`, note: `China #${rows.find((c) => c.name === "China")!.ranks[j]}, India #${rows.find((c) => c.name === "India")!.ranks[j]}` }); }, years.map(String));
+  ctx.play(years.length, (j) => { dots.attr("r", (p) => (p.j === j ? 8 : 4)); const top = rows.find((c) => c.ranks[j] === 2)!; ctx.detail({ label: `${years[j]}`, value: `${rows.find((c) => c.ranks[j] === 1)!.name} first, ${top.name} second`, note: watch.map((c) => `${c.name} #${c.ranks[j]}`).join(", ") || undefined }); }, years.map(String));
   ctx.onEnter(() => {
     paths.each(function (_c, i) { const p = this as SVGPathElement, len = p.getTotalLength();
       d3.select(p).attr("stroke-dasharray", `${len} ${len}`).attr("stroke-dashoffset", len).transition().duration(dur(ctx, 1500)).delay(i * 60).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0).on("end", () => d3.select(p).attr("stroke-dasharray", null)); });

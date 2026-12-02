@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { dur } from "../../../lib/kit";
+import { dur, num } from "../../../lib/kit";
 
 type Data = { start: number; months: (number | null)[][] };
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -8,6 +8,7 @@ const LONG = ["January", "February", "March", "April", "May", "June", "July", "A
 
 const render: ChartRender = (ctx) => {
   const { start, months } = ctx.data as Data;
+  const f = num(ctx, "months"), sg = (v: number) => (v > 0 ? "+" : "");
   const W = 600, H = 620, cx = W / 2, cy = 292, r0 = 46, r1 = 248, g = ctx.svg(W, H);
   // one cell per month, in order; its colour is how far it sits from the 12-month average centred on it
   const flat = months.flatMap((yr, y) => yr.map((v, m) => ({ y, m, year: start + y, v, k: y * 12 + m })));
@@ -38,11 +39,11 @@ const render: ChartRender = (ctx) => {
   g.append("g").selectAll("text").data(months.map((_v, y) => start + y).filter((yr) => yr % 10 === 0)).join("text").attr("class", "v").attr("x", cx + 4).attr("y", (yr) => cy - rad(yr - start, 0) - 1)
     .style("font-size", "9px").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3px").style("pointer-events", "none").text((yr) => `${yr}`);
   const first = cells[0], last = cells[cells.length - 1];
-  g.append("text").attr("class", "big").attr("x", cx).attr("y", cy + 2).attr("text-anchor", "middle").style("font-size", "17px").text(`${first.v.toFixed(0)}→${last.v.toFixed(0)}`);
-  g.append("text").attr("x", cx).attr("y", cy + 15).attr("text-anchor", "middle").style("font-size", "9px").text("ppm");
-  g.append("text").attr("class", "lab").attr("x", 12).attr("y", H - 46).style("font-size", "11px").text(`Orange: above the running average, highest in ${LONG[hi]}, before northern plants leaf out.`);
-  g.append("text").attr("class", "lab").attr("x", 12).attr("y", H - 30).style("font-size", "11px").text(`Blue: below it, lowest in ${LONG[lo]}, after a northern summer of growth.`);
-  g.append("text").attr("x", 12).attr("y", H - 12).style("font-size", "10px").text(`Rings run from ${start} at the centre to ${last.year} at the edge; the level rose from ${first.v.toFixed(0)} to ${last.v.toFixed(0)} ppm.`);
+  g.append("text").attr("class", "big").attr("x", cx).attr("y", cy + 2).attr("text-anchor", "middle").style("font-size", "17px").text(`${f.short(first.v)}→${f.short(last.v)}`);
+  if (f.word) g.append("text").attr("x", cx).attr("y", cy + 15).attr("text-anchor", "middle").style("font-size", "9px").text(f.word);
+  g.append("text").attr("class", "lab").attr("x", 12).attr("y", H - 46).style("font-size", "11px").text(`Orange: above the running average, highest in ${LONG[hi]} on average.`);
+  g.append("text").attr("class", "lab").attr("x", 12).attr("y", H - 30).style("font-size", "11px").text(`Blue: below it, lowest in ${LONG[lo]} on average.`);
+  g.append("text").attr("x", 12).attr("y", H - 12).style("font-size", "10px").text(`Rings run from ${start} at the centre to ${last.year} at the edge; the level ${last.v >= first.v ? "rose" : "fell"} from ${f.short(first.v)} to ${f(last.v)}.`);
   // hover: find the cell under the pointer from its angle and radius
   const ring = g.append("path").style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 1.5).style("pointer-events", "none");
   let curK = -1;
@@ -50,7 +51,7 @@ const render: ChartRender = (ctx) => {
     const y = Math.floor((r - r0) / k - m / 12); return cells.find((q) => q.y === y && q.m === Math.floor(m)); };
   const show = (c: (typeof cells)[number], e?: Event) => {
     ring.attr("d", cell(c));
-    const info = { label: `${LONG[c.m]} ${c.year}`, value: `${c.v.toFixed(2)} ppm`, note: c.dev == null ? "no running average at the ends of the record" : `${c.dev > 0 ? "+" : ""}${c.dev.toFixed(2)} ppm against its 12-month average` };
+    const info = { label: `${LONG[c.m]} ${c.year}`, value: f(c.v), note: c.dev == null ? "no running average at the ends of the record" : `${sg(c.dev)}${f(c.dev)} against its 12-month average` };
     ctx.detail(info); if (e) ctx.tip.show(`${info.label}<br><b>${info.value}</b><br>${info.note}`, e);
     if (c.k !== curK) { curK = c.k; ctx.sound.pop(c.m); } };
   g.append("circle").attr("cx", cx).attr("cy", cy).attr("r", r1 + 4).style("fill", "transparent").style("cursor", "crosshair")
@@ -58,7 +59,7 @@ const render: ChartRender = (ctx) => {
     .on("pointerleave", () => { ring.attr("d", null); ctx.tip.hide(); curK = -1; });
   const base = d3.mean(cells.filter((c) => c.y === 0), (c) => c.v)!;
   ctx.play(n, (y) => { paths.style("opacity", (c) => (c.y === y ? 1 : c.y < y ? 0.3 : 0.06)); const mean = d3.mean(cells.filter((c) => c.y === y), (c) => c.v)!;
-    ctx.detail({ label: `${start + y}`, value: `${mean.toFixed(1)} ppm on average`, note: `+${(mean - base).toFixed(1)} ppm since ${start}` }); }, d3.range(n).map((y) => `${start + y}`));
+    ctx.detail({ label: `${start + y}`, value: `${f(mean)} on average`, note: `${sg(mean - base)}${f(mean - base)} since ${start}` }); }, d3.range(n).map((y) => `${start + y}`));
   ctx.onEnter(() => paths.style("opacity", 0).transition().delay((c) => c.k * dur(ctx, 3)).duration(dur(ctx, 250)).style("opacity", rest).on("start", (c) => { if (c.m === 0 && c.y % 10 === 0) ctx.sound.tick(); }));
 };
 export default render;

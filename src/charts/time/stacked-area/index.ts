@@ -1,14 +1,19 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { axisX, gridY, dur } from "../../../lib/kit";
+import { axisX, gridY, dur, num } from "../../../lib/kit";
 
-type Row = { year: number; coal: number; gas: number; nuclear: number; hydro: number; windSolar: number; other: number };
-const KEYS = ["coal", "gas", "nuclear", "hydro", "windSolar", "other"] as const;
+type Row = { year: number } & Record<string, number>;
+// the example's layers keep their plain names; a buyer's own number columns become layers under their own keys
 const NAMES: Record<string, string> = { coal: "Coal", gas: "Gas", nuclear: "Nuclear", hydro: "Hydro", windSolar: "Wind and solar", other: "Oil, bio and other" };
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
-  const W = 600, H = 360, L = 50, R = 112, T = 18, B = 30, g = ctx.svg(W, H);
+  const KEYS = Object.keys(d[0] ?? {}).filter((k) => k !== "year" && typeof d[0][k] === "number").slice(0, 6);
+  const name = (k: string) => NAMES[k] ?? k;
+  const f = num(ctx, KEYS[0] ?? "value"), share = (v: number, tot: number) => `${((v / tot) * 100).toFixed(1)} of every 100 in the total`;
+  const fullMax = d3.nice(0, d3.max(d, (r) => d3.sum(KEYS, (k) => r[k] ?? 0)) || 1, 4)[1];
+  // the left margin fits the longest tick label
+  const W = 600, H = 360, L = Math.max(50, 14 + 6.2 * d3.max(d3.ticks(0, fullMax, 4), (v) => f.short(v).length)!), R = 112, T = 18, B = 30, g = ctx.svg(W, H);
   const on = new Set<string>(KEYS);
   const x = d3.scaleLinear().domain(d3.extent(d, (r) => r.year) as [number, number]).range([L, W - R]);
   const y = d3.scaleLinear().range([H - B, T]);
@@ -23,7 +28,7 @@ const render: ChartRender = (ctx) => {
   const draw = (t = 0) => {
     const S = stack();
     y.domain([0, d3.max(S.length ? S[S.length - 1] : [[0, 1]], (p: any) => p[1]) as number || 1]).nice();
-    grid.selectAll("*").remove(); gridY(grid, y, L, W - L - R, 4, (v) => d3.format(",")(v));
+    grid.selectAll("*").remove(); gridY(grid, y, L, W - L - R, 4, (v) => f.short(v));
     const lay = layerG.selectAll<SVGPathElement, any>("path").data(S, (s: any) => s.key);
     lay.exit().transition().duration(t).style("opacity", 0).remove();
     const all = lay.enter().append("path").style("fill", (s: any) => ctx.ink(KEYS.indexOf(s.key))).style("stroke", "var(--surface)").attr("stroke-width", 0.8).attr("d", (s: any) => flat(s)).merge(lay as any);
@@ -31,8 +36,8 @@ const render: ChartRender = (ctx) => {
     // hover a layer: read its value in the year under the pointer
     all.style("cursor", "pointer")
       .on("pointermove", (e: PointerEvent, s: any) => { const r = yearAt(e), v = r[s.key as keyof Row] as number, tot = KEYS.reduce((a, k) => a + (r[k] as number), 0);
-        ctx.tip.show(`${NAMES[s.key]}, ${r.year}<br><b>${d3.format(",")(Math.round(v))} TWh</b><br>${((v / tot) * 100).toFixed(1)}% of all electricity`, e);
-        ctx.detail({ label: `${NAMES[s.key]}, ${r.year}`, value: `${d3.format(",")(Math.round(v))} TWh`, note: `${((v / tot) * 100).toFixed(1)}% of the world's electricity` });
+        ctx.tip.show(`${name(s.key)}, ${r.year}<br><b>${f(v)}</b><br>${share(v, tot)}`, e);
+        ctx.detail({ label: `${name(s.key)}, ${r.year}`, value: f(v), note: share(v, tot) });
         if (r.year !== lastYear) { lastYear = r.year; ctx.sound.pop(KEYS.indexOf(s.key)); } })
       .on("pointerenter", function () { all.style("opacity", 0.45); d3.select(this).style("opacity", 1); })
       .on("pointerleave", () => { all.style("opacity", 0.9); ctx.tip.hide(); lastYear = -1; });
@@ -44,16 +49,17 @@ const render: ChartRender = (ctx) => {
     lab.exit().remove();
     const le = lab.enter().append("g"); le.append("text").attr("class", "lab n").style("font-size", "11px").style("font-weight", 600); le.append("text").attr("class", "v n2").attr("dy", 12).style("font-size", "10px");
     const lm = le.merge(lab as any); ((t ? lm.transition().duration(t) : lm) as any).attr("transform", (e: any) => `translate(${W - R + 8},${e.y})`);
-    lm.select("text.n").text((e: any) => NAMES[e.key]).style("fill", (e: any) => ctx.ink(KEYS.indexOf(e.key)));
-    lm.select("text.n2").text((e: any) => `${d3.format(",")(Math.round(e.v))} TWh`);
+    lm.select("text.n").text((e: any) => name(e.key)).style("fill", (e: any) => ctx.ink(KEYS.indexOf(e.key)));
+    lm.select("text.n2").text((e: any) => f(e.v));
   };
   draw();
-  g.append("text").attr("x", L - 6).attr("y", T - 6).attr("text-anchor", "end").style("font-size", "10px").text("TWh");
+  if (f.word || f.unit) g.append("text").attr("x", L).attr("y", T - 6).style("font-size", "10px").text(f.word || f.unit);
   // legend toggles: switch a source off to see the others re-stack
-  KEYS.forEach((k) => ctx.button(NAMES[k], (b) => { if (on.has(k)) { if (on.size === 1) return; on.delete(k); } else on.add(k); b.setAttribute("aria-pressed", String(on.has(k))); b.style.opacity = on.has(k) ? "1" : "0.5"; ctx.sound.whoosh(); draw(dur(ctx, 600)); }, true));
+  KEYS.forEach((k) => ctx.button(name(k), (b) => { if (on.has(k)) { if (on.size === 1) return; on.delete(k); } else on.add(k); b.setAttribute("aria-pressed", String(on.has(k))); b.style.opacity = on.has(k) ? "1" : "0.5"; ctx.sound.whoosh(); draw(dur(ctx, 600)); }, true));
   const cursor = g.append("line").attr("y1", T).attr("y2", H - B).style("stroke", "var(--fg)").style("opacity", 0).style("pointer-events", "none");
   ctx.play(d.length, (i) => { const r = d[i], tot = KEYS.reduce((a, k) => a + (r[k] as number), 0); layerG.selectAll("path").style("opacity", 0.9);
-    ctx.detail({ label: `${r.year}`, value: `${d3.format(",")(Math.round(tot))} TWh in all`, note: `wind and solar ${((r.windSolar / tot) * 100).toFixed(1)}%, coal ${((r.coal / tot) * 100).toFixed(1)}%` });
+    const big = KEYS.slice().sort((a, b) => r[b] - r[a]).slice(0, 2);
+    ctx.detail({ label: `${r.year}`, value: `${f(tot)} in all`, note: big.map((k) => `${name(k)} ${((r[k] / tot) * 100).toFixed(1)} of every 100`).join(", ") });
     cursor.attr("x1", x(r.year)).attr("x2", x(r.year)).style("opacity", 1); }, d.map((r) => String(r.year)));
   ctx.onEnter(() => { layerG.selectAll<SVGPathElement, any>("path").attr("d", (s: any) => flat(s)).transition().duration(dur(ctx, 1100)).delay((_s, i) => i * 110).ease(d3.easeCubicOut).attr("d", (s: any) => area(s)); });
 };
