@@ -136,15 +136,20 @@ function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit, z =
   // portrait (docs/mobile.md): the chart comes first. Title at most 2 lines, 60 px at 1080 wide, shrunk to fit down to 44 px
   // (a 3rd line only past that); subtitle at most 2 lines at body size; the source wraps to 2 lines, the mark sits under it
   const W = w * dpr, TCAP = +(W * 0.0556 / dpr).toFixed(2), TMIN = +(W * 0.0407 / dpr).toFixed(2);
-  const PP = portrait ? q(16 * DPR) / DPR * dpr / DPR : P; // the frame's padding on a phone: 16 CSS px
-  const portraitCss = !portrait ? "" : `
-#chart.cr-frame { padding: ${PP}px ${PP}px ${q(70)}px; gap: ${q(18)}px; justify-content: flex-start; }
+  // blank space (docs/mobile.md): the content starts at the top, outer padding 4.5% of the shorter side, the footer pinned
+  // to the bottom; the drawing gets the rest (ctx.height)
+  const PP = +(0.045 * Math.min(w, h)).toFixed(2);
+  const spaceCss = `
+#chart.cr-frame { padding: ${PP}px ${PP}px ${PP + q(mark || credit ? 26 : 0)}px; justify-content: flex-start; }
+#chart .cr-cite { left: ${PP}px; bottom: ${q(11)}px; } .cr-mark { right: ${PP}px; }`;
+  const portraitCss = !portrait ? spaceCss : `
+#chart.cr-frame { padding: ${PP}px ${PP}px ${PP + q(56)}px; gap: ${q(18)}px; justify-content: flex-start; }
 #chart .cr-title { font-size: ${TCAP}px; line-height: 1.12; }
 #chart .cr-sub { font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-#chart .cr-cite { bottom: ${mark ? q(34) : q(12)}px; max-width: calc(100% - ${q(32)}px); }
+#chart .cr-cite { left: ${PP}px; bottom: ${mark ? q(34) : q(12)}px; max-width: calc(100% - ${2 * PP}px); }
 #chart .cr-cite-btn { align-items: flex-start; } #chart .cr-cite-dot { margin-top: ${q(5)}px; }
 #chart .cr-cite-txt { white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.cr-mark { left: ${q(16)}px; right: auto; bottom: ${q(12)}px; }`;
+.cr-mark { left: ${PP}px; right: auto; bottom: ${q(12)}px; }`;
   return `<!doctype html><html data-theme="${mode}"${attrs}><head><meta charset="utf-8"><meta name="viewport" content="width=${w}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist:wght@400..800&family=Geist+Mono:wght@400;500;600&family=Shantell+Sans:wght@400..700&display=block">
 <style>${css}</style>${theme ? `<style>${theme}</style>` : ""}${papers ? `<style>${papers}</style>` : ""}

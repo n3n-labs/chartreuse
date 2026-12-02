@@ -25,6 +25,8 @@ export function legend(ctx: Ctx, g: d3.Selection<any, any, any, any>, items: str
 
 /** Bottom and left axes in the house style (no domain line, mono ticks). */
 export function axisX(g: d3.Selection<any, any, any, any>, scale: d3.AxisScale<any>, y: number, ticks = 6, format?: (v: any) => string) {
+  // phone layouts (a viewBox under 520 wide; docs/mobile.md): at most 4 ticks
+  const vb = (g.node() as SVGElement | null)?.ownerSVGElement?.viewBox?.baseVal ?? (g.node() as any)?.viewBox?.baseVal; if (vb && vb.width && vb.width < 520) ticks = Math.min(ticks, 4);
   const a = g.append("g").attr("class", "axis").attr("transform", `translate(0,${y})`).call(d3.axisBottom(scale).ticks(ticks).tickSize(0).tickPadding(8).tickFormat(format as any)); a.select(".domain").remove(); return a;
 }
 export function gridY(g: d3.Selection<any, any, any, any>, scale: d3.AxisScale<any>, x: number, width: number, ticks = 4, format?: (v: any) => string) {

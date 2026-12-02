@@ -1,5 +1,13 @@
 // The one rule (docs/mobile.md) that turns a chart's measurements (qa/mobile-audit.mjs) into its mobile label.
-export const RULE = { maxScroll: 0.10, minText: 11, minExportText: 28, minTargetsOk: 0.8, maxHeight: 1.0 };
+export const RULE = { maxScroll: 0.10, minText: 11, minExportText: 28, minTargetsOk: 0.8, maxHeight: 1.0, minPlot916: 0.6, maxEmptyV: 0.12, maxEmptyH: 0.08 };
+
+// blank space in the 9:16 render (docs/mobile.md): the drawing takes 60% of the height or more, empty bands at most 12% of
+// the height and 8% of the width. Decides whether 9:16 can be in ratios; it does not change the phone label.
+export function space916(x) {
+  if (!x || x.plotShare == null) return { ok: false, why: "not measured" };
+  const why = x.plotShare < RULE.minPlot916 ? `the chart fills ${Math.round(x.plotShare * 100)}% of a 9:16 frame` : x.emptyV > RULE.maxEmptyV ? `${Math.round(x.emptyV * 100)}% of a 9:16 frame's height is blank` : x.emptyH > RULE.maxEmptyH ? `${Math.round(x.emptyH * 100)}% of a 9:16 frame's width is blank` : "";
+  return { ok: !why, why };
+}
 
 // returns { ok, fails: [codes], reason } — reason is the first failure in plain words, for meta.json's mobile.note
 export function verdict(rec) {

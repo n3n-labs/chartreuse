@@ -87,6 +87,18 @@ const MEASURE = ({ frameSel, bound, dpr }) => {
   };
 };
 
+// blank space in a render (docs/mobile.md): how much of the frame the drawing takes, and the empty bands around it
+const SPACE = () => {
+  const W = innerWidth, H = innerHeight, viz = document.querySelector("#chart .cr-viz"); let t = 1e9, b = -1e9, l = 1e9, r = -1e9;
+  for (const e of viz.querySelectorAll("svg *, canvas")) { if (/^(g|defs|clipPath|linearGradient|radialGradient|stop|pattern|tspan)$/i.test(e.tagName) || e.closest("defs,clipPath")) continue;
+    const cs = getComputedStyle(e); if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity === 0) continue;
+    const q = e.getBoundingClientRect(); if (q.width < 0.5 && q.height < 0.5) continue; t = Math.min(t, q.top); b = Math.max(b, q.bottom); l = Math.min(l, q.left); r = Math.max(r, q.right); }
+  const head = document.querySelector("#chart .cr-head")?.getBoundingClientRect(), foot = [...document.querySelectorAll("#chart .cr-cite, .cr-mark")].map((e) => e.getBoundingClientRect()).filter((q) => q.height);
+  const ft = foot.length ? Math.min(...foot.map((q) => q.top)) : H, fb = foot.length ? Math.max(...foot.map((q) => q.bottom)) : H, top = head ? head.top : t;
+  const emptyV = (top + Math.max(0, t - (head ? head.bottom : t)) + Math.max(0, ft - b) + (H - fb)) / H, emptyH = (Math.max(0, l) + Math.max(0, W - r)) / W;
+  return { plotShare: +((b - t) / H).toFixed(3), emptyV: +emptyV.toFixed(3), emptyH: +emptyH.toFixed(3) };
+};
+
 const browser = await chromium.launch({ executablePath: EXE });
 async function phone(id) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, colorScheme: "light", reducedMotion: "reduce", isMobile: true, hasTouch: true });
@@ -120,7 +132,7 @@ async function story(id) {
     await Promise.race([page.evaluate(() => document.fonts.ready.then(() => 1)), page.waitForTimeout(5000)]);
     const info = await page.evaluate(() => window.__crStart()); await page.waitForTimeout(2500);
     const m = await page.evaluate(MEASURE, { frameSel: "#chart", bound: "window", dpr });
-    return { ...m, fitScale: +(+info.scale).toFixed(2) };
+    return { ...m, ...(await page.evaluate(SPACE)), fitScale: +(+info.scale).toFixed(2) };
   } catch (e) { return { error: String(e.message).slice(0, 200) }; } finally { await ctx.close(); }
 }
 

@@ -127,7 +127,7 @@ h2.sec { font: 700 26px var(--f-display); letter-spacing: -.01em; margin: 24px 0
 .cr-viz { position: relative; min-height: 120px; }
 /* phones: a chart draws at the card's width (src/lib/textfit.ts keeps its SVG text at 11 px or more, docs/mobile.md);
    anything a chart draws wider than the card scrolls sideways inside it (the page never does) */
-@media (max-width: 640px) { .cr-viz { overflow-x: auto; overscroll-behavior-x: contain; } }
+@media (max-width: 640px) { .cr-viz { overflow-x: auto; overscroll-behavior-x: contain; } .cr-viz.cr-wide > svg, .cr-viz.cr-wide > canvas { min-width: 600px; } .cr-wide-note { display: block; } .cr-frame { padding: 16px; } .cr-frame .cr-title { font-size: 20px; } }
 .cr-viz svg text { font-family: var(--f-body); fill: var(--muted); font-size: 11px; }
 .cr-viz svg text.v { font-family: var(--f-mono); fill: var(--fg); font-weight: 500; }
 .cr-viz svg text.lab { fill: var(--fg-2); font-size: 12px; }
@@ -187,6 +187,7 @@ footer.foot { color: var(--muted); font-size: 13px; padding-block: 24px 48px; bo
 .cr-pro { font: 600 10px var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--brand); border: 1px solid var(--brand); border-radius: 999px; padding: 2px 7px; text-decoration: none; }
 .cr-mob { all: unset; display: inline-flex; align-items: center; gap: 4px; font: 500 11px var(--f-body); color: var(--muted); cursor: help; border-radius: 6px; } .cr-mob svg { width: 13px; height: 13px; } .cr-mob[data-ok="true"] { color: var(--fg-2); } .cr-mob:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .cr-mob-note { flex-basis: 100%; font: 400 12px/1.4 var(--f-body); color: var(--muted); }
+.cr-wide-note { display: none; margin: 0; font: 400 12px/1.4 var(--f-body); color: var(--muted); }
 .getcode p { margin: 6px 0; color: var(--fg-2); } .getcode code { display: block; font: 12px var(--f-mono); background: var(--hl); border-radius: 10px; padding: 8px 10px; }
 .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; padding-block: 24px 8px; }
 .plan { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; display: flex; flex-direction: column; gap: 10px; }

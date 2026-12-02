@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Jev looks at every chart's phone screenshot and 9:16 export (qa/shots/mobile/<id>-phone.jpg, <id>-story.png from
-qa/mobile-audit.mjs): one request per chart, a yes/no "noul" (0-1, higher = yes) per question. Merges the answers into
+"""Jev looks at every chart's phone screenshot (qa/mobile-audit.mjs) and its renders at 16:9, 1:1, 4:5 and 9:16
+(qa/ratio-shots.mjs): one request per chart, a yes/no "noul" (0-1, higher = yes) per question per view: labels readable
+without overlap, the chart the main thing, nothing cut off, marks big enough to see and tap. Merges the answers into
 qa/mobile-audit.json under charts.<id>.jev and prints the lowest scores and the cost. docs/mobile.md.
 
   cd ~/Neha/Content && infisical run --env=dev --silent -- python3 ~/Neha/Devpod/chartreuse-wt/mobile/qa/mobile-jev.py [ids...] [--estimate]
@@ -10,19 +11,16 @@ from pathlib import Path
 
 API, MODEL, USD_PER_TOKEN = "https://api.typesafe.ai/v1/systemone", "jev-latest", 0.042 / 1e6
 QA = Path(__file__).resolve().parent; SHOTS = QA / "shots" / "mobile"; AUDIT = QA / "mobile-audit.json"
-QS = {
-    "phone": {
-        "readable": "`{v}` is a chart on a phone screen at actual size. Can every label and number in the chart be read without zooming in?",
-        "overlap": "In `{v}`, are the chart's labels free of overlaps, with no text drawn on top of other text?",
-        "cut": "In `{v}`, is every label fully visible at the top, bottom and left, with no words cut off there?",
-        "noscroll": "Does the chart in `{v}` make sense as shown, without needing to scroll sideways to see the rest of it?",
-    },
-    "story": {
-        "readable": "`{v}` is a vertical video frame. When it fills a phone screen, can every label and number in the chart be read?",
-        "overlap": "In `{v}`, are the chart's labels free of overlaps and fully inside the frame?",
-    },
+Q4 = {
+    "readable": "In `{v}`, can every label and number in the chart be read, with no labels overlapping each other?",
+    "main": "In `{v}`, is the chart the main thing in the frame, taking up most of the space (not the title or empty space)?",
+    "cut": "In `{v}`, is everything inside the frame, with no labels, marks or source line cut off at the edges?",
+    "marks": "In `{v}`, are the bars, dots, lines or shapes big enough to see clearly and to tap with a finger?",
 }
-FILES = {"phone": "{id}-phone.jpg", "story": "{id}-story.png"}
+# phone: the chart's own page at 390 CSS px; r16x9 … r9x16: `chartreuse render` at each format (qa/ratio-shots.mjs)
+VIEWS = {"phone": "{id}-phone.jpg", "r16x9": "{id}-r16x9.png", "r9x16": "{id}-story.png"}  # 9:16 is the audit's render; 1:1 and 4:5: add "r1x1", "r4x5"
+DESC = {"phone": "a chart on a 390px-wide phone screen, shown at actual size", "r16x9": "a 16:9 video frame", "r1x1": "a square 1:1 image",
+        "r4x5": "a 4:5 portrait post", "r9x16": "a 9:16 vertical video frame (a reel), as it fills a phone screen"}
 MAX_SIDE, MAX_RATIO, MAX_PIXELS = 1568, 3, 1_000_000
 
 def fit(path):
@@ -48,12 +46,12 @@ def ask(state, questions, assets):
 
 def check(cid):
     state, assets, qs = {"chart": cid}, {}, {}
-    for v, name in FILES.items():
+    for v, name in VIEWS.items():
         f = SHOTS / name.format(id=cid)
         if not f.exists(): continue
         ref = str(uuid.uuid4()); state[v] = ref
         assets[ref] = {"type": "image", "format": "jpg", "data_base64": base64.b64encode(fit(f)).decode()}
-        for k, q in QS[v].items(): qs[f"{v}.{k}"] = {"type": "noul", "instructions": q.format(v=v)}
+        for k, q in Q4.items(): qs[f"{v}.{k}"] = {"type": "noul", "instructions": f"`{v}` is {DESC[v]}. " + q.format(v=v)}
     if not qs: return cid, {}, 0
     err = ""
     for attempt in range(3):
