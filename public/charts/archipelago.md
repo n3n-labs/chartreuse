@@ -3,6 +3,7 @@
 > Use an archipelago to make sizes feel like places: each item is an island whose land area is its value.
 
 - Data type: Values per item (`compare`)
+- Pro (licence key needed to install the code): install with `npx chartreuse add archipelago`, or registry item `/api/r/archipelago.json`
 - Example: **The twelve most populous countries, drawn as islands** (Population, 2023; island area is proportional to people)
 - How to read it: Each island's area is one country's population; India and China are the two continents.
 

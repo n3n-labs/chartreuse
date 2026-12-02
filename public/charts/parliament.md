@@ -3,6 +3,7 @@
 > Use a parliament chart to show seats in a chamber: one dot per seat in a hemicycle, coloured by party, with the majority line marked.
 
 - Data type: Shares of a total (`parts`)
+- Pro (licence key needed to install the code): install with `npx chartreuse add parliament`, or registry item `/api/r/parliament.json`
 - Example: **Labour won 63% of the seats in 2024 with 34% of the votes** (UK House of Commons, general election of 4 July 2024, 650 seats)
 - How to read it: Each dot is one MP's seat; the dashed line marks a majority. Switch to see the seats each party would hold if seats followed votes.
 

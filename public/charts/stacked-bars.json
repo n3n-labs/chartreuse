@@ -2,6 +2,7 @@
   "id": "stacked-bars",
   "name": "Stacked bars",
   "family": "parts",
+  "tier": "free",
   "summary": "Use stacked bars to compare totals across items and see what each total is made of, with a switch to compare the mix instead.",
   "title": "The US and China tied on gold at Paris 2024, but the US won 35 more medals",
   "subtitle": "Paris 2024 Olympic medals, top 12 nations by golds, count of medals",

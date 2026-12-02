@@ -3,6 +3,7 @@
 > Use a physics drop to count things into groups: one ball per item falls into its group's bin, so the piles are the totals and every ball can be read.
 
 - Data type: Shares of a total (`parts`)
+- Pro (licence key needed to install the code): install with `npx chartreuse add physics-drop`, or registry item `/api/r/physics-drop.json`
 - Example: **Only 70 of 1,036 Nobel laureates have been women** (Nobel Prize laureates by prize, 1901–2026; one ball per award to a person or organisation)
 - How to read it: Each ball is one laureate, dropped in award order into its prize's bin; the blue balls are women.
 

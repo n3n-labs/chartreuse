@@ -3,6 +3,7 @@
 > Use hypothetical outcome plots to show uncertainty as a run of possible worlds: each frame is one draw, and the odds emerge as you watch.
 
 - Data type: Many values of one measure (`spread`)
+- Pro (licence key needed to install the code): install with `npx chartreuse add hypothetical-outcomes`, or registry item `/api/r/hypothetical-outcomes.json`
 - Example: **Paris is usually hotter than London in July, but on 1 day in 7 London wins** (Daily maximum temperature on 40 July days drawn at random from 2016–2025, °C)
 - How to read it: Each frame is one real July day in all three cities; faint ticks pile up where days are common, and the counter keeps score of London against Paris.
 

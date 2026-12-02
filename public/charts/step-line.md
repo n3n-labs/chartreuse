@@ -3,6 +3,7 @@
 > Use a step line for values that hold flat and then jump, such as rates, prices and rules set by decision.
 
 - Data type: Values over time (`time`)
+- Free (MIT): install with `npx chartreuse add step-line`, or registry item `/r/step-line.json`
 - Example: **The US federal minimum wage has been $7.25 since July 2009** (Federal minimum hourly wage for non-farm workers, US dollars (not adjusted for inflation), 1938 to 2026)
 - How to read it: Each flat run is one legal rate; each rise is the day a new rate took effect.
 

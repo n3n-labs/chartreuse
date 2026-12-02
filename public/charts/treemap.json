@@ -2,6 +2,7 @@
   "id": "treemap",
   "name": "Treemap",
   "family": "parts",
+  "tier": "free",
   "summary": "Use a treemap to show many parts of one total at once: each rectangle's area is its value, shaded by group.",
   "title": "China alone emits almost a third of the world's CO₂",
   "subtitle": "CO₂ from fossil fuels and industry by country, 2025, tonnes; shaded by continent",

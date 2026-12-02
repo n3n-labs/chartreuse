@@ -2,6 +2,7 @@
   "id": "marimekko",
   "name": "Marimekko",
   "family": "parts",
+  "tier": "free",
   "summary": "Use a marimekko to show two shares at once: each column's width is its share of the total, and its stack is its own mix.",
   "title": "Asia makes almost 60% of the world's electricity, half of it from coal",
   "subtitle": "Electricity generation by continent and source, 2024; width is TWh generated, height is the mix",

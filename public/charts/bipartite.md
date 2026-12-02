@@ -3,6 +3,7 @@
 > Use a two-column link chart (a bipartite graph) to show which items on the left connect to which items on the right, and how strongly.
 
 - Data type: Movement between stages (`flow`)
+- Free (MIT): install with `npx chartreuse add bipartite`, or registry item `/r/bipartite.json`
 - Example: **Three countries grow more than half the world's coffee, and three more than half its cocoa** (Top three producers of four crops, share of world production by weight, 2024)
 - How to read it: Each crop on the left is its whole world harvest; ribbons run to the three biggest growers on the right, as wide as their share, and the faint rest is everyone else.
 

@@ -2,6 +2,7 @@
   "id": "dorling-cartogram",
   "name": "Dorling cartogram",
   "family": "maps",
+  "tier": "free",
   "summary": "Use a Dorling cartogram to redraw countries as circles sized by a total, kept near their place on the map.",
   "title": "China made more solar power than the next eight countries combined",
   "subtitle": "Electricity generated from solar, 2024, terawatt-hours; countries making at least 0.5 TWh",

@@ -2,6 +2,7 @@
   "id": "strip-plot",
   "name": "Strip plot",
   "family": "spread",
+  "tier": "free",
   "summary": "Use a strip plot to show every value in a few groups as jittered dots, with each group's median marked.",
   "title": "South America's typical country makes two-thirds of its electricity from renewables",
   "subtitle": "Share of electricity from hydro, wind, solar, bioenergy and other renewables, by country, 2024",

@@ -3,6 +3,7 @@
 > Use a scatter matrix to see the shape of every pairwise relationship in a handful of measures at once, and follow one item through all of them.
 
 - Data type: Several measures per item (`relationships`)
+- Free (MIT): install with `npx chartreuse add scatter-matrix`, or registry item `/r/scatter-matrix.json`
 - Example: **Past $15,000 a head, nearly every country has electricity for everyone** (Five development measures for 174 countries, 2022; each small panel pairs two of them)
 - How to read it: Below the diagonal each panel is a scatter of its row against its column; above it is the r for the same pair; the diagonal shows each measure's spread.
 

@@ -3,6 +3,7 @@
 > Use story steps to walk a reader through one chart in numbered stops, lighting one part of it at a time.
 
 - Data type: Values over time (`time`)
+- Free (MIT): install with `npx chartreuse add story-steps`, or registry item `/r/story-steps.json`
 - Example: **Chips doubled their transistors about every two years for half a century** (Transistors on the largest microprocessor of each year, log scale, 1971 to 2021)
 - How to read it: Each numbered stop lights one stretch of the line; the scale is logarithmic, so every gridline is ten times the one below.
 

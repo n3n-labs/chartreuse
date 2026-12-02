@@ -3,6 +3,7 @@
 > Use a guess-then-reveal chart when the real trend will surprise people: they draw what they expect, then see the truth beside it.
 
 - Data type: Values over time (`time`)
+- Pro (licence key needed to install the code): install with `npx chartreuse add guess-reveal`, or registry item `/api/r/guess-reveal.json`
 - Example: **Solar went from a rounding error to almost a tenth of the world's electricity** (Solar's share of electricity generated worldwide, %, 2000 to 2025)
 - How to read it: The line stops in 2012; draw where you think it went, then press Show me to see the real line beside yours.
 

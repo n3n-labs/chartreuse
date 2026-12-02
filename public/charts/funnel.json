@@ -2,6 +2,7 @@
   "id": "funnel",
   "name": "Funnel",
   "family": "flow",
+  "tier": "free",
   "summary": "Use a funnel to show how many survive each step of a process, and where most of them drop out.",
   "title": "Of 9,564 signals Kepler flagged, ten are Earth-sized planets in temperate orbits",
   "subtitle": "Kepler Objects of Interest by stage, NASA Exoplanet Archive cumulative table",

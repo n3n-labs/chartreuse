@@ -2,6 +2,7 @@
   "id": "sankey",
   "name": "Sankey",
   "family": "flow",
+  "tier": "free",
   "summary": "Use a Sankey to show how a total splits and merges across two or more stages, with each ribbon's width as its volume.",
   "title": "Fossil fuels still made 59% of the world's electricity in 2024",
   "subtitle": "Electricity generation by country and source, terawatt-hours, 2024",

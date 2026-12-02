@@ -2,6 +2,7 @@
   "id": "proportional-squares",
   "name": "Proportional squares",
   "family": "scale",
+  "tier": "free",
   "summary": "Use proportional squares to compare amounts as squares sharing one corner, so each area can be seen inside the next.",
   "title": "Oil, coal and gas still supplied 87% of the world's energy in 2024",
   "subtitle": "World primary energy by source, 2024, terawatt-hours (substitution method)",

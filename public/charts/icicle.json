@@ -2,6 +2,7 @@
   "id": "icicle",
   "name": "Icicle",
   "family": "hierarchy",
+  "tier": "free",
   "summary": "Use an icicle to show a hierarchy as stacked rectangles by level: each level is a column, each box as tall as its share; click to zoom.",
   "title": "China alone makes a third of the world's electricity, most of it from coal",
   "subtitle": "Electricity generation by continent, biggest countries and source, 2024, TWh",

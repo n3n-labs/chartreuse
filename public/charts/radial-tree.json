@@ -2,6 +2,7 @@
   "id": "radial-tree",
   "name": "Radial tree",
   "family": "hierarchy",
+  "tier": "free",
   "summary": "Use a radial tree to fit a wide hierarchy (dozens to a few hundred leaves) into a square, with the root in the centre and the leaves around the rim.",
   "title": "The weasel family outnumbers the cats and the dogs: 70 species against 46 and 39",
   "subtitle": "Living carnivores (order Carnivora): 16 families and their 128 genera; dot size is the number of species in each genus",

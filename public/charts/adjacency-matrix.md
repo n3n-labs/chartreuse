@@ -3,6 +3,7 @@
 > Use an adjacency matrix to show who links to whom in a dense network: one row and one column per node, a filled cell for each link, and reordering to reveal clusters.
 
 - Data type: Movement between stages (`flow`)
+- Free (MIT): install with `npx chartreuse add adjacency-matrix`, or registry item `/r/adjacency-matrix.json`
 - Example: **Neighbours still trade Eurovision's top marks: Greece and Cyprus gave each other 12** (Points from each voting country to each finalist, Eurovision Song Contest 2026 grand final)
 - How to read it: Each row is a country giving points and each column a finalist receiving them; darker cells are more points, and the highlighted cells are 12s.
 

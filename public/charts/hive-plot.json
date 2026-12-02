@@ -2,6 +2,7 @@
   "id": "hive-plot",
   "name": "Hive plot",
   "family": "flow",
+  "tier": "pro",
   "summary": "Use a hive plot to show a network whose nodes fall into a few types: each type gets an axis, so the layout is fixed and comparable rather than a hairball.",
   "title": "D3's 30 modules rest on ten that need no other module",
   "subtitle": "Dependencies between the modules of D3 7.9.0, from each module's package.json",

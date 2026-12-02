@@ -3,6 +3,7 @@
 > Use a letter-frequency chart to show how often each letter appears in a text, usually against a reference text so the differences stand out.
 
 - Data type: Words and text (`text`)
+- Free (MIT): install with `npx chartreuse add letter-frequency`, or registry item `/r/letter-frequency.json`
 - Example: **Gadsby's 51,810 words use the letter e four times, all of them printing slips** (Share of all letters, a to z, in Gadsby (1939) and Pride and Prejudice (1813))
 - How to read it: Each pair of bars is one letter: its share of every letter in each novel; Gadsby was written to avoid e altogether.
 

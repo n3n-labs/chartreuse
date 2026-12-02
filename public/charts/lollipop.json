@@ -2,6 +2,7 @@
   "id": "lollipop",
   "name": "Lollipop",
   "family": "compare",
+  "tier": "free",
   "summary": "Use a lollipop to rank items like a bar chart with less ink, so the values (the dots) stand out.",
   "title": "People born in the US have won more Nobel prizes than those born in the UK, Germany and France combined",
   "subtitle": "Nobel prizes won by people, by country of birth (today's borders), 1901–2026, top 12",

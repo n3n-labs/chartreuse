@@ -2,6 +2,7 @@
   "id": "event-timeline",
   "name": "Event timeline",
   "family": "time",
+  "tier": "free",
   "summary": "Use an event timeline to place dated events on one line, so clusters, gaps and order are clear and every event keeps its label.",
   "title": "Only 17 earthquakes since 1900 reached magnitude 8.5, and Chile's in 1960 is still the strongest",
   "subtitle": "Earthquakes of magnitude 8.5 or more worldwide, 1900 to 2026",

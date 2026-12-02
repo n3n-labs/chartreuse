@@ -3,6 +3,7 @@
 > Use a world choropleth to show one rate or share per country, coloured in shades of one ink, when where it happens is the story.
 
 - Data type: Values by place (`maps`)
+- Free (MIT): install with `npx chartreuse add world-choropleth`, or registry item `/r/world-choropleth.json`
 - Example: **Twenty countries make at least 90% of their electricity from renewables** (Share of electricity generated from renewable sources, by country, 2024, %)
 - How to read it: Darker countries make more of their electricity from wind, sun, water and other renewables; grey means no data.
 

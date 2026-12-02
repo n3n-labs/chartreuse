@@ -2,6 +2,7 @@
   "id": "map-year-slider",
   "name": "Map with a year slider",
   "family": "maps",
+  "tier": "free",
   "summary": "Use a map with a year slider to play a choropleth through time, so the spread of a change across countries can be watched.",
   "title": "Countries where one adult in five is obese rose from 17 to 122 since 1990",
   "subtitle": "Share of adults (18+) with obesity, BMI 30 or more, by country, 1990–2022, %",

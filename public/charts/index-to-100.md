@@ -3,6 +3,7 @@
 > Use an index to 100 to compare growth between series of very different sizes: each is divided by its own value in a start year.
 
 - Data type: Values over time (`time`)
+- Free (MIT): install with `npx chartreuse add index-to-100`, or registry item `/r/index-to-100.json`
 - Example: **China's economy grew seventeen-fold since 1990; Japan's grew by a third** (Real GDP (constant 2015 US dollars), indexed to 100 in the start year, 1990 to 2023, log scale)
 - How to read it: Every line starts at 100 in the base year; 200 means the economy doubled since then, whatever its size.
 

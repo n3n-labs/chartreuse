@@ -2,6 +2,7 @@
   "id": "sorted-bars",
   "name": "Sorted bars",
   "family": "compare",
+  "tier": "free",
   "summary": "Use sorted bars to rank items by one value so the order and the gaps read at a glance.",
   "title": "Five G20 countries already make most of their electricity from renewables",
   "subtitle": "Share of electricity generated from renewables, G20 countries and the world, 2024, %",

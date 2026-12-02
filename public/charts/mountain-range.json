@@ -2,6 +2,7 @@
   "id": "mountain-range",
   "name": "Mountain range",
   "family": "time",
+  "tier": "pro",
   "summary": "Use a mountain range to show a long series with repeating peaks: each peak becomes a summit, so the eye counts cycles and spots the tallest.",
   "title": "The Sun's sunspots rise to a summit about every 11 years; the tallest came in 1957",
   "subtitle": "Yearly mean sunspot number, 1749–2025",

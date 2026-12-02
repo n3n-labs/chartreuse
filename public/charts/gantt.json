@@ -2,6 +2,7 @@
   "id": "gantt",
   "name": "Time ranges",
   "family": "time",
+  "tier": "free",
   "summary": "Use time ranges (a Gantt chart) to show when each item started and ended, so lengths, overlaps and gaps are visible at once.",
   "title": "Since 1990 the Pacific has spent about half its months in El Niño or La Niña",
   "subtitle": "El Niño and La Niña episodes by the Oceanic Niño Index, January 1990 to September 2026",

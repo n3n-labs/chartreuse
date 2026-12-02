@@ -2,6 +2,7 @@
   "id": "parliament",
   "name": "Parliament",
   "family": "parts",
+  "tier": "pro",
   "summary": "Use a parliament chart to show seats in a chamber: one dot per seat in a hemicycle, coloured by party, with the majority line marked.",
   "title": "Labour won 63% of the seats in 2024 with 34% of the votes",
   "subtitle": "UK House of Commons, general election of 4 July 2024, 650 seats",

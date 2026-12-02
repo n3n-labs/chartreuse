@@ -3,6 +3,7 @@
 > Use a donut with one highlight when a whole has at most five parts and one of them is the story: pull it out, grey the rest.
 
 - Data type: Shares of a total (`parts`)
+- Free (MIT): install with `npx chartreuse add donut`, or registry item `/r/donut.json`
 - Example: **Chicken went from an eighth of the world's meat in 1961 to the biggest share today** (World meat production by animal, tonnes, 1961 and 2024)
 - How to read it: The ring is all meat produced in a year; the pulled-out slice is poultry, and the buttons swap 1961 and 2024.
 

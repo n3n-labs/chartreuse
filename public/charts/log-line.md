@@ -3,6 +3,7 @@
 > Use a linear-or-log toggle for exponential growth: the log scale shows the steady rate, the linear scale shows the size.
 
 - Data type: Values over time (`time`)
+- Free (MIT): install with `npx chartreuse add log-line`, or registry item `/r/log-line.json`
 - Example: **Transistors on a chip doubled about every two years for fifty years** (Transistors per microprocessor, largest chips of each year, 1971 to 2021)
 - How to read it: On the log scale each gridline is 100 times the one below, so steady doubling is a straight line; switch to linear to feel the size.
 

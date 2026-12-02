@@ -3,6 +3,7 @@
 > Use a histogram to show the shape of one distribution: how many items fall in each equal-width bin, with the median marked.
 
 - Data type: Many values of one measure (`spread`)
+- Free (MIT): install with `npx chartreuse add histogram`, or registry item `/r/histogram.json`
 - Example: **Half of last month's recorded earthquakes were weaker than magnitude 3.9** (Earthquakes of magnitude 2.5 or more recorded by USGS, 1 November to 1 December 2026)
 - How to read it: Each bar counts the quakes in a 0.1 band of magnitude; the dashed line is the median and the darker bars on the right are magnitude 5 or more.
 

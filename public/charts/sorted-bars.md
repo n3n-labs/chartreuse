@@ -3,6 +3,7 @@
 > Use sorted bars to rank items by one value so the order and the gaps read at a glance.
 
 - Data type: Values per item (`compare`)
+- Free (MIT): install with `npx chartreuse add sorted-bars`, or registry item `/r/sorted-bars.json`
 - Example: **Five G20 countries already make most of their electricity from renewables** (Share of electricity generated from renewables, G20 countries and the world, 2024, %)
 - How to read it: Each bar is one country's share of electricity from renewables; the orange bar is the world average.
 

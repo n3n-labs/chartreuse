@@ -3,6 +3,7 @@
 > Use a bar race to show a ranking re-forming year by year, when the drama of overtaking is the point.
 
 - Data type: Values over time (`time`)
+- Free (MIT): install with `npx chartreuse add bar-race`, or registry item `/r/bar-race.json`
 - Example: **China passed the United States as the largest CO₂ emitter in 2006** (Annual carbon dioxide emissions from fossil fuels and industry, top ten countries, million tonnes, 1950 to 2025)
 - How to read it: Each bar is one country's emissions that year; press Play to watch the top ten re-rank.
 

@@ -2,6 +2,7 @@
   "id": "edge-bundling",
   "name": "Edge bundling",
   "family": "flow",
+  "tier": "pro",
   "summary": "Use hierarchical edge bundling to show many links between items that sit in a hierarchy: items go round a circle by group, and links bend along the tree so they gather into bundles.",
   "title": "In the Flare toolkit, 39 classes import Transitioner, more than any other",
   "subtitle": "Imports between the 220 classes of Flare, an ActionScript visualisation library, grouped by package",

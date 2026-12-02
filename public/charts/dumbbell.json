@@ -2,6 +2,7 @@
   "id": "dumbbell",
   "name": "Dumbbell",
   "family": "compare",
+  "tier": "free",
   "summary": "Use a dumbbell to show one change per item: where each started, where it ended, and the gap between.",
   "title": "Every region gained decades of life since 1950",
   "subtitle": "Life expectancy at birth, years, 1950 and 2023",

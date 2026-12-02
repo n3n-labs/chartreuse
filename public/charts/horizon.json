@@ -2,6 +2,7 @@
   "id": "horizon",
   "name": "Horizon chart",
   "family": "time",
+  "tier": "pro",
   "summary": "Use a horizon chart to fit many time series into little height: each area is cut into bands and folded, so darker means further from zero.",
   "title": "The Arctic has warmed faster than any other part of the planet",
   "subtitle": "Annual surface temperature anomaly by latitude band, °C versus the 1951 to 1980 average, 1880 to 2025",

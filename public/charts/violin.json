@@ -2,6 +2,7 @@
   "id": "violin",
   "name": "Violin",
   "family": "spread",
+  "tier": "free",
   "summary": "Use a violin to compare the full shape of several distributions: each is a mirrored density, wide where values crowd.",
   "title": "Physics Nobels go to the youngest winners; economics and literature wait until 67",
   "subtitle": "Age of every Nobel laureate in the year of the award, by prize, 1901 to 2026",

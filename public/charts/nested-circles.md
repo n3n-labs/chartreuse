@@ -3,6 +3,7 @@
 > Use nested circles to compare sizes that differ hugely: draw each as a circle standing on the same floor, small inside big, so the eye reads the steps down.
 
 - Data type: One very big or small number (`scale`)
+- Free (MIT): install with `npx chartreuse add nested-circles`, or registry item `/r/nested-circles.json`
 - Example: **Gathered into a ball, all of Earth's water is 1,383 km wide, and all its rivers just 16 km** (Volume of water in each of Earth's stores, km³, drawn as balls of water)
 - How to read it: Each circle is a store of water gathered into one ball, all standing on the same floor; the smallest three are magnified ten times on the right.
 

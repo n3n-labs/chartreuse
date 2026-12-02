@@ -2,6 +2,7 @@
   "id": "index-to-100",
   "name": "Index to 100",
   "family": "time",
+  "tier": "free",
   "summary": "Use an index to 100 to compare growth between series of very different sizes: each is divided by its own value in a start year.",
   "title": "China's economy grew seventeen-fold since 1990; Japan's grew by a third",
   "subtitle": "Real GDP (constant 2015 US dollars), indexed to 100 in the start year, 1990 to 2023, log scale",

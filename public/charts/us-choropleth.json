@@ -2,6 +2,7 @@
   "id": "us-choropleth",
   "name": "US choropleth",
   "family": "maps",
+  "tier": "free",
   "summary": "Use a US choropleth to show one rate per state, with a strip of dots underneath so the small north-eastern states can be read too.",
   "title": "Idaho and Florida grew fastest since 2020; New York shrank most",
   "subtitle": "Change in resident population, April 2020 to July 2024, %",

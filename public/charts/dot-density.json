@@ -2,6 +2,7 @@
   "id": "dot-density",
   "name": "Dot density",
   "family": "maps",
+  "tier": "pro",
   "summary": "Use a dot density map to show a total as countable dots scattered inside each area, so amounts feel physical.",
   "title": "China emits a third of the world's carbon dioxide",
   "subtitle": "Annual CO2 from fossil fuels and industry, 2024; one dot is 20 million tonnes",

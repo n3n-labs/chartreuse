@@ -2,6 +2,7 @@
   "id": "ranked-table",
   "name": "Ranked table",
   "family": "compare",
+  "tier": "free",
   "summary": "Use a ranked table when readers need exact values and several attributes per item, with inline bars and rank badges to keep the order visible.",
   "title": "Kamchatka's magnitude 8.8 released more energy than 2025's other big earthquakes put together",
   "subtitle": "Every earthquake of magnitude 7 or more in 2025, ranked by magnitude; bars show energy as a share of the largest",

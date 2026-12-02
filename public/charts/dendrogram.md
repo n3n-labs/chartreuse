@@ -3,6 +3,7 @@
 > Use a dendrogram to show a cluster tree: which items are most alike, in what order groups merge, and how far apart they are when they do.
 
 - Data type: Groups within groups (`hierarchy`)
+- Free (MIT): install with `npx chartreuse add dendrogram`, or registry item `/r/dendrogram.json`
 - Example: **Climate twins: London pairs with Paris, Mumbai with Singapore, Sydney with Cape Town** (20 cities clustered by their monthly mean temperatures in 2024; branch depth is the average gap between groups, °C)
 - How to read it: Cities joined by a short branch on the right have similar years; the further left two branches meet, the more their climates differ.
 

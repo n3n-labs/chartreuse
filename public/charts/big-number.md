@@ -3,6 +3,7 @@
 > Use a big number when one value is the story: state it large, show its change, and keep a small trend for context.
 
 - Data type: Values per item (`compare`)
+- Free (MIT): install with `npx chartreuse add big-number`, or registry item `/r/big-number.json`
 - Example: **Carbon dioxide in the air reached a record 427 parts per million in 2025** (Annual mean CO₂ at Mauna Loa Observatory, Hawaii, parts per million (ppm), 1959–2025)
 - How to read it: The large figure is the latest yearly average; the badge is the rise on the year before, and the line underneath is every year since 1959.
 

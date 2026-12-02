@@ -2,6 +2,7 @@
   "id": "correlation-heatmap",
   "name": "Correlation heatmap",
   "family": "relationships",
+  "tier": "free",
   "summary": "Use a correlation heatmap to scan how every pair in a set of measures moves together, then open the pairs that matter.",
   "title": "Health, wealth and the internet move together; forest cover moves with none of them",
   "subtitle": "Spearman rank correlation between eight development measures across 174 countries, 2022",

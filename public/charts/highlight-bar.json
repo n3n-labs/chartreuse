@@ -2,6 +2,7 @@
   "id": "highlight-bar",
   "name": "One bar in colour",
   "family": "compare",
+  "tier": "free",
   "summary": "Use one bar in colour when the title is about a single item: grey out the rest so the eye goes straight to it.",
   "title": "India eats less meat per person than any other G20 country",
   "subtitle": "Meat available for consumption, kilograms per person per year, G20 countries, 2024",

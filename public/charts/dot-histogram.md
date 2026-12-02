@@ -3,6 +3,7 @@
 > Use a dot histogram (Wilkinson dot plot) to show a distribution where every item is a countable dot stacked into its bin.
 
 - Data type: Many values of one measure (`spread`)
+- Free (MIT): install with `npx chartreuse add dot-histogram`, or registry item `/r/dot-histogram.json`
 - Example: **Physics Nobel winners are getting older: the median age rose from 45 to 72** (Age of every Physics laureate in the year of the award, 1901 to 2026, stacked in two-year bins)
 - How to read it: Each dot is one laureate, coloured by when they won; the dashed lines mark each era's median age.
 

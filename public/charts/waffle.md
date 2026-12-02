@@ -3,6 +3,7 @@
 > Use a waffle to show shares as countable squares: 100 squares, each one per cent of the whole.
 
 - Data type: Shares of a total (`parts`)
+- Free (MIT): install with `npx chartreuse add waffle`, or registry item `/r/waffle.json`
 - Example: **Almost six in every ten people on Earth live in Asia** (World population by continent, 2023, squares out of 100)
 - How to read it: The grid is everyone alive in 2023; each square is one in a hundred people, coloured by continent.
 

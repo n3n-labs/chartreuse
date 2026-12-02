@@ -2,6 +2,7 @@
   "id": "us-hex-map",
   "name": "US hex map",
   "family": "maps",
+  "tier": "free",
   "summary": "Use a US hex map to give every state the same space, so Rhode Island counts as much as Texas, when each state is one equal unit of the story.",
   "title": "Florida gained the most people from other states since 2020; California lost the most",
   "subtitle": "Net domestic migration, April 2020 to July 2024, per 1,000 residents or in people",

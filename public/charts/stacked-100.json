@@ -2,6 +2,7 @@
   "id": "stacked-100",
   "name": "100% stacked bar",
   "family": "parts",
+  "tier": "free",
   "summary": "Use a 100% stacked bar to split one total into a few shares, read left to right like a ruler.",
   "title": "Less than a tenth of the world's plastic waste is recycled",
   "subtitle": "Global plastic waste by what happened to it, 2019, share of tonnes",

@@ -3,6 +3,7 @@
 > Use warming stripes to show a long run of years as one band of colour, so a trend is felt at a glance with no axis to read.
 
 - Data type: Values over time (`time`)
+- Free (MIT): install with `npx chartreuse add warming-stripes`, or registry item `/r/warming-stripes.json`
 - Example: **2024 was the warmest year on record, 1.28°C above the 1951–1980 average** (Global mean surface temperature, difference from the 1951–1980 average, °C, 1880–2025)
 - How to read it: Each stripe is one year, coloured by how much warmer (orange) or cooler (blue) than the 1951–1980 average it was; deeper colour is a bigger difference.
 

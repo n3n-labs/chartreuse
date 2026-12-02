@@ -2,6 +2,7 @@
   "id": "orbit-system",
   "name": "Orbit system",
   "family": "relationships",
+  "tier": "pro",
   "summary": "Use an orbit system to show items with two measures at once: distance from the centre is one value, the size of each planet is another, and speed can carry a third.",
   "title": "TRAPPIST-1's seven Earth-sized worlds race round their star in years of 1.5 to 19 days",
   "subtitle": "The planets of TRAPPIST-1: distance from the star (au), size (Earth radii) and year length (days)",

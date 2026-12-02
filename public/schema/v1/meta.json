@@ -6,6 +6,7 @@
     "id",
     "name",
     "family",
+    "tier",
     "summary",
     "title",
     "subtitle",
@@ -39,6 +40,12 @@
         "maps",
         "scale",
         "text"
+      ]
+    },
+    "tier": {
+      "enum": [
+        "free",
+        "pro"
       ]
     },
     "summary": {

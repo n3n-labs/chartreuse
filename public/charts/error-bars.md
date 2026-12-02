@@ -3,6 +3,7 @@
 > Use error bars to show estimates with their uncertainty, so readers can see which differences are real and which are noise.
 
 - Data type: Many values of one measure (`spread`)
+- Free (MIT): install with `npx chartreuse add error-bars`, or registry item `/r/error-bars.json`
 - Example: **Two ways of measuring how fast the universe expands still disagree** (Published measurements of the Hubble constant since 2013, km/s per megaparsec, with their reported uncertainty)
 - How to read it: Each row is one published measurement: the dot is the value and the bar its uncertainty; the two shaded columns are Planck's and SH0ES's results, which no longer overlap.
 

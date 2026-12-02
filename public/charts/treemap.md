@@ -3,6 +3,7 @@
 > Use a treemap to show many parts of one total at once: each rectangle's area is its value, shaded by group.
 
 - Data type: Shares of a total (`parts`)
+- Free (MIT): install with `npx chartreuse add treemap`, or registry item `/r/treemap.json`
 - Example: **China alone emits almost a third of the world's CO₂** (CO₂ from fossil fuels and industry by country, 2025, tonnes; shaded by continent)
 - How to read it: Each rectangle is one country, its area its emissions; the faded tiles fold together each continent's smaller emitters.
 

@@ -2,6 +2,7 @@
   "id": "fan-chart",
   "name": "Fan chart",
   "family": "spread",
+  "tier": "free",
   "summary": "Use a fan chart to show a forecast whose uncertainty widens with time: a central line inside nested bands.",
   "title": "By 2100 the world will most likely hold between 9 and 11.4 billion people",
   "subtitle": "World population, billions: UN estimates 1950–2023 and the probabilistic projection to 2100",

@@ -3,6 +3,7 @@
 > Use a horizon chart to fit many time series into little height: each area is cut into bands and folded, so darker means further from zero.
 
 - Data type: Values over time (`time`)
+- Pro (licence key needed to install the code): install with `npx chartreuse add horizon`, or registry item `/api/r/horizon.json`
 - Example: **The Arctic has warmed faster than any other part of the planet** (Annual surface temperature anomaly by latitude band, °C versus the 1951 to 1980 average, 1880 to 2025)
 - How to read it: Each row is one band of latitude; orange is warmer than 1951 to 1980 and blue cooler, and every darker shade adds 0.75 °C.
 

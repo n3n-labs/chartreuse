@@ -2,6 +2,7 @@
   "id": "particle-portrait",
   "name": "Particle portrait",
   "family": "maps",
+  "tier": "pro",
   "summary": "Use a particle portrait when one dot per unit can draw a recognisable shape: the data itself paints the picture, then regroups to show the totals.",
   "title": "Draw the world with one dot per five million people and Asia takes three dots in five",
   "subtitle": "World population by country, 2023; each particle is five million people, placed inside its country",

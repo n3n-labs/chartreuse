@@ -3,6 +3,7 @@
 > Use a data quilt to lay out a long monthly or daily record as a patterned cloth, one patch per period, so cycles show up as a rhythm in the weave.
 
 - Data type: Values over time (`time`)
+- Pro (licence key needed to install the code): install with `npx chartreuse add data-quilt`, or registry item `/api/r/data-quilt.json`
 - Example: **Sunspots swell and fade every 11 years, and 1957 was the busiest year since 1950** (Monthly mean total sunspot number, 1950–2025; one patch per year, one stitch per month)
 - How to read it: Each patch is a year, set in rows by decade; its twelve stitches are the months, darker when the Sun had more spots.
 

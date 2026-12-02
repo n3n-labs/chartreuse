@@ -19,6 +19,7 @@
       "id": "archipelago",
       "name": "Archipelago",
       "family": "compare",
+      "tier": "pro",
       "summary": "Use an archipelago to make sizes feel like places: each item is an island whose land area is its value.",
       "useWhen": [
         "a playful, memorable view of 5 to 20 sizes",
@@ -59,6 +60,7 @@
       "id": "back-to-back-bars",
       "name": "Back-to-back bars",
       "family": "compare",
+      "tier": "free",
       "summary": "Use back-to-back bars (a population pyramid) to compare two groups across the same ordered categories, mirrored on a shared spine.",
       "useWhen": [
         "two groups share the same ordered categories (ages, income bands, survey answers)",
@@ -114,6 +116,7 @@
       "id": "big-number",
       "name": "Big number",
       "family": "compare",
+      "tier": "free",
       "summary": "Use a big number when one value is the story: state it large, show its change, and keep a small trend for context.",
       "useWhen": [
         "one number matters more than any chart of it",
@@ -154,6 +157,7 @@
       "id": "block-tower",
       "name": "Block tower",
       "family": "compare",
+      "tier": "free",
       "summary": "Use a block tower to show heights or totals as stacks of equal blocks, so readers can count units as well as compare heights.",
       "useWhen": [
         "values that are heights, counts or totals people can picture as stacks",
@@ -213,6 +217,7 @@
       "id": "bubble-pit",
       "name": "Bubble pit",
       "family": "compare",
+      "tier": "free",
       "summary": "Use a bubble pit to show sizes as bubbles readers can grab: each item is a bubble whose area is its value, and they tumble, stack and bump like real balls.",
       "useWhen": [
         "a playful look at 5 to 20 sizes",
@@ -268,6 +273,7 @@
       "id": "bullet-chart",
       "name": "Bullet chart",
       "family": "compare",
+      "tier": "free",
       "summary": "Use a bullet chart to show a value against a target, with shaded bands that say how good or bad it is.",
       "useWhen": [
         "each value has a target or threshold to meet",
@@ -318,6 +324,7 @@
       "id": "change-arrows",
       "name": "Change arrows",
       "family": "compare",
+      "tier": "free",
       "summary": "Use change arrows to show each item moving from an old value to a new one, so direction and distance read at once.",
       "useWhen": [
         "each item has an old and a new value and the direction matters",
@@ -363,6 +370,7 @@
       "id": "chart-or-table",
       "name": "Chart or table",
       "family": "compare",
+      "tier": "free",
       "summary": "Use a chart-or-table switch when some readers want the shape and others want the exact numbers: one toggle, the same rows, the same order.",
       "useWhen": [
         "readers need both the pattern and the precise values",
@@ -418,6 +426,7 @@
       "id": "coin-stack",
       "name": "Coin stack",
       "family": "compare",
+      "tier": "free",
       "summary": "Use coin stacks to show money per item as piles of coins, so the gap between rich and poor reads as a tower beside a sliver.",
       "useWhen": [
         "amounts of money per person, per item or per year",
@@ -462,6 +471,7 @@
       "id": "compare-toggle",
       "name": "Compare toggle",
       "family": "compare",
+      "tier": "free",
       "summary": "Use a compare toggle to switch one chart between two fair ways of measuring, so readers see how the ranking flips.",
       "useWhen": [
         "two measures of the same thing tell different stories (total vs per person, count vs rate)",
@@ -518,6 +528,7 @@
       "id": "deviation-dots",
       "name": "Deviation dots",
       "family": "compare",
+      "tier": "free",
       "summary": "Use deviation dots to show each value as its distance above or below an average or baseline line.",
       "useWhen": [
         "values are best read as above or below a reference (an average, a target, a baseline)",
@@ -558,6 +569,7 @@
       "id": "diverging-bars",
       "name": "Diverging bars",
       "family": "compare",
+      "tier": "free",
       "summary": "Use diverging bars when values can be positive or negative, so gains and losses push away from zero in opposite directions.",
       "useWhen": [
         "values have a meaningful zero and can go either way: gains and losses, above and below a target, for and against",
@@ -608,6 +620,7 @@
       "id": "dot-plot",
       "name": "Dot plot",
       "family": "compare",
+      "tier": "free",
       "summary": "Use a dot plot to compare two or three values per item on one shared scale, with less ink than bars.",
       "useWhen": [
         "two or three values per item on the same scale",
@@ -652,6 +665,7 @@
       "id": "dumbbell",
       "name": "Dumbbell",
       "family": "compare",
+      "tier": "free",
       "summary": "Use a dumbbell to show one change per item: where each started, where it ended, and the gap between.",
       "useWhen": [
         "each item has exactly two values (before and after, with and without)",
@@ -695,6 +709,7 @@
       "id": "face-off",
       "name": "Face-off",
       "family": "compare",
+      "tier": "free",
       "summary": "Use a face-off when the whole story is two numbers: two sized circles side by side, the winner marked with its margin.",
       "useWhen": [
         "exactly two items, and which is bigger is the point",
@@ -740,6 +755,7 @@
       "id": "garden",
       "name": "Garden",
       "family": "compare",
+      "tier": "pro",
       "summary": "Use a garden to show two linked counts per item: each plant's height is one value and its flowers count a standout outcome within it.",
       "useWhen": [
         "each item has a total and a count of a special outcome inside it",
@@ -801,6 +817,7 @@
       "id": "gravity-sort",
       "name": "Gravity sort",
       "family": "compare",
+      "tier": "pro",
       "summary": "Use a gravity sort to rank items by letting them race: each item falls at a speed set by its value, so they land in order and settle along a number line.",
       "useWhen": [
         "ranking 5 to 15 items where the order of arrival is the story",
@@ -841,6 +858,7 @@
       "id": "grouped-bars",
       "name": "Grouped bars",
       "family": "compare",
+      "tier": "free",
       "summary": "Use grouped bars to compare two to four series within each item, side by side on one baseline.",
       "useWhen": [
         "2 to 4 series measured in the same unit for each item",
@@ -891,6 +909,7 @@
       "id": "highlight-bar",
       "name": "One bar in colour",
       "family": "compare",
+      "tier": "free",
       "summary": "Use one bar in colour when the title is about a single item: grey out the rest so the eye goes straight to it.",
       "useWhen": [
         "the message is about one item among many",
@@ -931,6 +950,7 @@
       "id": "isometric-city",
       "name": "Isometric city",
       "family": "compare",
+      "tier": "pro",
       "summary": "Use an isometric city to make a set of totals feel like a skyline: each item is a tower whose height is its value.",
       "useWhen": [
         "8 to 20 totals where the tallest few dominate",
@@ -977,6 +997,7 @@
       "id": "lollipop",
       "name": "Lollipop",
       "family": "compare",
+      "tier": "free",
       "summary": "Use a lollipop to rank items like a bar chart with less ink, so the values (the dots) stand out.",
       "useWhen": [
         "ranking 6 to 20 items by one count or amount",
@@ -1026,6 +1047,7 @@
       "id": "marble-race",
       "name": "Marble race",
       "family": "compare",
+      "tier": "pro",
       "summary": "Use a marble race to compare speeds or rates: every marble starts together and rolls at its value, and the frame freezes when the fastest crosses the line, so distance covered reads as a bar.",
       "useWhen": [
         "the values are speeds, rates or paces",
@@ -1076,6 +1098,7 @@
       "id": "nightingale-rose",
       "name": "Nightingale rose",
       "family": "compare",
+      "tier": "pro",
       "summary": "Use a Nightingale rose to compare a value across the months of a cycle, with wedge size showing the value, so seasonal peaks jump out.",
       "useWhen": [
         "a cyclical measure (months, hours, compass directions) where the peaks are the story",
@@ -1146,6 +1169,7 @@
       "id": "quiz-card",
       "name": "Which is bigger?",
       "family": "compare",
+      "tier": "pro",
       "summary": "Use a which-is-bigger quiz to make readers commit to a guess between two items before showing the real values and where both sit among the rest.",
       "useWhen": [
         "readers hold confident but wrong intuitions about pairs",
@@ -1187,6 +1211,7 @@
       "id": "radial-bars",
       "name": "Radial bars",
       "family": "compare",
+      "tier": "pro",
       "summary": "Use radial bars for an eye-catching ranking: bars bent into rings, the longest on the outside.",
       "useWhen": [
         "a striking ranking of 5 to 15 items for a poster, a slide or a video",
@@ -1242,6 +1267,7 @@
       "id": "rain-gauge",
       "name": "Rain gauge",
       "family": "compare",
+      "tier": "pro",
       "summary": "Use rain gauges to show amounts that accumulate, like rainfall or savings: drops fall into a cylinder per item until the water reaches its value.",
       "useWhen": [
         "amounts that build up, such as rain, water use or savings",
@@ -1287,6 +1313,7 @@
       "id": "range-bars",
       "name": "Range bars",
       "family": "compare",
+      "tier": "free",
       "summary": "Use range bars to show each item's minimum to maximum with a typical value marked, so spread and centre read together.",
       "useWhen": [
         "each item has a low, a high and a typical value",
@@ -1347,6 +1374,7 @@
       "id": "ranked-table",
       "name": "Ranked table",
       "family": "compare",
+      "tier": "free",
       "summary": "Use a ranked table when readers need exact values and several attributes per item, with inline bars and rank badges to keep the order visible.",
       "useWhen": [
         "readers need exact values and two or three attributes per item",
@@ -1407,6 +1435,7 @@
       "id": "sea-depths",
       "name": "Sea depths",
       "family": "compare",
+      "tier": "pro",
       "summary": "Use sea depths to show how far each item sits below a target: the target is the water's surface, and each item hangs at its gap below it.",
       "useWhen": [
         "every item is measured against one shared target",
@@ -1454,6 +1483,7 @@
       "id": "slope-chart",
       "name": "Slope chart",
       "family": "compare",
+      "tier": "free",
       "summary": "Use a slope chart to compare each item at two moments, so both the change and any re-ordering show as the tilt and crossing of lines.",
       "useWhen": [
         "exactly two time points or two conditions per item",
@@ -1503,6 +1533,7 @@
       "id": "small-multiple-bars",
       "name": "Small-multiple bars",
       "family": "compare",
+      "tier": "free",
       "summary": "Use small-multiple bars to repeat one simple bar chart per group, so shapes can be compared across groups at a glance.",
       "useWhen": [
         "the same small chart for 4 to 16 groups",
@@ -1544,6 +1575,7 @@
       "id": "sorted-bars",
       "name": "Sorted bars",
       "family": "compare",
+      "tier": "free",
       "summary": "Use sorted bars to rank items by one value so the order and the gaps read at a glance.",
       "useWhen": [
         "one value per item and the ranking is the point",
@@ -1584,6 +1616,7 @@
       "id": "spring-bars",
       "name": "Spring bars",
       "family": "compare",
+      "tier": "free",
       "summary": "Use spring bars for a bar chart with bounce: each bar is a spring pulled from a wall to its value, overshooting and settling as it arrives.",
       "useWhen": [
         "one value per item, all on one side of zero",
@@ -1640,6 +1673,7 @@
       "id": "waterfall",
       "name": "Waterfall",
       "family": "compare",
+      "tier": "free",
       "summary": "Use a waterfall to show how a starting total becomes an ending total through a series of gains and losses.",
       "useWhen": [
         "a total changes because of several parts that add or subtract",
@@ -1684,6 +1718,7 @@
       "id": "adjacency-matrix",
       "name": "Adjacency matrix",
       "family": "flow",
+      "tier": "free",
       "summary": "Use an adjacency matrix to show who links to whom in a dense network: one row and one column per node, a filled cell for each link, and reordering to reveal clusters.",
       "useWhen": [
         "the network is dense, so lines would tangle",
@@ -1734,6 +1769,7 @@
       "id": "alluvial",
       "name": "Alluvial",
       "family": "flow",
+      "tier": "free",
       "summary": "Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to.",
       "useWhen": [
         "the same items are classified again at each step",
@@ -1788,6 +1824,7 @@
       "id": "arc-diagram",
       "name": "Arc diagram",
       "family": "flow",
+      "tier": "free",
       "summary": "Use an arc diagram to show links between items laid out on one line, when the order of the items carries meaning.",
       "useWhen": [
         "items have a natural order or ranking along one line",
@@ -1853,6 +1890,7 @@
       "id": "bipartite",
       "name": "Two-column links",
       "family": "flow",
+      "tier": "free",
       "summary": "Use a two-column link chart (a bipartite graph) to show which items on the left connect to which items on the right, and how strongly.",
       "useWhen": [
         "there are two kinds of thing and links only run between the kinds",
@@ -1913,6 +1951,7 @@
       "id": "chord",
       "name": "Chord",
       "family": "flow",
+      "tier": "free",
       "summary": "Use a chord diagram to show flows between a handful of groups in both directions, around a circle.",
       "useWhen": [
         "flows go both ways between 3 to 8 groups",
@@ -1963,6 +2002,7 @@
       "id": "edge-bundling",
       "name": "Edge bundling",
       "family": "flow",
+      "tier": "pro",
       "summary": "Use hierarchical edge bundling to show many links between items that sit in a hierarchy: items go round a circle by group, and links bend along the tree so they gather into bundles.",
       "useWhen": [
         "items belong to a hierarchy (packages, departments, regions) and also link across it",
@@ -2009,6 +2049,7 @@
       "id": "flow-bars",
       "name": "Flow bars",
       "family": "flow",
+      "tier": "free",
       "summary": "Use flow bars to show what comes in and what goes out at each stage as a pair of bars, so the net change is the gap between them.",
       "useWhen": [
         "each stage has an inflow and an outflow",
@@ -2065,6 +2106,7 @@
       "id": "force-network",
       "name": "Force network",
       "family": "flow",
+      "tier": "free",
       "summary": "Use a force network to show who connects to whom when the shape of the web matters more than exact positions; readers can drag it apart.",
       "useWhen": [
         "the data is a set of links with no natural layout",
@@ -2125,6 +2167,7 @@
       "id": "funnel",
       "name": "Funnel",
       "family": "flow",
+      "tier": "free",
       "summary": "Use a funnel to show how many survive each step of a process, and where most of them drop out.",
       "useWhen": [
         "every item passes through the same ordered stages",
@@ -2195,6 +2238,7 @@
       "id": "hive-plot",
       "name": "Hive plot",
       "family": "flow",
+      "tier": "pro",
       "summary": "Use a hive plot to show a network whose nodes fall into a few types: each type gets an axis, so the layout is fixed and comparable rather than a hairball.",
       "useWhen": [
         "nodes have a type or role you can sort them by",
@@ -2240,6 +2284,7 @@
       "id": "metro-map",
       "name": "Metro map",
       "family": "flow",
+      "tier": "pro",
       "summary": "Use a metro map to show journeys through stages: each item is a coloured line, each stage a station, and where two lines meet is an interchange.",
       "useWhen": [
         "items pass through the same ordered stages",
@@ -2307,6 +2352,7 @@
       "id": "particle-flow",
       "name": "Particle flow",
       "family": "flow",
+      "tier": "pro",
       "summary": "Use a particle flow to show units moving between states, so readers see both the routes and how many take each one.",
       "useWhen": [
         "things move through a small set of states and you want the motion felt",
@@ -2363,6 +2409,7 @@
       "id": "plumbing",
       "name": "Plumbing",
       "family": "flow",
+      "tier": "pro",
       "summary": "Use a plumbing diagram to show one flow that loses volume along the way, with each leak drawn where and how the value escapes.",
       "useWhen": [
         "one total loses parts in a sequence of steps",
@@ -2423,6 +2470,7 @@
       "id": "river-delta",
       "name": "River delta",
       "family": "flow",
+      "tier": "pro",
       "summary": "Use a river delta to show one total splitting into branches and sub-branches: each channel's width is its share of the flow.",
       "useWhen": [
         "one total that splits into 2 to 6 parts, some of which split again",
@@ -2475,6 +2523,7 @@
       "id": "sankey",
       "name": "Sankey",
       "family": "flow",
+      "tier": "free",
       "summary": "Use a Sankey to show how a total splits and merges across two or more stages, with each ribbon's width as its volume.",
       "useWhen": [
         "one total splits into parts and those parts regroup at a later stage",
@@ -2530,6 +2579,7 @@
       "id": "state-transitions",
       "name": "State transitions",
       "family": "flow",
+      "tier": "free",
       "summary": "Use a state-transition diagram to show a transition matrix as arrows: how likely each state is to lead to each other state next.",
       "useWhen": [
         "you have a transition matrix or a Markov chain",
@@ -2585,6 +2635,7 @@
       "id": "circle-packing",
       "name": "Circle packing",
       "family": "hierarchy",
+      "tier": "free",
       "summary": "Use circle packing to show a hierarchy by size as circles inside circles: groups hold their members, each circle's area its value.",
       "useWhen": [
         "a hierarchy where the groups and the few biggest members are the story",
@@ -2635,6 +2686,7 @@
       "id": "collapsible-tree",
       "name": "Collapsible tree",
       "family": "hierarchy",
+      "tier": "free",
       "summary": "Use a collapsible tree when a hierarchy is too big to show at once: start with the top levels and let readers open only the branches they care about.",
       "useWhen": [
         "a hierarchy with hundreds or thousands of leaves",
@@ -2685,6 +2737,7 @@
       "id": "dendrogram",
       "name": "Dendrogram",
       "family": "hierarchy",
+      "tier": "free",
       "summary": "Use a dendrogram to show a cluster tree: which items are most alike, in what order groups merge, and how far apart they are when they do.",
       "useWhen": [
         "items were clustered and the merge order and distances matter",
@@ -2735,6 +2788,7 @@
       "id": "icicle",
       "name": "Icicle",
       "family": "hierarchy",
+      "tier": "free",
       "summary": "Use an icicle to show a hierarchy as stacked rectangles by level: each level is a column, each box as tall as its share; click to zoom.",
       "useWhen": [
         "three or more levels of a hierarchy",
@@ -2787,6 +2841,7 @@
       "id": "indented-tree",
       "name": "Indented tree",
       "family": "hierarchy",
+      "tier": "free",
       "summary": "Use an indented tree to show a hierarchy as an outline people can scan and open, with a value bar on every row.",
       "useWhen": [
         "a hierarchy with long names that people read like a list",
@@ -2832,6 +2887,7 @@
       "id": "nested-treemap",
       "name": "Nested treemap",
       "family": "hierarchy",
+      "tier": "free",
       "summary": "Use a nested treemap to show a two-level hierarchy by size: groups as bordered boxes, their members as tiles inside.",
       "useWhen": [
         "two levels (groups and members) of one total",
@@ -2883,6 +2939,7 @@
       "id": "org-chart",
       "name": "Org chart",
       "family": "hierarchy",
+      "tier": "free",
       "summary": "Use an org chart to show who sits under whom as boxes joined top-down, with one small measure per box when it helps.",
       "useWhen": [
         "reporting lines or containment, with 3 to 30 boxes",
@@ -2934,6 +2991,7 @@
       "id": "radial-tree",
       "name": "Radial tree",
       "family": "hierarchy",
+      "tier": "free",
       "summary": "Use a radial tree to fit a wide hierarchy (dozens to a few hundred leaves) into a square, with the root in the centre and the leaves around the rim.",
       "useWhen": [
         "a tree with many leaves that would be too tall drawn top-down",
@@ -2990,6 +3048,7 @@
       "id": "sunburst",
       "name": "Sunburst",
       "family": "hierarchy",
+      "tier": "free",
       "summary": "Use a sunburst to show nested shares as rings: the inner ring is the groups, the outer ring their members; click to zoom into one group.",
       "useWhen": [
         "two or three levels of a hierarchy of shares",
@@ -3042,6 +3101,7 @@
       "id": "zoomable-pack",
       "name": "Zoomable pack",
       "family": "hierarchy",
+      "tier": "free",
       "summary": "Use a zoomable circle pack to show a two- or three-level hierarchy of sizes, with click to zoom so the small members stay readable.",
       "useWhen": [
         "a hierarchy of sizes with many small members",
@@ -3087,6 +3147,7 @@
       "id": "bivariate-map",
       "name": "Bivariate map",
       "family": "maps",
+      "tier": "free",
       "summary": "Use a bivariate map to colour places by two measures at once with a 3×3 key, when the link between them is the story.",
       "useWhen": [
         "two measures per place and their overlap matters",
@@ -3138,6 +3199,7 @@
       "id": "bubble-map",
       "name": "Bubble map",
       "family": "maps",
+      "tier": "free",
       "summary": "Use a bubble map to show amounts at places, with each circle's area set by the amount, when totals matter more than territory.",
       "useWhen": [
         "totals or counts at points or places",
@@ -3198,6 +3260,7 @@
       "id": "country-silhouettes",
       "name": "Country silhouettes",
       "family": "maps",
+      "tier": "pro",
       "summary": "Use country silhouettes to draw each country's real outline scaled to a value, side by side, so the amounts carry the shapes people know.",
       "useWhen": [
         "a handful of countries readers recognise by shape",
@@ -3248,6 +3311,7 @@
       "id": "dorling-cartogram",
       "name": "Dorling cartogram",
       "family": "maps",
+      "tier": "free",
       "summary": "Use a Dorling cartogram to redraw countries as circles sized by a total, kept near their place on the map.",
       "useWhen": [
         "a total per country, where land area would mislead",
@@ -3293,6 +3357,7 @@
       "id": "dot-density",
       "name": "Dot density",
       "family": "maps",
+      "tier": "pro",
       "summary": "Use a dot density map to show a total as countable dots scattered inside each area, so amounts feel physical.",
       "useWhen": [
         "a total (people, tonnes, votes) across areas",
@@ -3338,6 +3403,7 @@
       "id": "flow-field",
       "name": "Flow field",
       "family": "maps",
+      "tier": "pro",
       "summary": "Use a flow field to turn point data into a texture: thousands of strokes follow a current that swirls around each data point, so clusters become storms you can see from across a room.",
       "useWhen": [
         "dozens to hundreds of located events",
@@ -3403,6 +3469,7 @@
       "id": "flow-map",
       "name": "Flow map",
       "family": "maps",
+      "tier": "free",
       "summary": "Use a flow map to show volumes moving between places, with curved lines whose width is the volume.",
       "useWhen": [
         "volumes between pairs of places",
@@ -3463,6 +3530,7 @@
       "id": "latitude-strip",
       "name": "Latitude strip",
       "family": "maps",
+      "tier": "free",
       "summary": "Use a latitude strip to total a map's values in bands of latitude, drawn beside the map at the same heights.",
       "useWhen": [
         "many points or values where north–south position matters",
@@ -3508,6 +3576,7 @@
       "id": "map-year-slider",
       "name": "Map with a year slider",
       "family": "maps",
+      "tier": "free",
       "summary": "Use a map with a year slider to play a choropleth through time, so the spread of a change across countries can be watched.",
       "useWhen": [
         "one rate per country over many years",
@@ -3558,6 +3627,7 @@
       "id": "particle-portrait",
       "name": "Particle portrait",
       "family": "maps",
+      "tier": "pro",
       "summary": "Use a particle portrait when one dot per unit can draw a recognisable shape: the data itself paints the picture, then regroups to show the totals.",
       "useWhen": [
         "a count can be shown as units that form a meaningful shape",
@@ -3608,6 +3678,7 @@
       "id": "route-lines",
       "name": "Route lines",
       "family": "maps",
+      "tier": "free",
       "summary": "Use route lines to draw paths across a map in the order they happened, when the journey itself is the data.",
       "useWhen": [
         "paths or journeys with an order",
@@ -3654,6 +3725,7 @@
       "id": "self-portrait",
       "name": "Dear Data card",
       "family": "maps",
+      "tier": "pro",
       "summary": "Use a Dear Data card to draw one week of small events by hand, one mark per event, with the key on the back like a postcard.",
       "useWhen": [
         "a personal or small dataset of events over days or weeks",
@@ -3720,6 +3792,7 @@
       "id": "small-multiple-maps",
       "name": "Small-multiple maps",
       "family": "maps",
+      "tier": "free",
       "summary": "Use small-multiple maps to show the same map for several years or measures side by side, so change reads at a glance.",
       "useWhen": [
         "the same measure at 2 to 6 moments",
@@ -3769,6 +3842,7 @@
       "id": "spike-map",
       "name": "Spike map",
       "family": "maps",
+      "tier": "free",
       "summary": "Use a spike map to show amounts at many places with height instead of area, so crowded points stay readable.",
       "useWhen": [
         "many places, many close together",
@@ -3828,6 +3902,7 @@
       "id": "spinning-globe",
       "name": "Spinning globe",
       "family": "maps",
+      "tier": "pro",
       "summary": "Use a spinning globe to show a value per country as a real sphere, with no map projection stretching the poles.",
       "useWhen": [
         "a playful, tactile view of a world map",
@@ -3874,6 +3949,7 @@
       "id": "us-choropleth",
       "name": "US choropleth",
       "family": "maps",
+      "tier": "free",
       "summary": "Use a US choropleth to show one rate per state, with a strip of dots underneath so the small north-eastern states can be read too.",
       "useWhen": [
         "one rate or change per US state",
@@ -3929,6 +4005,7 @@
       "id": "us-hex-map",
       "name": "US hex map",
       "family": "maps",
+      "tier": "free",
       "summary": "Use a US hex map to give every state the same space, so Rhode Island counts as much as Texas, when each state is one equal unit of the story.",
       "useWhen": [
         "one value per US state where every state matters equally",
@@ -3979,6 +4056,7 @@
       "id": "weather-map",
       "name": "Weather map",
       "family": "maps",
+      "tier": "pro",
       "summary": "Use a weather map to show a value that varies over places as a pressure field: isobars join equal values, and H and L mark the regional highs and lows.",
       "useWhen": [
         "a value measured at many places, where regional patterns matter more than borders",
@@ -4040,6 +4118,7 @@
       "id": "world-choropleth",
       "name": "World choropleth",
       "family": "maps",
+      "tier": "free",
       "summary": "Use a world choropleth to show one rate or share per country, coloured in shades of one ink, when where it happens is the story.",
       "useWhen": [
         "one rate, share or per-person value per country",
@@ -4091,6 +4170,7 @@
       "id": "world-tile-grid",
       "name": "World tile grid",
       "family": "maps",
+      "tier": "free",
       "summary": "Use a world tile grid to give every country one equal square roughly where it is, so small nations count as much as large ones.",
       "useWhen": [
         "one value per country where every country matters equally",
@@ -4151,6 +4231,7 @@
       "id": "balance-scale",
       "name": "Balance scale",
       "family": "parts",
+      "tier": "pro",
       "summary": "Use a balance scale to compare two totals that add up to one whole: the beam tips towards the heavier side, and stepping through years shows when it tips the other way.",
       "useWhen": [
         "exactly two sides that make up one whole",
@@ -4201,6 +4282,7 @@
       "id": "donut",
       "name": "Donut with one highlight",
       "family": "parts",
+      "tier": "free",
       "summary": "Use a donut with one highlight when a whole has at most five parts and one of them is the story: pull it out, grey the rest.",
       "useWhen": [
         "two to five parts of one whole",
@@ -4247,6 +4329,7 @@
       "id": "icon-array",
       "name": "Icon array",
       "family": "parts",
+      "tier": "free",
       "summary": "Use an icon array to turn a percentage into people: 100 figures with the share filled, read as 'so many in 100'.",
       "useWhen": [
         "one share that readers should feel as people (risks, odds, rates)",
@@ -4304,6 +4387,7 @@
       "id": "isotype",
       "name": "Isotype rows",
       "family": "parts",
+      "tier": "pro",
       "summary": "Use isotype rows to make counts countable: each pictogram stands for a fixed amount, repeated in rows, never stretched.",
       "useWhen": [
         "counts of people or things readers can picture",
@@ -4356,6 +4440,7 @@
       "id": "kingdom-map",
       "name": "Kingdom map",
       "family": "parts",
+      "tier": "pro",
       "summary": "Use a kingdom map to turn shares of one whole into territories on an invented continent, so the biggest share reads as the biggest realm.",
       "useWhen": [
         "shares of one whole, 3 to 7 parts",
@@ -4402,6 +4487,7 @@
       "id": "magnet-clusters",
       "name": "Magnet clusters",
       "family": "parts",
+      "tier": "free",
       "summary": "Use magnet clusters to sort items into groups you can see: each item is a dot pulled to its group's magnet, and switching what a dot weighs re-sorts the story.",
       "useWhen": [
         "sorting 30 to 300 items into 2 to 6 groups",
@@ -4457,6 +4543,7 @@
       "id": "marimekko",
       "name": "Marimekko",
       "family": "parts",
+      "tier": "free",
       "summary": "Use a marimekko to show two shares at once: each column's width is its share of the total, and its stack is its own mix.",
       "useWhen": [
         "parts split two ways (who and what)",
@@ -4524,6 +4611,7 @@
       "id": "nested-squares",
       "name": "Nested squares",
       "family": "parts",
+      "tier": "pro",
       "summary": "Use nested squares when each part is a slice of the one around it: a chain of ever-smaller wholes, zoomed one step at a time.",
       "useWhen": [
         "a chain of wholes, each a part of the last (a funnel of scale)",
@@ -4575,6 +4663,7 @@
       "id": "parliament",
       "name": "Parliament",
       "family": "parts",
+      "tier": "pro",
       "summary": "Use a parliament chart to show seats in a chamber: one dot per seat in a hemicycle, coloured by party, with the majority line marked.",
       "useWhen": [
         "seats in an elected body",
@@ -4631,6 +4720,7 @@
       "id": "physics-drop",
       "name": "Physics drop",
       "family": "parts",
+      "tier": "pro",
       "summary": "Use a physics drop to count things into groups: one ball per item falls into its group's bin, so the piles are the totals and every ball can be read.",
       "useWhen": [
         "counting individual items into 2 to 6 groups",
@@ -4687,6 +4777,7 @@
       "id": "pile-up",
       "name": "Pile-up",
       "family": "parts",
+      "tier": "pro",
       "summary": "Use a pile-up to make one group's dominance physical: blocks fall into a pile per group and settle, so one heap towering over the rest tells the story before any number is read.",
       "useWhen": [
         "one or two groups dwarf the rest",
@@ -4747,6 +4838,7 @@
       "id": "progress-ring",
       "name": "Progress ring",
       "family": "parts",
+      "tier": "free",
       "summary": "Use a progress ring to show one share of one whole, big and at a glance, with the number in the centre.",
       "useWhen": [
         "one share is the whole story (a KPI, a goal, a completion)",
@@ -4788,6 +4880,7 @@
       "id": "receipt",
       "name": "Receipt",
       "family": "parts",
+      "tier": "pro",
       "summary": "Use a receipt to itemise a total line by line, the way a till does: every part listed with its amount, adding up to the bill.",
       "useWhen": [
         "a total that people pay or owe, split into named items",
@@ -4835,6 +4928,7 @@
       "id": "reveal-wipe",
       "name": "Reveal wipe",
       "family": "parts",
+      "tier": "free",
       "summary": "Use a reveal wipe to hold back one answer behind a curtain, so readers pause and guess before the real value appears.",
       "useWhen": [
         "the answer is a single surprising share or number",
@@ -4881,6 +4975,7 @@
       "id": "sand-jar",
       "name": "Sand jar",
       "family": "parts",
+      "tier": "pro",
       "summary": "Use sand jars to show shares or levels that fill up over time: each jar fills with grains to its value, and stepping through years pours more in.",
       "useWhen": [
         "a few items each fill towards a shared ceiling (a share, a quota, a target)",
@@ -4927,6 +5022,7 @@
       "id": "share-or-count",
       "name": "Share or count",
       "family": "parts",
+      "tier": "free",
       "summary": "Use a share-or-count switch when the same parts tell two stories: raw counts show the scale, % of total shows who dominates.",
       "useWhen": [
         "totals differ a lot between groups or years, so counts hide the mix",
@@ -4973,6 +5069,7 @@
       "id": "spine-plot",
       "name": "Spine plot",
       "family": "parts",
+      "tier": "free",
       "summary": "Use a spine plot to show two-way shares: each group is one 100% bar, as wide as the group is big, split by the outcome.",
       "useWhen": [
         "an outcome rate compared across groups of different sizes",
@@ -5024,6 +5121,7 @@
       "id": "stacked-100",
       "name": "100% stacked bar",
       "family": "parts",
+      "tier": "free",
       "summary": "Use a 100% stacked bar to split one total into a few shares, read left to right like a ruler.",
       "useWhen": [
         "one total splits into 2 to 6 parts",
@@ -5069,6 +5167,7 @@
       "id": "stacked-bars",
       "name": "Stacked bars",
       "family": "parts",
+      "tier": "free",
       "summary": "Use stacked bars to compare totals across items and see what each total is made of, with a switch to compare the mix instead.",
       "useWhen": [
         "a few items (5 to 15) each split into the same 2 to 5 parts",
@@ -5124,6 +5223,7 @@
       "id": "treemap",
       "name": "Treemap",
       "family": "parts",
+      "tier": "free",
       "summary": "Use a treemap to show many parts of one total at once: each rectangle's area is its value, shaded by group.",
       "useWhen": [
         "many parts (10 to 100) of one total",
@@ -5175,6 +5275,7 @@
       "id": "unit-dots",
       "name": "One dot per item",
       "family": "parts",
+      "tier": "free",
       "summary": "Use one dot per item when the whole is a countable set: every dot is a real thing, and regrouping them shows the shares.",
       "useWhen": [
         "the whole is a set of 20 to 500 real items",
@@ -5231,6 +5332,7 @@
       "id": "voronoi-treemap",
       "name": "Voronoi treemap",
       "family": "parts",
+      "tier": "pro",
       "summary": "Use a Voronoi treemap to show nested shares as organic cells inside a circle: each cell's area is its value, grouped by colour.",
       "useWhen": [
         "a playful, organic picture of shares with one level of grouping",
@@ -5283,6 +5385,7 @@
       "id": "waffle",
       "name": "Waffle",
       "family": "parts",
+      "tier": "free",
       "summary": "Use a waffle to show shares as countable squares: 100 squares, each one per cent of the whole.",
       "useWhen": [
         "a few shares of one whole (2 to 6)",
@@ -5328,6 +5431,7 @@
       "id": "bubble",
       "name": "Bubble",
       "family": "relationships",
+      "tier": "free",
       "summary": "Use a bubble chart when a scatter needs a third measure, shown as each dot's area, usually how big or how many.",
       "useWhen": [
         "each item has two measures plus a size worth seeing",
@@ -5383,6 +5487,7 @@
       "id": "chernoff-faces",
       "name": "Chernoff faces",
       "family": "relationships",
+      "tier": "pro",
       "summary": "Use Chernoff faces to show three or four measures per item as features of a face, for a quick, human read of which items are alike and which stand out; fun, not exact.",
       "useWhen": [
         "3 or 4 measures per item for 6 to 20 items",
@@ -5448,6 +5553,7 @@
       "id": "connected-scatter",
       "name": "Connected scatter",
       "family": "relationships",
+      "tier": "free",
       "summary": "Use a connected scatter to trace how two measures moved together over time, one point per year joined in order.",
       "useWhen": [
         "two measures change over the same years and their joint path is the story",
@@ -5493,6 +5599,7 @@
       "id": "constellations",
       "name": "Constellations",
       "family": "relationships",
+      "tier": "pro",
       "summary": "Use constellations to show items as stars joined by their relationships: dot size carries a value, the lines carry who connects to whom.",
       "useWhen": [
         "a small network where each node also has a value",
@@ -5573,6 +5680,7 @@
       "id": "correlation-heatmap",
       "name": "Correlation heatmap",
       "family": "relationships",
+      "tier": "free",
       "summary": "Use a correlation heatmap to scan how every pair in a set of measures moves together, then open the pairs that matter.",
       "useWhen": [
         "you have 4 to 15 numeric measures for the same items",
@@ -5647,6 +5755,7 @@
       "id": "euler",
       "name": "Proportional Euler",
       "family": "relationships",
+      "tier": "pro",
       "summary": "Use a proportional Euler diagram to show two or three sets whose circles are sized to their members and overlap only where members are shared.",
       "useWhen": [
         "two or three sets, where containment and overlap are the story",
@@ -5688,6 +5797,7 @@
       "id": "glyph-creatures",
       "name": "Glyph creatures",
       "family": "relationships",
+      "tier": "pro",
       "summary": "Use glyph creatures to show several measures per item at once: each item becomes a small creature whose body parts are its values, so outliers jump out as odd-looking animals.",
       "useWhen": [
         "3 to 5 measures per item, for 4 to 16 items",
@@ -5753,6 +5863,7 @@
       "id": "hexbin",
       "name": "Hexbin",
       "family": "relationships",
+      "tier": "free",
       "summary": "Use a hexbin when thousands of points pile on top of each other: count them into hexagons and show each count as size and depth of colour.",
       "useWhen": [
         "thousands of points overlap so a plain scatter turns into a blob",
@@ -5804,6 +5915,7 @@
       "id": "labelled-scatter",
       "name": "Labelled scatter",
       "family": "relationships",
+      "tier": "free",
       "summary": "Use a labelled scatter when there are few enough items (up to about 40) that every point deserves its name on the chart.",
       "useWhen": [
         "10 to 40 items that readers will look for by name",
@@ -5854,6 +5966,7 @@
       "id": "legend-filter-scatter",
       "name": "Filter chips",
       "family": "relationships",
+      "tier": "free",
       "summary": "Use filter chips on a scatter when several groups overlap: each chip is both the legend and a switch that takes its group in or out.",
       "useWhen": [
         "2 to 6 groups share one scatter and hide each other",
@@ -5895,6 +6008,7 @@
       "id": "orbit-system",
       "name": "Orbit system",
       "family": "relationships",
+      "tier": "pro",
       "summary": "Use an orbit system to show items with two measures at once: distance from the centre is one value, the size of each planet is another, and speed can carry a third.",
       "useWhen": [
         "a few items that share a centre, each with a distance and a size",
@@ -5951,6 +6065,7 @@
       "id": "parallel-coordinates",
       "name": "Parallel coordinates",
       "family": "relationships",
+      "tier": "free",
       "summary": "Use parallel coordinates to compare many measures per item at once: each item is a line crossing one vertical axis per measure, and you can brush axes to filter.",
       "useWhen": [
         "5 to 12 measures per item and you want profiles, not single pairs",
@@ -6031,6 +6146,7 @@
       "id": "quadrant",
       "name": "Quadrant",
       "family": "relationships",
+      "tier": "free",
       "summary": "Use a quadrant chart to sort items into four named groups by two measures, each split at a meaningful line.",
       "useWhen": [
         "two measures each have a natural threshold (a target, a median, 50%)",
@@ -6076,6 +6192,7 @@
       "id": "radar",
       "name": "Radar",
       "family": "relationships",
+      "tier": "pro",
       "summary": "Use a radar chart to compare the shape of a few items' profiles across 5 to 8 measures on the same scale.",
       "useWhen": [
         "3 to 6 items, each with 5 to 8 measures in the same unit",
@@ -6151,6 +6268,7 @@
       "id": "scatter",
       "name": "Scatter",
       "family": "relationships",
+      "tier": "free",
       "summary": "Use a scatter to show how two measures relate across many items, and to spot the ones that break the pattern.",
       "useWhen": [
         "two numeric measures per item and you want to see if they move together",
@@ -6201,6 +6319,7 @@
       "id": "scatter-matrix",
       "name": "Scatter matrix",
       "family": "relationships",
+      "tier": "free",
       "summary": "Use a scatter matrix to see the shape of every pairwise relationship in a handful of measures at once, and follow one item through all of them.",
       "useWhen": [
         "3 to 6 measures and you want every pair's shape, not just one number",
@@ -6261,6 +6380,7 @@
       "id": "trend-scatter",
       "name": "Scatter with a trend",
       "family": "relationships",
+      "tier": "free",
       "summary": "Use a scatter with a fitted line when you want to state how strongly two measures move together, and show who sits far from the trend.",
       "useWhen": [
         "you want to state the strength of a relationship with a number",
@@ -6312,6 +6432,7 @@
       "id": "upset-plot",
       "name": "UpSet plot",
       "family": "relationships",
+      "tier": "pro",
       "summary": "Use an UpSet plot to count every overlap between more than three sets, as bars over a dot matrix, where a Venn diagram would tangle.",
       "useWhen": [
         "4 to 10 sets whose overlaps you want to count",
@@ -6357,6 +6478,7 @@
       "id": "counter-ticker",
       "name": "Counter ticker",
       "family": "scale",
+      "tier": "free",
       "summary": "Use a counter ticker to turn a yearly total into a rate people can feel, counting up live at its real speed per second.",
       "useWhen": [
         "a yearly or daily total is too big to feel",
@@ -6407,6 +6529,7 @@
       "id": "everyday-equivalents",
       "name": "Everyday equivalents",
       "family": "scale",
+      "tier": "free",
       "summary": "Use everyday equivalents to restate one abstract number as familiar things, so a reader can feel how much it is.",
       "useWhen": [
         "one number in a unit people cannot picture (tonnes, joules, litres)",
@@ -6458,6 +6581,7 @@
       "id": "explorable",
       "name": "Explorable",
       "family": "scale",
+      "tier": "pro",
       "summary": "Use an explorable when the reader should own one input: drag a number in a sentence and the chart recomputes from real data.",
       "useWhen": [
         "one assumption drives the result and readers want to test it",
@@ -6499,6 +6623,7 @@
       "id": "how-many-fit",
       "name": "How many fit",
       "family": "scale",
+      "tier": "pro",
       "summary": "Use a how-many-fit chart to make a ratio of sizes countable: pour the smaller thing into the bigger one and count them as they land.",
       "useWhen": [
         "a ratio between two sizes that is hard to feel as a number",
@@ -6555,6 +6680,7 @@
       "id": "log-bars",
       "name": "Log bars",
       "family": "scale",
+      "tier": "free",
       "summary": "Use log bars to compare values that span many orders of magnitude, where each step on the axis multiplies by ten.",
       "useWhen": [
         "values from tiny to huge (more than 100× apart)",
@@ -6600,6 +6726,7 @@
       "id": "magnitude-dots",
       "name": "Magnitude dots",
       "family": "scale",
+      "tier": "free",
       "summary": "Use magnitude dots to show totals as dots that each stand for a fixed amount, so millions become countable.",
       "useWhen": [
         "big totals that are hard to imagine",
@@ -6665,6 +6792,7 @@
       "id": "nested-circles",
       "name": "Nested circles",
       "family": "scale",
+      "tier": "free",
       "summary": "Use nested circles to compare sizes that differ hugely: draw each as a circle standing on the same floor, small inside big, so the eye reads the steps down.",
       "useWhen": [
         "3 to 8 sizes that span a few orders of magnitude",
@@ -6711,6 +6839,7 @@
       "id": "proportional-circles",
       "name": "Proportional circles",
       "family": "scale",
+      "tier": "free",
       "summary": "Use proportional circles to compare sizes as nested discs standing on one point, so each smaller value sits inside the larger.",
       "useWhen": [
         "sizes spanning one or two orders of magnitude",
@@ -6756,6 +6885,7 @@
       "id": "proportional-squares",
       "name": "Proportional squares",
       "family": "scale",
+      "tier": "free",
       "summary": "Use proportional squares to compare amounts as squares sharing one corner, so each area can be seen inside the next.",
       "useWhen": [
         "a few amounts of very different size",
@@ -6796,6 +6926,7 @@
       "id": "scale-journey",
       "name": "Scale journey",
       "family": "scale",
+      "tier": "free",
       "summary": "Use a scale journey to compare values across many orders of magnitude: the stops sit on a log line, and a slider zooms a plain linear view from one stop to the next.",
       "useWhen": [
         "values span three or more orders of magnitude",
@@ -6846,6 +6977,7 @@
       "id": "scroll-length",
       "name": "Scroll-length scale",
       "family": "scale",
+      "tier": "pro",
       "summary": "Use a scroll-length scale when the distance itself is the story: the page is drawn to scale and the reader has to scroll the whole way.",
       "useWhen": [
         "one long distance or quantity that dwarfs its parts",
@@ -6892,6 +7024,7 @@
       "id": "size-silhouettes",
       "name": "Size silhouettes",
       "family": "scale",
+      "tier": "free",
       "summary": "Use size silhouettes to compare physical sizes directly: draw each object to the same scale, side by side on one ground line.",
       "useWhen": [
         "physical objects whose size people can picture",
@@ -6957,6 +7090,7 @@
       "id": "unit-cubes",
       "name": "Unit cubes",
       "family": "scale",
+      "tier": "free",
       "summary": "Use unit cubes to make a large count tangible: stack one small cube per fixed number of things, so the total becomes a pile you can see.",
       "useWhen": [
         "a large count (hundreds to tens of thousands) split into up to six groups",
@@ -6998,6 +7132,7 @@
       "id": "zoom-ladder",
       "name": "Zoom ladder",
       "family": "scale",
+      "tier": "pro",
       "summary": "Use a zoom ladder, after Powers of Ten, to walk a reader across many orders of magnitude one familiar thing at a time, each about ten times bigger than the last.",
       "useWhen": [
         "sizes or distances that span many orders of magnitude",
@@ -7049,6 +7184,7 @@
       "id": "beeswarm",
       "name": "Beeswarm",
       "family": "spread",
+      "tier": "free",
       "summary": "Use a beeswarm to show every item of a distribution as its own dot along one value axis, packed so none overlap.",
       "useWhen": [
         "30 to 300 items on one measure, where each item matters",
@@ -7099,6 +7235,7 @@
       "id": "box-plot",
       "name": "Box plot",
       "family": "spread",
+      "tier": "free",
       "summary": "Use a box plot to compare the middle, the spread and the outliers of several groups at once.",
       "useWhen": [
         "comparing 3 to 12 groups of numbers",
@@ -7149,6 +7286,7 @@
       "id": "density",
       "name": "Density curve",
       "family": "spread",
+      "tier": "free",
       "summary": "Use a density curve to show the smooth shape of a distribution, with a marker readers can drag to ask 'how many are below this?'.",
       "useWhen": [
         "one or two distributions with dozens of values or more",
@@ -7199,6 +7337,7 @@
       "id": "dice-odds",
       "name": "Dice odds",
       "family": "spread",
+      "tier": "pro",
       "summary": "Use dice odds to set real outcomes beside the odds of pure chance, and let readers roll their own to feel how close luck gets.",
       "useWhen": [
         "comparing what happened with what chance predicts",
@@ -7249,6 +7388,7 @@
       "id": "dot-histogram",
       "name": "Dot histogram",
       "family": "spread",
+      "tier": "free",
       "summary": "Use a dot histogram (Wilkinson dot plot) to show a distribution where every item is a countable dot stacked into its bin.",
       "useWhen": [
         "50 to 300 items, where each one is a person or thing worth hovering",
@@ -7294,6 +7434,7 @@
       "id": "ecdf",
       "name": "Cumulative distribution",
       "family": "spread",
+      "tier": "free",
       "summary": "Use a cumulative distribution (ECDF) to show the share of items at or below every value, and to compare whole distributions without choosing bins.",
       "useWhen": [
         "comparing two to four whole distributions",
@@ -7344,6 +7485,7 @@
       "id": "error-bars",
       "name": "Error bars",
       "family": "spread",
+      "tier": "free",
       "summary": "Use error bars to show estimates with their uncertainty, so readers can see which differences are real and which are noise.",
       "useWhen": [
         "each estimate comes with an interval (a margin of error, a standard deviation, a range)",
@@ -7404,6 +7546,7 @@
       "id": "fan-chart",
       "name": "Fan chart",
       "family": "spread",
+      "tier": "free",
       "summary": "Use a fan chart to show a forecast whose uncertainty widens with time: a central line inside nested bands.",
       "useWhen": [
         "a forecast or projection with ranges",
@@ -7463,6 +7606,7 @@
       "id": "galton-board",
       "name": "Galton board",
       "family": "spread",
+      "tier": "pro",
       "summary": "Use a Galton board to build a histogram one item at a time: each ball bounces down the pegs into its bin, so the shape of the distribution grows in front of the reader.",
       "useWhen": [
         "showing how one measure is spread across 50 to 500 items",
@@ -7507,6 +7651,7 @@
       "id": "gradient-interval",
       "name": "Gradient interval",
       "family": "spread",
+      "tier": "free",
       "summary": "Use a gradient interval to show uncertainty as a band that fades towards its edges, dark where the true value most likely lies.",
       "useWhen": [
         "an estimate with an uncertainty range that changes over time or across items",
@@ -7556,6 +7701,7 @@
       "id": "histogram",
       "name": "Histogram",
       "family": "spread",
+      "tier": "free",
       "summary": "Use a histogram to show the shape of one distribution: how many items fall in each equal-width bin, with the median marked.",
       "useWhen": [
         "one measure across many items (a hundred or more)",
@@ -7600,6 +7746,7 @@
       "id": "hypothetical-outcomes",
       "name": "Hypothetical outcomes",
       "family": "spread",
+      "tier": "pro",
       "summary": "Use hypothetical outcome plots to show uncertainty as a run of possible worlds: each frame is one draw, and the odds emerge as you watch.",
       "useWhen": [
         "the audience should feel how often an outcome happens, not read a probability",
@@ -7645,6 +7792,7 @@
       "id": "percentile-strip",
       "name": "Percentile strip",
       "family": "spread",
+      "tier": "free",
       "summary": "Use a percentile strip to show where particular items fall within a whole distribution: one tick per item over shaded percentile bands.",
       "useWhen": [
         "placing a few named items within a large group ('where do we rank?')",
@@ -7695,6 +7843,7 @@
       "id": "quantile-dots",
       "name": "Quantile dots",
       "family": "spread",
+      "tier": "pro",
       "summary": "Use quantile dots to turn a distribution into odds people can count: 20 dots, each standing for 5% of outcomes.",
       "useWhen": [
         "telling people the odds of a wait, a delay or a forecast",
@@ -7744,6 +7893,7 @@
       "id": "raincloud",
       "name": "Raincloud",
       "family": "spread",
+      "tier": "pro",
       "summary": "Use a raincloud to show a distribution three ways at once: a half-violin cloud for the shape, a box for the summary and raw dots as rain.",
       "useWhen": [
         "comparing 2 to 8 groups where the shape, the summary and the raw values all matter",
@@ -7794,6 +7944,7 @@
       "id": "ridgeline",
       "name": "Ridgeline",
       "family": "spread",
+      "tier": "free",
       "summary": "Use a ridgeline to show how a distribution shifts across many ordered groups: stacked densities that overlap like mountain ridges.",
       "useWhen": [
         "one measure across 6 to 30 ordered groups (decades, months, ages)",
@@ -7839,6 +7990,7 @@
       "id": "strip-plot",
       "name": "Strip plot",
       "family": "spread",
+      "tier": "free",
       "summary": "Use a strip plot to show every value in a few groups as jittered dots, with each group's median marked.",
       "useWhen": [
         "2 to 8 groups with 10 to 100 values each",
@@ -7889,6 +8041,7 @@
       "id": "violin",
       "name": "Violin",
       "family": "spread",
+      "tier": "free",
       "summary": "Use a violin to compare the full shape of several distributions: each is a mirrored density, wide where values crowd.",
       "useWhen": [
         "comparing the shape of 2 to 8 groups with dozens of values or more",
@@ -7939,6 +8092,7 @@
       "id": "where-do-you-sit",
       "name": "Where do you sit?",
       "family": "spread",
+      "tier": "pro",
       "summary": "Use a where-do-you-sit chart to let readers place themselves among real values with a slider, so a distribution becomes personal.",
       "useWhen": [
         "readers can estimate their own value in the same unit",
@@ -7984,6 +8138,7 @@
       "id": "diff-view",
       "name": "Diff view",
       "family": "text",
+      "tier": "pro",
       "summary": "Use a diff view to show how a text changed between two versions: what was kept, cut and added, word by word.",
       "useWhen": [
         "two versions of the same text are compared",
@@ -8030,6 +8185,7 @@
       "id": "highlighted-text",
       "name": "Highlighted text",
       "family": "text",
+      "tier": "free",
       "summary": "Use highlighted text to show a passage in full with words or phrases marked by category, so readers see both the pattern and the words themselves.",
       "useWhen": [
         "the passage is short enough to read whole (up to about 500 words)",
@@ -8081,6 +8237,7 @@
       "id": "kwic",
       "name": "Key word in context",
       "family": "text",
+      "tier": "pro",
       "summary": "Use a key-word-in-context view (a concordance) to line up every use of a word with the words around it, so patterns in how it is used jump out.",
       "useWhen": [
         "you want to see how a word is used, not only how often",
@@ -8142,6 +8299,7 @@
       "id": "letter-frequency",
       "name": "Letter frequency",
       "family": "text",
+      "tier": "free",
       "summary": "Use a letter-frequency chart to show how often each letter appears in a text, usually against a reference text so the differences stand out.",
       "useWhen": [
         "comparing the make-up of a text with a reference (ciphers, constrained writing, languages)",
@@ -8193,6 +8351,7 @@
       "id": "quote-wall",
       "name": "Quote wall",
       "family": "text",
+      "tier": "pro",
       "summary": "Use a quote wall to show many short quotes at once, each card sized by a measure and coloured by its source or theme.",
       "useWhen": [
         "the words themselves are the data (quotes, reviews, survey answers)",
@@ -8253,6 +8412,7 @@
       "id": "sentence-lengths",
       "name": "Sentence lengths",
       "family": "text",
+      "tier": "free",
       "summary": "Use a sentence-length chart to show the rhythm of a text: every sentence as a bar, in reading order, as tall as its word count.",
       "useWhen": [
         "the rhythm or pacing of a text is the story",
@@ -8309,6 +8469,7 @@
       "id": "sentiment-strip",
       "name": "Sentiment strip",
       "family": "text",
+      "tier": "free",
       "summary": "Use a sentiment strip to show how the mood of a text moves from start to end: every sentence as a thin bar, coloured by its sentiment score.",
       "useWhen": [
         "you want the arc of a long text: a novel, a speech, a transcript",
@@ -8370,6 +8531,7 @@
       "id": "text-timeline",
       "name": "Text timeline",
       "family": "text",
+      "tier": "free",
       "summary": "Use a text timeline to place words or phrases along time, so the language of each period can be read in order.",
       "useWhen": [
         "the data is short text with a date (headlines, slogans, firsts, words of the year)",
@@ -8415,6 +8577,7 @@
       "id": "word-frequency",
       "name": "Word frequency",
       "family": "text",
+      "tier": "free",
       "summary": "Use word frequency bars to show the most used words in a text, sorted, once the common little words are removed.",
       "useWhen": [
         "a first look at what a text is about",
@@ -8470,6 +8633,7 @@
       "id": "word-tree",
       "name": "Word tree",
       "family": "text",
+      "tier": "pro",
       "summary": "Use a word tree to show what follows a word in a text: branches split wherever the next words differ, sized by how often each path appears.",
       "useWhen": [
         "exploring how a word or phrase is used across a text",
@@ -8520,6 +8684,7 @@
       "id": "annotated-line",
       "name": "Annotated line",
       "family": "time",
+      "tier": "free",
       "summary": "Use an annotated line to tell a story along a trend: a few callouts mark the moments that explain its shape.",
       "useWhen": [
         "one series with a few moments that explain it",
@@ -8559,6 +8724,7 @@
       "id": "annotated-steps",
       "name": "Annotated steps",
       "family": "time",
+      "tier": "free",
       "summary": "Use annotated steps when the captions lead: each caption slides a highlight to the stretch of data it talks about.",
       "useWhen": [
         "a single long series has several chapters",
@@ -8600,6 +8766,7 @@
       "id": "area",
       "name": "Area",
       "family": "time",
+      "tier": "free",
       "summary": "Use an area chart to show how one total grows or shrinks over time, when the amount under the line matters.",
       "useWhen": [
         "one series measured as an amount (not a rate)",
@@ -8639,6 +8806,7 @@
       "id": "bar-race",
       "name": "Bar race",
       "family": "time",
+      "tier": "free",
       "summary": "Use a bar race to show a ranking re-forming year by year, when the drama of overtaking is the point.",
       "useWhen": [
         "a ranking changes over many time steps",
@@ -8683,6 +8851,7 @@
       "id": "before-after-slider",
       "name": "Before and after slider",
       "family": "time",
+      "tier": "free",
       "summary": "Use a before-and-after slider to lay two states of the same picture on top of each other and let readers drag between them.",
       "useWhen": [
         "the same map, photo or chart exists in two states",
@@ -8748,6 +8917,7 @@
       "id": "brush-zoom",
       "name": "Drag to zoom",
       "family": "time",
+      "tier": "free",
       "summary": "Use drag to zoom when a long, dense series hides detail: a small context strip shows everything, and the window you drag sets the main view.",
       "useWhen": [
         "thousands of points over a long time",
@@ -8793,6 +8963,7 @@
       "id": "bump-chart",
       "name": "Bump chart",
       "family": "time",
+      "tier": "free",
       "summary": "Use a bump chart to show how ranks change over time, when who overtakes whom matters more than by how much.",
       "useWhen": [
         "the order matters more than the gaps",
@@ -8837,6 +9008,7 @@
       "id": "calendar-quilt",
       "name": "Calendar quilt",
       "family": "time",
+      "tier": "free",
       "summary": "Use a calendar quilt to show one value per day laid out like a calendar, so weeks, months and unusual days stand out.",
       "useWhen": [
         "one value per day for months or a year",
@@ -8886,6 +9058,7 @@
       "id": "callout",
       "name": "Callout",
       "family": "time",
+      "tier": "free",
       "summary": "Use a callout to point straight at the one value that matters, with an arrow and a sentence, so nobody misses it.",
       "useWhen": [
         "one value is the story: a record, a peak, a break",
@@ -8926,6 +9099,7 @@
       "id": "contour-lines",
       "name": "Contour lines",
       "family": "time",
+      "tier": "pro",
       "summary": "Use contour lines (stacked ridgelines) to show the same yearly shape repeated many times, like a record sleeve, so both the cycle and its drift show at once.",
       "useWhen": [
         "one repeating cycle (a day, a year) measured over many periods",
@@ -8966,6 +9140,7 @@
       "id": "cycle-plot",
       "name": "Cycle plot",
       "family": "time",
+      "tier": "free",
       "summary": "Use a cycle plot to separate a seasonal pattern from the long trend: one small line per month (or weekday) across the years, side by side.",
       "useWhen": [
         "data has a seasonal cycle and a trend",
@@ -9005,6 +9180,7 @@
       "id": "data-quilt",
       "name": "Data quilt",
       "family": "time",
+      "tier": "pro",
       "summary": "Use a data quilt to lay out a long monthly or daily record as a patterned cloth, one patch per period, so cycles show up as a rhythm in the weave.",
       "useWhen": [
         "a long regular record (months, days) with a cycle in it",
@@ -9046,6 +9222,7 @@
       "id": "data-weave",
       "name": "Data weave",
       "family": "time",
+      "tier": "pro",
       "summary": "Use a data weave to turn a grid of values into cloth: one thread per row and per column, with each crossing going over or under by a rule on the data.",
       "useWhen": [
         "a year-by-month (or row-by-column) grid with a yes/no rule worth seeing",
@@ -9086,6 +9263,7 @@
       "id": "event-timeline",
       "name": "Event timeline",
       "family": "time",
+      "tier": "free",
       "summary": "Use an event timeline to place dated events on one line, so clusters, gaps and order are clear and every event keeps its label.",
       "useWhen": [
         "a handful to a few dozen dated events",
@@ -9140,6 +9318,7 @@
       "id": "game-board",
       "name": "Game board",
       "family": "time",
+      "tier": "pro",
       "summary": "Use a game board to show a value that jumps up and down over time: the squares are the scale, ladders are big jumps up and snakes are big falls.",
       "useWhen": [
         "one measure on a bounded scale that jumps both ways",
@@ -9185,6 +9364,7 @@
       "id": "gantt",
       "name": "Time ranges",
       "family": "time",
+      "tier": "free",
       "summary": "Use time ranges (a Gantt chart) to show when each item started and ended, so lengths, overlaps and gaps are visible at once.",
       "useWhen": [
         "each item has a start and an end",
@@ -9249,6 +9429,7 @@
       "id": "guess-reveal",
       "name": "Guess, then reveal",
       "family": "time",
+      "tier": "pro",
       "summary": "Use a guess-then-reveal chart when the real trend will surprise people: they draw what they expect, then see the truth beside it.",
       "useWhen": [
         "readers hold a belief about a trend that the data overturns",
@@ -9289,6 +9470,7 @@
       "id": "highlight-line",
       "name": "One line in focus",
       "family": "time",
+      "tier": "free",
       "summary": "Use one line in focus to tell one series' story against the crowd: the hero in ink, every other series in grey.",
       "useWhen": [
         "one series is the story and the rest are context",
@@ -9334,6 +9516,7 @@
       "id": "horizon",
       "name": "Horizon chart",
       "family": "time",
+      "tier": "pro",
       "summary": "Use a horizon chart to fit many time series into little height: each area is cut into bands and folded, so darker means further from zero.",
       "useWhen": [
         "many series (6 to 50) share one unit and one time axis",
@@ -9383,6 +9566,7 @@
       "id": "index-to-100",
       "name": "Index to 100",
       "family": "time",
+      "tier": "free",
       "summary": "Use an index to 100 to compare growth between series of very different sizes: each is divided by its own value in a start year.",
       "useWhen": [
         "series differ hugely in size but growth is the question",
@@ -9427,6 +9611,7 @@
       "id": "line-crosshair",
       "name": "Line with crosshair",
       "family": "time",
+      "tier": "free",
       "summary": "Use a line chart with a crosshair when readers need to read every series at the same moment, not just see the shapes.",
       "useWhen": [
         "2 to 6 series share one unit and one time axis",
@@ -9471,6 +9656,7 @@
       "id": "log-line",
       "name": "Linear or log",
       "family": "time",
+      "tier": "free",
       "summary": "Use a linear-or-log toggle for exponential growth: the log scale shows the steady rate, the linear scale shows the size.",
       "useWhen": [
         "values grow by a steady percentage (doubling, compounding, epidemics)",
@@ -9510,6 +9696,7 @@
       "id": "morph",
       "name": "Bars to dots",
       "family": "time",
+      "tier": "free",
       "summary": "Use a bars-to-dots morph when a total hides real units: the bar shows how many, the dots show who and when.",
       "useWhen": [
         "the total is small enough to show every unit (under about 300)",
@@ -9556,6 +9743,7 @@
       "id": "mountain-range",
       "name": "Mountain range",
       "family": "time",
+      "tier": "pro",
       "summary": "Use a mountain range to show a long series with repeating peaks: each peak becomes a summit, so the eye counts cycles and spots the tallest.",
       "useWhen": [
         "a long series that rises and falls in cycles",
@@ -9597,6 +9785,7 @@
       "id": "radial-clock",
       "name": "24-hour clock",
       "family": "time",
+      "tier": "pro",
       "summary": "Use a 24-hour clock to show activity around the hours of a day, so the rhythm of night and day reads like a clock face.",
       "useWhen": [
         "activity across the 24 hours of a day (or 7 days of a week)",
@@ -9641,6 +9830,7 @@
       "id": "scrolly-scene",
       "name": "Scrollytelling scene",
       "family": "time",
+      "tier": "pro",
       "summary": "Use a scrollytelling scene when one chart should change step by step as the reader scrolls through short captions.",
       "useWhen": [
         "a story has four to eight beats that build on one chart",
@@ -9681,6 +9871,7 @@
       "id": "small-multiple-lines",
       "name": "Small-multiple lines",
       "family": "time",
+      "tier": "free",
       "summary": "Use small-multiple lines to compare the shape of many series, one small chart each on a shared scale.",
       "useWhen": [
         "more than about 5 series would tangle on one chart",
@@ -9725,6 +9916,7 @@
       "id": "sparkline-sentence",
       "name": "Sparklines in a sentence",
       "family": "time",
+      "tier": "free",
       "summary": "Use sparklines in a sentence to put a trend right beside the words that describe it, word-sized and on one shared scale.",
       "useWhen": [
         "the text carries the story and the trend backs it up",
@@ -9769,6 +9961,7 @@
       "id": "spiral",
       "name": "Spiral timeline",
       "family": "time",
+      "tier": "pro",
       "summary": "Use a spiral timeline to wind a long monthly series into one ring per year, so the same month lines up on a spoke and a yearly cycle shows as a pattern.",
       "useWhen": [
         "a long series with a strong yearly (or daily, weekly) cycle",
@@ -9809,6 +10002,7 @@
       "id": "spirograph",
       "name": "Spirograph",
       "family": "time",
+      "tier": "pro",
       "summary": "Use a spirograph to draw a cyclical series as looping petals, one loop per period, so strong and weak cycles look like different flowers.",
       "useWhen": [
         "a series repeats in cycles and the shape of each cycle matters",
@@ -9855,6 +10049,7 @@
       "id": "stacked-area",
       "name": "Stacked area",
       "family": "time",
+      "tier": "free",
       "summary": "Use a stacked area to show how a total and its parts change over time, when the parts add up to the whole.",
       "useWhen": [
         "parts add up to a meaningful total",
@@ -9919,6 +10114,7 @@
       "id": "step-line",
       "name": "Step line",
       "family": "time",
+      "tier": "free",
       "summary": "Use a step line for values that hold flat and then jump, such as rates, prices and rules set by decision.",
       "useWhen": [
         "the value is set by decision and holds until changed",
@@ -9963,6 +10159,7 @@
       "id": "story-steps",
       "name": "Story steps",
       "family": "time",
+      "tier": "free",
       "summary": "Use story steps to walk a reader through one chart in numbered stops, lighting one part of it at a time.",
       "useWhen": [
         "one chart carries a story with three to six beats",
@@ -10003,6 +10200,7 @@
       "id": "streamgraph",
       "name": "Streamgraph",
       "family": "time",
+      "tier": "free",
       "summary": "Use a streamgraph to show the rise and fall of several parts over a long time, when the overall shape matters more than exact values.",
       "useWhen": [
         "3 to 6 parts over many time points",
@@ -10062,6 +10260,7 @@
       "id": "time-curve",
       "name": "Time curve",
       "family": "time",
+      "tier": "pro",
       "summary": "Use a time curve to show how a many-sided state drifts, stalls or loops back: each moment is a point, and similar moments sit close together.",
       "useWhen": [
         "each moment has many measures and the overall state matters",
@@ -10107,6 +10306,7 @@
       "id": "warming-stripes",
       "name": "Warming stripes",
       "family": "time",
+      "tier": "free",
       "summary": "Use warming stripes to show a long run of years as one band of colour, so a trend is felt at a glance with no axis to read.",
       "useWhen": [
         "a single series over many years where the trend is the message",
