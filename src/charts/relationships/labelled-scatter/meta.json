@@ -11,8 +11,8 @@
   "avoidWhen": ["hundreds of items (label a few, or use search and hover)", "points sit so close that labels need long leader lines", "names are long (use codes and a key)"],
   "fields": [
     { "name": "country", "type": "category", "description": "the item and its label" },
-    { "name": "men", "type": "number", "description": "mean height of 18-year-old men, cm" },
-    { "name": "women", "type": "number", "description": "mean height of 18-year-old women, cm" },
+    { "name": "men", "type": "number", "description": "mean height of 18-year-old men, cm", "unit": "cm", "format": "decimal" },
+    { "name": "women", "type": "number", "description": "mean height of 18-year-old women, cm", "unit": "cm", "format": "decimal" },
     { "name": "year", "type": "year", "description": "birth year of the cohort" }
   ],
   "interactions": ["hover or tap a dot or a name to read both heights and the gap", "Play steps from the tallest country to the shortest"],

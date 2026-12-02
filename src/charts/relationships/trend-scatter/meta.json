@@ -12,8 +12,8 @@
   "fields": [
     { "name": "country", "type": "category", "description": "the item" },
     { "name": "continent", "type": "category", "description": "Our World in Data continent" },
-    { "name": "gdp", "type": "number", "description": "GDP per person, international $ at 2021 prices (PPP)" },
-    { "name": "meat", "type": "number", "description": "meat available for eating per person, kg a year" }
+    { "name": "gdp", "type": "number", "description": "GDP per person, international $ at 2021 prices (PPP)", "unit": "USD", "format": "currency" },
+    { "name": "meat", "type": "number", "description": "meat available for eating per person, kg a year", "unit": "kg", "format": "decimal" }
   ],
   "interactions": ["hover or tap a dot to read its gap to the trend", "Show gaps to the trend draws every residual", "Play visits the four furthest above and below"],
   "motion": "Dots fade in, then the trend line draws from left to right and the r value appears.",

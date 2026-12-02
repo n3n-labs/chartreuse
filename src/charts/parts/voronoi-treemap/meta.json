@@ -12,7 +12,7 @@
   "fields": [
     { "name": "food", "type": "category", "description": "the food" },
     { "name": "group", "type": "category", "description": "its food group" },
-    { "name": "kcal", "type": "number", "description": "calories available per person per day" },
+    { "name": "kcal", "type": "number", "description": "calories available per person per day", "unit": "kcal per person per day", "format": "count" },
     { "name": "year", "type": "year", "description": "the year measured" }
   ],
   "interactions": ["hover or tap a cell to read its calories and share", "hover a group in the key to light it", "Play steps through the food groups"],

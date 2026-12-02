@@ -12,7 +12,7 @@
   "fields": [
     { "name": "year", "type": "year", "description": "the year of the emissions" },
     { "name": "countries[].country", "type": "category", "description": "the country; one tower each" },
-    { "name": "countries[].tonnes", "type": "number", "description": "CO₂ emitted that year, tonnes; sets the tower's height" }
+    { "name": "countries[].tonnes", "type": "number", "description": "CO₂ emitted that year, tonnes; sets the tower's height", "unit": "tonnes", "format": "count" }
   ],
   "interactions": ["hover or tap a tower to read its emissions", "Play walks the city from the tallest tower down"],
   "motion": "The towers rise out of the street grid one after another, back row first, and the tallest roofs get their numbers last.",

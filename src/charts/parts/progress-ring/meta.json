@@ -11,7 +11,7 @@
   "avoidWhen": ["several parts (use a donut or a bar)", "comparing many rings side by side (use bars)", "the share can exceed 100%"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "share", "type": "number", "description": "people using the internet, % of population" }
+    { "name": "share", "type": "number", "description": "people using the internet, % of population", "unit": "%", "format": "percent" }
   ],
   "interactions": ["hover or tap a year's bar to read it; tap to turn the ring to that year", "Play steps through the years and the ring follows"],
   "motion": "The ring sweeps from empty to the latest share while the number counts up; year bars rise in a row beside it.",

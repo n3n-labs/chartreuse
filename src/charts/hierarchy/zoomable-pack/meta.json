@@ -11,7 +11,7 @@
   "avoidWhen": ["readers must compare sizes exactly (use a treemap or bars)", "the hierarchy is deep (more than three levels)", "a static image is needed (zooming is the point)"],
   "fields": [
     { "name": "name", "type": "category", "description": "continent or country" },
-    { "name": "value", "type": "number", "description": "a country's CO2 emissions, million tonnes" },
+    { "name": "value", "type": "number", "description": "a country's CO2 emissions, million tonnes", "unit": "million tonnes", "format": "decimal" },
     { "name": "children", "type": "id", "description": "a continent's countries" }
   ],
   "interactions": ["click a continent to zoom in; click outside to zoom out", "hover or tap any circle to read its emissions and share", "Play visits each continent, then the world"],

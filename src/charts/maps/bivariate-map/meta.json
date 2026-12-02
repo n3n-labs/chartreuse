@@ -31,12 +31,12 @@
     {
       "name": "gdp",
       "type": "number",
-      "description": "GDP per person, PPP, constant 2021 international $"
+      "description": "GDP per person, PPP, constant 2021 international $", "unit": "USD", "format": "currency"
     },
     {
       "name": "co2",
       "type": "number",
-      "description": "CO2 per person, tonnes"
+      "description": "CO2 per person, tonnes", "unit": "tonnes", "format": "count"
     }
   ],
   "interactions": [

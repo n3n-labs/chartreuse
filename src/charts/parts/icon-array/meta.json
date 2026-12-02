@@ -11,9 +11,9 @@
   "avoidWhen": ["shares below about 1 in 100 (use 1 in 1,000)", "several parts (use a waffle)", "precise comparison of close shares"],
   "fields": [
     { "name": "decade", "type": "year", "description": "the decade's first year" },
-    { "name": "women", "type": "number", "description": "prizes to women that decade" },
-    { "name": "prizes", "type": "number", "description": "prizes to people that decade" },
-    { "name": "all", "type": "number", "description": "the same two counts over every year" },
+    { "name": "women", "type": "number", "description": "prizes to women that decade", "unit": "prizes", "format": "count" },
+    { "name": "prizes", "type": "number", "description": "prizes to people that decade", "unit": "prizes", "format": "count" },
+    { "name": "all", "type": "number", "description": "the same two counts over every year", "unit": "prizes", "format": "count" },
     { "name": "through", "type": "year", "description": "the last award year counted" }
   ],
   "interactions": ["hover or tap a figure to read the share", "tap a decade's column to refill the 100 figures for it; All years returns", "Play steps through the decades"],

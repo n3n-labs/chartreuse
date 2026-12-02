@@ -11,10 +11,10 @@
   "avoidWhen": ["the two measures need to be read together (use a scatter)", "the switch changes the set of items, not just their order", "more than two framings (use small multiples)"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "world", "type": "number", "description": "the world's total and per-person emissions, for the reference line" },
+    { "name": "world", "type": "number", "description": "the world's total and per-person emissions, for the reference line", "unit": "tonnes", "format": "compact" },
     { "name": "countries[].country", "type": "category", "description": "the country" },
-    { "name": "countries[].total", "type": "number", "description": "CO2 emitted, tonnes" },
-    { "name": "countries[].perPerson", "type": "number", "description": "CO2 emitted per person, tonnes" }
+    { "name": "countries[].total", "type": "number", "description": "CO2 emitted, tonnes", "unit": "tonnes", "format": "count" },
+    { "name": "countries[].perPerson", "type": "number", "description": "CO2 emitted per person, tonnes", "unit": "tonnes", "format": "count" }
   ],
   "interactions": ["Total and Per person switch the comparison", "hover or tap a bar to read both measures"],
   "motion": "On switching, bars resize to the new scale and slide to their new rank, so you can follow each country.",

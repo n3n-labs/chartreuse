@@ -10,9 +10,9 @@
   "useWhen": ["activity across the 24 hours of a day (or 7 days of a week)", "midnight should join up with the hour before it", "the rhythm matters more than exact values"],
   "avoidWhen": ["readers need exact comparisons between hours (use bars)", "the data has no daily cycle", "many series to compare"],
   "fields": [
-    { "name": "hour", "type": "number", "description": "hour of the day, UTC (0 to 23)" },
-    { "name": "weekday", "type": "number", "description": "average page views in that hour on Monday to Friday" },
-    { "name": "weekend", "type": "number", "description": "average page views in that hour on Saturday and Sunday" }
+    { "name": "hour", "type": "number", "description": "hour of the day, UTC (0 to 23)", "unit": "hour (UTC)", "format": "count", "fixed": true },
+    { "name": "weekday", "type": "number", "description": "average page views in that hour on Monday to Friday", "unit": "page views", "format": "count" },
+    { "name": "weekend", "type": "number", "description": "average page views in that hour on Saturday and Sunday", "unit": "page views", "format": "count" }
   ],
   "interactions": ["hover or tap a wedge to read that hour's weekday and weekend views", "Play sweeps a clock hand round the day"],
   "motion": "Wedges grow out from the centre hour by hour, then the weekend line traces round the clock.",

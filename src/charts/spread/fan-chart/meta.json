@@ -11,11 +11,11 @@
   "avoidWhen": ["several forecasts at once (the bands pile up)", "the range has no stated probability", "readers need one exact number (give the median and say so)"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "median", "type": "number", "description": "the estimate, then the medium-variant projection, billions" },
-    { "name": "lo80", "type": "number", "description": "lower bound of the 80% prediction interval, billions (projections only)" },
-    { "name": "hi80", "type": "number", "description": "upper bound of the 80% prediction interval, billions" },
-    { "name": "lo95", "type": "number", "description": "lower bound of the 95% prediction interval, billions" },
-    { "name": "hi95", "type": "number", "description": "upper bound of the 95% prediction interval, billions" }
+    { "name": "median", "type": "number", "description": "the estimate, then the medium-variant projection, billions", "unit": "billion people", "format": "decimal" },
+    { "name": "lo80", "type": "number", "description": "lower bound of the 80% prediction interval, billions (projections only)", "unit": "billion people", "format": "decimal" },
+    { "name": "hi80", "type": "number", "description": "upper bound of the 80% prediction interval, billions", "unit": "billion people", "format": "decimal" },
+    { "name": "lo95", "type": "number", "description": "lower bound of the 95% prediction interval, billions", "unit": "billion people", "format": "decimal" },
+    { "name": "hi95", "type": "number", "description": "upper bound of the 95% prediction interval, billions", "unit": "billion people", "format": "decimal" }
   ],
   "interactions": ["move along the chart to read any year and its ranges", "Play steps through each decade to 2100"],
   "motion": "The fan unfurls from 2023 towards 2100, the inner band first.",

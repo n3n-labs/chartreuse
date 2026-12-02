@@ -12,7 +12,7 @@
   "fields": [
     { "name": "from", "type": "date", "description": "first day of the period" },
     { "name": "to", "type": "date", "description": "last day of the period" },
-    { "name": "magnitudes", "type": "number", "description": "one magnitude per earthquake, to 0.1" }
+    { "name": "magnitudes", "type": "number", "description": "one magnitude per earthquake, to 0.1", "unit": "magnitude", "format": "decimal" }
   ],
   "interactions": ["hover or tap a bar to read its count and share", "Play steps through each whole magnitude"],
   "motion": "Bars rise from the baseline left to right, then the median line fades in.",

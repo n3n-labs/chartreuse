@@ -10,10 +10,10 @@
   "useWhen": ["a playful look at 5 to 20 sizes", "the two or three biggest items dominate", "a touch screen or a talk where people can play with the data"],
   "avoidWhen": ["readers must compare close values (use sorted bars)", "positions should mean something (bubbles land where physics puts them)", "more than about 25 items"],
   "fields": [
-    { "name": "world.users", "type": "number", "description": "internet users worldwide" },
+    { "name": "world.users", "type": "number", "description": "internet users worldwide", "unit": "people", "format": "count" },
     { "name": "world.year", "type": "year", "description": "year of the world total" },
     { "name": "countries[].country", "type": "place", "description": "country" },
-    { "name": "countries[].users", "type": "number", "description": "people using the internet" },
+    { "name": "countries[].users", "type": "number", "description": "people using the internet", "unit": "people", "format": "count" },
     { "name": "countries[].year", "type": "year", "description": "latest year with data" }
   ],
   "interactions": ["drag or fling a bubble to bump the rest", "hover or tap a bubble to read its users and world share", "Play lights one country at a time", "Drop again pours them back in"],

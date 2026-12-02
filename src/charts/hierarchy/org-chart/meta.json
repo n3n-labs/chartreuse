@@ -12,7 +12,7 @@
   "fields": [
     { "name": "name", "type": "category", "description": "the unit's full name" },
     { "name": "short", "type": "category", "description": "its short name or acronym" },
-    { "name": "docs", "type": "number", "description": "Federal Register documents in 2025 that list this unit" },
+    { "name": "docs", "type": "number", "description": "Federal Register documents in 2025 that list this unit", "unit": "documents", "format": "count" },
     { "name": "children", "type": "id", "description": "the units beneath it" }
   ],
   "interactions": ["hover or tap a box to read its full name and count", "Play steps through the agencies, busiest first"],

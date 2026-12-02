@@ -13,7 +13,7 @@
     { "name": "year", "type": "year", "description": "year of the estimate" },
     { "name": "rows", "type": "id", "description": "list of { country, pm25 }" },
     { "name": "country", "type": "place", "description": "a country, or World" },
-    { "name": "pm25", "type": "number", "description": "population-weighted mean annual PM2.5 exposure, µg/m³" }
+    { "name": "pm25", "type": "number", "description": "population-weighted mean annual PM2.5 exposure, µg/m³", "unit": "µg/m³", "format": "decimal" }
   ],
   "interactions": ["hover or tap a row to read its value, how many times the guideline it is, and its band", "Play steps from the cleanest air to the dirtiest"],
   "motion": "The dark bars slide out across the bands, cleanest first, so you see each one cross the guideline.",

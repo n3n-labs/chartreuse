@@ -12,7 +12,7 @@
   "fields": [
     { "name": "years", "type": "year", "description": "the shared time axis" },
     { "name": "series[].name", "type": "category", "description": "the country or the world" },
-    { "name": "series[].values", "type": "number", "description": "births per woman, one per year" }
+    { "name": "series[].values", "type": "number", "description": "births per woman, one per year", "unit": "births per woman", "format": "decimal" }
   ],
   "interactions": ["hover a grey line to read it; tap it to put it in focus", "buttons switch the focus to a few telling countries", "Play walks a dot along the focused line"],
   "motion": "The grey crowd fades in, then the focused line draws on over it; switching focus slides the ink to the new line.",

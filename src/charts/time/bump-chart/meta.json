@@ -12,7 +12,7 @@
   "fields": [
     { "name": "years", "type": "year", "description": "the time points" },
     { "name": "countries[].name", "type": "category", "description": "the country" },
-    { "name": "countries[].gdp", "type": "number", "description": "GDP in current US dollars, billions, one per year; the rank is computed from it" }
+    { "name": "countries[].gdp", "type": "number", "description": "GDP in current US dollars, billions, one per year; the rank is computed from it", "unit": "billion USD", "format": "count" }
   ],
   "interactions": ["hover a line to light it and read its start and end rank", "hover a dot for that year's rank and GDP", "Play steps through the years"],
   "motion": "Lines draw on left to right and the dots pop in as each year is reached.",

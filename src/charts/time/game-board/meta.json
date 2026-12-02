@@ -11,7 +11,7 @@
   "avoidWhen": ["the series changes smoothly (use a line)", "many small moves matter as much as the big ones", "you compare several series"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year the clock was set" },
-    { "name": "seconds", "type": "number", "description": "time to midnight, seconds; sets the square" },
+    { "name": "seconds", "type": "number", "description": "time to midnight, seconds; sets the square", "unit": "seconds", "format": "count" },
     { "name": "reason", "type": "text", "description": "the Bulletin's stated reason, shortened" }
   ],
   "interactions": ["hover or tap a snake or ladder to read that move and its reason", "hover or tap a square to read when the clock was set there", "Play hops the pawn through every setting since 1947"],

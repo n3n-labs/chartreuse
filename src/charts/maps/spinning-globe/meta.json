@@ -31,7 +31,7 @@
     {
       "name": "v",
       "type": "number",
-      "description": "temperature anomaly, °C"
+      "description": "temperature anomaly, °C", "unit": "°C", "format": "decimal"
     }
   ],
   "interactions": [

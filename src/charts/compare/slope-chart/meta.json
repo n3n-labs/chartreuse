@@ -11,8 +11,8 @@
   "avoidWhen": ["more than two time points (use a line chart)", "items cluster so tightly that labels cannot be placed", "the values are in different units"],
   "fields": [
     { "name": "country", "type": "place", "description": "the item; \"World\" is the dashed reference" },
-    { "name": "y2010", "type": "number", "description": "share of people online in 2010, %" },
-    { "name": "latest", "type": "number", "description": "share of people online in the latest year, %" },
+    { "name": "y2010", "type": "number", "description": "share of people online in 2010, %", "unit": "%", "format": "percent" },
+    { "name": "latest", "type": "number", "description": "share of people online in the latest year, %", "unit": "%", "format": "percent" },
     { "name": "latestYear", "type": "year", "description": "the latest year with data" }
   ],
   "interactions": ["hover or tap a line to isolate it and read both values", "Play steps from the biggest rise to the smallest"],

@@ -11,9 +11,9 @@
   "avoidWhen": ["the root is rare (a tree of single uses says little)", "comparing two texts (use side-by-side frequency bars)", "readers need exact counts for many phrases (use a table)"],
   "fields": [
     { "name": "root", "type": "text", "description": "the root word" },
-    { "name": "total", "type": "number", "description": "how often the root appears" },
+    { "name": "total", "type": "number", "description": "how often the root appears", "unit": "times", "format": "count" },
     { "name": "rows[].phrase", "type": "text", "description": "up to three words that followed the root, within a clause" },
-    { "name": "rows[].count", "type": "number", "description": "how often that exact continuation appears" }
+    { "name": "rows[].count", "type": "number", "description": "how often that exact continuation appears", "unit": "times", "format": "count" }
   ],
   "interactions": ["hover or tap a word to read the phrase so far and its count", "Play walks the twelve main branches, reading each one aloud"],
   "motion": "The branches grow out from the root word, one level at a time, and the words fade in at their tips.",

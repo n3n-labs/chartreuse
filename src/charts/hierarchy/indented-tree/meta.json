@@ -11,7 +11,7 @@
   "avoidWhen": ["the overall shape matters more than the names (use a treemap or sunburst)", "only one level (use sorted bars)", "a very deep tree (the indents run off the page)"],
   "fields": [
     { "name": "name", "type": "category", "description": "an order or a family" },
-    { "name": "value", "type": "number", "description": "a family's number of living species" },
+    { "name": "value", "type": "number", "description": "a family's number of living species", "unit": "species", "format": "count" },
     { "name": "children", "type": "id", "description": "an order's families" }
   ],
   "interactions": ["click an order to open or close its families", "hover or tap a row to read its count and share", "Play opens the six biggest orders in turn"],

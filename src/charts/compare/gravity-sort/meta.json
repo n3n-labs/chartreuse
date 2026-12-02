@@ -11,7 +11,7 @@
   "avoidWhen": ["many items share nearly the same value", "values can be negative", "readers need to compare values precisely (use a dot plot)"],
   "fields": [
     { "name": "body", "type": "category", "description": "planet, moon or dwarf planet" },
-    { "name": "gravity", "type": "number", "description": "surface gravity, m/s²" }
+    { "name": "gravity", "type": "number", "description": "surface gravity, m/s²", "unit": "m/s²", "format": "decimal" }
   ],
   "interactions": ["hover or tap a ball to read its gravity and how long a 10 m drop takes", "Play steps through the landing order", "Drop again releases them all"],
   "motion": "All ten balls are released together and accelerate at their world's real gravity (scaled to the screen), so Jupiter lands in half a second and Pluto takes about three.",

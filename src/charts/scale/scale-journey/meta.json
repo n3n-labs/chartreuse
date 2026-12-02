@@ -13,7 +13,7 @@
     { "name": "place", "type": "place", "description": "the country, or the world" },
     { "name": "code", "type": "id", "description": "World Bank code (ISO alpha-3, WLD for the world)" },
     { "name": "year", "type": "year", "description": "the year of the estimate" },
-    { "name": "people", "type": "number", "description": "total population" }
+    { "name": "people", "type": "number", "description": "total population", "unit": "people", "format": "count" }
   ],
   "interactions": ["drag the Zoom slider to glide between stops", "click or tap a stop or a row to zoom to it", "hover any stop to read its population", "Play stops at each place in turn"],
   "motion": "On arrival the view starts zoomed in on Tuvalu and pulls back, smoothly in log space, until the whole world fills it.",

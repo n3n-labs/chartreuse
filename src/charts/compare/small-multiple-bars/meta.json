@@ -11,7 +11,7 @@
   "avoidWhen": ["groups must be compared value by value (put them on one chart)", "the panels have nothing in common to compare", "there are only two groups (use grouped bars)"],
   "fields": [
     { "name": "city", "type": "place", "description": "the panel" },
-    { "name": "months", "type": "number", "description": "twelve monthly rainfall totals, January to December, mm" }
+    { "name": "months", "type": "number", "description": "twelve monthly rainfall totals, January to December, mm", "unit": "mm", "format": "count" }
   ],
   "interactions": ["hover or tap a bar to read that month and its share of the year", "the scale chips switch between one shared scale and a scale per panel", "Play steps through the months across every city at once"],
   "motion": "The panels fill one after another, each month's bar rising left to right; switching scale stretches the bars in place.",

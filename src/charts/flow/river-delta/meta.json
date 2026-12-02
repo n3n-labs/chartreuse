@@ -13,7 +13,7 @@
     { "name": "year", "type": "year", "description": "the year of the emissions" },
     { "name": "branches[].branch", "type": "category", "description": "the first fork: Energy, Farming, Industry, Waste or Land" },
     { "name": "branches[].sector", "type": "category", "description": "the channel at the river's mouth" },
-    { "name": "branches[].tonnes", "type": "number", "description": "emissions, tonnes of CO₂-equivalent; sets the channel's width" }
+    { "name": "branches[].tonnes", "type": "number", "description": "emissions, tonnes of CO₂-equivalent; sets the channel's width", "unit": "tonnes", "format": "count" }
   ],
   "interactions": ["hover or tap a channel to read its emissions and share", "Play follows each channel out to sea"],
   "motion": "The water arrives from upstream and fills the delta left to right; afterwards a faint current keeps drifting downstream.",

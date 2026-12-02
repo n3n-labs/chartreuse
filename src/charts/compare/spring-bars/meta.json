@@ -12,9 +12,9 @@
   "fields": [
     { "name": "year", "type": "year", "description": "the latest year of the index" },
     { "name": "regions[].region", "type": "category", "description": "World, a region or a habitat" },
-    { "name": "regions[].change", "type": "number", "description": "average change since 1970, %" },
-    { "name": "regions[].low", "type": "number", "description": "lower end of the confidence interval, %" },
-    { "name": "regions[].high", "type": "number", "description": "upper end of the confidence interval, %" }
+    { "name": "regions[].change", "type": "number", "description": "average change since 1970, %", "unit": "%", "format": "percent" },
+    { "name": "regions[].low", "type": "number", "description": "lower end of the confidence interval, %", "unit": "%", "format": "percent" },
+    { "name": "regions[].high", "type": "number", "description": "upper end of the confidence interval, %", "unit": "%", "format": "percent" }
   ],
   "interactions": ["hover or tap a row to read the change and its likely range", "Show uncertainty toggles the confidence bands", "Play steps through the rows"],
   "motion": "Each spring stretches out from the wall, overshoots its value and bounces back to settle, one after another.",

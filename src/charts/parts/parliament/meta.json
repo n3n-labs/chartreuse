@@ -11,10 +11,10 @@
   "avoidWhen": ["the parts are not seats (use a waffle or bars)", "dozens of parties (fold into Others)", "the total is small (fewer than about 30 seats)"],
   "fields": [
     { "name": "party", "type": "category", "description": "the party, with small parties folded into Others" },
-    { "name": "seats", "type": "number", "description": "seats won" },
-    { "name": "votes", "type": "number", "description": "votes won" },
+    { "name": "seats", "type": "number", "description": "seats won", "unit": "seats", "format": "count" },
+    { "name": "votes", "type": "number", "description": "votes won", "unit": "votes", "format": "count" },
     { "name": "members", "type": "text", "description": "who is inside Others" },
-    { "name": "votesCast", "type": "number", "description": "all votes cast, for vote shares" }
+    { "name": "votesCast", "type": "number", "description": "all votes cast, for vote shares", "unit": "votes", "format": "count" }
   ],
   "interactions": ["hover or tap a seat to read its party's seats and vote share", "the buttons switch between seats won and seats in proportion to votes", "Play steps between the two"],
   "motion": "Seats fill the chamber from left to right like members filing in; switching modes ripples the new colours across the benches.",

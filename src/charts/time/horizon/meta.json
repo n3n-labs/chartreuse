@@ -13,7 +13,7 @@
     { "name": "years", "type": "year", "description": "the shared time axis" },
     { "name": "bands[].key", "type": "category", "description": "the latitude band, as named by NASA" },
     { "name": "bands[].name", "type": "category", "description": "a plain name for the band" },
-    { "name": "bands[].values", "type": "number", "description": "temperature anomaly, °C, one per year" }
+    { "name": "bands[].values", "type": "number", "description": "temperature anomaly, °C, one per year", "unit": "°C", "format": "decimal" }
   ],
   "interactions": ["move across any row to read every band's anomaly in that year", "Play steps through the decades"],
   "motion": "The bands wipe in from 1880 while the shades stack up darker, one fold at a time.",

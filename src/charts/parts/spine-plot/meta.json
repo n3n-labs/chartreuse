@@ -12,8 +12,8 @@
   "fields": [
     { "name": "class", "type": "category", "description": "1st, 2nd, 3rd or crew" },
     { "name": "sex", "type": "category", "description": "Female or Male (children included)" },
-    { "name": "survived", "type": "number", "description": "people who survived" },
-    { "name": "died", "type": "number", "description": "people who died" }
+    { "name": "survived", "type": "number", "description": "people who survived", "unit": "people", "format": "count" },
+    { "name": "died", "type": "number", "description": "people who died", "unit": "people", "format": "count" }
   ],
   "interactions": ["hover or tap a column to read the counts and the rate", "Everyone, Women and girls, and Men and boys rebuild the columns for that group", "Play steps through the classes"],
   "motion": "The survivors' share rises from the bottom class by class; switching groups slides the columns to their new widths and heights.",

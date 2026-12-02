@@ -12,7 +12,7 @@
   "fields": [
     { "name": "country", "type": "place", "description": "the country" },
     { "name": "continent", "type": "category", "description": "the group" },
-    { "name": "people", "type": "number", "description": "population" },
+    { "name": "people", "type": "number", "description": "population", "unit": "people", "format": "count" },
     { "name": "year", "type": "year", "description": "the year measured" }
   ],
   "interactions": ["hover or tap a country to read its population and shares", "hover or tap a continent's ring for its total", "Play steps through the continents"],

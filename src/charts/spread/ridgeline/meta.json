@@ -11,8 +11,8 @@
   "avoidWhen": ["groups are unordered categories (use a violin)", "fewer than about 4 groups (use overlaid densities)", "readers need to read exact values"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "month", "type": "number", "description": "the month, 1 to 12" },
-    { "name": "anomaly", "type": "number", "description": "difference from the 1951–1980 average for that month, °C" }
+    { "name": "month", "type": "number", "description": "the month, 1 to 12", "unit": "month", "format": "count", "fixed": true },
+    { "name": "anomaly", "type": "number", "description": "difference from the 1951–1980 average for that month, °C", "unit": "°C", "format": "decimal" }
   ],
   "interactions": ["hover or tap a ridge for the decade's average and range", "Play adds one decade at a time, its average played as a note"],
   "motion": "Ridges rise out of their baselines one decade after another, oldest first.",

@@ -13,8 +13,8 @@
     { "name": "groups", "type": "category", "description": "the five UN subregions, in ink order" },
     { "name": "nodes[].name", "type": "place", "description": "the country" },
     { "name": "nodes[].group", "type": "category", "description": "its UN subregion" },
-    { "name": "nodes[].population", "type": "number", "description": "people, 2024 (null where the World Bank has no figure)" },
-    { "name": "nodes[].borders", "type": "number", "description": "number of African land neighbours" },
+    { "name": "nodes[].population", "type": "number", "description": "people, 2024 (null where the World Bank has no figure)", "unit": "people", "format": "count" },
+    { "name": "nodes[].borders", "type": "number", "description": "number of African land neighbours", "unit": "neighbours", "format": "count" },
     { "name": "links", "type": "id", "description": "pairs of node indices that share a land border" }
   ],
   "interactions": ["drag a country and the network follows, then settles", "hover or tap a country to light its neighbours", "Play visits each subregion"],

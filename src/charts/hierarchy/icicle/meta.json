@@ -12,7 +12,7 @@
   "fields": [
     { "name": "continents[].name", "type": "category", "description": "the continent" },
     { "name": "continents[].children[].name", "type": "place", "description": "a country, or the rest of the continent" },
-    { "name": "continents[].children[].mix", "type": "number", "description": "electricity by source (Coal, Gas, Hydro, Nuclear, Wind and solar, Other), TWh" },
+    { "name": "continents[].children[].mix", "type": "number", "description": "electricity by source (Coal, Gas, Hydro, Nuclear, Wind and solar, Other), TWh", "unit": "TWh", "format": "count" },
     { "name": "year", "type": "year", "description": "the year measured" }
   ],
   "interactions": ["hover or tap a box to read its TWh and shares", "tap a box to zoom into it; tap it again to step back out", "Play visits each continent, then the world"],

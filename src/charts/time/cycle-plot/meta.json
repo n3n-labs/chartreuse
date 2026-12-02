@@ -11,7 +11,7 @@
   "avoidWhen": ["only one or two years of data (use a line)", "there is no seasonal pattern", "the audience needs a single headline trend"],
   "fields": [
     { "name": "[month][].year", "type": "year", "description": "one list per month, January first; the year" },
-    { "name": "[month][].extent", "type": "number", "description": "monthly mean Arctic sea ice extent, million km²" }
+    { "name": "[month][].extent", "type": "number", "description": "monthly mean Arctic sea ice extent, million km²", "unit": "million km²", "format": "decimal" }
   ],
   "interactions": ["hover a panel to see that year's value in every month", "Play steps through the years, dotting each year's seasonal cycle"],
   "motion": "The month lines draw on one after another from January, then the monthly averages appear.",

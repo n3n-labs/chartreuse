@@ -11,7 +11,7 @@
   "avoidWhen": ["you compare shares across many groups (use stacked bars)", "more than six parts", "readers need the absolute amounts more than the shares"],
   "fields": [
     { "name": "fate", "type": "category", "description": "what happened to the plastic" },
-    { "name": "tonnes", "type": "number", "description": "plastic waste, tonnes" },
+    { "name": "tonnes", "type": "number", "description": "plastic waste, tonnes", "unit": "tonnes", "format": "count" },
     { "name": "year", "type": "year", "description": "the year measured" }
   ],
   "interactions": ["hover or tap a part to read its tonnes and share", "Play steps through the fates"],

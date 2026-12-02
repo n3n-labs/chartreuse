@@ -12,7 +12,7 @@
   "fields": [
     { "name": "years", "type": "year", "description": "the time steps" },
     { "name": "countries[].name", "type": "category", "description": "every country that was ever in the top ten" },
-    { "name": "countries[].mt", "type": "number", "description": "CO₂ emissions, million tonnes, one per year" }
+    { "name": "countries[].mt", "type": "number", "description": "CO₂ emissions, million tonnes, one per year", "unit": "million tonnes", "format": "count" }
   ],
   "interactions": ["Play races through the years; the slider jumps to any year", "hover or tap a bar to read its emissions and rank"],
   "motion": "Bars grow at first view; while playing they slide to their new rank and stretch to their new length each year.",

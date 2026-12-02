@@ -11,10 +11,10 @@
   "avoidWhen": ["the pattern matters more than the values (use a chart)", "more than about 25 rows without search or paging", "only one attribute per item (use sorted bars)"],
   "fields": [
     { "name": "place", "type": "place", "description": "USGS place name of the epicentre" },
-    { "name": "mag", "type": "number", "description": "moment magnitude" },
-    { "name": "depth", "type": "number", "description": "depth of the hypocentre, km" },
+    { "name": "mag", "type": "number", "description": "moment magnitude", "unit": "magnitude", "format": "decimal" },
+    { "name": "depth", "type": "number", "description": "depth of the hypocentre, km", "unit": "km", "format": "count" },
     { "name": "date", "type": "date", "description": "date (UTC)" },
-    { "name": "tsunami", "type": "number", "description": "USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami)" },
+    { "name": "tsunami", "type": "number", "description": "USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami)", "unit": "flag (0 or 1)", "format": "count", "fixed": true },
     { "name": "url", "type": "text", "description": "the USGS event page" }
   ],
   "interactions": ["hover or tap a row to read its energy against #1", "the Bars chips switch between energy and magnitude", "Play steps down the table"],

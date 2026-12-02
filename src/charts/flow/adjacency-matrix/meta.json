@@ -12,8 +12,8 @@
   "fields": [
     { "name": "finalists", "type": "category", "description": "the 25 countries in the grand final (columns)" },
     { "name": "televoters, juryVoters", "type": "category", "description": "the countries voting (rows); the televote adds the Rest of the World" },
-    { "name": "tele, jury", "type": "number", "description": "matrix[row][column]: points given, 0 to 12" },
-    { "name": "totals", "type": "number", "description": "each finalist's jury, televote and total points" }
+    { "name": "tele, jury", "type": "number", "description": "matrix[row][column]: points given, 0 to 12", "unit": "points", "format": "count" },
+    { "name": "totals", "type": "number", "description": "each finalist's jury, televote and total points", "unit": "points", "format": "count" }
   ],
   "interactions": ["hover or tap a cell to read the points one country gave another", "switch between televote and jury", "reorder by neighbours, by points received, or alphabetically", "Play goes down the final scoreboard"],
   "motion": "Cells fade in row by row; reordering slides every row and column to its new place.",

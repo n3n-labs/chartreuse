@@ -11,7 +11,7 @@
   "avoidWhen": ["readers need to read exact values (use a heatmap with labels)", "the rule for over and under would be arbitrary", "more than about 120 threads either way"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year (one upright thread)" },
-    { "name": "months", "type": "number", "description": "the 12 monthly anomalies, January to December, °C against 1951 to 1980" }
+    { "name": "months", "type": "number", "description": "the 12 monthly anomalies, January to December, °C against 1951 to 1980", "unit": "°C", "format": "decimal" }
   ],
   "interactions": ["hover or tap a crossing to read that month", "Play walks through the decades"],
   "motion": "The upright threads are laid on the loom one after another from 1950, as if being woven.",

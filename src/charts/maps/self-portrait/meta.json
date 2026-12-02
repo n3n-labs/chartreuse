@@ -12,11 +12,11 @@
   "fields": [
     { "name": "generated", "type": "date", "description": "when the USGS feed was produced; the week ends here" },
     { "name": "quakes[].time", "type": "date", "description": "the quake's time, UTC" },
-    { "name": "quakes[].mag", "type": "number", "description": "magnitude" },
-    { "name": "quakes[].depth", "type": "number", "description": "depth, km" },
+    { "name": "quakes[].mag", "type": "number", "description": "magnitude", "unit": "magnitude", "format": "decimal" },
+    { "name": "quakes[].depth", "type": "number", "description": "depth, km", "unit": "km", "format": "count" },
     { "name": "quakes[].place", "type": "place", "description": "USGS description of where" },
-    { "name": "quakes[].lat", "type": "number", "description": "latitude" },
-    { "name": "quakes[].lon", "type": "number", "description": "longitude" }
+    { "name": "quakes[].lat", "type": "number", "description": "latitude", "unit": "°", "format": "decimal", "fixed": true },
+    { "name": "quakes[].lon", "type": "number", "description": "longitude", "unit": "°", "format": "decimal", "fixed": true }
   ],
   "interactions": ["hover or tap a ring to read the quake", "Turn over flips the card to its key", "Play walks through the seven days"],
   "motion": "Rings are drawn on day by day like ink on a card; Turn over flips the postcard on its vertical axis.",

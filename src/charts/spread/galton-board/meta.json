@@ -12,7 +12,7 @@
   "fields": [
     { "name": "year", "type": "year", "description": "the year of the estimates" },
     { "name": "countries[].country", "type": "place", "description": "country or territory" },
-    { "name": "countries[].value", "type": "number", "description": "life expectancy at birth, years" }
+    { "name": "countries[].value", "type": "number", "description": "life expectancy at birth, years", "unit": "years", "format": "decimal" }
   ],
   "interactions": ["hover or tap a ball to read the country", "hover a bin for its range and count", "Play lights one bin at a time", "Drop again replays the board"],
   "motion": "Balls are released in a random order and bounce peg by peg down a path that makes exactly the right number of right turns to reach their bin, then drop onto the pile.",

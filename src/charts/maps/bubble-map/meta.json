@@ -26,7 +26,7 @@
     {
       "name": "mag",
       "type": "number",
-      "description": "moment magnitude"
+      "description": "moment magnitude", "unit": "magnitude", "format": "decimal"
     },
     {
       "name": "date",
@@ -36,17 +36,17 @@
     {
       "name": "lon",
       "type": "number",
-      "description": "longitude"
+      "description": "longitude", "unit": "°", "format": "decimal", "fixed": true
     },
     {
       "name": "lat",
       "type": "number",
-      "description": "latitude"
+      "description": "latitude", "unit": "°", "format": "decimal", "fixed": true
     },
     {
       "name": "depth",
       "type": "number",
-      "description": "depth, km"
+      "description": "depth, km", "unit": "km", "format": "count"
     }
   ],
   "interactions": [

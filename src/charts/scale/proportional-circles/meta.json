@@ -26,12 +26,12 @@
     {
       "name": "km",
       "type": "number",
-      "description": "equatorial diameter, km"
+      "description": "equatorial diameter, km", "unit": "km", "format": "count"
     },
     {
       "name": "mass",
       "type": "number",
-      "description": "mass, 10^24 kg"
+      "description": "mass, 10^24 kg", "unit": "× 10²⁴ kg", "format": "decimal"
     }
   ],
   "interactions": [

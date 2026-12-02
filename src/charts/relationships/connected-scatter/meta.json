@@ -11,8 +11,8 @@
   "avoidWhen": ["readers are new to charts and need time on the x axis (use two lines)", "the path crosses itself so often it tangles", "only one measure changes over time"],
   "fields": [
     { "name": "year", "type": "year", "description": "the step; points are joined in this order" },
-    { "name": "ppm", "type": "number", "description": "annual mean CO2 at Mauna Loa, parts per million" },
-    { "name": "anomaly", "type": "number", "description": "global mean near-surface temperature vs 1861–1890, °C" }
+    { "name": "ppm", "type": "number", "description": "annual mean CO2 at Mauna Loa, parts per million", "unit": "ppm", "format": "decimal" },
+    { "name": "anomaly", "type": "number", "description": "global mean near-surface temperature vs 1861–1890, °C", "unit": "°C", "format": "decimal" }
   ],
   "interactions": ["hover or tap a year to read both measures", "Play walks the path year by year", "Hear the warming plays the temperature series as notes"],
   "motion": "The path draws itself year by year from 1959, so the climb happens in time, not all at once.",

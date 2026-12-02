@@ -11,7 +11,7 @@
   "avoidWhen": ["several numbers compete for attention (use a ranked table or bars)", "the trend is the story (lead with a line chart)", "the number means little without its comparison"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "ppm", "type": "number", "description": "annual mean CO₂ mole fraction, parts per million" }
+    { "name": "ppm", "type": "number", "description": "annual mean CO₂ mole fraction, parts per million", "unit": "ppm", "format": "decimal" }
   ],
   "interactions": ["hover or tap along the line to set the number to that year", "Play steps through every year from 1959"],
   "motion": "The number counts up from 1959's level to today's while the line draws itself, then the change badge appears.",

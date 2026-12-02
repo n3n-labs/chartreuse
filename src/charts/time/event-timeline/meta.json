@@ -11,10 +11,10 @@
   "avoidWhen": ["events have durations (use time ranges)", "hundreds of events (use a histogram or a calendar)", "the values matter more than the dates"],
   "fields": [
     { "name": "date", "type": "date", "description": "the day of the earthquake (UTC)" },
-    { "name": "mag", "type": "number", "description": "moment magnitude" },
+    { "name": "mag", "type": "number", "description": "moment magnitude", "unit": "magnitude", "format": "decimal" },
     { "name": "place", "type": "place", "description": "the USGS name for the location" },
-    { "name": "lat", "type": "number", "description": "latitude of the epicentre" },
-    { "name": "lon", "type": "number", "description": "longitude of the epicentre" }
+    { "name": "lat", "type": "number", "description": "latitude of the epicentre", "unit": "°", "format": "decimal", "fixed": true },
+    { "name": "lon", "type": "number", "description": "longitude of the epicentre", "unit": "°", "format": "decimal", "fixed": true }
   ],
   "interactions": ["hover or tap an event to read its date, magnitude and energy", "Play walks through the quakes in order, each with a ripple"],
   "motion": "Dots drop onto the line in order with a little bounce; the very largest send out a ripple.",

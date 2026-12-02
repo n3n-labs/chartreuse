@@ -11,7 +11,7 @@
   "avoidWhen": ["many series (callouts get lost)", "more than about six callouts", "the explanations are guesses"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "anomaly", "type": "number", "description": "global mean temperature difference from 1951 to 1980, °C" }
+    { "name": "anomaly", "type": "number", "description": "global mean temperature difference from 1951 to 1980, °C", "unit": "°C", "format": "decimal" }
   ],
   "interactions": ["move along the line to read any year and its rank", "Play tours the callouts one by one"],
   "motion": "The line draws on through 145 years at an even pace, with bars and callouts appearing as it reaches them.",

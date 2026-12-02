@@ -12,7 +12,7 @@
   "fields": [
     { "name": "name", "type": "category", "description": "the taxon: order, family or genus" },
     { "name": "suborder", "type": "category", "description": "a family's suborder: Caniformia (dog-like) or Feliformia (cat-like)" },
-    { "name": "value", "type": "number", "description": "a genus's number of living species" },
+    { "name": "value", "type": "number", "description": "a genus's number of living species", "unit": "species", "format": "count" },
     { "name": "example", "type": "text", "description": "a genus's example common name" },
     { "name": "children", "type": "id", "description": "the taxa below" }
   ],
