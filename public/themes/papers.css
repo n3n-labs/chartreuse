@@ -1,45 +1,46 @@
 /* Chartreuse backgrounds: data-paper="warm|cream|frost|steel" and data-pattern="none|page-dots|card-dots|graph" on <html>. Load after the theme. */
 /* warm: Warm paper by day, graphite by night. The default. */
 :root[data-paper="warm"] {
-  --paper: #1a1714; --surface: #211d19; --raise: #2a2520; --grid: #2c2823; --line: #39322b; --rest: #4d463d; --hl: #29241f; --fg: #ede6da; --fg-2: #cfc6b8; --muted: #a39a8c; --dot-page: #33302d; --dot-card: #393430;
+  --paper: #1a1714; --surface: #211d19; --raise: #2a2520; --grid: #2c2823; --line: #39322b; --rest: #4d463d; --hl: #29241f; --fg: #ede6da; --fg-2: #cfc6b8; --muted: #a39a8c; --pattern-dot: #38352e; --pattern-fine: #21292a; --pattern-major: #304347;
 }
 @media (prefers-color-scheme: light) { :root[data-paper="warm"]:not([data-theme="dark"]) {
-  --paper: #f6f3ec; --surface: #fbf9f4; --raise: #fffdf8; --grid: #e3ddd0; --line: #d8d0c0; --rest: #d6cebf; --hl: #efe9dc; --fg: #1f1c18; --fg-2: #4a443c; --muted: #6f675c; --dot-page: #d5d2cb; --dot-card: #dad8d3;
+  --paper: #f6f3ec; --surface: #fbf9f4; --raise: #fffdf8; --grid: #e3ddd0; --line: #d8d0c0; --rest: #d6cebf; --hl: #efe9dc; --fg: #1f1c18; --fg-2: #4a443c; --muted: #6f675c; --pattern-dot: #e0dad3; --pattern-fine: #e0ebec; --pattern-major: #b8ced3;
 } }
 :root[data-paper="warm"][data-theme="light"] {
-  --paper: #f6f3ec; --surface: #fbf9f4; --raise: #fffdf8; --grid: #e3ddd0; --line: #d8d0c0; --rest: #d6cebf; --hl: #efe9dc; --fg: #1f1c18; --fg-2: #4a443c; --muted: #6f675c; --dot-page: #d5d2cb; --dot-card: #dad8d3;
+  --paper: #f6f3ec; --surface: #fbf9f4; --raise: #fffdf8; --grid: #e3ddd0; --line: #d8d0c0; --rest: #d6cebf; --hl: #efe9dc; --fg: #1f1c18; --fg-2: #4a443c; --muted: #6f675c; --pattern-dot: #e0dad3; --pattern-fine: #e0ebec; --pattern-major: #b8ced3;
 }
-/* cream: Notebook cream with carbon text; amber dusk at night. */
+/* cream: Notebook cream with carbon text (Midori-matched); amber dusk at night. */
 :root[data-paper="cream"] {
-  --paper: #16130d; --surface: #211c13; --raise: #2a2418; --grid: #25221b; --line: #2e2a23; --rest: #48443c; --hl: #211e17; --fg: #f1e4c4; --fg-2: #d8cbac; --muted: #b5a682; --dot-page: #322e28; --dot-card: #393329;
+  --paper: #16130d; --surface: #211c13; --raise: #2a2418; --grid: #25221b; --line: #2e2a23; --rest: #48443c; --hl: #211e17; --fg: #f1e4c4; --fg-2: #d8cbac; --muted: #b5a682; --pattern-dot: #3a372c; --pattern-fine: #2b2f2b; --pattern-major: #3c4b4d;
 }
 @media (prefers-color-scheme: light) { :root[data-paper="cream"]:not([data-theme="dark"]) {
-  --paper: #f2ecdd; --surface: #f7f2e6; --raise: #fff5dd; --grid: #e1d7bf; --line: #d4cab3; --rest: #d1c8b0; --hl: #ebe2ca; --fg: #1d1b18; --fg-2: #383633; --muted: #6b6255; --dot-page: #d1cbbd; --dot-card: #d6d1c5;
+  --paper: #f1eedc; --surface: #faf8e9; --raise: #fdf8db; --grid: #dfdabd; --line: #d1cdb0; --rest: #cfcaae; --hl: #e9e4c8; --fg: #1d1b18; --fg-2: #383633; --muted: #6b6255; --pattern-dot: #ccd3c8; --pattern-fine: #dde6e4; --pattern-major: #b4cbcf;
 } }
 :root[data-paper="cream"][data-theme="light"] {
-  --paper: #f2ecdd; --surface: #f7f2e6; --raise: #fff5dd; --grid: #e1d7bf; --line: #d4cab3; --rest: #d1c8b0; --hl: #ebe2ca; --fg: #1d1b18; --fg-2: #383633; --muted: #6b6255; --dot-page: #d1cbbd; --dot-card: #d6d1c5;
+  --paper: #f1eedc; --surface: #faf8e9; --raise: #fdf8db; --grid: #dfdabd; --line: #d1cdb0; --rest: #cfcaae; --hl: #e9e4c8; --fg: #1d1b18; --fg-2: #383633; --muted: #6b6255; --pattern-dot: #ccd3c8; --pattern-fine: #dde6e4; --pattern-major: #b4cbcf;
 }
 /* frost: Cool white by day, slate by night. */
 :root[data-paper="frost"] {
-  --paper: #0e1115; --surface: #161a20; --raise: #1a1d22; --grid: #1c2025; --line: #25282d; --rest: #3e4247; --hl: #181c20; --fg: #e9edf2; --fg-2: #caced3; --muted: #98a2ae; --dot-page: #262c35; --dot-card: #262c35;
+  --paper: #0e1115; --surface: #161a20; --raise: #1a1d22; --grid: #1c2025; --line: #25282d; --rest: #3e4247; --hl: #181c20; --fg: #e9edf2; --fg-2: #caced3; --muted: #98a2ae; --pattern-dot: #262c35; --pattern-fine: #1e2627; --pattern-major: #2d4043;
 }
 @media (prefers-color-scheme: light) { :root[data-paper="frost"]:not([data-theme="dark"]) {
-  --paper: #f3f5f8; --surface: #ffffff; --raise: #fefeff; --grid: #dde0e5; --line: #d0d3d8; --rest: #ced1d6; --hl: #e8ebf0; --fg: #0e1217; --fg-2: #2c3036; --muted: #5b6470; --dot-page: #d5dbe3; --dot-card: #d5dbe3;
+  --paper: #f3f5f8; --surface: #ffffff; --raise: #fefeff; --grid: #dde0e5; --line: #d0d3d8; --rest: #ced1d6; --hl: #e8ebf0; --fg: #0e1217; --fg-2: #2c3036; --muted: #5b6470; --pattern-dot: #d5dbe3; --pattern-fine: #e6f1f2; --pattern-major: #bcd3d7;
 } }
 :root[data-paper="frost"][data-theme="light"] {
-  --paper: #f3f5f8; --surface: #ffffff; --raise: #fefeff; --grid: #dde0e5; --line: #d0d3d8; --rest: #ced1d6; --hl: #e8ebf0; --fg: #0e1217; --fg-2: #2c3036; --muted: #5b6470; --dot-page: #d5dbe3; --dot-card: #d5dbe3;
+  --paper: #f3f5f8; --surface: #ffffff; --raise: #fefeff; --grid: #dde0e5; --line: #d0d3d8; --rest: #ced1d6; --hl: #e8ebf0; --fg: #0e1217; --fg-2: #2c3036; --muted: #5b6470; --pattern-dot: #d5dbe3; --pattern-fine: #e6f1f2; --pattern-major: #bcd3d7;
 }
 /* steel: Steel grey-blue by day, deep-sea navy (Shin-kai) by night. */
 :root[data-paper="steel"] {
-  --paper: #101722; --surface: #18212f; --raise: #1c2431; --grid: #1e2633; --line: #272f3c; --rest: #404957; --hl: #1a222f; --fg: #e6ebf2; --fg-2: #c7ccd3; --muted: #94a1ab; --dot-page: #26324a; --dot-card: #26324a;
+  --paper: #101722; --surface: #18212f; --raise: #1c2431; --grid: #1e2633; --line: #272f3c; --rest: #404957; --hl: #1a222f; --fg: #e6ebf2; --fg-2: #c7ccd3; --muted: #94a1ab; --pattern-dot: #26324a; --pattern-fine: #242c2d; --pattern-major: #324549;
 }
 @media (prefers-color-scheme: light) { :root[data-paper="steel"]:not([data-theme="dark"]) {
-  --paper: #e9edf2; --surface: #f6f8fb; --raise: #f0f7ff; --grid: #d2d9e0; --line: #c5ccd3; --rest: #c3c9d1; --hl: #dde3eb; --fg: #101722; --fg-2: #2a323e; --muted: #55606e; --dot-page: #cfd6df; --dot-card: #cfd6df;
+  --paper: #e9edf2; --surface: #f6f8fb; --raise: #f0f7ff; --grid: #d2d9e0; --line: #c5ccd3; --rest: #c3c9d1; --hl: #dde3eb; --fg: #101722; --fg-2: #2a323e; --muted: #55606e; --pattern-dot: #cfd6df; --pattern-fine: #dfeaea; --pattern-major: #b7cdd1;
 } }
 :root[data-paper="steel"][data-theme="light"] {
-  --paper: #e9edf2; --surface: #f6f8fb; --raise: #f0f7ff; --grid: #d2d9e0; --line: #c5ccd3; --rest: #c3c9d1; --hl: #dde3eb; --fg: #101722; --fg-2: #2a323e; --muted: #55606e; --dot-page: #cfd6df; --dot-card: #cfd6df;
+  --paper: #e9edf2; --surface: #f6f8fb; --raise: #f0f7ff; --grid: #d2d9e0; --line: #c5ccd3; --rest: #c3c9d1; --hl: #dde3eb; --fg: #101722; --fg-2: #2a323e; --muted: #55606e; --pattern-dot: #cfd6df; --pattern-fine: #dfeaea; --pattern-major: #b7cdd1;
 }
-:root { --dot-page: color-mix(in oklab, var(--fg) 14%, var(--paper)); --dot-card: color-mix(in oklab, var(--fg) 14%, var(--surface)); }
-:root[data-pattern="page-dots"] body { background-image: radial-gradient(circle, var(--dot-page) 0 1.3px, transparent 1.6px); background-size: 20px 20px; }
-:root[data-pattern="card-dots"] .cr-card, :root[data-pattern="card-dots"] .cr-frame { background-image: radial-gradient(circle, var(--dot-card) 0 1.3px, transparent 1.6px); background-size: 20px 20px; }
-:root[data-pattern="graph"] .cr-card, :root[data-pattern="graph"] .cr-frame { background-image: linear-gradient(var(--dot-card) 1px, transparent 1px), linear-gradient(90deg, var(--dot-card) 1px, transparent 1px); background-size: 20px 20px; }
+/* patterns: drawn with CSS backgrounds, never inside a chart; dots ~1.1px every 16px, grid 13px with every 5th line stronger */
+:root { --pattern-dot: color-mix(in oklab, var(--fg) 14%, var(--surface)); --pattern-fine: color-mix(in oklab, var(--fg) 7%, var(--surface)); --pattern-major: color-mix(in oklab, var(--fg) 20%, var(--surface)); }
+:root[data-pattern="page-dots"] body { background-image: radial-gradient(circle, var(--pattern-dot) 0 1.1px, transparent 1.4px); background-size: 16px 16px; }
+:root[data-pattern="card-dots"] .cr-card, :root[data-pattern="card-dots"] .cr-frame { background-image: radial-gradient(circle, var(--pattern-dot) 0 1.1px, transparent 1.4px); background-size: 16px 16px; }
+:root[data-pattern="graph"] .cr-card, :root[data-pattern="graph"] .cr-frame { background-image: linear-gradient(var(--pattern-major) 1px, transparent 1px), linear-gradient(90deg, var(--pattern-major) 1px, transparent 1px), linear-gradient(var(--pattern-fine) 1px, transparent 1px), linear-gradient(90deg, var(--pattern-fine) 1px, transparent 1px); background-size: 65px 65px, 65px 65px, 13px 13px, 13px 13px; }

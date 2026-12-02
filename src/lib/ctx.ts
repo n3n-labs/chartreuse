@@ -1,6 +1,7 @@
 import * as d3 from "d3";
 import type { ChartMeta, Ctx, Detail } from "./types";
 import { sound } from "./sound";
+import { watchLines } from "./lines";
 
 const RM = typeof matchMedia !== "undefined" ? matchMedia("(prefers-reduced-motion: reduce)") : ({ matches: false } as MediaQueryList);
 export const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -29,16 +30,17 @@ export const tip = {
 export type FrameHooks = { setDetail: (d: Detail) => void; setPlay: (p: { steps: number; onStep: (i: number) => void; labels?: string[] } | null) => void };
 
 export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta, data: unknown, hooks: FrameHooks): Ctx {
+  watchLines(el); // strokes and small dots in var(--cN) draw in the deeper line shade (src/lib/lines.ts)
   const enter: (() => void)[] = []; let seen = false;
   const fire = () => { if (seen) return; seen = true; io.disconnect(); removeEventListener("scroll", check); if (!RM.matches) enter.forEach((f) => f()); };
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) fire(); }), { threshold: 0.3 });
   // fallback for views that never deliver observer callbacks: check the position after drawing and on scroll
   const check = () => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.85 && r.bottom > innerHeight * 0.15) fire(); };
   io.observe(el); addEventListener("scroll", check, { passive: true }); setTimeout(check, 60);
-  const tokens = () => Object.fromEntries([0, 1, 2, 3, 4, 5].map((i) => [`ink${i}`, css(`--c${i + 1}`)]).concat([["fg", css("--fg")], ["muted", css("--muted")], ["grid", css("--grid")], ["rest", css("--rest")], ["surface", css("--surface")], ["paper", css("--paper")], ["fail", css("--fail")]]));
+  const tokens = () => Object.fromEntries([0, 1, 2, 3, 4, 5].flatMap((i) => [[`ink${i}`, css(`--c${i + 1}`)], [`line${i}`, css(`--c${i + 1}-line`) || css(`--c${i + 1}`)]]).concat([["fg", css("--fg")], ["muted", css("--muted")], ["grid", css("--grid")], ["rest", css("--rest")], ["surface", css("--surface")], ["paper", css("--paper")], ["fail", css("--fail")]]));
   return {
     el, data, meta, width: el.clientWidth || 600, reduced: RM.matches,
-    ink: (i: number) => `var(--c${((((i | 0) % 6) + 6) % 6) + 1})`, rest: "var(--rest)",
+    ink: (i: number) => `var(--c${((((i | 0) % 6) + 6) % 6) + 1})`, line: (i: number) => `var(--c${((((i | 0) % 6) + 6) % 6) + 1}-line, var(--c${((((i | 0) % 6) + 6) % 6) + 1}))`, rest: "var(--rest)",
     get tokens() { return tokens(); },
     fmt,
     svg: (w, h) => d3.select(el).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("width", "100%").attr("role", "img").attr("aria-label", meta.title).style("overflow", "visible") as any,

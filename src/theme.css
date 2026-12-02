@@ -39,16 +39,16 @@
   --tone: bold;
 }
 @media (prefers-color-scheme: light) { :root[data-paper="cream"]:not([data-theme="dark"]) {
-  --c1: #84a0f6; --c1-line: #6c87db; --c2: #e38d4f; --c2-line: #c97636; --c3: #16bfa4; --c3-line: #179c86; --c4: #ad92ec; --c4-line: #977cd4; --c5: #cb9d33; --c5-line: #b08410; --c6: #e680a1; --c6-line: #cf6b8c;
+  --c1: #84a0f6; --c1-line: #6f8adf; --c2: #e38d4f; --c2-line: #cd793a; --c3: #16bfa4; --c3-line: #1d9f89; --c4: #ad92ec; --c4-line: #9a7fd8; --c5: #cb9d33; --c5-line: #b38716; --c6: #e680a1; --c6-line: #d36e8f;
 } }
 :root[data-paper="cream"][data-theme="light"] {
-  --c1: #84a0f6; --c1-line: #6c87db; --c2: #e38d4f; --c2-line: #c97636; --c3: #16bfa4; --c3-line: #179c86; --c4: #ad92ec; --c4-line: #977cd4; --c5: #cb9d33; --c5-line: #b08410; --c6: #e680a1; --c6-line: #cf6b8c;
+  --c1: #84a0f6; --c1-line: #6f8adf; --c2: #e38d4f; --c2-line: #cd793a; --c3: #16bfa4; --c3-line: #1d9f89; --c4: #ad92ec; --c4-line: #9a7fd8; --c5: #cb9d33; --c5-line: #b38716; --c6: #e680a1; --c6-line: #d36e8f;
 }
 @media (prefers-color-scheme: light) { :root[data-paper="cream"][data-tone="bold"]:not([data-theme="dark"]) {
-  --c1: #6c87db; --c1-line: #6c87db; --c2: #c97636; --c2-line: #c97636; --c3: #179c86; --c3-line: #179c86; --c4: #977cd4; --c4-line: #977cd4; --c5: #b08410; --c5-line: #b08410; --c6: #cf6b8c; --c6-line: #cf6b8c;
+  --c1: #6f8adf; --c1-line: #6f8adf; --c2: #cd793a; --c2-line: #cd793a; --c3: #1d9f89; --c3-line: #1d9f89; --c4: #9a7fd8; --c4-line: #9a7fd8; --c5: #b38716; --c5-line: #b38716; --c6: #d36e8f; --c6-line: #d36e8f;
 } }
 :root[data-paper="cream"][data-tone="bold"][data-theme="light"] {
-  --c1: #6c87db; --c1-line: #6c87db; --c2: #c97636; --c2-line: #c97636; --c3: #179c86; --c3-line: #179c86; --c4: #977cd4; --c4-line: #977cd4; --c5: #b08410; --c5-line: #b08410; --c6: #cf6b8c; --c6-line: #cf6b8c;
+  --c1: #6f8adf; --c1-line: #6f8adf; --c2: #cd793a; --c2-line: #cd793a; --c3: #1d9f89; --c3-line: #1d9f89; --c4: #9a7fd8; --c4-line: #9a7fd8; --c5: #b38716; --c5-line: #b38716; --c6: #d36e8f; --c6-line: #d36e8f;
 }
 @media (prefers-color-scheme: light) { :root[data-paper="steel"]:not([data-theme="dark"]) {
   --c1: #84a0f6; --c1-line: #718be0; --c2: #e38d4f; --c2-line: #ce7a3b; --c3: #16bfa4; --c3-line: #20a08a; --c4: #ad92ec; --c4-line: #9a7fd8; --c5: #cb9d33; --c5-line: #b38716; --c6: #e680a1; --c6-line: #d36e8f;
