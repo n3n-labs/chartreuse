@@ -61,7 +61,7 @@ const render: ChartRender = (ctx) => {
     world = build();
     if (fromRest) world.bodies.forEach((b, i) => Body.setPosition(b, rest[i]));
     Events.on(world.e, "collisionStart", (ev) => { const now = performance.now(); if (now - lastPlink < 70) return;
-      const p = ev.pairs.find((q) => !q.bodyA.isStatic && !q.bodyB.isStatic); if (!p) return; const v = Math.hypot(p.bodyA.velocity.x - p.bodyB.velocity.x, p.bodyA.velocity.y - p.bodyB.velocity.y); if (v > 1.5) { lastPlink = now; ctx.sound.plink(Math.min(1, v / 12)); } });
+      const p = ev.pairs.find((q) => !q.bodyA.isStatic && !q.bodyB.isStatic); if (!p) return; const v = Math.hypot(p.bodyA.velocity.x - p.bodyB.velocity.x, p.bodyA.velocity.y - p.bodyB.velocity.y); if (v > 1.5) { lastPlink = now; ctx.sound.land(Math.min(1, v / 12)); } });
     wake();
   };
   start(true);
