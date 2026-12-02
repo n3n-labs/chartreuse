@@ -12,7 +12,9 @@ import { hasPro } from "./pro.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url)), PKG_ROOT = resolve(HERE, "..");
 const SIZES = { "1080x1920": [1080, 1920], "1920x1080": [1920, 1080], "1080x1080": [1080, 1080] };
-const DPR = 1.5;               // 1080 px wide = 720 CSS px: phone-sized text, and wide enough for the charts' 600-unit viewBox
+const DPR = 1.5;               // landscape and square: 1080 px wide = 720 CSS px, wide enough for the charts' 600-unit viewBox
+const PHONE = 390;             // portrait (9:16, 4:5): laid out at a phone's CSS width, the same narrow layout a phone shows (docs/mobile.md)
+const dprFor = (W, H) => (H > W ? W / PHONE : DPR);
 const TICK = 1000 / 60;        // the page runs at 60 Hz like a real screen (physics that step once per frame keep their speed)
 const HOLD = 1500, MIN_MS = 2000;
 
@@ -127,26 +129,27 @@ const CLOCK = () => {
   };
 };
 
-function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit }) {
-  const portrait = h > w, sq = h === w;
-  const T = portrait ? 34 : sq ? 28 : 30, S = portrait ? 17 : 15, P = portrait ? 40 : 32;
+function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit, z = 1 }) {
+  // z: the frame's own sizes (title, padding, credit) shrink with a higher DPR so they keep the same size in the video
+  const portrait = h > w, sq = h === w, q = (v) => +(v * z).toFixed(2);
+  const T = q(portrait ? 34 : sq ? 28 : 30), S = q(portrait ? 17 : 15), P = q(portrait ? 40 : 32);
   return `<!doctype html><html data-theme="${mode}"${attrs}><head><meta charset="utf-8"><meta name="viewport" content="width=${w}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist:wght@400..800&family=Geist+Mono:wght@400;500;600&family=Shantell+Sans:wght@400..700&display=block">
 <style>${css}</style>${theme ? `<style>${theme}</style>` : ""}${papers ? `<style>${papers}</style>` : ""}
 <style>
 html, body { margin: 0; width: ${w}px; height: ${h}px; overflow: hidden; background: var(--surface); }
 body::after { display: none; }
-#chart.cr-frame { position: absolute; inset: 0; border: 0; border-radius: 0; margin: 0; padding: ${P}px ${P}px ${P + (mark || credit ? 22 : 0)}px; gap: ${portrait ? 28 : 18}px; justify-content: center; }
-#chart .cr-head { display: flex; flex-direction: column; gap: 8px; }
+#chart.cr-frame { position: absolute; inset: 0; border: 0; border-radius: 0; margin: 0; padding: ${P}px ${P}px ${q((portrait ? 40 : 32) + (mark || credit ? 22 : 0))}px; gap: ${q(portrait ? 28 : 18)}px; justify-content: center; }
+#chart .cr-head { display: flex; flex-direction: column; gap: ${q(8)}px; }
 #chart .cr-title { font-size: ${T}px; line-height: 1.15; margin: 0; }
 #chart .cr-sub { font-size: ${S}px; line-height: 1.4; color: var(--fg-2); }
 #chart .cr-viz { flex: none; overflow: visible; align-self: center; width: 100%; max-width: 100%; }
 #chart .cr-viz > svg { min-width: 0 !important; }
 #chart .cr-ctl, #chart .cr-detail, #chart .cr-bar, #chart .cr-table, #chart .cr-cite-card, .cr-tip { display: none !important; }
-#chart .cr-cite { position: absolute; left: 16px; bottom: 11px; max-width: calc(100% - ${mark ? 204 : 32}px); min-height: 0; font: 500 12px/1.25 var(--f-body); }
-#chart .cr-cite-btn { padding: 0; gap: 6px; } #chart .cr-cite-dot { width: 7px; height: 7px; }
-.cr-mark { position: absolute; right: 16px; bottom: 12px; font: 600 13px/1 var(--f-body); color: var(--muted); display: flex; align-items: center; gap: 6px; letter-spacing: .01em; z-index: 5; }
-.cr-mark i { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+#chart .cr-cite { position: absolute; left: ${q(16)}px; bottom: ${q(11)}px; max-width: calc(100% - ${q(mark ? 204 : 32)}px); min-height: 0; font: 500 ${q(12)}px/1.25 var(--f-body); }
+#chart .cr-cite-btn { padding: 0; gap: ${q(6)}px; } #chart .cr-cite-dot { width: ${q(7)}px; height: ${q(7)}px; }
+.cr-mark { position: absolute; right: ${q(16)}px; bottom: ${q(12)}px; font: 600 ${q(13)}px/1 var(--f-body); color: var(--muted); display: flex; align-items: center; gap: ${q(6)}px; letter-spacing: .01em; z-index: 5; }
+.cr-mark i { width: ${q(8)}px; height: ${q(8)}px; border-radius: 50%; background: var(--brand); }
 </style></head><body><div id="chart"></div>${mark ? `<div class="cr-mark"><i></i>Made with Chartreuse</div>` : ""}
 <script>${js.replace(/<\/script/gi, "<\\/script")}</script></body></html>`;
 }
@@ -220,15 +223,15 @@ export async function render(argv) {
     const miss = [...new Set((e.errors || []).map((x) => x.text.match(/Could not resolve "([^"]+)"/)?.[1]).filter(Boolean))];
     die(miss.length ? `${id} needs ${miss.join(", ")}: npm i ${miss.join(" ")}` : `Couldn't bundle ${id}: ${(e.errors || [])[0]?.text || e.message}`);
   }
-  const [W, H] = size, w = W / DPR, h = H / DPR;
+  const [W, H] = size, dpr = dprFor(W, H), w = W / dpr, h = H / dpr;
   const dir = mkdtempSync(join(tmpdir(), "chartreuse-render-")), html = join(dir, "index.html");
-  writeFileSync(html, pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit: source !== false }));
+  writeFileSync(html, pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit: source !== false, z: DPR / dpr }));
 
   // 2. browser on the virtual clock
   const browser = await launch(pw);
   let ff = null;
   try {
-    const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: DPR, colorScheme: mode });
+    const page = await browser.newPage({ viewport: { width: Math.round(w), height: Math.ceil(h) }, deviceScaleFactor: dpr, colorScheme: mode });
     const errors = []; page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
     await page.addInitScript(CLOCK);
     await page.goto("file://" + html, { waitUntil: "load", timeout: 30000 }).catch(() => {}); // fonts may be offline: system fonts then
@@ -239,7 +242,7 @@ export async function render(argv) {
     const info = await page.evaluate(() => window.__crStart());
     if (info.err) die(`${id} couldn't draw: ${info.err}`);
     const cdp = await page.context().newCDPSession(page);
-    const clip = { x: 0, y: 0, width: w, height: h, scale: DPR }; // without the clip's scale, CDP captures at CSS size
+    const clip = { x: 0, y: 0, width: w, height: h, scale: dpr }; // without the clip's scale, CDP captures at CSS size
     const shot = async (fmt = "png") => Buffer.from((await cdp.send("Page.captureScreenshot", fmt === "png" ? { format: "png", optimizeForSpeed: true, clip } : { format: "jpeg", quality: 60, optimizeForSpeed: true, clip: { ...clip, scale: 1 } })).data, "base64");
     const tick = () => page.evaluate(([n, t]) => { let s; for (let i = 0; i < n; i++) s = window.__crClock.tick(t); return s; }, [sub, step / sub]);
 

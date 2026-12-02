@@ -2,6 +2,7 @@ import * as d3 from "d3";
 import type { ChartMeta, Ctx, Detail } from "./types";
 import { sound } from "./sound";
 import { watchLines } from "./lines";
+import { fitText } from "./textfit";
 import { fmt } from "./fmt";
 import { makeNote } from "./annotate";
 
@@ -24,6 +25,7 @@ export type FrameHooks = { setDetail: (d: Detail) => void; setPlay: (p: { steps:
 
 export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta, data: unknown, hooks: FrameHooks): Ctx {
   watchLines(el); // strokes and small dots in var(--cN) draw in the deeper line shade (src/lib/lines.ts)
+  fitText(el); // on narrow screens SVG text never renders below 11 CSS px (src/lib/textfit.ts)
   const enter: (() => void)[] = []; let seen = false;
   const fire = () => { if (seen) return; seen = true; io.disconnect(); removeEventListener("scroll", check); if (!RM.matches) enter.forEach((f) => f()); };
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) fire(); }), { threshold: 0.3 });
