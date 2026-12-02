@@ -21,7 +21,7 @@
   "motion": "The streams swell outward from the centre line one after another; labels fade in once they settle.",
   "sound": "A pop when the hovered year changes, pitched by stream; a tick per year while playing.",
   "tags": ["streamgraph", "stream", "parts over time", "food", "meat", "agriculture"],
-  "mobile": "desktop", "mobileNote": "1 label is cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Global meat production by livestock type", "publisher": "Our World in Data (Food and Agriculture Organization of the United Nations)", "url": "https://ourworldindata.org/grapher/global-meat-production-by-livestock-type", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "The centre of the streams moves to keep them smooth; read thickness, not height."
 }
