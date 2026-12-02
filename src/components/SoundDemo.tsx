@@ -4,7 +4,8 @@ import type { Role, SoundTheme } from "../lib/soundsynth";
 // /design: press a role to hear it in each set. A press is a request to hear it, so it plays even with sound off.
 const SETS: [SoundTheme, string][] = [["soft", "Soft · paper and wood"], ["bold", "Bold · glass and click"], ["quiet", "Quiet · ink"]];
 const PADS: [string, Role, unknown[]][] = [["appear", "appear", []], ["highlight", "highlight", [2]], ["step", "step", []], ["land soft", "land", [0.2]],
-  ["land hard", "land", [1]], ["reveal", "reveal", []], ["done", "done", []], ["play", "play", [[3, 5, 4, 8, 6, 9]]]];
+  ["land hard", "land", [1]], ["settle", "land", [0.6, { settle: true, fill: 0.1, x: 0.5 }]], ["settle, full", "land", [0.6, { settle: true, fill: 0.9, x: 0.5 }]],
+  ["tap left", "tap", [{ x: 0.1 }]], ["tap right", "tap", [{ x: 0.9 }]], ["roll", "roll", [0.8, { x: 0.5 }]], ["reveal", "reveal", []], ["done", "done", []], ["play", "play", [[3, 5, 4, 8, 6, 9]]]];
 
 export function SoundDemo() {
   return (
@@ -17,7 +18,7 @@ export function SoundDemo() {
           ))}
         </div>
       ))}
-      <p className="cr-note">Quiet leaves out appear, reveal and soft landings. On charts, sound stays off until you turn it on.</p>
+      <p className="cr-note">Soft is close and tactile; try it with headphones. Quiet leaves out appear, reveal, taps, rolling and soft landings. On charts, sound stays off until you turn it on.</p>
     </div>
   );
 }
