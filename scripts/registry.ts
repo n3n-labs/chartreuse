@@ -14,7 +14,7 @@ const PRO_REPO = process.env.CHARTREUSE_PRO_REPO || "neha-nupoor/chartreuse-pro"
 const PUB = join(ROOT, "public", "r"), PRO = join(ROOT, "dist-pro", "r");
 const SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const PKG = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
-const ver = (name: string) => PKG.dependencies[name] ?? "latest";
+const ver = (name: string) => PKG.dependencies?.[name] ?? PKG.devDependencies?.[name] ?? "latest"; // the site's deps are dev-only: the npm package ships none
 const file = (target: string, content: string) => ({ path: target, type: "registry:file", target, content });
 
 // the chart-facing part of the site's stylesheet: tokens (dark, light) and every .cr-* rule; not the site chrome

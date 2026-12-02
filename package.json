@@ -1,46 +1,95 @@
 {
   "name": "chartreuse",
-  "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Chartreuse: a chart library with motion and sound, built for people and agents.",
+  "description": "Charts with motion and sound, by data type: 200 chart types you install as source, a CLI, an MCP server and an agent skill. Export to MP4 for video.",
+  "keywords": [
+    "charts",
+    "chart",
+    "animated-charts",
+    "data-visualization",
+    "dataviz",
+    "d3",
+    "svg",
+    "video",
+    "mp4",
+    "bar-chart-race",
+    "infographic",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "agent",
+    "agent-skill",
+    "claude",
+    "claude-code",
+    "cursor",
+    "llm",
+    "shadcn",
+    "shadcn-registry",
+    "remotion-alternative",
+    "sound",
+    "sonification"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/neha-nupoor/chartreuse#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neha-nupoor/chartreuse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/neha-nupoor/chartreuse/issues"
+  },
+  "author": "Neha Nupoor",
+  "mcpName": "io.github.neha-nupoor/chartreuse",
+  "bin": {
+    "chartreuse": "cli/chartreuse.mjs"
+  },
+  "files": [
+    "cli/",
+    "dist-node/",
+    "skill/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
   "scripts": {
     "dev": "vite --port 5274 --strictPort",
-    "build": "npm run catalog && npm run registry && vite build",
+    "build": "npm run catalog && npm run registry && vite build && npm run pages && npm run build:node",
     "catalog": "node --experimental-strip-types scripts/catalog.ts",
     "check": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "mcp": "node --experimental-strip-types --no-warnings mcp/server.ts",
     "call": "node --experimental-strip-types --no-warnings mcp/call.ts",
-    "registry": "node --experimental-strip-types --no-warnings scripts/registry.ts"
+    "registry": "node --experimental-strip-types --no-warnings scripts/registry.ts",
+    "pages": "node --experimental-strip-types --no-warnings scripts/pages.ts",
+    "build:node": "node --experimental-strip-types --no-warnings scripts/build-node.ts",
+    "prepack": "npm run build:node"
   },
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/d3": "7.4.3",
+    "@types/matter-js": "0.19.7",
+    "@types/node": "22.7.4",
+    "@types/react": "18.3.5",
+    "@types/react-dom": "18.3.0",
+    "@types/topojson-client": "3.1.5",
+    "@vitejs/plugin-react": "4.3.1",
     "d3": "7.9.0",
+    "esbuild": "0.21.5",
     "matter-js": "0.19.0",
+    "playwright-core": "1.65.1",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-router-dom": "6.26.2",
     "roughjs": "4.6.6",
     "simplex-noise": "4.0.1",
     "topojson-client": "3.1.0",
-    "us-atlas": "3.0.1",
-    "world-atlas": "2.0.2",
-    "zod": "^3.25.76"
-  },
-  "devDependencies": {
-    "@types/d3": "7.4.3",
-    "@types/matter-js": "0.19.7",
-    "@types/node": "^22.7.4",
-    "@types/react": "18.3.5",
-    "@types/react-dom": "18.3.0",
-    "@types/topojson-client": "3.1.5",
-    "@vitejs/plugin-react": "4.3.1",
-    "playwright-core": "^1.65.1",
     "typescript": "5.5.4",
-    "vite": "5.4.8"
-  },
-  "bin": {
-    "chartreuse": "cli/chartreuse.mjs"
+    "us-atlas": "3.0.1",
+    "vite": "5.4.8",
+    "world-atlas": "2.0.2",
+    "zod": "3.25.76"
   }
 }
