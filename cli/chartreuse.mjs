@@ -2,6 +2,7 @@
 // Chartreuse CLI: copy charts into your project as source you own (like shadcn). No dependencies; Node 18+.
 //   npx chartreuse list [--type compare] [--free | --pro]
 //   npx chartreuse add dumbbell waffle [--dir src] [--overwrite]
+//   npx chartreuse render dumbbell [--format mp4|png] [--size 1080x1920] [--data rows.csv] (cli/render.mjs; --help for all options)
 // Free charts and the core are MIT. Pro charts ($49 once, MIT once bought) come from the private GitHub repo that buying
 // Pro gives your GitHub account access to; the CLI reads them with your GitHub login (GITHUB_TOKEN, or `gh auth token`).
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
@@ -46,6 +47,7 @@ async function add() {
   if (written.length) console.log(`\nUse it:\n  import "./chartreuse/chartreuse.css";\n  import { mount } from "./chartreuse/lib/mount";\n  import render from "./chartreuse/charts/${args[0]}/index";\n  import meta from "./chartreuse/charts/${args[0]}/meta.json";\n  import data from "./chartreuse/charts/${args[0]}/data.json";   // swap in your rows, same fields\n  mount(document.getElementById("chart"), render, { meta, data });`);
 }
 
-const run = { list, add }[cmd];
-if (!run) console.log("chartreuse list | add <names…> [--dir src] [--overwrite]\nCharts with motion and sound, by data type. " + SITE);
+const render = () => import("./render.mjs").then((m) => m.render(rest)).catch((e) => die(e.quiet ? e.message : e.stack || e.message));
+const run = { list, add, render }[cmd];
+if (!run) console.log("chartreuse list | add <names…> [--dir src] [--overwrite] | render <name> [--format mp4|png] [--size 1080x1920] (--help)\nCharts with motion and sound, by data type. " + SITE);
 else run().catch((e) => die(e.message));
