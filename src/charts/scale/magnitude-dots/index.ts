@@ -1,13 +1,20 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Year = { year: number; world: number; [place: string]: number };
 type Data = { years: number[]; rows: Year[] };
-const PLACES = ["China", "Europe", "United States", "Rest of the world"], UNIT = 1e6, PER = 9, SP = 14;
+const PER = 9, SP = 14;
 
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Data, W = 600, BW = PER * SP, GAP = (W - 4 * BW) / 3, base = 214, g = ctx.svg(W, base + 46);
+  const D = ctx.data as Data;
+  // the places are the rows' own keys (up to four), besides the year and the world total
+  const PLACES = Object.keys(D.rows[0]).filter((k) => k !== "year" && k !== "world").slice(0, 4);
+  const f = num(ctx, "world"), desc = (ctx.meta.fields.find((fl) => fl.name === "rows.world")?.description) || "total";
+  // one dot = a round 1, 2 or 5 × 10ⁿ, so the biggest block holds at most about 60 dots
+  const maxV = d3.max(D.rows, (r) => d3.max(PLACES, (p) => r[p])) || 1, step = maxV / 60, e = 10 ** Math.floor(Math.log10(step));
+  const UNIT = [1, 2, 5, 10].map((m) => m * e).find((u) => u >= step)!;
+  const W = 600, BW = PER * SP, GAP = (W - PLACES.length * BW) / Math.max(1, PLACES.length - 1), base = 214, g = ctx.svg(W, base + 46);
   let yi = D.rows.length - 1;
   const n = (p: string, i = yi) => Math.round(D.rows[i][p] / UNIT);
   const big = g.append("text").attr("class", "big").attr("x", 0).attr("y", 34).style("font-size", "34px");
@@ -27,16 +34,16 @@ const render: ChartRender = (ctx) => {
         (up) => up,
         (ex) => ex.transition().duration(t / 2).style("opacity", 0).remove());
     });
-    cnt.text((p) => `${n(p)} million`);
+    cnt.text((p) => f.short(n(p) * UNIT));
     const w = D.rows[yi].world;
-    big.text(`${Math.round(w / UNIT)} million`); cap.text(`electric cars on the road worldwide in ${D.rows[yi].year}`);
+    big.text(f(Math.round(w / UNIT) * UNIT)); cap.text(`${desc}, ${D.rows[yi].year}`);
   };
   draw();
   // hover reads the whole block, not a single dot
-  bind(ctx, blocks, (p) => ({ label: `${p}, ${D.rows[yi].year}`, value: `${ctx.fmt(D.rows[yi][p])} electric cars`, note: `${(D.rows[yi][p] / D.rows[yi].world * 100).toFixed(0)}% of the world's; ${n(p)} dots` }), (p) => PLACES.indexOf(p));
-  g.append("g").attr("transform", `translate(${W - 4},30)`).call((k) => { k.append("circle").attr("cx", -150).attr("cy", -4).attr("r", 5.2).style("fill", "var(--muted)");
-    k.append("text").attr("text-anchor", "end").style("font-size", "11px").text("= 1 million cars (rounded)"); });
-  ctx.play(D.years.length, (i) => { yi = i; draw(dur(ctx, 500)); ctx.sound.tick(); ctx.detail({ label: `${D.years[i]}`, value: `${ctx.fmt(D.rows[i].world)} electric cars`, note: PLACES.map((p) => `${p} ${n(p, i)}m`).join(" · ") }); }, D.years.map(String));
+  bind(ctx, blocks, (p) => ({ label: `${p}, ${D.rows[yi].year}`, value: f(D.rows[yi][p]), note: `${Math.round((D.rows[yi][p] / D.rows[yi].world) * 100)} in every 100 of the ${desc}; ${n(p)} dots` }), (p) => PLACES.indexOf(p));
+  g.append("g").attr("transform", `translate(${W - 4},30)`).call((k) => { const kt = k.append("text").attr("text-anchor", "end").style("font-size", "11px").text(`= ${f(UNIT)} (rounded)`);
+    const tw = (kt.node() as SVGTextElement).getComputedTextLength?.() || 140; k.append("circle").attr("cx", -tw - 9).attr("cy", -4).attr("r", 5.2).style("fill", "var(--muted)"); });
+  ctx.play(D.years.length, (i) => { yi = i; draw(dur(ctx, 500)); ctx.sound.tick(); ctx.detail({ label: `${D.years[i]}`, value: f(D.rows[i].world), note: PLACES.map((p) => `${p} ${f.short(n(p, i) * UNIT)}`).join(" · ") }); }, D.years.map(String));
   ctx.onEnter(() => {
     // the fleet fills up year by year, ending at today
     if (ctx.reduced) return;

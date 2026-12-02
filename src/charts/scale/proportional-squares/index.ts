@@ -1,13 +1,15 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Row = { source: string; twh: number };
 const GROUP: Record<string, number> = { Oil: 0, Coal: 0, Gas: 0, Nuclear: 1 }; // the rest are renewables (2)
 const GN = ["fossil", "nuclear", "renewable"], INK = [4, 1, 2];
 
 const render: ChartRender = (ctx) => {
-  const d = (ctx.data as Row[]).slice().sort((a, b) => b.twh - a.twh), total = d3.sum(d, (r) => r.twh);
+  const d = (ctx.data as Row[]).slice().sort((a, b) => b.twh - a.twh), total = d3.sum(d, (r) => r.twh), f = num(ctx, "twh");
+  // a part of the total as "34 in 100" (not a %, since the field itself is an amount)
+  const in100 = (v: number) => { const p = (v / total) * 100; return `${p >= 10 ? Math.round(p) : p >= 1 ? p.toFixed(1) : p.toFixed(2)} in 100`; };
   const W = 600, H = 340, x0 = 10, base = H - 8, g = ctx.svg(W, H);
   const grp = (r: Row) => GROUP[r.source] ?? 2, col = (r: Row) => ctx.ink(INK[grp(r)]);
   // side ∝ √value, so area is the energy; every square shares the bottom-left corner
@@ -21,17 +23,21 @@ const render: ChartRender = (ctx) => {
   const lab = g.append("g").selectAll("g").data(d).join("g").attr("transform", (_r, i) => `translate(${lx},${top + i * step + 4})`);
   lab.append("rect").attr("width", 9).attr("height", 9).attr("y", -8).attr("rx", 2).style("fill", col);
   lab.append("text").attr("class", "lab").attr("x", 14).style("font-size", "12px").style("font-weight", 600).text((r) => r.source);
-  lab.append("text").attr("class", "v").attr("x", 222).attr("text-anchor", "end").style("font-size", "10.5px").text((r) => `${d3.format(",")(r.twh)} TWh · ${(r.twh / total * 100).toFixed(1)}%`);
-  const info = (r: Row) => ({ label: r.source, value: `${d3.format(",")(r.twh)} TWh in 2024`, note: `${(r.twh / total * 100).toFixed(1)}% of the world's primary energy; ${GN[grp(r)]}` });
+  lab.append("text").attr("class", "v").attr("x", 222).attr("text-anchor", "end").style("font-size", "10.5px").text((r) => f(r.twh));
+  const info = (r: Row) => ({ label: r.source, value: f(r.twh), note: `${in100(r.twh)} of the total; ${GN[grp(r)]}` });
   bind(ctx, sq, info, (r) => Math.min(5, d.indexOf(r)));
   bind(ctx, lab, info, (r) => Math.min(5, d.indexOf(r)));
   const light = (r: Row | null) => { sq.style("stroke-width", (x) => (x === r ? 3 : 1.3)); lab.style("opacity", (x) => (!r || x === r ? 1 : 0.4)); };
   sq.on("pointerenter.l", (_e, r) => light(r)).on("pointerleave.l", () => light(null));
   lab.on("pointerenter.l", (_e, r) => light(r)).on("pointerleave.l", () => light(null));
   // the headline heads the label column
-  const fossil = d3.sum(d.filter((r) => !grp(r)), (r) => r.twh);
-  g.append("text").attr("class", "big").attr("x", lx).attr("y", 30).style("font-size", "28px").text(`${(fossil / total * 100).toFixed(0)}%`);
-  g.append("text").attr("class", "lab").attr("x", lx + 62).attr("y", 28).style("font-size", "11px").text("from oil, coal and gas");
+  // the first group's share of the total (oil, coal and gas in the example), or the biggest item's when the group is empty
+  const firstG = d.filter((r) => !grp(r) && r.source in GROUP), head = firstG.length ? firstG : [d[0]], part = d3.sum(head, (r) => r.twh);
+  const names = head.map((r) => r.source.toLowerCase()), what = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
+  const bigT = g.append("text").attr("class", "big").attr("x", lx).attr("y", 30).style("font-size", "28px").text(`${Math.round((part / total) * 100)}`);
+  const bw = (bigT.node() as SVGTextElement).getComputedTextLength?.() || 34;
+  const ht = g.append("text").attr("class", "lab").attr("x", lx + bw + 8).attr("y", 28).style("font-size", "11px");
+  ht.append("tspan").text("in every 100"); ht.append("tspan").attr("x", lx + bw + 8).attr("dy", 13).text(`from ${what}`);
   const up = d.slice().reverse();
   ctx.play(up.length, (i) => { light(up[i]); ctx.detail(info(up[i])); }, up.map((r) => r.source));
   ctx.onEnter(() => {

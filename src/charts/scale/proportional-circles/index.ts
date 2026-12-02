@@ -1,18 +1,21 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Body = { body: string; km: number; mass: number };
 
 const render: ChartRender = (ctx) => {
-  const d = (ctx.data as Body[]).slice().sort((a, b) => b.km - a.km), earth = d.find((b) => b.body === "Earth")!;
+  const d = (ctx.data as Body[]).slice().sort((a, b) => b.km - a.km);
+  // sizes are compared with Earth when it is in the data, else with the median item
+  const earth = d.find((b) => b.body === "Earth") ?? d[Math.floor(d.length / 2)];
+  const fk = num(ctx, "km"), fm = num(ctx, "mass"), giant = d[0].km * 0.28;
   const W = 600, H = 380, base = H - 14, cx = 196, g = ctx.svg(W, H);
   // true to scale: radius is half the diameter, so each disc's area is the planet's real face
   const r = d3.scaleLinear().domain([0, d[0].km]).range([0, 176]);
   // giants in ink 1, rocky worlds in ink 0, the Moon and Pluto in ink 2
-  const kind = (b: Body) => (b.km > 40000 ? 1 : ["Moon", "Pluto"].includes(b.body) ? 2 : 0);
+  const kind = (b: Body) => (b.km > giant ? 1 : ["Moon", "Pluto"].includes(b.body) ? 2 : 0);
   const disc = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", cx).attr("cy", (b) => base - r(b.km)).attr("r", (b) => r(b.km))
-    .style("fill", (b) => ctx.ink(kind(b))).style("fill-opacity", (b) => (b.km > 40000 ? 0.22 : 0.5)).style("stroke", (b) => ctx.ink(kind(b))).attr("stroke-width", 1.2);
+    .style("fill", (b) => ctx.ink(kind(b))).style("fill-opacity", (b) => (b.km > giant ? 0.22 : 0.5)).style("stroke", (b) => ctx.ink(kind(b))).attr("stroke-width", 1.2);
   // labels in an even column on the right, joined to each disc's top: tops are in size order, so the leaders never cross
   const top = 18, step = (base - top - 4) / (d.length - 1), lx = 410;
   const lead = g.append("g").style("pointer-events", "none").selectAll("path").data(d).join("path")
@@ -20,9 +23,9 @@ const render: ChartRender = (ctx) => {
     .style("fill", "none").style("stroke", "var(--muted)").attr("stroke-width", 0.6).attr("stroke-dasharray", "2 2");
   const lab = g.append("g").selectAll("g").data(d).join("g").attr("transform", (_b, i) => `translate(${lx},${top + i * step + 4})`);
   lab.append("text").attr("class", "lab").style("font-size", "12px").style("font-weight", 600).text((b) => b.body);
-  lab.append("text").attr("class", "v").attr("x", 66).style("font-size", "10.5px").text((b) => `${d3.format(",")(b.km)} km`);
-  lab.append("text").attr("x", 186).attr("text-anchor", "end").style("font-size", "10.5px").text((b) => (b === earth ? "1 Earth" : `${(b.km / earth.km).toFixed(b.km > earth.km ? 1 : 2)}×`));
-  const info = (b: Body) => ({ label: b.body, value: `${d3.format(",")(b.km)} km across`, note: `${(b.km / earth.km).toFixed(2)} Earths wide; ${b.mass} × 10²⁴ kg` });
+  lab.append("text").attr("class", "v").attr("x", 66).style("font-size", "10.5px").text((b) => fk(b.km));
+  lab.append("text").attr("x", 186).attr("text-anchor", "end").style("font-size", "10.5px").text((b) => (b === earth ? `1 ${earth.body}` : `${(b.km / earth.km).toFixed(b.km > earth.km ? 1 : 2)}×`));
+  const info = (b: Body) => ({ label: b.body, value: `${fk(b.km)} across`, note: `${(b.km / earth.km).toFixed(2)} × ${earth.body}'s width${Number.isFinite(b.mass) ? `; mass ${fm(b.mass)}` : ""}` });
   bind(ctx, disc, info, (b) => Math.min(5, d.length - 1 - d.indexOf(b)));
   bind(ctx, lab, info, (b) => Math.min(5, d.length - 1 - d.indexOf(b)));
   const light = (b: Body | null) => { disc.style("stroke-width", (x) => (x === b ? 3 : 1.2)); lab.style("opacity", (x) => (!b || x === b ? 1 : 0.4)); };

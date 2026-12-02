@@ -1,15 +1,18 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, num } from "../../../lib/kit";
 
 type Row = { level: string; km3: number; note?: string };
 
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as Row[]).slice().sort((a, b) => b.km3 - a.km3);
   const W = 600, H = 410, floor = H - 30, cx = 190, Rmax = 176, g = ctx.svg(W, H);
-  const nf = d3.format(",");
-  // each store gathered into one ball of water: diameter grows with the cube root of volume
-  const diam = (v: number) => Math.cbrt((6 * v) / Math.PI); // km
+  const nf = d3.format(","), f = num(ctx, "km3");
+  // each store gathered into one ball: diameter grows with the cube root of volume. When the unit is a cubic length (km³, m³)
+  // the ball's width reads in that length; otherwise only the volume is printed.
+  const lenUnit = /³$/.test(f.unit) ? f.unit.replace(/³$/, "") : "";
+  const diam = (v: number) => Math.cbrt((6 * v) / Math.PI); // in lenUnit
+  const wide = (v: number) => (lenUnit ? `a ball ${nf(Math.round(diam(v)))} ${lenUnit} wide` : f(v));
   const r = (v: number) => (Rmax * diam(v)) / diam(d[0].km3);
   const shade = (i: number) => `color-mix(in oklab, ${ctx.ink(0)} ${Math.round(22 + (i / (d.length - 1)) * 78)}%, var(--surface))`;
   g.append("line").attr("x1", 6).attr("x2", W - 6).attr("y1", floor).attr("y2", floor).style("stroke", "var(--line)");
@@ -22,7 +25,7 @@ const render: ChartRender = (ctx) => {
   lab.append("text").attr("class", "lab").attr("x", (_v, i) => (i === 0 ? cx : cx + Rmax + 10)).attr("y", (_v, i) => (i === 0 ? floor - 2 * Rmax + 22 : ly[i])).attr("text-anchor", (_v, i) => (i === 0 ? "middle" : "start")).style("font-weight", 700).style("font-size", "11.5px")
     .style("fill", (_v, i) => (i === 0 ? "var(--fg)" : null)).text((v) => v.level);
   lab.append("text").attr("class", "v").attr("x", (_v, i) => (i === 0 ? cx : cx + Rmax + 10)).attr("y", (_v, i) => (i === 0 ? floor - 2 * Rmax + 37 : ly[i] + 14)).attr("text-anchor", (_v, i) => (i === 0 ? "middle" : "start")).style("font-size", "10.5px")
-    .style("fill", (_v, i) => (i === 0 ? "var(--fg)" : null)).text((v) => `a ball ${nf(Math.round(diam(v.km3)))} km wide`);
+    .style("fill", (_v, i) => (i === 0 ? "var(--fg)" : null)).text((v) => wide(v.km3));
   // a magnifier for the smallest balls, ten times closer
   const Z = 10, mx = 482, mR = 80, my = floor - mR - 8;
   const small = d.filter((v) => r(v.km3) <= 10);
@@ -37,11 +40,11 @@ const render: ChartRender = (ctx) => {
   g.append("text").attr("class", "lab").attr("x", mx).attr("y", my - mR - 8).attr("text-anchor", "middle").style("font-size", "11px").style("font-weight", 700).text(`the smallest, ${Z}× closer`);
   const mlab = g.append("g").selectAll("g").data(small).join("g").attr("transform", (v, i) => `translate(${mx - 24 + r(v.km3) * Z + 6},${mfloor - 2 * r(v.km3) * Z + 10 + i * 4})`);
   mlab.append("text").attr("class", "lab").style("font-size", "10.5px").style("font-weight", 700).style("paint-order", "stroke").style("stroke", "var(--hl)").style("stroke-width", "3px").text((v) => v.level);
-  mlab.append("text").attr("class", "v").attr("y", 12).style("font-size", "10px").style("paint-order", "stroke").style("stroke", "var(--hl)").style("stroke-width", "3px").text((v) => `${nf(Math.round(diam(v.km3)))} km`);
+  mlab.append("text").attr("class", "v").attr("y", 12).style("font-size", "10px").style("paint-order", "stroke").style("stroke", "var(--hl)").style("stroke-width", "3px").text((v) => (lenUnit ? `${nf(Math.round(diam(v.km3)))} ${lenUnit}` : f.short(v.km3)));
   // a dashed pointer from the magnifier to where the small balls sit
   g.append("path").attr("d", `M${cx + 4},${floor - 6}C${cx + 120},${floor + 4} ${mx - mR - 40},${floor} ${mx - mR + 4},${my + 30}`).style("fill", "none").style("stroke", "var(--muted)").attr("stroke-dasharray", "2 4");
 
-  const info = (v: Row) => ({ label: v.level, value: `${nf(v.km3)} km³`, note: `a ball ${nf(Math.round(diam(v.km3)))} km wide · ${((v.km3 / d[0].km3) * 100).toPrecision(2)}% of all water` });
+  const info = (v: Row) => ({ label: v.level, value: f(v.km3), note: v === d[0] ? (lenUnit ? wide(v.km3) : undefined) : `${lenUnit ? wide(v.km3) + " · " : ""}1/${nf(Math.round(d[0].km3 / v.km3))} of ${d[0].level.charAt(0).toLowerCase() + d[0].level.slice(1)}` });
   bind(ctx, C, info, (v) => d.indexOf(v));
   bind(ctx, M, info, (v) => d.indexOf(v));
   ctx.play(d.length, (i) => { C.style("opacity", (_v, j) => (j === i ? 1 : 0.3)); M.style("opacity", (v) => (d.indexOf(v) === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((v) => v.level));
