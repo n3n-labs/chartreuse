@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX } from "../../../lib/kit";
+import { bind, axisX, num } from "../../../lib/kit";
 
 type Row = { country: string; value: number };
 type Data = { year: number; countries: Row[] };
@@ -9,11 +9,15 @@ const rng = (s: number) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ M
 
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data, rand = rng(23);
-  const lo = 2 * Math.floor(d3.min(D.countries, (c) => c.value)! / 2), hi = 2 * Math.ceil((d3.max(D.countries, (c) => c.value)! + 0.01) / 2);
-  const n = (hi - lo) / 2, rows = n - 1;                      // n bins of two years; n-1 rows of pegs
+  const f = num(ctx, "value");
+  // bins of a round width giving about 17 bins across the data (two years for the example)
+  const vmin = d3.min(D.countries, (c) => c.value)!, vmax = d3.max(D.countries, (c) => c.value)!;
+  const st = d3.tickStep(vmin, vmax, 17) || 1, lo = st * Math.floor(vmin / st), hi = st * Math.ceil((vmax + st * 0.005) / st);
+  const n = Math.max(2, Math.round((hi - lo) / st)), rows = n - 1; // n bins; n-1 rows of pegs
+  const edge = (b: number) => lo + b * st, binLab = (b: number) => `${f.short(edge(b))}–${f.short(edge(b + 1))}`;
   const W = 600, H = 470, x0 = 40, bw = (W - 2 * x0) / n, cx = x0 + (n / 2) * bw, py0 = 30, dy = 14, binTop = py0 + rows * dy + 14, floor = 404, r = 3.3;
   const g = ctx.svg(W, H);
-  const binOf = (v: number) => Math.min(n - 1, Math.floor((v - lo) / 2));
+  const binOf = (v: number) => Math.max(0, Math.min(n - 1, Math.floor((v - lo) / st)));
   const x = d3.scaleLinear().domain([lo, hi]).range([x0, W - x0]);
 
   // a random drop order; each ball's path makes exactly as many right turns as its bin needs
@@ -28,29 +32,29 @@ const render: ChartRender = (ctx) => {
   for (let j = 0; j < rows; j++) for (let m = 0; m <= j; m++) pegs.append("circle").attr("cx", cx + (m - j / 2) * bw).attr("cy", py0 + j * dy).attr("r", 2.2).style("fill", "var(--muted)").style("opacity", 0.45);
   d3.range(n + 1).forEach((i) => g.append("line").attr("x1", x0 + i * bw).attr("x2", x0 + i * bw).attr("y1", binTop).attr("y2", floor).style("stroke", "var(--line)").attr("stroke-width", 1.5));
   g.append("line").attr("x1", x0).attr("x2", W - x0).attr("y1", floor + 1).attr("y2", floor + 1).style("stroke", "var(--muted)").attr("stroke-width", 2);
-  axisX(g, x, floor + 6, 8, (v) => `${v}`);
-  g.append("text").attr("class", "lab").attr("x", W - x0).attr("y", floor + 40).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text("years of life expected at birth");
+  axisX(g, x, floor + 6, 8, (v) => f.short(v));
+  g.append("text").attr("class", "lab").attr("x", W - x0).attr("y", floor + 40).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text((f.field as { description?: string } | undefined)?.description ?? f.word);
 
   // the median, a dashed line through the bins
   const med = d3.median(D.countries, (c) => c.value)!;
   g.append("line").attr("x1", x(med)).attr("x2", x(med)).attr("y1", binTop - 8).attr("y2", floor).style("stroke", "var(--fg)").attr("stroke-dasharray", "3 3").style("opacity", 0.6);
-  g.append("text").attr("class", "v").attr("x", x(med) + 5).attr("y", binTop - 2).style("font-size", "11px").text(`median ${med.toFixed(1)}`);
+  g.append("text").attr("class", "v").attr("x", x(med) + 5).attr("y", binTop - 2).style("font-size", "11px").text(`median ${f.short(med)}`);
 
   // the extremes, named
   const lowest = d3.least(D.countries, (c) => c.value)!, highest = d3.greatest(D.countries, (c) => c.value)!;
-  g.append("text").attr("class", "lab").attr("x", x0).attr("y", floor + 40).style("font-size", "11px").text(`Lowest: ${lowest.country} ${lowest.value}`);
-  g.append("text").attr("class", "lab").attr("x", x0).attr("y", floor + 55).style("font-size", "11px").text(`Highest: ${highest.country} ${highest.value}`);
+  g.append("text").attr("class", "lab").attr("x", x0).attr("y", floor + 40).style("font-size", "11px").text(`Lowest: ${lowest.country} ${f.short(lowest.value)}`);
+  g.append("text").attr("class", "lab").attr("x", x0).attr("y", floor + 55).style("font-size", "11px").text(`Highest: ${highest.country} ${f.short(highest.value)}`);
 
   // bins as hover targets
   const binData = d3.range(n).map((b) => ({ b, list: D.countries.filter((c) => binOf(c.value) === b) }));
   const hit = g.append("g").selectAll("rect").data(binData).join("rect").attr("x", (d) => x0 + d.b * bw).attr("y", binTop).attr("width", bw).attr("height", floor - binTop).style("fill", "transparent");
-  bind(ctx, hit, (d) => ({ label: `${lo + d.b * 2}–${lo + d.b * 2 + 2} years`, value: `${d.list.length} ${d.list.length === 1 ? "country" : "countries"}`, note: d.list.slice(0, 4).map((c) => c.country).join(", ") + (d.list.length > 4 ? "…" : "") }), (d) => d.b);
+  bind(ctx, hit, (d) => ({ label: `${binLab(d.b)}${f.word ? " " + f.word : ""}`, value: `${d.list.length} ${d.list.length === 1 ? "country" : "countries"}`, note: d.list.slice(0, 4).map((c) => c.country).join(", ") + (d.list.length > 4 ? "…" : "") }), (d) => d.b);
 
   const dots = g.append("g").selectAll("circle").data(balls).join("circle").attr("cx", (b) => b.fx).attr("cy", (b) => b.fy).attr("r", r - 0.2).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 0.6);
-  bind(ctx, dots, (b: Ball) => ({ label: b.country, value: `${b.value} years`, note: `${D.year}` }), (b) => b.b);
+  bind(ctx, dots, (b: Ball) => ({ label: b.country, value: f(b.value), note: `${D.year}` }), (b) => b.b);
   const nodes = dots.nodes() as SVGCircleElement[];
 
-  ctx.play(n, (i) => { dots.style("opacity", (b) => (b.b === i ? 1 : 0.18)); const d = binData[i]; ctx.detail({ label: `${lo + i * 2}–${lo + i * 2 + 2} years`, value: `${d.list.length} countries`, note: d.list.map((c) => c.country).slice(0, 6).join(", ") }); ctx.sound.pop(i); }, binData.map((d) => `${lo + d.b * 2}–${lo + d.b * 2 + 2}`));
+  ctx.play(n, (i) => { dots.style("opacity", (b) => (b.b === i ? 1 : 0.18)); const d = binData[i]; ctx.detail({ label: `${binLab(i)}${f.word ? " " + f.word : ""}`, value: `${d.list.length} countries`, note: d.list.map((c) => c.country).slice(0, 6).join(", ") }); ctx.sound.pop(i); }, binData.map((d) => binLab(d.b)));
 
   // the drop: each ball bounces down the pegs on its own path, then falls onto its pile
   let raf = 0;
