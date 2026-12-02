@@ -84,7 +84,7 @@ export function Studio() {
     setSiteLook({ preset: PRESETS.includes(look.theme) ? look.theme : "iroshizuku", tone: look.tone, paper: look.paper === "own" ? "" : look.paper, pattern: look.pattern === "page-dots" ? "card-dots" : look.pattern });
     document.documentElement.dataset.theme = look.mode;
   }, [look.theme, look.tone, look.paper, look.pattern, look.mode]);
-  useEffect(() => { warp.set(look.motion.speed); }, [look.motion.speed]);
+  useEffect(() => { warp.set(look.motion.speed); (window as any).__crSoundSpeed = look.motion.speed; return () => { (window as any).__crSoundSpeed = 1; }; }, [look.motion.speed]); // sounds throttle in real time at any speed
 
   // keyboard: undo / redo (not while typing in a field)
   useEffect(() => { const on = (e: KeyboardEvent) => { if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "z") return;
@@ -184,7 +184,7 @@ export function Studio() {
           </Group>
 
           <Group title="Motion and sound" onReset={() => reset("motion")}>
-            <Slider id="speed" label="Speed" unit="×" min={0.25} max={4} step={0.05} value={look.motion.speed} onChange={(v) => edit((l) => { l.motion.speed = v ?? 1; }, "speed")} />
+            <Slider id="speed" label="Speed" unit="×" min={0.25} max={3} step={0.05} marks={[0.5, 1, 1.5, 2]} value={look.motion.speed} onChange={(v) => edit((l) => { l.motion.speed = v ?? 1; }, "speed")} />
             <Toggle label="Sound in the video" on={look.motion.sound} set={(v) => { edit((l) => { l.motion.sound = v; }); sound.on = v; }} />
             <div className="st-row st-inline">
               <Select id="sset" label="Sound set" value={look.motion.soundTheme} options={SOUND_THEMES.map((s) => [s, s === "auto" ? "Auto (tone)" : s[0].toUpperCase() + s.slice(1)])} onChange={(v) => edit((l) => { l.motion.soundTheme = v as Look["motion"]["soundTheme"]; })} />
@@ -271,7 +271,7 @@ function Group({ title, onReset, resetLabel = "Reset", children }: { title: stri
     </section>
   );
 }
-function Slider({ id, label, unit, min, max, step, value, auto, onChange }: { id: string; label: string; unit: string; min: number; max: number; step: number; value: number | null; auto?: number; onChange: (v: number | null) => void }) {
+function Slider({ id, label, unit, min, max, step, value, auto, marks, onChange }: { id: string; label: string; unit: string; min: number; max: number; step: number; value: number | null; auto?: number; marks?: number[]; onChange: (v: number | null) => void }) {
   const shown = value ?? auto ?? min;
   const [txt, setTxt] = useState(value == null ? "" : String(value));
   useEffect(() => { setTxt(value == null ? "" : String(value)); }, [value]);
@@ -279,7 +279,8 @@ function Slider({ id, label, unit, min, max, step, value, auto, onChange }: { id
   return (
     <div className="st-row st-slider">
       <label htmlFor={id}>{label}{value == null && auto != null ? <span className="st-auto"> auto</span> : null}</label>
-      <input id={id} type="range" min={min} max={max} step={step} value={shown} aria-valuetext={`${shown}${unit === "×" ? " times" : ` ${unit}`}${value == null && auto != null ? ", automatic" : ""}`} onChange={(e) => onChange(+e.target.value)} />
+      <input id={id} type="range" min={min} max={max} step={step} value={shown} list={marks ? `${id}-marks` : undefined} aria-valuetext={`${shown}${unit === "×" ? " times" : ` ${unit}`}${value == null && auto != null ? ", automatic" : ""}`} onChange={(e) => onChange(+e.target.value)} />
+      {marks && <datalist id={`${id}-marks`}>{marks.map((m) => <option key={m} value={m} label={`${m}×`} />)}</datalist>}
       <span className="st-num"><input type="number" min={min} max={max} step={step} value={txt} placeholder={auto != null ? String(auto) : undefined} aria-label={`${label} in ${unit === "×" ? "times its own size" : unit}${auto != null ? " (empty for automatic)" : ""}`}
         onChange={(e) => take(e.target.value)} onBlur={() => setTxt(value == null ? "" : String(value))} /><span aria-hidden="true">{unit}</span></span>
     </div>

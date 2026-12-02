@@ -15,9 +15,9 @@ export const hasSynth = (lib) => existsSync(join(lib, "soundsynth.ts")) && exist
 // appended to the page bundle's entry: exposes the offline renderer
 export const synthEntry = (lib) => `
 import { renderTrack as __crRenderTrack, wav as __crWav } from ${JSON.stringify(join(lib, "soundsynth"))};
-window.__crSoundTrack = async (seconds, shift) => {
+window.__crSoundTrack = async (seconds, shift, speed = 1) => {
   const events = (window.__crSoundLog || []).slice();
-  const b = await __crRenderTrack(events, seconds, { sampleRate: 48000, shift });
+  const b = await __crRenderTrack(events, seconds, { sampleRate: 48000, shift, speed });
   const bytes = __crWav(b); let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
   const roles = {}; events.forEach((e) => { roles[e.role] = (roles[e.role] || 0) + 1; });
   return { wav: btoa(s), count: events.length, roles, first: events.length ? events[0].t : null, events };
@@ -48,10 +48,10 @@ export function typicalPeak(wavBytes) {
 }
 
 // page → WAV → levelled AAC muxed with the silent video. Returns what it did, for the summary line.
-export async function addSoundTrack({ page, bin, video, out, dir, frames, fps, step }) {
+export async function addSoundTrack({ page, bin, video, out, dir, frames, fps, step, speed = 1 }) {
   const seconds = frames / fps;
   // a frame is captured after the clock moved one step, so a sound at clock time t shows at video time t - step
-  const r = await page.evaluate(([s, sh]) => window.__crSoundTrack(s, sh), [seconds, -step]);
+  const r = await page.evaluate(([s, sh, sp]) => window.__crSoundTrack(s, sh, sp), [seconds, -step, speed]);
   const bytes = Buffer.from(r.wav, "base64"), wavFile = join(dir, "sound.wav"); writeFileSync(wavFile, bytes);
   if (process.env.CHARTREUSE_SOUND_EVENTS) writeFileSync(process.env.CHARTREUSE_SOUND_EVENTS, JSON.stringify(r.events)); // debugging: the recorded events
   const m = await loudness(bin, wavFile), typ = typicalPeak(bytes) ?? -99;

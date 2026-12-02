@@ -41,7 +41,7 @@ Every key is optional: a missing key takes its default, so a look file usually h
     "watermark": true           // the Studio's preview of the "Made with Chartreuse" mark (free renders have it, Pro are clean)
   },
   "motion": {
-    "speed": 1,                 // 0.25-4: chart time against video time (2 = twice as fast)
+    "speed": 1,                 // 0.25-3: chart time against video time (2 = twice as fast, half as long); sounds follow it
     "sound": false,             // a sound track in the video
     "soundTheme": "auto"        // auto (follows the tone) | soft | bold | quiet
   },

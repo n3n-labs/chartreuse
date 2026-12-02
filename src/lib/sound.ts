@@ -1,5 +1,5 @@
 import type { Sound } from "./types";
-import { LEGACY, Throttle, bus, clamp01, resolveTheme, voice, type Role, type SoundTheme, type Where } from "./soundsynth";
+import { LEGACY, Throttle, bus, clamp01, resolveTheme, voice, whereOf, type Role, type SoundTheme, type Where } from "./soundsynth";
 
 // Synthesised in the browser (Web Audio): no files. Off until the viewer turns it on (browsers block sound before a tap).
 // Charts call roles (appear, highlight, step, land, reveal, done, tap, roll) or the old names (whoosh, pop, tick, plink, chime), which
@@ -24,15 +24,23 @@ export function soundTheme(): SoundTheme {
   cached = { at: now, theme }; return theme;
 }
 const throttle = new Throttle();
+// set by the Studio (and `chartreuse render`) from a look: how fast chart time runs, and a sound picked per role
+const W = () => (typeof window !== "undefined" ? (window as any) : {});
+let beat = 0; // steps alternate tick and tock
 function emit(role: Role, args: unknown[] = []) {
-  const now = performance.now(), theme = soundTheme();
-  if (!throttle.allow(role, theme, now, args)) return;
-  const log = typeof window !== "undefined" ? (window as any).__crSoundLog : null;
-  if (Array.isArray(log)) log.push({ t: now, role, theme, args });
+  const now = performance.now(), theme = soundTheme(), w = W(), speed = +w.__crSoundSpeed || 1;
+  if (!throttle.allow(role, theme, now, args, speed)) return;
+  if (role === "step") args = [...args.filter((a) => !(a && typeof a === "object")), { ...whereOf(args), tock: beat++ % 2 === 1 }];
+  const pick: string | undefined = w.__crSoundPick?.[role] || undefined;
+  const log = w.__crSoundLog;
+  if (Array.isArray(log)) log.push(pick ? { t: now, role, theme, args, pick } : { t: now, role, theme, args });
   if (!state.on || role === "speak") return; const c = ac(); if (!c || !out) return;
-  voice(c, out, c.currentTime + 0.005, theme, role, args);
+  voice(c, out, c.currentTime + 0.005, theme, role, args, pick);
 }
 // play one role in a given set, now, whether sound is on or not (the /design page's demo buttons: a press is a request)
+export function previewPick(pick: string, role: Role, theme: SoundTheme) {
+  const c = ac(); if (!c || !out) return; c.resume?.(); voice(c, out, c.currentTime + 0.01, theme, role, role === "land" ? [0.7, { x: 0.5 }] : [], pick);
+}
 export function previewSound(role: Role, theme: SoundTheme, ...args: unknown[]) {
   const c = ac(); if (!c || !out) return; c.resume?.(); voice(c, out, c.currentTime + 0.01, theme, role, args);
 }

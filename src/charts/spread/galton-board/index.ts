@@ -50,7 +50,7 @@ const render: ChartRender = (ctx) => {
   bind(ctx, dots, (b: Ball) => ({ label: b.country, value: `${b.value} years`, note: `${D.year}` }), (b) => b.b);
   const nodes = dots.nodes() as SVGCircleElement[];
 
-  ctx.play(n, (i) => { dots.style("opacity", (b) => (b.b === i ? 1 : 0.18)); const d = binData[i]; ctx.detail({ label: `${lo + i * 2}–${lo + i * 2 + 2} years`, value: `${d.list.length} countries`, note: d.list.map((c) => c.country).slice(0, 6).join(", ") }); ctx.sound.pop(i); }, binData.map((d) => `${lo + d.b * 2}–${lo + d.b * 2 + 2}`));
+  ctx.play(n, (i) => { dots.style("opacity", (b) => (b.b === i ? 1 : 0.18)); const d = binData[i]; ctx.detail({ label: `${lo + i * 2}–${lo + i * 2 + 2} years`, value: `${d.list.length} countries`, note: d.list.map((c) => c.country).slice(0, 6).join(", ") }); }, binData.map((d) => `${lo + d.b * 2}–${lo + d.b * 2 + 2}`));
 
   // the drop: each ball bounces down the pegs on its own path, then falls onto its pile
   let raf = 0;
