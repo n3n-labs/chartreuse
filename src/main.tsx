@@ -7,6 +7,7 @@ import { Browse } from "./pages/Browse";
 import { ChartPage } from "./pages/ChartPage";
 import { QA } from "./pages/QA";
 import { Pricing } from "./pages/Pricing";
+import { Static } from "./pages/Static";
 import { sound, onSound } from "./lib/sound";
 import { CHARTS } from "./lib/registry";
 
@@ -37,8 +38,11 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/charts/:id" element={<ChartPage />} />
         <Route path="/qa" element={<QA />} />
         <Route path="/pricing" element={<Pricing />} />
+        <Route path="/for/*" element={<Static />} />
+        <Route path="/guides/*" element={<Static />} />
+        <Route path="/compare" element={<Static />} />
       </Routes>
-      <footer className="foot wrap">Chartreuse · charts with motion and sound, for people and agents · colours: Iroshizuku inks · every example uses real public data with its source · <a href="/llms.txt">llms.txt</a> · <a href="/catalog.json">catalog.json</a></footer>
+      <footer className="foot wrap">Chartreuse · charts with motion and sound, for people and agents · colours: Iroshizuku inks · every example uses real public data with its source · <a href="/guides/animated-charts-for-video/">Animated charts for video</a> · <a href="/compare/">Compare</a> · <a href="/llms.txt">llms.txt</a> · <a href="/catalog.json">catalog.json</a></footer>
     </BrowserRouter>
   </StrictMode>,
 );
