@@ -70,6 +70,13 @@ export type ChartRender = (ctx: Ctx) => Cleanup;
 
 export type Sound = {
   on: boolean;
+  // roles (src/lib/soundsynth.ts): use these in new charts; the names below map onto them
+  appear: () => void;            // a chart or a group of marks comes in
+  highlight: (i?: number) => void; // a mark is picked or hovered (i picks the note)
+  step: () => void;              // one step of Play, a slider, a count-in
+  land: (intensity?: number) => void; // something lands or collides (0..1: impact speed sets pitch and loudness)
+  reveal: () => void;            // a hidden layer or an answer is shown
+  done: () => void;              // the motion finished, or a toggle was set
   pop: (i?: number) => void;     // hover a mark
   tick: () => void;              // a slider or a step
   chime: () => void;             // a toggle, a reveal
