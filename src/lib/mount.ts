@@ -9,9 +9,12 @@ import { makeCtx } from "./ctx";
 import { sound } from "./sound";
 import type { ChartMeta, ChartRender, Detail } from "./types";
 
-export type MountOptions = { meta: ChartMeta; data: unknown; title?: boolean };
+// autoplay (used by `chartreuse render`): step through the chart's Play steps by themselves, once, every `every` ms, starting
+// when `after` resolves (default: straight away); `onDone` runs after the last step. Charts without steps ignore it.
+export type Autoplay = { after?: () => Promise<unknown>; every?: number; onDone?: () => void };
+export type MountOptions = { meta: ChartMeta; data: unknown; title?: boolean; autoplay?: boolean | Autoplay };
 
-export function mount(el: HTMLElement, render: ChartRender, { meta, data, title = true }: MountOptions): () => void {
+export function mount(el: HTMLElement, render: ChartRender, { meta, data, title = true, autoplay }: MountOptions): () => void {
   el.innerHTML = ""; el.classList.add("cr-frame");
   const h = (tag: string, cls: string, text = "") => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
   if (title) { const head = h("header", "cr-head"); head.append(h("h3", "cr-title", meta.title), h("p", "cr-sub", meta.howToRead)); el.append(head); }
@@ -31,6 +34,9 @@ export function mount(el: HTMLElement, render: ChartRender, { meta, data, title 
       timer = window.setInterval(() => (step + 1 >= p.steps ? stop() : go(step + 1)), 700); };
     range.oninput = () => go(+range.value);
     bar.append(btn, range, out);
+    if (autoplay) { const a: Autoplay = autoplay === true ? {} : autoplay;
+      el.dataset.steps = String(p.steps);
+      Promise.resolve(a.after?.()).then(() => { go(0); timer = window.setInterval(() => { if (step + 1 >= p.steps) { stop(); a.onDone?.(); } else go(step + 1); }, a.every ?? 700); }); }
   };
   el.append(viz, ctl, detail, bar);
   let cleanup: void | (() => void);
