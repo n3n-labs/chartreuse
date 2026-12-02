@@ -51,7 +51,7 @@ server.tool("get_code", "A chart's source to drop into a project (shadcn registr
   { id: z.string() }, async ({ id }) => { const m = await manifest(id); if (!m) return text(`No chart "${id}".`);
     if (m.tier !== "pro") return text(await registryItem(id));
     const tok = process.env.GITHUB_TOKEN, repo = process.env.CHARTREUSE_PRO_REPO || "neha-nupoor/chartreuse-pro";
-    const alt = (await allManifests()).filter((c) => c.family === m.family && c.tier === "free").slice(0, 5).map((c) => c.id);
+    const alt = search(m.summary, (await allManifests()).filter((c) => c.family === m.family && c.tier === "free")).slice(0, 3).map((h) => h.meta.id); // closest free forms first
     const offer = `"${id}" is a Pro chart ($49 once, ${SITE}/pricing; MIT once bought). Its page, use/avoid lists and example data are open (get_chart, get_example_data). Without Pro, use a free chart of the same data type: ${alt.join(", ")} (get_code on one of them, or suggest_charts).`;
     if (!tok) return text(offer);
     const r = await fetch(`https://api.github.com/repos/${repo}/contents/r/${id}.json`, { headers: { authorization: `Bearer ${tok}`, accept: "application/vnd.github.raw+json", "user-agent": "chartreuse-mcp" } });
