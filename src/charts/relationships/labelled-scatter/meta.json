@@ -20,7 +20,7 @@
   "motion": "Dots pop in one by one and their names fade in after; leader lines appear last, only where a name had to move away from its dot.",
   "sound": "A chime once every name is placed; a pop on hover pitched by the size of the gap.",
   "tags": ["labelled scatter", "label placement", "annotation", "collision avoidance", "height", "people", "health"],
-  "mobile": "desktop", "mobileNote": "26 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Average height of men; average height of women", "publisher": "Our World in Data (NCD Risk Factor Collaboration, NCD-RisC)", "url": "https://ourworldindata.org/grapher/average-height-of-men", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Heights are modelled estimates for people who turned 18 in 2014. The smallest gap is East Timor's (8.6 cm); the largest is Argentina's (15.4 cm)."
 }

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num, fillRow } from "../../../lib/kit";
 
 type Data = { total: number; sets: { name: string; size: number }[]; combos: { sets: string[]; count: number }[] };
 
@@ -19,6 +19,30 @@ const render: ChartRender = (ctx) => {
   }
   const combos = [...merged.values()].sort((a, b) => b.count - a.count).slice(0, 12);
   const sizes = setNames.map((n) => d3.sum([...merged.values()].filter((c) => c.sets.includes(n)), (c) => c.count));
+  const multi0 = (c: { sets: string[] }) => c.sets.length > 1, nMulti0 = d3.sum([...merged.values()].filter(multi0), (c) => c.count);
+  const info0 = (c: { sets: string[]; count: number }) => ({ label: c.sets.join(" + "), value: f(c.count), note: c.sets.length > 1 ? `in ${c.sets.length} sets at once` : "in this set alone" });
+  if (ctx.width < 520) {
+    // phones (docs/mobile.md): turned on its side. One row per mix: its dots under the set names, then a bar to the right
+    const W = 340, cs = 22, cx = (k: number) => 8 + k * cs + cs / 2, top = 64 + 112, bx = 8 + setNames.length * cs + 10;
+    const rh = fillRow(ctx, W, combos.length, top + 10, 26, 40), H = top + combos.length * rh + 10, g = ctx.svg(W, H), ry = (i: number) => top + i * rh + rh / 2;
+    g.append("text").attr("class", "big").attr("x", 0).attr("y", 26).style("font-size", "28px").text(f.short(nMulti0));
+    g.append("text").attr("x", 0).attr("y", 46).style("font-size", "11px").text(`${what} in`);
+    g.append("text").attr("x", 0).attr("y", 60).style("font-size", "11px").style("fill", ctx.ink(0)).style("font-weight", 600).text("two or more sets");
+    const hd = g.append("g").selectAll("text").data(setNames).join("text").attr("class", "lab").attr("transform", (_s, k) => `translate(${cx(k) + 4},${top - 8}) rotate(-90)`).style("font-size", "11px").text((s) => s);
+    bind(ctx, hd, (s) => ({ label: s, value: f(sizes[setNames.indexOf(s)]), note: `of ${f(D.total)} in all` }), (s) => setNames.indexOf(s));
+    g.append("text").attr("x", bx).attr("y", top - 8).style("font-size", "11px").text(`${what} in exactly this mix`);
+    const x = d3.scaleLinear().domain([0, combos[0].count]).range([0, W - bx - 44]);
+    g.append("g").selectAll("rect").data(combos).join("rect").attr("x", 2).attr("width", W - 4).attr("y", (_c, i) => ry(i) - rh / 2 + 1).attr("height", rh - 2).attr("rx", 4).style("fill", (_c, i) => (i % 2 ? "none" : "var(--hl)"));
+    const row = g.append("g").selectAll("g").data(combos).join("g").attr("transform", (_c, i) => `translate(0,${ry(i)})`);
+    row.append("line").attr("x1", (c) => cx(setNames.indexOf(c.sets[0]))).attr("x2", (c) => cx(setNames.indexOf(c.sets[c.sets.length - 1]))).style("stroke", ctx.ink(0)).attr("stroke-width", 3);
+    row.each(function (c) { d3.select(this).selectAll("circle").data(setNames).join("circle").attr("cx", (_s, k) => cx(k)).attr("r", 6).style("fill", (s) => (c.sets.includes(s) ? (multi0(c) ? ctx.ink(0) : "var(--fg)") : "var(--grid)")); });
+    const bar = row.append("rect").attr("x", bx).attr("y", -Math.min(9, rh * 0.32)).attr("height", Math.min(18, rh * 0.64)).attr("rx", 3).attr("width", (c) => x(c.count)).style("fill", (c) => (multi0(c) ? ctx.ink(0) : ctx.rest));
+    row.append("text").attr("class", "v").attr("x", (c) => bx + x(c.count) + 4).attr("y", 4).style("font-size", "11px").text((c) => f.short(c.count));
+    bind(ctx, row, info0, (c) => c.sets.length);
+    ctx.play(combos.length, (i) => { row.style("opacity", (_c, j) => (j === i ? 1 : 0.2)); ctx.detail(info0(combos[i])); }, combos.map((c) => c.sets.join(" + ")));
+    ctx.onEnter(() => { bar.attr("width", 0).transition().duration(dur(ctx, 700)).delay((_c, i) => i * 60).ease(d3.easeCubicOut).attr("width", (c) => x(c.count)); combos.forEach((_c, i) => d3.timeout(() => ctx.sound.tick(), dur(ctx, i * 60))); });
+    return;
+  }
   const W = 600, L = 196, T = 44, BH = 190, R = 22, H = T + BH + 14 + setNames.length * R + 16, g = ctx.svg(W, H);
   const cw = (W - L - 6) / combos.length, cx = (i: number) => L + i * cw + cw / 2;
   const y = d3.scaleLinear().domain([0, combos[0].count]).nice().range([T + BH, T]);

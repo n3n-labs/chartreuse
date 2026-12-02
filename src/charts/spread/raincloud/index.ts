@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, domainFor } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, fillRow } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; years: number };
 type Data = { year: number; rows: Row[] };
@@ -18,15 +18,16 @@ const render: ChartRender = (ctx) => {
     const v = rows.filter((r) => r.continent === c).sort((a, b) => a.years - b.years), s = v.map((r) => r.years);
     return { c, ci, v, med: d3.median(s)!, q1: d3.quantile(s, 0.25)!, q3: d3.quantile(s, 0.75)!, dens: kde(s, grid, bw) };
   }).sort((a, b) => b.med - a.med);
-  const W = 600, L = 112, R = 18, T = 20, band = 76, H = T + G0.length * band + 26, g = ctx.svg(W, H), rnd = rng(5);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, each continent's name and median above its cloud, full width
+  const W = narrow ? 340 : 600, L = narrow ? 8 : 112, R = narrow ? 10 : 18, T = narrow ? 24 : 20, band = narrow ? fillRow(ctx, 340, G0.length, 50, 92, 130) : 76, H = T + G0.length * band + 26, g = ctx.svg(W, H), rnd = rng(5);
   const x = d3.scaleLinear().domain(dom).range([L, W - R]);
-  const h = d3.scaleLinear().domain([0, d3.max(G0, (d) => d3.max(d.dens, (p) => p[1]))!]).range([0, 34]);
+  const h = d3.scaleLinear().domain([0, d3.max(G0, (d) => d3.max(d.dens, (p) => p[1]))!]).range([0, narrow ? 30 : 34]);
   axisX(g, x, H - 18, 8, (v) => f.short(v));
   // the field's own description (from meta) names the axis
   g.append("text").attr("class", "lab").attr("x", W - R).attr("y", 10).attr("text-anchor", "end").style("font-size", "10px").text((f.field as { description?: string } | undefined)?.description ?? String(year));
-  const G = g.selectAll("g.c").data(G0).join("g").attr("class", "c").attr("transform", (_d, i) => `translate(0,${T + i * band + 40})`);
-  G.append("text").attr("class", "lab").attr("y", -4).style("font-weight", 600).text((d) => d.c);
-  G.append("text").attr("class", "v").attr("y", 10).style("font-size", "10px").style("fill", "var(--muted)").text((d) => `median ${f.short(d.med)}`);
+  const G = g.selectAll("g.c").data(G0).join("g").attr("class", "c").attr("transform", (_d, i) => `translate(0,${T + i * band + (narrow ? 54 : 40)})`);
+  G.append("text").attr("class", "lab").attr("y", narrow ? -38 : -4).style("font-weight", 600).text((d) => d.c);
+  G.append("text").attr("class", "v").attr("x", narrow ? W - R : 0).attr("y", narrow ? -38 : 10).attr("text-anchor", narrow ? "end" : "start").style("font-size", "10px").style("fill", "var(--muted)").text((d) => `median ${f.short(d.med)}`);
   // the cloud: half a violin above the line
   const cloudD = (k: number) => (d: (typeof G0)[number]) => d3.area<[number, number]>().curve(d3.curveBasis).x((p) => x(p[0])).y0(0).y1((p) => -h(p[1]) * k)(d.dens.filter((p) => p[0] >= dom[0] && p[0] <= dom[1]))!;
   const cloud = G.append("path").attr("d", cloudD(1)).style("fill", (d) => ctx.ink(d.ci)).style("fill-opacity", 0.55).style("stroke", (d) => ctx.ink(d.ci)).attr("stroke-width", 1.2);

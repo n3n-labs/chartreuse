@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor, hint } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
 
 type Row = { country: string; men: number; women: number; year: number };
 type Lab = { r: Row; px: number; py: number; x: number; y: number; w: number; h: number };
@@ -34,7 +34,8 @@ function relax(labs: Lab[], dots: { x: number; y: number }[], fixed: { x: number
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
-  const W = 600, H = 520, M = { t: 26, r: 12, b: 40, l: 40 }, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing that fills the height it is given
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 540) : 520, M = { t: 26, r: 12, b: 40, l: 40 }, g = ctx.svg(W, H);
   const fx = num(ctx, "women"), fy = num(ctx, "men");
   const x = d3.scaleLinear().domain(domainFor(ctx, d.map((r) => r.women), "women", { zero: false })).range([M.l, W - M.r]);
   const y = d3.scaleLinear().domain(domainFor(ctx, d.map((r) => r.men), "men", { zero: false })).range([H - M.b, M.t]);
@@ -43,9 +44,9 @@ const render: ChartRender = (ctx) => {
   g.append("g").selectAll("text").data(x.ticks(6)).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", H - M.b + 16).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => fx.short(v));
   // axis names from the fields' descriptions (arrows apart, so the words are the meta's own)
   g.append("text").attr("x", W - M.r).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text("→");
-  g.append("text").attr("x", W - M.r - 14).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text((fx.field as { description?: string } | undefined)?.description || "women");
+  g.append("text").attr("x", W - M.r - 14).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text(((fx.field as { description?: string } | undefined)?.description || "women").split(narrow ? ", " : "|")[0]);
   g.append("text").attr("x", 6).attr("y", 12).style("font-size", "11px").text("↑");
-  g.append("text").attr("x", 18).attr("y", 12).style("font-size", "11px").text((fy.field as { description?: string } | undefined)?.description || "men");
+  g.append("text").attr("x", 18).attr("y", 12).style("font-size", "11px").text(((fy.field as { description?: string } | undefined)?.description || "men").split(narrow ? ", " : "|")[0]);
   const gapOf = (r: Row) => r.men - r.women, ext = d3.extent(d, gapOf) as [number, number];
   // gap guides and colour bands: the meta's hints when they suit this data's unit and range, else from the data (thirds)
   const unitOk = (hint<string>(ctx, "gapUnit") ?? fy.unit) === fy.unit, inGap = (v?: number) => v != null && unitOk && v >= ext[0] && v <= ext[1];
@@ -53,19 +54,22 @@ const render: ChartRender = (ctx) => {
   const [low, high] = inGap(lowH) && inGap(highH) && lowH! < highH! ? [lowH!, highH!] : [d3.quantile(gs, 1 / 3)!, d3.quantile(gs, 2 / 3)!];
   const guides = [hint(ctx, "guideA"), hint(ctx, "guideB")].filter(inGap) as number[];
   const guide = (gap: number) => { const a = Math.max(x.domain()[0], y.domain()[0] - gap), b = Math.min(x.domain()[1], y.domain()[1] - gap); return [a, b]; };
-  const fixed: { x: number; y: number; w: number; h: number }[] = [{ x: M.l, y: M.t, w: 170, h: 46 }];
+  const fixed: { x: number; y: number; w: number; h: number }[] = [narrow ? { x: M.l, y: M.t, w: 190, h: 50 } : { x: M.l, y: M.t, w: 170, h: 46 }];
   guides.forEach((gap, gi) => { const [a, b] = guide(gap); if (!(b > a)) return; fixed.push({ x: x(b) - 4 - 100, y: y(b + gap) + (gi ? -6 : 14) - 10, w: 100, h: 12 });
     g.append("line").attr("x1", x(a)).attr("y1", y(a + gap)).attr("x2", x(b)).attr("y2", y(b + gap)).style("stroke", "var(--muted)").attr("stroke-dasharray", "2 5");
     g.append("text").attr("x", x(b) - 4).attr("y", y(b + gap) + (gi ? -6 : 14)).attr("text-anchor", "end").style("font-size", "10px").text(`men ${fy(gap)} taller`); });
   const col = (r: Row) => (gapOf(r) >= high ? 0 : gapOf(r) <= low ? 2 : 1);
-  const dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.women)).attr("cy", (r) => y(r.men)).attr("r", 4.5).style("fill", (r) => ctx.ink(col(r))).style("stroke", "var(--surface)").attr("stroke-width", 1);
+  const rr = narrow ? 6 : 4.5, dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.women)).attr("cy", (r) => y(r.men)).attr("r", rr).style("fill", (r) => ctx.ink(col(r))).style("stroke", "var(--surface)").attr("stroke-width", 1);
   // labels
-  const labs: Lab[] = d.map((r) => { const w = r.country.length * 6 + 2; return { r, px: x(r.women), py: y(r.men), x: x(r.women) + 6, y: y(r.men) - 6, w, h: 12 }; });
+  // phones: name only the tallest, the shortest and the widest and narrowest gaps; tap any dot for the rest
+  const tall = d.slice().sort((a, b) => b.men + b.women - (a.men + a.women)), byGap = d.slice().sort((a, b) => gapOf(b) - gapOf(a));
+  const named = narrow ? new Set([tall[0], tall[tall.length - 1], byGap[0], byGap[byGap.length - 1]]) : null;
+  const labs: Lab[] = d.filter((r) => !named || named.has(r)).map((r) => { const w = r.country.length * (narrow ? 7.2 : 6) + 2; return { r, px: x(r.women), py: y(r.men), x: x(r.women) + 6, y: y(r.men) - 6, w, h: 12 }; });
   relax(labs, d.map((r) => ({ x: x(r.women), y: y(r.men) })), fixed, { x0: M.l, y0: M.t, x1: W - M.r, y1: H - M.b });
   const far = (l: Lab) => { const cx = Math.max(l.x, Math.min(l.px, l.x + l.w)), cy = Math.max(l.y, Math.min(l.py, l.y + l.h)); return Math.hypot(cx - l.px, cy - l.py) > 7; };
   const leads = g.append("g").selectAll("line").data(labs.filter(far)).join("line").attr("x1", (l) => l.px).attr("y1", (l) => l.py)
     .attr("x2", (l) => Math.max(l.x, Math.min(l.px, l.x + l.w))).attr("y2", (l) => Math.max(l.y, Math.min(l.py, l.y + l.h))).style("stroke", "var(--muted)").attr("stroke-width", 0.7);
-  const txt = g.append("g").selectAll("text").data(labs).join("text").attr("class", "lab").attr("x", (l) => l.x + 1).attr("y", (l) => l.y + l.h - 2).style("font-size", "10.5px").text((l) => l.r.country);
+  const txt = g.append("g").selectAll("text").data(labs).join("text").attr("class", "lab").attr("x", (l) => l.x + 1).attr("y", (l) => l.y + l.h - 2).style("font-size", narrow ? "12px" : "10.5px").style("font-weight", narrow ? 600 : 400).text((l) => l.r.country);
   const info = (r: Row) => ({ label: r.country, value: `men ${fy(r.men)} · women ${fx(r.women)}`, note: `men ${fy(gapOf(r))} ${gapOf(r) >= 0 ? "more" : "less"} (born ${r.year})` });
   bind(ctx, dots, info, col);
   bind(ctx, txt, (l) => info(l.r), (l) => col(l.r));
@@ -77,7 +81,7 @@ const render: ChartRender = (ctx) => {
   ctx.play(order.length, (i) => { const r = order[i]; dots.style("opacity", (k) => (k === r ? 1 : 0.2)); txt.style("opacity", (l) => (l.r === r ? 1 : 0.2)); ctx.detail(info(r)); }, order.map((r) => r.country));
   ctx.detail({ label: "Gap between men and women", value: `${fy.short(ext[0])} to ${fy(ext[1])}`, note: `across these ${d.length} countries` });
   ctx.onEnter(() => {
-    dots.attr("r", 0).transition().duration(dur(ctx, 500)).delay((_r, i) => i * 25).ease(d3.easeBackOut.overshoot(2)).attr("r", 4.5);
+    dots.attr("r", 0).transition().duration(dur(ctx, 500)).delay((_r, i) => i * 25).ease(d3.easeBackOut.overshoot(2)).attr("r", rr);
     txt.style("opacity", 0).transition().delay((_l, i) => dur(ctx, 400) + i * 25).duration(dur(ctx, 300)).style("opacity", 1);
     leads.style("opacity", 0).transition().delay(dur(ctx, 1200)).duration(dur(ctx, 300)).style("opacity", 1);
     d3.timeout(() => ctx.sound.chime(), dur(ctx, 1200));

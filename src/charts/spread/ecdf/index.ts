@@ -1,13 +1,14 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, gridY, dur, num, domainFor, hint } from "../../../lib/kit";
+import { bind, axisX, gridY, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
 
 type Row = { year: number; country: string; share: number };
 type Data = { years: number[]; rows: Row[] };
 
 const render: ChartRender = (ctx) => {
   const { years, rows } = ctx.data as Data;
-  const W = 600, H = 340, L = 44, R = 60, T = 24, B = 30, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing that fills the height it is given
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 380) : 340, L = 44, R = narrow ? 46 : 60, T = 24, B = 30, g = ctx.svg(W, H);
   const f = num(ctx, "share"), dom = domainFor(ctx, rows.map((r) => r.share), "share", { whole: true });
   const x = d3.scaleLinear().domain(dom).range([L, W - R]), span = dom[1] - dom[0], step = span / 20;
   const y = d3.scaleLinear().domain([0, 1]).range([H - B, T]);
@@ -24,7 +25,7 @@ const render: ChartRender = (ctx) => {
   const path = g.selectAll("path.e").data(series).join("path").attr("class", "e").attr("d", (s) => d3.line()(s.pts.map(([a, b]) => [x(a), y(b)]))!)
     .style("fill", "none").style("stroke", (s) => ink(s.i)).attr("stroke-width", (s) => (s.i === series.length - 1 ? 3 : 2));
   g.selectAll("text.yl").data(series).join("text").attr("class", "v").attr("x", W - R + 6).style("font-size", "12px").style("fill", (s) => ink(s.i)).style("font-weight", 600)
-    .attr("y", (s) => [y(1) + 4, y(1) + 18, y(1) + 32][s.i]).text((s) => `${s.yr}`);
+    .attr("y", (s) => y(1) + 4 + s.i * (narrow ? 17 : 14)).text((s) => `${s.yr}`);
   // the reading line starts at the example's halfway mark (half the people online) while the field is a percentage, else at the overall median
   const h0 = hint<number>(ctx, "cut"), cut0 = h0 != null && f.format === "percent" && h0 >= dom[0] && h0 <= dom[1] ? h0 : d3.median(rows, (r) => r.share)!;
   const cut = g.append("g");

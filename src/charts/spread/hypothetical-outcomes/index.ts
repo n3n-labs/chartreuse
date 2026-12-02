@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, domainFor } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, fillRow } from "../../../lib/kit";
 
 type Row = { city: string; date: string; tmax: number };
 
@@ -19,13 +19,14 @@ const render: ChartRender = (ctx) => {
   const f = num(ctx, "tmax");
   // the month the days come from (July for the example), named from the data
   const month = d3.greatest(d3.rollups(dates, (v) => v.length, (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" })), (e) => e[1])?.[0] ?? "";
-  const W = 600, H = 300, L = 70, R = 24, T = 64, lane = 56, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, the day and both tallies stacked on the left above the lanes
+  const W = narrow ? 340 : 600, L = narrow ? 64 : 70, R = narrow ? 16 : 24, T = narrow ? 104 : 64, lane = narrow ? fillRow(ctx, 340, 3, 140, 64, 110) : 56, H = narrow ? T + 3 * lane + 34 : 300, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain(domainFor(ctx, rows.map((r) => r.tmax), "tmax", { zero: false })).range([L, W - R]);
   axisX(g, x, T + CITIES.length * lane + 4, 8, (v) => f.short(v));
-  const head = g.append("text").attr("class", "big").attr("x", L).attr("y", 26).style("font-size", "20px");
-  const sub = g.append("text").attr("class", "lab").attr("x", L).attr("y", 44).style("font-size", "11px");
-  const tally = g.append("text").attr("class", "v").attr("x", W - R).attr("y", 26).attr("text-anchor", "end").style("font-size", "12px");
-  const tally2 = g.append("text").attr("class", "lab").attr("x", W - R).attr("y", 44).attr("text-anchor", "end").style("font-size", "11px");
+  const head = g.append("text").attr("class", "big").attr("x", narrow ? 0 : L).attr("y", 26).style("font-size", "20px");
+  const sub = g.append("text").attr("class", "lab").attr("x", narrow ? 0 : L).attr("y", narrow ? 46 : 44).style("font-size", "11px");
+  const tally = g.append("text").attr("class", "v").attr("x", narrow ? 0 : W - R).attr("y", narrow ? 68 : 26).attr("text-anchor", narrow ? "start" : "end").style("font-size", "12px");
+  const tally2 = g.append("text").attr("class", "lab").attr("x", narrow ? 0 : W - R).attr("y", narrow ? 85 : 44).attr("text-anchor", narrow ? "start" : "end").style("font-size", "11px");
   const lanes = g.selectAll("g.l").data(CITIES).join("g").attr("class", "l").attr("transform", (_c, i) => `translate(0,${T + i * lane + lane / 2})`);
   lanes.append("text").attr("class", "lab").attr("y", 4).style("font-weight", 600).text((c) => c);
   lanes.append("line").attr("x1", L).attr("x2", W - R).style("stroke", "var(--grid)");

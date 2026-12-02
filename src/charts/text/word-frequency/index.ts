@@ -7,25 +7,27 @@ type Data = { totalWords: number; rows: W[]; names: W[] };
 
 const render: ChartRender = (ctx) => {
   const { totalWords, rows, names } = ctx.data as Data;
-  const top = rows.slice(0, 20), nm = names.slice().sort((a, b) => b.count - a.count);
-  const W = 600, T = 30, rh = 19, LW = 84, colX = 0, col2 = 360, H = T + top.length * rh + 14, g = ctx.svg(W, H);
-  const x = d3.scaleLinear().domain([0, top[0].count]).range([0, 230]);
+  // phones (docs/mobile.md): 340 wide, the top 12 words, then the creature's names and the comparison under them
+  const narrow = ctx.width < 520, top = rows.slice(0, narrow ? 12 : 20), nm = names.slice().sort((a, b) => b.count - a.count);
+  const W = narrow ? 340 : 600, T = 30, rh = 19, LW = 84, colX = 0, col2 = narrow ? 0 : 360, NT = narrow ? T + top.length * rh + 34 : T;
+  const H = narrow ? NT + nm.length * rh + 34 + 100 : T + top.length * rh + 14, g = ctx.svg(W, H);
+  const x = d3.scaleLinear().domain([0, top[0].count]).range([0, narrow ? W - LW - 40 : 230]);
   const fc = num(ctx, "count"), ft = num(ctx, "totalWords");
   const monster = names.find((n) => n.word === "monster") ?? nm[0];
   g.append("text").attr("class", "lab").attr("x", colX).attr("y", 14).style("font-size", "11px").style("font-weight", 600).text("Most used");
-  g.append("text").attr("class", "lab").attr("x", col2).attr("y", 14).style("font-size", "11px").style("font-weight", 600).text("What Victor calls his creation");
+  g.append("text").attr("class", "lab").attr("x", col2).attr("y", narrow ? NT - 16 : 14).style("font-size", "11px").style("font-weight", 600).text("What Victor calls his creation");
   const R = g.selectAll("g.w").data(top).join("g").attr("class", "w").attr("transform", (_d, i) => `translate(${colX},${T + i * rh})`);
   R.append("text").attr("class", "lab").attr("x", LW - 8).attr("y", 12).attr("text-anchor", "end").text((d) => d.word);
   const bar = R.append("rect").attr("x", LW).attr("y", 2).attr("height", rh - 5).attr("rx", 3).attr("width", (d) => x(d.count))
     .style("fill", (d) => (d.word === "father" ? ctx.ink(3) : ctx.ink(0)));
   R.append("text").attr("class", "v").attr("x", (d) => LW + x(d.count) + 5).attr("y", 12).style("font-size", "10px").text((d) => fc.short(d.count));
   // the creature's names, on the same scale, so "monster" can be set against "father"
-  const N = g.selectAll("g.n").data(nm).join("g").attr("class", "n").attr("transform", (_d, i) => `translate(${col2},${T + i * rh})`);
+  const N = g.selectAll("g.n").data(nm).join("g").attr("class", "n").attr("transform", (_d, i) => `translate(${col2},${NT + i * rh})`);
   N.append("text").attr("class", "lab").attr("x", 62).attr("y", 12).attr("text-anchor", "end").style("font-style", "italic").text((d) => d.word);
   const nbar = N.append("rect").attr("x", 70).attr("y", 2).attr("height", rh - 5).attr("rx", 3).attr("width", (d) => x(d.count)).style("fill", (d) => (d.word === "monster" ? ctx.ink(3) : ctx.ink(1)));
   N.append("text").attr("class", "v").attr("x", (d) => 70 + x(d.count) + 5).attr("y", 12).style("font-size", "10px").text((d) => fc.short(d.count));
   const father = top.find((d) => d.word === "father") ?? top[0];
-  const cy = T + nm.length * rh + 34;
+  const cy = NT + nm.length * rh + 34;
   if (father && monster && monster.count > 0) {
     const ratio = (father.count / monster.count).toFixed(1);
     g.append("text").attr("class", "big").attr("x", col2).attr("y", cy + 20).style("font-size", "34px").style("fill", ctx.ink(3)).text(`${ratio}×`);

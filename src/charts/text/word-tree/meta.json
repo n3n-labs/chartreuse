@@ -19,7 +19,7 @@
   "motion": "The branches grow out from the root word, one level at a time, and the words fade in at their tips.",
   "sound": "A pop as each main branch appears; Play speaks each branch's opening words.",
   "tags": ["text", "language", "phrases", "concordance", "books", "literature", "Alice in Wonderland"],
-  "mobile": "desktop", "mobileNote": "15 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Alice's Adventures in Wonderland by Lewis Carroll (eBook #11)", "publisher": "Project Gutenberg", "url": "https://www.gutenberg.org/ebooks/11", "license": "Public domain in the USA (Project Gutenberg License)", "retrieved": "2026-12-01" },
   "note": "Counted from the plain-text edition; a continuation stops at punctuation, so “I think,” and “I think I” are separate branches.",
   "reference": { "title": "The Word Tree, an interactive visual concordance", "author": "Martin Wattenberg and Fernanda Viégas", "url": "https://doi.org/10.1109/TVCG.2008.172" }

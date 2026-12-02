@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num, fillH } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; gdp: number; co2: number };
 const CONT = ["Asia", "Africa", "Europe", "North America", "South America", "Oceania"];
@@ -30,7 +30,7 @@ function place(pts: { px: number; py: number; text: string }[], taken: Box[], W:
 const render: ChartRender = (ctx) => {
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
   const d = (ctx.data as Row[]).slice().sort((a, b) => a.gdp - b.gdp);
-  const W = narrow ? 340 : 600, H = 430, M = { t: 46, r: 14, b: 40, l: 40 }, g = ctx.svg(W, H);
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 460) : 430, M = { t: narrow ? 66 : 46, r: 14, b: 40, l: 40 }, g = ctx.svg(W, H);
   const fx = num(ctx, "gdp"), fy = num(ctx, "co2");
   // log scales over the data's own (positive) range, with a little room either side
   const pos = (vs: number[]) => { const p = vs.filter((v) => v > 0); return [d3.min(p) ?? 1, d3.max(p) ?? 10] as [number, number]; };
@@ -46,24 +46,24 @@ const render: ChartRender = (ctx) => {
   g.append("g").selectAll("text").data(gx).join("text").attr("x", (v) => x(v)).attr("y", H - M.b + 18).attr("text-anchor", "middle").attr("class", "v").style("font-size", "10px").style("fill", "var(--muted)").text((v) => fx.short(v));
   // axis names from the fields' descriptions (arrows apart, so the words are the meta's own)
   g.append("text").attr("x", W - M.r).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text("(log) →");
-  g.append("text").attr("x", W - M.r - 48).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text(desc(fx, "gdp"));
+  g.append("text").attr("x", W - M.r - 48).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text(narrow ? desc(fx, "gdp").split(", ")[0] : desc(fx, "gdp"));
   g.append("text").attr("x", 6).attr("y", M.t - 10).style("font-size", "11px").text("↑");
-  g.append("text").attr("x", 18).attr("y", M.t - 10).style("font-size", "11px").text(desc(fy, "co2"));
-  g.append("text").attr("x", W - M.r).attr("y", M.t - 10).attr("text-anchor", "end").style("font-size", "11px").text("(log)");
+  g.append("text").attr("x", 18).attr("y", M.t - 10).style("font-size", "11px").text(narrow ? desc(fy, "co2").split(", ")[0] : desc(fy, "co2"));
+  g.append("text").attr("x", W - M.r).attr("y", M.t - (narrow ? 26 : 10)).attr("text-anchor", "end").style("font-size", "11px").text("(log)");
   // a key that doubles as a filter on hover
   const leg = g.append("g").attr("transform", "translate(6,12)").selectAll("g").data(CONT).join("g").attr("transform", (_c, i) => (narrow ? `translate(${(i % 3) * 110},${Math.floor(i / 3) * 17})` : `translate(${i * 98},0)`)).style("cursor", "pointer");
   leg.append("circle").attr("r", 5).attr("cx", 5).attr("cy", -4).style("fill", (_c, i) => ctx.ink(i));
   leg.append("text").attr("class", "lab").attr("x", 14).style("font-size", "11px").text((c) => c);
-  const dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.gdp)).attr("cy", yv).attr("r", 4.6)
+  const dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.gdp)).attr("cy", yv).attr("r", narrow ? 5.4 : 4.6)
     .style("fill", (r) => ctx.ink(ci(r.continent))).style("fill-opacity", 0.8).style("stroke", "var(--surface)").attr("stroke-width", 0.8);
   const light = (c: string | null) => dots.style("opacity", (r) => (!c || r.continent === c ? 1 : 0.12));
   leg.on("pointerenter", (_e, c) => { light(c); ctx.sound.tick(); }).on("pointerleave", () => light(null));
   const info = (r: Row) => ({ label: r.country, value: fy(r.co2), note: `${fx(r.gdp)} · ${r.continent}` });
   bind(ctx, dots, info, (r) => ci(r.continent));
-  dots.on("pointerenter.ring", function () { d3.select(this).raise().attr("r", 7); }).on("pointerleave.ring", function () { d3.select(this).attr("r", 4.6); });
+  dots.on("pointerenter.ring", function () { d3.select(this).raise().attr("r", 7); }).on("pointerleave.ring", function () { d3.select(this).attr("r", narrow ? 5.4 : 4.6); });
   // callouts, placed so they never overlap each other or the key
-  const taken: Box[] = [{ x: 0, y: 0, w: W, h: 22 }];
-  const lab = place(CALLOUTS.map((c) => d.find((r) => r.country === c)).filter((r): r is Row => !!r).map((r) => ({ px: x(r.gdp), py: yv(r), text: r.country })), taken, W, H - M.b);
+  const taken: Box[] = [{ x: 0, y: 0, w: W, h: narrow ? M.t - 4 : 22 }];
+  const lab = place((narrow ? ["Qatar", "United States", "Switzerland", "India", "Ethiopia"] : CALLOUTS).map((c) => d.find((r) => r.country === c)).filter((r): r is Row => !!r).map((r) => ({ px: x(r.gdp), py: yv(r), text: r.country })), taken, W, H - M.b);
   const rings = g.append("g").style("pointer-events", "none").selectAll("circle").data(lab).join("circle").attr("cx", (l) => l.px).attr("cy", (l) => l.py).attr("r", 7).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 1);
   const cl = g.append("g").style("pointer-events", "none").selectAll("text").data(lab).join("text").attr("class", "lab").attr("x", (l) => l.x).attr("y", (l) => l.y).attr("text-anchor", (l) => l.anchor).style("font-size", "11px").style("font-weight", 600)
     .style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((l) => l.text);

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, gridY, dur, num, domainFor } from "../../../lib/kit";
+import { bind, axisX, gridY, dur, num, domainFor, fillH } from "../../../lib/kit";
 
 type Row = { year: number; anomaly: number; lower: number; upper: number };
 
@@ -13,7 +13,8 @@ const render: ChartRender = (ctx) => {
   const f = num(ctx, "anomaly");
   // signed values with the field's unit: "+1.2°C", "−3 orders"; sg is the number with its symbol only
   const sg = (v: number) => `${v >= 0 ? "+" : "−"}${f.short(Math.abs(v))}`, sgn = (v: number) => `${sg(v)}${f.word ? " " + f.word : ""}`;
-  const W = 600, H = 340, L = 46, R = 20, T = 30, B = 30, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing that fills the height it is given
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 380) : 340, L = 46, R = narrow ? 12 : 20, T = 30, B = 30, g = ctx.svg(W, H);
   const [Y0, Y1] = d3.extent(rows, (r) => r.year) as [number, number];
   const x = d3.scaleLinear().domain([Y0, Y1]).range([L, W - R]);
   const dom = domainFor(ctx, rows.flatMap((r) => [r.lower, r.upper]), "anomaly"), span = dom[1] - dom[0];
@@ -29,12 +30,12 @@ const render: ChartRender = (ctx) => {
   // two call-outs: the widest early range and the warmest year
   const early = rows[0], top = d3.greatest(rows, (r) => r.anomaly)!;
   const ann = g.append("g");
-  const ay = y(dom[0] + span * 0.64);
+  const ay = y(dom[0] + span * (narrow ? 0.8 : 0.64));
   ann.append("text").attr("class", "lab").attr("x", x(early.year) + 4).attr("y", ay).style("font-size", "11px").text(`${early.year}: ±${f((early.upper - early.lower) / 2)}`);
-  ann.append("text").attr("class", "lab").attr("x", x(early.year) + 4).attr("y", ay + 14).style("font-size", "11px").text("early on, a wide band");
+  ann.append("text").attr("class", "lab").attr("x", x(early.year) + 4).attr("y", ay + (narrow ? 16 : 14)).style("font-size", "11px").text("early on, a wide band");
   ann.append("circle").attr("cx", x(top.year)).attr("cy", y(top.anomaly)).attr("r", 4).style("fill", ctx.ink(3));
   ann.append("text").attr("class", "lab").attr("x", x(top.year) - 8).attr("y", y(top.anomaly) - 2).attr("text-anchor", "end").style("font-size", "11px").style("font-weight", 600).text(`${top.year}: ${sgn(top.anomaly)}`);
-  ann.append("text").attr("class", "lab").attr("x", x(top.year) - 8).attr("y", y(top.anomaly) + 12).attr("text-anchor", "end").style("font-size", "11px").text(`±${f((top.upper - top.lower) / 2)}`);
+  ann.append("text").attr("class", "lab").attr("x", x(top.year) - 8).attr("y", y(top.anomaly) + (narrow ? 14 : 12)).attr("text-anchor", "end").style("font-size", "11px").text(`±${f((top.upper - top.lower) / 2)}`);
   // invisible year columns so every year is readable
   const cw = (x(Y1) - x(Y0)) / rows.length;
   const col = g.append("g").selectAll("rect").data(rows).join("rect").attr("x", (r) => x(r.year) - cw / 2).attr("width", cw).attr("y", T).attr("height", H - T - B).style("fill", "transparent");

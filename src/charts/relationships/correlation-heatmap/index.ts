@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, clip } from "../../../lib/kit";
+import { bind, dur, num, clip, fillH } from "../../../lib/kit";
 
 type Row = Record<string, number> & { country: any };
 // short names for the example's fields; any other number field is named from its description
@@ -23,30 +23,32 @@ const render: ChartRender = (ctx) => {
   type Cell = { i: number; j: number; r: number };
   const cells: Cell[] = [];
   for (let i = 1; i < n; i++) for (let j = 0; j < i; j++) cells.push({ i, j, r: pearson(ranks[i], ranks[j]) });
-  const W = 600, S = 40, L = 118, T = 8, H = T + (n - 1) * S + 96, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide drawing, the key and the mini scatter under the matrix instead of beside it
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, L = narrow ? 116 : 118, S = narrow ? Math.min(40, (W - L - 2) / (n - 1)) : 40, T = 8, MB = T + (n - 1) * S + (narrow ? 128 : 96);
+  const H = narrow ? Math.max(MB + 60 + 230, fillH(ctx, 340, MB + 290)) : MB, g = ctx.svg(W, H);
   const cx = (j: number) => L + j * S, cy = (i: number) => T + (i - 1) * S;
   // row labels (measures 1..n-1) and column labels (0..n-2), angled under the columns
   g.append("g").selectAll("text").data(M.slice(1)).join("text").attr("class", "lab").attr("x", L - 8).attr("y", (_m, i) => cy(i + 1) + S / 2 + 4).attr("text-anchor", "end").style("font-size", "11.5px").text((m) => m.name);
   g.append("g").selectAll("text").data(M.slice(0, -1)).join("text").attr("class", "lab").style("font-size", "11.5px").attr("text-anchor", "end")
-    .attr("transform", (_m, j) => `translate(${cx(j) + S / 2 + 4},${cy(n - 1) + S + 10}) rotate(-40)`).text((m) => m.name);
+    .attr("transform", (_m, j) => (narrow ? `translate(${cx(j) + S / 2 + 4},${cy(n - 1) + S + 6}) rotate(-90)` : `translate(${cx(j) + S / 2 + 4},${cy(n - 1) + S + 10}) rotate(-40)`)).text((m) => m.name);
   const op = (r: number) => 0.12 + 0.88 * Math.abs(r);
   const cell = g.append("g").selectAll("g").data(cells).join("g").attr("transform", (c) => `translate(${cx(c.j)},${cy(c.i)})`);
   const sq = cell.append("rect").attr("x", 1.5).attr("y", 1.5).attr("width", S - 3).attr("height", S - 3).attr("rx", 6)
     .style("fill", (c) => (c.r >= 0 ? ctx.ink(0) : ctx.ink(1))).style("fill-opacity", (c) => op(c.r));
-  cell.append("text").attr("class", "v").attr("x", S / 2).attr("y", S / 2 + 4).attr("text-anchor", "middle").style("font-size", "11px").style("pointer-events", "none")
+  cell.append("text").attr("class", "v").attr("x", S / 2).attr("y", S / 2 + 4).attr("text-anchor", "middle").style("font-size", narrow ? "12.5px" : "11px").style("pointer-events", "none")
     .style("fill", (c) => (Math.abs(c.r) > 0.55 ? "var(--surface)" : "var(--fg)")).text((c) => (c.r >= 0 ? "" : "−") + Math.abs(c.r).toFixed(2).replace(/^0/, ""));
   // key
-  const PX = L + (n - 1) * S + 18, key = g.append("g").attr("transform", `translate(${PX},${T + 8})`);
+  const PX = narrow ? 6 : L + (n - 1) * S + 18, KY = narrow ? MB + 4 : T + 8, key = g.append("g").attr("transform", `translate(${PX},${KY})`);
   key.append("text").style("font-size", "11px").text("Spearman's r");
   [-1, -0.5, 0, 0.5, 1].forEach((v, i) => { key.append("rect").attr("x", i * 26).attr("y", 8).attr("width", 24).attr("height", 12).attr("rx", 3).style("fill", v >= 0 ? ctx.ink(0) : ctx.ink(1)).style("fill-opacity", op(v));
     key.append("text").attr("class", "v").attr("x", i * 26 + 12).attr("y", 32).attr("text-anchor", "middle").style("font-size", "9.5px").text(v > 0 ? `+${v}` : `${v}`); });
   // a mini scatter of the chosen pair, top right
-  const P = { x: PX, y: T + 76, w: W - PX - 6, h: 170 };
+  const P = narrow ? { x: 6, y: KY + 62, w: W - 12, h: H - KY - 62 - 22 } : { x: PX, y: T + 76, w: W - PX - 6, h: 170 };
   const mini = g.append("g").attr("transform", `translate(${P.x},${P.y})`);
   mini.append("rect").attr("width", P.w).attr("height", P.h).attr("rx", 8).style("fill", "none").style("stroke", "var(--grid)");
   const mt = mini.append("text").attr("class", "lab").attr("y", -8).attr("x", 0).style("font-size", "11px").style("font-weight", 600);
   const mx = mini.append("text").attr("x", P.w).attr("y", P.h + 14).attr("text-anchor", "end").style("font-size", "10px");
-  const mdots = mini.append("g").selectAll("circle").data(d).join("circle").attr("r", 2.4).style("fill", ctx.ink(0)).style("fill-opacity", 0.6);
+  const mdots = mini.append("g").selectAll("circle").data(d).join("circle").attr("r", narrow ? 3.2 : 2.4).style("fill", ctx.ink(0)).style("fill-opacity", 0.6);
   bind(ctx, mdots, (r) => ({ label: String(r.country), value: M.map((m) => `${m.name} ${m.f(r[m.k])}`).slice(0, 3).join(" · ") }));
   const scaleFor = (m: Measure, range: [number, number]) => { const ext = d3.extent(d, (r) => r[m.k]) as [number, number]; return m.log ? d3.scaleLog().domain(ext).range(range) : d3.scaleLinear().domain(ext).range(range); };
   const show = (c: Cell) => {

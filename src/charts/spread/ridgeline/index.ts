@@ -15,7 +15,8 @@ const render: ChartRender = (ctx) => {
   const grid = d3.range(0, 136).map((i) => dom[0] + (span * i) / 135), bw = span * 0.022;
   const ds = decades.map(([dec, v], i) => ({ dec, i, n: v.length, mean: d3.mean(v, (r) => r.anomaly)!, max: d3.greatest(v, (r) => r.anomaly)!, min: d3.least(v, (r) => r.anomaly)!, dens: kde(v.map((r) => r.anomaly), grid, bw) }));
   const lastDec = ds[ds.length - 1]?.dec;
-  const W = 600, L = 58, R = 16, T = 30, step = 22, ridge = 64, H = T + ridge + (ds.length - 1) * step + 34, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
+  const W = narrow ? 340 : 600, L = narrow ? 46 : 58, R = narrow ? 10 : 16, T = 30, step = 22, ridge = 64, H = T + ridge + (ds.length - 1) * step + 34, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain(dom).range([L, W - R]);
   const h = d3.scaleLinear().domain([0, d3.max(ds, (d) => d3.max(d.dens, (p) => p[1]))!]).range([0, ridge]);
   const base = (i: number) => T + ridge + i * step;
@@ -28,7 +29,7 @@ const render: ChartRender = (ctx) => {
   // highest month before the baseline ended (1980 for the example), to show that every latest-decade month sits beyond it
   const before = hint<number>(ctx, "before"), pre = before != null ? d3.greatest(rows.filter((r) => r.year < before), (r) => r.anomaly) : undefined;
   if (pre) {
-    const right = x(pre.anomaly) > W - 230;
+    const right = x(pre.anomaly) > W - (narrow ? 200 : 230);
     g.append("line").attr("x1", x(pre.anomaly)).attr("x2", x(pre.anomaly)).attr("y1", T + 6).attr("y2", H - 30).style("stroke", ctx.ink(3)).attr("stroke-width", 1.2).attr("stroke-dasharray", "4 3");
     g.append("text").attr("class", "lab").attr("x", x(pre.anomaly) + (right ? -5 : 5)).attr("y", T + 4).attr("text-anchor", right ? "end" : "start").style("font-size", "11px").style("fill", ctx.ink(3)).text(`highest month before ${before}: ${sgn(pre.anomaly)}`);
   }

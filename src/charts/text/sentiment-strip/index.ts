@@ -1,12 +1,13 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num, fillRow } from "../../../lib/kit";
 
 type Data = { title: string; author: string; year: number; staves: string[]; columns: string[]; sentences: [number, number, number, string][] };
 type S = { stave: number; score: number; words: number; text: string; x0: number; x1: number; k: number };
 
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Data, W = 600, rowH = 84, top = 34, sh = 38, POS = 1, NEG = 0;
+  // phones (docs/mobile.md): 340 wide, the note on its own line under the key
+  const narrow = ctx.width < 520, D = ctx.data as Data, W = narrow ? 340 : 600, top = narrow ? 50 : 34, sh = 38, POS = 1, NEG = 0, rowH = narrow ? fillRow(ctx, 340, D.staves.length, 50, 84, 110) : 84;
   const sents: S[] = D.sentences.map(([stave, score, words, text], k) => ({ stave, score, words, text, x0: 0, x1: 0, k }));
   const staves = D.staves.map((t, i) => ({ i, title: t, list: sents.filter((s) => s.stave === i) }));
   // each stave's strip is as long as the stave: x runs through its words
@@ -20,7 +21,7 @@ const render: ChartRender = (ctx) => {
   // key
   const key = g.append("g").attr("transform", "translate(0,12)");
   [["leans warm", POS], ["leans dark", NEG]].forEach(([t, k], i) => { const e = key.append("g").attr("transform", `translate(${i * 120},0)`); e.append("rect").attr("width", 10).attr("height", 10).attr("y", -9).attr("rx", 2).style("fill", ctx.ink(k as number)); e.append("text").attr("class", "lab").attr("x", 15).style("font-size", "11px").text(t as string); });
-  key.append("text").attr("class", "lab").attr("x", W).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text("one bar per sentence, as wide as its length · line: running mood");
+  key.append("text").attr("class", "lab").attr("x", narrow ? 0 : W).attr("y", narrow ? 18 : 0).attr("text-anchor", narrow ? "start" : "end").style("font-size", "11px").style("fill", "var(--muted)").text(narrow ? "a bar per sentence, as wide as it is long" : "one bar per sentence, as wide as its length · line: running mood");
 
   const row = g.selectAll("g.s").data(staves).join("g").attr("class", "s").attr("transform", (s) => `translate(0,${top + s.i * rowH + 18})`);
   row.append("text").attr("class", "lab").attr("y", -6).style("font-size", "12px").call((t) => { t.append("tspan").style("font-weight", 700).text((s) => `Stave ${["I", "II", "III", "IV", "V"][s.i]} `); t.append("tspan").text((s) => s.title); });

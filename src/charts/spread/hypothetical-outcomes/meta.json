@@ -18,7 +18,7 @@
   "motion": "Three dots jump to a new day's temperatures every 0.65 seconds for 40 draws, then stop; ghost ticks build up the distribution.",
   "sound": "A tick for each draw, a chime when London is hotter than Paris.",
   "tags": ["uncertainty", "HOPs", "animation", "weather", "temperature", "cities", "probability"],
-  "mobile": "desktop", "mobileNote": "3 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Historical Weather API (ERA5 reanalysis), daily maximum 2 m temperature", "publisher": "Open-Meteo (Copernicus Climate Change Service ERA5)", "url": "https://open-meteo.com/en/docs/historical-weather-api", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Grid-cell values from a weather reanalysis for each city centre, not single weather stations. London was hotter than Paris on 46 of 310 July days (15%).",
   "reference": { "title": "Hypothetical outcome plots outperform error bars and violin plots for inferences about reliability of variable ordering", "author": "Kale, Nguyen, Kay and Hullman", "url": "https://doi.org/10.1371/journal.pone.0142444" }

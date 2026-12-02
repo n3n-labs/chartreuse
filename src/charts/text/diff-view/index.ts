@@ -19,22 +19,28 @@ function diff(a: string[], b: string[]): Tok[] {
 }
 
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Data, toks = diff(D.before.text.split(" "), D.after.text.split(" ")), hunks = d3.max(toks, (t) => t.hunk)! + 1;
+  const D = ctx.data as Data, all = diff(D.before.text.split(" "), D.after.text.split(" ")), hunks0 = d3.max(all, (t) => t.hunk)! + 1;
+  // a portrait video frame (ctx.height set, phone width) holds only so much text: keep the words that fit, ending in "…"
+  const fit = ctx.height && ctx.width < 520 ? Math.max(200, Math.floor((ctx.height - 120 - Math.ceil(all.length / 34) * 9 * (ctx.width / 340)) / 19.5) * Math.floor((ctx.width - 24) / 6.6)) : Infinity;
+  let used = 0; const toks = all.filter((t) => (used += t.w.length + 1) <= fit), cut = toks.length < all.length, hunks = cut ? d3.max(toks, (t) => t.hunk)! + 1 : hunks0;
+  if (cut) toks.push({ w: "…", op: "same", hunk: -1, i: toks.length });
   const DEL = 3, INS = 0, nDel = toks.filter((t) => t.op === "del").length, nIns = toks.filter((t) => t.op === "ins").length;
   // overview strip: every word as a block, in reading order
-  const W = 600, cols = 60, bw = W / cols, rows = Math.ceil(toks.length / cols), g = ctx.svg(W, rows * 9 + 30);
+  // phones (docs/mobile.md): 340 wide, the summary on two lines, the text a little smaller so the page stays short
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, cols = narrow ? 34 : 60, bw = W / cols, rows = Math.ceil(toks.length / cols), HD = narrow ? 44 : 24, rp = narrow ? 13 : 9, g = ctx.svg(W, rows * rp + HD + 6);
   const head = g.append("text").attr("class", "lab").attr("y", 13).style("font-size", "12px");
   head.append("tspan").style("font-weight", 700).text(`${D.before.name} → ${D.after.name}: `);
+  if (narrow) head.append("tspan").attr("x", 0).attr("dy", 17).text("");
   head.append("tspan").style("fill", ctx.ink(INS)).style("font-weight", 700).text(`+${nIns} words`);
   head.append("tspan").text("  ");
   head.append("tspan").style("fill", ctx.ink(DEL)).style("font-weight", 700).text(`−${nDel} words`);
-  head.append("tspan").style("fill", "var(--muted)").text(` · ${hunks} changes · ${toks.length - nDel - nIns} words kept`);
-  const block = g.append("g").attr("transform", "translate(0,24)").selectAll("rect").data(toks).join("rect").attr("x", (t) => (t.i % cols) * bw).attr("y", (t) => Math.floor(t.i / cols) * 9).attr("width", bw - 1.2).attr("height", 7).attr("rx", 1.5)
+  head.append("tspan").style("fill", "var(--muted)").text(narrow ? ` · ${hunks} changes` : ` · ${hunks} changes · ${toks.length - nDel - nIns} words kept`);
+  const block = g.append("g").attr("transform", `translate(0,${HD})`).selectAll("rect").data(toks).join("rect").attr("x", (t) => (t.i % cols) * bw).attr("y", (t) => Math.floor(t.i / cols) * rp).attr("width", bw - 1.2).attr("height", rp - 2).attr("rx", 1.5)
     .style("fill", (t) => (t.op === "same" ? "var(--rest)" : ctx.ink(t.op === "ins" ? INS : DEL)));
 
   // the text itself, as HTML so it wraps and stays readable on a phone
-  const box = d3.select(ctx.el).append("div").style("font-family", "var(--f-body)").style("font-size", "16px").style("line-height", "1.75").style("color", "var(--fg)").style("margin-top", "10px").style("max-width", "62ch");
-  const span = box.selectAll("span").data(toks).join("span").text((t) => t.w + " ").style("border-radius", "4px").style("padding", "1px 0")
+  const box = d3.select(ctx.el).append("div").style("font-family", "var(--f-body)").style("font-size", narrow ? "13px" : "16px").style("line-height", narrow ? "1.5" : "1.75").style("color", "var(--fg)").style("margin-top", "10px").style("max-width", "62ch");
+  const span = box.selectAll("span").data(toks).join("span").text((t) => t.w + " ").style("display", narrow ? "inline-block" : "inline").style("margin-right", narrow ? "0.27em" : "0").style("border-radius", "4px").style("padding", "1px 0")
     .style("background", (t) => (t.op === "ins" ? `color-mix(in oklab, ${ctx.ink(INS)} 26%, transparent)` : t.op === "del" ? `color-mix(in oklab, ${ctx.ink(DEL)} 18%, transparent)` : "transparent"))
     .style("color", (t) => (t.op === "del" ? ctx.ink(DEL) : "var(--fg)")).style("text-decoration", (t) => (t.op === "del" ? "line-through" : "none")).style("transition", "opacity .25s");
   const hunkText = (h: number) => { const ts = toks.filter((t) => t.hunk === h), d = ts.filter((t) => t.op === "del").map((t) => t.w).join(" "), a = ts.filter((t) => t.op === "ins").map((t) => t.w).join(" ");

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur, fillH } from "../../../lib/kit";
 
 type Data = { sets: string[]; countries: { country: string; in: string[] }[] };
 type C = { x: number; y: number; r: number };
@@ -22,7 +22,8 @@ const render: ChartRender = (ctx) => {
   const nE = n((c) => has(c, EU)), nN = n((c) => has(c, NATO)), nC = n((c) => has(c, COE));
   const nEN = n((c) => has(c, EU) && has(c, NATO)), nNC = n((c) => has(c, NATO) && has(c, COE)), nEC = n((c) => has(c, EU) && has(c, COE));
   // area-proportional circles: area = count × unit
-  const W = 600, H = 380, unit = 1400, rad = (k: number) => Math.sqrt((k * unit) / Math.PI);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): 340 wide, the circles scaled to fit (areas stay proportional), names above and below
+  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 440) : 380, unit = 1400, rad = (k: number) => Math.sqrt((k * unit) / Math.PI);
   const rC = rad(nC), rN = rad(nN), rE = rad(nE);
   const dNC = distFor(rN, rC, nNC * unit), dEN = distFor(rE, rN, nEN * unit), dEC = nEC === nE ? 0 : distFor(rE, rC, nEC * unit);
   // Council of Europe at the origin, NATO to its right; EU placed on the circle around NATO, as far inside the Council as it can go
@@ -31,9 +32,11 @@ const render: ChartRender = (ctx) => {
   for (let t = 0; t < 720; t++) { const a = (t / 720) * Math.PI * 2, e = { x: cN.x + Math.cos(a) * dEN, y: cN.y + Math.sin(a) * dEN, r: rE };
     const err = Math.max(0, Math.hypot(e.x, e.y) - (rC - rE) - dEC) + Math.abs(e.y) * 0.001; if (err < bestErr) { bestErr = err; best = e; } }
   const cE = best;
+  if (narrow) { const bx = [cC.x - cC.r, cN.x + cN.r, cE.x - cE.r, cE.x + cE.r], by = [cC.y - cC.r, cC.y + cC.r, cN.y - cN.r, cN.y + cN.r, cE.y - cE.r, cE.y + cE.r];
+    const k = Math.min(1, (W - 16) / (Math.max(...bx) - Math.min(...bx)), (H - 110) / (Math.max(...by) - Math.min(...by))); [cC, cN, cE].forEach((c) => { c.x *= k; c.y *= k; c.r *= k; }); }
   // centre the drawing
-  const xs = [cC.x - rC, cN.x + rN, cE.x - rE], ys = [cC.y - rC, cC.y + rC, cN.y - rN, cN.y + rN, cE.y - rE, cE.y + rE];
-  const ox = W / 2 - (Math.min(...xs) + Math.max(...xs)) / 2 - 40, oy = H / 2 - (Math.min(...ys) + Math.max(...ys)) / 2 + 6;
+  const xs = [cC.x - cC.r, cN.x + cN.r, cE.x - cE.r], ys = [cC.y - cC.r, cC.y + cC.r, cN.y - cN.r, cN.y + cN.r, cE.y - cE.r, cE.y + cE.r];
+  const ox = W / 2 - (Math.min(...xs) + Math.max(...xs)) / 2 - (narrow ? 0 : 40), oy = H / 2 - (Math.min(...ys) + Math.max(...ys)) / 2 + 6;
   [cC, cN, cE].forEach((c) => { c.x += ox; c.y += oy; });
   const circles = [{ s: COE, c: cC, i: 2 }, { s: NATO, c: cN, i: 1 }, { s: EU, c: cE, i: 0 }];
   const g = ctx.svg(W, H);
@@ -42,9 +45,10 @@ const render: ChartRender = (ctx) => {
     .style("fill", (k) => ctx.ink(k.i)).style("fill-opacity", 0.12).style("stroke", (k) => ctx.ink(k.i)).attr("stroke-width", 2);
   // set names with counts, outside each circle
   // the EU circle sits inside the Council's, so its name goes outside both, bottom left, with a leader line
-  const k45 = Math.SQRT1_2, euEdge = { x: cE.x - rE * k45, y: cE.y + rE * k45 }, euLab = { x: cC.x - (rC + 10) * k45 - 4, y: cC.y + (rC + 10) * k45 + 4 };
+  const k45 = Math.SQRT1_2, euEdge = { x: cE.x - cE.r * k45, y: cE.y + cE.r * k45 }, euLab = narrow ? { x: 40, y: H - 30 } : { x: cC.x - (rC + 10) * k45 - 4, y: cC.y + (rC + 10) * k45 + 4 };
   g0.append("line").attr("x1", euEdge.x).attr("y1", euEdge.y).attr("x2", euLab.x + 4).attr("y2", euLab.y - 8).style("stroke", ctx.ink(0)).attr("stroke-width", 1.2);
-  const nameAt = [{ x: cC.x - rC * 0.72, y: cC.y - rC * 0.78, a: "end" }, { x: cN.x + rN * 0.76, y: cN.y - rN * 0.8, a: "start" }, { x: euLab.x, y: euLab.y + 4, a: "end" }];
+  const nameAt = narrow ? [{ x: 4, y: 16, a: "start" }, { x: W - 4, y: 16, a: "end" }, { x: 4, y: H - 22, a: "start" }]
+    : [{ x: cC.x - rC * 0.72, y: cC.y - rC * 0.78, a: "end" }, { x: cN.x + rN * 0.76, y: cN.y - rN * 0.8, a: "start" }, { x: euLab.x, y: euLab.y + 4, a: "end" }];
   const nm = g.append("g").selectAll("g").data(circles).join("g").attr("transform", (_k, i) => `translate(${nameAt[i].x},${nameAt[i].y})`);
   nm.append("text").attr("text-anchor", (_k, i) => nameAt[i].a).style("font-size", "14px").style("font-weight", 800).style("fill", (k) => ctx.ink(k.i)).text((k) => k.s);
   nm.append("text").attr("class", "v").attr("y", 15).attr("text-anchor", (_k, i) => nameAt[i].a).style("font-size", "11px").text((k) => `${k.s === EU ? nE : k.s === NATO ? nN : nC} countries`);

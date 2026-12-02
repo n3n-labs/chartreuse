@@ -8,8 +8,10 @@ const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
   const fa = num(ctx, "au"), fr = num(ctx, "radius"), fd = num(ctx, "days"), fi = num(ctx, "insolation");
   const star = hint<string>(ctx, "star"), nameOf = (p: Row) => (star ? `${star} ${p.planet}` : p.planet);
-  const W = 600, H = 450, cx = 250, cy = H / 2, g = ctx.svg(W, H);
-  const rO = d3.scaleLinear().domain([0, d3.max(d, (p) => p.au)!]).range([0, 205]);
+  // phones (docs/mobile.md): 340 wide, the system on top, the year table and the key under it
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, cx = narrow ? 170 : 250, cy = narrow ? 168 : 225, TY = narrow ? cy + 150 : 0;
+  const H = narrow ? TY + 20 + d.length * 21 + 8 : 450, g = ctx.svg(W, H);
+  const rO = d3.scaleLinear().domain([0, d3.max(d, (p) => p.au)!]).range([0, narrow ? 128 : 205]);
   const rP = (r: number) => r * 7.5;
   const warm = (p: Row) => p.insolation > 1;
   // where a planet would get the same sunlight as Earth: between the two planets either side of 1
@@ -31,19 +33,21 @@ const render: ChartRender = (ctx) => {
   const place = (t: number) => P.attr("transform", (p, i) => { const ang = -Math.PI / 2 + i * 0.9 + (t / p.days) * Math.PI * 2; return `translate(${cx + Math.cos(ang) * rO(p.au)},${cy + Math.sin(ang) * rO(p.au)})`; });
   place(0);
   // a side table: the year length of each planet, in Earth days
-  const T = g.append("g").attr("transform", `translate(${W - 128},${cy - 112})`);
+  const T = g.append("g").attr("transform", narrow ? `translate(8,${TY})` : `translate(${W - 128},${cy - 112})`);
   T.append("text").attr("class", "lab").style("font-weight", 700).style("font-size", "11px").text("A year lasts");
   const tr = T.selectAll("g").data(d).join("g").attr("transform", (_p, i) => `translate(0,${20 + i * 21})`);
   tr.append("circle").attr("r", 4).attr("cx", 4).attr("cy", -4).style("fill", (p) => (warm(p) ? ctx.ink(1) : ctx.ink(0)));
   tr.append("text").attr("class", "lab").attr("x", 14).style("font-size", "11px").text((p) => p.planet);
   tr.append("text").attr("class", "v").attr("x", 120).attr("text-anchor", "end").style("font-size", "11px").text((p) => fd(p.days));
   // key
-  const k = g.append("g").attr("transform", `translate(${W - 128},${cy + 100})`);
+  const KX = narrow ? 180 : W - 128, KY = narrow ? TY + 74 : cy + 100;
+  const k = g.append("g").attr("transform", `translate(${KX},${KY})`);
   k.append("circle").attr("cx", 5).attr("r", 5).style("fill", ctx.ink(1)); k.append("text").attr("x", 14).attr("y", 4).style("font-size", "10.5px").text("more light than Earth");
   k.append("circle").attr("cx", 5).attr("cy", 16).attr("r", 5).style("fill", ctx.ink(0)); k.append("text").attr("x", 14).attr("y", 20).style("font-size", "10.5px").text("less light than Earth");
-  g.append("circle").attr("cx", W - 122).attr("cy", cy + 72).attr("r", rP(1)).style("fill", "none").style("stroke", "var(--muted)").attr("stroke-dasharray", "2 2");
-  g.append("text").attr("x", W - 110).attr("y", cy + 76).style("font-size", "10.5px").text("Earth's size");
-  g.append("text").attr("x", 14).attr("y", 18).style("font-size", "10px").text(`whole system is ${fa(d3.max(d, (p) => p.au)! * 2)} across; planets are drawn larger than their orbits`);
+  g.append("circle").attr("cx", KX + 6).attr("cy", KY - 28).attr("r", rP(1)).style("fill", "none").style("stroke", "var(--muted)").attr("stroke-dasharray", "2 2");
+  g.append("text").attr("x", KX + 18).attr("y", KY - 24).style("font-size", "10.5px").text("Earth's size");
+  if (narrow) ["whole system is " + fa(d3.max(d, (p) => p.au)! * 2) + " across;", "planets are drawn larger than their orbits"].forEach((t, i) => g.append("text").attr("x", 4).attr("y", 14 + i * 14).style("font-size", "11px").text(t));
+  else g.append("text").attr("x", 14).attr("y", 18).style("font-size", "10px").text(`whole system is ${fa(d3.max(d, (p) => p.au)! * 2)} across; planets are drawn larger than their orbits`);
 
   const info = (p: Row) => ({ label: nameOf(p), value: `${fa(p.au)} from its star, ${fr(p.radius)}`, note: `a year of ${fd(p.days)}; sunlight ${fi(p.insolation)}` });
   bind(ctx, P, info, (p) => d.indexOf(p));

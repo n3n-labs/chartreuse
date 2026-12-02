@@ -19,7 +19,7 @@
   "motion": "The 20 dots drop and bounce into their stacks one after another.",
   "sound": "A plink as each dot lands; a tick each time the threshold passes a dot.",
   "tags": ["uncertainty", "odds", "probability", "frequency framing", "earthquakes", "waiting time"],
-  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Earthquake Hazards Program: magnitude 4.5+ earthquakes, past 30 days", "publisher": "U.S. Geological Survey", "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php", "license": "Public domain (U.S. Government)", "retrieved": "2026-12-01" },
   "reference": { "title": "When (ish) is my bus? User-centered visualizations of uncertainty in everyday, mobile predictive systems", "author": "Kay, Kola, Hullman and Munson", "url": "https://doi.org/10.1145/2858036.2858558" }
 }

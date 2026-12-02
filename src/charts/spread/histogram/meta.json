@@ -19,7 +19,7 @@
   "motion": "Bars rise from the baseline left to right, then the median line fades in.",
   "sound": "A soft pop on hover, pitched by magnitude; a chime when the median appears; a tick per step while playing.",
   "tags": ["distribution", "bins", "earthquakes", "median", "skew", "frequency"],
-  "mobile": "desktop", "mobileNote": "1 label is cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Earthquake Hazards Program: magnitude 2.5+ earthquakes, past 30 days", "publisher": "U.S. Geological Survey", "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php", "license": "Public domain (U.S. Government)", "retrieved": "2026-12-01" },
   "note": "The feed records small quakes completely in the United States but few below magnitude 4 elsewhere, so the left side undercounts the world's small quakes."
 }
