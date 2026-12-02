@@ -1,35 +1,57 @@
 {
   "default": "iroshizuku",
+  "tone": "soft",
+  "tones": [
+    "soft",
+    "bold"
+  ],
   "themes": [
     {
       "name": "iroshizuku",
-      "blurb": "The default: graphite dark, warm paper light, Iroshizuku inks.",
       "url": "/themes/iroshizuku.css"
     },
     {
       "name": "newsprint",
-      "blurb": "Warm newsprint, serif type, inky blue and oxide red.",
       "url": "/themes/newsprint.css"
     },
     {
       "name": "mono",
-      "blurb": "Pure greys, monospaced headings, one signal orange.",
       "url": "/themes/mono.css"
     },
     {
       "name": "neon",
-      "blurb": "Deep violet night with electric magenta, cyan and lime.",
       "url": "/themes/neon.css"
     },
     {
-      "name": "pastel",
-      "blurb": "Soft rose and sky, round corners, friendly type.",
-      "url": "/themes/pastel.css"
+      "name": "sorbet",
+      "url": "/themes/sorbet.css"
     },
     {
       "name": "blueprint",
-      "blurb": "Drafting-table blue paper, cyan lines, technical type.",
       "url": "/themes/blueprint.css"
     }
-  ]
+  ],
+  "papers": [
+    {
+      "name": "warm",
+      "tone": "soft",
+      "blurb": "Warm paper by day, graphite by night. The default."
+    },
+    {
+      "name": "cream",
+      "tone": "soft",
+      "blurb": "Notebook cream with carbon text; amber dusk at night."
+    },
+    {
+      "name": "frost",
+      "tone": "bold",
+      "blurb": "Cool white by day, slate by night."
+    },
+    {
+      "name": "steel",
+      "tone": "bold",
+      "blurb": "Steel grey-blue by day, deep-sea navy (Shin-kai) by night."
+    }
+  ],
+  "papersUrl": "/themes/papers.css"
 }

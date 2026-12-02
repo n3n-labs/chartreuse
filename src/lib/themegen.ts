@@ -1,34 +1,47 @@
 // Chartreuse theme generator and checker. Pure TypeScript, no dependencies, deterministic; runs in the browser and in Node.
 // The CLI uses the same code as cli/themegen.mjs, emitted from this file by scripts/themes.ts (types stripped).
 //
-//   makeTheme({ brand: ["#hex", ...1-3], name, fonts? }) -> { dark, light, css, report }
-//   checkTheme({ dark, light }) -> report of every check, in both modes
+//   makeTheme({ brand: ["#hex", ...1-3], name, fonts?, tone? }) -> { soft: {dark, light}, bold: {dark, light}, css, report }
+//   checkTheme({ soft: {dark, light}, bold: {dark, light} }) -> report of every check, in both tones and both modes
 //
+// Every theme has two tones, each in dark and light (four token sets). Bold: deeper, saturated inks, every fill >= 3:1 on
+// the surface. Soft: lighter pastel fills (>= 2:1; they rely on filled shapes and dark labels) with a deeper line shade
+// per ink (--cN-line, >= 3:1) that the core uses for strokes, thin bars and small dots. Soft's line shades are Bold's inks.
 // Colour method (after the dataviz colour formula): distance is Euclidean OKLab x100 (ΔE); colour-vision deficiency is
-// simulated with Machado, Oliveira & Fernandes (2009) at severity 1.0 (protan and deutan are checked; tritan is available
-// but not gated, Neha 2026-12-02). A theme passes when, in dark and light: adjacent series inks are ΔE >= 8 under each (6-8 would need a secondary encoding, so it
-// counts as a fail here) and ΔE >= 15 under normal vision; every ink is >= 3:1 against the surface; text tokens are
-// >= 4.5:1 against every background they sit on. Keep this file to erasable TypeScript (no enums, no namespaces).
+// simulated with Machado, Oliveira & Fernandes (2009) at severity 1.0. Checked: neighbouring inks ΔE >= 8 under protan and
+// deutan (6-8 would need a secondary encoding, so it fails here) and >= 15 under normal vision, for fills and for lines;
+// fill and line contrast as above; text tokens >= 4.5:1 on every background. Tritan is simulated but not gated (Neha,
+// 2026-12-02). Keep this file to erasable TypeScript (no enums, no namespaces).
 
 export type Mode = "dark" | "light";
-export const COLOR_TOKENS = ["paper", "surface", "raise", "fg", "fg-2", "muted", "grid", "line", "rest", "hl", "c1", "c2", "c3", "c4", "c5", "c6", "fail", "brand", "brand-ink", "brand-2"] as const;
+export type Tone = "soft" | "bold";
+export const TONES: Tone[] = ["soft", "bold"];
+export const MODES: Mode[] = ["dark", "light"];
+export const COLOR_TOKENS = ["paper", "surface", "raise", "fg", "fg-2", "muted", "grid", "line", "rest", "hl", "c1", "c2", "c3", "c4", "c5", "c6",
+  "c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line", "fail", "brand", "brand-ink", "brand-2"] as const;
 export type ColorToken = (typeof COLOR_TOKENS)[number];
-export type Tokens = Record<ColorToken, string> & { grain: string; "f-display": string; "f-body": string; "f-mono": string; r: string };
+/** The tokens that change with the tone; everything else (paper, text, brand, fonts) is shared by both tones. */
+export const TONE_TOKENS = ["c1", "c2", "c3", "c4", "c5", "c6", "c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line", "tone"] as const;
+export type Tokens = Record<ColorToken, string> & { tone: Tone; grain: string; "f-display": string; "f-body": string; "f-mono": string; r: string };
+export type ToneSets = Record<Tone, Record<Mode, Tokens>>;
 export type Fonts = { display?: string; body?: string; mono?: string };
 export type ThemeOptions = {
   brand: string[];               // 1-3 brand colours, "#rrggbb"; the first seeds the neutrals and the site chrome
   name: string;
+  tone?: Tone;                   // the tone the file uses when the page sets no data-tone (default soft)
   fonts?: Fonts;                 // Google Fonts family names; display falls back to body
   neutral?: { hue?: number; chroma?: number; darkShift?: number; lightShift?: number }; // tint of paper, surface, text
-  inkChroma?: number;            // target OKLCH chroma of the inks that fill the brand's gaps (default 0.15)
+  inkChroma?: number;            // target OKLCH chroma of Bold's inks that fill the brand's gaps (default 0.15)
   radius?: number;               // corner radius in px (default 18)
 };
-export type Check = { mode: Mode; id: string; label: string; value: number; need: number; level: "pass" | "warn" | "fail"; detail: string };
-export type Report = { ok: boolean; checks: Check[]; worst: Record<Mode, { cvd: number; normal: number; inkContrast: number; text: number }> };
-export type Theme = { name: string; dark: Tokens; light: Tokens; css: string; report: Report; imports: string[] };
+export type Check = { tone: Tone; mode: Mode; id: string; label: string; value: number; need: number; level: "pass" | "warn" | "fail"; detail: string };
+export type Worst = { cvd: number; normal: number; fill: number; line: number; text: number };
+export type Report = { ok: boolean; checks: Check[]; worst: Record<string, Worst> }; // worst["soft light"] etc.
+export type Theme = ToneSets & { name: string; tone: Tone; css: string; report: Report; imports: string[] };
 
-export const LIMITS = { cvd: 8, normal: 15, ink: 3, text: 4.5 } as const;
+export const LIMITS = { cvd: 8, normal: 15, bold: 3, soft: 2, line: 3, text: 4.5 } as const;
 const INKS = ["c1", "c2", "c3", "c4", "c5", "c6"] as const;
+const LINES = ["c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line"] as const;
 
 // ---------- colour conversions ----------
 type V3 = [number, number, number];
@@ -94,43 +107,46 @@ const cvdMin = (a: Swatch, b: Swatch) => Math.min(d3v(a.sim.protan, b.sim.protan
 
 // ---------- checks ----------
 const r2 = (v: number) => Math.round(v * 100) / 100;
-/** Every check for one mode's tokens. */
-export function checkMode(t: Tokens, mode: Mode): Check[] {
-  const out: Check[] = [];
-  const add = (id: string, label: string, value: number, need: number, detail: string) => out.push({ mode, id, label, value: r2(value), need, level: value >= need ? "pass" : "fail", detail });
-  const inks = INKS.map((k) => t[k]);
-  for (const k of CVDS) {
-    let worst = Infinity, pair = "";
-    for (let i = 0; i < 5; i++) { const d = deltaE(inks[i], inks[i + 1], k); if (d < worst) { worst = d; pair = `c${i + 1}-c${i + 2}`; } }
-    add(`cvd-${k}`, `Neighbouring inks apart (${k})`, worst, LIMITS.cvd, `closest ${pair}`);
-  }
-  let nw = Infinity, np = "";
-  for (let i = 0; i < 5; i++) { const d = deltaE(inks[i], inks[i + 1]); if (d < nw) { nw = d; np = `c${i + 1}-c${i + 2}`; } }
+/** Every check for one token set (its tone is t.tone). Separation is checked on the fills and on the line shades. */
+export function checkSet(t: Tokens, mode: Mode): Check[] {
+  const out: Check[] = [], tone: Tone = t.tone === "bold" ? "bold" : "soft";
+  const add = (id: string, label: string, value: number, need: number, detail: string) => out.push({ tone, mode, id, label, value: r2(value), need, level: value >= need ? "pass" : "fail", detail });
+  const sets: [string, string[]][] = [["fills", INKS.map((k) => t[k])], ["lines", LINES.map((k, i) => t[k] || t[INKS[i]])]];
+  const sep = (k?: Cvd) => { let worst = Infinity, at = "";
+    for (const [name, inks] of sets) for (let i = 0; i < 5; i++) { const d = deltaE(inks[i], inks[i + 1], k); if (d < worst) { worst = d; at = `c${i + 1}-c${i + 2} ${name}`; } }
+    return [worst, at] as const; };
+  for (const k of CVDS) { const [w, at] = sep(k); add(`cvd-${k}`, `Neighbouring inks apart (${k})`, w, LIMITS.cvd, `closest ${at}`); }
+  const [nw, np] = sep();
   add("normal", "Neighbouring inks apart (normal vision)", nw, LIMITS.normal, `closest ${np}`);
-  let iw = Infinity, ip = "";
-  inks.forEach((c, i) => { const v = contrast(c, t.surface); if (v < iw) { iw = v; ip = `c${i + 1}`; } });
-  add("ink-contrast", "Inks against the surface", iw, LIMITS.ink, `lowest ${ip}`);
+  const low = (cs: string[], suffix: string) => { let w = Infinity, at = ""; cs.forEach((c, i) => { const v = contrast(c, t.surface); if (v < w) { w = v; at = `c${i + 1}${suffix}`; } }); return [w, at] as const; };
+  const [fw, fp] = low(sets[0][1], "");
+  add("fill-contrast", "Fills against the surface", fw, LIMITS[tone], `lowest ${fp}` + (tone === "soft" && fw < LIMITS.bold ? " (soft fills rely on filled shapes and dark labels)" : ""));
+  const [lw, lp] = low(sets[1][1], "-line");
+  add("line-contrast", "Lines and dots against the surface", lw, LIMITS.line, `lowest ${lp}`);
   const bgs = ["paper", "surface", "raise", "hl"] as const;
   let tw = Infinity, tp = "";
   for (const fg of ["fg", "fg-2", "muted"] as const) for (const bg of bgs) { const v = contrast(t[fg], t[bg]); if (v < tw) { tw = v; tp = `${fg} on ${bg}`; } }
   add("text-contrast", "Text against backgrounds", tw, LIMITS.text, `lowest ${tp}`);
-  const bl = Math.min(contrast(t.brand, t.paper), contrast(t.brand, t.surface));
-  add("brand-contrast", "Brand links against the page", bl, LIMITS.text, "brand on paper and surface");
+  add("brand-contrast", "Brand links against the page", Math.min(contrast(t.brand, t.paper), contrast(t.brand, t.surface)), LIMITS.text, "brand on paper and surface");
   add("brand-ink", "Text on brand buttons", contrast(t["brand-ink"], t.brand), LIMITS.text, "brand-ink on brand");
   add("fail-contrast", "Error text against the surface", contrast(t.fail, t.surface), LIMITS.text, "fail on surface");
   return out;
 }
-/** Check both modes. `lenient` lists check ids reported as warnings instead of failures (only for a legacy preset). */
-export function checkTheme(th: { dark: Tokens; light: Tokens }, lenient: string[] = []): Report {
-  const checks = [...checkMode(th.dark, "dark"), ...checkMode(th.light, "light")].map((c) => (c.level === "fail" && lenient.some((l) => c.id === l || c.id.startsWith(l + "-")) ? { ...c, level: "warn" as const } : c));
-  const w = (m: Mode, ids: (s: string) => boolean) => Math.min(...checks.filter((c) => c.mode === m && ids(c.id)).map((c) => c.value));
-  const worst = Object.fromEntries((["dark", "light"] as Mode[]).map((m) => [m, { cvd: w(m, (s) => s.startsWith("cvd-")), normal: w(m, (s) => s === "normal"), inkContrast: w(m, (s) => s === "ink-contrast"), text: w(m, (s) => /text|brand|fail/.test(s)) }])) as Report["worst"];
+/** Check all four sets. `lenient` lists check ids reported as warnings instead of failures (only for a legacy preset). */
+export function checkTheme(th: ToneSets, lenient: string[] = []): Report {
+  const checks = TONES.flatMap((tone) => MODES.flatMap((m) => checkSet({ ...th[tone][m], tone }, m)))
+    .map((c) => (c.level === "fail" && lenient.includes(c.id) ? { ...c, level: "warn" as const } : c));
+  const worst: Record<string, Worst> = {};
+  for (const tone of TONES) for (const m of MODES) {
+    const w = (f: (s: string) => boolean) => Math.min(...checks.filter((c) => c.tone === tone && c.mode === m && f(c.id)).map((c) => c.value));
+    worst[`${tone} ${m}`] = { cvd: w((s) => s.startsWith("cvd-")), normal: w((s) => s === "normal"), fill: w((s) => s === "fill-contrast"), line: w((s) => s === "line-contrast"), text: w((s) => /text|brand|fail/.test(s)) };
+  }
   return { ok: checks.every((c) => c.level !== "fail"), checks, worst };
 }
 /** Plain-text report, one line per check, for the CLI and the site. */
 export function formatReport(r: Report): string {
   const mark = { pass: "pass", warn: "WARN", fail: "FAIL" };
-  const lines = r.checks.map((c) => `${mark[c.level].padEnd(4)}  ${c.mode.padEnd(5)}  ${c.label.padEnd(40)} ${String(c.value).padStart(6)} (needs ${c.need})  ${c.detail}`);
+  const lines = r.checks.map((c) => `${mark[c.level].padEnd(4)}  ${c.tone.padEnd(4)} ${c.mode.padEnd(5)}  ${c.label.padEnd(40)} ${String(c.value).padStart(6)} (needs ${c.need})  ${c.detail}`);
   const fails = r.checks.filter((c) => c.level === "fail").length, warns = r.checks.filter((c) => c.level === "warn").length;
   lines.push(fails ? `${fails} check${fails > 1 ? "s" : ""} failed.` : `All ${r.checks.length} checks pass${warns ? ` (${warns} warning${warns > 1 ? "s" : ""})` : ""}.`);
   return lines.join("\n");
@@ -141,10 +157,6 @@ const NEUTRAL: Record<Mode, Record<"paper" | "surface" | "raise" | "grid" | "lin
   dark: { paper: 0.205, surface: 0.228, raise: 0.258, grid: 0.268, line: 0.305, rest: 0.405, hl: 0.252, fg: 0.935, "fg-2": 0.835, muted: 0.7 },
   light: { paper: 0.965, surface: 0.982, raise: 0.993, grid: 0.902, line: 0.862, rest: 0.855, hl: 0.935, fg: 0.225, "fg-2": 0.405, muted: 0.535 },
 };
-// series lightness the search may use, per mode (all ≥ 3:1 is enforced separately against the real surface)
-const L_GRID: Record<Mode, number[]> = { dark: range(0.58, 0.82, 0.02), light: range(0.42, 0.68, 0.02) };
-function range(a: number, b: number, s: number) { const o: number[] = []; for (let v = a; v <= b + 1e-9; v += s) o.push(Math.round(v * 1000) / 1000); return o; }
-const MARGIN = 0.6; // keep generated values a little clear of each limit, so rounding to hex can't fail them
 
 /** Move L away from the background(s) until contrast reaches `need`, keeping hue and chroma. */
 function snapContrast(L: number, C: number, H: number, bgs: string[], need: number, dir: 1 | -1): string {
@@ -162,52 +174,86 @@ function neutrals(mode: Mode, hue: number, chroma: number, shift: number) {
   o.muted = snapContrast(n.muted + (mode === "dark" ? shift / 2 : 0), chroma * 1.3, hue, bgs, LIMITS.text + 0.15, dir);
   return o;
 }
+// Bold's lightness band per mode, and Soft's lighter one (contrast floors are enforced against the real surface)
+const L_GRID: Record<Tone, Record<Mode, number[]>> = {
+  bold: { dark: range(0.58, 0.82, 0.02), light: range(0.42, 0.68, 0.02) },
+  soft: { dark: range(0.62, 0.9, 0.02), light: range(0.6, 0.84, 0.02) },
+};
+const MID: Record<Tone, Record<Mode, number>> = { bold: { dark: 0.68, light: 0.55 }, soft: { dark: 0.76, light: 0.74 } };
+function range(a: number, b: number, s: number) { const o: number[] = []; for (let v = a; v <= b + 1e-9; v += s) o.push(Math.round(v * 1000) / 1000); return o; }
+const MARGIN = 0.6; // keep generated values a little clear of each limit, so rounding to hex can't fail them
 
-type Slot = { seed?: string };
 type Pick = { hex: string; sw: Swatch };
-/** Choose six inks for both modes at once: same hue per slot, lightness per mode. Brand seeds keep their place (c1, c2,
- *  c3) and move as little as the checks allow; the other slots take the hues farthest from those already chosen. */
-function chooseInks(seeds: string[], surfaces: Record<Mode, string>, inkChroma: number) {
-  const slots: Slot[] = [...seeds.map((s) => ({ seed: s })), ...Array(6 - seeds.length).fill({})].slice(0, 6);
+const swCache = new Map<string, Swatch>();
+const sw = (hex: string) => { let s = swCache.get(hex); if (!s) { s = swatch(hex); swCache.set(hex, s); } return s; };
+
+/** Bold's six inks for both modes: same hue per slot, lightness per mode. Brand seeds keep their place (c1, c2, c3) and
+ *  move as little as the checks allow; the other slots take the hues farthest from those already chosen. */
+function boldInks(seeds: string[], surfaces: Record<Mode, string>, inkChroma: number): Record<Mode, Pick[]> {
   const chosen: Record<Mode, Pick[]> = { dark: [], light: [] };
-  const cache = new Map<string, Swatch>();
-  const sw = (hex: string) => { let s = cache.get(hex); if (!s) { s = swatch(hex); cache.set(hex, s); } return s; };
   const hues = range(0, 355, 5);
-  for (const slot of slots) {
-    const seedLch = slot.seed ? oklch(slot.seed) : null;
-    const seedSw = slot.seed ? sw(slot.seed) : null;
+  for (let slot = 0; slot < 6; slot++) {
+    const seedLch = seeds[slot] ? oklch(seeds[slot]) : null, seedSw = seeds[slot] ? sw(seeds[slot]) : null;
     const hueSet = seedLch ? (seedLch[1] < 0.03 ? hues : [0, -4, 4, -8, 8, -12, 12, -18, 18, -25, 25].map((d) => (seedLch[2] + d + 360) % 360)) : hues;
     const C = seedLch ? Math.min(0.33, Math.max(0.1, seedLch[1])) : inkChroma;
     let best: { score: number; picks: Record<Mode, Pick> } | null = null;
     for (const H of hueSet) {
       const per: Partial<Record<Mode, { score: number; ok: boolean; pick: Pick }>> = {};
-      for (const mode of ["dark", "light"] as Mode[]) {
-        const prev = chosen[mode];
+      for (const mode of MODES) {
+        const prev = chosen[mode], last = prev[prev.length - 1];
         let top: { score: number; ok: boolean; pick: Pick } | null = null;
-        for (const L of seedLch ? [seedLch[0], ...L_GRID[mode]] : L_GRID[mode]) { // a seed first tries its own lightness
+        for (const L of seedLch ? [seedLch[0], ...L_GRID.bold[mode]] : L_GRID.bold[mode]) { // a seed first tries its own lightness
           const hex = fromOklch(L, C, H), s = sw(hex);
-          if (contrast(hex, surfaces[mode]) < LIMITS.ink + 0.05) continue;
-          const last = prev[prev.length - 1];
+          if (contrast(hex, surfaces[mode]) < LIMITS.bold + 0.3) continue; // headroom so other papers rarely need overrides
           const adjC = last ? cvdMin(s, last.sw) : 99, adjN = last ? d3v(s.lab, last.sw.lab) : 99;
           const all = prev.length ? Math.min(...prev.map((p) => d3v(s.lab, p.sw.lab))) : 99;
           const ok = adjC >= LIMITS.cvd + MARGIN && adjN >= LIMITS.normal + MARGIN && all >= 9;
-          // seeds: stay close to the brand colour; free slots: be as different as possible from everything chosen,
-          // preferring the middle of the lightness band (calmer than the extremes)
-          const mid = mode === "dark" ? 0.68 : 0.55;
           const score = seedSw ? (ok ? 1000 : 0) - d3v(s.lab, seedSw.lab) + Math.min(adjC / LIMITS.cvd, adjN / LIMITS.normal) * (ok ? 0 : 10)
-            : (ok ? 1000 : 0) + Math.min(adjC / LIMITS.cvd, adjN / LIMITS.normal, all / 12, 2.2) * 10 - Math.abs(L - mid) * 25;
+            : (ok ? 1000 : 0) + Math.min(adjC / LIMITS.cvd, adjN / LIMITS.normal, all / 12, 2.2) * 10 - Math.abs(L - MID.bold[mode]) * 25;
           if (!top || score > top.score) top = { score, ok, pick: { hex, sw: s } };
         }
         if (top) per[mode] = top;
       }
       if (!per.dark || !per.light) continue;
-      const score = per.dark.ok && per.light.ok ? 2000 + Math.min(per.dark.score, per.light.score) - 1000 : Math.min(per.dark.score, per.light.score) - (per.dark.ok || per.light.ok ? 0 : 1000);
+      const score = per.dark.ok && per.light.ok ? 1000 + Math.min(per.dark.score, per.light.score) : Math.min(per.dark.score, per.light.score) - (per.dark.ok || per.light.ok ? 0 : 1000);
       if (!best || score > best.score) best = { score, picks: { dark: per.dark.pick, light: per.light.pick } };
     }
     if (!best) throw new Error("No ink fits this surface; the surface is too close to mid-grey.");
     chosen.dark.push(best.picks.dark); chosen.light.push(best.picks.light);
   }
-  return { dark: chosen.dark.map((p) => p.hex), light: chosen.light.map((p) => p.hex) };
+  return chosen;
+}
+
+/** Soft's fills: Bold's hues, lighter and calmer, >= 2:1, still apart from their neighbours. A small beam search keeps
+ *  the 12 best partial palettes, so one early pick can't strand a later slot. */
+function softInks(bold: Record<Mode, Pick[]>, surfaces: Record<Mode, string>): Record<Mode, Pick[]> {
+  const out: Record<Mode, Pick[]> = { dark: [], light: [] };
+  for (const mode of MODES) {
+    type Beam = { picks: Pick[]; score: number; fails: number };
+    let beam: Beam[] = [{ picks: [], score: 0, fails: 0 }];
+    for (let i = 0; i < 6; i++) {
+      const [, bc, bh] = oklch(bold[mode][i].hex), C = Math.min(bc * 0.85, 0.14);
+      const cands: { pick: Pick; cost: number }[] = [];
+      for (const dh of [0, -5, 5, -10, 10, -16, 16]) for (const cf of [1, 1.25, 0.8]) for (const L of L_GRID.soft[mode]) {
+        const hex = fromOklch(L, C * cf, (bh + dh + 360) % 360);
+        if (contrast(hex, surfaces[mode]) < LIMITS.soft + 0.15) continue;
+        cands.push({ pick: { hex, sw: sw(hex) }, cost: Math.abs(L - MID.soft[mode]) * 40 + Math.abs(dh) * 0.6 + Math.abs(cf - 1) * 8 });
+      }
+      const next: Beam[] = [];
+      for (const st of beam) {
+        const last = st.picks[st.picks.length - 1];
+        for (const c of cands) {
+          const adjC = last ? cvdMin(c.pick.sw, last.sw) : 99, adjN = last ? d3v(c.pick.sw.lab, last.sw.lab) : 99;
+          const ok = adjC >= LIMITS.cvd + MARGIN && adjN >= LIMITS.normal + MARGIN;
+          next.push({ picks: [...st.picks, c.pick], score: st.score - c.cost - (ok ? 0 : 50 - Math.min(adjC / LIMITS.cvd, adjN / LIMITS.normal) * 20), fails: st.fails + (ok ? 0 : 1) });
+        }
+      }
+      next.sort((x, y) => x.fails - y.fails || y.score - x.score);
+      beam = next.slice(0, 12);
+    }
+    out[mode] = beam[0]?.picks.length === 6 ? beam[0].picks : bold[mode];
+  }
+  return out;
 }
 
 function brandChrome(seed: string, mode: Mode, t: Record<string, string>) {
@@ -232,7 +278,8 @@ export function fontImport(names: string[]): string {
   return `@import url("https://fonts.googleapis.com/css2?${q}&display=swap");`;
 }
 
-/** Build a dark and a light theme from 1-3 brand colours. Throws on bad input; the report says whether every check passes. */
+/** Build a theme from 1-3 brand colours: both tones, each in dark and light. Throws on bad input; the report says whether
+ *  every check passes. */
 export function makeTheme(o: ThemeOptions): Theme {
   const brand = (o.brand || []).map((b) => String(b).trim()).filter(Boolean);
   if (brand.length < 1 || brand.length > 3) throw new Error("Give 1 to 3 brand colours, e.g. \"#3366ff,#ff9933\".");
@@ -240,53 +287,162 @@ export function makeTheme(o: ThemeOptions): Theme {
   const seeds = brand.map((b) => fromOklch(...oklch(b)));
   const [, C0, H0] = oklch(seeds[0]);
   const hue = o.neutral?.hue ?? H0, chroma = o.neutral?.chroma ?? (C0 < 0.03 ? 0 : Math.min(0.012, C0 * 0.12));
-  const t: Record<Mode, Record<string, string>> = { dark: neutrals("dark", hue, chroma, o.neutral?.darkShift ?? 0), light: neutrals("light", hue, chroma, o.neutral?.lightShift ?? 0) };
-  const inks = chooseInks(seeds, { dark: t.dark.surface, light: t.light.surface }, o.inkChroma ?? 0.15);
+  const base: Record<Mode, Record<string, string>> = { dark: neutrals("dark", hue, chroma, o.neutral?.darkShift ?? 0), light: neutrals("light", hue, chroma, o.neutral?.lightShift ?? 0) };
+  const surfaces = { dark: base.dark.surface, light: base.light.surface };
+  const bold = boldInks(seeds, surfaces, o.inkChroma ?? 0.15), soft = softInks(bold, surfaces);
   const fonts = o.fonts || {};
   const f = { display: fam(fonts.display || fonts.body, FALLBACK.display) || DEFAULT_FONTS.display, body: fam(fonts.body, FALLBACK.body) || DEFAULT_FONTS.body, mono: fam(fonts.mono, FALLBACK.mono) || DEFAULT_FONTS.mono };
-  const out = {} as Record<Mode, Tokens>;
-  for (const mode of ["dark", "light"] as Mode[]) {
-    const m = t[mode];
-    inks[mode].forEach((c, i) => (m[`c${i + 1}`] = c));
+  for (const mode of MODES) {
+    const m = base[mode];
     m.fail = snapContrast(mode === "dark" ? 0.74 : 0.52, 0.16, 25, [m.surface, m.paper], LIMITS.text + 0.1, mode === "dark" ? 1 : -1);
     const b1 = brandChrome(seeds[0], mode, m); m.brand = b1.brand; m["brand-ink"] = b1.ink;
     m["brand-2"] = brandChrome(seeds[1] ?? fromOklch(oklch(seeds[0])[0], Math.max(0.1, C0), (H0 + 150) % 360), mode, m).brand;
-    out[mode] = { ...(m as Record<ColorToken, string>), grain: mode === "dark" ? ".07" : ".045", "f-display": f.display, "f-body": f.body, "f-mono": f.mono, r: `${o.radius ?? 18}px` };
+    Object.assign(m, { grain: mode === "dark" ? ".07" : ".045", "f-display": f.display, "f-body": f.body, "f-mono": f.mono, r: `${o.radius ?? 18}px` });
   }
+  const set = (tone: Tone, mode: Mode, fills: Pick[]): Tokens => {
+    const t = { ...base[mode], tone } as Record<string, string>;
+    fills.forEach((p, i) => { t[`c${i + 1}`] = p.hex; t[`c${i + 1}-line`] = bold[mode][i].hex; }); // lines are always Bold's inks
+    return t as unknown as Tokens;
+  };
+  const sets: ToneSets = { soft: { dark: set("soft", "dark", soft.dark), light: set("soft", "light", soft.light) }, bold: { dark: set("bold", "dark", bold.dark), light: set("bold", "light", bold.light) } };
   const imports = fontImport([fonts.display || "", fonts.body || "", fonts.mono || ""]);
-  const name = slug(o.name || "brand");
-  const report = checkTheme({ dark: out.dark, light: out.light });
+  const name = slug(o.name || "brand"), tone = o.tone === "bold" ? "bold" : "soft";
+  const report = checkTheme(sets);
   const comment = `chartreuse theme: ${name} · from ${brand.join(", ")}${fonts.body || fonts.display ? ` · fonts ${[fonts.display, fonts.body, fonts.mono].filter(Boolean).join(", ")}` : ""} · ${report.ok ? "all checks pass" : "some checks fail"}`;
-  return { name, dark: out.dark, light: out.light, imports: imports ? [imports] : [], css: themeCss({ name, dark: out.dark, light: out.light, imports: imports ? [imports] : [], comment }), report };
+  const th = { ...sets, name, tone: tone as Tone, imports: imports ? [imports] : [] };
+  return { ...th, css: themeCss({ ...th, comment }), report };
 }
 export const slug = (s: string) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "brand";
 
 // ---------- the theme file (docs/theme-format.md) ----------
-const decls = (t: Tokens, mode: Mode, full: boolean) => {
-  const c = (ks: readonly string[]) => ks.map((k) => `--${k}: ${(t as Record<string, string>)[k]};`).join(" ");
-  const lines = [c(["paper", "surface", "raise", "fg", "fg-2", "muted", "grid", "line", "rest", "hl"]), c(["c1", "c2", "c3", "c4", "c5", "c6", "fail"]), c(["brand", "brand-ink", "brand-2", "grain"])];
-  if (full) lines.push(c(["f-display", "f-body", "f-mono"]));
-  lines.push(`${full ? `--r: ${t.r}; ` : ""}color-scheme: ${mode};`);
-  return lines;
-};
-/** The CSS text of a theme. `scope` (e.g. ".preview") writes the same tokens for one element instead of :root. */
-export function themeCss(th: { name: string; dark: Tokens; light: Tokens; imports?: string[]; comment?: string }, scope = ""): string {
-  const s = scope ? ` ${scope}` : "";
-  const root = scope ? scope : ":root";
-  const light = decls(th.light, "light", false);
-  return [...(th.imports || []), `/* ${th.comment || `chartreuse theme: ${th.name}`} */`,
-    `${root} {`, ...decls(th.dark, "dark", true).map((l) => "  " + l), "}",
-    `@media (prefers-color-scheme: light) { :root:not([data-theme="dark"])${s} {`, ...light.map((l) => "  " + l), "} }",
-    `:root[data-theme="light"]${s} {`, ...light.map((l) => "  " + l), "}", ""].join("\n");
+const BASE_ORDER = [["paper", "surface", "raise", "fg", "fg-2", "muted", "grid", "line", "rest", "hl"], ["c1", "c2", "c3", "c4", "c5", "c6", "fail"],
+  ["c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line"], ["brand", "brand-ink", "brand-2", "grain", "tone"]];
+const decl = (t: Tokens, ks: readonly string[]) => ks.map((k) => `--${k}: ${(t as Record<string, string>)[k]};`).join(" ");
+const block = (sel: string, lines: string[], media = false) => media
+  ? [`@media (prefers-color-scheme: light) { ${sel} {`, ...lines.map((l) => "  " + l), "} }"] : [`${sel} {`, ...lines.map((l) => "  " + l), "}"];
+/** The CSS text of a theme: the default tone in :root (dark) and the light blocks, the other tone under data-tone. */
+export function themeCss(th: ToneSets & { name: string; tone?: Tone; imports?: string[]; comment?: string }): string {
+  const tone: Tone = th.tone === "bold" ? "bold" : "soft", other: Tone = tone === "soft" ? "bold" : "soft";
+  const d = th[tone].dark, l = th[tone].light, od = th[other].dark, ol = th[other].light;
+  const light = [...BASE_ORDER.map((ks) => decl(l, ks)), "color-scheme: light;"];
+  const tl = (t: Tokens) => [decl(t, ["c1", "c2", "c3", "c4", "c5", "c6"]), decl(t, ["c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line"]), decl(t, ["tone"])];
+  return [...(th.imports || []), `/* ${th.comment || `chartreuse theme: ${th.name}`} */`, `/* tone: ${tone} by default; data-tone="${other}" on <html> switches to ${other}. Lines and small dots use --cN-line. */`,
+    ...block(":root", [...BASE_ORDER.map((ks) => decl(d, ks)), decl(d, ["f-display", "f-body", "f-mono"]), `--r: ${d.r}; color-scheme: dark;`]),
+    ...block(':root:not([data-theme="dark"])', light, true),
+    ...block(':root[data-theme="light"]', light),
+    ...block(`:root[data-tone="${other}"]`, tl(od)),
+    ...block(`:root[data-tone="${other}"]:not([data-theme="dark"])`, tl(ol), true),
+    ...block(`:root[data-tone="${other}"][data-theme="light"]`, tl(ol)), ""].join("\n");
 }
-/** Read a theme file back into tokens: the first :root block (dark) and the :root[data-theme="light"] block (light). */
-export function parseThemeCss(css: string): { dark: Tokens; light: Tokens; imports: string[]; name: string } {
-  const body = (re: RegExp) => { const m = css.match(re); if (!m) throw new Error(`Theme file is missing ${re.source}`); return m[1]; };
-  const vars = (s: string) => Object.fromEntries([...s.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
-  const dark = vars(body(/(?:^|\n)\s*:root\s*\{([^}]*)\}/));
-  const light = { ...dark, ...vars(body(/:root\[data-theme="light"\]\s*\{([^}]*)\}/)) };
-  const imports = [...css.matchAll(/^@import[^\n]*;/gm)].map((m) => m[0]);
+/** Read a theme file back into its four token sets. Files without line shades fall back to the inks; files without a
+ *  second tone use the same inks for both. */
+export function parseThemeCss(css: string): ToneSets & { name: string; tone: Tone; imports: string[] } {
+  const vars = (s: string | undefined) => Object.fromEntries([...(s || "").matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+  const find = (re: RegExp) => css.match(re)?.[1];
+  const darkRaw = find(/(?:^|\n)\s*:root\s*\{([^}]*)\}/);
+  if (!darkRaw) throw new Error("Theme file is missing its :root { … } block");
+  const dark = vars(darkRaw), light = { ...dark, ...vars(find(/:root\[data-theme="light"\]\s*\{([^}]*)\}/)) };
+  const tone: Tone = dark.tone === "bold" ? "bold" : "soft", other: Tone = tone === "soft" ? "bold" : "soft";
+  const od = { ...dark, ...vars(find(new RegExp(`:root\\[data-tone="${other}"\\]\\s*\\{([^}]*)\\}`))), tone: other };
+  const ol = { ...light, ...vars(find(new RegExp(`:root\\[data-tone="${other}"\\]\\[data-theme="light"\\]\\s*\\{([^}]*)\\}`))), tone: other };
   const name = (css.match(/chartreuse theme: ([\w-]+)/) || [, "theme"])[1] as string;
-  for (const t of [dark, light]) for (const k of [...COLOR_TOKENS.filter((k) => k !== "brand-2"), "f-display", "f-body", "f-mono", "r"]) if (!(k in t)) throw new Error(`Theme ${name} is missing --${k}`);
-  return { dark: dark as Tokens, light: light as Tokens, imports, name };
+  const fix = (t: Record<string, string>, tn: Tone) => {
+    for (const k of [...COLOR_TOKENS.filter((k) => k !== "brand-2" && !k.endsWith("-line")), "f-display", "f-body", "f-mono", "r"]) if (!(k in t)) throw new Error(`Theme ${name} is missing --${k}`);
+    INKS.forEach((k) => { if (!t[`${k}-line`]) t[`${k}-line`] = t[k]; });
+    t.tone = tn; return t as unknown as Tokens;
+  };
+  const sets = { [tone]: { dark: fix(dark, tone), light: fix(light, tone) }, [other]: { dark: fix(od, other), light: fix(ol, other) } } as ToneSets;
+  return { ...sets, name, tone, imports: [...css.matchAll(/^@import[^\n]*;/gm)].map((m) => m[0]) };
+}
+
+// ---------- backgrounds: papers and patterns (independent of the colour theme) ----------
+// A paper is a light + dark pair of page tokens and text tokens, set with data-paper on <html>; any theme works on any
+// paper. A pattern (data-pattern) is drawn with CSS backgrounds, never inside a chart. Themes carry per-paper overrides of
+// their line shades (and fills, where a tone's floor needs it) so lines stay >= 3:1 on every paper.
+export const PAPER_TOKENS = ["paper", "surface", "raise", "grid", "line", "rest", "hl", "fg", "fg-2", "muted"] as const;
+export type PaperTokens = Record<(typeof PAPER_TOKENS)[number], string> & { "dot-page": string; "dot-card": string };
+export type Paper = { name: string; label: string; tone: Tone; blurb: string; dark: PaperTokens; light: PaperTokens };
+export const PATTERNS = ["none", "page-dots", "card-dots", "graph"] as const;
+export type Pattern = (typeof PATTERNS)[number];
+
+const WARM_LIGHT = { paper: "#f6f3ec", surface: "#fbf9f4", raise: "#fffdf8", grid: "#e3ddd0", line: "#d8d0c0", rest: "#d6cebf", hl: "#efe9dc", fg: "#1f1c18", "fg-2": "#4a443c", muted: "#6f675c" };
+const GRAPHITE = { paper: "#1a1714", surface: "#211d19", raise: "#2a2520", grid: "#2c2823", line: "#39322b", rest: "#4d463d", hl: "#29241f", fg: "#ede6da", "fg-2": "#cfc6b8", muted: "#a39a8c" };
+/** Fill in a paper's missing tokens from its page, card and text colours (same steps as the warm paper). */
+function derivePaper(mode: Mode, given: Partial<Record<(typeof PAPER_TOKENS)[number] | "dot-page" | "dot-card", string>>): PaperTokens {
+  const g = { ...given } as Record<string, string>;
+  const [pl, , ph] = oklch(g.paper), pc = Math.min(0.03, oklch(g.paper)[1]);
+  const at = (dl: number) => fromOklch(pl + dl, pc * (mode === "dark" ? 1.1 : 1.6), ph);
+  const d = mode === "dark" ? { surface: 0.024, raise: 0.055, grid: 0.065, line: 0.1, rest: 0.2, hl: 0.047 } : { surface: 0.017, raise: 0.028, grid: -0.063, line: -0.103, rest: -0.11, hl: -0.03 };
+  for (const [k, v] of Object.entries(d)) if (!g[k]) g[k] = at(v);
+  if (!g["fg-2"]) { const [fl, fc, fh] = oklch(g.fg), [ml] = oklch(g.muted); g["fg-2"] = fromOklch(fl + (ml - fl) * 0.4, fc, fh); }
+  // text keeps >= 4.5:1 on every background it sits on
+  const bgs = [g.paper, g.surface, g.raise, g.hl], dir = mode === "dark" ? 1 : -1;
+  for (const k of ["fg", "fg-2", "muted"]) { const [L, C, H] = oklch(g[k]); if (Math.min(...bgs.map((b) => contrast(g[k], b))) < LIMITS.text + 0.05) g[k] = snapContrast(L, C, H, bgs, LIMITS.text + 0.1, dir); }
+  const dot = (bg: string) => { const [L, C, H] = oklch(bg); return snapContrast(L, C, H, [bg], 1.35, dir); }; // faint dots, ~1.35:1
+  g["dot-page"] ||= dot(g.paper); g["dot-card"] ||= dot(g.surface);
+  return g as PaperTokens;
+}
+export const PAPERS: Paper[] = [
+  // Soft (warm) backgrounds
+  { name: "warm", label: "Warm", tone: "soft", blurb: "Warm paper by day, graphite by night. The default.", light: derivePaper("light", WARM_LIGHT), dark: derivePaper("dark", GRAPHITE) },
+  { name: "cream", label: "Cream", tone: "soft", blurb: "Notebook cream with carbon text; amber dusk at night.", light: derivePaper("light", { paper: "#f2ecdd", surface: "#f7f2e6", fg: "#1d1b18", muted: "#6b6255" }),
+    dark: derivePaper("dark", { paper: "#16130d", surface: "#211c13", raise: "#2a2418", fg: "#f1e4c4", muted: "#b5a682" }) },
+  // Bold (cold) backgrounds
+  { name: "frost", label: "Frost", tone: "bold", blurb: "Cool white by day, slate by night.", light: derivePaper("light", { paper: "#f3f5f8", surface: "#ffffff", fg: "#0e1217", muted: "#5b6470", "dot-page": "#d5dbe3", "dot-card": "#d5dbe3" }),
+    dark: derivePaper("dark", { paper: "#0e1115", surface: "#161a20", fg: "#e9edf2", muted: "#98a2ae", "dot-page": "#262c35", "dot-card": "#262c35" }) },
+  { name: "steel", label: "Steel", tone: "bold", blurb: "Steel grey-blue by day, deep-sea navy (Shin-kai) by night.", light: derivePaper("light", { paper: "#e9edf2", surface: "#f6f8fb", fg: "#101722", muted: "#55606e", "dot-page": "#cfd6df", "dot-card": "#cfd6df" }),
+    dark: derivePaper("dark", { paper: "#101722", surface: "#18212f", fg: "#e6ebf2", muted: "#94a1ab", "dot-page": "#26324a", "dot-card": "#26324a" }) },
+];
+/** The background a tone starts on (Soft: warm, Bold: frost); any paper can still be picked. */
+export const toneDefaultPaper = (tone: Tone) => PAPERS.find((p) => p.tone === tone)!.name;
+
+const LIGHT_SEL = (s: string) => [`@media (prefers-color-scheme: light) { :root${s}:not([data-theme="dark"]) {`, `:root${s}[data-theme="light"] {`];
+const DARK_SEL = (s: string) => [`@media (prefers-color-scheme: dark) { :root${s}:not([data-theme="light"]) {`, `:root${s}[data-theme="dark"] {`];
+const twice = (sels: string[], body: string) => [sels[0], `  ${body}`, "} }", sels[1], `  ${body}`, "}"]; // multi-line: scripts/registry.ts reads blocks line by line
+/** papers.css: every paper's tokens per mode, the pattern dot colours, and the pattern rules. */
+export function papersCss(): string {
+  const out = ["/* Chartreuse backgrounds: data-paper=\"" + PAPERS.map((p) => p.name).join("|") + "\" and data-pattern=\"" + PATTERNS.join("|") + "\" on <html>. Load after the theme. */"];
+  for (const p of PAPERS) {
+    const decl = (t: PaperTokens) => [...PAPER_TOKENS, "dot-page", "dot-card"].map((k) => `--${k}: ${(t as Record<string, string>)[k]};`).join(" ");
+    out.push(`/* ${p.name}: ${p.blurb} */`, `:root[data-paper="${p.name}"] {`, `  ${decl(p.dark)}`, "}", ...twice(LIGHT_SEL(`[data-paper="${p.name}"]`), decl(p.light)));
+  }
+  out.push(
+    `:root { --dot-page: color-mix(in oklab, var(--fg) 14%, var(--paper)); --dot-card: color-mix(in oklab, var(--fg) 14%, var(--surface)); }`,
+    `:root[data-pattern="page-dots"] body { background-image: radial-gradient(circle, var(--dot-page) 0 1.3px, transparent 1.6px); background-size: 20px 20px; }`,
+    `:root[data-pattern="card-dots"] .cr-card, :root[data-pattern="card-dots"] .cr-frame { background-image: radial-gradient(circle, var(--dot-card) 0 1.3px, transparent 1.6px); background-size: 20px 20px; }`,
+    `:root[data-pattern="graph"] .cr-card, :root[data-pattern="graph"] .cr-frame { background-image: linear-gradient(var(--dot-card) 1px, transparent 1px), linear-gradient(90deg, var(--dot-card) 1px, transparent 1px); background-size: 20px 20px; }`, "");
+  return out.join("\n");
+}
+
+export type PaperRow = { theme: string; paper: string; tone: Tone; mode: Mode; fill: number; line: number; cvd: number; normal: number; text: number };
+/** Per-paper overrides for a theme, so its line shades stay >= 3:1 (and fills at the tone's floor) on every paper; and
+ *  the matrix of what each combination measures after the overrides. */
+export function paperOverrides(th: ToneSets & { name: string; tone?: Tone }): { css: string; rows: PaperRow[] } {
+  const def: Tone = th.tone === "bold" ? "bold" : "soft", other: Tone = def === "soft" ? "bold" : "soft";
+  const css: string[] = [], rows: PaperRow[] = [];
+  for (const p of PAPERS) for (const mode of MODES) {
+    const surf = p[mode].surface, dir = mode === "dark" ? 1 : -1;
+    const fixed: Partial<Record<Tone, Record<string, string>>> = {}; let changed = false;
+    for (const tone of TONES) {
+      const t = th[tone][mode], o: Record<string, string> = {};
+      INKS.forEach((k, i) => {
+        const floor = tone === "bold" ? LIMITS.bold : LIMITS.soft;
+        let fill = t[k], line = t[LINES[i]] || fill;
+        if (contrast(fill, surf) < floor) { const [L, C, H] = oklch(fill); fill = snapContrast(L, C, H, [surf], floor + 0.05, dir); }
+        if (contrast(line, surf) < LIMITS.line) { const [L, C, H] = oklch(line); line = snapContrast(L, C, H, [surf], LIMITS.line + 0.05, dir); }
+        if (fill !== t[k] || line !== (t[LINES[i]] || t[k])) changed = true;
+        o[k] = fill; o[LINES[i]] = line;
+      });
+      fixed[tone] = o;
+      const pt = { ...t, ...p[mode], ...o, tone } as unknown as Tokens, cs = checkSet(pt, mode), v = (id: string) => cs.find((c) => c.id === id)!.value;
+      rows.push({ theme: th.name, paper: p.name, tone, mode, fill: v("fill-contrast"), line: v("line-contrast"), cvd: Math.min(v("cvd-protan"), v("cvd-deutan")), normal: v("normal"), text: v("text-contrast") });
+    }
+    if (!changed) continue;
+    for (const tone of [def, other]) {
+      const s = `[data-paper="${p.name}"]${tone === other ? `[data-tone="${other}"]` : ""}`;
+      const body = Object.entries(fixed[tone]!).map(([k, v]) => `--${k}: ${v};`).join(" ");
+      css.push(...twice(mode === "light" ? LIGHT_SEL(s) : DARK_SEL(s), body));
+    }
+  }
+  return { css: css.length ? `/* line shades (and fills where the tone needs it) kept readable on each paper */\n${css.join("\n")}\n` : "", rows };
 }

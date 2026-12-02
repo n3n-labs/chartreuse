@@ -1,21 +1,65 @@
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&family=Hanken+Grotesk:wght@400;500;700&family=Geist+Mono:wght@400;500;600&display=swap");
-/* chartreuse theme: iroshizuku · the default: graphite dark, warm paper light, lighter Iroshizuku inks */
+/* chartreuse theme: iroshizuku · The default: graphite dark, warm paper light, Iroshizuku inks. */
+/* tone: soft by default; data-tone="bold" on <html> switches to bold. Lines and small dots use --cN-line. */
 :root {
   --paper: #1a1714; --surface: #211d19; --raise: #2a2520; --fg: #ede6da; --fg-2: #cfc6b8; --muted: #a39a8c; --grid: #2c2823; --line: #39322b; --rest: #4d463d; --hl: #29241f;
   --c1: #708ce8; --c2: #d27831; --c3: #0eaa91; --c4: #9c7edd; --c5: #b98a07; --c6: #d56a8e; --fail: #f08a86;
-  --brand: #b5d44a; --brand-ink: #1a1714; --brand-2: #3fbfa6; --grain: .07;
+  --c1-line: #708ce8; --c2-line: #d27831; --c3-line: #0eaa91; --c4-line: #9c7edd; --c5-line: #b98a07; --c6-line: #d56a8e;
+  --brand: #b5d44a; --brand-ink: #1a1714; --brand-2: #3fbfa6; --grain: .07; --tone: soft;
   --f-display: "Bricolage Grotesque", "Hanken Grotesk", system-ui, sans-serif; --f-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "Geist Mono", ui-monospace, Menlo, monospace;
   --r: 18px; color-scheme: dark;
 }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
   --paper: #f6f3ec; --surface: #fbf9f4; --raise: #fffdf8; --fg: #1f1c18; --fg-2: #4a443c; --muted: #6f675c; --grid: #e3ddd0; --line: #d8d0c0; --rest: #d6cebf; --hl: #efe9dc;
-  --c1: #728de2; --c2: #d07c3d; --c3: #23a28c; --c4: #9d82db; --c5: #b68a1c; --c6: #d67192; --fail: #b32a28;
-  --brand: #5f8a14; --brand-ink: #fbf9f4; --brand-2: #037261; --grain: .045;
+  --c1: #84a0f6; --c2: #e38d4f; --c3: #16bfa4; --c4: #ad92ec; --c5: #cb9d33; --c6: #e680a1; --fail: #b32a28;
+  --c1-line: #728de2; --c2-line: #d07c3d; --c3-line: #23a28c; --c4-line: #9d82db; --c5-line: #b68a1c; --c6-line: #d67192;
+  --brand: #5f8a14; --brand-ink: #fbf9f4; --brand-2: #037261; --grain: .045; --tone: soft;
   color-scheme: light;
 } }
 :root[data-theme="light"] {
   --paper: #f6f3ec; --surface: #fbf9f4; --raise: #fffdf8; --fg: #1f1c18; --fg-2: #4a443c; --muted: #6f675c; --grid: #e3ddd0; --line: #d8d0c0; --rest: #d6cebf; --hl: #efe9dc;
-  --c1: #728de2; --c2: #d07c3d; --c3: #23a28c; --c4: #9d82db; --c5: #b68a1c; --c6: #d67192; --fail: #b32a28;
-  --brand: #5f8a14; --brand-ink: #fbf9f4; --brand-2: #037261; --grain: .045;
+  --c1: #84a0f6; --c2: #e38d4f; --c3: #16bfa4; --c4: #ad92ec; --c5: #cb9d33; --c6: #e680a1; --fail: #b32a28;
+  --c1-line: #728de2; --c2-line: #d07c3d; --c3-line: #23a28c; --c4-line: #9d82db; --c5-line: #b68a1c; --c6-line: #d67192;
+  --brand: #5f8a14; --brand-ink: #fbf9f4; --brand-2: #037261; --grain: .045; --tone: soft;
   color-scheme: light;
+}
+:root[data-tone="bold"] {
+  --c1: #708ce8; --c2: #d27831; --c3: #0eaa91; --c4: #9c7edd; --c5: #b98a07; --c6: #d56a8e;
+  --c1-line: #708ce8; --c2-line: #d27831; --c3-line: #0eaa91; --c4-line: #9c7edd; --c5-line: #b98a07; --c6-line: #d56a8e;
+  --tone: bold;
+}
+@media (prefers-color-scheme: light) { :root[data-tone="bold"]:not([data-theme="dark"]) {
+  --c1: #728de2; --c2: #d07c3d; --c3: #23a28c; --c4: #9d82db; --c5: #b68a1c; --c6: #d67192;
+  --c1-line: #728de2; --c2-line: #d07c3d; --c3-line: #23a28c; --c4-line: #9d82db; --c5-line: #b68a1c; --c6-line: #d67192;
+  --tone: bold;
+} }
+:root[data-tone="bold"][data-theme="light"] {
+  --c1: #728de2; --c2: #d07c3d; --c3: #23a28c; --c4: #9d82db; --c5: #b68a1c; --c6: #d67192;
+  --c1-line: #728de2; --c2-line: #d07c3d; --c3-line: #23a28c; --c4-line: #9d82db; --c5-line: #b68a1c; --c6-line: #d67192;
+  --tone: bold;
+}
+/* line shades (and fills where the tone needs it) kept readable on each paper */
+@media (prefers-color-scheme: light) { :root[data-paper="cream"]:not([data-theme="dark"]) {
+  --c1: #84a0f6; --c1-line: #6c87db; --c2: #e38d4f; --c2-line: #c97636; --c3: #16bfa4; --c3-line: #179c86; --c4: #ad92ec; --c4-line: #977cd4; --c5: #cb9d33; --c5-line: #b08410; --c6: #e680a1; --c6-line: #cf6b8c;
+} }
+:root[data-paper="cream"][data-theme="light"] {
+  --c1: #84a0f6; --c1-line: #6c87db; --c2: #e38d4f; --c2-line: #c97636; --c3: #16bfa4; --c3-line: #179c86; --c4: #ad92ec; --c4-line: #977cd4; --c5: #cb9d33; --c5-line: #b08410; --c6: #e680a1; --c6-line: #cf6b8c;
+}
+@media (prefers-color-scheme: light) { :root[data-paper="cream"][data-tone="bold"]:not([data-theme="dark"]) {
+  --c1: #6c87db; --c1-line: #6c87db; --c2: #c97636; --c2-line: #c97636; --c3: #179c86; --c3-line: #179c86; --c4: #977cd4; --c4-line: #977cd4; --c5: #b08410; --c5-line: #b08410; --c6: #cf6b8c; --c6-line: #cf6b8c;
+} }
+:root[data-paper="cream"][data-tone="bold"][data-theme="light"] {
+  --c1: #6c87db; --c1-line: #6c87db; --c2: #c97636; --c2-line: #c97636; --c3: #179c86; --c3-line: #179c86; --c4: #977cd4; --c4-line: #977cd4; --c5: #b08410; --c5-line: #b08410; --c6: #cf6b8c; --c6-line: #cf6b8c;
+}
+@media (prefers-color-scheme: light) { :root[data-paper="steel"]:not([data-theme="dark"]) {
+  --c1: #84a0f6; --c1-line: #718be0; --c2: #e38d4f; --c2-line: #ce7a3b; --c3: #16bfa4; --c3-line: #20a08a; --c4: #ad92ec; --c4-line: #9a7fd8; --c5: #cb9d33; --c5-line: #b38716; --c6: #e680a1; --c6-line: #d36e8f;
+} }
+:root[data-paper="steel"][data-theme="light"] {
+  --c1: #84a0f6; --c1-line: #718be0; --c2: #e38d4f; --c2-line: #ce7a3b; --c3: #16bfa4; --c3-line: #20a08a; --c4: #ad92ec; --c4-line: #9a7fd8; --c5: #cb9d33; --c5-line: #b38716; --c6: #e680a1; --c6-line: #d36e8f;
+}
+@media (prefers-color-scheme: light) { :root[data-paper="steel"][data-tone="bold"]:not([data-theme="dark"]) {
+  --c1: #718be0; --c1-line: #718be0; --c2: #ce7a3b; --c2-line: #ce7a3b; --c3: #20a08a; --c3-line: #20a08a; --c4: #9a7fd8; --c4-line: #9a7fd8; --c5: #b38716; --c5-line: #b38716; --c6: #d36e8f; --c6-line: #d36e8f;
+} }
+:root[data-paper="steel"][data-tone="bold"][data-theme="light"] {
+  --c1: #718be0; --c1-line: #718be0; --c2: #ce7a3b; --c2-line: #ce7a3b; --c3: #20a08a; --c3-line: #20a08a; --c4: #9a7fd8; --c4-line: #9a7fd8; --c5: #b38716; --c5-line: #b38716; --c6: #d36e8f; --c6-line: #d36e8f;
 }
