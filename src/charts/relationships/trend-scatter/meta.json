@@ -2,7 +2,7 @@
   "id": "trend-scatter",
   "name": "Scatter with a trend",
   "family": "relationships",
-  "tier": "free",
+  "tier": "pro",
   "summary": "Use a scatter with a fitted line when you want to state how strongly two measures move together, and show who sits far from the trend.",
   "title": "Meat eating rises with income, but South Asia eats far below the line and Mongolia far above",
   "subtitle": "Meat supplied for eating per person (kg a year) and GDP per person (international $, PPP), 2022, 180 countries",

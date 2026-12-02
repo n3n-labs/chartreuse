@@ -2,7 +2,7 @@
   "id": "dot-histogram",
   "name": "Dot histogram",
   "family": "spread",
-  "tier": "free",
+  "tier": "pro",
   "summary": "Use a dot histogram (Wilkinson dot plot) to show a distribution where every item is a countable dot stacked into its bin.",
   "title": "Physics Nobel winners are getting older: the median age rose from 45 to 72",
   "subtitle": "Age of every Physics laureate in the year of the award, 1901 to 2026, stacked in two-year bins",

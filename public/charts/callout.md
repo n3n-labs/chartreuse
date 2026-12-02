@@ -3,7 +3,7 @@
 > Use a callout to point straight at the one value that matters, with an arrow and a sentence, so nobody misses it.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add callout`, or registry item `/r/callout.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add callout`, or registry item `/api/r/callout.json`
 - Example: **2024 was the warmest year since records began in 1880** (Global surface temperature, difference from the 1951 to 1980 average, °C, 1880 to 2025)
 - How to read it: Each bar is one year, above or below the 1951 to 1980 average; the arrow points at the record.
 

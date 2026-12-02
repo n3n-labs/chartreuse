@@ -3,7 +3,7 @@
 > Use a reveal wipe to hold back one answer behind a curtain, so readers pause and guess before the real value appears.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add reveal-wipe`, or registry item `/r/reveal-wipe.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add reveal-wipe`, or registry item `/api/r/reveal-wipe.json`
 - Example: **Only 9% of the world's plastic waste is recycled** (What happened to the world's plastic waste in 2019, % of 353 million tonnes)
 - How to read it: Drag the curtain to the right, or press Reveal, to uncover how the world's plastic waste ends up.
 

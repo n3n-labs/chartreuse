@@ -3,7 +3,7 @@
 > Use magnitude dots to show totals as dots that each stand for a fixed amount, so millions become countable.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add magnitude-dots`, or registry item `/r/magnitude-dots.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add magnitude-dots`, or registry item `/api/r/magnitude-dots.json`
 - Example: **China has more electric cars on the road than the rest of the world combined** (Battery and plug-in hybrid cars on the road, 2015–2025; one dot is one million cars)
 - How to read it: Each dot is a million electric cars; the four piles show where the world's 76 million were in 2025.
 

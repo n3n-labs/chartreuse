@@ -3,7 +3,7 @@
 > Use a US hex map to give every state the same space, so Rhode Island counts as much as Texas, when each state is one equal unit of the story.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add us-hex-map`, or registry item `/r/us-hex-map.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add us-hex-map`, or registry item `/api/r/us-hex-map.json`
 - Example: **Florida gained the most people from other states since 2020; California lost the most** (Net domestic migration, April 2020 to July 2024, per 1,000 residents or in people)
 - How to read it: Each hexagon is one state, placed roughly where it is; one ink marks states that gained people from the rest of the US, the other those that lost them.
 

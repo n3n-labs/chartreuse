@@ -3,7 +3,7 @@
 > Use a quadrant chart to sort items into four named groups by two measures, each split at a meaningful line.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add quadrant`, or registry item `/r/quadrant.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add quadrant`, or registry item `/api/r/quadrant.json`
 - Example: **Only 17 of 94 large countries have both plenty of electricity and mostly clean power** (Countries over 10 million people, 2023: electricity generated per person (kWh) and the share from nuclear and renewables)
 - How to read it: Each dot is a country; the dashed lines split at the median country's electricity use and at half of power from low-carbon sources.
 

@@ -151,7 +151,7 @@ Live: /charts/big-number · Manifest: /charts/big-number.json · Tags: big numbe
 > Use a block tower to show heights or totals as stacks of equal blocks, so readers can count units as well as compare heights.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add block-tower`, or registry item `/r/block-tower.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add block-tower`, or registry item `/api/r/block-tower.json`
 - Example: **Half of the world's ten tallest buildings are in China** (Height of the ten tallest completed buildings, metres; each block is 50 m)
 - How to read it: Each tower is one building built from 50-metre blocks, coloured by country; the number on top is its height in metres.
 
@@ -203,7 +203,7 @@ Live: /charts/block-tower · Manifest: /charts/block-tower.json · Tags: stacked
 > Use a bubble pit to show sizes as bubbles readers can grab: each item is a bubble whose area is its value, and they tumble, stack and bump like real balls.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add bubble-pit`, or registry item `/r/bubble-pit.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add bubble-pit`, or registry item `/api/r/bubble-pit.json`
 - Example: **China and India alone have 2.3 billion people online** (Internet users in the 16 countries with the most, latest year (2024 or 2025); bubble area is people)
 - How to read it: Each bubble's area is the number of people online in one country, coloured by region; drag one to shove the others.
 
@@ -308,7 +308,7 @@ Live: /charts/bullet-chart · Manifest: /charts/bullet-chart.json · Tags: bulle
 > Use change arrows to show each item moving from an old value to a new one, so direction and distance read at once.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add change-arrows`, or registry item `/r/change-arrows.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add change-arrows`, or registry item `/api/r/change-arrows.json`
 - Example: **South Korea's fertility fell from 4.5 children per woman in 1970 to 0.7** (Total fertility rate, children per woman, 1970 and 2023, twelve countries)
 - How to read it: Each arrow runs from a country's 1970 rate to its 2023 rate; blue arrows end below the 2.1 replacement level, orange ones above it.
 
@@ -357,7 +357,7 @@ Live: /charts/change-arrows · Manifest: /charts/change-arrows.json · Tags: arr
 > Use a chart-or-table switch when some readers want the shape and others want the exact numbers: one toggle, the same rows, the same order.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add chart-or-table`, or registry item `/r/chart-or-table.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add chart-or-table`, or registry item `/api/r/chart-or-table.json`
 - Example: **The US and China tied on 40 golds at Paris 2024; the US won 35 more medals in all** (Gold, silver and bronze medals won at the Paris 2024 Olympic Games, top 15 by golds)
 - How to read it: Each bar stacks one team's gold, silver and bronze; switch to Table for the exact counts, and sort either view by golds or total.
 
@@ -407,7 +407,7 @@ Live: /charts/chart-or-table · Manifest: /charts/chart-or-table.json · Tags: t
 > Use coin stacks to show money per item as piles of coins, so the gap between rich and poor reads as a tower beside a sliver.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add coin-stack`, or registry item `/r/coin-stack.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add coin-stack`, or registry item `/api/r/coin-stack.json`
 - Example: **Output per person in Switzerland is about 94 times Nigeria's** (GDP per person, current US dollars, 2025; each coin is $5,000)
 - How to read it: Each stack is one country's GDP per person in $5,000 coins; the top coin is cut to the remainder.
 
@@ -456,7 +456,7 @@ Live: /charts/coin-stack · Manifest: /charts/coin-stack.json · Tags: money, in
 > Use a compare toggle to switch one chart between two fair ways of measuring, so readers see how the ranking flips.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add compare-toggle`, or registry item `/r/compare-toggle.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add compare-toggle`, or registry item `/api/r/compare-toggle.json`
 - Example: **China emits the most CO2, but of the ten biggest emitters Saudi Arabia emits the most per person** (Carbon dioxide from fossil fuels and industry, the ten largest emitters, 2025: total tonnes or tonnes per person)
 - How to read it: Total ranks countries by all their emissions; Per person divides by population, and the bars re-sort.
 
@@ -507,7 +507,7 @@ Live: /charts/compare-toggle · Manifest: /charts/compare-toggle.json · Tags: t
 > Use deviation dots to show each value as its distance above or below an average or baseline line.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add deviation-dots`, or registry item `/r/deviation-dots.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add deviation-dots`, or registry item `/api/r/deviation-dots.json`
 - Example: **Every year after 1976 has been warmer than the mid-20th-century average** (Global surface temperature, difference from the 1951–1980 average, °C, 1880–2025)
 - How to read it: Each dot is one year: orange dots sit above the 1951–1980 average line, blue dots below it.
 
@@ -702,7 +702,7 @@ Live: /charts/dumbbell · Manifest: /charts/dumbbell.json · Tags: before and af
 > Use a face-off when the whole story is two numbers: two sized circles side by side, the winner marked with its margin.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add face-off`, or registry item `/r/face-off.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add face-off`, or registry item `/api/r/face-off.json`
 - Example: **India has overtaken China as the world's most populous country** (Population, billions, 1960 to 2025; press Play to watch the lead change)
 - How to read it: Each circle's area is one country's population in the year shown; the ribbon sits on the bigger one with its lead.
 
@@ -901,7 +901,7 @@ Live: /charts/grouped-bars · Manifest: /charts/grouped-bars.json · Tags: group
 > Use one bar in colour when the title is about a single item: grey out the rest so the eye goes straight to it.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add highlight-bar`, or registry item `/r/highlight-bar.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add highlight-bar`, or registry item `/api/r/highlight-bar.json`
 - Example: **India eats less meat per person than any other G20 country** (Meat available for consumption, kilograms per person per year, G20 countries, 2024)
 - How to read it: Each bar is a country; only India is in colour, and the note says what its 8 kilograms a year means.
 
@@ -1357,7 +1357,7 @@ Live: /charts/range-bars · Manifest: /charts/range-bars.json · Tags: range bar
 > Use a ranked table when readers need exact values and several attributes per item, with inline bars and rank badges to keep the order visible.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add ranked-table`, or registry item `/r/ranked-table.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add ranked-table`, or registry item `/api/r/ranked-table.json`
 - Example: **Kamchatka's magnitude 8.8 released more energy than 2025's other big earthquakes put together** (Every earthquake of magnitude 7 or more in 2025, ranked by magnitude; bars show energy as a share of the largest)
 - How to read it: Each row is one earthquake, strongest first; the bar is its energy compared with the 8.8, and the toggle switches the bars to magnitude.
 
@@ -1604,7 +1604,7 @@ Live: /charts/sorted-bars · Manifest: /charts/sorted-bars.json · Tags: ranking
 > Use spring bars for a bar chart with bounce: each bar is a spring pulled from a wall to its value, overshooting and settling as it arrives.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add spring-bars`, or registry item `/r/spring-bars.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add spring-bars`, or registry item `/api/r/spring-bars.json`
 - Example: **Monitored wildlife populations shrank by 73% on average since 1970** (Living Planet Index, average change in population size since 1970, %, 2022)
 - How to read it: Each spring is pulled from the 1970 wall to the average change in one region's or habitat's monitored populations; longer springs are steeper declines.
 
@@ -1759,7 +1759,7 @@ Live: /charts/adjacency-matrix · Manifest: /charts/adjacency-matrix.json · Tag
 > Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add alluvial`, or registry item `/r/alluvial.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add alluvial`, or registry item `/api/r/alluvial.json`
 - Example: **Eight countries now get the most power from wind, solar and other renewables; none did in 2000** (Largest source of electricity in each country generating at least 20 TWh, 2000, 2012 and 2024)
 - How to read it: Each strand is one country; it sits in the block of its largest electricity source in each year, so a strand that changes block switched.
 
@@ -1812,7 +1812,7 @@ Live: /charts/alluvial · Manifest: /charts/alluvial.json · Tags: switching, ca
 > Use an arc diagram to show links between items laid out on one line, when the order of the items carries meaning.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add arc-diagram`, or registry item `/r/arc-diagram.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add arc-diagram`, or registry item `/api/r/arc-diagram.json`
 - Example: **23 World Cup finals, and only eight nations have ever won one** (Men's FIFA World Cup finals, winner and runner-up, 1930–2026)
 - How to read it: Each arc is one final, running from the winner to the runner-up; teams are ordered by finals played.
 
@@ -1866,7 +1866,7 @@ Live: /charts/arc-diagram · Manifest: /charts/arc-diagram.json · Tags: network
 > Use a two-column link chart (a bipartite graph) to show which items on the left connect to which items on the right, and how strongly.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add bipartite`, or registry item `/r/bipartite.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add bipartite`, or registry item `/api/r/bipartite.json`
 - Example: **Three countries grow more than half the world's coffee, and three more than half its cocoa** (Top three producers of four crops, share of world production by weight, 2024)
 - How to read it: Each crop on the left is its whole world harvest; ribbons run to the three biggest growers on the right, as wide as their share, and the faint rest is everyone else.
 
@@ -2020,7 +2020,7 @@ Live: /charts/edge-bundling · Manifest: /charts/edge-bundling.json · Tags: net
 > Use flow bars to show what comes in and what goes out at each stage as a pair of bars, so the net change is the gap between them.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add flow-bars`, or registry item `/r/flow-bars.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add flow-bars`, or registry item `/api/r/flow-bars.json`
 - Example: **Deaths are projected to outnumber births worldwide from the 2080s** (People born and people who died worldwide, per decade, 1950s–2090s; UN medium projection after 2023)
 - How to read it: Bars above the line are births in each decade and bars below are deaths; the dotted line is the net change, which crosses zero in the 2080s.
 
@@ -2493,7 +2493,7 @@ Live: /charts/sankey · Manifest: /charts/sankey.json · Tags: flow, energy, ele
 > Use a state-transition diagram to show a transition matrix as arrows: how likely each state is to lead to each other state next.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add state-transitions`, or registry item `/r/state-transitions.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add state-transitions`, or registry item `/api/r/state-transitions.json`
 - Example: **In Seattle, three dry days in four are followed by another dry day** (What tomorrow brings, given today's weather, Seattle–Tacoma airport, every day 2016–2025)
 - How to read it: Each circle is a kind of day, sized by how often it happened; an arrow's width is the chance the next day is the state it points to, and loops mean the weather stayed the same.
 
@@ -2749,7 +2749,7 @@ Live: /charts/icicle · Manifest: /charts/icicle.json · Tags: icicle, partition
 > Use an indented tree to show a hierarchy as an outline people can scan and open, with a value bar on every row.
 
 - Data type: Groups within groups (`hierarchy`)
-- Free (MIT): install with `npx chartreuse add indented-tree`, or registry item `/r/indented-tree.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add indented-tree`, or registry item `/api/r/indented-tree.json`
 - Example: **Two in five mammal species are rodents, and more than one in five is a bat** (6,791 living mammal species by order and family; bars count species)
 - How to read it: Each row is an order of mammals with its species count; click an order to open its families, indented beneath it.
 
@@ -2799,7 +2799,7 @@ Live: /charts/indented-tree · Manifest: /charts/indented-tree.json · Tags: ind
 > Use a nested treemap to show a two-level hierarchy by size: groups as bordered boxes, their members as tiles inside.
 
 - Data type: Groups within groups (`hierarchy`)
-- Free (MIT): install with `npx chartreuse add nested-treemap`, or registry item `/r/nested-treemap.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add nested-treemap`, or registry item `/api/r/nested-treemap.json`
 - Example: **The US and China together make 43% of the world's GDP** (Gross domestic product by country, 2024, current US dollars; boxed by continent)
 - How to read it: Each box is a continent and each tile a country, its area its GDP; faded tiles fold the economies under $100 billion together.
 
@@ -2849,7 +2849,7 @@ Live: /charts/nested-treemap · Manifest: /charts/nested-treemap.json · Tags: n
 > Use an org chart to show who sits under whom as boxes joined top-down, with one small measure per box when it helps.
 
 - Data type: Groups within groups (`hierarchy`)
-- Free (MIT): install with `npx chartreuse add org-chart`, or registry item `/r/org-chart.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add org-chart`, or registry item `/api/r/org-chart.json`
 - Example: **Weather and trade write four in five of the US Commerce Department's official notices** (The Department of Commerce and its agencies, with the documents each published in the Federal Register in 2025)
 - How to read it: The department sits at the top and its agencies hang beneath it, busiest first; each bar is that agency's share of the department's documents.
 
@@ -2899,7 +2899,7 @@ Live: /charts/org-chart · Manifest: /charts/org-chart.json · Tags: org chart, 
 > Use a radial tree to fit a wide hierarchy (dozens to a few hundred leaves) into a square, with the root in the centre and the leaves around the rim.
 
 - Data type: Groups within groups (`hierarchy`)
-- Free (MIT): install with `npx chartreuse add radial-tree`, or registry item `/r/radial-tree.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add radial-tree`, or registry item `/api/r/radial-tree.json`
 - Example: **The weasel family outnumbers the cats and the dogs: 70 species against 46 and 39** (Living carnivores (order Carnivora): 16 families and their 128 genera; dot size is the number of species in each genus)
 - How to read it: Branches run from the order in the centre to each family, then out to its genera around the rim; blue is the dog-like half, orange the cat-like half.
 
@@ -3002,7 +3002,7 @@ Live: /charts/sunburst · Manifest: /charts/sunburst.json · Tags: sunburst, rad
 > Use a zoomable circle pack to show a two- or three-level hierarchy of sizes, with click to zoom so the small members stay readable.
 
 - Data type: Groups within groups (`hierarchy`)
-- Free (MIT): install with `npx chartreuse add zoomable-pack`, or registry item `/r/zoomable-pack.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add zoomable-pack`, or registry item `/api/r/zoomable-pack.json`
 - Example: **China emits more CO2 than Europe and the Americas combined** (CO2 emissions from fossil fuels and industry by country, grouped by continent, 2023; circle area is emissions in million tonnes)
 - How to read it: Each big circle is a continent and the circles inside are its countries, sized by emissions; click a continent to zoom in, click outside to zoom out.
 
@@ -3052,7 +3052,7 @@ Live: /charts/zoomable-pack · Manifest: /charts/zoomable-pack.json · Tags: cir
 > Use a bivariate map to colour places by two measures at once with a 3×3 key, when the link between them is the story.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add bivariate-map`, or registry item `/r/bivariate-map.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add bivariate-map`, or registry item `/api/r/bivariate-map.json`
 - Example: **No low-income country is a high emitter: income and CO2 per person rise together** (GDP per person (PPP, 2021 dollars) and CO2 per person, by country, 2023, in thirds)
 - How to read it: One ink grows with income and the other with CO2 per person; grey countries are low on both, and the full blend of both inks is high on both.
 
@@ -3207,7 +3207,7 @@ Live: /charts/country-silhouettes · Manifest: /charts/country-silhouettes.json 
 > Use a Dorling cartogram to redraw countries as circles sized by a total, kept near their place on the map.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add dorling-cartogram`, or registry item `/r/dorling-cartogram.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add dorling-cartogram`, or registry item `/api/r/dorling-cartogram.json`
 - Example: **China made more solar power than the next eight countries combined** (Electricity generated from solar, 2024, terawatt-hours; countries making at least 0.5 TWh)
 - How to read it: Each circle is a country near its real position; its area is the solar electricity it generated in 2024.
 
@@ -3408,7 +3408,7 @@ Live: /charts/flow-map · Manifest: /charts/flow-map.json · Tags: flow map, rou
 > Use a latitude strip to total a map's values in bands of latitude, drawn beside the map at the same heights.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add latitude-strip`, or registry item `/r/latitude-strip.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add latitude-strip`, or registry item `/api/r/latitude-strip.json`
 - Example: **Nearly one in four of 2025's strong earthquakes struck at 50–55°N, after the Kamchatka giant** (Earthquakes of magnitude 5 or more, 2025, counted in 5° bands of latitude)
 - How to read it: Each dot is a quake; the bars on the right count the quakes in each 5° band, level with that band on the map.
 
@@ -3455,7 +3455,7 @@ Live: /charts/latitude-strip · Manifest: /charts/latitude-strip.json · Tags: l
 > Use a map with a year slider to play a choropleth through time, so the spread of a change across countries can be watched.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add map-year-slider`, or registry item `/r/map-year-slider.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add map-year-slider`, or registry item `/api/r/map-year-slider.json`
 - Example: **Countries where one adult in five is obese rose from 17 to 122 since 1990** (Share of adults (18+) with obesity, BMI 30 or more, by country, 1990–2022, %)
 - How to read it: Darker countries have more adults with obesity; press Play to watch the shades deepen from 1990 to 2022.
 
@@ -3556,7 +3556,7 @@ Live: /charts/particle-portrait · Manifest: /charts/particle-portrait.json · T
 > Use route lines to draw paths across a map in the order they happened, when the journey itself is the data.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add route-lines`, or registry item `/r/route-lines.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add route-lines`, or registry item `/api/r/route-lines.json`
 - Example: **Three storms of 2025's Atlantic hurricane season reached category 5** (Tracks of all 13 named storms, 2025 Atlantic season, every six hours; thicker lines for stronger storms)
 - How to read it: Each line is one storm's path; the thickest lines reached category 5, and the ringed dots mark where each of those peaked.
 
@@ -3709,7 +3709,7 @@ Live: /charts/small-multiple-maps · Manifest: /charts/small-multiple-maps.json 
 > Use a spike map to show amounts at many places with height instead of area, so crowded points stay readable.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add spike-map`, or registry item `/r/spike-map.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add spike-map`, or registry item `/api/r/spike-map.json`
 - Example: **Seven in ten big US cities grew between 2020 and 2025** (Population of the 348 US cities with 100,000+ people, 2025 estimate; colour shows change since 2020)
 - How to read it: Each spike rises from a city; its height is the city's population, and its ink shows whether it grew or shrank since the 2020 census.
 
@@ -3859,7 +3859,7 @@ Live: /charts/us-choropleth · Manifest: /charts/us-choropleth.json · Tags: cho
 > Use a US hex map to give every state the same space, so Rhode Island counts as much as Texas, when each state is one equal unit of the story.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add us-hex-map`, or registry item `/r/us-hex-map.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add us-hex-map`, or registry item `/api/r/us-hex-map.json`
 - Example: **Florida gained the most people from other states since 2020; California lost the most** (Net domestic migration, April 2020 to July 2024, per 1,000 residents or in people)
 - How to read it: Each hexagon is one state, placed roughly where it is; one ink marks states that gained people from the rest of the US, the other those that lost them.
 
@@ -4014,7 +4014,7 @@ Live: /charts/world-choropleth · Manifest: /charts/world-choropleth.json · Tag
 > Use a world tile grid to give every country one equal square roughly where it is, so small nations count as much as large ones.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add world-tile-grid`, or registry item `/r/world-tile-grid.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add world-tile-grid`, or registry item `/api/r/world-tile-grid.json`
 - Example: **The world's youngest countries are in Africa: in 40 of them, half the people are under 20** (Median age by country, 2023 estimates, years)
 - How to read it: Each square is one country near its real position; darker squares have older populations.
 
@@ -4169,7 +4169,7 @@ Live: /charts/donut · Manifest: /charts/donut.json · Tags: donut, pie, highlig
 > Use an icon array to turn a percentage into people: 100 figures with the share filled, read as 'so many in 100'.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add icon-array`, or registry item `/r/icon-array.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add icon-array`, or registry item `/api/r/icon-array.json`
 - Example: **Seven in 100 Nobel Prizes have gone to women; in the 2020s it is one in five** (Nobel Prizes awarded to people that went to women, per 100 prizes, 1901 to 2026)
 - How to read it: Each figure is one prize in 100; filled figures went to women. Pick a decade to refill the block for that decade.
 
@@ -4324,7 +4324,7 @@ Live: /charts/kingdom-map · Manifest: /charts/kingdom-map.json · Tags: fantasy
 > Use magnet clusters to sort items into groups you can see: each item is a dot pulled to its group's magnet, and switching what a dot weighs re-sorts the story.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add magnet-clusters`, or registry item `/r/magnet-clusters.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add magnet-clusters`, or registry item `/api/r/magnet-clusters.json`
 - Example: **Most countries are high-income, but three in four people live in middle-income ones** (Countries by World Bank income group; dot area is population, 2025)
 - How to read it: Each dot is one country, pulled to the magnet for its income group; switch to one dot per country to count countries instead of people.
 
@@ -4377,7 +4377,7 @@ Live: /charts/magnet-clusters · Manifest: /charts/magnet-clusters.json · Tags:
 > Use a marimekko to show two shares at once: each column's width is its share of the total, and its stack is its own mix.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add marimekko`, or registry item `/r/marimekko.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add marimekko`, or registry item `/api/r/marimekko.json`
 - Example: **Asia makes almost 60% of the world's electricity, half of it from coal** (Electricity generation by continent and source, 2024; width is TWh generated, height is the mix)
 - How to read it: Each column is a continent, as wide as its share of the world's electricity; its blocks show where that electricity came from.
 
@@ -4736,7 +4736,7 @@ Live: /charts/receipt · Manifest: /charts/receipt.json · Tags: receipt, itemis
 > Use a reveal wipe to hold back one answer behind a curtain, so readers pause and guess before the real value appears.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add reveal-wipe`, or registry item `/r/reveal-wipe.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add reveal-wipe`, or registry item `/api/r/reveal-wipe.json`
 - Example: **Only 9% of the world's plastic waste is recycled** (What happened to the world's plastic waste in 2019, % of 353 million tonnes)
 - How to read it: Drag the curtain to the right, or press Reveal, to uncover how the world's plastic waste ends up.
 
@@ -4835,7 +4835,7 @@ Live: /charts/sand-jar · Manifest: /charts/sand-jar.json · Tags: fill, level, 
 > Use a share-or-count switch when the same parts tell two stories: raw counts show the scale, % of total shows who dominates.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add share-or-count`, or registry item `/r/share-or-count.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add share-or-count`, or registry item `/api/r/share-or-count.json`
 - Example: **The US launched 82% of everything sent into space in 2025, up from 47% in 2015** (Objects launched into space by country, 2015 and 2025; count, or % of that year's total)
 - How to read it: Each pair of bars is one country in 2015 and 2025; Count shows how many objects, % shows its share of that year's launches.
 
@@ -4885,7 +4885,7 @@ Live: /charts/share-or-count · Manifest: /charts/share-or-count.json · Tags: s
 > Use a spine plot to show two-way shares: each group is one 100% bar, as wide as the group is big, split by the outcome.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add spine-plot`, or registry item `/r/spine-plot.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add spine-plot`, or registry item `/api/r/spine-plot.json`
 - Example: **Six in ten first-class passengers survived the Titanic; one in four in third class** (People aboard RMS Titanic by class and whether they survived, April 1912)
 - How to read it: Each column is one class, as wide as its number aboard; the coloured part is the share who survived.
 
@@ -5089,7 +5089,7 @@ Live: /charts/treemap · Manifest: /charts/treemap.json · Tags: part to whole, 
 > Use one dot per item when the whole is a countable set: every dot is a real thing, and regrouping them shows the shares.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add unit-dots`, or registry item `/r/unit-dots.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add unit-dots`, or registry item `/api/r/unit-dots.json`
 - Example: **Earth had 99 magnitude 6 earthquakes in 2024, and ten reached magnitude 7** (Every earthquake of magnitude 6 or more worldwide, 2024; dot size grows with magnitude)
 - How to read it: Each dot is one earthquake; the buttons regroup the same dots by magnitude, depth or season.
 
@@ -5351,7 +5351,7 @@ Live: /charts/chernoff-faces · Manifest: /charts/chernoff-faces.json · Tags: C
 > Use a connected scatter to trace how two measures moved together over time, one point per year joined in order.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add connected-scatter`, or registry item `/r/connected-scatter.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add connected-scatter`, or registry item `/api/r/connected-scatter.json`
 - Example: **CO2 has risen every year since 1959, and in 2024 the world ran 1.5°C above the late 1800s** (Yearly mean CO2 at Mauna Loa (ppm) and global surface temperature anomaly vs 1861–1890 (°C), 1959–2025)
 - How to read it: Each dot is a year, joined in order from 1959 at bottom left to 2025 at top right; filled dots mark each decade.
 
@@ -5668,7 +5668,7 @@ Live: /charts/hexbin · Manifest: /charts/hexbin.json · Tags: hexbin, binning, 
 > Use a labelled scatter when there are few enough items (up to about 40) that every point deserves its name on the chart.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add labelled-scatter`, or registry item `/r/labelled-scatter.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add labelled-scatter`, or registry item `/api/r/labelled-scatter.json`
 - Example: **The Dutch are the tallest men and women; everywhere, men stand about 9 to 15 cm taller** (Mean adult height of men and women born in 1996, 32 countries, cm)
 - How to read it: Each dot is a country: further right means taller women, higher means taller men; the dashed lines mark men 10 and 14 cm taller.
 
@@ -5718,7 +5718,7 @@ Live: /charts/labelled-scatter · Manifest: /charts/labelled-scatter.json · Tag
 > Use filter chips on a scatter when several groups overlap: each chip is both the legend and a switch that takes its group in or out.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add legend-filter-scatter`, or registry item `/r/legend-filter-scatter.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add legend-filter-scatter`, or registry item `/api/r/legend-filter-scatter.json`
 - Example: **Transits catch planets that race round their stars in days; radial velocity reaches slower giants** (3,052 confirmed exoplanets with a measured mass: orbital period (days) and mass (Earths), by discovery method)
 - How to read it: Each dot is a planet: further right takes longer to orbit, higher is heavier; switch methods off and on with the chips under the chart.
 
@@ -5876,7 +5876,7 @@ Live: /charts/parallel-coordinates · Manifest: /charts/parallel-coordinates.jso
 > Use a quadrant chart to sort items into four named groups by two measures, each split at a meaningful line.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add quadrant`, or registry item `/r/quadrant.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add quadrant`, or registry item `/api/r/quadrant.json`
 - Example: **Only 17 of 94 large countries have both plenty of electricity and mostly clean power** (Countries over 10 million people, 2023: electricity generated per person (kWh) and the share from nuclear and renewables)
 - How to read it: Each dot is a country; the dashed lines split at the median country's electricity use and at half of power from low-carbon sources.
 
@@ -6085,7 +6085,7 @@ Live: /charts/scatter-matrix · Manifest: /charts/scatter-matrix.json · Tags: s
 > Use a scatter with a fitted line when you want to state how strongly two measures move together, and show who sits far from the trend.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add trend-scatter`, or registry item `/r/trend-scatter.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add trend-scatter`, or registry item `/api/r/trend-scatter.json`
 - Example: **Meat eating rises with income, but South Asia eats far below the line and Mongolia far above** (Meat supplied for eating per person (kg a year) and GDP per person (international $, PPP), 2022, 180 countries)
 - How to read it: Each dot is a country; the line is the least-squares fit of meat on log income, and r says how tightly the dots follow it.
 
@@ -6188,7 +6188,7 @@ Live: /charts/upset-plot · Manifest: /charts/upset-plot.json · Tags: upset, se
 > Use a counter ticker to turn a yearly total into a rate people can feel, counting up live at its real speed per second.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add counter-ticker`, or registry item `/r/counter-ticker.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add counter-ticker`, or registry item `/api/r/counter-ticker.json`
 - Example: **About four babies are born every second, and two people die** (World births and deaths, 2023, counted at their average rate per second since you opened this page)
 - How to read it: The counters start when the chart appears and tick at 2023's average rate; each dot is one person.
 
@@ -6239,7 +6239,7 @@ Live: /charts/counter-ticker · Manifest: /charts/counter-ticker.json · Tags: l
 > Use everyday equivalents to restate one abstract number as familiar things, so a reader can feel how much it is.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add everyday-equivalents`, or registry item `/r/everyday-equivalents.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add everyday-equivalents`, or registry item `/api/r/everyday-equivalents.json`
 - Example: **One tonne of CO₂ is about 80,000 phone charges, or 2,500 miles in an average petrol car** (Everyday activities that each add up to the same amount of carbon dioxide (US averages))
 - How to read it: Each row restates the same amount of CO₂ as a count of one everyday thing; switch the amount with the buttons.
 
@@ -6443,7 +6443,7 @@ Live: /charts/log-bars · Manifest: /charts/log-bars.json · Tags: log scale, or
 > Use magnitude dots to show totals as dots that each stand for a fixed amount, so millions become countable.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add magnitude-dots`, or registry item `/r/magnitude-dots.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add magnitude-dots`, or registry item `/api/r/magnitude-dots.json`
 - Example: **China has more electric cars on the road than the rest of the world combined** (Battery and plug-in hybrid cars on the road, 2015–2025; one dot is one million cars)
 - How to read it: Each dot is a million electric cars; the four piles show where the world's 76 million were in 2025.
 
@@ -6642,7 +6642,7 @@ Live: /charts/proportional-squares · Manifest: /charts/proportional-squares.jso
 > Use a scale journey to compare values across many orders of magnitude: the stops sit on a log line, and a slider zooms a plain linear view from one stop to the next.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add scale-journey`, or registry item `/r/scale-journey.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add scale-journey`, or registry item `/api/r/scale-journey.json`
 - Example: **The world's 8.1 billion people would fill about 844,000 Tuvalus** (Population of eight places, from Tuvalu to the whole world, 2024)
 - How to read it: The top line places every stop on a log scale; below, a plain linear scale zooms to the stop you choose, so everything smaller shrinks to a sliver.
 
@@ -6747,7 +6747,7 @@ Live: /charts/scroll-length · Manifest: /charts/scroll-length.json · Tags: scr
 > Use size silhouettes to compare physical sizes directly: draw each object to the same scale, side by side on one ground line.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add size-silhouettes`, or registry item `/r/size-silhouettes.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add size-silhouettes`, or registry item `/api/r/size-silhouettes.json`
 - Example: **Finished in 2010, the Burj Khalifa still stands 149 metres above the next-tallest building** (The world's eight tallest completed buildings, architectural height in metres)
 - How to read it: Each tower is drawn to the same scale on the same ground, its height to the tip; the faint lines inside mark every fifth floor.
 
@@ -6800,7 +6800,7 @@ Live: /charts/size-silhouettes · Manifest: /charts/size-silhouettes.json · Tag
 > Use unit cubes to make a large count tangible: stack one small cube per fixed number of things, so the total becomes a pile you can see.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add unit-cubes`, or registry item `/r/unit-cubes.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add unit-cubes`, or registry item `/api/r/unit-cubes.json`
 - Example: **Three in four of the 6,473 known exoplanets were found by the dip in starlight as they crossed their star** (Confirmed exoplanets by discovery method; one cube = 10 planets)
 - How to read it: Each cube is ten planets, stacked 25 to a layer; the tallest tower, transits, holds three quarters of all known planets.
 
@@ -6901,7 +6901,7 @@ Live: /charts/zoom-ladder · Manifest: /charts/zoom-ladder.json · Tags: powers 
 > Use a beeswarm to show every item of a distribution as its own dot along one value axis, packed so none overlap.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add beeswarm`, or registry item `/r/beeswarm.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add beeswarm`, or registry item `/api/r/beeswarm.json`
 - Example: **A person in Qatar emits about 800 times the CO₂ of one in DR Congo** (CO₂ from fossil fuels and industry per person, tonnes, 2023; one dot per country, log scale)
 - How to read it: Each dot is a country placed at its emissions per person; dots stack up where many countries share a level.
 
@@ -7107,7 +7107,7 @@ Live: /charts/dice-odds · Manifest: /charts/dice-odds.json · Tags: probability
 > Use a dot histogram (Wilkinson dot plot) to show a distribution where every item is a countable dot stacked into its bin.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add dot-histogram`, or registry item `/r/dot-histogram.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add dot-histogram`, or registry item `/api/r/dot-histogram.json`
 - Example: **Physics Nobel winners are getting older: the median age rose from 45 to 72** (Age of every Physics laureate in the year of the award, 1901 to 2026, stacked in two-year bins)
 - How to read it: Each dot is one laureate, coloured by when they won; the dashed lines mark each era's median age.
 
@@ -7156,7 +7156,7 @@ Live: /charts/dot-histogram · Manifest: /charts/dot-histogram.json · Tags: dis
 > Use a cumulative distribution (ECDF) to show the share of items at or below every value, and to compare whole distributions without choosing bins.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add ecdf`, or registry item `/r/ecdf.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add ecdf`, or registry item `/api/r/ecdf.json`
 - Example: **In 2005, 86% of countries had fewer than half their people online; by 2023, 22%** (Share of countries (y) whose share of people using the internet is at or below each value (x), 2005, 2015 and 2023)
 - How to read it: Each staircase climbs one step per country; a curve further right means more countries online, and the dashed line reads off the share of countries below any level.
 
@@ -7259,7 +7259,7 @@ Live: /charts/error-bars · Manifest: /charts/error-bars.json · Tags: uncertain
 > Use a fan chart to show a forecast whose uncertainty widens with time: a central line inside nested bands.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add fan-chart`, or registry item `/r/fan-chart.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add fan-chart`, or registry item `/api/r/fan-chart.json`
 - Example: **By 2100 the world will most likely hold between 9 and 11.4 billion people** (World population, billions: UN estimates 1950–2023 and the probabilistic projection to 2100)
 - How to read it: The solid line is what happened; the dashed line is the UN's central projection, the darker band holds 80% of likely futures and the lighter one 95%.
 
@@ -7364,7 +7364,7 @@ Live: /charts/galton-board · Manifest: /charts/galton-board.json · Tags: Galto
 > Use a gradient interval to show uncertainty as a band that fades towards its edges, dark where the true value most likely lies.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add gradient-interval`, or registry item `/r/gradient-interval.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add gradient-interval`, or registry item `/api/r/gradient-interval.json`
 - Example: **We know 2024's temperature four times more precisely than 1850's, and it was the hottest year** (Global surface temperature against the 1861–1890 average, °C, 1850–2025, with its 95% uncertainty)
 - How to read it: The line is the best estimate for each year; the shaded band fades from likely to unlikely, and it narrows as thermometers spread around the world.
 
@@ -7517,7 +7517,7 @@ Live: /charts/hypothetical-outcomes · Manifest: /charts/hypothetical-outcomes.j
 > Use a percentile strip to show where particular items fall within a whole distribution: one tick per item over shaded percentile bands.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add percentile-strip`, or registry item `/r/percentile-strip.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add percentile-strip`, or registry item `/api/r/percentile-strip.json`
 - Example: **Half the world's countries have an average income below $20,600 a year** (GDP per person by country, adjusted for prices (PPP), 2024; percentile bands from the poorest tenth to the richest)
 - How to read it: Each thin tick is a country; the shaded bands mark the 10th, 25th, 50th, 75th and 90th percentiles, and labelled countries show their percentile.
 
@@ -7671,7 +7671,7 @@ Live: /charts/raincloud · Manifest: /charts/raincloud.json · Tags: distributio
 > Use a ridgeline to show how a distribution shifts across many ordered groups: stacked densities that overlap like mountain ridges.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add ridgeline`, or registry item `/r/ridgeline.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add ridgeline`, or registry item `/api/r/ridgeline.json`
 - Example: **Every month since 2020 was warmer than any month before 1980** (Global surface temperature of each month against the 1951–1980 average, °C, grouped by decade, 1880 to October 2026)
 - How to read it: Each ridge is one decade's 120 months; ridges move right as months get warmer, and the 2020s sit wholly beyond the dashed line.
 
@@ -7920,7 +7920,7 @@ Live: /charts/diff-view · Manifest: /charts/diff-view.json · Tags: text, diff,
 > Use highlighted text to show a passage in full with words or phrases marked by category, so readers see both the pattern and the words themselves.
 
 - Data type: Words and text (`text`)
-- Free (MIT): install with `npx chartreuse add highlighted-text`, or registry item `/r/highlighted-text.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add highlighted-text`, or registry item `/api/r/highlighted-text.json`
 - Example: **Lincoln's Gettysburg Address says "we" ten times and "here" eight** (The Bliss copy of the Gettysburg Address (1863), 272 words, five groups of words highlighted)
 - How to read it: Each highlighted word belongs to one group, shown in the bars above; click a group or play to see it alone.
 
@@ -8180,7 +8180,7 @@ Live: /charts/sentence-lengths · Manifest: /charts/sentence-lengths.json · Tag
 > Use a sentiment strip to show how the mood of a text moves from start to end: every sentence as a thin bar, coloured by its sentiment score.
 
 - Data type: Words and text (`text`)
-- Free (MIT): install with `npx chartreuse add sentiment-strip`, or registry item `/r/sentiment-strip.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add sentiment-strip`, or registry item `/api/r/sentiment-strip.json`
 - Example: **A Christmas Carol is gloomiest in its first stave and brightest in its last** (Every sentence of Dickens's A Christmas Carol (1843), scored with the AFINN word list)
 - How to read it: Each stave is a strip read left to right; each bar is one sentence, as wide as its words and coloured by whether its words lean warm or dark; the line is the running mood.
 
@@ -8232,7 +8232,7 @@ Live: /charts/sentiment-strip · Manifest: /charts/sentiment-strip.json · Tags:
 > Use a text timeline to place words or phrases along time, so the language of each period can be read in order.
 
 - Data type: Words and text (`text`)
-- Free (MIT): install with `npx chartreuse add text-timeline`, or registry item `/r/text-timeline.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add text-timeline`, or registry item `/api/r/text-timeline.json`
 - Example: **A pandemic, then AI: what three dictionaries chose as words of the year** (Words of the year from Oxford, Collins and Merriam-Webster, 2013 to 2026)
 - How to read it: Read down for time and across for the three dictionaries; each pill is one year's word, coloured by what it is about.
 
@@ -8384,7 +8384,7 @@ Live: /charts/word-tree · Manifest: /charts/word-tree.json · Tags: text, langu
 > Use an annotated line to tell a story along a trend: a few callouts mark the moments that explain its shape.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add annotated-line`, or registry item `/r/annotated-line.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add annotated-line`, or registry item `/api/r/annotated-line.json`
 - Example: **2024 was the warmest year on record, 1.28 °C above the 1951 to 1980 average** (Global mean surface temperature, land and ocean, difference from the 1951 to 1980 average, °C, 1880 to 2025)
 - How to read it: The line is each year's global temperature against the 1951 to 1980 average; orange bars are warmer years, blue cooler, and callouts mark turning points.
 
@@ -8432,7 +8432,7 @@ Live: /charts/annotated-line · Manifest: /charts/annotated-line.json · Tags: a
 > Use annotated steps when the captions lead: each caption slides a highlight to the stretch of data it talks about.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add annotated-steps`, or registry item `/r/annotated-steps.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add annotated-steps`, or registry item `/api/r/annotated-steps.json`
 - Example: **Solar panels cost a thousandth of what they did in 1975** (Price of solar photovoltaic modules, US dollars per watt, adjusted for inflation (2024 dollars), log scale, 1975 to 2025)
 - How to read it: Step through the captions with Next; the shaded band and the bright stretch of line move to the years each caption describes.
 
@@ -8525,7 +8525,7 @@ Live: /charts/area · Manifest: /charts/area.json · Tags: area, growth, single 
 > Use a bar race to show a ranking re-forming year by year, when the drama of overtaking is the point.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add bar-race`, or registry item `/r/bar-race.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add bar-race`, or registry item `/api/r/bar-race.json`
 - Example: **China passed the United States as the largest CO₂ emitter in 2006** (Annual carbon dioxide emissions from fossil fuels and industry, top ten countries, million tonnes, 1950 to 2025)
 - How to read it: Each bar is one country's emissions that year; press Play to watch the top ten re-rank.
 
@@ -8574,7 +8574,7 @@ Live: /charts/bar-race · Manifest: /charts/bar-race.json · Tags: bar race, rac
 > Use a before-and-after slider to lay two states of the same picture on top of each other and let readers drag between them.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add before-after-slider`, or registry item `/r/before-after-slider.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add before-after-slider`, or registry item `/api/r/before-after-slider.json`
 - Example: **In 2005 one person in six was online; by 2024 it was seven in ten** (Share of people using the internet, by country, 2005 and 2024, %)
 - How to read it: Left of the divider is 2005, right of it is 2024; drag the divider across any country to watch it change.
 
@@ -8628,7 +8628,7 @@ Live: /charts/before-after-slider · Manifest: /charts/before-after-slider.json 
 > Use drag to zoom when a long, dense series hides detail: a small context strip shows everything, and the window you drag sets the main view.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add brush-zoom`, or registry item `/r/brush-zoom.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add brush-zoom`, or registry item `/api/r/brush-zoom.json`
 - Example: **Arctic sea ice melts and refreezes every year, and hit its lowest point in September 2012** (Daily Arctic sea ice extent, million km², October 1978 to November 2026 (every other day))
 - How to read it: The strip at the bottom is the whole record; the window in it sets the main chart above, where each wave is one year's melt and refreeze.
 
@@ -8679,7 +8679,7 @@ Live: /charts/brush-zoom · Manifest: /charts/brush-zoom.json · Tags: zoom, bru
 > Use a bump chart to show how ranks change over time, when who overtakes whom matters more than by how much.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add bump-chart`, or registry item `/r/bump-chart.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add bump-chart`, or registry item `/api/r/bump-chart.json`
 - Example: **China rose from ninth to second among today's ten largest economies** (Rank by GDP in current US dollars among the ten largest economies of 2023, 1980 to 2023)
 - How to read it: Each line is one country; higher is a bigger economy, and every crossing is an overtaking.
 
@@ -8779,7 +8779,7 @@ Live: /charts/calendar-quilt · Manifest: /charts/calendar-quilt.json · Tags: c
 > Use a callout to point straight at the one value that matters, with an arrow and a sentence, so nobody misses it.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add callout`, or registry item `/r/callout.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add callout`, or registry item `/api/r/callout.json`
 - Example: **2024 was the warmest year since records began in 1880** (Global surface temperature, difference from the 1951 to 1980 average, °C, 1880 to 2025)
 - How to read it: Each bar is one year, above or below the 1951 to 1980 average; the arrow points at the record.
 
@@ -8875,7 +8875,7 @@ Live: /charts/contour-lines · Manifest: /charts/contour-lines.json · Tags: rid
 > Use a cycle plot to separate a seasonal pattern from the long trend: one small line per month (or weekday) across the years, side by side.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add cycle-plot`, or registry item `/r/cycle-plot.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add cycle-plot`, or registry item `/api/r/cycle-plot.json`
 - Example: **September's Arctic sea ice has shrunk the most, by about a third since 1979** (Arctic sea ice extent by month, million km², 1979 to 2025)
 - How to read it: Each panel is one month, running 1979 to 2025 left to right; the panel's height shows the season and its slope the long-term change.
 
@@ -9024,7 +9024,7 @@ Live: /charts/data-weave · Manifest: /charts/data-weave.json · Tags: weave, te
 > Use an event timeline to place dated events on one line, so clusters, gaps and order are clear and every event keeps its label.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add event-timeline`, or registry item `/r/event-timeline.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add event-timeline`, or registry item `/api/r/event-timeline.json`
 - Example: **Only 17 earthquakes since 1900 reached magnitude 8.5, and Chile's in 1960 is still the strongest** (Earthquakes of magnitude 8.5 or more worldwide, 1900 to 2026)
 - How to read it: Each dot is one earthquake on a line running down through time; bigger dots are stronger quakes.
 
@@ -9228,7 +9228,7 @@ Live: /charts/guess-reveal · Manifest: /charts/guess-reveal.json · Tags: you d
 > Use one line in focus to tell one series' story against the crowd: the hero in ink, every other series in grey.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add highlight-line`, or registry item `/r/highlight-line.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add highlight-line`, or registry item `/api/r/highlight-line.json`
 - Example: **South Korea's fertility rate fell from six children per woman to 0.72** (Births per woman, 1950 to 2023, South Korea against thirteen other countries and the world)
 - How to read it: The blue line is South Korea; grey lines are the others; the dashed line is the 2.1 that keeps a population steady.
 
@@ -9330,7 +9330,7 @@ Live: /charts/horizon · Manifest: /charts/horizon.json · Tags: horizon, dense 
 > Use an index to 100 to compare growth between series of very different sizes: each is divided by its own value in a start year.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add index-to-100`, or registry item `/r/index-to-100.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add index-to-100`, or registry item `/api/r/index-to-100.json`
 - Example: **China's economy grew seventeen-fold since 1990; Japan's grew by a third** (Real GDP (constant 2015 US dollars), indexed to 100 in the start year, 1990 to 2023, log scale)
 - How to read it: Every line starts at 100 in the base year; 200 means the economy doubled since then, whatever its size.
 
@@ -9479,7 +9479,7 @@ Live: /charts/log-line · Manifest: /charts/log-line.json · Tags: log scale, ex
 > Use a bars-to-dots morph when a total hides real units: the bar shows how many, the dots show who and when.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add morph`, or registry item `/r/morph.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add morph`, or registry item `/api/r/morph.json`
 - Example: **More than half of the 70 Nobel Prizes won by women came after 2000** (Nobel Prizes awarded to women, by category, 1903 to 2026; one dot per prize)
 - How to read it: Bars count prizes per category; press Dots and each bar breaks into one dot per prize, placed at its year.
 
@@ -9726,7 +9726,7 @@ Live: /charts/small-multiple-lines · Manifest: /charts/small-multiple-lines.jso
 > Use sparklines in a sentence to put a trend right beside the words that describe it, word-sized and on one shared scale.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add sparkline-sentence`, or registry item `/r/sparkline-sentence.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add sparkline-sentence`, or registry item `/api/r/sparkline-sentence.json`
 - Example: **Solar went from almost nothing to more than a fifth of Chile's electricity** (Share of electricity generated from solar, %, 2010 to 2024)
 - How to read it: Each tiny line beside a name is that country's solar share from 2010 to 2024, all on the same scale.
 
@@ -9980,7 +9980,7 @@ Live: /charts/step-line · Manifest: /charts/step-line.json · Tags: step, rates
 > Use story steps to walk a reader through one chart in numbered stops, lighting one part of it at a time.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add story-steps`, or registry item `/r/story-steps.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add story-steps`, or registry item `/api/r/story-steps.json`
 - Example: **Chips doubled their transistors about every two years for half a century** (Transistors on the largest microprocessor of each year, log scale, 1971 to 2021)
 - How to read it: Each numbered stop lights one stretch of the line; the scale is logarithmic, so every gridline is ten times the one below.
 
@@ -10028,7 +10028,7 @@ Live: /charts/story-steps · Manifest: /charts/story-steps.json · Tags: steps, 
 > Use a streamgraph to show the rise and fall of several parts over a long time, when the overall shape matters more than exact values.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add streamgraph`, or registry item `/r/streamgraph.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add streamgraph`, or registry item `/api/r/streamgraph.json`
 - Example: **Chicken overtook pork in 2016 as the world's most produced meat** (Global meat production by animal, million tonnes, 1961 to 2024)
 - How to read it: Each stream is one kind of meat; its thickness in a year is how much the world produced.
 

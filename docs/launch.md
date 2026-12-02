@@ -16,13 +16,36 @@ It is built for agents: an agent picks the chart, installs it, and renders the o
 
 ## The offer
 
-| | Free | Pro |
+| | Free | Pro ($49 once) |
 |---|---|---|
-| Charts | 134 everyday forms, all ten data types | +66 signature forms (physics, imagined places, guess and reveal, data art, expert forms) |
-| Outputs | live chart code | **finished outputs**: PNG and MP4 (9:16, 16:9) from your data, rendered on your own machine by your own agent |
+| Charts | **62** everyday forms every library has, 3–13 per data type, so agents always have a free answer | **+138**: everything nobody else has (bar race, annotations, highlights, story steps, physics, imagined places, data art, better versions of standard charts) |
+| Video and images | MP4 and PNG with a small "Made with Chartreuse" mark (free advertising) | clean MP4 and PNG, no mark |
+| Themes | about 6 ready-made themes (Iroshizuku is the default) | **brand-theme builder**: 1–3 brand colours (and fonts) in, a checked dark and light theme out |
 | Licence | MIT | MIT once bought (buyers may publish it) |
-| Price | $0 | **$49 once**, USD, one price |
 | Delivery | public repo, npm, registry | Polar grants access to a private GitHub repo |
+
+The pitch: "138 charts nobody else has, clean video and your own brand theme, for less than one month of most chart tools."
+
+Rule for the split: a chart is free only if every free chart library already has it. Every chart stays viewable and tryable on the site. Moving a chart between tiers means changing its `tier` in `meta.json`.
+
+## Themes and design language
+
+- **A theme** is one tokens file: 6 inks, paper, surface, fg, muted, grid, rest, 3 fonts and a radius. Every chart reads only these tokens, so a theme restyles all 200 charts at once.
+- **The design language** is one page every theme keeps, read by people and by agents through the skill:
+  - at most 6 inks, always in a fixed order;
+  - `rest` grey for marks that aren't highlighted;
+  - text in text colours, never in a series colour;
+  - subtle motion, sound off by default;
+  - colours colourblind readers can tell apart, and readable contrast.
+- **The builder** runs in the browser on the site and as `npx chartreuse theme --from "#hex,#hex"`. It shifts the inks until they pass the colourblind and contrast checks, in dark and light. No server and no AI.
+
+## Video and image export (no AI, no tokens, nothing on Neha's side)
+
+- `chartreuse render <id> --data rows.csv --format mp4|png --size 1080x1920 [--theme theme.css]` runs on the buyer's machine.
+- It opens a headless Chromium, steps the chart's motion frame by frame on a virtual clock, saves each frame, and joins them into an MP4 with ffmpeg (Remotion's method).
+- Charts get a recorder-controlled clock (about 2 days of work); physics charts already use a fixed timestep.
+- v1 is a silent MP4. Recording the synthesised sounds into the MP4 (with an OfflineAudioContext) comes in v2.
+- Free renders carry the corner mark; Pro renders are clean.
 
 ## Pricing decisions
 
@@ -78,8 +101,10 @@ It also grants buyers access to the private Pro repo. Refunds are approved with 
 ## Build (about 3 weeks, then hands off)
 
 - **Week 1:**
-  - `chartreuse render <id> --data rows.csv --format mp4|png --size 1080x1920`, run locally with Playwright;
+  - `chartreuse render` (frame clock, MP4/PNG, watermark on free);
+  - themes: ready-made themes, the design-language page, the brand builder (site and CLI);
   - the agent skill;
+  - pricing page and `get_code` updated for $49 and repo delivery;
   - drop the Worker and switch Pro delivery to the repo;
   - pin all versions;
   - the answer pages.

@@ -3,7 +3,7 @@
 > Use a bump chart to show how ranks change over time, when who overtakes whom matters more than by how much.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add bump-chart`, or registry item `/r/bump-chart.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add bump-chart`, or registry item `/api/r/bump-chart.json`
 - Example: **China rose from ninth to second among today's ten largest economies** (Rank by GDP in current US dollars among the ten largest economies of 2023, 1980 to 2023)
 - How to read it: Each line is one country; higher is a bigger economy, and every crossing is an overtaking.
 

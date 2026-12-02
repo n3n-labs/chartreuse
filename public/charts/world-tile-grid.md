@@ -3,7 +3,7 @@
 > Use a world tile grid to give every country one equal square roughly where it is, so small nations count as much as large ones.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add world-tile-grid`, or registry item `/r/world-tile-grid.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add world-tile-grid`, or registry item `/api/r/world-tile-grid.json`
 - Example: **The world's youngest countries are in Africa: in 40 of them, half the people are under 20** (Median age by country, 2023 estimates, years)
 - How to read it: Each square is one country near its real position; darker squares have older populations.
 

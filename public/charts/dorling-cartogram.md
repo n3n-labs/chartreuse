@@ -3,7 +3,7 @@
 > Use a Dorling cartogram to redraw countries as circles sized by a total, kept near their place on the map.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add dorling-cartogram`, or registry item `/r/dorling-cartogram.json`
+- Pro (licence key needed to install the code): install with `npx chartreuse add dorling-cartogram`, or registry item `/api/r/dorling-cartogram.json`
 - Example: **China made more solar power than the next eight countries combined** (Electricity generated from solar, 2024, terawatt-hours; countries making at least 0.5 TWh)
 - How to read it: Each circle is a country near its real position; its area is the solar electricity it generated in 2024.
 
