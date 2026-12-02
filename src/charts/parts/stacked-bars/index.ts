@@ -11,7 +11,7 @@ const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
-  const W = 600, L = 112, R = 46, rh = 27, top = 30, H = top + d.length * rh + 26, g = ctx.svg(W, H);
+  const W = ctx.width < 520 ? 340 : 600, L = 112, R = 46, rh = 27, top = 30, H = top + d.length * rh + 26, g = ctx.svg(W, H);
   const on: Record<Medal, boolean> = { gold: true, silver: true, bronze: true };
   let pct = false;
   const x = d3.scaleLinear().range([L, W - R]);

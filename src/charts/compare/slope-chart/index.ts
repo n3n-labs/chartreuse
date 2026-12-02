@@ -20,7 +20,8 @@ function dodge(ys: number[], gap: number, lo: number, hi: number) {
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
   const yr = d[0].latestYear;
-  const W = 600, H = 440, top = 44, bot = H - 20, xa = 190, xb = 410, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide drawing with the columns closer and labels a little further apart
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, H = 440, top = 44, bot = H - 20, xa = narrow ? 118 : 190, xb = narrow ? 222 : 410, gap = narrow ? 15 : 13, g = ctx.svg(W, H);
   const y = d3.scaleLinear().domain([0, 100]).range([bot, top]);
   const hl = (r: Row) => r.country === "India";
   const world = (r: Row) => r.country === "World";
@@ -31,7 +32,7 @@ const render: ChartRender = (ctx) => {
     g.append("text").attr("class", "v").attr("x", x).attr("y", top - 18).attr("text-anchor", "middle").style("font-size", "13px").style("font-weight", 700).text(t);
   });
   [0, 50, 100].forEach((t) => g.append("text").attr("class", "v").attr("x", (xa + xb) / 2).attr("y", y(t) + 3).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text(`${t}%`));
-  const ly = dodge(d.map((r) => y(r.y2010)), 13, top, bot), ry = dodge(d.map((r) => y(r.latest)), 13, top, bot);
+  const ly = dodge(d.map((r) => y(r.y2010)), gap, top, bot), ry = dodge(d.map((r) => y(r.latest)), gap, top, bot);
   // draw grey lines first, the highlighted ones on top
   const order = d.slice().sort((a, b) => (hl(a) || world(a) ? 1 : 0) - (hl(b) || world(b) ? 1 : 0));
   const item = g.selectAll("g.s").data(order).join("g").attr("class", "s");

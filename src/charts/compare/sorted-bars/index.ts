@@ -6,7 +6,12 @@ type Row = { country: string; share: number };
 
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as Row[]).slice().sort((a, b) => b.share - a.share);
-  const RH = 24, top = 30, L = 118, W = 600, H = top + d.length * RH + 12, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide drawing, the label column as wide as the longest name, rows that fill the height
+  // a portrait video gives (ctx.height), and bars two thirds of their row
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, top = 30;
+  const L = narrow ? Math.min(140, 16 + 6.6 * d3.max(d, (r) => r.country.length)!) : 118;
+  const RH = narrow && ctx.height ? Math.max(16, Math.min(46, ((ctx.height * W) / ctx.width - top - 12) / d.length)) : 24;
+  const H = top + d.length * RH + 12, g = ctx.svg(W, H), by = narrow ? RH * 0.17 : 4, bh = narrow ? RH * 0.66 : RH - 10;
   const x = d3.scaleLinear().domain([0, 100]).range([L, W - 52]);
   const isWorld = (r: Row) => r.country === "World";
   // quiet guides at 25, 50, 75, 100 %
@@ -20,7 +25,7 @@ const render: ChartRender = (ctx) => {
   row.append("rect").attr("x", L).attr("width", x(100) - L).attr("y", 2).attr("height", RH - 6).attr("rx", 5).style("fill", "var(--hl)").style("opacity", (_r, i) => (i % 2 ? 0 : 0.6));
   row.append("text").attr("class", "lab").attr("x", L - 10).attr("y", RH / 2 + 3).attr("text-anchor", "end").style("font-size", "12px")
     .style("font-weight", (r) => (isWorld(r) ? 700 : 400)).style("fill", (r) => (isWorld(r) ? "var(--fg)" : null)).text((r) => r.country);
-  const bar = row.append("rect").attr("x", L).attr("y", 4).attr("height", RH - 10).attr("rx", 4).attr("width", (r) => x(r.share) - L)
+  const bar = row.append("rect").attr("x", L).attr("y", by).attr("height", bh).attr("rx", 4).attr("width", (r) => x(r.share) - L)
     .style("fill", (r) => (isWorld(r) ? ctx.ink(1) : ctx.ink(0)));
   const val = row.append("text").attr("class", "v").attr("x", (r) => x(r.share) + 6).attr("y", RH / 2 + 3).style("font-size", "11px").text((r) => `${r.share.toFixed(0)}%`);
   // the world bar gets a short note so the comparison reads without hovering

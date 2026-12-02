@@ -6,7 +6,7 @@ type Row = { year: number; anomaly: number };
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
-  const W = 600, H = 340, L = 40, R = 14, top = 26, bot = H - 26, g = ctx.svg(W, H);
+  const W = ctx.width < 520 ? 340 : 600, H = 340, L = ctx.width < 520 ? 48 : 40, R = 14, top = 26, bot = H - 26, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain([d[0].year - 1, d[d.length - 1].year + 1]).range([L, W - R]);
   const y = d3.scaleLinear().domain([-0.6, 1.45]).range([bot, top]);
   const warm = (r: Row) => r.anomaly > 0;

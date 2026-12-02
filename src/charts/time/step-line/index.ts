@@ -10,7 +10,7 @@ const render: ChartRender = (ctx) => {
   const s = steps.map((r, i) => ({ ...r, t: P(r.date)!, until: i < steps.length - 1 ? P(steps[i + 1].date)! : end, i }));
   const yrs = (a: Date, b: Date) => (b.getTime() - a.getTime()) / 3.15576e10;
   const longest = s.reduce((m, r) => (yrs(r.t, r.until) > yrs(m.t, m.until) ? r : m));
-  const W = 600, H = 340, L = 40, R = 20, T = 30, B = 30, g = ctx.svg(W, H);
+  const W = ctx.width < 520 ? 340 : 600, H = 340, L = 40, R = 20, T = 30, B = 30, g = ctx.svg(W, H);
   const x = d3.scaleTime().domain([s[0].t, end]).range([L, W - R]);
   const y = d3.scaleLinear().domain([0, 8]).range([H - B, T]);
   gridY(g, y, L, W - L - R, 4, (v) => `$${v}`);

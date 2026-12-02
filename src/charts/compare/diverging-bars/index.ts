@@ -12,8 +12,9 @@ const kha = (v: number) => (Math.abs(v) >= 1e6 ? `${v > 0 ? "+" : "−"}${(Math.
 const render: ChartRender = (ctx) => {
   const { rows } = ctx.data as Data;
   const d = rows.slice().sort((a, b) => b.ha - a.ha);
-  const RH = 24, top = 40, W = 600, H = top + d.length * RH + 28, g = ctx.svg(W, H);
-  const x = d3.scaleLinear().domain([d3.min(d, (r) => r.ha)! * 1.02, d3.max(d, (r) => r.ha)! * 1.14]).range([18, W - 18]);
+  // phones (docs/mobile.md): a 340-wide drawing with more room for the end values
+  const narrow = ctx.width < 520, RH = 24, top = 40, W = narrow ? 340 : 600, H = top + d.length * RH + 28, g = ctx.svg(W, H);
+  const x = d3.scaleLinear().domain([d3.min(d, (r) => r.ha)! * (narrow ? 1.3 : 1.02), d3.max(d, (r) => r.ha)! * (narrow ? 1.6 : 1.14)]).range([18, W - 18]);
   const x0 = x(0);
   // headers either side of zero
   g.append("text").attr("class", "lab").attr("x", x0 + 8).attr("y", 16).style("font-size", "12px").style("font-weight", 700).style("fill", ctx.ink(2)).text("Forest gained →");

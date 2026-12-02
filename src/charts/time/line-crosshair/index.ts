@@ -15,12 +15,13 @@ const dodge = (ys: number[], gap: number, lo: number, hi: number) => {
 
 const render: ChartRender = (ctx) => {
   const { years, series } = ctx.data as Data;
-  const W = 600, H = 350, L = 34, R = 104, T = 18, B = 30, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide drawing, as tall as a portrait video frame allows
+  const W = ctx.width < 520 ? 340 : 600, H = ctx.width < 520 && ctx.height ? Math.round(Math.max(350, Math.min(620, (ctx.height * W) / ctx.width - 4))) : 350, L = 34, R = 104, T = 18, B = 30, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain(d3.extent(years) as [number, number]).range([L, W - R]);
   const max = d3.max(series, (s) => d3.max(s.values, (v) => v ?? 0))!;
   const y = d3.scaleLinear().domain([0, Math.ceil(max / 50) * 50]).range([H - B, T]);
   gridY(g, y, L, W - R - L, 4);
-  axisX(g, x, H - B + 4, 7, (v) => `${v}`);
+  axisX(g, x, H - B + 4, W < 600 ? 4 : 7, (v) => `${v}`);
   // one subscription per person
   g.append("line").attr("x1", L).attr("x2", W - R).attr("y1", y(100)).attr("y2", y(100)).style("stroke", "var(--muted)").attr("stroke-dasharray", "3 4");
   g.append("text").attr("x", L + 4).attr("y", y(100) - 6).style("font-size", "10px").text("one per person");

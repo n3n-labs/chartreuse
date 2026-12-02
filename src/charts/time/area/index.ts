@@ -6,7 +6,7 @@ type Row = { year: number; gw: number };
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
-  const W = 600, H = 330, L = 44, R = 20, T = 56, B = 30, g = ctx.svg(W, H);
+  const W = ctx.width < 520 ? 340 : 600, H = 330, L = 44, R = 20, T = 56, B = 30, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain(d3.extent(d, (r) => r.year) as [number, number]).range([L, W - R]);
   const y = d3.scaleLinear().domain([0, d3.max(d, (r) => r.gw)!]).nice().range([H - B, T]);
   gridY(g, y, L, W - L - R, 4, (v) => `${d3.format(",")(v)}`);

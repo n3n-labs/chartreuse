@@ -25,7 +25,8 @@ function place(pts: { px: number; py: number; text: string }[], taken: Box[], W:
 
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as Row[]).slice().sort((a, b) => a.gdp - b.gdp);
-  const W = 600, H = 430, M = { t: 46, r: 14, b: 40, l: 40 }, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide drawing with the key in two rows
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, H = 430, M = { t: narrow ? 62 : 46, r: 14, b: 40, l: 40 }, g = ctx.svg(W, H);
   const x = d3.scaleLog().domain([600, 160000]).range([M.l, W - M.r]);
   const y = d3.scaleLog().domain([0.02, 60]).range([H - M.b, M.t]);
   const ci = (c: string) => Math.max(0, CONT.indexOf(c));
@@ -38,7 +39,7 @@ const render: ChartRender = (ctx) => {
   g.append("text").attr("x", W - M.r).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text("GDP per person, international $ (log) →");
   g.append("text").attr("x", 6).attr("y", M.t - 10).style("font-size", "11px").text("↑ tonnes of CO2 per person (log)");
   // a key that doubles as a filter on hover
-  const leg = g.append("g").attr("transform", "translate(6,12)").selectAll("g").data(CONT).join("g").attr("transform", (_c, i) => `translate(${i * 98},0)`).style("cursor", "pointer");
+  const leg = g.append("g").attr("transform", "translate(6,12)").selectAll("g").data(CONT).join("g").attr("transform", (_c, i) => (narrow ? `translate(${(i % 3) * 110},${Math.floor(i / 3) * 17})` : `translate(${i * 98},0)`)).style("cursor", "pointer");
   leg.append("circle").attr("r", 5).attr("cx", 5).attr("cy", -4).style("fill", (_c, i) => ctx.ink(i));
   leg.append("text").attr("class", "lab").attr("x", 14).style("font-size", "11px").text((c) => c);
   const dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.gdp)).attr("cy", yv).attr("r", 4.6)

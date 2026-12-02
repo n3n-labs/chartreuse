@@ -8,13 +8,14 @@ const TOP = 10;
 
 const render: ChartRender = (ctx) => {
   const { years, countries } = ctx.data as Data;
-  const W = 600, barH = 26, T = 24, H = T + TOP * barH + 40, L = 112, R = 70, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide drawing with room under the axis for the year
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, barH = 26, T = 24, H = T + TOP * barH + (narrow ? 78 : 40), L = 112, R = 70, g = ctx.svg(W, H);
   const x = d3.scaleLinear().range([L, W - R]);
   const col = (n: string) => (INK.includes(n) ? ctx.ink(INK.indexOf(n)) : ctx.rest);
   const axis = g.append("g");
   const bars = g.append("g");
-  const yearT = g.append("text").attr("class", "big").attr("x", W - 10).attr("y", H - 14).attr("text-anchor", "end").style("font-size", "56px").style("opacity", 0.22);
-  const totT = g.append("text").attr("class", "lab").attr("x", W - 12).attr("y", H - 70).attr("text-anchor", "end").style("font-size", "11px");
+  const yearT = g.append("text").attr("class", "big").attr("x", W - 10).attr("y", H - (narrow ? 4 : 14)).attr("text-anchor", "end").style("font-size", narrow ? "44px" : "56px").style("opacity", 0.22);
+  const totT = g.append("text").attr("class", "lab").attr("x", narrow ? 10 : W - 12).attr("y", narrow ? H - 14 : H - 70).attr("text-anchor", narrow ? "start" : "end").style("font-size", "11px");
   g.append("text").attr("x", L).attr("y", 12).style("font-size", "10px").text("million tonnes of CO₂ a year");
   let cur = years.length - 1;
   const frame = (j: number, t: number) => {

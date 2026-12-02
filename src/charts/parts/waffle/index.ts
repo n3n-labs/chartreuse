@@ -14,7 +14,9 @@ function squares(values: number[], n = 100) {
 const render: ChartRender = (ctx) => {
   const d = (ctx.data as Row[]).slice().sort((a, b) => b.people - a.people), total = d3.sum(d, (r) => r.people);
   const counts = squares(d.map((r) => r.people));
-  const W = 600, H = 340, cell = 27, gap = 4, gx = 16, gy = 18, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide drawing with the key under the squares
+  const narrow = ctx.width < 520, cell = 27, gap = 4, gx = 16, gy = 18, keyTop = gy + 10 * (cell + gap) + 34, KH = narrow ? 44 : 51;
+  const W = narrow ? 340 : 600, H = narrow ? keyTop + d.length * KH + 16 : 340, g = ctx.svg(W, H);
   // fill column by column, so each continent reads as one block
   const cells: { k: number; c: number; col: number; row: number }[] = [];
   counts.forEach((n, c) => { for (let j = 0; j < n; j++) { const k = cells.length; cells.push({ k, c, col: Math.floor(k / 10), row: k % 10 }); } });
@@ -24,7 +26,7 @@ const render: ChartRender = (ctx) => {
   bind(ctx, sq, (s) => info(s.c), (s) => s.c);
 
   // the key: one row per continent with its count of squares
-  const kx = 360, row = g.append("g").selectAll("g").data(d).join("g").attr("transform", (_r, i) => `translate(${kx},${gy + 16 + i * 51})`);
+  const kx = narrow ? gx : 360, row = g.append("g").selectAll("g").data(d).join("g").attr("transform", (_r, i) => `translate(${kx},${(narrow ? keyTop : gy + 16) + i * KH})`);
   row.append("rect").attr("width", 14).attr("height", 14).attr("rx", 4).attr("y", -12).style("fill", (_r, i) => ctx.ink(i));
   const num = row.append("text").attr("class", "big").attr("x", 26).attr("y", 4).style("font-size", "26px").text((_r, i) => counts[i]);
   row.append("text").attr("class", "lab").attr("x", 72).attr("y", -4).style("font-weight", 600).text((r) => r.continent);

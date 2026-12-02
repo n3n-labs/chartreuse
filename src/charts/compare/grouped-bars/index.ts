@@ -9,7 +9,7 @@ const NAME: Record<Key, string> = { solar: "Solar", wind: "Wind", hydro: "Hydro"
 
 const render: ChartRender = (ctx) => {
   const d = ctx.data as Row[];
-  const W = 600, H = 340, L = 44, R = 10, top = 22, base = H - 40, g = ctx.svg(W, H);
+  const W = ctx.width < 520 ? 340 : 600, H = 340, L = 44, R = 10, top = 22, base = H - 40, g = ctx.svg(W, H);
   const on = new Set<Key>(KEYS);
   const x0 = d3.scaleBand<string>().domain(d.map((r) => r.country)).range([L, W - R]).paddingInner(0.22).paddingOuter(0.05);
   const x1 = d3.scaleBand<Key>().domain(KEYS as any).range([0, x0.bandwidth()]).padding(0.08);

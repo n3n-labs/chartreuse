@@ -10,7 +10,8 @@ const SHORT: Record<string, string> = { "United States": "US", "United Kingdom":
 const render: ChartRender = (ctx) => {
   const { rows } = ctx.data as Data;
   const d = rows.slice().sort((a, b) => b.prizes - a.prizes);
-  const W = 600, H = 330, L = 40, R = 14, top = 34, base = H - 50, g = ctx.svg(W, H);
+  const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing, country names on two staggered rows
+  const W = narrow ? 340 : 600, H = narrow ? 350 : 330, L = 40, R = 14, top = 34, base = H - 50, g = ctx.svg(W, H);
   const x = d3.scaleBand<string>().domain(d.map((r) => r.country)).range([L, W - R]).padding(0.3);
   const y = d3.scaleLinear().domain([0, Math.ceil(d[0].prizes / 50) * 50]).range([base, top]);
   // horizontal guides
@@ -28,7 +29,7 @@ const render: ChartRender = (ctx) => {
   const stem = col.append("line").attr("y1", base).attr("y2", (r) => y(r.prizes)).style("stroke", (_r, i) => (i ? ctx.rest : ctx.ink(0))).attr("stroke-width", 3).attr("stroke-linecap", "round");
   const dot = col.append("circle").attr("cy", (r) => y(r.prizes)).attr("r", (_r, i) => (i ? 8 : 11)).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 2);
   const num = col.append("text").attr("class", "v").attr("y", (r, i) => y(r.prizes) - (i ? 14 : 18)).attr("text-anchor", "middle").style("font-size", (_r, i) => (i ? "11px" : "14px")).text((r) => r.prizes);
-  col.append("text").attr("class", "lab").attr("y", base + 18).attr("text-anchor", "middle").style("font-size", "11px").text((r) => SHORT[r.country] ?? r.country);
+  col.append("text").attr("class", "lab").attr("y", (_r, i) => base + 18 + (narrow && i % 2 ? 15 : 0)).attr("text-anchor", "middle").style("font-size", "11px").text((r) => SHORT[r.country] ?? r.country);
   const info = (r: Row) => ({ label: r.country, value: `${r.prizes} Nobel prizes`, note: "won by people born there" });
   bind(ctx, col, info, (r) => d.indexOf(r));
   col.on("pointerenter.f", function () { col.style("opacity", 0.35); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => col.style("opacity", 1));
