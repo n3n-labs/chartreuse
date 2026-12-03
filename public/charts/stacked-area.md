@@ -34,7 +34,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the legend buttons switch sources off and on; the rest re-stack
 - Play steps through the years
 - Motion: Bands rise from the baseline one after another, coal first; switching a source off re-stacks the rest smoothly.
-- Sound: A pop when the hovered year changes, pitched by source; a whoosh when the stack re-forms. (sound is off until the viewer turns it on)
+- Sound: A pop when the hovered year changes, pitched by source; a whoosh when the stack re-forms. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

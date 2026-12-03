@@ -47,7 +47,7 @@
     "Play walks the crosshair through the years"
   ],
   "motion": "Lines draw on from 1990 one after another, then their names fade in at the right.",
-  "sound": "A tick each time the crosshair lands on a new year; a soft pop on a line.",
+  "sound": "A soft pop on a line. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "line",
     "crosshair",

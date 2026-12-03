@@ -45,7 +45,7 @@
     "Play visits each continent, then the world"
   ],
   "motion": "Continents open first, then their countries pop in; zooming flies smoothly between views.",
-  "sound": "A chime when the pack settles; a whoosh on every zoom; a pop on hover pitched by continent.",
+  "sound": "A whoosh on every zoom; a pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "circle packing",
     "zoom",

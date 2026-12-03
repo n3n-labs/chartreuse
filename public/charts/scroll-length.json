@@ -45,7 +45,7 @@
     "Play flies to each body in turn"
   ],
   "motion": "Nothing moves on its own except a short nudge on the scroll hint; the reader's scroll is the motion. Jumps glide smoothly, unless reduced motion is on.",
-  "sound": "A soft pop each time you pass a planet; a whoosh on a jump; a tick per step while playing.",
+  "sound": "A whoosh on a jump. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "scroll",
     "scrollytelling",

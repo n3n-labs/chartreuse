@@ -29,7 +29,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a line to read its amount and share
 - Play steps down the receipt line by line
 - Motion: The receipt prints like a till: each line appears in turn with its bar, then the total counts up.
-- Sound: A till tick per printed line and a chime on the total; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

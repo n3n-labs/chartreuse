@@ -48,7 +48,7 @@
     "Play opens the six biggest orders in turn"
   ],
   "motion": "Bars grow from the left on arrival; opening an order slides its families out from under it.",
-  "sound": "A whoosh on arrival; a chime when an order opens and a tick when it closes; a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "indented tree",
     "outline",

@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a continent's ring for its total
 - Play steps through the continents
 - Motion: Continents open like bubbles one after another, then their countries pop in, biggest first.
-- Sound: A pop as each continent opens, pitched by continent; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

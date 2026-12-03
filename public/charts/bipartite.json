@@ -59,7 +59,7 @@
     "Play steps through the crops"
   ],
   "motion": "The ribbons draw across from the crops to the growers one after another.",
-  "sound": "A whoosh as the ribbons cross; a pop on hover pitched by crop; a tick per crop while playing.",
+  "sound": "A pop on hover pitched by crop. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "bipartite",
     "links",

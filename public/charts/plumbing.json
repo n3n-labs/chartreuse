@@ -67,7 +67,7 @@
     "Play runs the pipe for each region in turn"
   ],
   "motion": "The flow fills the pipe, the drain and chimney extend, and the puddle spreads; then the leak drips and the smoke rises slowly. The pipe reshapes for each region.",
-  "sound": "A whoosh as the pipe fills; a pop on hover; a tick per region while playing.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "losses",
     "leaks",

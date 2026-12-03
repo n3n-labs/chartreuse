@@ -36,7 +36,7 @@
     "hover or tap a point to read its year and count"
   ],
   "motion": "The line draws on from 1971; each step slides its highlight along the line and the rest fades back.",
-  "sound": "A tick per step and a soft pop on hover, pitched higher for later years.",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "steps",
     "guided",

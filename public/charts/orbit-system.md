@@ -30,7 +30,7 @@
 - Play visits the planets from the inside out
 - Pause orbits stops the motion
 - Motion: The orbits ring out from the star, then the planets circle it at their true relative speeds: b's 1.5-day year takes four seconds, h's 18.8-day year almost fifty.
-- Sound: A chime when the last orbit is drawn and when the orbits pause or play; a soft pop on hover, pitched by planet. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by planet. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

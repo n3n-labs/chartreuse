@@ -29,7 +29,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a stretch to read the rate, the rise and how long it held
 - Play steps through every change
 - Motion: The line draws on from 1938 at an even pace, and each step's dot appears as the line reaches it.
-- Sound: A soft pop on each stretch; a tick per change while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on each stretch. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

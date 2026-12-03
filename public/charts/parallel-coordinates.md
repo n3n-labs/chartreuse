@@ -37,7 +37,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - drag up or down on any axis to brush a range; brush several axes to combine filters
 - Play steps out from the Sun
 - Motion: Each world's line draws itself from left to right, one after another, nearest the Sun first.
-- Sound: A whoosh as the lines draw; a pop on hover pitched by group; a tick when a brush ends. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by group. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

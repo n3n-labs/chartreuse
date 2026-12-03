@@ -29,7 +29,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a country to read its emissions and light its dots
 - Play lights the six biggest emitters
 - Motion: Dots rain onto the map a few at a time.
-- Sound: A pop on hover; a whoosh as the dots fall. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

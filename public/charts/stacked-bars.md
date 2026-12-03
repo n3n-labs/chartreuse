@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the % button rescales every bar to 100%
 - Play steps through the nations
 - Motion: Gold segments grow first, then silver, then bronze; toggles and the % switch restack the bars smoothly.
-- Sound: A tick as each medal layer starts; a chime on toggles, a whoosh on the % switch, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime on toggles; a whoosh on the % switch; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

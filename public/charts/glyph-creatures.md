@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a creature to read its numbers; it wiggles
 - Play visits each world from the Sun outwards
 - Motion: The creatures hop in one by one from Mercury outwards and their fur fluffs up; now and then one quietly blinks.
-- Sound: A pop as each creature lands and on hover, pitched by its order from the Sun. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by its order from the Sun. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

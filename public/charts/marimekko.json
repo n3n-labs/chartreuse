@@ -72,7 +72,7 @@
     "Play steps through the continents"
   ],
   "motion": "Columns fill from the bottom one after another, Asia first, so the width difference registers before the mix.",
-  "sound": "A tick as each column starts to fill; a soft pop on hover, pitched by source.",
+  "sound": "A soft pop on hover, pitched by source. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "marimekko",
     "mosaic",

@@ -11,6 +11,7 @@ import { makeCtx, fmt } from "./ctx";
 import { cite, citeText, type CiteSource } from "./cite";
 import { toTables, tableHtml } from "./table";
 import { sound } from "./sound";
+import { cardSoundControl } from "./soundgate";
 import type { ChartMeta, ChartRender, Detail } from "./types";
 import { applyLook, resolveLook, type Look, type ApplyOpts, type Feel, type Physics, type PhysicsValues } from "./look"; // a Studio look: type, frame and motion (src/lib/look.ts)
 
@@ -40,7 +41,7 @@ export function mount(el: HTMLElement, render: ChartRender, { meta, data, title 
   setDetail(null);
   let timer = 0;
   const setPlay = (p: { steps: number; onStep: (i: number) => void; labels?: string[] } | null) => {
-    bar.innerHTML = ""; clearInterval(timer); bar.append(tbtn); if (!p) return;
+    bar.innerHTML = ""; clearInterval(timer); bar.append(tbtn, mute.el); if (!p) return;
     let step = 0; const btn = h("button", "cr-chip", "▶ Play") as HTMLButtonElement, range = document.createElement("input"), out = h("output", "cr-step", p.labels?.[0] ?? "");
     btn.type = "button"; range.type = "range"; range.min = "0"; range.max = String(p.steps - 1); range.value = "0"; range.setAttribute("aria-label", "Step through the records");
     const go = (i: number) => { step = i; range.value = String(i); out.textContent = p.labels?.[i] ?? ""; p.onStep(i); sound.tick(); };
@@ -54,6 +55,8 @@ export function mount(el: HTMLElement, render: ChartRender, { meta, data, title 
       Promise.resolve(a.after?.()).then(() => { go(0); timer = window.setInterval(() => { if (step + 1 >= p.steps) { stop(); a.onDone?.(); } else go(step + 1); }, a.every ?? 700); }); }
   };
   bar.append(tbtn);
+  const mute = cardSoundControl(meta.id, meta.name, sound); mute.el.style.marginLeft = "auto"; // this chart's mute (src/lib/soundgate.ts); move it anywhere
+  bar.append(mute.el);
   el.append(viz, table, credit, ctl, detail, bar);
   let cleanup: void | (() => void), stopFeel = () => {}; const lk = look ? applyLook(el, look, lookOpts) : null;
   try { const ctx = makeCtx(viz, ctl, meta, data, { setDetail, setPlay, height: typeof height === "function" ? height() : height,
@@ -61,5 +64,5 @@ export function mount(el: HTMLElement, render: ChartRender, { meta, data, title 
     stopFeel = (ctx as unknown as { _stop: () => void })._stop; ctx.onEnter(() => cr.play(viz)); cleanup = render(ctx); }
   catch (e) { viz.append(h("p", "cr-err", `This chart couldn't draw: ${(e as Error).message}`)); cr.play(); }
   lk?.scan();
-  return () => { lk?.stop(); stopFeel(); clearInterval(timer); cr.destroy(); if (typeof cleanup === "function") cleanup(); el.innerHTML = ""; };
+  return () => { lk?.stop(); stopFeel(); mute.stop(); clearInterval(timer); cr.destroy(); if (typeof cleanup === "function") cleanup(); el.innerHTML = ""; };
 }

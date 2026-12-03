@@ -17,7 +17,7 @@
   ],
   "interactions": ["click or tap a rung to zoom to it", "hover a rung or a circle to read its size", "Play climbs the whole ladder, zooming at each step"],
   "motion": "On arrival the view zooms out smoothly from a water molecule to the tallest-known human; every step after that is a continuous logarithmic zoom.",
-  "sound": "A whoosh when you jump to a rung; a tick per step while playing; a soft pop on hover.",
+  "sound": "A whoosh when you jump to a rung; a soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["powers of ten", "orders of magnitude", "zoom", "log scale", "size", "distance", "space", "science"],
   "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
   "source": { "title": "Orders of magnitude (length)", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(length)", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },

@@ -15,7 +15,7 @@
   ],
   "interactions": ["hover or tap a dot to read which of the three a country belongs to", "hover a set's name to light its members", "Play steps through the five regions and lists their members"],
   "motion": "The three circles open one after another, then the countries drop into place.",
-  "sound": "A pop as each circle opens; a pop on hover, higher for countries in more sets.",
+  "sound": "A pop on hover, higher for countries in more sets. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["euler", "venn", "set overlap", "membership", "europe", "eu", "nato", "geopolitics"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Member of (P463) statements for the European Union, NATO and the Council of Europe, without an end date", "publisher": "Wikidata (Wikimedia Foundation)", "url": "https://query.wikidata.org/", "license": "CC0 1.0", "retrieved": "2026-12-01" },

@@ -37,7 +37,7 @@
     "Play steps through the chips"
   ],
   "motion": "The line draws on through fifty years, then the doubling trend fades in; switching scale bends the line between straight and hockey stick.",
-  "sound": "A whoosh when the scale changes; a pop pitched by order of magnitude on hover.",
+  "sound": "A whoosh when the scale changes; a pop pitched by order of magnitude on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "log scale",
     "exponential",

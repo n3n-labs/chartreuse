@@ -29,7 +29,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a diver or boat to read the share and the gap to parity
 - Play dives from the shallowest to the deepest
 - Motion: The divers sink from the surface to their depths one after another; the surface rolls gently.
-- Sound: A plink as divers settle; a soft pop on hover, pitched by rank; a tick per country while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

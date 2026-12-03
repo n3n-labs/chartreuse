@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover the big circle to read its size
 - Play pours each comparison in turn
 - Motion: Dots pour in from the bottom while the counter climbs, so the number is felt before it is read.
-- Sound: A chime when the count is complete; a soft pop on hover; a tick per comparison while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

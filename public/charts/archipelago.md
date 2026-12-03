@@ -28,7 +28,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap an island to read its population
 - Play sails from the biggest island to the smallest
 - Motion: Islands rise out of the sea one by one, biggest first; the coast breathes slowly.
-- Sound: A wave on hover; a tick for each island while sailing. (sound is off until the viewer turns it on)
+- Sound: A wave on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

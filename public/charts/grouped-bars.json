@@ -51,7 +51,7 @@
     "Play steps through the countries"
   ],
   "motion": "Bars rise country by country; toggling a source slides the others to fill the gap and rescales smoothly.",
-  "sound": "A whoosh as the bars rise; a chime on each toggle; a pop on hover.",
+  "sound": "A chime on each toggle; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "grouped bars",
     "clustered bars",

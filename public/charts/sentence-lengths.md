@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a sentence to read its length and opening
 - Play steps through the chapters and plays each one's long sentences as a melody
 - Motion: The bars rise chapter by chapter in reading order; then the famous opening is called out.
-- Sound: A whoosh as the book fills in; a pop on hover, higher for longer sentences; each chapter's rhythm as notes while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for longer sentences. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

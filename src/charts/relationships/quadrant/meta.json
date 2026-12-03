@@ -17,7 +17,7 @@
   "hints": { "ySplit": 50, "ySplitUnit": "%", "q1Name": "Plenty and clean", "q1Note": "high use, mostly low-carbon", "q2Name": "Plenty, mostly fossil", "q2Note": "high use, mostly coal, gas, oil", "q3Name": "Scarce and fossil", "q3Note": "low use, mostly fossil", "q4Name": "Scarce but clean", "q4Note": "low use, mostly hydro and other low-carbon" },
   "interactions": ["hover or tap a dot to read the country", "hover a corner's name to light its countries", "Play visits the four corners"],
   "motion": "All dots start on the crosshair and spring out to their corners, so the split is the first thing you see.",
-  "sound": "A whoosh as the dots spread; a pop on hover pitched by corner; a tick per corner while playing.",
+  "sound": "A pop on hover pitched by corner. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["quadrant", "2x2", "four groups", "threshold", "energy", "electricity", "clean power"],
   "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Share of electricity from low-carbon sources; per capita electricity generation; population", "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy; UN WPP)", "url": "https://ourworldindata.org/grapher/share-electricity-low-carbon", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

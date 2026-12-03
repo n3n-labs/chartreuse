@@ -29,7 +29,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a square or a key row to light that continent
 - Play steps through the continents
 - Motion: The squares pop into the grid as a wave, one continent after another, while the counts beside them tick up.
-- Sound: A tick as each continent starts filling; a soft pop on hover, pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

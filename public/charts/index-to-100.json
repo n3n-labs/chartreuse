@@ -42,7 +42,7 @@
     "Play slides the base year forward"
   ],
   "motion": "Lines draw on from the base year; rebasing swings every line to meet at 100 in the new year.",
-  "sound": "A whoosh when the base year changes; a pop on hover.",
+  "sound": "A whoosh when the base year changes; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "index",
     "rebased",

@@ -53,7 +53,7 @@
     "Play visits each group"
   ],
   "motion": "The arcs grow into the ring, then the ribbons fade in group by group.",
-  "sound": "A chime as the ribbons arrive; a pop pitched by birth group on hover; a tick per group while playing.",
+  "sound": "A pop pitched by birth group on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "migration",
     "flows",

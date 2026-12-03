@@ -36,7 +36,7 @@
     "Play steps through every year from 1959"
   ],
   "motion": "The number counts up from 1959's level to today's while the line draws itself, then the change badge appears.",
-  "sound": "A chime when the count lands; a pop on hover; a tick per year while playing.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "big number",
     "KPI",

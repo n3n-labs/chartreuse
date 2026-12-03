@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a line to isolate it and read both values
 - Play steps from the biggest rise to the smallest
 - Motion: Every line starts flat at its 2010 value and tilts up to today; India's follows a beat later.
-- Sound: A whoosh as the lines tilt; a pop pitched by row on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

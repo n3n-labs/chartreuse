@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - tap a step on the ladder, or a square, to zoom to it
 - Play zooms down the chain from all water to rivers
 - Motion: Squares unfold from the corner largest first; each step zooms smoothly so the next square grows to fill the frame.
-- Sound: A rising pop as each square unfolds; a whoosh for each zoom. (sound is off until the viewer turns it on)
+- Sound: A whoosh for each zoom. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -20,7 +20,7 @@
   ],
   "interactions": ["sort the faces by happiness, life expectancy or income", "hover or tap a face for its three numbers", "Play visits each face in the current order"],
   "motion": "The faces start straight-faced and their smiles or frowns arrive one by one; sorting slides the faces to their new places.",
-  "sound": "A chime as the expressions arrive, a whoosh when re-sorting, a pop on hover.",
+  "sound": "A whoosh when re-sorting; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["Chernoff faces", "glyphs", "multivariate", "happiness", "wellbeing", "economics", "health"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Self-reported life satisfaction; Life expectancy; GDP per capita, PPP", "publisher": "Our World in Data (World Happiness Report; UN World Population Prospects; World Bank)", "url": "https://ourworldindata.org/grapher/happiness-cantril-ladder", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

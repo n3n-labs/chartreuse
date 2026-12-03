@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover an H or L to read the high or low
 - Play visits the highs, then the lows
 - Motion: The isobars trace themselves across the map like a forecast being drawn, then the highs and lows drop into place.
-- Sound: A soft pop as each H and L lands and on hover; a tick per marker while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

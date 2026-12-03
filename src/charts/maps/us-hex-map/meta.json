@@ -45,7 +45,7 @@
     "Play steps from the biggest gain to the biggest loss"
   ],
   "motion": "Hexagons flip up one by one, the biggest movers first.",
-  "sound": "A pop on hover, higher for gains; a chime when the measure changes.",
+  "sound": "A pop on hover, higher for gains; a chime when the measure changes. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "hex map",
     "tile map",

@@ -68,7 +68,7 @@
     "Play steps through the episodes in order"
   ],
   "motion": "Bars grow from their start month, one episode after another down the page.",
-  "sound": "A pop on hover, higher for El Niño than La Niña; a tick per episode while playing.",
+  "sound": "A pop on hover, higher for El Niño than La Niña. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "gantt",
     "time ranges",

@@ -63,7 +63,7 @@
     "Play visits the highs, then the lows"
   ],
   "motion": "The isobars trace themselves across the map like a forecast being drawn, then the highs and lows drop into place.",
-  "sound": "A soft pop as each H and L lands and on hover; a tick per marker while playing.",
+  "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "weather map",
     "isobars",

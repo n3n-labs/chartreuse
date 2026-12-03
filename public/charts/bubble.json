@@ -61,7 +61,7 @@
     "Play steps through the continents"
   ],
   "motion": "Bubbles pop up from nothing, biggest first, with a small overshoot; the biggest names fade in after.",
-  "sound": "A chime once the bubbles settle; a pop on hover pitched by continent.",
+  "sound": "A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "bubble",
     "gapminder",

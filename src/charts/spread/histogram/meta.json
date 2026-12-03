@@ -17,7 +17,7 @@
   "hints": { "threshold": 5 },
   "interactions": ["hover or tap a bar to read its count and share", "Play steps through each whole magnitude"],
   "motion": "Bars rise from the baseline left to right, then the median line fades in.",
-  "sound": "A soft pop on hover, pitched by magnitude; a chime when the median appears; a tick per step while playing.",
+  "sound": "A soft pop on hover, pitched by magnitude. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["distribution", "bins", "earthquakes", "median", "skew", "frequency"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Earthquake Hazards Program: magnitude 2.5+ earthquakes, past 30 days", "publisher": "U.S. Geological Survey", "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php", "license": "Public domain (U.S. Government)", "retrieved": "2026-12-01" },

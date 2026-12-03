@@ -63,7 +63,7 @@
     "Play visits each subregion"
   ],
   "motion": "The countries start bunched together and the forces open them out into a loose map of the continent once; dragging reheats it.",
-  "sound": "A whoosh as the network opens; a pop when you pick a country up and a plink when you drop it; a tick per region while playing.",
+  "sound": "A pop when you pick a country up and a plink when you drop it. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "network",
     "graph",

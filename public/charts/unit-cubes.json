@@ -36,7 +36,7 @@
     "Play visits each tower in turn"
   ],
   "motion": "Cubes drop onto the floor layer by layer, bouncing slightly, while the total counts up.",
-  "sound": "A soft pop as each tower starts, a chime when the count is complete; a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "unit chart",
     "isotype",

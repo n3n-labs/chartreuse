@@ -51,7 +51,7 @@
     "Play steps through the continents"
   ],
   "motion": "Each box opens out from its median, one continent after another; outliers appear last.",
-  "sound": "A soft pop on hover, pitched by continent; a tick per step while playing.",
+  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "quartiles",
     "outliers",

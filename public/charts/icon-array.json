@@ -56,7 +56,7 @@
     "Play steps through the decades"
   ],
   "motion": "All 100 figures appear grey, then the women's share fills in one figure at a time while the number counts up.",
-  "sound": "A rising pop as each filled figure lights; a tick per decade while playing; a chime on All years.",
+  "sound": "A chime on All years. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "icon array",
     "pictogram",

@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Overlay stacks the six flowers on one centre
 - Play draws the cycles one by one
 - Motion: The pens trace all six flowers at once, month by month, like a spirograph turning.
-- Sound: Play plays each cycle's sunspot numbers as a short rising and falling melody; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

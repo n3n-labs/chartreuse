@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play walks through every answer
 - hover or tap a dot on the strip to read any food
 - Motion: The cards fill up from the bottom to their values after you choose, and the two foods light up on the strip below.
-- Sound: A chime for a right answer, a low pop for a wrong one, a tick for the next pair. (sound is off until the viewer turns it on)
+- Sound: A chime for a right answer; a low pop for a wrong one. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

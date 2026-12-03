@@ -27,7 +27,7 @@
 - hover or tap a dot to read the planet
 - Play shows one method at a time
 - Motion: Methods arrive one after another, the crowded transit cloud first and the rare imaging finds last; filtered dots shrink away and grow back.
-- Sound: A pop per method as it arrives and on every chip; a pop on hover pitched by method. (sound is off until the viewer turns it on)
+- Sound: A pop on every chip; a pop on hover pitched by method. Quiet while it draws; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -57,7 +57,7 @@
     "Play steps through the continents"
   ],
   "motion": "Tiles grow out from their corners, biggest first, so the giants land before the long tail.",
-  "sound": "A tick as the first few giants land; a soft pop on hover, pitched by continent.",
+  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "part to whole",
     "treemap",

@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a line to read its index and growth
 - Play slides the base year forward
 - Motion: Lines draw on from the base year; rebasing swings every line to meet at 100 in the new year.
-- Sound: A whoosh when the base year changes; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh when the base year changes; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

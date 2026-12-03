@@ -46,7 +46,7 @@
     "Play steps from the biggest gain to the biggest loss"
   ],
   "motion": "Bars grow out of the zero line, gains to the right and losses to the left, the largest changes first.",
-  "sound": "A whoosh as the bars grow; a pop pitched by row on hover.",
+  "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "diverging bars",
     "gains and losses",

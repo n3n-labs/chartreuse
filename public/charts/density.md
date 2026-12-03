@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a curve for its median and range
 - Play moves the marker from 40 to 80 years
 - Motion: The 2023 curve slides out of the 1950 shape to its own place, carrying the marker with it.
-- Sound: A whoosh as the curve moves; a tick for each whole year the marker passes. (sound is off until the viewer turns it on)
+- Sound: A settle when the marker reaches the last year. Quiet while it draws, between steps and while you drag the slider; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

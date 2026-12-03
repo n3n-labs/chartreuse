@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play or drag the scrubber to move through the years
 - hover or tap a country to read the share this year and in 1990
 - Motion: On arrival the map runs once from 1990 to 2022; the key's bars grow and shrink with each band's count.
-- Sound: A tick for each year; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

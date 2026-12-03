@@ -46,7 +46,7 @@
     "Play steps through the decades"
   ],
   "motion": "The bands wipe in from 1880 while the shades stack up darker, one fold at a time.",
-  "sound": "A pop pitched by band when the year under the pointer changes; a tick per decade while playing.",
+  "sound": "A pop pitched by band when the year under the pointer changes. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "horizon",
     "dense time series",

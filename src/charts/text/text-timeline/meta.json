@@ -16,7 +16,7 @@
   ],
   "interactions": ["hover or tap a word to read it with its dictionary and year", "Play steps through the years and reads each year's words aloud"],
   "motion": "Each year's words slide into place row by row, oldest first.",
-  "sound": "A tick per year as the words arrive; Play reads the words aloud.",
+  "sound": "Play reads the words aloud. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["text", "language", "words", "timeline", "culture", "AI", "internet"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Word of the year (Oxford, Collins English Dictionary and Merriam-Webster tables)", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Word_of_the_year", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },

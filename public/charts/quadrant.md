@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a corner's name to light its countries
 - Play visits the four corners
 - Motion: All dots start on the crosshair and spring out to their corners, so the split is the first thing you see.
-- Sound: A whoosh as the dots spread; a pop on hover pitched by corner; a tick per corner while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by corner. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

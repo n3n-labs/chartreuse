@@ -59,7 +59,7 @@
     "Play lights one group at a time"
   ],
   "motion": "Dots start scattered like iron filings, then a force simulation pulls each to its magnet; switching the sizing makes the clusters swell or shrink and repack.",
-  "sound": "A whoosh as the magnets switch on, a chime when the clusters settle, a pop on hover.",
+  "sound": "A whoosh as the magnets switch on; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "force",
     "clusters",

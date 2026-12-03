@@ -50,7 +50,7 @@
     "Play steps through the agencies, busiest first"
   ],
   "motion": "The connectors draw down from the department, then each agency's box drops out of it into place and its bar fills.",
-  "sound": "A pop as each box lands, rising with the order; a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "org chart",
     "organisation",

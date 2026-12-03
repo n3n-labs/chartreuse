@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover an outlier to see which country it is
 - Play steps through the continents
 - Motion: Each box opens out from its median, one continent after another; outliers appear last.
-- Sound: A soft pop on hover, pitched by continent; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

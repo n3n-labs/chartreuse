@@ -16,7 +16,7 @@
   ],
   "interactions": ["hover or tap a gauge to read its rainfall and how it compares with the driest", "Play steps through the countries"],
   "motion": "A shower falls from the cloud bank for about three seconds, heavier over wet countries, while the water in each gauge rises to its level; then the rain stops.",
-  "sound": "A whoosh as the rain starts, a chime when it stops, a plink per step.",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "tags": ["fill", "accumulation", "rainfall", "climate", "weather", "water", "geography"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Average precipitation in depth (mm per year), AG.LND.PRCP.MM", "publisher": "World Bank (Food and Agriculture Organization AQUASTAT)", "url": "https://data.worldbank.org/indicator/AG.LND.PRCP.MM", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

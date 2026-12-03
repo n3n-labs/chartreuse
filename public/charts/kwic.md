@@ -32,7 +32,7 @@
 - hover a line or a tick to read it in context
 - Play steps through the five words
 - Motion: The ticks rise along the strip in reading order, as if the book were being read; lines fade in when the word changes.
-- Sound: A whoosh as the ticks appear; a chime when you pick a word; a pop on hover; a tick per word while playing. (sound is off until the viewer turns it on)
+- Sound: A chime when you pick a word; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -78,7 +78,7 @@
     "Play walks through all 24 months"
   ],
   "motion": "Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.",
-  "sound": "A whoosh as the roses open; a pop pitched by month on hover; a tick per month while playing.",
+  "sound": "A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "Nightingale rose",
     "coxcomb",

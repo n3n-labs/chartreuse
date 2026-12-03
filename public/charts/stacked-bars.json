@@ -57,7 +57,7 @@
     "Play steps through the nations"
   ],
   "motion": "Gold segments grow first, then silver, then bronze; toggles and the % switch restack the bars smoothly.",
-  "sound": "A tick as each medal layer starts; a chime on toggles, a whoosh on the % switch, a pop on hover.",
+  "sound": "A chime on toggles; a whoosh on the % switch; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "stacked bar",
     "part to whole",

@@ -28,7 +28,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a tower to read its count and share
 - Play visits each tower in turn
 - Motion: Cubes drop onto the floor layer by layer, bouncing slightly, while the total counts up.
-- Sound: A soft pop as each tower starts, a chime when the count is complete; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

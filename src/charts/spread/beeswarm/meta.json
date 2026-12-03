@@ -17,7 +17,7 @@
   ],
   "interactions": ["hover or tap a dot to read the country", "Play lights one continent at a time"],
   "motion": "The swarm bursts out from the median line and settles into place, low emitters first.",
-  "sound": "A whoosh as the swarm spreads; a soft pop on hover, pitched by continent.",
+  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["distribution", "swarm", "dots", "climate", "emissions", "carbon", "countries"],
   "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Per capita CO₂ emissions", "publisher": "Our World in Data (Global Carbon Budget)", "url": "https://ourworldindata.org/grapher/co-emissions-per-capita", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

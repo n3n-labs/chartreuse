@@ -40,7 +40,7 @@
     "the Callout toggle hides or shows the note"
   ],
   "motion": "Bars rise left to right, then the arrow draws itself towards the record and the note fades in.",
-  "sound": "A pop on hover, pitched by temperature; a chime when the arrow lands.",
+  "sound": "A pop on hover, pitched by temperature. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "annotation",
     "arrow",

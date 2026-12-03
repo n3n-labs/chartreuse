@@ -49,7 +49,7 @@
     "Play steps through the classes"
   ],
   "motion": "The survivors' share rises from the bottom class by class; switching groups slides the columns to their new widths and heights.",
-  "sound": "A tick as each class rises, a chime on the group buttons, a pop on hover.",
+  "sound": "A chime on the group buttons; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "spine plot",
     "mosaic",

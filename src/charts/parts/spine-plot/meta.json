@@ -17,7 +17,7 @@
   ],
   "interactions": ["hover or tap a column to read the counts and the rate", "Everyone, Women and girls, and Men and boys rebuild the columns for that group", "Play steps through the classes"],
   "motion": "The survivors' share rises from the bottom class by class; switching groups slides the columns to their new widths and heights.",
-  "sound": "A tick as each class rises, a chime on the group buttons, a pop on hover.",
+  "sound": "A chime on the group buttons; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["spine plot", "mosaic", "two-way", "rates", "history", "titanic", "survival", "part to whole"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Titanic: survival of passengers on the Titanic (R datasets)", "publisher": "Rdatasets (British Board of Trade inquiry report, 1912, via Dawson 1995)", "url": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/Titanic.html", "license": "Public domain (1912 inquiry figures)", "retrieved": "2026-12-01" },

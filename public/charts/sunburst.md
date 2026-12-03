@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - tap a continent to zoom; tap the centre to zoom out
 - Play visits each continent, then the world
 - Motion: The rings sweep open clockwise, continents first; zooming spreads the chosen continent around the full circle.
-- Sound: A tick as each ring opens, a whoosh on each zoom, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each zoom; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

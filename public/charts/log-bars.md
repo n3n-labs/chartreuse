@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - switch between log and linear axes
 - Play steps through the systems in time
 - Motion: Bars grow from the left, oldest first; switching to linear squashes all but the newest to nothing.
-- Sound: The bars are played as rising notes when they grow; a note per system while playing. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

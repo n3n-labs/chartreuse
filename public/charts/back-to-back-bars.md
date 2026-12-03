@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the country chips switch the pyramid
 - Play climbs from the youngest to the oldest
 - Motion: Bars grow out from the spine, youngest first; switching country reshapes the pyramid in place.
-- Sound: A whoosh when the country changes; a pop pitched by age on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A whoosh when the country changes; a pop pitched by age on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

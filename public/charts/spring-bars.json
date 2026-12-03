@@ -59,7 +59,7 @@
     "Play steps through the rows"
   ],
   "motion": "Each spring stretches out from the wall, overshoots its value and bounces back to settle, one after another.",
-  "sound": "A plink as each spring lets go, rising row by row; a tick per step.",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "bars",
     "springs",

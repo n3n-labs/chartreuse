@@ -28,7 +28,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap along the line to set the badge to that year
 - Play steps through every year from 2005
 - Motion: The headline's key word is underlined by hand, the line draws itself with its dots popping in, then the badge pops in with a small spring.
-- Sound: A pop when the badge lands and on hover; a tick per year while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

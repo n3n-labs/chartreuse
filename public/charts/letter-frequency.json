@@ -51,7 +51,7 @@
     "Play spells through the alphabet, sounding both shares"
   ],
   "motion": "The bars grow letter by letter; then the missing e is called out.",
-  "sound": "A chime when the missing e is called out; a whoosh on re-sort; two notes per letter while playing.",
+  "sound": "A whoosh on re-sort. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "letters",
     "alphabet",

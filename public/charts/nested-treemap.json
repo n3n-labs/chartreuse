@@ -48,7 +48,7 @@
     "Play steps through the continents"
   ],
   "motion": "Continent boxes appear one by one, then their countries pour into them from the top, biggest first.",
-  "sound": "A tick as each continent box appears; a soft pop on hover, pitched by continent.",
+  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "nested treemap",
     "treemap",

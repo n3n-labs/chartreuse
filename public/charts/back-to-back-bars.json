@@ -54,7 +54,7 @@
     "Play climbs from the youngest to the oldest"
   ],
   "motion": "Bars grow out from the spine, youngest first; switching country reshapes the pyramid in place.",
-  "sound": "A whoosh when the country changes; a pop pitched by age on hover; a tick per step while playing.",
+  "sound": "A whoosh when the country changes; a pop pitched by age on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "population pyramid",
     "back to back",

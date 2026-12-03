@@ -46,7 +46,7 @@
     "Play lights one continent at a time"
   ],
   "motion": "The swarm bursts out from the median line and settles into place, low emitters first.",
-  "sound": "A whoosh as the swarm spreads; a soft pop on hover, pitched by continent.",
+  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "distribution",
     "swarm",

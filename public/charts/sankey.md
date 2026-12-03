@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a bar to light every ribbon through it
 - Play follows one country's electricity to fossil or low-carbon
 - Motion: The ribbons pour in from left to right when the chart comes into view; the bars of each stage appear as the flow reaches them.
-- Sound: A soft whoosh as the flow pours in; a pop pitched by source on hover; a tick per country while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by source on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

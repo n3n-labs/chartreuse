@@ -49,7 +49,7 @@
     "Play walks the threshold through the 20 dots"
   ],
   "motion": "The 20 dots drop and bounce into their stacks one after another.",
-  "sound": "A plink as each dot lands; a tick each time the threshold passes a dot.",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "uncertainty",
     "odds",

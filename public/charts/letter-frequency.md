@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - sort a to z or by how common each letter is in Pride and Prejudice
 - Play spells through the alphabet, sounding both shares
 - Motion: The bars grow letter by letter; then the missing e is called out.
-- Sound: A chime when the missing e is called out; a whoosh on re-sort; two notes per letter while playing. (sound is off until the viewer turns it on)
+- Sound: A whoosh on re-sort. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

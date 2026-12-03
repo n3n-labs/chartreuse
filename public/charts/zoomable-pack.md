@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap any circle to read its emissions and share
 - Play visits each continent, then the world
 - Motion: Continents open first, then their countries pop in; zooming flies smoothly between views.
-- Sound: A chime when the pack settles; a whoosh on every zoom; a pop on hover pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A whoosh on every zoom; a pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

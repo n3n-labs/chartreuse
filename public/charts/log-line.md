@@ -29,7 +29,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to read the count and the trend's value
 - Play steps through the chips
 - Motion: The line draws on through fifty years, then the doubling trend fades in; switching scale bends the line between straight and hockey stick.
-- Sound: A whoosh when the scale changes; a pop pitched by order of magnitude on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh when the scale changes; a pop pitched by order of magnitude on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

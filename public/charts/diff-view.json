@@ -40,7 +40,7 @@
     "Play steps through every change in reading order"
   ],
   "motion": "The kept words appear first; then each change fades in, in reading order.",
-  "sound": "A chime as the changes appear; a pop on hover, higher for additions; a pop per change while playing.",
+  "sound": "A pop on hover, higher for additions. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "text",
     "diff",

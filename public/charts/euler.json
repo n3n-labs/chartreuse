@@ -35,7 +35,7 @@
     "Play steps through the five regions and lists their members"
   ],
   "motion": "The three circles open one after another, then the countries drop into place.",
-  "sound": "A pop as each circle opens; a pop on hover, higher for countries in more sets.",
+  "sound": "A pop on hover, higher for countries in more sets. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "euler",
     "venn",

@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Show uncertainty toggles the confidence bands
 - Play steps through the rows
 - Motion: Each spring stretches out from the wall, overshoots its value and bounces back to settle, one after another.
-- Sound: A plink as each spring lets go, rising row by row; a tick per step. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: restitution (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec

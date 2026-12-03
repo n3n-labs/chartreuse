@@ -85,7 +85,7 @@
     "Play visits the five strongest pairs and the weakest"
   ],
   "motion": "Squares pop in from the corner outward along the diagonals.",
-  "sound": "A chime when the grid settles; a pop on hover, higher for stronger links.",
+  "sound": "A pop on hover, higher for stronger links. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "correlation matrix",
     "heatmap",

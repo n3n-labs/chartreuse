@@ -15,7 +15,7 @@
   ],
   "interactions": ["hover or tap a bar to read that month and its share of the year", "the scale chips switch between one shared scale and a scale per panel", "Play steps through the months across every city at once"],
   "motion": "The panels fill one after another, each month's bar rising left to right; switching scale stretches the bars in place.",
-  "sound": "A whoosh as the panels fill; a chime on toggle; a pop pitched by month on hover; a tick per month while playing.",
+  "sound": "A chime on toggle; a pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["small multiples", "trellis", "facets", "bar chart", "rain", "weather", "monsoon", "cities"],
   "hints": { "period": 2024, "compare": "London" },
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",

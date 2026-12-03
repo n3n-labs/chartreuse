@@ -41,7 +41,7 @@
     "Play lights one era at a time with its youngest winner"
   ],
   "motion": "Dots drop and bounce into their stacks in award order, from 1901 to today; the median lines appear last.",
-  "sound": "A soft pop on hover, pitched by era; a chime when the medians appear.",
+  "sound": "A soft pop on hover, pitched by era. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "distribution",
     "dot plot",

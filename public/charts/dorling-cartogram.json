@@ -41,7 +41,7 @@
     "Play steps through the ten biggest producers"
   ],
   "motion": "The map fades as each country swells from its own centre into a circle and nudges its neighbours aside.",
-  "sound": "A pop on hover, pitched by rank; a whoosh as the circles grow.",
+  "sound": "A pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "cartogram",
     "Dorling",

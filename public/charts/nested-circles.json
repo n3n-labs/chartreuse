@@ -41,7 +41,7 @@
     "Play steps down from all water to the rivers"
   ],
   "motion": "The balls grow up from the floor one after another, biggest first, then the magnifier focuses on the three smallest.",
-  "sound": "A rising plink as each ball appears; a soft pop on hover; a tick per step while playing.",
+  "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "nested circles",
     "proportional",

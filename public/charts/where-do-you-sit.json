@@ -45,7 +45,7 @@
     "hover or tap a dot to read a country"
   ],
   "motion": "Countries drop into the swarm from the left; your dot glides to its place as you slide.",
-  "sound": "A tick each time your dot passes another country, a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "you are here",
     "personal",

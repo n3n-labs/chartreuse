@@ -50,7 +50,7 @@
     "Play visits each continent, then the world"
   ],
   "motion": "Columns slide in from the left one level at a time; zooming stretches the chosen box to the full height.",
-  "sound": "A tick as each level slides in, a whoosh on each zoom, a pop on hover pitched by source.",
+  "sound": "A whoosh on each zoom; a pop on hover pitched by source. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "icicle",
     "partition",

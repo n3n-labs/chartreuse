@@ -29,7 +29,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play races through the years; the slider jumps to any year
 - hover or tap a bar to read its emissions and rank
 - Motion: Bars grow at first view; while playing they slide to their new rank and stretch to their new length each year.
-- Sound: A tick per year while playing; a chime in the year China passes the United States; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime in the year China passes the United States; a pop on hover; a settle at the last year. Quiet while it draws and between years; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

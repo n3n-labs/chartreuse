@@ -29,7 +29,7 @@
 - click a bar to pin one group
 - Play steps through the groups
 - Motion: The bars grow, then the highlighter passes over the text once in reading order.
-- Sound: A whoosh as the highlighter starts; a chime when a group is pinned; a pop on hover; a tick per group while playing. (sound is off until the viewer turns it on)
+- Sound: A chime when a group is pinned; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -37,7 +37,7 @@
     "hover or tap a bar to read the distance and time"
   ],
   "motion": "Bars stretch and shrink live as you drag; a preset glides the speed to its value.",
-  "sound": "A tick each time a bar crosses into a new unit (hours, days, years), a chime on presets.",
+  "sound": "A chime on presets. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "explorable",
     "what if",

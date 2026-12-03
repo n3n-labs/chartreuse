@@ -19,7 +19,7 @@
   ],
   "interactions": ["hover or tap a card for the book and its downloads", "click a card to hear its line read aloud", "Play reads the twelve lines aloud, most downloaded first"],
   "motion": "Cards rise and fade in one by one, most downloaded first.",
-  "sound": "A pop as each card arrives; the lines are read aloud on click and while playing.",
+  "sound": "The lines are read aloud on click and while playing. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["text", "quotes", "books", "literature", "first lines", "reading", "masonry"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
   "source": { "title": "Project Gutenberg eBooks and download counts (via the Gutendex catalogue API)", "publisher": "Project Gutenberg", "url": "https://www.gutenberg.org/ebooks/search/?sort_order=downloads", "license": "Public domain texts in the USA (Project Gutenberg License); catalogue data free to use", "retrieved": "2026-12-01" },

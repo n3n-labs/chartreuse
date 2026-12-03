@@ -15,7 +15,7 @@
   ],
   "interactions": ["Previous and Next move through the captions", "Play runs through them", "hover or tap a point to read its year"],
   "motion": "The band glides and stretches to the next chapter's years, the line lights up inside it, and the caption slides in from the right.",
-  "sound": "A tick for each caption, a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["annotation", "captions", "steps", "highlight", "learning curve", "solar", "energy", "prices"],
   "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Solar photovoltaic module price", "publisher": "Our World in Data (IRENA; Nemet, 2009; Farmer and Lafond, 2016)", "url": "https://ourworldindata.org/grapher/solar-pv-prices", "license": "CC BY 4.0", "retrieved": "2026-12-01" }

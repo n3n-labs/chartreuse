@@ -5,6 +5,7 @@ import { makeCtx, fmt } from "../lib/ctx";
 import { cite, citeText } from "../lib/cite";
 import { toTables, tableHtml } from "../lib/table";
 import { sound } from "../lib/sound";
+import { MuteButton } from "./MuteButton";
 import { FAMILIES, type ChartMeta, type Detail } from "../lib/types";
 
 const famName = (id: string) => FAMILIES.find((f) => f.id === id)?.name ?? id;
@@ -68,7 +69,8 @@ export function ChartFrame({ meta, compact = false, eager = false }: { meta: Cha
           {play.labels && <output className="cr-step">{play.labels[step]}</output>}</>}
         <button type="button" className="cr-chip" aria-pressed={table} onClick={() => { setTable(!table); sound.chime(); }}>Table</button>
         <button type="button" className="cr-chip" onClick={say}>Read aloud</button>
-        <button type="button" className="cr-chip" onClick={() => { setNonce(nonce + 1); sound.whoosh(); }} aria-label={`Replay ${meta.name}`}>↻</button>
+        <button type="button" className="cr-chip" onClick={() => setNonce(nonce + 1)} aria-label={`Replay ${meta.name}`}>↻</button>
+        <MuteButton id={meta.id} name={meta.name} />
       </div>
       <details className="cr-fold">
         <summary>Data, source and design</summary>

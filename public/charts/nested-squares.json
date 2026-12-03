@@ -49,7 +49,7 @@
     "Play zooms down the chain from all water to rivers"
   ],
   "motion": "Squares unfold from the corner largest first; each step zooms smoothly so the next square grows to fill the frame.",
-  "sound": "A rising pop as each square unfolds; a whoosh for each zoom.",
+  "sound": "A whoosh for each zoom. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "nested squares",
     "zoom",

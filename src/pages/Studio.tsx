@@ -136,7 +136,7 @@ export function Studio() {
           <div className="st-bar">
             <span className="st-px"><b>{W} × {H} px</b>{look.frame.watermark && meta.tier === "free" ? " · free charts carry the mark; Pro renders are clean" : ""}</span>
             <span className="cr-spacer" />
-            <button type="button" className="cr-chip" onClick={() => { setNonce((n) => n + 1); sound.whoosh(); }}>↻ Replay</button>
+            <button type="button" className="cr-chip" onClick={() => setNonce((n) => n + 1)}>↻ Replay</button>
             <button type="button" className="cr-chip" onClick={undo} disabled={hist.i === 0} aria-keyshortcuts="Control+Z Meta+Z">Undo</button>
             <button type="button" className="cr-chip" onClick={redo} disabled={hist.i >= hist.stack.length - 1} aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z">Redo</button>
           </div>

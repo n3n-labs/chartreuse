@@ -55,7 +55,7 @@
     "Play cuts the tree into 2 to 6 groups"
   ],
   "motion": "Branches grow from the cities back towards the root, in the order the clustering merged them.",
-  "sound": "Soft ticks as the tree grows; a pop on hover, warmer cities higher; a tick per cut while playing.",
+  "sound": "A pop on hover, warmer cities higher. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "dendrogram",
     "cluster tree",

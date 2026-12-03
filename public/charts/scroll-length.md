@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a body to read its distance and size
 - Play flies to each body in turn
 - Motion: Nothing moves on its own except a short nudge on the scroll hint; the reader's scroll is the motion. Jumps glide smoothly, unless reduced motion is on.
-- Sound: A soft pop each time you pass a planet; a whoosh on a jump; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A whoosh on a jump. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -44,7 +44,7 @@
     "Play lights one country at a time"
   ],
   "motion": "Coins drop onto every stack at once, one by one with a small bounce, so the poorest stacks finish almost at once while Switzerland keeps climbing.",
-  "sound": "A clink for every other coin on the tallest stack, a pop on hover, a tick per step.",
+  "sound": "A clink for every other coin on the tallest stack; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "money",
     "income",

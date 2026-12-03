@@ -28,7 +28,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a bar to read it against India
 - Play steps from most to least
 - Motion: The grey bars rise together; a beat later India's rises and takes its colour, then the arrow draws on.
-- Sound: A chime as the coloured bar arrives; a pop pitched by rank on hover. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

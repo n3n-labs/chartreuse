@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover an arc to light that group's flows
 - Play visits each group
 - Motion: The arcs grow into the ring, then the ribbons fade in group by group.
-- Sound: A chime as the ribbons arrive; a pop pitched by birth group on hover; a tick per group while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by birth group on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -41,7 +41,7 @@
     "Play steps through the continents"
   ],
   "motion": "The squares pop into the grid as a wave, one continent after another, while the counts beside them tick up.",
-  "sound": "A tick as each continent starts filling; a soft pop on hover, pitched by continent.",
+  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "part to whole",
     "waffle",

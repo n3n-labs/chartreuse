@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Map and Continents regroup the particles
 - Play lights one continent at a time
 - Motion: The particles drift in from a loose cloud and settle into their countries; switching view sends them flying to their continent's pile and back.
-- Sound: A whoosh as the particles move, a pop on hover pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -59,7 +59,7 @@
     "Play steps through the five words"
   ],
   "motion": "The ticks rise along the strip in reading order, as if the book were being read; lines fade in when the word changes.",
-  "sound": "A whoosh as the ticks appear; a chime when you pick a word; a pop on hover; a tick per word while playing.",
+  "sound": "A chime when you pick a word; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "concordance",
     "KWIC",

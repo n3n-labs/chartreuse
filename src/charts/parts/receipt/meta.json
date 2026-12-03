@@ -16,7 +16,7 @@
   ],
   "interactions": ["hover or tap a line to read its amount and share", "Play steps down the receipt line by line"],
   "motion": "The receipt prints like a till: each line appears in turn with its bar, then the total counts up.",
-  "sound": "A till tick per printed line and a chime on the total; a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["receipt", "itemised", "bill", "list", "part to whole", "climate", "emissions", "greenhouse gas", "playful"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
   "source": { "title": "Greenhouse gas emissions by sector", "publisher": "Our World in Data (Climate Watch)", "url": "https://ourworldindata.org/grapher/ghg-emissions-by-sector", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

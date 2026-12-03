@@ -60,7 +60,7 @@
     "Play steps from the widest swing to the narrowest"
   ],
   "motion": "Each range stretches out from the city's mean to both extremes, widest first.",
-  "sound": "A whoosh as the ranges open; a pop pitched by row on hover; a tick per step while playing.",
+  "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "range bars",
     "floating bars",

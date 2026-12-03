@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a row for the team, value and range
 - Play lights one kind of method at a time
 - Motion: Each bar stretches out from its dot, oldest measurement first.
-- Sound: A soft pop on hover, pitched by method; a chime when the last bar opens. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by method. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

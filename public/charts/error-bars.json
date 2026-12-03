@@ -60,7 +60,7 @@
     "Play lights one kind of method at a time"
   ],
   "motion": "Each bar stretches out from its dot, oldest measurement first.",
-  "sound": "A soft pop on hover, pitched by method; a chime when the last bar opens.",
+  "sound": "A soft pop on hover, pitched by method. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "uncertainty",
     "confidence interval",

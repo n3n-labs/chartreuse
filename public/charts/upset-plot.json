@@ -42,7 +42,7 @@
     "Play steps through the combinations"
   ],
   "motion": "Bars grow up from the matrix one column after another, and the columns' dots fade in with them.",
-  "sound": "A tick per column as the bars grow; a pop on hover, higher for combinations of more methods.",
+  "sound": "A pop on hover, higher for combinations of more methods. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "upset",
     "set overlaps",

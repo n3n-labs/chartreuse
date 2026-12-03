@@ -42,7 +42,7 @@
     "Play steps between the two views"
   ],
   "motion": "Bars grow on entry; switching views slides every bar and counts its label to the new value, so the eye tracks one bar across both views.",
-  "sound": "A whoosh on each switch, a tick as the bars start, a pop on hover.",
+  "sound": "A whoosh on each switch; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "share",
     "count",

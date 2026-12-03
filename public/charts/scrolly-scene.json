@@ -37,7 +37,7 @@
     "hover or tap a bar to read its year"
   ],
   "motion": "Bars light up for each scene's years, and the vertical scale rescales smoothly when the numbers outgrow it.",
-  "sound": "A whoosh when the scale changes, a tick on each new scene, a pop on hover.",
+  "sound": "A whoosh when the scale changes; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "scrollytelling",
     "scroll",

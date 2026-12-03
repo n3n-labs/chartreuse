@@ -50,7 +50,7 @@
     "Play steps through the record every 25 years"
   ],
   "motion": "The line draws itself from 1850 to 2025, then the uncertainty band breathes out around it.",
-  "sound": "A whoosh as the band opens; a soft pop on hover, higher for warmer years; a tick per step.",
+  "sound": "A soft pop on hover, higher for warmer years. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "uncertainty",
     "confidence band",

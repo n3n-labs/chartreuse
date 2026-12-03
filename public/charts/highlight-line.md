@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - buttons switch the focus to a few telling countries
 - Play walks a dot along the focused line
 - Motion: The grey crowd fades in, then the focused line draws on over it; switching focus slides the ink to the new line.
-- Sound: A pop on hover; a chime when the focus changes; a tick per year while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover; a chime when the focus changes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

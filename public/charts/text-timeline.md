@@ -27,7 +27,7 @@
 - hover or tap a word to read it with its dictionary and year
 - Play steps through the years and reads each year's words aloud
 - Motion: Each year's words slide into place row by row, oldest first.
-- Sound: A tick per year as the words arrive; Play reads the words aloud. (sound is off until the viewer turns it on)
+- Sound: Play reads the words aloud. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

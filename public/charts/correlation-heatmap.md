@@ -35,7 +35,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a square to read r and open that pair's scatter
 - Play visits the five strongest pairs and the weakest
 - Motion: Squares pop in from the corner outward along the diagonals.
-- Sound: A chime when the grid settles; a pop on hover, higher for stronger links. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for stronger links. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

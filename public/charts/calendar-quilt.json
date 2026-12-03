@@ -48,7 +48,7 @@
     "Play steps through the months"
   ],
   "motion": "Days fill in one after another through the year, like stitching, then the three busiest days are ringed.",
-  "sound": "A pop pitched by count on hover; a chime when the busiest days are ringed; a tick per month while playing.",
+  "sound": "A pop pitched by count on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "calendar",
     "heatmap",

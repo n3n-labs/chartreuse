@@ -50,7 +50,7 @@
     "Play moves the marker from 40 to 80 years"
   ],
   "motion": "The 2023 curve slides out of the 1950 shape to its own place, carrying the marker with it.",
-  "sound": "A whoosh as the curve moves; a tick for each whole year the marker passes.",
+  "sound": "A settle when the marker reaches the last year. Quiet while it draws, between steps and while you drag the slider; mute it from its card.",
   "tags": [
     "distribution",
     "KDE",

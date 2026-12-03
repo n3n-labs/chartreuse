@@ -28,7 +28,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - move along the area to read any year and its growth on the year before
 - Play fills the area year by year
 - Motion: The area rises from the baseline while the headline number counts up.
-- Sound: A pop pitched by the value as the reader moves; a tick per year while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by the value as the reader moves. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

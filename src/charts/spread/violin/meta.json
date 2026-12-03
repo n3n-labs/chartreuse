@@ -17,7 +17,7 @@
   ],
   "interactions": ["hover or tap a violin for its median, middle half, youngest and oldest", "hover the end dots to meet the youngest and oldest laureates", "Play steps through the prizes"],
   "motion": "Each violin swells open from a thin line, youngest prize first.",
-  "sound": "A pop as each violin opens, pitched by prize; a soft pop on hover.",
+  "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["distribution", "density", "groups", "Nobel", "age", "science", "history"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Nobel Prize API v2.1: laureates", "publisher": "Nobel Prize Outreach", "url": "https://api.nobelprize.org/2.1/laureates", "license": "CC0 1.0", "retrieved": "2026-12-01" },

@@ -50,7 +50,7 @@
     "Play steps through the years"
   ],
   "motion": "The three staircases draw on one after another, then the reading line appears at 50%.",
-  "sound": "A whoosh as each year draws; a tick every 5 points as the reading line moves.",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "cumulative",
     "ECDF",

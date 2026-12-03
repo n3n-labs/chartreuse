@@ -36,7 +36,7 @@
     "Play steps down the ranking"
   ],
   "motion": "Bars grow from the axis one after another, top first, while their labels count up, so the ranking builds in order.",
-  "sound": "A soft whoosh as the bars grow; a pop pitched by rank on hover; a tick per step while playing.",
+  "sound": "A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "ranking",
     "bar chart",

@@ -28,7 +28,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a bar to read its share against the world average
 - Play steps down the ranking
 - Motion: Bars grow from the axis one after another, top first, while their labels count up, so the ranking builds in order.
-- Sound: A soft whoosh as the bars grow; a pop pitched by rank on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

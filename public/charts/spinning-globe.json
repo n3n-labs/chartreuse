@@ -47,7 +47,7 @@
     "Play turns to each of the six warmest countries"
   ],
   "motion": "The globe turns slowly on its own until dragged; colour spreads from the warmest countries outward.",
-  "sound": "A tick when grabbed; a pop on hover, pitched by band.",
+  "sound": "A pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "globe",
     "orthographic",

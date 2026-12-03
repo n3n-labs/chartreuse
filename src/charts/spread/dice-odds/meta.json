@@ -17,7 +17,7 @@
   ],
   "interactions": ["Roll 12 dice tumbles a throw and adds it to your tally", "Roll 1,000 times adds many throws at once", "hover or tap a column to compare Weldon, fair dice and you", "Play steps through the counts"],
   "motion": "Weldon's bars grow in from the left, then the fair-dice marks appear; each roll tumbles the dice through a few faces before settling, and your dots slide to their new shares.",
-  "sound": "A tick as the dice tumble, a chime when they land, a whoosh for a thousand rolls, a pop on hover.",
+  "sound": "A whoosh for a thousand rolls; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["probability", "binomial", "chance", "experiment", "dice", "history of science", "interactive"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "WeldonDice: Weldon's dice data (R package vcd), via Rdatasets", "publisher": "Rdatasets (Vincent Arel-Bundock), from Pearson (1900) and the vcd package", "url": "https://vincentarelbundock.github.io/Rdatasets/csv/vcd/WeldonDice.csv", "license": "GPL-2", "retrieved": "2026-12-01" },

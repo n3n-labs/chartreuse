@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - tap a box to zoom into it; tap it again to step back out
 - Play visits each continent, then the world
 - Motion: Columns slide in from the left one level at a time; zooming stretches the chosen box to the full height.
-- Sound: A tick as each level slides in, a whoosh on each zoom, a pop on hover pitched by source. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each zoom; a pop on hover pitched by source. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

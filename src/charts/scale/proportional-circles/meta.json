@@ -39,7 +39,7 @@
     "Play adds worlds from smallest to largest"
   ],
   "motion": "Worlds inflate one by one from the shared ground point, smallest first.",
-  "sound": "A rising pop as each world appears; a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "proportional circles",
     "nested circles",

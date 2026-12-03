@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover the main chart to read any day
 - Play steps through the years one at a time
 - Motion: The view opens on the whole record, then the window glides in to the last ten years.
-- Sound: A whoosh when a zoom settles; a soft tick while reading days. (sound is off until the viewer turns it on)
+- Sound: A whoosh when a zoom settles. Quiet while it draws and while you brush; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

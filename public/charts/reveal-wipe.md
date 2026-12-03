@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Reveal wipes it for you; Close pulls it back
 - hover or tap a part of the bar to read its tonnes
 - Motion: A striped curtain slides off the bar from left to right; each share counts up as it is uncovered.
-- Sound: A whoosh as the curtain moves and a chime when the recycled share appears. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

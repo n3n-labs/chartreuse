@@ -49,7 +49,7 @@
     "Play steps through the states from fastest growth to steepest fall"
   ],
   "motion": "States fill from fastest growth to steepest decline while the dots slide out from zero to their places.",
-  "sound": "A soft pop on hover; a whoosh as the map fills.",
+  "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "choropleth",
     "US map",

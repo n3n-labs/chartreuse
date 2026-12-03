@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a continent in the key to light its countries
 - Play steps through the continents
 - Motion: Bubbles pop up from nothing, biggest first, with a small overshoot; the biggest names fade in after.
-- Sound: A chime once the bubbles settle; a pop on hover pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

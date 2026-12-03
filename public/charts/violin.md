@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover the end dots to meet the youngest and oldest laureates
 - Play steps through the prizes
 - Motion: Each violin swells open from a thin line, youngest prize first.
-- Sound: A pop as each violin opens, pitched by prize; a soft pop on hover. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

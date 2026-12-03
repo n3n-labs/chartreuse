@@ -29,7 +29,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a circle to read the country's solar output and share
 - Play steps through the ten biggest producers
 - Motion: The map fades as each country swells from its own centre into a circle and nudges its neighbours aside.
-- Sound: A pop on hover, pitched by rank; a whoosh as the circles grow. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

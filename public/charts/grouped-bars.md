@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the Solar, Wind and Hydro chips toggle each series and rescale the axis
 - Play steps through the countries
 - Motion: Bars rise country by country; toggling a source slides the others to fill the gap and rescales smoothly.
-- Sound: A whoosh as the bars rise; a chime on each toggle; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime on each toggle; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

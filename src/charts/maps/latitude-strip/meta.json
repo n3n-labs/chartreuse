@@ -39,7 +39,7 @@
     "Play steps through the six busiest bands"
   ],
   "motion": "Quakes land on the map, then the strip's bars grow out from the map edge.",
-  "sound": "The bands are played as notes from south to north as the bars grow; a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "latitude",
     "marginal histogram",

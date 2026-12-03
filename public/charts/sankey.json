@@ -56,7 +56,7 @@
     "Play follows one country's electricity to fossil or low-carbon"
   ],
   "motion": "The ribbons pour in from left to right when the chart comes into view; the bars of each stage appear as the flow reaches them.",
-  "sound": "A soft whoosh as the flow pours in; a pop pitched by source on hover; a tick per country while playing.",
+  "sound": "A pop pitched by source on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "flow",
     "energy",

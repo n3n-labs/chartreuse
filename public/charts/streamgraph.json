@@ -64,7 +64,7 @@
     "Play sweeps a line through the years and names the leader"
   ],
   "motion": "The streams swell outward from the centre line one after another; labels fade in once they settle.",
-  "sound": "A pop when the hovered year changes, pitched by stream; a tick per year while playing.",
+  "sound": "A pop when the hovered year changes, pitched by stream. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "streamgraph",
     "stream",

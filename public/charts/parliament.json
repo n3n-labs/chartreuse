@@ -56,7 +56,7 @@
     "Play steps between the two"
   ],
   "motion": "Seats fill the chamber from left to right like members filing in; switching modes ripples the new colours across the benches.",
-  "sound": "A tick as each party's block starts filling, a chime when the chamber is full, a whoosh on the switch.",
+  "sound": "A whoosh on the switch. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "parliament",
     "hemicycle",

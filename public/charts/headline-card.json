@@ -36,7 +36,7 @@
     "Play steps through every year from 2005"
   ],
   "motion": "The headline's key word is underlined by hand, the line draws itself with its dots popping in, then the badge pops in with a small spring.",
-  "sound": "A pop when the badge lands and on hover; a tick per year while playing.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "cover",
     "headline",

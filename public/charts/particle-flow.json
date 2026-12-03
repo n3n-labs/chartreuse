@@ -60,7 +60,7 @@
     "the button pauses or restarts the flow"
   ],
   "motion": "The dots pop in, then drift slowly and steadily along their routes, changing colour where sunlight becomes heat. Reduced motion shows one still moment.",
-  "sound": "A whoosh as the flow starts; a pop on hover; a tick per route while playing.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "particles",
     "states",

@@ -33,6 +33,7 @@ const LIB = ["types.ts", "ctx.ts", "fmt.ts", "lines.ts", "kit.ts", "sound.ts", "
 LIB.push("look.ts"); // the Studio look (own line so other core additions merge cleanly)
 LIB.push("feel.ts"); // subtle springs and hover (src/lib/feel.ts)
 LIB.push("textfit.ts"); // phones: SVG text stays readable (docs/mobile.md)
+LIB.push("soundgate.ts"); // each chart's sound rules and mute (src/lib/soundgate.ts)
 const core = { $schema: SCHEMA, name: "core", type: "registry:lib", title: "Chartreuse core",
   description: "The runtime every Chartreuse chart needs: the draw context, helpers, synthesised sound, mount() and the chart styles.",
   dependencies: [`d3@${ver("d3")}`], devDependencies: ["@types/d3"],

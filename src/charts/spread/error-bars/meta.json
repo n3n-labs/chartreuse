@@ -19,7 +19,7 @@
   ],
   "interactions": ["hover or tap a row for the team, value and range", "Play lights one kind of method at a time"],
   "motion": "Each bar stretches out from its dot, oldest measurement first.",
-  "sound": "A soft pop on hover, pitched by method; a chime when the last bar opens.",
+  "sound": "A soft pop on hover, pitched by method. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["uncertainty", "confidence interval", "estimates", "space", "cosmology", "Hubble tension", "science"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Hubble's law: table of measured values of the Hubble constant", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Hubble%27s_law", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },

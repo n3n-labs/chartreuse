@@ -29,7 +29,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a band to read its count and light its quakes on the map
 - Play steps through the six busiest bands
 - Motion: Quakes land on the map, then the strip's bars grow out from the map edge.
-- Sound: The bands are played as notes from south to north as the bars grow; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

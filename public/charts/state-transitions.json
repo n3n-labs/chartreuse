@@ -57,7 +57,7 @@
     "Play steps through each state's tomorrow"
   ],
   "motion": "The states pop up, then each arrow draws itself from today to tomorrow.",
-  "sound": "A chime as the diagram builds; a pop on hover pitched by the next state; a tick per state while playing.",
+  "sound": "A pop on hover pitched by the next state. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "Markov chain",
     "transition matrix",

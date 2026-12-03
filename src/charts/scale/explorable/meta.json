@@ -15,7 +15,7 @@
   ],
   "interactions": ["drag the underlined speed in the sentence", "press a preset (walk, car, airliner, light)", "hover or tap a bar to read the distance and time"],
   "motion": "Bars stretch and shrink live as you drag; a preset glides the speed to its value.",
-  "sound": "A tick each time a bar crosses into a new unit (hours, days, years), a chime on presets.",
+  "sound": "A chime on presets. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["explorable", "what if", "reactive document", "bret victor", "space", "planets", "distance", "speed"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Planetary Fact Sheet", "publisher": "NASA Space Science Data Coordinated Archive", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },

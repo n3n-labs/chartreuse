@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a column to compare Weldon, fair dice and you
 - Play steps through the counts
 - Motion: Weldon's bars grow in from the left, then the fair-dice marks appear; each roll tumbles the dice through a few faces before settling, and your dots slide to their new shares.
-- Sound: A tick as the dice tumble, a chime when they land, a whoosh for a thousand rolls, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh for a thousand rolls; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

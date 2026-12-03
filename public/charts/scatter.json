@@ -49,7 +49,7 @@
     "Play steps through the continents"
   ],
   "motion": "Dots rise from the floor to their places, poorest first, so the upward slope draws itself; the callout labels fade in last.",
-  "sound": "A whoosh as the dots rise; a pop on hover pitched by continent; a tick on each key item.",
+  "sound": "A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "scatter",
     "correlation",

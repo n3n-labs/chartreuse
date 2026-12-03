@@ -39,7 +39,7 @@
     "Play lights the six biggest emitters"
   ],
   "motion": "Dots rain onto the map a few at a time.",
-  "sound": "A pop on hover; a whoosh as the dots fall.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "dot density",
     "dot map",

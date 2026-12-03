@@ -56,7 +56,7 @@
     "Play steps through the counts"
   ],
   "motion": "Weldon's bars grow in from the left, then the fair-dice marks appear; each roll tumbles the dice through a few faces before settling, and your dots slide to their new shares.",
-  "sound": "A tick as the dice tumble, a chime when they land, a whoosh for a thousand rolls, a pop on hover.",
+  "sound": "A whoosh for a thousand rolls; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "probability",
     "binomial",

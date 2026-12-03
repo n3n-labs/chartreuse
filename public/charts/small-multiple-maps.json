@@ -46,7 +46,7 @@
     "Play steps through the years"
   ],
   "motion": "Each year inks in after the one before, like pages turning.",
-  "sound": "A tick as each year lands; a pop on hover, pitched by year.",
+  "sound": "A pop on hover, pitched by year. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "small multiples",
     "maps",

@@ -15,7 +15,7 @@
   ],
   "interactions": ["hover or tap a bar to read it against India", "Play steps from most to least"],
   "motion": "The grey bars rise together; a beat later India's rises and takes its colour, then the arrow draws on.",
-  "sound": "A chime as the coloured bar arrives; a pop pitched by rank on hover.",
+  "sound": "A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["highlight", "one bar", "annotation", "bar chart", "food", "meat", "diet"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Meat supply per person (FAO Food Balances)", "publisher": "Our World in Data", "url": "https://ourworldindata.org/grapher/meat-supply-per-person", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

@@ -16,7 +16,7 @@
   ],
   "interactions": ["Bars and Dots morph between the two views", "hover or tap a dot to read the laureate and year", "Play walks through the decades in dot view"],
   "motion": "Each bar splits into its units, which glide to their years and round into dots; going back, they slide home and square off into a bar.",
-  "sound": "A whoosh as the units travel, a pop on hover pitched by category.",
+  "sound": "A pop on hover pitched by category. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["morph", "unit chart", "transition", "bars", "dots", "nobel prize", "women", "history"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Nobel Prize laureates, API v2.1", "publisher": "Nobel Prize Outreach", "url": "https://www.nobelprize.org/about/developer-zone-2/", "license": "CC0 1.0", "retrieved": "2026-12-01" },

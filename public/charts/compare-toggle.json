@@ -55,7 +55,7 @@
     "hover or tap a bar to read both measures"
   ],
   "motion": "On switching, bars resize to the new scale and slide to their new rank, so you can follow each country.",
-  "sound": "A whoosh on the switch, a pop on hover pitched by rank.",
+  "sound": "A whoosh on the switch; a pop on hover pitched by rank. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "toggle",
     "switch",

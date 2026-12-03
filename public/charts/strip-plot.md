@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to read the country
 - Play steps through the continents with their highest country
 - Motion: Dots slide in from zero to their share, then the median bars drop into place.
-- Sound: A chime when the medians land; a soft pop on hover, pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

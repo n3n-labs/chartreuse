@@ -29,7 +29,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a stack to read the amount and how many times Nigeria's it is
 - Play lights one country at a time
 - Motion: Coins drop onto every stack at once, one by one with a small bounce, so the poorest stacks finish almost at once while Switzerland keeps climbing.
-- Sound: A clink for every other coin on the tallest stack, a pop on hover, a tick per step. (sound is off until the viewer turns it on)
+- Sound: A clink for every other coin on the tallest stack; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec

@@ -72,7 +72,7 @@
     "Play steps through the years"
   ],
   "motion": "Bands rise from the baseline one after another, coal first; switching a source off re-stacks the rest smoothly.",
-  "sound": "A pop when the hovered year changes, pitched by source; a whoosh when the stack re-forms.",
+  "sound": "A pop when the hovered year changes, pitched by source; a whoosh when the stack re-forms. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "stacked area",
     "parts over time",

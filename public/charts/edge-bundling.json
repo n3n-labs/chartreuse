@@ -40,7 +40,7 @@
     "Play visits each package"
   ],
   "motion": "The bundles fade in package by package around the ring.",
-  "sound": "A whoosh as the bundles appear; a pop on hover pitched by package; a tick per package while playing.",
+  "sound": "A pop on hover pitched by package. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "network",
     "hierarchy",

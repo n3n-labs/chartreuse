@@ -69,7 +69,7 @@
     "Play visits each world from the Sun outwards"
   ],
   "motion": "The creatures hop in one by one from Mercury outwards and their fur fluffs up; now and then one quietly blinks.",
-  "sound": "A pop as each creature lands and on hover, pitched by its order from the Sun.",
+  "sound": "A pop on hover, pitched by its order from the Sun. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "glyphs",
     "multivariate",

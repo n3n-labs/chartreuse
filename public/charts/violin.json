@@ -47,7 +47,7 @@
     "Play steps through the prizes"
   ],
   "motion": "Each violin swells open from a thin line, youngest prize first.",
-  "sound": "A pop as each violin opens, pitched by prize; a soft pop on hover.",
+  "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "distribution",
     "density",

@@ -48,7 +48,7 @@
     "Play steps through the prizes"
   ],
   "motion": "Figures stamp in along each row, women first, like type set by hand.",
-  "sound": "A pop as each row's first woman appears, pitched by row; a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "isotype",
     "pictogram",

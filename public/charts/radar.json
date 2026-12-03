@@ -84,7 +84,7 @@
     "Play steps through the countries"
   ],
   "motion": "Each country's shape unfolds from the centre in turn, with a small overshoot, like a flower opening.",
-  "sound": "A pop as each shape opens; a chime when you pin one.",
+  "sound": "A chime when you pin one. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "radar",
     "spider",

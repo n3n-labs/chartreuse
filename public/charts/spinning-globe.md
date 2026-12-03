@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a key row to show only that band
 - Play turns to each of the six warmest countries
 - Motion: The globe turns slowly on its own until dragged; colour spreads from the warmest countries outward.
-- Sound: A tick when grabbed; a pop on hover, pitched by band. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -36,7 +36,7 @@
     "Play steps from the smallest source to the largest"
   ],
   "motion": "Squares unfold from the shared corner, smallest first.",
-  "sound": "A tick as each square unfolds; a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "proportional squares",
     "area",

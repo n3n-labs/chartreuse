@@ -47,7 +47,7 @@
     "Play steps through the continents"
   ],
   "motion": "Clouds swell up from their baselines, then the countries fall as rain into place.",
-  "sound": "A whoosh as the rain falls; a soft pop on hover, pitched by continent.",
+  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "distribution",
     "raincloud",

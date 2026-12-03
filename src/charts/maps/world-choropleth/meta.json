@@ -45,7 +45,7 @@
     "Play walks down from the greenest band"
   ],
   "motion": "Ink soaks into the map greenest grids first, as if poured from the top band down.",
-  "sound": "A soft pop on hover, pitched by band; a whoosh as the ink lands.",
+  "sound": "A soft pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "choropleth",
     "world map",

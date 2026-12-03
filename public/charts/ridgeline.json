@@ -48,7 +48,7 @@
     "Play adds one decade at a time, its average played as a note"
   ],
   "motion": "Ridges rise out of their baselines one decade after another, oldest first.",
-  "sound": "A soft pop on hover, pitched by decade; while playing, each decade's average plays as a rising note.",
+  "sound": "A soft pop on hover, pitched by decade. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "distribution",
     "density",

@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a continent in the key to light its tiles
 - Play steps through the continents
 - Motion: Tiles grow out from their corners, biggest first, so the giants land before the long tail.
-- Sound: A tick as the first few giants land; a soft pop on hover, pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

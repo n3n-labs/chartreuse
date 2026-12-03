@@ -46,7 +46,7 @@
     "Play steps through the years"
   ],
   "motion": "Each country's line draws on in turn, from the most connected to the least.",
-  "sound": "A soft pop on a panel; a tick per year while playing.",
+  "sound": "A soft pop on a panel. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "small multiples",
     "trellis",

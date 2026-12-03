@@ -47,7 +47,7 @@
     "Play steps through the food groups"
   ],
   "motion": "Cells bloom out of their own centres one food group at a time, then the labels settle in.",
-  "sound": "A pop as each food group blooms, pitched by group; a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "voronoi treemap",
     "voronoi",

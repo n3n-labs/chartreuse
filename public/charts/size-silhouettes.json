@@ -66,7 +66,7 @@
     "Play walks along the skyline"
   ],
   "motion": "The towers rise out of the ground one after another, tallest first.",
-  "sound": "A soft pop as each tower rises and on hover, pitched by rank; a tick per tower while playing.",
+  "sound": "A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "silhouettes",
     "to scale",

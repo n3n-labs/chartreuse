@@ -53,7 +53,7 @@
     "Play steps from the biggest grower to the smallest"
   ],
   "motion": "Every bar sweeps round from twelve o'clock, outermost first, like a dial filling.",
-  "sound": "A whoosh as the rings sweep; a pop pitched by rank on hover; a tick per step while playing.",
+  "sound": "A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "radial bar",
     "circular bar",

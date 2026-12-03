@@ -68,7 +68,7 @@
     "Play follows six countries through the matrix"
   ],
   "motion": "The panels fade in one after another, top left to bottom right.",
-  "sound": "A whoosh as the panels appear; a pop on hover pitched by row.",
+  "sound": "A pop on hover pitched by row. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "splom",
     "scatter plot matrix",

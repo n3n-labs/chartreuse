@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - reorder by neighbours, by points received, or alphabetically
 - Play goes down the final scoreboard
 - Motion: Cells fade in row by row; reordering slides every row and column to its new place.
-- Sound: A whoosh on each reorder; a pop on hover pitched by points; a tick per finalist while playing. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each reorder; a pop on hover pitched by points. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

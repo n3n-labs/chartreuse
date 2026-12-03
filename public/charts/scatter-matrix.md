@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to read it and ring the same country in every panel
 - Play follows six countries through the matrix
 - Motion: The panels fade in one after another, top left to bottom right.
-- Sound: A whoosh as the panels appear; a pop on hover pitched by row. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by row. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

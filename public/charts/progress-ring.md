@@ -26,7 +26,7 @@
 - hover or tap a year's bar to read it; tap to turn the ring to that year
 - Play steps through the years and the ring follows
 - Motion: The ring sweeps from empty to the latest share while the number counts up; year bars rise in a row beside it.
-- Sound: A chime when the ring lands; a tick per year while playing; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

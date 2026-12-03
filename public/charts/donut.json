@@ -44,7 +44,7 @@
     "Play steps between the two years"
   ],
   "motion": "The ring sweeps round, then the poultry slice slides out; switching years morphs the slices in place.",
-  "sound": "A pop as the slice slides out, a chime on the year buttons, a whoosh while playing.",
+  "sound": "A chime on the year buttons. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "donut",
     "pie",

@@ -36,7 +36,7 @@
     "Play sails from the biggest island to the smallest"
   ],
   "motion": "Islands rise out of the sea one by one, biggest first; the coast breathes slowly.",
-  "sound": "A wave on hover; a tick for each island while sailing.",
+  "sound": "A wave on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "fantasy map",
     "fantasy cartography",

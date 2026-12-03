@@ -49,7 +49,7 @@
     "Play visits the four furthest above and below"
   ],
   "motion": "Dots fade in, then the trend line draws from left to right and the r value appears.",
-  "sound": "A chime when r appears; pops on hover, higher above the trend and lower below it.",
+  "sound": "Pops on hover, higher above the trend and lower below it. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "trend line",
     "regression",

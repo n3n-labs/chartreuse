@@ -55,7 +55,7 @@
     "Play reads the top 20 words aloud in order"
   ],
   "motion": "Bars grow from zero in rank order, then the creature's names follow.",
-  "sound": "A soft pop on hover; a chime when the last name lands; Play speaks each word.",
+  "sound": "A soft pop on hover; Play speaks each word. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "text",
     "words",

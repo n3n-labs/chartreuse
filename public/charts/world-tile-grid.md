@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a key swatch to show only that band
 - Play steps from youngest to oldest band
 - Motion: Each square flies from its country's real position to its seat on the grid.
-- Sound: A pop on hover, pitched by band; a whoosh as the grid forms. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

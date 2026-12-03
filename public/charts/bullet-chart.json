@@ -46,7 +46,7 @@
     "Play steps from the cleanest air to the dirtiest"
   ],
   "motion": "The dark bars slide out across the bands, cleanest first, so you see each one cross the guideline.",
-  "sound": "A pop pitched by row on hover; a tick per step while playing.",
+  "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "bullet chart",
     "target",

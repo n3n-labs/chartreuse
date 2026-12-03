@@ -71,7 +71,7 @@
     "Drop again replays the pile"
   ],
   "motion": "A Matter.js simulation drops a block every few frames into each tray; small piles finish quickly while the US pile keeps growing, then everything settles where the resting frame shows it.",
-  "sound": "A soft plink as blocks land, a chime when the piles settle, a pop on hover.",
+  "sound": "A soft plink now and then as blocks land, a chime when the piles settle, a pop on hover. Quiet while it starts; mute it from its card.",
   "tags": [
     "physics",
     "Matter.js",

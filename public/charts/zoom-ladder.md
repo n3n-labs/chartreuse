@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a rung or a circle to read its size
 - Play climbs the whole ladder, zooming at each step
 - Motion: On arrival the view zooms out smoothly from a water molecule to the tallest-known human; every step after that is a continuous logarithmic zoom.
-- Sound: A whoosh when you jump to a rung; a tick per step while playing; a soft pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh when you jump to a rung; a soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

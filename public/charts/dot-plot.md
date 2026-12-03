@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the sort buttons reorder the rows
 - Play steps through the rows
 - Motion: The two dots in each row start together and part to their values, so the gap opens up as you watch.
-- Sound: A pop pitched by row on hover; a whoosh when the rows re-sort; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by row on hover; a whoosh when the rows re-sort. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -41,7 +41,7 @@
     "Play lights one sentence at a time"
   ],
   "motion": "Each sparkline draws on in reading order, with its end dot landing last.",
-  "sound": "A soft plink as each sparkline finishes drawing; a chime per sentence while playing.",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "sparkline",
     "inline chart",

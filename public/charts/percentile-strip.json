@@ -46,7 +46,7 @@
     "Play walks through eight large economies from poorest to richest"
   ],
   "motion": "Ticks grow out of the strip's centre line, then the named countries drop their pins one by one.",
-  "sound": "A pop as each named country appears; a soft pop on hover, higher for richer countries.",
+  "sound": "A soft pop on hover, higher for richer countries. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "percentiles",
     "rank",

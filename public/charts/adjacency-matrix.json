@@ -50,7 +50,7 @@
     "Play goes down the final scoreboard"
   ],
   "motion": "Cells fade in row by row; reordering slides every row and column to its new place.",
-  "sound": "A whoosh on each reorder; a pop on hover pitched by points; a tick per finalist while playing.",
+  "sound": "A whoosh on each reorder; a pop on hover pitched by points. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "matrix",
     "network",

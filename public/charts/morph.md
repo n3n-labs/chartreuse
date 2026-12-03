@@ -28,7 +28,7 @@
 - hover or tap a dot to read the laureate and year
 - Play walks through the decades in dot view
 - Motion: Each bar splits into its units, which glide to their years and round into dots; going back, they slide home and square off into a bar.
-- Sound: A whoosh as the units travel, a pop on hover pitched by category. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by category. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

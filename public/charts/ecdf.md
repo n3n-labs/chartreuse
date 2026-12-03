@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a staircase for that year's median
 - Play steps through the years
 - Motion: The three staircases draw on one after another, then the reading line appears at 50%.
-- Sound: A whoosh as each year draws; a tick every 5 points as the reading line moves. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

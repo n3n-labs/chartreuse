@@ -93,7 +93,7 @@
     "Play steps out from the Sun"
   ],
   "motion": "Each world's line draws itself from left to right, one after another, nearest the Sun first.",
-  "sound": "A whoosh as the lines draw; a pop on hover pitched by group; a tick when a brush ends.",
+  "sound": "A pop on hover pitched by group. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "parallel coordinates",
     "multivariate",

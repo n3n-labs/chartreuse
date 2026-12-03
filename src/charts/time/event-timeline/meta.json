@@ -19,7 +19,7 @@
   "hints": { "energyFrom": 8.5 },
   "interactions": ["hover or tap an event to read its date, magnitude and energy", "Play walks through the quakes in order, each with a ripple"],
   "motion": "Dots drop onto the line in order with a little bounce; the very largest send out a ripple.",
-  "sound": "A plink pitched by magnitude with each ripple; a pop on hover.",
+  "sound": "A plink pitched by magnitude with each ripple; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["timeline", "events", "dates", "history", "earthquakes", "science"],
   "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Earthquake Catalog (ComCat), events M8.5+ since 1900", "publisher": "US Geological Survey Earthquake Hazards Program", "url": "https://earthquake.usgs.gov/fdsnws/event/1/", "license": "Public domain (US government data)", "retrieved": "2026-12-01" },

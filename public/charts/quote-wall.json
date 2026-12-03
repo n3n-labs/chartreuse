@@ -57,7 +57,7 @@
     "Play reads the twelve lines aloud, most downloaded first"
   ],
   "motion": "Cards rise and fade in one by one, most downloaded first.",
-  "sound": "A pop as each card arrives; the lines are read aloud on click and while playing.",
+  "sound": "The lines are read aloud on click and while playing. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "text",
     "quotes",

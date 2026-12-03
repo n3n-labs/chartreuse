@@ -46,7 +46,7 @@
     "Play pours the jars year by year from 2014"
   ],
   "motion": "When the chart comes into view grains rain into every jar, bottom rows first, while the level and the number count up; each Play step pours in new grains or sifts the top ones away.",
-  "sound": "A whoosh as the sand pours in, a tick for each year while playing, a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "fill",
     "level",

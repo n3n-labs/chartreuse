@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a row to read its count and share
 - Play opens the six biggest orders in turn
 - Motion: Bars grow from the left on arrival; opening an order slides its families out from under it.
-- Sound: A whoosh on arrival; a chime when an order opens and a tick when it closes; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

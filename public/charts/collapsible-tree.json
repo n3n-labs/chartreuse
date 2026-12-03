@@ -45,7 +45,7 @@
     "Play opens each prize in turn"
   ],
   "motion": "Branches slide out from the node you click and fold back into it when closed; the page grows to fit.",
-  "sound": "A chime when a branch opens and a tick when it closes; a pop on hover pitched by prize.",
+  "sound": "A pop on hover pitched by prize. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "collapsible tree",
     "expandable",

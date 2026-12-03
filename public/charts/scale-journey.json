@@ -48,7 +48,7 @@
     "Play stops at each place in turn"
   ],
   "motion": "On arrival the view starts zoomed in on Tuvalu and pulls back, smoothly in log space, until the whole world fills it.",
-  "sound": "A tick as the slider passes each stop; a soft pop on hover; a tick per step while playing.",
+  "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "log scale",
     "orders of magnitude",

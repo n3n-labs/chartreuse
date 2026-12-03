@@ -43,7 +43,7 @@
     "Play builds the waterfall one step at a time"
   ],
   "motion": "The blocks drop in one after another and settle, like bricks stacking from the 2013 total to the 2023 total.",
-  "sound": "A tick as each block lands; a chime for the final total; a pop on hover.",
+  "sound": "A chime for the final total; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "waterfall",
     "bridge chart",

@@ -37,7 +37,10 @@
     "Play walks year by year"
   ],
   "motion": "Patches are stitched in one by one from 1950, popping into place with a small overshoot.",
-  "sound": "A tick at the start of each decade as the quilt is sewn, a plink per year while playing, pitched by sunspots; Listen plays the whole record.",
+  "sound": "A pop on hover, pitched by sunspots; a page riffle when Play reaches the last year; Listen plays the whole record. Quiet while the quilt is sewn and between steps; mute it from its card.",
+  "soundPicks": {
+    "done": "page-flip"
+  },
   "tags": [
     "textile",
     "quilt",

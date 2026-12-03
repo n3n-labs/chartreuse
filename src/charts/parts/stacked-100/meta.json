@@ -16,7 +16,7 @@
   ],
   "interactions": ["hover or tap a part to read its tonnes and share", "Play steps through the fates"],
   "motion": "The parts fill the bar from left to right one after another, so the small recycled sliver arrives last.",
-  "sound": "A tick as each part starts to fill; a soft pop on hover, pitched by part.",
+  "sound": "A soft pop on hover, pitched by part. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["part to whole", "share", "percentage", "plastic", "waste", "recycling", "environment"],
   "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Global plastic waste by fate", "publisher": "Our World in Data (OECD Global Plastics Outlook)", "url": "https://ourworldindata.org/grapher/global-plastic-fate", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

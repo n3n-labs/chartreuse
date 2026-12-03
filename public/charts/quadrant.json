@@ -56,7 +56,7 @@
     "Play visits the four corners"
   ],
   "motion": "All dots start on the crosshair and spring out to their corners, so the split is the first thing you see.",
-  "sound": "A whoosh as the dots spread; a pop on hover pitched by corner; a tick per corner while playing.",
+  "sound": "A pop on hover pitched by corner. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "quadrant",
     "2x2",

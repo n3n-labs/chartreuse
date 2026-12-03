@@ -40,7 +40,7 @@
     "Play steps through the systems in time"
   ],
   "motion": "Bars grow from the left, oldest first; switching to linear squashes all but the newest to nothing.",
-  "sound": "The bars are played as rising notes when they grow; a note per system while playing.",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "log scale",
     "orders of magnitude",

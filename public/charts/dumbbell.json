@@ -43,7 +43,7 @@
     "Play steps through the regions"
   ],
   "motion": "The filled dot travels from the start to the end value when the chart comes into view, drawing the gain.",
-  "sound": "A soft pop on hover, pitched by row; a tick per step while playing.",
+  "sound": "A soft pop on hover, pitched by row. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "before and after",
     "change",

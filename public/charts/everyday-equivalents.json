@@ -49,7 +49,7 @@
     "Play walks down the rows"
   ],
   "motion": "Rows slide in one by one and every number counts up from zero; switching the amount counts them again.",
-  "sound": "A chime when you switch the amount; a soft pop on hover; a tick per row while playing.",
+  "sound": "A chime when you switch the amount; a soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "equivalents",
     "restating numbers",

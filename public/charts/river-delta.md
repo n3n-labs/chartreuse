@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a channel to read its emissions and share
 - Play follows each channel out to sea
 - Motion: The water arrives from upstream and fills the delta left to right; afterwards a faint current keeps drifting downstream.
-- Sound: A whoosh when the water reaches the sea; a soft pop on hover; a tick per channel while playing. (sound is off until the viewer turns it on)
+- Sound: A whoosh when the water reaches the sea; a soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

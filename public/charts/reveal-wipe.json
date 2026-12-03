@@ -42,7 +42,7 @@
     "hover or tap a part of the bar to read its tonnes"
   ],
   "motion": "A striped curtain slides off the bar from left to right; each share counts up as it is uncovered.",
-  "sound": "A whoosh as the curtain moves and a chime when the recycled share appears.",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "reveal",
     "wipe",

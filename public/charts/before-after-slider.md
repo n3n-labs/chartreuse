@@ -34,7 +34,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the Before and After buttons jump to one side
 - hover or tap a country to read both years
 - Motion: The divider sweeps once from 2005 to 2024 when the map comes into view, then rests in the middle.
-- Sound: A tick as the divider crosses each tenth of the map, a chime at either end. (sound is off until the viewer turns it on)
+- Sound: A chime at either end. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

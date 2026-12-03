@@ -63,7 +63,7 @@
     "Play steps through the decades and plays births and deaths as two notes"
   ],
   "motion": "Births grow up from the line and deaths grow down, decade by decade; then the net line appears.",
-  "sound": "A whoosh as the bars grow; a pop on hover; two notes per decade while playing, births then deaths.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "in and out",
     "inflow",

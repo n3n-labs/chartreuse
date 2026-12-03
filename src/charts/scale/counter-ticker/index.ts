@@ -41,12 +41,12 @@ const render: ChartRender = (ctx) => {
     return p; });
   [h[0].year, h[Math.floor(h.length / 2)].year, h[h.length - 1].year].forEach((yr) => g.append("text").attr("class", "v").attr("x", x(yr)).attr("y", HY + HH + (narrow ? 18 : 14)).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(yr));
   // the clock
-  let t0 = performance.now(), nb = 0, nd = 0, raf = 0;
+  // the clock never stops by itself, so it is silent (sound is for single moments) and has Pause
+  let t0 = performance.now(), nb = 0, nd = 0, raf = 0, paused = 0;
   const add = (kind: 0 | 1) => {
     const c = field.append("circle").attr("cx", 10 + rand() * (W - 20)).attr("cy", FY + 10 + rand() * (FH - 30)).style("fill", ctx.ink(kind));
     if (ctx.reduced) c.attr("r", 4); else c.attr("r", 0).transition().duration(260).ease(d3.easeBackOut.overshoot(3)).attr("r", 4.5);
     const all = field.selectAll("circle"); if (all.size() > 260) all.filter((_d, i) => i === 0).remove();
-    if (ctx.sound.on) kind === 0 ? ctx.sound.pop(6) : ctx.sound.pop(0);
   };
   const tick = (now: number) => {
     const s = (now - t0) / 1000, b = Math.floor(s * rb), d = Math.floor(s * rd);
@@ -57,7 +57,10 @@ const render: ChartRender = (ctx) => {
   };
   let started = false;
   const start = () => { if (started) return; started = true; t0 = performance.now(); raf = requestAnimationFrame(tick); };
-  ctx.button("Restart", () => { t0 = performance.now(); nb = 0; nd = 0; field.selectAll("*").remove(); start(); });
+  const pause = ctx.button("Pause", (b) => { if (!started) return;
+    if (paused) { t0 += performance.now() - paused; paused = 0; raf = requestAnimationFrame(tick); b.textContent = "Pause"; b.setAttribute("aria-pressed", "false"); }
+    else { paused = performance.now(); cancelAnimationFrame(raf); b.textContent = "Resume"; b.setAttribute("aria-pressed", "true"); } }, false);
+  ctx.button("Restart", () => { t0 = performance.now(); nb = 0; nd = 0; field.selectAll("*").remove(); if (paused) { paused = 0; pause.textContent = "Pause"; pause.setAttribute("aria-pressed", "false"); raf = requestAnimationFrame(tick); } start(); });
   ctx.onEnter(() => { lines.forEach((p) => { const len = (p.node() as SVGPathElement).getTotalLength(); p.attr("stroke-dasharray", `${len} ${len}`).attr("stroke-dashoffset", len).transition().duration(dur(ctx, 1200)).attr("stroke-dashoffset", 0); }); start(); });
   // reduced motion never fires onEnter, so start the counters anyway: numbers changing is not motion
   if (ctx.reduced) start();

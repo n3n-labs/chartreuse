@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Try again clears your guess
 - hover or tap a revealed point to read it
 - Motion: The known part draws on; after the reveal the real line grows from 2012 to today and the gap between your line and the real one fills in.
-- Sound: A soft tick as you draw, a chime on the reveal and a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime on the reveal and a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

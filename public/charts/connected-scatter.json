@@ -49,7 +49,7 @@
     "Hear the warming plays the temperature series as notes"
   ],
   "motion": "The path draws itself year by year from 1959, so the climb happens in time, not all at once.",
-  "sound": "A pop on hover, higher for later years; a tick per year while playing; the button sonifies the warming.",
+  "sound": "A pop on hover, higher for later years; the button sonifies the warming. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "connected scatter",
     "path",

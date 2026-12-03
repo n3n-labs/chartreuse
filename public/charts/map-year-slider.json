@@ -49,7 +49,7 @@
     "hover or tap a country to read the share this year and in 1990"
   ],
   "motion": "On arrival the map runs once from 1990 to 2022; the key's bars grow and shrink with each band's count.",
-  "sound": "A tick for each year; a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "animated map",
     "time slider",

@@ -29,7 +29,7 @@
 - hover or tap any node to read it
 - Play opens each prize in turn
 - Motion: Branches slide out from the node you click and fold back into it when closed; the page grows to fit.
-- Sound: A chime when a branch opens and a tick when it closes; a pop on hover pitched by prize. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by prize. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

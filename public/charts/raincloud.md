@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a raindrop to read the country
 - Play steps through the continents
 - Motion: Clouds swell up from their baselines, then the countries fall as rain into place.
-- Sound: A whoosh as the rain falls; a soft pop on hover, pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
