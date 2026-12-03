@@ -158,6 +158,13 @@ function paperSlide(c: C, out: Out, t: number, r: R, peak: number) {
   noise(c, out, t, { dur: 0.34, peak, type: "bandpass", f0: 1000 * vary(r, 0.1), f1: 2300 * vary(r, 0.1), q: 0.6, attack: 0.12, offset: r() * 0.5 });
   grains(c, out, t + 0.06, r, 0.3, peak * 0.5);
 }
+// a soft pluck (the hover, 2026-12-03): a felted string, a rounded attack and a short warm decay; i picks the note
+function softPluck(c: C, out: Out, t: number, r: R, f: number, peak: number) {
+  sine(c, out, t, f, peak * 0.8, 0.34 * vary(r, 0.08), 0.006);
+  sine(c, out, t, f * 2, peak * 0.22, 0.14, 0.005);
+  sine(c, out, t, f * 3.01, peak * 0.06, 0.06, 0.004, "triangle");
+  noise(c, out, t, { dur: 0.012, peak: peak * 0.08, type: "lowpass", f0: 1800, q: 0.7, attack: 0.004, offset: r() * 0.8 });
+}
 // single moments with their own character (picks below; a chart names them in meta.soundPicks):
 // a book's pages riffled under a thumb: a short run of paper flicks, quickening, brightening, then the cover's soft thump
 function pageFlip(c: C, out: Out, t: number, r: R, peak: number) {
@@ -259,9 +266,7 @@ export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role,
   else out.connect(dest);
   if (theme === "soft") switch (role) {
     case "appear": paperSlide(c, out, t, r, LV.appear); return 0.45;
-    case "highlight": // a bead set down on paper: a small click over a soft tap
-      modal(c, out, t, r, { f: 1500 * (1 + ((((typeof a0 === "number" ? a0 : 0) | 0) % 8 + 8) % 8) * 0.06), peak: LV.highlight * 0.6, bright: 0.6 });
-      paperTap(c, out, t, r, LV.highlight * 0.6); return 0.1;
+    case "highlight": softPluck(c, out, t, r, penta(392, typeof a0 === "number" ? a0 : 0), LV.highlight * 0.55); return 0.36; // a soft pluck
     case "step": clockTick(c, out, t, r, LV.step, !!w.tock); return 0.02; // a clock's second hand: each Play step, slider move or count-in
     case "land": { const x = clamp01(a0), tt = t + r() * 0.008;
       if (w.settle) settle(c, out, tt, r, LV.land, clamp01(w.fill, 0));

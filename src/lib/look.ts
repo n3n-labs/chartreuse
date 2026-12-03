@@ -86,6 +86,10 @@ export type Mode = (typeof MODES)[number];
 export type Paper = (typeof PAPERS)[number];
 export type Pattern = (typeof PATTERNS)[number];
 export type SoundTheme = (typeof SOUND_THEMES)[number];
+/** The Studio's Faster control (and `render --faster`): a multiplier on the video's speed. speed null: automatic, from the
+ *  chart's Play steps so a video lands around 8-15 s (cli/estimate.mjs autoSpeed); a number replaces that base. */
+export const FASTERS = [1, 1.5, 2, 3] as const;
+export type Faster = (typeof FASTERS)[number];
 
 export type Look = {
   v: 1;
@@ -114,7 +118,7 @@ export type Look = {
     detail: boolean;           // the detail strip under a chart on a web page (videos never show it)
     watermark: boolean;        // Studio preview of the "Made with Chartreuse" mark (renders: free charts have it, Pro are clean)
   };
-  motion: { speed: number; sound: boolean; soundTheme: SoundTheme; soundLevel: SoundLevel; soundVolume: number };
+  motion: { speed: number | null; faster: Faster; sound: boolean; soundTheme: SoundTheme; soundLevel: SoundLevel; soundVolume: number };
   annotations: boolean;        // underline, highlighter, badge, arrows, notes (the eyebrow has its own switch)
   physics: Physics;            // physics charts only (meta.physics lists the keys a chart reads); see PHYSICS below
   feel: Feel;                  // how marks move and react, on every chart; see FEEL below
@@ -125,7 +129,7 @@ export const DEFAULT_LOOK: Look = {
   v: 1, theme: "iroshizuku", tone: "soft", paper: "warm", pattern: "none", mode: "dark",
   text: { title: null, subtitle: null, labels: 1, values: 1, big: 1, weights: { title: null, labels: null, values: null }, fonts: { display: "", body: "", hand: "" }, eyebrowSpacing: null },
   frame: { size: "1080x1920", padding: null, radius: 0, title: true, howToRead: true, eyebrow: true, citation: true, legend: true, detail: true, watermark: true },
-  motion: { speed: 1, sound: false, soundTheme: "auto", soundLevel: "ambient", soundVolume: 1 },
+  motion: { speed: null, faster: 1, sound: false, soundTheme: "auto", soundLevel: "ambient", soundVolume: 1 },
   annotations: true,
   physics: { gravity: 1, restitution: null, friction: null, drag: null, size: 1, count: 1, seed: null },
   feel: { preset: "calm", springiness: 0, hover: true },
@@ -155,7 +159,7 @@ const SCHEMA: Record<string, unknown> = {
     eyebrowSpacing: R.num(0, 0.6, true),
   },
   frame: { size: { t: "size" }, padding: R.num(0, 400, true), radius: R.num(0, 200), title: R.bool, howToRead: R.bool, eyebrow: R.bool, citation: R.bool, legend: R.bool, detail: R.bool, watermark: R.bool },
-  motion: { speed: R.num(0.25, 3), sound: R.bool, soundTheme: R.enum(SOUND_THEMES), soundLevel: R.enum(SOUND_LEVELS), soundVolume: R.num(0, 1) },
+  motion: { speed: R.num(0.25, 3, true), faster: R.enum(FASTERS), sound: R.bool, soundTheme: R.enum(SOUND_THEMES), soundLevel: R.enum(SOUND_LEVELS), soundVolume: R.num(0, 1) },
   annotations: R.bool,
   physics: { gravity: R.num(0.2, 3), restitution: R.num(0, 1, true), friction: R.num(0, 1, true), drag: R.num(0, 1, true), size: R.num(0.5, 2), count: R.num(0.25, 2), seed: R.num(0, 2147483647, true, true), spin: { t: "gone" }, trails: { t: "gone" } }, // spin, trails: retired (Toy box), read and dropped
   feel: { preset: R.enum(["calm", "lively"]), springiness: R.num(0, 1), hover: R.bool, wobble: { t: "gone" }, squash: { t: "gone" } }, // wobble, squash: retired
@@ -391,6 +395,11 @@ export function scaleText(root: Element, t: Look["text"]) {
   });
 }
 
+/** The sound set is part of the look: the one picked, else the look's own tone (the ink theme: quiet). A chart's own
+ *  default (meta.soundSet) never overrides a look, so one look sounds the same on every chart (2026-12-03). */
+export const lookSoundSet = (look: Look): "soft" | "bold" | "quiet" =>
+  look.motion.soundTheme !== "auto" ? look.motion.soundTheme : look.theme === "ink" ? "quiet" : look.tone;
+
 let uid = 0;
 export type LookHandle = { update: (look: Look | object) => void; scan: () => void; stop: () => void; look: () => Look };
 /** Apply a look to a chart frame (the element mount() draws into, class cr-frame). Re-applies text sizes whenever the chart
@@ -403,7 +412,7 @@ export function applyLook(frame: HTMLElement, input: Look | object, opts: ApplyO
   const root = document.documentElement;
   const put = () => {
     style.textContent = lookCss(look, sel, opts);
-    if (look.motion.soundTheme !== "auto") root.style.setProperty("--sound-theme", look.motion.soundTheme); else root.style.removeProperty("--sound-theme");
+    root.style.setProperty("--sound-theme", lookSoundSet(look));
     loadLookFonts(look);
     scaleText(frame, look.text);
   };
@@ -422,7 +431,7 @@ export function applyLook(frame: HTMLElement, input: Look | object, opts: ApplyO
   return {
     update(next: Look | object) { look = resolveLook(next); put(); },
     scan: () => scaleText(frame, look.text),
-    stop() { mo?.disconnect(); style.remove(); if (frame.dataset.look === id) delete frame.dataset.look; },
+    stop() { mo?.disconnect(); style.remove(); if (frame.dataset.look === id) { delete frame.dataset.look; root.style.removeProperty("--sound-theme"); } },
     look: () => look,
   };
 }

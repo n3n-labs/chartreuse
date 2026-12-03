@@ -23,7 +23,7 @@
 .cr-color { grid-template-columns: auto auto auto; align-items: center; } .cr-color > span { grid-column: 1 / -1; }
 .cr-color input[type=color] { width: 44px; height: 38px; padding: 2px; border: 1px solid var(--line); border-radius: 10px; background: var(--raise); cursor: pointer; }
 .cr-color input[type=text], .cr-color select { font: 500 14px var(--f-mono); color: var(--fg); background: var(--raise); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; width: 120px; }
-.cr-color select { font-family: var(--f-body); width: auto; }
+.cr-color .cr-sel { min-width: 150px; grid-column: 1 / -1; }
 .cr-color input[aria-invalid="true"] { border-color: var(--fail); }
 .cr-bout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; } @media (max-width: 900px) { .cr-bout { grid-template-columns: 1fr; } }
 .cr-inks { display: grid; gap: 10px; grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }

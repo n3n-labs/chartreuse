@@ -11,6 +11,18 @@ export function videoSeconds({ steps = 0, speed = 1, seconds = null } = {}) {
   const cap = Math.min(60000 / Math.min(1, speed), (12000 + steps * every) / speed);
   return (Math.min(cap, (ENTRY_MS + steps * every) / speed) + HOLD_MS) / 1000;
 }
+// Video length scales with the data (2026-12-03): a long chart is sped up so its video lands around 8-15 s, aiming at 12.
+// The base speed comes from the Play step count and the entry motion (about 4 s); a short chart stays at 1× (never slowed).
+// `faster` (1, 1.5, 2, 3: the Studio's Faster control, --faster) multiplies it. An explicit speed (--speed, a look's
+// motion.speed) replaces the automatic base.
+export const VIDEO_AIM = 12, VIDEO_MAX = 15, FASTER = [1, 1.5, 2, 3];
+export function autoSpeed({ steps = 0 } = {}) {
+  const s1 = videoSeconds({ steps, speed: 1 }); if (s1 <= VIDEO_MAX) return 1;
+  return Math.min(3, Math.ceil(((s1 - HOLD_MS / 1000) / (VIDEO_AIM - HOLD_MS / 1000)) * 20) / 20);
+}
+export function effectiveSpeed({ steps = 0, speed = null, faster = 1 } = {}) {
+  return +(((speed ?? autoSpeed({ steps })) * (faster || 1))).toFixed(3);
+}
 // GIF tries 1080 wide at 15 fps, then 800 wide, then 800 at 12 fps, then speeds up to fit (cli/render.mjs encodeGif)
 export function estimate({ format, W, H, seconds, fps }) {
   if (format === "gif") {

@@ -6,6 +6,7 @@ import { ThemePicker } from "../components/ThemePicker";
 import { makeTheme, isHex, TONES, MODES, type Report } from "../lib/themegen";
 import { applyCss, getLook, presetCss, PRESETS, blurbOf, inksOf, patternsOf, swatchBg, useLook, useDark, useThemeVersion, DEFAULT_PRESET, TONE_INFO } from "../lib/themeswitch";
 import { sound } from "../lib/sound";
+import { Select } from "../components/Select";
 import "./themes.css";
 
 const SHOW = ["grouped-bars", "stacked-area", "donut", "slope-chart", "dumbbell", "scatter"];
@@ -61,10 +62,10 @@ export function Themes() {
             </label>
           ))}
           {colors.length < 3 && <button type="button" className="cr-chip" onClick={() => { setColors([...colors, "#18a058"]); setMine(true); }}>+ Colour</button>}
-          <label className="cr-color"><span>Tone</span>
-            <select value={look.tone} onChange={(e) => { setLook({ tone: e.target.value as "soft" | "bold" }); setMine(true); }} aria-label="Tone">{TONES.map((t) => <option key={t} value={t}>{t === "soft" ? "Soft" : "Bold"}</option>)}</select></label>
-          <label className="cr-color"><span>Font</span>
-            <select value={font} onChange={(e) => { setFont(e.target.value); setMine(true); }} aria-label="Google Font">{FONTS.map((f) => <option key={f} value={f}>{f || "Keep Chartreuse's"}</option>)}</select></label>
+          <div className="cr-color"><span id="tg-tone">Tone</span>
+            <Select labelledBy="tg-tone" value={look.tone} onChange={(v) => { setLook({ tone: v as "soft" | "bold" }); setMine(true); }} options={TONES.map((t) => ({ value: t, label: t === "soft" ? "Soft" : "Bold" }))} /></div>
+          <div className="cr-color"><span id="tg-font">Font</span>
+            <Select labelledBy="tg-font" value={font} onChange={(v) => { setFont(v); setMine(true); }} options={FONTS.map((f) => ({ value: f, label: f || "Keep Chartreuse's" }))} /></div>
           <label className="cr-color"><span>Name</span><input type="text" value={name} onChange={(e) => setName(e.target.value)} aria-label="Theme name" /></label>
           <button type="button" className="cr-chip" aria-pressed={mine} onClick={() => { if (mine) applyCss(presetCss(getLook().preset)); setMine(!mine); sound.chime(); }}>{mine ? "Showing your theme" : "Show on the charts"}</button>
         </div>
