@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add zoomable-pack`, or registry item `/api/r/zoomable-pack.json`
 - Example: **China emits more CO2 than Europe and the Americas combined** (CO2 emissions from fossil fuels and industry by country, grouped by continent, 2023; circle area is emissions in million tonnes)
 - How to read it: Each big circle is a continent and the circles inside are its countries, sized by emissions; click a continent to zoom in, click outside to zoom out.
+- Interactive: zoom
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -28,9 +29,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - click a continent to zoom in; click outside to zoom out
 - hover or tap any circle to read its emissions and share
-- Play visits each continent, then the world
 - Motion: Continents open first, then their countries pop in; zooming flies smoothly between views.
-- Sound: A chime when the pack settles; a whoosh on every zoom; a pop on hover pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A whoosh on every zoom; a pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

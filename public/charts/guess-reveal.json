@@ -34,6 +34,9 @@
   "hints": {
     "cut": 2012
   },
+  "interactive": [
+    "guess"
+  ],
   "interactions": [
     "drag across the shaded area to draw your guess",
     "Show me reveals the real line",
@@ -41,7 +44,7 @@
     "hover or tap a revealed point to read it"
   ],
   "motion": "The known part draws on; after the reveal the real line grows from 2012 to today and the gap between your line and the real one fills in.",
-  "sound": "A soft tick as you draw, a chime on the reveal and a pop on hover.",
+  "sound": "A chime on the reveal and a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "you draw it",
     "guess",

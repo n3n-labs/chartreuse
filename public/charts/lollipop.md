@@ -28,9 +28,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a lollipop to read its count
-- Play steps through the countries
 - Motion: Stems grow and each dot drops in from above, bouncing once as it lands, left to right.
-- Sound: A plink as each dot lands, higher for bigger counts; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

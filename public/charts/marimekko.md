@@ -32,9 +32,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a block to read its TWh and both shares
 - hover a source in the key to light it in every continent
-- Play steps through the continents
 - Motion: Columns fill from the bottom one after another, Asia first, so the width difference registers before the mix.
-- Sound: A tick as each column starts to fill; a soft pop on hover, pitched by source. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by source. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

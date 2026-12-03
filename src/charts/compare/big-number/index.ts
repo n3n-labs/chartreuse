@@ -46,7 +46,6 @@ const render: ChartRender = (ctx) => {
   set(cur);
   bind(ctx, hit, (r) => ({ label: String(r.year), value: f(r.ppm), note: `${sgn(r.ppm - first.ppm)} since ${first.year}` }), (r) => d.indexOf(r) % 12);
   hit.on("pointerenter.s", (_e, r) => set(d.indexOf(r))).on("pointerleave.s", () => set(d.length - 1));
-  ctx.play(d.length, (i) => { set(i); ctx.detail({ label: String(d[i].year), value: f(d[i].ppm) }); }, d.map((r) => String(r.year)));
   ctx.onEnter(() => {
     // count up from 1959's level while the line draws itself across the years
     set(d.length - 1, dur(ctx, 1600));

@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add stacked-bars`, or registry item `/r/stacked-bars.json`
 - Example: **The US and China tied on gold at Paris 2024, but the US won 35 more medals** (Paris 2024 Olympic medals, top 12 nations by golds, count of medals)
 - How to read it: Each bar is one nation's medals stacked gold, silver, bronze; switch to % to compare the mix rather than the haul.
+- Interactive: filter
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -31,9 +32,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a segment to read the medal count and its share of the nation's haul
 - Gold, Silver and Bronze buttons switch each medal on or off and restack the bars
 - the % button rescales every bar to 100%
-- Play steps through the nations
 - Motion: Gold segments grow first, then silver, then bronze; toggles and the % switch restack the bars smoothly.
-- Sound: A tick as each medal layer starts; a chime on toggles, a whoosh on the % switch, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime on toggles; a whoosh on the % switch; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -52,11 +52,17 @@
   },
   "interactions": [
     "hover or tap a genus to read its species count and an example",
-    "hover a family's dot or band to light its genera",
-    "Play steps through the families, biggest first"
+    "hover a family's dot or band to light its genera"
   ],
   "motion": "Branches unfurl from the centre outwards, sweeping clockwise, then the genus names fade in around the rim.",
-  "sound": "A whoosh as the branches unfurl and a chime when the rim fills in; a pop on hover, pitched by suborder.",
+  "sound": "A pop on hover, pitched by suborder. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "70 species",
+      "in": "title"
+    }
+  ],
   "tags": [
     "radial tree",
     "tree of life",

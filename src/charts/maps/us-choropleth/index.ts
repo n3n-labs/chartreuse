@@ -58,7 +58,6 @@ const render: ChartRender = (ctx) => {
   if (narrow) { const rows = [...rank.slice(0, NL / 2), ...rank.slice(-NL / 2)];
     phoneList(ctx, g, rows, { y: LT, W, RH, head: "Fastest and slowest growth", name: (r) => r.state, v: (r) => r.pct, text: (r) => sgn(r.pct), fill: (r) => tint(ctx, r.pct, lo, hi), info }); }
   else g.append("text").attr("x", 40).attr("y", y0 - 22).style("font-size", "10.5px").text("each dot is a state");
-  ctx.play(rank.length, (i) => { pair(rank[i].fips); ctx.detail(info(rank[i])); }, rank.map((r) => r.state));
   ctx.onEnter(() => {
     shapes.style("fill", "var(--hl)").transition().delay((f: any) => ((mx - by.get(f.id)!.pct) / (mx - mn || 1)) * dur(ctx, 990)).duration(dur(ctx, 450)).style("fill", (f: any) => tint(ctx, by.get(f.id)!.pct, lo, hi));
     dots.attr("cx", x(0)).transition().duration(dur(ctx, 1100)).ease(d3.easeCubicOut).attr("cx", (n) => n.x);

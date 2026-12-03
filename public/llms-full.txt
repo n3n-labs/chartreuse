@@ -26,9 +26,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap an island to read its population
-- Play sails from the biggest island to the smallest
 - Motion: Islands rise out of the sea one by one, biggest first; the coast breathes slowly.
-- Sound: A wave on hover; a tick for each island while sailing. (sound is off until the viewer turns it on)
+- Sound: A wave on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -83,9 +82,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a row to read both sides and its share of everyone
 - the country chips switch the pyramid
-- Play climbs from the youngest to the oldest
 - Motion: Bars grow out from the spine, youngest first; switching country reshapes the pyramid in place.
-- Sound: A whoosh when the country changes; a pop pitched by age on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A whoosh when the country changes; a pop pitched by age on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -134,9 +132,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap along the line to set the number to that year
-- Play steps through every year from 1959
 - Motion: The number counts up from 1959's level to today's while the line draws itself, then the change badge appears.
-- Sound: A chime when the count lands; a pop on hover; a tick per year while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -187,9 +184,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a tower to read its height, floors and year; it lifts slightly
-- Play lights one tower at a time
 - Motion: Blocks drop in layer by layer across all ten towers and wobble briefly as they land, so the city rises and the tallest keeps building after the rest stop.
-- Sound: A soft plink as each layer lands, rising in pitch; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -218,6 +214,7 @@ Live: /charts/block-tower · Manifest: /charts/block-tower.json · Tags: stacked
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add bubble-pit`, or registry item `/api/r/bubble-pit.json`
 - Example: **China and India alone have 2.3 billion people online** (Internet users in the 16 countries with the most, latest year (2024 or 2025); bubble area is people)
 - How to read it: Each bubble's area is the number of people online in one country, coloured by region; drag one to shove the others.
+- Interactive: drag
 - Phone: Not recommended for mobile (9 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
@@ -242,10 +239,9 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - drag or fling a bubble to bump the rest
 - hover or tap a bubble to read its users and world share
-- Play lights one country at a time
 - Drop again pours them back in
 - Motion: Bubbles drop into the pit and settle with Matter.js physics when the chart comes into view; dragging wakes the simulation, which goes back to sleep once everything is still.
-- Sound: A plink when bubbles bump, louder for harder knocks; a whoosh as they pour in; a pop when you grab one. (sound is off until the viewer turns it on)
+- Sound: A plink when bubbles bump after you drop or shove them, louder for harder knocks, at most a few a second; a pop when you grab one. Quiet while they first pour in; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, restitution, friction, drag, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
@@ -297,9 +293,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a row to read its value, how many times the guideline it is, and its band
-- Play steps from the cleanest air to the dirtiest
 - Motion: The dark bars slide out across the bands, cleanest first, so you see each one cross the guideline.
-- Sound: A pop pitched by row on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -351,9 +346,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a row to read both rates and the change
-- Play steps from the lowest rate today to the highest
 - Motion: The arrows shoot from their 1970 values to their 2023 values, one after another.
-- Sound: A whoosh as the arrows fly; a pop pitched by row on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -382,6 +376,7 @@ Live: /charts/change-arrows · Manifest: /charts/change-arrows.json · Tags: arr
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add chart-or-table`, or registry item `/api/r/chart-or-table.json`
 - Example: **The US and China tied on 40 golds at Paris 2024; the US won 35 more medals in all** (Gold, silver and bronze medals won at the Paris 2024 Olympic Games, top 15 by golds)
 - How to read it: Each bar stacks one team's gold, silver and bronze; switch to Table for the exact counts, and sort either view by golds or total.
+- Interactive: sort
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -408,7 +403,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Sort by golds or by total reorders both views
 - hover or tap a segment or a row to read it
 - Motion: Bars grow from the left; switching view slides one out and the other in, and a re-sort moves each row to its new place.
-- Sound: A chime on switching, a whoosh on re-sorting, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime on switching; a whoosh on re-sorting; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -456,9 +451,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a stack to read the amount and how many times Nigeria's it is
-- Play lights one country at a time
 - Motion: Coins drop onto every stack at once, one by one with a small bounce, so the poorest stacks finish almost at once while Switzerland keeps climbing.
-- Sound: A clink for every other coin on the tallest stack, a pop on hover, a tick per step. (sound is off until the viewer turns it on)
+- Sound: A clink for every other coin on the tallest stack; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
@@ -513,7 +507,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Total and Per person switch the comparison
 - hover or tap a bar to read both measures
 - Motion: On switching, bars resize to the new scale and slide to their new rank, so you can follow each country.
-- Sound: A whoosh on the switch, a pop on hover pitched by rank. (sound is off until the viewer turns it on)
+- Sound: A whoosh on the switch; a pop on hover pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -562,9 +556,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a year to read its anomaly
-- Play walks through the decades and plays each decade's years as notes
 - Motion: The dots fall from the average line to their places, sweeping from 1880 to today, then the notes appear.
-- Sound: A whoosh as the dots fall; on Play, each decade is played as a short run of notes (warmer years sound higher). (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -615,9 +608,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a bar to read the change
-- Play steps from the biggest gain to the biggest loss
 - Motion: Bars grow out of the zero line, gains to the right and losses to the left, the largest changes first.
-- Sound: A whoosh as the bars grow; a pop pitched by row on hover. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -646,6 +638,7 @@ Live: /charts/diverging-bars · Manifest: /charts/diverging-bars.json · Tags: d
 - Free (MIT): install with `npx chartreuse add dot-plot`, or registry item `/r/dot-plot.json`
 - Example: **Women outlive men everywhere, and by more than a decade in Ukraine and Russia** (Life expectancy at birth, years, 2023)
 - How to read it: Each row is a country: the blue dot is women, the orange dot is men, and the number on the right is the gap.
+- Interactive: sort
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -668,9 +661,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a row to read both values and the gap
 - the sort buttons reorder the rows
-- Play steps through the rows
 - Motion: The two dots in each row start together and part to their values, so the gap opens up as you watch.
-- Sound: A pop pitched by row on hover; a whoosh when the rows re-sort; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by row on hover; a whoosh when the rows re-sort. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -720,9 +712,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a row to read both values and the gain
-- Play steps through the regions
 - Motion: The filled dot travels from the start to the end value when the chart comes into view, drawing the gain.
-- Sound: A soft pop on hover, pitched by row; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by row. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -772,7 +763,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a circle to read its population and the gap
 - Play steps through every year from 1960, with a chime the year India takes the lead
 - Motion: Both circles swell from dots to their size while the numbers count up, then the winner's ribbon appears; Play grows and shrinks them year by year.
-- Sound: A chime when the winner is revealed and the year the lead changes; a tick per year while playing. (sound is off until the viewer turns it on)
+- Sound: A chime when the winner is revealed and the year the lead changes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -825,9 +816,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a plant to read its medals
-- Play walks along the garden row
 - Motion: Stems grow up out of the soil, leaves unfurl, then each nation's gold flowers pop open one by one; the plants sway gently in a breeze.
-- Sound: A soft pop as each plant blooms and on hover, pitched by rank; a tick per plant while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -879,7 +869,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play steps through the landing order
 - Drop again releases them all
 - Motion: All ten balls are released together and accelerate at their world's real gravity (scaled to the screen), so Jupiter lands in half a second and Pluto takes about three.
-- Sound: A plink as each ball lands, higher for stronger gravity; a chime when the last one lands. (sound is off until the viewer turns it on)
+- Sound: A plink now and then as balls land, higher for stronger gravity; a chime when the last one lands. Quiet while it starts; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, size (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
@@ -909,6 +899,7 @@ Live: /charts/gravity-sort · Manifest: /charts/gravity-sort.json · Tags: sort,
 - Free (MIT): install with `npx chartreuse add grouped-bars`, or registry item `/r/grouped-bars.json`
 - Example: **China made more solar power in 2024 than the US, India and Germany combined** (Electricity generated from solar, wind and hydro, terawatt-hours (TWh), 2024)
 - How to read it: Each group is a country and each colour a source; turn sources on or off with the chips below.
+- Interactive: filter
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -932,9 +923,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a bar to read its value and share
 - the Solar, Wind and Hydro chips toggle each series and rescale the axis
-- Play steps through the countries
 - Motion: Bars rise country by country; toggling a source slides the others to fill the gap and rescales smoothly.
-- Sound: A whoosh as the bars rise; a chime on each toggle; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime on each toggle; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -981,9 +971,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap along the line to set the badge to that year
-- Play steps through every year from 2005
 - Motion: The headline's key word is underlined by hand, the line draws itself with its dots popping in, then the badge pops in with a small spring.
-- Sound: A pop when the badge lands and on hover; a tick per year while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1032,9 +1021,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a bar to read it against India
-- Play steps from most to least
 - Motion: The grey bars rise together; a beat later India's rises and takes its colour, then the arrow draws on.
-- Sound: A chime as the coloured bar arrives; a pop pitched by rank on hover. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1084,9 +1072,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a tower to read its emissions
-- Play walks the city from the tallest tower down
 - Motion: The towers rise out of the street grid one after another, back row first, and the tallest roofs get their numbers last.
-- Sound: Soft pops as the towers go up and on hover, pitched by rank; a tick per tower while playing. (sound is off until the viewer turns it on)
+- Sound: Soft pops on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1137,9 +1124,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a lollipop to read its count
-- Play steps through the countries
 - Motion: Stems grow and each dot drops in from above, bouncing once as it lands, left to right.
-- Sound: A plink as each dot lands, higher for bigger counts; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1190,10 +1176,9 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a lane to read the speed range
-- Play lights one runner at a time
 - Race again restarts the countdown
 - Motion: A three-second countdown, then the marbles accelerate together and roll, spinning, at their relative speeds; the race freezes as the cheetah reaches the finish.
-- Sound: A tick for each count, a whoosh at the start, a chime at the finish, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh at the start; a chime at the finish; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, size (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
@@ -1249,9 +1234,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a wedge to read that month's three rates and the deaths behind them
-- Play walks through all 24 months
 - Motion: Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.
-- Sound: A whoosh as the roses open; a pop pitched by month on hover; a tick per month while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1282,6 +1266,7 @@ Live: /charts/nightingale-rose · Manifest: /charts/nightingale-rose.json · Tag
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add quiz-card`, or registry item `/api/r/quiz-card.json`
 - Example: **A kilo of dark chocolate has a bigger footprint than a kilo of chicken** (Greenhouse gas emissions per kilogram of food, kg CO2-equivalents, global median across the supply chain)
 - How to read it: Tap the food you think has the bigger footprint; both values appear, and the strip below shows where they sit among 38 foods.
+- Interactive: guess
 - Phone: Not recommended for mobile (8 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
@@ -1303,10 +1288,9 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - tap a card to answer
 - Next goes to the next pair
-- Play walks through every answer
 - hover or tap a dot on the strip to read any food
 - Motion: The cards fill up from the bottom to their values after you choose, and the two foods light up on the strip below.
-- Sound: A chime for a right answer, a low pop for a wrong one, a tick for the next pair. (sound is off until the viewer turns it on)
+- Sound: A chime for a right answer; a low pop for a wrong one. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1358,9 +1342,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a ring to read tonnes and share of the world
-- Play steps from the biggest grower to the smallest
 - Motion: Every bar sweeps round from twelve o'clock, outermost first, like a dial filling.
-- Sound: A whoosh as the rings sweep; a pop pitched by rank on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1410,9 +1393,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a gauge to read its rainfall and how it compares with the driest
-- Play steps through the countries
 - Motion: A shower falls from the cloud bank for about three seconds, heavier over wet countries, while the water in each gauge rises to its level; then the rain stops.
-- Sound: A whoosh as the rain starts, a chime when it stops, a plink per step. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1465,9 +1447,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a city to read its extremes, their dates and its mean
-- Play steps from the widest swing to the narrowest
 - Motion: Each range stretches out from the city's mean to both extremes, widest first.
-- Sound: A whoosh as the ranges open; a pop pitched by row on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1521,9 +1502,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a row to read its energy against #1
 - the Bars chips switch between energy and magnitude
-- Play steps down the table
 - Motion: Rows deal in from the right like cards, then the bars fill; switching the bar mode rescales them smoothly.
-- Sound: A whoosh as the rows deal in; a chime on toggle; a pop pitched by rank on hover. (sound is off until the viewer turns it on)
+- Sound: A chime on toggle; a pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1573,9 +1553,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a diver or boat to read the share and the gap to parity
-- Play dives from the shallowest to the deepest
 - Motion: The divers sink from the surface to their depths one after another; the surface rolls gently.
-- Sound: A plink as divers settle; a soft pop on hover, pitched by rank; a tick per country while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1626,9 +1605,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a line to isolate it and read both values
-- Play steps from the biggest rise to the smallest
 - Motion: Every line starts flat at its 2010 value and tilts up to today; India's follows a beat later.
-- Sound: A whoosh as the lines tilt; a pop pitched by row on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1676,9 +1654,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a bar to read that month and its share of the year
 - the scale chips switch between one shared scale and a scale per panel
-- Play steps through the months across every city at once
 - Motion: The panels fill one after another, each month's bar rising left to right; switching scale stretches the bars in place.
-- Sound: A whoosh as the panels fill; a chime on toggle; a pop pitched by month on hover; a tick per month while playing. (sound is off until the viewer turns it on)
+- Sound: A chime on toggle; a pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1727,9 +1704,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a bar to read its share against the world average
-- Play steps down the ranking
 - Motion: Bars grow from the axis one after another, top first, while their labels count up, so the ranking builds in order.
-- Sound: A soft whoosh as the bars grow; a pop pitched by rank on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1782,9 +1758,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a row to read the change and its likely range
 - Show uncertainty toggles the confidence bands
-- Play steps through the rows
 - Motion: Each spring stretches out from the wall, overshoots its value and bounces back to settle, one after another.
-- Sound: A plink as each spring lets go, rising row by row; a tick per step. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: restitution (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
@@ -1837,7 +1812,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a block to read its change and share of the world's growth
 - Play builds the waterfall one step at a time
 - Motion: The blocks drop in one after another and settle, like bricks stacking from the 2013 total to the 2023 total.
-- Sound: A tick as each block lands; a chime for the final total; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime for the final total; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1866,6 +1841,7 @@ Live: /charts/waterfall · Manifest: /charts/waterfall.json · Tags: waterfall, 
 - Free (MIT): install with `npx chartreuse add adjacency-matrix`, or registry item `/r/adjacency-matrix.json`
 - Example: **Neighbours still trade Eurovision's top marks: Greece and Cyprus gave each other 12** (Points from each voting country to each finalist, Eurovision Song Contest 2026 grand final)
 - How to read it: Each row is a country giving points and each column a finalist receiving them; darker cells are more points, and the highlighted cells are 12s.
+- Interactive: sort
 - Phone: Not recommended for mobile (79 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
@@ -1890,9 +1866,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a cell to read the points one country gave another
 - switch between televote and jury
 - reorder by neighbours, by points received, or alphabetically
-- Play goes down the final scoreboard
 - Motion: Cells fade in row by row; reordering slides every row and column to its new place.
-- Sound: A whoosh on each reorder; a pop on hover pitched by points; a tick per finalist while playing. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each reorder; a pop on hover pitched by points. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1948,9 +1923,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a strand to read one country's route
 - hover a block to count its countries
 - the button recolours strands by where they ended
-- Play lights each 2000 group in turn
 - Motion: The strands flow from 2000 to 2024 once, left to right, when the chart comes into view.
-- Sound: A whoosh as the strands flow; a pop on hover pitched by source; a chime on recolour; a tick per group while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by source; a chime on recolour. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2005,7 +1979,7 @@ Live: /charts/alluvial · Manifest: /charts/alluvial.json · Tags: switching, ca
 - hover a team to light every final it played
 - Play replays the finals from 1930
 - Motion: The arcs draw themselves in the order the finals were played; the team circles pop up along the line.
-- Sound: A pop per arc on hover, lower for South American winners; a pop per final while playing. (sound is off until the viewer turns it on)
+- Sound: A pop per arc on hover, lower for South American winners. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2059,9 +2033,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a ribbon to read a country's share
 - hover a crop or a country to light its links
-- Play steps through the crops
 - Motion: The ribbons draw across from the crops to the growers one after another.
-- Sound: A whoosh as the ribbons cross; a pop on hover pitched by crop; a tick per crop while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by crop. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2113,9 +2086,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a ribbon to read a flow and its reverse
 - hover an arc to light that group's flows
-- Play visits each group
 - Motion: The arcs grow into the ring, then the ribbons fade in group by group.
-- Sound: A chime as the ribbons arrive; a pop pitched by birth group on hover; a tick per group while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by birth group on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2164,9 +2136,8 @@ Live: /charts/chord · Manifest: /charts/chord.json · Tags: migration, flows, n
 ## Interactions, motion, sound
 - hover or tap a class to light what it imports and what imports it
 - hover a package to light its links
-- Play visits each package
 - Motion: The bundles fade in package by package around the ring.
-- Sound: A whoosh as the bundles appear; a pop on hover pitched by package; a tick per package while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by package. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2218,9 +2189,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a decade to read births, deaths and the net change
-- Play steps through the decades and plays births and deaths as two notes
 - Motion: Births grow up from the line and deaths grow down, decade by decade; then the net line appears.
-- Sound: A whoosh as the bars grow; a pop on hover; two notes per decade while playing, births then deaths. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2249,6 +2219,7 @@ Live: /charts/flow-bars · Manifest: /charts/flow-bars.json · Tags: in and out,
 - Free (MIT): install with `npx chartreuse add force-network`, or registry item `/r/force-network.json`
 - Example: **DR Congo touches nine neighbours, more than any other African country** (African countries joined by a shared land border; circle area is population, 2024)
 - How to read it: Each circle is a country, sized by population; a line means the two share a land border, and dashed rings mark islands with none.
+- Interactive: drag
 - Phone: Not recommended for mobile (5 labels are cut off at the drawing's edge) · Video formats: none passed; closest 16:9
 
 ## Use it when
@@ -2274,9 +2245,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - drag a country and the network follows, then settles
 - hover or tap a country to light its neighbours
-- Play visits each subregion
 - Motion: The countries start bunched together and the forces open them out into a loose map of the continent once; dragging reheats it.
-- Sound: A whoosh as the network opens; a pop when you pick a country up and a plink when you drop it; a tick per region while playing. (sound is off until the viewer turns it on)
+- Sound: A pop when you pick a country up and a plink when you drop it. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2334,7 +2304,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a planet to read its size, sunlight and year
 - Play walks down the stages
 - Motion: The stages pour in one under the other, each narrower than the last; the ten survivors pop out at the bottom.
-- Sound: A tick per stage as it fills; a chime when the last planet appears; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2383,9 +2353,8 @@ Live: /charts/funnel · Manifest: /charts/funnel.json · Tags: drop-off, convers
 ## Interactions, motion, sound
 - hover or tap a module to read what it uses and what uses it
 - hover a curve to read one dependency
-- Play visits each axis
 - Motion: The modules pop onto their axes from the centre out, then each dependency draws itself across.
-- Sound: A chime as the plot builds; a pop on hover pitched by axis; a tick per axis while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by axis. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2442,7 +2411,7 @@ Live: /charts/hive-plot · Manifest: /charts/hive-plot.json · Tags: network, de
 - hover or tap a station to read the match
 - Play steps through the matches in date order
 - Motion: The lines are laid like track from the first round to the final, and the stations appear round by round.
-- Sound: A soft pop on hover, pitched by team; a chime when the final's station opens; a tick per match while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by team. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2496,10 +2465,9 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a dot, a route or a legend entry to light that route
-- Play steps through the six routes
 - the button pauses or restarts the flow
 - Motion: The dots pop in, then drift slowly and steadily along their routes, changing colour where sunlight becomes heat. Reduced motion shows one still moment.
-- Sound: A whoosh as the flow starts; a pop on hover; a tick per route while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2552,9 +2520,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a pipe, a drip or the smoke to read its tonnes and share
-- Play runs the pipe for each region in turn
 - Motion: The flow fills the pipe, the drain and chimney extend, and the puddle spreads; then the leak drips and the smoke rises slowly. The pipe reshapes for each region.
-- Sound: A whoosh as the pipe fills; a pop on hover; a tick per region while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2605,9 +2572,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a channel to read its emissions and share
-- Play follows each channel out to sea
 - Motion: The water arrives from upstream and fills the delta left to right; afterwards a faint current keeps drifting downstream.
-- Sound: A whoosh when the water reaches the sea; a soft pop on hover; a tick per channel while playing. (sound is off until the viewer turns it on)
+- Sound: A whoosh when the water reaches the sea; a soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2660,9 +2626,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a ribbon to read its terawatt-hours and share of the world
 - hover a bar to light every ribbon through it
-- Play follows one country's electricity to fossil or low-carbon
 - Motion: The ribbons pour in from left to right when the chart comes into view; the bars of each stage appear as the flow reaches them.
-- Sound: A soft whoosh as the flow pours in; a pop pitched by source on hover; a tick per country while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by source on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2715,9 +2680,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap an arrow to read the chance and the count
 - hover a state to light where it leads
-- Play steps through each state's tomorrow
 - Motion: The states pop up, then each arrow draws itself from today to tomorrow.
-- Sound: A chime as the diagram builds; a pop on hover pitched by the next state; a tick per state while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by the next state. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2769,9 +2733,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a country to read its population and shares
 - hover or tap a continent's ring for its total
-- Play steps through the continents
 - Motion: Continents open like bubbles one after another, then their countries pop in, biggest first.
-- Sound: A pop as each continent opens, pitched by continent; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2800,6 +2763,7 @@ Live: /charts/circle-packing · Manifest: /charts/circle-packing.json · Tags: c
 - Free (MIT): install with `npx chartreuse add collapsible-tree`, or registry item `/r/collapsible-tree.json`
 - Example: **Medicine and physics have honoured the most Nobel laureates; economics, added in 1969, the fewest** (Every Nobel Prize laureate, 1901 to 2026, by prize and decade; 1,036 awards to people and organisations)
 - How to read it: Each prize branches into decades and each decade into its laureates; click a prize or a decade to open or close it, and the number beside it counts its laureates.
+- Interactive: expand
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: none passed; closest 9:16
 
 ## Use it when
@@ -2821,9 +2785,8 @@ Live: /charts/circle-packing · Manifest: /charts/circle-packing.json · Tags: c
 ## Interactions, motion, sound
 - click a prize or a decade to open or close it
 - hover or tap any node to read it
-- Play opens each prize in turn
 - Motion: Branches slide out from the node you click and fold back into it when closed; the page grows to fit.
-- Sound: A chime when a branch opens and a tick when it closes; a pop on hover pitched by prize. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by prize. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2877,7 +2840,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a join to read who merges there and how far apart they are
 - Play cuts the tree into 2 to 6 groups
 - Motion: Branches grow from the cities back towards the root, in the order the clustering merged them.
-- Sound: Soft ticks as the tree grows; a pop on hover, warmer cities higher; a tick per cut while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, warmer cities higher. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2906,6 +2869,7 @@ Live: /charts/dendrogram · Manifest: /charts/dendrogram.json · Tags: dendrogra
 - Free (MIT): install with `npx chartreuse add icicle`, or registry item `/r/icicle.json`
 - Example: **China alone makes a third of the world's electricity, most of it from coal** (Electricity generation by continent, biggest countries and source, 2024, TWh)
 - How to read it: Read left to right from the world to continents, countries and sources; each box's height is its electricity. Tap a box to zoom into it.
+- Interactive: zoom
 - Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: 16:9 (best 9:16)
 
 ## Use it when
@@ -2929,9 +2893,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a box to read its TWh and shares
 - tap a box to zoom into it; tap it again to step back out
-- Play visits each continent, then the world
 - Motion: Columns slide in from the left one level at a time; zooming stretches the chosen box to the full height.
-- Sound: A tick as each level slides in, a whoosh on each zoom, a pop on hover pitched by source. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each zoom; a pop on hover pitched by source. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2960,6 +2923,7 @@ Live: /charts/icicle · Manifest: /charts/icicle.json · Tags: icicle, partition
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add indented-tree`, or registry item `/api/r/indented-tree.json`
 - Example: **Two in five mammal species are rodents, and more than one in five is a bat** (6,791 living mammal species by order and family; bars count species)
 - How to read it: Each row is an order of mammals with its species count; click an order to open its families, indented beneath it.
+- Interactive: expand
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
@@ -2982,9 +2946,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - click an order to open or close its families
 - hover or tap a row to read its count and share
-- Play opens the six biggest orders in turn
 - Motion: Bars grow from the left on arrival; opening an order slides its families out from under it.
-- Sound: A whoosh on arrival; a chime when an order opens and a tick when it closes; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3035,9 +2998,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a tile to read its GDP and its share of the world and of its continent
-- Play steps through the continents
 - Motion: Continent boxes appear one by one, then their countries pour into them from the top, biggest first.
-- Sound: A tick as each continent box appears; a soft pop on hover, pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3088,9 +3050,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a box to read its full name and count
-- Play steps through the agencies, busiest first
 - Motion: The connectors draw down from the department, then each agency's box drops out of it into place and its bar fills.
-- Sound: A pop as each box lands, rising with the order; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3143,9 +3104,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a genus to read its species count and an example
 - hover a family's dot or band to light its genera
-- Play steps through the families, biggest first
 - Motion: Branches unfurl from the centre outwards, sweeping clockwise, then the genus names fade in around the rim.
-- Sound: A whoosh as the branches unfurl and a chime when the rim fills in; a pop on hover, pitched by suborder. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by suborder. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3174,6 +3134,7 @@ Live: /charts/radial-tree · Manifest: /charts/radial-tree.json · Tags: radial 
 - Free (MIT): install with `npx chartreuse add sunburst`, or registry item `/r/sunburst.json`
 - Example: **Five countries hold more than half of the world's forests** (Forest area by continent and country, 2025, square kilometres)
 - How to read it: The inner ring splits the world's forest by continent and the outer ring by country, each angle its share; tap a continent to zoom in.
+- Interactive: zoom
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 9:16)
 
 ## Use it when
@@ -3197,9 +3158,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap an arc to read its forest area and shares
 - tap a continent to zoom; tap the centre to zoom out
-- Play visits each continent, then the world
 - Motion: The rings sweep open clockwise, continents first; zooming spreads the chosen continent around the full circle.
-- Sound: A tick as each ring opens, a whoosh on each zoom, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each zoom; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3228,6 +3188,7 @@ Live: /charts/sunburst · Manifest: /charts/sunburst.json · Tags: sunburst, rad
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add zoomable-pack`, or registry item `/api/r/zoomable-pack.json`
 - Example: **China emits more CO2 than Europe and the Americas combined** (CO2 emissions from fossil fuels and industry by country, grouped by continent, 2023; circle area is emissions in million tonnes)
 - How to read it: Each big circle is a continent and the circles inside are its countries, sized by emissions; click a continent to zoom in, click outside to zoom out.
+- Interactive: zoom
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -3250,9 +3211,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - click a continent to zoom in; click outside to zoom out
 - hover or tap any circle to read its emissions and share
-- Play visits each continent, then the world
 - Motion: Continents open first, then their countries pop in; zooming flies smoothly between views.
-- Sound: A chime when the pack settles; a whoosh on every zoom; a pop on hover pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A whoosh on every zoom; a pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3304,9 +3264,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a country to read both values and its cell
 - hover a key square to show only that cell's countries
-- Play steps through the corners of the key
 - Motion: The income ink lands first, then the carbon ink mixes in.
-- Sound: A chime as the second ink mixes in; a pop on hover, pitched by cell. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by cell. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3362,7 +3321,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - switch between sizing by energy and by magnitude
 - Play steps through the year by date
 - Motion: Small quakes pop in first; the giant lands last.
-- Sound: A pop on hover, pitched by magnitude; a whoosh when the sizing changes. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by magnitude; a whoosh when the sizing changes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3414,9 +3373,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a country to read its harvest and share
 - switch between sizing by coffee and by land area
-- Play steps through the growers
 - Motion: Shapes grow up from their shelves, biggest grower first, and morph in size when the measure changes.
-- Sound: A whoosh when the measure changes; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh when the measure changes; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3466,9 +3424,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a circle to read the country's solar output and share
-- Play steps through the ten biggest producers
 - Motion: The map fades as each country swells from its own centre into a circle and nudges its neighbours aside.
-- Sound: A pop on hover, pitched by rank; a whoosh as the circles grow. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3516,9 +3473,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a country to read its emissions and light its dots
-- Play lights the six biggest emitters
 - Motion: Dots rain onto the map a few at a time.
-- Sound: A pop on hover; a whoosh as the dots fall. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3572,9 +3528,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a dot to read the place, magnitude, date and depth
-- Play steps through the months
 - Motion: The strokes grow along the field from their seeds over about two seconds, then the quakes appear, smallest first.
-- Sound: A whoosh as the strokes grow, a chime when the last quake appears, a tick per month while playing. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3627,9 +3582,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap an arc to read the route and its seats
-- Play steps through the routes, busiest first
 - Motion: Each route is flown once, drawn from one airport to the other, busiest first.
-- Sound: A pop on hover, higher for domestic routes; a whoosh as the routes draw. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for domestic routes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3679,9 +3633,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a band to read its count and light its quakes on the map
-- Play steps through the six busiest bands
 - Motion: Quakes land on the map, then the strip's bars grow out from the map edge.
-- Sound: The bands are played as notes from south to north as the bars grow; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3708,6 +3661,7 @@ Live: /charts/latitude-strip · Manifest: /charts/latitude-strip.json · Tags: l
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add map-year-slider`, or registry item `/api/r/map-year-slider.json`
 - Example: **Countries where one adult in five is obese rose from 17 to 122 since 1990** (Share of adults (18+) with obesity, BMI 30 or more, by country, 1990–2022, %)
 - How to read it: Darker countries have more adults with obesity; press Play to watch the shades deepen from 1990 to 2022.
+- Interactive: slider
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
@@ -3732,7 +3686,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play or drag the scrubber to move through the years
 - hover or tap a country to read the share this year and in 1990
 - Motion: On arrival the map runs once from 1990 to 2022; the key's bars grow and shrink with each band's count.
-- Sound: A tick for each year; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3761,6 +3715,7 @@ Live: /charts/map-year-slider · Manifest: /charts/map-year-slider.json · Tags:
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add particle-portrait`, or registry item `/api/r/particle-portrait.json`
 - Example: **Draw the world with one dot per five million people and Asia takes three dots in five** (World population by country, 2023; each particle is five million people, placed inside its country)
 - How to read it: Each dot is five million people inside their country, coloured by continent; press Continents and the dots regroup into one pile each.
+- Interactive: regroup
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
@@ -3784,9 +3739,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a dot to read its country
 - Map and Continents regroup the particles
-- Play lights one continent at a time
 - Motion: The particles drift in from a loose cloud and settle into their countries; switching view sends them flying to their continent's pile and back.
-- Sound: A whoosh as the particles move, a pop on hover pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3836,7 +3790,7 @@ Live: /charts/particle-portrait · Manifest: /charts/particle-portrait.json · T
 - hover or tap a track to read the storm, its peak and its dates
 - Play draws the storms one at a time in the order they formed
 - Motion: The season replays: each storm is drawn on in the order it formed, then the category 5 peaks appear.
-- Sound: A whoosh as the season draws; a chime for each category 5 storm while playing. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3891,9 +3845,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a ring to read the quake
 - Turn over flips the card to its key
-- Play walks through the seven days
 - Motion: Rings are drawn on day by day like ink on a card; Turn over flips the postcard on its vertical axis.
-- Sound: A pop on hover pitched by magnitude, a whoosh when the card turns, a tick per day. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by magnitude; a whoosh when the card turns. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3946,9 +3899,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a country to read all four years; it is ringed on every map
-- Play steps through the years
 - Motion: Each year inks in after the one before, like pages turning.
-- Sound: A tick as each year lands; a pop on hover, pitched by year. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by year. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3999,9 +3951,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a spike to read the city, its population and its change
-- Play steps through the twenty biggest cities
 - Motion: Spikes rise from west to east across the country.
-- Sound: A pop on hover, higher for growing cities. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for growing cities. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4030,6 +3981,7 @@ Live: /charts/spike-map · Manifest: /charts/spike-map.json · Tags: spike map, 
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add spinning-globe`, or registry item `/api/r/spinning-globe.json`
 - Example: **Almost every country was warmer than normal in 2024; half by more than 1 °C** (Average surface temperature in 2024 against each country's 1991–2020 average, °C)
 - How to read it: Deeper shades were further above their usual temperature in 2024; the second ink marks the three countries that were cooler.
+- Interactive: drag
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 
 ## Use it when
@@ -4053,9 +4005,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - drag to turn the globe
 - hover or tap a country to read its anomaly
 - hover a key row to show only that band
-- Play turns to each of the six warmest countries
 - Motion: The globe turns slowly on its own until dragged; colour spreads from the warmest countries outward.
-- Sound: A tick when grabbed; a pop on hover, pitched by band. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4105,9 +4056,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a state or its dot to read the change; the two light together
-- Play steps through the states from fastest growth to steepest fall
 - Motion: States fill from fastest growth to steepest decline while the dots slide out from zero to their places.
-- Sound: A soft pop on hover; a whoosh as the map fills. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4157,9 +4107,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a hexagon to read the state's gain or loss
 - switch between per 1,000 residents and number of people
-- Play steps from the biggest gain to the biggest loss
 - Motion: Hexagons flip up one by one, the biggest movers first.
-- Sound: A pop on hover, higher for gains; a chime when the measure changes. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for gains; a chime when the measure changes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4213,9 +4162,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a dot to read a country's score
 - hover an H or L to read the high or low
-- Play visits the highs, then the lows
 - Motion: The isobars trace themselves across the map like a forecast being drawn, then the highs and lows drop into place.
-- Sound: A soft pop as each H and L lands and on hover; a tick per marker while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4267,9 +4215,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a country to read its share
 - hover a key swatch to show only that band
-- Play walks down from the greenest band
 - Motion: Ink soaks into the map greenest grids first, as if poured from the top band down.
-- Sound: A soft pop on hover, pitched by band; a whoosh as the ink lands. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4323,9 +4270,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a square to read the country's median age
 - hover a key swatch to show only that band
-- Play steps from youngest to oldest band
 - Motion: Each square flies from its country's real position to its seat on the grid.
-- Sound: A pop on hover, pitched by band; a whoosh as the grid forms. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4380,7 +4326,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play steps through the years
 - hover a pan for its share
 - Motion: The beam swings to its tilt with a springy overshoot whenever the year or place changes, the way a real scale settles.
-- Sound: A whoosh as the scale first swings, a tick for each year while playing, a chime on a new place. (sound is off until the viewer turns it on)
+- Sound: A chime on a new place. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4433,7 +4379,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the year buttons swap the ring between 1961 and 2024
 - Play steps between the two years
 - Motion: The ring sweeps round, then the poultry slice slides out; switching years morphs the slices in place.
-- Sound: A pop as the slice slides out, a chime on the year buttons, a whoosh while playing. (sound is off until the viewer turns it on)
+- Sound: A chime on the year buttons. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4488,7 +4434,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - tap a decade's column to refill the 100 figures for it; All years returns
 - Play steps through the decades
 - Motion: All 100 figures appear grey, then the women's share fills in one figure at a time while the number counts up.
-- Sound: A rising pop as each filled figure lights; a tick per decade while playing; a chime on All years. (sound is off until the viewer turns it on)
+- Sound: A chime on All years. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4539,9 +4485,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a figure or a row to read the counts and share
-- Play steps through the prizes
 - Motion: Figures stamp in along each row, women first, like type set by hand.
-- Sound: A pop as each row's first woman appears, pitched by row; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4593,9 +4538,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a territory to read its share
-- Play tours the realms from the largest to the smallest
 - Motion: Each territory spreads out from its capital in turn, largest first, like a kingdom claiming land.
-- Sound: A soft pop as each realm claims its land and on hover, pitched by rank; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4626,6 +4570,7 @@ Live: /charts/kingdom-map · Manifest: /charts/kingdom-map.json · Tags: fantasy
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add magnet-clusters`, or registry item `/api/r/magnet-clusters.json`
 - Example: **Most countries are high-income, but three in four people live in middle-income ones** (Countries by World Bank income group; dot area is population, 2025)
 - How to read it: Each dot is one country, pulled to the magnet for its income group; switch to one dot per country to count countries instead of people.
+- Interactive: regroup
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -4651,9 +4596,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - switch between dot size by people and one dot per country
 - hover or tap a dot to read the country
 - hover a group's label for its totals
-- Play lights one group at a time
 - Motion: Dots start scattered like iron filings, then a force simulation pulls each to its magnet; switching the sizing makes the clusters swell or shrink and repack.
-- Sound: A whoosh as the magnets switch on, a chime when the clusters settle, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh as the magnets switch on; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, drag, size, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
@@ -4709,9 +4653,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a block to read its TWh and both shares
 - hover a source in the key to light it in every continent
-- Play steps through the continents
 - Motion: Columns fill from the bottom one after another, Asia first, so the width difference registers before the mix.
-- Sound: A tick as each column starts to fill; a soft pop on hover, pitched by source. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by source. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4740,6 +4683,7 @@ Live: /charts/marimekko · Manifest: /charts/marimekko.json · Tags: marimekko, 
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add nested-squares`, or registry item `/api/r/nested-squares.json`
 - Example: **Only 2.5% of Earth's water is fresh, and rivers hold 0.0002% of it all** (Where Earth's water is, cubic kilometres; each square's area is its volume)
 - How to read it: Each square sits inside the one before it, its area its share of that square; step down the ladder to zoom in, since rivers are too small to see from the top.
+- Interactive: zoom
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -4765,7 +4709,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - tap a step on the ladder, or a square, to zoom to it
 - Play zooms down the chain from all water to rivers
 - Motion: Squares unfold from the corner largest first; each step zooms smoothly so the next square grows to fill the frame.
-- Sound: A rising pop as each square unfolds; a whoosh for each zoom. (sound is off until the viewer turns it on)
+- Sound: A whoosh for each zoom. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4818,9 +4762,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a seat to read its party's seats and vote share
 - the buttons switch between seats won and seats in proportion to votes
-- Play steps between the two
 - Motion: Seats fill the chamber from left to right like members filing in; switching modes ripples the new colours across the benches.
-- Sound: A tick as each party's block starts filling, a chime when the chamber is full, a whoosh on the switch. (sound is off until the viewer turns it on)
+- Sound: A whoosh on the switch. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4874,7 +4817,7 @@ Live: /charts/parliament · Manifest: /charts/parliament.json · Tags: parliamen
 - Play fills the bins decade by decade
 - Drop again replays the simulation
 - Motion: A Matter.js simulation drops the balls in award order, so the year counter runs from 1901 as the piles grow; the balls bounce a few times, settle and the engine stops.
-- Sound: A soft plink every forty balls as they fall, a chime when the piles settle, a pop on hover pitched by prize. (sound is off until the viewer turns it on)
+- Sound: A soft plink now and then as balls fall, a chime when the piles settle, a pop on hover pitched by prize. Quiet while it starts; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, restitution, friction, drag, size, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
@@ -4929,10 +4872,9 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a block or a name to read the count and share
 - hover a small bar for that year's world total
-- Play lights one country at a time
-- Drop again replays the pile
+- Drop again replays the pile; Clean up squares every block away in its own tray
 - Motion: A Matter.js simulation drops a block every few frames into each tray; small piles finish quickly while the US pile keeps growing, then everything settles where the resting frame shows it.
-- Sound: A soft plink as blocks land, a chime when the piles settle, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A soft plink now and then as blocks land, a chime when the piles settle, a pop on hover. Quiet while it starts; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, restitution, friction, drag, size, count, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
@@ -4980,9 +4922,8 @@ Live: /charts/pile-up · Manifest: /charts/pile-up.json · Tags: physics, Matter
 
 ## Interactions, motion, sound
 - hover or tap a year's bar to read it; tap to turn the ring to that year
-- Play steps through the years and the ring follows
 - Motion: The ring sweeps from empty to the latest share while the number counts up; year bars rise in a row beside it.
-- Sound: A chime when the ring lands; a tick per year while playing; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5030,9 +4971,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a line to read its amount and share
-- Play steps down the receipt line by line
 - Motion: The receipt prints like a till: each line appears in turn with its bar, then the total counts up.
-- Sound: A till tick per printed line and a chime on the total; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5061,6 +5001,7 @@ Live: /charts/receipt · Manifest: /charts/receipt.json · Tags: receipt, itemis
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add reveal-wipe`, or registry item `/api/r/reveal-wipe.json`
 - Example: **Only 9% of the world's plastic waste is recycled** (What happened to the world's plastic waste in 2019, % of 353 million tonnes)
 - How to read it: Drag the curtain to the right, or press Reveal, to uncover how the world's plastic waste ends up.
+- Interactive: drag
 - Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: none passed; closest 9:16
 
 ## Use it when
@@ -5085,7 +5026,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Reveal wipes it for you; Close pulls it back
 - hover or tap a part of the bar to read its tonnes
 - Motion: A striped curtain slides off the bar from left to right; each share counts up as it is uncovered.
-- Sound: A whoosh as the curtain moves and a chime when the recycled share appears. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5137,7 +5078,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a jar to read its share and its 2014 starting point
 - Play pours the jars year by year from 2014
 - Motion: When the chart comes into view grains rain into every jar, bottom rows first, while the level and the number count up; each Play step pours in new grains or sifts the top ones away.
-- Sound: A whoosh as the sand pours in, a tick for each year while playing, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, size, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
@@ -5189,9 +5130,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a bar to read the count and the share
 - the Count and % buttons rescale the same bars
-- Play steps between the two views
 - Motion: Bars grow on entry; switching views slides every bar and counts its label to the new value, so the eye tracks one bar across both views.
-- Sound: A whoosh on each switch, a tick as the bars start, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each switch; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5243,9 +5183,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a column to read the counts and the rate
 - Everyone, Women and girls, and Men and boys rebuild the columns for that group
-- Play steps through the classes
 - Motion: The survivors' share rises from the bottom class by class; switching groups slides the columns to their new widths and heights.
-- Sound: A tick as each class rises, a chime on the group buttons, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime on the group buttons; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5295,9 +5234,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a part to read its tonnes and share
-- Play steps through the fates
 - Motion: The parts fill the bar from left to right one after another, so the small recycled sliver arrives last.
-- Sound: A tick as each part starts to fill; a soft pop on hover, pitched by part. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by part. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5326,6 +5264,7 @@ Live: /charts/stacked-100 · Manifest: /charts/stacked-100.json · Tags: part to
 - Free (MIT): install with `npx chartreuse add stacked-bars`, or registry item `/r/stacked-bars.json`
 - Example: **The US and China tied on gold at Paris 2024, but the US won 35 more medals** (Paris 2024 Olympic medals, top 12 nations by golds, count of medals)
 - How to read it: Each bar is one nation's medals stacked gold, silver, bronze; switch to % to compare the mix rather than the haul.
+- Interactive: filter
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -5351,9 +5290,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a segment to read the medal count and its share of the nation's haul
 - Gold, Silver and Bronze buttons switch each medal on or off and restack the bars
 - the % button rescales every bar to 100%
-- Play steps through the nations
 - Motion: Gold segments grow first, then silver, then bronze; toggles and the % switch restack the bars smoothly.
-- Sound: A tick as each medal layer starts; a chime on toggles, a whoosh on the % switch, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime on toggles; a whoosh on the % switch; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5406,9 +5344,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a tile to read its emissions and share
 - hover or tap a continent in the key to light its tiles
-- Play steps through the continents
 - Motion: Tiles grow out from their corners, biggest first, so the giants land before the long tail.
-- Sound: A tick as the first few giants land; a soft pop on hover, pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5437,6 +5374,7 @@ Live: /charts/treemap · Manifest: /charts/treemap.json · Tags: part to whole, 
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add unit-dots`, or registry item `/api/r/unit-dots.json`
 - Example: **Earth had 99 magnitude 6 earthquakes in 2024, and ten reached magnitude 7** (Every earthquake of magnitude 6 or more worldwide, 2024; dot size grows with magnitude)
 - How to read it: Each dot is one earthquake; the buttons regroup the same dots by magnitude, depth or season.
+- Interactive: regroup
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -5463,7 +5401,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the Magnitude, Depth and Season buttons regroup the dots
 - Play steps through the three groupings
 - Motion: Dots burst out of one tight cluster and settle into groups with a force layout; each regroup sends them flowing to their new cluster.
-- Sound: A whoosh on each regroup, a chime when the dots first settle, a soft pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each regroup; a soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5515,9 +5453,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a cell to read its calories and share
 - hover a group in the key to light it
-- Play steps through the food groups
 - Motion: Cells bloom out of their own centres one food group at a time, then the labels settle in.
-- Sound: A pop as each food group blooms, pitched by group; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5569,9 +5506,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a square or a key row to light that continent
-- Play steps through the continents
 - Motion: The squares pop into the grid as a wave, one continent after another, while the counts beside them tick up.
-- Sound: A tick as each continent starts filling; a soft pop on hover, pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5624,9 +5560,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a bubble to read all three measures
 - hover a continent in the key to light its countries
-- Play steps through the continents
 - Motion: Bubbles pop up from nothing, biggest first, with a small overshoot; the biggest names fade in after.
-- Sound: A chime once the bubbles settle; a pop on hover pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5655,6 +5590,7 @@ Live: /charts/bubble · Manifest: /charts/bubble.json · Tags: bubble, gapminder
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add chernoff-faces`, or registry item `/api/r/chernoff-faces.json`
 - Example: **Costa Rica smiles almost as wide as Finland on half the income** (Happiness (0–10 life evaluation), life expectancy and GDP per person (PPP) for 12 countries)
 - How to read it: Each face is one country: a wider smile is a higher happiness score, bigger eyes a longer life expectancy and a wider face a higher GDP per person (log scale).
+- Interactive: sort
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
@@ -5681,9 +5617,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - sort the faces by happiness, life expectancy or income
 - hover or tap a face for its three numbers
-- Play visits each face in the current order
 - Motion: The faces start straight-faced and their smiles or frowns arrive one by one; sorting slides the faces to their new places.
-- Sound: A chime as the expressions arrive, a whoosh when re-sorting, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh when re-sorting; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5738,7 +5673,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play walks the path year by year
 - Hear the warming plays the temperature series as notes
 - Motion: The path draws itself year by year from 1959, so the climb happens in time, not all at once.
-- Sound: A pop on hover, higher for later years; a tick per year while playing; the button sonifies the warming. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for later years; the button sonifies the warming. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5794,9 +5729,8 @@ Live: /charts/connected-scatter · Manifest: /charts/connected-scatter.json · T
 ## Interactions, motion, sound
 - hover or tap a star to read its name and magnitude
 - hover a figure's line to read the constellation
-- Play visits each constellation in turn
 - Motion: Stars come out brightest first, as at dusk; then the figures are drawn and the hexagon appears; the brightest stars twinkle quietly.
-- Sound: A soft pop as the brightest stars appear and on hover, pitched by brightness; a chime when the hexagon closes. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by brightness. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5852,9 +5786,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a square to read r and open that pair's scatter
-- Play visits the five strongest pairs and the weakest
 - Motion: Squares pop in from the corner outward along the diagonals.
-- Sound: A chime when the grid settles; a pop on hover, higher for stronger links. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for stronger links. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5902,9 +5835,8 @@ Live: /charts/correlation-heatmap · Manifest: /charts/correlation-heatmap.json 
 ## Interactions, motion, sound
 - hover or tap a dot to read which of the three a country belongs to
 - hover a set's name to light its members
-- Play steps through the five regions and lists their members
 - Motion: The three circles open one after another, then the countries drop into place.
-- Sound: A pop as each circle opens; a pop on hover, higher for countries in more sets. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for countries in more sets. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5958,9 +5890,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a creature to read its numbers; it wiggles
-- Play visits each world from the Sun outwards
 - Motion: The creatures hop in one by one from Mercury outwards and their fur fluffs up; now and then one quietly blinks.
-- Sound: A pop as each creature lands and on hover, pitched by its order from the Sun. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by its order from the Sun. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6014,7 +5945,7 @@ Live: /charts/glyph-creatures · Manifest: /charts/glyph-creatures.json · Tags:
 - hover a ring to read that quake
 - Play builds up the year month by month
 - Motion: Hexagons grow in a sweep from west to east; the five rings then close in on the strongest quakes.
-- Sound: A whoosh for the sweep and a chime for the rings; a pop on hover, higher for busier hexagons; a tick per month while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for busier hexagons. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6065,9 +5996,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a dot or a name to read both heights and the gap
-- Play steps from the tallest country to the shortest
 - Motion: Dots pop in one by one and their names fade in after; leader lines appear last, only where a name had to move away from its dot.
-- Sound: A chime once every name is placed; a pop on hover pitched by the size of the gap. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by the size of the gap. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6096,6 +6026,7 @@ Live: /charts/labelled-scatter · Manifest: /charts/labelled-scatter.json · Tag
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add legend-filter-scatter`, or registry item `/api/r/legend-filter-scatter.json`
 - Example: **Transits catch planets that race round their stars in days; radial velocity reaches slower giants** (3,052 confirmed exoplanets with a measured mass: orbital period (days) and mass (Earths), by discovery method)
 - How to read it: Each dot is a planet: further right takes longer to orbit, higher is heavier; switch methods off and on with the chips under the chart.
+- Interactive: filter
 - Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 9:16 (best 9:16)
 
 ## Use it when
@@ -6117,7 +6048,7 @@ Live: /charts/labelled-scatter · Manifest: /charts/labelled-scatter.json · Tag
 - hover or tap a dot to read the planet
 - Play shows one method at a time
 - Motion: Methods arrive one after another, the crowded transit cloud first and the rare imaging finds last; filtered dots shrink away and grow back.
-- Sound: A pop per method as it arrives and on every chip; a pop on hover pitched by method. (sound is off until the viewer turns it on)
+- Sound: A pop on every chip; a pop on hover pitched by method. Quiet while it draws; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6167,10 +6098,9 @@ Live: /charts/legend-filter-scatter · Manifest: /charts/legend-filter-scatter.j
 
 ## Interactions, motion, sound
 - hover or tap a planet or its row to read its orbit, size, year and sunlight
-- Play visits the planets from the inside out
 - Pause orbits stops the motion
 - Motion: The orbits ring out from the star, then the planets circle it at their true relative speeds: b's 1.5-day year takes four seconds, h's 18.8-day year almost fifty.
-- Sound: A chime when the last orbit is drawn and when the orbits pause or play; a soft pop on hover, pitched by planet. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by planet. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6199,6 +6129,7 @@ Live: /charts/orbit-system · Manifest: /charts/orbit-system.json · Tags: orbit
 - Free (MIT): install with `npx chartreuse add parallel-coordinates`, or registry item `/r/parallel-coordinates.json`
 - Example: **The giants top almost every axis, but Earth is the densest world** (Nine measures for the eight planets and Pluto; each axis runs from the smallest value at the bottom to the largest at the top)
 - How to read it: Each line is one world crossing nine axes; lines that stay high are big on everything, and a line that dips stands out on that measure.
+- Interactive: filter
 - Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: none passed; closest 9:16
 
 ## Use it when
@@ -6228,9 +6159,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a line or a name to read that world
 - drag up or down on any axis to brush a range; brush several axes to combine filters
-- Play steps out from the Sun
 - Motion: Each world's line draws itself from left to right, one after another, nearest the Sun first.
-- Sound: A whoosh as the lines draw; a pop on hover pitched by group; a tick when a brush ends. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by group. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6281,9 +6211,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a dot to read the country
 - hover a corner's name to light its countries
-- Play visits the four corners
 - Motion: All dots start on the crosshair and spring out to their corners, so the split is the first thing you see.
-- Sound: A whoosh as the dots spread; a pop on hover pitched by corner; a tick per corner while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by corner. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6340,9 +6269,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover a country in the list to bring its shape forward; click to pin it
 - hover or tap a corner to read the share against the world
-- Play steps through the countries
 - Motion: Each country's shape unfolds from the centre in turn, with a small overshoot, like a flower opening.
-- Sound: A pop as each shape opens; a chime when you pin one. (sound is off until the viewer turns it on)
+- Sound: A chime when you pin one. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6394,9 +6322,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a dot to read the country, its CO2 and its GDP
 - hover a continent in the key to light only its countries
-- Play steps through the continents
 - Motion: Dots rise from the floor to their places, poorest first, so the upward slope draws itself; the callout labels fade in last.
-- Sound: A whoosh as the dots rise; a pop on hover pitched by continent; a tick on each key item. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6449,9 +6376,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a dot to read it and ring the same country in every panel
-- Play follows six countries through the matrix
 - Motion: The panels fade in one after another, top left to bottom right.
-- Sound: A whoosh as the panels appear; a pop on hover pitched by row. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by row. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6503,9 +6429,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a dot to read its gap to the trend
 - Show gaps to the trend draws every residual
-- Play visits the four furthest above and below
 - Motion: Dots fade in, then the trend line draws from left to right and the r value appears.
-- Sound: A chime when r appears; pops on hover, higher above the trend and lower below it. (sound is off until the viewer turns it on)
+- Sound: Pops on hover, higher above the trend and lower below it. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6556,9 +6481,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a column or bar to read that combination
 - hover a method to light every column that includes it
-- Play steps through the combinations
 - Motion: Bars grow up from the matrix one column after another, and the columns' dots fade in with them.
-- Sound: A tick per column as the bars grow; a pop on hover, higher for combinations of more methods. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for combinations of more methods. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6614,7 +6538,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Restart sets them back to zero
 - hover or tap the small chart's points to read a year
 - Motion: A dot pops in for every birth and every death at the real average rate; the small chart draws on once.
-- Sound: A soft high pop for each birth and a lower one for each death, only when sound is on. (sound is off until the viewer turns it on)
+- Sound: Silent while the counters run (Pause stops them); a soft pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6666,9 +6590,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - choose 1 kilogram, 1 tonne or 1,000 tonnes
 - hover or tap a row to read the EPA factor behind it
-- Play walks down the rows
 - Motion: Rows slide in one by one and every number counts up from zero; switching the amount counts them again.
-- Sound: A chime when you switch the amount; a soft pop on hover; a tick per row while playing. (sound is off until the viewer turns it on)
+- Sound: A chime when you switch the amount; a soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6697,6 +6620,7 @@ Live: /charts/everyday-equivalents · Manifest: /charts/everyday-equivalents.jso
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add explorable`, or registry item `/api/r/explorable.json`
 - Example: **At airliner speed, Neptune is more than five centuries away** (Travel time from Earth's orbit to each planet's orbit at a speed you choose, using NASA's mean distances from the Sun)
 - How to read it: Drag the underlined speed left or right (or use the presets); every bar is the time to cover that gap at that speed.
+- Interactive: slider
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -6720,7 +6644,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - press a preset (walk, car, airliner, light)
 - hover or tap a bar to read the distance and time
 - Motion: Bars stretch and shrink live as you drag; a preset glides the speed to its value.
-- Sound: A tick each time a bar crosses into a new unit (hours, days, years), a chime on presets. (sound is off until the viewer turns it on)
+- Sound: A chime on presets. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6775,9 +6699,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - click or tap a comparison in the list to pour it
 - hover the big circle to read its size
-- Play pours each comparison in turn
 - Motion: Dots pour in from the bottom while the counter climbs, so the number is felt before it is read.
-- Sound: A chime when the count is complete; a soft pop on hover; a tick per comparison while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6828,9 +6751,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a row to read the compute and how many times Theseus it is
 - switch between log and linear axes
-- Play steps through the systems in time
 - Motion: Bars grow from the left, oldest first; switching to linear squashes all but the newest to nothing.
-- Sound: The bars are played as rising notes when they grow; a note per system while playing. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6886,7 +6808,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a pile to read its total and share
 - Play steps from 2015 to 2025, adding and removing dots
 - Motion: On arrival the fleet fills year by year from 2015, dots bouncing into place.
-- Sound: A tick for each year while playing; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6936,9 +6858,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a circle to read its volume and ball width
-- Play steps down from all water to the rivers
 - Motion: The balls grow up from the floor one after another, biggest first, then the magnifier focuses on the three smallest.
-- Sound: A rising plink as each ball appears; a soft pop on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6990,9 +6911,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a disc or a label to read the diameter and size against Earth
-- Play adds worlds from smallest to largest
 - Motion: Worlds inflate one by one from the shared ground point, smallest first.
-- Sound: A rising pop as each world appears; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7039,9 +6959,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a square or label to read the source's energy and share
-- Play steps from the smallest source to the largest
 - Motion: Squares unfold from the shared corner, smallest first.
-- Sound: A tick as each square unfolds; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7070,6 +6989,7 @@ Live: /charts/proportional-squares · Manifest: /charts/proportional-squares.jso
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add scale-journey`, or registry item `/api/r/scale-journey.json`
 - Example: **The world's 8.1 billion people would fill about 844,000 Tuvalus** (Population of eight places, from Tuvalu to the whole world, 2024)
 - How to read it: The top line places every stop on a log scale; below, a plain linear scale zooms to the stop you choose, so everything smaller shrinks to a sliver.
+- Interactive: slider, zoom
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
@@ -7096,7 +7016,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover any stop to read its population
 - Play stops at each place in turn
 - Motion: On arrival the view starts zoomed in on Tuvalu and pulls back, smoothly in log space, until the whole world fills it.
-- Sound: A tick as the slider passes each stop; a soft pop on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7125,6 +7045,7 @@ Live: /charts/scale-journey · Manifest: /charts/scale-journey.json · Tags: log
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add scroll-length`, or registry item `/api/r/scroll-length.json`
 - Example: **At 250,000 km a pixel, Earth is a speck 600 pixels from the Sun and Pluto is 23,600 pixels away** (Average distance of each planet (and Pluto) from the Sun, million km; one screen pixel = 250,000 km)
 - How to read it: Scroll down the window: every pixel you pass is 250,000 km, and each planet sits at its true average distance from the Sun.
+- Interactive: scroll
 - Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 9:16 (best 9:16)
 
 ## Use it when
@@ -7148,9 +7069,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - scroll the window to travel; the bar at the top reads your distance
 - Next planet jumps to the next body
 - hover or tap a body to read its distance and size
-- Play flies to each body in turn
 - Motion: Nothing moves on its own except a short nudge on the scroll hint; the reader's scroll is the motion. Jumps glide smoothly, unless reduced motion is on.
-- Sound: A soft pop each time you pass a planet; a whoosh on a jump; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A whoosh on a jump. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7206,9 +7126,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a tower to read its height, floors and year
-- Play walks along the skyline
 - Motion: The towers rise out of the ground one after another, tallest first.
-- Sound: A soft pop as each tower rises and on hover, pitched by rank; a tick per tower while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7257,9 +7176,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a tower to read its count and share
-- Play visits each tower in turn
 - Motion: Cubes drop onto the floor layer by layer, bouncing slightly, while the total counts up.
-- Sound: A soft pop as each tower starts, a chime when the count is complete; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7288,6 +7206,7 @@ Live: /charts/unit-cubes · Manifest: /charts/unit-cubes.json · Tags: unit char
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add zoom-ladder`, or registry item `/api/r/zoom-ladder.json`
 - Example: **From a water molecule to the visible universe is a climb of more than 36 powers of ten** (Lengths of 30 things, from 280 picometres to 870 yottametres, in metres)
 - How to read it: The window zooms so each thing fills it; the ladder on the right lists every rung, smallest at the bottom, with its power of ten.
+- Interactive: zoom
 - Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: 9:16 (best 9:16)
 
 ## Use it when
@@ -7313,7 +7232,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a rung or a circle to read its size
 - Play climbs the whole ladder, zooming at each step
 - Motion: On arrival the view zooms out smoothly from a water molecule to the tallest-known human; every step after that is a continuous logarithmic zoom.
-- Sound: A whoosh when you jump to a rung; a tick per step while playing; a soft pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh when you jump to a rung; a soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7366,9 +7285,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a dot to read the country
-- Play lights one continent at a time
 - Motion: The swarm bursts out from the median line and settles into place, low emitters first.
-- Sound: A whoosh as the swarm spreads; a soft pop on hover, pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7420,9 +7338,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a box for its quartiles
 - hover an outlier to see which country it is
-- Play steps through the continents
 - Motion: Each box opens out from its median, one continent after another; outliers appear last.
-- Sound: A soft pop on hover, pitched by continent; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7451,6 +7368,7 @@ Live: /charts/box-plot · Manifest: /charts/box-plot.json · Tags: quartiles, ou
 - Free (MIT): install with `npx chartreuse add density`, or registry item `/r/density.json`
 - Example: **The typical country's life expectancy rose from 49 years in 1950 to 75 in 2023** (Distribution of countries by life expectancy at birth, years, 1950 and 2023)
 - How to read it: Each curve is high where many countries share a life expectancy; drag the marker to read the share of countries below it in each year.
+- Interactive: slider
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -7474,9 +7392,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - drag the marker, or click the chart, to read the share of countries below any age
 - hover a curve for its median and range
-- Play moves the marker from 40 to 80 years
 - Motion: The 2023 curve slides out of the 1950 shape to its own place, carrying the marker with it.
-- Sound: A whoosh as the curve moves; a tick for each whole year the marker passes. (sound is off until the viewer turns it on)
+- Sound: A settle when the marker reaches the last year. Quiet while it draws, between steps and while you drag the slider; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7505,6 +7422,7 @@ Live: /charts/density · Manifest: /charts/density.json · Tags: distribution, K
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add dice-odds`, or registry item `/api/r/dice-odds.json`
 - Example: **Weldon's 26,306 throws of 12 dice showed 5s and 6s a little more often than fair dice would** (Share of throws by how many of the 12 dice showed a 5 or a 6; Weldon's 1894 experiment against fair-dice odds)
 - How to read it: Each bar is the share of Weldon's throws with that many 5s or 6s; the black line is what fair dice would give; roll your own to add orange dots.
+- Interactive: roll
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
@@ -7526,12 +7444,11 @@ Live: /charts/density · Manifest: /charts/density.json · Tags: distribution, K
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- Roll 12 dice tumbles a throw and adds it to your tally
+- tap the dice or Roll 12 dice to throw them; they land on a label with how often fair dice give that count
 - Roll 1,000 times adds many throws at once
 - hover or tap a column to compare Weldon, fair dice and you
-- Play steps through the counts
-- Motion: Weldon's bars grow in from the left, then the fair-dice marks appear; each roll tumbles the dice through a few faces before settling, and your dots slide to their new shares.
-- Sound: A tick as the dice tumble, a chime when they land, a whoosh for a thousand rolls, a pop on hover. (sound is off until the viewer turns it on)
+- Motion: Weldon's bars grow in from the left, then the fair-dice marks appear; each throw hops and spins the dice before they land square, a callout names the odds of that count, and your dots slide to their new shares.
+- Sound: Silent while the dice tumble, one landing sound, a whoosh for a thousand rolls, a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7585,7 +7502,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to meet the laureate
 - Play lights one era at a time with its youngest winner
 - Motion: Dots drop and bounce into their stacks in award order, from 1901 to today; the median lines appear last.
-- Sound: A soft pop on hover, pitched by era; a chime when the medians appear. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by era. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7637,9 +7554,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - move across the chart to slide the dashed line and read the share of countries below it in each year
 - hover a staircase for that year's median
-- Play steps through the years
 - Motion: The three staircases draw on one after another, then the reading line appears at 50%.
-- Sound: A whoosh as each year draws; a tick every 5 points as the reading line moves. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7692,9 +7608,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a row for the team, value and range
-- Play lights one kind of method at a time
 - Motion: Each bar stretches out from its dot, oldest measurement first.
-- Sound: A soft pop on hover, pitched by method; a chime when the last bar opens. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by method. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7749,7 +7664,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - move along the chart to read any year and its ranges
 - Play steps through each decade to 2100
 - Motion: The fan unfurls from 2023 towards 2100, the inner band first.
-- Sound: A whoosh as the fan opens; a tick per decade while playing. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7800,10 +7715,9 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a ball to read the country
 - hover a bin for its range and count
-- Play lights one bin at a time
 - Drop again replays the board
 - Motion: Balls are released in a random order and bounce peg by peg down a path that makes exactly the right number of right turns to reach their bin, then drop onto the pile and bounce two or three times before they settle.
-- Sound: A soft plink as balls land, pitched by bin; a chime when the last ball lands. (sound is off until the viewer turns it on)
+- Sound: A soft plink as balls land, pitched by bin, at most a few a second once the first rush is over; a chime when the last ball lands. Quiet while it starts; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, restitution, size, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
@@ -7859,7 +7773,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap anywhere along the years to read the estimate and its range
 - Play steps through the record every 25 years
 - Motion: The line draws itself from 1850 to 2025, then the uncertainty band breathes out around it.
-- Sound: A whoosh as the band opens; a soft pop on hover, higher for warmer years; a tick per step. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, higher for warmer years. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7911,9 +7825,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a bar to read its count and share
-- Play steps through each whole magnitude
 - Motion: Bars rise from the baseline left to right, then the median line fades in.
-- Sound: A soft pop on hover, pitched by magnitude; a chime when the median appears; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by magnitude. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7966,7 +7879,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play scrubs through the same 40 days one at a time
 - hover or tap a city's dot for that day's value
 - Motion: Three dots jump to a new day's temperatures every 0.65 seconds for 40 draws, then stop; ghost ticks build up the distribution.
-- Sound: A tick for each draw, a chime when London is hotter than Paris. (sound is off until the viewer turns it on)
+- Sound: A chime when London is hotter than Paris. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8019,9 +7932,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap any tick to read the country and its percentile
-- Play walks through eight large economies from poorest to richest
 - Motion: Ticks grow out of the strip's centre line, then the named countries drop their pins one by one.
-- Sound: A pop as each named country appears; a soft pop on hover, higher for richer countries. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, higher for richer countries. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8073,9 +7985,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - move across the chart to slide the threshold and count the dots
 - hover or tap a dot for its wait
-- Play walks the threshold through the 20 dots
 - Motion: The 20 dots drop and bounce into their stacks one after another.
-- Sound: A plink as each dot lands; a tick each time the threshold passes a dot. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8127,9 +8038,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a cloud for its median and range
 - hover a raindrop to read the country
-- Play steps through the continents
 - Motion: Clouds swell up from their baselines, then the countries fall as rain into place.
-- Sound: A whoosh as the rain falls; a soft pop on hover, pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8181,9 +8091,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a ridge for the decade's average and range
-- Play adds one decade at a time, its average played as a note
 - Motion: Ridges rise out of their baselines one decade after another, oldest first.
-- Sound: A soft pop on hover, pitched by decade; while playing, each decade's average plays as a rising note. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by decade. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8234,9 +8143,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a dot to read the country
-- Play steps through the continents with their highest country
 - Motion: Dots slide in from zero to their share, then the median bars drop into place.
-- Sound: A chime when the medians land; a soft pop on hover, pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8288,9 +8196,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a violin for its median, middle half, youngest and oldest
 - hover the end dots to meet the youngest and oldest laureates
-- Play steps through the prizes
 - Motion: Each violin swells open from a thin line, youngest prize first.
-- Sound: A pop as each violin opens, pitched by prize; a soft pop on hover. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8319,6 +8226,7 @@ Live: /charts/violin · Manifest: /charts/violin.json · Tags: distribution, den
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add where-do-you-sit`, or registry item `/api/r/where-do-you-sit.json`
 - Example: **Tonga has almost fifty times more meat per person than DR Congo** (Meat supplied for food per person per year, kg, 181 countries, 2024)
 - How to read it: Each dot is a country; move the slider to your weekly meat and your dot lands among them.
+- Interactive: slider
 - Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -8342,7 +8250,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - drag the slider to set your grams of meat a week
 - hover or tap a dot to read a country
 - Motion: Countries drop into the swarm from the left; your dot glides to its place as you slide.
-- Sound: A tick each time your dot passes another country, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8391,9 +8299,8 @@ Live: /charts/where-do-you-sit · Manifest: /charts/where-do-you-sit.json · Tag
 ## Interactions, motion, sound
 - hover or tap a change to read the before and after
 - switch between the two versions or both with changes marked
-- Play steps through every change in reading order
 - Motion: The kept words appear first; then each change fades in, in reading order.
-- Sound: A chime as the changes appear; a pop on hover, higher for additions; a pop per change while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for additions. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8422,6 +8329,7 @@ Live: /charts/diff-view · Manifest: /charts/diff-view.json · Tags: text, diff,
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add highlighted-text`, or registry item `/api/r/highlighted-text.json`
 - Example: **Lincoln's Gettysburg Address says "we" ten times and "here" eight** (The Bliss copy of the Gettysburg Address (1863), 272 words, five groups of words highlighted)
 - How to read it: Each highlighted word belongs to one group, shown in the bars above; click a group or play to see it alone.
+- Interactive: filter
 - Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: none passed; closest 9:16
 
 ## Use it when
@@ -8443,9 +8351,8 @@ Live: /charts/diff-view · Manifest: /charts/diff-view.json · Tags: text, diff,
 ## Interactions, motion, sound
 - hover or tap a highlighted word to see its group alone and its count
 - click a bar to pin one group
-- Play steps through the groups
 - Motion: The bars grow, then the highlighter passes over the text once in reading order.
-- Sound: A whoosh as the highlighter starts; a chime when a group is pinned; a pop on hover; a tick per group while playing. (sound is off until the viewer turns it on)
+- Sound: A chime when a group is pinned; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8474,6 +8381,7 @@ Live: /charts/highlighted-text · Manifest: /charts/highlighted-text.json · Tag
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add kwic`, or registry item `/api/r/kwic.json`
 - Example: **Frankenstein calls its creation a fiend as often as a monster** (Every use of five words for Victor's creation in Mary Shelley's Frankenstein (first published 1818))
 - How to read it: The strip shows where each word falls in the book, first page to last; below, every use of the chosen word is lined up in the middle with the words before and after it.
+- Interactive: filter, sort
 - Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: none passed; closest 9:16
 
 ## Use it when
@@ -8496,11 +8404,10 @@ Live: /charts/highlighted-text · Manifest: /charts/highlighted-text.json · Tag
 
 ## Interactions, motion, sound
 - click a word's row in the strip to list its uses
-- sort the lines by book order, by the word before or by the word after
+- the menu above the lines sorts them by book order, by the word before or by the word after
 - hover a line or a tick to read it in context
-- Play steps through the five words
 - Motion: The ticks rise along the strip in reading order, as if the book were being read; lines fade in when the word changes.
-- Sound: A whoosh as the ticks appear; a chime when you pick a word; a pop on hover; a tick per word while playing. (sound is off until the viewer turns it on)
+- Sound: A chime when you pick a word; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8529,6 +8436,7 @@ Live: /charts/kwic · Manifest: /charts/kwic.json · Tags: concordance, KWIC, te
 - Free (MIT): install with `npx chartreuse add letter-frequency`, or registry item `/r/letter-frequency.json`
 - Example: **Gadsby's 51,810 words use the letter e four times, all of them printing slips** (Share of all letters, a to z, in Gadsby (1939) and Pride and Prejudice (1813))
 - How to read it: Each pair of bars is one letter: its share of every letter in each novel; Gadsby was written to avoid e altogether.
+- Interactive: sort
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
@@ -8552,9 +8460,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a bar to read the share and count
 - sort a to z or by how common each letter is in Pride and Prejudice
-- Play spells through the alphabet, sounding both shares
 - Motion: The bars grow letter by letter; then the missing e is called out.
-- Sound: A chime when the missing e is called out; a whoosh on re-sort; two notes per letter while playing. (sound is off until the viewer turns it on)
+- Sound: A whoosh on re-sort. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8608,9 +8515,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a card for the book and its downloads
 - click a card to hear its line read aloud
-- Play reads the twelve lines aloud, most downloaded first
 - Motion: Cards rise and fade in one by one, most downloaded first.
-- Sound: A pop as each card arrives; the lines are read aloud on click and while playing. (sound is off until the viewer turns it on)
+- Sound: The lines are read aloud on click and while playing. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8662,9 +8568,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a sentence to read its length and opening
-- Play steps through the chapters and plays each one's long sentences as a melody
 - Motion: The bars rise chapter by chapter in reading order; then the famous opening is called out.
-- Sound: A whoosh as the book fills in; a pop on hover, higher for longer sentences; each chapter's rhythm as notes while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for longer sentences. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8717,9 +8622,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a bar to read the sentence and its score
-- Play steps through the staves and plays each one's mood as a short melody
 - Motion: The sentences fill in left to right, stave by stave, as if the book were being read; then the mood line draws on.
-- Sound: A whoosh as the book fills in; a pop on hover, higher for warmer sentences; each stave's mood as notes while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for warmer sentences; a sheet of paper unrolling as Play reaches the last stave. Quiet while the book fills in and between staves; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8769,7 +8673,7 @@ Live: /charts/sentiment-strip · Manifest: /charts/sentiment-strip.json · Tags:
 - hover or tap a word to read it with its dictionary and year
 - Play steps through the years and reads each year's words aloud
 - Motion: Each year's words slide into place row by row, oldest first.
-- Sound: A tick per year as the words arrive; Play reads the words aloud. (sound is off until the viewer turns it on)
+- Sound: Play reads the words aloud. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8821,9 +8725,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a bar for its count and rate per 10,000 words
-- Play reads the top 20 words aloud in order
 - Motion: Bars grow from zero in rank order, then the creature's names follow.
-- Sound: A soft pop on hover; a chime when the last name lands; Play speaks each word. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover; Play speaks each word. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8874,9 +8777,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a word to read the phrase so far and its count
-- Play walks the twelve main branches, reading each one aloud
 - Motion: The branches grow out from the root word, one level at a time, and the words fade in at their tips.
-- Sound: A pop as each main branch appears; Play speaks each branch's opening words. (sound is off until the viewer turns it on)
+- Sound: Play speaks each branch's opening words. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8929,7 +8831,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - move along the line to read any year and its rank
 - Play tours the callouts one by one
 - Motion: The line draws on through 145 years at an even pace, with bars and callouts appearing as it reaches them.
-- Sound: A tick as each callout appears; a pop pitched by temperature on hover; a chime per callout on the tour. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by temperature on hover; a chime per callout on the tour. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8981,7 +8883,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play runs through them
 - hover or tap a point to read its year
 - Motion: The band glides and stretches to the next chapter's years, the line lights up inside it, and the caption slides in from the right.
-- Sound: A tick for each caption, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9028,9 +8930,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - move along the area to read any year and its growth on the year before
-- Play fills the area year by year
 - Motion: The area rises from the baseline while the headline number counts up.
-- Sound: A pop pitched by the value as the reader moves; a tick per year while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by the value as the reader moves. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9080,7 +8981,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play races through the years; the slider jumps to any year
 - hover or tap a bar to read its emissions and rank
 - Motion: Bars grow at first view; while playing they slide to their new rank and stretch to their new length each year.
-- Sound: A tick per year while playing; a chime in the year China passes the United States; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime in the year China passes the United States; a pop on hover; a settle at the last year. Quiet while it draws and between years; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9109,6 +9010,7 @@ Live: /charts/bar-race · Manifest: /charts/bar-race.json · Tags: bar race, rac
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add before-after-slider`, or registry item `/api/r/before-after-slider.json`
 - Example: **In 2005 one person in six was online; by 2024 it was seven in ten** (Share of people using the internet, by country, 2005 and 2024, %)
 - How to read it: Left of the divider is 2005, right of it is 2024; drag the divider across any country to watch it change.
+- Interactive: slider
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -9137,7 +9039,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the Before and After buttons jump to one side
 - hover or tap a country to read both years
 - Motion: The divider sweeps once from 2005 to 2024 when the map comes into view, then rests in the middle.
-- Sound: A tick as the divider crosses each tenth of the map, a chime at either end. (sound is off until the viewer turns it on)
+- Sound: A chime at either end. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9166,6 +9068,7 @@ Live: /charts/before-after-slider · Manifest: /charts/before-after-slider.json 
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add brush-zoom`, or registry item `/api/r/brush-zoom.json`
 - Example: **Arctic sea ice melts and refreezes every year, and hit its lowest point in September 2012** (Daily Arctic sea ice extent, million km², October 1978 to November 2026 (every other day))
 - How to read it: The strip at the bottom is the whole record; the window in it sets the main chart above, where each wave is one year's melt and refreeze.
+- Interactive: zoom
 - Phone: Not recommended for mobile (6 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -9191,9 +9094,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - drag across the strip to zoom; drag the window to pan
 - presets jump to all years, 2012, or the last 12 months
 - hover the main chart to read any day
-- Play steps through the years one at a time
 - Motion: The view opens on the whole record, then the window glides in to the last ten years.
-- Sound: A whoosh when a zoom settles; a soft tick while reading days. (sound is off until the viewer turns it on)
+- Sound: A whoosh when a zoom settles. Quiet while it draws and while you brush; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9246,7 +9148,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a dot for that year's rank and GDP
 - Play steps through the years
 - Motion: Lines draw on left to right and the dots pop in as each year is reached.
-- Sound: A pop pitched by rank on hover; a tick per year while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9297,9 +9199,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a day to read its count and strongest quake
-- Play steps through the months
 - Motion: Days fill in one after another through the year, like stitching, then the three busiest days are ringed.
-- Sound: A pop pitched by count on hover; a chime when the busiest days are ringed; a tick per month while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by count on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9350,7 +9251,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap any bar to read its year
 - the Callout toggle hides or shows the note
 - Motion: Bars rise left to right, then the arrow draws itself towards the record and the note fades in.
-- Sound: A pop on hover, pitched by temperature; a chime when the arrow lands. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by temperature. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9397,9 +9298,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a line to read the year's average, its seasonal swing and its rise on the year before
-- Play walks year by year
 - Motion: The ridges rise into place one year at a time from 1959, like the record building up.
-- Sound: A tick every decade as the ridges rise and while playing; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9450,9 +9350,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover a panel to see that year's value in every month
-- Play steps through the years, dotting each year's seasonal cycle
 - Motion: The month lines draw on one after another from January, then the monthly averages appear.
-- Sound: A pop pitched by month on hover; a tick per year while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9504,9 +9403,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a patch to read the year's average and busiest month
 - Listen to the cycle plays every year as a note
-- Play walks year by year
 - Motion: Patches are stitched in one by one from 1950, popping into place with a small overshoot.
-- Sound: A tick at the start of each decade as the quilt is sewn, a plink per year while playing, pitched by sunspots; Listen plays the whole record. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by sunspots; a page riffle when Play reaches the last year; Listen plays the whole record. Quiet while the quilt is sewn and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9559,7 +9457,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a crossing to read that month
 - Play walks through the decades
 - Motion: The upright threads are laid on the loom one after another from 1950, as if being woven.
-- Sound: A pop on hover pitched by temperature, a tick per decade. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by temperature; a paper unrolling when Play reaches the last decade. Quiet while it weaves and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9613,7 +9511,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap an event to read its date, magnitude and energy
 - Play walks through the quakes in order, each with a ripple
 - Motion: Dots drop onto the line in order with a little bounce; the very largest send out a ripple.
-- Sound: A plink pitched by magnitude with each ripple; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A plink pitched by magnitude with each ripple; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9666,7 +9564,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a square to read when the clock was set there
 - Play hops the pawn through every setting since 1947
 - Motion: The snakes and ladders draw themselves onto the board, then the pawn bounces from its 1947 square to today's.
-- Sound: A chime for every ladder and a whoosh for every big snake while playing; a soft pop on hover and when the pawn lands. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover and when the pawn lands. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9722,7 +9620,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a bar to read its dates, length and peak
 - Play steps through the episodes in order
 - Motion: Bars grow from their start month, one episode after another down the page.
-- Sound: A pop on hover, higher for El Niño than La Niña; a tick per episode while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for El Niño than La Niña. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9751,6 +9649,7 @@ Live: /charts/gantt · Manifest: /charts/gantt.json · Tags: gantt, time ranges,
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add guess-reveal`, or registry item `/api/r/guess-reveal.json`
 - Example: **Solar went from a rounding error to almost a tenth of the world's electricity** (Solar's share of electricity generated worldwide, %, 2000 to 2025)
 - How to read it: The line stops in 2012; draw where you think it went, then press Show me to see the real line beside yours.
+- Interactive: guess
 - Phone: Works on mobile (Reads on a 390px phone as drawn) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -9775,7 +9674,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Try again clears your guess
 - hover or tap a revealed point to read it
 - Motion: The known part draws on; after the reveal the real line grows from 2012 to today and the gap between your line and the real one fills in.
-- Sound: A soft tick as you draw, a chime on the reveal and a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime on the reveal and a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9826,9 +9725,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover a grey line to read it; tap it to put it in focus
 - buttons switch the focus to a few telling countries
-- Play walks a dot along the focused line
 - Motion: The grey crowd fades in, then the focused line draws on over it; switching focus slides the ink to the new line.
-- Sound: A pop on hover; a chime when the focus changes; a tick per year while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover; a chime when the focus changes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9879,9 +9777,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - move across any row to read every band's anomaly in that year
-- Play steps through the decades
 - Motion: The bands wipe in from 1880 while the shades stack up darker, one fold at a time.
-- Sound: A pop pitched by band when the year under the pointer changes; a tick per decade while playing. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by band when the year under the pointer changes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9934,9 +9831,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - buttons rebase to 1990, 2000 or 2010; click the chart to rebase at any year
 - hover a line to read its index and growth
-- Play slides the base year forward
 - Motion: Lines draw on from the base year; rebasing swings every line to meet at 100 in the new year.
-- Sound: A whoosh when the base year changes; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh when the base year changes; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9987,9 +9883,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - move or drag across the chart to move the crosshair and read every series
 - hover a line to read its first and last values
-- Play walks the crosshair through the years
 - Motion: Lines draw on from 1990 one after another, then their names fade in at the right.
-- Sound: A tick each time the crosshair lands on a new year; a soft pop on a line. (sound is off until the viewer turns it on)
+- Sound: A soft pop on a line. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10039,9 +9934,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - buttons switch between log and linear scale
 - hover or tap a dot to read the count and the trend's value
-- Play steps through the chips
 - Motion: The line draws on through fifty years, then the doubling trend fades in; switching scale bends the line between straight and hockey stick.
-- Sound: A whoosh when the scale changes; a pop pitched by order of magnitude on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh when the scale changes; a pop pitched by order of magnitude on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10070,6 +9964,7 @@ Live: /charts/log-line · Manifest: /charts/log-line.json · Tags: log scale, ex
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add morph`, or registry item `/api/r/morph.json`
 - Example: **More than half of the 70 Nobel Prizes won by women came after 2000** (Nobel Prizes awarded to women, by category, 1903 to 2026; one dot per prize)
 - How to read it: Bars count prizes per category; press Dots and each bar breaks into one dot per prize, placed at its year.
+- Interactive: regroup
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
@@ -10092,7 +9987,7 @@ Live: /charts/log-line · Manifest: /charts/log-line.json · Tags: log scale, ex
 - hover or tap a dot to read the laureate and year
 - Play walks through the decades in dot view
 - Motion: Each bar splits into its units, which glide to their years and round into dots; going back, they slide home and square off into a bar.
-- Sound: A whoosh as the units travel, a pop on hover pitched by category. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by category. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10141,10 +10036,9 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap anywhere on the range to read a year
-- Play climbs from summit to summit
 - Hear the summits plays each peak as a note
 - Motion: The range is revealed from west to east like dawn crossing it, flags popping up on each summit as the light reaches them, and the snow settles last.
-- Sound: A chime when the whole range is lit; a soft pop on hover, pitched by height; the peaks as notes on request. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by height; the peaks as notes on request. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10196,7 +10090,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a wedge to read that hour's weekday and weekend views
 - Play sweeps a clock hand round the day
 - Motion: Wedges grow out from the centre hour by hour, then the weekend line traces round the clock.
-- Sound: A pop pitched by time of day on hover; a tick per hour while the hand sweeps. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by time of day on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10225,6 +10119,7 @@ Live: /charts/radial-clock · Manifest: /charts/radial-clock.json · Tags: radia
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add scrolly-scene`, or registry item `/api/r/scrolly-scene.json`
 - Example: **More objects went into space in 2025 than in the first 36 years of spaceflight combined** (Objects launched into space each year (satellites, probes, crewed spacecraft, landers), 1957 to 2025)
 - How to read it: Scroll the captions under the chart; each one lights a stretch of years and the scale stretches when it has to.
+- Interactive: scroll
 - Phone: Not recommended for mobile (12 labels are cut off at the drawing's edge) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -10244,11 +10139,10 @@ Live: /charts/radial-clock · Manifest: /charts/radial-clock.json · Tags: radia
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- scroll the caption box to move through the scenes
-- Play steps through the scenes
+- scroll the caption box, or use the arrows and dots under it, to move through the scenes
 - hover or tap a bar to read its year
 - Motion: Bars light up for each scene's years, and the vertical scale rescales smoothly when the numbers outgrow it.
-- Sound: A whoosh when the scale changes, a tick on each new scene, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh when the scale changes; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10301,9 +10195,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - move across any panel to move a marker in every panel at that year
 - hover a panel to read that country's value and when it passed half
-- Play steps through the years
 - Motion: Each country's line draws on in turn, from the most connected to the least.
-- Sound: A soft pop on a panel; a tick per year while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on a panel. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10351,9 +10244,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a sparkline to read its first and last value and its biggest jump
-- Play lights one sentence at a time
 - Motion: Each sparkline draws on in reading order, with its end dot landing last.
-- Sound: A soft plink as each sparkline finishes drawing; a chime per sentence while playing. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10404,7 +10296,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap any cell to read that month's level and its distance from the running average
 - Play lights the spiral one year at a time
 - Motion: The spiral fills in month by month from the centre outward, like a record being cut.
-- Sound: A tick each decade as the spiral fills; a pop pitched by month on hover. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10457,9 +10349,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap along a flower to read a month
 - Overlay stacks the six flowers on one centre
-- Play draws the cycles one by one
 - Motion: The pens trace all six flowers at once, month by month, like a spirograph turning.
-- Sound: Play plays each cycle's sunspot numbers as a short rising and falling melody; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10490,6 +10381,7 @@ Live: /charts/spirograph · Manifest: /charts/spirograph.json · Tags: spirograp
 - Free (MIT): install with `npx chartreuse add stacked-area`, or registry item `/r/stacked-area.json`
 - Example: **Wind and solar overtook hydropower in 2024 and now trail only coal and gas** (World electricity generation by source, terawatt-hours, 1985 to 2025)
 - How to read it: Each band is one source; its thickness is that source's electricity and the top edge is the world total.
+- Interactive: filter
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -10516,9 +10408,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover a band to read its value and share in any year
 - the legend buttons switch sources off and on; the rest re-stack
-- Play steps through the years
 - Motion: Bands rise from the baseline one after another, coal first; switching a source off re-stacks the rest smoothly.
-- Sound: A pop when the hovered year changes, pitched by source; a whoosh when the stack re-forms. (sound is off until the viewer turns it on)
+- Sound: A pop when the hovered year changes, pitched by source; a whoosh when the stack re-forms. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10570,7 +10461,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a stretch to read the rate, the rise and how long it held
 - Play steps through every change
 - Motion: The line draws on from 1938 at an even pace, and each step's dot appears as the line reaches it.
-- Sound: A soft pop on each stretch; a tick per change while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on each stretch. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10621,7 +10512,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - press a numbered stop or use Play to move through the steps
 - hover or tap a point to read its year and count
 - Motion: The line draws on from 1971; each step slides its highlight along the line and the rest fades back.
-- Sound: A tick per step and a soft pop on hover, pitched higher for later years. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10674,9 +10565,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover a stream to read its tonnes and share in any year
-- Play sweeps a line through the years and names the leader
 - Motion: The streams swell outward from the centre line one after another; labels fade in once they settle.
-- Sound: A pop when the hovered year changes, pitched by stream; a tick per year while playing. (sound is off until the viewer turns it on)
+- Sound: A pop when the hovered year changes, pitched by stream. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10728,7 +10618,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to read that year's three biggest sources and how much the mix moved
 - Play walks a ring along the curve year by year
 - Motion: The curve draws itself through time, with each year's dot appearing as the line reaches it, then arrows show the direction.
-- Sound: A pop on hover; a tick per year while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10781,9 +10671,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a stripe to read the year and its difference
 - Show the numbers overlays the bars
 - Listen plays the series as notes
-- Play walks year by year
 - Motion: The stripes fade in from 1880 to today in a single sweep when the chart comes into view.
-- Sound: A whoosh as the stripes sweep in; Listen plays every year as a note, rising as it warms; a tick every ten years while playing. (sound is off until the viewer turns it on)
+- Sound: Listen plays every year as a note, rising as it warms. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

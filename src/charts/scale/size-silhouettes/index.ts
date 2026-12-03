@@ -39,7 +39,6 @@ const render: ChartRender = (ctx) => {
   const info = (r: Row) => ({ label: `${r.building}, ${r.city}`, value: `${fm(r.metres)} tall, ${ff(r.floors)}`, note: `${r.country} · completed ${r.year}${r === tallest ? " · the tallest" : ` · ${(r.metres / tallest.metres).toFixed(2)} × ${tallest.building}'s height`}` });
   bind(ctx, B, info, (r) => r.rank - 1);
   B.on("pointerenter.hl", (_e, r) => B.style("opacity", (o) => (o === r ? 1 : 0.4))).on("pointerleave.hl", () => B.style("opacity", 1));
-  ctx.play(d.length, (i) => { B.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((r) => r.building));
   // towers rise out of the ground, tallest first
   ctx.onEnter(() => {
     if (ctx.reduced) return;

@@ -50,11 +50,17 @@
   ],
   "interactions": [
     "hover or tap a row to read both sides and its share of everyone",
-    "the country chips switch the pyramid",
-    "Play climbs from the youngest to the oldest"
+    "the country chips switch the pyramid"
   ],
   "motion": "Bars grow out from the spine, youngest first; switching country reshapes the pyramid in place.",
-  "sound": "A whoosh when the country changes; a pop pitched by age on hover; a tick per step while playing.",
+  "sound": "A whoosh when the country changes; a pop pitched by age on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "three times",
+      "in": "title"
+    }
+  ],
   "tags": [
     "population pyramid",
     "back to back",

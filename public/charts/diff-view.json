@@ -36,11 +36,17 @@
   ],
   "interactions": [
     "hover or tap a change to read the before and after",
-    "switch between the two versions or both with changes marked",
-    "Play steps through every change in reading order"
+    "switch between the two versions or both with changes marked"
   ],
   "motion": "The kept words appear first; then each change fades in, in reading order.",
-  "sound": "A chime as the changes appear; a pop on hover, higher for additions; a pop per change while playing.",
+  "sound": "A pop on hover, higher for additions. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "200",
+      "in": "title"
+    }
+  ],
   "tags": [
     "text",
     "diff",

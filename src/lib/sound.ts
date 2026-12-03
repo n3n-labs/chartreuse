@@ -1,5 +1,5 @@
 import type { Sound } from "./types";
-import { LEGACY, Throttle, bus, clamp01, levelGain, resolveTheme, voice, whereOf, type Role, type SoundTheme, type Where } from "./soundsynth";
+import { LEGACY, Rate, Throttle, bus, clamp01, levelGain, resolveTheme, voice, type Role, type SoundTheme, type Where } from "./soundsynth";
 
 // Synthesised in the browser (Web Audio): no files. Off until the viewer turns it on (browsers block sound before a tap).
 // Charts call roles (appear, highlight, step, land, reveal, done, tap, roll) or the old names (whoosh, pop, tick, plink, chime), which
@@ -28,12 +28,18 @@ export function soundTheme(): SoundTheme {
 const throttle = new Throttle();
 // set by the Studio (and `chartreuse render`) from a look: how fast chart time runs, and a sound picked per role
 const W = () => (typeof window !== "undefined" ? (window as any) : {});
-let beat = 0; // steps alternate tick and tock
+// a chart's own voice for single moments (meta.soundPicks, set by its card while it plays: src/lib/soundgate.ts)
+let picks: Partial<Record<Role, string>> | null = null;
+export function withPicks(p: Partial<Record<Role, string>>, f: () => void) { const was = picks; picks = p; try { f(); } finally { picks = was; } }
+const rate = new Rate();
+// The sound rule (Neha, 2026-12-03): anything repetitive is annoying. Steps (a Play step, a slider notch, a count-in) are
+// silent; sound is for single moments, and the page never plays more than about 3 a second (Rate in soundsynth.ts).
+// Each chart adds its own rules on top (src/lib/soundgate.ts: quiet while it draws itself or while a pointer drags; its mute).
 function emit(role: Role, args: unknown[] = []) {
+  if (role === "step") return;
   const now = performance.now(), theme = soundTheme(), w = W(), speed = +w.__crSoundSpeed || 1;
-  if (!throttle.allow(role, theme, now, args, speed)) return;
-  if (role === "step") args = [...args.filter((a) => !(a && typeof a === "object")), { ...whereOf(args), tock: beat++ % 2 === 1 }];
-  const pick: string | undefined = w.__crSoundPick?.[role] || undefined;
+  if (!throttle.allow(role, theme, now, args, speed) || !rate.allow(role, now, speed)) return;
+  const pick: string | undefined = w.__crSoundPick?.[role] || picks?.[role] || undefined;
   const log = w.__crSoundLog;
   if (Array.isArray(log)) log.push(pick ? { t: now, role, theme, args, pick } : { t: now, role, theme, args });
   if (!state.on || role === "speak") return; const c = ac(); if (!c || !out) return;

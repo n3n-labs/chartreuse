@@ -45,7 +45,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, leaf, info, (n) => Math.min(5, ci(n)));
   const focus = (c: number | null) => { leaf.style("opacity", (n) => (c == null || ci(n) === c ? 1 : 0.2)); grp.style("opacity", (n) => (c == null || ci(n) === c ? 1 : 0.35)); };
   leaf.on("pointerenter.f", (_e, n) => focus(ci(n))).on("pointerleave.f", () => focus(null));
-  ctx.play(groups.length, (i) => { const n = groups[i]; focus(ci(n)); ctx.detail({ label: n.data.name, value: money(n.value!), note: `${((n.value! / worldBn) * 100).toFixed(1)}% of the total, ${year}` }); }, groups.map((n) => n.data.name));
 
   ctx.onEnter(() => {
     // continent boxes draw first, then their countries pour in, biggest first

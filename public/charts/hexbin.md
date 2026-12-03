@@ -29,7 +29,7 @@
 - hover a ring to read that quake
 - Play builds up the year month by month
 - Motion: Hexagons grow in a sweep from west to east; the five rings then close in on the strongest quakes.
-- Sound: A whoosh for the sweep and a chime for the rings; a pop on hover, higher for busier hexagons; a tick per month while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for busier hexagons. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

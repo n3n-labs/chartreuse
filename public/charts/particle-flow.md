@@ -29,10 +29,9 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a dot, a route or a legend entry to light that route
-- Play steps through the six routes
 - the button pauses or restarts the flow
 - Motion: The dots pop in, then drift slowly and steadily along their routes, changing colour where sunlight becomes heat. Reduced motion shows one still moment.
-- Sound: A whoosh as the flow starts; a pop on hover; a tick per route while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

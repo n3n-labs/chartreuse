@@ -45,13 +45,22 @@
     "rootName": "World",
     "hubTitle": "World forests"
   },
+  "interactive": [
+    "zoom"
+  ],
   "interactions": [
     "hover or tap an arc to read its forest area and shares",
-    "tap a continent to zoom; tap the centre to zoom out",
-    "Play visits each continent, then the world"
+    "tap a continent to zoom; tap the centre to zoom out"
   ],
   "motion": "The rings sweep open clockwise, continents first; zooming spreads the chosen continent around the full circle.",
-  "sound": "A tick as each ring opens, a whoosh on each zoom, a pop on hover.",
+  "sound": "A whoosh on each zoom; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "Five countries",
+      "in": "title"
+    }
+  ],
   "tags": [
     "sunburst",
     "radial",

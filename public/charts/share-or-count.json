@@ -38,11 +38,22 @@
   ],
   "interactions": [
     "hover or tap a bar to read the count and the share",
-    "the Count and % buttons rescale the same bars",
-    "Play steps between the two views"
+    "the Count and % buttons rescale the same bars"
   ],
   "motion": "Bars grow on entry; switching views slides every bar and counts its label to the new value, so the eye tracks one bar across both views.",
-  "sound": "A whoosh on each switch, a tick as the bars start, a pop on hover.",
+  "sound": "A whoosh on each switch; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "United States, 2025",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "82%",
+      "in": "title"
+    }
+  ],
   "tags": [
     "share",
     "count",

@@ -62,7 +62,6 @@ const render: ChartRender = (ctx) => {
     b.style.borderLeft = `6px solid ${ctx.ink(i)}`;
     chips.push(b);
   });
-  ctx.play(d.length, (i) => { grp.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); const r = d[i]; ctx.detail({ label: r.country, value: KEYS.map((k) => `${NAME[k]} ${f.short(r[k])}`).join(" · ") + (f.word ? ` ${f.word}` : "") }); }, d.map((r) => r.country));
   ctx.onEnter(() => {
     if (narrow) bar.attr("width", 0).transition().duration(dur(ctx, 800)).delay((q: any) => d.indexOf(q.r) * 90 + KEYS.indexOf(q.k) * 60).ease(d3.easeCubicOut).attr("width", (q: any) => Math.max(2, xs(q.v) - L));
     else bar.attr("y", base).attr("height", 0).transition().duration(dur(ctx, 800)).delay((q: any) => d.indexOf(q.r) * 90 + KEYS.indexOf(q.k) * 60).ease(d3.easeCubicOut)

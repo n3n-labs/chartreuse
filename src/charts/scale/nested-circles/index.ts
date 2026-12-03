@@ -54,7 +54,6 @@ const render: ChartRender = (ctx) => {
   const info = (v: Row) => ({ label: v.level, value: f(v.km3), note: v === d[0] ? (lenUnit ? wide(v.km3) : undefined) : `${lenUnit ? wide(v.km3) + " · " : ""}1/${nf(Math.round(d[0].km3 / v.km3))} of ${d[0].level.charAt(0).toLowerCase() + d[0].level.slice(1)}` });
   bind(ctx, C, info, (v) => d.indexOf(v));
   bind(ctx, M, info, (v) => d.indexOf(v));
-  ctx.play(d.length, (i) => { C.style("opacity", (_v, j) => (j === i ? 1 : 0.3)); M.style("opacity", (v) => (d.indexOf(v) === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((v) => v.level));
   // the balls grow from the floor, biggest first, then the magnifier focuses
   ctx.onEnter(() => {
     C.attr("r", 0).attr("cy", floor).transition().delay((_v, i) => i * 220).duration(dur(ctx, 800)).ease(d3.easeBackOut.overshoot(1.2)).attr("r", (v) => r(v.km3)).attr("cy", (v) => floor - r(v.km3)).on("start", (_v, i) => ctx.sound.plink(0.3 + i * 0.1));

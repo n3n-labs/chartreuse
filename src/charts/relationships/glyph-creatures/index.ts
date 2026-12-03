@@ -62,7 +62,6 @@ const render: ChartRender = (ctx) => {
   const info = (d: Row) => ({ label: d.body, value: `${name(fd, "diameterKm")} ${one(fd, d.diameterKm)} · ${one(fm, d.moons)}`, note: `${name(fh, "dayHours")} ${one(fh, Math.abs(d.dayHours))} · ${name(ft, "meanTempC")} ${ft(d.meanTempC)}${d.rings ? " · has rings" : ""}` });
   bind(ctx, cell, info, (d) => D.indexOf(d));
   cell.on("pointerenter.wig", function () { d3.select(this).select(".crit").transition().duration(120).attr("transform", "rotate(-6)").transition().duration(160).attr("transform", "rotate(5)").transition().duration(200).attr("transform", "rotate(0)"); });
-  ctx.play(D.length, (i) => { cell.style("opacity", (_d, j) => (j === i ? 1 : 0.25)); ctx.detail(info(D[i])); ctx.sound.pop(i); }, D.map((d) => d.body));
 
   // a quiet blink now and then
   let blink = 0;

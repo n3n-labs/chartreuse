@@ -29,7 +29,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play runs through them
 - hover or tap a point to read its year
 - Motion: The band glides and stretches to the next chapter's years, the line lights up inside it, and the caption slides in from the right.
-- Sound: A tick for each caption, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

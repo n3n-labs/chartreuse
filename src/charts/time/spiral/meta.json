@@ -34,7 +34,8 @@
     "Play lights the spiral one year at a time"
   ],
   "motion": "The spiral fills in month by month from the centre outward, like a record being cut.",
-  "sound": "A tick each decade as the spiral fills; a pop pitched by month on hover.",
+  "sound": "A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "peaks in May", "in": "title"}],
   "tags": [
     "spiral",
     "radial",

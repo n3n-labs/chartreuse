@@ -43,11 +43,17 @@
   ],
   "interactions": [
     "hover or tap a cloud for its median and range",
-    "hover a raindrop to read the country",
-    "Play steps through the continents"
+    "hover a raindrop to read the country"
   ],
   "motion": "Clouds swell up from their baselines, then the countries fall as rain into place.",
-  "sound": "A whoosh as the rain falls; a soft pop on hover, pitched by continent.",
+  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "almost three decades",
+      "in": "title"
+    }
+  ],
   "tags": [
     "distribution",
     "raincloud",

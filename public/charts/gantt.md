@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a bar to read its dates, length and peak
 - Play steps through the episodes in order
 - Motion: Bars grow from their start month, one episode after another down the page.
-- Sound: A pop on hover, higher for El Niño than La Niña; a tick per episode while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for El Niño than La Niña. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

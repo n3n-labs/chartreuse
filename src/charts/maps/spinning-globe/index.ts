@@ -63,9 +63,6 @@ const render: ChartRender = (ctx) => {
   // Play turns the globe to each of the six warmest countries
   const hot = d.slice().sort((a, b) => b.v - a.v).slice(0, 6);
   if (narrow) phoneList(ctx, g, d.slice().sort((a, b) => b.v - a.v).slice(0, NL), { y: LT, W, RH, head: "The warmest countries", name: (r) => r.name, v: (r) => r.v, text: (r) => `${sg(r.v)}${f.short(r.v)}`, fill: (r) => tint(ctx, bin(r.v), neg, K), info: (r) => ({ label: r.name, value: `${sg(r.v)}${f(r.v)}`, note: "" }) });
-  ctx.play(hot.length, (i) => { spinning = false; const f = land.find((x: any) => x.id === hot[i].id), [lon, lat] = d3.geoCentroid(f), from = proj.rotate(), to: [number, number, number] = [-lon, -lat, 0], ip = d3.interpolate(from, to);
-    d3.transition().duration(dur(ctx, 900)).tween("turn", () => (t) => { proj.rotate(ip(t) as any); draw(); });
-    c.style("opacity", (x: any) => (x.id === hot[i].id ? 1 : 0.45)); ctx.detail(info(f)); }, hot.map((r) => r.name));
   ctx.onEnter(() => {
     c.style("fill", "var(--hl)").transition().delay((f: any) => (by.has(f.id) ? ((v[v.length - 1] - by.get(f.id)!.v) / (v[v.length - 1] - v[0] || 1)) * dur(ctx, 1400) : 0)).duration(dur(ctx, 500)).style("fill", fill);
     ctx.sound.whoosh();

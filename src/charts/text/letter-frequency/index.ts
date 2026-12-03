@@ -61,8 +61,6 @@ const render: ChartRender = (ctx) => {
   const bAz = ctx.button("A to Z", () => { sortBy("az", dur(ctx, 700)); bAz.setAttribute("aria-pressed", "true"); bF.setAttribute("aria-pressed", "false"); ctx.sound.whoosh(); }, true);
   const bF = ctx.button(`Most common first (${B[1].title})`, () => { sortBy("freq", dur(ctx, 700)); bF.setAttribute("aria-pressed", "true"); bAz.setAttribute("aria-pressed", "false"); ctx.sound.whoosh(); }, false);
 
-  ctx.play(A.length, (i) => { const l = order[i], c0 = cells.find((c) => c.l === l && c.b === 0)!, c1 = cells.find((c) => c.l === l && c.b === 1)!;
-    bar.style("opacity", (d) => (d.l === l ? 1 : 0.3)); ctx.detail({ label: `“${l}”`, value: `${B[0].title} ${pct(c0.share)} · ${B[1].title} ${pct(c1.share)}` }); ctx.sound.play([c0.share / 13, c1.share / 13]); }, order.map((l) => l));
 
   ctx.onEnter(() => { if (narrow) bar.attr("width", 0).transition().duration(dur(ctx, 600)).delay((c) => A.indexOf(c.l) * 30 + c.b * 120).ease(d3.easeCubicOut).attr("width", (c) => y(c.share) - L);
     else bar.attr("y", bot).attr("height", 0).transition().duration(dur(ctx, 600)).delay((c) => A.indexOf(c.l) * 30 + c.b * 120).ease(d3.easeCubicOut).attr("y", (c) => y(c.share)).attr("height", (c) => bot - y(c.share));

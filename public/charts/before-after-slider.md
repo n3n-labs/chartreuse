@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add before-after-slider`, or registry item `/api/r/before-after-slider.json`
 - Example: **In 2005 one person in six was online; by 2024 it was seven in ten** (Share of people using the internet, by country, 2005 and 2024, %)
 - How to read it: Left of the divider is 2005, right of it is 2024; drag the divider across any country to watch it change.
+- Interactive: slider
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -34,7 +35,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the Before and After buttons jump to one side
 - hover or tap a country to read both years
 - Motion: The divider sweeps once from 2005 to 2024 when the map comes into view, then rests in the middle.
-- Sound: A tick as the divider crosses each tenth of the map, a chime at either end. (sound is off until the viewer turns it on)
+- Sound: A chime at either end. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -42,11 +42,17 @@
     }
   ],
   "interactions": [
-    "hover or tap any tick to read the country and its percentile",
-    "Play walks through eight large economies from poorest to richest"
+    "hover or tap any tick to read the country and its percentile"
   ],
   "motion": "Ticks grow out of the strip's centre line, then the named countries drop their pins one by one.",
-  "sound": "A pop as each named country appears; a soft pop on hover, higher for richer countries.",
+  "sound": "A soft pop on hover, higher for richer countries. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "$20,600",
+      "in": "title"
+    }
+  ],
   "tags": [
     "percentiles",
     "rank",

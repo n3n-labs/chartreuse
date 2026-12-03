@@ -32,11 +32,22 @@
     }
   ],
   "interactions": [
-    "hover or tap a line to read the year's average, its seasonal swing and its rise on the year before",
-    "Play walks year by year"
+    "hover or tap a line to read the year's average, its seasonal swing and its rise on the year before"
   ],
   "motion": "The ridges rise into place one year at a time from 1959, like the record building up.",
-  "sound": "A tick every decade as the ridges rise and while playing; a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "2025",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "starts higher",
+      "in": "title"
+    }
+  ],
   "tags": [
     "ridgeline",
     "joy plot",

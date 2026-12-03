@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add magnet-clusters`, or registry item `/api/r/magnet-clusters.json`
 - Example: **Most countries are high-income, but three in four people live in middle-income ones** (Countries by World Bank income group; dot area is population, 2025)
 - How to read it: Each dot is one country, pulled to the magnet for its income group; switch to one dot per country to count countries instead of people.
+- Interactive: regroup
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -31,9 +32,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - switch between dot size by people and one dot per country
 - hover or tap a dot to read the country
 - hover a group's label for its totals
-- Play lights one group at a time
 - Motion: Dots start scattered like iron filings, then a force simulation pulls each to its magnet; switching the sizing makes the clusters swell or shrink and repack.
-- Sound: A whoosh as the magnets switch on, a chime when the clusters settle, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh as the magnets switch on; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, drag, size, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec

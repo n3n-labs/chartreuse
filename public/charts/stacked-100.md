@@ -27,9 +27,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a part to read its tonnes and share
-- Play steps through the fates
 - Motion: The parts fill the bar from left to right one after another, so the small recycled sliver arrives last.
-- Sound: A tick as each part starts to fill; a soft pop on hover, pitched by part. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by part. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

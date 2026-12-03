@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add sunburst`, or registry item `/r/sunburst.json`
 - Example: **Five countries hold more than half of the world's forests** (Forest area by continent and country, 2025, square kilometres)
 - How to read it: The inner ring splits the world's forest by continent and the outer ring by country, each angle its share; tap a continent to zoom in.
+- Interactive: zoom
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 9:16)
 
 ## Use it when
@@ -29,9 +30,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap an arc to read its forest area and shares
 - tap a continent to zoom; tap the centre to zoom out
-- Play visits each continent, then the world
 - Motion: The rings sweep open clockwise, continents first; zooming spreads the chosen continent around the full circle.
-- Sound: A tick as each ring opens, a whoosh on each zoom, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each zoom; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

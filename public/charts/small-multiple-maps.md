@@ -28,9 +28,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a country to read all four years; it is ringed on every map
-- Play steps through the years
 - Motion: Each year inks in after the one before, like pages turning.
-- Sound: A tick as each year lands; a pop on hover, pitched by year. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by year. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

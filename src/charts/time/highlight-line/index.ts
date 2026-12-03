@@ -56,7 +56,6 @@ const render: ChartRender = (ctx) => {
   const pick = (want.length ? want : [focus.name, ...series.filter((s) => s !== focus).slice(0, 5).map((s) => s.name)]);
   const btns = pick.map((n) => ctx.button(n, () => { setFocus(series.find((s) => s.name === n)!, dur(ctx, 500)); ctx.detail(info(focus)); syncButtons(); }, n === focus.name));
   const syncButtons = () => btns.forEach((b, i) => b.setAttribute("aria-pressed", String(pick[i] === focus.name)));
-  ctx.play(years.length, (j) => { const v = focus.values[j]; fDot.style("opacity", v == null ? 0 : 1).attr("cx", x(years[j])).attr("cy", v == null ? -99 : y(v)); ctx.detail({ label: `${focus.name}, ${years[j]}`, value: v == null ? "no data" : f(v) }); }, years.map(String));
   ctx.onEnter(() => {
     const p = fPath.node() as SVGPathElement, n = p.getTotalLength();
     fPath.attr("stroke-dasharray", `${n} ${n}`).attr("stroke-dashoffset", n).transition().delay(dur(ctx, 300)).duration(dur(ctx, 1600)).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0).on("end", () => fPath.attr("stroke-dasharray", null));

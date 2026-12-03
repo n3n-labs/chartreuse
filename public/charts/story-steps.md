@@ -28,7 +28,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - press a numbered stop or use Play to move through the steps
 - hover or tap a point to read its year and count
 - Motion: The line draws on from 1971; each step slides its highlight along the line and the rest fades back.
-- Sound: A tick per step and a soft pop on hover, pitched higher for later years. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

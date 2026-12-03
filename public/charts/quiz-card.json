@@ -31,14 +31,16 @@
       "format": "decimal"
     }
   ],
+  "interactive": [
+    "guess"
+  ],
   "interactions": [
     "tap a card to answer",
     "Next goes to the next pair",
-    "Play walks through every answer",
     "hover or tap a dot on the strip to read any food"
   ],
   "motion": "The cards fill up from the bottom to their values after you choose, and the two foods light up on the strip below.",
-  "sound": "A chime for a right answer, a low pop for a wrong one, a tick for the next pair.",
+  "sound": "A chime for a right answer; a low pop for a wrong one. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "quiz",
     "game",

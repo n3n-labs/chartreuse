@@ -41,7 +41,19 @@
     "Play steps through every change"
   ],
   "motion": "The line draws on from 1938 at an even pace, and each step's dot appears as the line reaches it.",
-  "sound": "A soft pop on each stretch; a tick per change while playing.",
+  "sound": "A soft pop on each stretch. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "From July 2009",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "$7.25",
+      "in": "title"
+    }
+  ],
   "tags": [
     "step",
     "rates",

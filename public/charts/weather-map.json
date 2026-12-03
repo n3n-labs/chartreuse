@@ -59,11 +59,22 @@
   ],
   "interactions": [
     "hover or tap a dot to read a country's score",
-    "hover an H or L to read the high or low",
-    "Play visits the highs, then the lows"
+    "hover an H or L to read the high or low"
   ],
   "motion": "The isobars trace themselves across the map like a forecast being drawn, then the highs and lows drop into place.",
-  "sound": "A soft pop as each H and L lands and on hover; a tick per marker while playing.",
+  "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Afghanistan",
+      "text": "{label}: {value}, the deepest low"
+    },
+    {
+      "type": "underline",
+      "words": "Finland",
+      "in": "title"
+    }
+  ],
   "tags": [
     "weather map",
     "isobars",

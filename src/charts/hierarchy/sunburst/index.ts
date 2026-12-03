@@ -61,7 +61,6 @@ const render: ChartRender = (ctx) => {
   path.on("click.zoom", (_e, n) => zoom(n.depth === 1 ? n : (n.parent as P)));
   hub.on("click", () => zoom((focusN.parent as P) || root));
   const conts = (root.children || []) as P[];
-  ctx.play(conts.length + 1, (i) => zoom(i < conts.length ? conts[i] : root), [...conts.map((n) => n.data.name), rootName]);
 
   ctx.onEnter(() => {
     // the rings sweep open clockwise, continents first, then their countries

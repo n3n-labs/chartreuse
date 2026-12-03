@@ -38,14 +38,23 @@
       "format": "count"
     }
   ],
+  "interactive": [
+    "scroll"
+  ],
   "interactions": [
     "scroll the window to travel; the bar at the top reads your distance",
     "Next planet jumps to the next body",
-    "hover or tap a body to read its distance and size",
-    "Play flies to each body in turn"
+    "hover or tap a body to read its distance and size"
   ],
   "motion": "Nothing moves on its own except a short nudge on the scroll hint; the reader's scroll is the motion. Jumps glide smoothly, unless reduced motion is on.",
-  "sound": "A soft pop each time you pass a planet; a whoosh on a jump; a tick per step while playing.",
+  "sound": "A whoosh on a jump. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "23,600 pixels",
+      "in": "title"
+    }
+  ],
   "tags": [
     "scroll",
     "scrollytelling",

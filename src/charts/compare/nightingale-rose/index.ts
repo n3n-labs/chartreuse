@@ -40,7 +40,6 @@ const render: ChartRender = (ctx) => {
   const flat = wedge.data();
   bind(ctx, wedge, info, (w) => w.i);
   wedge.on("pointerenter.f", function () { wedge.style("opacity", 0.3); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => wedge.style("opacity", 1));
-  ctx.play(flat.length, (i) => { wedge.style("opacity", (_w, j) => (j === i ? 1 : 0.25)); ctx.detail(info(flat[i])); }, flat.map((w) => w.r.month));
   const tot = d3.sum(d, (r) => r.disease), all = d3.sum(d, (r) => r.disease + r.wounds + r.other);
   ctx.detail({ label: `${d[0].month} – ${d[d.length - 1].month}`, value: `${all ? Math.round((tot / all) * 100) : 0} in every 100: ${CAUSES[0].name.toLowerCase()}`, note: `${fd.short(tot)} of ${fd(all)}` });
   ctx.onEnter(() => {

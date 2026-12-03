@@ -59,7 +59,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, C, info, (c) => Math.max(0, c.gi));
   C.on("pointerenter.hl", (_e, c) => C.style("opacity", (o) => (o === c || o.level < c.level && (o.gi === c.gi || o.gi < 0) ? 1 : 0.35))).on("pointerleave.hl", () => C.style("opacity", 1));
   const leaves = ch.filter((c) => c.level === 2);
-  ctx.play(leaves.length, (i) => { const c = leaves[i]; C.style("opacity", (o) => (o === c || (o.level < 2 && (o.gi === c.gi || o.gi < 0)) ? 1 : 0.3)); ctx.detail(info(c)); }, leaves.map((c) => c.label));
   // the water arrives from upstream, then keeps drifting
   let raf = 0;
   ctx.onEnter(() => {

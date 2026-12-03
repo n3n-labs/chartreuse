@@ -33,7 +33,6 @@ const render: ChartRender = (ctx) => {
   const resort = (by: "gap" | "women") => { sorted = order(by); row.transition().duration(dur(ctx, 700)).delay((r) => sorted.indexOf(r) * 25).ease(d3.easeCubicInOut).attr("transform", (r) => `translate(0,${yOf(r)})`); ctx.sound.whoosh(); };
   const bGap = ctx.button("Sort by gap", () => { resort("gap"); bGap.setAttribute("aria-pressed", "true"); bW.setAttribute("aria-pressed", "false"); }, true);
   const bW = ctx.button("Sort by women", () => { resort("women"); bW.setAttribute("aria-pressed", "true"); bGap.setAttribute("aria-pressed", "false"); }, false);
-  ctx.play(d.length, (i) => { const r = sorted[i]; row.style("opacity", (q) => (q === r ? 1 : 0.3)); ctx.detail(info(r)); }, sorted.map((r) => r.country));
   ctx.onEnter(() => {
     // both dots start together at the midpoint and part to show the gap
     const mid = (r: Row) => x((r.men + r.women) / 2);

@@ -29,9 +29,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a hexagon to read the state's gain or loss
 - switch between per 1,000 residents and number of people
-- Play steps from the biggest gain to the biggest loss
 - Motion: Hexagons flip up one by one, the biggest movers first.
-- Sound: A pop on hover, higher for gains; a chime when the measure changes. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for gains; a chime when the measure changes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -38,17 +38,17 @@ const render: ChartRender = (ctx) => {
   mk.append("line").attr("y1", top).attr("y2", top + ih).style("stroke", "var(--fg)").style("opacity", 0.3);
   mk.append("circle").attr("r", 3.5).style("fill", "var(--surface)").style("stroke", ctx.ink(0)).attr("stroke-width", 2);
   const mt = mk.append("text").attr("class", "v").attr("y", top - 4).attr("text-anchor", "middle").style("font-size", "10px");
-  let cur = -1;
-  const at = (j: number) => { if (j === cur) return; cur = j; const px = x(years[j]);
-    mk.style("opacity", 1).select("line").attr("x1", px).attr("x2", px);
+  let cur = -1, hov: unknown = null;
+  // linked hover: the panel under the pointer shows the marker in full; the other panels show it quietly, for comparison
+  const at = (j: number) => { mk.style("opacity", (c) => (c === hov ? 1 : 0.4)).select("circle").attr("r", (c) => (c === hov ? 3.5 : 2.5));
+    if (j === cur) return; cur = j; const px = x(years[j]);
+    mk.select("line").attr("x1", px).attr("x2", px);
     mk.select("circle").attr("cx", px).attr("cy", (c: any) => (c.values[j] == null ? -99 : y(c.values[j])));
     mt.attr("x", Math.min(ix + iw - 10, Math.max(ix + 12, px))).text((c: any) => (c.values[j] == null ? "" : f.short(c.values[j]))); };
   const hit = P.append("rect").attr("width", pw).attr("height", ph).style("fill", "transparent");
   bind(ctx, hit, (c) => ({ label: c.name, value: cur >= 0 && c.values[cur] != null ? `${f(c.values[cur]!)} in ${years[cur]}` : `${f(c.last.v)} in ${years[c.last.i]}`, note: ref == null ? undefined : c.half ? `reached ${f.short(ref)} in ${c.half}` : `not yet ${f.short(ref)}` }), (_c) => 3);
-  hit.on("pointermove.m", (e: PointerEvent) => { const px = d3.pointer(e, (e.currentTarget as SVGRectElement).parentNode as any)[0]; at(Math.max(0, Math.min(years.length - 1, Math.round(x.invert(px) - years[0])))); })
-    .on("pointerleave.m", () => { mk.style("opacity", 0); cur = -1; });
-  ctx.play(years.length, (j) => { at(j); const on = ref == null ? 0 : cs.filter((c) => (c.values[j] ?? -Infinity) >= ref).length;
-    ctx.detail({ label: `${years[j]}`, value: ref == null ? `${cs.filter((c) => c.values[j] != null).length} of ${cs.length} with a value` : `${on} of ${cs.length} at ${f.short(ref)} or more`, note: cs.map((c) => `${c.name} ${c.values[j] == null ? "–" : f.short(c.values[j]!)}`).slice(0, 3).join(", ") }); }, years.map(String));
+  hit.on("pointermove.m", (e: PointerEvent, c) => { hov = c; const px = d3.pointer(e, (e.currentTarget as SVGRectElement).parentNode as any)[0]; at(Math.max(0, Math.min(years.length - 1, Math.round(x.invert(px) - years[0])))); })
+    .on("pointerleave.m", () => { mk.style("opacity", 0); cur = -1; hov = null; });
   ctx.onEnter(() => main.each(function (_c, i) { const p = this as SVGPathElement, n = p.getTotalLength();
     d3.select(p).attr("stroke-dasharray", `${n} ${n}`).attr("stroke-dashoffset", n).transition().duration(dur(ctx, 1100)).delay(i * 70).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0).on("end", () => d3.select(p).attr("stroke-dasharray", null)); }));
 };

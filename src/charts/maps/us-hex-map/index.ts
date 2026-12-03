@@ -55,7 +55,6 @@ const render: ChartRender = (ctx) => {
   relabel();
   ctx.button(fr.word ? cap(fr.word) : "Rate", (b) => { mode = "rate"; b.setAttribute("aria-pressed", "true"); other.setAttribute("aria-pressed", "false"); paint(dur(ctx, 500)); relabel(); }, true);
   const other = ctx.button(fm.word ? `Number of ${fm.word}` : "Total", (b) => { mode = "people"; b.setAttribute("aria-pressed", "true"); b.previousElementSibling?.setAttribute("aria-pressed", "false"); paint(dur(ctx, 500)); relabel(); }, false);
-  ctx.play(rank.length, (i) => { tile.style("opacity", (c) => (c.r === rank[i] ? 1 : 0.3)); ctx.detail(info(rank[i])); }, rank.map((r) => r.state));
   ctx.onEnter(() => {
     // tiles flip up from the coasts inwards: biggest movers first
     tile.attr("transform", (c) => `translate(${c.x},${c.y}) scale(0.01)`).transition().delay((c) => (1 - Math.abs(c.r.per1000) / maxRate) * dur(ctx, 900)).duration(dur(ctx, 500)).ease(d3.easeBackOut.overshoot(1.6))

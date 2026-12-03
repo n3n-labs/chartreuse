@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add where-do-you-sit`, or registry item `/api/r/where-do-you-sit.json`
 - Example: **Tonga has almost fifty times more meat per person than DR Congo** (Meat supplied for food per person per year, kg, 181 countries, 2024)
 - How to read it: Each dot is a country; move the slider to your weekly meat and your dot lands among them.
+- Interactive: slider
 - Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -29,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - drag the slider to set your grams of meat a week
 - hover or tap a dot to read a country
 - Motion: Countries drop into the swarm from the left; your dot glides to its place as you slide.
-- Sound: A tick each time your dot passes another country, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -28,7 +28,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap any bar to read its year
 - the Callout toggle hides or shows the note
 - Motion: Bars rise left to right, then the arrow draws itself towards the record and the note fades in.
-- Sound: A pop on hover, pitched by temperature; a chime when the arrow lands. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by temperature. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

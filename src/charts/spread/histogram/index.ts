@@ -44,12 +44,6 @@ const render: ChartRender = (ctx) => {
   // Play: one band between whole ticks at a time
   const steps = d3.range(edges.length - 1);
   const stepLab = (k: number) => `${f.short(edges[k])} to ${f.short(edges[k + 1])}`;
-  ctx.play(steps.length, (i) => {
-    const c = m.filter((v) => bandOf(v) === i).length;
-    bar.style("opacity", (b) => (band(b) === i ? 1 : 0.18));
-    ctx.detail({ label: stepLab(i), value: `${c} of ${ctx.fmt(n)}`, });
-    ctx.sound.tick();
-  }, steps.map(stepLab));
   ctx.onEnter(() => {
     bar.attr("y", y(0)).attr("height", 0).transition().duration(dur(ctx, 700)).delay((_b, i) => i * 14).ease(d3.easeCubicOut)
       .attr("y", (b) => y(b.length)).attr("height", (b) => y(0) - y(b.length));

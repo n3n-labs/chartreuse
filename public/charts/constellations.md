@@ -33,9 +33,8 @@
 ## Interactions, motion, sound
 - hover or tap a star to read its name and magnitude
 - hover a figure's line to read the constellation
-- Play visits each constellation in turn
 - Motion: Stars come out brightest first, as at dusk; then the figures are drawn and the hexagon appears; the brightest stars twinkle quietly.
-- Sound: A soft pop as the brightest stars appear and on hover, pitched by brightness; a chime when the hexagon closes. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by brightness. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

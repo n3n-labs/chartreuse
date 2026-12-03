@@ -16,9 +16,10 @@
     { "name": "members", "type": "text", "description": "who is inside Others" },
     { "name": "votesCast", "type": "number", "description": "all votes cast, for vote shares", "unit": "votes", "format": "count" }
   ],
-  "interactions": ["hover or tap a seat to read its party's seats and vote share", "the buttons switch between seats won and seats in proportion to votes", "Play steps between the two"],
+  "interactions": ["hover or tap a seat to read its party's seats and vote share", "the buttons switch between seats won and seats in proportion to votes"],
   "motion": "Seats fill the chamber from left to right like members filing in; switching modes ripples the new colours across the benches.",
-  "sound": "A tick as each party's block starts filling, a chime when the chamber is full, a whoosh on the switch.",
+  "sound": "A whoosh on the switch. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "Labour", "text": "{label}: {value}"}, {"type": "underline", "words": "63%", "in": "title"}],
   "tags": ["parliament", "hemicycle", "election", "seats", "politics", "uk", "majority", "part to whole"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "2024 United Kingdom general election, summary of seats returned", "publisher": "Wikipedia (House of Commons Library results)", "url": "https://en.wikipedia.org/wiki/2024_United_Kingdom_general_election", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },

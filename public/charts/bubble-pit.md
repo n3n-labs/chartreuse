@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add bubble-pit`, or registry item `/api/r/bubble-pit.json`
 - Example: **China and India alone have 2.3 billion people online** (Internet users in the 16 countries with the most, latest year (2024 or 2025); bubble area is people)
 - How to read it: Each bubble's area is the number of people online in one country, coloured by region; drag one to shove the others.
+- Interactive: drag
 - Phone: Not recommended for mobile (9 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
@@ -30,10 +31,9 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - drag or fling a bubble to bump the rest
 - hover or tap a bubble to read its users and world share
-- Play lights one country at a time
 - Drop again pours them back in
 - Motion: Bubbles drop into the pit and settle with Matter.js physics when the chart comes into view; dragging wakes the simulation, which goes back to sleep once everything is still.
-- Sound: A plink when bubbles bump, louder for harder knocks; a whoosh as they pour in; a pop when you grab one. (sound is off until the viewer turns it on)
+- Sound: A plink when bubbles bump after you drop or shove them, louder for harder knocks, at most a few a second; a pop when you grab one. Quiet while they first pour in; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, restitution, friction, drag, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec

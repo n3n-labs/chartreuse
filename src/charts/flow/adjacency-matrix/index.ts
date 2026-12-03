@@ -65,9 +65,6 @@ const render: ChartRender = (ctx) => {
 
   // Play: each finalist in finishing order, with the countries that sent it points
   const place = D.totals.slice().sort((a, b) => b.total - a.total);
-  ctx.play(place.length, (i) => { const c = F.indexOf(place[i].country);
-    cellsSel.style("opacity", (d) => (d.c === c ? (d.v ? 1 : 0.5) : d.v ? op(d.v) * 0.25 : 0.2));
-    ctx.detail({ label: `${i + 1}. ${place[i].country}`, value: ft(place[i].total), note: `jury ${ft.short(place[i].jury)} · televote ${ft.short(place[i].tele)}` }); ctx.sound.tick(); }, place.map((p) => p.country));
 
   ctx.onEnter(() => { cellsSel.style("opacity", 0).transition().duration(dur(ctx, 400)).delay((d) => d.r * 22 + d.c * 6).style("opacity", (d) => (d.v ? op(d.v) : 0.55)); });
 };

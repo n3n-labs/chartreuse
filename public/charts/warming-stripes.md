@@ -28,9 +28,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a stripe to read the year and its difference
 - Show the numbers overlays the bars
 - Listen plays the series as notes
-- Play walks year by year
 - Motion: The stripes fade in from 1880 to today in a single sweep when the chart comes into view.
-- Sound: A whoosh as the stripes sweep in; Listen plays every year as a note, rising as it warms; a tick every ten years while playing. (sound is off until the viewer turns it on)
+- Sound: Listen plays every year as a note, rising as it warms. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -54,7 +54,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, list, (r) => ({ label: `${r.small}s inside ${r.big === "Sun" ? "the Sun" : r.big}`, value: `${nf(r.count)}`, note: "by volume" }), (r) => d.indexOf(r));
   list.on("click.go", (_e, r) => show(d.indexOf(r), true));
   bind(ctx, big, () => { const r = d[cur]; return { label: r.big === "Sun" ? "The Sun" : r.big, value: `holds ${nf(r.count)} ${r.small}s`, note: r.bigKm ? `${fk(r.bigKm)} wide` : `volume ${nf(r.count)} × ${r.small}'s` }; });
-  ctx.play(d.length, (i) => show(i, true), d.map((r) => `${r.small}s in ${r.big}`));
   ctx.onEnter(() => show(cur, true));
   return () => { dots.selectAll("circle").interrupt(); count.interrupt(); };
 };

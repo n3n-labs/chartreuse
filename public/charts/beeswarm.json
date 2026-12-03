@@ -42,11 +42,22 @@
     }
   ],
   "interactions": [
-    "hover or tap a dot to read the country",
-    "Play lights one continent at a time"
+    "hover or tap a dot to read the country"
   ],
   "motion": "The swarm bursts out from the median line and settles into place, low emitters first.",
-  "sound": "A whoosh as the swarm spreads; a soft pop on hover, pitched by continent.",
+  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Qatar",
+      "text": "{label}: {value} a person"
+    },
+    {
+      "type": "underline",
+      "words": "800 times",
+      "in": "title"
+    }
+  ],
   "tags": [
     "distribution",
     "swarm",

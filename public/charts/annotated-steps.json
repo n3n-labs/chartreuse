@@ -37,7 +37,14 @@
     "hover or tap a point to read its year"
   ],
   "motion": "The band glides and stretches to the next chapter's years, the line lights up inside it, and the caption slides in from the right.",
-  "sound": "A tick for each caption, a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "a thousandth",
+      "in": "title"
+    }
+  ],
   "tags": [
     "annotation",
     "captions",

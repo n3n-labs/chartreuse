@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add chart-or-table`, or registry item `/api/r/chart-or-table.json`
 - Example: **The US and China tied on 40 golds at Paris 2024; the US won 35 more medals in all** (Gold, silver and bronze medals won at the Paris 2024 Olympic Games, top 15 by golds)
 - How to read it: Each bar stacks one team's gold, silver and bronze; switch to Table for the exact counts, and sort either view by golds or total.
+- Interactive: sort
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -32,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Sort by golds or by total reorders both views
 - hover or tap a segment or a row to read it
 - Motion: Bars grow from the left; switching view slides one out and the other in, and a re-sort moves each row to its new place.
-- Sound: A chime on switching, a whoosh on re-sorting, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime on switching; a whoosh on re-sorting; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

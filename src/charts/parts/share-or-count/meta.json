@@ -14,9 +14,10 @@
     { "name": "parts[].country", "type": "category", "description": "the launching country, or everyone else" },
     { "name": "parts[].objects", "type": "number", "description": "objects launched into space (satellites, probes, crewed spacecraft)", "unit": "objects", "format": "count" }
   ],
-  "interactions": ["hover or tap a bar to read the count and the share", "the Count and % buttons rescale the same bars", "Play steps between the two views"],
+  "interactions": ["hover or tap a bar to read the count and the share", "the Count and % buttons rescale the same bars"],
   "motion": "Bars grow on entry; switching views slides every bar and counts its label to the new value, so the eye tracks one bar across both views.",
-  "sound": "A whoosh on each switch, a tick as the bars start, a pop on hover.",
+  "sound": "A whoosh on each switch; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "United States, 2025", "text": "{label}: {value}"}, {"type": "underline", "words": "82%", "in": "title"}],
   "tags": ["share", "count", "percent of total", "toggle", "bars", "space", "satellites", "technology"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Yearly number of objects launched into outer space", "publisher": "Our World in Data (United Nations Office for Outer Space Affairs)", "url": "https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

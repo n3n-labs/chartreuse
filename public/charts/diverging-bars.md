@@ -28,9 +28,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a bar to read the change
-- Play steps from the biggest gain to the biggest loss
 - Motion: Bars grow out of the zero line, gains to the right and losses to the left, the largest changes first.
-- Sound: A whoosh as the bars grow; a pop pitched by row on hover. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

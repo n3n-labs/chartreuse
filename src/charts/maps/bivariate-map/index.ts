@@ -38,8 +38,6 @@ const render: ChartRender = (ctx) => {
   const diag = n(0, 0) + n(1, 1) + n(2, 2);
   g.append("text").attr("class", "v").attr("x", W - 6).attr("y", H + 16).attr("text-anchor", "end").style("font-size", "10.5px").text(`${diag} of ${d.length} countries sit on the diagonal: same third for ${A} and ${B}`);
   const steps: [number, number][] = [[2, 2], [0, 0], [1, 1], [2, 0], [0, 2]], names = steps.map(([i, j]) => (i === 1 && j === 1 ? "middle, middle" : `${LV[i]} ${A}, ${LV[j]} ${B}`));
-  ctx.play(steps.length, (s) => { light(steps[s]); const [i, j] = steps[s]; const m = d.filter((r) => cell(r)[0] === i && cell(r)[1] === j).sort((a, b) => b.gdp - a.gdp);
-    ctx.detail({ label: names[s], value: `${m.length} countries`, note: m.slice(0, 4).map((r) => r.name).join(", ") }); }, names);
   ctx.onEnter(() => {
     // the income ink lands first, then the carbon ink mixes in
     c.style("fill", (f: any) => { const r = by.get(f.id); return r ? biv(ctx, cell(r)[0], 0) : "var(--hl)"; }).transition().delay(dur(ctx, 600)).duration(dur(ctx, 900)).style("fill", fill);

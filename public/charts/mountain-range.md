@@ -26,10 +26,9 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap anywhere on the range to read a year
-- Play climbs from summit to summit
 - Hear the summits plays each peak as a note
 - Motion: The range is revealed from west to east like dawn crossing it, flags popping up on each summit as the light reaches them, and the snow settles last.
-- Sound: A chime when the whole range is lit; a soft pop on hover, pitched by height; the peaks as notes on request. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by height; the peaks as notes on request. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

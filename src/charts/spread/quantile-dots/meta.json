@@ -15,9 +15,10 @@
     { "name": "quakes", "type": "number", "description": "earthquakes in the period", "unit": "earthquakes", "format": "count" },
     { "name": "gapsHours", "type": "number", "description": "hours between consecutive quakes", "unit": "hours", "format": "decimal" }
   ],
-  "interactions": ["move across the chart to slide the threshold and count the dots", "hover or tap a dot for its wait", "Play walks the threshold through the 20 dots"],
+  "interactions": ["move across the chart to slide the threshold and count the dots", "hover or tap a dot for its wait"],
   "motion": "The 20 dots drop and bounce into their stacks one after another.",
-  "sound": "A plink as each dot lands; a tick each time the threshold passes a dot.",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "within an hour", "in": "title"}],
   "tags": ["uncertainty", "odds", "probability", "frequency framing", "earthquakes", "waiting time"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Earthquake Hazards Program: magnitude 4.5+ earthquakes, past 30 days", "publisher": "U.S. Geological Survey", "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php", "license": "Public domain (U.S. Government)", "retrieved": "2026-12-01" },

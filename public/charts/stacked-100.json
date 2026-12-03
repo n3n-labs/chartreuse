@@ -37,11 +37,22 @@
     }
   ],
   "interactions": [
-    "hover or tap a part to read its tonnes and share",
-    "Play steps through the fates"
+    "hover or tap a part to read its tonnes and share"
   ],
   "motion": "The parts fill the bar from left to right one after another, so the small recycled sliver arrives last.",
-  "sound": "A tick as each part starts to fill; a soft pop on hover, pitched by part.",
+  "sound": "A soft pop on hover, pitched by part. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Recycled",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "a tenth",
+      "in": "title"
+    }
+  ],
   "tags": [
     "part to whole",
     "share",

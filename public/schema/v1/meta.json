@@ -85,6 +85,25 @@
         "type": "string"
       }
     },
+    "interactive": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "slider",
+          "guess",
+          "filter",
+          "drag",
+          "zoom",
+          "regroup",
+          "sort",
+          "expand",
+          "scroll",
+          "roll"
+        ]
+      },
+      "minItems": 1,
+      "description": "what the reader can do beyond hover and Play"
+    },
     "motion": {
       "type": "string"
     },

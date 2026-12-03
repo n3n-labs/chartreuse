@@ -53,7 +53,7 @@
     "Play tours the callouts one by one"
   ],
   "motion": "The line draws on through 145 years at an even pace, with bars and callouts appearing as it reaches them.",
-  "sound": "A tick as each callout appears; a pop pitched by temperature on hover; a chime per callout on the tour.",
+  "sound": "A pop pitched by temperature on hover; a chime per callout on the tour. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "annotation",
     "callouts",

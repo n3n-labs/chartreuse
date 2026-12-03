@@ -56,7 +56,6 @@ const render: ChartRender = (ctx) => {
   const bLog = ctx.button("Log scale", () => { if (log) return; log = true; sync(); }, true);
   const bLin = ctx.button("Linear scale", () => { if (!log) return; log = false; sync(); }, false);
   const sync = () => { bLog.setAttribute("aria-pressed", String(log)); bLin.setAttribute("aria-pressed", String(!log)); ctx.sound.whoosh(); drawGrid(dur(ctx, 700)); layout(dur(ctx, 900)); };
-  ctx.play(d.length, (i) => { dots.attr("r", (_r, j) => (j === i ? 7 : 4)); const r = d[i]; ctx.detail({ label: `${r.year}`, value: f(r.transistors), note: `${ctx.fmt(r.transistors / d[0].transistors)} times the ${d[0].year} value` }); }, d.map((r) => String(r.year)));
   ctx.onEnter(() => {
     const n = (path.node() as SVGPathElement).getTotalLength();
     path.attr("stroke-dasharray", `${n} ${n}`).attr("stroke-dashoffset", n).transition().duration(dur(ctx, 1500)).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0).on("end", () => path.attr("stroke-dasharray", null));

@@ -30,9 +30,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap an arc to read the route and its seats
-- Play steps through the routes, busiest first
 - Motion: Each route is flown once, drawn from one airport to the other, busiest first.
-- Sound: A pop on hover, higher for domestic routes; a whoosh as the routes draw. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for domestic routes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

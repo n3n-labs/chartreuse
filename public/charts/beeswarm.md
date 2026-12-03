@@ -28,9 +28,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a dot to read the country
-- Play lights one continent at a time
 - Motion: The swarm bursts out from the median line and settles into place, low emitters first.
-- Sound: A whoosh as the swarm spreads; a soft pop on hover, pitched by continent. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

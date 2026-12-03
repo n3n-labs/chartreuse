@@ -15,9 +15,11 @@
     { "name": "countries[].kg", "type": "number", "description": "meat supplied for food per person per year, kg", "unit": "kg", "format": "decimal" }
   ],
   "hints": { "you": 47, "youLabel": "Your meat a year" },
+  "interactive": ["slider"],
   "interactions": ["drag the slider to set your grams of meat a week", "hover or tap a dot to read a country"],
   "motion": "Countries drop into the swarm from the left; your dot glides to its place as you slide.",
-  "sound": "A tick each time your dot passes another country, a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "Tonga", "text": "{label}: {value}"}, {"type": "underline", "words": "fifty times", "in": "title"}],
   "tags": ["you are here", "personal", "slider", "distribution", "beeswarm", "food", "meat"],
   "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Meat supply per person", "publisher": "Our World in Data (FAO Food Balances)", "url": "https://ourworldindata.org/grapher/meat-supply-per-person", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

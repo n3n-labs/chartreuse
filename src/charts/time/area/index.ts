@@ -26,12 +26,10 @@ const render: ChartRender = (ctx) => {
   hov.append("circle").attr("r", 6).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 2);
   const ht = hov.append("text").attr("class", "v").style("font-size", "12px");
   let cur = -1;
-  // glide: Play steps move the reader and the fill's edge smoothly instead of jumping a year at a time
-  const show = (i: number, e?: Event, glide = 0) => {
+  const show = (i: number, e?: Event) => {
     const r = d[i], px = x(r.year), py = y(r.gw), prev = d[i - 1];
-    const mv = <S extends d3.Selection<any, any, any, any>>(s: S) => (glide ? s.transition("step").duration(glide).ease(d3.easeCubicInOut) : s.interrupt("step")) as unknown as S;
-    hov.style("opacity", 1); mv(hov.select("line")).attr("x1", px).attr("x2", px); mv(hov.select("circle")).attr("cx", px).attr("cy", py);
-    mv(ht).attr("x", px + (px > W - 140 ? -10 : 10)).attr("y", Math.max(T + 10, py - 10)); ht.attr("text-anchor", px > W - 140 ? "end" : "start").text(`${r.year}: ${f(r.gw)}`);
+    hov.style("opacity", 1); hov.select("line").attr("x1", px).attr("x2", px); hov.select("circle").attr("cx", px).attr("cy", py);
+    ht.attr("x", px + (px > W - 140 ? -10 : 10)).attr("y", Math.max(T + 10, py - 10)).attr("text-anchor", px > W - 140 ? "end" : "start").text(`${r.year}: ${f(r.gw)}`);
     const x2 = prev ? `${(r.gw / prev.gw).toFixed(2)}× the year before` : "";
     ctx.detail({ label: `${r.year}`, value: f(r.gw), note: x2 });
     if (e) { ctx.tip.show(`${r.year}<br><b>${f(r.gw)}</b>${x2 ? `<br>${x2}` : ""}`, e); }
@@ -44,7 +42,6 @@ const render: ChartRender = (ctx) => {
   const clipId = `area-clip-${Math.random().toString(36).slice(2, 8)}`;
   const clipR = g.append("clipPath").attr("id", clipId).append("rect").attr("x", 0).attr("y", 0).attr("height", H).attr("width", W);
   fill.attr("clip-path", `url(#${clipId})`); edge.attr("clip-path", `url(#${clipId})`);
-  ctx.play(d.length, (i) => { const t = dur(ctx, 600); clipR.transition("step").duration(t).ease(d3.easeCubicInOut).attr("width", x(d[i].year) + 1); show(i, undefined, t); }, d.map((r) => String(r.year)));
   ctx.onEnter(() => {
     const t = dur(ctx, 1300);
     fill.attr("d", area(0)(d)).transition().duration(t).ease(d3.easeCubicOut).attr("d", area(1)(d));

@@ -14,9 +14,10 @@
     { "name": "countries[].country", "type": "category", "description": "the country; one tower each" },
     { "name": "countries[].tonnes", "type": "number", "description": "CO₂ emitted that year, tonnes; sets the tower's height", "unit": "tonnes", "format": "count" }
   ],
-  "interactions": ["hover or tap a tower to read its emissions", "Play walks the city from the tallest tower down"],
+  "interactions": ["hover or tap a tower to read its emissions"],
   "motion": "The towers rise out of the street grid one after another, back row first, and the tallest roofs get their numbers last.",
-  "sound": "Soft pops as the towers go up and on hover, pitched by rank; a tick per tower while playing.",
+  "sound": "Soft pops on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "China", "text": "{label}: {value}"}, {"type": "underline", "words": "taller", "in": "title"}],
   "tags": ["isometric", "city", "skyline", "3d", "buildings", "climate", "co2", "emissions"],
   "hints": { "floor": 250000000 },
   "mobile": "desktop", "mobileNote": "3 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

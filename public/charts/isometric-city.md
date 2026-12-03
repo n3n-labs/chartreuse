@@ -27,9 +27,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a tower to read its emissions
-- Play walks the city from the tallest tower down
 - Motion: The towers rise out of the street grid one after another, back row first, and the tallest roofs get their numbers last.
-- Sound: Soft pops as the towers go up and on hover, pitched by rank; a tick per tower while playing. (sound is off until the viewer turns it on)
+- Sound: Soft pops on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

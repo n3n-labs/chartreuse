@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add nested-squares`, or registry item `/api/r/nested-squares.json`
 - Example: **Only 2.5% of Earth's water is fresh, and rivers hold 0.0002% of it all** (Where Earth's water is, cubic kilometres; each square's area is its volume)
 - How to read it: Each square sits inside the one before it, its area its share of that square; step down the ladder to zoom in, since rivers are too small to see from the top.
+- Interactive: zoom
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -31,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - tap a step on the ladder, or a square, to zoom to it
 - Play zooms down the chain from all water to rivers
 - Motion: Squares unfold from the corner largest first; each step zooms smoothly so the next square grows to fill the frame.
-- Sound: A rising pop as each square unfolds; a whoosh for each zoom. (sound is off until the viewer turns it on)
+- Sound: A whoosh for each zoom. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

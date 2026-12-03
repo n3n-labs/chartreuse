@@ -42,7 +42,14 @@
     "Play draws the storms one at a time in the order they formed"
   ],
   "motion": "The season replays: each storm is drawn on in the order it formed, then the category 5 peaks appear.",
-  "sound": "A whoosh as the season draws; a chime for each category 5 storm while playing.",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "category 5",
+      "in": "title"
+    }
+  ],
   "tags": [
     "route map",
     "paths",

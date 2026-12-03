@@ -28,9 +28,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - move across any panel to move a marker in every panel at that year
 - hover a panel to read that country's value and when it passed half
-- Play steps through the years
 - Motion: Each country's line draws on in turn, from the most connected to the least.
-- Sound: A soft pop on a panel; a tick per year while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on a panel. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

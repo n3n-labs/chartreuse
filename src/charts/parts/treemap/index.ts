@@ -44,7 +44,6 @@ const render: ChartRender = (ctx) => {
   const focus = (c: number | null) => tile.style("opacity", (n) => (c == null || ci(n.data) === c ? 1 : 0.22));
   key.on("pointerenter", (_e, c) => focus(CONT.indexOf(c))).on("pointerleave", () => focus(null)).on("click", (_e, c) => { focus(CONT.indexOf(c)); ctx.sound.chime(); });
   const tot = (c: string) => d3.sum(countries.filter((r) => r.continent === c), (r) => r.tonnes);
-  ctx.play(CONT.length, (i) => { focus(i); ctx.detail({ label: CONT[i], value: f(tot(CONT[i])), note: `${(tot(CONT[i]) / world * 100).toFixed(1)}% of the world, ${year}` }); }, CONT);
 
   ctx.onEnter(() => {
     // biggest tiles first: each grows from its own corner

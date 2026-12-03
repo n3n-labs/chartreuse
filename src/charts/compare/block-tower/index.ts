@@ -49,7 +49,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, tower, info, (d) => D.indexOf(d));
   tower.on("pointerenter.lift", function () { d3.select(this).selectAll("g.b").transition().duration(160).attr("transform", (b: any) => `translate(0,${b.y - 3})`); })
     .on("pointerleave.lift", function () { d3.select(this).selectAll("g.b").transition().duration(220).attr("transform", (b: any) => `translate(0,${b.y})`); });
-  ctx.play(D.length, (i) => { tower.style("opacity", (_d, j) => (j === i ? 1 : 0.25)); ctx.detail(info(D[i])); ctx.sound.pop(i); }, D.map((d) => d.building));
 
   // the build: blocks drop layer by layer and wobble into place
   ctx.onEnter(() => {
@@ -87,7 +86,6 @@ function phone(ctx: Parameters<ChartRender>[0], D: Row[]) {
   row.append("text").attr("class", "v").attr("x", (d) => L + d.heightM * k + 6).attr("y", 18 + th / 2 + 4).style("font-size", "12px").style("font-weight", 700).text((d) => f.short(d.heightM));
   const info = (d: Row) => ({ label: `${d.building}, ${d.city}`, value: f(d.heightM), note: `${d.country} · ${fl(d.floors)} · completed ${d.built}` });
   bind(ctx, row, info, (d) => D.indexOf(d));
-  ctx.play(D.length, (i) => { row.style("opacity", (_d, j) => (j === i ? 1 : 0.25)); ctx.detail(info(D[i])); ctx.sound.pop(i); }, D.map((d) => d.building));
   // the build: blocks slide in one after another along each row
   ctx.onEnter(() => {
     blk.style("opacity", 0).attr("transform", "translate(30,0)").transition().delay((b) => b.j * 70 + D.indexOf(b.d) * 22).duration(dur(ctx, 320)).ease(d3.easeQuadOut).style("opacity", 1).attr("transform", "translate(0,0)")

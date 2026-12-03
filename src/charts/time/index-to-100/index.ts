@@ -53,8 +53,6 @@ const render: ChartRender = (ctx) => {
   // click or drag on the chart to rebase at any year
   g.append("rect").attr("x", L).attr("y", T).attr("width", W - R - L).attr("height", H - B - T).style("fill", "transparent").style("cursor", "ew-resize").lower()
     .on("click", (e: MouseEvent) => setBase(Math.max(years[0], Math.min(years[years.length - 5], Math.round(x.invert(d3.pointer(e, g.node())[0]))))));
-  ctx.play(years.length - 4, (i) => { base = years[i]; draw(dur(ctx, 500)); const c = countries.map((q) => ({ n: q.name, v: idx(q)[years.length - 1]! })).sort((a, b) => b.v - a.v);
-    ctx.detail({ label: `From ${base}`, value: `${c[0].n} grew most: ${mult(c[0].v)}`, note: `${c[c.length - 1].n} least: ${mult(c[c.length - 1].v)}` }); }, years.slice(0, -4).map(String));
   ctx.onEnter(() => {
     paths.each(function (_c, i) { const p = this as SVGPathElement, n = p.getTotalLength();
       d3.select(p).attr("stroke-dasharray", `${n} ${n}`).attr("stroke-dashoffset", n).transition().delay(i * 100).duration(dur(ctx, 1300)).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0).on("end", () => d3.select(p).attr("stroke-dasharray", null)); });

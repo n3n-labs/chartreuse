@@ -58,11 +58,13 @@ test("sound records every event with its clock time and set, even with sound off
   try {
     const { sound } = await import("data:text/javascript;base64," + Buffer.from(r.outputFiles[0].text).toString("base64"));
     assert.equal(sound.on, false);
-    sound.whoosh(); now = 5; sound.pop(3); now = 10; sound.tick(); now = 20; sound.tick(); // the second tick is throttled
-    now = 500; attrs.tone = "bold"; sound.plink(2); now = 600; sound.chime(); sound.reveal(); sound.land(0.3); now = 900; sound.play([1, 2, 3]); now = 1000; sound.land(0.5, { x: 0.25, settle: true }); sound.tap(0.9); sound.roll(2, 0.4);
-    assert.deepEqual(log.map((e) => [e.t, e.role, e.theme]), [[0, "appear", "soft"], [5, "highlight", "soft"], [10, "step", "soft"], [500, "land", "bold"], [600, "done", "bold"], [600, "reveal", "bold"], [600, "land", "bold"], [900, "play", "bold"], [1000, "land", "bold"], [1000, "tap", "bold"], [1000, "roll", "bold"]]);
-    assert.deepEqual(log[8].args, [0.5, { x: 0.25, settle: true }]); assert.deepEqual(log[9].args, [{ x: 0.9 }]); assert.deepEqual(log[10].args, [1, { x: 0.4 }]);
-    assert.deepEqual(log[1].args, [3]); assert.deepEqual(log[3].args, [1]); assert.deepEqual(log[7].args, [[1, 2, 3]]);
+    // steps are silent; the page plays at most one sound every RATE_GAP ms (play is a request and never capped)
+    sound.whoosh(); now = 5; sound.pop(3); now = 10; sound.tick(); now = 400; sound.pop(1); now = 420; sound.tick();
+    now = 800; attrs.tone = "bold"; sound.plink(2); now = 1200; sound.chime(); sound.reveal(); now = 1300; sound.play([1, 2, 3]);
+    now = 1600; sound.land(0.5, { x: 0.25, settle: true }); now = 2000; sound.tap(0.9); now = 2400; sound.roll(2, 0.4);
+    assert.deepEqual(log.map((e) => [e.t, e.role, e.theme]), [[0, "appear", "soft"], [400, "highlight", "soft"], [800, "land", "bold"], [1200, "done", "bold"], [1300, "play", "bold"], [1600, "land", "bold"], [2000, "tap", "bold"], [2400, "roll", "bold"]]);
+    assert.deepEqual(log[5].args, [0.5, { x: 0.25, settle: true }]); assert.deepEqual(log[6].args, [{ x: 0.9 }]); assert.deepEqual(log[7].args, [1, { x: 0.4 }]);
+    assert.deepEqual(log[1].args, [1]); assert.deepEqual(log[2].args, [1]); assert.deepEqual(log[4].args, [[1, 2, 3]]);
   } finally { g.window = saved.window; g.document = saved.document; g.getComputedStyle = saved.getComputedStyle; Object.defineProperty(g, "performance", { value: saved.perf, configurable: true }); }
 });
 
@@ -90,4 +92,23 @@ test("speed: gaps hold in real time, so 2x chart time never stacks steps into no
   assert.equal(t.allow("step", "soft", 52, [], 2), true);
   const h = new Throttle();
   assert.equal(h.allow("step", "soft", 0, [], 0.5), true); assert.equal(h.allow("step", "soft", 13, [], 0.5), true); // 26 real ms
+});
+
+test("the sound rule: at most about 3 sounds a second across the page; a requested play is never capped", async () => {
+  const { Rate, RATE_GAP } = await import("../src/lib/soundsynth.ts");
+  const r = new Rate(); let n = 0;
+  for (let t = 0; t < 3000; t += 20) if (r.allow("highlight", t)) n++;
+  assert.ok(n <= 3000 / RATE_GAP + 1 && n >= 3, `${n} sounds in 3 s`);
+  assert.equal(r.allow("play", 3001), true); assert.equal(r.allow("play", 3002), true);
+});
+
+test("every chart's sound text follows the rule, and its soundPicks are real single-moment voices", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const { PICKS } = await import("../src/lib/soundsynth.ts");
+  for (const fam of readdirSync(root + "src/charts")) for (const id of readdirSync(root + `src/charts/${fam}`)) {
+    const m = JSON.parse(readFileSync(root + `src/charts/${fam}/${id}/meta.json`, "utf8"));
+    assert.ok(!/\btick|per step|while playing/i.test(m.sound.replace(/read aloud[^.;]*while playing/i, "")), `${id}: ${m.sound}`);
+    assert.ok(/mute it from its card/.test(m.sound), `${id}: says nothing about its mute`);
+    for (const [role, pick] of Object.entries(m.soundPicks ?? {})) assert.ok(PICKS[pick as string]?.roles.includes(role as never), `${id}: ${role} → ${pick}`);
+  }
 });

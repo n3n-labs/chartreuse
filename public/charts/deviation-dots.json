@@ -32,11 +32,22 @@
     }
   ],
   "interactions": [
-    "hover or tap a year to read its anomaly",
-    "Play walks through the decades and plays each decade's years as notes"
+    "hover or tap a year to read its anomaly"
   ],
   "motion": "The dots fall from the average line to their places, sweeping from 1880 to today, then the notes appear.",
-  "sound": "A whoosh as the dots fall; on Play, each decade is played as a short run of notes (warmer years sound higher).",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "1976",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "after 1976",
+      "in": "title"
+    }
+  ],
   "tags": [
     "deviation",
     "anomaly",

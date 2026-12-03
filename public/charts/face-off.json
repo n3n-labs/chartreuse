@@ -43,7 +43,7 @@
     "Play steps through every year from 1960, with a chime the year India takes the lead"
   ],
   "motion": "Both circles swell from dots to their size while the numbers count up, then the winner's ribbon appears; Play grows and shrinks them year by year.",
-  "sound": "A chime when the winner is revealed and the year the lead changes; a tick per year while playing.",
+  "sound": "A chime when the winner is revealed and the year the lead changes. Quiet while it draws and between steps; mute it from its card.",
   "tags": [
     "face-off",
     "versus",

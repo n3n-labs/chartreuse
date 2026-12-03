@@ -17,9 +17,10 @@
     { "name": "maxDate", "type": "date", "description": "the day of the maximum" },
     { "name": "mean", "type": "number", "description": "mean of the daily mean temperatures in 2024, °C", "unit": "°C", "format": "decimal" }
   ],
-  "interactions": ["hover or tap a city to read its extremes, their dates and its mean", "Play steps from the widest swing to the narrowest"],
+  "interactions": ["hover or tap a city to read its extremes, their dates and its mean"],
   "motion": "Each range stretches out from the city's mean to both extremes, widest first.",
-  "sound": "A whoosh as the ranges open; a pop pitched by row on hover; a tick per step while playing.",
+  "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "82 °C", "in": "title"}],
   "tags": ["range bars", "floating bars", "min max", "temperature", "weather", "climate", "cities"],
   "hints": { "lowWord": "coldest", "highWord": "hottest", "rangeLabel": "coldest night to hottest day" },
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

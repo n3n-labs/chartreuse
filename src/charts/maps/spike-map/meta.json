@@ -49,12 +49,10 @@
       "description": "longitude", "unit": "°", "format": "decimal", "fixed": true
     }
   ],
-  "interactions": [
-    "hover or tap a spike to read the city, its population and its change",
-    "Play steps through the twenty biggest cities"
-  ],
+  "interactions": ["hover or tap a spike to read the city, its population and its change"],
   "motion": "Spikes rise from west to east across the country.",
-  "sound": "A pop on hover, higher for growing cities.",
+  "sound": "A pop on hover, higher for growing cities. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "Seven in ten", "in": "title"}],
   "tags": [
     "spike map",
     "US cities",

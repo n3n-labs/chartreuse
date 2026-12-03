@@ -26,9 +26,8 @@
 ## Interactions, motion, sound
 - hover or tap a class to light what it imports and what imports it
 - hover a package to light its links
-- Play visits each package
 - Motion: The bundles fade in package by package around the ring.
-- Sound: A whoosh as the bundles appear; a pop on hover pitched by package; a tick per package while playing. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by package. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

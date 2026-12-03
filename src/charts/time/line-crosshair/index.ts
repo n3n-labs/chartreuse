@@ -72,7 +72,6 @@ const render: ChartRender = (ctx) => {
     .on("pointermove pointerdown", (e: PointerEvent) => at(idx(d3.pointer(e, g.node())[0])))
     .on("pointerleave", () => { ch.style("opacity", 0); cur = -1; });
   paths.raise().on("pointermove.ch", (e: PointerEvent) => at(idx(d3.pointer(e, g.node())[0])));
-  ctx.play(years.length, (i) => at(i, false), years.map(String));
   ctx.onEnter(() => {
     paths.each(function (_s, i) { const p = this as SVGPathElement, n = p.getTotalLength();
       d3.select(p).attr("stroke-dasharray", `${n} ${n}`).attr("stroke-dashoffset", n).transition().duration(dur(ctx, 1400)).delay(i * 120).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0).on("end", () => d3.select(p).attr("stroke-dasharray", null)); });

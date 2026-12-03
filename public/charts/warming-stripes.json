@@ -39,11 +39,22 @@
   "interactions": [
     "hover or tap a stripe to read the year and its difference",
     "Show the numbers overlays the bars",
-    "Listen plays the series as notes",
-    "Play walks year by year"
+    "Listen plays the series as notes"
   ],
   "motion": "The stripes fade in from 1880 to today in a single sweep when the chart comes into view.",
-  "sound": "A whoosh as the stripes sweep in; Listen plays every year as a note, rising as it warms; a tick every ten years while playing.",
+  "sound": "Listen plays every year as a note, rising as it warms. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "2024",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "warmest",
+      "in": "title"
+    }
+  ],
   "tags": [
     "climate stripes",
     "data art",

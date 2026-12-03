@@ -28,7 +28,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - move along the line to read any year and its rank
 - Play tours the callouts one by one
 - Motion: The line draws on through 145 years at an even pace, with bars and callouts appearing as it reaches them.
-- Sound: A tick as each callout appears; a pop pitched by temperature on hover; a chime per callout on the tour. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by temperature on hover; a chime per callout on the tour. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

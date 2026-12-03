@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Restart sets them back to zero
 - hover or tap the small chart's points to read a year
 - Motion: A dot pops in for every birth and every death at the real average rate; the small chart draws on once.
-- Sound: A soft high pop for each birth and a lower one for each death, only when sound is on. (sound is off until the viewer turns it on)
+- Sound: Silent while the counters run (Pause stops them); a soft pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

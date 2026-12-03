@@ -48,7 +48,6 @@ const render: ChartRender = (ctx) => {
   const desc = (f.field as { description?: string } | undefined)?.description;
   if (desc) g.append("text").attr("class", "lab").attr("x", L).attr("y", narrow ? H - 24 : H - 14).style("font-size", "10px").style("fill", "var(--muted)").text(desc);
   g.append("text").attr("class", "lab").attr("x", narrow ? L : W - R).attr("y", narrow ? H - 4 : H - 14).attr("text-anchor", narrow ? "start" : "end").style("font-size", "10px").style("fill", "var(--muted)").text(`${year}, log scale`);
-  ctx.play(picks.length, (i) => { lab.style("opacity", (_r, j) => (j === i ? 1 : 0.2)); const r = picks[i]; ctx.detail({ label: r.country, value: usd(r.gdp), note: `percentile ${Math.round(pct(r.gdp))}` }); ctx.sound.tick(); }, picks.map((r) => r.country));
   ctx.onEnter(() => {
     tick.attr("y1", y0 + sh / 2).attr("y2", y0 + sh / 2).transition().duration(dur(ctx, 500)).delay((_r, i) => i * 5).attr("y1", y0 + 4).attr("y2", y0 + sh - 4);
     lab.style("opacity", 0).transition().delay((_r, i) => dur(ctx, 1100) + i * 120).duration(dur(ctx, 300)).style("opacity", 1).on("start", (_r, i) => ctx.sound.pop(i));

@@ -31,9 +31,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a tower to read its height, floors and year
-- Play walks along the skyline
 - Motion: The towers rise out of the ground one after another, tallest first.
-- Sound: A soft pop as each tower rises and on hover, pitched by rank; a tick per tower while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
