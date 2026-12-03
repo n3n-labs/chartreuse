@@ -21,7 +21,8 @@
     { "name": "temp", "type": "number", "description": "mean temperature, °C", "unit": "°C", "format": "decimal" },
     { "name": "moons", "type": "number", "description": "number of known moons", "unit": "moons", "format": "count" }
   ],
-  "interactions": ["hover or tap a line or a name to read that world", "drag up or down on any axis to brush a range; brush several axes to combine filters", "Play steps out from the Sun"],
+  "interactive": ["filter"],
+  "interactions": ["hover or tap a line or a name to read that world", "drag up or down on any axis to brush a range; brush several axes to combine filters"],
   "motion": "Each world's line draws itself from left to right, one after another, nearest the Sun first.",
   "sound": "A whoosh as the lines draw; a pop on hover pitched by group; a tick when a brush ends.",
   "tags": ["parallel coordinates", "multivariate", "profiles", "brushing", "space", "planets", "solar system"],

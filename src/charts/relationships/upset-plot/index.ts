@@ -39,7 +39,6 @@ const render: ChartRender = (ctx) => {
     const bar = row.append("rect").attr("x", bx).attr("y", -Math.min(9, rh * 0.32)).attr("height", Math.min(18, rh * 0.64)).attr("rx", 3).attr("width", (c) => x(c.count)).style("fill", (c) => (multi0(c) ? ctx.ink(0) : ctx.rest));
     row.append("text").attr("class", "v").attr("x", (c) => bx + x(c.count) + 4).attr("y", 4).style("font-size", "11px").text((c) => f.short(c.count));
     bind(ctx, row, info0, (c) => c.sets.length);
-    ctx.play(combos.length, (i) => { row.style("opacity", (_c, j) => (j === i ? 1 : 0.2)); ctx.detail(info0(combos[i])); }, combos.map((c) => c.sets.join(" + ")));
     ctx.onEnter(() => { bar.attr("width", 0).transition().duration(dur(ctx, 700)).delay((_c, i) => i * 60).ease(d3.easeCubicOut).attr("width", (c) => x(c.count)); combos.forEach((_c, i) => d3.timeout(() => ctx.sound.tick(), dur(ctx, i * 60))); });
     return;
   }
@@ -81,7 +80,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, setRow, (s) => ({ label: s, value: f(sizes[setNames.indexOf(s)]), note: `of ${f(D.total)} in all` }), (s) => setNames.indexOf(s));
   setRow.on("pointerenter.l", (_e, s) => light((c) => c.sets.includes(s))).on("pointerleave.l", () => light(null));
   const nMulti = d3.sum([...merged.values()].filter(multi), (c) => c.count);
-  ctx.play(combos.length, (i) => { light((k) => k === combos[i]); ctx.detail(info(combos[i])); }, combos.map((c) => c.sets.join(" + ")));
   // headline number, top left
   g.append("text").attr("class", "big").attr("x", 0).attr("y", T + 20).style("font-size", "28px").text(f.short(nMulti));
   g.append("text").attr("x", 0).attr("y", T + 38).style("font-size", "11px").text(`${what} in`);

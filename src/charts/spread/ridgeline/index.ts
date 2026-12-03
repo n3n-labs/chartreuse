@@ -42,7 +42,6 @@ const render: ChartRender = (ctx) => {
   G.append("text").attr("class", "v").attr("x", L - 8).attr("y", (d) => base(d.i) - 3).attr("text-anchor", "end").style("font-size", "10px").text((d) => `${d.dec}s`);
   const info = (d: (typeof ds)[number]) => ({ label: `The ${d.dec}s`, value: `average ${sgn(d.mean)}`, note: `${d.n} months, from ${sg(d.min.anomaly)} to ${sgn(d.max.anomaly)}` });
   bind(ctx, fill, info, (d) => d.i);
-  ctx.play(ds.length, (i) => { G.style("opacity", (_d, j) => (j <= i ? 1 : 0.12)); ctx.detail(info(ds[i])); ctx.sound.play([ds[i].mean]); }, ds.map((d) => `${d.dec}s`));
   ctx.onEnter(() => {
     fill.attr("d", area(0)).transition().duration(dur(ctx, 700)).delay((d) => d.i * 90).ease(d3.easeCubicOut).attr("d", area(1));
     edge.attr("d", line(0)).transition().duration(dur(ctx, 700)).delay((d) => d.i * 90).ease(d3.easeCubicOut).attr("d", line(1));

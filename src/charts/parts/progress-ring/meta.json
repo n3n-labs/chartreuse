@@ -13,7 +13,7 @@
     { "name": "year", "type": "year", "description": "the year" },
     { "name": "share", "type": "number", "description": "people using the internet, % of population", "unit": "%", "format": "percent", "percentOnly": true }
   ],
-  "interactions": ["hover or tap a year's bar to read it; tap to turn the ring to that year", "Play steps through the years and the ring follows"],
+  "interactions": ["hover or tap a year's bar to read it; tap to turn the ring to that year"],
   "motion": "The ring sweeps from empty to the latest share while the number counts up; year bars rise in a row beside it.",
   "sound": "A chime when the ring lands; a tick per year while playing; a pop on hover.",
   "tags": ["progress", "ring", "radial", "kpi", "single share", "internet", "technology", "gauge"],

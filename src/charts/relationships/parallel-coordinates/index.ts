@@ -73,7 +73,6 @@ const render: ChartRender = (ctx) => {
   });
   paths.on("pointerenter.hl", (_e, r) => refresh(r)).on("pointerleave.hl", () => refresh());
   paths.raise(); // lines above the brushes so they stay hoverable; brushes still catch drags on the spine
-  ctx.play(d.length, (i) => { refresh(d[i]); ctx.detail(info(d[i])); }, d.map((r) => r.body));
   ctx.onEnter(() => {
     paths.each(function (_r, i) { const p = this as SVGPathElement, len = p.getTotalLength();
       d3.select(p).attr("stroke-dasharray", `${len} ${len}`).attr("stroke-dashoffset", len).transition().delay(i * 90).duration(dur(ctx, 1200)).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0).on("end", () => d3.select(p).attr("stroke-dasharray", null)); });

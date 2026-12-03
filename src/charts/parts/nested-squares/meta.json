@@ -15,6 +15,7 @@
     { "name": "otherKm3", "type": "number", "description": "the volume in this square that is not in the next one", "unit": "km³", "format": "count" },
     { "name": "otherNote", "type": "text", "description": "what that remainder is" }
   ],
+  "interactive": ["zoom"],
   "interactions": ["hover or tap a square or a step to read its volume and share", "tap a step on the ladder, or a square, to zoom to it", "Play zooms down the chain from all water to rivers"],
   "motion": "Squares unfold from the corner largest first; each step zooms smoothly so the next square grows to fill the frame.",
   "sound": "A rising pop as each square unfolds; a whoosh for each zoom.",

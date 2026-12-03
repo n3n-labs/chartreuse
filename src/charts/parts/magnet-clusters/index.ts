@@ -53,7 +53,6 @@ const render: ChartRender = (ctx) => {
   const b1 = ctx.button("Size by people", () => { b1.setAttribute("aria-pressed", "true"); b2.setAttribute("aria-pressed", "false"); mode(true); }, true);
   const b2 = ctx.button("One dot per country", () => { b1.setAttribute("aria-pressed", "false"); b2.setAttribute("aria-pressed", "true"); mode(false); }, false);
 
-  ctx.play(G.length, (i) => { dot.style("opacity", (n) => (n.gi === i ? 1 : 0.15)); lab.style("opacity", (_s, j) => (j === i ? 1 : 0.35)); const s = stats[i]; ctx.detail({ label: s.t, value: `${s.n} countries`, note: people(s.pop) }); ctx.sound.tick(); }, G);
   // on enter: filings scattered across the field, then the magnets switch on
   ctx.onEnter(() => { nodes.forEach((n) => { n.x = 20 + rand() * (W - 40); n.y = narrow ? 20 + rand() * (H - 40) : 130 + rand() * 180; }); place(); dot.style("opacity", 0).transition().duration(dur(ctx, 300)).style("opacity", 1); ctx.sound.whoosh(); setTimeout(() => pull(1), dur(ctx, 450)); });
   return () => sim.stop();

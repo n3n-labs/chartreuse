@@ -48,7 +48,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, row, info, (c) => d.indexOf(c));
   const focus = (i: number | null) => { fig.style("opacity", (ic) => (i == null || ic.row === i ? 1 : 0.25)); row.style("opacity", (_c, j) => (i == null || j === i ? 1 : 0.4)); };
   row.on("pointerenter.f", (_e, c) => focus(d.indexOf(c))).on("pointerleave.f", () => focus(null));
-  ctx.play(d.length, (i) => { focus(i); ctx.detail(info(d[i])); }, d.map((c) => c.category));
 
   ctx.onEnter(() => {
     // figures stamp in along each row, women first, like type set by hand

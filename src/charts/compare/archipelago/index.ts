@@ -34,7 +34,6 @@ const render: ChartRender = (ctx) => {
   isle.append("text").attr("class", "lab").attr("x", (n: any) => n.x).attr("y", (n: any) => n.y + (n.r - 10) + 16).attr("text-anchor", "middle").style("font-weight", 600).text((n: any) => n.country);
   bind(ctx, isle, (n: any) => ({ label: n.country, value: f(n.population), note: `${((n.population / total) * 100).toFixed(1)} of every 100 across these ${d.length}` }), (n: any) => n.i);
   isle.on("pointerenter.wave", () => ctx.sound.whoosh());
-  ctx.play(nodes.length, (i) => { isle.style("opacity", (_n, j) => (j === i ? 1 : 0.35)); const n: any = nodes[i]; ctx.detail({ label: n.country, value: f(n.population) }); }, nodes.map((n: any) => n.country));
   // the coast breathes
   let raf = 0; if (!ctx.reduced) { const t0 = performance.now(); const tick = (t: number) => { const s = (t - t0) / 6000; land.attr("d", (n: any) => coast(n, s)); shore.attr("d", (n: any) => coast(n, s)); raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); }
   ctx.onEnter(() => isle.attr("transform", (n: any) => `translate(${n.x},${n.y}) scale(0.01) translate(${-n.x},${-n.y})`).transition().duration(dur(ctx, 700)).delay((_n, i) => i * 120).ease(d3.easeBackOut.overshoot(1.4)).attr("transform", (n: any) => `translate(${n.x},${n.y}) scale(1) translate(${-n.x},${-n.y})`));

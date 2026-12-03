@@ -15,7 +15,7 @@
     { "name": "anomaly", "type": "number", "description": "difference from the 1951–1980 average for that month, °C", "unit": "°C", "format": "decimal" }
   ],
   "hints": { "zeroLabel": "1951–1980 average", "before": 1980 },
-  "interactions": ["hover or tap a ridge for the decade's average and range", "Play adds one decade at a time, its average played as a note"],
+  "interactions": ["hover or tap a ridge for the decade's average and range"],
   "motion": "Ridges rise out of their baselines one decade after another, oldest first.",
   "sound": "A soft pop on hover, pitched by decade; while playing, each decade's average plays as a rising note.",
   "tags": ["distribution", "density", "climate", "temperature", "warming", "decades", "joyplot"],

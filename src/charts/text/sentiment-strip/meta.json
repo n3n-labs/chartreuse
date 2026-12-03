@@ -17,7 +17,7 @@
     { "name": "sentences[][2] words", "type": "number", "description": "number of words; sets the bar's width", "unit": "words", "format": "count" },
     { "name": "sentences[][3] text", "type": "text", "description": "the sentence's opening words" }
   ],
-  "interactions": ["hover or tap a bar to read the sentence and its score", "Play steps through the staves and plays each one's mood as a short melody"],
+  "interactions": ["hover or tap a bar to read the sentence and its score"],
   "motion": "The sentences fill in left to right, stave by stave, as if the book were being read; then the mood line draws on.",
   "sound": "A whoosh as the book fills in; a pop on hover, higher for warmer sentences; each stave's mood as notes while playing.",
   "tags": ["sentiment", "text", "mood", "novel", "Dickens", "literature", "story arc", "reading"],

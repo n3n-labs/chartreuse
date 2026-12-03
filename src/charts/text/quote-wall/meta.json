@@ -17,7 +17,7 @@
     { "name": "downloads", "type": "number", "description": "downloads in the last 30 days, sets the type size", "unit": "downloads", "format": "count" },
     { "name": "line", "type": "text", "description": "the novel's first sentence, from its text (long ones cut with …)" }
   ],
-  "interactions": ["hover or tap a card for the book and its downloads", "click a card to hear its line read aloud", "Play reads the twelve lines aloud, most downloaded first"],
+  "interactions": ["hover or tap a card for the book and its downloads", "click a card to hear its line read aloud"],
   "motion": "Cards rise and fade in one by one, most downloaded first.",
   "sound": "A pop as each card arrives; the lines are read aloud on click and while playing.",
   "tags": ["text", "quotes", "books", "literature", "first lines", "reading", "masonry"],

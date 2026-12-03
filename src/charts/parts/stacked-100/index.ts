@@ -53,7 +53,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, parts, info, (s) => s.i);
   const focus = (i: number) => { parts.style("opacity", (s) => (s.i === i ? 1 : 0.3)); inside.style("opacity", (s) => (s.i === i ? 1 : 0.3)); };
   parts.on("pointerenter.f", (_e, s) => focus(s.i)).on("pointerleave.f", () => { parts.style("opacity", 1); inside.style("opacity", 1); });
-  ctx.play(seg.length, (i) => { focus(i); ctx.detail(info(seg[i])); }, seg.map((s) => s.fate));
 
   ctx.onEnter(() => {
     parts.attr("width", 0).attr("x", (s) => x(s.x0)).transition().duration(dur(ctx, 520)).delay((s) => s.i * 380).ease(d3.easeCubicOut)

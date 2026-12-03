@@ -54,8 +54,6 @@ const render: ChartRender = (ctx) => {
   cg.on("pointerenter.f", (_e, c) => light((l) => l.crop === c.crop)).on("pointerleave.f", () => rib.style("stroke-opacity", 0.5));
   rg.on("pointerenter.f", (_e, n) => light((l) => l.country === n)).on("pointerleave.f", () => rib.style("stroke-opacity", 0.5));
 
-  ctx.play(crops.length, (i) => { light((l) => l.ci === i); const c = crops[i];
-    ctx.detail({ label: c.crop, value: links.filter((l) => l.ci === i).map((l) => `${l.country} ${pct(l.share)}`).join(" · "), note: `of ${ft(c.worldTonnes)} in ${c.year}` }); ctx.sound.tick(); }, crops.map((c) => c.crop));
 
   ctx.onEnter(() => { rib.each(function (_l, i) { const p = this as SVGPathElement, L = p.getTotalLength();
     d3.select(p).attr("stroke-dasharray", `${L} ${L}`).attr("stroke-dashoffset", L).transition().delay(dur(ctx, i * 80)).duration(dur(ctx, 800)).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0).on("end", () => d3.select(p).attr("stroke-dasharray", null)); });

@@ -17,7 +17,7 @@
     { "name": "insolation", "type": "number", "description": "starlight received, relative to Earth; sets the colour", "unit": "× Earth", "format": "decimal", "fixed": true }
   ],
   "hints": { "star": "TRAPPIST-1" },
-  "interactions": ["hover or tap a planet or its row to read its orbit, size, year and sunlight", "Play visits the planets from the inside out", "Pause orbits stops the motion"],
+  "interactions": ["hover or tap a planet or its row to read its orbit, size, year and sunlight", "Pause orbits stops the motion"],
   "motion": "The orbits ring out from the star, then the planets circle it at their true relative speeds: b's 1.5-day year takes four seconds, h's 18.8-day year almost fifty.",
   "sound": "A chime when the last orbit is drawn and when the orbits pause or play; a soft pop on hover, pitched by planet.",
   "tags": ["orbits", "planets", "solar system", "exoplanets", "radial", "two values", "space", "astronomy"],

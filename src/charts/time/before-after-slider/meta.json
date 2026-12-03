@@ -19,6 +19,7 @@
     { "name": "countries[].after", "type": "number", "description": "share online in the later year, %", "unit": "%", "format": "percent" }
   ],
   "hints": { "word": "online" },
+  "interactive": ["slider"],
   "interactions": ["drag the divider (or the handle) left and right", "the Before and After buttons jump to one side", "hover or tap a country to read both years"],
   "motion": "The divider sweeps once from 2005 to 2024 when the map comes into view, then rests in the middle.",
   "sound": "A tick as the divider crosses each tenth of the map, a chime at either end.",

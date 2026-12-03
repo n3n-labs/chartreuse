@@ -52,7 +52,6 @@ const render: ChartRender = (ctx) => {
   const key = d3.select(g.node()!.parentNode as SVGSVGElement).append("g").attr("transform", "translate(8,16)");
   [["imports", OUT], ["is imported by", IN]].forEach(([t, k], i) => { const e = key.append("g").attr("transform", `translate(0,${i * 16})`); e.append("line").attr("x2", 16).attr("y1", -4).attr("y2", -4).style("stroke", ctx.ink(k as number)).attr("stroke-width", 2); e.append("text").attr("class", "lab").attr("x", 22).style("font-size", "11px").text(`hovered class ${t}`); });
 
-  ctx.play(pkgs.length, (i) => { focusPkg(pkgs[i]); const d = pk[i]; ctx.detail({ label: `flare.${d.p}`, value: `${d.n} classes`, note: `${links.filter((k) => pkg(leaves[k.s]) === d.p).length} imports` }); ctx.sound.tick(); }, pkgs);
 
   ctx.onEnter(() => { link.style("stroke-opacity", 0).transition().duration(dur(ctx, 900)).delay((k) => dur(ctx, pkgs.indexOf(pkg(leaves[k.s])) * 110)).style("stroke-opacity", 0.22); ctx.sound.whoosh(); });
 };

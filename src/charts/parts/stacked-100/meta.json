@@ -14,7 +14,7 @@
     { "name": "tonnes", "type": "number", "description": "plastic waste, tonnes", "unit": "tonnes", "format": "count" },
     { "name": "year", "type": "year", "description": "the year measured" }
   ],
-  "interactions": ["hover or tap a part to read its tonnes and share", "Play steps through the fates"],
+  "interactions": ["hover or tap a part to read its tonnes and share"],
   "motion": "The parts fill the bar from left to right one after another, so the small recycled sliver arrives last.",
   "sound": "A tick as each part starts to fill; a soft pop on hover, pitched by part.",
   "tags": ["part to whole", "share", "percentage", "plastic", "waste", "recycling", "environment"],

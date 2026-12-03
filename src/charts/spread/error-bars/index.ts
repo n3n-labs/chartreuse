@@ -32,10 +32,6 @@ const render: ChartRender = (ctx) => {
   const info = (r: Row) => ({ label: `${r.observer} (${r.date})`, value: f(r.value), note: `${r.group}; range ${f.short(r.lo)} to ${f.short(r.hi)}` });
   const since = d3.min(rows, (r) => r.date.slice(0, 4));
   bind(ctx, R0, info, (r) => GROUPS.indexOf(r.group));
-  ctx.play(GROUPS.length, (i) => {
-    R0.style("opacity", (r) => (r.group === GROUPS[i] ? 1 : 0.15)); const v = rows.filter((r) => r.group === GROUPS[i]);
-    ctx.detail({ label: GROUPS[i], value: `median ${f(d3.median(v, (r) => r.value)!)}`, note: `${v.length} measurements since ${since}` });
-  }, GROUPS);
   ctx.onEnter(() => bar.attr("x1", (r) => x(r.value)).attr("x2", (r) => x(r.value)).transition().duration(dur(ctx, 700)).delay((_r, i) => (rows.length - i) * 25).ease(d3.easeCubicOut)
     .attr("x1", (r) => x(r.lo)).attr("x2", (r) => x(r.hi)).on("end", (_r, i) => (i === 0 ? ctx.sound.chime() : undefined)));
 };

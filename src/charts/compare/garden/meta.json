@@ -17,7 +17,7 @@
     { "name": "bronze", "type": "number", "description": "bronze medals", "unit": "medals", "format": "count" },
     { "name": "total", "type": "number", "description": "all medals; sets the plant's height", "unit": "medals", "format": "count" }
   ],
-  "interactions": ["hover or tap a plant to read its medals", "Play walks along the garden row"],
+  "interactions": ["hover or tap a plant to read its medals"],
   "motion": "Stems grow up out of the soil, leaves unfurl, then each nation's gold flowers pop open one by one; the plants sway gently in a breeze.",
   "sound": "A soft pop as each plant blooms and on hover, pitched by rank; a tick per plant while playing.",
   "tags": ["garden", "plants", "flowers", "isotype", "counts", "olympics", "sport", "playful"],

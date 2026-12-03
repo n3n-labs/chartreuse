@@ -14,7 +14,7 @@
     { "name": "parts[].country", "type": "category", "description": "the launching country, or everyone else" },
     { "name": "parts[].objects", "type": "number", "description": "objects launched into space (satellites, probes, crewed spacecraft)", "unit": "objects", "format": "count" }
   ],
-  "interactions": ["hover or tap a bar to read the count and the share", "the Count and % buttons rescale the same bars", "Play steps between the two views"],
+  "interactions": ["hover or tap a bar to read the count and the share", "the Count and % buttons rescale the same bars"],
   "motion": "Bars grow on entry; switching views slides every bar and counts its label to the new value, so the eye tracks one bar across both views.",
   "sound": "A whoosh on each switch, a tick as the bars start, a pop on hover.",
   "tags": ["share", "count", "percent of total", "toggle", "bars", "space", "satellites", "technology"],

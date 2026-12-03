@@ -14,7 +14,7 @@
     { "name": "modules[].version", "type": "text", "description": "its installed version" },
     { "name": "links", "type": "id", "description": "[module, dependency] pairs from package.json" }
   ],
-  "interactions": ["hover or tap a module to read what it uses and what uses it", "hover a curve to read one dependency", "Play visits each axis"],
+  "interactions": ["hover or tap a module to read what it uses and what uses it", "hover a curve to read one dependency"],
   "motion": "The modules pop onto their axes from the centre out, then each dependency draws itself across.",
   "sound": "A chime as the plot builds; a pop on hover pitched by axis; a tick per axis while playing.",
   "tags": ["network", "dependencies", "software", "graph", "roles", "technology", "D3"],

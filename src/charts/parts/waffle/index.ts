@@ -37,7 +37,6 @@ const render: ChartRender = (ctx) => {
   const focus = (c: number | null) => { sq.style("opacity", (s) => (c == null || s.c === c ? 1 : 0.18)); row.style("opacity", (_r, i) => (c == null || i === c ? 1 : 0.4)); };
   sq.on("pointerenter.f", (_e, s) => focus(s.c)).on("pointerleave.f", () => focus(null));
   row.on("pointerenter.f", (_e, r) => focus(d.indexOf(r))).on("pointerleave.f", () => focus(null));
-  ctx.play(d.length, (i) => { focus(i); ctx.detail(info(i)); }, d.map((r) => r.continent));
 
   ctx.onEnter(() => {
     // squares drop in as a wave, continent by continent; the counts tick up beside them

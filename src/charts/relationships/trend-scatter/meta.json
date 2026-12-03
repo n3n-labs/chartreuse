@@ -15,7 +15,7 @@
     { "name": "gdp", "type": "number", "description": "GDP per person, international $ at 2021 prices (PPP)", "unit": "USD", "format": "currency" },
     { "name": "meat", "type": "number", "description": "meat available for eating per person, kg a year", "unit": "kg", "format": "decimal" }
   ],
-  "interactions": ["hover or tap a dot to read its gap to the trend", "Show gaps to the trend draws every residual", "Play visits the four furthest above and below"],
+  "interactions": ["hover or tap a dot to read its gap to the trend", "Show gaps to the trend draws every residual"],
   "motion": "Dots fade in, then the trend line draws from left to right and the r value appears.",
   "sound": "A chime when r appears; pops on hover, higher above the trend and lower below it.",
   "tags": ["trend line", "regression", "correlation", "r value", "residuals", "food", "meat", "income"],

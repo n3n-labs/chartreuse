@@ -16,7 +16,7 @@
     { "name": "rows[].share", "type": "number", "description": "share of people online, %", "unit": "%", "format": "percent" }
   ],
   "hints": { "refLine": 50, "refLabel": "half the people online" },
-  "interactions": ["hover or tap a box for its quartiles", "hover an outlier to see which country it is", "Play steps through the continents"],
+  "interactions": ["hover or tap a box for its quartiles", "hover an outlier to see which country it is"],
   "motion": "Each box opens out from its median, one continent after another; outliers appear last.",
   "sound": "A soft pop on hover, pitched by continent; a tick per step while playing.",
   "tags": ["quartiles", "outliers", "groups", "internet", "technology", "comparison", "spread"],

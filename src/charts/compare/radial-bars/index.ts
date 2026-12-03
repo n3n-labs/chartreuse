@@ -44,7 +44,6 @@ const render: ChartRender = (ctx) => {
   const info = (r: Row) => ({ label: r.country, value: f(r.tonnes), note: `${per100(r.tonnes).toFixed(1)} in every 100 of the world total` });
   bind(ctx, ring, info, (r) => d.indexOf(r));
   ring.on("pointerenter.f", function () { ring.style("opacity", 0.3); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => ring.style("opacity", 1));
-  ctx.play(d.length, (i) => { ring.style("opacity", (_r, j) => (j === i ? 1 : 0.25)); ctx.detail(info(d[i])); }, d.map((r) => r.country));
   ctx.detail({ label: `World, ${year}`, value: fw(world), note: `these ${d.length} make ${Math.round(per100(d3.sum(d, (r) => r.tonnes)))} in every 100` });
   ctx.onEnter(() => {
     // every bar sweeps round from twelve o'clock, outermost first

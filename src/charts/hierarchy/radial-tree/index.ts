@@ -68,7 +68,6 @@ const render: ChartRender = (ctx) => {
   band.on("pointerenter.l", (_e, f) => light(f)).on("pointerleave.l", () => light(null));
   bind(ctx, band, famInfo, (f) => subOf(f) * 3);
   const order = fams.slice().sort((a, b) => b.value! - a.value!);
-  ctx.play(order.length, (i) => { light(order[i]); ctx.detail(famInfo(order[i])); }, order.map((f) => f.data.name));
   ctx.onEnter(() => {
     // branches unfurl from the centre outwards, then the names fade in around the rim
     links.each(function (l) { const p = this as SVGPathElement, len = p.getTotalLength(); d3.select(p).attr("stroke-dasharray", `${len} ${len}`).attr("stroke-dashoffset", len)

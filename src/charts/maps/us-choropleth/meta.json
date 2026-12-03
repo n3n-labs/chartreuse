@@ -44,10 +44,7 @@
       "description": "change, %", "unit": "%", "format": "percent"
     }
   ],
-  "interactions": [
-    "hover or tap a state or its dot to read the change; the two light together",
-    "Play steps through the states from fastest growth to steepest fall"
-  ],
+  "interactions": ["hover or tap a state or its dot to read the change; the two light together"],
   "motion": "States fill from fastest growth to steepest decline while the dots slide out from zero to their places.",
   "sound": "A soft pop on hover; a whoosh as the map fills.",
   "tags": [

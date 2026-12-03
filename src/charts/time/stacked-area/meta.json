@@ -18,7 +18,8 @@
     { "name": "windSolar", "type": "number", "description": "electricity from wind plus solar, TWh", "unit": "TWh", "format": "count" },
     { "name": "other", "type": "number", "description": "oil, bioenergy and other renewables, TWh", "unit": "TWh", "format": "count" }
   ],
-  "interactions": ["hover a band to read its value and share in any year", "the legend buttons switch sources off and on; the rest re-stack", "Play steps through the years"],
+  "interactive": ["filter"],
+  "interactions": ["hover a band to read its value and share in any year", "the legend buttons switch sources off and on; the rest re-stack"],
   "motion": "Bands rise from the baseline one after another, coal first; switching a source off re-stacks the rest smoothly.",
   "sound": "A pop when the hovered year changes, pitched by source; a whoosh when the stack re-forms.",
   "tags": ["stacked area", "parts over time", "legend toggle", "energy", "electricity", "climate"],

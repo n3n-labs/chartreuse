@@ -16,7 +16,7 @@
     { "name": "years", "type": "year", "description": "first and last award year in the data" }
   ],
   "hints": { "outWord": "born", "inWord": "worked" },
-  "interactions": ["hover or tap a ribbon to read a flow and its reverse", "hover an arc to light that group's flows", "Play visits each group"],
+  "interactions": ["hover or tap a ribbon to read a flow and its reverse", "hover an arc to light that group's flows"],
   "motion": "The arcs grow into the ring, then the ribbons fade in group by group.",
   "sound": "A chime as the ribbons arrive; a pop pitched by birth group on hover; a tick per group while playing.",
   "tags": ["migration", "flows", "network", "circle", "Nobel prize", "science", "brain drain"],

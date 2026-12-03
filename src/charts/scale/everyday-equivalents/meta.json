@@ -15,7 +15,7 @@
     { "name": "tonnesEach", "type": "number", "description": "tonnes of CO₂ (or CO₂-equivalent) per unit, from the EPA", "unit": "tonnes CO₂", "format": "decimal" },
     { "name": "perTonne", "type": "number", "description": "units per tonne of CO₂ (1 ÷ tonnesEach)", "unit": "per tonne", "format": "decimal" }
   ],
-  "interactions": ["choose 1 kilogram, 1 tonne or 1,000 tonnes", "hover or tap a row to read the EPA factor behind it", "Play walks down the rows"],
+  "interactions": ["choose 1 kilogram, 1 tonne or 1,000 tonnes", "hover or tap a row to read the EPA factor behind it"],
   "motion": "Rows slide in one by one and every number counts up from zero; switching the amount counts them again.",
   "sound": "A chime when you switch the amount; a soft pop on hover; a tick per row while playing.",
   "tags": ["equivalents", "restating numbers", "isotype", "co2", "carbon", "climate", "energy", "explainer"],

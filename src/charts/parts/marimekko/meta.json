@@ -18,7 +18,7 @@
     { "name": "Wind and solar", "type": "number", "description": "electricity from wind and solar, TWh", "unit": "TWh", "format": "count" },
     { "name": "Other", "type": "number", "description": "oil, bioenergy and other renewables, TWh", "unit": "TWh", "format": "count" }
   ],
-  "interactions": ["hover or tap a block to read its TWh and both shares", "hover a source in the key to light it in every continent", "Play steps through the continents"],
+  "interactions": ["hover or tap a block to read its TWh and both shares", "hover a source in the key to light it in every continent"],
   "motion": "Columns fill from the bottom one after another, Asia first, so the width difference registers before the mix.",
   "sound": "A tick as each column starts to fill; a soft pop on hover, pitched by source.",
   "tags": ["marimekko", "mosaic", "mekko", "variable width", "part to whole", "energy", "electricity", "coal", "renewables"],

@@ -48,7 +48,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, line, info, (r) => d.indexOf(r));
   const hl = line.select("rect");
   line.on("pointerenter.h", function () { d3.select(this).select("rect").style("fill", "var(--hl)"); }).on("pointerleave.h", function () { d3.select(this).select("rect").style("fill", "transparent"); });
-  ctx.play(d.length, (i) => { hl.style("fill", (_r, j) => (j === i ? "var(--hl)" : "transparent")); ctx.detail(info(d[i])); }, d.map((r) => r.sector));
 
   ctx.onEnter(() => {
     // the till prints: lines appear one by one, then the total adds up

@@ -41,8 +41,6 @@ const render: ChartRender = (ctx) => {
   const top1 = busiest[0];
   g.append("text").attr("class", "lab").attr("x", W - 8).attr("y", narrow ? 44 : 14).attr("text-anchor", "end").style("font-size", "11px").style("font-weight", 600).text(`Busiest: ${d3.utcFormat("%-d %b")(new Date(top1.date + "T00:00:00Z"))}, ${f(top1.count)}`);
   if (!narrow) g.append("text").attr("x", W - 8).attr("y", 28).attr("text-anchor", "end").style("font-size", "10px").text(top1.place.replace(/^.* of /, "near "));
-  ctx.play(12, (m) => { blocks.style("opacity", (q) => (q === m ? 1 : 0.25)); const mm = d.filter((r) => r.m === m), b = mm.slice().sort((a, c) => c.count - a.count)[0];
-    ctx.detail({ label: MON[m], value: f(d3.sum(mm, (r) => r.count)), note: `busiest day ${b.dom} ${MON[m]}: ${f.short(b.count)}` }); }, MON.map((s) => s.slice(0, 3)));
   ctx.onEnter(() => {
     cells.style("opacity", 0).transition().delay((r) => r.i * dur(ctx, 4)).duration(dur(ctx, 300)).style("opacity", (r) => op(r.count));
     ring.style("opacity", 0).transition().delay(dur(ctx, 1700)).duration(dur(ctx, 400)).style("opacity", 1).on("start", (_r, i) => { if (i === 0) ctx.sound.chime(); });

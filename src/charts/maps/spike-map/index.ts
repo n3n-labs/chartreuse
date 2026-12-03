@@ -49,7 +49,6 @@ const render: ChartRender = (ctx) => {
   key.append("text").attr("class", "lab").attr("x", 14).attr("y", 1).style("font-size", "11px").text((d) => d[0]);
   const rank = cities.slice().sort((a, b) => b.p2025 - a.p2025).slice(0, 20);
   if (narrow) phoneList(ctx, g, rank.slice(0, NL), { y: LT, W, RH, head: "The ten biggest", name: (c) => `${c.city}, ${c.st}`, v: (c) => c.p2025, text: (c) => f.short(c.p2025), fill: (c) => ctx.ink(c.grew ? 0 : 3), info });
-  ctx.play(rank.length, (i) => { sp.style("opacity", (c) => (c === rank[i] ? 1 : 0.18)); ctx.detail(info(rank[i])); }, rank.map((c) => c.city));
   ctx.onEnter(() => {
     // spikes rise west to east, like a sunrise in reverse
     sp.attr("d", (c) => spike(c, 0)).transition().delay((c) => (c.x / W) * dur(ctx, 1200)).duration(dur(ctx, 600)).ease(d3.easeCubicOut).attr("d", (c) => spike(c));

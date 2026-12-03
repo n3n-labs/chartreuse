@@ -43,7 +43,6 @@ const render: ChartRender = (ctx) => {
   k.append("text").attr("class", "lab").attr("x", 16).style("font-size", "11px").text("mean");
   k.append("rect").attr("x", 70).attr("y", -9).attr("width", 40).attr("height", 10).attr("rx", 5).style("fill", `url(#${id})`);
   k.append("text").attr("class", "lab").attr("x", 116).style("font-size", "11px").text(words.range);
-  ctx.play(d.length, (i) => { row.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((r) => r.city));
   ctx.onEnter(() => {
     // each range stretches out from its mean to both extremes
     const T = dur(ctx, 900);

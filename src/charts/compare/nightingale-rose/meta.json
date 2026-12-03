@@ -19,7 +19,7 @@
     { "name": "woundsRate", "type": "number", "description": "annual death rate from wounds, per 1,000", "unit": "per 1,000", "format": "decimal" },
     { "name": "otherRate", "type": "number", "description": "annual death rate from other causes, per 1,000", "unit": "per 1,000", "format": "decimal" }
   ],
-  "interactions": ["hover or tap a wedge to read that month's three rates and the deaths behind them", "Play walks through all 24 months"],
+  "interactions": ["hover or tap a wedge to read that month's three rates and the deaths behind them"],
   "motion": "Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.",
   "sound": "A whoosh as the roses open; a pop pitched by month on hover; a tick per month while playing.",
   "tags": ["Nightingale rose", "coxcomb", "polar area chart", "history", "health", "Florence Nightingale", "seasonal"],

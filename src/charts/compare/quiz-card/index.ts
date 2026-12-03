@@ -63,7 +63,6 @@ const render: ChartRender = (ctx) => {
   cards.on("click", (_e, k) => reveal(k)).on("pointerenter", function (_e, k) { if (!answered) { d3.select(this).select("rect").style("stroke", ctx.ink(k)); ctx.sound.pop(k * 4); } })
     .on("pointerleave", function () { if (!answered) d3.select(this).select("rect").style("stroke", "var(--line)"); });
   ctx.button("Next", () => ask((qi + 1) % pairs.length));
-  ctx.play(pairs.length, (i) => { ask(i); reveal(null, true); }, pairs.map((p) => `${p[0].food} / ${p[1].food}`));
   ask(0);
   ctx.onEnter(() => cards.attr("transform", (i) => `translate(${20 + i * (CW + gap)},${CY + 30})`).style("opacity", 0).transition().duration(dur(ctx, 500)).delay((i) => i * 120).ease(d3.easeBackOut)
     .attr("transform", (i) => `translate(${20 + i * (CW + gap)},${CY})`).style("opacity", 1));

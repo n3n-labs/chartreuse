@@ -15,6 +15,7 @@
     { "name": "year", "type": "year", "description": "the year of the estimate" },
     { "name": "people", "type": "number", "description": "total population", "unit": "people", "format": "count" }
   ],
+  "interactive": ["slider", "zoom"],
   "interactions": ["drag the Zoom slider to glide between stops", "click or tap a stop or a row to zoom to it", "hover any stop to read its population", "Play stops at each place in turn"],
   "motion": "On arrival the view starts zoomed in on Tuvalu and pulls back, smoothly in log space, until the whole world fills it.",
   "sound": "A tick as the slider passes each stop; a soft pop on hover; a tick per step while playing.",

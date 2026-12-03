@@ -48,7 +48,6 @@ const render: ChartRender = (ctx) => {
   C.append("text").attr("class", "v").attr("x", pad + 6).attr("y", (c) => c.h - 9).style("font-size", "10px").style("fill", "var(--muted)").text((c) => `${name(c.r.author)} · ${fd(c.r.downloads)}`);
   bind(ctx, C, (c) => ({ label: `${c.r.title}, ${name(c.r.author)}`, value: fd(c.r.downloads), note: `#${c.i + 1} of these ${rows.length}; click to hear the line` }), (c) => c.e * 4);
   C.on("click.speak", (_e, c) => ctx.sound.speak(c.r.line));
-  ctx.play(cards.length, (i) => { C.style("opacity", (c) => (c.i === i ? 1 : 0.25)); const c = cards[i]; ctx.detail({ label: c.r.title, value: fd(c.r.downloads), note: c.r.line }); ctx.sound.speak(c.r.line); }, cards.map((c) => c.r.title));
   ctx.onEnter(() => C.style("opacity", 0).attr("transform", (c) => `translate(${c.x},${c.y + 14})`).transition().duration(dur(ctx, 600)).delay((c) => c.i * 110).ease(d3.easeCubicOut)
     .style("opacity", 1).attr("transform", (c) => `translate(${c.x},${c.y})`).on("start", (c) => ctx.sound.pop(c.i % 12)));
 };

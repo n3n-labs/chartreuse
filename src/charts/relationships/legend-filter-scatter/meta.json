@@ -13,6 +13,7 @@
     { "name": "methods", "type": "category", "description": "the discovery methods, in colour order" },
     { "name": "rows", "type": "text", "description": "one planet per row: [name, method index, orbital period in days, mass in Earth masses, discovery year]" }
   ],
+  "interactive": ["filter"],
   "interactions": ["click a chip to take that method in or out", "hover or tap a dot to read the planet", "Play shows one method at a time"],
   "motion": "Methods arrive one after another, the crowded transit cloud first and the rare imaging finds last; filtered dots shrink away and grow back.",
   "sound": "A pop per method as it arrives and on every chip; a pop on hover pitched by method.",

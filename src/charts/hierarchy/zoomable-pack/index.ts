@@ -51,7 +51,6 @@ const render: ChartRender = (ctx) => {
   bg.on("click", () => focus !== root && zoom(root as d3.HierarchyCircularNode<Node>));
   bind(ctx, circle, (nd) => ({ label: nd.data.name, value: f(nd.value!), note: nd.depth === 1 ? `${((nd.value! / total) * 100).toFixed(1)}% of the total; ${nd.children?.length ?? 0} ${noun}` : `${((nd.value! / nd.parent!.value!) * 100).toFixed(1)}% of ${nd.parent!.data.name}` }), (nd) => Math.min(5, ci(nd)));
   const conts = root.children! as d3.HierarchyCircularNode<Node>[];
-  ctx.play(conts.length + 1, (i) => zoom(i < conts.length ? conts[i] : (root as d3.HierarchyCircularNode<Node>)), [...conts.map((c) => c.data.name), rootName]);
   ctx.onEnter(() => {
     circle.attr("r", 0).transition().duration(dur(ctx, 700)).delay((nd) => (nd.depth === 1 ? 0 : 350 + ci(nd) * 60)).ease(d3.easeBackOut.overshoot(1.3)).attr("r", (nd) => nd.r * (W / view[2]));
     label.style("opacity", 0).transition().delay(dur(ctx, 900)).duration(dur(ctx, 400)).style("opacity", 1);

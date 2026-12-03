@@ -14,7 +14,7 @@
     { "name": "anomaly", "type": "number", "description": "global surface temperature minus the 1951–1980 average, °C", "unit": "°C", "format": "decimal" }
   ],
   "hints": { "baseline": "1951–1980 average", "high": "warmest", "low": "coldest" },
-  "interactions": ["hover or tap a stripe to read the year and its difference", "Show the numbers overlays the bars", "Listen plays the series as notes", "Play walks year by year"],
+  "interactions": ["hover or tap a stripe to read the year and its difference", "Show the numbers overlays the bars", "Listen plays the series as notes"],
   "motion": "The stripes fade in from 1880 to today in a single sweep when the chart comes into view.",
   "sound": "A whoosh as the stripes sweep in; Listen plays every year as a note, rising as it warms; a tick every ten years while playing.",
   "tags": ["climate stripes", "data art", "temperature", "climate", "global warming", "time series"],

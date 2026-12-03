@@ -52,7 +52,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, S, info, (s) => Math.round(5 - s.mag));
   bind(ctx, fig, (l) => ({ label: NAMES[l.con], value: `${l.stars.length} stars joined in this line`, note: `brightest: ${label(stars.filter((s) => s.con === l.con).sort((a, b) => a.mag - b.mag)[0])}` }), (l) => cons.indexOf(l.con));
   const light = (c: string | null) => { fig.style("opacity", (l) => (!c || l.con === c ? 0.75 : 0.12)); S.style("opacity", (s) => (!c || s.con === c ? 1 : 0.25)); CL.style("opacity", (l) => (!c || l.c === c ? 1 : 0.3)); };
-  ctx.play(cons.length, (i) => { light(cons[i]); const st = stars.filter((s) => s.con === cons[i]).sort((a, b) => a.mag - b.mag)[0]; ctx.detail({ label: NAMES[cons[i]], value: `brightest star: ${label(st)}`, note: `magnitude ${st.mag.toFixed(2)}` }); }, cons.map((c) => NAMES[c]));
 
   // stars come out brightest first, as at dusk; then the figures are drawn; the brightest twinkle quietly
   let raf = 0;

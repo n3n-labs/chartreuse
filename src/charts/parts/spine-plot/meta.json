@@ -15,7 +15,7 @@
     { "name": "survived", "type": "number", "description": "people who survived", "unit": "people", "format": "count" },
     { "name": "died", "type": "number", "description": "people who died", "unit": "people", "format": "count" }
   ],
-  "interactions": ["hover or tap a column to read the counts and the rate", "Everyone, Women and girls, and Men and boys rebuild the columns for that group", "Play steps through the classes"],
+  "interactions": ["hover or tap a column to read the counts and the rate", "Everyone, Women and girls, and Men and boys rebuild the columns for that group"],
   "motion": "The survivors' share rises from the bottom class by class; switching groups slides the columns to their new widths and heights.",
   "sound": "A tick as each class rises, a chime on the group buttons, a pop on hover.",
   "tags": ["spine plot", "mosaic", "two-way", "rates", "history", "titanic", "survival", "part to whole"],

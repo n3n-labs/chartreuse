@@ -43,7 +43,6 @@ const render: ChartRender = (ctx) => {
   const info = (r: Row) => ({ label: r.country, value: mha(r.ha), note: r.ha > 0 ? `net gain` : `net loss` });
   bind(ctx, row, info, (r) => d.indexOf(r));
   row.on("pointerenter.f", function () { row.style("opacity", 0.35); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));
-  ctx.play(d.length, (i) => { row.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((r) => SHORT[r.country] ?? r.country));
   ctx.onEnter(() => {
     // bars grow out of the zero line, gains to the right and losses to the left, the biggest first
     const order = d.slice().sort((a, b) => Math.abs(b.ha) - Math.abs(a.ha));

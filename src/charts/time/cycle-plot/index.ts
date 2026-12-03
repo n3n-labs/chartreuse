@@ -36,10 +36,8 @@ const render: ChartRender = (ctx) => {
   const dots = P.selectAll("circle").data((q) => q.m.map((p) => ({ ...p, i: q.i }))).join("circle").attr("cx", (p) => x(p.year)).attr("cy", (p) => y(p.extent)).attr("r", 2.2).style("fill", (p) => (p.i === worst ? ctx.ink(1) : ctx.ink(0))).style("opacity", 0.0);
   const hit = P.selectAll("rect.hit").data((q) => q.m.map((p) => ({ ...p, i: q.i }))).join("rect").attr("class", "hit").attr("x", (p) => x(p.year) - (pw - 2 * pad) / q2(months) / 2).attr("width", (pw - 2 * pad) / q2(months)).attr("y", T).attr("height", PH).style("fill", "transparent");
   bind(ctx, hit, (p) => ({ label: `${MON[p.i]} ${p.year}`, value: f(p.extent), note: `${MON[p.i]} average: ${f(d3.mean(months[p.i], (q) => q.extent)!)}` }), (p) => p.i);
-  hit.on("pointerenter.d", (_e, p) => dots.style("opacity", (q) => (q.year === p.year ? 1 : 0)).attr("r", (q) => (q.year === p.year ? 4 : 2.2))).on("pointerleave.d", () => dots.style("opacity", 0));
-  ctx.play(y1 - y0 + 1, (k) => { const yr = y0 + k; dots.style("opacity", (q) => (q.year === yr ? 1 : 0)).attr("r", (q) => (q.year === yr ? 4 : 2.2));
-    const w = months[worst]?.find((p) => p.year === yr), t = months[peak]?.find((p) => p.year === yr);
-    ctx.detail({ label: `${yr}`, value: `${MON[worst]} ${w ? f(w.extent) : "–"}`, note: `${MON[peak]} ${t ? f.short(t.extent) : "–"}` }); }, d3.range(y0, y1 + 1).map(String));
+  // linked hover: the hovered month's dot is full; the same year in the other months shows quietly, for comparison
+  hit.on("pointerenter.d", (_e, p) => dots.style("opacity", (q) => (q.year !== p.year ? 0 : q.i === p.i ? 1 : 0.35)).attr("r", (q) => (q.year === p.year && q.i === p.i ? 4 : 2.2))).on("pointerleave.d", () => dots.style("opacity", 0));
   ctx.onEnter(() => {
     lines.each(function (_q, i) { const p = this as SVGPathElement, n = p.getTotalLength();
       d3.select(p).attr("stroke-dasharray", `${n} ${n}`).attr("stroke-dashoffset", n).transition().delay(i * dur(ctx, 90)).duration(dur(ctx, 700)).ease(d3.easeCubicOut).attr("stroke-dashoffset", 0).on("end", () => d3.select(p).attr("stroke-dasharray", null)); });

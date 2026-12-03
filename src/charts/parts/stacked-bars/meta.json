@@ -16,7 +16,8 @@
     { "name": "silver", "type": "number", "description": "silver medals", "unit": "medals", "format": "count" },
     { "name": "bronze", "type": "number", "description": "bronze medals", "unit": "medals", "format": "count" }
   ],
-  "interactions": ["hover or tap a segment to read the medal count and its share of the nation's haul", "Gold, Silver and Bronze buttons switch each medal on or off and restack the bars", "the % button rescales every bar to 100%", "Play steps through the nations"],
+  "interactive": ["filter"],
+  "interactions": ["hover or tap a segment to read the medal count and its share of the nation's haul", "Gold, Silver and Bronze buttons switch each medal on or off and restack the bars", "the % button rescales every bar to 100%"],
   "motion": "Gold segments grow first, then silver, then bronze; toggles and the % switch restack the bars smoothly.",
   "sound": "A tick as each medal layer starts; a chime on toggles, a whoosh on the % switch, a pop on hover.",
   "tags": ["stacked bar", "part to whole", "olympics", "sport", "medals", "legend toggle", "percent"],

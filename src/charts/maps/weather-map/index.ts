@@ -79,7 +79,6 @@ const render: ChartRender = (ctx) => {
     phoneList(ctx, g, marks.slice(0, NL), { y: LT, W, RH, head: "The highs (H) and lows (L)", name: (m) => `${m.kind} · ${m.country}`, v: (m) => m.score - s0 + (s1 - s0) * 0.08, text: (m) => f.short(m.score), fill: (m) => ctx.ink(m.kind === "H" ? 0 : 1), info }); }
   bind(ctx, dots.attr("r", 3.2), info, (p) => Math.round(((p.score - s0) / (s1 - s0 || 1)) * 5));
   bind(ctx, M, (m) => ({ ...info(m), note: `${m.kind === "H" ? "a high" : "a low"}: ${m.kind === "H" ? "above" : "below"} every country within reach · ${year}` }), (m) => (m.kind === "H" ? 5 : 0));
-  ctx.play(marks.length, (i) => { M.style("opacity", (_m, j) => (j === i ? 1 : 0.25)); ctx.detail(info(marks[i])); }, marks.map((m) => `${m.kind} · ${m.country}`));
   // the forecast draws in: isobars trace themselves, then the highs and lows land
   ctx.onEnter(() => {
     bars.each(function () { const p = this as SVGPathElement, n = p.getTotalLength(); if (!n) return; d3.select(p).attr("stroke-dasharray", `${n} ${n}`).attr("stroke-dashoffset", n).transition().duration(dur(ctx, 1800)).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0); });

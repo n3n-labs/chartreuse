@@ -38,8 +38,6 @@ const render: ChartRender = (ctx) => {
       cursor.attr("x1", x(r.year)).attr("x2", x(r.year)).style("opacity", 0.4); const id = s.key + r.year; if (id !== last) { last = id; ctx.sound.pop(KEYS.indexOf(s.key as any)); } })
     .on("pointerenter", function () { streams.style("opacity", 0.35); d3.select(this).style("opacity", 1); })
     .on("pointerleave", () => { streams.style("opacity", 0.92); cursor.style("opacity", 0); ctx.tip.hide(); last = ""; });
-  ctx.play(d.length, (i) => { const r = d[i]; cursor.attr("x1", x(r.year)).attr("x2", x(r.year)).style("opacity", 0.6); const top = KEYS.slice().sort((a, b) => r[b] - r[a])[0];
-    ctx.detail({ label: `${r.year}`, value: `${name(top)} leads: ${f(r[top])}`, note: KEYS.filter((k) => k !== top).sort((a, b) => r[b] - r[a]).slice(0, 3).map((k) => `${name(k)} ${f.short(r[k])}`).join(", ") }); }, d.map((r) => String(r.year)));
   ctx.onEnter(() => {
     streams.attr("d", area(0)).transition().duration(dur(ctx, 1400)).delay((_s, i) => i * 90).ease(d3.easeCubicOut).attr("d", area(1));
     lab.style("opacity", 0).transition().delay(dur(ctx, 1300)).duration(dur(ctx, 400)).style("opacity", 1);

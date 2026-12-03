@@ -14,6 +14,7 @@
     { "name": "fates[].fate", "type": "category", "description": "what happened to the waste" },
     { "name": "fates[].tonnes", "type": "number", "description": "tonnes of plastic waste", "unit": "tonnes", "format": "count" }
   ],
+  "interactive": ["drag"],
   "interactions": ["drag the curtain handle to wipe", "Reveal wipes it for you; Close pulls it back", "hover or tap a part of the bar to read its tonnes"],
   "motion": "A striped curtain slides off the bar from left to right; each share counts up as it is uncovered.",
   "sound": "A whoosh as the curtain moves and a chime when the recycled share appears.",

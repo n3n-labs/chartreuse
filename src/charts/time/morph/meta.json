@@ -14,6 +14,7 @@
     { "name": "category", "type": "category", "description": "the prize category" },
     { "name": "year", "type": "year", "description": "the year of the award" }
   ],
+  "interactive": ["regroup"],
   "interactions": ["Bars and Dots morph between the two views", "hover or tap a dot to read the laureate and year", "Play walks through the decades in dot view"],
   "motion": "Each bar splits into its units, which glide to their years and round into dots; going back, they slide home and square off into a bar.",
   "sound": "A whoosh as the units travel, a pop on hover pitched by category.",

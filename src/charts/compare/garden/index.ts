@@ -48,7 +48,6 @@ const render: ChartRender = (ctx) => {
   const info = (r: Row) => ({ label: r.country, value: `${fg.short(r.gold)} gold, ${ft(r.total)} in all`, note: `${fs.short(r.silver)} silver, ${fb.short(r.bronze)} bronze` });
   bind(ctx, P, info, (r) => d.indexOf(r));
   P.on("pointerenter.hl", (_e, r) => P.style("opacity", (o) => (o === r ? 1 : 0.4))).on("pointerleave.hl", () => P.style("opacity", 1));
-  ctx.play(d.length, (i) => { P.style("opacity", (_r, j) => (j === i ? 1 : 0.35)); ctx.detail(info(d[i])); }, d.map((r) => r.country));
   // a breeze: a quiet ambient sway, stopped on cleanup
   let raf = 0;
   ctx.onEnter(() => {

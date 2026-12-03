@@ -40,7 +40,6 @@ const render: ChartRender = (ctx) => {
   g.append("text").attr("class", "lab").attr("x", narrow ? 0 : x1).attr("y", H - 6).attr("text-anchor", narrow ? "start" : "end").style("font-size", "11px").style("fill", "var(--muted)").text(`${f.word ? f.word + "; " : ""}the faint bar is the range reported`);
   const info = (d: Row) => ({ label: d.animal, value: range(d), note: `${d.group} · ${d === D[0] ? "the fastest" : `${f(D[0].high - d.high)} behind the ${lead.toLowerCase()}`}` });
   bind(ctx, row, info, (d) => D.indexOf(d));
-  ctx.play(D.length, (i) => { row.style("opacity", (_d, j) => (j === i ? 1 : 0.3)); ctx.detail(info(D[i])); ctx.sound.tick(); }, D.map((d) => d.animal));
 
   // the race
   const cd = g.append("text").attr("class", "big").attr("x", (x0 + x1) / 2).attr("y", top + (D.length * lane) / 2 + 12).attr("text-anchor", "middle").style("font-size", "56px").style("opacity", 0);

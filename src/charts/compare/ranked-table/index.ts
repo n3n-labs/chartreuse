@@ -56,7 +56,6 @@ const render: ChartRender = (ctx) => {
     const bE = ctx.button("Bars: energy", () => { mode = "energy"; bE.setAttribute("aria-pressed", "true"); bM.setAttribute("aria-pressed", "false"); draw(dur(ctx, 700)); }, true);
     const bM = ctx.button("Bars: magnitude", () => { mode = "mag"; bM.setAttribute("aria-pressed", "true"); bE.setAttribute("aria-pressed", "false"); draw(dur(ctx, 700)); }, false);
   }
-  ctx.play(d.length, (i) => { row.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((r) => clip(tidy(r.place), 24)));
   const rest = isMag ? d3.sum(d.slice(1), (r) => energy(r.mag)) : 0;
   if (isMag) ctx.detail({ label: `All ${d.length - 1} others together`, value: `${rest.toFixed(2)}× #1's energy`, note: "each step of 1 in magnitude is about 32 times the energy" });
   else ctx.detail(info(top1));

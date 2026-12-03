@@ -80,7 +80,6 @@ const render: ChartRender = (ctx) => {
   const focus = (gi: number | null) => cell.style("opacity", (c) => (gi == null || c.gi === gi ? 1 : 0.25));
   cell.on("pointerenter.f", (_e, c) => focus(c.gi)).on("pointerleave.f", () => focus(null));
   key.on("pointerenter", (_e, gp) => focus(gp.gi)).on("pointerleave", () => focus(null));
-  ctx.play(groups.length, (i) => { focus(groups[i].gi); const s = d3.sum(groups[i].items, (f) => f.kcal); ctx.detail({ label: groups[i].name, value: fk(s), note: `${Math.round((s / total) * 100)}% of the total` }); }, groups.map((gp) => gp.name));
 
   ctx.onEnter(() => {
     // cells bloom out of their own centres, one food group at a time

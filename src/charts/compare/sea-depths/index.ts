@@ -51,7 +51,6 @@ const render: ChartRender = (ctx) => {
   const info = (r: Row) => ({ label: r.country, value: f(r.women), note: above(r) ? `${diffTxt(r.women - TARGET)} above ${ref} (${r.year})` : `${diffTxt(TARGET - r.women)} below ${ref} (${r.year})` });
   bind(ctx, I, info, (r) => d.indexOf(r));
   I.on("pointerenter.hl", (_e, r) => I.style("opacity", (o) => (o === r ? 1 : 0.4))).on("pointerleave.hl", () => I.style("opacity", 1));
-  ctx.play(d.length, (i) => { I.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((r) => r.country));
   // divers sink from the surface to their depth; the surface rolls gently
   let raf = 0;
   ctx.onEnter(() => {

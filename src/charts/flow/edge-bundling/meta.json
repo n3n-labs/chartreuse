@@ -14,7 +14,7 @@
     { "name": "classes", "type": "id", "description": "each class's dotted path, package first" },
     { "name": "imports", "type": "id", "description": "[importer, imported] pairs of indices into classes" }
   ],
-  "interactions": ["hover or tap a class to light what it imports and what imports it", "hover a package to light its links", "Play visits each package"],
+  "interactions": ["hover or tap a class to light what it imports and what imports it", "hover a package to light its links"],
   "motion": "The bundles fade in package by package around the ring.",
   "sound": "A whoosh as the bundles appear; a pop on hover pitched by package; a tick per package while playing.",
   "tags": ["network", "hierarchy", "dependencies", "software", "imports", "circle", "bundling", "technology"],

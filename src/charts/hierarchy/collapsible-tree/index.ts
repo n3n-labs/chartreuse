@@ -69,11 +69,6 @@ const render: ChartRender = (ctx) => {
   med.children = med._children as any; med._children = undefined;
   const last = (med.children as HN[])[med.children!.length - 1]; last.children = last._children as any; last._children = undefined;
   update(root, true);
-  ctx.play(cats.length, (i) => {
-    cats.forEach((c, j) => { if (j !== i && c.children) { c._children = c.children as HN[]; c.children = undefined; } });
-    const c = cats[i]; if (!c.children) { c.children = c._children as any; c._children = undefined; }
-    update(c); ctx.detail({ label: c.data.name, value: `${c.value} laureates`, note: `since ${(c.children as HN[])[0].data.name}` });
-  }, cats.map((c) => SHORT[c.data.name] ?? c.data.name));
   ctx.onEnter(() => {
     gn.selectAll<SVGGElement, HN>("g").style("opacity", 0).transition().delay((nd) => nd.depth * dur(ctx, 220) + (nd.depth === 3 ? 0 : 0)).duration(dur(ctx, 350)).style("opacity", 1);
     gl.selectAll("path").style("opacity", 0).transition().delay((l: any) => l.source.depth * dur(ctx, 220)).duration(dur(ctx, 350)).style("opacity", 1);

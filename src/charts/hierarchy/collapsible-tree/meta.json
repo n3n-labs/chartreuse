@@ -15,7 +15,8 @@
     { "name": "org", "type": "category", "description": "true when the laureate is an organisation" },
     { "name": "children", "type": "id", "description": "the nodes below" }
   ],
-  "interactions": ["click a prize or a decade to open or close it", "hover or tap any node to read it", "Play opens each prize in turn"],
+  "interactive": ["expand"],
+  "interactions": ["click a prize or a decade to open or close it", "hover or tap any node to read it"],
   "motion": "Branches slide out from the node you click and fold back into it when closed; the page grows to fit.",
   "sound": "A chime when a branch opens and a tick when it closes; a pop on hover pitched by prize.",
   "tags": ["collapsible tree", "expandable", "drill down", "hierarchy", "nobel prize", "science", "history"],

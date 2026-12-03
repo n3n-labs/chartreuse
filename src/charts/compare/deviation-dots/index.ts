@@ -49,12 +49,6 @@ const render: ChartRender = (ctx) => {
   hit.on("pointerenter.f", (_e, r) => dot.attr("r", (q) => (q === r ? 6 : 3))).on("pointerleave.f", () => dot.attr("r", 3));
   // Play walks through the decades
   const decades = d3.groups(d, (r) => Math.floor(r.year / 10) * 10);
-  ctx.play(decades.length, (i) => {
-    const [dec, rs] = decades[i]; const m = d3.mean(rs, (r) => r.anomaly)!;
-    dot.style("opacity", (r) => (Math.floor(r.year / 10) * 10 === dec ? 1 : 0.15)); stem.style("opacity", (r) => (Math.floor(r.year / 10) * 10 === dec ? 0.5 : 0.05));
-    ctx.sound.play(rs.map((r) => r.anomaly));
-    ctx.detail({ label: `${dec}s`, value: `${sgf(m)} on average`, note: `${rs.filter(warm).length} of ${rs.length} years above the line` });
-  }, decades.map(([dec]) => `${dec}s`));
   if (lastCold.anomaly < 0) ctx.detail({ label: `Every year after ${lastCold.year}`, value: `above the ${base}`, note: `${d.length - d.indexOf(lastCold) - 1} years in a row` });
   ctx.onEnter(() => {
     // dots fall from the average line to their places, sweeping from 1880 to today

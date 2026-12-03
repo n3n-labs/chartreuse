@@ -35,9 +35,6 @@ const render: ChartRender = (ctx) => {
   ctx.button("Overlay", (b) => { together = !together; b.setAttribute("aria-pressed", String(together)); ctx.sound.whoosh();
     flower.transition().duration(dur(ctx, 800)).ease(d3.easeCubicInOut).attr("transform", (_c, i) => (together ? `translate(${W / 2},${H / 2}) scale(1.75)` : `translate(${home(i)}) scale(1)`));
     flower.selectAll("text").transition().duration(dur(ctx, 300)).style("opacity", together ? 0 : 1); }, false);
-  ctx.play(cs.length, (i) => { flower.style("opacity", (_c, j) => (j === i ? 1 : 0.2)); const c = cs[i];
-    ctx.sound.play(c.months.filter((_v, k) => k % 6 === 0));
-    ctx.detail({ label: `Cycle ${c.cycle}`, value: `peak ${f(d3.max(c.months)!)}`, note: `${c.months.length} months from ${ym(c, 0)}` }); }, cs.map((c) => `Cycle ${c.cycle}`));
   ctx.onEnter(() => path.each(function () { const p = d3.select(this), len = (this as SVGPathElement).getTotalLength();
     p.attr("stroke-dasharray", `${len} ${len}`).attr("stroke-dashoffset", len).transition().duration(dur(ctx, 3200)).ease(d3.easeLinear).attr("stroke-dashoffset", 0).on("end", () => p.attr("stroke-dasharray", null)); }));
 };

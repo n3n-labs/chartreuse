@@ -14,7 +14,7 @@
     { "name": "start", "type": "date", "description": "the month the cycle began (the sunspot minimum)" },
     { "name": "months", "type": "number", "description": "the monthly mean total sunspot number for each month of the cycle", "unit": "sunspots", "format": "decimal" }
   ],
-  "interactions": ["hover or tap along a flower to read a month", "Overlay stacks the six flowers on one centre", "Play draws the cycles one by one"],
+  "interactions": ["hover or tap along a flower to read a month", "Overlay stacks the six flowers on one centre"],
   "motion": "The pens trace all six flowers at once, month by month, like a spirograph turning.",
   "sound": "Play plays each cycle's sunspot numbers as a short rising and falling melody; a pop on hover.",
   "tags": ["spirograph", "cycles", "data art", "petals", "sun", "sunspots", "space", "generative"],

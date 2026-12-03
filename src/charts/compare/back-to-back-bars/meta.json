@@ -16,7 +16,7 @@
     { "name": "men", "type": "number", "description": "men in the group, people", "unit": "people", "format": "count" },
     { "name": "women", "type": "number", "description": "women in the group, people", "unit": "people", "format": "count" }
   ],
-  "interactions": ["hover or tap a row to read both sides and its share of everyone", "the country chips switch the pyramid", "Play climbs from the youngest to the oldest"],
+  "interactions": ["hover or tap a row to read both sides and its share of everyone", "the country chips switch the pyramid"],
   "motion": "Bars grow out from the spine, youngest first; switching country reshapes the pyramid in place.",
   "sound": "A whoosh when the country changes; a pop pitched by age on hover; a tick per step while playing.",
   "tags": ["population pyramid", "back to back", "butterfly chart", "mirror", "age", "population", "demography"],

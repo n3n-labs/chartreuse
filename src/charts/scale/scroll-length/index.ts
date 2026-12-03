@@ -23,7 +23,7 @@ const render: ChartRender = (ctx) => {
   const y = (r: Row) => top + r.millionKm / perPx;
   const wrap = d3.select(ctx.el).append("div").style("position", "relative").style("height", `${VH}px`).style("overflow-y", "auto").style("overscroll-behavior", "contain")
     .style("border-radius", "14px").style("background", "var(--hl)").style("border", "1px solid var(--line)").attr("tabindex", "0").attr("aria-label", `Scroll down to travel from ${the(first.body)} to ${last.body} at true scale`);
-  const read = wrap.append("div").style("position", "sticky").style("top", "0").style("z-index", "2").style("padding", "10px 14px").style("display", "flex").style("justify-content", "space-between").style("gap", "10px")
+  const read = wrap.append("div").style("position", "sticky").style("top", "0").style("z-index", "2").style("padding", "10px 14px").style("display", "flex").style("justify-content", "space-between").style("align-items", "center").style("flex-wrap", "wrap").style("gap", "6px 10px")
     .style("background", "color-mix(in oklab, var(--surface) 88%, transparent)").style("backdrop-filter", "blur(6px)").style("border-bottom", "1px solid var(--line)").style("font", "500 13px var(--f-body)").style("color", "var(--fg-2)");
   const readL = read.append("span"), readR = read.append("span").style("font-family", "var(--f-mono)").style("color", "var(--fg)");
   const svg = wrap.append("svg").attr("width", Wd - 2).attr("height", total).style("display", "block").style("margin-top", "-38px");
@@ -63,9 +63,12 @@ const render: ChartRender = (ctx) => {
   const fly = (i: number) => wrap.node()!.scrollTo({ top: Math.max(0, y(d[i]) - VH / 2), behavior: ctx.reduced ? "auto" : "smooth" });
   const info = (r: Row) => ({ label: r.body, value: r === first ? `${fs(r.diameterKm)} wide` : `${fd(r.millionKm)} from ${the(first.body)}`, note: same ? `${fs(r.diameterKm)} wide: ${sizePx(r).toFixed(3)} px at this scale` : `${fs(r.diameterKm)} wide` });
   bind(ctx, B, info, (r) => d.indexOf(r));
-  ctx.button("Next planet ↓", () => { const mid = wrap.node()!.scrollTop + VH / 2 + 2; const nx = d.findIndex((r) => y(r) > mid); fly(nx < 0 ? d.length - 1 : nx); ctx.sound.whoosh(); });
-  ctx.button(`Back to ${the(first.body)} ↑`, () => { fly(0); ctx.sound.whoosh(); });
-  ctx.play(d.length, (i) => { fly(i); ctx.detail(info(d[i])); }, d.map((r) => r.body));
+  // the controls live in the drawing, in the sticky reading bar, so the chart is self-contained
+  const nav = read.append("span").style("display", "flex").style("gap", "6px").style("flex", "0 0 auto");
+  const chip = (label: string, aria: string, go: () => void) => nav.append("button").attr("type", "button").attr("class", "cr-chip").attr("aria-label", aria)
+    .style("padding", "2px 9px").style("font-size", "12px").text(label).on("click", () => { go(); ctx.sound.whoosh(); });
+  chip("↑", `Back to ${the(first.body)}`, () => fly(0));
+  chip(Wd < 520 ? "Next ↓" : "Next planet ↓", "Next planet", () => { const mid = wrap.node()!.scrollTop + VH / 2 + 2; const nx = d.findIndex((r) => y(r) > mid); fly(nx < 0 ? d.length - 1 : nx); });
   ctx.onEnter(() => { hint.attr("transform", "translate(0,0)").transition().duration(dur(ctx, 500)).attr("transform", "translate(0,10)").transition().duration(dur(ctx, 500)).attr("transform", "translate(0,0)")
     .transition().duration(dur(ctx, 500)).attr("transform", "translate(0,10)").transition().duration(dur(ctx, 500)).attr("transform", "translate(0,0)"); });
   return () => { cancelAnimationFrame(raf); wrap.on("scroll", null); };

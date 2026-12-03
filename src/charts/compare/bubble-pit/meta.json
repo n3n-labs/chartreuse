@@ -17,7 +17,8 @@
     { "name": "countries[].users", "type": "number", "description": "people using the internet", "unit": "people", "format": "count" },
     { "name": "countries[].year", "type": "year", "description": "latest year with data" }
   ],
-  "interactions": ["drag or fling a bubble to bump the rest", "hover or tap a bubble to read its users and world share", "Play lights one country at a time", "Drop again pours them back in"],
+  "interactive": ["drag"],
+  "interactions": ["drag or fling a bubble to bump the rest", "hover or tap a bubble to read its users and world share", "Drop again pours them back in"],
   "motion": "Bubbles drop into the pit and settle with Matter.js physics when the chart comes into view; dragging wakes the simulation, which goes back to sleep once everything is still.",
   "sound": "A plink when bubbles bump, louder for harder knocks; a whoosh as they pour in; a pop when you grab one.",
   "tags": ["physics", "Matter.js", "bubbles", "drag", "size", "internet", "technology"],

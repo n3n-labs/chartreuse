@@ -17,7 +17,7 @@
     { "name": "years", "type": "year", "description": "first and last year counted" }
   ],
   "hints": { "step": "day" },
-  "interactions": ["hover or tap an arrow to read the chance and the count", "hover a state to light where it leads", "Play steps through each state's tomorrow"],
+  "interactions": ["hover or tap an arrow to read the chance and the count", "hover a state to light where it leads"],
   "motion": "The states pop up, then each arrow draws itself from today to tomorrow.",
   "sound": "A chime as the diagram builds; a pop on hover pitched by the next state; a tick per state while playing.",
   "tags": ["Markov chain", "transition matrix", "states", "weather", "rain", "probability", "climate"],

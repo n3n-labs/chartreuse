@@ -13,7 +13,7 @@
     { "name": "[month][].year", "type": "year", "description": "one list per month, January first; the year" },
     { "name": "[month][].extent", "type": "number", "description": "monthly mean Arctic sea ice extent, million km²", "unit": "million km²", "format": "decimal" }
   ],
-  "interactions": ["hover a panel to see that year's value in every month", "Play steps through the years, dotting each year's seasonal cycle"],
+  "interactions": ["hover a panel to see that year's value in every month"],
   "motion": "The month lines draw on one after another from January, then the monthly averages appear.",
   "sound": "A pop pitched by month on hover; a tick per year while playing.",
   "tags": ["cycle plot", "seasonal", "month plot", "climate", "Arctic", "sea ice"],

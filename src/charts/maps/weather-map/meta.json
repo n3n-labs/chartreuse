@@ -17,7 +17,7 @@
     { "name": "countries[].lon", "type": "number", "description": "longitude of the country's main landmass centroid", "unit": "°", "format": "decimal", "fixed": true },
     { "name": "countries[].lat", "type": "number", "description": "latitude of the country's main landmass centroid", "unit": "°", "format": "decimal", "fixed": true }
   ],
-  "interactions": ["hover or tap a dot to read a country's score", "hover an H or L to read the high or low", "Play visits the highs, then the lows"],
+  "interactions": ["hover or tap a dot to read a country's score", "hover an H or L to read the high or low"],
   "motion": "The isobars trace themselves across the map like a forecast being drawn, then the highs and lows drop into place.",
   "sound": "A soft pop as each H and L lands and on hover; a tick per marker while playing.",
   "tags": ["weather map", "isobars", "contours", "interpolation", "happiness", "wellbeing", "world", "playful"],

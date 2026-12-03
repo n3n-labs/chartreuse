@@ -41,7 +41,6 @@ const render: ChartRender = (ctx) => {
     .each(function (d) { const w = d.country.split(" "), s = d3.select(this); if (w.length > 1) { s.append("tspan").attr("x", 0).text(w[0]); s.append("tspan").attr("x", 0).attr("dy", 13).text(w.slice(1).join(" ")); } else s.text(d.country); });
   const info = (d: Row) => ({ label: d.country, value: f(d.mm), note: d === driest ? (d.mm > 0 ? `1/${Math.round(wettest.mm / d.mm)} of ${wettest.country}'s` : undefined) : driest.mm > 0 ? `${Math.round(d.mm / driest.mm)} times ${driest.country}'s` : undefined });
   bind(ctx, cyl, info, (d) => D.indexOf(d));
-  ctx.play(D.length, (i) => { cyl.style("opacity", (_d, j) => (j === i ? 1 : 0.3)); ctx.detail(info(D[i])); ctx.sound.plink(0.2 + (wettest.mm ? (D[i].mm / wettest.mm) * 0.8 : 0)); }, D.map((d) => d.country));
 
   // the shower: drops fall from the cloud while each gauge fills; heavier rain where the value is bigger
   const rainPath = g.append("path").style("fill", "none").style("stroke", ctx.ink(0)).attr("stroke-width", 1.6).attr("stroke-linecap", "round").style("opacity", 0.8);

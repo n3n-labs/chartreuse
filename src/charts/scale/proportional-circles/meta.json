@@ -34,10 +34,7 @@
       "description": "mass, 10^24 kg", "unit": "× 10²⁴ kg", "format": "decimal"
     }
   ],
-  "interactions": [
-    "hover or tap a disc or a label to read the diameter and size against Earth",
-    "Play adds worlds from smallest to largest"
-  ],
+  "interactions": ["hover or tap a disc or a label to read the diameter and size against Earth"],
   "motion": "Worlds inflate one by one from the shared ground point, smallest first.",
   "sound": "A rising pop as each world appears; a pop on hover.",
   "tags": [

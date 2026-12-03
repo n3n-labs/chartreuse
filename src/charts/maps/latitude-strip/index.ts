@@ -38,7 +38,6 @@ const render: ChartRender = (ctx) => {
   hit.on("pointerenter.l", (_e, s) => light(s.b)).on("pointerleave.l", () => light(null));
   g.append("text").attr("class", "v").attr("x", 4).attr("y", H + 18).style("font-size", "11px").text(isMag ? `${d3.format(",")(q.length)} earthquakes of magnitude ${m0} or more; dot size by magnitude` : `${d3.format(",")(q.length)} points; dot size by ${f.word || "value"}`);
   const busiest = bands.slice().sort((a, b) => b.n - a.n).slice(0, 6);
-  ctx.play(busiest.length, (i) => { light(busiest[i].b); ctx.detail(info(busiest[i])); }, busiest.map((s) => ns(s.b)));
   ctx.onEnter(() => {
     // quakes land on the map, then slide sideways into the strip's tally
     dots.style("opacity", 0).transition().delay((_p, i) => (i / pts.length) * dur(ctx, 900)).duration(dur(ctx, 250)).style("opacity", 1);

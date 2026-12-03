@@ -18,7 +18,7 @@
     { "name": "distanceFromSunMillionKm", "type": "number", "description": "mean distance from the Sun, million km", "unit": "million km", "format": "decimal" },
     { "name": "rings", "type": "category", "description": "whether it has a ring system" }
   ],
-  "interactions": ["hover or tap a creature to read its numbers; it wiggles", "Play visits each world from the Sun outwards"],
+  "interactions": ["hover or tap a creature to read its numbers; it wiggles"],
   "motion": "The creatures hop in one by one from Mercury outwards and their fur fluffs up; now and then one quietly blinks.",
   "sound": "A pop as each creature lands and on hover, pitched by its order from the Sun.",
   "tags": ["glyphs", "multivariate", "data art", "space", "planets", "playful", "isotype"],

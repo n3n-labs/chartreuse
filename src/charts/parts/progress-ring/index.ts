@@ -46,7 +46,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, bars, info, (r) => Math.round(r.share / 10));
   bars.on("click.show", (_e, r) => show(r, dur(ctx, 500)));
   bind(ctx, fill, () => info(d.find((r) => r.share === shown) || last));
-  ctx.play(d.length, (i) => { show(d[i], dur(ctx, 380)); ctx.sound.tick(); ctx.detail(info(d[i])); }, d.map((r) => `${r.year}`));
 
   ctx.onEnter(() => {
     // the ring sweeps from empty to today, counting up; a chime when it lands

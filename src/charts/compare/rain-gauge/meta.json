@@ -14,7 +14,7 @@
     { "name": "mm", "type": "number", "description": "long-term average precipitation, mm per year", "unit": "mm", "format": "count" },
     { "name": "year", "type": "year", "description": "year of the World Bank release" }
   ],
-  "interactions": ["hover or tap a gauge to read its rainfall and how it compares with the driest", "Play steps through the countries"],
+  "interactions": ["hover or tap a gauge to read its rainfall and how it compares with the driest"],
   "motion": "A shower falls from the cloud bank for about three seconds, heavier over wet countries, while the water in each gauge rises to its level; then the rain stops.",
   "sound": "A whoosh as the rain starts, a chime when it stops, a plink per step.",
   "tags": ["fill", "accumulation", "rainfall", "climate", "weather", "water", "geography"],

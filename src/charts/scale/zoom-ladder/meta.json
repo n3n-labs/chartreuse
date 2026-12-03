@@ -15,6 +15,7 @@
     { "name": "asListed", "type": "text", "description": "the value as the source lists it, with its SI prefix" },
     { "name": "description", "type": "text", "description": "the source's description, shortened" }
   ],
+  "interactive": ["zoom"],
   "interactions": ["click or tap a rung to zoom to it", "hover a rung or a circle to read its size", "Play climbs the whole ladder, zooming at each step"],
   "motion": "On arrival the view zooms out smoothly from a water molecule to the tallest-known human; every step after that is a continuous logarithmic zoom.",
   "sound": "A whoosh when you jump to a rung; a tick per step while playing; a soft pop on hover.",

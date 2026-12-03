@@ -49,10 +49,7 @@
       "description": "scheduled seats both ways, 2025", "unit": "seats", "format": "count"
     }
   ],
-  "interactions": [
-    "hover or tap an arc to read the route and its seats",
-    "Play steps through the routes, busiest first"
-  ],
+  "interactions": ["hover or tap an arc to read the route and its seats"],
   "motion": "Each route is flown once, drawn from one airport to the other, busiest first.",
   "sound": "A pop on hover, higher for domestic routes; a whoosh as the routes draw.",
   "tags": [

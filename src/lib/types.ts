@@ -21,6 +21,9 @@ export type FamilyId = (typeof FAMILIES)[number]["id"];
 export const RATIOS = ["16:9", "1:1", "4:5", "9:16"] as const;
 export type Ratio = (typeof RATIOS)[number];
 export type MobileFit = "works" | "adapts" | "desktop";
+// what the reader can do with the chart beyond hover and Play (hover is not an interaction here): cards show an "Interactive" label
+export const INTERACTIVE = ["slider", "guess", "filter", "drag", "zoom", "regroup", "sort", "expand", "scroll", "roll"] as const;
+export type InteractiveKind = (typeof INTERACTIVE)[number];
 
 export type FieldType = "number" | "category" | "date" | "year" | "place" | "text" | "id";
 export type NumberFormat = "percent" | "count" | "decimal" | "currency" | "compact";
@@ -44,6 +47,7 @@ export type ChartMeta = {
   avoidWhen: string[];
   fields: Field[];               // describes data.json
   interactions: string[];        // "hover a mark", "Play steps through years", "drag to zoom"
+  interactive?: InteractiveKind[]; // the hands-on part, if any: "slider", "guess", "filter", "drag", "zoom", "regroup", "sort", "expand", "scroll", "roll"
   motion: string;                // what moves and why
   sound: string;                 // what sounds and when (sound is off until the viewer turns it on)
   tags: string[];

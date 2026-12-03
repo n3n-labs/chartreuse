@@ -39,7 +39,6 @@ const render: ChartRender = (ctx) => {
   const set = (m: typeof by) => { by = m; draw(dur(ctx, 800)); label(); ctx.sound.whoosh(); };
   const b1 = ctx.button(`Sized by ${f.word || "value"}`, (b) => { set("coffee"); b.setAttribute("aria-pressed", "true"); b2.setAttribute("aria-pressed", "false"); }, true);
   const b2 = ctx.button("Sized by land", (b) => { set("land"); b.setAttribute("aria-pressed", "true"); b1.setAttribute("aria-pressed", "false"); }, false);
-  ctx.play(items.length, (i) => { cell.style("opacity", (_d, j) => (j === i ? 1 : 0.35)); ctx.detail(info(items[i])); }, items.map((d) => d.name));
   ctx.onEnter(() => {
     // shapes grow up from the shelf, biggest first
     shape.attr("transform-origin", `${(CW - 6) / 2}px ${CH - 4}px`).attr("transform", "scale(0)").transition().delay((d) => d.i * dur(ctx, 110)).duration(dur(ctx, 600)).ease(d3.easeBackOut.overshoot(1.4)).attr("transform", "scale(1)");

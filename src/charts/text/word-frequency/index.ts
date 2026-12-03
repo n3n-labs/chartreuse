@@ -40,7 +40,6 @@ const render: ChartRender = (ctx) => {
   const per = (c: number) => `${((c / totalWords) * 10000).toFixed(1)} in every 10,000`;
   bind(ctx, R, (d) => ({ label: `“${d.word}”`, value: fc(d.count), note: per(d.count) }), (_d) => 2);
   bind(ctx, N, (d) => ({ label: `“${d.word}”`, value: fc(d.count), note: `a name for the creature; ${per(d.count)}` }), (_d) => 8);
-  ctx.play(top.length, (i) => { R.style("opacity", (_d, j) => (j === i ? 1 : 0.3)); const d = top[i]; ctx.detail({ label: `#${i + 1} “${d.word}”`, value: fc(d.count), note: per(d.count) }); ctx.sound.speak(d.word); }, top.map((d) => d.word));
   ctx.onEnter(() => {
     bar.attr("width", 0).transition().duration(dur(ctx, 700)).delay((_d, i) => i * 45).ease(d3.easeCubicOut).attr("width", (d) => x(d.count));
     nbar.attr("width", 0).transition().duration(dur(ctx, 700)).delay((_d, i) => 900 + i * 90).ease(d3.easeCubicOut).attr("width", (d) => x(d.count)).on("end", (_d, i) => (i === nm.length - 1 ? ctx.sound.chime() : undefined));

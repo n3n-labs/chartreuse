@@ -49,7 +49,6 @@ const render: ChartRender = (ctx) => {
   const focus = (f: (d: Cell) => boolean) => cell.style("opacity", (d) => (f(d) ? 1 : 0.25));
   cell.on("pointerenter.f", (_e, d) => focus((q) => q.k === d.k)).on("pointerleave.f", () => cell.style("opacity", 1));
   key.style("cursor", "pointer").on("pointerenter", (_e, s) => focus((q) => q.s === s)).on("pointerleave", () => cell.style("opacity", 1));
-  ctx.play(cols.length, (i) => { focus((q) => q.c.i === i); const c = cols[i]; ctx.detail({ label: c.r.continent, value: f(c.t), note: `${Math.round((c.t / world) * 100)}% of all, ${year}` }); }, cols.map((c) => c.r.continent));
 
   ctx.onEnter(() => {
     // each column fills upwards, one after another, widest first
@@ -83,7 +82,6 @@ function phone(ctx: Ctx, year: number, continents: Row[], tot: (r: Row) => numbe
   bind(ctx, cell, info, (d) => d.k);
   const focus = (p: (d: Cell) => boolean) => cell.style("opacity", (d) => (p(d) ? 1 : 0.25));
   cell.on("pointerenter.f", (_e, d) => focus((q) => q.k === d.k)).on("pointerleave.f", () => cell.style("opacity", 1));
-  ctx.play(n, (i) => { focus((q) => q.i === i); const r = continents[i]; ctx.detail({ label: r.continent, value: f(tot(r)), note: `${Math.round((tot(r) / world) * 100)}% of all, ${year}` }); }, continents.map((r) => r.continent));
   ctx.onEnter(() => {
     cell.attr("width", 0).attr("x", 0).transition().duration(dur(ctx, 520)).delay((d) => d.i * 160 + d.k * 60).ease(d3.easeCubicOut)
       .attr("x", (d) => x(d.x0) + 0.5).attr("width", (d) => Math.max(0.5, x(d.x1) - x(d.x0) - 1)).on("start", (d) => { if (d.k === 0) ctx.sound.tick(); });

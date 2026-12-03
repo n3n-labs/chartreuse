@@ -47,11 +47,6 @@ const render: ChartRender = (ctx) => {
     .attr("x", (n) => n.x!).attr("y", (n) => Y(n) + fs(n.count) * 0.35).style("font-size", (n) => `${fs(n.count).toFixed(1)}px`)
     .style("fill", ink).style("font-weight", (n) => (n.depth === 1 ? 700 : 500)).text((n) => (narrow ? clip(n.word, n.depth === 3 ? 15 : 12) : n.word));
   bind(ctx, word, (n) => ({ label: `“${n.path} …”`, value: fc(n.count), note: `${fc.short(n.count)} of ${ft.short(total)} uses of “${root}”` }), (n) => n.i! % 12);
-  ctx.play(lvl1.length, (i) => {
-    word.style("opacity", (n) => (n.i === i ? 1 : 0.18)); link.style("opacity", ([, b]) => (b.i === i ? 0.7 : 0.08));
-    const a = lvl1[i]; ctx.detail({ label: `“${root} ${a.word} …”`, value: fc(a.count), note: kidsOf(a, 3).map((b) => `${b.word} (${fc.short(b.count)})`).join(", ") || "no repeated continuation" });
-    ctx.sound.speak(`${root} ${a.word}`);
-  }, lvl1.map((a) => `${root} ${a.word}`));
   ctx.onEnter(() => {
     link.each(function ([a]) { const p = this as SVGPathElement, len = p.getTotalLength();
       d3.select(p).attr("stroke-dasharray", `${len} ${len}`).attr("stroke-dashoffset", len).transition().delay(a.depth * 350 + (a.i ?? 0) * 25).duration(dur(ctx, 500)).ease(d3.easeCubicOut).attr("stroke-dashoffset", 0).on("end", () => d3.select(p).attr("stroke-dasharray", null)); });

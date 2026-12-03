@@ -62,7 +62,6 @@ const render: ChartRender = (ctx) => {
     .on("pointerleave", () => focus(pinned))
     .on("click", (_e, row) => { const i = d.indexOf(row); pinned = pinned === i ? null : i; focus(pinned); ctx.sound.chime(); ctx.detail({ label: row.country, value: `${top(row).name} ${f.short(row[top(row).k])}`, note: AX.map((a) => `${a.name} ${f.short(row[a.k])}`).join(" · ") }); });
   bind(ctx, polys, (row) => ({ label: row.country, value: `${top(row).name}: ${f(row[top(row).k])}`, note: AX.map((a) => `${a.name} ${f.short(row[a.k])}`).join(" · ") }), (row) => d.indexOf(row));
-  ctx.play(d.length, (i) => { pinned = i; focus(i); const row = d[i]; ctx.detail({ label: row.country, value: `${top(row).name} ${f.short(row[top(row).k])}`, note: AX.map((a) => `${a.name} ${f.short(row[a.k])}`).join(" · ") }); }, d.map((r) => r.country));
   ctx.onEnter(() => {
     const zero = d3.line().curve(d3.curveLinearClosed)(AX.map(() => [cx, cy]))!;
     polys.attr("d", zero).transition().duration(dur(ctx, 900)).delay((_r, i) => i * 160).ease(d3.easeBackOut.overshoot(1.1)).attr("d", shape);

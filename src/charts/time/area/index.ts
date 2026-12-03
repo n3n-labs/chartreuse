@@ -42,7 +42,6 @@ const render: ChartRender = (ctx) => {
   const clipId = `area-clip-${Math.random().toString(36).slice(2, 8)}`;
   const clipR = g.append("clipPath").attr("id", clipId).append("rect").attr("x", 0).attr("y", 0).attr("height", H).attr("width", W);
   fill.attr("clip-path", `url(#${clipId})`); edge.attr("clip-path", `url(#${clipId})`);
-  ctx.play(d.length, (i) => { clipR.attr("width", x(d[i].year) + 1); show(i); }, d.map((r) => String(r.year)));
   ctx.onEnter(() => {
     const t = dur(ctx, 1300);
     fill.attr("d", area(0)(d)).transition().duration(t).ease(d3.easeCubicOut).attr("d", area(1)(d));

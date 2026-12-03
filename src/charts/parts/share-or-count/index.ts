@@ -45,7 +45,6 @@ const render: ChartRender = (ctx) => {
   const set = (s: boolean) => { if (s === share) return; share = s; bc.setAttribute("aria-pressed", String(!s)); bs.setAttribute("aria-pressed", String(s)); ctx.sound.whoosh(); draw(dur(ctx, 900)); };
   const bc = ctx.button("Count", () => set(false), true);
   const bs = ctx.button("% of each year", () => set(true), false);
-  ctx.play(2, (i) => set(i === 1), ["Count", "% of each year"]);
 
   ctx.onEnter(() => {
     bar.attr("width", 0).transition().duration(dur(ctx, 800)).delay((b) => b.c * 80 + b.y * 200).ease(d3.easeCubicOut).attr("width", (b) => Math.max(1, x(v(b)) - L)).on("start", (b) => { if (b.c === 0) ctx.sound.tick(); });

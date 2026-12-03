@@ -16,7 +16,7 @@
     { "name": "sentences[][1] words", "type": "number", "description": "its length in words", "unit": "words", "format": "count" },
     { "name": "sentences[][2] text", "type": "text", "description": "its opening words" }
   ],
-  "interactions": ["hover or tap a sentence to read its length and opening", "Play steps through the chapters and plays each one's long sentences as a melody"],
+  "interactions": ["hover or tap a sentence to read its length and opening"],
   "motion": "The bars rise chapter by chapter in reading order; then the famous opening is called out.",
   "sound": "A whoosh as the book fills in; a pop on hover, higher for longer sentences; each chapter's rhythm as notes while playing.",
   "tags": ["text", "sentences", "rhythm", "style", "Dickens", "literature", "reading", "pacing"],

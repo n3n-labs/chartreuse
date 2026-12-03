@@ -13,6 +13,7 @@
     { "name": "name", "type": "category", "description": "the planet, or the Moon" },
     { "name": "fromSun", "type": "number", "description": "mean distance from the Sun, million km (for the Moon: from Earth)", "unit": "million km", "format": "decimal" }
   ],
+  "interactive": ["slider"],
   "interactions": ["drag the underlined speed in the sentence", "press a preset (walk, car, airliner, light)", "hover or tap a bar to read the distance and time"],
   "motion": "Bars stretch and shrink live as you drag; a preset glides the speed to its value.",
   "sound": "A tick each time a bar crosses into a new unit (hours, days, years), a chime on presets.",
