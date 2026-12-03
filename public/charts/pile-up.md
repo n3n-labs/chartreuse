@@ -31,8 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a block or a name to read the count and share
 - hover a small bar for that year's world total
-- Play lights one country at a time
-- Drop again replays the pile
+- Drop again replays the pile; Clean up squares every block away in its own tray
 - Motion: A Matter.js simulation drops a block every few frames into each tray; small piles finish quickly while the US pile keeps growing, then everything settles where the resting frame shows it.
 - Sound: A soft plink now and then as blocks land, a chime when the piles settle, a pop on hover. Quiet while it starts; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, restitution, friction, drag, size, count, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)

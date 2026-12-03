@@ -52,14 +52,23 @@
       "description": "population year"
     }
   ],
+  "interactive": [
+    "regroup"
+  ],
   "interactions": [
     "switch between dot size by people and one dot per country",
     "hover or tap a dot to read the country",
-    "hover a group's label for its totals",
-    "Play lights one group at a time"
+    "hover a group's label for its totals"
   ],
   "motion": "Dots start scattered like iron filings, then a force simulation pulls each to its magnet; switching the sizing makes the clusters swell or shrink and repack.",
   "sound": "A whoosh as the magnets switch on; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "three in four",
+      "in": "title"
+    }
+  ],
   "tags": [
     "force",
     "clusters",

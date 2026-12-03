@@ -37,11 +37,22 @@
     }
   ],
   "interactions": [
-    "hover or tap a tower to read its emissions",
-    "Play walks the city from the tallest tower down"
+    "hover or tap a tower to read its emissions"
   ],
   "motion": "The towers rise out of the street grid one after another, back row first, and the tallest roofs get their numbers last.",
   "sound": "Soft pops on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "China",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "taller",
+      "in": "title"
+    }
+  ],
   "tags": [
     "isometric",
     "city",

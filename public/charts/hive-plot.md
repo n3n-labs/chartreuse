@@ -26,7 +26,6 @@
 ## Interactions, motion, sound
 - hover or tap a module to read what it uses and what uses it
 - hover a curve to read one dependency
-- Play visits each axis
 - Motion: The modules pop onto their axes from the centre out, then each dependency draws itself across.
 - Sound: A pop on hover pitched by axis. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

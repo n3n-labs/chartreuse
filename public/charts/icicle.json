@@ -44,13 +44,27 @@
   "hints": {
     "heads": "World; Continent; Country; Source"
   },
+  "interactive": [
+    "zoom"
+  ],
   "interactions": [
     "hover or tap a box to read its TWh and shares",
-    "tap a box to zoom into it; tap it again to step back out",
-    "Play visits each continent, then the world"
+    "tap a box to zoom into it; tap it again to step back out"
   ],
   "motion": "Columns slide in from the left one level at a time; zooming stretches the chosen box to the full height.",
   "sound": "A whoosh on each zoom; a pop on hover pitched by source. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "China",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "a third",
+      "in": "title"
+    }
+  ],
   "tags": [
     "icicle",
     "partition",

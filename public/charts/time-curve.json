@@ -42,6 +42,18 @@
   ],
   "motion": "The curve draws itself through time, with each year's dot appearing as the line reaches it, then arrows show the direction.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "2022",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "looped back",
+      "in": "title"
+    }
+  ],
   "tags": [
     "time curve",
     "trajectory",

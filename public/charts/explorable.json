@@ -31,6 +31,9 @@
       "format": "decimal"
     }
   ],
+  "interactive": [
+    "slider"
+  ],
   "interactions": [
     "drag the underlined speed in the sentence",
     "press a preset (walk, car, airliner, light)",
@@ -38,6 +41,18 @@
   ],
   "motion": "Bars stretch and shrink live as you drag; a preset glides the speed to its value.",
   "sound": "A chime on presets. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Earth to Neptune",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "five centuries",
+      "in": "title"
+    }
+  ],
   "tags": [
     "explorable",
     "what if",

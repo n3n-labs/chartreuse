@@ -32,8 +32,7 @@
     }
   ],
   "interactions": [
-    "hover or tap along the line to set the number to that year",
-    "Play steps through every year from 1959"
+    "hover or tap along the line to set the number to that year"
   ],
   "motion": "The number counts up from 1959's level to today's while the line draws itself, then the change badge appears.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
@@ -53,6 +52,11 @@
     {
       "kind": "badge",
       "on": "the change on the year before, with an up or down arrow"
+    },
+    {
+      "type": "underline",
+      "words": "427",
+      "in": "title"
     }
   ],
   "mobile": "adapts",

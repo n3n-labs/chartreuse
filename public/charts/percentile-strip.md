@@ -28,7 +28,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap any tick to read the country and its percentile
-- Play walks through eight large economies from poorest to richest
 - Motion: Ticks grow out of the strip's centre line, then the named countries drop their pins one by one.
 - Sound: A soft pop on hover, higher for richer countries. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

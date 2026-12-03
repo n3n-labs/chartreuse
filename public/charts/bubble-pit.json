@@ -55,10 +55,12 @@
       "description": "latest year with data"
     }
   ],
+  "interactive": [
+    "drag"
+  ],
   "interactions": [
     "drag or fling a bubble to bump the rest",
     "hover or tap a bubble to read its users and world share",
-    "Play lights one country at a time",
     "Drop again pours them back in"
   ],
   "motion": "Bubbles drop into the pit and settle with Matter.js physics when the chart comes into view; dragging wakes the simulation, which goes back to sleep once everything is still.",

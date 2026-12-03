@@ -29,6 +29,9 @@
       "description": "one planet per row: [name, method index, orbital period in days, mass in Earth masses, discovery year]"
     }
   ],
+  "interactive": [
+    "filter"
+  ],
   "interactions": [
     "click a chip to take that method in or out",
     "hover or tap a dot to read the planet",

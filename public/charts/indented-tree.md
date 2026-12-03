@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add indented-tree`, or registry item `/api/r/indented-tree.json`
 - Example: **Two in five mammal species are rodents, and more than one in five is a bat** (6,791 living mammal species by order and family; bars count species)
 - How to read it: Each row is an order of mammals with its species count; click an order to open its families, indented beneath it.
+- Interactive: expand
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
@@ -28,7 +29,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - click an order to open or close its families
 - hover or tap a row to read its count and share
-- Play opens the six biggest orders in turn
 - Motion: Bars grow from the left on arrival; opening an order slides its families out from under it.
 - Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

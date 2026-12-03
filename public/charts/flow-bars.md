@@ -29,7 +29,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a decade to read births, deaths and the net change
-- Play steps through the decades and plays births and deaths as two notes
 - Motion: Births grow up from the line and deaths grow down, decade by decade; then the net line appears.
 - Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

@@ -30,7 +30,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a bar to read the sentence and its score
-- Play steps through the staves and plays each one's mood as a short melody
 - Motion: The sentences fill in left to right, stave by stave, as if the book were being read; then the mood line draws on.
 - Sound: A pop on hover, higher for warmer sentences; a sheet of paper unrolling as Play reaches the last stave. Quiet while the book fills in and between staves; mute it from its card. (sound is off until the viewer turns it on)
 

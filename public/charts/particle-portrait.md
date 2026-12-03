@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add particle-portrait`, or registry item `/api/r/particle-portrait.json`
 - Example: **Draw the world with one dot per five million people and Asia takes three dots in five** (World population by country, 2023; each particle is five million people, placed inside its country)
 - How to read it: Each dot is five million people inside their country, coloured by continent; press Continents and the dots regroup into one pile each.
+- Interactive: regroup
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
@@ -29,7 +30,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a dot to read its country
 - Map and Continents regroup the particles
-- Play lights one continent at a time
 - Motion: The particles drift in from a loose cloud and settle into their countries; switching view sends them flying to their continent's pile and back.
 - Sound: A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

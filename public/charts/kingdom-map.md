@@ -27,7 +27,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a territory to read its share
-- Play tours the realms from the largest to the smallest
 - Motion: Each territory spreads out from its capital in turn, largest first, like a kingdom claiming land.
 - Sound: A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

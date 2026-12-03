@@ -47,11 +47,22 @@
     }
   ],
   "interactions": [
-    "hover or tap a sentence to read its length and opening",
-    "Play steps through the chapters and plays each one's long sentences as a melody"
+    "hover or tap a sentence to read its length and opening"
   ],
   "motion": "The bars rise chapter by chapter in reading order; then the famous opening is called out.",
   "sound": "A pop on hover, higher for longer sentences. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Chapter I, sentence 1",
+      "text": "The opening sentence: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "118-word",
+      "in": "title"
+    }
+  ],
   "tags": [
     "text",
     "sentences",

@@ -31,11 +31,17 @@
   ],
   "interactions": [
     "hover or tap a dot to read which of the three a country belongs to",
-    "hover a set's name to light its members",
-    "Play steps through the five regions and lists their members"
+    "hover a set's name to light its members"
   ],
   "motion": "The three circles open one after another, then the countries drop into place.",
   "sound": "A pop on hover, higher for countries in more sets. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "all but four",
+      "in": "title"
+    }
+  ],
   "tags": [
     "euler",
     "venn",

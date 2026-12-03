@@ -58,11 +58,22 @@
     }
   ],
   "interactions": [
-    "hover or tap a plant to read its medals",
-    "Play walks along the garden row"
+    "hover or tap a plant to read its medals"
   ],
   "motion": "Stems grow up out of the soil, leaves unfurl, then each nation's gold flowers pop open one by one; the plants sway gently in a breeze.",
   "sound": "A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "United States",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "35 medals taller",
+      "in": "title"
+    }
+  ],
   "tags": [
     "garden",
     "plants",

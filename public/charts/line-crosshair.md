@@ -28,7 +28,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - move or drag across the chart to move the crosshair and read every series
 - hover a line to read its first and last values
-- Play walks the crosshair through the years
 - Motion: Lines draw on from 1990 one after another, then their names fade in at the right.
 - Sound: A soft pop on a line. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

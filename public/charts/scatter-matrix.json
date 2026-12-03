@@ -64,11 +64,17 @@
     "xLineUnit": "USD"
   },
   "interactions": [
-    "hover or tap a dot to read it and ring the same country in every panel",
-    "Play follows six countries through the matrix"
+    "hover or tap a dot to read it and ring the same country in every panel"
   ],
   "motion": "The panels fade in one after another, top left to bottom right.",
   "sound": "A pop on hover pitched by row. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "$15,000",
+      "in": "title"
+    }
+  ],
   "tags": [
     "splom",
     "scatter plot matrix",

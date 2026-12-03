@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add legend-filter-scatter`, or registry item `/api/r/legend-filter-scatter.json`
 - Example: **Transits catch planets that race round their stars in days; radial velocity reaches slower giants** (3,052 confirmed exoplanets with a measured mass: orbital period (days) and mass (Earths), by discovery method)
 - How to read it: Each dot is a planet: further right takes longer to orbit, higher is heavier; switch methods off and on with the chips under the chart.
+- Interactive: filter
 - Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 9:16 (best 9:16)
 
 ## Use it when

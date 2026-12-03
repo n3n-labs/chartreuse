@@ -69,6 +69,13 @@
   ],
   "motion": "Bars grow from their start month, one episode after another down the page.",
   "sound": "A pop on hover, higher for El Niño than La Niña. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "about half",
+      "in": "title"
+    }
+  ],
   "tags": [
     "gantt",
     "time ranges",

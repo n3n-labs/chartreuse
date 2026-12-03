@@ -44,6 +44,18 @@
   ],
   "motion": "The blocks drop in one after another and settle, like bricks stacking from the 2013 total to the 2023 total.",
   "sound": "A chime for the final total; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Asia",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "nine in ten",
+      "in": "title"
+    }
+  ],
   "tags": [
     "waterfall",
     "bridge chart",

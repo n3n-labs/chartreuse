@@ -40,6 +40,13 @@
   ],
   "motion": "Each year's words slide into place row by row, oldest first.",
   "sound": "Play reads the words aloud. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "then AI",
+      "in": "title"
+    }
+  ],
   "tags": [
     "text",
     "language",

@@ -77,6 +77,18 @@
   ],
   "motion": "The stages pour in one under the other, each narrower than the last; the ten survivors pop out at the bottom.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Earth-sized and temperate",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "ten are Earth-sized",
+      "in": "title"
+    }
+  ],
   "tags": [
     "drop-off",
     "conversion",

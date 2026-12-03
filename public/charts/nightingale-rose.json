@@ -74,11 +74,17 @@
     }
   ],
   "interactions": [
-    "hover or tap a wedge to read that month's three rates and the deaths behind them",
-    "Play walks through all 24 months"
+    "hover or tap a wedge to read that month's three rates and the deaths behind them"
   ],
   "motion": "Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.",
   "sound": "A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "Disease, not wounds",
+      "in": "title"
+    }
+  ],
   "tags": [
     "Nightingale rose",
     "coxcomb",

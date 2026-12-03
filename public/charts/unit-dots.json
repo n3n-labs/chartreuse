@@ -51,6 +51,9 @@
       "fixed": true
     }
   ],
+  "interactive": [
+    "regroup"
+  ],
   "interactions": [
     "hover or tap a dot to read the place, magnitude, depth and date",
     "the Magnitude, Depth and Season buttons regroup the dots",

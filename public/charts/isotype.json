@@ -44,11 +44,22 @@
     }
   ],
   "interactions": [
-    "hover or tap a figure or a row to read the counts and share",
-    "Play steps through the prizes"
+    "hover or tap a figure or a row to read the counts and share"
   ],
   "motion": "Figures stamp in along each row, women first, like type set by hand.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Physics: women",
+      "text": "Physics: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "2%",
+      "in": "title"
+    }
+  ],
   "tags": [
     "isotype",
     "pictogram",

@@ -42,6 +42,13 @@
   ],
   "motion": "Dots drop and bounce into their stacks in award order, from 1901 to today; the median lines appear last.",
   "sound": "A soft pop on hover, pitched by era. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "45 to 72",
+      "in": "title"
+    }
+  ],
   "tags": [
     "distribution",
     "dot plot",

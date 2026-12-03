@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add scroll-length`, or registry item `/api/r/scroll-length.json`
 - Example: **At 250,000 km a pixel, Earth is a speck 600 pixels from the Sun and Pluto is 23,600 pixels away** (Average distance of each planet (and Pluto) from the Sun, million km; one screen pixel = 250,000 km)
 - How to read it: Scroll down the window: every pixel you pass is 250,000 km, and each planet sits at its true average distance from the Sun.
+- Interactive: scroll
 - Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 9:16 (best 9:16)
 
 ## Use it when
@@ -29,7 +30,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - scroll the window to travel; the bar at the top reads your distance
 - Next planet jumps to the next body
 - hover or tap a body to read its distance and size
-- Play flies to each body in turn
 - Motion: Nothing moves on its own except a short nudge on the scroll hint; the reader's scroll is the motion. Jumps glide smoothly, unless reduced motion is on.
 - Sound: A whoosh on a jump. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

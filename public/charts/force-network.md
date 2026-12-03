@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add force-network`, or registry item `/r/force-network.json`
 - Example: **DR Congo touches nine neighbours, more than any other African country** (African countries joined by a shared land border; circle area is population, 2024)
 - How to read it: Each circle is a country, sized by population; a line means the two share a land border, and dashed rings mark islands with none.
+- Interactive: drag
 - Phone: Not recommended for mobile (5 labels are cut off at the drawing's edge) · Video formats: none passed; closest 16:9
 
 ## Use it when
@@ -31,7 +32,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - drag a country and the network follows, then settles
 - hover or tap a country to light its neighbours
-- Play visits each subregion
 - Motion: The countries start bunched together and the forces open them out into a loose map of the continent once; dragging reheats it.
 - Sound: A pop when you pick a country up and a plink when you drop it. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

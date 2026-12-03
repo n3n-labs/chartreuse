@@ -26,7 +26,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover a panel to see that year's value in every month
-- Play steps through the years, dotting each year's seasonal cycle
 - Motion: The month lines draw on one after another from January, then the monthly averages appear.
 - Sound: A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

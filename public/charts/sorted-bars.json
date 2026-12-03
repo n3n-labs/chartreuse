@@ -32,11 +32,22 @@
     }
   ],
   "interactions": [
-    "hover or tap a bar to read its share against the world average",
-    "Play steps down the ranking"
+    "hover or tap a bar to read its share against the world average"
   ],
   "motion": "Bars grow from the axis one after another, top first, while their labels count up, so the ranking builds in order.",
   "sound": "A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Brazil",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "Five G20 countries",
+      "in": "title"
+    }
+  ],
   "tags": [
     "ranking",
     "bar chart",

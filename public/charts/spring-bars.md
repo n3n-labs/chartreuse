@@ -30,7 +30,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a row to read the change and its likely range
 - Show uncertainty toggles the confidence bands
-- Play steps through the rows
 - Motion: Each spring stretches out from the wall, overshoots its value and bounces back to settle, one after another.
 - Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: restitution (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)

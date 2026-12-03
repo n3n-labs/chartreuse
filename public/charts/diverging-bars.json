@@ -42,11 +42,22 @@
     }
   ],
   "interactions": [
-    "hover or tap a bar to read the change",
-    "Play steps from the biggest gain to the biggest loss"
+    "hover or tap a bar to read the change"
   ],
   "motion": "Bars grow out of the zero line, gains to the right and losses to the left, the largest changes first.",
   "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Brazil",
+      "text": "{label}: {value} a year"
+    },
+    {
+      "type": "underline",
+      "words": "twice as much",
+      "in": "title"
+    }
+  ],
   "tags": [
     "diverging bars",
     "gains and losses",

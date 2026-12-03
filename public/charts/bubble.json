@@ -57,11 +57,17 @@
   },
   "interactions": [
     "hover or tap a bubble to read all three measures",
-    "hover a continent in the key to light its countries",
-    "Play steps through the continents"
+    "hover a continent in the key to light its countries"
   ],
   "motion": "Bubbles pop up from nothing, biggest first, with a small overshoot; the biggest names fade in after.",
   "sound": "A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "lives are long",
+      "in": "title"
+    }
+  ],
   "tags": [
     "bubble",
     "gapminder",

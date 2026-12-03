@@ -56,6 +56,13 @@
   ],
   "motion": "Branches grow from the cities back towards the root, in the order the clustering merged them.",
   "sound": "A pop on hover, warmer cities higher. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "Climate twins",
+      "in": "title"
+    }
+  ],
   "tags": [
     "dendrogram",
     "cluster tree",

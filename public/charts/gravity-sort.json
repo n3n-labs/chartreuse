@@ -42,6 +42,18 @@
   ],
   "motion": "All ten balls are released together and accelerate at their world's real gravity (scaled to the screen), so Jupiter lands in half a second and Pluto takes about three.",
   "sound": "A plink now and then as balls land, higher for stronger gravity; a chime when the last one lands. Quiet while it starts; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Jupiter, lands 1st",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "2.4 times",
+      "in": "title"
+    }
+  ],
   "tags": [
     "sort",
     "rank",

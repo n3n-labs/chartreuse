@@ -28,7 +28,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap along a flower to read a month
 - Overlay stacks the six flowers on one centre
-- Play draws the cycles one by one
 - Motion: The pens trace all six flowers at once, month by month, like a spirograph turning.
 - Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

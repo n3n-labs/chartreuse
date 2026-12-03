@@ -28,7 +28,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a dot or a name to read both heights and the gap
-- Play steps from the tallest country to the shortest
 - Motion: Dots pop in one by one and their names fade in after; leader lines appear last, only where a name had to move away from its dot.
 - Sound: A pop on hover pitched by the size of the gap. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

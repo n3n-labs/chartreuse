@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add icicle`, or registry item `/r/icicle.json`
 - Example: **China alone makes a third of the world's electricity, most of it from coal** (Electricity generation by continent, biggest countries and source, 2024, TWh)
 - How to read it: Read left to right from the world to continents, countries and sources; each box's height is its electricity. Tap a box to zoom into it.
+- Interactive: zoom
 - Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: 16:9 (best 9:16)
 
 ## Use it when
@@ -29,7 +30,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a box to read its TWh and shares
 - tap a box to zoom into it; tap it again to step back out
-- Play visits each continent, then the world
 - Motion: Columns slide in from the left one level at a time; zooming stretches the chosen box to the full height.
 - Sound: A whoosh on each zoom; a pop on hover pitched by source. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

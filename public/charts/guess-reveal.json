@@ -34,6 +34,9 @@
   "hints": {
     "cut": 2012
   },
+  "interactive": [
+    "guess"
+  ],
   "interactions": [
     "drag across the shaded area to draw your guess",
     "Show me reveals the real line",

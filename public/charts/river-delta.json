@@ -47,11 +47,17 @@
     "short": "Electricity and heat=Electricity & heat; Manufacturing and construction=Manufacturing; Fugitive emissions=Fugitive leaks; Aviation and shipping=Aviation & shipping; Agriculture=Farming; Industrial processes=Industry; Land use and forestry=Land use"
   },
   "interactions": [
-    "hover or tap a channel to read its emissions and share",
-    "Play follows each channel out to sea"
+    "hover or tap a channel to read its emissions and share"
   ],
   "motion": "The water arrives from upstream and fills the delta left to right; afterwards a faint current keeps drifting downstream.",
   "sound": "A whoosh when the water reaches the sea; a soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "widest arm",
+      "in": "title"
+    }
+  ],
   "tags": [
     "river",
     "delta",

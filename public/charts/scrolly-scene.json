@@ -31,9 +31,11 @@
       "format": "count"
     }
   ],
+  "interactive": [
+    "scroll"
+  ],
   "interactions": [
-    "scroll the caption box to move through the scenes",
-    "Play steps through the scenes",
+    "scroll the caption box, or use the arrows and dots under it, to move through the scenes",
     "hover or tap a bar to read its year"
   ],
   "motion": "Bars light up for each scene's years, and the vertical scale rescales smoothly when the numbers outgrow it.",

@@ -27,7 +27,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a sparkline to read its first and last value and its biggest jump
-- Play lights one sentence at a time
 - Motion: Each sparkline draws on in reading order, with its end dot landing last.
 - Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

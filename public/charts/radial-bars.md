@@ -29,7 +29,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a ring to read tonnes and share of the world
-- Play steps from the biggest grower to the smallest
 - Motion: Every bar sweeps round from twelve o'clock, outermost first, like a dial filling.
 - Sound: A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

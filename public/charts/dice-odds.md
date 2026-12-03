@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add dice-odds`, or registry item `/api/r/dice-odds.json`
 - Example: **Weldon's 26,306 throws of 12 dice showed 5s and 6s a little more often than fair dice would** (Share of throws by how many of the 12 dice showed a 5 or a 6; Weldon's 1894 experiment against fair-dice odds)
 - How to read it: Each bar is the share of Weldon's throws with that many 5s or 6s; the black line is what fair dice would give; roll your own to add orange dots.
+- Interactive: roll
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
@@ -27,12 +28,11 @@
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- Roll 12 dice tumbles a throw and adds it to your tally
+- tap the dice or Roll 12 dice to throw them; they land on a label with how often fair dice give that count
 - Roll 1,000 times adds many throws at once
 - hover or tap a column to compare Weldon, fair dice and you
-- Play steps through the counts
-- Motion: Weldon's bars grow in from the left, then the fair-dice marks appear; each roll tumbles the dice through a few faces before settling, and your dots slide to their new shares.
-- Sound: A whoosh for a thousand rolls; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Motion: Weldon's bars grow in from the left, then the fair-dice marks appear; each throw hops and spins the dice before they land square, a callout names the odds of that count, and your dots slide to their new shares.
+- Sound: Silent while the dice tumble, one landing sound, a whoosh for a thousand rolls, a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

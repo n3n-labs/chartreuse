@@ -31,7 +31,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a row to read its energy against #1
 - the Bars chips switch between energy and magnitude
-- Play steps down the table
 - Motion: Rows deal in from the right like cards, then the bars fill; switching the bar mode rescales them smoothly.
 - Sound: A chime on toggle; a pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

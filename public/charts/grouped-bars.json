@@ -45,13 +45,27 @@
       "format": "count"
     }
   ],
+  "interactive": [
+    "filter"
+  ],
   "interactions": [
     "hover or tap a bar to read its value and share",
-    "the Solar, Wind and Hydro chips toggle each series and rescale the axis",
-    "Play steps through the countries"
+    "the Solar, Wind and Hydro chips toggle each series and rescale the axis"
   ],
   "motion": "Bars rise country by country; toggling a source slides the others to fill the gap and rescales smoothly.",
   "sound": "A chime on each toggle; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "China · Solar",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "more solar power",
+      "in": "title"
+    }
+  ],
   "tags": [
     "grouped bars",
     "clustered bars",

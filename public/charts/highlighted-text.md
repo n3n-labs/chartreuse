@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add highlighted-text`, or registry item `/api/r/highlighted-text.json`
 - Example: **Lincoln's Gettysburg Address says "we" ten times and "here" eight** (The Bliss copy of the Gettysburg Address (1863), 272 words, five groups of words highlighted)
 - How to read it: Each highlighted word belongs to one group, shown in the bars above; click a group or play to see it alone.
+- Interactive: filter
 - Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: none passed; closest 9:16
 
 ## Use it when
@@ -27,7 +28,6 @@
 ## Interactions, motion, sound
 - hover or tap a highlighted word to see its group alone and its count
 - click a bar to pin one group
-- Play steps through the groups
 - Motion: The bars grow, then the highlighter passes over the text once in reading order.
 - Sound: A chime when a group is pinned; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

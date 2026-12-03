@@ -29,7 +29,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - move across the chart to slide the threshold and count the dots
 - hover or tap a dot for its wait
-- Play walks the threshold through the 20 dots
 - Motion: The 20 dots drop and bounce into their stacks one after another.
 - Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

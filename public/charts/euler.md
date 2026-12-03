@@ -25,7 +25,6 @@
 ## Interactions, motion, sound
 - hover or tap a dot to read which of the three a country belongs to
 - hover a set's name to light its members
-- Play steps through the five regions and lists their members
 - Motion: The three circles open one after another, then the countries drop into place.
 - Sound: A pop on hover, higher for countries in more sets. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

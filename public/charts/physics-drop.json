@@ -60,6 +60,13 @@
   ],
   "motion": "A Matter.js simulation drops the balls in award order, so the year counter runs from 1901 as the piles grow; the balls bounce a few times, settle and the engine stops.",
   "sound": "A soft plink now and then as balls fall, a chime when the piles settle, a pop on hover pitched by prize. Quiet while it starts; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "70 of 1,036",
+      "in": "title"
+    }
+  ],
   "tags": [
     "physics",
     "Matter.js",

@@ -26,7 +26,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a bar to read it against India
-- Play steps from most to least
 - Motion: The grey bars rise together; a beat later India's rises and takes its colour, then the arrow draws on.
 - Sound: A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

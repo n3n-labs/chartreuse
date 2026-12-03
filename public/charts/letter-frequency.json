@@ -45,13 +45,22 @@
       "format": "count"
     }
   ],
+  "interactive": [
+    "sort"
+  ],
   "interactions": [
     "hover or tap a bar to read the share and count",
-    "sort a to z or by how common each letter is in Pride and Prejudice",
-    "Play spells through the alphabet, sounding both shares"
+    "sort a to z or by how common each letter is in Pride and Prejudice"
   ],
   "motion": "The bars grow letter by letter; then the missing e is called out.",
   "sound": "A whoosh on re-sort. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "four times",
+      "in": "title"
+    }
+  ],
   "tags": [
     "letters",
     "alphabet",

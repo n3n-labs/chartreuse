@@ -32,7 +32,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a wedge to read that month's three rates and the deaths behind them
-- Play walks through all 24 months
 - Motion: Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.
 - Sound: A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

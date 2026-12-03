@@ -41,6 +41,10 @@
       "format": "count"
     }
   ],
+  "interactive": [
+    "slider",
+    "zoom"
+  ],
   "interactions": [
     "drag the Zoom slider to glide between stops",
     "click or tap a stop or a row to zoom to it",
@@ -49,6 +53,18 @@
   ],
   "motion": "On arrival the view starts zoomed in on Tuvalu and pulls back, smoothly in log space, until the whole world fills it.",
   "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Tuvalu",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "844,000 Tuvalus",
+      "in": "title"
+    }
+  ],
   "tags": [
     "log scale",
     "orders of magnitude",

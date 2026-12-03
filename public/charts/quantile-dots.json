@@ -45,11 +45,17 @@
   ],
   "interactions": [
     "move across the chart to slide the threshold and count the dots",
-    "hover or tap a dot for its wait",
-    "Play walks the threshold through the 20 dots"
+    "hover or tap a dot for its wait"
   ],
   "motion": "The 20 dots drop and bounce into their stacks one after another.",
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "within an hour",
+      "in": "title"
+    }
+  ],
   "tags": [
     "uncertainty",
     "odds",

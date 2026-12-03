@@ -39,8 +39,7 @@
     }
   ],
   "interactions": [
-    "hover or tap a row to read both values and the gain",
-    "Play steps through the regions"
+    "hover or tap a row to read both values and the gain"
   ],
   "motion": "The filled dot travels from the start to the end value when the chart comes into view, drawing the gain.",
   "sound": "A soft pop on hover, pitched by row. Quiet while it draws and between steps; mute it from its card.",
@@ -55,6 +54,16 @@
     {
       "kind": "highlight",
       "on": "the biggest gain's number"
+    },
+    {
+      "type": "callout",
+      "at": "Asia",
+      "text": "{label}: {value}, the biggest gain"
+    },
+    {
+      "type": "underline",
+      "words": "decades",
+      "in": "title"
     }
   ],
   "mobile": "adapts",

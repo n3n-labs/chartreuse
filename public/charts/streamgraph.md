@@ -30,7 +30,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover a stream to read its tonnes and share in any year
-- Play sweeps a line through the years and names the leader
 - Motion: The streams swell outward from the centre line one after another; labels fade in once they settle.
 - Sound: A pop when the hovered year changes, pitched by stream. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

@@ -28,7 +28,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a word to read the phrase so far and its count
-- Play walks the twelve main branches, reading each one aloud
 - Motion: The branches grow out from the root word, one level at a time, and the words fade in at their tips.
 - Sound: Play speaks each branch's opening words. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

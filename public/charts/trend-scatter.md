@@ -29,7 +29,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a dot to read its gap to the trend
 - Show gaps to the trend draws every residual
-- Play visits the four furthest above and below
 - Motion: Dots fade in, then the trend line draws from left to right and the r value appears.
 - Sound: Pops on hover, higher above the trend and lower below it. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

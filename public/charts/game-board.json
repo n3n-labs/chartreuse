@@ -46,6 +46,13 @@
   ],
   "motion": "The snakes and ladders draw themselves onto the board, then the pawn bounces from its 1947 square to today's.",
   "sound": "A soft pop on hover and when the pawn lands. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "85 seconds",
+      "in": "title"
+    }
+  ],
   "tags": [
     "snakes and ladders",
     "board game",

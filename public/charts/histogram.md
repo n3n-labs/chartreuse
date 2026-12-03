@@ -27,7 +27,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a bar to read its count and share
-- Play steps through each whole magnitude
 - Motion: Bars rise from the baseline left to right, then the median line fades in.
 - Sound: A soft pop on hover, pitched by magnitude. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

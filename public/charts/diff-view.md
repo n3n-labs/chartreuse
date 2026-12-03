@@ -26,7 +26,6 @@
 ## Interactions, motion, sound
 - hover or tap a change to read the before and after
 - switch between the two versions or both with changes marked
-- Play steps through every change in reading order
 - Motion: The kept words appear first; then each change fades in, in reading order.
 - Sound: A pop on hover, higher for additions. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

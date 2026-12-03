@@ -26,7 +26,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a line to read the year's average, its seasonal swing and its rise on the year before
-- Play walks year by year
 - Motion: The ridges rise into place one year at a time from 1959, like the record building up.
 - Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

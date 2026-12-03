@@ -40,12 +40,27 @@
     "you": 47,
     "youLabel": "Your meat a year"
   },
+  "interactive": [
+    "slider"
+  ],
   "interactions": [
     "drag the slider to set your grams of meat a week",
     "hover or tap a dot to read a country"
   ],
   "motion": "Countries drop into the swarm from the left; your dot glides to its place as you slide.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Tonga",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "fifty times",
+      "in": "title"
+    }
+  ],
   "tags": [
     "you are here",
     "personal",

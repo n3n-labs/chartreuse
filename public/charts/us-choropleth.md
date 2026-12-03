@@ -29,7 +29,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a state or its dot to read the change; the two light together
-- Play steps through the states from fastest growth to steepest fall
 - Motion: States fill from fastest growth to steepest decline while the dots slide out from zero to their places.
 - Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

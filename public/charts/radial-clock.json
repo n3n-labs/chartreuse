@@ -47,6 +47,13 @@
   ],
   "motion": "Wedges grow out from the centre hour by hour, then the weekend line traces round the clock.",
   "sound": "A pop pitched by time of day on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "19:00 UTC",
+      "in": "title"
+    }
+  ],
   "tags": [
     "radial",
     "clock",

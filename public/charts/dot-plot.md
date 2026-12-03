@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add dot-plot`, or registry item `/r/dot-plot.json`
 - Example: **Women outlive men everywhere, and by more than a decade in Ukraine and Russia** (Life expectancy at birth, years, 2023)
 - How to read it: Each row is a country: the blue dot is women, the orange dot is men, and the number on the right is the gap.
+- Interactive: sort
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -28,7 +29,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a row to read both values and the gap
 - the sort buttons reorder the rows
-- Play steps through the rows
 - Motion: The two dots in each row start together and part to their values, so the gap opens up as you watch.
 - Sound: A pop pitched by row on hover; a whoosh when the rows re-sort. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

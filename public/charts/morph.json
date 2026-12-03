@@ -34,6 +34,9 @@
       "description": "the year of the award"
     }
   ],
+  "interactive": [
+    "regroup"
+  ],
   "interactions": [
     "Bars and Dots morph between the two views",
     "hover or tap a dot to read the laureate and year",
@@ -41,6 +44,13 @@
   ],
   "motion": "Each bar splits into its units, which glide to their years and round into dots; going back, they slide home and square off into a bar.",
   "sound": "A pop on hover pitched by category. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "after 2000",
+      "in": "title"
+    }
+  ],
   "tags": [
     "morph",
     "unit chart",

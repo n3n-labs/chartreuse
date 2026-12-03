@@ -32,11 +32,22 @@
     }
   ],
   "interactions": [
-    "hover or tap a tower to read its count and share",
-    "Play visits each tower in turn"
+    "hover or tap a tower to read its count and share"
   ],
   "motion": "Cubes drop onto the floor layer by layer, bouncing slightly, while the total counts up.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Transit",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "Three in four",
+      "in": "title"
+    }
+  ],
   "tags": [
     "unit chart",
     "isotype",

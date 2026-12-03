@@ -31,7 +31,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a card for the book and its downloads
 - click a card to hear its line read aloud
-- Play reads the twelve lines aloud, most downloaded first
 - Motion: Cards rise and fade in one by one, most downloaded first.
 - Sound: The lines are read aloud on click and while playing. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

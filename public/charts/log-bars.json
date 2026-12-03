@@ -38,11 +38,17 @@
   ],
   "interactions": [
     "hover or tap a row to read the compute and how many times Theseus it is",
-    "switch between log and linear axes",
-    "Play steps through the systems in time"
+    "switch between log and linear axes"
   ],
   "motion": "Bars grow from the left, oldest first; switching to linear squashes all but the newest to nothing.",
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "25 orders of magnitude",
+      "in": "title"
+    }
+  ],
   "tags": [
     "log scale",
     "orders of magnitude",

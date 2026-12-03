@@ -27,7 +27,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a row to read both rates and the change
-- Play steps from the lowest rate today to the highest
 - Motion: The arrows shoot from their 1970 values to their 2023 values, one after another.
 - Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

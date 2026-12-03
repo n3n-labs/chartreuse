@@ -45,6 +45,13 @@
   "soundPicks": {
     "done": "paper-roll"
   },
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "No month since 1992",
+      "in": "title"
+    }
+  ],
   "tags": [
     "weave",
     "textile",

@@ -27,7 +27,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a row to read both values and the gain
-- Play steps through the regions
 - Motion: The filled dot travels from the start to the end value when the chart comes into view, drawing the gain.
 - Sound: A soft pop on hover, pitched by row. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

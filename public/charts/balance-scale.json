@@ -51,6 +51,18 @@
   ],
   "motion": "The beam swings to its tilt with a springy overshoot whenever the year or place changes, the way a real scale settles.",
   "sound": "A chime on a new place. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "World, 2025",
+      "text": "2025: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "outweigh",
+      "in": "title"
+    }
+  ],
   "tags": [
     "two parts",
     "balance",

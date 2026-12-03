@@ -46,11 +46,22 @@
   },
   "interactions": [
     "hover or tap a country to read its population and shares",
-    "hover or tap a continent's ring for its total",
-    "Play steps through the continents"
+    "hover or tap a continent's ring for its total"
   ],
   "motion": "Continents open like bubbles one after another, then their countries pop in, biggest first.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "India",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "India and China",
+      "in": "title"
+    }
+  ],
   "tags": [
     "circle packing",
     "bubbles",

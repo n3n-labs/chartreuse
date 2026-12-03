@@ -29,7 +29,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a country to read its harvest and share
 - switch between sizing by coffee and by land area
-- Play steps through the growers
 - Motion: Shapes grow up from their shelves, biggest grower first, and morph in size when the measure changes.
 - Sound: A whoosh when the measure changes; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

@@ -31,7 +31,6 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a dot to read the place, magnitude, date and depth
-- Play steps through the months
 - Motion: The strokes grow along the field from their seeds over about two seconds, then the quakes appear, smallest first.
 - Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

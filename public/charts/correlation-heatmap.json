@@ -81,11 +81,17 @@
     }
   ],
   "interactions": [
-    "hover or tap a square to read r and open that pair's scatter",
-    "Play visits the five strongest pairs and the weakest"
+    "hover or tap a square to read r and open that pair's scatter"
   ],
   "motion": "Squares pop in from the corner outward along the diagonals.",
   "sound": "A pop on hover, higher for stronger links. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "forest cover",
+      "in": "title"
+    }
+  ],
   "tags": [
     "correlation matrix",
     "heatmap",

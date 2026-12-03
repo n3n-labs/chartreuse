@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add collapsible-tree`, or registry item `/r/collapsible-tree.json`
 - Example: **Medicine and physics have honoured the most Nobel laureates; economics, added in 1969, the fewest** (Every Nobel Prize laureate, 1901 to 2026, by prize and decade; 1,036 awards to people and organisations)
 - How to read it: Each prize branches into decades and each decade into its laureates; click a prize or a decade to open or close it, and the number beside it counts its laureates.
+- Interactive: expand
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: none passed; closest 9:16
 
 ## Use it when
@@ -27,7 +28,6 @@
 ## Interactions, motion, sound
 - click a prize or a decade to open or close it
 - hover or tap any node to read it
-- Play opens each prize in turn
 - Motion: Branches slide out from the node you click and fold back into it when closed; the page grows to fit.
 - Sound: A pop on hover pitched by prize. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
