@@ -4,7 +4,7 @@ import { CHARTS } from "../lib/registry";
 import { FAMILIES } from "../lib/types";
 import { sound } from "../lib/sound";
 import { ChartFrame } from "../components/ChartFrame";
-import { ThemePicker } from "../components/ThemePicker";
+import { LookBar } from "../components/ThemePicker";
 import { useThemeVersion } from "../lib/themeswitch";
 
 // Every chart, filterable by the type of data you have; the filter lives in the address so a link shares it.
@@ -24,7 +24,7 @@ export function Browse() {
         <button type="button" className="cr-chip" aria-pressed={hands} title="Charts you can drag, slide, sort, filter, zoom or guess (hover doesn't count)" onClick={() => set("interactive", hands ? "" : "1")}>Interactive</button>
         <span style={{ marginLeft: "auto", font: "500 13px var(--f-mono)", color: "var(--muted)" }}>{list.length} shown</span>
       </div>
-      <ThemePicker />
+      <LookBar />
       <div className="grid" key={v}>{list.map((m) => <ChartFrame key={m.id} meta={m} compact />)}</div>
     </main>
   );
