@@ -20,3 +20,17 @@ const CASES: [string, string[]][] = [
   ["a fantasy map of my data", ["kingdom-map", "archipelago"]],
 ];
 for (const [q, want] of CASES) test(q, () => { const got = top(q); assert.ok(got.some((id) => want.includes(id)), `top 3 ${JSON.stringify(got)} has none of ${JSON.stringify(want)}`); });
+
+// Pasted data on /charts: profiled in the page, described in plain words, and matched to the data types that fit.
+import { suggest } from "../src/lib/search.ts";
+import { describe as say, looksLikeData } from "../src/lib/profile.ts";
+const PASTES: [string, string, string, string][] = [
+  ["monthly sales CSV", "month,sales\nJan,120\nFeb,135\nMar,150\nApr,142\nMay,160\nJun,175\nJul,190\nAug,185\nSep,170\nOct,165\nNov,180\nDec,210", "time", "sales over 12 months"],
+  ["percentages adding to 100", "40%, 25%, 20%, 10%, 5%", "parts", "5 shares that add up to a whole"],
+  ["country,value table", "country,value\nIndia,1428\nChina,1425\nUnited States,340\nIndonesia,277\nPakistan,240", "maps", "amounts for 5 places"],
+];
+for (const [name, sample, fam, words] of PASTES) test(`paste: ${name}`, () => {
+  assert.ok(looksLikeData(sample)); const { hits, profile } = suggest("", sample, all);
+  assert.equal(profile!.families[0], fam); assert.equal(say(profile!), words); assert.equal(hits.find((h) => profile!.families.includes(h.meta.family))?.meta.family, fam);
+});
+test("plain words are not data", () => { for (const s of ["sales by month", "how my time splits", "a fantasy map of my data"]) assert.ok(!looksLikeData(s), s); });

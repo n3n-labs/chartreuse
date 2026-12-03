@@ -1,4 +1,5 @@
 import type { ChartMeta, FamilyId } from "./types";
+import { profile, type Profile } from "./profile.ts";
 
 // Natural-language search that runs in the page: words and phrases map to data types, then every chart is scored on its
 // name, summary, use-when lines, tags and fields. (A Jev re-rank can sit on top later; this is the instant first pass.)
@@ -52,4 +53,20 @@ export function search(q: string, all: ChartMeta[]): Hit[] {
     if (phone && fits) s += 8 + (m.ratios?.includes("9:16") ? 2 : 0);
     return { meta: m, score: s, why: b ? b.why : fam ? `Because ${fam.why}` : phone && fits ? "Because it works on mobile" : words.length ? `Matches "${words.slice(0, 3).join(", ")}"` : "" };
   }).filter((h) => h.score > 0).sort((a, b) => b.score - a.score);
+}
+
+// What the MCP's suggest_charts and the /charts search box share: plain words, optionally a data sample. The sample's
+// profile adds its cues to the words and lifts charts of the data types it fits.
+export function suggest(need: string, sample: string | undefined, all: ChartMeta[]): { hits: Hit[]; profile: Profile | null } {
+  const prof = sample ? profile(sample) : null;
+  let hits = search([need, ...(prof?.cues ?? [])].join(" "), all);
+  if (prof) {
+    // the data's field types against each chart's: shared types lift a chart, types the data lacks lower it (date and year
+    // count as one; a gantt needs a category per bar and a start and an end, a 12-month sales column doesn't fit it)
+    const t = (x: string) => (x === "date" || x === "year" ? "time" : x === "place" ? "category" : x), have = new Set(prof.fields.map((f) => t(f.type)));
+    hits = hits.map((h) => { const need = h.meta.fields.filter((f) => f.type !== "id").map((f) => t(f.type)), want = new Set(need);
+      const shape = [...want].filter((x) => have.has(x)).length * 3 - [...want].filter((x) => !have.has(x)).length * 5 - Math.max(0, need.length - prof.fields.length);
+      return { ...h, score: h.score + (prof.families.includes(h.meta.family) ? 4 : 0) + shape }; }).sort((a, b) => b.score - a.score);
+  }
+  return { hits, profile: prof };
 }
