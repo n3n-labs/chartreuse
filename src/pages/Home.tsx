@@ -61,7 +61,7 @@ export function Home() {
           : <p style={{ textAlign: "center", color: "var(--muted)", padding: "24px 0 48px" }}>Nothing yet for that. Try "over time", "share of a total", "a map", or <Link to="/charts">browse all {CHARTS.length}</Link>.</p>)
         : <>
             <h2 className="sec">What data do you have?</h2>
-            <div className="families">{FAMILIES.map((f) => <Link key={f.id} to={`/charts?family=${f.id}`} className="fam" onMouseEnter={() => sound.pop(f.id.length)}><b>{f.name}</b><span>{f.blurb}</span><em>{counts[f.id] || 0} charts</em></Link>)}</div>
+            <div className="families">{FAMILIES.map((f) => <Link key={f.id} to={`/charts?type=${f.id}`} className="fam" onMouseEnter={() => sound.pop(f.id.length)}><b>{f.name}</b><span>{f.blurb}</span><em>{counts[f.id] || 0} charts</em></Link>)}</div>
             <h2 className="sec">A few to try</h2>
             <div className="results">{featured.map((m, i) => <div key={m.id} style={{ animationDelay: `${i * 60}ms` }}><ChartFrame meta={m} compact /></div>)}</div>
           </>}

@@ -4,17 +4,19 @@
 //   index.ts   `export default render` — draws into ctx.el with the helpers on ctx; returns an optional cleanup
 // The catalogue, llms.txt, the .md pages and the JSON Schema are generated from meta.json files (scripts/catalog.ts).
 
+// name and blurb: the docs' and MCP's labels. everyday and example: the words on the /charts Type filter, for people who
+// don't know chart vocabulary.
 export const FAMILIES = [
-  { id: "compare", name: "Values per item", blurb: "A number for each item, and you want to see which is bigger and by how much." },
-  { id: "parts", name: "Shares of a total", blurb: "Counts or percentages that add up to one whole." },
-  { id: "time", name: "Values over time", blurb: "Years, months or dates, and you want the trend, the cycle or the change." },
-  { id: "relationships", name: "Several measures per item", blurb: "Two or more numbers for each item, and you want to see how they move together." },
-  { id: "spread", name: "Many values of one measure", blurb: "Lots of readings, and you want the range, the typical value or the odds." },
-  { id: "flow", name: "Movement between stages", blurb: "Things going from one state, place or step to the next." },
-  { id: "hierarchy", name: "Groups within groups", blurb: "Categories that nest inside other categories." },
-  { id: "maps", name: "Values by place", blurb: "Each value belongs to a country, region or point on a map." },
-  { id: "scale", name: "One very big or small number", blurb: "A size or amount to make people feel how big it is." },
-  { id: "text", name: "Words and text", blurb: "Your data is words, quotes or sentences." },
+  { id: "compare", everyday: "Compare things", example: "e.g. sales by region", name: "Values per item", blurb: "A number for each item, and you want to see which is bigger and by how much." },
+  { id: "parts", everyday: "Parts of a whole", example: "e.g. how my time splits", name: "Shares of a total", blurb: "Counts or percentages that add up to one whole." },
+  { id: "time", everyday: "Change over time", example: "e.g. sales by month", name: "Values over time", blurb: "Years, months or dates, and you want the trend, the cycle or the change." },
+  { id: "relationships", everyday: "Several scores per thing", example: "e.g. price and rating per phone", name: "Several measures per item", blurb: "Two or more numbers for each item, and you want to see how they move together." },
+  { id: "spread", everyday: "How values spread", example: "e.g. everyone's commute time", name: "Many values of one measure", blurb: "Lots of readings, and you want the range, the typical value or the odds." },
+  { id: "flow", everyday: "Flows and steps", example: "e.g. visitors to buyers", name: "Movement between stages", blurb: "Things going from one state, place or step to the next." },
+  { id: "hierarchy", everyday: "Groups inside groups", example: "e.g. budget by team and project", name: "Groups within groups", blurb: "Categories that nest inside other categories." },
+  { id: "maps", everyday: "On a map", example: "e.g. a value per country", name: "Values by place", blurb: "Each value belongs to a country, region or point on a map." },
+  { id: "scale", everyday: "Huge or tiny numbers", example: "e.g. how big is a billion", name: "One very big or small number", blurb: "A size or amount to make people feel how big it is." },
+  { id: "text", everyday: "Words and text", example: "e.g. the words in a speech", name: "Words and text", blurb: "Your data is words, quotes or sentences." },
 ] as const;
 export type FamilyId = (typeof FAMILIES)[number]["id"];
 

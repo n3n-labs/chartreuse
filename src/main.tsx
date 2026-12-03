@@ -21,7 +21,7 @@ import { useScrollKeeper } from "./lib/scroll"; // scroll position on route chan
 
 function Top() {
   useScrollKeeper();
-  const [on, setOn] = useState(sound.on);
+  const [on, setOn] = useState(sound.on), [menu, setMenu] = useState(false); // menu: the nav on phones
   useEffect(() => onSound(setOn) as unknown as () => void, []);
   const [theme, setTheme] = useState(() => { try { return localStorage.getItem("cr.theme") || ""; } catch { return ""; } });
   useEffect(() => { if (theme) document.documentElement.dataset.theme = theme; else delete document.documentElement.dataset.theme; try { localStorage.setItem("cr.theme", theme); } catch {} }, [theme]);
@@ -29,12 +29,13 @@ function Top() {
   const [look] = useLook(); useTrackChange("theme.changed", { theme: look.preset, tone: look.tone, paper: look.paper || "own", pattern: look.pattern, mode: theme || "system" });
   useTrackChange("sound.toggled", { on });
   return (
-    <div className="cr-top"><div className="wrap">
+    <div className={`cr-top${menu ? " open" : ""}`}><div className="wrap">
       <Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link>
-      <nav className="cr-nav"><NavLink to="/" end>Search</NavLink><NavLink to="/charts">All {CHARTS.length}</NavLink><NavLink to="/themes">Themes</NavLink><NavLink to="/studio">Studio</NavLink><NavLink to="/pricing">Pricing</NavLink><a href="/llms.txt">For agents</a></nav>
+      <nav className="cr-nav cr-fold-nav" id="cr-nav" onClick={(e) => { if ((e.target as Element).closest("a")) setMenu(false); }}><NavLink to="/" end>Search</NavLink><NavLink to="/charts">All {CHARTS.length}</NavLink><NavLink to="/themes">Themes</NavLink><NavLink to="/studio">Studio</NavLink><NavLink to="/pricing">Pricing</NavLink><a href="/llms.txt">For agents</a></nav>
       <span className="cr-spacer" />
-      <button type="button" className="cr-chip" aria-pressed={on} onClick={() => { sound.on = !on; if (!on) sound.chime(); }}>{on ? "♪ Sound on" : "♪ Sound off"}</button>
-      <button type="button" className="cr-chip" onClick={() => { setTheme(dark ? "light" : "dark"); sound.tick(); }}>{dark ? "☀ Light" : "☾ Dark"}</button>
+      <button type="button" className="cr-chip" aria-pressed={on} onClick={() => { sound.on = !on; if (!on) sound.chime(); }} aria-label="Sound">♪<span className="cr-long">{on ? " Sound on" : " Sound off"}</span></button>
+      <button type="button" className="cr-chip" onClick={() => { setTheme(dark ? "light" : "dark"); sound.tick(); }} aria-label={dark ? "Switch to light" : "Switch to dark"}>{dark ? "☀" : "☾"}<span className="cr-long">{dark ? " Light" : " Dark"}</span></button>
+      <button type="button" className="cr-chip cr-menu" aria-expanded={menu} aria-controls="cr-nav" onClick={() => setMenu(!menu)}>{menu ? "Close" : "Menu"}</button>
     </div></div>
   );
 }
