@@ -12,6 +12,11 @@ function apportion(values: number[], n: number) {
   return out;
 }
 
+// any CSS colour (hex, oklch, ...) as rgb, by painting one pixel: what the Lab blend between two parties needs
+let px: CanvasRenderingContext2D | null = null;
+const rgbOf = (c: string) => { px ??= Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+  if (!px || !c) return "#888"; px.clearRect(0, 0, 1, 1); px.fillStyle = c; px.fillRect(0, 0, 1, 1); const [r, g, b] = px.getImageData(0, 0, 1, 1).data; return `rgb(${r},${g},${b})`; };
+
 const render: ChartRender = (ctx) => {
   const { votesCast, parties } = ctx.data as Data;
   const fs = num(ctx, "seats"), fv = num(ctx, "votes"), sw = fs.word || "seats", vw = fv.word || "votes", cap = (s: string) => s[0].toUpperCase() + s.slice(1);
@@ -68,9 +73,23 @@ const render: ChartRender = (ctx) => {
   bind(ctx, seat, info, (s) => s.p);
   seat.on("pointerenter.f", (_e, s) => seat.style("opacity", (t) => (t.p === s.p ? 1 : 0.25))).on("pointerleave.f", () => seat.style("opacity", 1));
 
+  // switching: only the seats that change party move. Each dips, takes its new colour (blended through Lab, so no muddy
+  // middle) and comes back, in one smooth sweep from left to right; the big number counts to its new value.
   const set = (m: number) => {
-    mode = m; assign(m ? byVotes : won); label(); b0.setAttribute("aria-pressed", String(m === 0)); b1.setAttribute("aria-pressed", String(m === 1));
-    seat.transition().duration(dur(ctx, 700)).delay((s) => (ctx.reduced ? 0 : s.k * 0.9)).style("fill", (s) => ctx.ink(s.p));
+    if (m === mode && seats.length) { label(); return; }
+    const was = seats.map((s) => s.p), n0 = (mode ? votesV : wonV)[focusI];
+    mode = m; assign(m ? byVotes : won); b0.setAttribute("aria-pressed", String(m === 0)); b1.setAttribute("aria-pressed", String(m === 1));
+    label();
+    const t = dur(ctx, 900), real = (p: number) => rgbOf(getComputedStyle(seat.node() as Element).getPropertyValue(`--c${(((p % 6) + 6) % 6) + 1}`).trim());
+    const moved = seat.filter((s) => was[s.k] !== s.p), span = Math.max(1, d3.max(moved.data(), (s) => s.k)! - (d3.min(moved.data(), (s) => s.k) ?? 0)), k0 = d3.min(moved.data(), (s) => s.k) ?? 0;
+    seat.filter((s) => was[s.k] === s.p).interrupt().attr("r", dotR).style("fill", (s) => ctx.ink(s.p));
+    if (!t) { moved.style("fill", (s) => ctx.ink(s.p)); return; }
+    moved.interrupt().transition().duration(t * 0.6).delay((s) => ((s.k - k0) / span) * t * 0.7).ease(d3.easeSinInOut)
+      .attrTween("r", () => (u: number) => String(dotR * (1 - 0.45 * Math.sin(Math.PI * u))))
+      .styleTween("fill", (s) => d3.interpolateLab(real(was[s.k]), real(s.p)))
+      .on("end", function (s) { d3.select(this).style("fill", ctx.ink(s.p)); }); // back to the theme token
+    const n1 = (mode ? votesV : wonV)[focusI];
+    big.transition().duration(t).ease(d3.easeCubicInOut).tween("text", () => (u: number) => big.text(fs.short(whole ? Math.round(n0 + (n1 - n0) * u) : n0 + (n1 - n0) * u)));
   };
   const L0 = `${cap(sw)} won`, L1 = `If ${sw} followed ${vw}`;
   const b0 = ctx.button(L0, () => set(0), true);

@@ -42,7 +42,9 @@ const render: ChartRender = (ctx) => {
   const band = g.append("rect").attr("y", T).attr("height", H - B - T).attr("rx", 6).style("fill", ctx.ink(0)).style("opacity", 0.1);
   const line = d3.line<Row>().x((r) => x(r.year)).y((r) => y(r.cost));
   const base = g.append("path").attr("d", line(d)).style("fill", "none").style("stroke", ctx.rest).attr("stroke-width", 2.5);
-  const hl = g.append("path").style("fill", "none").style("stroke", ctx.ink(0)).attr("stroke-width", 4).attr("stroke-linecap", "round");
+  // the bright stretch is the whole line, dashed so only the caption's years show: moving it glides the dash (no
+  // reshaping of a path between stretches of different lengths, which wobbled)
+  const hl = g.append("path").attr("d", line(d)).style("fill", "none").style("stroke", ctx.ink(0)).attr("stroke-width", 4).attr("stroke-linecap", "round");
   const pts = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.year)).attr("cy", (r) => y(r.cost)).attr("r", 3).style("fill", ctx.rest);
   bind(ctx, pts, (r) => ({ label: `${r.year}`, value: f(r.cost) }), (r) => (r.year - first.year) % 8);
   const spot = g.append("circle").attr("r", 7).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 2.5).style("pointer-events", "none");
@@ -53,14 +55,19 @@ const render: ChartRender = (ctx) => {
   const capN = cap.append("text").attr("class", "v").style("font-size", "11px").style("fill", "var(--muted)");
   const capH = cap.append("text").attr("class", "lab").attr("x", 44).style("font-size", "15px").style("font-weight", 700).style("fill", "var(--fg)");
   const capT = cap.append("text").attr("class", "lab").attr("y", 24).style("font-size", "13px");
-  let cur = 0;
+  const at: number[] = []; d.forEach((r, i) => at.push(i ? at[i - 1] + Math.hypot(x(r.year) - x(d[i - 1].year), y(r.cost) - y(d[i - 1].cost)) : 0));
+  const total = at[at.length - 1] || 1, lenAt = (yr: number) => at[Math.max(0, d.findIndex((r) => r.year >= yr))] ?? total;
+  let span = [0, 0], cur = 0;
   const show = (i: number, quiet = false) => {
     cur = (i + caps.length) % caps.length;
     const c = caps[cur], seg = d.filter((r) => r.year >= c.from && r.year <= c.to), t = dur(ctx, 650), end = seg[seg.length - 1];
     band.transition().duration(t).ease(d3.easeCubicInOut).attr("x", x(c.from) - 8).attr("width", x(c.to) - x(c.from) + 16);
-    hl.transition().duration(t).attr("d", line(seg)!);
+    const a1 = lenAt(seg[0].year), b1 = lenAt(end.year), [a0, b0] = span; span = [a1, b1];
+    hl.transition().duration(t).ease(d3.easeCubicInOut)
+      .attrTween("stroke-dasharray", () => (u: number) => `${Math.max(0.01, b0 + (b1 - b0) * u - (a0 + (a1 - a0) * u))} ${total * 2}`)
+      .attrTween("stroke-dashoffset", () => (u: number) => `${-(a0 + (a1 - a0) * u)}`);
     spot.transition().duration(t).ease(d3.easeCubicInOut).attr("cx", x(end.year)).attr("cy", y(end.cost));
-    pts.style("fill", (r) => (r.year >= c.from && r.year <= c.to ? ctx.ink(0) : ctx.rest));
+    pts.transition().duration(t).ease(d3.easeCubicInOut).attr("r", (r) => (r.year >= c.from && r.year <= c.to ? 3.5 : 3)).on("end", function (r) { d3.select(this).style("fill", r.year >= c.from && r.year <= c.to ? ctx.ink(0) : ctx.rest); });
     capN.text(`${cur + 1} / ${caps.length}`); capH.text(c.head);
     if (narrow) { // two lines of at most ~44 characters (a local helper: the caption is the only wrapped text)
       const w = c.text.split(" "), a: string[] = []; let k = 0; while (k < w.length && [...a, w[k]].join(" ").length <= 44) a.push(w[k++]);

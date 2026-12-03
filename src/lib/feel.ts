@@ -39,7 +39,7 @@ export const springOf = (springiness: number): Spring => ({ stiffness: 170, mass
 // ---------- one frame's feel ----------
 export type FeelValues = { springiness: number; hover: boolean };
 type Live = FeelValues & { viz: HTMLElement; ease: ((t: number) => number) | null; spring: Spring;
-  marks: Element[]; entering: boolean; beaten: boolean; dead: boolean; raf: number; physical: boolean; phys: PhysicsValues; sound: Sound; playOn: boolean; stops: (() => void)[] };
+  marks: Element[]; entering: boolean; beaten: boolean; dead: boolean; raf: number; physical: boolean; phys: PhysicsValues; sound: Sound; playOn: boolean; stops: (() => void)[]; leaves: (() => void)[]; leaveT: number };
 const LIVE = new WeakMap<Element, Live>();
 const liveAt = (n: unknown): Live | undefined => { const f = (n as Element | null)?.closest?.("[data-cr-feel]"); return f ? LIVE.get(f) : undefined; };
 
@@ -58,14 +58,14 @@ export function startFeel(viz: HTMLElement, o: { feel?: Partial<Feel>; reduced: 
   patchD3();
   const v = feelValues(o.feel, o.reduced), spring = springOf(v.springiness);
   const L: Live = { ...v, viz, spring, ease: v.springiness > 0 ? springEase(spring) : null, marks: [], entering: false, beaten: false, dead: false, raf: 0,
-    physical: o.physical, phys: o.phys, sound: o.sound, playOn: false, stops: [] };
+    physical: o.physical, phys: o.phys, sound: o.sound, playOn: false, stops: [], leaves: [], leaveT: 0 };
   viz.dataset.crFeel = ""; LIVE.set(viz, L);
   const sound = Object.create(o.sound, { done: { value: () => { o.sound.done(); beat(L); } } }) as Sound;
   return {
     values: v as FeelValues, sound,
     entered() { L.entering = true; watch(L); },
     button() { if (!L.physical) return; L.playOn = false; L.beaten = false; L.entering = true; L.stops.forEach((f) => f()); L.stops = []; watch(L); },
-    stop() { L.dead = true; cancelAnimationFrame(L.raf); L.stops.forEach((f) => f()); LIVE.delete(viz); },
+    stop() { L.dead = true; cancelAnimationFrame(L.raf); clearTimeout(L.leaveT); L.leaves = []; L.stops.forEach((f) => f()); LIVE.delete(viz); },
   };
 }
 
@@ -73,6 +73,8 @@ export function startFeel(viz: HTMLElement, o: { feel?: Partial<Feel>; reduced: 
 const SPRINGY = new Set<unknown>([d3.easeCubicOut, d3.easeCubicInOut, d3.easeBackOut, d3.easeQuadOut, d3.easeQuadInOut, d3.easeExpOut, d3.easeSinOut, d3.easeCircleOut, d3.easePolyOut]);
 const NONNEG = /^(width|height|r|rx|ry|stroke-width)$/;
 let patched = false;
+const LEAVE = new Set(["pointerleave", "mouseleave", "pointerout", "mouseout"]), ENTER = new Set(["pointerenter", "mouseenter", "pointerover", "mouseover"]), LEAVE_MS = 300;
+function flushLeaves(L: Live) { clearTimeout(L.leaveT); const fs = L.leaves; L.leaves = []; fs.forEach((f) => f()); }
 function patchD3() {
   if (patched || typeof document === "undefined") return; patched = true;
   const T = d3.transition.prototype as any, S = d3.selection.prototype as any;
@@ -89,6 +91,19 @@ function patchD3() {
     const n = this.size(); if (n > 1 && n <= 600) { t._crSt = Math.min(15, 260 / n); delay0.call(t, (_d: unknown, i: number) => i * t._crSt); } // a short domino
     if (L.entering) t.on("end.crsnap", function () { if (L.entering) snapTap(L); });
     return t;
+  };
+  // hover without flicker: a pointer that leaves one mark and crosses a gap to the next used to undim the whole chart for
+  // a few frames and dim it again. On chart marks, leave handlers wait LEAVE_MS; the next enter runs them first, in the
+  // same frame, so nothing paints in between. Leaving the chart for good runs them after the wait.
+  const on0 = S.on;
+  S.on = function (this: any, typename: string, listener?: unknown, options?: unknown) {
+    if (arguments.length < 2 || typeof listener !== "function" || typeof typename !== "string") return on0.apply(this, arguments as any);
+    const types = typename.trim().split(/\s+/).map((t) => t.split(".")[0]), f = listener as (...a: unknown[]) => unknown;
+    let w: ((this: Element, ...a: unknown[]) => unknown) | null = null;
+    if (types.every((t) => LEAVE.has(t))) w = function (this: Element, ...a: unknown[]) { const L = liveAt(this); if (!L || L.dead) return f.apply(this, a);
+      L.leaves.push(() => f.apply(this, a)); clearTimeout(L.leaveT); L.leaveT = window.setTimeout(() => flushLeaves(L), LEAVE_MS); };
+    else if (types.every((t) => ENTER.has(t))) w = function (this: Element, ...a: unknown[]) { const L = liveAt(this); if (L) flushLeaves(L); return f.apply(this, a); };
+    return w ? on0.call(this, typename, w, options) : on0.apply(this, arguments as any);
   };
   T.ease = function (this: any, f?: unknown) { if (arguments.length && SPRINGY.has(f)) { const L = live(this); if (L) f = L.ease; } return arguments.length ? ease0.call(this, f) : ease0.call(this); };
   T.delay = function (this: any, v?: unknown) { if (!arguments.length) return delay0.call(this); const st = this._crSt;
@@ -144,7 +159,9 @@ export function react(nodes: Element[]) {
   L.marks.push(...nodes);
   if (!L.hover) return;
   nodes.forEach((el, i) => {
-    el.addEventListener("pointerenter", (e) => { if ((el as any).__transition) return; const r = el.getBoundingClientRect(), lean = r.width ? Math.max(-1, Math.min(1, (((e as PointerEvent).clientX - r.left) / r.width - 0.5) * 2)) : 0;
+    el.addEventListener("pointerenter", (e) => { if ((el as any).__transition) return;
+      const now = performance.now(); if (now - ((el as any).__crHov ?? -1e9) < 300) return; (el as any).__crHov = now; // an edge wobble is not a new hover
+      const r = el.getBoundingClientRect(), lean = r.width ? Math.max(-1, Math.min(1, (((e as PointerEvent).clientX - r.left) / r.width - 0.5) * 2)) : 0;
       hover(el, lean); for (const d of [-1, 1]) { const n = nodes[i + d]; if (n && !(n as any).__transition) hover(n, 0, 0.2, 40); } });
   });
 }

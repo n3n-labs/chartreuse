@@ -125,6 +125,8 @@ h2.sec { font: 700 26px var(--f-display); letter-spacing: -.01em; margin: 24px 0
 .cr-frame .cr-title { font-size: clamp(24px, 3vw, 34px); }
 .cr-sub { margin: 0; font-size: 13px; color: var(--muted); }
 .cr-viz { position: relative; min-height: 120px; }
+.cr-viz[data-cr-enter="wait"] { opacity: 0; } .cr-viz[data-cr-enter="in"] { animation: cr-enter .5s cubic-bezier(.25, .7, .3, 1) both; } /* src/lib/ctx.ts: hidden until in view, then a soft fade in */
+@keyframes cr-enter { from { opacity: 0; } }
 /* phones: a chart draws at the card's width (src/lib/textfit.ts keeps its SVG text at 11 px or more, docs/mobile.md);
    anything a chart draws wider than the card scrolls sideways inside it (the page never does) */
 @media (max-width: 640px) { .cr-viz { overflow-x: auto; overscroll-behavior-x: contain; } .cr-viz.cr-wide > svg, .cr-viz.cr-wide > canvas { min-width: 600px; } .cr-frame .cr-wide-note { display: block; } .cr-frame { padding: 16px; } .cr-frame .cr-title { font-size: 20px; } .cr-frame .cr-sub { font-size: 12px; color: var(--fg-2); } }

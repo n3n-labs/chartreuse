@@ -11,22 +11,25 @@ const render: ChartRender = (ctx) => {
   const { years, countries } = ctx.data as Data, f = num(ctx, "mt");
   // inks follow the example's names when present, else the six biggest in the last year
   const ink = INK.some((n) => countries.some((c) => c.name === n)) ? INK : countries.slice().sort((a, b) => b.mt[years.length - 1] - a.mt[years.length - 1]).slice(0, 6).map((c) => c.name);
-  const W = narrow ? 340 : 600, barH = fillRow(ctx, narrow ? 340 : 600, TOP, narrow ? 102 : 64, 26), T = 24, H = T + TOP * barH + (narrow ? 78 : 40), L = 112, R = 70, g = ctx.svg(W, H);
+  const W = narrow ? 340 : 600, barH = fillRow(ctx, narrow ? 340 : 600, TOP, narrow ? 102 : 98, 26), T = narrow ? 24 : 40, H = T + TOP * barH + (narrow ? 78 : 58), L = 112, R = 70, g = ctx.svg(W, H);
   const x = d3.scaleLinear().range([L, W - R]);
   const col = (n: string) => (ink.includes(n) ? ctx.ink(ink.indexOf(n)) : ctx.rest);
   const axis = g.append("g");
   const bars = g.append("g");
-  const yearT = g.append("text").attr("class", "big").attr("x", W - 10).attr("y", H - (narrow ? 4 : 14)).attr("text-anchor", "end").style("font-size", narrow ? "44px" : "56px").style("opacity", 0.22);
-  const totT = g.append("text").attr("class", "lab").attr("x", narrow ? 10 : W - 12).attr("y", narrow ? H - 14 : H - 70).attr("text-anchor", narrow ? "start" : "end").style("font-size", "11px");
-  g.append("text").attr("x", L).attr("y", 12).style("font-size", "10px").text(f.word);
+  // wide: the axis numbers sit on top and the year and the leader share a band under the bars, so no text overlaps
+  // (the year used to sit on the axis numbers and the leader line inside the bars)
+  const tickY = narrow ? T + TOP * barH + 14 : T - 8;
+  const yearT = g.append("text").attr("class", "big").attr("x", W - 10).attr("y", H - 4).attr("text-anchor", "end").style("font-size", narrow ? "44px" : "56px").style("opacity", 0.22);
+  const totT = g.append("text").attr("class", "lab").attr("x", narrow ? 10 : L).attr("y", H - 14).attr("text-anchor", "start").style("font-size", "11px");
+  g.append("text").attr("x", narrow ? L : L - 8).attr("y", narrow ? 12 : T - 8).attr("text-anchor", narrow ? "start" : "end").style("font-size", "10px").text(f.word);
   let cur = years.length - 1;
   const frame = (j: number, t: number) => {
     const rows = countries.map((c) => ({ name: c.name, v: c.mt[j] })).sort((a, b) => b.v - a.v);
     const top = rows.slice(0, TOP), rank = new Map(top.map((r, i) => [r.name, i]));
     x.domain([0, top[0].v * 1.05]);
     axis.selectAll("*").remove();
-    axis.selectAll("line").data(x.ticks(4).slice(1)).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", T - 4).attr("y2", T + TOP * barH).style("stroke", "var(--grid)");
-    axis.selectAll("text").data(x.ticks(4).slice(1)).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", T + TOP * barH + 14).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => f.short(v));
+    axis.selectAll("line").data(x.ticks(4).slice(1)).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", narrow ? T - 4 : T - 2).attr("y2", T + TOP * barH).style("stroke", "var(--grid)");
+    axis.selectAll("text").data(x.ticks(4).slice(1)).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", tickY).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => f.short(v));
     const ease = d3.easeLinear;
     const b = bars.selectAll<SVGGElement, { name: string; v: number }>("g.b").data(top, (r) => r.name);
     const enter = b.enter().append("g").attr("class", "b").attr("transform", `translate(0,${T + TOP * barH})`).style("opacity", 0);
@@ -37,7 +40,7 @@ const render: ChartRender = (ctx) => {
     all.transition().duration(t).ease(ease).attr("transform", (r) => `translate(0,${T + rank.get(r.name)! * barH})`).style("opacity", 1);
     all.select("rect").transition().duration(t).ease(ease).attr("width", (r) => Math.max(0, x(r.v) - L));
     all.select<SVGTextElement>("text.val").transition().duration(t).ease(ease).attr("x", (r) => x(r.v) + 6).tween("text", function (r) { const el = this as SVGTextElement & { _v?: number }, i = d3.interpolateNumber(el._v ?? 0, r.v); el._v = r.v; return (k: number) => { el.textContent = f.short(i(k)); }; });
-    b.exit().transition().duration(t).ease(ease).attr("transform", `translate(0,${T + TOP * barH + 10})`).style("opacity", 0).remove();
+    b.exit().transition().duration(t * 0.6).ease(ease).attr("transform", `translate(0,${T + TOP * barH + 10})`).style("opacity", 0).remove();
     yearT.text(`${years[j]}`);
     totT.text(`${top[0].name} leads with ${f(top[0].v)}`);
     bind(ctx, all, (r) => ({ label: `${r.name}, ${years[cur]}`, value: f(r.v), note: `#${rank.get(r.name)! + 1} that year` }), (r) => rank.get(r.name) ?? 0);

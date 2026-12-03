@@ -13,6 +13,9 @@ export const css = (v: string) => getComputedStyle(document.documentElement).get
 
 export { fmt }; // in ./fmt so the Table view and the static pages share it
 
+// entries across the page: the next free moment a chart may fade in (see makeCtx)
+const ENTER_GAP = 90; let nextEnter = 0;
+
 // one tooltip for the whole page
 let tipEl: HTMLDivElement | null = null;
 function tipNode() { if (!tipEl) { tipEl = document.createElement("div"); tipEl.className = "cr-tip"; tipEl.setAttribute("role", "status"); document.body.appendChild(tipEl); } return tipEl; }
@@ -33,7 +36,16 @@ export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta,
   const enter: (() => void)[] = []; let seen = false;
   // feel (src/lib/feel.ts): springs, reactive marks, the finishing beat; Calm under reduced motion
   const F = startFeel(el, { feel: hooks.feel, reduced: RM.matches, sound, physical: !!meta.physics?.length, phys: resolvePhysics(hooks.physics, meta.physics, { restitution: 0.6, drag: 0.01 }) });
-  const fire = () => { if (seen) return; seen = true; io.disconnect(); removeEventListener("scroll", check); if (!RM.matches) { enter.forEach((f) => f()); F.entered(); } };
+  // the drawing stays hidden (CSS: .cr-viz[data-cr-enter]) until it is in view, then fades in as its entry motion starts, so a
+  // chart never paints its finished state and then jumps back to the start (a second render). Charts that arrive together
+  // fade in one after another (ENTER_GAP apart), so a page fills in calmly.
+  let gone = false, tm = 0;
+  if (!RM.matches) el.dataset.crEnter = "wait";
+  const fire = () => { if (seen) return; seen = true; io.disconnect(); removeEventListener("scroll", check);
+    if (RM.matches) { delete el.dataset.crEnter; return; }
+    const now = performance.now(), at = Math.max(now, nextEnter); nextEnter = at + ENTER_GAP;
+    const go = () => { if (gone) return; el.dataset.crEnter = "in"; enter.forEach((f) => f()); F.entered(); };
+    if (at - now < 4) go(); else tm = window.setTimeout(go, at - now); };
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) fire(); }), { threshold: 0.3 });
   // fallback for views that never deliver observer callbacks: check the position after drawing and on scroll
   const check = () => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.85 && r.bottom > innerHeight * 0.15) fire(); };
@@ -56,7 +68,7 @@ export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta,
     note: null as unknown as Ctx["note"],
     physics: (d = {}) => { hooks.onPhysics?.(resolvePhysics(undefined, meta.physics, d)); return resolvePhysics(hooks.physics, meta.physics, d); },
   };
-  (ctx as unknown as { _stop: () => void })._stop = F.stop;
+  (ctx as unknown as { _stop: () => void })._stop = () => { gone = true; clearTimeout(tm); io.disconnect(); removeEventListener("scroll", check); F.stop(); };
   ctx.note = makeNote(ctx); if (meta.eyebrow) ctx.note.eyebrow(meta.eyebrow);
   return ctx;
 }

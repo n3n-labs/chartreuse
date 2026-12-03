@@ -6,7 +6,8 @@ type Cat = { category: string; women: number; men: number };
 type Data = { through: number; categories: Cat[] };
 
 // A person, Neurath-style: a round head over a squared body, 14 wide and 22 tall, origin at the feet's centre.
-const PERSON = "M0,-22a4,4 0 1,1 0.01,0Z M-6,-13h12a1.5,1.5 0 0 1 1.5,1.5v7h-2.5v4.5h-10v-4.5h-2.5v-7a1.5,1.5 0 0 1 1.5,-1.5Z";
+// The head's arc turns the other way from its start at the top, so it sits on the shoulders (it used to float a head above).
+const PERSON = "M0,-22a4,4 0 1,0 0.01,0Z M-6,-13h12a1.5,1.5 0 0 1 1.5,1.5v7h-2.5v4.5h-10v-4.5h-2.5v-7a1.5,1.5 0 0 1 1.5,-1.5Z";
 
 const render: ChartRender = (ctx) => {
   const { through, categories } = ctx.data as Data;
@@ -16,8 +17,12 @@ const render: ChartRender = (ctx) => {
   // each pictogram stands for a nice round amount, so the longest row holds at most 24 figures (10 prizes in the example)
   const PER = [1, 2, 5].flatMap((m) => d3.range(-6, 13).map((e) => m * 10 ** e)).sort((a, b) => a - b).find((p) => maxN / p <= 24) ?? maxN / 24;
   // phones (docs/mobile.md): a 340-wide drawing, each name and its count above its row of figures, figures narrower to fit
-  const narrow = ctx.width < 520, W = narrow ? 340 : 600, L = narrow ? 0 : 158, top = 40;
-  const most = d3.max(d, (c) => Math.ceil((c.women + c.men) / PER - 0.04)) || 1, step = narrow ? Math.min(17.4, (W - 16) / most) : 17.4, sc = narrow ? Math.min(1, step / 15) : 1;
+  const most = d3.max(d, (c) => Math.ceil((c.women + c.men) / PER - 0.04)) || 1;
+  // the label column fits its longest name (12 px, bold) and count line (11 px mono), so neither runs into the figures
+  const countText = (c: Cat) => `${f.short(c.women)} of ${f.short(c.women + c.men)} · ${in100(c)} in 100`;
+  const need = (d3.max(d, (c) => Math.max(c.category.length * 7.2, countText(c).length * 6.7)) ?? 140) + 14;
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, L = narrow ? 0 : Math.round(Math.max(150, Math.min(need, W - 12 - most * 17.4))), top = 40;
+  const step = narrow ? Math.min(17.4, (W - 16) / most) : 17.4, sc = narrow ? Math.min(1, step / 15) : 1;
   const rh = narrow ? fillRow(ctx, W, d.length, top + 18, 64, 90) : 48, fy = narrow ? rh - 8 : 34, H = top + d.length * rh + 18, g = ctx.svg(W, H);
   const uid = Math.random().toString(36).slice(2, 7);
   type Icon = { c: Cat; row: number; j: number; woman: boolean; frac: number };
@@ -36,7 +41,7 @@ const render: ChartRender = (ctx) => {
   const row = g.selectAll("g.row").data(d).join("g").attr("class", "row").attr("transform", (_c, i) => `translate(0,${top + i * rh})`);
   row.append("text").attr("class", "lab").attr("y", 18).style("font-weight", 600).text((c) => c.category);
   row.append("text").attr("class", "v").attr("y", narrow ? 32 : 34).style("font-size", "11px").style("fill", "var(--muted)")
-    .text((c) => `${f.short(c.women)} of ${f.short(c.women + c.men)} · ${in100(c)} in 100`);
+    .text(countText);
   // clip paths for the partial figures
   const defs = g.append("defs");
   icons.filter((ic) => ic.frac < 1).forEach((ic) => defs.append("clipPath").attr("id", `iso-${uid}-${ic.row}-${ic.j}`).append("rect").attr("x", -8).attr("y", -30).attr("width", 16 * ic.frac).attr("height", 34));

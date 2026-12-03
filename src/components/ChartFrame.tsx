@@ -37,19 +37,19 @@ export function ChartFrame({ meta, compact = false, eager = false }: { meta: Cha
     const on = () => { if (close()) setNear(true); }; addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
     return () => { io.disconnect(); removeEventListener("scroll", on); removeEventListener("resize", on); }; }, [near]);
   useEffect(() => {
-    if (!near || !viz.current || !ctl.current || !credit.current) return; let cleanup: void | (() => void); let dead = false;
+    if (!near || !viz.current || !ctl.current || !credit.current) return; let cleanup: void | (() => void), stop = () => {}; let dead = false;
     viz.current.innerHTML = ""; ctl.current.innerHTML = ""; setDetail(null); setPlay(null); setStep(0); setErr(null);
     const cr = cite(credit.current, meta.source); // the source line: blooms in once the chart's entry motion settles
     loadChart(meta.id).then((m) => { if (dead || !m || !viz.current || !ctl.current) return; setData(m.data);
-      try { const ctx = makeCtx(viz.current, ctl.current, meta, m.data, { setDetail, setPlay }); const v = viz.current; ctx.onEnter(() => cr.play(v)); cleanup = m.render(ctx); }
+      try { const ctx = makeCtx(viz.current, ctl.current, meta, m.data, { setDetail, setPlay }); const v = viz.current; stop = (ctx as unknown as { _stop: () => void })._stop; ctx.onEnter(() => cr.play(v)); cleanup = m.render(ctx); }
       catch (e) { console.error(meta.id, e); setErr(String((e as Error).message || e)); cr.play(); } });
-    return () => { dead = true; cr.destroy(); if (typeof cleanup === "function") cleanup(); };
+    return () => { dead = true; stop(); cr.destroy(); if (typeof cleanup === "function") cleanup(); };
   }, [near, meta, nonce]);
   useEffect(() => { if (!playing || !play) return; const t = setInterval(() => setStep((s) => { const n = s + 1; if (n >= play.steps) { setPlaying(false); return s; } play.onStep(n); sound.tick(); return n; }), 700); return () => clearInterval(t); }, [playing, play]);
 
   const say = () => sound.speak(detail ? `${detail.label}: ${detail.value}. ${detail.note ?? ""}` : `${meta.title}. ${meta.howToRead}`);
   return (
-    <article ref={host} className={compact ? "cr-card" : "cr-frame"} data-family={meta.family}>
+    <article ref={host} className={compact ? "cr-card" : "cr-frame"} data-family={meta.family} data-id={compact ? meta.id : undefined}>
       <header className="cr-head">
         <div className="cr-eyebrow"><span className="cr-dot" data-f={meta.family} />{compact ? <Link to={`/charts/${meta.id}`} className="cr-name">{meta.name}</Link> : <span className="cr-name">{meta.name}</span>}<span className="cr-fam">{famName(meta.family)}</span>{meta.tier === "pro" && <Link to="/pricing" className="cr-pro" title="Included in Pro">Pro</Link>}{meta.mobile && <MobileLabel meta={meta} />}</div>
         <h3 className="cr-title">{meta.title}</h3>

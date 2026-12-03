@@ -17,8 +17,10 @@ import { Studio } from "./pages/Studio";
 import "./lib/themeswitch"; // applies the remembered theme, tone, paper and pattern
 import { sound, onSound } from "./lib/sound";
 import { CHARTS } from "./lib/registry";
+import { useScrollKeeper } from "./lib/scroll"; // scroll position on route changes, Back/Forward and reload
 
 function Top() {
+  useScrollKeeper();
   const [on, setOn] = useState(sound.on);
   useEffect(() => onSound(setOn) as unknown as () => void, []);
   const [theme, setTheme] = useState(() => { try { return localStorage.getItem("cr.theme") || ""; } catch { return ""; } });
