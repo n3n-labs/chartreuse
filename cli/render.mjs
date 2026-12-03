@@ -11,7 +11,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { hasPro } from "./pro.mjs";
 import { hasSynth, synthEntry, startLog, addSoundTrack, LEVELS } from "./soundtrack.mjs";
-import { GIF_MAX, estimate, sizeWarning, videoSeconds } from "./estimate.mjs";
+import { FASTER, GIF_MAX, effectiveSpeed, estimate, sizeWarning, videoSeconds } from "./estimate.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url)), PKG_ROOT = resolve(HERE, "..");
 const SIZES = { "1080x1920": [1080, 1920], "1080x1350": [1080, 1350], "1920x1080": [1920, 1080], "1080x1080": [1080, 1080] };
@@ -69,7 +69,9 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
   --silent                   MP4 without a sound track
   --sound-level ambient|soft|normal   how loud the sound track is: about -30, -24 or -18 LUFS (default ambient, peaks at most -12 dBFS)
   --sound-volume 0-1         a volume on top of the level (default 1; 0.5 is 6 dB quieter, 0 silent)
-  --speed N                  0.25-3: chart time against video time (2 = twice as fast, half as long; sounds follow); default 1 or the look's
+  --speed N                  0.25-3: chart time against video time (2 = twice as fast, half as long; sounds follow); default: automatic,
+                             from the chart's Play steps, so a video lands around 8-15 s (a short chart stays at 1×), or the look's
+  --faster 1|1.5|2|3         on top of the speed (the Studio's Faster control); default 1 or the look's
   --sound-theme soft|bold|quiet   the sound set (default: follows the tone and theme: soft = paper and wood, bold = glass and click, ink = quiet)
   --size WxH                 output pixels, both even, 200-4096: 1080x1920 (default, 9:16), 1080x1350, 1080x1080, 1920x1080, 1500x600
   --look look.json           a Studio look (docs/look-format.md): type sizes and weights, fonts, frame, speed, and the theme,
@@ -339,8 +341,11 @@ export async function render(argv) {
   const papers = (o.paper || o.pattern) ? (existsSync(papersFile) ? readFileSync(papersFile, "utf8") : die("No chartreuse/themes/papers.css; run npx chartreuse add <chart> --overwrite to update the core.")) : "";
   const mark = !(meta.tier === "pro" || (await hasPro()));
   const autoplay = video && !o["no-play"];
-  const speed = o.speed != null ? +o.speed : (look?.motion.speed ?? 1);
-  if (!(speed >= 0.25 && speed <= 3)) die("--speed is a number from 0.25 to 3");
+  const baseSpeed = o.speed != null ? +o.speed : (look?.motion.speed ?? null); // null: automatic, once the chart's steps are known
+  if (baseSpeed != null && !(baseSpeed >= 0.25 && baseSpeed <= 3)) die("--speed is a number from 0.25 to 3");
+  const faster = o.faster != null ? +o.faster : (look?.motion.faster ?? 1);
+  if (!FASTER.includes(faster)) die(`--faster is one of ${FASTER.join(", ")}`);
+  let speed = effectiveSpeed({ steps: 0, speed: baseSpeed ?? 1, faster }); // set again from the steps below
   const soundLevel = String(o["sound-level"] ?? "ambient"), soundVolume = o["sound-volume"] != null ? +o["sound-volume"] : 1;
   if (!(soundLevel in LEVELS)) die("--sound-level is ambient, soft or normal");
   if (!(soundVolume >= 0 && soundVolume <= 1)) die("--sound-volume is a number from 0 to 1");
@@ -377,7 +382,7 @@ export async function render(argv) {
     const errors = []; page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
     await page.addInitScript(CLOCK);
     if (audio) await page.addInitScript(startLog);
-    if (audio) await page.addInitScript((v) => { window.__crSoundSpeed = v; }, speed);
+
     if (audio && soundSet) await page.addInitScript((v) => { addEventListener("DOMContentLoaded", () => document.documentElement.style.setProperty("--sound-theme", v)); }, soundSet);
     await page.goto("file://" + html, { waitUntil: "load", timeout: 30000 }).catch(() => {}); // fonts may be offline: system fonts then
     // load every Latin face up front: the title is fitted to its lines once, before the chart draws
@@ -386,6 +391,8 @@ export async function render(argv) {
     if (source !== null) await page.evaluate((s) => { window.__crSource = s; }, source);
     if (patch) await page.evaluate((m) => { window.__crMetaPatch = m; }, patch);
     if (physics) await page.evaluate((p) => { window.__crPhysics = p; }, physics);
+    // the look's sound set follows the flags given over it (the page applies the look, which sets --sound-theme)
+    if (look) { look.tone = o.tone ?? look.tone; look.theme = o.theme ?? look.theme; if (o["sound-theme"]) look.motion.soundTheme = o["sound-theme"]; }
     if (look) { await page.evaluate((l) => { window.__crLook = l; }, look); await Promise.race([page.evaluate(() => window.__crLookFonts()), new Promise((r) => setTimeout(r, 5000))]); }
     const info = await page.evaluate(() => window.__crStart());
     if (info.err) die(`${id} couldn't draw: ${info.err}`);
@@ -396,7 +403,11 @@ export async function render(argv) {
 
     // 3. the timeline: entry motion → (Play steps) → settle → hold
     // Play steps: 700 ms each like the site's Play button, quicker when there are many, so the video stays under about 40 s
-    const steps = autoplay ? info.steps : 0, every = Math.round(Math.max(300, Math.min(700, 30000 / Math.max(1, steps))));
+    const steps = autoplay ? info.steps : 0;
+    if (video) speed = effectiveSpeed({ steps, speed: baseSpeed, faster });
+    if (video && baseSpeed == null && speed / faster > 1) console.error(`note: ${steps} Play steps, so it plays at ${+(speed / faster).toFixed(2)}× to land around 12 s (--speed 1 keeps normal speed)`);
+    if (audio) await page.evaluate((v) => { window.__crSoundSpeed = v; }, speed);
+    const every = Math.round(Math.max(300, Math.min(700, 30000 / Math.max(1, steps))));
     const cap = seconds != null ? seconds * 1000 : Math.min(60000 / Math.min(1, speed), (12000 + steps * every) / speed);
     if (video) { const warn = sizeWarning(estimate({ format, W, H, fps, seconds: videoSeconds({ steps, speed, seconds }) }), format); if (warn) console.error(`note: ${warn}`); }
     const atMs = format === "png" && o.at != null ? +o.at * 1000 : null;
