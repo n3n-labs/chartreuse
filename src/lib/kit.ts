@@ -2,6 +2,7 @@ import * as d3 from "d3";
 import type { Ctx } from "./types";
 import { fieldFmt, niceDomain, fieldOf, type NumFmt, type NumberFormat } from "./fmt";
 import { react } from "./feel";
+import { recordMarks } from "./addons";
 export { springEase, springOf } from "./feel"; // src/lib/feel.ts
 
 // Shared behaviour, so every chart feels the same: one way to hover, one legend, one axis style.
@@ -11,6 +12,7 @@ export function bind<E extends d3.BaseType, D>(ctx: Ctx, sel: d3.Selection<E, D,
   const show = (e: Event, d: D) => { const x = info(d); ctx.tip.show(`${x.label}<br><b>${x.value}</b>${x.note ? `<br>${x.note}` : ""}`, e); ctx.detail(x); ctx.sound.pop(i(d)); };
   sel.style("cursor", "pointer").on("pointerenter", show).on("pointermove", (e: Event) => ctx.tip.move(e)).on("pointerleave", () => ctx.tip.hide()).on("click", show);
   react(sel.nodes().filter(Boolean) as unknown as Element[]);
+  recordMarks(ctx.el, sel.nodes().filter(Boolean) as unknown as Element[], info as (d: unknown) => { label: string; value: string }); // add-on callouts find points by these
   return sel;
 }
 

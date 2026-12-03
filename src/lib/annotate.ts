@@ -72,6 +72,7 @@ function markTone(g: G) {
   const root = document.documentElement;
   if (!root.hasAttribute("data-tone") && getComputedStyle(root).getPropertyValue("--tone").trim() === "bold") g.attr("data-cr-tone", "bold");
 }
+export { styles as noteStyles, markTone, rng, seedOf };
 const tone = (): "soft" | "bold" => { const r = document.documentElement, a = r.getAttribute("data-tone"); return a === "bold" || (!a && getComputedStyle(r).getPropertyValue("--tone").trim() === "bold") ? "bold" : "soft"; };
 
 // re-measure once web fonts arrive (text widths change when Shantell Sans or the display font loads)

@@ -18,6 +18,7 @@
   "interactions": ["hover or tap a figure or a row to read the counts and share"],
   "motion": "Figures stamp in along each row, women first, like type set by hand.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "Physics: women", "text": "Physics: {value}"}, {"type": "underline", "words": "2%", "in": "title"}],
   "tags": ["isotype", "pictogram", "neurath", "icons", "nobel", "science", "gender", "history", "count"],
   "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Nobel Prize laureates (API v2.1)", "publisher": "Nobel Prize Outreach", "url": "https://www.nobelprize.org/about/developer-zone-2/", "license": "CC0 1.0", "retrieved": "2026-12-01" },

@@ -23,6 +23,7 @@
   "interactions": ["hover a country in the list to bring its shape forward; click to pin it", "hover or tap a corner to read the share against the world"],
   "motion": "Each country's shape unfolds from the centre in turn, with a small overshoot, like a flower opening.",
   "sound": "A chime when you pin one. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "one source", "in": "title"}],
   "tags": ["radar", "spider", "star chart", "profile", "energy", "electricity mix", "renewables"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Share of electricity production by source", "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)", "url": "https://ourworldindata.org/grapher/share-elec-by-source", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

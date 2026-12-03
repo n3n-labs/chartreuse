@@ -17,6 +17,7 @@
   "interactions": ["hover or tap a ball to read its gravity and how long a 10 m drop takes", "Play steps through the landing order", "Drop again releases them all"],
   "motion": "All ten balls are released together and accelerate at their world's real gravity (scaled to the screen), so Jupiter lands in half a second and Pluto takes about three.",
   "sound": "A plink now and then as balls land, higher for stronger gravity; a chime when the last one lands. Quiet while it starts; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "Jupiter, lands 1st", "text": "{label}: {value}"}, {"type": "underline", "words": "2.4 times", "in": "title"}],
   "tags": ["sort", "rank", "physics", "space", "planets", "gravity", "dot plot"],
   "hints": { "groups": ["Rocky planets", "Gas giants", "Ice giants", "Moon and Pluto"], "groupOf": { "Mercury": 0, "Venus": 0, "Earth": 0, "Mars": 0, "Jupiter": 1, "Saturn": 1, "Uranus": 2, "Neptune": 2, "Moon": 3, "Pluto": 3 }, "physics": { "unit": "m/s²", "earth": 9.8, "drop": 10 } },
   "mobile": "desktop", "mobileNote": "4 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",

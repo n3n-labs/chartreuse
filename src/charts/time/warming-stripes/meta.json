@@ -17,6 +17,7 @@
   "interactions": ["hover or tap a stripe to read the year and its difference", "Show the numbers overlays the bars", "Listen plays the series as notes"],
   "motion": "The stripes fade in from 1880 to today in a single sweep when the chart comes into view.",
   "sound": "Listen plays every year as a note, rising as it warms. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "2024", "text": "{label}: {value}"}, {"type": "underline", "words": "warmest", "in": "title"}],
   "tags": ["climate stripes", "data art", "temperature", "climate", "global warming", "time series"],
   "mobile": "desktop", "mobileNote": "2 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "GISS Surface Temperature Analysis (GISTEMP v4), global annual means", "publisher": "NASA Goddard Institute for Space Studies", "url": "https://data.giss.nasa.gov/gistemp/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },

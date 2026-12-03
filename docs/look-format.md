@@ -48,6 +48,9 @@ Every key is optional: a missing key takes its default, so a look file usually h
     "soundVolume": 1            // 0-1, on top of the level (0.5 is 6 dB quieter, 0 silent); live playback follows both
   },
   "annotations": true,          // underlines, highlighter, badges, arrows and notes (the eyebrow has its own switch)
+  "addons": null,               // null: the chart's own add-ons (meta.annotations); [] none; or a list (docs/addons.md):
+                                //   [{ "type": "callout", "at": "2024", "text": "{label}: {value}" },
+                                //    { "type": "underline", "words": "warmest", "in": "title", "ink": 1 }]
   "physics": {                  // physics charts only; each reads the keys its meta.physics lists (see below)
     "gravity": 1,               // 0.2-3, × the chart's own
     "restitution": null,        // bounciness, 0-1; null: the chart's own

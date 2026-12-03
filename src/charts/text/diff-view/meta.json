@@ -17,6 +17,7 @@
   "interactions": ["hover or tap a change to read the before and after", "switch between the two versions or both with changes marked"],
   "motion": "The kept words appear first; then each change fades in, in reading order.",
   "sound": "A pop on hover, higher for additions. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "200", "in": "title"}],
   "tags": ["text", "diff", "revision", "editing", "history", "speech", "Lincoln", "before and after"],
   "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Gettysburg Address (Nicolay draft) and Gettysburg Address (Bliss copy)", "publisher": "Wikisource, transcribing the manuscripts held by the Library of Congress and the White House", "url": "https://en.wikisource.org/wiki/Gettysburg_Address_(Bliss_copy)", "license": "Public domain", "retrieved": "2026-12-01" },

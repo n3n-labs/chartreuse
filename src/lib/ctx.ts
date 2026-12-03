@@ -8,6 +8,7 @@ import { makeNote } from "./annotate";
 import { resolvePhysics, type Feel, type Physics, type PhysicsValues } from "./look";
 import { startFeel } from "./feel";
 import { cardSound } from "./soundgate";
+import { addonsOf, drawAddons, resetMarks, setAnchor, type Addon } from "./addons";
 
 const RM = typeof matchMedia !== "undefined" ? matchMedia("(prefers-reduced-motion: reduce)") : ({ matches: false } as MediaQueryList);
 export const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -26,10 +27,10 @@ export const tip = {
 
 // physics: the look's physics settings; onPhysics: told the values the chart starts from (the Studio shows them as "auto")
 export type FrameHooks = { setDetail: (d: Detail) => void; setPlay: (p: { steps: number; onStep: (i: number) => void; labels?: string[] } | null) => void; height?: number;
-  physics?: Partial<Physics>; onPhysics?: (own: PhysicsValues) => void; feel?: Partial<Feel> }; // feel: the look's feel (src/lib/feel.ts)
+  physics?: Partial<Physics>; onPhysics?: (own: PhysicsValues) => void; feel?: Partial<Feel>; addons?: Addon[] | null }; // feel: the look's feel (src/lib/feel.ts); addons: over meta.annotations's (src/lib/addons.ts)
 
 export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta, data: unknown, hooks: FrameHooks): Ctx {
-  watchLines(el); // strokes and small dots in var(--cN) draw in the deeper line shade (src/lib/lines.ts)
+  watchLines(el); resetMarks(el); // strokes and small dots in var(--cN) draw in the deeper line shade (src/lib/lines.ts)
   fitText(el); // on narrow screens SVG text never renders below 11 CSS px (src/lib/textfit.ts)
   const enter: (() => void)[] = []; let seen = false;
   // feel (src/lib/feel.ts): springs, reactive marks, the finishing beat; Calm under reduced motion
@@ -55,11 +56,16 @@ export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta,
     controls,
     button: (label, onClick, pressed) => { const b = document.createElement("button"); b.type = "button"; b.className = "cr-chip"; b.textContent = label;
       if (pressed != null) b.setAttribute("aria-pressed", String(pressed)); b.addEventListener("click", () => { G.sound.chime(); F.button(); onClick(b); }); controls.appendChild(b); return b; },
-    onEnter: (fn) => { enter.push(fn); },
+    onEnter: (fn) => { if (!seen) enter.push(fn); else if (!RM.matches) fn(); }, // late callers (add-ons) still get their entry
+    anchor: (fn) => setAnchor(el, fn),
     note: null as unknown as Ctx["note"],
     physics: (d = {}) => { hooks.onPhysics?.(resolvePhysics(undefined, meta.physics, d)); return resolvePhysics(hooks.physics, meta.physics, d); },
   };
   (ctx as unknown as { _stop: () => void })._stop = () => { F.stop(); G.stop(); };
   ctx.note = makeNote(ctx); if (meta.eyebrow) ctx.note.eyebrow(meta.eyebrow);
+  // add-ons (callout, title underline) draw right after the chart's render, which runs straight after makeCtx
+  let stopAddons = () => {}; const list = hooks.addons ?? addonsOf(meta.annotations);
+  if (list.length) queueMicrotask(() => { if (el.isConnected) try { stopAddons = drawAddons(ctx, list); } catch (e) { console.warn("add-ons:", e); } });
+  (ctx as unknown as { _stop: () => void })._stop = () => { stopAddons(); F.stop(); };
   return ctx;
 }

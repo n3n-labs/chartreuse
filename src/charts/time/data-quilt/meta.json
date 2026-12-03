@@ -17,6 +17,7 @@
   "motion": "Patches are stitched in one by one from 1950, popping into place with a small overshoot.",
   "sound": "A pop on hover, pitched by sunspots; a page riffle when Play reaches the last year; Listen plays the whole record. Quiet while the quilt is sewn and between steps; mute it from its card.",
   "soundPicks": {"done": "page-flip"},
+  "annotations": [{"type": "callout", "at": "1957", "text": "{label}: {value}, the busiest"}, {"type": "underline", "words": "1957", "in": "title"}],
   "tags": ["textile", "quilt", "calendar", "heatmap", "data art", "space", "Sun", "cycles"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Monthly mean total sunspot number (SN v2.0)", "publisher": "SILSO, World Data Center, Royal Observatory of Belgium, Brussels", "url": "https://www.sidc.be/SILSO/datafiles", "license": "CC BY-NC 4.0", "retrieved": "2026-12-01" },

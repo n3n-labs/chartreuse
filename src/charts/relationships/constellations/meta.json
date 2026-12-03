@@ -24,6 +24,7 @@
   "interactions": ["hover or tap a star to read its name and magnitude", "hover a figure's line to read the constellation"],
   "motion": "Stars come out brightest first, as at dusk; then the figures are drawn and the hexagon appears; the brightest stars twinkle quietly.",
   "sound": "A soft pop on hover, pitched by brightness. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "Sirius", "text": "{label} outshines them all: {value}"}, {"type": "underline", "words": "Sirius", "in": "title"}],
   "tags": ["stars", "constellations", "night sky", "network", "astronomy", "space", "playful"],
   "mobile": "works", "mobileNote": "Reads on a 390px phone as drawn", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "d3-celestial star and constellation data", "publisher": "Olaf Frohn, d3-celestial (from the Hipparcos and Yale Bright Star catalogues)", "url": "https://github.com/ofrohn/d3-celestial", "license": "BSD-3-Clause", "retrieved": "2026-12-01" },

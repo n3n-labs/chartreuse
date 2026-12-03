@@ -20,6 +20,7 @@
   "interactions": ["hover or tap a ribbon to read a country's share", "hover a crop or a country to light its links"],
   "motion": "The ribbons draw across from the crops to the growers one after another.",
   "sound": "A pop on hover pitched by crop. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "more than half", "in": "title"}],
   "tags": ["bipartite", "links", "two columns", "food", "agriculture", "coffee", "trade"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Coffee, cocoa bean, banana and avocado production", "publisher": "Our World in Data, from the Food and Agriculture Organization of the United Nations (FAOSTAT)", "url": "https://ourworldindata.org/grapher/coffee-bean-production", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

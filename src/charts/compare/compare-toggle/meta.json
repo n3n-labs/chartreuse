@@ -19,6 +19,7 @@
   "interactions": ["Total and Per person switch the comparison", "hover or tap a bar to read both measures"],
   "motion": "On switching, bars resize to the new scale and slide to their new rank, so you can follow each country.",
   "sound": "A whoosh on the switch; a pop on hover pitched by rank. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "China", "text": "{label}: {value}"}, {"type": "underline", "words": "Saudi Arabia", "in": "title"}],
   "tags": ["toggle", "switch", "per capita", "ranking", "reframe", "climate", "co2", "emissions"],
   "hints": { "highlight": ["China", "United States", "India", "Saudi Arabia"] },
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",

@@ -22,6 +22,7 @@
   "interactions": ["drag a country and the network follows, then settles", "hover or tap a country to light its neighbours"],
   "motion": "The countries start bunched together and the forces open them out into a loose map of the continent once; dragging reheats it.",
   "sound": "A pop when you pick a country up and a plink when you drop it. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "DR Congo", "text": "{label}: {value}"}, {"type": "underline", "words": "nine neighbours", "in": "title"}],
   "tags": ["network", "graph", "borders", "Africa", "geography", "draggable", "physics"],
   "mobile": "desktop", "mobileNote": "5 labels are cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Natural Earth 1:50m countries (world-atlas), UN M49 regions, World Bank population", "publisher": "Natural Earth; United Nations Statistics Division; World Bank", "url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/", "license": "Public domain (Natural Earth); CC BY 4.0 (World Bank)", "retrieved": "2026-12-01" },

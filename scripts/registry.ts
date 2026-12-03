@@ -32,6 +32,7 @@ const chartCss = `/* Chartreuse chart styles: Iroshizuku inks, Graphite dark and
 const LIB = ["types.ts", "ctx.ts", "fmt.ts", "lines.ts", "kit.ts", "sound.ts", "soundsynth.ts", "cite.ts", "table.ts", "mount.ts", "annotate.ts"];
 LIB.push("look.ts"); // the Studio look (own line so other core additions merge cleanly)
 LIB.push("feel.ts"); // subtle springs and hover (src/lib/feel.ts)
+LIB.push("addons.ts"); // callout and title underline add-ons (src/lib/addons.ts)
 LIB.push("textfit.ts"); // phones: SVG text stays readable (docs/mobile.md)
 LIB.push("soundgate.ts"); // each chart's sound rules and mute (src/lib/soundgate.ts)
 const core = { $schema: SCHEMA, name: "core", type: "registry:lib", title: "Chartreuse core",

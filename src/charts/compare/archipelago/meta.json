@@ -16,6 +16,7 @@
   "interactions": ["hover or tap an island to read its population"],
   "motion": "Islands rise out of the sea one by one, biggest first; the coast breathes slowly.",
   "sound": "A wave on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "India", "text": "{label}: {value}"}, {"type": "underline", "words": "most populous", "in": "title"}],
   "tags": ["fantasy map", "fantasy cartography", "imagined", "islands", "size", "playful", "population"],
   "mobile": "works", "mobileNote": "Reads on a 390px phone as drawn", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Population", "publisher": "Our World in Data (UN World Population Prospects)", "url": "https://ourworldindata.org/grapher/population", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

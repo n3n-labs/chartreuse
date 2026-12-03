@@ -18,6 +18,7 @@
   "interactions": ["hover or tap a dot to read the country"],
   "motion": "Dots slide in from zero to their share, then the median bars drop into place.",
   "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "two-thirds", "in": "title"}],
   "tags": ["jitter", "dots", "groups", "energy", "renewables", "electricity", "median"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Share of electricity production from renewables", "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)", "url": "https://ourworldindata.org/grapher/share-electricity-renewables", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

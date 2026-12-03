@@ -18,6 +18,7 @@
   "interactions": ["move across any panel to move a marker in every panel at that year", "hover a panel to read that country's value and when it passed half"],
   "motion": "Each country's line draws on in turn, from the most connected to the least.",
   "sound": "A soft pop on a panel. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "twenty years later", "in": "title"}],
   "tags": ["small multiples", "trellis", "facets", "technology", "internet", "comparison"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Individuals using the Internet (% of population), IT.NET.USER.ZS", "publisher": "World Bank, World Development Indicators (International Telecommunication Union)", "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS", "license": "CC BY 4.0", "retrieved": "2026-12-01" }

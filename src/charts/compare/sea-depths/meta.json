@@ -17,6 +17,7 @@
   "interactions": ["hover or tap a diver or boat to read the share and the gap to parity"],
   "motion": "The divers sink from the surface to their depths one after another; the surface rolls gently.",
   "sound": "A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "Nigeria", "text": "{label}: {value}"}, {"type": "underline", "words": "gender parity", "in": "title"}],
   "tags": ["depth", "target", "gap", "shortfall", "below target", "parity", "politics", "gender", "playful"],
   "hints": { "surface": 50, "surfaceLabel": "Parity" },
   "mobile": "desktop", "mobileNote": "13 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",

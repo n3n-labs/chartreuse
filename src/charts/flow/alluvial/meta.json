@@ -20,6 +20,7 @@
   "interactions": ["hover or tap a strand to read one country's route", "hover a block to count its countries", "the button recolours strands by where they ended"],
   "motion": "The strands flow from 2000 to 2024 once, left to right, when the chart comes into view.",
   "sound": "A pop on hover pitched by source; a chime on recolour. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "Eight countries", "in": "title"}],
   "tags": ["switching", "categories over time", "parallel sets", "energy", "electricity", "transition"],
   "mobile": "desktop", "mobileNote": "Smallest labels are 5.9 px on a 390 px phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Energy dataset (electricity generation by source)", "publisher": "Our World in Data (Ember, Energy Institute Statistical Review of World Energy)", "url": "https://github.com/owid/energy-data", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

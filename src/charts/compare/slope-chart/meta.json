@@ -18,6 +18,7 @@
   "interactions": ["hover or tap a line to isolate it and read both values"],
   "motion": "Every line starts flat at its 2010 value and tilts up to today; India's follows a beat later.",
   "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "India", "text": "{label}: {value}"}, {"type": "underline", "words": "nearly 2 in 3", "in": "title"}],
   "tags": ["slope chart", "slopegraph", "before and after", "internet", "technology", "two points"],
   "hints": { "focus": "India" },
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",

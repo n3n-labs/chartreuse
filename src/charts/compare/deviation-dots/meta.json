@@ -16,6 +16,7 @@
   "interactions": ["hover or tap a year to read its anomaly"],
   "motion": "The dots fall from the average line to their places, sweeping from 1880 to today, then the notes appear.",
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "1976", "text": "{label}: {value}"}, {"type": "underline", "words": "after 1976", "in": "title"}],
   "tags": ["deviation", "anomaly", "above and below", "baseline", "climate", "temperature", "global warming"],
   "hints": { "baseline": "1951–1980 average" },
   "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
