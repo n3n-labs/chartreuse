@@ -47,7 +47,6 @@ const render: ChartRender = (ctx) => {
   const info = (d: Dec) => ({ label: `${d.decade}s${d.projectedYears === 10 ? " (projected)" : d.projectedYears ? " (partly projected)" : ""}`, value: `${bn(d.births)} ${inV}, ${bn(d.deaths)} ${outV}${f.word ? " (" + f.word + ")" : ""}`, note: `net ${d.births >= d.deaths ? "+" : "−"}${f(Math.abs(d.births - d.deaths))}` });
   bind(ctx, col, info, (d) => Ds.indexOf(d) % 6);
   col.on("pointerenter.f", function () { col.style("opacity", 0.35); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => col.style("opacity", 1));
-  ctx.play(Ds.length, (i) => { col.style("opacity", (_d, j) => (j === i ? 1 : 0.3)); ctx.detail(info(Ds[i])); ctx.sound.play([Ds[i].births / m, Ds[i].deaths / m]); }, Ds.map((d) => `${d.decade}s`));
 
   ctx.onEnter(() => {
     bIn.attr("y", mid).attr("height", 0).transition().duration(dur(ctx, 600)).delay((_d, i) => i * 60).ease(d3.easeCubicOut).attr("y", (d) => mid - y(d.births)).attr("height", (d) => y(d.births));

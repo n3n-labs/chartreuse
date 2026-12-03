@@ -43,7 +43,6 @@ const render: ChartRender = (ctx) => {
   const info = (r: Row) => ({ label: r.country, value: `${f.short(r.y1970)} → ${f(r.y2023)}`, note: `${r.y2023 < r.y1970 ? "down" : "up"} ${f.short(Math.abs(r.y1970 - r.y2023))}${REF ? ` · ${below(r) ? "below" : "above"} ${REF.name}` : ""}` });
   bind(ctx, row, info, (r) => d.indexOf(r));
   row.on("pointerenter.f", function () { row.style("opacity", 0.35); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));
-  ctx.play(d.length, (i) => { row.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((r) => r.country));
   const nBelow = d.filter(below).length;
   const n70 = REF ? d.filter((r) => r.y1970 < REF.value).length : 0;
   ctx.detail(REF ? { label: `${nBelow} of these ${d.length} countries`, value: `now below ${REF.name}`, note: `in ${y0}, ${n70 === 1 ? "only one was" : `${n70} were`}` }

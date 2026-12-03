@@ -38,7 +38,6 @@ const render: ChartRender = (ctx) => {
   const info = (r: Row) => ({ label: r.country, value: f(r.share), note: wi < 0 ? undefined : isWorld(r) ? "the world as a whole" : `${r.share >= d[wi].share ? "above" : "below"} the world's ${f.short(d[wi].share)}` });
   bind(ctx, row, info, (r) => d.indexOf(r));
   row.on("pointerenter.f", function () { row.style("opacity", 0.4); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));
-  ctx.play(d.length, (i) => { row.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((r) => r.country));
   ctx.onEnter(() => {
     bar.attr("width", 0).transition().duration(dur(ctx, 900)).delay((_r, i) => i * 45).ease(d3.easeCubicOut).attr("width", (r) => x(r.share) - L);
     val.style("opacity", 0).attr("x", L + 6).transition().duration(dur(ctx, 900)).delay((_r, i) => i * 45).ease(d3.easeCubicOut).style("opacity", 1).attr("x", (r) => x(r.share) + 6)

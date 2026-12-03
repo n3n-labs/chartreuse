@@ -50,7 +50,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, ringC, cinfo, (n) => Math.min(5, ci(n)));
   const focus = (c: number | null) => { node.style("opacity", (n) => (c == null || ci(n) === c ? 1 : 0.2)); cg.style("opacity", (n) => (c == null || ci(n) === c ? 1 : 0.3)); };
   node.on("pointerenter.f", (_e, n) => focus(ci(n))).on("pointerleave.f", () => focus(null));
-  ctx.play(conts.length, (i) => { focus(ci(conts[i])); ctx.detail(cinfo(conts[i])); }, conts.map((n) => n.data.name));
 
   ctx.onEnter(() => {
     // continents open like bubbles, then their countries pop in, biggest first

@@ -77,7 +77,6 @@ const render: ChartRender = (ctx) => {
     .style("font-size", "10.5px").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((l) => l.r.country);
   const show = (i: number | null) => { dots.style("opacity", (r) => (i == null || qOf(r) === i ? 1 : 0.12)); pan.style("opacity", (_p, j) => (i === j ? 0.16 : 0.06)); lab.style("opacity", (l) => (i == null || qOf(l.r) === i ? 1 : 0.15)); };
   cl.on("pointerenter", (_e, q) => { const i = Q.indexOf(q); show(i); ctx.sound.pop(i); ctx.detail({ label: q.name, value: `${n[i]} of ${d.length}`, note: q.hint || undefined }); }).on("pointerleave", () => show(null));
-  ctx.play(4, (i) => { show(i); ctx.detail({ label: Q[i].name, value: `${n[i]} of ${d.length}`, note: d.filter((r) => qOf(r) === i).sort((a, b) => b.kwh - a.kwh).slice(0, 4).map((r) => r.country).join(", ") }); }, Q.map((q) => q.name));
   // motion: every dot starts on the crosshair and springs out to its corner
   ctx.onEnter(() => {
     dots.attr("cx", cx).attr("cy", cy).transition().duration(dur(ctx, 1000)).delay((_r, i) => (i % 20) * 22).ease(d3.easeBackOut.overshoot(1.2)).attr("cx", (r) => x(r.kwh)).attr("cy", (r) => y(r.lowCarbon));

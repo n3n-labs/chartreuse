@@ -14,7 +14,7 @@
     { "name": "countries[].name", "type": "category", "description": "the country" },
     { "name": "countries[].gdp", "type": "number", "description": "GDP in constant 2015 US dollars, billions, one per year; the chart rebases it", "unit": "billion USD", "format": "count" }
   ],
-  "interactions": ["buttons rebase to 1990, 2000 or 2010; click the chart to rebase at any year", "hover a line to read its index and growth", "Play slides the base year forward"],
+  "interactions": ["buttons rebase to 1990, 2000 or 2010; click the chart to rebase at any year", "hover a line to read its index and growth"],
   "motion": "Lines draw on from the base year; rebasing swings every line to meet at 100 in the new year.",
   "sound": "A whoosh when the base year changes; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["index", "rebased", "growth", "economy", "GDP", "log scale"],

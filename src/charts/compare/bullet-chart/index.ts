@@ -47,7 +47,6 @@ const render: ChartRender = (ctx) => {
   const info = (r: Row) => ({ label: r.country, value: f(r.pm25), note: !T ? BANDS[band(r.pm25)]?.name : r.pm25 <= GUIDE ? `within the ${T.name}` : `${(r.pm25 / GUIDE).toFixed(1)}× the ${T.name} · ${BANDS[band(r.pm25)]?.name ?? ""}` });
   bind(ctx, row, info, (r) => d.indexOf(r));
   row.on("pointerenter.f", function () { row.style("opacity", 0.35); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));
-  ctx.play(d.length, (i) => { row.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((r) => r.country));
   ctx.detail({ label: T ? `Mean exposure, ${year}` : String(year), value: T ? `${T.name}: ${f(GUIDE)}` : `highest ${f(d[d.length - 1].pm25)}`, note: "hover a row" });
   ctx.onEnter(() => {
     bar.attr("width", 0).transition().duration(dur(ctx, 900)).delay((_r, i) => i * 60).ease(d3.easeCubicOut).attr("width", (r) => x(r.pm25) - L);

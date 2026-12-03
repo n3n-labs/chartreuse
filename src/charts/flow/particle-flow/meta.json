@@ -17,7 +17,7 @@
     { "name": "routes[].absorbedIn", "type": "category", "description": "where sunlight turns to heat, or null if reflected" }
   ],
   "hints": { "bands": "Space; Atmosphere; Surface: land and ocean", "kinds": "Sunlight; Heat (infrared)", "dotOf": "of the sunlight reaching Earth", "absorbed": "is absorbed, and the same amount leaves again as heat" },
-  "interactions": ["hover or tap a dot, a route or a legend entry to light that route", "Play steps through the six routes", "the button pauses or restarts the flow"],
+  "interactions": ["hover or tap a dot, a route or a legend entry to light that route", "the button pauses or restarts the flow"],
   "motion": "The dots pop in, then drift slowly and steadily along their routes, changing colour where sunlight becomes heat. Reduced motion shows one still moment.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["particles", "states", "energy", "climate", "Earth", "sunlight", "physics", "flow"],

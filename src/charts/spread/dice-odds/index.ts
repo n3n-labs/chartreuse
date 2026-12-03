@@ -26,9 +26,12 @@ const render: ChartRender = (ctx) => {
 
   // the dice tray
   const perRow = narrow ? Math.ceil(n / 2) : n, tray = g.append("g").attr("transform", narrow ? "translate(0,6)" : "translate(0,18)"), ds = narrow ? 30 : 34, gap = (W - perRow * ds) / (perRow - 1);
+  // a hit area behind the dice, so a tap between two dice still throws them
+  tray.append("rect").attr("x", -4).attr("y", -4).attr("width", W + 8).attr("height", (narrow ? 2 : 1) * (ds + 8)).style("fill", "transparent");
   const die = tray.selectAll("g").data(d3.range(n)).join("g").attr("transform", (i) => `translate(${(i % perRow) * (ds + gap) + ds / 2},${Math.floor(i / perRow) * (ds + 8) + ds / 2})`);
-  die.append("rect").attr("x", -ds / 2).attr("y", -ds / 2).attr("width", ds).attr("height", ds).attr("rx", 7).style("stroke", "var(--muted)").attr("stroke-width", 1.4);
-  const pipG = die.append("g");
+  const spin = die.append("g"); // each die tumbles inside its own group: a hop, a spin, a landing
+  spin.append("rect").attr("x", -ds / 2).attr("y", -ds / 2).attr("width", ds).attr("height", ds).attr("rx", 7).style("stroke", "var(--muted)").attr("stroke-width", 1.4);
+  const pipG = spin.append("g");
   const face = (vals: number[]) => { die.select("rect").style("fill", (i) => (vals[i] >= 5 ? ctx.ink(1) : "var(--surface)"));
     pipG.each(function (i) { d3.select(this).selectAll("circle").data(PIPS[vals[i]]).join("circle").attr("cx", (p) => p[0] * 8.5).attr("cy", (p) => p[1] * 8.5).attr("r", 3).style("fill", vals[i] >= 5 ? "var(--surface)" : "var(--fg)"); }); };
   const roll = () => d3.range(n).map(() => 1 + Math.floor(Math.random() * 6));
@@ -57,14 +60,30 @@ const render: ChartRender = (ctx) => {
 
   let timer: d3.Timer | null = null;
   const add = (vals: number[]) => { const k = Math.min(K, vals.filter((v) => v >= 5).length); mine[k]++; rolls++; return k; };
-  const one = () => { timer?.stop(); let last = -1;
-    timer = d3.timer((t) => { const f = Math.floor(t / 70); if (f !== last) { last = f; face(roll()); if (f % 2 === 0) ctx.sound.tick(); }
-      if (t > dur(ctx, 700)) { timer!.stop(); const v = roll(); face(v); const k = add(v); words(); showMine(300); ctx.detail(info(k)); ctx.sound.chime(); } }); };
-  ctx.button("Roll 12 dice", one);
-  ctx.button("Roll 1,000 times", () => { timer?.stop(); let v = roll(); for (let i = 0; i < 1000; i++) { v = roll(); add(v); } face(v); words(); showMine(dur(ctx, 600)); ctx.sound.whoosh(); });
-  ctx.button("Reset", () => { mine.fill(0); rolls = 0; words(); showMine(200); });
+  // the throw ends on a label: how many came up 5 or 6, and how often fair dice do that (a callout with an arrow to its column)
+  let label: ReturnType<typeof ctx.note.callout> | null = null;
+  const odds = (k: number) => { label?.remove(); bars.interrupt().style("opacity", (j) => (j === k ? 1 : 0.35));
+    const p = fair[k], cx = x(k)! + x.bandwidth() / 2, ty = y(Math.max(obs[k], fair[k])) - 6, right = k <= K / 2;
+    const inN = p > 0 ? Math.round(1 / p) : 0, pct = p >= 0.1 ? `${Math.round(p * 100)}%` : `${(p * 100).toFixed(p >= 0.01 ? 1 : 2)}%`;
+    label = ctx.note.callout([`${lab(k)} of ${n} showed a 5 or 6`, `fair dice: ${pct} of throws${inN > 1 ? `, about 1 in ${d3.format(",")(inN)}` : ""}`],
+      [right ? W - 6 : L + 4, top + 18], { anchor: right ? "end" : "start", ink: 1, to: [cx, ty], size: narrow ? 12 : 13 });
+    // a halo in the card's colour keeps the label clear of the gridlines behind it
+    label.g.selectAll("text").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 4).style("stroke-linejoin", "round"); };
+  const clear = () => { label?.remove(); label = null; bars.interrupt().style("opacity", 1); };
+  const one = () => { timer?.stop(); clear(); let last = -1; const T = dur(ctx, 760);
+    // each die hops on its own arc and turns a whole number of quarter turns, so it lands square; faces flip silently on the way
+    const hop = d3.range(n).map(() => ({ h: 16 + Math.random() * 22, r: (Math.random() < 0.5 ? -1 : 1) * 90 * (2 + Math.floor(Math.random() * 4)), lag: Math.random() * 0.15 }));
+    timer = d3.timer((t) => { const f = Math.floor(t / 90); if (f !== last) { last = f; face(roll()); }
+      spin.attr("transform", (i) => { const u = Math.max(0, Math.min(1, (t / (T || 1) - hop[i].lag) / (1 - hop[i].lag))), e = d3.easeCubicOut(u);
+        return T ? `translate(0,${(-hop[i].h * Math.sin(Math.PI * u)).toFixed(1)}) rotate(${(hop[i].r * e).toFixed(1)})` : null; });
+      if (t >= T) { timer!.stop(); spin.attr("transform", null); const v = roll(); face(v); const k = add(v); words(); showMine(300); ctx.detail(info(k)); odds(k); ctx.sound.land(0.55); } }); };
+  // tap the dice to throw them (the drawing holds its own control), or use the buttons
+  tray.style("cursor", "pointer").attr("role", "button").attr("tabindex", 0).attr("aria-label", `Throw ${n} dice`)
+    .on("click", one).on("keydown", (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); one(); } });
+  ctx.button(`Roll ${n} dice`, one);
+  ctx.button("Roll 1,000 times", () => { timer?.stop(); clear(); let v = roll(); for (let i = 0; i < 1000; i++) { v = roll(); add(v); } face(v); words(); showMine(dur(ctx, 600)); ctx.sound.whoosh(); });
+  ctx.button("Reset", () => { timer?.stop(); clear(); mine.fill(0); rolls = 0; words(); showMine(200); });
 
-  ctx.play(K + 1, (k) => { bars.style("opacity", (_d, j) => (j === k ? 1 : 0.3)); ctx.detail(info(k)); ctx.sound.pop(k); }, d3.range(K + 1).map((k) => `${lab(k)} dice`));
   ctx.onEnter(() => { bars.attr("y", base).attr("height", 0).transition().delay((k) => k * 60).duration(dur(ctx, 700)).ease(d3.easeCubicOut).attr("y", (k) => y(obs[k])).attr("height", (k) => base - y(obs[k]));
     fairM.style("opacity", 0).transition().delay(dur(ctx, 900)).duration(dur(ctx, 400)).style("opacity", 1); });
   return () => timer?.stop();

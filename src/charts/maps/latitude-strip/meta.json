@@ -34,10 +34,7 @@
       "description": "magnitude", "unit": "magnitude", "format": "decimal"
     }
   ],
-  "interactions": [
-    "hover or tap a band to read its count and light its quakes on the map",
-    "Play steps through the six busiest bands"
-  ],
+  "interactions": ["hover or tap a band to read its count and light its quakes on the map"],
   "motion": "Quakes land on the map, then the strip's bars grow out from the map edge.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [

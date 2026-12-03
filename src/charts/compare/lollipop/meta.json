@@ -15,7 +15,7 @@
     { "name": "country", "type": "place", "description": "country of birth, by today's borders" },
     { "name": "prizes", "type": "number", "description": "Nobel prizes won by people born there (a laureate with two prizes counts twice)", "unit": "prizes", "format": "count" }
   ],
-  "interactions": ["hover or tap a lollipop to read its count", "Play steps through the countries"],
+  "interactions": ["hover or tap a lollipop to read its count"],
   "motion": "Stems grow and each dot drops in from above, bouncing once as it lands, left to right.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["lollipop", "ranking", "Nobel prize", "science", "history", "count"],

@@ -56,8 +56,6 @@ const render: ChartRender = (ctx) => {
   if (narrow) phoneList(ctx, g, d3.range(G.length), { y: LT, W, RH, head: `${outV[0].toUpperCase() + outV.slice(1)} and ${inV}`, name: (i) => G[i], v: born, text: (i) => `${f.short(born(i))} · ${inV} ${f.short(at(i))}`, fill: (i) => ctx.ink(i),
     info: (i) => ({ label: G[i], value: `${f.short(born(i))} ${outV}, ${f.short(at(i))} ${inV}${f.word ? " " + f.word : ""}`, note: `${f.short(at(i) - M[i][i])} of those ${inV} there came from elsewhere` }) })
     .on("pointerenter.f", (_e, i) => show(i)).on("pointerleave.f", () => show(null));
-  ctx.play(G.length, (i) => { show(i); const ab = at(i) - M[i][i];
-    ctx.detail({ label: G[i], value: `${inV} ${f(at(i))}`, note: `${f.short(ab)} came from elsewhere; ${f.short(born(i) - M[i][i])} ${outV} there went elsewhere` }); ctx.sound.tick(); }, G);
 
   ctx.onEnter(() => {
     grp.select("path").attr("transform", "scale(0.9)").style("opacity", 0).transition().duration(dur(ctx, 600)).delay((_d, i) => i * 70).attr("transform", "scale(1)").style("opacity", 1);

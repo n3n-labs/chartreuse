@@ -17,7 +17,7 @@
     { "name": "links[].country", "type": "place", "description": "the producer it runs to" },
     { "name": "links[].tonnes", "type": "number", "description": "tonnes that country produced", "unit": "tonnes", "format": "count" }
   ],
-  "interactions": ["hover or tap a ribbon to read a country's share", "hover a crop or a country to light its links", "Play steps through the crops"],
+  "interactions": ["hover or tap a ribbon to read a country's share", "hover a crop or a country to light its links"],
   "motion": "The ribbons draw across from the crops to the growers one after another.",
   "sound": "A pop on hover pitched by crop. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["bipartite", "links", "two columns", "food", "agriculture", "coffee", "trade"],

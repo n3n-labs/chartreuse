@@ -15,7 +15,7 @@
     { "name": "bands[].name", "type": "category", "description": "a plain name for the band" },
     { "name": "bands[].values", "type": "number", "description": "temperature anomaly, °C, one per year", "unit": "°C", "format": "decimal" }
   ],
-  "interactions": ["move across any row to read every band's anomaly in that year", "Play steps through the decades"],
+  "interactions": ["move across any row to read every band's anomaly in that year"],
   "motion": "The bands wipe in from 1880 while the shades stack up darker, one fold at a time.",
   "sound": "A pop pitched by band when the year under the pointer changes. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["horizon", "dense time series", "temperature", "climate", "Arctic", "warming"],

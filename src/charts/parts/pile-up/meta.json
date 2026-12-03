@@ -18,7 +18,7 @@
     { "name": "past[].year", "type": "year", "description": "earlier years" },
     { "name": "past[].world", "type": "number", "description": "objects launched worldwide", "unit": "objects", "format": "count" }
   ],
-  "interactions": ["hover or tap a block or a name to read the count and share", "hover a small bar for that year's world total", "Play lights one country at a time", "Drop again replays the pile"],
+  "interactions": ["hover or tap a block or a name to read the count and share", "hover a small bar for that year's world total", "Drop again replays the pile; Clean up squares every block away in its own tray"],
   "motion": "A Matter.js simulation drops a block every few frames into each tray; small piles finish quickly while the US pile keeps growing, then everything settles where the resting frame shows it.",
   "sound": "A soft plink now and then as blocks land, a chime when the piles settle, a pop on hover. Quiet while it starts; mute it from its card.",
   "tags": ["physics", "Matter.js", "unit chart", "pile", "space", "satellites", "dominance"],

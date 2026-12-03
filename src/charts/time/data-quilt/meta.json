@@ -13,7 +13,7 @@
     { "name": "years[].year", "type": "year", "description": "calendar year" },
     { "name": "years[].months", "type": "number", "description": "twelve monthly mean total sunspot numbers, January to December", "unit": "sunspots", "format": "decimal" }
   ],
-  "interactions": ["hover or tap a patch to read the year's average and busiest month", "Listen to the cycle plays every year as a note", "Play walks year by year"],
+  "interactions": ["hover or tap a patch to read the year's average and busiest month", "Listen to the cycle plays every year as a note"],
   "motion": "Patches are stitched in one by one from 1950, popping into place with a small overshoot.",
   "sound": "A pop on hover, pitched by sunspots; a page riffle when Play reaches the last year; Listen plays the whole record. Quiet while the quilt is sewn and between steps; mute it from its card.",
   "soundPicks": {"done": "page-flip"},

@@ -40,7 +40,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, drops, (p) => ({ label: p.r.country, value: f(p.r.years), note: `${p.d.c}, ${year}` }), (p) => p.d.ci);
   const info = (d: (typeof G0)[number]) => ({ label: d.c, value: `median ${f(d.med)}`, note: `${d.v.length} countries, ${d.v[0].country} ${f.short(d.v[0].years)} to ${d.v[d.v.length - 1].country} ${f.short(d.v[d.v.length - 1].years)}` });
   bind(ctx, cloud, info, (d) => d.ci);
-  ctx.play(G0.length, (i) => { G.style("opacity", (_d, j) => (j === i ? 1 : 0.22)); ctx.detail(info(G0[i])); }, G0.map((d) => d.c));
   let tm: ReturnType<typeof setTimeout> | undefined;
   ctx.onEnter(() => {
     cloud.attr("d", cloudD(0)).transition().duration(dur(ctx, 700)).delay((_d, i) => i * 100).ease(d3.easeCubicOut).attr("d", cloudD(1));

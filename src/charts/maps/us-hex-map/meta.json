@@ -39,11 +39,7 @@
       "description": "the same per 1,000 residents of 2020", "unit": "per 1,000", "format": "decimal"
     }
   ],
-  "interactions": [
-    "hover or tap a hexagon to read the state's gain or loss",
-    "switch between per 1,000 residents and number of people",
-    "Play steps from the biggest gain to the biggest loss"
-  ],
+  "interactions": ["hover or tap a hexagon to read the state's gain or loss", "switch between per 1,000 residents and number of people"],
   "motion": "Hexagons flip up one by one, the biggest movers first.",
   "sound": "A pop on hover, higher for gains; a chime when the measure changes. Quiet while it draws and between steps; mute it from its card.",
   "tags": [

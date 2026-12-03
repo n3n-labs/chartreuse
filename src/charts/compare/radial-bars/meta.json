@@ -16,7 +16,7 @@
     { "name": "country", "type": "place", "description": "the grower" },
     { "name": "tonnes", "type": "number", "description": "green coffee production, tonnes", "unit": "tonnes", "format": "count" }
   ],
-  "interactions": ["hover or tap a ring to read tonnes and share of the world", "Play steps from the biggest grower to the smallest"],
+  "interactions": ["hover or tap a ring to read tonnes and share of the world"],
   "motion": "Every bar sweeps round from twelve o'clock, outermost first, like a dial filling.",
   "sound": "A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["radial bar", "circular bar", "ring chart", "ranking", "coffee", "food", "agriculture"],

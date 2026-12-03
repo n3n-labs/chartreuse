@@ -78,7 +78,6 @@ const render: ChartRender = (ctx) => {
   [`men ${fy(high)} or more above women`, `${fy.short(low)} to ${fy(high)}`, `${fy(low)} or less`].forEach((t, i) => { key.append("circle").attr("cx", 4).attr("cy", i * 16 - 4).attr("r", 4).style("fill", ctx.ink([0, 1, 2][i]));
     key.append("text").attr("x", 13).attr("y", i * 16).style("font-size", "10.5px").text(t); });
   const order = d.slice().sort((a, b) => b.men + b.women - (a.men + a.women));
-  ctx.play(order.length, (i) => { const r = order[i]; dots.style("opacity", (k) => (k === r ? 1 : 0.2)); txt.style("opacity", (l) => (l.r === r ? 1 : 0.2)); ctx.detail(info(r)); }, order.map((r) => r.country));
   ctx.detail({ label: "Gap between men and women", value: `${fy.short(ext[0])} to ${fy(ext[1])}`, note: `across these ${d.length} countries` });
   ctx.onEnter(() => {
     dots.attr("r", 0).transition().duration(dur(ctx, 500)).delay((_r, i) => i * 25).ease(d3.easeBackOut.overshoot(2)).attr("r", rr);

@@ -17,7 +17,8 @@
     { "name": "countries[][2]", "type": "number", "description": "population", "unit": "people", "format": "count" },
     { "name": "year", "type": "year", "description": "population year" }
   ],
-  "interactions": ["switch between dot size by people and one dot per country", "hover or tap a dot to read the country", "hover a group's label for its totals", "Play lights one group at a time"],
+  "interactive": ["regroup"],
+  "interactions": ["switch between dot size by people and one dot per country", "hover or tap a dot to read the country", "hover a group's label for its totals"],
   "motion": "Dots start scattered like iron filings, then a force simulation pulls each to its magnet; switching the sizing makes the clusters swell or shrink and repack.",
   "sound": "A whoosh as the magnets switch on; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["force", "clusters", "groups", "beeswarm", "income", "population", "economics"],

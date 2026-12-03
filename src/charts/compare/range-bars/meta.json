@@ -17,7 +17,7 @@
     { "name": "maxDate", "type": "date", "description": "the day of the maximum" },
     { "name": "mean", "type": "number", "description": "mean of the daily mean temperatures in 2024, °C", "unit": "°C", "format": "decimal" }
   ],
-  "interactions": ["hover or tap a city to read its extremes, their dates and its mean", "Play steps from the widest swing to the narrowest"],
+  "interactions": ["hover or tap a city to read its extremes, their dates and its mean"],
   "motion": "Each range stretches out from the city's mean to both extremes, widest first.",
   "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["range bars", "floating bars", "min max", "temperature", "weather", "climate", "cities"],

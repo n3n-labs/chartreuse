@@ -68,7 +68,6 @@ const render: ChartRender = (ctx) => {
   routeG.on("pointerenter.f", (_e, r) => light(R.indexOf(r))).on("pointerleave.f", () => light(null));
   item.on("pointerenter.f", (_e, r) => light(R.indexOf(r))).on("pointerleave.f", () => light(null));
 
-  ctx.play(R.length, (i) => { light(i); ctx.detail(info(R[i])); ctx.sound.tick(); }, R.map((r) => r.label));
 
   // the flow: slow, steady, quiet; one lap every 14 seconds; paused button and stopped in the cleanup
   let timer: d3.Timer | null = null, t0 = 0.37, running = false;

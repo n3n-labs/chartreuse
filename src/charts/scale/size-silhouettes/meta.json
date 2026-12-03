@@ -18,7 +18,7 @@
     { "name": "country", "type": "place", "description": "the country" },
     { "name": "year", "type": "year", "description": "the year completed" }
   ],
-  "interactions": ["hover or tap a tower to read its height, floors and year", "Play walks along the skyline"],
+  "interactions": ["hover or tap a tower to read its height, floors and year"],
   "motion": "The towers rise out of the ground one after another, tallest first.",
   "sound": "A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["silhouettes", "to scale", "size comparison", "buildings", "skyscrapers", "cities", "architecture"],

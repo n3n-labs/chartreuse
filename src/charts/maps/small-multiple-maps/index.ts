@@ -51,8 +51,6 @@ const render: ChartRender = (ctx) => {
   if (narrow) { k.append("rect").attr("width", 16).attr("height", 14).attr("rx", 3).attr("y", -2).style("fill", (_n, i) => shade(ctx, t(i))); k.append("text").attr("x", 22).attr("y", 10).style("font-size", "12px").text((nm) => nm); }
   else k.append("rect").attr("width", kw - 4).attr("height", 10).attr("rx", 2).style("fill", (_n, i) => shade(ctx, t(i)));
   if (!narrow) k.append("text").attr("x", (kw - 4) / 2).attr("y", 22).attr("text-anchor", "middle").style("font-size", "10px").text((n) => n);
-  ctx.play(D.years.length, (i) => { panels.style("opacity", (_y, j) => (j === i ? 1 : 0.3)); const v = yearVals(i), hi = top(i);
-    ctx.detail({ label: `${D.years[i]}`, value: `half of countries above ${fv(d3.median(v) ?? 0)}`, note: pct ? `${v.filter((x) => x > 50).length} countries over half` : hi ? `highest: ${hi.name}, ${fv(hi.v[i]!)}` : "" }); }, D.years.map(String));
   ctx.onEnter(() => {
     // each year inks in after the one before, like pages turning
     cells.style("fill", "var(--hl)").transition().delay((s: any) => s.y * dur(ctx, 450)).duration(dur(ctx, 600)).style("fill", (s: any) => fill(s.f, s.y));

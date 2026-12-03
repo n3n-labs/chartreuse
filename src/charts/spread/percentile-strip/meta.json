@@ -15,7 +15,7 @@
     { "name": "rows[].code", "type": "id", "description": "ISO 3166 alpha-3 code" },
     { "name": "rows[].gdp", "type": "number", "description": "GDP per person, PPP, current international $", "unit": "USD", "format": "currency" }
   ],
-  "interactions": ["hover or tap any tick to read the country and its percentile", "Play walks through eight large economies from poorest to richest"],
+  "interactions": ["hover or tap any tick to read the country and its percentile"],
   "motion": "Ticks grow out of the strip's centre line, then the named countries drop their pins one by one.",
   "sound": "A soft pop on hover, higher for richer countries. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["percentiles", "rank", "income", "GDP", "inequality", "economy", "distribution"],

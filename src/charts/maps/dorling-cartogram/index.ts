@@ -51,7 +51,6 @@ const render: ChartRender = (ctx) => {
   else g.append("text").attr("x", 6).attr("y", H + 20).style("font-size", "10.5px").text("Circle area is each country's amount; circles sit near their country.");
   if (narrow) phoneList(ctx, g, nodes.slice(0, NL), { y: LT, W, RH, head: "The biggest", name: (n) => n.name, v: (n) => n.twh, text: (n) => f.short(n.twh), fill: (n) => (n.i === 0 ? ctx.ink(4) : ctx.ink(2)), info });
   const top = nodes.slice(0, 10);
-  ctx.play(top.length, (i) => { node.style("opacity", (n) => (n === top[i] ? 1 : 0.25)); ctx.detail(info(top[i])); }, top.map((n) => n.name));
   ctx.onEnter(() => {
     // the map fades, and every country swells from its own centre into its circle
     ghost.style("opacity", 1).transition().delay(dur(ctx, 300)).duration(dur(ctx, 900)).style("opacity", 0.5);

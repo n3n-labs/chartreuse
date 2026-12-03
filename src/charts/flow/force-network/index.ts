@@ -60,10 +60,6 @@ const render: ChartRender = (ctx) => {
     .on("drag", (e, n) => { const p = d3.pointer(e.sourceEvent, g.node()); n.fx = p[0]; n.fy = p[1]; })
     .on("end", (e, n) => { if (!e.active) sim.alphaTarget(0); n.fx = null; n.fy = null; ctx.sound.plink(0.5); }) as any);
 
-  ctx.play(D.groups.length, (i) => { const grp = D.groups[i], ns = nodes.filter((n) => n.group === grp);
-    node.style("opacity", (n) => (n.group === grp ? 1 : 0.15)); lab.style("opacity", (n) => (n.group === grp ? 1 : 0.15)); link.style("stroke-opacity", (l) => (l.source.group === grp || l.target.group === grp ? 0.8 : 0.05)).style("stroke", "var(--muted)");
-    const top = ns.slice().sort((a, b) => b.borders - a.borders)[0];
-    ctx.detail({ label: grp, value: `${ns.length} ${noun}`, note: `most ${fb.word || "links"}: ${top.name} (${fb.short(top.borders)})` }); ctx.sound.tick(); }, D.groups);
 
   // settle in once: start from a small cluster and let the forces open it out
   ctx.onEnter(() => { if (ctx.reduced) return; nodes.forEach((n) => { n.x = W / 2 + (n.x - W / 2) * 0.3; n.y = H / 2 + (n.y - H / 2) * 0.3; }); draw();

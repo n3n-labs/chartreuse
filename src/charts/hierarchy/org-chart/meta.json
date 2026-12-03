@@ -16,7 +16,7 @@
     { "name": "children", "type": "id", "description": "the units beneath it" }
   ],
   "hints": { "rootLabel": "Department of Commerce", "period": "2025" },
-  "interactions": ["hover or tap a box to read its full name and count", "Play steps through the agencies, busiest first"],
+  "interactions": ["hover or tap a box to read its full name and count"],
   "motion": "The connectors draw down from the department, then each agency's box drops out of it into place and its bar fills.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["org chart", "organisation", "tree", "boxes", "government", "hierarchy", "weather", "noaa"],

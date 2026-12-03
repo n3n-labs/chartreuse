@@ -14,7 +14,7 @@
     { "name": "sets", "type": "text", "description": "each method with how many planets it has detected (name, size)" },
     { "name": "combos", "type": "text", "description": "each exact combination of methods with its planet count (sets, count)" }
   ],
-  "interactions": ["hover or tap a column or bar to read that combination", "hover a method to light every column that includes it", "Play steps through the combinations"],
+  "interactions": ["hover or tap a column or bar to read that combination", "hover a method to light every column that includes it"],
   "motion": "Bars grow up from the matrix one column after another, and the columns' dots fade in with them.",
   "sound": "A pop on hover, higher for combinations of more methods. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["upset", "set overlaps", "intersections", "venn alternative", "space", "exoplanets", "astronomy"],

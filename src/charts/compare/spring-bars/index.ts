@@ -47,7 +47,6 @@ const render: ChartRender = (ctx) => {
   row.append("text").attr("class", "v").attr("x", W).attr("y", 4).attr("text-anchor", "end").style("font-size", (r) => (r.kind ? "12px" : "14px")).style("font-weight", 700).style("fill", (r) => ctx.ink(r.kind)).text((r) => sh(r.change));
   const info = (r: Item) => ({ label: NICE[r.region] ?? r.region, value: `${f(r.change)}${wall != null ? ` since ${wall}` : ""}`, note: `likely range ${f.short(r.low)} to ${f(r.high)}` });
   bind(ctx, row, info, (r) => items.indexOf(r));
-  ctx.play(items.length, (i) => { row.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); ctx.detail(info(items[i])); ctx.sound.tick(); }, items.map((r) => NICE[r.region] ?? r.region));
   const b = ctx.button("Show uncertainty", () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); ci.transition().duration(300).style("opacity", on ? 0.12 : 0); }, true);
 
   // spring in: stretch past the value, bounce back, settle

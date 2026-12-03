@@ -13,7 +13,7 @@
     { "name": "country", "type": "category", "description": "the island's name" },
     { "name": "population", "type": "number", "description": "people; sets the island's area", "unit": "people", "format": "count" }
   ],
-  "interactions": ["hover or tap an island to read its population", "Play sails from the biggest island to the smallest"],
+  "interactions": ["hover or tap an island to read its population"],
   "motion": "Islands rise out of the sea one by one, biggest first; the coast breathes slowly.",
   "sound": "A wave on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["fantasy map", "fantasy cartography", "imagined", "islands", "size", "playful", "population"],

@@ -13,7 +13,7 @@
     { "name": "country", "type": "category", "description": "the item; \"World\" is drawn as the reference bar" },
     { "name": "share", "type": "number", "description": "share of electricity from renewables, %", "unit": "%", "format": "percent" }
   ],
-  "interactions": ["hover or tap a bar to read its share against the world average", "Play steps down the ranking"],
+  "interactions": ["hover or tap a bar to read its share against the world average"],
   "motion": "Bars grow from the axis one after another, top first, while their labels count up, so the ranking builds in order.",
   "sound": "A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["ranking", "bar chart", "sorted", "energy", "renewables", "electricity", "climate"],

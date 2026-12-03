@@ -44,7 +44,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, stripe, info, (d) => Math.round(((d.anomaly + maxAbs) / (2 * maxAbs)) * 7));
   const ring = g.append("rect").attr("y", top - 2).attr("height", sh + 4).attr("width", x.bandwidth() + 3).attr("rx", 1.5).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 1.5).style("opacity", 0);
   const labels = D.map((d) => `${d.year}`);
-  ctx.play(N, (i) => { const d = D[i]; ring.attr("x", x(d.year)! - 1.5).style("opacity", 1); ctx.detail(info(d)); if (i % 10 === 0) ctx.sound.tick(); }, labels);
   const b = ctx.button("Show the numbers", () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); barsG.transition().duration(dur(ctx, 400)).style("opacity", on ? 1 : 0); }, false);
   ctx.button("Listen", () => ctx.sound.play(D.map((d) => d.anomaly)));
   ctx.onEnter(() => { stripe.style("opacity", 0).transition().delay((_d, i) => i * 11).duration(dur(ctx, 300)).style("opacity", 1); ctx.sound.whoosh(); });

@@ -45,7 +45,6 @@ const render: ChartRender = (ctx) => {
   else if (A) { s = sent(); t(s, cap(the(A))); spark(s, A); t(s, " reached "); b(s, f.short(last(A))); t(s, ". "); }
   if (trio.length) { s = sent(); trio.forEach((q, k) => { t(s, k === 0 ? cap(the(q)) : k === trio.length - 1 ? ` and ${the(q)}` : `, ${the(q)}`); spark(s, q); if (k === 0) t(s, " stood at "); b(s, f.short(last(q))); }); t(s, "."); }
   wrap.append("div").style("font-size", narrow ? "12px" : "11px").style("line-height", "1.4").style("color", "var(--muted)").style("margin-top", "10px").text(`Each word-sized line runs ${y0} to ${y1} on the same scale, ${f.short(dom[0])} to ${f.short(max)}.`);
-  ctx.play(sentences.length, (i) => { sentences.forEach((q, j) => q.style("opacity", j === i ? "1" : "0.3")); ctx.sound.chime(); ctx.detail({ label: `Sentence ${i + 1} of ${sentences.length}`, value: (sentences[i].node() as HTMLElement).textContent ?? "" }); }, sentences.map((_q, i) => `${i + 1}`));
   ctx.onEnter(() => sparks.forEach((sv, i) => { const p = sv.select<SVGPathElement>("path.sl"), n = p.node()!.getTotalLength();
     p.attr("stroke-dasharray", `${n} ${n}`).attr("stroke-dashoffset", n).transition().delay(i * 220).duration(dur(ctx, 700)).ease(d3.easeCubicOut).attr("stroke-dashoffset", 0).on("end", () => { p.attr("stroke-dasharray", null); ctx.sound.plink(1 + i); });
     sv.select("circle").attr("r", 0).transition().delay(i * 220 + dur(ctx, 700)).duration(dur(ctx, 200)).attr("r", 2.6); }));

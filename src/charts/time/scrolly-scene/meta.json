@@ -13,7 +13,8 @@
     { "name": "year", "type": "year", "description": "the year" },
     { "name": "objects", "type": "number", "description": "objects launched into Earth orbit or beyond that year", "unit": "objects", "format": "count" }
   ],
-  "interactions": ["scroll the caption box to move through the scenes", "Play steps through the scenes", "hover or tap a bar to read its year"],
+  "interactive": ["scroll"],
+  "interactions": ["scroll the caption box, or use the arrows and dots under it, to move through the scenes", "hover or tap a bar to read its year"],
   "motion": "Bars light up for each scene's years, and the vertical scale rescales smoothly when the numbers outgrow it.",
   "sound": "A whoosh when the scale changes; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["scrollytelling", "scroll", "scenes", "narrative", "space", "satellites", "launches"],

@@ -15,7 +15,7 @@
     { "name": "maxMag", "type": "number", "description": "the strongest magnitude that day", "unit": "magnitude", "format": "decimal" },
     { "name": "place", "type": "place", "description": "where the strongest quake that day struck" }
   ],
-  "interactions": ["hover or tap a day to read its count and strongest quake", "Play steps through the months"],
+  "interactions": ["hover or tap a day to read its count and strongest quake"],
   "motion": "Days fill in one after another through the year, like stitching, then the three busiest days are ringed.",
   "sound": "A pop pitched by count on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["calendar", "heatmap", "daily", "quilt", "earthquakes", "science"],

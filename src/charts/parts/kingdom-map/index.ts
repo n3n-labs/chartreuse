@@ -86,7 +86,6 @@ const render: ChartRender = (ctx) => {
   const info = (t: (typeof terr)[number]) => ({ label: t.source, value: f(t.share), note: `${f.format === "percent" ? "" : `${ofAll(t.share)} · `}rank ${t.i + 1} of ${terr.length} in ${year}` });
   bind(ctx, T, info, (t) => t.i);
   T.on("pointerenter.hl", (_e, t) => fill.style("opacity", (o) => (o === t ? 1 : 0.45))).on("pointerleave.hl", () => fill.style("opacity", 0.82));
-  ctx.play(terr.length, (i) => { fill.style("opacity", (o) => (o.i === i ? 1 : 0.35)); ctx.detail(info(terr[i])); }, terr.map((t) => t.source));
   // territories spread out from their capitals, biggest kingdom first
   ctx.onEnter(() => {
     if (ctx.reduced) return;

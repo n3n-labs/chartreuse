@@ -48,7 +48,6 @@ const render: ChartRender = (ctx) => {
   }
   const info = (d: Row) => ({ label: `${d.country}, ${d.year}`, value: sym ? usd(d.usd) : f(d.usd), note: d === poorest ? `${(d.usd / COIN).toFixed(2)} of a coin` : `${(d.usd / poorest.usd).toFixed(0)} times ${poorest.country}` });
   bind(ctx, stack, info, (d) => D.indexOf(d));
-  ctx.play(D.length, (i) => { stack.style("opacity", (_d, j) => (j === i ? 1 : 0.3)); ctx.detail(info(D[i])); ctx.sound.tick(); }, D.map((d) => d.country));
 
   // coins drop onto every stack at once, one by one
   ctx.onEnter(() => {

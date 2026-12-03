@@ -15,7 +15,8 @@
     { "name": "continent", "type": "category", "description": "UN region: Africa, Americas, Asia, Europe or Oceania" },
     { "name": "population", "type": "number", "description": "people, 2023", "unit": "people", "format": "count" }
   ],
-  "interactions": ["hover or tap a dot to read its country", "Map and Continents regroup the particles", "Play lights one continent at a time"],
+  "interactive": ["regroup"],
+  "interactions": ["hover or tap a dot to read its country", "Map and Continents regroup the particles"],
   "motion": "The particles drift in from a loose cloud and settle into their countries; switching view sends them flying to their continent's pile and back.",
   "sound": "A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["particles", "unit chart", "dot map", "data art", "population", "world", "generative"],

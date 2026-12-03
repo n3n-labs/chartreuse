@@ -40,7 +40,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, out, (e) => ({ label: e.r.country, value: f(e.r.share), note: `an outlier in ${e.d.c}` }), (e) => e.d.ci);
   const info = (d: (typeof groups)[number]) => ({ label: d.c, value: `median ${f(d.q2)}`, note: `middle half ${f.short(d.q1)}–${f.short(d.q3)}, whiskers ${f.short(d.lo)}–${f.short(d.hi)}` });
   bind(ctx, box, info, (d) => d.ci);
-  ctx.play(groups.length, (i) => { G.style("opacity", (_d, j) => (j === i ? 1 : 0.25)); ctx.detail(info(groups[i])); }, groups.map((d) => d.c));
   ctx.onEnter(() => {
     const t = (i: number) => d3.transition().duration(dur(ctx, 800)).delay(i * 110).ease(d3.easeCubicOut);
     box.attr("x", (d) => x(d.q2)).attr("width", 0).each(function (d, i) { d3.select(this).transition(t(i) as any).attr("x", x(d.q1)).attr("width", x(d.q3) - x(d.q1)); });

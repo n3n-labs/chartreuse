@@ -17,7 +17,7 @@
     { "name": "sheepGoat", "type": "number", "description": "sheep and goat meat, million tonnes", "unit": "million tonnes", "format": "decimal" },
     { "name": "other", "type": "number", "description": "game, horse and camel meat, million tonnes", "unit": "million tonnes", "format": "decimal" }
   ],
-  "interactions": ["hover a stream to read its tonnes and share in any year", "Play sweeps a line through the years and names the leader"],
+  "interactions": ["hover a stream to read its tonnes and share in any year"],
   "motion": "The streams swell outward from the centre line one after another; labels fade in once they settle.",
   "sound": "A pop when the hovered year changes, pitched by stream. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["streamgraph", "stream", "parts over time", "food", "meat", "agriculture"],

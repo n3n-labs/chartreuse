@@ -40,9 +40,6 @@ const render: ChartRender = (ctx) => {
   nt.append("tspan").style("font-weight", 700).text(`“${first.text.split(/\s+/).slice(0, 6).join(" ").replace(/[,;:.]+$/, "")}…”`);
   nt.append("tspan").attr("x", tx).attr("dy", 14).text(`${f(first.words)}, ${Math.round(first.words / median)}× the median`);
 
-  ctx.play(rows.length, (c) => { row.style("opacity", (r) => (r.c === c ? 1 : 0.3)); const r = rows[c], mx = r.list.reduce((a, b) => (b.words > a.words ? b : a));
-    ctx.detail({ label: `Chapter ${["I", "II", "III", "IV", "V", "VI"][c]}: ${r.name}`, value: `median ${f(d3.median(r.list, (s) => s.words)!)}`, note: `longest ${f.short(mx.words)}: ${mx.text}` });
-    const n = 16, pts = d3.range(n).map((k) => d3.max(r.list.slice(Math.floor((k * r.list.length) / n), Math.floor(((k + 1) * r.list.length) / n)), (s) => s.words) ?? 0); ctx.sound.play(pts.map((v) => (v / maxW) * 1.8)); }, rows.map((r) => r.name));
 
   ctx.onEnter(() => { bar.attr("y", base).attr("height", 0).transition().delay((s) => dur(ctx, s.ch * 160 + s.k * 3)).duration(dur(ctx, 300)).attr("y", (s) => base - y(s.words)).attr("height", (s) => y(s.words));
     note.style("opacity", 0).transition().delay(dur(ctx, 600)).duration(dur(ctx, 400)).style("opacity", 1); ctx.sound.whoosh(); });

@@ -17,7 +17,7 @@
     { "name": "floors", "type": "number", "description": "floors above ground", "unit": "floors", "format": "count" },
     { "name": "built", "type": "year", "description": "year completed" }
   ],
-  "interactions": ["hover or tap a tower to read its height, floors and year; it lifts slightly", "Play lights one tower at a time"],
+  "interactions": ["hover or tap a tower to read its height, floors and year; it lifts slightly"],
   "motion": "Blocks drop in layer by layer across all ten towers and wobble briefly as they land, so the city rises and the tallest keeps building after the rest stop.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["stacked units", "height", "isotype", "cities", "architecture", "skyscrapers"],

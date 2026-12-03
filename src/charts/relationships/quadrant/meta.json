@@ -15,7 +15,7 @@
     { "name": "lowCarbon", "type": "number", "description": "share of electricity from nuclear and renewables, %", "unit": "%", "format": "percent" }
   ],
   "hints": { "ySplit": 50, "ySplitUnit": "%", "q1Name": "Plenty and clean", "q1Note": "high use, mostly low-carbon", "q2Name": "Plenty, mostly fossil", "q2Note": "high use, mostly coal, gas, oil", "q3Name": "Scarce and fossil", "q3Note": "low use, mostly fossil", "q4Name": "Scarce but clean", "q4Note": "low use, mostly hydro and other low-carbon" },
-  "interactions": ["hover or tap a dot to read the country", "hover a corner's name to light its countries", "Play visits the four corners"],
+  "interactions": ["hover or tap a dot to read the country", "hover a corner's name to light its countries"],
   "motion": "All dots start on the crosshair and spring out to their corners, so the split is the first thing you see.",
   "sound": "A pop on hover pitched by corner. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["quadrant", "2x2", "four groups", "threshold", "energy", "electricity", "clean power"],

@@ -54,7 +54,6 @@ const render: ChartRender = (ctx) => {
   // start with the row the hint "open" names (bats: the surprise of the outline), else the first
   if (!narrow) open.add(orders[hint<number>(ctx, "open") ?? 0] ?? orders[0]);
   draw();
-  ctx.play(Math.min(6, orders.length), (i) => { open.clear(); open.add(orders[i]); draw(orders[i]); const o = orders[i]; ctx.detail({ label: COMMON[o.data.name] ? `${o.data.name} (${COMMON[o.data.name]})` : o.data.name, value: f(o.value!), note: `${share(o.value!, total)} of the total${o.children?.length ? `; biggest of its ${lv2}: ${o.children[0].data.name}` : ""}` }); }, orders.slice(0, 6).map((o) => o.data.name));
   ctx.onEnter(() => {
     g.selectAll<SVGRectElement, d3.HierarchyNode<Node>>("rect.bar").attr("width", 0).transition().delay((_nd, i) => i * 25).duration(dur(ctx, 600)).ease(d3.easeCubicOut).attr("width", (nd) => (nd.depth === 0 ? BW : Math.max(1, x(nd.value!))));
     ctx.sound.whoosh();

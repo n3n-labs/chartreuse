@@ -44,7 +44,6 @@ const render: ChartRender = (ctx) => {
   const info = (r: Row) => ({ label: r.country, value: nf(r.kg), note: isF(r) ? (lowest ? "the lowest here" : highest ? "the highest here" : undefined) : f.kg ? `${(r.kg / f.kg).toFixed(r.kg / f.kg < 10 ? 1 : 0)}× ${FOCUS}` : undefined });
   bind(ctx, col, info, (r) => d.indexOf(r));
   col.on("pointerenter.f", function () { col.style("opacity", 0.4); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => col.style("opacity", 1));
-  ctx.play(d.length, (i) => { col.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((r) => r.country));
   ctx.detail(info(f));
   ctx.onEnter(() => {
     // the grey bars rise together, then the one in colour, then the note draws on
@@ -76,7 +75,6 @@ function phone(ctx: Parameters<ChartRender>[0], d: Row[]) {
   const info = (r: Row) => ({ label: r.country, value: nf(r.kg), note: isF(r) ? undefined : f.kg ? `${(r.kg / f.kg).toFixed(r.kg / f.kg < 10 ? 1 : 0)}× ${FOCUS}` : undefined });
   bind(ctx, row, info, (r) => d.indexOf(r));
   row.on("pointerenter.f", function () { row.style("opacity", 0.4); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));
-  ctx.play(d.length, (i) => { row.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((r) => r.country));
   ctx.detail(info(f));
   ctx.onEnter(() => {
     const T = dur(ctx, 700);

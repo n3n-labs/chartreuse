@@ -18,7 +18,7 @@
     { "name": "quakes[].depth", "type": "number", "description": "depth, km", "unit": "km", "format": "count" },
     { "name": "quakes[].date", "type": "date", "description": "date, UTC" }
   ],
-  "interactions": ["hover or tap a dot to read the place, magnitude, date and depth", "Play steps through the months"],
+  "interactions": ["hover or tap a dot to read the place, magnitude, date and depth"],
   "motion": "The strokes grow along the field from their seeds over about two seconds, then the quakes appear, smallest first.",
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "tags": ["flow field", "generative art", "data art", "earthquakes", "geology", "map", "Ring of Fire"],

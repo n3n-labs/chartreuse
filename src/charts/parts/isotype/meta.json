@@ -15,7 +15,7 @@
     { "name": "men", "type": "number", "description": "prizes awarded to men", "unit": "prizes", "format": "count" },
     { "name": "through", "type": "year", "description": "the last award year counted" }
   ],
-  "interactions": ["hover or tap a figure or a row to read the counts and share", "Play steps through the prizes"],
+  "interactions": ["hover or tap a figure or a row to read the counts and share"],
   "motion": "Figures stamp in along each row, women first, like type set by hand.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["isotype", "pictogram", "neurath", "icons", "nobel", "science", "gender", "history", "count"],

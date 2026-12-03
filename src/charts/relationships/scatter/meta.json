@@ -15,7 +15,7 @@
     { "name": "gdp", "type": "number", "description": "GDP per person, international $ at 2021 prices (PPP)", "unit": "USD", "format": "currency" },
     { "name": "co2", "type": "number", "description": "fossil and industry CO2 emissions per person, tonnes", "unit": "tonnes", "format": "count" }
   ],
-  "interactions": ["hover or tap a dot to read the country, its CO2 and its GDP", "hover a continent in the key to light only its countries", "Play steps through the continents"],
+  "interactions": ["hover or tap a dot to read the country, its CO2 and its GDP", "hover a continent in the key to light only its countries"],
   "motion": "Dots rise from the floor to their places, poorest first, so the upward slope draws itself; the callout labels fade in last.",
   "sound": "A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["scatter", "correlation", "two measures", "outliers", "log scale", "climate", "emissions"],

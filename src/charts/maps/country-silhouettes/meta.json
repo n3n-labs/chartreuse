@@ -39,11 +39,7 @@
       "description": "green coffee produced, tonnes", "unit": "tonnes", "format": "count"
     }
   ],
-  "interactions": [
-    "hover or tap a country to read its harvest and share",
-    "switch between sizing by coffee and by land area",
-    "Play steps through the growers"
-  ],
+  "interactions": ["hover or tap a country to read its harvest and share", "switch between sizing by coffee and by land area"],
   "motion": "Shapes grow up from their shelves, biggest grower first, and morph in size when the measure changes.",
   "sound": "A whoosh when the measure changes; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": [

@@ -79,7 +79,6 @@ const render: ChartRender = (ctx) => {
   const bM = ctx.button("Map", () => { if (mode !== "map") { ctx.sound.whoosh(); set("map", dur(ctx, 1100)); } }, true);
   const bP = ctx.button("Continents", () => { if (mode !== "piles") { ctx.sound.whoosh(); set("piles", dur(ctx, 1100)); } }, false);
   pileLab.style("opacity", 0);
-  ctx.play(CONT.length, (i) => { dots.style("opacity", (p) => (p.ci === i ? 1 : 0.15)); ctx.detail({ label: CONT[i], value: `${totals[i]} dots, about ${f(totals[i] * PER)}`, note: `${totals[i]} of ${pts.length} dots; one dot = ${f(PER)}` }); }, CONT);
   ctx.detail({ label: "The world", value: `${pts.length} dots, one per ${f(PER)}`, note: `${totals[0]} of them in ${CONT[0]}` });
   ctx.onEnter(() => dots.attr("cx", (p) => p.sx).attr("cy", (p) => p.sy).style("opacity", 0).transition().duration(dur(ctx, 1600)).delay(() => rand() * 700).ease(d3.easeCubicOut).attr("cx", (p) => p.mx).attr("cy", (p) => p.my).style("opacity", 1));
 };

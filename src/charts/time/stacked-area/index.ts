@@ -58,10 +58,6 @@ const render: ChartRender = (ctx) => {
   // legend toggles: switch a source off to see the others re-stack
   KEYS.forEach((k) => ctx.button(name(k), (b) => { if (on.has(k)) { if (on.size === 1) return; on.delete(k); } else on.add(k); b.setAttribute("aria-pressed", String(on.has(k))); b.style.opacity = on.has(k) ? "1" : "0.5"; ctx.sound.whoosh(); draw(dur(ctx, 600)); }, true));
   const cursor = g.append("line").attr("y1", T).attr("y2", H - B).style("stroke", "var(--fg)").style("opacity", 0).style("pointer-events", "none");
-  ctx.play(d.length, (i) => { const r = d[i], tot = KEYS.reduce((a, k) => a + (r[k] as number), 0); layerG.selectAll("path").style("opacity", 0.9);
-    const big = KEYS.slice().sort((a, b) => r[b] - r[a]).slice(0, 2);
-    ctx.detail({ label: `${r.year}`, value: `${f(tot)} in all`, note: big.map((k) => `${name(k)} ${((r[k] / tot) * 100).toFixed(1)} of every 100`).join(", ") });
-    cursor.attr("x1", x(r.year)).attr("x2", x(r.year)).style("opacity", 1); }, d.map((r) => String(r.year)));
   ctx.onEnter(() => { layerG.selectAll<SVGPathElement, any>("path").attr("d", (s: any) => flat(s)).transition().duration(dur(ctx, 1100)).delay((_s, i) => i * 110).ease(d3.easeCubicOut).attr("d", (s: any) => area(s)); });
 };
 export default render;

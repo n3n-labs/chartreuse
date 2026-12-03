@@ -44,7 +44,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, hit, info, (d) => Math.floor((D.indexOf(d) / N) * 8));
   hit.on("pointerenter.h", function (_e, d) { stroke.filter((s) => s === d).style("stroke", ctx.ink(0)).attr("stroke-width", 2.4).style("opacity", 1); })
     .on("pointerleave.h", function (_e, d) { stroke.filter((s) => s === d).style("stroke", d.year === D[N - 1].year ? ctx.ink(1) : "var(--fg)").attr("stroke-width", d.year === D[N - 1].year ? 2.2 : d.year % 10 === 0 ? 1.5 : 0.9).style("opacity", d.year === D[N - 1].year || d.year % 10 === 0 ? 1 : 0.7); });
-  ctx.play(N, (i) => { const d = D[i]; stroke.style("opacity", (s) => (s === d ? 1 : 0.18)).style("stroke", (s) => (s === d ? ctx.ink(0) : "var(--fg)")); ctx.detail(info(d)); if (d.year % 10 === 0) ctx.sound.tick(); }, D.map((d) => `${d.year}`));
 
   // the ridges rise one year at a time from the first
   ctx.onEnter(() => { ridge.style("opacity", 0).attr("transform", "translate(0,14)").transition().delay((d) => D.indexOf(d) * 38).duration(dur(ctx, 420)).ease(d3.easeCubicOut).style("opacity", 1).attr("transform", "translate(0,0)")

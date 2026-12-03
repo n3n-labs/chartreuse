@@ -16,7 +16,8 @@
     { "name": "year", "type": "year", "description": "the year measured" }
   ],
   "hints": { "heads": "World; Continent; Country; Source" },
-  "interactions": ["hover or tap a box to read its TWh and shares", "tap a box to zoom into it; tap it again to step back out", "Play visits each continent, then the world"],
+  "interactive": ["zoom"],
+  "interactions": ["hover or tap a box to read its TWh and shares", "tap a box to zoom into it; tap it again to step back out"],
   "motion": "Columns slide in from the left one level at a time; zooming stretches the chosen box to the full height.",
   "sound": "A whoosh on each zoom; a pop on hover pitched by source. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["icicle", "partition", "hierarchy", "zoom", "drill down", "energy", "electricity", "coal", "countries"],

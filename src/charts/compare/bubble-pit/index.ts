@@ -46,7 +46,6 @@ const render: ChartRender = (ctx) => {
   bub.filter((c) => rOf(c.users) > 30).append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 13).style("font-size", (c) => `${Math.min(13, Math.max(9.5, rOf(c.users) / 4))}px`).text((c) => f.short(c.users));
   const info = (c: Row) => ({ label: `${c.country}, ${c.year}`, value: f(c.users), note: f.format === "percent" ? undefined : `${share(c.users).toFixed(1)} of every 100 worldwide` });
   bind(ctx, bub, info, (c) => C.indexOf(c));
-  ctx.play(C.length, (i) => { bub.style("opacity", (_c, j) => (j === i ? 1 : 0.3)); ctx.detail(info(C[i])); ctx.sound.tick(); }, C.map((c) => c.country));
 
   // the live pit: Matter.js, woken by a drop or a drag, asleep when still
   let raf = 0, world: ReturnType<typeof build> | null = null, dragging = -1, lastPlink = 0;

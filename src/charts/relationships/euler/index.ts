@@ -91,7 +91,6 @@ const render: ChartRender = (ctx) => {
   const showRegion = (i: number) => { const rg = regions[i], members = D.countries.filter(rg.f); dots.style("opacity", (p) => (rg.f(p.c) ? 1 : 0.15)); ctx.detail({ label: rg.label, value: `${members.length} countries`, note: members.map((c) => c.country).join(", ") }); };
   nm.style("cursor", "pointer").on("pointerenter", (_e, k) => { dots.style("opacity", (p) => (has(p.c, k.s) ? 1 : 0.15)); ctx.sound.pop(k.i); ctx.detail({ label: k.s, value: `${n((c) => has(c, k.s))} countries` }); })
     .on("pointerleave", () => dots.style("opacity", 1));
-  ctx.play(regions.length, showRegion, regions.map((r) => r.label));
   ctx.onEnter(() => {
     circ.attr("r", 0).transition().duration(dur(ctx, 800)).delay((_k, i) => i * 220).ease(d3.easeBackOut.overshoot(1.2)).attr("r", (k) => k.c.r);
     dots.attr("r", 0).transition().delay((_p, i) => dur(ctx, 800) + i * 14).duration(dur(ctx, 300)).attr("r", 5.5);

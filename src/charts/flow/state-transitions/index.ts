@@ -25,8 +25,6 @@ function phone(ctx: Ctx, D: Data) {
   const say = (c: (typeof cells)[number]) => ({ label: `${S[c.a]} → ${S[c.b]}`, value: `${Math.round(c.p * 100)}% of the time`, note: `after ${fd.short(out(c.a))} ${S[c.a].toLowerCase()} ${step}s, ${fd.short(c.n)} were followed by a ${S[c.b].toLowerCase()} ${step}` });
   bind(ctx, cell, say, (c) => c.b);
   const light = (a: number | null) => cell.style("opacity", (c) => (a == null || c.a === a ? 1 : 0.3));
-  ctx.play(n, (i) => { light(i); const t = cells.filter((c) => c.a === i).sort((x, y) => y.p - x.p);
-    ctx.detail({ label: `After a ${S[i].toLowerCase()} ${step}`, value: t.map((c) => `${S[c.b].toLowerCase()} ${Math.round(c.p * 100)}%`).join(" · "), note: D.definitions?.[i] }); ctx.sound.tick(); }, S.map((s) => `After ${s.toLowerCase()}`));
   ctx.onEnter(() => { cell.style("opacity", 0).transition().delay((c) => dur(ctx, c.a * 120 + c.b * 60)).duration(dur(ctx, 400)).style("opacity", 1); ctx.sound.chime(); });
 }
 
@@ -75,8 +73,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, node, (s) => { const i = S.indexOf(s), stay = D.counts[i][i] / out(i); return { label: D.definitions?.[i] ? `${s}: ${D.definitions[i]}` : s, value: fd(D.days[i]), note: `the next ${step} is ${s.toLowerCase()} again ${Math.round(stay * 100)}% of the time` }; }, (s) => S.indexOf(s));
   node.on("pointerenter.f", (_e, s) => light((e) => e.a === S.indexOf(s))).on("pointerleave.f", reset);
 
-  ctx.play(S.length, (i) => { light((e) => e.a === i); const top = edges.filter((e) => e.a === i).sort((x, y) => y.p - x.p);
-    ctx.detail({ label: `After a ${S[i].toLowerCase()} ${step}`, value: top.map((e) => `${S[e.b].toLowerCase()} ${Math.round(e.p * 100)}%`).join(" · "), note: D.definitions?.[i] }); ctx.sound.tick(); }, S.map((s) => `After ${s.toLowerCase()}`));
 
   ctx.onEnter(() => {
     disc.attr("r", 0).transition().duration(dur(ctx, 600)).delay((_s, i) => i * 120).ease(d3.easeBackOut).attr("r", (_s, i) => rad(i));

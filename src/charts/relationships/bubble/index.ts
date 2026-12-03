@@ -53,7 +53,6 @@ const render: ChartRender = (ctx) => {
   d.slice(0, narrow ? 4 : 8).forEach((k) => put(k, k.country, r(k.population) > 20));
   const nm = g.append("g").style("pointer-events", "none").selectAll("text").data(labs).join("text").attr("class", "lab").attr("text-anchor", (l) => l.a).attr("x", (l) => l.x).attr("y", (l) => l.y)
     .style("font-size", "10.5px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((l) => l.text);
-  ctx.play(CONT.length, (i) => { light(CONT[i]); const rs = d.filter((k) => k.continent === CONT[i]); ctx.detail({ label: CONT[i], value: `${fx(d3.median(rs, (k) => k.fertility)!)} · ${fy(d3.median(rs, (k) => k.lifeExp)!)}`, note: `medians of ${rs.length} countries` }); }, CONT);
   ctx.onEnter(() => {
     b.attr("r", 0).transition().duration(dur(ctx, 800)).delay((_k, i) => i * 6).ease(d3.easeBackOut.overshoot(1.6)).attr("r", (k) => Math.max(narrow ? 3.6 : 2.2, r(k.population)));
     nm.style("opacity", 0).transition().delay(dur(ctx, 900)).duration(dur(ctx, 400)).style("opacity", 1);

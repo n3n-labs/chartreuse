@@ -13,7 +13,7 @@
     { "name": "year", "type": "year", "description": "calendar year (complete years only)" },
     { "name": "ppm", "type": "number", "description": "twelve monthly mean CO₂ mole fractions, ppm, January to December", "unit": "ppm", "format": "decimal" }
   ],
-  "interactions": ["hover or tap a line to read the year's average, its seasonal swing and its rise on the year before", "Play walks year by year"],
+  "interactions": ["hover or tap a line to read the year's average, its seasonal swing and its rise on the year before"],
   "motion": "The ridges rise into place one year at a time from 1959, like the record building up.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["ridgeline", "joy plot", "data art", "CO2", "climate", "seasonal cycle", "Keeling curve"],

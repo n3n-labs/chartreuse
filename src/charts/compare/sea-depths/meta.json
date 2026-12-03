@@ -14,7 +14,7 @@
     { "name": "year", "type": "year", "description": "the year of the estimate" },
     { "name": "women", "type": "number", "description": "share of members of parliament (lower or single house) who are women, %", "unit": "%", "format": "percent" }
   ],
-  "interactions": ["hover or tap a diver or boat to read the share and the gap to parity", "Play dives from the shallowest to the deepest"],
+  "interactions": ["hover or tap a diver or boat to read the share and the gap to parity"],
   "motion": "The divers sink from the surface to their depths one after another; the surface rolls gently.",
   "sound": "A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["depth", "target", "gap", "shortfall", "below target", "parity", "politics", "gender", "playful"],

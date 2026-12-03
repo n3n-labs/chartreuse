@@ -42,7 +42,6 @@ const render: ChartRender = (ctx) => {
   const p1 = pos(top1.year);
   g.append("rect").attr("x", p1.x - 2.5).attr("y", p1.y - 2.5).attr("width", ps + 5).attr("height", ps + 5).attr("rx", 6).style("fill", "none").style("stroke", ctx.ink(1)).attr("stroke-width", 2);
 
-  ctx.play(Y.length, (i) => { patch.style("opacity", (_y, j) => (j === i ? 1 : 0.25)); ctx.detail(info(Y[i])); ctx.sound.plink(0.2 + (mean(Y[i]) / vmax) * 0.85); }, Y.map((y) => `${y.year}`));
   ctx.button("Listen to the cycle", () => ctx.sound.play(Y.map(mean)));
   // stitched in, year by year
   ctx.onEnter(() => { patch.style("opacity", 0).attr("transform", (y) => `translate(${pos(y.year).x + ps / 2},${pos(y.year).y + ps / 2}) scale(0.5) translate(${-ps / 2},${-ps / 2})`)

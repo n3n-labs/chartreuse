@@ -13,7 +13,7 @@
     { "name": "sets", "type": "category", "description": "the three organisations: EU, NATO, Council of Europe" },
     { "name": "countries", "type": "text", "description": "one row per member country with the sets it belongs to (country, in)" }
   ],
-  "interactions": ["hover or tap a dot to read which of the three a country belongs to", "hover a set's name to light its members", "Play steps through the five regions and lists their members"],
+  "interactions": ["hover or tap a dot to read which of the three a country belongs to", "hover a set's name to light its members"],
   "motion": "The three circles open one after another, then the countries drop into place.",
   "sound": "A pop on hover, higher for countries in more sets. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["euler", "venn", "set overlap", "membership", "europe", "eu", "nato", "geopolitics"],

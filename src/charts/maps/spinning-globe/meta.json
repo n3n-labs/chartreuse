@@ -35,12 +35,8 @@
       "description": "temperature anomaly, °C", "unit": "°C", "format": "decimal"
     }
   ],
-  "interactions": [
-    "drag to turn the globe",
-    "hover or tap a country to read its anomaly",
-    "hover a key row to show only that band",
-    "Play turns to each of the six warmest countries"
-  ],
+  "interactive": ["drag"],
+  "interactions": ["drag to turn the globe", "hover or tap a country to read its anomaly", "hover a key row to show only that band"],
   "motion": "The globe turns slowly on its own until dragged; colour spreads from the warmest countries outward.",
   "sound": "A pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card.",
   "tags": [

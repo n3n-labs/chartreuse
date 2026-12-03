@@ -46,7 +46,6 @@ const render: ChartRender = (ctx) => {
   const info = (t: (typeof towers)[number]) => ({ label: t.method, value: f(t.planets), note: `${in100(t.planets)} · ${t.n} cubes in ${t.layers} layers` });
   bind(ctx, T, info, (t) => t.ti);
   T.on("pointerenter.hl", (_e, t) => T.style("opacity", (o) => (o === t ? 1 : 0.35))).on("pointerleave.hl", () => T.style("opacity", 1));
-  ctx.play(towers.length, (i) => { T.style("opacity", (_t, j) => (j === i ? 1 : 0.3)); ctx.detail(info(towers[i])); }, towers.map((t) => t.method));
   // cubes drop in layer by layer while the counter climbs
   ctx.onEnter(() => {
     if (ctx.reduced) return;

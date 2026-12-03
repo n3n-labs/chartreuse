@@ -51,7 +51,6 @@ const render: ChartRender = (ctx) => {
   const hit = g.append("g").selectAll("rect").data(d).join("rect").attr("x", (r) => x(r.year) - step / 2).attr("width", step).attr("y", T).attr("height", H - B - T).style("fill", "transparent");
   bind(ctx, hit, (r) => ({ label: String(r.year), value: f(r.users), note: `${(r.users / first.users).toFixed(1)}× ${first.year}` }), (r) => d.indexOf(r) % 8);
   hit.on("pointerenter.s", (_e, r) => show(r)).on("pointerleave.s", () => show(last));
-  ctx.play(d.length, (i) => { show(d[i]); ctx.detail({ label: String(d[i].year), value: f(d[i].users) }); }, d.map((r) => String(r.year)));
   ctx.detail({ label: String(last.year), value: f(last.users), note: `${k.toFixed(1)}× as many as in ${first.year}` });
 
   ctx.onEnter(() => {

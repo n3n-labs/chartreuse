@@ -15,7 +15,8 @@
     { "name": "children", "type": "id", "description": "a continent's countries" }
   ],
   "hints": { "noun": "countries" },
-  "interactions": ["click a continent to zoom in; click outside to zoom out", "hover or tap any circle to read its emissions and share", "Play visits each continent, then the world"],
+  "interactive": ["zoom"],
+  "interactions": ["click a continent to zoom in; click outside to zoom out", "hover or tap any circle to read its emissions and share"],
   "motion": "Continents open first, then their countries pop in; zooming flies smoothly between views.",
   "sound": "A whoosh on every zoom; a pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["circle packing", "zoom", "hierarchy", "part to whole", "climate", "emissions", "co2"],

@@ -21,7 +21,7 @@
     { "name": "lines[].con", "type": "category", "description": "the constellation a line belongs to" },
     { "name": "lines[].stars", "type": "id", "description": "the Hipparcos numbers the line joins, in order" }
   ],
-  "interactions": ["hover or tap a star to read its name and magnitude", "hover a figure's line to read the constellation", "Play visits each constellation in turn"],
+  "interactions": ["hover or tap a star to read its name and magnitude", "hover a figure's line to read the constellation"],
   "motion": "Stars come out brightest first, as at dusk; then the figures are drawn and the hexagon appears; the brightest stars twinkle quietly.",
   "sound": "A soft pop on hover, pitched by brightness. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["stars", "constellations", "night sky", "network", "astronomy", "space", "playful"],

@@ -14,7 +14,7 @@
     { "name": "before.note, after.note", "type": "text", "description": "what each version is" },
     { "name": "before.text, after.text", "type": "text", "description": "the full text of each version" }
   ],
-  "interactions": ["hover or tap a change to read the before and after", "switch between the two versions or both with changes marked", "Play steps through every change in reading order"],
+  "interactions": ["hover or tap a change to read the before and after", "switch between the two versions or both with changes marked"],
   "motion": "The kept words appear first; then each change fades in, in reading order.",
   "sound": "A pop on hover, higher for additions. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["text", "diff", "revision", "editing", "history", "speech", "Lincoln", "before and after"],

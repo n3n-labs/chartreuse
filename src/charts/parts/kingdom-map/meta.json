@@ -14,7 +14,7 @@
     { "name": "sources[].source", "type": "category", "description": "the electricity source; becomes a territory" },
     { "name": "sources[].share", "type": "number", "description": "share of world electricity generation, %; sets the territory's area", "unit": "%", "format": "percent" }
   ],
-  "interactions": ["hover or tap a territory to read its share", "Play tours the realms from the largest to the smallest"],
+  "interactions": ["hover or tap a territory to read its share"],
   "motion": "Each territory spreads out from its capital in turn, largest first, like a kingdom claiming land.",
   "sound": "A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card.",
   "tags": ["fantasy map", "voronoi", "power diagram", "territories", "shares", "energy", "electricity", "playful"],

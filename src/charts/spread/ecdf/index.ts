@@ -46,7 +46,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, hot, () => read(cur));
   hot.on("pointermove.cut", (e: PointerEvent) => { const t = Math.max(dom[0], Math.min(dom[1], x.invert(d3.pointer(e)[0]))); if (Math.floor(t / step) !== Math.floor(cur / step)) ctx.sound.tick(); cur = t; setCut(t); ctx.detail(read(t)); });
   bind(ctx, path, (s) => ({ label: `${s.yr}`, value: `median country ${f(d3.median(s.v)!)}`, note: `${s.n} countries; ${Math.round(s.below(cut0) * 100)}% under ${f(cut0)}` }), (s) => s.i * 3);
-  ctx.play(series.length, (i) => { path.style("opacity", (s) => (s.i === i ? 1 : 0.2)); const s = series[i]; ctx.detail({ label: `${s.yr}`, value: `${Math.round(s.below(cut0) * 100)}% of countries under ${f(cut0)}`, note: `median country ${f(d3.median(s.v)!)}` }); }, years.map(String));
   ctx.onEnter(() => {
     path.each(function (_s, i) { const n = this as SVGPathElement, len = n.getTotalLength();
       d3.select(n).attr("stroke-dasharray", `${len} ${len}`).attr("stroke-dashoffset", len).transition().delay(i * 350).duration(dur(ctx, 1200)).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0).on("end", () => d3.select(n).attr("stroke-dasharray", null)).on("start", () => ctx.sound.whoosh()); });

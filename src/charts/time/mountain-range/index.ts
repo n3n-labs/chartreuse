@@ -53,7 +53,6 @@ const render: ChartRender = (ctx) => {
   const hit = g.append("g").selectAll("rect").data(d).join("rect").attr("x", (r) => x(r.year) - (x(1) - x(0)) / 2).attr("width", x(1) - x(0) + 0.5).attr("y", top).attr("height", base - top).style("fill", "transparent");
   bind(ctx, hit, (r) => ({ label: String(r.year), value: f(r.sunspots), note: peaks.includes(r) ? "a summit: the highest within five years either side" : undefined }), (r) => Math.round((r.sunspots / (dom[1] || 1)) * 6));
   hit.on("pointerenter.hair", (_e, r) => hair.attr("x1", x(r.year)).attr("x2", x(r.year)).style("opacity", 0.6)).on("pointerleave.hair", () => hair.style("opacity", 0));
-  ctx.play(peaks.length, (i) => { const p = peaks[i]; hair.attr("x1", x(p.year)).attr("x2", x(p.year)).style("opacity", 0.8); F.style("opacity", (q) => (q === p ? 1 : 0.35)); ctx.detail({ label: `Summit ${i + 1} of ${peaks.length}: ${p.year}`, value: f(p.sunspots) }); }, peaks.map((p) => String(p.year)));
   ctx.button("Hear the summits", () => ctx.sound.play(peaks.map((p) => p.sunspots)));
   // the range is revealed west to east, like dawn crossing the skyline
   ctx.onEnter(() => {

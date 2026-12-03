@@ -52,7 +52,7 @@ export function ChartFrame({ meta, compact = false, eager = false }: { meta: Cha
   return (
     <article ref={host} className={compact ? "cr-card" : "cr-frame"} data-family={meta.family}>
       <header className="cr-head">
-        <div className="cr-eyebrow"><span className="cr-dot" data-f={meta.family} />{compact ? <Link to={`/charts/${meta.id}`} className="cr-name">{meta.name}</Link> : <span className="cr-name">{meta.name}</span>}<span className="cr-fam">{famName(meta.family)}</span>{meta.tier === "pro" && <Link to="/pricing" className="cr-pro" title="Included in Pro">Pro</Link>}{meta.mobile && <MobileLabel meta={meta} />}</div>
+        <div className="cr-eyebrow"><span className="cr-dot" data-f={meta.family} />{compact ? <Link to={`/charts/${meta.id}`} className="cr-name">{meta.name}</Link> : <span className="cr-name">{meta.name}</span>}<span className="cr-fam">{famName(meta.family)}</span>{meta.tier === "pro" && <Link to="/pricing" className="cr-pro" title="Included in Pro">Pro</Link>}{meta.mobile && <MobileLabel meta={meta} />}{!!meta.interactive?.length && <span className="cr-int" title={`Interactive: ${meta.interactive.join(", ")}`}>Interactive</span>}</div>
         <h3 className="cr-title">{meta.title}</h3>
         <p className="cr-sub">{meta.howToRead}</p>
       </header>
