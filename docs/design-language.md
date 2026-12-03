@@ -74,6 +74,6 @@ The rules every Chartreuse theme keeps, for people and for agents. A theme chang
 ## Themes
 
 - A theme is one CSS file of tokens for dark and light (format: `docs/theme-format.md`). Load it after `chartreuse.css`.
-- Ready-made: iroshizuku (the default, Soft), ink (black and white), newsprint, mono, neon, sorbet, blueprint. `npx chartreuse theme --preset <name> [--tone bold] [--paper cream] [--pattern page-dots]` writes one.
+- Ready-made: iroshizuku (the default, Soft), ink (black and white), newsprint, mono, neon, nebula (glow and depth), sorbet, blueprint. `npx chartreuse theme --preset <name> [--tone bold] [--paper cream] [--pattern page-dots]` writes one.
 - Pro builds your own from 1 to 3 brand colours: `npx chartreuse theme --from "#hex,#hex" --name brand`. It makes both tones, moves the inks until every check above passes in dark and light on every paper, and prints the checks.
 - On the page: `data-tone="soft|bold"`, `data-paper="warm|cream|frost|steel"`, `data-pattern="none|page-dots|card-dots|graph"` and `data-theme="dark|light"` on `<html>`.

@@ -27,6 +27,10 @@
       "url": "/themes/neon.css"
     },
     {
+      "name": "nebula",
+      "url": "/themes/nebula.css"
+    },
+    {
       "name": "sorbet",
       "url": "/themes/sorbet.css"
     },

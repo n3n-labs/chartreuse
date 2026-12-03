@@ -15,7 +15,7 @@ Every key is optional: a missing key takes its default, so a look file usually h
 ```jsonc
 {
   "v": 1,
-  "theme": "iroshizuku",        // a ready-made theme (iroshizuku, ink, newsprint, mono, neon, sorbet, blueprint) or chartreuse/themes/<name>.css
+  "theme": "iroshizuku",        // a ready-made theme (iroshizuku, ink, newsprint, mono, neon, nebula, sorbet, blueprint) or chartreuse/themes/<name>.css
   "tone": "soft",               // soft | bold
   "paper": "warm",              // warm | cream | frost | steel | own (the theme's own)
   "pattern": "none",            // none | page-dots | card-dots | graph (page-dots go on the card in a video)

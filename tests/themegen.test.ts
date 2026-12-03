@@ -158,3 +158,32 @@ test("every preset: highlighters keep text >= 4.5:1, fonts follow the tone unles
   }
   assert.equal(ENCODING_TOKENS.length, 12);
 });
+
+// ---------- depth effects (nebula) ----------
+import { parseFx, fxFilter, fxDefs, FX_MAX } from "../src/lib/lines.ts";
+
+test("depth effects: only nebula sets --fx-*, it passes every check, and the core applies them only while set", () => {
+  for (const f of readdirSync(root + "src/themes").filter((f) => f.endsWith(".css") && f !== "papers.css"))
+    assert.equal(/--fx-(glow|gradient|shadow|panel):/.test(read("src/themes/" + f)), f === "nebula.css", f);
+  const t = parseThemeCss(read("src/themes/nebula.css"));
+  assert.deepEqual(hard(checkTheme(t)), []);
+  const d = t.soft.dark as Record<string, string>, l = t.soft.light as Record<string, string>;
+  const fx = parseFx((k) => d[k.slice(2)] || ""), lfx = parseFx((k) => l[k.slice(2)] || "");
+  assert.ok(fx.glow && fx.gradient && fx.shadow && lfx.glow && lfx.gradient && lfx.shadow);
+  assert.equal(fx.gradient![1], 0, "dark fills never deepen below their checked contrast");
+  const on = { pattern: new Set<string>(), dash: new Set<string>(), fx }, off = { pattern: new Set<string>(), dash: new Set<string>() };
+  assert.equal(want("fill", false, "2", on), "url(#cr-grad-2)");
+  assert.equal(want("fill", false, "2", off), "var(--c2)");
+  assert.equal(want("fill", true, "2", on), "var(--c2-line, var(--c2))"); // small dots: line shade, no gradient
+  assert.equal(fxFilter("rect", false, true, false, fx, false, false), "lift");
+  assert.equal(fxFilter("circle", true, true, false, fx, false, false), "glow");
+  assert.equal(fxFilter("path", false, false, true, fx, false, false), "glow");
+  assert.equal(fxFilter("line", true, false, true, fx, false, false), "");   // a flat line would vanish under a filter
+  assert.equal(fxFilter("rect", false, true, false, fx, true, false), "");   // reduced motion: no filters
+  assert.equal(fxFilter("rect", false, true, false, fx, false, true), "");   // dense charts: no filters
+  assert.equal(fxFilter("rect", false, true, false, undefined, false, false), "");
+  assert.ok(FX_MAX >= 300 && FX_MAX <= 500);
+  const defs = fxDefs(fx);
+  for (const id of ["cr-grad-1", "cr-grad-6", "cr-lift", "cr-glow"]) assert.ok(defs.includes(`id="${id}"`), id);
+  assert.equal(fxDefs(undefined), "");
+});

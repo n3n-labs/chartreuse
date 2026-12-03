@@ -36,9 +36,15 @@ export const TONE_TOKENS = ["c1", "c2", "c3", "c4", "c5", "c6", "c1-line", "c2-l
 export const ENCODING_TOKENS = ["c1-pattern", "c2-pattern", "c3-pattern", "c4-pattern", "c5-pattern", "c6-pattern", "c1-dash", "c2-dash", "c3-dash", "c4-dash", "c5-dash", "c6-dash"]         ;
 /** Translucent highlighter per ink (#rrggbbaa), for annotations. */
 export const HIGHLIGHT_TOKENS = ["c1-highlight", "c2-highlight", "c3-highlight", "c4-highlight", "c5-highlight", "c6-highlight"]         ;
+/** Optional depth effects (docs/theme-format.md), per mode, honoured by the core (src/lib/lines.ts) only while set:
+ *  --fx-glow "<blur px> <opacity>" on lines and small dots; --fx-gradient "<top lift> <base depth> <highlight opacity>"
+ *  on big fills (vertical gradient from the ink, 1px top highlight on bars); --fx-shadow "<dy> <blur> <opacity>" under bars;
+ *  --fx-panel a box-shadow list for cards (src/theme.css). */
+export const FX_TOKENS = ["fx-glow", "fx-gradient", "fx-shadow", "fx-panel"]         ;
+                                                                     
 export const FONT_TOKENS = ["f-display", "f-body", "f-mono", "f-hand"]         ;
                                                                                                                                                                       
-                                                                                                  
+                                                                                                                               
                                                           
                                                                        
                             
@@ -49,6 +55,7 @@ export const FONT_TOKENS = ["f-display", "f-body", "f-mono", "f-hand"]         ;
                                                                                                                        
                                                                                                                 
                                                                     
+                                                                                                      
   
                                                                                                                                                         
                                                                                                                                   
@@ -368,7 +375,7 @@ export function makeTheme(o              )        {
     Object.assign(m, { grain: mode === "dark" ? ".07" : ".045", r: `${o.radius ?? 18}px` });
   }
   const set = (tone      , mode      , fills        )         => {
-    const t = { ...base[mode], ...fontTokens(tone, fonts), tone }                          ;
+    const t = { ...base[mode], ...fontTokens(tone, fonts), tone, ...(o.fx?.[mode] || {}) }                          ;
     fills.forEach((p, i) => { t[`c${i + 1}`] = p.hex; t[`c${i + 1}-line`] = bold[mode][i].hex; }); // lines are always Bold's inks
     return { ...t, ...highlights(t                     , mode) }                     ;
   };
@@ -394,11 +401,12 @@ export function themeCss(th                                                     
   const tone       = th.tone === "bold" ? "bold" : "soft", other       = tone === "soft" ? "bold" : "soft";
   const d = th[tone].dark, l = th[tone].light, od = th[other].dark, ol = th[other].light;
   const hl = (t        ) => (has(t, HIGHLIGHT_TOKENS) ? [decl(t, HIGHLIGHT_TOKENS)] : []);
-  const light = [...BASE_ORDER.map((ks) => decl(l, ks)), ...hl(l), "color-scheme: light;"];
+  const fx = (t        ) => (has(t, FX_TOKENS) ? [decl(t, FX_TOKENS)] : []);
+  const light = [...BASE_ORDER.map((ks) => decl(l, ks)), ...hl(l), ...fx(l), "color-scheme: light;"];
   const tl = (t        ) => [decl(t, ["c1", "c2", "c3", "c4", "c5", "c6"]), decl(t, ["c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line"]), ...hl(t), decl(t, [...FONT_TOKENS, "tone"])];
   const encoded = has(d, ENCODING_TOKENS);
-  return [...(th.imports || []), `/* ${th.comment || `chartreuse theme: ${th.name}`} */`, `/* tone: ${tone} by default; data-tone="${other}" on <html> switches to ${other}. Lines and small dots use --cN-line.${encoded ? " Fills with --cN-pattern and lines with --cN-dash get them from the core (src/lib/lines.ts)." : ""} */`,
-    ...block(":root", [...BASE_ORDER.map((ks) => decl(d, ks)), ...hl(d), ...(encoded ? [decl(d, ENCODING_TOKENS)] : []), decl(d, FONT_TOKENS), `--r: ${d.r}; color-scheme: dark;`]),
+  return [...(th.imports || []), `/* ${th.comment || `chartreuse theme: ${th.name}`} */`, `/* tone: ${tone} by default; data-tone="${other}" on <html> switches to ${other}. Lines and small dots use --cN-line.${encoded ? " Fills with --cN-pattern and lines with --cN-dash get them from the core (src/lib/lines.ts)." : ""}${has(d, FX_TOKENS) ? " Depth effects (--fx-*) come from the core (src/lib/lines.ts) and src/theme.css." : ""} */`,
+    ...block(":root", [...BASE_ORDER.map((ks) => decl(d, ks)), ...hl(d), ...(encoded ? [decl(d, ENCODING_TOKENS)] : []), ...fx(d), decl(d, FONT_TOKENS), `--r: ${d.r}; color-scheme: dark;`]),
     ...block(':root:not([data-theme="dark"])', light, true),
     ...block(':root[data-theme="light"]', light),
     ...block(`:root[data-tone="${other}"]`, tl(od)),
