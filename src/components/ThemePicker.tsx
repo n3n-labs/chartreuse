@@ -28,8 +28,8 @@ export function ThemePicker({ themes = true }: { themes?: boolean }) {
 }
 
 // A dropdown whose options can carry a swatch: a button, then a listbox under it (arrow keys, Enter, Escape, click outside).
-type Opt = { value: string; label: string; swatch?: React.ReactNode };
-function Drop({ label, value, options, onPick }: { label: string; value: string; options: Opt[]; onPick: (v: string) => void }) {
+export type Opt = { value: string; label: string; swatch?: React.ReactNode; hint?: string };
+export function Drop({ label, value, options, onPick }: { label: string; value: string; options: Opt[]; onPick: (v: string) => void }) {
   const [open, setOpen] = useState(false), [at, setAt] = useState(0), [right, setRight] = useState(false);
   const box = useRef<HTMLDivElement>(null), list = useRef<HTMLUListElement>(null), id = useId();
   const cur = options.find((o) => o.value === value) ?? options[0];
@@ -57,20 +57,22 @@ function Drop({ label, value, options, onPick }: { label: string; value: string;
       </button>
       {open && <ul ref={list} className="cr-drop-m" data-right={right} role="listbox" tabIndex={-1} aria-label={label} aria-activedescendant={`${id}-${at}`} onKeyDown={key}>
         {options.map((o, i) => <li key={o.value} id={`${id}-${i}`} role="option" aria-selected={o.value === value} data-at={i === at}
-          onPointerEnter={() => setAt(i)} onClick={() => pick(o)}>{o.swatch}<span>{o.label}</span></li>)}
+          onPointerEnter={() => setAt(i)} onClick={() => pick(o)}>{o.swatch}<span>{o.label}{o.hint && <small className="cr-drop-h">{o.hint}</small>}</span></li>)}
       </ul>}
     </div>
   );
 }
 
 // The look in one row, for the chart grid: a Theme dropdown with ink swatches, a Soft|Bold toggle, a Paper dropdown with
-// colour squares and a Pattern dropdown. It wraps onto a second line on a phone.
-export function LookBar() {
+// colour squares and a Pattern dropdown. It wraps onto a second line on a phone. `lead`: controls drawn first in the same row
+// (the /charts Type and Aspect ratio filters).
+export function LookBar({ lead }: { lead?: React.ReactNode } = {}) {
   const [look, setLook] = useLook(); const mode = useDark() ? "dark" : "light";
   const sw = (p: string) => <span className="cr-sw" aria-hidden="true">{inksOf(p, look.tone, mode).map((c, i) => <i key={i} style={swatchBg(c, patternsOf(p)[i])} />)}</span>;
   const paper = (bg: string) => <span className="cr-paper" aria-hidden="true" style={{ background: bg }} />;
   return (
-    <div className="cr-lookbar" role="group" aria-label="Look of every chart">
+    <div className="cr-lookbar" role="group" aria-label={lead ? "Filters and look" : "Look of every chart"}>
+      {lead}
       <Drop label="Theme" value={look.preset} onPick={(v) => setLook({ preset: v })} options={PRESETS.map((p) => ({ value: p, label: p[0].toUpperCase() + p.slice(1), swatch: sw(p) }))} />
       <div className="cr-seg" role="group" aria-label="Tone">
         {(["soft", "bold"] as Tone[]).map((t) => <button key={t} type="button" aria-pressed={look.tone === t} onClick={() => { if (look.tone !== t) { setLook({ tone: t }); sound.chime(); } }}>{t === "soft" ? "Soft" : "Bold"}</button>)}

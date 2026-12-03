@@ -6,7 +6,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { search } from "../src/lib/search.ts";
+import { suggest } from "../src/lib/search.ts";
 import type { ChartMeta } from "../src/lib/types.ts";
 import { profile } from "./profile.ts";
 import { SITE, catalog, manifest, chartMarkdown, exampleData, registryItem } from "./source.ts";
@@ -33,10 +33,7 @@ server.tool("suggest_charts", "Rank charts for what you want to show, in plain w
     ratio: z.enum(["16:9", "1:1", "4:5", "9:16"]).optional().describe("only charts that pass at this video or image format, e.g. 9:16 for reels") },
   async ({ need, data_sample, limit = 6, verbose = false, mobile_only = false, ratio }) => {
     const all = await allManifests();
-    const prof = data_sample ? profile(data_sample) : null;
-    const q = [need, ...(prof?.cues ?? [])].join(" ");
-    let hits = search(q, all);
-    if (prof) hits = hits.map((h) => ({ ...h, score: h.score + (prof.families.includes(h.meta.family) ? 4 : 0) })).sort((a, b) => b.score - a.score);
+    let { hits, profile: prof } = suggest(need, data_sample, all);
     if (mobile_only) hits = hits.filter((h) => h.meta.mobile === "works" || h.meta.mobile === "adapts");
     if (ratio) hits = hits.filter((h) => h.meta.ratios?.includes(ratio));
     const top = hits.slice(0, limit);
