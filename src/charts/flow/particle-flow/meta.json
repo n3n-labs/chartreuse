@@ -20,6 +20,7 @@
   "interactions": ["hover or tap a dot, a route or a legend entry to light that route", "Play steps through the six routes", "the button pauses or restarts the flow"],
   "motion": "The dots pop in, then drift slowly and steadily along their routes, changing colour where sunlight becomes heat. Reduced motion shows one still moment.",
   "sound": "A whoosh as the flow starts; a pop on hover; a tick per route while playing.",
+  "annotations": [{"type": "callout", "at": "Reflected by clouds, haze and ice", "text": "{label}: {value}"}, {"type": "underline", "words": "29", "in": "title"}],
   "tags": ["particles", "states", "energy", "climate", "Earth", "sunlight", "physics", "flow"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Climate and Earth's Energy Budget", "publisher": "NASA Earth Observatory", "url": "https://earthobservatory.nasa.gov/features/EnergyBalance", "license": "Public domain (NASA)", "retrieved": "2026-12-01" },

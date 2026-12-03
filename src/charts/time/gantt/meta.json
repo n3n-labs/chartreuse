@@ -22,6 +22,7 @@
   "interactions": ["hover or tap a bar to read its dates, length and peak", "Play steps through the episodes in order"],
   "motion": "Bars grow from their start month, one episode after another down the page.",
   "sound": "A pop on hover, higher for El Niño than La Niña; a tick per episode while playing.",
+  "annotations": [{"type": "underline", "words": "about half", "in": "title"}],
   "tags": ["gantt", "time ranges", "durations", "climate", "El Niño", "ocean"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Oceanic Niño Index (ONI), 3-month running mean of ERSST.v5 Niño 3.4 anomalies", "publisher": "NOAA Climate Prediction Center", "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php", "license": "Public domain (NOAA data)", "retrieved": "2026-12-01" },

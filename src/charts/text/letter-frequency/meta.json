@@ -18,6 +18,7 @@
   "interactions": ["hover or tap a bar to read the share and count", "sort a to z or by how common each letter is in Pride and Prejudice", "Play spells through the alphabet, sounding both shares"],
   "motion": "The bars grow letter by letter; then the missing e is called out.",
   "sound": "A chime when the missing e is called out; a whoosh on re-sort; two notes per letter while playing.",
+  "annotations": [{"type": "underline", "words": "four times", "in": "title"}],
   "tags": ["letters", "alphabet", "text", "frequency", "lipogram", "constrained writing", "literature", "cryptography"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Gadsby by Ernest Vincent Wright (eBook #47342); Pride and Prejudice by Jane Austen (eBook #1342)", "publisher": "Project Gutenberg", "url": "https://www.gutenberg.org/ebooks/47342", "license": "Public domain", "retrieved": "2026-12-01" },

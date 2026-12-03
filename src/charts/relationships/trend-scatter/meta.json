@@ -18,6 +18,7 @@
   "interactions": ["hover or tap a dot to read its gap to the trend", "Show gaps to the trend draws every residual", "Play visits the four furthest above and below"],
   "motion": "Dots fade in, then the trend line draws from left to right and the r value appears.",
   "sound": "A chime when r appears; pops on hover, higher above the trend and lower below it.",
+  "annotations": [{"type": "callout", "at": "Mongolia", "text": "{label}: {value} a person"}, {"type": "underline", "words": "Mongolia far above", "in": "title"}],
   "tags": ["trend line", "regression", "correlation", "r value", "residuals", "food", "meat", "income"],
   "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Meat supply per person; GDP per capita, PPP", "publisher": "Our World in Data (FAO Food Balances; World Bank)", "url": "https://ourworldindata.org/grapher/meat-supply-per-person", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

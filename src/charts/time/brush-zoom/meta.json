@@ -19,6 +19,7 @@
   "interactions": ["drag across the strip to zoom; drag the window to pan", "presets jump to all years, 2012, or the last 12 months", "hover the main chart to read any day", "Play steps through the years one at a time"],
   "motion": "The view opens on the whole record, then the window glides in to the last ten years.",
   "sound": "A whoosh when a zoom settles; a soft tick while reading days.",
+  "annotations": [{"type": "underline", "words": "September 2012", "in": "title"}],
   "tags": ["zoom", "brush", "focus and context", "climate", "Arctic", "sea ice", "daily"],
   "mobile": "desktop", "mobileNote": "6 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Sea Ice Index, version 4 (G02135), daily Northern Hemisphere extent", "publisher": "National Snow and Ice Data Center (NSIDC), with NOAA", "url": "https://nsidc.org/data/g02135/versions/4", "license": "Free to use with citation (NSIDC data policy)", "retrieved": "2026-12-01" },

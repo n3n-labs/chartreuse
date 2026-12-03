@@ -57,6 +57,7 @@
   ],
   "motion": "Small quakes pop in first; the giant lands last.",
   "sound": "A pop on hover, pitched by magnitude; a whoosh when the sizing changes.",
+  "annotations": [{"type": "underline", "words": "85%", "in": "title"}],
   "tags": [
     "bubble map",
     "proportional symbols",

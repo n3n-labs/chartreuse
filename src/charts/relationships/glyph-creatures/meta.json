@@ -21,6 +21,7 @@
   "interactions": ["hover or tap a creature to read its numbers; it wiggles", "Play visits each world from the Sun outwards"],
   "motion": "The creatures hop in one by one from Mercury outwards and their fur fluffs up; now and then one quietly blinks.",
   "sound": "A pop as each creature lands and on hover, pitched by its order from the Sun.",
+  "annotations": [{"type": "callout", "at": "Saturn", "text": "{label}: {value}"}, {"type": "underline", "words": "274 moons", "in": "title"}],
   "tags": ["glyphs", "multivariate", "data art", "space", "planets", "playful", "isotype"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Planetary Fact Sheet (metric)", "publisher": "NASA Space Science Data Coordinated Archive", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },

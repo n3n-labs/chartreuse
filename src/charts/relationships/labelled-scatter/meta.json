@@ -19,6 +19,7 @@
   "interactions": ["hover or tap a dot or a name to read both heights and the gap", "Play steps from the tallest country to the shortest"],
   "motion": "Dots pop in one by one and their names fade in after; leader lines appear last, only where a name had to move away from its dot.",
   "sound": "A chime once every name is placed; a pop on hover pitched by the size of the gap.",
+  "annotations": [{"type": "callout", "at": "Netherlands", "text": "{label}: {value}"}, {"type": "underline", "words": "tallest", "in": "title"}],
   "tags": ["labelled scatter", "label placement", "annotation", "collision avoidance", "height", "people", "health"],
   "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Average height of men; average height of women", "publisher": "Our World in Data (NCD Risk Factor Collaboration, NCD-RisC)", "url": "https://ourworldindata.org/grapher/average-height-of-men", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

@@ -19,6 +19,7 @@
   "interactions": ["hover or tap a ring to read tonnes and share of the world", "Play steps from the biggest grower to the smallest"],
   "motion": "Every bar sweeps round from twelve o'clock, outermost first, like a dial filling.",
   "sound": "A whoosh as the rings sweep; a pop pitched by rank on hover; a tick per step while playing.",
+  "annotations": [{"type": "callout", "at": "Brazil", "text": "{label}: {value}"}, {"type": "underline", "words": "almost half", "in": "title"}],
   "tags": ["radial bar", "circular bar", "ring chart", "ranking", "coffee", "food", "agriculture"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Coffee bean production (FAO, FAOSTAT Production)", "publisher": "Our World in Data", "url": "https://ourworldindata.org/grapher/coffee-bean-production", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

@@ -18,6 +18,7 @@
   "interactions": ["hover or tap a word to read the phrase so far and its count", "Play walks the twelve main branches, reading each one aloud"],
   "motion": "The branches grow out from the root word, one level at a time, and the words fade in at their tips.",
   "sound": "A pop as each main branch appears; Play speaks each branch's opening words.",
+  "annotations": [{"type": "underline", "words": "don't", "in": "title"}],
   "tags": ["text", "language", "phrases", "concordance", "books", "literature", "Alice in Wonderland"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Alice's Adventures in Wonderland by Lewis Carroll (eBook #11)", "publisher": "Project Gutenberg", "url": "https://www.gutenberg.org/ebooks/11", "license": "Public domain in the USA (Project Gutenberg License)", "retrieved": "2026-12-01" },

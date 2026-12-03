@@ -35,6 +35,7 @@
   ],
   "motion": "Squares unfold from the shared corner, smallest first.",
   "sound": "A tick as each square unfolds; a pop on hover.",
+  "annotations": [{"type": "underline", "words": "87%", "in": "title"}],
   "tags": [
     "proportional squares",
     "area",

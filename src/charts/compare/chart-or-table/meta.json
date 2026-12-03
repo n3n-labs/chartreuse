@@ -19,6 +19,7 @@
   "interactions": ["Chart and Table switch the view", "Sort by golds or by total reorders both views", "hover or tap a segment or a row to read it"],
   "motion": "Bars grow from the left; switching view slides one out and the other in, and a re-sort moves each row to its new place.",
   "sound": "A chime on switching, a whoosh on re-sorting, a pop on hover.",
+  "annotations": [{"type": "underline", "words": "35 more medals", "in": "title"}],
   "tags": ["table", "accessible", "toggle", "stacked bars", "olympics", "sport", "medals"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "2024 Summer Olympics medal table", "publisher": "Wikipedia (from the International Olympic Committee's official medal table)", "url": "https://en.wikipedia.org/wiki/2024_Summer_Olympics_medal_table", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" }

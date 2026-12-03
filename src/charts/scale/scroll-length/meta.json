@@ -17,6 +17,7 @@
   "interactions": ["scroll the window to travel; the bar at the top reads your distance", "Next planet jumps to the next body", "hover or tap a body to read its distance and size", "Play flies to each body in turn"],
   "motion": "Nothing moves on its own except a short nudge on the scroll hint; the reader's scroll is the motion. Jumps glide smoothly, unless reduced motion is on.",
   "sound": "A soft pop each time you pass a planet; a whoosh on a jump; a tick per step while playing.",
+  "annotations": [{"type": "underline", "words": "23,600 pixels", "in": "title"}],
   "tags": ["scroll", "scrollytelling", "true scale", "distance", "solar system", "planets", "space", "emptiness"],
   "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
   "source": { "title": "Planetary Fact Sheet and Sun Fact Sheet", "publisher": "NASA Space Science Data Coordinated Archive (NSSDCA)", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "license": "US Government work, public domain", "retrieved": "2026-12-01" },

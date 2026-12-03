@@ -56,7 +56,9 @@ export type ChartMeta = {
   mobile?: MobileFit; mobileNote?: string; mobileChecked?: string; ratios?: Ratio[]; bestRatio?: Ratio;
   hints?: Record<string, number | string>; // optional design constants tied to the data (a reference line's value); charts skip them when absent
   physics?: import("./look").PhysicsKey[]; // physics charts: the settings it reads with ctx.physics (gravity, restitution, friction, drag, size, count, seed)
-  annotations?: { kind: "underline" | "highlight" | "badge" | "arrow" | "callout" | "eyebrow"; on: string }[]; // what the chart marks with ctx.note, for agents
+  // what the chart marks with ctx.note (entries with `kind`, for agents), and its add-ons (entries with `type`, drawn by the frame,
+  // src/lib/addons.ts): one callout at the key data point, one coloured underline under the title's key word
+  annotations?: ({ kind: "underline" | "highlight" | "badge" | "arrow" | "callout" | "eyebrow"; on: string } | import("./addons").Addon)[];
 };
 
 export type Detail = { label: string; value: string; note?: string } | null;
@@ -82,7 +84,10 @@ export type Ctx = {
   controls: HTMLElement;         // a row under the chart for the chart's own toggles (use ctx.button)
   button: (label: string, onClick: (b: HTMLButtonElement) => void, pressed?: boolean) => HTMLButtonElement;
   onEnter: (fn: () => void) => void; // run once when the chart scrolls into view (resting frame is drawn first)
-  note: import("./annotate").Annotate; // underline, highlight, badge, arrow, callout, eyebrow (src/lib/annotate.ts)
+  note: import("./annotate").Annotate;
+  // where a data key's point is, in the chart's svg units, for add-on callouts (meta.annotations, a look's addons); charts that
+  // bind() their marks need not call it: the marks are searched by label, then by value, then by row index
+  anchor: (fn: import("./addons").AnchorFn) => void; // underline, highlight, badge, arrow, callout, eyebrow (src/lib/annotate.ts)
   // physics charts: the look's physics settings for the keys in meta.physics, the chart's own `defaults` for the rest
   // (gravity, size, count are multipliers, 1 = as drawn; rand is seeded by `seed`, so the same seed gives the same drop)
   physics: (defaults?: import("./look").PhysicsDefaults) => import("./look").PhysicsValues;

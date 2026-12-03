@@ -46,6 +46,7 @@
   ],
   "motion": "Ink soaks into the map greenest grids first, as if poured from the top band down.",
   "sound": "A soft pop on hover, pitched by band; a whoosh as the ink lands.",
+  "annotations": [{"type": "underline", "words": "Twenty countries", "in": "title"}],
   "tags": [
     "choropleth",
     "world map",

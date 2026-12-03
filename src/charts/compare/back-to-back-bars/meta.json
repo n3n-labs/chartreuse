@@ -19,6 +19,7 @@
   "interactions": ["hover or tap a row to read both sides and its share of everyone", "the country chips switch the pyramid", "Play climbs from the youngest to the oldest"],
   "motion": "Bars grow out from the spine, youngest first; switching country reshapes the pyramid in place.",
   "sound": "A whoosh when the country changes; a pop pitched by age on hover; a tick per step while playing.",
+  "annotations": [{"type": "underline", "words": "three times", "in": "title"}],
   "tags": ["population pyramid", "back to back", "butterfly chart", "mirror", "age", "population", "demography"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "World Development Indicators: population by five-year age group and sex (SP.POP.xxxx.MA.5Y, SP.POP.xxxx.FE.5Y) and total population by sex", "publisher": "World Bank (from UN World Population Prospects)", "url": "https://data.worldbank.org/indicator/SP.POP.0004.FE.5Y", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

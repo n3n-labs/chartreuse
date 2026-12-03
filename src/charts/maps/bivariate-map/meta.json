@@ -47,6 +47,7 @@
   ],
   "motion": "The income ink lands first, then the carbon ink mixes in.",
   "sound": "A chime as the second ink mixes in; a pop on hover, pitched by cell.",
+  "annotations": [{"type": "underline", "words": "No low-income country", "in": "title"}],
   "tags": [
     "bivariate",
     "choropleth",

@@ -40,6 +40,7 @@
   ],
   "motion": "Quakes land on the map, then the strip's bars grow out from the map edge.",
   "sound": "The bands are played as notes from south to north as the bars grow; a pop on hover.",
+  "annotations": [{"type": "underline", "words": "50–55°N", "in": "title"}],
   "tags": [
     "latitude",
     "marginal histogram",

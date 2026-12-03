@@ -60,6 +60,7 @@
   ],
   "motion": "On arrival the fleet fills year by year from 2015, dots bouncing into place.",
   "sound": "A tick for each year while playing; a pop on hover.",
+  "annotations": [{"type": "callout", "at": "China, 2025", "text": "China: {value}"}, {"type": "underline", "words": "the rest of the world combined", "in": "title"}],
   "tags": [
     "unit dots",
     "magnitude",

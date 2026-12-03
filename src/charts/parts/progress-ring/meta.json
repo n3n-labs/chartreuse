@@ -16,6 +16,7 @@
   "interactions": ["hover or tap a year's bar to read it; tap to turn the ring to that year", "Play steps through the years and the ring follows"],
   "motion": "The ring sweeps from empty to the latest share while the number counts up; year bars rise in a row beside it.",
   "sound": "A chime when the ring lands; a tick per year while playing; a pop on hover.",
+  "annotations": [{"type": "underline", "words": "three in four", "in": "title"}],
   "tags": ["progress", "ring", "radial", "kpi", "single share", "internet", "technology", "gauge"],
   "hints": { "headline": ["Almost three in four people", "now use the internet"], "caption": "of people online" },
   "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",

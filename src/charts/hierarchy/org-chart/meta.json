@@ -19,6 +19,7 @@
   "interactions": ["hover or tap a box to read its full name and count", "Play steps through the agencies, busiest first"],
   "motion": "The connectors draw down from the department, then each agency's box drops out of it into place and its bar fills.",
   "sound": "A pop as each box lands, rising with the order; a pop on hover.",
+  "annotations": [{"type": "underline", "words": "four in five", "in": "title"}],
   "tags": ["org chart", "organisation", "tree", "boxes", "government", "hierarchy", "weather", "noaa"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Federal Register API: agencies and documents search (publication year 2025)", "publisher": "Office of the Federal Register, US National Archives", "url": "https://www.federalregister.gov/developers/documentation/api/v1", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },

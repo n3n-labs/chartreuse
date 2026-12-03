@@ -40,6 +40,7 @@
   ],
   "motion": "Worlds inflate one by one from the shared ground point, smallest first.",
   "sound": "A rising pop as each world appears; a pop on hover.",
+  "annotations": [{"type": "underline", "words": "eleven times", "in": "title"}],
   "tags": [
     "proportional circles",
     "nested circles",

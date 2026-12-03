@@ -21,6 +21,7 @@
   "interactions": ["hover or tap a dot to read it and ring the same country in every panel", "Play follows six countries through the matrix"],
   "motion": "The panels fade in one after another, top left to bottom right.",
   "sound": "A whoosh as the panels appear; a pop on hover pitched by row.",
+  "annotations": [{"type": "underline", "words": "$15,000", "in": "title"}],
   "tags": ["splom", "scatter plot matrix", "pairs plot", "many measures", "linked highlighting", "development", "electricity"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "World Development Indicators (NY.GDP.PCAP.PP.KD, EG.ELC.ACCS.ZS, IT.NET.USER.ZS, SP.DYN.LE00.IN, SP.DYN.TFRT.IN)", "publisher": "World Bank", "url": "https://data.worldbank.org/indicator", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

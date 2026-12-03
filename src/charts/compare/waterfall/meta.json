@@ -17,6 +17,7 @@
   "interactions": ["hover or tap a block to read its change and share of the world's growth", "Play builds the waterfall one step at a time"],
   "motion": "The blocks drop in one after another and settle, like bricks stacking from the 2013 total to the 2023 total.",
   "sound": "A tick as each block lands; a chime for the final total; a pop on hover.",
+  "annotations": [{"type": "callout", "at": "Asia", "text": "{label}: {value}"}, {"type": "underline", "words": "nine in ten", "in": "title"}],
   "tags": ["waterfall", "bridge chart", "build-up", "contribution", "population", "continents"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Population (UN World Population Prospects 2024)", "publisher": "Our World in Data", "url": "https://ourworldindata.org/grapher/population", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

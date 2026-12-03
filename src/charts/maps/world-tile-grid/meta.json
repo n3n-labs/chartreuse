@@ -56,6 +56,7 @@
   ],
   "motion": "Each square flies from its country's real position to its seat on the grid.",
   "sound": "A pop on hover, pitched by band; a whoosh as the grid forms.",
+  "annotations": [{"type": "underline", "words": "under 20", "in": "title"}],
   "tags": [
     "tile grid map",
     "tile map",

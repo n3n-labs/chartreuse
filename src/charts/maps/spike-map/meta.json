@@ -55,6 +55,7 @@
   ],
   "motion": "Spikes rise from west to east across the country.",
   "sound": "A pop on hover, higher for growing cities.",
+  "annotations": [{"type": "underline", "words": "Seven in ten", "in": "title"}],
   "tags": [
     "spike map",
     "US cities",

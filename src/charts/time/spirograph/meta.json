@@ -17,6 +17,7 @@
   "interactions": ["hover or tap along a flower to read a month", "Overlay stacks the six flowers on one centre", "Play draws the cycles one by one"],
   "motion": "The pens trace all six flowers at once, month by month, like a spirograph turning.",
   "sound": "Play plays each cycle's sunspot numbers as a short rising and falling melody; a pop on hover.",
+  "annotations": [{"type": "underline", "words": "outshone", "in": "title"}],
   "tags": ["spirograph", "cycles", "data art", "petals", "sun", "sunspots", "space", "generative"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Monthly mean total sunspot number (SN v2.0)", "publisher": "WDC-SILSO, Royal Observatory of Belgium, Brussels", "url": "https://www.sidc.be/SILSO/datafiles", "license": "CC BY-NC 4.0", "retrieved": "2026-12-01" },

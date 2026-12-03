@@ -16,6 +16,7 @@
   "interactions": ["hover or tap a year to read its anomaly", "Play walks through the decades and plays each decade's years as notes"],
   "motion": "The dots fall from the average line to their places, sweeping from 1880 to today, then the notes appear.",
   "sound": "A whoosh as the dots fall; on Play, each decade is played as a short run of notes (warmer years sound higher).",
+  "annotations": [{"type": "callout", "at": "1976", "text": "{label}: {value}"}, {"type": "underline", "words": "after 1976", "in": "title"}],
   "tags": ["deviation", "anomaly", "above and below", "baseline", "climate", "temperature", "global warming"],
   "hints": { "baseline": "1951–1980 average" },
   "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",

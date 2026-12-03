@@ -20,6 +20,7 @@
   "interactions": ["hover or tap a tower to read its height, floors and year; it lifts slightly", "Play lights one tower at a time"],
   "motion": "Blocks drop in layer by layer across all ten towers and wobble briefly as they land, so the city rises and the tallest keeps building after the rest stop.",
   "sound": "A soft plink as each layer lands, rising in pitch; a pop on hover.",
+  "annotations": [{"type": "underline", "words": "in China", "in": "title"}],
   "tags": ["stacked units", "height", "isotype", "cities", "architecture", "skyscrapers"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "List of tallest buildings", "publisher": "Wikipedia (from the Council on Tall Buildings and Urban Habitat)", "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },

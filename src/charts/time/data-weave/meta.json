@@ -17,6 +17,7 @@
   "interactions": ["hover or tap a crossing to read that month", "Play walks through the decades"],
   "motion": "The upright threads are laid on the loom one after another from 1950, as if being woven.",
   "sound": "A pop on hover pitched by temperature, a tick per decade.",
+  "annotations": [{"type": "underline", "words": "No month since 1992", "in": "title"}],
   "tags": ["weave", "textile", "data art", "warming stripes", "climate", "temperature", "generative"],
   "mobile": "desktop", "mobileNote": "11 labels are cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "GISS Surface Temperature Analysis (GISTEMP v4), global land-ocean monthly means", "publisher": "NASA Goddard Institute for Space Studies", "url": "https://data.giss.nasa.gov/gistemp/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },

@@ -45,6 +45,7 @@
   ],
   "motion": "Each year inks in after the one before, like pages turning.",
   "sound": "A tick as each year lands; a pop on hover, pitched by year.",
+  "annotations": [{"type": "underline", "words": "141", "in": "title"}],
   "tags": [
     "small multiples",
     "maps",

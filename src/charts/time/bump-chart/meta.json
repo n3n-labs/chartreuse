@@ -18,6 +18,7 @@
   "interactions": ["hover a line to light it and read its start and end rank", "hover a dot for that year's rank and GDP", "Play steps through the years"],
   "motion": "Lines draw on left to right and the dots pop in as each year is reached.",
   "sound": "A pop pitched by rank on hover; a tick per year while playing.",
+  "annotations": [{"type": "underline", "words": "ninth to second", "in": "title"}],
   "tags": ["bump", "rank", "ranking over time", "economy", "GDP", "overtake"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "GDP (current US$), NY.GDP.MKTP.CD", "publisher": "World Bank, World Development Indicators", "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

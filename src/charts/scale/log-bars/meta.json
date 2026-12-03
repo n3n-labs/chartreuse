@@ -41,6 +41,7 @@
   ],
   "motion": "Bars grow from the left, oldest first; switching to linear squashes all but the newest to nothing.",
   "sound": "The bars are played as rising notes when they grow; a note per system while playing.",
+  "annotations": [{"type": "underline", "words": "25 orders of magnitude", "in": "title"}],
   "tags": [
     "log scale",
     "orders of magnitude",

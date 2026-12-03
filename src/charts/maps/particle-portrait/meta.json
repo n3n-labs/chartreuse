@@ -18,6 +18,7 @@
   "interactions": ["hover or tap a dot to read its country", "Map and Continents regroup the particles", "Play lights one continent at a time"],
   "motion": "The particles drift in from a loose cloud and settle into their countries; switching view sends them flying to their continent's pile and back.",
   "sound": "A whoosh as the particles move, a pop on hover pitched by continent.",
+  "annotations": [{"type": "underline", "words": "three dots in five", "in": "title"}],
   "tags": ["particles", "unit chart", "dot map", "data art", "population", "world", "generative"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Population", "publisher": "Our World in Data (UN World Population Prospects 2024)", "url": "https://ourworldindata.org/grapher/population", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

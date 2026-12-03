@@ -17,6 +17,7 @@
   "interactions": ["hover or tap a territory to read its share", "Play tours the realms from the largest to the smallest"],
   "motion": "Each territory spreads out from its capital in turn, largest first, like a kingdom claiming land.",
   "sound": "A soft pop as each realm claims its land and on hover, pitched by rank; a tick per step while playing.",
+  "annotations": [{"type": "callout", "at": "Coal", "text": "{label}: {value}"}, {"type": "underline", "words": "a third", "in": "title"}],
   "tags": ["fantasy map", "voronoi", "power diagram", "territories", "shares", "energy", "electricity", "playful"],
   "hints": { "realm": "World Electricity" },
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",

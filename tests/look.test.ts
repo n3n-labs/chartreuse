@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { DEFAULT_LOOK, defaultLook, validateLook, encodeLook, decodeLook, lookDiff, lookCss, scaleTextEl, textScale, parseSize, renderFlags, type TextEl } from "../src/lib/look.ts";
+import { DEFAULT_LOOK, defaultLook, validateLook, encodeLook, decodeLook, lookDiff, lookCss, scaleTextEl, textScale, parseSize, renderFlags, addonsOf, type TextEl } from "../src/lib/look.ts";
 import { parseRows, toCsv } from "../src/lib/rows.ts";
 
 test("an empty look is the default; a partial one fills the rest", () => {
@@ -98,4 +98,14 @@ test("pasted rows: CSV typed by the fields, JSON checked, problems named", () =>
   assert.deepEqual(parseRows('[{"region":"A","y1950":1,"y2023":2}]', meta, example).errors, []);
   assert.match(parseRows("", meta, example).errors[0], /Paste rows/);
   assert.equal(toCsv([{ a: 1, b: "x, y" }]), 'a,b\n1,"x, y"\n');
+});
+
+test("look.addons: null keeps the chart's own, a list is checked item by item", () => {
+  assert.equal(validateLook({}).look.addons, null);
+  const ok = [{ type: "callout", at: "2024", text: "{label}: {value}" }, { type: "underline", words: "warmest", in: "title", ink: 1 }];
+  assert.deepEqual(validateLook({ addons: ok }), { look: { ...validateLook({}).look, addons: ok }, errors: [] });
+  const bad = validateLook({ addons: [{ type: "callout", at: "", text: "" }, { type: "underline", words: "x", ink: 9 }, { type: "badge" }] });
+  assert.equal(bad.look.addons, null);
+  assert.equal(bad.errors.length, 4, bad.errors.join("; "));
+  assert.deepEqual(addonsOf([{ kind: "arrow", on: "x" }, ok[0]]), [ok[0]]);
 });

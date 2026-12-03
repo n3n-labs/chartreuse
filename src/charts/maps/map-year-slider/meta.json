@@ -46,6 +46,7 @@
   ],
   "motion": "On arrival the map runs once from 1990 to 2022; the key's bars grow and shrink with each band's count.",
   "sound": "A tick for each year; a pop on hover.",
+  "annotations": [{"type": "underline", "words": "17 to 122", "in": "title"}],
   "tags": [
     "animated map",
     "time slider",

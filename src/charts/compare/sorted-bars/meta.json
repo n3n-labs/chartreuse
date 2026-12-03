@@ -16,6 +16,7 @@
   "interactions": ["hover or tap a bar to read its share against the world average", "Play steps down the ranking"],
   "motion": "Bars grow from the axis one after another, top first, while their labels count up, so the ranking builds in order.",
   "sound": "A soft whoosh as the bars grow; a pop pitched by rank on hover; a tick per step while playing.",
+  "annotations": [{"type": "callout", "at": "Brazil", "text": "{label}: {value}"}, {"type": "underline", "words": "Five G20 countries", "in": "title"}],
   "tags": ["ranking", "bar chart", "sorted", "energy", "renewables", "electricity", "climate"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Energy dataset (renewables_share_elec), from Ember and the Energy Institute", "publisher": "Our World in Data", "url": "https://github.com/owid/energy-data", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

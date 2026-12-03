@@ -18,6 +18,7 @@
   "interactions": ["hover or tap a snake or ladder to read that move and its reason", "hover or tap a square to read when the clock was set there", "Play hops the pawn through every setting since 1947"],
   "motion": "The snakes and ladders draw themselves onto the board, then the pawn bounces from its 1947 square to today's.",
   "sound": "A chime for every ladder and a whoosh for every big snake while playing; a soft pop on hover and when the pawn lands.",
+  "annotations": [{"type": "underline", "words": "85 seconds", "in": "title"}],
   "tags": ["snakes and ladders", "board game", "jumps", "time series", "doomsday clock", "history", "playful"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
   "source": { "title": "Doomsday Clock: timeline", "publisher": "Wikipedia (from the Bulletin of the Atomic Scientists)", "url": "https://en.wikipedia.org/wiki/Doomsday_Clock", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },

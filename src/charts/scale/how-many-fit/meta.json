@@ -19,6 +19,7 @@
   "interactions": ["click or tap a comparison in the list to pour it", "hover the big circle to read its size", "Play pours each comparison in turn"],
   "motion": "Dots pour in from the bottom while the counter climbs, so the number is felt before it is read.",
   "sound": "A chime when the count is complete; a soft pop on hover; a tick per comparison while playing.",
+  "annotations": [{"type": "callout", "at": "Earths inside Jupiter", "text": "{label}: {value}"}, {"type": "underline", "words": "1,400 Earths", "in": "title"}],
   "tags": ["how many fit", "ratio", "counting", "volume", "planets", "space", "scale", "unit chart"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Planetary Fact Sheet and Sun Fact Sheet", "publisher": "NASA Space Science Data Coordinated Archive (NSSDCA)", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "license": "US Government work, public domain", "retrieved": "2026-12-01" },

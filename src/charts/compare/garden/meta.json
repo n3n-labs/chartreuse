@@ -20,6 +20,7 @@
   "interactions": ["hover or tap a plant to read its medals", "Play walks along the garden row"],
   "motion": "Stems grow up out of the soil, leaves unfurl, then each nation's gold flowers pop open one by one; the plants sway gently in a breeze.",
   "sound": "A soft pop as each plant blooms and on hover, pitched by rank; a tick per plant while playing.",
+  "annotations": [{"type": "callout", "at": "United States", "text": "{label}: {value}"}, {"type": "underline", "words": "35 medals taller", "in": "title"}],
   "tags": ["garden", "plants", "flowers", "isotype", "counts", "olympics", "sport", "playful"],
   "mobile": "desktop", "mobileNote": "13 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "2024 Summer Olympics medal table", "publisher": "Wikipedia (from the International Olympic Committee)", "url": "https://en.wikipedia.org/wiki/2024_Summer_Olympics_medal_table", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },

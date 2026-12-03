@@ -18,6 +18,7 @@
   "interactions": ["click an order to open or close its families", "hover or tap a row to read its count and share", "Play opens the six biggest orders in turn"],
   "motion": "Bars grow from the left on arrival; opening an order slides its families out from under it.",
   "sound": "A whoosh on arrival; a chime when an order opens and a tick when it closes; a pop on hover.",
+  "annotations": [{"type": "underline", "words": "Two in five", "in": "title"}],
   "tags": ["indented tree", "outline", "collapsible", "hierarchy", "animals", "mammals", "biodiversity"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Mammal Diversity Database (mdd.csv)", "publisher": "American Society of Mammalogists, Mammal Diversity Database", "url": "https://www.mammaldiversity.org/", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

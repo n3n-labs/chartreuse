@@ -18,6 +18,7 @@
   "interactions": ["click a prize or a decade to open or close it", "hover or tap any node to read it", "Play opens each prize in turn"],
   "motion": "Branches slide out from the node you click and fold back into it when closed; the page grows to fit.",
   "sound": "A chime when a branch opens and a tick when it closes; a pop on hover pitched by prize.",
+  "annotations": [{"type": "callout", "at": "Physics", "text": "{label}: {value}"}, {"type": "underline", "words": "the most", "in": "title"}],
   "tags": ["collapsible tree", "expandable", "drill down", "hierarchy", "nobel prize", "science", "history"],
   "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Nobel Prize API v2.1, nobelPrizes endpoint", "publisher": "Nobel Prize Outreach", "url": "https://www.nobelprize.org/about/developer-zone-2/", "license": "CC0 1.0 (data)", "retrieved": "2026-12-01" },

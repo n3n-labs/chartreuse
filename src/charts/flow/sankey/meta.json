@@ -20,6 +20,7 @@
   "interactions": ["hover or tap a ribbon to read its terawatt-hours and share of the world", "hover a bar to light every ribbon through it", "Play follows one country's electricity to fossil or low-carbon"],
   "motion": "The ribbons pour in from left to right when the chart comes into view; the bars of each stage appear as the flow reaches them.",
   "sound": "A soft whoosh as the flow pours in; a pop pitched by source on hover; a tick per country while playing.",
+  "annotations": [{"type": "underline", "words": "59%", "in": "title"}],
   "tags": ["flow", "energy", "electricity", "stages", "volume", "alluvial", "climate"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Energy dataset (electricity generation by source)", "publisher": "Our World in Data (Ember, Energy Institute Statistical Review of World Energy)", "url": "https://github.com/owid/energy-data", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

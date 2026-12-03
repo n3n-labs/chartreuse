@@ -18,6 +18,7 @@
   "interactions": ["hover or tap a day to read its count and strongest quake", "Play steps through the months"],
   "motion": "Days fill in one after another through the year, like stitching, then the three busiest days are ringed.",
   "sound": "A pop pitched by count on hover; a chime when the busiest days are ringed; a tick per month while playing.",
+  "annotations": [{"type": "underline", "words": "3 April 2024", "in": "title"}],
   "tags": ["calendar", "heatmap", "daily", "quilt", "earthquakes", "science"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Earthquake Catalog (ComCat), events M4.5+ in 2024", "publisher": "US Geological Survey Earthquake Hazards Program", "url": "https://earthquake.usgs.gov/fdsnws/event/1/", "license": "Public domain (US government data)", "retrieved": "2026-12-01" },

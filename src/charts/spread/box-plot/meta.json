@@ -19,6 +19,7 @@
   "interactions": ["hover or tap a box for its quartiles", "hover an outlier to see which country it is", "Play steps through the continents"],
   "motion": "Each box opens out from its median, one continent after another; outliers appear last.",
   "sound": "A soft pop on hover, pitched by continent; a tick per step while playing.",
+  "annotations": [{"type": "callout", "at": "Africa", "text": "{label}: {value}"}, {"type": "underline", "words": "38%", "in": "title"}],
   "tags": ["quartiles", "outliers", "groups", "internet", "technology", "comparison", "spread"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Share of the population using the internet", "publisher": "Our World in Data (International Telecommunication Union via World Bank)", "url": "https://ourworldindata.org/grapher/share-of-individuals-using-the-internet", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

@@ -18,6 +18,7 @@
   "interactions": ["hover or tap anywhere along the years to read the estimate and its range", "Play steps through the record every 25 years"],
   "motion": "The line draws itself from 1850 to 2025, then the uncertainty band breathes out around it.",
   "sound": "A whoosh as the band opens; a soft pop on hover, higher for warmer years; a tick per step.",
+  "annotations": [{"type": "callout", "at": "2024", "text": "{label}: {value}"}, {"type": "underline", "words": "four times", "in": "title"}],
   "tags": ["uncertainty", "confidence band", "climate", "temperature", "warming", "fading band"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Average temperature anomaly (HadCRUT5)", "publisher": "Our World in Data (Met Office Hadley Centre)", "url": "https://ourworldindata.org/grapher/temperature-anomaly", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

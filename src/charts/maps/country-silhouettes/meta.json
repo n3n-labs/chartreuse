@@ -46,6 +46,7 @@
   ],
   "motion": "Shapes grow up from their shelves, biggest grower first, and morph in size when the measure changes.",
   "sound": "A whoosh when the measure changes; a pop on hover.",
+  "annotations": [{"type": "underline", "words": "a third", "in": "title"}],
   "tags": [
     "silhouettes",
     "shapes",

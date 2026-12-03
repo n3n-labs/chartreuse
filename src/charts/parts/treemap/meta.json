@@ -19,6 +19,7 @@
   "interactions": ["hover or tap a tile to read its emissions and share", "hover or tap a continent in the key to light its tiles", "Play steps through the continents"],
   "motion": "Tiles grow out from their corners, biggest first, so the giants land before the long tail.",
   "sound": "A tick as the first few giants land; a soft pop on hover, pitched by continent.",
+  "annotations": [{"type": "callout", "at": "China", "text": "{label}: {value}"}, {"type": "underline", "words": "almost a third", "in": "title"}],
   "tags": ["part to whole", "treemap", "area", "carbon", "co2", "climate", "emissions", "countries"],
   "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Annual CO₂ emissions", "publisher": "Our World in Data (Global Carbon Budget, Global Carbon Project)", "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

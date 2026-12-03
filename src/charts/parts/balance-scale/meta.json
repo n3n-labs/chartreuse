@@ -18,6 +18,7 @@
   "interactions": ["choose a place with the buttons", "tap a year on the lines to weigh it", "Play steps through the years", "hover a pan for its share"],
   "motion": "The beam swings to its tilt with a springy overshoot whenever the year or place changes, the way a real scale settles.",
   "sound": "A whoosh as the scale first swings, a tick for each year while playing, a chime on a new place.",
+  "annotations": [{"type": "callout", "at": "World, 2025", "text": "2025: {value}"}, {"type": "underline", "words": "outweigh", "in": "title"}],
   "tags": ["two parts", "balance", "tipping point", "energy", "electricity", "climate", "renewables"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Share of electricity production from fossil fuels; Share of electricity production from low-carbon sources", "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)", "url": "https://ourworldindata.org/grapher/share-electricity-low-carbon", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

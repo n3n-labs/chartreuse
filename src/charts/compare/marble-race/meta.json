@@ -19,6 +19,7 @@
   "interactions": ["hover or tap a lane to read the speed range", "Play lights one runner at a time", "Race again restarts the countdown"],
   "motion": "A three-second countdown, then the marbles accelerate together and roll, spinning, at their relative speeds; the race freezes as the cheetah reaches the finish.",
   "sound": "A tick for each count, a whoosh at the start, a chime at the finish, a pop on hover.",
+  "annotations": [{"type": "underline", "words": "24 km/h", "in": "title"}],
   "tags": ["race", "speed", "rank", "bar alternative", "animals", "nature", "playful"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Fastest animals", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Fastest_animals", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },

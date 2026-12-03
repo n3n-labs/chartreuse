@@ -43,6 +43,7 @@
   ],
   "motion": "The globe turns slowly on its own until dragged; colour spreads from the warmest countries outward.",
   "sound": "A tick when grabbed; a pop on hover, pitched by band.",
+  "annotations": [{"type": "underline", "words": "1 °C", "in": "title"}],
   "tags": [
     "globe",
     "orthographic",

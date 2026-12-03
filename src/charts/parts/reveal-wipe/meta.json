@@ -17,6 +17,7 @@
   "interactions": ["drag the curtain handle to wipe", "Reveal wipes it for you; Close pulls it back", "hover or tap a part of the bar to read its tonnes"],
   "motion": "A striped curtain slides off the bar from left to right; each share counts up as it is uncovered.",
   "sound": "A whoosh as the curtain moves and a chime when the recycled share appears.",
+  "annotations": [{"type": "callout", "at": "Recycled", "text": "{label}: {value}"}, {"type": "underline", "words": "9%", "in": "title"}],
   "tags": ["reveal", "wipe", "curtain", "suspense", "share", "plastic", "recycling", "waste"],
   "hints": { "question": "How much of the world's plastic waste gets recycled?" },
   "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",

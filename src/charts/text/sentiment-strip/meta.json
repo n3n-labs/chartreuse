@@ -20,6 +20,7 @@
   "interactions": ["hover or tap a bar to read the sentence and its score", "Play steps through the staves and plays each one's mood as a short melody"],
   "motion": "The sentences fill in left to right, stave by stave, as if the book were being read; then the mood line draws on.",
   "sound": "A whoosh as the book fills in; a pop on hover, higher for warmer sentences; each stave's mood as notes while playing.",
+  "annotations": [{"type": "underline", "words": "gloomiest", "in": "title"}],
   "tags": ["sentiment", "text", "mood", "novel", "Dickens", "literature", "story arc", "reading"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "A Christmas Carol by Charles Dickens (eBook #46); AFINN-165 sentiment lexicon", "publisher": "Project Gutenberg; Finn Årup Nielsen", "url": "https://www.gutenberg.org/ebooks/46", "license": "Public domain (text); Apache 2.0 (AFINN lexicon)", "retrieved": "2026-12-01" },
