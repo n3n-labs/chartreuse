@@ -3,8 +3,8 @@
 //   public/themes/<name>.css the same files, served by the site (and fetched by the CLI when it runs outside the repo)
 //   src/theme.css            its token region (between the tokens:start/end comments) is rewritten from iroshizuku
 //   cli/themegen.mjs         src/lib/themegen.ts with its types stripped, so the plain-JS CLI can import it
-// Fails (exit 1) if any preset fails a check. Iroshizuku keeps Neha's chosen brand green, whose light-mode contrast is
-// short of 4.5:1, so for it those two checks are warnings.
+// Fails (exit 1) if any preset fails a check. Iroshizuku light uses a slightly deeper brand green (#4f7311) so the Buy
+// button text passes 4.5:1.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import * as nodeModule from "node:module";
@@ -12,7 +12,7 @@ import { makeTheme, parseThemeCss, checkTheme, themeCss, fontImport, formatRepor
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const OUT = join(ROOT, "src", "themes"), PUB = join(ROOT, "public", "themes"), SITE_CSS = join(ROOT, "src", "theme.css");
-export const LENIENT: Record<string, string[]> = { iroshizuku: ["brand-contrast", "brand-ink"] };
+export const LENIENT: Record<string, string[]> = {};
 
 // Iroshizuku, hand-set (Neha): graphite dark, warm paper light. Soft light fills are her original pastels; their line
 // shades, and Bold's light inks, are the same hues deepened to 3:1. Dark inks are already well over 3:1 and serve both tones.
@@ -20,7 +20,7 @@ const IRO_BASE = {
   dark: { paper: "#1a1714", surface: "#211d19", raise: "#2a2520", fg: "#ede6da", "fg-2": "#cfc6b8", muted: "#a39a8c", grid: "#2c2823", line: "#39322b", rest: "#4d463d", hl: "#29241f",
     fail: "#f08a86", brand: "#b5d44a", "brand-ink": "#1a1714", "brand-2": "#3fbfa6", grain: ".07" },
   light: { paper: "#f6f3ec", surface: "#fbf9f4", raise: "#fffdf8", fg: "#1f1c18", "fg-2": "#4a443c", muted: "#6f675c", grid: "#e3ddd0", line: "#d8d0c0", rest: "#d6cebf", hl: "#efe9dc",
-    fail: "#b32a28", brand: "#5f8a14", "brand-ink": "#fbf9f4", "brand-2": "#037261", grain: ".045" },
+    fail: "#b32a28", brand: "#4f7311", "brand-ink": "#fbf9f4", "brand-2": "#037261", grain: ".045" },
 };
 const IRO_INKS = {
   dark: ["#708ce8", "#d27831", "#0eaa91", "#9c7edd", "#b98a07", "#d56a8e"],
