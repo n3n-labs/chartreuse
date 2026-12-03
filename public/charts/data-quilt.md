@@ -27,9 +27,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a patch to read the year's average and busiest month
 - Listen to the cycle plays every year as a note
-- Play walks year by year
 - Motion: Patches are stitched in one by one from 1950, popping into place with a small overshoot.
-- Sound: A tick at the start of each decade as the quilt is sewn, a plink per year while playing, pitched by sunspots; Listen plays the whole record. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by sunspots; a page riffle when Play reaches the last year; Listen plays the whole record. Quiet while the quilt is sewn and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

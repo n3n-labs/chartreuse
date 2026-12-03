@@ -75,8 +75,6 @@ const render: ChartRender = (ctx) => {
     card.transition().duration(260).ease(d3.easeCubicIn).attr("transform", `translate(${W / 2},0) scale(0.01,1) translate(${-W / 2},0)`)
       .on("end", () => { swap(); card.transition().duration(260).ease(d3.easeCubicOut).attr("transform", `translate(0,0)`); }); };
   ctx.button("Turn over", flip);
-  ctx.play(7, (k) => { if (showingBack) flip(); marks.style("opacity", (q) => (q.day === k ? 1 : 0.15)); const n = qs.filter((q) => q.day === k);
-    ctx.detail({ label: fmtDay(new Date(start + k * DAY)), value: `${n.length} ${noun}`, note: n.length ? `biggest ${mag(d3.max(n, (q) => q.mag)!)}` : undefined }); }, d3.range(7).map((k) => fmtDay(new Date(start + k * DAY))));
   ctx.onEnter(() => marks.style("opacity", 0).transition().duration(dur(ctx, 300)).delay((q) => q.day * 220 + q.into * 200).style("opacity", 1));
 };
 export default render;

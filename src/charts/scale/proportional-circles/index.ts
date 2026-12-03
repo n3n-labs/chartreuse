@@ -35,7 +35,6 @@ const render: ChartRender = (ctx) => {
   lab.on("pointerenter.l", (_e, b) => light(b)).on("pointerleave.l", () => light(null));
   g.append("line").attr("x1", Math.max(0, cx - 186)).attr("x2", Math.min(W, cx + 186)).attr("y1", base).attr("y2", base).style("stroke", "var(--muted)");
   const up = d.slice().reverse();
-  ctx.play(up.length, (i) => { disc.style("opacity", (b) => (up.indexOf(b) <= i ? 1 : 0.06)); light(up[i]); ctx.detail(info(up[i])); }, up.map((b) => b.body));
   ctx.onEnter(() => {
     // smallest first: each world inflates from the shared ground point
     disc.attr("r", 0).attr("cy", base).transition().delay((b) => (d.length - 1 - d.indexOf(b)) * dur(ctx, 140)).duration(dur(ctx, 650)).ease(d3.easeBackOut.overshoot(1.1))

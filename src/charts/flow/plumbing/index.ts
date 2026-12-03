@@ -69,8 +69,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, drip, info(PARTS[3]), () => 3); bind(ctx, puddle, info(PARTS[3]), () => 3);
   drip.style("pointer-events", "stroke");
 
-  ctx.play(D.regions.length, (i) => { redraw(D.regions[i], dur(ctx, 600)); const r = D.regions[i];
-    ctx.detail({ label: r.region, value: `${PARTS[0].name} · ${pct(r, "recycled")}%`, note: `${PARTS[3].name} · ${pct(r, "mismanaged")}% · ${f(total(r))} in all` }); ctx.sound.tick(); }, D.regions.map((r) => r.region));
 
   // ambient: the leak drips and the smoke rises, slowly; stopped in the cleanup
   let raf = 0;

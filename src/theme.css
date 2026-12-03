@@ -115,7 +115,15 @@ h2.sec { font: 700 26px var(--f-display); letter-spacing: -.01em; margin: 24px 0
 /* charts */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 18px; padding-block: 18px 64px; }
 .cr-card, .cr-frame { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.cr-card { min-height: 420px; }
+.cr-card { min-height: 420px; cursor: pointer; transition: border-color .18s, box-shadow .18s; }
+/* a card is a way in to its chart: its own ink (deepened) on the border, a soft lift; the drawing and the controls keep their own cursor */
+.cr-card:hover, .cr-card:focus-within { border-color: color-mix(in oklab, var(--card-ink, var(--muted)) 72%, var(--fg)); box-shadow: 0 10px 28px -16px color-mix(in oklab, var(--card-ink, var(--fg)) 55%, transparent), 0 0 0 1px color-mix(in oklab, var(--card-ink, var(--muted)) 30%, transparent); }
+.cr-card .cr-viz, .cr-card .cr-table, .cr-card .cr-ctl, .cr-card .cr-bar, .cr-card .cr-fold { cursor: auto; }
+.cr-card .cr-title { transition: color .15s; } .cr-card:hover .cr-title { color: color-mix(in oklab, var(--card-ink, var(--fg)) 45%, var(--fg)); }
+.cr-card .cr-dot { background: var(--card-ink, var(--brand)); }
+.cr-bar-end { margin-left: auto; display: inline-flex; gap: 8px; } .cr-bar a.cr-chip { text-decoration: none; display: inline-flex; align-items: center; }
+.cr-speed { font-family: var(--f-mono) !important; min-width: 42px; } .cr-bar .cr-chip:disabled { opacity: .5; cursor: default; }
+.cr-mute-slot:empty { display: none; }
 .cr-frame { padding: 24px; }
 .cr-eyebrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
 .cr-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
@@ -186,6 +194,7 @@ footer.foot { color: var(--muted); font-size: 13px; padding-block: 24px 48px; bo
 /* tiers and pricing */
 .cr-pro { font: 600 10px var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--brand); border: 1px solid var(--brand); border-radius: 999px; padding: 2px 7px; text-decoration: none; }
 .cr-mob { all: unset; display: inline-flex; align-items: center; gap: 4px; font: 500 11px var(--f-body); color: var(--muted); cursor: help; border-radius: 6px; } .cr-mob svg { width: 13px; height: 13px; } .cr-mob[data-ok="true"] { color: var(--fg-2); } .cr-mob:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.cr-int { display: inline-flex; align-items: center; font: 600 10.5px var(--f-body); letter-spacing: .02em; color: var(--brand); border: 1px solid color-mix(in oklab, var(--brand) 45%, transparent); border-radius: 999px; padding: 1px 7px; cursor: help; }
 .cr-mob-note { flex-basis: 100%; font: 400 12px/1.4 var(--f-body); color: var(--muted); }
 .cr-wide-note { display: none; margin: 0; font: 400 12px/1.4 var(--f-body); color: var(--muted); }
 .getcode p { margin: 6px 0; color: var(--fg-2); } .getcode code { display: block; font: 12px var(--f-mono); background: var(--hl); border-radius: 10px; padding: 8px 10px; }

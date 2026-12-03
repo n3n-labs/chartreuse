@@ -42,11 +42,17 @@
     }
   ],
   "interactions": [
-    "hover or tap a country to read all four years; it is ringed on every map",
-    "Play steps through the years"
+    "hover or tap a country to read all four years; it is ringed on every map"
   ],
   "motion": "Each year inks in after the one before, like pages turning.",
-  "sound": "A tick as each year lands; a pop on hover, pitched by year.",
+  "sound": "A pop on hover, pitched by year. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "141",
+      "in": "title"
+    }
+  ],
   "tags": [
     "small multiples",
     "maps",

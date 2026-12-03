@@ -45,11 +45,22 @@
   ],
   "interactions": [
     "hover or tap a dot to read the country, its CO2 and its GDP",
-    "hover a continent in the key to light only its countries",
-    "Play steps through the continents"
+    "hover a continent in the key to light only its countries"
   ],
   "motion": "Dots rise from the floor to their places, poorest first, so the upward slope draws itself; the callout labels fade in last.",
-  "sound": "A whoosh as the dots rise; a pop on hover pitched by continent; a tick on each key item.",
+  "sound": "A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Switzerland",
+      "text": "{label}: {value} of CO2 a person"
+    },
+    {
+      "type": "underline",
+      "words": "a quarter",
+      "in": "title"
+    }
+  ],
   "tags": [
     "scatter",
     "correlation",

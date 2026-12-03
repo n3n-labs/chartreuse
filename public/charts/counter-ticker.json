@@ -51,7 +51,14 @@
     "hover or tap the small chart's points to read a year"
   ],
   "motion": "A dot pops in for every birth and every death at the real average rate; the small chart draws on once.",
-  "sound": "A soft high pop for each birth and a lower one for each death, only when sound is on.",
+  "sound": "Silent while the counters run (Pause stops them); a soft pop on hover; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "four babies",
+      "in": "title"
+    }
+  ],
   "tags": [
     "live counter",
     "per second",

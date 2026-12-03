@@ -28,10 +28,6 @@ const render: ChartRender = (ctx) => {
     .style("fill", (p) => ctx.ink(p.d.ci)).style("fill-opacity", 0.75).style("stroke", "var(--surface)").attr("stroke-width", 0.7);
   const med = G.append("line").attr("x1", (d) => x(d.med)).attr("x2", (d) => x(d.med)).attr("y1", -row / 2 + 6).attr("y2", row / 2 - 6).style("stroke", "var(--fg)").attr("stroke-width", 3).attr("stroke-linecap", "round");
   bind(ctx, dot, (p) => ({ label: p.r.country, value: f(p.r.share), note: `${p.d.c}, ${year}` }), (p) => p.d.ci);
-  ctx.play(groups.length, (i) => {
-    G.style("opacity", (_d, j) => (j === i ? 1 : 0.25)); const d = groups[i], top = d3.greatest(d.v, (r) => r.share)!;
-    ctx.detail({ label: d.c, value: `median ${f(d.med)}`, note: `${d.v.length} countries; highest ${top.country} at ${f(top.share)}` });
-  }, groups.map((d) => d.c));
   ctx.onEnter(() => {
     dot.attr("cx", x(Math.max(dom[0], Math.min(dom[1], 0)))).style("opacity", 0).transition().duration(dur(ctx, 900)).delay(() => rnd() * 500).ease(d3.easeCubicOut).attr("cx", (p) => x(p.r.share)).style("opacity", 1);
     med.attr("y1", 0).attr("y2", 0).transition().delay(dur(ctx, 1100)).duration(dur(ctx, 350)).attr("y1", -row / 2 + 6).attr("y2", row / 2 - 6).on("start", (_d, i) => (i === 0 ? ctx.sound.chime() : undefined));

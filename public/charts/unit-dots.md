@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add unit-dots`, or registry item `/api/r/unit-dots.json`
 - Example: **Earth had 99 magnitude 6 earthquakes in 2024, and ten reached magnitude 7** (Every earthquake of magnitude 6 or more worldwide, 2024; dot size grows with magnitude)
 - How to read it: Each dot is one earthquake; the buttons regroup the same dots by magnitude, depth or season.
+- Interactive: regroup
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -32,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the Magnitude, Depth and Season buttons regroup the dots
 - Play steps through the three groupings
 - Motion: Dots burst out of one tight cluster and settle into groups with a force layout; each regroup sends them flowing to their new cluster.
-- Sound: A whoosh on each regroup, a chime when the dots first settle, a soft pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each regroup; a soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

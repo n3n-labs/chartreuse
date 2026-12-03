@@ -45,9 +45,6 @@ const render: ChartRender = (ctx) => {
 
   // Play: where did each 2000 group go?
   const starts = S.filter((s) => D.countries.some((r) => r.y2000 === s));
-  ctx.play(starts.length, (i) => { const s = starts[i], grp = D.countries.filter((r) => r.y2000 === s), moved = grp.filter((r) => r.y2024 !== s);
-    strand.style("stroke-opacity", (r) => (r.y2000 === s ? 0.95 : 0.07));
-    ctx.detail({ label: `Led by ${s.toLowerCase()} in ${y0}`, value: `${grp.length} ${noun}`, note: moved.length ? `${moved.length} had a different leader by ${y2}` : `all still led by it in ${y2}` }); ctx.sound.tick(); }, starts);
 
   // strands flow from 2000 to 2024 once
   ctx.onEnter(() => { ctx.sound.whoosh(); strand.each(function (_r, i) { const p = this as SVGPathElement, len = p.getTotalLength();

@@ -49,7 +49,6 @@ const render: ChartRender = (ctx) => {
   const info = (o: Org) => ({ label: o.name, value: `${f(o.docs)}${inP}`, note: `${(share(o) * 100).toFixed(1)}% of the total` });
   bind(ctx, box, info, (o) => Math.min(5, kids.indexOf(o)));
   box.on("pointerenter.l", function () { d3.select(this).select("rect.card").attr("stroke-width", 3); }).on("pointerleave.l", function (_e, o) { d3.select(this).select("rect.card").attr("stroke-width", ci(o) < 2 ? 2 : 1.2); });
-  ctx.play(kids.length, (i) => { box.style("opacity", (_o, j) => (j === i ? 1 : 0.3)); ctx.detail(info(kids[i])); }, kids.map((o) => o.short));
   ctx.onEnter(() => {
     lines.each(function () { const p = this as SVGPathElement, len = p.getTotalLength(); d3.select(p).attr("stroke-dasharray", `${len} ${len}`).attr("stroke-dashoffset", len).transition().duration(dur(ctx, 600)).attr("stroke-dashoffset", 0); });
     box.attr("transform", () => `translate(${(W - bw) / 2},${top})`).style("opacity", 0).transition().delay((_o, i) => dur(ctx, 300) + i * 70).duration(dur(ctx, 600)).ease(d3.easeBackOut.overshoot(0.9))

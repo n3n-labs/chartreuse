@@ -14,9 +14,10 @@
     { "name": "sets", "type": "text", "description": "each method with how many planets it has detected (name, size)" },
     { "name": "combos", "type": "text", "description": "each exact combination of methods with its planet count (sets, count)" }
   ],
-  "interactions": ["hover or tap a column or bar to read that combination", "hover a method to light every column that includes it", "Play steps through the combinations"],
+  "interactions": ["hover or tap a column or bar to read that combination", "hover a method to light every column that includes it"],
   "motion": "Bars grow up from the matrix one column after another, and the columns' dots fade in with them.",
-  "sound": "A tick per column as the bars grow; a pop on hover, higher for combinations of more methods.",
+  "sound": "A pop on hover, higher for combinations of more methods. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "Three in ten", "in": "title"}],
   "tags": ["upset", "set overlaps", "intersections", "venn alternative", "space", "exoplanets", "astronomy"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Planetary Systems Composite Parameters (detection flags)", "publisher": "NASA Exoplanet Archive, NASA Exoplanet Science Institute (Caltech/IPAC)", "url": "https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html", "license": "Public (NASA; acknowledgement requested)", "retrieved": "2026-12-01" },

@@ -60,7 +60,19 @@
     "Play steps through the matches in date order"
   ],
   "motion": "The lines are laid like track from the first round to the final, and the stations appear round by round.",
-  "sound": "A soft pop on hover, pitched by team; a chime when the final's station opens; a tick per match while playing.",
+  "sound": "A soft pop on hover, pitched by team. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Argentina",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "longest line",
+      "in": "title"
+    }
+  ],
   "tags": [
     "metro map",
     "subway map",

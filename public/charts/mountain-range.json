@@ -33,11 +33,22 @@
   ],
   "interactions": [
     "hover or tap anywhere on the range to read a year",
-    "Play climbs from summit to summit",
     "Hear the summits plays each peak as a note"
   ],
   "motion": "The range is revealed from west to east like dawn crossing it, flags popping up on each summit as the light reaches them, and the snow settles last.",
-  "sound": "A chime when the whole range is lit; a soft pop on hover, pitched by height; the peaks as notes on request.",
+  "sound": "A soft pop on hover, pitched by height; the peaks as notes on request. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "1957",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "1957",
+      "in": "title"
+    }
+  ],
   "tags": [
     "mountains",
     "skyline",

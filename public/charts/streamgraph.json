@@ -60,11 +60,17 @@
     }
   ],
   "interactions": [
-    "hover a stream to read its tonnes and share in any year",
-    "Play sweeps a line through the years and names the leader"
+    "hover a stream to read its tonnes and share in any year"
   ],
   "motion": "The streams swell outward from the centre line one after another; labels fade in once they settle.",
-  "sound": "A pop when the hovered year changes, pitched by stream; a tick per year while playing.",
+  "sound": "A pop when the hovered year changes, pitched by stream. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "in 2016",
+      "in": "title"
+    }
+  ],
   "tags": [
     "streamgraph",
     "stream",

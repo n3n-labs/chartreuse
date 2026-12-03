@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add kwic`, or registry item `/api/r/kwic.json`
 - Example: **Frankenstein calls its creation a fiend as often as a monster** (Every use of five words for Victor's creation in Mary Shelley's Frankenstein (first published 1818))
 - How to read it: The strip shows where each word falls in the book, first page to last; below, every use of the chosen word is lined up in the middle with the words before and after it.
+- Interactive: filter, sort
 - Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: none passed; closest 9:16
 
 ## Use it when
@@ -28,11 +29,10 @@
 
 ## Interactions, motion, sound
 - click a word's row in the strip to list its uses
-- sort the lines by book order, by the word before or by the word after
+- the menu above the lines sorts them by book order, by the word before or by the word after
 - hover a line or a tick to read it in context
-- Play steps through the five words
 - Motion: The ticks rise along the strip in reading order, as if the book were being read; lines fade in when the word changes.
-- Sound: A whoosh as the ticks appear; a chime when you pick a word; a pop on hover; a tick per word while playing. (sound is off until the viewer turns it on)
+- Sound: A chime when you pick a word; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

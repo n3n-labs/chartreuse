@@ -28,9 +28,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a bar to read the count and the share
 - the Count and % buttons rescale the same bars
-- Play steps between the two views
 - Motion: Bars grow on entry; switching views slides every bar and counts its label to the new value, so the eye tracks one bar across both views.
-- Sound: A whoosh on each switch, a tick as the bars start, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each switch; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

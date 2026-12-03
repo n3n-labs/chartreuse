@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add grouped-bars`, or registry item `/r/grouped-bars.json`
 - Example: **China made more solar power in 2024 than the US, India and Germany combined** (Electricity generated from solar, wind and hydro, terawatt-hours (TWh), 2024)
 - How to read it: Each group is a country and each colour a source; turn sources on or off with the chips below.
+- Interactive: filter
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -29,9 +30,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a bar to read its value and share
 - the Solar, Wind and Hydro chips toggle each series and rescale the axis
-- Play steps through the countries
 - Motion: Bars rise country by country; toggling a source slides the others to fill the gap and rescales smoothly.
-- Sound: A whoosh as the bars rise; a chime on each toggle; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime on each toggle; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

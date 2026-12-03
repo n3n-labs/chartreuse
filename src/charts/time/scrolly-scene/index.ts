@@ -46,9 +46,9 @@ const render: ChartRender = (ctx) => {
     c.innerHTML = `<span style="font:600 11px var(--f-mono);color:var(--muted)">${i + 1} / ${scenes.length}${narrow ? "" : i < scenes.length - 1 ? " · scroll ↓" : ""}</span><b style="font:700 20px var(--f-display);color:var(--fg)">${s.head}</b><span style="font-size:14px;color:var(--fg-2)">${s.text}</span>`;
     box.appendChild(c); return c; });
   ctx.el.appendChild(box);
-  let cur = -1;
+  let cur = -1, mark = () => {};
   const show = (i: number, quiet = false) => {
-    if (i === cur) return; const s = scenes[i], prevMax = y.domain()[1]; cur = i;
+    if (i === cur) return; const s = scenes[i], prevMax = y.domain()[1]; cur = i; mark();
     cards.forEach((c, j) => (narrow ? (c.style.display = j === i ? "flex" : "none") : (c.style.opacity = j === i ? "1" : "0.3")));
     y.domain([0, s.max]); const t = dur(ctx, 800);
     if (prevMax !== s.max) { drawAxis(t); if (!quiet) ctx.sound.whoosh(); } else if (!quiet) ctx.sound.tick();
@@ -59,9 +59,20 @@ const render: ChartRender = (ctx) => {
     ctx.detail({ label: s.head, value: s.text });
   };
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) show(cards.indexOf(e.target as HTMLDivElement)); }), { root: box, threshold: 0.6 });
-  if (narrow) { ctx.button("‹ Previous", () => show((cur + scenes.length - 1) % scenes.length)); ctx.button("Next ›", () => show((cur + 1) % scenes.length)); } else cards.forEach((c) => io.observe(c));
+  if (!narrow) cards.forEach((c) => io.observe(c));
+  // the controls live in the drawing, under the captions: previous, one dot per scene, next (the chart is self-contained)
+  const go = (i: number) => { const k = (i + scenes.length) % scenes.length; if (narrow) show(k); else box.scrollTo({ top: cards[k].offsetTop - box.offsetTop, behavior: ctx.reduced ? "auto" : "smooth" }); };
+  const nav = document.createElement("div"); nav.style.cssText = "display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px";
+  const btn = (label: string, aria: string, on: () => void) => { const b = document.createElement("button"); b.type = "button"; b.className = "cr-chip"; b.textContent = label; b.setAttribute("aria-label", aria);
+    b.style.cssText = "padding:2px 10px;font-size:13px"; b.addEventListener("click", on); nav.appendChild(b); return b; };
+  btn("‹", "Previous scene", () => go(cur - 1));
+  const dots = scenes.map((sc, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `Scene ${i + 1}: ${sc.head}`);
+    b.style.cssText = "width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center"; b.innerHTML = `<i style="display:block;width:8px;height:8px;border-radius:50%;background:var(--rest);transition:background .2s,transform .2s"></i>`;
+    b.addEventListener("click", () => go(i)); nav.appendChild(b); return b; });
+  btn("›", "Next scene", () => go(cur + 1));
+  ctx.el.appendChild(nav);
+  mark = () => dots.forEach((b, j) => { const i = b.firstElementChild as HTMLElement; i.style.background = j === cur ? ctx.ink(0) : "var(--rest)"; i.style.transform = j === cur ? "scale(1.25)" : ""; b.setAttribute("aria-current", String(j === cur)); });
   show(0, true); ctx.detail(null);
-  ctx.play(scenes.length, (i) => { if (!narrow) box.scrollTo({ top: cards[i].offsetTop - box.offsetTop, behavior: ctx.reduced ? "auto" : "smooth" }); show(i, true); }, scenes.map((s) => s.head));
   ctx.onEnter(() => { bars.attr("height", 0).attr("y", y(0)).transition().duration(dur(ctx, 600)).delay((_r, i) => i * 8).attr("y", (r) => y(Math.min(r.objects, y.domain()[1]))).attr("height", (r) => y(0) - y(Math.min(r.objects, y.domain()[1]))); });
   return () => io.disconnect();
 };

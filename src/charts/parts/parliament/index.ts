@@ -75,7 +75,6 @@ const render: ChartRender = (ctx) => {
   const L0 = `${cap(sw)} won`, L1 = `If ${sw} followed ${vw}`;
   const b0 = ctx.button(L0, () => set(0), true);
   const b1 = ctx.button(L1, () => { set(1); ctx.sound.whoosh(); }, false);
-  ctx.play(2, (i) => set(i), [L0, L1]);
 
   ctx.onEnter(() => {
     // seats fill the chamber left to right, like members filing in

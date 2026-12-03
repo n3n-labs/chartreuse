@@ -29,9 +29,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a column to read the counts and the rate
 - Everyone, Women and girls, and Men and boys rebuild the columns for that group
-- Play steps through the classes
 - Motion: The survivors' share rises from the bottom class by class; switching groups slides the columns to their new widths and heights.
-- Sound: A tick as each class rises, a chime on the group buttons, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime on the group buttons; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

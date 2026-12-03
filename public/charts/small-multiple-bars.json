@@ -33,11 +33,22 @@
   ],
   "interactions": [
     "hover or tap a bar to read that month and its share of the year",
-    "the scale chips switch between one shared scale and a scale per panel",
-    "Play steps through the months across every city at once"
+    "the scale chips switch between one shared scale and a scale per panel"
   ],
   "motion": "The panels fill one after another, each month's bar rising left to right; switching scale stretches the bars in place.",
-  "sound": "A whoosh as the panels fill; a chime on toggle; a pop pitched by month on hover; a tick per month while playing.",
+  "sound": "A chime on toggle; a pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Mumbai, Jul 2024",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "July 2024",
+      "in": "title"
+    }
+  ],
   "tags": [
     "small multiples",
     "trellis",

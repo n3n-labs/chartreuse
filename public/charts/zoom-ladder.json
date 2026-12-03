@@ -41,13 +41,28 @@
       "description": "the source's description, shortened"
     }
   ],
+  "interactive": [
+    "zoom"
+  ],
   "interactions": [
     "click or tap a rung to zoom to it",
     "hover a rung or a circle to read its size",
     "Play climbs the whole ladder, zooming at each step"
   ],
   "motion": "On arrival the view zooms out smoothly from a water molecule to the tallest-known human; every step after that is a continuous logarithmic zoom.",
-  "sound": "A whoosh when you jump to a rung; a tick per step while playing; a soft pop on hover.",
+  "sound": "A whoosh when you jump to a rung; a soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "The visible universe",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "36 powers of ten",
+      "in": "title"
+    }
+  ],
   "tags": [
     "powers of ten",
     "orders of magnitude",

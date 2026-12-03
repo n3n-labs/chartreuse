@@ -35,7 +35,6 @@
 .st-tab[aria-selected="true"] { background: var(--fg); color: var(--paper); }
 .st-tab:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
 .st-tabpanel { display: grid; gap: 12px; } .st-tabpanel:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 16px; }
-.st-slot:empty { display: none; }
 
 /* the stage */
 .st-stagebox { display: flex; justify-content: center; min-width: 0; }
@@ -112,3 +111,8 @@
 .st-said { margin: 0; min-height: 1.2em; font-size: 13px; color: var(--brand); }
 .st-json { font: 12px/1.45 var(--f-mono); white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 0; }
 @media (max-width: 380px) { .st-row, .st-slider { grid-template-columns: minmax(0, 1fr); } .st-slider .st-num { justify-self: start; } .st-toggles { grid-template-columns: minmax(0, 1fr); } }
+
+/* Add-ons group: a label, then chips and a field that wrap */
+.st-addon { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.st-addon input[type="text"] { flex: 1 1 200px; min-width: 0; }
+.st-addon .st-l { min-width: 88px; }

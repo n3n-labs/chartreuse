@@ -18,9 +18,10 @@
     { "name": "regions[].recycled", "type": "number", "description": "recycled, million tonnes", "unit": "million tonnes", "format": "decimal" }
   ],
   "hints": { "names": "Recycled; Landfilled; Burned; Leaked", "verbs": "comes out of the end as recycled plastic; drains into managed landfill; goes up the chimney in incinerators; leaks out: littered, dumped or burned in the open", "what": "plastic waste" },
-  "interactions": ["hover or tap a pipe, a drip or the smoke to read its tonnes and share", "Play runs the pipe for each region in turn"],
+  "interactions": ["hover or tap a pipe, a drip or the smoke to read its tonnes and share"],
   "motion": "The flow fills the pipe, the drain and chimney extend, and the puddle spreads; then the leak drips and the smoke rises slowly. The pipe reshapes for each region.",
-  "sound": "A whoosh as the pipe fills; a pop on hover; a tick per region while playing.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "9%", "in": "title"}],
   "tags": ["losses", "leaks", "waste", "plastic", "recycling", "environment", "flow"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Plastic waste by disposal method (plastic-fate)", "publisher": "Our World in Data, from OECD Global Plastics Outlook", "url": "https://ourworldindata.org/grapher/plastic-fate", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

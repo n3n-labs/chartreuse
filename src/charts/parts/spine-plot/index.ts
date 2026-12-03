@@ -60,7 +60,6 @@ const render: ChartRender = (ctx) => {
   const WHO = ["All", ...SEXES];
   const set = (w: string) => { who = w; btn.forEach((b, i) => b.setAttribute("aria-pressed", String(WHO[i] === w))); draw(dur(ctx, 800)); };
   WHO.forEach((w, i) => btn.push(ctx.button(w === "All" ? "Everyone" : SEX(w), () => set(w), i === 0)));
-  ctx.play(cols.length, (i) => { col.style("opacity", (_c, j) => (j === i ? 1 : 0.3)); ctx.detail(info(cols[i])); }, CLASSES.map(NICE));
 
   ctx.onEnter(() => {
     // the survivors rise from the waterline, class by class

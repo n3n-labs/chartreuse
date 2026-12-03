@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add guess-reveal`, or registry item `/api/r/guess-reveal.json`
 - Example: **Solar went from a rounding error to almost a tenth of the world's electricity** (Solar's share of electricity generated worldwide, %, 2000 to 2025)
 - How to read it: The line stops in 2012; draw where you think it went, then press Show me to see the real line beside yours.
+- Interactive: guess
 - Phone: Works on mobile (Reads on a 390px phone as drawn) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -30,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Try again clears your guess
 - hover or tap a revealed point to read it
 - Motion: The known part draws on; after the reveal the real line grows from 2012 to today and the gap between your line and the real one fills in.
-- Sound: A soft tick as you draw, a chime on the reveal and a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime on the reveal and a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -41,11 +41,6 @@ const render: ChartRender = (ctx) => {
   ann.append("text").attr("class", "lab").attr("x", (n) => n.x).attr("y", ly).attr("text-anchor", (n) => (n.x < 80 ? "start" : n.x > W - 80 ? "end" : "middle")).style("font-size", "11px")
     .text((n) => `${n.country === "Democratic Republic of Congo" ? "DR Congo" : n.country} ${f.short(n.tonnes)}`);
   bind(ctx, dot, (n) => ({ label: n.country, value: f(n.tonnes), note: `${n.continent}, ${year}` }), (n) => n.ci);
-  ctx.play(CONT.length, (i) => {
-    dot.style("opacity", (n) => (n.ci === i ? 1 : 0.15));
-    const these = rows.filter((r) => r.continent === CONT[i]);
-    ctx.detail({ label: CONT[i], value: `median ${f(d3.median(these, (r) => r.tonnes)!)}`, note: `${these.length} countries` });
-  }, CONT);
   ctx.onEnter(() => {
     ctx.sound.whoosh();
     dot.attr("cy", mid).attr("cx", x(med)).style("opacity", 0).transition().duration(dur(ctx, 900)).delay((n) => (n.tx / W) * 500).ease(d3.easeCubicOut)

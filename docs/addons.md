@@ -1,0 +1,30 @@
+# Add-ons
+
+Add-ons are accessories a chart can wear without its own code drawing them. They are declared in data, drawn by the frame
+(`src/lib/addons.ts`), and work on every chart that passes its marks to `bind()`.
+
+## Built
+
+| Add-on | What it does | Declared as |
+|---|---|---|
+| Callout | An arrow draws itself to one data point, then a hand-written note fades in beside it, where it covers no text | `{ "type": "callout", "at": "2024", "text": "{label}: {value}, the warmest" }` |
+| Underline | A hand-drawn underline in a theme colour under the title's key words; follows wraps and resizes | `{ "type": "underline", "words": "warmest", "in": "title", "ink": 1 }` |
+
+- **Where they come from:** `meta.annotations` (each chart's defaults; entries with `type`), a look's `addons` (the Studio's Add-ons group; `null` keeps the chart's own, `[]` shows none), or `chartreuse render --callout "at=text" --underline "words=ink"` (`none` removes). Each later source replaces the earlier one.
+- **Finding a point:** a chart can say where its points are with `ctx.anchor((at) => [x, y])` in its svg's units. Otherwise the marks given to `bind()` are searched: a mark whose label is `at`, then a mark whose row has a value equal to `at`, then the mark for data row `at` (a number). A group that spans the chart points at its main shape; a long bar at its end.
+- **Text:** `{label}` and `{value}` quote the mark's own tooltip words, so the note never retypes a number. Write the rest from the chart's title and data, never from outside facts.
+- **Placement:** near the point first, then further out, then anywhere clear in the drawing. A note never covers text; if there is no clear place, it is not drawn. It has a halo of the card's colour so it reads over marks.
+- **Motion and sound:** the underline draws left to right as the chart comes into view; the callout waits until the chart has drawn itself (1.1 s), then the arrow draws (0.6 s) and the note fades in. No sound. Reduced motion shows both at rest. The look's `annotations: false` hides them.
+- **Defaults:** 189 charts carry a title underline and 82 a callout. Charts with their own notes or a loved signature moment (callout, annotated-line, headline-card, story-steps, scrolly-scene, quiz-card, guess-reveal, face-off, fan-chart, bubble-pit, legend-filter-scatter, unit-dots) have none.
+
+## Seen, not built yet
+
+Other accessories that several charts already draw for themselves, and that could become add-ons the same way:
+
+- **Badge:** the single key number in a dark pill, with a drawn up or down arrow (`ctx.note.badge`; big-number, headline-card).
+- **Highlight:** a marker swipe behind a phrase or a number (`ctx.note.highlight`; dumbbell). Could take `{ "type": "highlight", "words": "...", "in": "title" | "note" }`.
+- **Eyebrow:** small tracked caps above the title (`meta.eyebrow`, `ctx.note.eyebrow`); already data, could join the add-on list.
+- **Winner ribbon:** a rosette or ribbon on the leading mark (bar-race leader, face-off winner, marble-race first place).
+- **Count-up:** a big number that counts from zero to its value as the chart enters (big-number, progress-ring, counter-ticker); declared as `{ "type": "countup", "at": ... }`.
+- **Reference line:** a labelled rule at a value from `meta.hints` (WHO guideline in bullet-chart, world average in sorted-bars).
+- **Ring pulse:** the one-off expanding ring that marks a record when the arrow lands (callout chart).

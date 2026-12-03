@@ -79,6 +79,11 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
   --physics key=value        physics charts (repeatable): gravity=0.2-3 (×), restitution=0-1 (bounciness), friction=0-1,
                              drag=0-1, size=0.5-2 (×), count=0.25-2 (×), seed=N (same seed, same video); over the look's.
                              A chart reads only the keys its meta.physics lists (get_chart shows them)
+  --callout at=text          one callout (repeatable, at most 2): an arrow draws itself to the point named by \`at\` (a mark's label, a
+                             data value like 2024 or India, or a row index), then the note fades in. {label} and {value} quote
+                             the mark: --callout "2024={label}: {value}, the warmest". Write it from your data. none: no callout
+  --underline words[=ink]    a hand-drawn underline under those words of the title, in theme colour ink 0-5 (default 0);
+                             none: no underline. Both replace the chart's own (meta.annotations) and the look's \`addons\`
   --seconds N                video length; default: until the motion settles (Play steps run through first) plus 1.5 s
   --at S                     PNG: the frame at S seconds instead of the settled final frame
   --theme file.css|name      a theme in the Chartreuse theme format, or chartreuse/themes/<name>.css
@@ -119,7 +124,7 @@ function parse(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]; if (!a.startsWith("--")) { o._.push(a); continue; }
     let [k, v] = a.slice(2).split(/=(.*)/s); if (v === undefined && !bool.has(k)) v = argv[++i];
-    if (k === "unit" || k === "physics" || (k === "format" && /=/.test(v ?? ""))) (o[k === "format" ? "fieldFormat" : k] ??= []).push(v ?? ""); else o[k] = v ?? true;
+    if (k === "unit" || k === "physics" || k === "callout" || k === "underline" || (k === "format" && /=/.test(v ?? ""))) (o[k === "format" ? "fieldFormat" : k] ??= []).push(v ?? ""); else o[k] = v ?? true;
   }
   return o;
 }
@@ -276,7 +281,7 @@ const space = (el) => { const head = el.querySelector(".cr-head"), cs = getCompu
 window.__crStart = () => {
   const el = document.getElementById("chart");
   mount(el, render, { meta: { ...meta, ...(window.__crMetaPatch || {}) }, data: window.__crData ?? example, title: ${title}, source: window.__crSource === undefined ? meta.source : window.__crSource,
-    ${look ? `look: window.__crLook, lookOpts: { dpr: ${DPR}, video: true },` : ""} physics: window.__crPhysics,
+    ${look ? `look: window.__crLook, lookOpts: { dpr: ${DPR}, video: true },` : ""} physics: window.__crPhysics, addons: window.__crAddons,
     autoplay: ${autoplay} ? { after: () => gate, get every() { return window.__crEvery; }, onDone: () => { window.__crPlayed = true; } } : undefined,
     height: () => { fitTitle(el); return space(el); } }); // the drawing may fill the height left (ctx.height)
   const avail = space(el), viz = el.querySelector(".cr-viz");
@@ -321,6 +326,20 @@ export async function render(argv) {
     const unused = o.physics.map((s) => String(s).split("=")[0].trim().replace(/^(bounciness|bounce)$/i, "restitution")).filter((k) => !(meta.physics || []).includes(k));
     if (unused.length) console.error(`note: ${id} doesn't read ${unused.join(", ")}${meta.physics?.length ? ` (its physics settings: ${meta.physics.join(", ")})` : " (it has no physics settings)"}.`);
   }
+  // add-ons: the chart's own (meta.annotations), the look's, then --callout / --underline (each replaces that kind)
+  let addons = null;
+  if (o.callout?.length || o.underline?.length) {
+    if (!readFileSync(join(lib, "mount.ts"), "utf8").includes("addons")) die("--callout and --underline need a newer core (chartreuse/lib/addons.ts). Update it: npx chartreuse add " + id + " --overwrite");
+    addons = look?.addons ?? (meta.annotations || []).filter((a) => a && (a.type === "callout" || a.type === "underline"));
+    if (o.callout?.length) addons = addons.filter((a) => a.type !== "callout").concat(o.callout.filter((v) => v !== "none").map((v) => {
+      const m = String(v).match(/^([^=]+)=(.+)$/s); if (!m) die(`--callout takes at=text, e.g. --callout "2024={label}: {value}" (or none)`);
+      const at = m[1].trim(); return { type: "callout", at: /^\d+$/.test(at) && Array.isArray(example) && +at < example.length && !example.some((r) => r && Object.values(r).some((x) => String(x) === at)) ? +at : at, text: m[2].trim() }; }));
+    if (o.underline?.length) addons = addons.filter((a) => a.type !== "underline").concat(o.underline.filter((v) => v !== "none").map((v) => {
+      const m = String(v).match(/^(.*?)(?:=([0-5]))?$/s); const words = m[1].trim(); if (!words) die('--underline takes the words of the title, e.g. --underline "warmest" or --underline "warmest=1"');
+      const title = o.title != null ? String(o.title) : meta.title; if (!o["no-title"] && !title.toLowerCase().includes(words.toLowerCase())) console.error(`note: "${words}" is not in the title ("${title}"), so the underline won't draw.`);
+      return { type: "underline", words, in: "title", ...(m[2] != null ? { ink: +m[2] } : {}) }; }));
+    const L = await lookLib(lib, "--callout"); const errs = L.checkAddons ? L.checkAddons(addons, "add-ons") : []; if (errs.length) die(errs.join("\n"));
+  } else if (look?.addons) addons = look.addons;
   // the credit line: the example's own source, or the user's words for their data (never the example's source on user data)
   if (!o.data && (o.source != null || o["no-source"])) die(`--source and --no-source are for your own data (--data). The example's data keeps its source: ${meta.source.publisher} (${meta.source.license}).`);
   if (o.source === true || o.source === "") die('--source needs the text of the credit, e.g. --source "Source: Eurostat, 2025"');
@@ -391,6 +410,7 @@ export async function render(argv) {
     if (source !== null) await page.evaluate((s) => { window.__crSource = s; }, source);
     if (patch) await page.evaluate((m) => { window.__crMetaPatch = m; }, patch);
     if (physics) await page.evaluate((p) => { window.__crPhysics = p; }, physics);
+    if (addons) await page.evaluate((a) => { window.__crAddons = a; }, addons);
     // the look's sound set follows the flags given over it (the page applies the look, which sets --sound-theme)
     if (look) { look.tone = o.tone ?? look.tone; look.theme = o.theme ?? look.theme; if (o["sound-theme"]) look.motion.soundTheme = o["sound-theme"]; }
     if (look) { await page.evaluate((l) => { window.__crLook = l; }, look); await Promise.race([page.evaluate(() => window.__crLookFonts()), new Promise((r) => setTimeout(r, 5000))]); }

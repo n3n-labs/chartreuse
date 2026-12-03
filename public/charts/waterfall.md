@@ -29,7 +29,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a block to read its change and share of the world's growth
 - Play builds the waterfall one step at a time
 - Motion: The blocks drop in one after another and settle, like bricks stacking from the 2013 total to the 2023 total.
-- Sound: A tick as each block lands; a chime for the final total; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A chime for the final total; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

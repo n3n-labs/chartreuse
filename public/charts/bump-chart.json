@@ -45,7 +45,14 @@
     "Play steps through the years"
   ],
   "motion": "Lines draw on left to right and the dots pop in as each year is reached.",
-  "sound": "A pop pitched by rank on hover; a tick per year while playing.",
+  "sound": "A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "ninth to second",
+      "in": "title"
+    }
+  ],
   "tags": [
     "bump",
     "rank",

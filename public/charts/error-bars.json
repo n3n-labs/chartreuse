@@ -56,11 +56,17 @@
     }
   ],
   "interactions": [
-    "hover or tap a row for the team, value and range",
-    "Play lights one kind of method at a time"
+    "hover or tap a row for the team, value and range"
   ],
   "motion": "Each bar stretches out from its dot, oldest measurement first.",
-  "sound": "A soft pop on hover, pitched by method; a chime when the last bar opens.",
+  "sound": "A soft pop on hover, pitched by method. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "still disagree",
+      "in": "title"
+    }
+  ],
   "tags": [
     "uncertainty",
     "confidence interval",

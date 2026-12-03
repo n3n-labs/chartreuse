@@ -30,9 +30,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a plant to read its medals
-- Play walks along the garden row
 - Motion: Stems grow up out of the soil, leaves unfurl, then each nation's gold flowers pop open one by one; the plants sway gently in a breeze.
-- Sound: A soft pop as each plant blooms and on hover, pitched by rank; a tick per plant while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

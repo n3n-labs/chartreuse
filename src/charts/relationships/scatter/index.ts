@@ -67,7 +67,6 @@ const render: ChartRender = (ctx) => {
   const rings = g.append("g").style("pointer-events", "none").selectAll("circle").data(lab).join("circle").attr("cx", (l) => l.px).attr("cy", (l) => l.py).attr("r", 7).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 1);
   const cl = g.append("g").style("pointer-events", "none").selectAll("text").data(lab).join("text").attr("class", "lab").attr("x", (l) => l.x).attr("y", (l) => l.y).attr("text-anchor", (l) => l.anchor).style("font-size", "11px").style("font-weight", 600)
     .style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((l) => l.text);
-  ctx.play(CONT.length, (i) => { light(CONT[i]); const rs = d.filter((r) => r.continent === CONT[i]); ctx.detail({ label: CONT[i], value: `median ${fy(d3.median(rs, (r) => r.co2)!)}`, note: `${rs.length} countries` }); }, CONT);
   ctx.onEnter(() => {
     dots.attr("cy", H - M.b).style("fill-opacity", 0).transition().duration(dur(ctx, 900)).delay((_r, i) => i * 5).ease(d3.easeCubicOut).attr("cy", yv).style("fill-opacity", 0.8);
     cl.style("opacity", 0).transition().delay(dur(ctx, 1500)).duration(dur(ctx, 400)).style("opacity", 1);

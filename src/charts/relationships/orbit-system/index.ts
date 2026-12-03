@@ -54,7 +54,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, tr, info, (p) => d.indexOf(p));
   const focus = (i: number | null) => { P.style("opacity", (_p, j) => (i === null || j === i ? 1 : 0.3)); orbit.style("stroke", (_p, j) => (j === i ? "var(--fg-2)" : "var(--line)")); };
   P.on("pointerenter.hl", (_e, p) => focus(d.indexOf(p))).on("pointerleave.hl", () => focus(null));
-  ctx.play(d.length, (i) => { focus(i); ctx.detail(info(d[i])); }, d.map(nameOf));
   // the planets orbit at their real relative speeds: planet b's 1.5-day year takes 4 seconds
   let raf = 0, run = true, t = 0, last = 0;
   const loop = (now: number) => { if (run) { t += ((now - last) / 4000) * d[0].days; place(t); } last = now; raf = requestAnimationFrame(loop); };

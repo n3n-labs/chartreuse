@@ -15,9 +15,11 @@
     { "name": "tele, jury", "type": "number", "description": "matrix[row][column]: points given, 0 to 12", "unit": "points", "format": "count" },
     { "name": "totals", "type": "number", "description": "each finalist's jury, televote and total points", "unit": "points", "format": "count" }
   ],
-  "interactions": ["hover or tap a cell to read the points one country gave another", "switch between televote and jury", "reorder by neighbours, by points received, or alphabetically", "Play goes down the final scoreboard"],
+  "interactive": ["sort"],
+  "interactions": ["hover or tap a cell to read the points one country gave another", "switch between televote and jury", "reorder by neighbours, by points received, or alphabetically"],
   "motion": "Cells fade in row by row; reordering slides every row and column to its new place.",
-  "sound": "A whoosh on each reorder; a pop on hover pitched by points; a tick per finalist while playing.",
+  "sound": "A whoosh on each reorder; a pop on hover pitched by points. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "gave each other 12", "in": "title"}],
   "tags": ["matrix", "network", "who links to whom", "reorderable", "Eurovision", "music", "voting blocs"],
   "mobile": "desktop", "mobileNote": "79 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Eurovision Song Contest 2026: detailed voting results of the final", "publisher": "Wikipedia, citing the European Broadcasting Union", "url": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2026", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },

@@ -27,9 +27,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a gauge to read its rainfall and how it compares with the driest
-- Play steps through the countries
 - Motion: A shower falls from the cloud bank for about three seconds, heavier over wet countries, while the water in each gauge rises to its level; then the rain stops.
-- Sound: A whoosh as the rain starts, a chime when it stops, a plink per step. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

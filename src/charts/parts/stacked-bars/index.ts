@@ -50,7 +50,6 @@ const render: ChartRender = (ctx) => {
   void key;
   ctx.button("Show as % of each country", (b) => { pct = !pct; b.setAttribute("aria-pressed", String(pct)); ctx.sound.whoosh(); draw(dur(ctx, 700)); }, false);
 
-  ctx.play(d.length, (i) => { row.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); const r = d[i]; ctx.detail({ label: r.country, value: f(r.gold + r.silver + r.bronze), note: `${f.short(r.gold)} gold · ${f.short(r.silver)} silver · ${f.short(r.bronze)} bronze` }); }, d.map((r) => r.country));
 
   ctx.onEnter(() => {
     seg.attr("width", 0).attr("x", L).transition().duration(dur(ctx, 700)).delay((s) => s.k * 260 + d.indexOf(s.r) * 30).ease(d3.easeCubicOut)

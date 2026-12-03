@@ -41,13 +41,22 @@
       "format": "count"
     }
   ],
+  "interactive": [
+    "regroup"
+  ],
   "interactions": [
     "hover or tap a dot to read its country",
-    "Map and Continents regroup the particles",
-    "Play lights one continent at a time"
+    "Map and Continents regroup the particles"
   ],
   "motion": "The particles drift in from a loose cloud and settle into their countries; switching view sends them flying to their continent's pile and back.",
-  "sound": "A whoosh as the particles move, a pop on hover pitched by continent.",
+  "sound": "A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "three dots in five",
+      "in": "title"
+    }
+  ],
   "tags": [
     "particles",
     "unit chart",

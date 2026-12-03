@@ -34,12 +34,10 @@
       "description": "CO2 emitted in 2024, tonnes", "unit": "tonnes", "format": "count"
     }
   ],
-  "interactions": [
-    "hover or tap a country to read its emissions and light its dots",
-    "Play lights the six biggest emitters"
-  ],
+  "interactions": ["hover or tap a country to read its emissions and light its dots"],
   "motion": "Dots rain onto the map a few at a time.",
-  "sound": "A pop on hover; a whoosh as the dots fall.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "a third", "in": "title"}],
   "tags": [
     "dot density",
     "dot map",

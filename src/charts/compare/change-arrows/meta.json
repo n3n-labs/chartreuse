@@ -14,9 +14,10 @@
     { "name": "y1970", "type": "number", "description": "children per woman in 1970", "unit": "births per woman", "format": "decimal" },
     { "name": "y2023", "type": "number", "description": "children per woman in 2023", "unit": "births per woman", "format": "decimal" }
   ],
-  "interactions": ["hover or tap a row to read both rates and the change", "Play steps from the lowest rate today to the highest"],
+  "interactions": ["hover or tap a row to read both rates and the change"],
   "motion": "The arrows shoot from their 1970 values to their 2023 values, one after another.",
-  "sound": "A whoosh as the arrows fly; a pop pitched by row on hover; a tick per step while playing.",
+  "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "0.7", "in": "title"}],
   "tags": ["arrow chart", "change", "before and after", "direction", "fertility", "population", "demography"],
   "hints": { "reference": { "unit": "births per woman", "value": 2.1, "name": "replacement level" } },
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

@@ -50,13 +50,23 @@
       "format": "count"
     }
   ],
+  "interactive": [
+    "sort"
+  ],
   "interactions": [
     "Chart and Table switch the view",
     "Sort by golds or by total reorders both views",
     "hover or tap a segment or a row to read it"
   ],
   "motion": "Bars grow from the left; switching view slides one out and the other in, and a re-sort moves each row to its new place.",
-  "sound": "A chime on switching, a whoosh on re-sorting, a pop on hover.",
+  "sound": "A chime on switching; a whoosh on re-sorting; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "35 more medals",
+      "in": "title"
+    }
+  ],
   "tags": [
     "table",
     "accessible",

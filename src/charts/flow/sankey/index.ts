@@ -63,10 +63,6 @@ const render: ChartRender = (ctx) => {
   node.on("pointerenter.f", (_e, n) => light((l) => l.s === n || l.t === n)).on("pointerleave.f", () => link.style("stroke-opacity", 0.42));
 
   // Play: follow one country's electricity through to its kind
-  ctx.play(cN.length, (i) => { const c = cN[i], srcs = new Set(links.filter((l) => l.s === c).map((l) => l.t));
-    light((l) => l.s === c || srcs.has(l.s)); link.filter((l) => srcs.has(l.s)).style("stroke-opacity", 0.18);
-    const low = d3.sum(links.filter((l) => l.s === c && D.lowCarbon.includes(l.t.id)), (l) => l.value);
-    ctx.detail({ label: c.id, value: f(c.value), note: `${Math.round((low / c.value) * 100)}% ${(kinds[1] ?? "").toLowerCase()}` }); ctx.sound.tick(); }, cN.map((n) => n.id));
 
   ctx.onEnter(() => { ctx.sound.whoosh(); clipR.attr("width", 0).transition().duration(dur(ctx, 1600)).ease(d3.easeCubicInOut).attr("width", W);
     node.style("opacity", 0).transition().duration(dur(ctx, 400)).delay((n) => n.col * 500).style("opacity", 1); });

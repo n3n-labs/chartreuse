@@ -61,11 +61,17 @@
   },
   "interactions": [
     "hover or tap a planet or its row to read its orbit, size, year and sunlight",
-    "Play visits the planets from the inside out",
     "Pause orbits stops the motion"
   ],
   "motion": "The orbits ring out from the star, then the planets circle it at their true relative speeds: b's 1.5-day year takes four seconds, h's 18.8-day year almost fifty.",
-  "sound": "A chime when the last orbit is drawn and when the orbits pause or play; a soft pop on hover, pitched by planet.",
+  "sound": "A soft pop on hover, pitched by planet. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "1.5 to 19 days",
+      "in": "title"
+    }
+  ],
   "tags": [
     "orbits",
     "planets",

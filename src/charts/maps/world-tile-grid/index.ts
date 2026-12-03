@@ -44,7 +44,6 @@ const render: ChartRender = (ctx) => {
   key.append("text").attr("x", (kw - 4) / 2).attr("y", 24).attr("text-anchor", "middle").style("font-size", "10px").text((n) => n);
   const light = (b: number | null) => tile.style("opacity", (t) => (b == null || bin(t.r.v) === b ? 1 : 0.15));
   key.on("pointerenter", (_e, n) => { const b = NAMES.indexOf(n); light(b); ctx.sound.pop(b); ctx.detail({ label: n, value: `${d.filter((r) => bin(r.v) === b).length} countries` }); }).on("pointerleave", () => light(null));
-  ctx.play(K, (i) => { light(i); const m = d.filter((r) => bin(r.v) === i).sort((a, b) => a.v - b.v); ctx.detail({ label: NAMES[i], value: `${m.length} countries`, note: m.slice(0, 3).map((r) => r.name).join(", ") }); }, NAMES);
   ctx.onEnter(() => {
     // each square flies from where its country really is to its seat on the grid
     tile.attr("transform", (t) => `translate(${X(t.fx)},${Y(t.fy)}) scale(0.2)`).transition().delay((t) => t.fx * dur(ctx, 30)).duration(dur(ctx, 800)).ease(d3.easeCubicInOut)

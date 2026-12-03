@@ -68,11 +68,22 @@
   ],
   "interactions": [
     "hover or tap a block to read its TWh and both shares",
-    "hover a source in the key to light it in every continent",
-    "Play steps through the continents"
+    "hover a source in the key to light it in every continent"
   ],
   "motion": "Columns fill from the bottom one after another, Asia first, so the width difference registers before the mix.",
-  "sound": "A tick as each column starts to fill; a soft pop on hover, pitched by source.",
+  "sound": "A soft pop on hover, pitched by source. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Asia: Coal",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "almost 60%",
+      "in": "title"
+    }
+  ],
   "tags": [
     "marimekko",
     "mosaic",

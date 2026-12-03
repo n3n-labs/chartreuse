@@ -28,10 +28,9 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a ball to read the country
 - hover a bin for its range and count
-- Play lights one bin at a time
 - Drop again replays the board
 - Motion: Balls are released in a random order and bounce peg by peg down a path that makes exactly the right number of right turns to reach their bin, then drop onto the pile and bounce two or three times before they settle.
-- Sound: A soft plink as balls land, pitched by bin; a chime when the last ball lands. (sound is off until the viewer turns it on)
+- Sound: A soft plink as balls land, pitched by bin, at most a few a second once the first rush is over; a chime when the last ball lands. Quiet while it starts; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, restitution, size, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec

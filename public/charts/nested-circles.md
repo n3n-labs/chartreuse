@@ -27,9 +27,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a circle to read its volume and ball width
-- Play steps down from all water to the rivers
 - Motion: The balls grow up from the floor one after another, biggest first, then the magnifier focuses on the three smallest.
-- Sound: A rising plink as each ball appears; a soft pop on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

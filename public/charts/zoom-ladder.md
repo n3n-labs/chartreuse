@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add zoom-ladder`, or registry item `/api/r/zoom-ladder.json`
 - Example: **From a water molecule to the visible universe is a climb of more than 36 powers of ten** (Lengths of 30 things, from 280 picometres to 870 yottametres, in metres)
 - How to read it: The window zooms so each thing fills it; the ladder on the right lists every rung, smallest at the bottom, with its power of ten.
+- Interactive: zoom
 - Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: 9:16 (best 9:16)
 
 ## Use it when
@@ -31,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a rung or a circle to read its size
 - Play climbs the whole ladder, zooming at each step
 - Motion: On arrival the view zooms out smoothly from a water molecule to the tallest-known human; every step after that is a continuous logarithmic zoom.
-- Sound: A whoosh when you jump to a rung; a tick per step while playing; a soft pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh when you jump to a rung; a soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

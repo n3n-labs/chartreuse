@@ -55,7 +55,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, cell, info, (d) => (d.depth === 3 ? Math.min(5, si(d)) : d.depth));
   cell.on("click.zoom", (_e, d) => zoom(d.depth === 3 ? (d.parent as N) : d));
   const steps = (root.children || []) as N[];
-  ctx.play(steps.length + 1, (i) => { focus = root; zoom(i < steps.length ? steps[i] : root); }, [...steps.map((n) => n.data.name), heads[0]]);
 
   ctx.onEnter(() => {
     // columns slide in from the left, one level at a time

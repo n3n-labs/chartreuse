@@ -40,11 +40,6 @@ const render: ChartRender = (ctx) => {
   const bS = ctx.button("Same scale", () => { shared = true; bS.setAttribute("aria-pressed", "true"); bO.setAttribute("aria-pressed", "false"); layout(dur(ctx, 700)); }, true);
   const bO = ctx.button("Each its own scale", () => { shared = false; bO.setAttribute("aria-pressed", "true"); bS.setAttribute("aria-pressed", "false"); layout(dur(ctx, 700)); }, false);
   // Play: a month at a time across every city
-  ctx.play(12, (m) => {
-    cells.style("opacity", (q) => (q.m === m ? 1 : 0.2));
-    const wettest = d.reduce((a, b) => (b.months[m] > a.months[m] ? b : a));
-    ctx.detail({ label: when(MON[m]), value: `highest: ${wettest.city}, ${f(wettest.months[m])}`, note: d.map((c) => `${c.city} ${f.short(c.months[m])}`).join(" · ") });
-  }, MON);
   // the opening note: the biggest month against a whole year elsewhere (London in the example), only when it is true
   const mum = d[0], peak = d3.maxIndex(mum.months), lon = d.find((c) => c.city === hint<string>(ctx, "compare")), lonTot = lon ? d3.sum(lon.months) : 0;
   if (lon && mum.months[peak] > lonTot) ctx.detail({ label: `${mum.city}, ${when(MON[peak])}`, value: f(mum.months[peak]), note: `more than ${lon.city}'s whole year (${f(lonTot)})` });

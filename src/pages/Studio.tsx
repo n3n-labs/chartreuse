@@ -14,6 +14,7 @@ import { PRESETS, getLook as getSiteLook, setLook as setSiteLook } from "../lib/
 import { PAPERS } from "../lib/themegen";
 import * as soundLib from "../lib/sound";
 import { Select as Pick, type SelectOption } from "../components/Select";
+import { addonsOf, markFor, markLabels, type Addon } from "../lib/addons";
 import "./studio.css";
 
 const { sound } = soundLib;
@@ -282,9 +283,8 @@ export function Studio() {
             {shown === "annotations" && <Group title="Annotations" onReset={() => edit((l) => { l.annotations = true; })}>
               <Toggle label="Show the chart's annotations" on={look.annotations} set={(v) => edit((l) => { l.annotations = v; })} />
               <p className="st-note">Underlines, highlights, badges, arrows and notes the chart draws itself.</p>
-              {/* Annotations slot: "Add callout" and "Underline" (branch addons, src/lib/addons.ts) go here. */}
-              <div className="st-slot" data-slot="annotations" />
             </Group>}
+            {shown === "annotations" && <AddonsGroup meta={meta} look={look} edit={edit} />}
 
             {shown === "data" && <Group title="Data" onReset={clearData} resetLabel="Use the example">
               <p className="st-note">Paste CSV with a header line, or JSON, with the fields <code>{meta.fields.map((f) => f.name).join(", ")}</code>. It stays in this browser.</p>
@@ -377,12 +377,12 @@ function Stage({ meta, look, data, source, nonce, play, onPhysics, onSteps }: { 
     loadChart(meta.id).then((m) => { if (dead || !m || !frame.current) return; const el = frame.current;
       el.classList.add("cr-frame"); handle.current = applyLook(el, lookRef.current, { dpr: RENDER_DPR, video: true }); // the look first: the drawing is sized under its title
       stop = mount(el, m.render, { meta, data: data ?? m.data, source, autoplay: play ? { after: () => new Promise((r) => setTimeout(r, 1600)), every: 700 } : undefined,
-        physics: lookRef.current.physics, onPhysics, feel: lookRef.current.feel, height: () => { fitTitle(el); return space(el); } });
+        physics: lookRef.current.physics, onPhysics, feel: lookRef.current.feel, addons: lookRef.current.addons, height: () => { fitTitle(el); return space(el); } });
       handle.current.scan();
       onSteps?.(play ? +(el.dataset.steps || 0) : 0);
       refit(); document.fonts?.ready.then(refit); });
     return () => { dead = true; handle.current?.stop(); handle.current = null; stop(); };
-  }, [meta, data, source, look.frame.size, siteKey, nonce, play, physKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [meta, data, source, look.frame.size, siteKey, nonce, play, physKey, JSON.stringify(look.addons)]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!handle.current) return; handle.current.update(look); refit(); document.fonts?.ready.then(refit); }, [look]); // eslint-disable-line react-hooks/exhaustive-deps
   const vars = { width: w, height: h, transform: `scale(${k})`, "--st-p": `${d.pp}px`, "--st-pb": `${d.padBottom}px`, "--st-t": `${d.title}px`, "--st-s": `${d.subtitle}px`, "--st-gap": `${d.gap}px`,
     "--st-markw": look.frame.watermark ? "204px" : "32px" } as React.CSSProperties;
@@ -395,6 +395,58 @@ function Stage({ meta, look, data, source, nonce, play, onPhysics, onSteps }: { 
         </div>
       </div>
     </div>
+  );
+}
+
+// ---------- add-ons: a callout at a data point and a coloured underline in the title (src/lib/addons.ts), saved in look.addons ----------
+function AddonsGroup({ meta, look, edit }: { meta: ChartMeta; look: Look; edit: (fn: (l: Look) => void, key?: string) => void }) {
+  const list: Addon[] = look.addons ?? addonsOf(meta.annotations);
+  const callout = list.find((a) => a.type === "callout") as Extract<Addon, { type: "callout" }> | undefined;
+  const under = list.find((a) => a.type === "underline") as Extract<Addon, { type: "underline" }> | undefined;
+  const [picking, setPicking] = useState(false), [points, setPoints] = useState<{ label: string; value: string }[]>([]);
+  const [draft, setDraft] = useState<{ at: string; text: string } | null>(null), [words, setWords] = useState<string | null>(null);
+  const viz = () => document.querySelector(".st-canvas .cr-viz");
+  const put = (type: Addon["type"], a: Addon | null) => edit((l) => { const cur = (l.addons ?? addonsOf(meta.annotations)).filter((x) => x.type !== type); l.addons = a ? [...cur, a] : cur; });
+  // pick a point: the next click on a mark in the preview chooses it (or choose from the list)
+  useEffect(() => { if (!picking) return; const v = viz(); setPoints(v ? markLabels(v) : []);
+    const on = (e: MouseEvent) => { const v2 = viz(); if (!v2 || !v2.contains(e.target as Node)) return; const m = markFor(v2, e.target as Element); if (!m) return;
+      e.preventDefault(); e.stopPropagation(); setDraft({ at: m.at, text: "{label}: {value}" }); setPicking(false); sound.chime(); };
+    document.addEventListener("click", on, true); return () => document.removeEventListener("click", on, true); }, [picking]);
+  const pickWords = () => { const sel = getSelection(), t = document.querySelector(".st-canvas .cr-title");
+    const w = sel && t && sel.anchorNode && t.contains(sel.anchorNode) ? sel.toString().trim() : ""; setWords(w || under?.words || ""); };
+  return (
+    <Group title="Callout and underline" onReset={() => { edit((l) => { l.addons = null; }); setDraft(null); setWords(null); }} resetLabel="Chart's own">
+      <p className="st-note">A callout points at one data point with a note; an underline marks the title's key words in a theme colour. Write notes from the chart's own data: <code>{"{label}"}</code> and <code>{"{value}"}</code> quote the mark.</p>
+      <div className="st-addon">
+        <span className="st-l">Callout</span>
+        {callout && !draft && <span className="st-px">{callout.text.replace("{label}", String(callout.at)).replace("{value}", "…")} <i>at {String(callout.at)}</i></span>}
+        <button type="button" className="cr-chip" aria-pressed={picking} onClick={() => { setPicking(!picking); setDraft(null); }}>{picking ? "Click a mark in the preview…" : callout ? "Move callout" : "Add callout"}</button>
+        {callout && <button type="button" className="cr-chip" onClick={() => put("callout", null)}>Remove</button>}
+      </div>
+      {picking && points.length > 0 && <Select id="ad-point" label="Or pick a point" value="" options={[{ value: "", label: "Choose…" }, ...points.map((p) => ({ value: p.label, label: `${p.label}: ${p.value}` }))]} onChange={(v) => { if (v) { setDraft({ at: v, text: "{label}: {value}" }); setPicking(false); } }} />}
+      {draft && <div className="st-addon">
+        <label className="st-l" htmlFor="ad-text">Note at {draft.at}</label>
+        <input id="ad-text" type="text" maxLength={120} value={draft.text} onChange={(e) => setDraft({ ...draft, text: e.target.value })} />
+        <button type="button" className="cr-chip" disabled={!draft.text.trim()} onClick={() => { put("callout", { type: "callout", at: draft.at, text: draft.text.trim() }); setDraft(null); sound.chime(); }}>Save</button>
+      </div>}
+      <div className="st-addon">
+        <span className="st-l">Underline</span>
+        {under && words == null && <span className="st-px">“{under.words}”</span>}
+        <button type="button" className="cr-chip" onMouseDown={(e) => e.preventDefault()} onClick={pickWords} title="Select words in the title first, then press">Underline</button>
+        {under && <button type="button" className="cr-chip" onClick={() => { put("underline", null); setWords(null); }}>Remove</button>}
+      </div>
+      {words != null && <div className="st-addon">
+        <label className="st-l" htmlFor="ad-words">Words</label>
+        <input id="ad-words" type="text" maxLength={80} value={words} onChange={(e) => setWords(e.target.value)} />
+        {!meta.title.toLowerCase().includes(words.trim().toLowerCase()) && <span className="st-warn">not in the title</span>}
+      </div>}
+      {(words != null || under) && <div className="st-addon" role="group" aria-label="Underline colour">
+        <span className="st-l">Colour</span>
+        {[0, 1, 2, 3, 4, 5].map((i) => <button key={i} type="button" className="cr-chip" aria-label={`Theme colour ${i + 1}`} aria-pressed={(under?.ink ?? 0) === i && words == null}
+          style={{ width: 28, height: 28, padding: 0, borderRadius: 999, background: `var(--c${i + 1})` }}
+          onClick={() => { const w = (words ?? under?.words ?? "").trim(); if (!w || !meta.title.toLowerCase().includes(w.toLowerCase())) return; put("underline", { type: "underline", words: w, in: "title", ink: i }); setWords(null); sound.chime(); }} />)}
+      </div>}
+    </Group>
   );
 }
 

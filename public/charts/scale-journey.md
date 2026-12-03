@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add scale-journey`, or registry item `/api/r/scale-journey.json`
 - Example: **The world's 8.1 billion people would fill about 844,000 Tuvalus** (Population of eight places, from Tuvalu to the whole world, 2024)
 - How to read it: The top line places every stop on a log scale; below, a plain linear scale zooms to the stop you choose, so everything smaller shrinks to a sliver.
+- Interactive: slider, zoom
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
@@ -32,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover any stop to read its population
 - Play stops at each place in turn
 - Motion: On arrival the view starts zoomed in on Tuvalu and pulls back, smoothly in log space, until the whole world fills it.
-- Sound: A tick as the slider passes each stop; a soft pop on hover; a tick per step while playing. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

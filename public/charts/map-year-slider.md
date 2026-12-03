@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add map-year-slider`, or registry item `/api/r/map-year-slider.json`
 - Example: **Countries where one adult in five is obese rose from 17 to 122 since 1990** (Share of adults (18+) with obesity, BMI 30 or more, by country, 1990–2022, %)
 - How to read it: Darker countries have more adults with obesity; press Play to watch the shades deepen from 1990 to 2022.
+- Interactive: slider
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when
@@ -30,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play or drag the scrubber to move through the years
 - hover or tap a country to read the share this year and in 1990
 - Motion: On arrival the map runs once from 1990 to 2022; the key's bars grow and shrink with each band's count.
-- Sound: A tick for each year; a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

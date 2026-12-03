@@ -51,7 +51,6 @@ const render: ChartRender = (ctx) => {
   g.append("text").attr("class", "lab").attr("x", 6).attr("y", H - 8).style("font-size", "10.5px").style("fill", "var(--muted)").text(isMag ? `${Q.length} earthquakes of magnitude ${m0} or more in ${D.year}; bigger dots, bigger quakes` : `${Q.length} points in ${D.year}; bigger dots, bigger values`);
   const info = (d: Quake) => ({ label: d.place, value: isMag ? `Magnitude ${d.mag}` : f(d.mag), note: `${d.date} · ${fd(d.depth)} deep` });
   bind(ctx, dot, info, (d) => Math.min(7, Math.round(u(d.mag) * 3)));
-  ctx.play(12, (m) => { dot.style("opacity", (d) => (+d.date.slice(5, 7) === m + 1 ? 1 : 0.12)); const s = Q.filter((d) => +d.date.slice(5, 7) === m + 1); ctx.detail({ label: `${MONTHS[m]} ${D.year}`, value: isMag ? `${s.length} quakes of M${m0}+` : `${s.length} points`, note: s.length ? `largest ${mag(d3.max(s, (d) => d.mag)!)}` : "" }); ctx.sound.tick(); }, MONTHS);
 
   // the strokes grow along the field when the chart comes into view
   let raf = 0;

@@ -40,13 +40,10 @@
       "description": "CO2 per person, tonnes", "unit": "tonnes", "format": "count"
     }
   ],
-  "interactions": [
-    "hover or tap a country to read both values and its cell",
-    "hover a key square to show only that cell's countries",
-    "Play steps through the corners of the key"
-  ],
+  "interactions": ["hover or tap a country to read both values and its cell", "hover a key square to show only that cell's countries"],
   "motion": "The income ink lands first, then the carbon ink mixes in.",
-  "sound": "A chime as the second ink mixes in; a pop on hover, pitched by cell.",
+  "sound": "A pop on hover, pitched by cell. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "No low-income country", "in": "title"}],
   "tags": [
     "bivariate",
     "choropleth",

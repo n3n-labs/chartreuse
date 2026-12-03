@@ -29,7 +29,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to meet the laureate
 - Play lights one era at a time with its youngest winner
 - Motion: Dots drop and bounce into their stacks in award order, from 1901 to today; the median lines appear last.
-- Sound: A soft pop on hover, pitched by era; a chime when the medians appear. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by era. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

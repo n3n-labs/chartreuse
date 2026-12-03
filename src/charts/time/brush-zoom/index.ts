@@ -69,7 +69,6 @@ const render: ChartRender = (ctx) => {
   ctx.button("The last 12 months", () => zoomTo(new Date(+full[1] - 365 * 864e5), full[1], dur(ctx, 800)));
   // Play: one year at a time
   const years = d3.range(full[0].getUTCFullYear() + 1, full[1].getUTCFullYear() + 1);
-  ctx.play(years.length, (i) => { const [a, b] = yr(years[i], years[i] + 1); zoomTo(a, b < full[1] ? b : full[1], dur(ctx, 500)); }, years.map(String));
   // at rest: the last ten years
   const init = yr(full[1].getUTCFullYear() - 9, full[1].getUTCFullYear() - 9);
   bG.call(brush.move as any, [x2(init[0]), x2(full[1])]); x.domain([init[0], full[1]]); redraw(0);

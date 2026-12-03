@@ -49,13 +49,10 @@
       "description": "centre latitude, places the tile", "unit": "°", "format": "decimal", "fixed": true
     }
   ],
-  "interactions": [
-    "hover or tap a square to read the country's median age",
-    "hover a key swatch to show only that band",
-    "Play steps from youngest to oldest band"
-  ],
+  "interactions": ["hover or tap a square to read the country's median age", "hover a key swatch to show only that band"],
   "motion": "Each square flies from its country's real position to its seat on the grid.",
-  "sound": "A pop on hover, pitched by band; a whoosh as the grid forms.",
+  "sound": "A pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "under 20", "in": "title"}],
   "tags": [
     "tile grid map",
     "tile map",

@@ -30,9 +30,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a genus to read its species count and an example
 - hover a family's dot or band to light its genera
-- Play steps through the families, biggest first
 - Motion: Branches unfurl from the centre outwards, sweeping clockwise, then the genus names fade in around the rim.
-- Sound: A whoosh as the branches unfurl and a chime when the rim fills in; a pop on hover, pitched by suborder. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by suborder. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

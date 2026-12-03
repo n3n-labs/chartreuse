@@ -55,7 +55,6 @@ const render: ChartRender = (ctx) => {
   const info = (b: (typeof B)[number]) => ({ label: b.country, value: nf(b.tonnes), note: `${b.cont} · rank ${b.k + 1} in ${year}` });
   bind(ctx, bld, info, (b) => b.k);
   bld.on("pointerenter.hl", (_e, b) => bld.style("opacity", (o) => (o === b ? 1 : 0.35))).on("pointerleave.hl", () => bld.style("opacity", 1));
-  ctx.play(B.length, (i) => { bld.style("opacity", (o) => (o.k === i ? 1 : 0.3)); ctx.detail(info(B[i])); }, B.map((b) => b.country));
   // the city is built, back row first
   ctx.onEnter(() => {
     if (ctx.reduced) return;

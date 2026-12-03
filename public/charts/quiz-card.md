@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add quiz-card`, or registry item `/api/r/quiz-card.json`
 - Example: **A kilo of dark chocolate has a bigger footprint than a kilo of chicken** (Greenhouse gas emissions per kilogram of food, kg CO2-equivalents, global median across the supply chain)
 - How to read it: Tap the food you think has the bigger footprint; both values appear, and the strip below shows where they sit among 38 foods.
+- Interactive: guess
 - Phone: Not recommended for mobile (8 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
@@ -27,10 +28,9 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - tap a card to answer
 - Next goes to the next pair
-- Play walks through every answer
 - hover or tap a dot on the strip to read any food
 - Motion: The cards fill up from the bottom to their values after you choose, and the two foods light up on the strip below.
-- Sound: A chime for a right answer, a low pop for a wrong one, a tick for the next pair. (sound is off until the viewer turns it on)
+- Sound: A chime for a right answer; a low pop for a wrong one. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

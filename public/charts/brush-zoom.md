@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add brush-zoom`, or registry item `/api/r/brush-zoom.json`
 - Example: **Arctic sea ice melts and refreezes every year, and hit its lowest point in September 2012** (Daily Arctic sea ice extent, million km², October 1978 to November 2026 (every other day))
 - How to read it: The strip at the bottom is the whole record; the window in it sets the main chart above, where each wave is one year's melt and refreeze.
+- Interactive: zoom
 - Phone: Not recommended for mobile (6 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
@@ -31,9 +32,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - drag across the strip to zoom; drag the window to pan
 - presets jump to all years, 2012, or the last 12 months
 - hover the main chart to read any day
-- Play steps through the years one at a time
 - Motion: The view opens on the whole record, then the window glides in to the last ten years.
-- Sound: A whoosh when a zoom settles; a soft tick while reading days. (sound is off until the viewer turns it on)
+- Sound: A whoosh when a zoom settles. Quiet while it draws and while you brush; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

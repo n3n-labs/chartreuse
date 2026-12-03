@@ -5,7 +5,7 @@
 // Roles (what happened, not how it sounds); land, tap and roll take a Where ({ x, fill, settle }) for stereo and settling:
 //   appear     a chart or a big group of marks comes in          (old name: whoosh)
 //   highlight  a mark is picked or hovered; i picks the note      (old name: pop)
-//   step       one step of a Play scrubber, a slider, a count-in (old name: tick)
+//   step       one step of a Play scrubber, a slider, a count-in (old name: tick); silent since 2026-12-03 (src/lib/sound.ts)
 //   land       something lands or collides; intensity 0..1      (old name: plink)
 //   reveal     a hidden layer or an answer is shown
 //   done       the motion finished, or a toggle was set          (old name: chime)
@@ -51,6 +51,19 @@ export class Throttle {
     if (gap && prev != null && now - prev < gap && now >= prev) return false;
     if (role === "land") { const l = (this.lands.get(key) ?? []).filter((x) => now - x < LAND_WINDOW * k && now >= x); if (l.length >= LAND_MAX) { this.lands.set(key, l); return false; } l.push(now); this.lands.set(key, l); }
     this.last.set(key, now); return true;
+  }
+}
+
+// The page-wide cap: whatever the role, at most one sound every RATE_GAP ms (about 3 a second), so nothing ever patters.
+// A press that asks for sound (play, speak) is not capped. Gaps are in real time, like Throttle's.
+export const RATE_GAP = 320;
+export class Rate {
+  private last = -1e9;
+  allow(role: Role, now: number, speed = 1): boolean {
+    if (role === "play" || role === "speak") return true;
+    const gap = RATE_GAP * Math.max(0.25, Math.min(4, speed || 1));
+    if (now - this.last < gap && now >= this.last) return false;
+    this.last = now; return true;
   }
 }
 
@@ -152,6 +165,29 @@ function softPluck(c: C, out: Out, t: number, r: R, f: number, peak: number) {
   sine(c, out, t, f * 3.01, peak * 0.06, 0.06, 0.004, "triangle");
   noise(c, out, t, { dur: 0.012, peak: peak * 0.08, type: "lowpass", f0: 1800, q: 0.7, attack: 0.004, offset: r() * 0.8 });
 }
+// single moments with their own character (picks below; a chart names them in meta.soundPicks):
+// a book's pages riffled under a thumb: a short run of paper flicks, quickening, brightening, then the cover's soft thump
+function pageFlip(c: C, out: Out, t: number, r: R, peak: number) {
+  let dt = 0;
+  for (let i = 0; i < 7; i++) { noise(c, out, t + dt, { dur: 0.022 * vary(r, 0.2), peak: peak * (0.55 + 0.06 * i) * vary(r, 0.15), type: "bandpass", f0: (1400 + i * 260) * vary(r, 0.12), q: 0.9, attack: 0.003, offset: r() * 0.8 }); dt += 0.034 * (1 - i * 0.06) * vary(r, 0.12); }
+  sine(c, out, t + dt, 150 * vary(r, 0.08), peak * 0.45, 0.06, 0.004);
+  return dt + 0.1;
+}
+// a sheet of paper unrolling left to right: a soft rustle that opens up as it goes, a little grit, and it lies flat
+function paperRoll(c: C, out: Out, t: number, r: R, peak: number) {
+  noise(c, out, t, { dur: 0.5, peak, type: "bandpass", f0: 600 * vary(r, 0.1), f1: 2600 * vary(r, 0.1), q: 0.7, attack: 0.18, offset: r() * 0.4 });
+  grains(c, out, t + 0.12, r, 0.25, peak * 0.45);
+  sine(c, out, t + 0.5, 120, peak * 0.4, 0.07, 0.006);
+  return 0.6;
+}
+// a knuckle on a wooden table: low, round, short (a grab or a pick-up)
+function woodKnock(c: C, out: Out, t: number, r: R, peak: number) {
+  modal(c, out, t, r, { f: 520 * vary(r, 0.05), peak, bright: 0.25, ratios: [1, 2.7, 4.1, 0.5], q: 14, dur: 0.008 });
+  noise(c, out, t, { dur: 0.02, peak: peak * 0.4, type: "lowpass", f0: 500, q: 0.6, attack: 0.002, offset: r() * 0.8 });
+  return 0.15;
+}
+const MOMENTS: Record<string, (c: C, out: Out, t: number, r: R, peak: number) => number> = { "page-flip": pageFlip, "paper-roll": paperRoll, "wood-knock": woodKnock };
+const MOMENT_LV: Record<string, number> = { "page-flip": 0.2, "paper-roll": 0.17, "wood-knock": 0.3 };
 // a marimba bar (partials 1, 3.93, 9.2): only for play(values), where notes are the point
 function marimba(c: C, out: Out, t: number, f: number, peak: number) {
   const d = Math.max(0.18, Math.min(0.6, 0.42 * Math.sqrt(440 / f)));
@@ -196,8 +232,8 @@ const TRIM: Record<SoundTheme, Partial<Record<Role | "settle", number>>> = {
 
 // Sounds a Studio look can pick per role (look.motion.sounds), each borrowed from a set's own calibrated voice, so
 // levels stay even. "auto" (or nothing) plays the set's own; "none" is silent.
-export type Pick = { label: string; roles: Role[]; as: [SoundTheme, Role, ((a: unknown[]) => unknown[])?] | null };
-export const PICK_ROLES = ["appear", "step", "land", "reveal", "done"] as const;
+export type Pick = { label: string; roles: Role[]; as: [SoundTheme, Role, ((a: unknown[]) => unknown[])?] | null; moment?: boolean }; // moment: its own voice (MOMENTS)
+export const PICK_ROLES = ["appear", "land", "reveal", "done"] as const; // step is silent
 export const PICKS: Record<string, Pick> = {
   clock: { label: "Clock tick", roles: ["step", "land", "done"], as: ["soft", "step"] },
   "paper-tap": { label: "Paper tap", roles: ["step", "land"], as: ["soft", "tap", (a) => [whereOf(a)]] },
@@ -209,12 +245,19 @@ export const PICKS: Record<string, Pick> = {
   bell: { label: "Glass bell", roles: ["land", "reveal", "done"], as: ["bold", "land", (a) => [typeof a[0] === "number" ? a[0] : 0.8, { x: whereOf(a).x }]] },
   "glass-swipe": { label: "Glass swipe", roles: ["appear", "reveal"], as: ["bold", "appear"] },
   chime: { label: "Bell chord", roles: ["done", "reveal"], as: ["bold", "done"] },
+  "page-flip": { label: "Pages riffled", roles: ["appear", "reveal", "done"], as: null, moment: true },
+  "paper-roll": { label: "Paper unrolling", roles: ["appear", "reveal", "done"], as: null, moment: true },
+  "wood-knock": { label: "Wooden knock", roles: ["land", "done"], as: null, moment: true },
   none: { label: "None", roles: ["appear", "step", "land", "reveal", "done"], as: null },
 };
 export const picksFor = (role: Role) => Object.entries(PICKS).filter(([, p]) => p.roles.includes(role)).map(([id, p]) => ({ id, label: p.label }));
 
 export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role, args: unknown[] = [], pick?: string): number {
-  if (pick && pick !== "auto") { const p = PICKS[pick]; if (!p) return voice(c, dest, t, theme, role, args); if (!p.as) return 0; const [th, ro, f] = p.as; return voice(c, dest, t, th, ro, f ? f(args) : args); }
+  if (pick && pick !== "auto") { const p = PICKS[pick]; if (!p) return voice(c, dest, t, theme, role, args);
+    if (p.moment) { const w = whereOf(args), out = c.createGain(); out.gain.value = theme === "quiet" ? QUIET : 1;
+      if (typeof w.x === "number" && Number.isFinite(w.x) && c.createStereoPanner) { const pn = c.createStereoPanner(); pn.pan.value = (Math.max(0, Math.min(1, w.x)) * 2 - 1) * 0.75; out.connect(pn).connect(dest); } else out.connect(dest);
+      return MOMENTS[pick](c, out, t, rngFor(t, role, args), MOMENT_LV[pick]); }
+    if (!p.as) return 0; const [th, ro, f] = p.as; return voice(c, dest, t, th, ro, f ? f(args) : args); }
   if (!audible(role, theme, args)) return 0;
   if (theme === "soft" && role === "step" && (dest as any).dry) dest = (dest as any).dry; // the clock tick stays dry, out of the room
   const a0 = args[0], w = whereOf(args), key = role === "land" && w.settle ? "settle" : role, r = rngFor(t, role, args);

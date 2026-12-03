@@ -49,9 +49,6 @@ const render: ChartRender = (ctx) => {
     node.style("opacity", (m) => (!n || m === n || n.ins.includes(m.id) || n.outs.includes(m.id) ? 1 : 0.25)); };
   node.on("pointerenter.f", (_e, n) => light(n)).on("pointerleave.f", () => light(null));
 
-  ctx.play(AXES.length, (k) => { const on = placed.filter((n) => n.axis === k);
-    node.style("opacity", (n) => (n.axis === k ? 1 : 0.25)); link.style("stroke-opacity", (l) => (l.s.axis === k || l.t.axis === k ? 0.8 : 0.05));
-    ctx.detail({ label: AXES[k].name, value: `${on.length} modules`, note: AXES[k].note }); ctx.sound.tick(); }, AXES.map((a) => a.name));
 
   ctx.onEnter(() => {
     dot.attr("r", 0).transition().duration(dur(ctx, 450)).delay((n) => n.rank * 3).ease(d3.easeBackOut).attr("r", (n) => 3.5 + Math.sqrt(n.ins.length + n.outs.length) * 1.6);

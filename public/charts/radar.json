@@ -80,11 +80,17 @@
   ],
   "interactions": [
     "hover a country in the list to bring its shape forward; click to pin it",
-    "hover or tap a corner to read the share against the world",
-    "Play steps through the countries"
+    "hover or tap a corner to read the share against the world"
   ],
   "motion": "Each country's shape unfolds from the centre in turn, with a small overshoot, like a flower opening.",
-  "sound": "A pop as each shape opens; a chime when you pin one.",
+  "sound": "A chime when you pin one. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "one source",
+      "in": "title"
+    }
+  ],
   "tags": [
     "radar",
     "spider",

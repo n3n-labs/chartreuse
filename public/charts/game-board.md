@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a square to read when the clock was set there
 - Play hops the pawn through every setting since 1947
 - Motion: The snakes and ladders draw themselves onto the board, then the pawn bounces from its 1947 square to today's.
-- Sound: A chime for every ladder and a whoosh for every big snake while playing; a soft pop on hover and when the pawn lands. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover and when the pawn lands. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

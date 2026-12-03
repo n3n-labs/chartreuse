@@ -55,7 +55,6 @@ const render: ChartRender = (ctx) => {
   const btns = AMOUNTS.map((a) => ctx.button(a.name, () => { amt = a.t; btns.forEach((b, j) => b.setAttribute("aria-pressed", String(AMOUNTS[j].t === amt))); draw(true); ctx.sound.chime(); }, a.t === amt));
   const info = (r: Row) => ({ label: r.thing, value: `${fmtN(r.perTonne * amt)} ${r.unit} per ${AMOUNTS.find((a) => a.t === amt)!.name}`, note: `each ${r.unit === "home-years" ? "home-year" : r.unit.replace(/s$/, "")} ≈ ${fT(r.tonnesEach)}` });
   bind(ctx, R, info, (r) => d.indexOf(r));
-  ctx.play(d.length, (i) => { R.style("opacity", (_r, j) => (j === i ? 1 : 0.35)); ctx.detail(info(d[i])); }, d.map((r) => r.thing));
   ctx.onEnter(() => { draw(true); R.style("opacity", 0).transition().delay((_r, i) => i * 90).duration(dur(ctx, 400)).style("opacity", 1); });
 };
 export default render;

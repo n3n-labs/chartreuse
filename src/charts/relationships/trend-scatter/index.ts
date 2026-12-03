@@ -66,7 +66,6 @@ const render: ChartRender = (ctx) => {
   let shown = false;
   ctx.button("Show gaps to the trend", (bt) => { shown = !shown; bt.setAttribute("aria-pressed", String(shown)); sticks.transition().duration(dur(ctx, 500)).attr("y2", shown ? yv : yf); }, false);
   const order = d.slice().sort((a, b) => res(b) - res(a)), steps = [...order.slice(0, 4), ...order.slice(-4).reverse()];
-  ctx.play(steps.length, (i) => { const r = steps[i]; dots.style("opacity", (k) => (k === r ? 1 : 0.25)); ctx.detail({ label: r.country, value: fy(r.meat), note: `${fy(Math.abs(res(r)))} ${res(r) > 0 ? "above" : "below"} the trend` }); }, steps.map((r) => r.country));
   ctx.onEnter(() => {
     dots.style("opacity", 0).transition().duration(dur(ctx, 500)).delay((_r, i) => i * 3).style("opacity", 1);
     line.attr("x2", x(x0)).attr("y2", y(f.at(x0))).transition().delay(dur(ctx, 700)).duration(dur(ctx, 900)).ease(d3.easeCubicInOut).attr("x2", x(x1)).attr("y2", y(f.at(x1)));

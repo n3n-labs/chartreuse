@@ -9,6 +9,39 @@
 //     new size is picked up as the new original.
 // No runtime imports: Node (the CLI, the tests) loads this file as it is.
 
+// ---------- add-ons (drawn by src/lib/addons.ts; checked here so Node can check a look without the DOM) ----------
+export type Callout = { type: "callout"; at: string | number; text: string; ink?: number }; // text may quote the mark: {label}, {value}
+export type Underline = { type: "underline"; words: string; in?: "title"; ink?: number };
+export type Addon = Callout | Underline;
+
+const isAddon = (a: unknown): a is Addon => !!a && typeof a === "object" && ((a as Addon).type === "callout" || (a as Addon).type === "underline");
+/** The add-ons in a meta.annotations list (entries with `type`; entries with `kind` only describe what the chart draws itself). */
+export const addonsOf = (list: unknown): Addon[] => (Array.isArray(list) ? list.filter(isAddon) : []);
+
+/** Check one list of add-ons (a look's, a render's): the problems, each with its path. */
+export function checkAddons(v: unknown, path = "addons"): string[] {
+  if (v === null) return [];
+  if (!Array.isArray(v)) return [`${path}: is a list of add-ons (or null for the chart's own), not ${JSON.stringify(v)}`];
+  if (v.length > 6) return [`${path}: at most 6 add-ons, not ${v.length}`];
+  const e: string[] = [];
+  v.forEach((a, i) => {
+    const p = `${path}[${i}]`, o = a as Record<string, unknown>;
+    if (!o || typeof o !== "object") { e.push(`${p}: is an object`); return; }
+    if (o.ink != null && !(Number.isInteger(o.ink) && (o.ink as number) >= 0 && (o.ink as number) <= 5)) e.push(`${p}.ink: is a whole number 0-5 (a theme colour), not ${JSON.stringify(o.ink)}`);
+    if (o.type === "callout") {
+      if (!(typeof o.at === "string" && o.at.trim()) && !(Number.isInteger(o.at) && (o.at as number) >= 0)) e.push(`${p}.at: is a mark's label or a data key ("2024", "India") or a row index, not ${JSON.stringify(o.at)}`);
+      if (!(typeof o.text === "string" && o.text.trim() && o.text.length <= 120)) e.push(`${p}.text: is the note, 1-120 characters`);
+      for (const k of Object.keys(o)) if (!["type", "at", "text", "ink"].includes(k)) e.push(`${p}.${k}: unknown key (a callout has at, text, ink)`);
+    } else if (o.type === "underline") {
+      if (!(typeof o.words === "string" && o.words.trim() && o.words.length <= 80)) e.push(`${p}.words: is the words of the title to underline, 1-80 characters`);
+      if (o.in != null && o.in !== "title") e.push(`${p}.in: is "title"`);
+      for (const k of Object.keys(o)) if (!["type", "words", "in", "ink"].includes(k)) e.push(`${p}.${k}: unknown key (an underline has words, in, ink)`);
+    } else e.push(`${p}.type: is "callout" or "underline", not ${JSON.stringify(o.type)}`);
+  });
+  return e;
+}
+
+
 export const LOOK_VERSION = 1;
 export const TONES = ["soft", "bold"] as const;
 export const MODES = ["dark", "light"] as const;
@@ -89,6 +122,7 @@ export type Look = {
   annotations: boolean;        // underline, highlighter, badge, arrows, notes (the eyebrow has its own switch)
   physics: Physics;            // physics charts only (meta.physics lists the keys a chart reads); see PHYSICS below
   feel: Feel;                  // how marks move and react, on every chart; see FEEL below
+  addons: Addon[] | null;      // callouts and title underlines (src/lib/addons.ts); null: the chart's own (meta.annotations), []: none
 };
 
 export const DEFAULT_LOOK: Look = {
@@ -99,6 +133,7 @@ export const DEFAULT_LOOK: Look = {
   annotations: true,
   physics: { gravity: 1, restitution: null, friction: null, drag: null, size: 1, count: 1, seed: null },
   feel: { preset: "calm", springiness: 0, hover: true },
+  addons: null,
 };
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
@@ -109,7 +144,7 @@ export const defaultLook = () => clone(DEFAULT_LOOK);
 type Rule =
   | { t: "enum"; of: readonly (string | number)[] }
   | { t: "num"; min: number; max: number; nullable?: boolean; int?: boolean }
-  | { t: "bool" } | { t: "gone" } | { t: "font"; role: "display" | "body" | "hand" } | { t: "name" } | { t: "size" } | { t: "weight" } | { t: "one" };
+  | { t: "bool" } | { t: "gone" } | { t: "addons" } | { t: "font"; role: "display" | "body" | "hand" } | { t: "name" } | { t: "size" } | { t: "weight" } | { t: "one" };
 const R = {
   enum: (of: readonly (string | number)[]): Rule => ({ t: "enum", of }),
   num: (min: number, max: number, nullable = false, int = false): Rule => ({ t: "num", min, max, nullable, int }),
@@ -128,6 +163,7 @@ const SCHEMA: Record<string, unknown> = {
   annotations: R.bool,
   physics: { gravity: R.num(0.2, 3), restitution: R.num(0, 1, true), friction: R.num(0, 1, true), drag: R.num(0, 1, true), size: R.num(0.5, 2), count: R.num(0.25, 2), seed: R.num(0, 2147483647, true, true), spin: { t: "gone" }, trails: { t: "gone" } }, // spin, trails: retired (Toy box), read and dropped
   feel: { preset: R.enum(["calm", "lively"]), springiness: R.num(0, 1), hover: R.bool, wobble: { t: "gone" }, squash: { t: "gone" } }, // wobble, squash: retired
+  addons: { t: "addons" },
 };
 const isRule = (x: unknown): x is Rule => !!x && typeof x === "object" && "t" in (x as object) && typeof (x as Rule).t === "string";
 const near = (k: string, keys: string[]) => keys.find((x) => x.toLowerCase() === k.toLowerCase()) ?? keys.find((x) => x.toLowerCase().startsWith(k.toLowerCase().slice(0, 3)));
@@ -142,6 +178,7 @@ function check(rule: Rule, v: unknown, path: string, errs: string[]): unknown {
   const bad = (want: string) => { errs.push(`${path}: ${want}, not ${JSON.stringify(v)}`); return undefined; };
   switch (rule.t) {
     case "gone": return undefined; // a retired key: accepted and dropped
+    case "addons": { const e = checkAddons(v, path); errs.push(...e); return e.length ? undefined : v === null ? null : clone(v); }
     case "one": return v === 1 ? 1 : bad("is 1 (this format's version)");
     case "bool": return typeof v === "boolean" ? v : bad("is true or false");
     case "enum": return rule.of.includes(v as never) ? v : bad(`is one of ${rule.of.join(", ")}`);

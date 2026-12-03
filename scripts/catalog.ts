@@ -8,7 +8,8 @@
 // Exit 1 with every problem listed when a chart breaks the contract.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { FAMILIES as FAMS } from "../src/lib/types.ts";
+import { FAMILIES as FAMS, INTERACTIVE as IK } from "../src/lib/types.ts";
+const INTERACTIVE: readonly string[] = IK;
 import { PHYSICS_KEYS as PK } from "../src/lib/look.ts";
 const PHYSICS_KEYS: readonly string[] = PK;
 
@@ -54,6 +55,7 @@ export function loadAll() {
       if (s.url && !/^https:\/\//.test(s.url)) p("source.url must be an https link");
       if (/neha|n3n/i.test(JSON.stringify(s))) p("source must be public data, not Neha's own datasets");
       checkMobile(m).forEach(p);
+      if (m.interactive != null && (!Array.isArray(m.interactive) || !m.interactive.length || m.interactive.some((k: any) => !INTERACTIVE.includes(k)))) p(`interactive: a list from ${INTERACTIVE.join(", ")} (hover doesn't count)`);
       if (m.physics != null && (!Array.isArray(m.physics) || !m.physics.length || m.physics.some((k: any) => !PHYSICS_KEYS.includes(k)))) p(`physics: a list of the settings the chart reads, from ${PHYSICS_KEYS.join(", ")}`);
       try { const data = JSON.parse(readFileSync(join(d, "data.json"), "utf8")); if (data == null || (Array.isArray(data) && !data.length)) p("data.json is empty"); m.__data = data; } catch (e) { if (existsSync(join(d, "data.json"))) p(`data.json is not valid JSON: ${(e as Error).message}`); }
       out.push(m); } }
@@ -69,7 +71,7 @@ const md = (m: any) => `# ${m.name}
 - ${m.tier === "pro" ? "Pro ($49 once; the code comes from the private repo buyers get access to)" : "Free (MIT)"}: install with \`npx chartreuse add ${m.id}\`, or registry item \`/${m.tier === "pro" ? "api/" : ""}r/${m.id}.json\`
 - Example: **${m.title}** (${m.subtitle})
 - How to read it: ${m.howToRead}
-- Phone: ${mobileLabel(m)} (${m.mobileNote}) · Video formats: ${ratioText(m)}
+${m.interactive?.length ? `- Interactive: ${m.interactive.join(", ")}\n` : ""}- Phone: ${mobileLabel(m)} (${m.mobileNote}) · Video formats: ${ratioText(m)}
 
 ## Use it when
 ${m.useWhen.map((x: string) => `- ${x}`).join("\n")}
@@ -134,7 +136,7 @@ ${byFam}
   writeFileSync(join(PUB, "schema/v1/meta.json"), JSON.stringify({ $schema: "https://json-schema.org/draft/2020-12/schema", title: "Chartreuse chart meta", type: "object",
     required: ["id", "name", "family", "tier", "summary", "title", "subtitle", "howToRead", "useWhen", "avoidWhen", "fields", "interactions", "motion", "sound", "tags", "source", "mobile", "mobileNote", "mobileChecked", "ratios", "bestRatio"],
     properties: { id: { type: "string", pattern: "^[a-z0-9-]+$" }, name: { type: "string" }, family: { enum: Object.keys(FAMILIES) }, tier: { enum: ["free", "pro"] }, summary: { type: "string" }, title: { type: "string" }, subtitle: { type: "string" }, howToRead: { type: "string" },
-      useWhen: { type: "array", items: { type: "string" }, minItems: 1 }, avoidWhen: { type: "array", items: { type: "string" }, minItems: 1 }, interactions: { type: "array", items: { type: "string" } }, motion: { type: "string" }, sound: { type: "string" }, tags: { type: "array", items: { type: "string" } },
+      useWhen: { type: "array", items: { type: "string" }, minItems: 1 }, avoidWhen: { type: "array", items: { type: "string" }, minItems: 1 }, interactions: { type: "array", items: { type: "string" } }, interactive: { type: "array", items: { enum: [...INTERACTIVE] }, minItems: 1, description: "what the reader can do beyond hover and Play" }, motion: { type: "string" }, sound: { type: "string" }, tags: { type: "array", items: { type: "string" } },
       fields: { type: "array", items: { type: "object", required: ["name", "type", "description"], properties: { name: { type: "string" }, type: { enum: FIELD_TYPES }, description: { type: "string" }, unit: { type: "string", description: "how a number reads to people: %, people, USD, °C; required for number fields" }, format: { enum: NUM_FORMATS }, fixed: { type: "boolean", description: "a position or identifier, not an amount" }, percentOnly: { type: "boolean", description: "the chart only works for shares of a whole; format must be percent" } } } },
       source: { type: "object", required: ["title", "publisher", "url", "license", "retrieved"] },
       mobile: { enum: FITS }, mobileNote: { type: "string", maxLength: 140 }, mobileChecked: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$" }, ratios: { type: "array", items: { enum: RATIOS } }, bestRatio: { enum: RATIOS } } }, null, 2));

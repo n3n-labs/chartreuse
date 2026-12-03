@@ -41,7 +41,6 @@ const render: ChartRender = (ctx) => {
   const hx = (narrow ? x0 : lx) + bw + 8, ht = g.append("text").attr("class", "lab").attr("x", hx).attr("y", 28).style("font-size", "11px");
   ht.append("tspan").text("in every 100"); ht.append("tspan").attr("x", hx).attr("dy", 13).text(`from ${what}`);
   const up = d.slice().reverse();
-  ctx.play(up.length, (i) => { light(up[i]); ctx.detail(info(up[i])); }, up.map((r) => r.source));
   ctx.onEnter(() => {
     // squares unfold from the shared corner, smallest first
     sq.attr("width", 0).attr("height", 0).attr("y", base).transition().delay((r) => (d.length - 1 - d.indexOf(r)) * dur(ctx, 110)).duration(dur(ctx, 600)).ease(d3.easeCubicOut)

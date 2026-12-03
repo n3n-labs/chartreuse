@@ -37,7 +37,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, row, (c) => ({ label: c.name, value: `${counts[C.indexOf(c)]} of ${total} words`, note: c.note }), (c) => C.indexOf(c));
   row.on("click.pin", (_e, c) => { const i = C.indexOf(c); pinned = pinned === i ? null : i; paint(pinned); row.style("opacity", (_d, j) => (pinned == null || j === pinned ? 1 : 0.4)); ctx.sound.chime(); });
 
-  ctx.play(C.length, (i) => { pinned = i; paint(i); row.style("opacity", (_d, j) => (j === i ? 1 : 0.4)); ctx.detail({ label: C[i].name, value: `${counts[i]} times in ${total} words`, note: C[i].note }); ctx.sound.tick(); }, C.map((c) => c.name));
 
   // the highlighter passes over the text once, in reading order
   ctx.onEnter(() => { bar.attr("width", 0).transition().duration(dur(ctx, 600)).delay((_c, i) => i * 80).attr("width", (_c, i) => x(counts[i]));

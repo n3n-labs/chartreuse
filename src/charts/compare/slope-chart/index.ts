@@ -55,7 +55,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, item, info, (r) => d.indexOf(r));
   item.on("pointerenter.f", function () { item.style("opacity", 0.18); d3.select(this).style("opacity", 1).raise(); }).on("pointerleave.f", () => item.style("opacity", 1));
   const steps = d.slice().sort((a, b) => b.latest - b.y2010 - (a.latest - a.y2010));
-  ctx.play(steps.length, (i) => { item.style("opacity", (r) => (r === steps[i] ? 1 : 0.18)); ctx.detail(info(steps[i])); }, steps.map((r) => r.country));
   ctx.onEnter(() => {
     // every line starts flat at its 2010 value and tilts up to today
     line.attr("y2", (r) => y(r.y2010)).transition().duration(dur(ctx, 1200)).delay((r) => (hl(r) ? 500 : 0)).ease(d3.easeCubicInOut).attr("y2", (r) => y(r.latest));

@@ -29,12 +29,10 @@
       "description": "primary energy, TWh", "unit": "TWh", "format": "count"
     }
   ],
-  "interactions": [
-    "hover or tap a square or label to read the source's energy and share",
-    "Play steps from the smallest source to the largest"
-  ],
+  "interactions": ["hover or tap a square or label to read the source's energy and share"],
   "motion": "Squares unfold from the shared corner, smallest first.",
-  "sound": "A tick as each square unfolds; a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "87%", "in": "title"}],
   "tags": [
     "proportional squares",
     "area",

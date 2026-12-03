@@ -34,7 +34,6 @@ const render: ChartRender = (ctx) => {
   const info = (r: Row) => ({ label: r.country, value: f(r.prizes), note: r === d[0] || !d[0].prizes ? undefined : `${(r.prizes / d[0].prizes).toFixed(2)}× ${short(d[0].country)}` });
   bind(ctx, col, info, (r) => d.indexOf(r));
   col.on("pointerenter.f", function () { col.style("opacity", 0.35); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => col.style("opacity", 1));
-  ctx.play(d.length, (i) => { col.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((r) => r.country));
   // dots drop from the sky onto their stems; a plink as each lands
   const timers: number[] = [];
   ctx.onEnter(() => {

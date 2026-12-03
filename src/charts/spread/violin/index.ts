@@ -43,7 +43,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, ends, (e) => ({ label: e.r.name, value: f(e.r.age), note: `${e.d.short}, ${e.r.year}: the ${e.r === e.d.young ? "lowest" : "highest"} in this prize` }), (e) => e.d.ci);
   const info = (d: (typeof groups)[number]) => ({ label: d.short, value: `median ${f(d.med)}`, note: `middle half ${f.short(d.q1)}–${f.short(d.q3)}; lowest ${d.young.name} (${f.short(d.young.age)}), highest ${d.old.name} (${f.short(d.old.age)})` });
   bind(ctx, vio, info, (d) => d.ci);
-  ctx.play(groups.length, (i) => { G.style("opacity", (_d, j) => (j === i ? 1 : 0.25)); ctx.detail(info(groups[i])); }, groups.map((d) => d.short));
   ctx.onEnter(() => vio.attr("d", shape(0.02)).transition().duration(dur(ctx, 900)).delay((_d, i) => i * 120).ease(d3.easeBackOut.overshoot(1.2)).attr("d", shape(1)).on("start", (_d, i) => ctx.sound.pop(i)));
 };
 export default render;

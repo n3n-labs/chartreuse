@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - switch between sizing by energy and by magnitude
 - Play steps through the year by date
 - Motion: Small quakes pop in first; the giant lands last.
-- Sound: A pop on hover, pitched by magnitude; a whoosh when the sizing changes. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by magnitude; a whoosh when the sizing changes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

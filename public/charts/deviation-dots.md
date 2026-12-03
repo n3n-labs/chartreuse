@@ -26,9 +26,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a year to read its anomaly
-- Play walks through the decades and plays each decade's years as notes
 - Motion: The dots fall from the average line to their places, sweeping from 1880 to today, then the notes appear.
-- Sound: A whoosh as the dots fall; on Play, each decade is played as a short run of notes (warmer years sound higher). (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

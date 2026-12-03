@@ -83,11 +83,22 @@
   ],
   "interactions": [
     "hover or tap a star to read its name and magnitude",
-    "hover a figure's line to read the constellation",
-    "Play visits each constellation in turn"
+    "hover a figure's line to read the constellation"
   ],
   "motion": "Stars come out brightest first, as at dusk; then the figures are drawn and the hexagon appears; the brightest stars twinkle quietly.",
-  "sound": "A soft pop as the brightest stars appear and on hover, pitched by brightness; a chime when the hexagon closes.",
+  "sound": "A soft pop on hover, pitched by brightness. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Sirius",
+      "text": "{label} outshines them all: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "Sirius",
+      "in": "title"
+    }
+  ],
   "tags": [
     "stars",
     "constellations",

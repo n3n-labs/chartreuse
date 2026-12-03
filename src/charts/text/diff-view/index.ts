@@ -60,7 +60,6 @@ const render: ChartRender = (ctx) => {
       .style("background", (t) => (v !== "both" ? "transparent" : t.op === "ins" ? `color-mix(in oklab, ${ctx.ink(INS)} 26%, transparent)` : t.op === "del" ? `color-mix(in oklab, ${ctx.ink(DEL)} 18%, transparent)` : "transparent")); };
   const btn: Record<string, HTMLButtonElement> = { both: ctx.button("Both, changes marked", () => setView("both"), true), before: ctx.button(D.before.name, () => setView("before"), false), after: ctx.button(D.after.name, () => setView("after"), false) };
 
-  ctx.play(hunks, (h) => { if (view !== "both") setView("both"); focus(h); ctx.detail(hunkText(h)); ctx.sound.pop(h % 6); }, d3.range(hunks).map((h) => `Change ${h + 1}`));
 
   // the edits appear: kept words first, then the cuts strike through and the additions light up
   ctx.onEnter(() => { changed.style("opacity", 0).transition().delay((t) => dur(ctx, 300 + t.hunk * 70)).duration(dur(ctx, 400)).style("opacity", 1);

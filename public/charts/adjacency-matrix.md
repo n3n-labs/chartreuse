@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add adjacency-matrix`, or registry item `/r/adjacency-matrix.json`
 - Example: **Neighbours still trade Eurovision's top marks: Greece and Cyprus gave each other 12** (Points from each voting country to each finalist, Eurovision Song Contest 2026 grand final)
 - How to read it: Each row is a country giving points and each column a finalist receiving them; darker cells are more points, and the highlighted cells are 12s.
+- Interactive: sort
 - Phone: Not recommended for mobile (79 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when
@@ -30,9 +31,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a cell to read the points one country gave another
 - switch between televote and jury
 - reorder by neighbours, by points received, or alphabetically
-- Play goes down the final scoreboard
 - Motion: Cells fade in row by row; reordering slides every row and column to its new place.
-- Sound: A whoosh on each reorder; a pop on hover pitched by points; a tick per finalist while playing. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each reorder; a pop on hover pitched by points. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -58,7 +58,6 @@ const render: ChartRender = (ctx) => {
   g.append("text").attr("class", "v").attr("x", W - 6).attr("y", ky).attr("text-anchor", "end").style("font-size", "11px").text(`${d3.format(",")(dots.length)} dots`);
   const top = d.slice(0, 6);
   if (narrow) phoneList(ctx, g, d.slice().sort((a, b) => b.t - a.t).slice(0, NL), { y: LT, W, RH, head: "The biggest", name: (r) => r.name, v: (r) => r.t, text: (r) => f.short(r.t), fill: () => ctx.ink(0), info: (r) => ({ label: r.name, value: f(r.t), note: `${Math.round(r.t / UNIT)} dots of ${d3.format(",")(dots.length)}` }) });
-  ctx.play(top.length, (i) => { light(top[i].id); ctx.detail(info({ id: top[i].id })); }, top.map((r) => r.name));
   ctx.onEnter(() => {
     // dots rain onto the map, a few at a time
     dot.style("opacity", 0).attr("cy", (p) => p.y - 8).transition().delay((_p, i) => (i / dots.length) * dur(ctx, 1600)).duration(dur(ctx, 300)).style("opacity", 0.85).attr("cy", (p) => p.y);

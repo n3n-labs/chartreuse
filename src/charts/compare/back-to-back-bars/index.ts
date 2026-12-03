@@ -52,7 +52,6 @@ const render: ChartRender = (ctx) => {
     draw(dur(ctx, 800)); ctx.sound.whoosh();
   }, n === cur));
   // Play climbs the pyramid from babies to the oldest
-  ctx.play(ages.length, (i) => { row.style("opacity", (_a, j) => (j === i ? 1 : 0.3)); ctx.detail(info(i)); }, ages.map((a) => `ages ${a}`));
   ctx.onEnter(() => {
     men.attr("x", mid - gapW).attr("width", 0).transition().duration(dur(ctx, 700)).delay((_a, i) => i * 40).ease(d3.easeCubicOut)
       .attr("x", (_a, i) => mid - gapW - x(at(i).men)).attr("width", (_a, i) => x(at(i).men));

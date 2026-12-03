@@ -54,7 +54,6 @@ const render: ChartRender = (ctx) => {
     .on("pointermove pointerdown", (e: PointerEvent, b) => at(Math.max(0, Math.min(years.length - 1, Math.round(x.invert(d3.pointer(e, g.node())[0]) - years[0]))), b, e))
     .on("pointerleave", () => { cur.style("opacity", 0); ctx.tip.hide(); last = -1; });
   const decades = years.filter((v) => v % 10 === 0);
-  ctx.play(decades.length, (i) => at(years.indexOf(decades[i])), decades.map((v) => `${v}`));
   ctx.onEnter(() => {
     wipe.attr("width", 0).transition().duration(dur(ctx, 1600)).ease(d3.easeCubicInOut).attr("width", W - L - R);
     paths.style("opacity", 0).transition().delay((p) => dur(ctx, 300) + p.k * dur(ctx, 220)).duration(dur(ctx, 500)).style("opacity", (p) => 0.25 + p.k * 0.23);

@@ -51,11 +51,22 @@
     }
   ],
   "interactions": [
-    "hover or tap a state or its dot to read the change; the two light together",
-    "Play steps through the states from fastest growth to steepest fall"
+    "hover or tap a state or its dot to read the change; the two light together"
   ],
   "motion": "States fill from fastest growth to steepest decline while the dots slide out from zero to their places.",
-  "sound": "A soft pop on hover; a whoosh as the map fills.",
+  "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Florida",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "fastest",
+      "in": "title"
+    }
+  ],
   "tags": [
     "choropleth",
     "US map",

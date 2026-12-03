@@ -43,11 +43,17 @@
   ],
   "interactions": [
     "hover or tap a country to read its share",
-    "hover a key swatch to show only that band",
-    "Play walks down from the greenest band"
+    "hover a key swatch to show only that band"
   ],
   "motion": "Ink soaks into the map greenest grids first, as if poured from the top band down.",
-  "sound": "A soft pop on hover, pitched by band; a whoosh as the ink lands.",
+  "sound": "A soft pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "Twenty countries",
+      "in": "title"
+    }
+  ],
   "tags": [
     "choropleth",
     "world map",

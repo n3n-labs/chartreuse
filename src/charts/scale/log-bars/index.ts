@@ -42,7 +42,6 @@ const render: ChartRender = (ctx) => {
     val.transition().duration(dur(ctx, 800)).attr("x", (r) => x(r.flop) + 5); ctx.sound.whoosh(); };
   const b1 = ctx.button("Log axis", (b) => { set(log); b.setAttribute("aria-pressed", "true"); b2.setAttribute("aria-pressed", "false"); }, true);
   const b2 = ctx.button("Linear axis", (b) => { set(lin); b.setAttribute("aria-pressed", "true"); b1.setAttribute("aria-pressed", "false"); }, false);
-  ctx.play(d.length, (i) => { row.style("opacity", (_r, j) => (j <= i ? 1 : 0.2)); ctx.detail(info(d[i])); ctx.sound.play([Math.log10(d[i].flop)]); }, d.map((r) => r.system));
   ctx.onEnter(() => {
     bar.attr("width", 0).transition().delay((_r, i) => i * dur(ctx, 70)).duration(dur(ctx, 700)).ease(d3.easeCubicOut).attr("width", (r) => x(r.flop) - L);
     val.style("opacity", 0).transition().delay((_r, i) => i * dur(ctx, 70) + dur(ctx, 600)).style("opacity", 1);

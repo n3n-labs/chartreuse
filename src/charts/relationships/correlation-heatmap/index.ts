@@ -63,7 +63,6 @@ const render: ChartRender = (ctx) => {
   const strongest = cells.slice().sort((p, q) => Math.abs(q.r) - Math.abs(p.r));
   show(strongest[0]);
   const steps = [...strongest.slice(0, 5), strongest[strongest.length - 1]];
-  ctx.play(steps.length, (k) => { show(steps[k]); ctx.detail(info(steps[k])); }, steps.map((c) => `${M[c.i].name} × ${M[c.j].name}`));
   ctx.onEnter(() => {
     sq.attr("transform", `translate(${S / 2},${S / 2}) scale(0) translate(${-S / 2},${-S / 2})`).transition().duration(dur(ctx, 450)).delay((c) => (c.i + c.j) * 55).ease(d3.easeBackOut)
       .attr("transform", `translate(${S / 2},${S / 2}) scale(1) translate(${-S / 2},${-S / 2})`);

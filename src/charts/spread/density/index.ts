@@ -52,7 +52,6 @@ const render: ChartRender = (ctx) => {
   mk.call(drag as any);
   g.on("click.marker", (e: MouseEvent) => { if ((e.target as Element).tagName === "svg") set(x.invert(d3.pointer(e)[0])); });
   const stops = x.ticks(5).filter((v) => v > lo && v < hi);
-  ctx.play(stops.length, (i) => { set(stops[i]); ctx.detail({ label: `Below ${f(stops[i])}`, value: S.map((s) => `${s.yr}: ${below(s, stops[i])}`).join(" · "), note: "countries with a lower value" }); }, stops.map((v) => f.short(v)));
   ctx.onEnter(() => {
     const later = curve.filter((s) => s.i === S.length - 1);
     later.attr("d", area(S[0].dens)).transition().delay(dur(ctx, 300)).duration(dur(ctx, 1400)).ease(d3.easeCubicInOut).attr("d", (s) => area(s.dens)).on("start", () => ctx.sound.whoosh());

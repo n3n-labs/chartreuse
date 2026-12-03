@@ -40,7 +40,6 @@ const render: ChartRender = (ctx) => {
   g.insert("rect", ":first-child").attr("x", L).attr("y", 24).attr("width", W - L - R).attr("height", base - 22).style("fill", "transparent")
     .on("pointermove", (e: PointerEvent) => setT(Math.max(x.domain()[0], x.invert(d3.pointer(e)[0]))));
   bind(ctx, dot, (d) => ({ label: `Dot ${d.k + 1} of 20`, value: `wait of about ${hrs(d.v)}`, note: `1 in 20 waits is around here` }), (d) => d.k % 12);
-  ctx.play(20, (i) => { setT(q[i].v); ctx.detail({ label: `${i + 1} of 20 waits`, value: `under ${hrs(q[i].v)}`, note: `a ${i + 1} in 20 chance the next one comes this soon` }); }, q.map((d) => f.short(d.v)));
   ctx.onEnter(() => dot.attr("cy", -20).style("opacity", 0).transition().duration(dur(ctx, 700)).delay((d) => d.k * 70).ease(d3.easeBounceOut)
     .attr("cy", (d) => d.cy).style("opacity", 1).on("end", (d) => ctx.sound.plink(0.4 + d.k / 40)));
 };

@@ -33,11 +33,17 @@
   ],
   "interactions": [
     "buttons switch between log and linear scale",
-    "hover or tap a dot to read the count and the trend's value",
-    "Play steps through the chips"
+    "hover or tap a dot to read the count and the trend's value"
   ],
   "motion": "The line draws on through fifty years, then the doubling trend fades in; switching scale bends the line between straight and hockey stick.",
-  "sound": "A whoosh when the scale changes; a pop pitched by order of magnitude on hover.",
+  "sound": "A whoosh when the scale changes; a pop pitched by order of magnitude on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "every two years",
+      "in": "title"
+    }
+  ],
   "tags": [
     "log scale",
     "exponential",

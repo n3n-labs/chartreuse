@@ -44,7 +44,6 @@ const render: ChartRender = (ctx) => {
   const sortBy = (k: keyof Row, label: string) => { order = D.slice().sort((a, b) => (b[k] as number) - (a[k] as number)); face.transition().duration(dur(ctx, 700)).ease(d3.easeCubicInOut).attr("transform", at); ctx.sound.whoosh();
     btns.forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === label))); };
   const btns = [ctx.button("Happiest first", () => sortBy("happiness", "Happiest first"), true), ctx.button("Longest lives first", () => sortBy("lifeExpectancy", "Longest lives first"), false), ctx.button("Richest first", () => sortBy("gdpPerCapita", "Richest first"), false)];
-  ctx.play(D.length, (i) => { const d = order[i]; face.style("opacity", (f) => (f === d ? 1 : 0.25)); ctx.detail(info(d)); ctx.sound.pop(i); }, order.map((d) => d.country));
   // faces appear straight-faced, then their expressions arrive
   ctx.onEnter(() => { lips.attr("d", (d) => mouth(d, 0)).transition().delay((_d, i) => 300 + order.indexOf(D[i]) * 70).duration(dur(ctx, 700)).ease(d3.easeBackOut).attr("d", (d) => mouth(d)); ctx.sound.chime(); });
 };

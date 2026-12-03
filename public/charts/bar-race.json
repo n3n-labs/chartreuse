@@ -42,7 +42,14 @@
   ],
   "motion": "Bars grow at first view; while playing they slide to their new rank and stretch to their new length each year.",
   "soundSet": "bold",
-  "sound": "A tick per year while playing; a chime in the year China passes the United States; a pop on hover.",
+  "sound": "A chime in the year China passes the United States; a pop on hover; a settle at the last year. Quiet while it draws and between years; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "largest",
+      "in": "title"
+    }
+  ],
   "tags": [
     "bar race",
     "racing bars",

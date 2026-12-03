@@ -39,7 +39,7 @@ export const springOf = (springiness: number): Spring => ({ stiffness: 170, mass
 // ---------- one frame's feel ----------
 export type FeelValues = { springiness: number; hover: boolean };
 type Live = FeelValues & { viz: HTMLElement; ease: ((t: number) => number) | null; spring: Spring;
-  marks: Element[]; entering: boolean; beaten: boolean; dead: boolean; raf: number; physical: boolean; phys: PhysicsValues; sound: Sound; playOn: boolean; stops: (() => void)[] };
+  marks: Element[]; entering: boolean; beaten: boolean; dead: boolean; raf: number; physical: boolean; phys: PhysicsValues; sound: Sound; playOn: boolean; stops: (() => void)[]; onSettled?: () => void };
 const LIVE = new WeakMap<Element, Live>();
 const liveAt = (n: unknown): Live | undefined => { const f = (n as Element | null)?.closest?.("[data-cr-feel]"); return f ? LIVE.get(f) : undefined; };
 
@@ -54,11 +54,11 @@ const snapTap = (L: Live, x?: number) => { const now = performance.now(); if (no
 
 /** Start a chart frame's feel (makeCtx calls this). Returns the values for ctx.feel, a sound whose done() also marks the
  *  chart finished, and hooks for the frame's entry, its buttons and its cleanup. */
-export function startFeel(viz: HTMLElement, o: { feel?: Partial<Feel>; reduced: boolean; sound: Sound; physical: boolean; phys: PhysicsValues }) {
+export function startFeel(viz: HTMLElement, o: { feel?: Partial<Feel>; reduced: boolean; sound: Sound; physical: boolean; phys: PhysicsValues; onSettled?: () => void }) {
   patchD3();
   const v = feelValues(o.feel, o.reduced), spring = springOf(v.springiness);
   const L: Live = { ...v, viz, spring, ease: v.springiness > 0 ? springEase(spring) : null, marks: [], entering: false, beaten: false, dead: false, raf: 0,
-    physical: o.physical, phys: o.phys, sound: o.sound, playOn: false, stops: [] };
+    physical: o.physical, phys: o.phys, sound: o.sound, playOn: false, stops: [], onSettled: o.onSettled };
   viz.dataset.crFeel = ""; LIVE.set(viz, L);
   const sound = Object.create(o.sound, { done: { value: () => { o.sound.done(); beat(L); } } }) as Sound;
   return {
@@ -160,7 +160,7 @@ function watch(L: Live) {
   L.raf = requestAnimationFrame(tick);
 }
 function beat(L: Live) {
-  if (L.dead || L.beaten) return; L.beaten = true; L.entering = false; cancelAnimationFrame(L.raf);
+  if (L.dead || L.beaten) return; L.beaten = true; L.entering = false; cancelAnimationFrame(L.raf); L.onSettled?.();
   if (L.physical && L.springiness > 0 && !L.playOn) { L.playOn = true; const svg = L.viz.querySelector("svg"); if (svg) L.stops.push(play(L, svg)); }
 }
 

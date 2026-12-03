@@ -19,9 +19,10 @@
     { "name": "quakes[].lat", "type": "number", "description": "latitude", "unit": "°", "format": "decimal", "fixed": true },
     { "name": "quakes[].lon", "type": "number", "description": "longitude", "unit": "°", "format": "decimal", "fixed": true }
   ],
-  "interactions": ["hover or tap a ring to read the quake", "Turn over flips the card to its key", "Play walks through the seven days"],
+  "interactions": ["hover or tap a ring to read the quake", "Turn over flips the card to its key"],
   "motion": "Rings are drawn on day by day like ink on a card; Turn over flips the postcard on its vertical axis.",
-  "sound": "A pop on hover pitched by magnitude, a whoosh when the card turns, a tick per day.",
+  "sound": "A pop on hover pitched by magnitude; a whoosh when the card turns. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "magnitude 7.4", "in": "title"}],
   "tags": ["dear data", "hand-drawn", "postcard", "personal data", "sketchy", "earthquakes", "week", "generative"],
   "mobile": "desktop", "mobileNote": "3 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Earthquakes, magnitude 2.5+, past 7 days (GeoJSON feed)", "publisher": "US Geological Survey, Earthquake Hazards Program", "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },

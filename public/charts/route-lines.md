@@ -27,7 +27,7 @@
 - hover or tap a track to read the storm, its peak and its dates
 - Play draws the storms one at a time in the order they formed
 - Motion: The season replays: each storm is drawn on in the order it formed, then the category 5 peaks appear.
-- Sound: A whoosh as the season draws; a chime for each category 5 storm while playing. (sound is off until the viewer turns it on)
+- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

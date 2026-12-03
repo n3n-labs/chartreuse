@@ -40,11 +40,17 @@
     "threshold": 5
   },
   "interactions": [
-    "hover or tap a bar to read its count and share",
-    "Play steps through each whole magnitude"
+    "hover or tap a bar to read its count and share"
   ],
   "motion": "Bars rise from the baseline left to right, then the median line fades in.",
-  "sound": "A soft pop on hover, pitched by magnitude; a chime when the median appears; a tick per step while playing.",
+  "sound": "A soft pop on hover, pitched by magnitude. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "magnitude 3.9",
+      "in": "title"
+    }
+  ],
   "tags": [
     "distribution",
     "bins",

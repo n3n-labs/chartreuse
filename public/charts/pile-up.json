@@ -67,11 +67,17 @@
   "interactions": [
     "hover or tap a block or a name to read the count and share",
     "hover a small bar for that year's world total",
-    "Play lights one country at a time",
-    "Drop again replays the pile"
+    "Drop again replays the pile; Clean up squares every block away in its own tray"
   ],
   "motion": "A Matter.js simulation drops a block every few frames into each tray; small piles finish quickly while the US pile keeps growing, then everything settles where the resting frame shows it.",
-  "sound": "A soft plink as blocks land, a chime when the piles settle, a pop on hover.",
+  "sound": "A soft plink now and then as blocks land, a chime when the piles settle, a pop on hover. Quiet while it starts; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "four in five",
+      "in": "title"
+    }
+  ],
   "tags": [
     "physics",
     "Matter.js",

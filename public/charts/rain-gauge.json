@@ -37,11 +37,22 @@
     }
   ],
   "interactions": [
-    "hover or tap a gauge to read its rainfall and how it compares with the driest",
-    "Play steps through the countries"
+    "hover or tap a gauge to read its rainfall and how it compares with the driest"
   ],
   "motion": "A shower falls from the cloud bank for about three seconds, heavier over wet countries, while the water in each gauge rises to its level; then the rain stops.",
-  "sound": "A whoosh as the rain starts, a chime when it stops, a plink per step.",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Colombia",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "180 times",
+      "in": "title"
+    }
+  ],
   "tags": [
     "fill",
     "accumulation",

@@ -78,7 +78,6 @@ const render: ChartRender = (ctx) => {
   key.append("text").attr("class", "lab").attr("x", 28).style("font-size", "11px").text((k) => k[0]);
   g.append("text").attr("x", narrow ? 8 : W - 6).attr("y", narrow ? H + 66 : H + 22).attr("text-anchor", narrow ? "start" : "end").style("font-size", narrow ? "12px" : "10px").text(`width = ${fs.word || "value"}`);
   if (narrow) phoneList(ctx, g, routes.slice(0, NL), { y: LT + 14, W, RH, head: "The busiest routes", name: (r) => `${short(r.a)} ↔ ${short(r.b)}`, v: (r) => r.seats, text: (r) => fs.short(r.seats), fill: col, info });
-  ctx.play(routes.length, (i) => { focus(routes[i]); ctx.detail(info(routes[i])); }, routes.map((r) => `${short(r.a)}–${short(r.b)}`));
   ctx.onEnter(() => {
     // every route is flown once, busiest first
     all.forEach((lines) => lines.each(function (_r, i) { const p = this as SVGPathElement, L = p.getTotalLength();

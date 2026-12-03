@@ -28,7 +28,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a crossing to read that month
 - Play walks through the decades
 - Motion: The upright threads are laid on the loom one after another from 1950, as if being woven.
-- Sound: A pop on hover pitched by temperature, a tick per decade. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by temperature; a paper unrolling when Play reaches the last decade. Quiet while it weaves and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

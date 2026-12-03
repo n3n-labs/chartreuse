@@ -40,9 +40,6 @@ const render: ChartRender = (ctx) => {
   bind(ctx, bar, (s) => ({ label: `Stave ${["I", "II", "III", "IV", "V"][s.stave]}, sentence ${staves[s.stave].list.indexOf(s) + 1}`, value: `score ${sgn(s.score)}`, note: s.text }), (s) => (s.score > 0 ? 4 : s.score < 0 ? 0 : 2));
   bar.on("pointerenter.f", function () { d3.select(this).style("opacity", 1).style("stroke", "var(--fg)").attr("stroke-width", 1); }).on("pointerleave.f", function (_e, s) { d3.select(this).style("opacity", op(Math.abs((s as S).score))).style("stroke", "none"); });
 
-  ctx.play(staves.length, (i) => { row.style("opacity", (s) => (s.i === i ? 1 : 0.3)); const s = staves[i];
-    ctx.detail({ label: `Stave ${["I", "II", "III", "IV", "V"][i]}: ${s.title}`, value: `mean ${sgn(avg(s))} per sentence`, note: `${s.list.filter((q) => q.score < 0).length} of ${s.list.length} sentences darker than neutral` });
-    const pts = d3.range(12).map((k) => d3.mean(s.list.slice(Math.floor((k * s.list.length) / 12), Math.floor(((k + 1) * s.list.length) / 12)), (q) => q.score)!); ctx.sound.play(pts.map((v) => (v / sc) * 2 + 0.33)); }, staves.map((s) => `Stave ${["I", "II", "III", "IV", "V"][s.i]}`));
 
   // read the book once: the bars fill in left to right, stave by stave, then the mood line draws on
   ctx.onEnter(() => { bar.style("opacity", 0).transition().delay((s) => dur(ctx, s.stave * 250 + (s.x0 / W) * 900)).duration(dur(ctx, 250)).style("opacity", (s) => op(Math.abs(s.score)));

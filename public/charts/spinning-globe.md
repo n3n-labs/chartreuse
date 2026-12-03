@@ -6,6 +6,7 @@
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add spinning-globe`, or registry item `/api/r/spinning-globe.json`
 - Example: **Almost every country was warmer than normal in 2024; half by more than 1 °C** (Average surface temperature in 2024 against each country's 1991–2020 average, °C)
 - How to read it: Deeper shades were further above their usual temperature in 2024; the second ink marks the three countries that were cooler.
+- Interactive: drag
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 
 ## Use it when
@@ -29,9 +30,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - drag to turn the globe
 - hover or tap a country to read its anomaly
 - hover a key row to show only that band
-- Play turns to each of the six warmest countries
 - Motion: The globe turns slowly on its own until dragged; colour spreads from the warmest countries outward.
-- Sound: A tick when grabbed; a pop on hover, pitched by band. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

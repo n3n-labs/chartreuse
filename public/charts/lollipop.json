@@ -44,11 +44,22 @@
     }
   ],
   "interactions": [
-    "hover or tap a lollipop to read its count",
-    "Play steps through the countries"
+    "hover or tap a lollipop to read its count"
   ],
   "motion": "Stems grow and each dot drops in from above, bouncing once as it lands, left to right.",
-  "sound": "A plink as each dot lands, higher for bigger counts; a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "United States",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "combined",
+      "in": "title"
+    }
+  ],
   "tags": [
     "lollipop",
     "ranking",

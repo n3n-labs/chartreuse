@@ -28,10 +28,9 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a lane to read the speed range
-- Play lights one runner at a time
 - Race again restarts the countdown
 - Motion: A three-second countdown, then the marbles accelerate together and roll, spinning, at their relative speeds; the race freezes as the cheetah reaches the finish.
-- Sound: A tick for each count, a whoosh at the start, a chime at the finish, a pop on hover. (sound is off until the viewer turns it on)
+- Sound: A whoosh at the start; a chime at the finish; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, size (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec

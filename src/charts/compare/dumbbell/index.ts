@@ -22,7 +22,6 @@ const render: ChartRender = (ctx) => {
   const info = (r: Row) => ({ label: r.region, value: `${f.short(r.y1950)} → ${f(r.y2023)}`, note: sgf(r.y2023 - r.y1950) });
   bind(ctx, row, info, (r) => d.indexOf(r));
   // Play: light one region at a time
-  ctx.play(d.length, (i) => { row.style("opacity", (_r, j) => (j === i ? 1 : 0.3)); ctx.detail(info(d[i])); }, d.map((r) => r.region));
   ctx.onEnter(() => {
     end.attr("cx", (r) => x(r.y1950)).transition().duration(dur(ctx, 1100)).delay((_r, i) => i * 90).ease(d3.easeCubicInOut).attr("cx", (r) => x(r.y2023));
     line.attr("x2", (r) => x(r.y1950)).transition().duration(dur(ctx, 1100)).delay((_r, i) => i * 90).ease(d3.easeCubicInOut).attr("x2", (r) => x(r.y2023));

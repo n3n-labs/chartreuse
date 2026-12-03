@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - tap a decade's column to refill the 100 figures for it; All years returns
 - Play steps through the decades
 - Motion: All 100 figures appear grey, then the women's share fills in one figure at a time while the number counts up.
-- Sound: A rising pop as each filled figure lights; a tick per decade while playing; a chime on All years. (sound is off until the viewer turns it on)
+- Sound: A chime on All years. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

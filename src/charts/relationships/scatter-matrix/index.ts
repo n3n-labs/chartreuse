@@ -65,7 +65,6 @@ const render: ChartRender = (ctx) => {
   allDots.forEach((s) => s.on("pointerenter.link", (_e, r) => ring(r.country)).on("pointerleave.link", () => ring(null)));
   const fe = num(ctx, "electricity"), rich = thr == null ? [] : d.filter((r) => r[M[0].k] >= thr), lit = rich.filter((r) => r.electricity >= 99.5);
   const picks = ["Nigeria", "India", "Brazil", "China", "United States", "Norway"].map((c) => d.find((r) => r.country === c)).filter((r): r is Row => !!r);
-  ctx.play(picks.length, (k) => { ring(picks[k].country); ctx.detail({ label: String(picks[k].country), value: M.map((m) => m.fmt(picks[k][m.k])).join(" · "), note: M.map((m) => m.short).join(" · ") }); }, picks.map((r) => String(r.country)));
   if (thr != null && fe.format === "percent" && rich.length) ctx.detail({ label: `Above ${f0(thr)}`, value: `${lit.length} of ${rich.length} countries`, note: `have electricity for at least ${fe.short(99.5)} of people` });
   ctx.onEnter(() => {
     allDots.forEach((s, k) => s.style("opacity", 0).transition().delay(dur(ctx, k * 80)).duration(dur(ctx, 500)).style("opacity", 1));

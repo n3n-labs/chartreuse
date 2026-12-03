@@ -15,9 +15,10 @@
     { "name": "kcal", "type": "number", "description": "calories available per person per day", "unit": "kcal per person per day", "format": "count" },
     { "name": "year", "type": "year", "description": "the year measured" }
   ],
-  "interactions": ["hover or tap a cell to read its calories and share", "hover a group in the key to light it", "Play steps through the food groups"],
+  "interactions": ["hover or tap a cell to read its calories and share", "hover a group in the key to light it"],
   "motion": "Cells bloom out of their own centres one food group at a time, then the labels settle in.",
-  "sound": "A pop as each food group blooms, pitched by group; a pop on hover.",
+  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "twice the calories", "in": "title"}],
   "tags": ["voronoi treemap", "voronoi", "power diagram", "organic", "part to whole", "food", "calories", "diet", "nested"],
   "hints": { "groups": ["Grains", "Animal foods", "Plants", "Sugar and oils", "Other"] },
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",

@@ -1,13 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { loadChart } from "../lib/registry";
 import { makeCtx, fmt } from "../lib/ctx";
 import { cite, citeText } from "../lib/cite";
 import { toTables, tableHtml } from "../lib/table";
 import { sound } from "../lib/sound";
+import { MuteButton } from "./MuteButton";
+import { savePng } from "../lib/snapshot";
 import { FAMILIES, type ChartMeta, type Detail } from "../lib/types";
 
 const famName = (id: string) => FAMILIES.find((f) => f.id === id)?.name ?? id;
+// each card wears its family's ink (the dot, and the border on hover)
+const famInk = (id: string) => `var(--c${(Math.max(0, FAMILIES.findIndex((f) => f.id === id)) % 6) + 1}-line, var(--c${(Math.max(0, FAMILIES.findIndex((f) => f.id === id)) % 6) + 1}))`;
+const SPEEDS = [1, 2, 0.5]; // the Play speed chip cycles through these
+// a click on a card goes to the chart's page, unless it lands on a control, a link or the drawing (marks have their own taps)
+const OWN_CLICK = "a, button, input, select, textarea, label, summary, details, output, .cr-viz, .cr-table, .cr-ctl, .cr-bar, .cr-cite, .cr-mob-note";
 
 // "Works on mobile" / "Adapts to mobile" / "Not recommended for mobile" (docs/mobile.md); the reason shows on hover, focus or tap
 const MOB = { works: "Works on mobile", adapts: "Adapts to mobile", desktop: "Not recommended for mobile" } as const;
@@ -26,7 +33,8 @@ export function ChartFrame({ meta, compact = false, eager = false }: { meta: Cha
   const tableMarkup = useMemo(() => (table && data !== undefined ? tableHtml(toTables(data, meta), `${meta.title}. ${citeText(meta.source)}`, fmt, { more: `/charts/${meta.id}.data.json` }) : ""), [table, data, meta]);
   const [near, setNear] = useState(!compact || eager), [detail, setDetail] = useState<Detail>(null), [err, setErr] = useState<string | null>(null);
   const [play, setPlay] = useState<{ steps: number; onStep: (i: number) => void; labels?: string[] } | null>(null);
-  const [step, setStep] = useState(0), [playing, setPlaying] = useState(false), [nonce, setNonce] = useState(0);
+  const [step, setStep] = useState(0), [playing, setPlaying] = useState(false), [nonce, setNonce] = useState(0), [speed, setSpeed] = useState(1), [saving, setSaving] = useState(false);
+  const nav = useNavigate();
 
   // render when near the viewport: an IntersectionObserver, plus a position check on mount and on scroll (some embedded
   // or background views never deliver observer callbacks)
@@ -45,13 +53,16 @@ export function ChartFrame({ meta, compact = false, eager = false }: { meta: Cha
       catch (e) { console.error(meta.id, e); setErr(String((e as Error).message || e)); cr.play(); } });
     return () => { dead = true; cr.destroy(); if (typeof cleanup === "function") cleanup(); };
   }, [near, meta, nonce]);
-  useEffect(() => { if (!playing || !play) return; const t = setInterval(() => setStep((s) => { const n = s + 1; if (n >= play.steps) { setPlaying(false); return s; } play.onStep(n); sound.tick(); return n; }), 700); return () => clearInterval(t); }, [playing, play]);
+  useEffect(() => { if (!playing || !play) return; const t = setInterval(() => setStep((s) => { const n = s + 1; if (n >= play.steps) { setPlaying(false); return s; } play.onStep(n); sound.tick(); return n; }), 700 / speed); return () => clearInterval(t); }, [playing, play, speed]);
 
   const say = () => sound.speak(detail ? `${detail.label}: ${detail.value}. ${detail.note ?? ""}` : `${meta.title}. ${meta.howToRead}`);
+  const open = (e: React.MouseEvent) => { if (!compact || e.defaultPrevented || (e.target as Element).closest(OWN_CLICK) || getSelection()?.toString()) return;
+    if (e.metaKey || e.ctrlKey) window.open(`/charts/${meta.id}`, "_blank"); else nav(`/charts/${meta.id}`); };
+  const png = async () => { if (!viz.current || saving) return; setSaving(true); try { await savePng(viz.current, meta.id); sound.chime(); } catch (e) { console.error(meta.id, e); } finally { setSaving(false); } };
   return (
-    <article ref={host} className={compact ? "cr-card" : "cr-frame"} data-family={meta.family}>
+    <article ref={host} className={compact ? "cr-card" : "cr-frame"} data-family={meta.family} style={{ "--card-ink": famInk(meta.family) } as React.CSSProperties} onClick={open}>
       <header className="cr-head">
-        <div className="cr-eyebrow"><span className="cr-dot" data-f={meta.family} />{compact ? <Link to={`/charts/${meta.id}`} className="cr-name">{meta.name}</Link> : <span className="cr-name">{meta.name}</span>}<span className="cr-fam">{famName(meta.family)}</span>{meta.tier === "pro" && <Link to="/pricing" className="cr-pro" title="Included in Pro">Pro</Link>}{meta.mobile && <MobileLabel meta={meta} />}</div>
+        <div className="cr-eyebrow"><span className="cr-dot" data-f={meta.family} />{compact ? <Link to={`/charts/${meta.id}`} className="cr-name">{meta.name}</Link> : <span className="cr-name">{meta.name}</span>}<span className="cr-fam">{famName(meta.family)}</span>{meta.tier === "pro" && <Link to="/pricing" className="cr-pro" title="Included in Pro">Pro</Link>}{meta.mobile && <MobileLabel meta={meta} />}{!!meta.interactive?.length && <span className="cr-int" title={`Interactive: ${meta.interactive.join(", ")}`}>Interactive</span>}</div>
         <h3 className="cr-title">{meta.title}</h3>
         <p className="cr-sub">{meta.howToRead}</p>
       </header>
@@ -66,9 +77,15 @@ export function ChartFrame({ meta, compact = false, eager = false }: { meta: Cha
         {play && <><button type="button" className="cr-chip" onClick={() => { if (!playing && step >= play.steps - 1) { setStep(0); play.onStep(0); } setPlaying(!playing); sound.chime(); }}>{playing ? "❚❚ Pause" : "▶ Play"}</button>
           <input type="range" min={0} max={play.steps - 1} value={step} aria-label="Step through the records" onChange={(e) => { const i = +e.target.value; setStep(i); play.onStep(i); sound.tick(); }} />
           {play.labels && <output className="cr-step">{play.labels[step]}</output>}</>}
-        <button type="button" className="cr-chip" aria-pressed={table} onClick={() => { setTable(!table); sound.chime(); }}>Table</button>
-        <button type="button" className="cr-chip" onClick={say}>Read aloud</button>
-        <button type="button" className="cr-chip" onClick={() => { setNonce(nonce + 1); sound.whoosh(); }} aria-label={`Replay ${meta.name}`}>↻</button>
+        {play && <button type="button" className="cr-chip cr-speed" onClick={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])} aria-label={`Play speed ${speed}×, change`} title="Play speed">{speed}×</button>}
+        {!compact && <><button type="button" className="cr-chip" aria-pressed={table} onClick={() => { setTable(!table); sound.chime(); }}>Table</button>
+          <button type="button" className="cr-chip" onClick={say}>Read aloud</button></>}
+        <button type="button" className="cr-chip" onClick={() => setNonce(nonce + 1)} aria-label={`Replay ${meta.name}`} title="Replay">↻</button>
+        <MuteButton id={meta.id} name={meta.name} />
+        <span className="cr-bar-end">
+          <button type="button" className="cr-chip" onClick={png} disabled={saving || !!err} aria-label={`Save ${meta.name} as a PNG image`} title="Save as a PNG image">{saving ? "Saving…" : "PNG"}</button>
+          {compact && <Link className="cr-chip" to={`/studio/${meta.id}`} title="Change the look, add your data, export video">Studio ↗</Link>}
+        </span>
       </div>
       <details className="cr-fold">
         <summary>Data, source and design</summary>

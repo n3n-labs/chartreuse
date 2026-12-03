@@ -67,12 +67,12 @@ const render: ChartRender = (ctx) => {
   g.append("text").attr("class", "v").attr("x", W - (narrow ? 130 : 200)).attr("y", 84).style("font-size", "10px").style("fill", "var(--muted)").text(`${P[0].year}`);
   g.append("text").attr("class", "v").attr("x", W).attr("y", 84).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(`${P[P.length - 1].year}`);
 
-  ctx.play(G.length, (i) => { blk.style("opacity", (p) => (p.gi === i ? 1 : 0.2)); lab.style("opacity", (_x, j) => (j === i ? 1 : 0.4)); ctx.detail(info(i)); ctx.sound.tick(); }, G.map((x) => x.name));
 
   // the live drop: replay the same world frame by frame
   let raf = 0, live: ReturnType<typeof world> | null = null;
+  const pos = rest.map((p) => ({ ...p })); // where each block is drawn now (the drop spills over trays and off the edges, on purpose)
   const drop = () => {
-    cancelAnimationFrame(raf); if (live) Engine.clear(live.e);
+    cancelAnimationFrame(raf); if (live) Engine.clear(live.e); blk.interrupt();
     const w = (live = world()); blk.style("opacity", 0); let f = 0, lastLand = -1e9;
     // a landing sound per real impact, pitch and loudness from the impact speed; at most one every 60 ms
     Events.on(w.e, "collisionStart", (ev) => { const now = performance.now(); if (now - lastLand < 60) return; let v = 0;
@@ -80,13 +80,26 @@ const render: ChartRender = (ctx) => {
       if (v > 1) { lastLand = now; ctx.sound.land(Math.min(1, v / 10)); } });
     const frame = () => {
       const done = w.step(f++);
-      w.bodies.forEach((x, i) => { const el = nodes[i]; if (!el || x.b.isSleeping) return; el.style.opacity = x.b.position.y < 100 ? "0" : "1"; el.setAttribute("transform", tf({ x: x.b.position.x, y: x.b.position.y, a: x.b.angle })); });
-      if (done || f > 1500) { w.bodies.forEach((x, i) => { const el = nodes[i]; if (el) { el.style.opacity = "1"; el.setAttribute("transform", tf({ x: x.b.position.x, y: x.b.position.y, a: x.b.angle })); } }); Engine.clear(w.e); live = null; ctx.sound.done(); return; }
+      const put = (x: { b: Matter.Body }, i: number) => { pos[i] = { gi: pos[i].gi, x: x.b.position.x, y: x.b.position.y, a: x.b.angle }; nodes[i]?.setAttribute("transform", tf(pos[i])); };
+      w.bodies.forEach((x, i) => { const el = nodes[i]; if (!el || x.b.isSleeping) return; el.style.opacity = x.b.position.y < 100 ? "0" : "1"; put(x, i); });
+      if (done || f > 1500) { w.bodies.forEach((x, i) => { const el = nodes[i]; if (el) { el.style.opacity = "1"; put(x, i); } }); Engine.clear(w.e); live = null; ctx.sound.done(); return; }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
   };
+  // Clean up: every block slides into its own tray, squared off in neat rows from the floor up (blocks that fell off come back)
+  const tidy = rest.map((p, i) => { const k = rest.slice(0, i).filter((q) => q.gi === p.gi).length, gap = s + 1.2, cols = Math.max(1, Math.floor((zw[p.gi] - 10) / gap));
+    return { gi: p.gi, x: zx[p.gi] - (cols * gap) / 2 + ((k % cols) + 0.5) * gap, y: floor - s / 2 - 1 - Math.floor(k / cols) * gap, a: 0 }; });
+  const cleanUp = () => {
+    cancelAnimationFrame(raf); if (live) { Engine.clear(live.e); live = null; }
+    let left = tidy.length; const t = ctx.reduced ? 0 : 650, rows = (p: { y: number }) => Math.round((floor - p.y) / (s + 1.2));
+    blk.interrupt().style("opacity", 1).transition().duration(t).delay((_p, i) => (t ? Math.min(rows(tidy[i]) * 40 + (i % 7) * 12, 500) : 0)).ease(d3.easeCubicInOut)
+      .attrTween("transform", (_p, i) => { const a = { ...pos[i] }, b = tidy[i]; const da = ((b.a - a.a) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI; // the shortest turn
+        return (u: number) => { pos[i] = { gi: b.gi, x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, a: a.a + da * u }; return tf(pos[i]); }; })
+      .on("end", () => { if (--left === 0) ctx.sound.done(); });
+  };
   ctx.button("Drop again", () => { if (!ctx.reduced) drop(); });
+  ctx.button("Clean up", cleanUp);
   ctx.onEnter(drop);
   return () => { cancelAnimationFrame(raf); if (live) Engine.clear(live.e); };
 };
