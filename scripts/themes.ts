@@ -83,6 +83,10 @@ export const PRESETS: (ThemeOptions & { blurb: string })[] = [
   { name: "mono", blurb: "Pure greys, monospaced headings, one signal orange.", brand: ["#ff5a1f"], neutral: { hue: 0, chroma: 0 }, inkChroma: 0.13, radius: 2,
     fonts: { display: "Space Mono", body: "IBM Plex Sans", mono: "Space Mono" } },
   { name: "neon", blurb: "Deep violet night with electric magenta, cyan and lime.", brand: ["#ff2bd6", "#00e5ff", "#c6ff00"], neutral: { hue: 290, chroma: 0.03, darkShift: -0.05 }, inkChroma: 0.2, radius: 14 },
+  { name: "nebula", blurb: "Indigo night HUD: violet, magenta and pink inks lit with a soft glow, gradient fills and gentle shadows.", brand: ["#8b5cf6", "#e040fb", "#ff4d9d"], neutral: { hue: 288, chroma: 0.04, darkShift: -0.045 }, inkChroma: 0.19, radius: 12,
+    fx: { // depth from light, not perspective (docs/theme-format.md, src/lib/lines.ts)
+      dark: { "fx-glow": "3 0.55", "fx-gradient": "0.26 0 0.6", "fx-shadow": "2 4 0.55", "fx-panel": "inset 0 0 0 1px #8b5cf63d, inset 0 0 28px -8px #a855f740, 0 10px 26px -16px #000000d9" },
+      light: { "fx-glow": "2 0.3", "fx-gradient": "0.14 0.05 0.5", "fx-shadow": "1.5 3 0.2", "fx-panel": "inset 0 0 0 1px #7c3aed29, inset 0 0 22px -10px #a855f724, 0 8px 20px -14px #4c1d954d" } } },
   { name: "sorbet", blurb: "Peach, lemon and mint on a warm cream, round and friendly.", brand: ["#ff8a65", "#f2c14e", "#4cbf8f"], neutral: { hue: 60, chroma: 0.014 }, inkChroma: 0.13, radius: 24 },
   { name: "blueprint", blurb: "Drafting-table blue paper, cyan lines, technical type.", brand: ["#4fc3f7"], neutral: { hue: 250, chroma: 0.045, darkShift: 0.02, lightShift: -0.01 }, inkChroma: 0.13, radius: 6,
     fonts: { display: "Archivo", body: "Archivo", mono: "DM Mono" } },

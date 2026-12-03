@@ -93,7 +93,7 @@ export type Faster = (typeof FASTERS)[number];
 
 export type Look = {
   v: 1;
-  theme: string;               // a theme preset or file name: iroshizuku (default), ink, newsprint, mono, neon, sorbet, blueprint
+  theme: string;               // a theme preset or file name: iroshizuku (default), ink, newsprint, mono, neon, nebula, sorbet, blueprint
   tone: Tone;
   paper: Paper;                // "own": the theme's own paper
   pattern: Pattern;

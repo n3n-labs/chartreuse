@@ -7,9 +7,9 @@ import { PAPERS, PATTERNS, toneDefaultPaper, type Tone, type Pattern } from "./t
 import { refreshPatterns } from "./lines";
 
 const RAW = import.meta.glob<string>("/src/themes/*.css", { query: "?raw", import: "default", eager: true });
-const ORDER = ["iroshizuku", "ink", "newsprint", "mono", "neon", "sorbet", "blueprint"];
-/** Themes whose own paper is part of the look: choosing one starts on "Theme's own" paper (ink: pure neutral greys). */
-export const OWN_PAPER = new Set(["ink"]);
+const ORDER = ["iroshizuku", "ink", "newsprint", "mono", "neon", "nebula", "sorbet", "blueprint"];
+/** Themes whose own paper is part of the look: choosing one starts on "Theme's own" paper (ink: pure neutral greys; nebula: its indigo night). */
+export const OWN_PAPER = new Set(["ink", "nebula"]);
 export const PRESET_CSS: Record<string, string> = Object.fromEntries(Object.entries(RAW).map(([p, css]) => [p.split("/").pop()!.replace(/\.css$/, ""), css]).filter(([n]) => n !== "papers"));
 export const PRESETS = Object.keys(PRESET_CSS).sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
 export const DEFAULT_PRESET = "iroshizuku";
