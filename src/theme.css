@@ -121,6 +121,17 @@ h2.sec { font: 700 26px var(--f-display); letter-spacing: -.01em; margin: 24px 0
 .cr-card .cr-viz, .cr-card .cr-table, .cr-card .cr-ctl, .cr-card .cr-bar, .cr-card .cr-fold { cursor: auto; }
 .cr-card .cr-title { transition: color .15s; } .cr-card:hover .cr-title { color: color-mix(in oklab, var(--card-ink, var(--fg)) 45%, var(--fg)); }
 .cr-card .cr-dot { background: var(--card-ink, var(--brand)); }
+/* flowing border: on hover a card's border runs through the theme's inks, starting from its own, moving along the edge */
+@property --cr-flow { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.cr-card { position: relative; isolation: isolate; }
+.cr-card::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 1;
+  background: conic-gradient(from var(--cr-flow), var(--card-ink, var(--c1)), var(--c2), var(--c3), var(--c4), var(--c5), var(--c6), var(--card-ink, var(--c1)));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; transition: opacity .35s; }
+.cr-card:hover::before, .cr-card:focus-within::before { opacity: 1; animation: cr-flow 6s linear infinite; }
+.cr-card:hover, .cr-card:focus-within { border-color: transparent; }
+@keyframes cr-flow { to { --cr-flow: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .cr-card:hover::before, .cr-card:focus-within::before { animation: none; } }
 .cr-bar-end { margin-left: auto; display: inline-flex; gap: 8px; } .cr-bar a.cr-chip { text-decoration: none; display: inline-flex; align-items: center; }
 .cr-speed { font-family: var(--f-mono) !important; min-width: 42px; } .cr-bar .cr-chip:disabled { opacity: .5; cursor: default; }
 .cr-mute-slot:empty { display: none; }
