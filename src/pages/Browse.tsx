@@ -22,7 +22,7 @@ export function Browse() {
         {FAMILIES.map((f) => <button key={f.id} type="button" className="cr-chip" aria-pressed={fam === f.id} onClick={() => set("family", fam === f.id ? "" : f.id)}>{f.name}</button>)}
         <button type="button" className="cr-chip" aria-pressed={mob} onClick={() => set("mobile", mob ? "" : "1")}>Works on mobile</button>
         <button type="button" className="cr-chip" aria-pressed={hands} title="Charts you can drag, slide, sort, filter, zoom or guess (hover doesn't count)" onClick={() => set("interactive", hands ? "" : "1")}>Interactive</button>
-        <span style={{ marginLeft: "auto", font: "500 13px var(--f-mono)", color: "var(--muted)" }}>{list.length} shown</span>
+        <span style={{ marginLeft: "auto", font: "500 13px var(--ui-mono)", color: "var(--muted)" }}>{list.length} shown</span>
       </div>
       <LookBar />
       <div className="grid" key={v}>{list.map((m) => <ChartFrame key={m.id} meta={m} compact />)}</div>

@@ -14,7 +14,7 @@ export function ChartPage() {
   const spec = { chart: m.id, data: `/charts/${m.id}.data.json`, title: m.title, subtitle: m.subtitle, fields: m.fields.map((f) => f.name) };
   return (
     <main className="wrap">
-      <header className="page-h"><p style={{ font: "500 13px var(--f-mono)" }}><Link to={`/charts?family=${fam.id}`}>{fam.name}</Link> / {m.name}</p><h1>{m.name}</h1><p>{m.summary}</p></header>
+      <header className="page-h"><p style={{ font: "500 13px var(--ui-mono)" }}><Link to={`/charts?family=${fam.id}`}>{fam.name}</Link> / {m.name}</p><h1>{m.name}</h1><p>{m.summary}</p></header>
       <div className="two">
         <ChartFrame meta={m} key={m.id} />
         <aside className="side">
