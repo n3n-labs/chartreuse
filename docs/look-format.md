@@ -18,7 +18,7 @@ Every key is optional: a missing key takes its default, so a look file usually h
   "theme": "iroshizuku",        // a ready-made theme (iroshizuku, ink, newsprint, mono, neon, sorbet, blueprint) or chartreuse/themes/<name>.css
   "tone": "soft",               // soft | bold
   "paper": "warm",              // warm | cream | frost | steel | own (the theme's own)
-  "pattern": "none",            // none | page-dots | card-dots | graph (page-dots go on the card in a video)
+  "pattern": "none",            // none | card-dots | graph (the Studio: Plain, Dot grid, Graph paper); page-dots is accepted and is card-dots in a frame
   "mode": "dark",               // dark | light
   "text": {
     "title": null,              // px of the output image, 12-240; null: the frame's default for the size (51 at 9:16, 42 at 1:1, 45 at 16:9)
@@ -41,9 +41,11 @@ Every key is optional: a missing key takes its default, so a look file usually h
     "watermark": true           // the Studio's preview of the "Made with Chartreuse" mark (free renders have it, Pro are clean)
   },
   "motion": {
-    "speed": 1,                 // 0.25-3: chart time against video time (2 = twice as fast, half as long); sounds follow it
+    "speed": null,              // null: automatic, from the Play steps, so a video lands around 8-15 s (short charts stay 1x);
+                                // or 0.25-3: chart time against video time (2 = twice as fast, half as long); sounds follow it
+    "faster": 1,                // 1 | 1.5 | 2 | 3: on top of the speed (the Studio's Faster control, render --faster)
     "sound": false,             // a sound track in the video
-    "soundTheme": "auto",       // auto (follows the tone) | soft | bold | quiet
+    "soundTheme": "auto",       // auto (the look's tone; ink: quiet) | soft | bold | quiet. Part of the look: a chart's own default never overrides it
     "soundLevel": "ambient",    // ambient (about -30 LUFS, peaks at most -12 dBFS: sits under a voice-over) | soft (-24) | normal (-18)
     "soundVolume": 1            // 0-1, on top of the level (0.5 is 6 dB quieter, 0 silent); live playback follows both
   },
