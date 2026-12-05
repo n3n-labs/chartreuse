@@ -10,8 +10,8 @@
   "useWhen": ["two groups share the same ordered categories (ages, income bands, survey answers)", "the shape of each side tells the story", "comparing the two sides row by row"],
   "avoidWhen": ["more than two groups", "the categories have no order", "the exact difference between sides matters most (plot the difference)"],
   "fields": [
-    { "name": "Japan", "type": "id", "description": "list of { age, men, women } for Japan, youngest first" },
-    { "name": "Nigeria", "type": "id", "description": "list of { age, men, women } for Nigeria, youngest first" },
+    { "name": "Japan", "series": true, "type": "id", "description": "list of { age, men, women } for Japan, youngest first" },
+    { "name": "Nigeria", "series": true, "type": "id", "description": "list of { age, men, women } for Nigeria, youngest first" },
     { "name": "age", "type": "category", "description": "five-year age group" },
     { "name": "men", "type": "number", "description": "men in the group, people", "unit": "people", "format": "count" },
     { "name": "women", "type": "number", "description": "women in the group, people", "unit": "people", "format": "count" }

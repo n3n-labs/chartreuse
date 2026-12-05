@@ -34,8 +34,9 @@ export type NumberFormat = "percent" | "count" | "decimal" | "currency" | "compa
 // fixed: a position or identifier (latitude, rank, row index), not an amount: data in another unit doesn't rescale it.
 // percentOnly: the chart only works for shares of a whole (0–100), so this field must stay format "percent".
 // sign: what the chart can draw. "non-negative": sizes from zero (bars, areas, circles), so no values below zero and not all zeros;
-// "positive": a log scale, so above zero. `chartreuse render --data` refuses data that breaks it (cli/validate.mjs).
-export type Field = { name: string; type: FieldType; description: string; unit?: string; format?: NumberFormat; fixed?: boolean; percentOnly?: boolean; sign?: "non-negative" | "positive" };
+// "positive": a log scale, so above zero. series: one of the keys the chart draws a series each for (any number, any names;
+// the example's are just examples). `chartreuse render --data` refuses data that breaks it (cli/validate.mjs).
+export type Field = { name: string; type: FieldType; description: string; unit?: string; format?: NumberFormat; fixed?: boolean; percentOnly?: boolean; sign?: "non-negative" | "positive"; series?: boolean };
 
 export type ChartMeta = {
   id: string;                    // kebab-case, unique, the folder name

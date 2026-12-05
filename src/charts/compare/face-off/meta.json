@@ -11,8 +11,8 @@
   "avoidWhen": ["more than two items (use sorted bars)", "the values are close and the exact gap matters (state the numbers)", "readers must judge small differences in area"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
-    { "name": "india", "type": "number", "sign": "non-negative", "description": "India's population, people", "unit": "people", "format": "count" },
-    { "name": "china", "type": "number", "sign": "non-negative", "description": "China's population, people", "unit": "people", "format": "count" }
+    { "name": "india", "series": true, "type": "number", "sign": "non-negative", "description": "India's population, people", "unit": "people", "format": "count" },
+    { "name": "china", "series": true, "type": "number", "sign": "non-negative", "description": "China's population, people", "unit": "people", "format": "count" }
   ],
   "interactions": ["hover or tap a circle to read its population and the gap", "Play steps through every year from 1960, with a chime the year India takes the lead"],
   "motion": "Both circles swell from dots to their size while the numbers count up, then the winner's ribbon appears; Play grows and shrinks them year by year.",

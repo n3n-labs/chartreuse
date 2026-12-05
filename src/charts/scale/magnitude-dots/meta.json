@@ -29,22 +29,22 @@
       "description": "the year"
     },
     {
-      "name": "rows.China",
+      "name": "rows.China", "series": true,
       "type": "number",
       "description": "electric cars on the road in China", "unit": "cars", "format": "count"
     },
     {
-      "name": "rows.Europe",
+      "name": "rows.Europe", "series": true,
       "type": "number",
       "description": "in Europe", "unit": "cars", "format": "count"
     },
     {
-      "name": "rows.United States",
+      "name": "rows.United States", "series": true,
       "type": "number",
       "description": "in the United States", "unit": "cars", "format": "count"
     },
     {
-      "name": "rows.Rest of the world",
+      "name": "rows.Rest of the world", "series": true,
       "type": "number",
       "description": "the world total minus the three", "unit": "cars", "format": "count"
     },

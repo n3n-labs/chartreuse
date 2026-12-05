@@ -92,9 +92,14 @@ test("pasted rows: CSV typed by the fields, JSON checked, problems named", () =>
   const example = JSON.parse(readFileSync(new URL("../src/charts/compare/dumbbell/data.json", import.meta.url), "utf8"));
   const ok = parseRows("region,y1950,y2023\nNorth,40,70\nSouth,35,68.5\n", meta, example);
   assert.deepEqual(ok.errors, []); assert.deepEqual(ok.data, [{ region: "North", y1950: 40, y2023: 70 }, { region: "South", y1950: 35, y2023: 68.5 }]);
-  assert.match(parseRows("region,y1950\nA,1", meta, example).errors[0], /Missing column: y2023/);
-  assert.match(parseRows("region,y1950,y2023\nA,x,3", meta, example).errors[0], /row 1: y1950 should be a number/);
-  assert.match(parseRows('{"a":1}', meta, example).errors[0], /is a list of rows; this is a object/);
+  assert.match(parseRows("region,y1950\nA,1", meta, example).errors[0], /row 1, y2023: missing/);
+  assert.match(parseRows("region,y1950,y2023\nA,x,3", meta, example).errors[0], /row 1, y1950: "y1950" is "x", not a number/);
+  assert.match(parseRows('{"a":1}', meta, example).errors[0], /it is an object; dumbbell's data is a list/);
+  // any key names: similar names pair by name, the last key of a kind pairs up, and two numbers named unlike the chart's
+  // could be either way round, so it asks
+  assert.match(parseRows("place,start,end\nNorth,40,70\n", meta, example).errors[0], /which is which of your "start", "end"\? Pass --field y1950=/);
+  const named = parseRows("area,y1950_pct,y2023_pct\nNorth,40,70\n", meta, example);
+  assert.deepEqual(named.data, [{ region: "North", y1950: 40, y2023: 70 }]); assert.match(named.warnings[0], /area → region/);
   assert.deepEqual(parseRows('[{"region":"A","y1950":1,"y2023":2}]', meta, example).errors, []);
   assert.match(parseRows("", meta, example).errors[0], /Paste rows/);
   assert.equal(toCsv([{ a: 1, b: "x, y" }]), 'a,b\n1,"x, y"\n');

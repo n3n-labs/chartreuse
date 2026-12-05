@@ -38,8 +38,30 @@ export function checkData(data, example, meta) {
     return [`it is ${kind(data)}; ${meta.id}'s data is ${kind(example)} (see chartreuse/charts/${meta.id}/data.json)`];
   if (Array.isArray(data) && !data.length) return ["it has no rows; there is nothing to draw"];
   if (Array.isArray(data)) { const bad = data.findIndex((r) => kind(r) !== kind(example[0])); if (example.length && bad >= 0) return [`row ${bad + 1} is ${kind(data[bad])}; each row is ${kind(example[0])}`]; }
+  // series fields (meta.fields[].series): any number of keys, any names, at their level; check only that they're numbers
+  // and keep their sign
+  const seriesAt = new Map();
+  const isMap = (f) => { const v = walk(example, f.name).values[0]?.v; return v !== null && typeof v === "object" && !Array.isArray(v); };
+  // a series field that is itself an object (letter counts keyed by letter): its keys are free, its values numbers
+  for (const f of (meta.fields || []).filter((f) => f.series && SIMPLE.test(f.name) && isMap(f))) {
+    for (const { v, at } of walk(data, f.name).values) {
+      if (v === null || typeof v !== "object" || Array.isArray(v)) { add(`${at}: "${f.name}" is ${show(v)}; it needs an object of {key: number}`); continue; }
+      const bad = Object.entries(v).find(([, x]) => typeof x !== "number" || !Number.isFinite(x)); if (bad) add(`${at}.${bad[0]}: ${show(bad[1])} is not a number`);
+      if (!Object.keys(v).length) add(`${at}: "${f.name}" is empty; there is nothing to draw`); }
+  }
+  for (const f of (meta.fields || []).filter((f) => f.series && SIMPLE.test(f.name) && !isMap(f))) { const i = f.name.lastIndexOf("."); const lvl = i < 0 ? "" : f.name.slice(0, i); (seriesAt.get(lvl) ?? seriesAt.set(lvl, []).get(lvl)).push(f); }
+  for (const [lvl, fs] of seriesAt) {
+    const named = new Set((meta.fields || []).filter((f) => !f.series).map((f) => f.name)), objs = (lvl ? walk(data, lvl).values.map((x) => x.v) : [data]).flatMap((v) => (Array.isArray(v) ? v : [v])); // "rows.China" means each row of rows
+    const keys = new Set(objs.flatMap((o) => (o && typeof o === "object" && !Array.isArray(o) ? Object.keys(o) : [])).filter((k) => !named.has(lvl ? `${lvl}.${k}` : k) && !named.has(lvl ? `${lvl}[].${k}` : k)));
+    if (!keys.size) { add(`no series: ${meta.id} draws one per key${lvl ? ` in ${lvl}` : ""} besides ${[...named].join(", ")}`); continue; }
+    const sign = fs.find((f) => f.sign)?.sign;
+    for (const k of keys) for (const [i, o] of objs.entries()) { const x = o?.[k];
+      if (x === undefined || x === null || (Array.isArray(x) && fs[0].type !== "number")) continue;
+      if (fs[0].type === "number" && typeof x !== "number") { add(`row ${i + 1}, ${k}: ${show(x)} is not a number`); break; }
+      if (sign === "non-negative" && x < 0) { add(`row ${i + 1}, ${k}: ${x}; ${meta.id} stacks sizes from zero, so it can't show values below zero`); break; } }
+  }
   for (const f of meta.fields || []) {
-    if (!SIMPLE.test(f.name)) continue;
+    if (!SIMPLE.test(f.name) || f.series) continue;
     const ex = walk(example, f.name); if (!ex.values.length || ex.missing.length) continue; // the example itself leaves it out somewhere: optional
     const got = walk(data, f.name);
     for (const m of got.missing.slice(0, 3)) add(`${m}: missing (field "${f.name}")`);
