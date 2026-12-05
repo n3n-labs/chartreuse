@@ -29,12 +29,12 @@
       "description": "state abbreviation"
     },
     {
-      "name": "p2025",
+      "name": "p2025", "sign": "non-negative",
       "type": "number",
       "description": "1 July 2025 estimate, people", "unit": "people", "format": "count"
     },
     {
-      "name": "p2020",
+      "name": "p2020", "sign": "non-negative",
       "type": "number",
       "description": "2020 census, people", "unit": "people", "format": "count"
     },

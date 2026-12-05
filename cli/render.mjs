@@ -12,12 +12,15 @@ import { fileURLToPath } from "node:url";
 import { hasPro } from "./pro.mjs";
 import { hasSynth, synthEntry, startLog, addSoundTrack, LEVELS } from "./soundtrack.mjs";
 import { FASTER, GIF_MAX, effectiveSpeed, estimate, sizeWarning, videoSeconds } from "./estimate.mjs";
+import { checkData, dataError } from "./validate.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url)), PKG_ROOT = resolve(HERE, "..");
 const SIZES = { "1080x1920": [1080, 1920], "1080x1350": [1080, 1350], "1920x1080": [1920, 1080], "1080x1080": [1080, 1080] };
 const DPR = 1.5;               // landscape and square: 1080 px wide = 720 CSS px, wide enough for the charts' 600-unit viewBox
 const PHONE = 390;             // portrait (9:16, 4:5): laid out at a phone's CSS width, the same narrow layout a phone shows (docs/mobile.md)
-const dprFor = (W, H) => (H > W ? W / PHONE : DPR);
+// landscape: at most DPR, and at least a phone's 390 CSS px of height, so 844x390 lays out like a phone turned sideways (not 563x260)
+const dprFor = (W, H) => (H > W ? W / PHONE : Math.min(DPR, Math.max(1, H / PHONE)));
+const SIDE = 1.9;              // frames this much wider than tall (844x390, 1500x600): the title sits in a column left of the drawing
 const TICK = 1000 / 60;        // the page runs at 60 Hz like a real screen (physics that step once per frame keep their speed)
 const HOLD = 1500, MIN_MS = 2000;
 // a GIF over 5 MB (GIF_MAX) is re-encoded once at 800 wide, then once at 12 fps, then once sped up to fit
@@ -97,7 +100,9 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
   --dir path                 the project folder that holds chartreuse/ (default: here)
   --out file                 default <id>.mp4, <id>.gif or <id>.png
 Every render credits its data, small, bottom-left: the example's source (CC BY and similar licences ask for it), or yours.
-Free charts carry a small "Made with Chartreuse" mark, bottom-right; Pro renders are clean.`;
+Free charts carry a small "Made with Chartreuse" mark, bottom-right; Pro renders are clean.
+Exit 1 when --data doesn't fit the chart (empty or null, a missing field, text where a number goes, a value below zero for a
+size, see meta.fields[].sign), or when the chart drew with page errors or printed NaN/undefined (the file is kept to look at).`;
 
 const die = (m) => { const e = new Error(m); e.quiet = true; throw e; };
 const parseWxH = (s) => { const m = String(s).match(/^(\d+)x(\d+)$/), w = +m?.[1], h = +m?.[2]; return m && w >= 200 && h >= 200 && w <= 4096 && h <= 4096 && w % 2 === 0 && h % 2 === 0 ? [w, h] : null; };
@@ -221,7 +226,7 @@ const CLOCK = () => {
   };
 };
 
-function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit, z = 1, dpr = DPR }) {
+function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit, z = 1, dpr = DPR, titled = true }) {
   // z: the frame's own sizes (title, padding, credit) shrink with a higher DPR so they keep the same size in the video
   const portrait = h > w, sq = h === w, q = (v) => +(v * z).toFixed(2);
   const T = q(portrait ? 34 : sq ? 28 : 30), S = q(portrait ? 13.6 : 12), /* subtitle: 0.8x body */ P = q(portrait ? 40 : 32);
@@ -234,7 +239,19 @@ function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit, z =
   const spaceCss = `
 #chart.cr-frame { padding: ${PP}px ${PP}px ${PP + q(mark || credit ? 26 : 0)}px; justify-content: flex-start; }
 #chart .cr-cite { left: ${PP}px; bottom: ${q(11)}px; } .cr-mark { right: ${PP}px; }`;
-  const portraitCss = !portrait ? spaceCss : `
+  // a wide strip: stacking title over drawing leaves the drawing a sliver of height, so the title takes a left column (32%),
+  // the credit sits under it, the drawing fills the right column at full height (sizes in CSS px, as on a phone)
+  const side = titled && w / h >= SIDE, clamp = (n) => `display: -webkit-box; -webkit-line-clamp: ${n}; -webkit-box-orient: vertical; overflow: hidden;`;
+  const sideCss = `
+#chart.cr-frame { display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); column-gap: ${PP}px; row-gap: 0; align-items: center; padding: ${PP}px ${PP}px ${PP + (mark ? 16 : 0)}px; }
+#chart .cr-head { grid-column: 1; grid-row: 1; align-self: center; padding-bottom: ${credit ? 40 : 0}px; }
+#chart .cr-viz { grid-column: 2; grid-row: 1; align-self: center; justify-self: center; }
+#chart .cr-title { font-size: 22px; line-height: 1.15; ${clamp(5)} }
+#chart .cr-sub { font-size: 12px; line-height: 1.35; ${clamp(4)} }
+#chart .cr-cite { left: ${PP}px; bottom: ${PP * 0.6}px; max-width: calc((100% - ${3 * PP}px) * 0.32); font-size: 11px; }
+#chart .cr-cite-btn { align-items: flex-start; } #chart .cr-cite-txt { white-space: normal; text-overflow: clip; ${clamp(3)} }
+.cr-mark { right: ${PP}px; bottom: ${PP * 0.45}px; font-size: 11px; }`;
+  const portraitCss = !portrait ? (side ? sideCss : spaceCss) : `
 #chart.cr-frame { padding: ${PP}px ${PP}px ${PP + q(56)}px; gap: ${q(18)}px; justify-content: flex-start; }
 #chart .cr-viz { margin-block: auto; } /* a drawing that doesn't fill ctx.height sits mid-frame, not in the top half (docs/mobile.md) */
 #chart .cr-title { font-size: ${TCAP}px; line-height: 1.12; }
@@ -260,7 +277,7 @@ body::after { display: none; }
 #chart .cr-cite-btn { padding: 0; gap: ${q(6)}px; } #chart .cr-cite-dot { width: ${q(7)}px; height: ${q(7)}px; }
 .cr-mark { position: absolute; right: ${q(16)}px; bottom: ${q(12)}px; font: 600 ${q(13)}px/1 var(--f-body); color: var(--muted); display: flex; align-items: center; gap: ${q(6)}px; letter-spacing: .01em; z-index: 5; }
 .cr-mark i { width: ${q(8)}px; height: ${q(8)}px; border-radius: 50%; background: var(--brand); }${portraitCss}
-</style><script>window.__crTitleFit = ${portrait ? JSON.stringify({ cap: TCAP, min: TMIN }) : "null"};</script></head><body><div id="chart"></div>${mark ? `<div class="cr-mark"><i></i>Made with Chartreuse</div>` : ""}
+</style><script>window.__crTitleFit = ${portrait ? JSON.stringify({ cap: TCAP, min: TMIN }) : "null"}; window.__crSide = ${side};</script></head><body><div id="chart"></div>${mark ? `<div class="cr-mark"><i></i>Made with Chartreuse</div>` : ""}
 <script>${js.replace(/<\/script/gi, "<\\/script")}</script></body></html>`;
 }
 
@@ -278,7 +295,7 @@ window.__crPlay = (every) => { window.__crEvery = every; release(); }; window.__
 const fitTitle = (el) => { const f = window.__crTitleFit, t = el.querySelector(".cr-title"); if (!f || !t) return;
   for (let s = f.cap; s >= f.min - 0.01; s -= 0.25) { t.style.fontSize = s + "px"; if (t.offsetHeight <= s * 1.12 * 2 + 2) return; } t.style.fontSize = f.min + "px"; };
 const space = (el) => { const head = el.querySelector(".cr-head"), cs = getComputedStyle(el);
-  return el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (head ? head.offsetHeight + parseFloat(cs.rowGap || "0") : 0); };
+  return el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (head && !window.__crSide ? head.offsetHeight + parseFloat(cs.rowGap || "0") : 0); };
 window.__crStart = () => {
   const el = document.getElementById("chart");
   mount(el, render, { meta: { ...meta, ...(window.__crMetaPatch || {}) }, data: window.__crData ?? example, title: ${title}, source: window.__crSource === undefined ? meta.source : window.__crSource,
@@ -289,6 +306,8 @@ window.__crStart = () => {
   // charts scale with their width (viewBox svg, aspect-ratio canvas): narrow the chart until it fits the height left
   const full = viz.clientWidth; let k = 1;
   for (let i = 0; i < 4 && viz.scrollHeight > avail + 1; i++) { k *= avail / viz.scrollHeight; viz.style.width = Math.floor(full * k) + "px"; }
+  // HTML text in the drawing only grows taller when narrowed: if narrowing didn't fit it, scale it down whole instead
+  if (viz.scrollHeight > avail + 1) { viz.style.width = ""; k = Math.max(0.45, avail / viz.scrollHeight); viz.style.zoom = String(k); }
   return { steps: +(el.dataset.steps || 0), scale: k, err: el.querySelector(".cr-err")?.textContent || "" };
 };`;
 
@@ -319,6 +338,7 @@ export async function render(argv) {
   const out = resolve(o.out || `${id}.${format}`);
   const meta = JSON.parse(readFileSync(join(chart, "meta.json"), "utf8")), example = JSON.parse(readFileSync(join(chart, "data.json"), "utf8"));
   const data = o.data ? await loadData(o.data, meta, example) : null;
+  if (o.data) { const problems = checkData(data, example, meta); if (problems.length) die(dataError(o.data, problems, meta)); } // never the example in its place
   // physics charts: the look's physics, with --physics key=value flags on top; the chart reads only the keys meta.physics lists
   let physics = look?.physics ?? null;
   if (o.physics?.length) {
@@ -392,11 +412,11 @@ export async function render(argv) {
   }
   const [W, H] = size, dpr = dprFor(W, H), w = W / dpr, h = H / dpr;
   const dir = mkdtempSync(join(tmpdir(), "chartreuse-render-")), html = join(dir, "index.html");
-  writeFileSync(html, pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit: source !== false, z: DPR / dpr, dpr }));
+  writeFileSync(html, pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit: source !== false, z: DPR / dpr, dpr, titled: !o["no-title"] }));
 
   // 2. browser on the virtual clock
   const browser = await launch(pw);
-  let ff = null;
+  let ff = null, failed = null;
   try {
     const page = await browser.newPage({ viewport: { width: Math.round(w), height: Math.ceil(h) }, deviceScaleFactor: dpr, colorScheme: mode });
     const errors = []; page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
@@ -464,6 +484,15 @@ export async function render(argv) {
       if (t >= cap + HOLD) break;
     }
     if (format === "png") last = await shot("png");
+    // what reached the screen: numbers that failed to compute show as NaN, undefined, Infinity or Invalid Date
+    const shown = await page.evaluate(() => { const el = document.getElementById("chart"), out = [];
+      const skip = (n) => n.parentElement?.closest(".cr-head, .cr-cite, .cr-ctl, .cr-detail, .cr-bar, .cr-table");
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode()) && out.length < 5) { const t = n.textContent || ""; if (!skip(n) && /\bNaN\b|\bundefined\b|-?Infinity\b|Invalid Date/.test(t)) out.push(t.trim().slice(0, 60)); }
+      // and in the drawing's geometry and styles (a NaN there draws nothing, often without a console error)
+      for (const e of el.querySelectorAll(".cr-viz *")) { if (out.length >= 5) break;
+        for (const at of e.attributes) if (/\bNaN\b|Infinity/.test(at.value)) { out.push(`<${e.tagName.toLowerCase()} ${at.name}="${at.value.slice(0, 40)}">`); break; } }
+      return out; });
     let snd = null, gif = null;
     if (format === "gif") gif = await encodeGif({ bin: findFfmpeg(root), frames: gifDir, dir, fps, W, H, out });
     else if (format === "mp4") { ff.stdin.end(); await ff.done; ff = null;
@@ -471,6 +500,8 @@ export async function render(argv) {
     else if (format === "png") writeFileSync(out, last);
     const real = errors.filter((e) => !/fonts\.g|net::ERR/.test(e));
     if (real.length) console.error(`page errors:\n  ${real.slice(0, 5).join("\n  ")}`);
+    if (shown.length) console.error(`on screen: ${shown.map((t) => JSON.stringify(t)).join(", ")}`);
+    failed = real.length || shown.length ? `${id} drew with ${real.length ? `${real.length} page error${real.length > 1 ? "s" : ""}` : ""}${real.length && shown.length ? " and " : ""}${shown.length ? "values that didn't compute" : ""}, so ${basename(out)} is likely broken (kept for a look). Check your data against chartreuse/charts/${id}/data.json.` : null;
     const secs = (frames / fps).toFixed(1);
     console.log(`${basename(out)}  ${gif ? `${gif.w}x${gif.h}` : `${W}x${H}`}  ${gif ? `${Math.round(frames * gif.fps / fps / (gif.speedup || 1))} frames at ${gif.fps} fps, ${(frames / fps / (gif.speedup || 1)).toFixed(1)} s, loops, silent, ${(gif.bytes / 1e6).toFixed(2)} MB${gif.speedup ? ` (sped up ${gif.speedup}× to fit ${GIF_MAX / 1e6} MB)` : gif.tries > 1 ? ` (re-encoded to fit ${GIF_MAX / 1e6} MB)` : ""}` : format === "mp4" ? `${frames} frames, ${secs} s, ${snd ? `sound: ${snd.count} events (${Object.entries(snd.roles).map(([k, v]) => `${v} ${k}`).join(", ")}), ${snd.lufs == null ? "no audible sound" : `${snd.lufs.toFixed(1)} LUFS (${soundLevel}${soundVolume < 1 ? ` × ${soundVolume}` : ""}), peak ${snd.peak?.toFixed(1)} dBFS, noise floor ${snd.floor.before?.toFixed(1) ?? "-"} → ${snd.floor.after?.toFixed(1) ?? "-"} dB, typical hit ${snd.hits.before.toFixed(1)} → ${snd.hits.after?.toFixed(1) ?? "-"} dBFS${snd.tones.length ? `, ${snd.tones.length} tones notched` : ""}`}` : "silent"}` : `at ${((atMs ?? t) / 1000).toFixed(1)} s`}${source === false ? "  ·  no credit line" : `  ·  credit: ${source ?? meta.source.publisher}`}${mark ? `  ·  "Made with Chartreuse" mark (Pro renders are clean)` : ""}`);
     console.log(`  ${out}`);
@@ -479,4 +510,5 @@ export async function render(argv) {
     await browser.close().catch(() => {});
     if (o.keep) console.log(`  page kept: ${html}`); else rmSync(dir, { recursive: true, force: true });
   }
+  if (failed) die(failed); // exit 1: scripts and agents check the exit code
 }

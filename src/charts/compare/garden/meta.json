@@ -12,10 +12,10 @@
   "fields": [
     { "name": "country", "type": "category", "description": "the nation" },
     { "name": "code", "type": "id", "description": "the IOC country code shown under the plant" },
-    { "name": "gold", "type": "number", "description": "gold medals; one flower each", "unit": "medals", "format": "count" },
-    { "name": "silver", "type": "number", "description": "silver medals", "unit": "medals", "format": "count" },
-    { "name": "bronze", "type": "number", "description": "bronze medals", "unit": "medals", "format": "count" },
-    { "name": "total", "type": "number", "description": "all medals; sets the plant's height", "unit": "medals", "format": "count" }
+    { "name": "gold", "type": "number", "sign": "non-negative", "description": "gold medals; one flower each", "unit": "medals", "format": "count" },
+    { "name": "silver", "type": "number", "sign": "non-negative", "description": "silver medals", "unit": "medals", "format": "count" },
+    { "name": "bronze", "type": "number", "sign": "non-negative", "description": "bronze medals", "unit": "medals", "format": "count" },
+    { "name": "total", "type": "number", "sign": "non-negative", "description": "all medals; sets the plant's height", "unit": "medals", "format": "count" }
   ],
   "interactions": ["hover or tap a plant to read its medals"],
   "motion": "Stems grow up out of the soil, leaves unfurl, then each nation's gold flowers pop open one by one; the plants sway gently in a breeze.",

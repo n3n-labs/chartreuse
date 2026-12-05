@@ -45,7 +45,8 @@ const render: ChartRender = (ctx) => {
   else g.append("text").attr("x", 16).attr("y", H - 8).style("font-size", "10px").text(`Quietest: ${String(low.hour).padStart(2, "0")}:00 UTC, ${per100(low.weekday)} on weekdays.`);
   ctx.play(24, (h) => { setHand(h); bars.style("opacity", (q) => (q.hour === h ? 1 : 0.35)); const q = d[h]; ctx.detail({ label: `${String(h).padStart(2, "0")}:00 UTC`, value: `${f(q.weekday)} an hour`, note: `weekends: ${f(q.weekend)}` }); }, d.map((q) => `${String(q.hour).padStart(2, "0")}:00`));
   ctx.onEnter(() => {
-    bars.attr("d", (q) => arc({ ...q, weekday: 0 })).transition().delay((q) => q.hour * dur(ctx, 45)).duration(dur(ctx, 600)).ease(d3.easeBackOut.overshoot(1.2)).attr("d", arc);
+    bars.attr("d", (q) => arc({ ...q, weekday: 0 })).transition().delay((q) => q.hour * dur(ctx, 45)).duration(dur(ctx, 600)).ease(d3.easeBackOut.overshoot(1.2))
+      .attrTween("d", (q) => { const v = d3.interpolateNumber(0, q.weekday); return (t) => arc({ ...q, weekday: v(t) }) ?? ""; }); // grow the value, not the path text: blending arc flags past 1 makes invalid paths
     const n = (ring.node() as SVGPathElement).getTotalLength();
     ring.attr("stroke-dasharray", `${n} ${n}`).attr("stroke-dashoffset", n).transition().delay(dur(ctx, 900)).duration(dur(ctx, 1200)).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0).on("end", () => ring.attr("stroke-dasharray", null));
   });

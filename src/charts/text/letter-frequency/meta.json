@@ -12,8 +12,8 @@
   "fields": [
     { "name": "books[].title", "type": "category", "description": "the novel" },
     { "name": "books[].counts", "type": "number", "description": "times each letter a to z appears (accents removed, case ignored)", "unit": "letters", "format": "count" },
-    { "name": "books[].letters", "type": "number", "description": "all letters counted", "unit": "letters", "format": "count" },
-    { "name": "books[].words", "type": "number", "description": "words counted", "unit": "words", "format": "count" }
+    { "name": "books[].letters", "type": "number", "sign": "non-negative", "description": "all letters counted", "unit": "letters", "format": "count" },
+    { "name": "books[].words", "type": "number", "sign": "non-negative", "description": "words counted", "unit": "words", "format": "count" }
   ],
   "interactive": ["sort"],
   "interactions": ["hover or tap a bar to read the share and count", "sort a to z or by how common each letter is in Pride and Prejudice"],

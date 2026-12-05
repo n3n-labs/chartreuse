@@ -33,7 +33,9 @@ export type NumberFormat = "percent" | "count" | "decimal" | "currency" | "compa
 // numbers print (fieldFmt in src/lib/fmt.ts). Both describe the example; a buyer's meta (or `render --unit/--format`) changes them.
 // fixed: a position or identifier (latitude, rank, row index), not an amount: data in another unit doesn't rescale it.
 // percentOnly: the chart only works for shares of a whole (0–100), so this field must stay format "percent".
-export type Field = { name: string; type: FieldType; description: string; unit?: string; format?: NumberFormat; fixed?: boolean; percentOnly?: boolean };
+// sign: what the chart can draw. "non-negative": sizes from zero (bars, areas, circles), so no values below zero and not all zeros;
+// "positive": a log scale, so above zero. `chartreuse render --data` refuses data that breaks it (cli/validate.mjs).
+export type Field = { name: string; type: FieldType; description: string; unit?: string; format?: NumberFormat; fixed?: boolean; percentOnly?: boolean; sign?: "non-negative" | "positive" };
 
 export type ChartMeta = {
   id: string;                    // kebab-case, unique, the folder name

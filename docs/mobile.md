@@ -27,6 +27,8 @@ A chart **works on a phone** when all of these hold on a 390 × 844 phone (its o
 
 It is `adapts` rather than `works` when it gets there through its own phone layout. Otherwise it is `desktop`, and the note gives the first reason.
 
+Phone landscape (`--size 844x390`) lays out at a phone's 844 × 390 CSS px, not 563 × 260, and any frame at least 1.9 times as wide as tall puts the title, how-to-read line and credit in a left column (32%) so the drawing keeps the full height; text charts that still overflow scale down whole (to 45% at most) instead of narrowing to one word per line.
+
 A **format** (16:9, 1:1, 4:5, 9:16) is in `ratios` when the chart's `chartreuse render --size` at that format passes the same four Jev questions (`qa/ratio-shots.mjs`, `qa/mobile-jev.py`).
 
 ## Portrait renders and phone layouts put the chart first

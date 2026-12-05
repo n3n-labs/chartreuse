@@ -12,8 +12,8 @@
   "fields": [
     { "name": "country", "type": "category", "description": "the item" },
     { "name": "continent", "type": "category", "description": "colour group (Our World in Data continents)" },
-    { "name": "gdp", "type": "number", "description": "GDP per person, international $ at 2021 prices (PPP)", "unit": "USD", "format": "currency" },
-    { "name": "co2", "type": "number", "description": "fossil and industry CO2 emissions per person, tonnes", "unit": "tonnes", "format": "count" }
+    { "name": "gdp", "type": "number", "sign": "positive", "description": "GDP per person, international $ at 2021 prices (PPP)", "unit": "USD", "format": "currency" },
+    { "name": "co2", "type": "number", "sign": "positive", "description": "fossil and industry CO2 emissions per person, tonnes", "unit": "tonnes", "format": "count" }
   ],
   "interactions": ["hover or tap a dot to read the country, its CO2 and its GDP", "hover a continent in the key to light only its countries"],
   "motion": "Dots rise from the floor to their places, poorest first, so the upward slope draws itself; the callout labels fade in last.",

@@ -24,12 +24,12 @@
       "description": "planet, moon or dwarf planet"
     },
     {
-      "name": "km",
+      "name": "km", "sign": "non-negative",
       "type": "number",
       "description": "equatorial diameter, km", "unit": "km", "format": "count"
     },
     {
-      "name": "mass",
+      "name": "mass", "sign": "non-negative",
       "type": "number",
       "description": "mass, 10^24 kg", "unit": "× 10²⁴ kg", "format": "decimal"
     }

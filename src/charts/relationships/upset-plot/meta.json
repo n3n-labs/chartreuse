@@ -10,7 +10,7 @@
   "useWhen": ["4 to 10 sets whose overlaps you want to count", "the biggest and the rarest combinations both matter", "a Venn or Euler diagram would need more than three circles"],
   "avoidWhen": ["two or three sets (an Euler diagram reads faster)", "the audience has never seen one and has no time to learn it", "you need the members, not the counts"],
   "fields": [
-    { "name": "total", "type": "number", "description": "confirmed planets in the archive", "unit": "planets", "format": "count" },
+    { "name": "total", "type": "number", "sign": "non-negative", "description": "confirmed planets in the archive", "unit": "planets", "format": "count" },
     { "name": "sets", "type": "text", "description": "each method with how many planets it has detected (name, size)" },
     { "name": "combos", "type": "text", "description": "each exact combination of methods with its planet count (sets, count)" }
   ],

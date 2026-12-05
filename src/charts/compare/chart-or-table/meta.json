@@ -12,9 +12,9 @@
   "fields": [
     { "name": "code", "type": "id", "description": "the IOC country code" },
     { "name": "country", "type": "category", "description": "the team" },
-    { "name": "gold", "type": "number", "description": "gold medals", "unit": "medals", "format": "count" },
-    { "name": "silver", "type": "number", "description": "silver medals", "unit": "medals", "format": "count" },
-    { "name": "bronze", "type": "number", "description": "bronze medals", "unit": "medals", "format": "count" }
+    { "name": "gold", "type": "number", "sign": "non-negative", "description": "gold medals", "unit": "medals", "format": "count" },
+    { "name": "silver", "type": "number", "sign": "non-negative", "description": "silver medals", "unit": "medals", "format": "count" },
+    { "name": "bronze", "type": "number", "sign": "non-negative", "description": "bronze medals", "unit": "medals", "format": "count" }
   ],
   "interactive": ["sort"],
   "interactions": ["Chart and Table switch the view", "Sort by golds or by total reorders both views", "hover or tap a segment or a row to read it"],

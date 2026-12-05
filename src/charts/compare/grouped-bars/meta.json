@@ -11,9 +11,9 @@
   "avoidWhen": ["the series add up to a meaningful total (use stacked bars)", "more than four series (use small multiples)", "many items, which makes the groups unreadable"],
   "fields": [
     { "name": "country", "type": "category", "description": "the group" },
-    { "name": "solar", "type": "number", "description": "solar electricity, TWh", "unit": "TWh", "format": "count" },
-    { "name": "wind", "type": "number", "description": "wind electricity, TWh", "unit": "TWh", "format": "count" },
-    { "name": "hydro", "type": "number", "description": "hydroelectricity, TWh", "unit": "TWh", "format": "count" }
+    { "name": "solar", "type": "number", "sign": "non-negative", "description": "solar electricity, TWh", "unit": "TWh", "format": "count" },
+    { "name": "wind", "type": "number", "sign": "non-negative", "description": "wind electricity, TWh", "unit": "TWh", "format": "count" },
+    { "name": "hydro", "type": "number", "sign": "non-negative", "description": "hydroelectricity, TWh", "unit": "TWh", "format": "count" }
   ],
   "interactive": ["filter"],
   "interactions": ["hover or tap a bar to read its value and share", "the Solar, Wind and Hydro chips toggle each series and rescale the axis"],

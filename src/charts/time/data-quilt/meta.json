@@ -11,7 +11,7 @@
   "avoidWhen": ["readers need to compare exact values", "the series has no rhythm or pattern to find", "fewer than about 10 periods"],
   "fields": [
     { "name": "years[].year", "type": "year", "description": "calendar year" },
-    { "name": "years[].months", "type": "number", "description": "twelve monthly mean total sunspot numbers, January to December", "unit": "sunspots", "format": "decimal" }
+    { "name": "years[].months", "type": "number", "sign": "non-negative", "description": "twelve monthly mean total sunspot numbers, January to December", "unit": "sunspots", "format": "decimal" }
   ],
   "interactions": ["hover or tap a patch to read the year's average and busiest month", "Listen to the cycle plays every year as a note"],
   "motion": "Patches are stitched in one by one from 1950, popping into place with a small overshoot.",

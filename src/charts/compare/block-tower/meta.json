@@ -13,8 +13,8 @@
     { "name": "building", "type": "category", "description": "building name" },
     { "name": "city", "type": "place", "description": "city" },
     { "name": "country", "type": "place", "description": "country" },
-    { "name": "heightM", "type": "number", "description": "architectural height, metres", "unit": "m", "format": "count" },
-    { "name": "floors", "type": "number", "description": "floors above ground", "unit": "floors", "format": "count" },
+    { "name": "heightM", "type": "number", "sign": "non-negative", "description": "architectural height, metres", "unit": "m", "format": "count" },
+    { "name": "floors", "type": "number", "sign": "non-negative", "description": "floors above ground", "unit": "floors", "format": "count" },
     { "name": "built", "type": "year", "description": "year completed" }
   ],
   "interactions": ["hover or tap a tower to read its height, floors and year; it lifts slightly"],

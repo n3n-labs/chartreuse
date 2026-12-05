@@ -10,11 +10,11 @@
   "useWhen": ["a first look at what a text is about", "comparing a handful of chosen words on one scale", "up to about 30 words"],
   "avoidWhen": ["comparing texts of different lengths (use rates per 10,000 words)", "meaning depends on context (use a word tree or keyword in context)", "word clouds are tempting: sorted bars are easier to read"],
   "fields": [
-    { "name": "totalWords", "type": "number", "description": "words in the text", "unit": "words", "format": "count" },
+    { "name": "totalWords", "type": "number", "sign": "non-negative", "description": "words in the text", "unit": "words", "format": "count" },
     { "name": "rows[].word", "type": "text", "description": "a word, lower case" },
-    { "name": "rows[].count", "type": "number", "description": "times it appears", "unit": "times", "format": "count" },
+    { "name": "rows[].count", "type": "number", "sign": "non-negative", "description": "times it appears", "unit": "times", "format": "count" },
     { "name": "names[].word", "type": "text", "description": "a name the narrator uses for the creature" },
-    { "name": "names[].count", "type": "number", "description": "times it appears", "unit": "times", "format": "count" }
+    { "name": "names[].count", "type": "number", "sign": "non-negative", "description": "times it appears", "unit": "times", "format": "count" }
   ],
   "interactions": ["hover or tap a bar for its count and rate per 10,000 words"],
   "motion": "Bars grow from zero in rank order, then the creature's names follow.",

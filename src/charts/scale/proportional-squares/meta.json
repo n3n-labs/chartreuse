@@ -24,7 +24,7 @@
       "description": "energy source"
     },
     {
-      "name": "twh",
+      "name": "twh", "sign": "non-negative",
       "type": "number",
       "description": "primary energy, TWh", "unit": "TWh", "format": "count"
     }

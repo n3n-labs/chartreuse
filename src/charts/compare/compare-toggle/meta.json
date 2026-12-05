@@ -13,8 +13,8 @@
     { "name": "year", "type": "year", "description": "the year" },
     { "name": "world", "type": "number", "description": "the world's total and per-person emissions, for the reference line", "unit": "tonnes", "format": "compact" },
     { "name": "countries[].country", "type": "category", "description": "the country" },
-    { "name": "countries[].total", "type": "number", "description": "CO2 emitted, tonnes", "unit": "tonnes", "format": "compact" },
-    { "name": "countries[].perPerson", "type": "number", "description": "CO2 emitted per person, tonnes", "unit": "tonnes", "format": "decimal" }
+    { "name": "countries[].total", "type": "number", "sign": "non-negative", "description": "CO2 emitted, tonnes", "unit": "tonnes", "format": "compact" },
+    { "name": "countries[].perPerson", "type": "number", "sign": "non-negative", "description": "CO2 emitted per person, tonnes", "unit": "tonnes", "format": "decimal" }
   ],
   "interactions": ["Total and Per person switch the comparison", "hover or tap a bar to read both measures"],
   "motion": "On switching, bars resize to the new scale and slide to their new rank, so you can follow each country.",

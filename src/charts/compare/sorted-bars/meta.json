@@ -11,7 +11,7 @@
   "avoidWhen": ["the order of items is meaningful in itself, like months (keep that order)", "values change over time (use a line or a bump chart)", "two values per item (use a dumbbell or grouped bars)"],
   "fields": [
     { "name": "country", "type": "category", "description": "the item; \"World\" is drawn as the reference bar" },
-    { "name": "share", "type": "number", "description": "share of electricity from renewables, %", "unit": "%", "format": "percent" }
+    { "name": "share", "type": "number", "sign": "non-negative", "description": "share of electricity from renewables, %", "unit": "%", "format": "percent" }
   ],
   "interactions": ["hover or tap a bar to read its share against the world average"],
   "motion": "Bars grow from the axis one after another, top first, while their labels count up, so the ranking builds in order.",

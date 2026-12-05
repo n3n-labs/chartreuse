@@ -12,7 +12,7 @@
   "avoidWhen": ["values can be negative", "close values need comparing (use bars)", "amounts aren't money (coins would mislead)"],
   "fields": [
     { "name": "country", "type": "place", "description": "country" },
-    { "name": "usd", "type": "number", "description": "GDP per person, current US$", "unit": "USD", "format": "currency" },
+    { "name": "usd", "type": "number", "sign": "non-negative", "description": "GDP per person, current US$", "unit": "USD", "format": "currency" },
     { "name": "year", "type": "year", "description": "year" }
   ],
   "interactions": ["hover or tap a stack to read the amount and how many times Nigeria's it is"],

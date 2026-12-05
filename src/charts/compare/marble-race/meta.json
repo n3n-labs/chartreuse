@@ -13,8 +13,8 @@
   "fields": [
     { "name": "animal", "type": "category", "description": "the runner" },
     { "name": "group", "type": "category", "description": "Mammals, Birds or Reptiles" },
-    { "name": "low", "type": "number", "description": "low end of the reported top speed, km/h", "unit": "km/h", "format": "count" },
-    { "name": "high", "type": "number", "description": "high end of the reported top speed, km/h", "unit": "km/h", "format": "count" }
+    { "name": "low", "type": "number", "sign": "non-negative", "description": "low end of the reported top speed, km/h", "unit": "km/h", "format": "count" },
+    { "name": "high", "type": "number", "sign": "non-negative", "description": "high end of the reported top speed, km/h", "unit": "km/h", "format": "count" }
   ],
   "interactions": ["hover or tap a lane to read the speed range", "Race again restarts the countdown"],
   "motion": "A three-second countdown, then the marbles accelerate together and roll, spinning, at their relative speeds; the race freezes as the cheetah reaches the finish.",

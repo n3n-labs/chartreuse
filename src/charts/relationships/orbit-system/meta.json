@@ -11,10 +11,10 @@
   "avoidWhen": ["more than about 10 items", "the distances span many orders of magnitude (use a log scale or a zoom ladder)", "readers need exact comparisons of size"],
   "fields": [
     { "name": "planet", "type": "category", "description": "the planet's letter, b to h" },
-    { "name": "au", "type": "number", "description": "orbit's semi-major axis, astronomical units; sets the ring", "unit": "AU", "format": "decimal", "fixed": true },
-    { "name": "radius", "type": "number", "description": "planet radius, Earth radii; sets the dot", "unit": "Earth radii", "format": "decimal", "fixed": true },
-    { "name": "days", "type": "number", "description": "orbital period, Earth days; sets the speed", "unit": "days", "format": "decimal", "fixed": true },
-    { "name": "insolation", "type": "number", "description": "starlight received, relative to Earth; sets the colour", "unit": "× Earth", "format": "decimal", "fixed": true }
+    { "name": "au", "type": "number", "sign": "non-negative", "description": "orbit's semi-major axis, astronomical units; sets the ring", "unit": "AU", "format": "decimal", "fixed": true },
+    { "name": "radius", "type": "number", "sign": "non-negative", "description": "planet radius, Earth radii; sets the dot", "unit": "Earth radii", "format": "decimal", "fixed": true },
+    { "name": "days", "type": "number", "sign": "non-negative", "description": "orbital period, Earth days; sets the speed", "unit": "days", "format": "decimal", "fixed": true },
+    { "name": "insolation", "type": "number", "sign": "non-negative", "description": "starlight received, relative to Earth; sets the colour", "unit": "× Earth", "format": "decimal", "fixed": true }
   ],
   "hints": { "star": "TRAPPIST-1" },
   "interactions": ["hover or tap a planet or its row to read its orbit, size, year and sunlight", "Pause orbits stops the motion"],
