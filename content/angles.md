@@ -2,6 +2,11 @@
 
 Post ideas and hooks noticed along the way (ranked in virality_potential.md).
 
+- Half our chart library only worked with its demo data (100 of 201), and how we fixed it.
+- We asked AI agents to break our chart library: 115 issues in an afternoon.
+- We wrote onboarding docs for AI agents, then hired one to test them (chart 202 in 9 minutes).
+- Annotation is a spice: from arrows on 82 charts to three styles.
+- 162 renders graded by a vision model for 3 cents: where it was right and wrong.
 - ASMR charts: charts that sound like paper, wood and glass; physics charts that click like beads.
 - 201 charts, 0 worked on phones: the audit and the fix.
 - The units bug: coffee orders shown as percentages.
@@ -15,3 +20,9 @@ Post ideas and hooks noticed along the way (ranked in virality_potential.md).
 - Anatomy of a cover that's working right now (as a reference post, never copying the original).
 - Open core for a chart library: 63 free, 138 Pro, $49 once, no admin.
 - I made my AI keep a diary of everything we built, so launch posts write themselves.
+- Most chart animations are a guided tour nobody asked for: we cut Play steps from 150 of 195 charts.
+- Charts with a sound budget: at most three sounds a second, silent steps, a mute on every card.
+- We put a callout on 80 charts, then took most of them away.
+- Paste your data, we'll show what fits: chart types in everyday words.
+- We built a toy box mode for our charts and threw it away the same evening.
+- The title that kept growing: two features sharing one attribute.

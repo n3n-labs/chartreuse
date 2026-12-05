@@ -2,6 +2,18 @@
 
 | Date | Decision | Why | Alternatives turned down |
 |---|---|---|---|
+| 2026-12-05 | Charts take any data in their shape; key names are free | agents and users bring their own data; 100 charts only worked with their example | One chart per dataset; requiring the example's key names |
+| 2026-12-05 | Users' data never gets the example's hints (words, groups, settings) | wrong words are worse than neutral ones | Keeping example words until overridden |
+| 2026-12-05 | Callouts: label by default, ring for crowded charts, arrow only on request | arrows everywhere stopped meaning anything ("overindexed") | Arrow on every chart |
+| 2026-12-05 | Title emphasis: ink (the finding's mark colour, pastel) on multicoloured charts, underline on one-colour ones | colour should tie the words to a mark; on one-colour charts it ties to nothing | Underline everywhere; ink everywhere |
+| 2026-12-05 | Retire /themes; the theme gallery and brand builder live in the Studio | one place to style a chart | A separate Themes page |
+| 2026-12-05 | An add-chart skill plus a grader for any agent adding a chart | correctness is checkable; taste gets a written quality bar | Rules in AGENTS.md only |
+| 2026-12-03 | Play steps only where the story unfolds in time or stages | hover already reads items; steps were tours | Steps on every chart |
+| 2026-12-03 | One sound budget: silent steps, at most ~3 sounds/s, quiet while drawing, per-chart mute | sound must support, never startle | Sound per step; per-chart rules |
+| 2026-12-03 | Annotations are data (meta.annotations), not code | agents and the Studio can set them | Hand-drawn notes in each chart |
+| 2026-12-03 | Themes style the chart frame; the app UI keeps one token set | a theme should not restyle the product | Themes restyling the whole app |
+| 2026-12-03 | Find charts by pasting your data, in everyday words | people know their data, not chart names | Technical category browsing only |
+| 2026-12-02 | Physics: Calm default, configurable bounce, springy hover off | restraint is the ASMR | Toy box mode (rejected) |
 | 2026-11-30 | Build a chart library (Chartreuse), not one-off charts | Neha wants a library like a UI kit, usable by people and agents, for her posts and videos first | Charts per post with a generic library |
 | 2026-11-30 | Colours from Iroshizuku inks, lighter rows 3–4 | her own taste; warmer and more distinctive than default palettes | Anthropic Economic Index palette; default d3 schemes |
 | 2026-11-30 | Dark theme "Graphite" (warm charcoal) | reads like a new-age reading device, pairs with warm paper | Night e-paper, Amber dusk, Shin-kai navy |

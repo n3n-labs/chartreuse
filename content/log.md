@@ -1,6 +1,76 @@
 # Log
 
-Newest first. Backfilled on 2026-12-02 from the build sessions of 2026-11-30 to 2026-12-02 (skill: content-log).
+Newest first. Backfilled on 2026-12-02 from the build sessions of 2026-11-30 to 2026-12-02, and on 2026-12-05 for 2–3 December from commits and dated quotes (skill: content-log). 4 December: no Chartreuse work.
+
+## 2026-12-05 · Jev as the eye on 162 renders, and what it taught us
+What happened: a Jev check (qa/callout-jev.py) rendered all 81 charts with callouts in portrait and landscape and asked two yes/no questions per view. First run: 8/81 passed; it found arrows pointing at empty space (scatter), at a value pill (dumbbell), mid-line (slope-chart). After fixes to the shared code: 25/81; then six agents decided chart by chart (keep, restyle, or remove). About $0.03 a run.
+Learnings: Jev is a filter, not a verdict (scores near 0.5 flip; it called a label right beside Tonga "not tied"). Compound questions are noisy; the storyboard app's pattern of atomic claims asked as "is this contradicted?" on one still is sharper. Next: send crops around the note, measure "does the arrow land" in the page (exact, free), calibrate thresholds on known good/bad renders.
+Assets: assets/2026-12-05/callouts-before-jev-flagged.png → callouts-after-three-styles.png
+Angles: "We let a cheap vision model grade 162 chart renders for 3 cents. Here's what it got right and wrong."
+
+## 2026-12-05 · "I think we overindexed": callouts and underlines pared back
+What happened: arrows on 82 charts and hand-drawn underlines on 189 had stopped meaning anything. Callouts now come in three styles (label beside the mark, ring + caption for crowded charts, arrow only on request); many were removed where the chart already showed the finding. Title words take the colour of the mark the finding is about, kept pastel, or an underline on one-colour charts.
+Assets: assets/2026-12-05/title-ink-vs-underline.png
+Angles: "Annotation is a spice. We had put it on everything."
+
+## 2026-12-05 · A fresh agent added chart 202 from the skill in 9 minutes
+What happened: the add-chart skill and grader (npm run grade -- <id>) were written from everything the sweep taught; a Codex agent that had never seen the work added a Normal Q–Q plot (USGS quake depths) in 9 minutes with 0 fails, and reported 9 gaps in the instructions, all fixed. It was correct but plain, which became the quality bar step. Before/after: event ids → place names, a callout on the 640 km quake.
+Assets: assets/2026-12-05/normal-qq-before-plain.png → normal-qq-after-callout.png
+Angles: "We wrote the onboarding doc for AI agents, then hired one to test it."
+
+## 2026-12-05 · Studio previews on an iPhone and a MacBook
+What happened: Preview on: Video · iPhone · MacBook. The chart loads as a web page at the device's real screen size inside a drawn iPhone (Dynamic Island, Safari bar, turns sideways) or MacBook Air (notch, menu bar); the Themes page folded into the Studio; tabs nested into Style · Motion · Content · Export.
+Assets: assets/2026-12-05/studio-iphone.jpg · studio-macbook.png
+
+## 2026-12-05 · 100 of 201 charts only worked with their own example
+What happened: after Codex found Sankey only took its electricity example's shape, four reviewers read every chart: 100 were tied to their example (named groups, fixed series, 12 months, "World" rows), 15 crashed on other data. All 91 non-single-topic ones now take any data in their shape; key names are free (the CLI matches yours to the chart's, and asks when it can't tell); your data never gets the example's words. Sankey now draws a web crawler pipeline from a plain source,target,value CSV.
+Assets: assets/2026-12-05/sankey-crawler-pipeline.png
+Angles: "Half our chart library only worked for the demo data."
+
+## 2026-12-05 · The sweep: 201 charts, 6 agents, 115 problems
+What happened: six Codex agents tested every chart for phone sizes, text size, labels, layout, brittle inputs and CLI behaviour: 115 unique issues (62 high). Worst: phone landscape collapsed on 197 charts; bad input exited 0 on 178; a malformed core stylesheet turned labels black on 134. Fixed: phone landscape lays out like a phone turned sideways, bad data stops with the row and field at fault, broken drawings exit 1.
+Assets: assets/2026-12-05/landscape-before-circle-packing.png → landscape-after-101-charts.png · archipelago-broken-portrait.png → archipelago-fixed-portrait.png
+Angles: "We asked AI agents to break our chart library. They found 115 ways."
+
+## 2026-12-05 · How agents fare with Chartreuse: two Codex agents made an explainer
+What happened: two Codex agents each built a 10-scene, 100-second web-crawler explainer from the agents' file, logging every problem (8 and 6): portrait text 1.8× too big, empty bottom third, black labels, no diagram charts, Sankey tied to its example. Both had to edit chart source to finish. No Gemini agent was set up.
+Assets: assets/2026-12-05/agent-test-codex-1-explainer.jpg · agent-test-codex-2-explainer.jpg
+Angles: "We gave two AI agents our docs and a deadline. Here's every place they got stuck."
+
+## 2026-12-03 · Play steps cut from 150 charts
+What happened: Play steps (the chart walking you through its items) are now kept only where the story unfolds over time or in stages. 150 charts lost them because they only toured items that hover already reads; 45 kept them, each with its reason in docs/steps.md. 39 charts are marked Interactive (slider, guess, drag, zoom, sort, roll…) and show it on their card; dice-odds got a real throw (tap, hop, spin, land, then a callout says how often fair dice give that count).
+Why it matters: motion should carry the story, not be a tour of the data.
+Numbers: 150 steps removed · 45 kept · 39 interactive · 320 files changed.
+Angles: "Most chart animations are a guided tour nobody asked for. We cut them from 150 of 195 charts."
+
+## 2026-12-03 · One sound rule for all 201 charts
+What happened: after "Step sounds: no, we don't need them." every chart follows one rule: steps are silent, a page-wide cap of about 3 sounds a second (320 ms), each chart is quiet while it draws itself (up to 2.5 s) and while you drag across a dense chart, and every chart has its own mute, remembered. The replay swish went. New single-moment voices: page-flip, paper-roll, wood-knock. Every chart's sound text was rewritten to match and a test checks it.
+Why it matters: sound in charts only works if it is rare; the ASMR idea (2 Dec) needed a budget.
+Numbers: 618 files changed · cap 320 ms · quiet-while-drawing max 2.5 s.
+Angles: "Charts that make sound, with a budget: at most three sounds a second."
+
+## 2026-12-03 · Callouts and title underlines, declared in data (first version)
+What happened: add-ons became data, not code. A chart's meta declares { type: "callout", at, text } and { type: "underline", words }; callouts find their mark through what the chart records for hover, and the Studio lets you click a mark and write the note. Defaults went on 189 titles and 80 callouts.
+Before/after: two days later Neha said "I think we overindexed": callouts became three styles (label, ring, arrow on request) and a per-chart review removed most of them, leaving about 30 (see 2026-12-05). The underline stayed on 190 titles but turned into the finding's ink colour on multicoloured charts.
+Angles: "We put a callout on 80 charts. Then we took most of them away." (annotation is a spice)
+
+## 2026-12-03 · Paste your data, see the charts that fit
+What happened: the Charts page takes pasted CSV, TSV, JSON or a list of numbers, profiles it in the browser and shows the charts that fit, with a "Looks like" line. The same profiler serves agents through the MCP (suggest()). Chart types got everyday words alongside the technical ones, and Aspect ratio became a filter. Neha's direction: "user should get something simpler for undertsanding the chart types, more day to day use words."
+Angles: "Don't make people learn what a 'marimekko' is: paste your data and we'll show what fits."
+
+## 2026-12-03 · Studio rebuilt, and the title that kept growing
+What happened: the Studio got a keyboard-friendly Select replacing every native dropdown, the chart pinned left with settings in tabs, and automatic video speed so exports land around 8–15 s (with a Faster 1–3x).
+Bug: titles and eyebrows grew every time you touched a setting. Text fitting and the look both stored a font size in the same data-cr-fs attribute, each read the other's size as the original, and sizes compounded. Fix: separate attributes; a qa:studio script now replays the regression.
+Numbers: video length target 8–15 s.
+
+## 2026-12-03 · App tokens vs themes, a nebula theme, and a greener Buy button
+What happened: the app's own UI uses one radius and font set in every theme; themes now style only the chart frame (a UI vs theme audit and consistency check enforce it). New theme "nebula": an indigo HUD with optional glow, gradient, shadow and panel effects, off under reduced motion and above 400 marks. Iroshizuku light's brand green deepened to #4f7311 so the Buy button and links pass 4.5:1, with no lenient checks left. Charts fade in once when they come into view, and card borders run through the theme's inks on hover.
+Numbers: brand green contrast ≥ 4.5:1.
+
+## 2026-12-02 · More bounce, not a toy box
+What happened (evening): Neha asked for "more reactivity & springiness in the charts when i say physics engine." A Toy box direction (colours, trails, squash, spin) was tried and rejected: "The toybox is not nice let it go. I liked the original just wanted more bounce in the balls. This is too much." Physics settings became configurable, Calm stays the default, springy hover is off ("If we want springy on it should ve very subtle."). Sound: cleaned of background noise, quieter and configurable ("it should not overshadow voice or startle user"); a bug where the falling-balls sound kept going after the balls stopped was fixed.
+Why it matters: visual ASMR is restraint: satisfying settling, not toys.
+Angles: "We built a toy box mode for our charts and threw it away the same evening."
 
 ## 2026-12-02 · The content log itself: building in public from day one
 What happened: Neha asked for a cross-harness skill that keeps launch content in every repo's content/ folder, plus virality_potential.md, and a project-kickoff skill so new projects start on Vite + shadcn. This folder is its first use.

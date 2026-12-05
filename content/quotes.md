@@ -2,6 +2,17 @@
 
 Neha's own words, verbatim, dated.
 
+- 2026-12-05: "I also want the input json key names not tied to the chart"
+- 2026-12-05: "Make it look like an iphone and macbook"
+- 2026-12-05: "Do we need callout tips everywhere? I think we overindexed."
+- 2026-12-05: "Colors should be different from iroshi based on which color is the highest data point + keep it pastel"
+- 2026-12-05: "Keep the underline as well, it works in some places."
+- 2026-12-03: "Step sounds: no, we don't need them."
+- 2026-12-03: "user should get something simpler for undertsanding the chart types, more day to day use words."
+- 2026-12-02: "I want more reactivity & springiness in the charts when i say physics engine."
+- 2026-12-02: "The toybox is not nice let it go. I liked the original just wanted more bounce in the balls. This is too much."
+- 2026-12-02: "Keep hover on springy off. If we want springy on it should ve very subtle."
+- 2026-12-02: "Remember this sound is supportive for an explainer video it should not overshadow voice or startle user. Keep the sound ambient."
 - 2026-11-30: "I want to make interactive charts like this and economist."
 - 2026-11-30: "Nah the charts are too generic. Check more for me. Find me interesting charts."
 - 2026-11-30: "Anthropic has warm paper like feel to the background. Whats an equivalent feel for dark mode? I want to make it feel like reading on a new age device"
