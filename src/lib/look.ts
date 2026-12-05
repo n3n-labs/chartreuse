@@ -209,6 +209,9 @@ export function validateLook(input: unknown): { look: Look; errors: string[] } {
   if (toy) { const i = input as { feel: Record<string, unknown>; physics?: Record<string, unknown> }; input = { ...i, feel: { preset: "lively", ...(typeof i.feel.hover === "boolean" ? { hover: i.feel.hover } : {}) } };
     if (i.physics) { const { restitution: _r, friction: _f, drag: _d, ...ph } = i.physics; (input as Record<string, unknown>).physics = ph; } }
   walk(SCHEMA, input, look as unknown as Record<string, unknown>, "", errors);
+  // a look that names another theme but no paper keeps that theme's own background (the warm default is Iroshizuku's)
+  const given = input && typeof input === "object" ? (input as Record<string, unknown>) : {};
+  if (!("paper" in given) && look.theme !== DEFAULT_LOOK.theme) look.paper = "own";
   if (toy) setFeel(look, "lively");
   return { look, errors };
 }
@@ -278,7 +281,9 @@ export function lookDiff(look: Look, base: Look = DEFAULT_LOOK): Partial<Look> {
     if (a && typeof a === "object" && !Array.isArray(a)) { const o: any = {}; for (const k of Object.keys(a)) { const x = d(a[k], b?.[k]); if (x !== undefined) o[k] = x; } return Object.keys(o).length ? o : undefined; }
     return a === b ? undefined : a;
   };
-  return { v: 1, ...(d(look, base) ?? {}) };
+  const out: Partial<Look> = { v: 1, ...(d(look, base) ?? {}) };
+  if (look.theme !== DEFAULT_LOOK.theme) out.paper = look.paper; // always written: a look without a paper follows its theme's own
+  return out;
 }
 const b64 = { enc: (s: string) => { const bytes = new TextEncoder().encode(s); let bin = ""; bytes.forEach((c) => (bin += String.fromCharCode(c))); return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); },
   dec: (s: string) => { const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)); return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))); } };
@@ -299,6 +304,8 @@ export function videoDefaults(w: number, h: number) {
   return { title: portrait ? 34 : sq ? 28 : 30, subtitle: portrait ? 17 : 15, padding: portrait ? 40 : 32, gap: portrait ? 28 : 18 };
 }
 export const RENDER_DPR = 1.5;
+/** Output pixels per CSS px in a render of W×H (mirrors dprFor in cli/render.mjs): portrait lays out at a phone's 390 CSS px. */
+export const renderDpr = (W: number, H: number) => (H > W ? W / 390 : RENDER_DPR);
 
 export type ApplyOpts = { dpr?: number; video?: boolean };
 const q = (f: string) => `"${f}"`;

@@ -35,21 +35,23 @@ async function list() {
 async function add() {
   if (!args.length) die("Name at least one chart: npx chartreuse add dumbbell");
   const { items, core } = await index(), byName = new Map(items.map((i) => [i.name, i])), root = flags.dir || ".";
-  const deps = new Set(), written = [], added = [], blocked = [];
+  const deps = new Set(), written = [], added = [], blocked = [], missing = []; // missing: unknown names, kept out of telemetry
   const install = (item) => { for (const f of item.files) { const p = join(root, f.target);
       if (existsSync(p) && !flags.overwrite) { console.log(`  kept ${p} (exists; --overwrite to replace)`); continue; }
       mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, f.content); written.push(p); }
     (item.dependencies || []).forEach((d) => deps.add(d)); };
   if (!existsSync(join(root, "chartreuse/lib/mount.ts")) || flags.overwrite) install(await get(core));
   for (const name of args) {
-    const it = byName.get(name); if (!it) { console.error(`No chart "${name}". See: npx chartreuse list`); continue; }
+    const it = byName.get(name); if (!it) { console.error(`No chart "${name}". See: npx chartreuse list`); missing.push(name); continue; }
     const tok = it.tier === "pro" ? ghToken() : "";
     if (it.tier === "pro" && !tok) { console.error(`"${name}" is a Pro chart. ${PRO_HELP}`); blocked.push({ id: name, tier: "pro", reason: "no_github_login" }); continue; }
     try { install(await get(it.url, tok)); console.log(`added ${name}`); added.push({ id: name, tier: it.tier }); } catch (e) { console.error(`${name}: ${e.message}`); blocked.push({ id: name, tier: it.tier, reason: it.tier === "pro" ? "no_pro_access" : "error" }); }
   }
   written.forEach((p) => console.log(`  wrote ${p}`));
   if (deps.size) console.log(`\nInstall: npm i ${[...deps].join(" ")}`);
-  if (written.length) console.log(`\nUse it:\n  import "./chartreuse/chartreuse.css";\n  import { mount } from "./chartreuse/lib/mount";\n  import render from "./chartreuse/charts/${args[0]}/index";\n  import meta from "./chartreuse/charts/${args[0]}/meta.json";\n  import data from "./chartreuse/charts/${args[0]}/data.json";   // swap in your rows, same fields\n  mount(document.getElementById("chart"), render, { meta, data });`);
+  if (written.length) console.log(`\nUse it:\n  import "./chartreuse/chartreuse.css";\n  import { mount } from "./chartreuse/lib/mount";\n  import render from "./chartreuse/charts/${added[0]?.id ?? args[0]}/index";\n  import meta from "./chartreuse/charts/${added[0]?.id ?? args[0]}/meta.json";\n  import data from "./chartreuse/charts/${added[0]?.id ?? args[0]}/data.json";   // swap in your rows, same fields\n  mount(document.getElementById("chart"), render, { meta, data });`);
+  const failed = [...missing, ...blocked.map((b) => b.id)];
+  if (failed.length) { console.error(`\nNot added: ${failed.join(", ")}`); process.exitCode = 1; } // a partial add is a failure: agents and scripts check the exit code
   return { added, blocked };
 }
 

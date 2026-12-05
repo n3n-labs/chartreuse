@@ -33,7 +33,7 @@ A **format** (16:9, 1:1, 4:5, 9:16) is in `ratios` when the chart's `chartreuse 
 
 - Portrait renders (9:16, 4:5) lay out at a phone's width (390 CSS px, scaled up to 1080), so they use the phone layout.
 - **Title**: at most 2 lines, about 60 px at 1080 wide, shrunk to fit 2 lines down to 44 px; only past that a 3rd line. The subtitle is at most 2 lines at body size. On the site under 640 px the frame title is 20 px.
-- **The plot fills the frame**: the render tells the chart the height left (`ctx.height`); a phone layout should fill it (rows or the plot get taller) and use the full width: no dead band past the axis maximum, a label column only as wide as the longest label.
+- **The plot fills the frame** (a portrait render centres a drawing that doesn't, in the space under the title, so it never sits in the top half with an empty bottom third; filling it is still the fix): the render tells the chart the height left (`ctx.height`); a phone layout should fill it (rows or the plot get taller) and use the full width: no dead band past the axis maximum, a label column only as wide as the longest label.
 - **Marks grow with their space**: bars at least about 60% of their row pitch on phones.
 - **The source line** wraps to 2 lines instead of being cut; "Made with Chartreuse" sits under it.
 

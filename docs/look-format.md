@@ -17,7 +17,7 @@ Every key is optional: a missing key takes its default, so a look file usually h
   "v": 1,
   "theme": "iroshizuku",        // a ready-made theme (iroshizuku, ink, newsprint, mono, neon, nebula, sorbet, blueprint) or chartreuse/themes/<name>.css
   "tone": "soft",               // soft | bold
-  "paper": "warm",              // warm | cream | frost | steel | own (the theme's own)
+  "paper": "warm",              // warm | cream | frost | steel | own (the theme's own); left out with a theme other than iroshizuku, it is own
   "pattern": "none",            // none | card-dots | graph (the Studio: Plain, Dot grid, Graph paper); page-dots is accepted and is card-dots in a frame
   "mode": "dark",               // dark | light
   "text": {
@@ -93,7 +93,7 @@ Physics charts bounce a little more than they used to by default (galton-board's
 
 Fonts (Google Fonts, loaded only when chosen): display and body: Inter, Hanken Grotesk, Geist, Space Grotesk, DM Sans, Manrope, Archivo, IBM Plex Sans, Source Serif 4; display only: Fraunces, Playfair Display; hand: Shantell Sans, Caveat, Patrick Hand.
 
-**Pixels.** Sizes in px are pixels of the output image. A render draws at 1.5 device pixels per CSS pixel (1080 wide = 720 CSS px), so a 72 px title is 48 CSS px on the page. `mount()` on a web page takes `lookOpts: { dpr }` (default 1: look px are CSS px).
+**Pixels.** Sizes in px are pixels of the output image. Landscape and square renders draw at 1.5 device pixels per CSS pixel (1080 wide = 720 CSS px); portrait renders (9:16, 4:5) lay out at a phone's 390 CSS px, so 1080 wide is about 2.77. Either way a 72 px title is 72 pixels tall in the video; the Studio previews each size the same way. `mount()` on a web page takes `lookOpts: { dpr }` (default 1: look px are CSS px).
 
 ## With the CLI
 

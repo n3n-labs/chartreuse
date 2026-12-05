@@ -31,7 +31,7 @@ test("URL round trip: encode then decode gives the same look; the link carries o
   const s = encodeLook(l);
   assert.match(s, /^[\w-]+$/, "base64url: safe in a query string");
   assert.deepEqual(decodeLook(s), { look: l, errors: [] });
-  assert.deepEqual(lookDiff(l), { v: 1, theme: "newsprint", text: { title: 72, fonts: { display: "Fraunces" } }, frame: { size: "1500x600", eyebrow: false }, motion: { speed: 1.5 } });
+  assert.deepEqual(lookDiff(l), { v: 1, theme: "newsprint", paper: "warm", text: { title: 72, fonts: { display: "Fraunces" } }, frame: { size: "1500x600", eyebrow: false }, motion: { speed: 1.5 } });
   assert.deepEqual(decodeLook(encodeLook(defaultLook())).look, DEFAULT_LOOK);
   assert.deepEqual(decodeLook('{"v":1,"mode":"light"}').look.mode, "light");
   assert.match(decodeLook("%%%").errors[0], /couldn't be read/);
@@ -108,4 +108,22 @@ test("look.addons: null keeps the chart's own, a list is checked item by item", 
   assert.equal(bad.look.addons, null);
   assert.equal(bad.errors.length, 4, bad.errors.join("; "));
   assert.deepEqual(addonsOf([{ kind: "arrow", on: "x" }, ok[0]]), [ok[0]]);
+});
+
+// agent test 2026-12-05: a look naming another theme but no paper got Iroshizuku's warm paper
+test("a look with another theme and no paper keeps the theme's own background", async () => {
+  const { validateLook, lookDiff, encodeLook, decodeLook } = await import("../src/lib/look.ts");
+  assert.equal(validateLook({ theme: "blueprint" }).look.paper, "own");
+  assert.equal(validateLook({ theme: "blueprint", paper: "warm" }).look.paper, "warm");
+  assert.equal(validateLook({}).look.paper, "warm");
+  const chosen = validateLook({ theme: "blueprint", paper: "warm" }).look; // a warm paper picked on purpose survives the round trip
+  assert.equal(lookDiff(chosen).paper, "warm");
+  assert.equal(decodeLook(encodeLook(chosen)).look.paper, "warm");
+});
+
+test("portrait renders use the phone layout's DPR for look sizes", async () => {
+  const { renderDpr } = await import("../src/lib/look.ts");
+  assert.equal(renderDpr(1080, 1920), 1080 / 390);
+  assert.equal(renderDpr(1920, 1080), 1.5);
+  assert.equal(renderDpr(1080, 1080), 1.5);
 });

@@ -4,7 +4,7 @@ import { CHARTS, byId, loadChart } from "../lib/registry";
 import { FAMILIES, type ChartMeta } from "../lib/types";
 import { mount } from "../lib/mount";
 import { applyLook, decodeLook, defaultLook, encodeLook, fitToFrame, lookDiff, parseSize, resolveLook,
-  DEFAULT_LOOK, FASTERS, FONTS, RENDER_DPR, SIZES, SOUND_THEMES, WEIGHTS, type Look, type LookHandle } from "../lib/look";
+  DEFAULT_LOOK, FASTERS, FONTS, renderDpr, SIZES, SOUND_THEMES, WEIGHTS, type Look, type LookHandle } from "../lib/look";
 import { PHYSICS, type PhysicsKey, type PhysicsValues } from "../lib/look";
 import { SOUND_LEVELS } from "../lib/look";
 import { FEEL, FEELS, setFeel, type FeelName } from "../lib/look";
@@ -153,7 +153,7 @@ export function Studio() {
     else if (group === "motion") Object.assign(l.motion, { speed: d.motion.speed, faster: d.motion.faster });
     else Object.assign(l.motion, { sound: d.motion.sound, soundLevel: d.motion.soundLevel, soundVolume: d.motion.soundVolume }); });
     setNonce((n) => n + 1); };
-  const fd = frameDefaults(W / RENDER_DPR, H / RENDER_DPR);
+  const D = renderDpr(W, H), fd = frameDefaults(W / D, H / D);
   const fam = FAMILIES.find((f) => f.id === meta.family)?.name ?? meta.family;
   const interactive = (meta as ChartMeta & { interactive?: string[] }).interactive;
   const chartOpts: SelectOption[] = FAMILIES.flatMap((f) => CHARTS.filter((c) => c.family === f.id).map((c) => ({ value: c.id, label: `${c.name}${c.tier === "pro" ? " (Pro)" : ""}`, group: f.name })));
@@ -220,8 +220,8 @@ export function Studio() {
             </Group>}
 
             {shown === "type" && <Group title="Type" onReset={() => reset("text")}>
-              <Slider id="t-title" label="Title size" unit="px" min={16} max={160} step={1} value={look.text.title} auto={Math.round(fd.title * RENDER_DPR)} onChange={(v) => edit((l) => { l.text.title = v; }, "t-title")} />
-              <Slider id="t-sub" label="How-to-read size" unit="px" min={10} max={80} step={1} value={look.text.subtitle} auto={Math.round(fd.subtitle * RENDER_DPR)} onChange={(v) => edit((l) => { l.text.subtitle = v; }, "t-sub")} />
+              <Slider id="t-title" label="Title size" unit="px" min={16} max={160} step={1} value={look.text.title} auto={Math.round(fd.title * D)} onChange={(v) => edit((l) => { l.text.title = v; }, "t-title")} />
+              <Slider id="t-sub" label="How-to-read size" unit="px" min={10} max={80} step={1} value={look.text.subtitle} auto={Math.round(fd.subtitle * D)} onChange={(v) => edit((l) => { l.text.subtitle = v; }, "t-sub")} />
               <Slider id="t-lab" label="Labels and ticks" unit="×" min={0.5} max={3} step={0.05} value={look.text.labels} onChange={(v) => edit((l) => { l.text.labels = v ?? 1; }, "t-lab")} />
               <Slider id="t-val" label="Values" unit="×" min={0.5} max={3} step={0.05} value={look.text.values} onChange={(v) => edit((l) => { l.text.values = v ?? 1; }, "t-val")} />
               <Slider id="t-big" label="Big numbers" unit="×" min={0.5} max={3} step={0.05} value={look.text.big} onChange={(v) => edit((l) => { l.text.big = v ?? 1; }, "t-big")} />
@@ -243,7 +243,7 @@ export function Studio() {
             </Group>}
 
             {shown === "frame" && <Group title="Frame" onReset={() => reset("frame")}>
-              <Slider id="pad" label="Padding" unit="px" min={0} max={240} step={2} value={look.frame.padding} auto={Math.round(fd.pp * RENDER_DPR)} onChange={(v) => edit((l) => { l.frame.padding = v; }, "pad")} />
+              <Slider id="pad" label="Padding" unit="px" min={0} max={240} step={2} value={look.frame.padding} auto={Math.round(fd.pp * D)} onChange={(v) => edit((l) => { l.frame.padding = v; }, "pad")} />
               <Slider id="rad" label="Corner radius" unit="px" min={0} max={120} step={2} value={look.frame.radius} onChange={(v) => edit((l) => { l.frame.radius = v ?? 0; }, "rad")} />
               <fieldset className="st-toggles"><legend>Show</legend>
                 <Toggle label="Legend" on={look.frame.legend} set={(v) => edit((l) => { l.frame.legend = v; })} />
@@ -355,7 +355,7 @@ function Tabs({ tabs, value, onChange }: { tabs: [Tab, string][]; value: Tab; on
 // play: step through the chart's Play steps after its entry motion, as an MP4 render does (a PNG is the resting chart)
 function Stage({ meta, look, data, source, nonce, play, onPhysics, onSteps }: { meta: ChartMeta; look: Look; data: unknown; source: ChartMeta["source"] | string | false; nonce: number; play: boolean; onPhysics?: (own: PhysicsValues) => void; onSteps?: (n: number) => void }) {
   const physKey = (meta.physics?.length ? JSON.stringify(look.physics) : "") + JSON.stringify(look.feel); // a physics or feel change re-runs the chart
-  const [W, H] = parseSize(look.frame.size) ?? [1080, 1920], w = W / RENDER_DPR, h = H / RENDER_DPR, d = frameDefaults(w, h);
+  const [W, H] = parseSize(look.frame.size) ?? [1080, 1920], D = renderDpr(W, H), w = W / D, h = H / D, d = frameDefaults(w, h);
   const box = useRef<HTMLDivElement>(null), frame = useRef<HTMLDivElement>(null), handle = useRef<LookHandle | null>(null), lookRef = useRef(look);
   const [room, setRoom] = useState({ w: 600, h: 700 }); lookRef.current = look;
   // the room: the column's width, and the height under the stage's place on the page (less the bar under it), so the whole
@@ -375,7 +375,7 @@ function Stage({ meta, look, data, source, nonce, play, onPhysics, onSteps }: { 
   useEffect(() => {
     let dead = false, stop = () => {};
     loadChart(meta.id).then((m) => { if (dead || !m || !frame.current) return; const el = frame.current;
-      el.classList.add("cr-frame"); handle.current = applyLook(el, lookRef.current, { dpr: RENDER_DPR, video: true }); // the look first: the drawing is sized under its title
+      el.classList.add("cr-frame"); handle.current = applyLook(el, lookRef.current, { dpr: D, video: true }); // the look first: the drawing is sized under its title
       stop = mount(el, m.render, { meta, data: data ?? m.data, source, autoplay: play ? { after: () => new Promise((r) => setTimeout(r, 1600)), every: 700 } : undefined,
         physics: lookRef.current.physics, onPhysics, feel: lookRef.current.feel, addons: lookRef.current.addons, height: () => { fitTitle(el); return space(el); } });
       handle.current.scan();
@@ -388,7 +388,7 @@ function Stage({ meta, look, data, source, nonce, play, onPhysics, onSteps }: { 
     "--st-markw": look.frame.watermark ? "204px" : "32px" } as React.CSSProperties;
   return (
     <div ref={box} className="st-stagebox">
-      <div className="st-fit" style={{ width: w * k, height: h * k }} role="img" aria-label={`Preview at ${W} by ${H} pixels, shown at ${Math.round(k * 100 / RENDER_DPR)}%`}>
+      <div className="st-fit" style={{ width: w * k, height: h * k }} role="img" aria-label={`Preview at ${W} by ${H} pixels, shown at ${Math.round(k * 100 / D)}%`}>
         <div className={`st-canvas${d.portrait ? " is-portrait" : ""}`} style={vars}>
           <div ref={frame} />
           {look.frame.watermark && <div className="st-mark" aria-hidden="true"><i />Made with Chartreuse</div>}

@@ -236,6 +236,7 @@ function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit, z =
 #chart .cr-cite { left: ${PP}px; bottom: ${q(11)}px; } .cr-mark { right: ${PP}px; }`;
   const portraitCss = !portrait ? spaceCss : `
 #chart.cr-frame { padding: ${PP}px ${PP}px ${PP + q(56)}px; gap: ${q(18)}px; justify-content: flex-start; }
+#chart .cr-viz { margin-block: auto; } /* a drawing that doesn't fill ctx.height sits mid-frame, not in the top half (docs/mobile.md) */
 #chart .cr-title { font-size: ${TCAP}px; line-height: 1.12; }
 #chart .cr-sub { font-size: 12px; color: var(--fg-2); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 #chart .cr-cite { left: ${PP}px; bottom: ${mark ? q(34) : q(12)}px; max-width: calc(100% - ${2 * PP}px); }
@@ -281,7 +282,7 @@ const space = (el) => { const head = el.querySelector(".cr-head"), cs = getCompu
 window.__crStart = () => {
   const el = document.getElementById("chart");
   mount(el, render, { meta: { ...meta, ...(window.__crMetaPatch || {}) }, data: window.__crData ?? example, title: ${title}, source: window.__crSource === undefined ? meta.source : window.__crSource,
-    ${look ? `look: window.__crLook, lookOpts: { dpr: ${DPR}, video: true },` : ""} physics: window.__crPhysics, addons: window.__crAddons,
+    ${look ? `look: window.__crLook, lookOpts: { dpr: window.devicePixelRatio, video: true },` : ""} physics: window.__crPhysics, addons: window.__crAddons,
     autoplay: ${autoplay} ? { after: () => gate, get every() { return window.__crEvery; }, onDone: () => { window.__crPlayed = true; } } : undefined,
     height: () => { fitTitle(el); return space(el); } }); // the drawing may fill the height left (ctx.height)
   const avail = space(el), viz = el.querySelector(".cr-viz");
@@ -450,7 +451,7 @@ export async function render(argv) {
       const buf = capture ? await shot(video ? "png" : "jpeg") : null;
       if (video) await write(buf);
       frames++;
-      if (seconds != null && t >= seconds * 1000 && video) break;
+      if (seconds != null && frames >= Math.round(seconds * fps) && video) break; // count frames: summed 33.3 ms steps overshot by one
       if (atMs != null) { if (t >= atMs) break; continue; }
       // settled: nothing scheduled for a moment, or (endless loops that draw nothing new) the picture stopped changing
       idle = s.busy ? 0 : idle + 1;

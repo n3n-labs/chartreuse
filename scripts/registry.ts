@@ -19,12 +19,15 @@ const file = (target: string, content: string) => ({ path: target, type: "regist
 
 // the chart-facing part of the site's stylesheet: tokens (dark, light) and every .cr-* rule; not the site chrome
 const css = readFileSync(join(SRC, "theme.css"), "utf8").split("\n");
-const keep: string[] = []; let inTokens = false;
+const keep: string[] = []; let inTokens = false, open = 0; // open: braces a kept rule still has open (a rule over several lines)
+const depth = (l: string) => (l.match(/\{/g) || []).length - (l.match(/\}/g) || []).length;
 for (const l of css) {
+  if (open > 0) { keep.push(l); open += depth(l); continue; } // the rest of a kept multi-line rule: without it the brace stays open and every later rule is lost
   if (/^(:root|@media \(prefers-color-scheme)/.test(l)) inTokens = true;
-  if (inTokens || /^\.cr-|^@media \(max-width: 640px\) \{ \.cr-(viz|table)/.test(l) || /^@media \(prefers-reduced-motion/.test(l) || /^@keyframes cr-|^@media \(hover: hover\) \{ \.cr-/.test(l)) keep.push(l);
+  if (inTokens || /^\.cr-|^@property --cr-|^@media \(max-width: 640px\) \{ \.cr-(viz|table)/.test(l) || /^@media \(prefers-reduced-motion/.test(l) || /^@keyframes cr-|^@media \(hover: hover\) \{ \.cr-/.test(l)) { keep.push(l); if (!inTokens) open = Math.max(0, depth(l)); }
   if (inTokens && /^\}/.test(l) || inTokens && /\} \}$/.test(l)) inTokens = false;
 }
+if (open !== 0 || depth(keep.join("\n")) !== 0) throw new Error("registry: chartreuse.css would have unbalanced braces");
 const chartCss = `/* Chartreuse chart styles: Iroshizuku inks, Graphite dark and warm-paper light. Load the fonts (Inter with optical size,
    Hanken Grotesk, Geist, Geist Mono, Shantell Sans for annotations) or the system fallbacks apply. Put the charts inside an element with class "cr-frame"
    (mount() does this). */\n${keep.join("\n")}\n.cr-frame { background: var(--surface); color: var(--fg); font: 15px/1.5 var(--f-body); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 12px; }\n`;
