@@ -19,15 +19,15 @@
 - more than about 20 items
 
 ## Fields (data.json)
-- `country` (place): the country
-- `y1970` (number, unit "births per woman", format decimal): children per woman in 1970
-- `y2023` (number, unit "births per woman", format decimal): children per woman in 2023
+- `country` (place): the item (a country in the example)
+- `y1970` (number, unit "births per woman", format decimal): the start value: children per woman in 1970 (the arrow's tail is labelled hints.from, else the year in this description)
+- `y2023` (number, unit "births per woman", format decimal): the end value: children per woman in 2023 (the arrowhead is labelled hints.to, else the year in this description)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read both rates and the change
-- Motion: The arrows shoot from their 1970 values to their 2023 values, one after another.
+- Motion: The arrows shoot from their start values to their end values (1970 to 2023 in the example), one after another.
 - Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec

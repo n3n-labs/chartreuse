@@ -26,7 +26,7 @@
     {
       "name": "countries[].name",
       "type": "category",
-      "description": "the country"
+      "description": "the item being ranked (5 to 12)"
     },
     {
       "name": "countries[].gdp",
@@ -37,7 +37,19 @@
     }
   ],
   "hints": {
-    "watch": "China, India"
+    "watch": "China, India",
+    "ink": [
+      "United States",
+      "China",
+      "Japan",
+      "Germany",
+      "India",
+      "United Kingdom"
+    ],
+    "short": {
+      "United States": "US",
+      "United Kingdom": "UK"
+    }
   },
   "interactions": [
     "hover a line to light it and read its start and end rank",

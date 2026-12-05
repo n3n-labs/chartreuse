@@ -20,14 +20,14 @@
 
 ## Fields (data.json)
 - `years` (year): the years, in order
-- `places[].place` (place): country, or World
+- `places[].place` (place): the item, one jar each (2 to 10); the one named in hints.highlight is set apart
 - `places[].shares` (number, unit "%", format percent): solar share of electricity, %, one per year
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a jar to read its share and its 2014 starting point
-- Play pours the jars year by year from 2014
+- hover or tap a jar to read its share and its first-year starting point
+- Play pours the jars year by year from the first year
 - Motion: When the chart comes into view grains rain into every jar, bottom rows first, while the level and the number count up; each Play step pours in new grains or sifts the top ones away.
 - Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, size, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)

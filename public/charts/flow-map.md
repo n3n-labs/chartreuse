@@ -20,7 +20,7 @@
 
 ## Fields (data.json)
 - `airports` (place): airport name to [longitude, latitude]
-- `routes.kind` (category): domestic or international
+- `routes.kind` (category): the kind of route (any values; colours, key and tooltip follow them)
 - `routes.rank` (number, unit "rank", format count): rank within its list
 - `routes.a` (place): first airport
 - `routes.b` (place): second airport

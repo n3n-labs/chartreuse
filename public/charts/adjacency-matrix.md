@@ -1,6 +1,6 @@
 # Adjacency matrix
 
-> Use an adjacency matrix to show who links to whom in a dense network: one row and one column per node, a filled cell for each link, and reordering to reveal clusters.
+> Use an adjacency matrix to show who links to whom in a dense network: one row and one column per node, a filled cell for each link, and reordering to reveal clusters. Takes the example's Eurovision votes or any { rows, cols, layers: [{ name, matrix }] }, with a button per layer.
 
 - Data type: Movement between stages (`flow`)
 - Free (MIT): install with `npx chartreuse add adjacency-matrix`, or registry item `/r/adjacency-matrix.json`
@@ -13,6 +13,7 @@
 - the network is dense, so lines would tangle
 - readers must look up any one pair
 - reordering rows and columns can reveal blocs or clusters
+- any who-to-whom counts (reviews between engineers, trade between regions, messages between teams): pass { rows, cols, layers }; a row and column with the same name is drawn dashed as itself
 
 ## Avoid it when
 - you want to show paths through the network (use a node-link drawing)

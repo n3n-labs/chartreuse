@@ -12,7 +12,7 @@
   "fields": [
     { "name": "name", "type": "category", "description": "a node's name: the root (drawn as the tree's first label), a branch or a leaf" },
     { "name": "children", "type": "id", "description": "the nodes below; any depth (2 to about 6 levels), leaves have none" },
-    { "name": "value", "type": "number", "sign": "non-negative", "format": "count", "description": "optional: a leaf's size (1 when left out); a branch counts the sum of its leaves", "optional": true },
+    { "name": "value", "type": "number", "unit": "items", "sign": "non-negative", "format": "count", "description": "optional: a leaf's size (1 when left out); a branch counts the sum of its leaves", "optional": true },
     { "name": "year", "type": "year", "description": "optional: a leaf's year, shown after its name; the root's tooltip spans the years", "optional": true },
     { "name": "org", "type": "category", "description": "optional: true marks a leaf whose tooltip says the hint flag", "optional": true }
   ],

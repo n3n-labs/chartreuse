@@ -18,11 +18,12 @@
 - there are hundreds of rows (use a searchable table)
 - the values are all close and the chart says nothing a table doesn't
 - space allows both at once (show both)
+- more than six series (the tail folds into Other)
 
 ## Fields (data.json)
-- `code` (id): the IOC country code
-- `country` (category): the team
-- `gold` (number, unit "medals", format count): gold medals
+- `code` (id): a short unique code for the row (the IOC country code)
+- `country` (category): the row's name (the team)
+- `gold` (number, unit "medals", format count): one stacked segment and table column per number key, in the data's order; 1 to 6 series (more fold into Other), any names. Here: gold medals
 - `silver` (number, unit "medals", format count): silver medals
 - `bronze` (number, unit "medals", format count): bronze medals
 
@@ -30,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - Chart and Table switch the view
-- Sort by golds or by total reorders both views
+- Sort by the first series or by total reorders both views
 - hover or tap a segment or a row to read it
 - Motion: Bars grow from the left; switching view slides one out and the other in, and a re-sort moves each row to its new place.
 - Sound: A chime on switching; a whoosh on re-sorting; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)

@@ -21,14 +21,41 @@
     {
       "name": "methods",
       "type": "category",
-      "description": "the discovery methods, in colour order"
+      "description": "the groups, in colour order (any names; past six share the resting colour)"
+    },
+    {
+      "name": "cols",
+      "type": "text",
+      "description": "optional: the row columns' names; the x and y names title the axes when hints.xTitle and yTitle are absent",
+      "optional": true
     },
     {
       "name": "rows",
       "type": "text",
-      "description": "one planet per row: [name, method index, orbital period in days, mass in Earth masses, discovery year]"
+      "description": "one point per row: [name, group index, x value (log scale, above zero), y value (log scale, above zero), optional year]; in the example a planet: orbital period in days, mass in Earth masses, discovery year"
     }
   ],
+  "hints": {
+    "xTitle": "days to go once round its star",
+    "yTitle": "mass, Earths",
+    "xUnit": "days",
+    "yUnit": "Earth masses",
+    "noun": "planets",
+    "groupWord": "method",
+    "groupPrefix": "found by ",
+    "references": [
+      {
+        "name": "Earth",
+        "x": 365.2,
+        "y": 1
+      },
+      {
+        "name": "Jupiter",
+        "x": 4331,
+        "y": 318
+      }
+    ]
+  },
   "interactive": [
     "filter"
   ],

@@ -26,7 +26,7 @@
     {
       "name": "routes.kind",
       "type": "category",
-      "description": "domestic or international"
+      "description": "the kind of route (any values; colours, key and tooltip follow them)"
     },
     {
       "name": "routes.rank",
@@ -54,6 +54,96 @@
       "format": "count"
     }
   ],
+  "hints": {
+    "groups": [
+      "domestic",
+      "international"
+    ],
+    "names": {
+      "domestic": "ten busiest domestic routes",
+      "international": "ten busiest international routes"
+    },
+    "notes": {
+      "domestic": "busiest domestic",
+      "international": "busiest international"
+    },
+    "listHead": "The busiest routes",
+    "centre": 40,
+    "shortName": "[-–](Gimpo|Haneda|Chitose|Capital|Hongqiao|Taoyuan|Incheon|Narita|Kansai|Suvarnabhumi|Heathrow|JFK)$",
+    "labels": [
+      {
+        "at": "London–Heathrow",
+        "text": "London–New York",
+        "mid": "New York–JFK",
+        "dy": 4,
+        "anchor": "middle"
+      },
+      {
+        "at": "Cairo",
+        "text": "Cairo–Jeddah",
+        "dx": -6,
+        "dy": -8,
+        "anchor": "end"
+      },
+      {
+        "at": "Mumbai",
+        "text": "Mumbai–Delhi",
+        "dx": -8,
+        "dy": 12,
+        "anchor": "end"
+      },
+      {
+        "at": "Sydney",
+        "text": "Sydney–Melbourne",
+        "dx": -6,
+        "dy": 22,
+        "anchor": "end"
+      },
+      {
+        "at": "Jakarta",
+        "text": "Jakarta–Singapore",
+        "dx": 8,
+        "dy": 12,
+        "anchor": "start"
+      }
+    ],
+    "inset": {
+      "box": [
+        [
+          99,
+          -8
+        ],
+        [
+          146,
+          44
+        ]
+      ],
+      "label": "East Asia, enlarged",
+      "labels": [
+        {
+          "at": "Jeju",
+          "text": "Jeju–Seoul, #1",
+          "dx": -8,
+          "dy": 6,
+          "anchor": "end"
+        },
+        {
+          "at": "Sapporo–Chitose",
+          "text": "Sapporo–Tokyo",
+          "dx": -6,
+          "dy": -6,
+          "anchor": "end"
+        },
+        {
+          "at": "Hong Kong",
+          "text": "Hong Kong–Taipei",
+          "dx": -8,
+          "dy": 14,
+          "anchor": "end"
+        }
+      ]
+    }
+  },
   "interactions": [
     "hover or tap an arc to read the route and its seats"
   ],

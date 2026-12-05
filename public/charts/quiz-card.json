@@ -21,7 +21,7 @@
     {
       "name": "food",
       "type": "category",
-      "description": "the food product"
+      "description": "the item (at least 2); the pairs asked come from hints.pairs when both items are in the data, else are picked from the data"
     },
     {
       "name": "kgCO2e",
@@ -52,7 +52,37 @@
     "carbon footprint"
   ],
   "hints": {
-    "question": "which has the bigger footprint per kilo?"
+    "question": "which has the bigger footprint per kilo?",
+    "pairs": [
+      [
+        "Dark Chocolate",
+        "Poultry Meat"
+      ],
+      [
+        "Pig Meat",
+        "Cheese"
+      ],
+      [
+        "Fish (farmed)",
+        "Coffee"
+      ],
+      [
+        "Tofu",
+        "Rice"
+      ],
+      [
+        "Milk",
+        "Soy milk"
+      ],
+      [
+        "Bananas",
+        "Tomatoes"
+      ],
+      [
+        "Rice",
+        "Eggs"
+      ]
+    ]
   },
   "mobile": "desktop",
   "mobileNote": "8 labels overlap on a phone",

@@ -19,8 +19,8 @@
 - the audience needs a single headline trend
 
 ## Fields (data.json)
-- `[month][].year` (year): one list per month, January first; the year
-- `[month][].extent` (number, unit "million km²", format decimal): monthly mean Arctic sea ice extent, million km²
+- `[month][].year` (year): one list per period of the cycle, in order (twelve months, January first, in the example), or an object keyed by period name; the year. Periods are named by their keys, else hints.periods, else month names for twelve, else 1 to N
+- `[month][].extent` (number, unit "million km²", format decimal): the value for that period and year (monthly mean Arctic sea ice extent, million km², in the example)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

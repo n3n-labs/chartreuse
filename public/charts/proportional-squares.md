@@ -15,12 +15,13 @@
 
 ## Avoid it when
 - close values (use bars)
-- more than about 10 items
+- more than about 10 items (past 12 the smallest fold into Other)
 - parts must sum visibly to a whole (use a treemap or waffle)
 
 ## Fields (data.json)
-- `source` (category): energy source
+- `source` (category): the item each square stands for
 - `twh` (number, unit "TWh", format count): primary energy, TWh
+- `group` (category): optional: the group that colours a square (else hints.groupOf by name; the first group heads the headline and is drawn light)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

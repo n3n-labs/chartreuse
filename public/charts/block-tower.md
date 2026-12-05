@@ -10,7 +10,7 @@
 
 ## Use it when
 - values that are heights, counts or totals people can picture as stacks
-- 5 to 12 items
+- 5 to 12 items, in up to six colour groups (more share an "other" colour)
 - a unit (a block, a storey) helps people feel the size
 
 ## Avoid it when
@@ -19,12 +19,12 @@
 - a precise comparison of close values is the point
 
 ## Fields (data.json)
-- `building` (category): building name
-- `city` (place): city
-- `country` (place): country
+- `building` (category): each tower's label (the building name)
+- `city` (place): optional: a short note under the label (the city)
+- `country` (place): optional: the colour group (the country); short names for the key in the hint short
 - `heightM` (number, unit "m", format count): architectural height, metres
-- `floors` (number, unit "floors", format count): floors above ground
-- `built` (year): year completed
+- `floors` (number, unit "floors", format count): optional: floors above ground, for the tooltip
+- `built` (year): optional: year completed, for the tooltip (after the hint builtWord)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

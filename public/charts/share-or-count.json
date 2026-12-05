@@ -31,6 +31,7 @@
     {
       "name": "parts[].objects",
       "type": "number",
+      "sign": "non-negative",
       "description": "objects launched into space (satellites, probes, crewed spacecraft)",
       "unit": "objects",
       "format": "count"

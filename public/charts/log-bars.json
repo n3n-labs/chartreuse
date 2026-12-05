@@ -21,12 +21,12 @@
     {
       "name": "system",
       "type": "category",
-      "description": "the AI system"
+      "description": "the item on each bar"
     },
     {
       "name": "date",
       "type": "date",
-      "description": "publication date"
+      "description": "the date or year; sets the colour era (hints.eras when all fall inside the data, else about three even steps) when there is no group"
     },
     {
       "name": "flop",
@@ -34,10 +34,22 @@
       "description": "training compute, FLOP",
       "unit": "FLOP",
       "format": "compact"
+    },
+    {
+      "name": "group",
+      "type": "category",
+      "description": "optional colour group, in the data's order (up to six; the rest are 'other')",
+      "optional": true
     }
   ],
+  "hints": {
+    "eras": [
+      2000,
+      2020
+    ]
+  },
   "interactions": [
-    "hover or tap a row to read the compute and how many times Theseus it is",
+    "hover or tap a row to read the value and how many times the first row it is",
     "switch between log and linear axes"
   ],
   "motion": "Bars grow from the left, oldest first; switching to linear squashes all but the newest to nothing.",

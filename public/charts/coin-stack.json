@@ -29,6 +29,7 @@
     {
       "name": "usd",
       "type": "number",
+      "sign": "non-negative",
       "description": "GDP per person, current US$",
       "unit": "USD",
       "format": "currency"

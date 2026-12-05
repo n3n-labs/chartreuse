@@ -20,7 +20,7 @@
 
 ## Fields (data.json)
 - `start` (year): the first year
-- `months` (number, unit "ppm", format decimal): one list per year of twelve monthly means, ppm (null where not yet measured); the chart computes each month's distance from its centred 12-month average
+- `months` (number, unit "ppm", format decimal): one list per year (one ring) of values per period, in order, ppm (twelve monthly means in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N; null where not yet measured); the chart computes each period's distance from its centred one-cycle average
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

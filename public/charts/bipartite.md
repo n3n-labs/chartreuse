@@ -1,6 +1,6 @@
 # Two-column links
 
-> Use a two-column link chart (a bipartite graph) to show which items on the left connect to which items on the right, and how strongly.
+> Use a two-column link chart (a bipartite graph) to show which items on the left connect to which items on the right, and how strongly. Takes the example's crops-and-producers table or any two-sided links as { left: [{ name, total? }], links: [{ left, right, value }] }.
 
 - Data type: Movement between stages (`flow`)
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add bipartite`, or registry item `/api/r/bipartite.json`
@@ -12,6 +12,7 @@
 - there are two kinds of thing and links only run between the kinds
 - some items on one side link to several on the other
 - there are up to about 15 items a side
+- any items linked to another kind with a weight (products to suppliers, skills to teams, topics to sources): pass { left, links }; a left item's total is the whole its links are a share of, else their sum
 
 ## Avoid it when
 - links also run within a side (use a network)

@@ -83,30 +83,32 @@
       "fields": [
         {
           "name": "Japan",
+          "series": true,
           "type": "id",
-          "description": "list of { age, men, women } for Japan, youngest first"
+          "description": "one group's list of { age, men, women }, first row at the bottom (Japan in the example; any names, one chip each)"
         },
         {
           "name": "Nigeria",
+          "series": true,
           "type": "id",
-          "description": "list of { age, men, women } for Nigeria, youngest first"
+          "description": "another group's list of { age, men, women } (Nigeria in the example)"
         },
         {
           "name": "age",
           "type": "category",
-          "description": "five-year age group"
+          "description": "the ordered row (a five-year age group in the example)"
         },
         {
           "name": "men",
           "type": "number",
-          "description": "men in the group, people",
+          "description": "the left side's value (men in the example, people); its name is hints.sides[0]",
           "unit": "people",
           "format": "count"
         },
         {
           "name": "women",
           "type": "number",
-          "description": "women in the group, people",
+          "description": "the right side's value (women in the example, people); its name is hints.sides[1]",
           "unit": "people",
           "format": "count"
         }
@@ -186,7 +188,7 @@
       "summary": "Use a block tower to show heights or totals as stacks of equal blocks, so readers can count units as well as compare heights.",
       "useWhen": [
         "values that are heights, counts or totals people can picture as stacks",
-        "5 to 12 items",
+        "5 to 12 items, in up to six colour groups (more share an \"other\" colour)",
         "a unit (a block, a storey) helps people feel the size"
       ],
       "avoidWhen": [
@@ -198,21 +200,24 @@
         {
           "name": "building",
           "type": "category",
-          "description": "building name"
+          "description": "each tower's label (the building name)"
         },
         {
           "name": "city",
           "type": "place",
-          "description": "city"
+          "description": "optional: a short note under the label (the city)",
+          "optional": true
         },
         {
           "name": "country",
           "type": "place",
-          "description": "country"
+          "description": "optional: the colour group (the country); short names for the key in the hint short",
+          "optional": true
         },
         {
           "name": "heightM",
           "type": "number",
+          "sign": "non-negative",
           "description": "architectural height, metres",
           "unit": "m",
           "format": "count"
@@ -220,14 +225,17 @@
         {
           "name": "floors",
           "type": "number",
-          "description": "floors above ground",
+          "sign": "non-negative",
+          "description": "optional: floors above ground, for the tooltip",
           "unit": "floors",
-          "format": "count"
+          "format": "count",
+          "optional": true
         },
         {
           "name": "built",
           "type": "year",
-          "description": "year completed"
+          "description": "optional: year completed, for the tooltip (after the hint builtWord)",
+          "optional": true
         }
       ],
       "tags": [
@@ -392,19 +400,19 @@
         {
           "name": "country",
           "type": "place",
-          "description": "the country"
+          "description": "the item (a country in the example)"
         },
         {
           "name": "y1970",
           "type": "number",
-          "description": "children per woman in 1970",
+          "description": "the start value: children per woman in 1970 (the arrow's tail is labelled hints.from, else the year in this description)",
           "unit": "births per woman",
           "format": "decimal"
         },
         {
           "name": "y2023",
           "type": "number",
-          "description": "children per woman in 2023",
+          "description": "the end value: children per woman in 2023 (the arrowhead is labelled hints.to, else the year in this description)",
           "unit": "births per woman",
           "format": "decimal"
         }
@@ -442,36 +450,43 @@
       "avoidWhen": [
         "there are hundreds of rows (use a searchable table)",
         "the values are all close and the chart says nothing a table doesn't",
-        "space allows both at once (show both)"
+        "space allows both at once (show both)",
+        "more than six series (the tail folds into Other)"
       ],
       "fields": [
         {
           "name": "code",
           "type": "id",
-          "description": "the IOC country code"
+          "description": "a short unique code for the row (the IOC country code)"
         },
         {
           "name": "country",
           "type": "category",
-          "description": "the team"
+          "description": "the row's name (the team)"
         },
         {
           "name": "gold",
+          "series": true,
           "type": "number",
-          "description": "gold medals",
+          "sign": "non-negative",
+          "description": "one stacked segment and table column per number key, in the data's order; 1 to 6 series (more fold into Other), any names. Here: gold medals",
           "unit": "medals",
           "format": "count"
         },
         {
           "name": "silver",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "silver medals",
           "unit": "medals",
           "format": "count"
         },
         {
           "name": "bronze",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "bronze medals",
           "unit": "medals",
           "format": "count"
@@ -521,6 +536,7 @@
         {
           "name": "usd",
           "type": "number",
+          "sign": "non-negative",
           "description": "GDP per person, current US$",
           "unit": "USD",
           "format": "currency"
@@ -570,12 +586,14 @@
         {
           "name": "year",
           "type": "year",
-          "description": "the year"
+          "optional": true,
+          "description": "optional: the year, shown in the heading"
         },
         {
           "name": "world",
           "type": "number",
-          "description": "the world's total and per-person emissions, for the reference line",
+          "optional": true,
+          "description": "optional: the whole's two measures (the world in the example), for the reference line (hints.reference names it); without it the detail compares with the sum of the rows",
           "unit": "tonnes",
           "format": "compact"
         },
@@ -587,14 +605,16 @@
         {
           "name": "countries[].total",
           "type": "number",
-          "description": "CO2 emitted, tonnes",
+          "sign": "non-negative",
+          "description": "the first measure, a total (CO2 emitted, tonnes); its button is hints.names.total, else this description up to the comma",
           "unit": "tonnes",
           "format": "compact"
         },
         {
           "name": "countries[].perPerson",
           "type": "number",
-          "description": "CO2 emitted per person, tonnes",
+          "sign": "non-negative",
+          "description": "the second measure, the same thing per person or as a rate (CO2 emitted per person, tonnes); its button is hints.names.perPerson",
           "unit": "tonnes",
           "format": "decimal"
         }
@@ -747,19 +767,19 @@
         {
           "name": "country",
           "type": "category",
-          "description": "the row"
+          "description": "the row (a country in the example)"
         },
         {
           "name": "women",
           "type": "number",
-          "description": "life expectancy at birth for women, years",
+          "description": "the first value, drawn in the first ink; the gap is it minus the second (women's life expectancy at birth in the example, years); its name is hints.sides[0]",
           "unit": "years",
           "format": "decimal"
         },
         {
           "name": "men",
           "type": "number",
-          "description": "life expectancy at birth for men, years",
+          "description": "the second value (men's life expectancy at birth in the example, years); its name is hints.sides[1]",
           "unit": "years",
           "format": "decimal"
         }
@@ -807,14 +827,14 @@
         {
           "name": "y1950",
           "type": "number",
-          "description": "the start value, years",
+          "description": "the start value (the hollow dot): life expectancy in 1950, years; its label is hints.from, else the year in this description, else \"start\"",
           "unit": "years",
           "format": "decimal"
         },
         {
           "name": "y2023",
           "type": "number",
-          "description": "the end value, years",
+          "description": "the end value (the filled dot): life expectancy in 2023, years; its label is hints.to, else the year in this description, else \"end\"",
           "unit": "years",
           "format": "decimal"
         }
@@ -861,14 +881,18 @@
         },
         {
           "name": "india",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "India's population, people",
           "unit": "people",
           "format": "count"
         },
         {
           "name": "china",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "China's population, people",
           "unit": "people",
           "format": "count"
@@ -907,36 +931,43 @@
       "avoidWhen": [
         "the outcome is not part of the total",
         "counts run into hundreds (flowers stop being countable)",
-        "readers need exact comparisons (use grouped bars)"
+        "readers need exact comparisons (use grouped bars)",
+        "more than 15 items (the plants crowd)"
       ],
       "fields": [
         {
           "name": "country",
           "type": "category",
-          "description": "the nation"
+          "description": "the plant's name (the nation)"
         },
         {
           "name": "code",
           "type": "id",
-          "description": "the IOC country code shown under the plant"
+          "description": "a short code shown under the plant (the IOC country code)"
         },
         {
           "name": "gold",
+          "series": true,
           "type": "number",
-          "description": "gold medals; one flower each",
+          "sign": "non-negative",
+          "description": "the parts of the total, one number key each, any names; the first one sets the flowers (one each, or a round amount each). Here: gold medals",
           "unit": "medals",
           "format": "count"
         },
         {
           "name": "silver",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "silver medals",
           "unit": "medals",
           "format": "count"
         },
         {
           "name": "bronze",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "bronze medals",
           "unit": "medals",
           "format": "count"
@@ -944,7 +975,8 @@
         {
           "name": "total",
           "type": "number",
-          "description": "all medals; sets the plant's height",
+          "sign": "non-negative",
+          "description": "sets the plant's height; optional, the sum of the parts when absent. Here: all medals",
           "unit": "medals",
           "format": "count"
         }
@@ -1034,25 +1066,31 @@
         {
           "name": "country",
           "type": "category",
-          "description": "the group"
+          "description": "the group (a country here); hints.short can shorten long names under the bars"
         },
         {
           "name": "solar",
+          "series": true,
           "type": "number",
-          "description": "solar electricity, TWh",
+          "sign": "non-negative",
+          "description": "one bar in every group per number key, in the data's order; 2 to 4 series read best, up to 6 drawn (the rest are named in a note), any names. Here: solar electricity, TWh",
           "unit": "TWh",
           "format": "count"
         },
         {
           "name": "wind",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "wind electricity, TWh",
           "unit": "TWh",
           "format": "count"
         },
         {
           "name": "hydro",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "hydroelectricity, TWh",
           "unit": "TWh",
           "format": "count"
@@ -1190,7 +1228,7 @@
       "avoidWhen": [
         "readers must compare similar heights exactly (towers at different depths are hard to compare)",
         "values near zero matter",
-        "more than about 20 items"
+        "more than about 20 items (past 25 only the largest 25 are drawn)"
       ],
       "fields": [
         {
@@ -1201,11 +1239,12 @@
         {
           "name": "countries[].country",
           "type": "category",
-          "description": "the country; one tower each"
+          "description": "the country; one tower each. An optional `group` on each row (e.g. its continent) colours the towers, up to six groups; without it, meta.hints.groups maps names to groups, and unmapped ones are Other"
         },
         {
           "name": "countries[].tonnes",
           "type": "number",
+          "sign": "non-negative",
           "description": "CO₂ emitted that year, tonnes; sets the tower's height",
           "unit": "tonnes",
           "format": "count"
@@ -1321,6 +1360,7 @@
         {
           "name": "low",
           "type": "number",
+          "sign": "non-negative",
           "description": "low end of the reported top speed, km/h",
           "unit": "km/h",
           "format": "count"
@@ -1328,6 +1368,7 @@
         {
           "name": "high",
           "type": "number",
+          "sign": "non-negative",
           "description": "high end of the reported top speed, km/h",
           "unit": "km/h",
           "format": "count"
@@ -1367,59 +1408,75 @@
       "avoidWhen": [
         "readers must compare values precisely (use bars in a row)",
         "the categories have no cycle",
-        "the categories are close in size and would hide one another"
+        "the categories are close in size and would hide one another",
+        "more than five overlaid categories (the tail folds into Other)",
+        "more than three years of months (only the last 36 are drawn)"
       ],
       "fields": [
         {
           "name": "month",
           "type": "date",
-          "description": "month and year"
+          "description": "the wedge's label, one row per wedge. Month names (\"Apr 1854\", \"2023-04\") make one 12-wedge rose per year, up to three; any other labels (hours, directions) make one rose with a wedge each, up to 36"
         },
         {
           "name": "army",
+          "series": true,
           "type": "number",
-          "description": "average size of the army that month",
+          "sign": "non-negative",
+          "description": "optional: what the counts are out of (the army's average size that month), shown on hover",
           "unit": "soldiers",
           "format": "count"
         },
         {
           "name": "disease",
+          "series": true,
           "type": "number",
-          "description": "deaths from zymotic (preventable) disease",
+          "sign": "non-negative",
+          "description": "optional: a count behind a rate (a key with a matching \"…Rate\" key is shown on hover, not drawn). Here: deaths from zymotic (preventable) disease",
           "unit": "deaths",
           "format": "count"
         },
         {
           "name": "wounds",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "deaths from wounds",
           "unit": "deaths",
           "format": "count"
         },
         {
           "name": "other",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "deaths from all other causes",
           "unit": "deaths",
           "format": "count"
         },
         {
           "name": "diseaseRate",
+          "series": true,
           "type": "number",
-          "description": "annual death rate from disease, per 1,000",
+          "sign": "non-negative",
+          "description": "one overlaid layer per number key (bar army and counts), in the data's order; 1 to 5 causes (more fold into Other), any names. Here: annual death rate from disease, per 1,000",
           "unit": "per 1,000",
           "format": "decimal"
         },
         {
           "name": "woundsRate",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "annual death rate from wounds, per 1,000",
           "unit": "per 1,000",
           "format": "decimal"
         },
         {
           "name": "otherRate",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "annual death rate from other causes, per 1,000",
           "unit": "per 1,000",
           "format": "decimal"
@@ -1462,7 +1519,7 @@
         {
           "name": "food",
           "type": "category",
-          "description": "the food product"
+          "description": "the item (at least 2); the pairs asked come from hints.pairs when both items are in the data, else are picked from the data"
         },
         {
           "name": "kgCO2e",
@@ -1510,6 +1567,7 @@
         {
           "name": "world",
           "type": "number",
+          "sign": "non-negative",
           "description": "world production, tonnes",
           "unit": "tonnes",
           "format": "count"
@@ -1690,7 +1748,7 @@
       "tier": "pro",
       "summary": "Use a ranked table when readers need exact values and several attributes per item, with inline bars and rank badges to keep the order visible.",
       "useWhen": [
-        "readers need exact values and two or three attributes per item",
+        "readers need exact values and two or three attributes per item (a label, the ranked value, and up to three columns named in the hint columns: [{ field, head }])",
         "the ranking matters and the list is up to about 25 rows",
         "a scale is hard to feel (logarithmic magnitudes, money) and an inline bar helps"
       ],
@@ -1703,39 +1761,43 @@
         {
           "name": "place",
           "type": "place",
-          "description": "USGS place name of the epicentre"
+          "description": "each row's label (the USGS place name of the epicentre; tidied by the hints trim and short)"
         },
         {
           "name": "mag",
           "type": "number",
-          "description": "moment magnitude",
+          "description": "the value rows are ranked by (moment magnitude; with the unit magnitude the bars can show energy)",
           "unit": "magnitude",
           "format": "decimal"
         },
         {
           "name": "depth",
           "type": "number",
-          "description": "depth of the hypocentre, km",
+          "description": "optional column: depth of the hypocentre, km",
           "unit": "km",
-          "format": "count"
+          "format": "count",
+          "optional": true
         },
         {
           "name": "date",
           "type": "date",
-          "description": "date (UTC)"
+          "description": "optional column: date (UTC); also breaks ties, earliest first",
+          "optional": true
         },
         {
           "name": "tsunami",
           "type": "number",
-          "description": "USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami)",
+          "description": "optional: USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami); not drawn",
           "unit": "flag (0 or 1)",
           "format": "count",
-          "fixed": true
+          "fixed": true,
+          "optional": true
         },
         {
           "name": "url",
           "type": "text",
-          "description": "the USGS event page"
+          "description": "optional: the USGS event page; not drawn",
+          "optional": true
         }
       ],
       "tags": [
@@ -1829,12 +1891,12 @@
         {
           "name": "country",
           "type": "place",
-          "description": "the item; \"World\" is the dashed reference"
+          "description": "the item; the row named hints.reference (\"World\" in the example), if present, is the dashed reference"
         },
         {
           "name": "y2010",
           "type": "number",
-          "description": "share of people online in 2010, %",
+          "description": "the start value: share of people online in 2010, % (the left column is labelled hints.from, else the year in this description)",
           "unit": "%",
           "format": "percent"
         },
@@ -1848,7 +1910,8 @@
         {
           "name": "latestYear",
           "type": "year",
-          "description": "the latest year with data"
+          "optional": true,
+          "description": "optional: the latest year with data, the right column's label (else hints.to, else the year in latest's description)"
         }
       ],
       "tags": [
@@ -1894,7 +1957,7 @@
         {
           "name": "months",
           "type": "number",
-          "description": "twelve monthly rainfall totals, January to December, mm",
+          "description": "one rainfall total per period, in order, mm (twelve months, January to December, in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N)",
           "unit": "mm",
           "format": "count"
         }
@@ -1945,6 +2008,7 @@
         {
           "name": "share",
           "type": "number",
+          "sign": "non-negative",
           "description": "share of electricity from renewables, %",
           "unit": "%",
           "format": "percent"
@@ -1994,7 +2058,7 @@
         {
           "name": "regions[].region",
           "type": "category",
-          "description": "World, a region or a habitat"
+          "description": "the item (4 to 12); the row named in hints.anchor is pinned on top; an optional regions[].group key (or hints.groups) splits the rows into headed sections"
         },
         {
           "name": "regions[].change",
@@ -2052,13 +2116,14 @@
       "avoidWhen": [
         "the parts do not add up to the change",
         "the order of steps implies a sequence that did not happen",
-        "the shares of a total matter more than its change (use a treemap or stacked bar)"
+        "the shares of a total matter more than its change (use a treemap or stacked bar)",
+        "more than 12 parts (the smallest changes fold into one Other step)"
       ],
       "fields": [
         {
           "name": "region",
           "type": "category",
-          "description": "a UN continent, or World"
+          "description": "one part (a UN continent in the example); an optional row named as hints.total (World) gives the start and end totals, else the parts are summed"
         },
         {
           "name": "y2013",
@@ -2098,11 +2163,12 @@
       "name": "Adjacency matrix",
       "family": "flow",
       "tier": "free",
-      "summary": "Use an adjacency matrix to show who links to whom in a dense network: one row and one column per node, a filled cell for each link, and reordering to reveal clusters.",
+      "summary": "Use an adjacency matrix to show who links to whom in a dense network: one row and one column per node, a filled cell for each link, and reordering to reveal clusters. Takes the example's Eurovision votes or any { rows, cols, layers: [{ name, matrix }] }, with a button per layer.",
       "useWhen": [
         "the network is dense, so lines would tangle",
         "readers must look up any one pair",
-        "reordering rows and columns can reveal blocs or clusters"
+        "reordering rows and columns can reveal blocs or clusters",
+        "any who-to-whom counts (reviews between engineers, trade between regions, messages between teams): pass { rows, cols, layers }; a row and column with the same name is drawn dashed as itself"
       ],
       "avoidWhen": [
         "you want to show paths through the network (use a node-link drawing)",
@@ -2157,11 +2223,12 @@
       "name": "Alluvial",
       "family": "flow",
       "tier": "pro",
-      "summary": "Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to.",
+      "summary": "Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to. Takes the example's three-year table or any tracked items as { steps: [...], items: [{ name, value?, path: [category per step] }] }, with 2 to 5 steps.",
       "useWhen": [
         "the same items are classified again at each step",
         "you want to see switching, not just totals",
-        "there are 2 to 5 steps and up to about 8 categories"
+        "there are 2 to 5 steps and up to about 8 categories",
+        "customers moving between plans, users between states, anything re-classified at each step: pass { steps, items } with each item's path"
       ],
       "avoidWhen": [
         "items are not tracked individually (use stacked bars per step)",
@@ -2227,6 +2294,7 @@
         "there are up to about 30 items and 60 links"
       ],
       "avoidWhen": [
+        "more than six colour groups (the rest share one grey ink)",
         "the network is dense (use an adjacency matrix)",
         "position in two dimensions matters (use a force network)",
         "links have large volumes (use a chord or Sankey)"
@@ -2240,7 +2308,7 @@
         {
           "name": "winner",
           "type": "category",
-          "description": "the team that won the final"
+          "description": "the team that won the final; its arc takes the colour of its group in hints.groupOf (one ink when there are no groups)"
         },
         {
           "name": "runnerUp",
@@ -2292,11 +2360,12 @@
       "name": "Two-column links",
       "family": "flow",
       "tier": "pro",
-      "summary": "Use a two-column link chart (a bipartite graph) to show which items on the left connect to which items on the right, and how strongly.",
+      "summary": "Use a two-column link chart (a bipartite graph) to show which items on the left connect to which items on the right, and how strongly. Takes the example's crops-and-producers table or any two-sided links as { left: [{ name, total? }], links: [{ left, right, value }] }.",
       "useWhen": [
         "there are two kinds of thing and links only run between the kinds",
         "some items on one side link to several on the other",
-        "there are up to about 15 items a side"
+        "there are up to about 15 items a side",
+        "any items linked to another kind with a weight (products to suppliers, skills to teams, topics to sources): pass { left, links }; a left item's total is the whole its links are a share of, else their sum"
       ],
       "avoidWhen": [
         "links also run within a side (use a network)",
@@ -2484,40 +2553,43 @@
       "avoidWhen": [
         "there is no natural in and out (use grouped bars)",
         "you need to show where the flow goes next (use a Sankey)",
-        "the stages are not in an order"
+        "the stages are not in an order",
+        "more than about 20 stages (labels thin out)"
       ],
       "fields": [
         {
           "name": "decades[].decade",
           "type": "year",
-          "description": "the first year of the decade"
+          "description": "the period, in order: its first year (decades show as 1950s) or any label"
         },
         {
           "name": "decades[].births",
           "type": "number",
-          "description": "people born in the decade (in)",
+          "description": "what came in during the period (named by hints.inWord and inNoun)",
           "unit": "people",
           "format": "count"
         },
         {
           "name": "decades[].deaths",
           "type": "number",
-          "description": "people who died in the decade (out)",
+          "description": "what went out during the period (named by hints.outWord and outNoun)",
           "unit": "people",
           "format": "count"
         },
         {
           "name": "decades[].projectedYears",
           "type": "number",
-          "description": "how many of the decade's years are projections",
+          "description": "how many of the period's years are projections (0 to hints.periodYears; optional)",
           "unit": "years",
           "format": "count",
-          "fixed": true
+          "fixed": true,
+          "optional": true
         },
         {
           "name": "lastEstimate",
           "type": "year",
-          "description": "the last year of estimates"
+          "description": "the last year of estimates (optional)",
+          "optional": true
         }
       ],
       "tags": [
@@ -2545,11 +2617,12 @@
       "name": "Force network",
       "family": "flow",
       "tier": "free",
-      "summary": "Use a force network to show who connects to whom when the shape of the web matters more than exact positions; readers can drag it apart.",
+      "summary": "Use a force network to show who connects to whom when the shape of the web matters more than exact positions; readers can drag it apart. Takes any { nodes: [{ name, group?, <number>? }], links: [[i, j] or { source, target }] }: links count each node's degree, circles are sized by any number field, and nodes with no links get a dashed ring.",
       "useWhen": [
         "the data is a set of links with no natural layout",
         "clusters, hubs and loners are the story",
-        "there are 20 to 150 nodes"
+        "there are 20 to 150 nodes",
+        "any who-links-to-whom data (people, services, papers, stations): links can be node indices, ids or names"
       ],
       "avoidWhen": [
         "readers need to look up a specific pair (use an adjacency matrix)",
@@ -2560,7 +2633,8 @@
         {
           "name": "groups",
           "type": "category",
-          "description": "the five UN subregions, in ink order"
+          "description": "the five UN subregions, in ink order (optional: else groups come in order of first use; past six share one ink and the key says other)",
+          "optional": true
         },
         {
           "name": "nodes[].name",
@@ -2570,26 +2644,29 @@
         {
           "name": "nodes[].group",
           "type": "category",
-          "description": "its UN subregion"
+          "description": "its UN subregion (optional: a group sets colour and a loose home; the hint homes places groups)",
+          "optional": true
         },
         {
           "name": "nodes[].population",
           "type": "number",
-          "description": "people, 2024 (null where the World Bank has no figure)",
+          "description": "people, 2024 (null where the World Bank has no figure): the circle's size (optional: any number field works, or name it with the hint size; none sizes by links)",
           "unit": "people",
-          "format": "count"
+          "format": "count",
+          "optional": true
         },
         {
           "name": "nodes[].borders",
           "type": "number",
-          "description": "number of African land neighbours",
+          "description": "number of African land neighbours (optional: the chart counts each node's links itself)",
           "unit": "neighbours",
-          "format": "count"
+          "format": "count",
+          "optional": true
         },
         {
           "name": "links",
           "type": "id",
-          "description": "pairs of node indices that share a land border"
+          "description": "pairs of node indices that share a land border; also [id, id], [name, name] or { source, target }"
         }
       ],
       "tags": [
@@ -2634,6 +2711,7 @@
         {
           "name": "stages[].count",
           "type": "number",
+          "sign": "non-negative",
           "description": "signals that reached it",
           "unit": "signals",
           "format": "count"
@@ -2656,6 +2734,7 @@
         {
           "name": "planets[].radius",
           "type": "number",
+          "sign": "non-negative",
           "description": "radius, Earth = 1",
           "unit": "× Earth",
           "format": "decimal",
@@ -2664,6 +2743,7 @@
         {
           "name": "planets[].insolation",
           "type": "number",
+          "sign": "non-negative",
           "description": "sunlight received, Earth = 1",
           "unit": "× Earth",
           "format": "decimal",
@@ -2672,6 +2752,7 @@
         {
           "name": "planets[].periodDays",
           "type": "number",
+          "sign": "non-negative",
           "description": "length of its year, days",
           "unit": "days",
           "format": "decimal",
@@ -2904,7 +2985,8 @@
       "avoidWhen": [
         "flows split and rejoin (use a Sankey)",
         "the order of the losses means nothing (use stacked bars)",
-        "readers need exact comparisons across many groups"
+        "readers need exact comparisons across many groups",
+        "more than five ways out (the middle ones fold into Other)"
       ],
       "fields": [
         {
@@ -2915,33 +2997,41 @@
         {
           "name": "regions[].region",
           "type": "place",
-          "description": "the world or an OECD region"
+          "description": "the row's name (the world or an OECD region); the first row is drawn"
         },
         {
           "name": "regions[].mismanaged",
+          "series": true,
           "type": "number",
-          "description": "littered or mismanaged, million tonnes",
+          "sign": "non-negative",
+          "description": "the ways out, one number key each, in order along the pipe: the first leaks, then a drain, a chimney and a spout; the last comes out of the end. 2 to 5 (past five the middle ones fold into the spout as Other), any names. Here: littered or mismanaged, million tonnes",
           "unit": "million tonnes",
           "format": "decimal"
         },
         {
           "name": "regions[].landfilled",
+          "series": true,
           "type": "number",
-          "description": "sent to landfill, million tonnes",
+          "sign": "non-negative",
+          "description": "sent to landfill (the drain), million tonnes",
           "unit": "million tonnes",
           "format": "decimal"
         },
         {
           "name": "regions[].incinerated",
+          "series": true,
           "type": "number",
-          "description": "incinerated, million tonnes",
+          "sign": "non-negative",
+          "description": "incinerated (the chimney), million tonnes",
           "unit": "million tonnes",
           "format": "decimal"
         },
         {
           "name": "regions[].recycled",
+          "series": true,
           "type": "number",
-          "description": "recycled, million tonnes",
+          "sign": "non-negative",
+          "description": "recycled (out of the end), million tonnes",
           "unit": "million tonnes",
           "format": "decimal"
         }
@@ -3031,11 +3121,12 @@
       "name": "Sankey",
       "family": "flow",
       "tier": "free",
-      "summary": "Use a Sankey to show how a total splits and merges across two or more stages, with each ribbon's width as its volume.",
+      "summary": "Use a Sankey to show how a total splits and merges across two or more stages, with each ribbon's width as its volume. Takes either the example's countries-by-source table or any process flow as { nodes?, links: [{ source, target, value }] }, with 2 to 5 stages found from the links.",
       "useWhen": [
         "one total splits into parts and those parts regroup at a later stage",
         "the volumes matter as much as the routes",
-        "there are 2 to 4 stages with up to about 12 nodes in each"
+        "there are 2 to 4 stages with up to about 12 nodes in each",
+        "any process or funnel with drop-offs (a pipeline, a budget, a sign-up flow): pass { nodes?, links } and the stages come from the links"
       ],
       "avoidWhen": [
         "the flows loop back on themselves (use a chord or a network)",
@@ -3231,22 +3322,33 @@
         {
           "name": "name",
           "type": "category",
-          "description": "a prize category, a decade, or a laureate's name"
-        },
-        {
-          "name": "year",
-          "type": "year",
-          "description": "a laureate's award year"
-        },
-        {
-          "name": "org",
-          "type": "category",
-          "description": "true when the laureate is an organisation"
+          "description": "a node's name: the root (drawn as the tree's first label), a branch or a leaf"
         },
         {
           "name": "children",
           "type": "id",
-          "description": "the nodes below"
+          "description": "the nodes below; any depth (2 to about 6 levels), leaves have none"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "unit": "items",
+          "sign": "non-negative",
+          "format": "count",
+          "description": "optional: a leaf's size (1 when left out); a branch counts the sum of its leaves",
+          "optional": true
+        },
+        {
+          "name": "year",
+          "type": "year",
+          "description": "optional: a leaf's year, shown after its name; the root's tooltip spans the years",
+          "optional": true
+        },
+        {
+          "name": "org",
+          "type": "category",
+          "description": "optional: true marks a leaf whose tooltip says the hint flag",
+          "optional": true
         }
       ],
       "tags": [
@@ -3291,7 +3393,7 @@
         {
           "name": "months",
           "type": "number",
-          "description": "a leaf's 12 monthly mean temperatures in 2024, °C",
+          "description": "a leaf's values, one per period, in order (12 monthly mean temperatures in 2024, °C, in the example; any count works, named by hints.periods, else month initials for twelve, else 1 to N)",
           "unit": "°C",
           "format": "decimal"
         },
@@ -3897,6 +3999,7 @@
       "fields": [
         {
           "name": "world",
+          "sign": "non-negative",
           "type": "number",
           "description": "world production, tonnes",
           "unit": "tonnes",
@@ -4155,7 +4258,7 @@
         {
           "name": "routes.kind",
           "type": "category",
-          "description": "domestic or international"
+          "description": "the kind of route (any values; colours, key and tooltip follow them)"
         },
         {
           "name": "routes.rank",
@@ -4343,7 +4446,7 @@
         {
           "name": "id",
           "type": "id",
-          "description": "ISO 3166 numeric code, matches the map"
+          "description": "ISO 3166 numeric code, matches the map (else the country name is tried)"
         },
         {
           "name": "country",
@@ -4353,7 +4456,25 @@
         {
           "name": "continent",
           "type": "category",
-          "description": "UN region: Africa, Americas, Asia, Europe or Oceania"
+          "description": "the group that colours its dots and makes its pile (any values; past six the smallest fold into Other)"
+        },
+        {
+          "name": "lat",
+          "type": "number",
+          "description": "optional: latitude, to place a row the map lacks (else its id or name finds the country)",
+          "unit": "degrees",
+          "format": "decimal",
+          "fixed": true,
+          "optional": true
+        },
+        {
+          "name": "lon",
+          "type": "number",
+          "description": "optional: longitude, with lat",
+          "unit": "degrees",
+          "format": "decimal",
+          "fixed": true,
+          "optional": true
         },
         {
           "name": "population",
@@ -4403,17 +4524,17 @@
         {
           "name": "id",
           "type": "id",
-          "description": "HURDAT2 storm code"
+          "description": "a code for the path"
         },
         {
           "name": "name",
           "type": "category",
-          "description": "storm name"
+          "description": "the path's name"
         },
         {
           "name": "pts",
           "type": "number",
-          "description": "track points: [longitude, latitude, wind in knots, yyyymmdd]",
+          "description": "points along the path in order: [longitude, latitude, a value such as wind speed (its levels: the hint breaks, else thirds), date yyyymmdd]",
           "unit": "° and knots",
           "format": "decimal",
           "fixed": true
@@ -4454,18 +4575,20 @@
       "avoidWhen": [
         "readers must compare values precisely",
         "more than about a thousand marks",
-        "a formal report needs a conventional chart"
+        "a formal report needs a conventional chart",
+        "a span of many years (columns become years)"
       ],
       "fields": [
         {
           "name": "generated",
           "type": "date",
-          "description": "when the USGS feed was produced; the week ends here"
+          "description": "when the data ends (optional; else the last event); columns are hours, days, weeks, months or years, whichever fits the span in about ten",
+          "optional": true
         },
         {
           "name": "quakes[].time",
           "type": "date",
-          "description": "the quake's time, UTC"
+          "description": "the event's time, UTC"
         },
         {
           "name": "quakes[].mag",
@@ -4484,7 +4607,7 @@
         {
           "name": "quakes[].place",
           "type": "place",
-          "description": "USGS description of where"
+          "description": "where it happened (\"… of Town, Region\" reads best)"
         },
         {
           "name": "quakes[].lat",
@@ -4541,7 +4664,7 @@
         {
           "name": "years",
           "type": "year",
-          "description": "the four years shown"
+          "description": "the years shown, one map each, 2 to 9 (more are laid out but get small)"
         },
         {
           "name": "rows.id",
@@ -4588,7 +4711,8 @@
       "useWhen": [
         "many places, many close together",
         "values span a wide range",
-        "you want a striking skyline of where amounts pile up"
+        "you want a striking skyline of where amounts pile up",
+        "points anywhere: a US map when every point is in the US, else a world or regional map fitted to them"
       ],
       "avoidWhen": [
         "readers must compare exact heights (use bars)",
@@ -4599,31 +4723,35 @@
         {
           "name": "city",
           "type": "place",
-          "description": "municipality"
+          "description": "each spike's label (municipality)"
         },
         {
           "name": "st",
           "type": "category",
-          "description": "state abbreviation"
+          "description": "optional: a short note after the label (state abbreviation)",
+          "optional": true
         },
         {
           "name": "p2025",
+          "sign": "non-negative",
           "type": "number",
-          "description": "1 July 2025 estimate, people",
+          "description": "the spike's height (1 July 2025 estimate, people)",
           "unit": "people",
           "format": "count"
         },
         {
           "name": "p2020",
+          "sign": "non-negative",
           "type": "number",
-          "description": "2020 census, people",
+          "description": "optional: a baseline that colours each spike by rise or fall (2020 census, people); the key's words come from the hints up, down, from and noun",
           "unit": "people",
-          "format": "count"
+          "format": "count",
+          "optional": true
         },
         {
           "name": "lat",
           "type": "number",
-          "description": "latitude",
+          "description": "latitude; the US map when every point is in the US, else a world or regional map fitted to the points",
           "unit": "°",
           "format": "decimal",
           "fixed": true
@@ -4797,7 +4925,7 @@
         {
           "name": "fips",
           "type": "id",
-          "description": "state FIPS code"
+          "description": "state FIPS code (two digits); states missing from the data show as grey no-data tiles"
         },
         {
           "name": "state",
@@ -5065,7 +5193,7 @@
         {
           "name": "place",
           "type": "place",
-          "description": "country, the EU or the world"
+          "description": "the place (a country, the EU or the world); a trailing \"(…)\" is left off its button"
         },
         {
           "name": "years[].year",
@@ -5074,15 +5202,17 @@
         },
         {
           "name": "years[].fossil",
+          "series": true,
           "type": "number",
-          "description": "share of electricity from coal, gas and oil, %",
+          "description": "the left pan, any key name: share of electricity from coal, gas and oil, % (labelled hints.names, notes in hints.notes, order in hints.sides)",
           "unit": "%",
           "format": "percent"
         },
         {
           "name": "years[].lowCarbon",
+          "series": true,
           "type": "number",
-          "description": "share of electricity from renewables and nuclear, %",
+          "description": "the right pan, any key name: share of electricity from renewables and nuclear, %; the verdict says when it outweighs the left",
           "unit": "%",
           "format": "percent"
         }
@@ -5184,33 +5314,35 @@
         {
           "name": "decade",
           "type": "year",
-          "description": "the decade's first year"
+          "description": "the period's first year, evenly spaced (decades in the example, named 1900s…; other periods by their value)"
         },
         {
           "name": "women",
           "type": "number",
-          "description": "prizes to women that decade",
+          "description": "the part's count that period (prizes to women in the example); its name is hints.part",
           "unit": "prizes",
           "format": "count"
         },
         {
           "name": "prizes",
           "type": "number",
-          "description": "prizes to people that decade",
+          "description": "the whole count that period (all prizes to people in the example)",
           "unit": "prizes",
           "format": "count"
         },
         {
           "name": "all",
           "type": "number",
-          "description": "the same two counts over every year",
+          "description": "the same two counts over every period (optional: else the periods are summed)",
           "unit": "prizes",
-          "format": "count"
+          "format": "count",
+          "optional": true
         },
         {
           "name": "through",
           "type": "year",
-          "description": "the last award year counted"
+          "description": "the last year counted (optional: else the last period)",
+          "optional": true
         }
       ],
       "tags": [
@@ -5254,26 +5386,27 @@
         {
           "name": "category",
           "type": "category",
-          "description": "the Nobel Prize"
+          "description": "the row (a Nobel Prize in the example), 2 to 8 rows"
         },
         {
           "name": "women",
           "type": "number",
-          "description": "prizes awarded to women",
+          "description": "the coloured part of the row's count (prizes to women in the example); its name is hints.sides[0]",
           "unit": "prizes",
           "format": "count"
         },
         {
           "name": "men",
           "type": "number",
-          "description": "prizes awarded to men",
+          "description": "the rest of the row's count (prizes to men in the example); its name is hints.sides[1]",
           "unit": "prizes",
           "format": "count"
         },
         {
           "name": "through",
           "type": "year",
-          "description": "the last award year counted"
+          "description": "the last year counted, shown in the tooltip (optional)",
+          "optional": true
         }
       ],
       "tags": [
@@ -5432,52 +5565,70 @@
       "avoidWhen": [
         "many tiny columns (they become slivers)",
         "readers need exact values (area is hard to compare)",
-        "the groups are about the same size (use a 100% stacked bar)"
+        "the groups are about the same size (use a 100% stacked bar)",
+        "more than six parts (the tail folds into Other)"
       ],
       "fields": [
         {
-          "name": "continent",
-          "type": "category",
-          "description": "the column"
+          "name": "year",
+          "type": "year",
+          "description": "the year of the figures, named in each block's note"
         },
         {
-          "name": "Coal",
+          "name": "continents[].continent",
+          "type": "category",
+          "description": "the column's name (a continent); 2 to 8 columns"
+        },
+        {
+          "name": "continents[].Coal",
+          "series": true,
           "type": "number",
-          "description": "electricity from coal, TWh",
+          "sign": "non-negative",
+          "description": "one block per number key in every column, in the data's order; up to 6 parts (more fold into Other), any names. Here: electricity from coal, TWh",
           "unit": "TWh",
           "format": "count"
         },
         {
-          "name": "Gas",
+          "name": "continents[].Gas",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "electricity from gas, TWh",
           "unit": "TWh",
           "format": "count"
         },
         {
-          "name": "Hydro",
+          "name": "continents[].Hydro",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "electricity from hydropower, TWh",
           "unit": "TWh",
           "format": "count"
         },
         {
-          "name": "Nuclear",
+          "name": "continents[].Nuclear",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "electricity from nuclear, TWh",
           "unit": "TWh",
           "format": "count"
         },
         {
-          "name": "Wind and solar",
+          "name": "continents[].Wind and solar",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "electricity from wind and solar, TWh",
           "unit": "TWh",
           "format": "count"
         },
         {
-          "name": "Other",
+          "name": "continents[].Other",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "oil, bioenergy and other renewables, TWh",
           "unit": "TWh",
           "format": "count"
@@ -5643,30 +5794,31 @@
       "tier": "pro",
       "summary": "Use a physics drop to count things into groups: one ball per item falls into its group's bin, so the piles are the totals and every ball can be read.",
       "useWhen": [
-        "counting individual items into 2 to 6 groups",
+        "counting individual items into 2 to 8 groups",
         "each item is worth reading on its own (a name, a date)",
         "the size of the piles and one highlighted kind tell the story"
       ],
       "avoidWhen": [
         "more than about 1,500 items (aggregate first)",
         "you need exact comparisons of close totals (use bars)",
-        "the items have no natural groups"
+        "the items have no natural groups",
+        "more than 8 groups (from the 8th on they share one Other bin)"
       ],
       "fields": [
         {
           "name": "categories",
           "type": "category",
-          "description": "the six Nobel Prize categories, in bin order"
+          "description": "the groups, one bin each in this order (2 to 8; the example: the six Nobel Prize categories)"
         },
         {
           "name": "laureates[0]",
           "type": "text",
-          "description": "laureate's name"
+          "description": "the item's name (the example: a laureate)"
         },
         {
           "name": "laureates[1]",
           "type": "year",
-          "description": "award year"
+          "description": "its year; balls drop and Play steps in year order"
         },
         {
           "name": "laureates[2]",
@@ -5676,7 +5828,7 @@
         {
           "name": "laureates[3]",
           "type": "category",
-          "description": "w (woman), m (man) or o (organisation)"
+          "description": "its colour group code; names and colours from hints.groups (the example: w woman, m man, o organisation, men in the resting colour); without the hint the codes are the legend"
         }
       ],
       "tags": [
@@ -5955,7 +6107,7 @@
         {
           "name": "places[].place",
           "type": "place",
-          "description": "country, or World"
+          "description": "the item, one jar each (2 to 10); the one named in hints.highlight is set apart"
         },
         {
           "name": "places[].shares",
@@ -6016,6 +6168,7 @@
         {
           "name": "parts[].objects",
           "type": "number",
+          "sign": "non-negative",
           "description": "objects launched into space (satellites, probes, crewed spacecraft)",
           "unit": "objects",
           "format": "count"
@@ -6061,24 +6214,25 @@
         {
           "name": "class",
           "type": "category",
-          "description": "1st, 2nd, 3rd or crew"
+          "description": "the column, 2 to 8 of them in the data's order (1st, 2nd, 3rd or crew in the example; long names in hints.groupNames)"
         },
         {
           "name": "sex",
           "type": "category",
-          "description": "Female or Male (children included)"
+          "description": "an optional second grouping, a filter button each (Female or Male in the example; names in hints.sexNames)",
+          "optional": true
         },
         {
           "name": "survived",
           "type": "number",
-          "description": "people who survived",
+          "description": "the coloured outcome's count (people who survived in the example); its name is hints.outcomes[0]",
           "unit": "people",
           "format": "count"
         },
         {
           "name": "died",
           "type": "number",
-          "description": "people who died",
+          "description": "the other outcome's count (people who died in the example); its name is hints.outcomes[1]",
           "unit": "people",
           "format": "count"
         }
@@ -6172,36 +6326,43 @@
       "avoidWhen": [
         "more than five parts (the middle segments are hard to compare)",
         "only the mix matters (use a 100% bar or a marimekko)",
-        "the parts don't add to a meaningful total"
+        "the parts don't add to a meaningful total",
+        "values below zero (bars stack from zero)"
       ],
       "fields": [
         {
           "name": "code",
           "type": "id",
-          "description": "IOC country code"
+          "description": "a short unique code for the row (IOC country code)"
         },
         {
           "name": "country",
           "type": "category",
-          "description": "the nation"
+          "description": "the bar's name (the nation)"
         },
         {
           "name": "gold",
+          "series": true,
           "type": "number",
-          "description": "gold medals",
+          "sign": "non-negative",
+          "description": "one stacked part per number key, in the data's order; 2 to 5 parts (more fold into Other), any names. Here: gold medals",
           "unit": "medals",
           "format": "count"
         },
         {
           "name": "silver",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "silver medals",
           "unit": "medals",
           "format": "count"
         },
         {
           "name": "bronze",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "bronze medals",
           "unit": "medals",
           "format": "count"
@@ -6303,7 +6464,7 @@
       "useWhen": [
         "the whole is a set of 20 to 500 real items",
         "you want readers to feel the count, not just the share",
-        "the same items can be grouped more than one way"
+        "the same items can be grouped more than one way: the hint views ([{ name, field, cuts?, labels?, unit? }]; cuts only while the field keeps that unit), else one view per number, date or category field"
       ],
       "avoidWhen": [
         "thousands of items (bin them)",
@@ -6314,34 +6475,37 @@
         {
           "name": "place",
           "type": "place",
-          "description": "where the earthquake struck"
+          "description": "each dot's label (where the earthquake struck)"
         },
         {
           "name": "mag",
           "type": "number",
-          "description": "magnitude",
+          "description": "the value that sizes each dot (magnitude); also the largest dot's ring",
           "unit": "magnitude",
           "format": "decimal"
         },
         {
           "name": "depth",
           "type": "number",
-          "description": "depth of the source, km",
+          "description": "optional: a number to group by (depth of the source, km)",
           "unit": "km",
-          "format": "count"
+          "format": "count",
+          "optional": true
         },
         {
           "name": "date",
           "type": "date",
-          "description": "the day it struck (UTC)"
+          "description": "optional: a date to group by (the day it struck, UTC): quarters within one year, else years",
+          "optional": true
         },
         {
           "name": "tsunami",
           "type": "number",
-          "description": "1 when a tsunami alert flag was set",
+          "description": "optional: 1 when a tsunami alert flag was set (the hint flags words it in the tooltip)",
           "unit": "flag (0 or 1)",
           "format": "count",
-          "fixed": true
+          "fixed": true,
+          "optional": true
         }
       ],
       "tags": [
@@ -6494,7 +6658,8 @@
       "avoidWhen": [
         "readers must compare the sizes exactly (use bars)",
         "the third measure is not a size (use colour or small multiples)",
-        "thousands of items would bury each other"
+        "thousands of items would bury each other",
+        "more than six colour groups (the rest share one grey \"other\")"
       ],
       "fields": [
         {
@@ -6505,7 +6670,7 @@
         {
           "name": "continent",
           "type": "category",
-          "description": "colour group"
+          "description": "colour group: any labels; up to six get their own colour, the rest share one grey \"other\""
         },
         {
           "name": "fertility",
@@ -6524,6 +6689,7 @@
         {
           "name": "population",
           "type": "number",
+          "sign": "non-negative",
           "description": "people; sets the bubble's area",
           "unit": "people",
           "format": "count"
@@ -6562,16 +6728,18 @@
       "avoidWhen": [
         "readers need any value exactly",
         "some features are seen as more important than others (a smile outweighs a face width)",
-        "the topic is too serious for cartoon faces"
+        "the topic is too serious for cartoon faces",
+        "more than three measures (only three become features)"
       ],
       "fields": [
         {
           "name": "country",
           "type": "place",
-          "description": "country"
+          "description": "the item, one face each; its first three number columns (or hints.roles) are the smile, eyes and face width"
         },
         {
           "name": "happiness",
+          "series": true,
           "type": "number",
           "description": "average life evaluation, 0 to 10 (Cantril ladder)",
           "unit": "points (0–10)",
@@ -6579,11 +6747,13 @@
         },
         {
           "name": "happinessYear",
+          "series": true,
           "type": "year",
-          "description": "year of the happiness score"
+          "description": "optional: year of the happiness score (hints.yearOf pairs a measure with its year column)"
         },
         {
           "name": "lifeExpectancy",
+          "series": true,
           "type": "number",
           "description": "life expectancy at birth, years",
           "unit": "years",
@@ -6591,11 +6761,13 @@
         },
         {
           "name": "lifeYear",
+          "series": true,
           "type": "year",
-          "description": "year of the life expectancy"
+          "description": "optional: year of the life expectancy"
         },
         {
           "name": "gdpPerCapita",
+          "series": true,
           "type": "number",
           "description": "GDP per person, international $ at 2021 prices (PPP)",
           "unit": "USD",
@@ -6603,8 +6775,9 @@
         },
         {
           "name": "gdpYear",
+          "series": true,
           "type": "year",
-          "description": "year of GDP per person"
+          "description": "optional: year of GDP per person"
         }
       ],
       "tags": [
@@ -6794,16 +6967,18 @@
       "avoidWhen": [
         "you need to show the shape of one relationship (use a scatter)",
         "the measures are on very few items (r is unstable below about 20)",
-        "readers may read correlation as cause"
+        "readers may read correlation as cause",
+        "more than 15 measures (only the first 15 are drawn)"
       ],
       "fields": [
         {
           "name": "country",
           "type": "category",
-          "description": "the item"
+          "description": "the item, one row each; every other number column is a measure"
         },
         {
           "name": "lifeExp",
+          "series": true,
           "type": "number",
           "description": "life expectancy at birth, years",
           "unit": "years",
@@ -6811,6 +6986,7 @@
         },
         {
           "name": "infantMort",
+          "series": true,
           "type": "number",
           "description": "infant deaths per 1,000 live births",
           "unit": "per 1,000 births",
@@ -6818,6 +6994,7 @@
         },
         {
           "name": "fertility",
+          "series": true,
           "type": "number",
           "description": "births per woman",
           "unit": "births per woman",
@@ -6825,6 +7002,7 @@
         },
         {
           "name": "gdp",
+          "series": true,
           "type": "number",
           "description": "GDP per person, PPP, constant 2021 international $",
           "unit": "USD",
@@ -6832,6 +7010,7 @@
         },
         {
           "name": "internet",
+          "series": true,
           "type": "number",
           "description": "share of people using the internet, %",
           "unit": "%",
@@ -6839,6 +7018,7 @@
         },
         {
           "name": "electricity",
+          "series": true,
           "type": "number",
           "description": "share of people with electricity, %",
           "unit": "%",
@@ -6846,6 +7026,7 @@
         },
         {
           "name": "urban",
+          "series": true,
           "type": "number",
           "description": "share of people living in urban areas, %",
           "unit": "%",
@@ -6853,6 +7034,7 @@
         },
         {
           "name": "forest",
+          "series": true,
           "type": "number",
           "description": "forest area as a share of land, %",
           "unit": "%",
@@ -6897,12 +7079,12 @@
         {
           "name": "sets",
           "type": "category",
-          "description": "the three organisations: EU, NATO, Council of Europe"
+          "description": "the 2 or 3 sets, in colour order (4 or more: use upset-plot)"
         },
         {
           "name": "countries",
           "type": "text",
-          "description": "one row per member country with the sets it belongs to (country, in)"
+          "description": "one row per member with the sets it belongs to (country: its name, in: its sets); whether a set sits inside, overlaps or stays apart from another comes from these"
         }
       ],
       "tags": [
@@ -6946,33 +7128,33 @@
         {
           "name": "body",
           "type": "category",
-          "description": "planet or dwarf planet"
+          "description": "the name under each creature"
         },
         {
           "name": "diameterKm",
           "type": "number",
-          "description": "diameter, km",
+          "description": "diameter, km (body size: the first number, or hints.roles.body)",
           "unit": "km",
           "format": "count"
         },
         {
           "name": "moons",
           "type": "number",
-          "description": "number of known moons",
+          "description": "number of known moons (one hair each: the second number, or hints.roles.hairs)",
           "unit": "moons",
           "format": "count"
         },
         {
           "name": "dayHours",
           "type": "number",
-          "description": "length of a solar day, hours",
+          "description": "length of a solar day, hours (leg length: the third number, or hints.roles.legs)",
           "unit": "hours",
           "format": "decimal"
         },
         {
           "name": "meanTempC",
           "type": "number",
-          "description": "mean temperature, °C",
+          "description": "mean temperature, °C (in the tooltip: the fourth number, or hints.roles.extra)",
           "unit": "°C",
           "format": "decimal"
         },
@@ -6984,9 +7166,15 @@
           "format": "decimal"
         },
         {
+          "name": "group",
+          "type": "category",
+          "description": "optional: the group that colours a creature (else hints.groupOf by name; else one colour)",
+          "optional": true
+        },
+        {
           "name": "rings",
           "type": "category",
-          "description": "whether it has a ring system"
+          "description": "whether it has a ring system (a halo: the first yes/no field, or hints.roles.halo)"
         }
       ],
       "tags": [
@@ -7026,22 +7214,22 @@
         {
           "name": "quakes",
           "type": "text",
-          "description": "one row per quake: [longitude, latitude, magnitude, month index 0 = Dec 2025]"
+          "description": "one row per point: [longitude, latitude, value, time bin], the bin counted from `from` in hints.bin units (months in the example: 0 = Dec 2025); Play steps through the bins. Words from hints: noun/nouns, valueWord, valuePrefix, maxWord"
         },
         {
           "name": "biggest",
           "type": "text",
-          "description": "the five strongest quakes with place, magnitude, date and position"
+          "description": "up to five points to ring and name, with place, value (mag), date and position (the five strongest quakes in the example)"
         },
         {
           "name": "from",
           "type": "date",
-          "description": "start of the window"
+          "description": "start of the window (YYYY-MM-DD); time bin 0 starts here"
         },
         {
           "name": "to",
           "type": "date",
-          "description": "end of the window"
+          "description": "end of the window (YYYY-MM-DD); the bins run to here"
         }
       ],
       "tags": [
@@ -7103,7 +7291,8 @@
         {
           "name": "year",
           "type": "year",
-          "description": "birth year of the cohort"
+          "description": "birth year of the cohort (optional; shown in the tooltip)",
+          "optional": true
         }
       ],
       "tags": [
@@ -7143,12 +7332,18 @@
         {
           "name": "methods",
           "type": "category",
-          "description": "the discovery methods, in colour order"
+          "description": "the groups, in colour order (any names; past six share the resting colour)"
+        },
+        {
+          "name": "cols",
+          "type": "text",
+          "description": "optional: the row columns' names; the x and y names title the axes when hints.xTitle and yTitle are absent",
+          "optional": true
         },
         {
           "name": "rows",
           "type": "text",
-          "description": "one planet per row: [name, method index, orbital period in days, mass in Earth masses, discovery year]"
+          "description": "one point per row: [name, group index, x value (log scale, above zero), y value (log scale, above zero), optional year]; in the example a planet: orbital period in days, mass in Earth masses, discovery year"
         }
       ],
       "tags": [
@@ -7196,6 +7391,7 @@
         {
           "name": "au",
           "type": "number",
+          "sign": "non-negative",
           "description": "orbit's semi-major axis, astronomical units; sets the ring",
           "unit": "AU",
           "format": "decimal",
@@ -7204,6 +7400,7 @@
         {
           "name": "radius",
           "type": "number",
+          "sign": "non-negative",
           "description": "planet radius, Earth radii; sets the dot",
           "unit": "Earth radii",
           "format": "decimal",
@@ -7212,6 +7409,7 @@
         {
           "name": "days",
           "type": "number",
+          "sign": "non-negative",
           "description": "orbital period, Earth days; sets the speed",
           "unit": "days",
           "format": "decimal",
@@ -7220,6 +7418,7 @@
         {
           "name": "insolation",
           "type": "number",
+          "sign": "non-negative",
           "description": "starlight received, relative to Earth; sets the colour",
           "unit": "× Earth",
           "format": "decimal",
@@ -7260,16 +7459,23 @@
       "avoidWhen": [
         "readers need exact values (use a table)",
         "the order of the axes would change the story and you cannot justify one",
-        "thousands of items with no brushing (lines turn to mud)"
+        "thousands of items with no brushing (lines turn to mud)",
+        "more than 12 measures (only the first 12 are drawn) or more than six groups (the rest share one grey)"
       ],
       "fields": [
         {
           "name": "body",
           "type": "category",
-          "description": "the planet or dwarf planet"
+          "description": "the item, one line each (a planet in the example); every number column is an axis (2 to 12)"
+        },
+        {
+          "name": "group",
+          "type": "category",
+          "description": "optional: the item's group, for colour and the legend (else hints.groupOf names it)"
         },
         {
           "name": "distance",
+          "series": true,
           "type": "number",
           "description": "mean distance from the Sun, million km",
           "unit": "million km",
@@ -7277,6 +7483,7 @@
         },
         {
           "name": "diameter",
+          "series": true,
           "type": "number",
           "description": "equatorial diameter, km",
           "unit": "km",
@@ -7284,6 +7491,7 @@
         },
         {
           "name": "mass",
+          "series": true,
           "type": "number",
           "description": "mass, 10^24 kg",
           "unit": "× 10²⁴ kg",
@@ -7291,6 +7499,7 @@
         },
         {
           "name": "density",
+          "series": true,
           "type": "number",
           "description": "mean density, kg/m3",
           "unit": "kg/m³",
@@ -7298,6 +7507,7 @@
         },
         {
           "name": "gravity",
+          "series": true,
           "type": "number",
           "description": "surface gravity, m/s2",
           "unit": "m/s²",
@@ -7305,6 +7515,7 @@
         },
         {
           "name": "dayHours",
+          "series": true,
           "type": "number",
           "description": "length of a day (sunrise to sunrise), hours",
           "unit": "hours",
@@ -7312,6 +7523,7 @@
         },
         {
           "name": "yearDays",
+          "series": true,
           "type": "number",
           "description": "orbital period, Earth days",
           "unit": "days",
@@ -7319,6 +7531,7 @@
         },
         {
           "name": "temp",
+          "series": true,
           "type": "number",
           "description": "mean temperature, °C",
           "unit": "°C",
@@ -7326,6 +7539,7 @@
         },
         {
           "name": "moons",
+          "series": true,
           "type": "number",
           "description": "number of known moons",
           "unit": "moons",
@@ -7420,13 +7634,14 @@
       "avoidWhen": [
         "readers must compare values exactly (use grouped bars)",
         "the measures have different units or scales",
-        "more than six items (the shapes pile up)"
+        "more than six items (the shapes pile up; past six they share one grey)",
+        "more than 8 measures (only the first 8 are drawn)"
       ],
       "fields": [
         {
           "name": "country",
           "type": "category",
-          "description": "the item; 'World' is drawn dashed as a reference"
+          "description": "the item; the row named in hints.reference, if present, is drawn dashed as a yardstick; every number column but year is a spoke (5 to 8, one unit)"
         },
         {
           "name": "year",
@@ -7435,6 +7650,7 @@
         },
         {
           "name": "coal",
+          "series": true,
           "type": "number",
           "description": "share of electricity from coal, %",
           "unit": "%",
@@ -7442,6 +7658,7 @@
         },
         {
           "name": "gas",
+          "series": true,
           "type": "number",
           "description": "share from gas, %",
           "unit": "%",
@@ -7449,6 +7666,7 @@
         },
         {
           "name": "oil",
+          "series": true,
           "type": "number",
           "description": "share from oil, %",
           "unit": "%",
@@ -7456,6 +7674,7 @@
         },
         {
           "name": "nuclear",
+          "series": true,
           "type": "number",
           "description": "share from nuclear, %",
           "unit": "%",
@@ -7463,6 +7682,7 @@
         },
         {
           "name": "hydro",
+          "series": true,
           "type": "number",
           "description": "share from hydropower, %",
           "unit": "%",
@@ -7470,6 +7690,7 @@
         },
         {
           "name": "wind",
+          "series": true,
           "type": "number",
           "description": "share from wind, %",
           "unit": "%",
@@ -7477,6 +7698,7 @@
         },
         {
           "name": "solar",
+          "series": true,
           "type": "number",
           "description": "share from solar, %",
           "unit": "%",
@@ -7516,7 +7738,8 @@
       "avoidWhen": [
         "one of the measures is a category (use bars or a strip)",
         "only a handful of items (use a labelled scatter or a dot plot)",
-        "the items are points in time (use a connected scatter or a line)"
+        "the items are points in time (use a connected scatter or a line)",
+        "more than six colour groups (the rest share one grey \"other\")"
       ],
       "fields": [
         {
@@ -7527,11 +7750,12 @@
         {
           "name": "continent",
           "type": "category",
-          "description": "colour group (Our World in Data continents)"
+          "description": "colour group: any labels; up to six get their own colour, the rest share one grey \"other\""
         },
         {
           "name": "gdp",
           "type": "number",
+          "sign": "positive",
           "description": "GDP per person, international $ at 2021 prices (PPP)",
           "unit": "USD",
           "format": "currency"
@@ -7539,6 +7763,7 @@
         {
           "name": "co2",
           "type": "number",
+          "sign": "positive",
           "description": "fossil and industry CO2 emissions per person, tonnes",
           "unit": "tonnes",
           "format": "count"
@@ -7575,7 +7800,7 @@
         "you want to follow one item across all pairs"
       ],
       "avoidWhen": [
-        "more than about 6 measures (use a correlation heatmap first)",
+        "more than about 6 measures (only the first 6 are drawn; use a correlation heatmap first)",
         "readers need one clear message (pick the one scatter that carries it)",
         "small screens with thousands of items"
       ],
@@ -7583,10 +7808,11 @@
         {
           "name": "country",
           "type": "category",
-          "description": "the item"
+          "description": "the item, one row each; every other number column is a measure (2 to 6)"
         },
         {
           "name": "gdp",
+          "series": true,
           "type": "number",
           "description": "GDP per person, PPP, constant 2021 international $",
           "unit": "USD",
@@ -7594,6 +7820,7 @@
         },
         {
           "name": "electricity",
+          "series": true,
           "type": "number",
           "description": "share of people with electricity, %",
           "unit": "%",
@@ -7601,6 +7828,7 @@
         },
         {
           "name": "internet",
+          "series": true,
           "type": "number",
           "description": "share of people using the internet, %",
           "unit": "%",
@@ -7608,6 +7836,7 @@
         },
         {
           "name": "lifeExp",
+          "series": true,
           "type": "number",
           "description": "life expectancy at birth, years",
           "unit": "years",
@@ -7615,6 +7844,7 @@
         },
         {
           "name": "fertility",
+          "series": true,
           "type": "number",
           "description": "births per woman",
           "unit": "births per woman",
@@ -7665,7 +7895,7 @@
         {
           "name": "continent",
           "type": "category",
-          "description": "Our World in Data continent"
+          "description": "a group (kept with the data; not drawn)"
         },
         {
           "name": "gdp",
@@ -7722,6 +7952,7 @@
         {
           "name": "total",
           "type": "number",
+          "sign": "non-negative",
           "description": "confirmed planets in the archive",
           "unit": "planets",
           "format": "count"
@@ -7729,12 +7960,12 @@
         {
           "name": "sets",
           "type": "text",
-          "description": "each method with how many planets it has detected (name, size)"
+          "description": "each set with its size (name, size); the six largest get rows, the rest fold into one row named by hints.other"
         },
         {
           "name": "combos",
           "type": "text",
-          "description": "each exact combination of methods with its planet count (sets, count)"
+          "description": "each exact combination of sets with its count (sets, count)"
         }
       ],
       "tags": [
@@ -7776,26 +8007,28 @@
         {
           "name": "year",
           "type": "year",
-          "description": "the year the rates come from"
+          "optional": true,
+          "description": "optional: the year the rates come from"
         },
         {
           "name": "births",
           "type": "number",
-          "description": "babies born in the world that year",
+          "description": "what comes in over the year (babies born in the world in the example); the first counter, named hints.in",
           "unit": "people",
           "format": "count"
         },
         {
           "name": "deaths",
           "type": "number",
-          "description": "deaths in the world that year",
+          "description": "what goes out over the year (deaths in the world in the example); the second counter, named hints.out, and the third is in minus out, named hints.net",
           "unit": "people",
           "format": "count"
         },
         {
           "name": "history",
           "type": "number",
-          "description": "births and deaths by decade since 1950, for the small chart",
+          "optional": true,
+          "description": "optional: the same two totals in earlier years (rows of year and the two keys), for the small chart (hints.history titles it, hints.names labels its lines)",
           "unit": "people",
           "format": "count"
         }
@@ -7845,7 +8078,7 @@
         {
           "name": "unit",
           "type": "category",
-          "description": "what is counted"
+          "description": "what is counted (plural); charges, miles, pounds, gallons, trees, barrels and home-years have their own pictogram, any other unit a plain counter (or map it with hints.icons)"
         },
         {
           "name": "tonnesEach",
@@ -8022,12 +8255,12 @@
         {
           "name": "system",
           "type": "category",
-          "description": "the AI system"
+          "description": "the item on each bar"
         },
         {
           "name": "date",
           "type": "date",
-          "description": "publication date"
+          "description": "the date or year; sets the colour era (hints.eras when all fall inside the data, else about three even steps) when there is no group"
         },
         {
           "name": "flop",
@@ -8035,6 +8268,12 @@
           "description": "training compute, FLOP",
           "unit": "FLOP",
           "format": "compact"
+        },
+        {
+          "name": "group",
+          "type": "category",
+          "description": "optional colour group, in the data's order (up to six; the rest are 'other')",
+          "optional": true
         }
       ],
       "tags": [
@@ -8085,6 +8324,7 @@
         },
         {
           "name": "rows.China",
+          "series": true,
           "type": "number",
           "description": "electric cars on the road in China",
           "unit": "cars",
@@ -8092,6 +8332,7 @@
         },
         {
           "name": "rows.Europe",
+          "series": true,
           "type": "number",
           "description": "in Europe",
           "unit": "cars",
@@ -8099,6 +8340,7 @@
         },
         {
           "name": "rows.United States",
+          "series": true,
           "type": "number",
           "description": "in the United States",
           "unit": "cars",
@@ -8106,6 +8348,7 @@
         },
         {
           "name": "rows.Rest of the world",
+          "series": true,
           "type": "number",
           "description": "the world total minus the three",
           "unit": "cars",
@@ -8163,6 +8406,7 @@
         {
           "name": "km3",
           "type": "number",
+          "sign": "non-negative",
           "description": "volume, cubic kilometres; sets the ball's size",
           "unit": "km³",
           "format": "count"
@@ -8217,6 +8461,7 @@
         },
         {
           "name": "km",
+          "sign": "non-negative",
           "type": "number",
           "description": "equatorial diameter, km",
           "unit": "km",
@@ -8224,6 +8469,7 @@
         },
         {
           "name": "mass",
+          "sign": "non-negative",
           "type": "number",
           "description": "mass, 10^24 kg",
           "unit": "× 10²⁴ kg",
@@ -8262,21 +8508,28 @@
       ],
       "avoidWhen": [
         "close values (use bars)",
-        "more than about 10 items",
+        "more than about 10 items (past 12 the smallest fold into Other)",
         "parts must sum visibly to a whole (use a treemap or waffle)"
       ],
       "fields": [
         {
           "name": "source",
           "type": "category",
-          "description": "energy source"
+          "description": "the item each square stands for"
         },
         {
           "name": "twh",
+          "sign": "non-negative",
           "type": "number",
           "description": "primary energy, TWh",
           "unit": "TWh",
           "format": "count"
+        },
+        {
+          "name": "group",
+          "type": "category",
+          "description": "optional: the group that colours a square (else hints.groupOf by name; the first group heads the headline and is drawn light)",
+          "optional": true
         }
       ],
       "tags": [
@@ -8423,7 +8676,7 @@
       "summary": "Use size silhouettes to compare physical sizes directly: draw each object to the same scale, side by side on one ground line.",
       "useWhen": [
         "physical objects whose size people can picture",
-        "2 to 10 items where the shape helps recognition",
+        "2 to 10 items where the shape helps recognition; the outline is the hint shape: tower (setbacks, a spire, floor lines), box or column",
         "the gap between the biggest and the rest is the story"
       ],
       "avoidWhen": [
@@ -8435,44 +8688,50 @@
         {
           "name": "rank",
           "type": "number",
-          "description": "rank by height",
+          "description": "optional: rank by height (the rows' order is used)",
           "unit": "rank",
           "format": "count",
-          "fixed": true
+          "fixed": true,
+          "optional": true
         },
         {
           "name": "building",
           "type": "category",
-          "description": "the building"
+          "description": "each object's label (the building)"
         },
         {
           "name": "metres",
           "type": "number",
-          "description": "architectural height, metres; sets the tower's height",
+          "sign": "non-negative",
+          "description": "architectural height, metres; sets the outline's height",
           "unit": "m",
           "format": "count"
         },
         {
           "name": "floors",
           "type": "number",
-          "description": "floors above ground",
+          "description": "optional: floors above ground; draws a faint line every fifth floor",
           "unit": "floors",
-          "format": "count"
+          "format": "count",
+          "optional": true
         },
         {
           "name": "city",
           "type": "place",
-          "description": "the city"
+          "description": "optional: a note under the label (the city)",
+          "optional": true
         },
         {
           "name": "country",
           "type": "place",
-          "description": "the country"
+          "description": "optional: shown in the tooltip (the country)",
+          "optional": true
         },
         {
           "name": "year",
           "type": "year",
-          "description": "the year completed"
+          "description": "optional: a year under the label (the year completed; the hint yearWord goes before it in the tooltip)",
+          "optional": true
         }
       ],
       "tags": [
@@ -8619,7 +8878,8 @@
       "avoidWhen": [
         "thousands of items (use a histogram or density)",
         "exact comparison of two items (use bars)",
-        "the items have no identity worth hovering"
+        "the items have no identity worth hovering",
+        "more than six colour groups (the rest share one grey \"other\")"
       ],
       "fields": [
         {
@@ -8635,11 +8895,12 @@
         {
           "name": "rows[].continent",
           "type": "category",
-          "description": "its continent, sets the colour"
+          "description": "its group, sets the colour: any labels; up to six get their own colour, the rest share one grey \"other\""
         },
         {
           "name": "rows[].tonnes",
           "type": "number",
+          "sign": "positive",
           "description": "CO₂ emissions per person, tonnes",
           "unit": "tonnes",
           "format": "count"
@@ -8678,7 +8939,8 @@
       "avoidWhen": [
         "a general audience new to quartiles (use a strip plot)",
         "the distribution has two peaks (a box hides them; use a violin)",
-        "a group has fewer than about 8 values"
+        "a group has fewer than about 8 values",
+        "more than 12 groups (the smallest fold into Other)"
       ],
       "fields": [
         {
@@ -8694,7 +8956,7 @@
         {
           "name": "rows[].continent",
           "type": "category",
-          "description": "the group"
+          "description": "the group: any labels, one box each; 3 to 12 groups, the smallest fold into Other past 12"
         },
         {
           "name": "rows[].share",
@@ -8864,18 +9126,19 @@
       "avoidWhen": [
         "thousands of items (use a histogram)",
         "values need precise positions (dots snap to bins)",
-        "groups should be compared side by side (use a strip plot)"
+        "groups should be compared side by side (use a strip plot)",
+        "more than six eras (later ones join the sixth)"
       ],
       "fields": [
         {
           "name": "name",
           "type": "text",
-          "description": "the laureate"
+          "description": "the item (a person or thing)"
         },
         {
           "name": "year",
           "type": "year",
-          "description": "the award year"
+          "description": "the year, which sets the era colour (hints.eras when all fall inside the data, else about three even steps)"
         },
         {
           "name": "age",
@@ -9007,12 +9270,12 @@
         {
           "name": "observer",
           "type": "text",
-          "description": "the team or instrument"
+          "description": "the team or instrument; up to two rows named in hints.references get shaded reference bands"
         },
         {
           "name": "group",
           "type": "category",
-          "description": "the kind of method, sets the colour"
+          "description": "the kind of method, sets the colour (up to 6 coloured, the rest grey; hints.groups sets the order)"
         }
       ],
       "tags": [
@@ -9290,18 +9553,18 @@
       "avoidWhen": [
         "print or a static image (use quantile dots or a gradient interval)",
         "readers need exact intervals",
-        "more than about four quantities at once"
+        "more than about four quantities at once (past six, only the first six lanes are drawn)"
       ],
       "fields": [
         {
           "name": "city",
           "type": "place",
-          "description": "the city"
+          "description": "the city; one lane each, in the data's order (up to six); the counter compares meta.hints.pair, else the first two"
         },
         {
           "name": "date",
           "type": "date",
-          "description": "the July day"
+          "description": "the day (July in the example); only days with a value for every city are drawn"
         },
         {
           "name": "tmax",
@@ -9360,11 +9623,12 @@
         {
           "name": "rows[].code",
           "type": "id",
-          "description": "ISO 3166 alpha-3 code"
+          "description": "a short code for the item (ISO 3166 alpha-3 for countries); callouts and short names may use it"
         },
         {
           "name": "rows[].gdp",
           "type": "number",
+          "sign": "positive",
           "description": "GDP per person, PPP, current international $",
           "unit": "USD",
           "format": "currency"
@@ -9461,7 +9725,8 @@
       "avoidWhen": [
         "thousands of values per group (the rain becomes fog)",
         "small screens with many groups",
-        "readers only need the medians (use a dot plot)"
+        "readers only need the medians (use a dot plot)",
+        "more than 8 groups (the smallest fold into Other)"
       ],
       "fields": [
         {
@@ -9477,7 +9742,7 @@
         {
           "name": "rows[].continent",
           "type": "category",
-          "description": "the group"
+          "description": "the group: any labels, one row each; 2 to 8 groups, the smallest fold into Other past 8"
         },
         {
           "name": "rows[].years",
@@ -9520,18 +9785,19 @@
       "avoidWhen": [
         "groups are unordered categories (use a violin)",
         "fewer than about 4 groups (use overlaid densities)",
-        "readers need to read exact values"
+        "readers need to read exact values",
+        "more than about 30 groups (the chart grows tall)"
       ],
       "fields": [
         {
           "name": "year",
           "type": "year",
-          "description": "the year"
+          "description": "the year; grouped into hints.bin-wide bins (decades by default) unless hints.groupBy names another ordered field"
         },
         {
           "name": "month",
           "type": "number",
-          "description": "the month, 1 to 12",
+          "description": "the month, 1 to 12 (a group of its own with hints.groupBy = month)",
           "unit": "month",
           "format": "count",
           "fixed": true
@@ -9577,7 +9843,8 @@
       "avoidWhen": [
         "hundreds of values per group (use a violin or box plot)",
         "the vertical jitter could be read as data",
-        "only the averages matter (use bars)"
+        "only the averages matter (use bars)",
+        "more than 8 groups (the smallest fold into Other)"
       ],
       "fields": [
         {
@@ -9593,7 +9860,7 @@
         {
           "name": "rows[].continent",
           "type": "category",
-          "description": "the group"
+          "description": "the group: any labels, one row each; 2 to 8 groups, the smallest fold into Other past 8"
         },
         {
           "name": "rows[].share",
@@ -9637,7 +9904,8 @@
       "avoidWhen": [
         "groups with fewer than about 20 values (use a strip plot)",
         "readers need exact quartiles (use a box plot)",
-        "one group only (use a histogram or density)"
+        "one group only (use a histogram or density)",
+        "more than 8 groups (the smallest fold into Other)"
       ],
       "fields": [
         {
@@ -9648,7 +9916,7 @@
         {
           "name": "category",
           "type": "category",
-          "description": "the prize"
+          "description": "the group (here the prize): any labels, one violin each; 2 to 8 groups, the smallest fold into Other past 8"
         },
         {
           "name": "year",
@@ -9927,24 +10195,28 @@
       "avoidWhen": [
         "you care about words, not letters (use word frequency)",
         "there is no reference to compare with and the order means nothing",
+        "more than 4 texts (only the first ones and the reference are drawn; the key says how many are left out)",
+        "more than about 30 symbols (past 32 the least common fold into one \"…\" bar)",
         "the text is very short (shares are noisy)"
       ],
       "fields": [
         {
           "name": "books[].title",
           "type": "category",
-          "description": "the novel"
+          "description": "the text: 1 to 4 of them, side by side; the last is the reference (or the one titled hints.reference), and with one there is no comparison"
         },
         {
           "name": "books[].counts",
+          "series": true,
           "type": "number",
-          "description": "times each letter a to z appears (accents removed, case ignored)",
+          "description": "times each letter or symbol appears; its keys, in order, are the alphabet (a to z here, accents removed, case ignored)",
           "unit": "letters",
           "format": "count"
         },
         {
           "name": "books[].letters",
           "type": "number",
+          "sign": "non-negative",
           "description": "all letters counted",
           "unit": "letters",
           "format": "count"
@@ -9952,6 +10224,7 @@
         {
           "name": "books[].words",
           "type": "number",
+          "sign": "non-negative",
           "description": "words counted",
           "unit": "words",
           "format": "count"
@@ -9995,22 +10268,22 @@
         {
           "name": "id",
           "type": "id",
-          "description": "Project Gutenberg eBook number"
+          "description": "an id for each text"
         },
         {
           "name": "title",
           "type": "text",
-          "description": "the book"
+          "description": "where the text is from (book, product, respondent)"
         },
         {
           "name": "author",
           "type": "text",
-          "description": "the author, surname first"
+          "description": "who wrote or said it (\"Surname, First\" is shown as First Surname)"
         },
         {
           "name": "authorBorn",
           "type": "year",
-          "description": "the author's birth year, sets the colour"
+          "description": "a year that sets the colour era (hints.eras when all fall inside the data, else about three even steps) when there is no group"
         },
         {
           "name": "downloads",
@@ -10022,7 +10295,13 @@
         {
           "name": "line",
           "type": "text",
-          "description": "the novel's first sentence, from its text (long ones cut with …)"
+          "description": "the quote itself (long ones cut with …)"
+        },
+        {
+          "name": "group",
+          "type": "category",
+          "description": "optional colour group, in the data's order (up to six; the rest are 'other')",
+          "optional": true
         }
       ],
       "tags": [
@@ -10064,7 +10343,7 @@
         {
           "name": "chapters",
           "type": "category",
-          "description": "the chapter titles, in order"
+          "description": "the chapter titles, in order; numbered with Roman numerals, and named in tooltips with hints.part, else \"Part\""
         },
         {
           "name": "columns",
@@ -10074,7 +10353,7 @@
         {
           "name": "sentences[][0] chapter",
           "type": "id",
-          "description": "the chapter it is in"
+          "description": "the chapter it is in (0 is the first)"
         },
         {
           "name": "sentences[][1] words",
@@ -10127,7 +10406,7 @@
         {
           "name": "staves",
           "type": "category",
-          "description": "the five parts of the book"
+          "description": "the parts of the text, in order (staves, chapters, acts); headed with hints.part, else \"Part\", and a Roman numeral"
         },
         {
           "name": "columns",
@@ -10137,7 +10416,7 @@
         {
           "name": "sentences[][0] stave",
           "type": "id",
-          "description": "which stave the sentence is in"
+          "description": "which part the sentence is in (0 is the first)"
         },
         {
           "name": "sentences[][1] score",
@@ -10188,19 +10467,20 @@
       "summary": "Use a text timeline to place words or phrases along time, so the language of each period can be read in order.",
       "useWhen": [
         "the data is short text with a date (headlines, slogans, firsts, words of the year)",
-        "a few parallel sources over 5 to 30 periods",
+        "1 to 5 parallel sources (columns) over 5 to 30 periods",
         "the shift in themes is the story"
       ],
       "avoidWhen": [
         "the texts are longer than a few words (use a list or quote wall)",
         "irregular, dense dates (use a timeline with a time axis)",
-        "a number per period matters more than the words (use a line)"
+        "a number per period matters more than the words (use a line)",
+        "more than 5 sources (only the first 5 columns are drawn)"
       ],
       "fields": [
         {
           "name": "dictionary",
           "type": "category",
-          "description": "the dictionary that chose the word"
+          "description": "the source, one column each in the data's order (the example: the dictionary that chose the word); up to 5"
         },
         {
           "name": "year",
@@ -10210,7 +10490,12 @@
         {
           "name": "phrase",
           "type": "text",
-          "description": "the word or phrase"
+          "description": "the word or phrase; empty means none chosen that year"
+        },
+        {
+          "name": "theme",
+          "type": "category",
+          "description": "optional: what the phrase is about, which colours its pill (the legend lists these in the data's order; past six they share one 'other' colour); without it the example's own word-to-theme grouping is used"
         }
       ],
       "tags": [
@@ -10252,6 +10537,7 @@
         {
           "name": "totalWords",
           "type": "number",
+          "sign": "non-negative",
           "description": "words in the text",
           "unit": "words",
           "format": "count"
@@ -10264,6 +10550,7 @@
         {
           "name": "rows[].count",
           "type": "number",
+          "sign": "non-negative",
           "description": "times it appears",
           "unit": "times",
           "format": "count"
@@ -10271,14 +10558,17 @@
         {
           "name": "names[].word",
           "type": "text",
-          "description": "a name the narrator uses for the creature"
+          "description": "optional: a second list of chosen words, drawn on the same scale (its heading is the hint namesHead)",
+          "optional": true
         },
         {
           "name": "names[].count",
           "type": "number",
+          "sign": "non-negative",
           "description": "times it appears",
           "unit": "times",
-          "format": "count"
+          "format": "count",
+          "optional": true
         }
       ],
       "tags": [
@@ -10433,6 +10723,7 @@
         {
           "name": "cost",
           "type": "number",
+          "sign": "positive",
           "description": "module price, US dollars per watt, 2024 prices",
           "unit": "USD per watt",
           "format": "decimal"
@@ -10483,6 +10774,7 @@
         {
           "name": "gw",
           "type": "number",
+          "sign": "non-negative",
           "description": "cumulative installed solar capacity, gigawatts",
           "unit": "GW",
           "format": "count"
@@ -10532,12 +10824,13 @@
         {
           "name": "countries[].name",
           "type": "category",
-          "description": "every country that was ever in the top ten"
+          "description": "every item that was ever in the top ten (2 or more; the top ten of each year are drawn)"
         },
         {
           "name": "countries[].mt",
           "type": "number",
-          "description": "CO₂ emissions, million tonnes, one per year",
+          "sign": "non-negative",
+          "description": "CO₂ emissions, million tonnes, one per year (the value each bar shows)",
           "unit": "million tonnes",
           "format": "count"
         }
@@ -10658,26 +10951,28 @@
         {
           "name": "start",
           "type": "date",
-          "description": "the first day; points count days from here"
+          "description": "when the points start, at any grain: a year, month, day (as in the example) or ISO date-time; points count steps from here"
         },
         {
           "name": "record.low.extent",
+          "optional": true,
           "type": "number",
-          "description": "the record low and high in the full daily data, with their dates",
+          "description": "optional: the record low (with record.low.date) from fuller data than the points, marked and offered as a preset; without it the lowest point is marked",
           "unit": "million km²",
           "format": "decimal"
         },
         {
           "name": "record.high.extent",
+          "optional": true,
           "type": "number",
-          "description": "the record high in the full daily data",
+          "description": "optional: the record high, which only widens the value axis",
           "unit": "million km²",
           "format": "decimal"
         },
         {
           "name": "points[][0]",
           "type": "number",
-          "description": "days since start",
+          "description": "steps since start: days in the example, or the unit in hints.step (second, minute, hour, day, week, month, year)",
           "unit": "days",
           "format": "count",
           "fixed": true
@@ -10685,7 +10980,7 @@
         {
           "name": "points[][1]",
           "type": "number",
-          "description": "pairs of [days since start, extent in million km²], every other day",
+          "description": "pairs of [steps since start, value] (sea ice extent in million km², every other day, in the example)",
           "unit": "million km²",
           "format": "decimal"
         }
@@ -10734,7 +11029,7 @@
         {
           "name": "countries[].name",
           "type": "category",
-          "description": "the country"
+          "description": "the item being ranked (5 to 12)"
         },
         {
           "name": "countries[].gdp",
@@ -10776,32 +11071,36 @@
       "avoidWhen": [
         "you need the trend more than the days (use a line)",
         "fewer than a few weeks of data",
+        "more than three years of days (only the latest 36 months show)",
         "exact values matter (shade is approximate)"
       ],
       "fields": [
         {
           "name": "date",
           "type": "date",
-          "description": "the day (UTC)"
+          "description": "the day (YYYY-MM-DD, UTC); any range of days, laid out month by month under each year (up to 36 months; longer data shows the latest 36). Missing days stay blank"
         },
         {
           "name": "count",
           "type": "number",
-          "description": "earthquakes of magnitude 4.5 or more that day",
+          "sign": "non-negative",
+          "description": "the day's value, which sets its shade (earthquakes of magnitude 4.5 or more in the example)",
           "unit": "earthquakes",
           "format": "count"
         },
         {
           "name": "maxMag",
+          "optional": true,
           "type": "number",
-          "description": "the strongest magnitude that day",
+          "description": "optional: the day's top value, shown in its tooltip after hints.maxWord (the strongest magnitude that day in the example)",
           "unit": "magnitude",
           "format": "decimal"
         },
         {
           "name": "place",
+          "optional": true,
           "type": "place",
-          "description": "where the strongest quake that day struck"
+          "description": "optional: what or where the top value was, shown in the tooltip and under the busiest day (where the strongest quake struck in the example)"
         }
       ],
       "tags": [
@@ -10894,7 +11193,7 @@
         {
           "name": "ppm",
           "type": "number",
-          "description": "twelve monthly mean CO₂ mole fractions, ppm, January to December",
+          "description": "one value per period of the cycle, in order, ppm (twelve monthly means, January to December, in the example; any count works, named by hints.periods, else month initials for twelve, else 1 to N)",
           "unit": "ppm",
           "format": "decimal"
         }
@@ -10936,12 +11235,12 @@
         {
           "name": "[month][].year",
           "type": "year",
-          "description": "one list per month, January first; the year"
+          "description": "one list per period of the cycle, in order (twelve months, January first, in the example), or an object keyed by period name; the year. Periods are named by their keys, else hints.periods, else month names for twelve, else 1 to N"
         },
         {
           "name": "[month][].extent",
           "type": "number",
-          "description": "monthly mean Arctic sea ice extent, million km²",
+          "description": "the value for that period and year (monthly mean Arctic sea ice extent, million km², in the example)",
           "unit": "million km²",
           "format": "decimal"
         }
@@ -10990,7 +11289,8 @@
         {
           "name": "years[].months",
           "type": "number",
-          "description": "twelve monthly mean total sunspot numbers, January to December",
+          "sign": "non-negative",
+          "description": "one value per period of the year, in order, one stitch each (twelve monthly mean total sunspot numbers, January to December, in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N)",
           "unit": "sunspots",
           "format": "decimal"
         }
@@ -11038,7 +11338,7 @@
         {
           "name": "months",
           "type": "number",
-          "description": "the 12 monthly anomalies, January to December, °C against 1951 to 1980",
+          "description": "one value per period, in order, one weft thread each (the 12 monthly anomalies, January to December, °C against 1951 to 1980, in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N)",
           "unit": "°C",
           "format": "decimal"
         }
@@ -11080,19 +11380,19 @@
         {
           "name": "date",
           "type": "date",
-          "description": "the day of the earthquake (UTC)"
+          "description": "when the event happened: a year, month, day (the day of the earthquake in the example) or an ISO date-time, UTC unless it says otherwise; the axis and the longest-gap note pick years, days or hours from the span"
         },
         {
           "name": "mag",
           "type": "number",
-          "description": "moment magnitude",
+          "description": "the value that sizes each dot (moment magnitude in the example)",
           "unit": "magnitude",
           "format": "decimal"
         },
         {
           "name": "place",
           "type": "place",
-          "description": "the USGS name for the location"
+          "description": "the label next to each event (the USGS name for the location in the example)"
         },
         {
           "name": "lat",
@@ -11194,6 +11494,7 @@
       ],
       "avoidWhen": [
         "items are single moments (use an event timeline)",
+        "more than six kinds of item (the rest share one colour)",
         "hundreds of items (aggregate them)",
         "only the totals matter (use bars)"
       ],
@@ -11201,29 +11502,29 @@
         {
           "name": "episodes[].type",
           "type": "category",
-          "description": "El Niño or La Niña"
+          "description": "the kind of item, which sets its colour (El Niño or La Niña in the example); kinds in order of first appearance, up to six, the rest share one 'other' colour. meta.hints.<kind> adds a word to its key"
         },
         {
           "name": "episodes[].start",
           "type": "date",
-          "description": "first month of the episode (centre month of the first season)"
+          "description": "when the item starts: a year, a month (YYYY-MM, as in the example: the centre month of the first season), a day or an ISO date-time"
         },
         {
           "name": "episodes[].end",
           "type": "date",
-          "description": "last month of the episode"
+          "description": "when the item ends, at any grain: a year, month or day counts through its end; a date-time is the exact end"
         },
         {
           "name": "episodes[].seasons",
           "type": "number",
-          "description": "overlapping three-month seasons in the episode",
+          "description": "a count shown for each item (overlapping three-month seasons in the example)",
           "unit": "seasons",
           "format": "count"
         },
         {
           "name": "episodes[].peak",
           "type": "number",
-          "description": "the strongest Oceanic Niño Index value, °C",
+          "description": "the item's peak value, which sets its shade (the strongest Oceanic Niño Index value, °C, in the example); a + sign shows only when values run both sides of zero",
           "unit": "°C",
           "format": "decimal"
         },
@@ -11235,7 +11536,7 @@
         {
           "name": "last",
           "type": "date",
-          "description": "the latest month in the data"
+          "description": "the latest date in the data, at any grain (the end of the timeline); without it the latest end is used"
         }
       ],
       "tags": [
@@ -11690,28 +11991,33 @@
       "avoidWhen": [
         "readers need exact comparisons between hours (use bars)",
         "the data has no daily cycle",
-        "many series to compare"
+        "many series to compare (it draws the first two number keys)",
+        "more than about 36 periods (wedges get thin)"
       ],
       "fields": [
         {
           "name": "hour",
           "type": "number",
-          "description": "hour of the day, UTC (0 to 23)",
+          "description": "the period's place in the cycle; rows run round the clock in order, one wedge each. 24 rows numbered 0 to 23 read as hours (UTC in the example, hints.zone); other cycles are labelled from hints.periods or this value",
           "unit": "hour (UTC)",
           "format": "count",
           "fixed": true
         },
         {
           "name": "weekday",
+          "series": true,
           "type": "number",
-          "description": "average page views in that hour on Monday to Friday",
+          "sign": "non-negative",
+          "description": "the first number key: the bars (average page views in that hour on Monday to Friday in the example); its name from hints.names, else the key",
           "unit": "page views",
           "format": "count"
         },
         {
           "name": "weekend",
+          "series": true,
           "type": "number",
-          "description": "average page views in that hour on Saturday and Sunday",
+          "sign": "non-negative",
+          "description": "optional second number key: the line (average page views on Saturday and Sunday in the example)",
           "unit": "page views",
           "format": "count"
         }
@@ -11759,6 +12065,7 @@
         {
           "name": "objects",
           "type": "number",
+          "sign": "non-negative",
           "description": "objects launched into Earth orbit or beyond that year",
           "unit": "objects",
           "format": "count"
@@ -11912,7 +12219,7 @@
         {
           "name": "months",
           "type": "number",
-          "description": "one list per year of twelve monthly means, ppm (null where not yet measured); the chart computes each month's distance from its centred 12-month average",
+          "description": "one list per year (one ring) of values per period, in order, ppm (twelve monthly means in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N; null where not yet measured); the chart computes each period's distance from its centred one-cycle average",
           "unit": "ppm",
           "format": "decimal"
         }
@@ -11956,17 +12263,18 @@
         {
           "name": "cycle",
           "type": "id",
-          "description": "the solar cycle number"
+          "description": "the cycle's name or number, after hints.cycleWord (the solar cycle number in the example: \"Cycle 20\")"
         },
         {
           "name": "start",
           "type": "date",
-          "description": "the month the cycle began (the sunspot minimum)"
+          "description": "when the cycle began, at any grain: a year, month (YYYY-MM, the sunspot minimum in the example), day or ISO date-time; its grain is the step between values unless hints.step names one (year, month, day, hour, minute)"
         },
         {
           "name": "months",
           "type": "number",
-          "description": "the monthly mean total sunspot number for each month of the cycle",
+          "sign": "non-negative",
+          "description": "one value per step of the cycle, in order (the monthly mean total sunspot number in the example); the pen turns once per hints.turn steps (132 months) and loops once per hints.loop steps (12, a year)",
           "unit": "sunspots",
           "format": "decimal"
         }
@@ -12015,42 +12323,54 @@
         },
         {
           "name": "coal",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "electricity from coal, TWh",
           "unit": "TWh",
           "format": "count"
         },
         {
           "name": "gas",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "electricity from gas, TWh",
           "unit": "TWh",
           "format": "count"
         },
         {
           "name": "nuclear",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "electricity from nuclear, TWh",
           "unit": "TWh",
           "format": "count"
         },
         {
           "name": "hydro",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "electricity from hydropower, TWh",
           "unit": "TWh",
           "format": "count"
         },
         {
           "name": "windSolar",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "electricity from wind plus solar, TWh",
           "unit": "TWh",
           "format": "count"
         },
         {
           "name": "other",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "oil, bioenergy and other renewables, TWh",
           "unit": "TWh",
           "format": "count"
@@ -12198,35 +12518,45 @@
         },
         {
           "name": "poultry",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "poultry meat, million tonnes",
           "unit": "million tonnes",
           "format": "decimal"
         },
         {
           "name": "pig",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "pig meat, million tonnes",
           "unit": "million tonnes",
           "format": "decimal"
         },
         {
           "name": "beef",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "beef and buffalo meat, million tonnes",
           "unit": "million tonnes",
           "format": "decimal"
         },
         {
           "name": "sheepGoat",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "sheep and goat meat, million tonnes",
           "unit": "million tonnes",
           "format": "decimal"
         },
         {
           "name": "other",
+          "series": true,
           "type": "number",
+          "sign": "non-negative",
           "description": "game, horse and camel meat, million tonnes",
           "unit": "million tonnes",
           "format": "decimal"

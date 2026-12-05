@@ -21,23 +21,29 @@
     {
       "name": "country",
       "type": "category",
-      "description": "the row"
+      "description": "the row (a country in the example)"
     },
     {
       "name": "women",
       "type": "number",
-      "description": "life expectancy at birth for women, years",
+      "description": "the first value, drawn in the first ink; the gap is it minus the second (women's life expectancy at birth in the example, years); its name is hints.sides[0]",
       "unit": "years",
       "format": "decimal"
     },
     {
       "name": "men",
       "type": "number",
-      "description": "life expectancy at birth for men, years",
+      "description": "the second value (men's life expectancy at birth in the example, years); its name is hints.sides[1]",
       "unit": "years",
       "format": "decimal"
     }
   ],
+  "hints": {
+    "sides": [
+      "women",
+      "men"
+    ]
+  },
   "interactive": [
     "sort"
   ],

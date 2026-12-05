@@ -21,24 +21,43 @@
     {
       "name": "name",
       "type": "category",
-      "description": "a prize category, a decade, or a laureate's name"
-    },
-    {
-      "name": "year",
-      "type": "year",
-      "description": "a laureate's award year"
-    },
-    {
-      "name": "org",
-      "type": "category",
-      "description": "true when the laureate is an organisation"
+      "description": "a node's name: the root (drawn as the tree's first label), a branch or a leaf"
     },
     {
       "name": "children",
       "type": "id",
-      "description": "the nodes below"
+      "description": "the nodes below; any depth (2 to about 6 levels), leaves have none"
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "unit": "items",
+      "sign": "non-negative",
+      "format": "count",
+      "description": "optional: a leaf's size (1 when left out); a branch counts the sum of its leaves",
+      "optional": true
+    },
+    {
+      "name": "year",
+      "type": "year",
+      "description": "optional: a leaf's year, shown after its name; the root's tooltip spans the years",
+      "optional": true
+    },
+    {
+      "name": "org",
+      "type": "category",
+      "description": "optional: true marks a leaf whose tooltip says the hint flag",
+      "optional": true
     }
   ],
+  "hints": {
+    "noun": "laureates",
+    "flag": "an organisation",
+    "short": {
+      "Physiology or Medicine": "Medicine",
+      "Economic Sciences": "Economics"
+    }
+  },
   "interactive": [
     "expand"
   ],

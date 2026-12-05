@@ -17,15 +17,17 @@
 - many tiny columns (they become slivers)
 - readers need exact values (area is hard to compare)
 - the groups are about the same size (use a 100% stacked bar)
+- more than six parts (the tail folds into Other)
 
 ## Fields (data.json)
-- `continent` (category): the column
-- `Coal` (number, unit "TWh", format count): electricity from coal, TWh
-- `Gas` (number, unit "TWh", format count): electricity from gas, TWh
-- `Hydro` (number, unit "TWh", format count): electricity from hydropower, TWh
-- `Nuclear` (number, unit "TWh", format count): electricity from nuclear, TWh
-- `Wind and solar` (number, unit "TWh", format count): electricity from wind and solar, TWh
-- `Other` (number, unit "TWh", format count): oil, bioenergy and other renewables, TWh
+- `year` (year): the year of the figures, named in each block's note
+- `continents[].continent` (category): the column's name (a continent); 2 to 8 columns
+- `continents[].Coal` (number, unit "TWh", format count): one block per number key in every column, in the data's order; up to 6 parts (more fold into Other), any names. Here: electricity from coal, TWh
+- `continents[].Gas` (number, unit "TWh", format count): electricity from gas, TWh
+- `continents[].Hydro` (number, unit "TWh", format count): electricity from hydropower, TWh
+- `continents[].Nuclear` (number, unit "TWh", format count): electricity from nuclear, TWh
+- `continents[].Wind and solar` (number, unit "TWh", format count): electricity from wind and solar, TWh
+- `continents[].Other` (number, unit "TWh", format count): oil, bioenergy and other renewables, TWh
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

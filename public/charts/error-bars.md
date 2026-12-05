@@ -23,8 +23,8 @@
 - `value` (number, unit "km/s/Mpc", format decimal): the measured Hubble constant, km/s/Mpc
 - `lo` (number, unit "km/s/Mpc", format decimal): value minus its reported uncertainty
 - `hi` (number, unit "km/s/Mpc", format decimal): value plus its reported uncertainty
-- `observer` (text): the team or instrument
-- `group` (category): the kind of method, sets the colour
+- `observer` (text): the team or instrument; up to two rows named in hints.references get shaded reference bands
+- `group` (category): the kind of method, sets the colour (up to 6 coloured, the rest grey; hints.groups sets the order)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

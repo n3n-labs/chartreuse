@@ -19,9 +19,9 @@
 - more than about six cycles (the flowers blur together)
 
 ## Fields (data.json)
-- `cycle` (id): the solar cycle number
-- `start` (date): the month the cycle began (the sunspot minimum)
-- `months` (number, unit "sunspots", format decimal): the monthly mean total sunspot number for each month of the cycle
+- `cycle` (id): the cycle's name or number, after hints.cycleWord (the solar cycle number in the example: "Cycle 20")
+- `start` (date): when the cycle began, at any grain: a year, month (YYYY-MM, the sunspot minimum in the example), day or ISO date-time; its grain is the step between values unless hints.step names one (year, month, day, hour, minute)
+- `months` (number, unit "sunspots", format decimal): one value per step of the cycle, in order (the monthly mean total sunspot number in the example); the pen turns once per hints.turn steps (132 months) and loops once per hints.loop steps (12, a year)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

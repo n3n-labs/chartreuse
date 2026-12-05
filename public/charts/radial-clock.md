@@ -16,12 +16,13 @@
 ## Avoid it when
 - readers need exact comparisons between hours (use bars)
 - the data has no daily cycle
-- many series to compare
+- many series to compare (it draws the first two number keys)
+- more than about 36 periods (wedges get thin)
 
 ## Fields (data.json)
-- `hour` (number, unit "hour (UTC)", format count): hour of the day, UTC (0 to 23)
-- `weekday` (number, unit "page views", format count): average page views in that hour on Monday to Friday
-- `weekend` (number, unit "page views", format count): average page views in that hour on Saturday and Sunday
+- `hour` (number, unit "hour (UTC)", format count): the period's place in the cycle; rows run round the clock in order, one wedge each. 24 rows numbered 0 to 23 read as hours (UTC in the example, hints.zone); other cycles are labelled from hints.periods or this value
+- `weekday` (number, unit "page views", format count): the first number key: the bars (average page views in that hour on Monday to Friday in the example); its name from hints.names, else the key
+- `weekend` (number, unit "page views", format count): optional second number key: the line (average page views on Saturday and Sunday in the example)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

@@ -17,14 +17,15 @@
 - the outcome is not part of the total
 - counts run into hundreds (flowers stop being countable)
 - readers need exact comparisons (use grouped bars)
+- more than 15 items (the plants crowd)
 
 ## Fields (data.json)
-- `country` (category): the nation
-- `code` (id): the IOC country code shown under the plant
-- `gold` (number, unit "medals", format count): gold medals; one flower each
+- `country` (category): the plant's name (the nation)
+- `code` (id): a short code shown under the plant (the IOC country code)
+- `gold` (number, unit "medals", format count): the parts of the total, one number key each, any names; the first one sets the flowers (one each, or a round amount each). Here: gold medals
 - `silver` (number, unit "medals", format count): silver medals
 - `bronze` (number, unit "medals", format count): bronze medals
-- `total` (number, unit "medals", format count): all medals; sets the plant's height
+- `total` (number, unit "medals", format count): sets the plant's height; optional, the sum of the parts when absent. Here: all medals
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

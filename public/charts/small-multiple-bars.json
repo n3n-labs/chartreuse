@@ -26,7 +26,7 @@
     {
       "name": "months",
       "type": "number",
-      "description": "twelve monthly rainfall totals, January to December, mm",
+      "description": "one rainfall total per period, in order, mm (twelve months, January to December, in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N)",
       "unit": "mm",
       "format": "count"
     }

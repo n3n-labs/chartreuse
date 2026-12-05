@@ -20,8 +20,9 @@
 - readers will print or screenshot the chart
 
 ## Fields (data.json)
-- `methods` (category): the discovery methods, in colour order
-- `rows` (text): one planet per row: [name, method index, orbital period in days, mass in Earth masses, discovery year]
+- `methods` (category): the groups, in colour order (any names; past six share the resting colour)
+- `cols` (text): optional: the row columns' names; the x and y names title the axes when hints.xTitle and yTitle are absent
+- `rows` (text): one point per row: [name, group index, x value (log scale, above zero), y value (log scale, above zero), optional year]; in the example a planet: orbital period in days, mass in Earth masses, discovery year
 
 ## Interactions, motion, sound
 - click a chip to take that method in or out

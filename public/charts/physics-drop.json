@@ -16,30 +16,31 @@
   "subtitle": "Nobel Prize laureates by prize, 1901–2026; one ball per award to a person or organisation",
   "howToRead": "Each ball is one laureate, dropped in award order into its prize's bin; the blue balls are women.",
   "useWhen": [
-    "counting individual items into 2 to 6 groups",
+    "counting individual items into 2 to 8 groups",
     "each item is worth reading on its own (a name, a date)",
     "the size of the piles and one highlighted kind tell the story"
   ],
   "avoidWhen": [
     "more than about 1,500 items (aggregate first)",
     "you need exact comparisons of close totals (use bars)",
-    "the items have no natural groups"
+    "the items have no natural groups",
+    "more than 8 groups (from the 8th on they share one Other bin)"
   ],
   "fields": [
     {
       "name": "categories",
       "type": "category",
-      "description": "the six Nobel Prize categories, in bin order"
+      "description": "the groups, one bin each in this order (2 to 8; the example: the six Nobel Prize categories)"
     },
     {
       "name": "laureates[0]",
       "type": "text",
-      "description": "laureate's name"
+      "description": "the item's name (the example: a laureate)"
     },
     {
       "name": "laureates[1]",
       "type": "year",
-      "description": "award year"
+      "description": "its year; balls drop and Play steps in year order"
     },
     {
       "name": "laureates[2]",
@@ -49,9 +50,36 @@
     {
       "name": "laureates[3]",
       "type": "category",
-      "description": "w (woman), m (man) or o (organisation)"
+      "description": "its colour group code; names and colours from hints.groups (the example: w woman, m man, o organisation, men in the resting colour); without the hint the codes are the legend"
     }
   ],
+  "hints": {
+    "unit": {
+      "one": "laureate",
+      "many": "laureates"
+    },
+    "groups": [
+      {
+        "code": "w",
+        "name": "Women",
+        "one": "woman",
+        "many": "women",
+        "short": "♀"
+      },
+      {
+        "code": "m",
+        "name": "Men",
+        "rest": true
+      },
+      {
+        "code": "o",
+        "name": "Organisations",
+        "one": "orgs",
+        "many": "orgs",
+        "short": "org"
+      }
+    ]
+  },
   "interactions": [
     "hover or tap a ball to read the laureate, prize and year",
     "hover a bin's label for its totals",

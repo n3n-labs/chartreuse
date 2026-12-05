@@ -17,9 +17,10 @@
 - you need to show the shape of one relationship (use a scatter)
 - the measures are on very few items (r is unstable below about 20)
 - readers may read correlation as cause
+- more than 15 measures (only the first 15 are drawn)
 
 ## Fields (data.json)
-- `country` (category): the item
+- `country` (category): the item, one row each; every other number column is a measure
 - `lifeExp` (number, unit "years", format decimal): life expectancy at birth, years
 - `infantMort` (number, unit "per 1,000 births", format decimal): infant deaths per 1,000 live births
 - `fertility` (number, unit "births per woman", format decimal): births per woman

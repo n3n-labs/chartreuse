@@ -21,7 +21,7 @@
     {
       "name": "place",
       "type": "place",
-      "description": "country, the EU or the world"
+      "description": "the place (a country, the EU or the world); a trailing \"(…)\" is left off its button"
     },
     {
       "name": "years[].year",
@@ -30,15 +30,17 @@
     },
     {
       "name": "years[].fossil",
+      "series": true,
       "type": "number",
-      "description": "share of electricity from coal, gas and oil, %",
+      "description": "the left pan, any key name: share of electricity from coal, gas and oil, % (labelled hints.names, notes in hints.notes, order in hints.sides)",
       "unit": "%",
       "format": "percent"
     },
     {
       "name": "years[].lowCarbon",
+      "series": true,
       "type": "number",
-      "description": "share of electricity from renewables and nuclear, %",
+      "description": "the right pan, any key name: share of electricity from renewables and nuclear, %; the verdict says when it outweighs the left",
       "unit": "%",
       "format": "percent"
     }
@@ -63,6 +65,20 @@
       "in": "title"
     }
   ],
+  "hints": {
+    "sides": [
+      "fossil",
+      "lowCarbon"
+    ],
+    "names": {
+      "fossil": "Fossil fuels",
+      "lowCarbon": "Low-carbon"
+    },
+    "notes": {
+      "fossil": "coal, gas and oil",
+      "lowCarbon": "renewables and nuclear"
+    }
+  },
   "tags": [
     "two parts",
     "balance",

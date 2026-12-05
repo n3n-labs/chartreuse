@@ -22,7 +22,7 @@
 - `totalWords` (number, unit "words", format count): words in the text
 - `rows[].word` (text): a word, lower case
 - `rows[].count` (number, unit "times", format count): times it appears
-- `names[].word` (text): a name the narrator uses for the creature
+- `names[].word` (text): optional: a second list of chosen words, drawn on the same scale (its heading is the hint namesHead)
 - `names[].count` (number, unit "times", format count): times it appears
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.

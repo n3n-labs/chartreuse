@@ -16,13 +16,14 @@
 ## Avoid it when
 - you need the trend more than the days (use a line)
 - fewer than a few weeks of data
+- more than three years of days (only the latest 36 months show)
 - exact values matter (shade is approximate)
 
 ## Fields (data.json)
-- `date` (date): the day (UTC)
-- `count` (number, unit "earthquakes", format count): earthquakes of magnitude 4.5 or more that day
-- `maxMag` (number, unit "magnitude", format decimal): the strongest magnitude that day
-- `place` (place): where the strongest quake that day struck
+- `date` (date): the day (YYYY-MM-DD, UTC); any range of days, laid out month by month under each year (up to 36 months; longer data shows the latest 36). Missing days stay blank
+- `count` (number, unit "earthquakes", format count): the day's value, which sets its shade (earthquakes of magnitude 4.5 or more in the example)
+- `maxMag` (number, unit "magnitude", format decimal): optional: the day's top value, shown in its tooltip after hints.maxWord (the strongest magnitude that day in the example)
+- `place` (place): optional: what or where the top value was, shown in the tooltip and under the busiest day (where the strongest quake struck in the example)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

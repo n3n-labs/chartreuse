@@ -19,10 +19,10 @@
 - many outcome categories
 
 ## Fields (data.json)
-- `class` (category): 1st, 2nd, 3rd or crew
-- `sex` (category): Female or Male (children included)
-- `survived` (number, unit "people", format count): people who survived
-- `died` (number, unit "people", format count): people who died
+- `class` (category): the column, 2 to 8 of them in the data's order (1st, 2nd, 3rd or crew in the example; long names in hints.groupNames)
+- `sex` (category): an optional second grouping, a filter button each (Female or Male in the example; names in hints.sexNames)
+- `survived` (number, unit "people", format count): the coloured outcome's count (people who survived in the example); its name is hints.outcomes[0]
+- `died` (number, unit "people", format count): the other outcome's count (people who died in the example); its name is hints.outcomes[1]
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

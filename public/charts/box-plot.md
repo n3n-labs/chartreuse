@@ -17,11 +17,12 @@
 - a general audience new to quartiles (use a strip plot)
 - the distribution has two peaks (a box hides them; use a violin)
 - a group has fewer than about 8 values
+- more than 12 groups (the smallest fold into Other)
 
 ## Fields (data.json)
 - `year` (year): the year shown
 - `rows[].country` (place): the country
-- `rows[].continent` (category): the group
+- `rows[].continent` (category): the group: any labels, one box each; 3 to 12 groups, the smallest fold into Other past 12
 - `rows[].share` (number, unit "%", format percent): share of people online, %
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.

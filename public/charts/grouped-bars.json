@@ -21,36 +21,47 @@
     {
       "name": "country",
       "type": "category",
-      "description": "the group"
+      "description": "the group (a country here); hints.short can shorten long names under the bars"
     },
     {
       "name": "solar",
+      "series": true,
       "type": "number",
-      "description": "solar electricity, TWh",
+      "sign": "non-negative",
+      "description": "one bar in every group per number key, in the data's order; 2 to 4 series read best, up to 6 drawn (the rest are named in a note), any names. Here: solar electricity, TWh",
       "unit": "TWh",
       "format": "count"
     },
     {
       "name": "wind",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "wind electricity, TWh",
       "unit": "TWh",
       "format": "count"
     },
     {
       "name": "hydro",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "hydroelectricity, TWh",
       "unit": "TWh",
       "format": "count"
     }
   ],
+  "hints": {
+    "short": {
+      "United States": "US"
+    }
+  },
   "interactive": [
     "filter"
   ],
   "interactions": [
     "hover or tap a bar to read its value and share",
-    "the Solar, Wind and Hydro chips toggle each series and rescale the axis"
+    "a chip per series (Solar, Wind, Hydro) toggles it and rescales the axis"
   ],
   "motion": "Bars rise country by country; toggling a source slides the others to fill the gap and rescales smoothly.",
   "sound": "A chime on each toggle; a pop on hover. Quiet while it draws and between steps; mute it from its card.",

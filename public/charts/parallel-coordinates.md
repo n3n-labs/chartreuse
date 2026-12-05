@@ -18,9 +18,11 @@
 - readers need exact values (use a table)
 - the order of the axes would change the story and you cannot justify one
 - thousands of items with no brushing (lines turn to mud)
+- more than 12 measures (only the first 12 are drawn) or more than six groups (the rest share one grey)
 
 ## Fields (data.json)
-- `body` (category): the planet or dwarf planet
+- `body` (category): the item, one line each (a planet in the example); every number column is an axis (2 to 12)
+- `group` (category): optional: the item's group, for colour and the legend (else hints.groupOf names it)
 - `distance` (number, unit "million km", format decimal): mean distance from the Sun, million km
 - `diameter` (number, unit "km", format count): equatorial diameter, km
 - `mass` (number, unit "× 10²⁴ kg", format decimal): mass, 10^24 kg

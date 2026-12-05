@@ -26,14 +26,14 @@
     {
       "name": "y1950",
       "type": "number",
-      "description": "the start value, years",
+      "description": "the start value (the hollow dot): life expectancy in 1950, years; its label is hints.from, else the year in this description, else \"start\"",
       "unit": "years",
       "format": "decimal"
     },
     {
       "name": "y2023",
       "type": "number",
-      "description": "the end value, years",
+      "description": "the end value (the filled dot): life expectancy in 2023, years; its label is hints.to, else the year in this description, else \"end\"",
       "unit": "years",
       "format": "decimal"
     }
@@ -43,6 +43,10 @@
   ],
   "motion": "The filled dot travels from the start to the end value when the chart comes into view, drawing the gain.",
   "sound": "A soft pop on hover, pitched by row. Quiet while it draws and between steps; mute it from its card.",
+  "hints": {
+    "from": "1950",
+    "to": "2023"
+  },
   "tags": [
     "before and after",
     "change",

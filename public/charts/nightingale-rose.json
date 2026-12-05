@@ -15,66 +15,82 @@
   "avoidWhen": [
     "readers must compare values precisely (use bars in a row)",
     "the categories have no cycle",
-    "the categories are close in size and would hide one another"
+    "the categories are close in size and would hide one another",
+    "more than five overlaid categories (the tail folds into Other)",
+    "more than three years of months (only the last 36 are drawn)"
   ],
   "fields": [
     {
       "name": "month",
       "type": "date",
-      "description": "month and year"
+      "description": "the wedge's label, one row per wedge. Month names (\"Apr 1854\", \"2023-04\") make one 12-wedge rose per year, up to three; any other labels (hours, directions) make one rose with a wedge each, up to 36"
     },
     {
       "name": "army",
+      "series": true,
       "type": "number",
-      "description": "average size of the army that month",
+      "sign": "non-negative",
+      "description": "optional: what the counts are out of (the army's average size that month), shown on hover",
       "unit": "soldiers",
       "format": "count"
     },
     {
       "name": "disease",
+      "series": true,
       "type": "number",
-      "description": "deaths from zymotic (preventable) disease",
+      "sign": "non-negative",
+      "description": "optional: a count behind a rate (a key with a matching \"…Rate\" key is shown on hover, not drawn). Here: deaths from zymotic (preventable) disease",
       "unit": "deaths",
       "format": "count"
     },
     {
       "name": "wounds",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "deaths from wounds",
       "unit": "deaths",
       "format": "count"
     },
     {
       "name": "other",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "deaths from all other causes",
       "unit": "deaths",
       "format": "count"
     },
     {
       "name": "diseaseRate",
+      "series": true,
       "type": "number",
-      "description": "annual death rate from disease, per 1,000",
+      "sign": "non-negative",
+      "description": "one overlaid layer per number key (bar army and counts), in the data's order; 1 to 5 causes (more fold into Other), any names. Here: annual death rate from disease, per 1,000",
       "unit": "per 1,000",
       "format": "decimal"
     },
     {
       "name": "woundsRate",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "annual death rate from wounds, per 1,000",
       "unit": "per 1,000",
       "format": "decimal"
     },
     {
       "name": "otherRate",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "annual death rate from other causes, per 1,000",
       "unit": "per 1,000",
       "format": "decimal"
     }
   ],
   "interactions": [
-    "hover or tap a wedge to read that month's three rates and the deaths behind them"
+    "hover or tap a wedge to read its values and, when the data has them, the counts behind them"
   ],
   "motion": "Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.",
   "sound": "A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card.",
@@ -95,7 +111,12 @@
     "seasonal"
   ],
   "hints": {
-    "turn": "after the Sanitary Commission's\nclean-up began in March 1855 ↓"
+    "turn": "after the Sanitary Commission's\nclean-up began in March 1855 ↓",
+    "names": {
+      "diseaseRate": "Preventable disease",
+      "woundsRate": "Wounds",
+      "otherRate": "Other causes"
+    }
   },
   "mobile": "desktop",
   "mobileNote": "1 label overlap on a phone",

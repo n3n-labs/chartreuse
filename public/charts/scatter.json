@@ -15,7 +15,8 @@
   "avoidWhen": [
     "one of the measures is a category (use bars or a strip)",
     "only a handful of items (use a labelled scatter or a dot plot)",
-    "the items are points in time (use a connected scatter or a line)"
+    "the items are points in time (use a connected scatter or a line)",
+    "more than six colour groups (the rest share one grey \"other\")"
   ],
   "fields": [
     {
@@ -26,11 +27,12 @@
     {
       "name": "continent",
       "type": "category",
-      "description": "colour group (Our World in Data continents)"
+      "description": "colour group: any labels; up to six get their own colour, the rest share one grey \"other\""
     },
     {
       "name": "gdp",
       "type": "number",
+      "sign": "positive",
       "description": "GDP per person, international $ at 2021 prices (PPP)",
       "unit": "USD",
       "format": "currency"
@@ -38,11 +40,39 @@
     {
       "name": "co2",
       "type": "number",
+      "sign": "positive",
       "description": "fossil and industry CO2 emissions per person, tonnes",
       "unit": "tonnes",
       "format": "count"
     }
   ],
+  "hints": {
+    "groups": [
+      "Asia",
+      "Africa",
+      "Europe",
+      "North America",
+      "South America",
+      "Oceania"
+    ],
+    "callouts": [
+      "Qatar",
+      "United States",
+      "Switzerland",
+      "China",
+      "India",
+      "Saudi Arabia",
+      "Sweden",
+      "Ethiopia"
+    ],
+    "calloutsPhone": [
+      "Qatar",
+      "United States",
+      "Switzerland",
+      "India",
+      "Ethiopia"
+    ]
+  },
   "interactions": [
     "hover or tap a dot to read the country, its CO2 and its GDP",
     "hover a continent in the key to light only its countries"

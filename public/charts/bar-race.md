@@ -20,8 +20,8 @@
 
 ## Fields (data.json)
 - `years` (year): the time steps
-- `countries[].name` (category): every country that was ever in the top ten
-- `countries[].mt` (number, unit "million tonnes", format count): CO₂ emissions, million tonnes, one per year
+- `countries[].name` (category): every item that was ever in the top ten (2 or more; the top ten of each year are drawn)
+- `countries[].mt` (number, unit "million tonnes", format count): CO₂ emissions, million tonnes, one per year (the value each bar shows)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -29,7 +29,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play races through the years; the slider jumps to any year
 - hover or tap a bar to read its emissions and rank
 - Motion: Bars grow at first view; while playing they slide to their new rank and stretch to their new length each year.
-- Sound: A chime in the year China passes the United States; a pop on hover; a settle at the last year. Quiet while it draws and between years; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime in the year the last leader passes the first one; a pop on hover; a settle at the last year. Quiet while it draws and between years; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -26,6 +26,7 @@
     {
       "name": "cost",
       "type": "number",
+      "sign": "positive",
       "description": "module price, US dollars per watt, 2024 prices",
       "unit": "USD per watt",
       "format": "decimal"

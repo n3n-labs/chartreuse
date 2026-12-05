@@ -9,7 +9,7 @@
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
-- readers need exact values and two or three attributes per item
+- readers need exact values and two or three attributes per item (a label, the ranked value, and up to three columns named in the hint columns: [{ field, head }])
 - the ranking matters and the list is up to about 25 rows
 - a scale is hard to feel (logarithmic magnitudes, money) and an inline bar helps
 
@@ -19,12 +19,12 @@
 - only one attribute per item (use sorted bars)
 
 ## Fields (data.json)
-- `place` (place): USGS place name of the epicentre
-- `mag` (number, unit "magnitude", format decimal): moment magnitude
-- `depth` (number, unit "km", format count): depth of the hypocentre, km
-- `date` (date): date (UTC)
-- `tsunami` (number, unit "flag (0 or 1)", format count): USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami)
-- `url` (text): the USGS event page
+- `place` (place): each row's label (the USGS place name of the epicentre; tidied by the hints trim and short)
+- `mag` (number, unit "magnitude", format decimal): the value rows are ranked by (moment magnitude; with the unit magnitude the bars can show energy)
+- `depth` (number, unit "km", format count): optional column: depth of the hypocentre, km
+- `date` (date): optional column: date (UTC); also breaks ties, earliest first
+- `tsunami` (number, unit "flag (0 or 1)", format count): optional: USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami); not drawn
+- `url` (text): optional: the USGS event page; not drawn
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

@@ -16,11 +16,11 @@
 ## Avoid it when
 - print or a static image (use quantile dots or a gradient interval)
 - readers need exact intervals
-- more than about four quantities at once
+- more than about four quantities at once (past six, only the first six lanes are drawn)
 
 ## Fields (data.json)
-- `city` (place): the city
-- `date` (date): the July day
+- `city` (place): the city; one lane each, in the data's order (up to six); the counter compares meta.hints.pair, else the first two
+- `date` (date): the day (July in the example); only days with a value for every city are drawn
 - `tmax` (number, unit "°C", format decimal): the day's maximum temperature, °C
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.

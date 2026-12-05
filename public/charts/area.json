@@ -26,6 +26,7 @@
     {
       "name": "gw",
       "type": "number",
+      "sign": "non-negative",
       "description": "cumulative installed solar capacity, gigawatts",
       "unit": "GW",
       "format": "count"

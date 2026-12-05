@@ -17,18 +17,19 @@
 - there is no natural in and out (use grouped bars)
 - you need to show where the flow goes next (use a Sankey)
 - the stages are not in an order
+- more than about 20 stages (labels thin out)
 
 ## Fields (data.json)
-- `decades[].decade` (year): the first year of the decade
-- `decades[].births` (number, unit "people", format count): people born in the decade (in)
-- `decades[].deaths` (number, unit "people", format count): people who died in the decade (out)
-- `decades[].projectedYears` (number, unit "years", format count): how many of the decade's years are projections
-- `lastEstimate` (year): the last year of estimates
+- `decades[].decade` (year): the period, in order: its first year (decades show as 1950s) or any label
+- `decades[].births` (number, unit "people", format count): what came in during the period (named by hints.inWord and inNoun)
+- `decades[].deaths` (number, unit "people", format count): what went out during the period (named by hints.outWord and outNoun)
+- `decades[].projectedYears` (number, unit "years", format count): how many of the period's years are projections (0 to hints.periodYears; optional)
+- `lastEstimate` (year): the last year of estimates (optional)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a decade to read births, deaths and the net change
+- hover or tap a period to read births, deaths and the net change
 - Motion: Births grow up from the line and deaths grow down, decade by decade; then the net line appears.
 - Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

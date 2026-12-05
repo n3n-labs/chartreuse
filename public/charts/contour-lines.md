@@ -20,7 +20,7 @@
 
 ## Fields (data.json)
 - `year` (year): calendar year (complete years only)
-- `ppm` (number, unit "ppm", format decimal): twelve monthly mean CO₂ mole fractions, ppm, January to December
+- `ppm` (number, unit "ppm", format decimal): one value per period of the cycle, in order, ppm (twelve monthly means, January to December, in the example; any count works, named by hints.periods, else month initials for twelve, else 1 to N)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

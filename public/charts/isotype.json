@@ -21,28 +21,35 @@
     {
       "name": "category",
       "type": "category",
-      "description": "the Nobel Prize"
+      "description": "the row (a Nobel Prize in the example), 2 to 8 rows"
     },
     {
       "name": "women",
       "type": "number",
-      "description": "prizes awarded to women",
+      "description": "the coloured part of the row's count (prizes to women in the example); its name is hints.sides[0]",
       "unit": "prizes",
       "format": "count"
     },
     {
       "name": "men",
       "type": "number",
-      "description": "prizes awarded to men",
+      "description": "the rest of the row's count (prizes to men in the example); its name is hints.sides[1]",
       "unit": "prizes",
       "format": "count"
     },
     {
       "name": "through",
       "type": "year",
-      "description": "the last award year counted"
+      "description": "the last year counted, shown in the tooltip (optional)",
+      "optional": true
     }
   ],
+  "hints": {
+    "sides": [
+      "women",
+      "men"
+    ]
+  },
   "interactions": [
     "hover or tap a figure or a row to read the counts and share"
   ],

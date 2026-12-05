@@ -26,7 +26,7 @@
     {
       "name": "months",
       "type": "number",
-      "description": "a leaf's 12 monthly mean temperatures in 2024, °C",
+      "description": "a leaf's values, one per period, in order (12 monthly mean temperatures in 2024, °C, in the example; any count works, named by hints.periods, else month initials for twelve, else 1 to N)",
       "unit": "°C",
       "format": "decimal"
     },
@@ -47,7 +47,8 @@
   "hints": {
     "pivot": 15,
     "noun": "cities",
-    "period": "2024"
+    "period": "2024",
+    "whole": "year"
   },
   "interactions": [
     "hover or tap a city to read its months and its closest twin",

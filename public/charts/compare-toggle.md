@@ -19,16 +19,16 @@
 - more than two framings (use small multiples)
 
 ## Fields (data.json)
-- `year` (year): the year
-- `world` (number, unit "tonnes", format compact): the world's total and per-person emissions, for the reference line
+- `year` (year): optional: the year, shown in the heading
+- `world` (number, unit "tonnes", format compact): optional: the whole's two measures (the world in the example), for the reference line (hints.reference names it); without it the detail compares with the sum of the rows
 - `countries[].country` (category): the country
-- `countries[].total` (number, unit "tonnes", format compact): CO2 emitted, tonnes
-- `countries[].perPerson` (number, unit "tonnes", format decimal): CO2 emitted per person, tonnes
+- `countries[].total` (number, unit "tonnes", format compact): the first measure, a total (CO2 emitted, tonnes); its button is hints.names.total, else this description up to the comma
+- `countries[].perPerson` (number, unit "tonnes", format decimal): the second measure, the same thing per person or as a rate (CO2 emitted per person, tonnes); its button is hints.names.perPerson
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- Total and Per person switch the comparison
+- the two measure buttons (Total and Per person) switch the comparison
 - hover or tap a bar to read both measures
 - Motion: On switching, bars resize to the new scale and slide to their new rank, so you can follow each country.
 - Sound: A whoosh on the switch; a pop on hover pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)

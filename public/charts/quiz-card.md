@@ -20,7 +20,7 @@
 - the pairs would trick rather than teach
 
 ## Fields (data.json)
-- `food` (category): the food product
+- `food` (category): the item (at least 2); the pairs asked come from hints.pairs when both items are in the data, else are picked from the data
 - `kgCO2e` (number, unit "kg CO₂e", format decimal): greenhouse gases per kilogram of food, kg CO2-equivalents
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.

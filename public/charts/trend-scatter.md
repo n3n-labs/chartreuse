@@ -20,7 +20,7 @@
 
 ## Fields (data.json)
 - `country` (category): the item
-- `continent` (category): Our World in Data continent
+- `continent` (category): a group (kept with the data; not drawn)
 - `gdp` (number, unit "USD", format currency): GDP per person, international $ at 2021 prices (PPP)
 - `meat` (number, unit "kg", format decimal): meat available for eating per person, kg a year
 

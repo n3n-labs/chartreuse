@@ -19,17 +19,18 @@
 - quotes longer than two or three sentences
 
 ## Fields (data.json)
-- `id` (id): Project Gutenberg eBook number
-- `title` (text): the book
-- `author` (text): the author, surname first
-- `authorBorn` (year): the author's birth year, sets the colour
+- `id` (id): an id for each text
+- `title` (text): where the text is from (book, product, respondent)
+- `author` (text): who wrote or said it ("Surname, First" is shown as First Surname)
+- `authorBorn` (year): a year that sets the colour era (hints.eras when all fall inside the data, else about three even steps) when there is no group
 - `downloads` (number, unit "downloads", format count): downloads in the last 30 days, sets the type size
-- `line` (text): the novel's first sentence, from its text (long ones cut with …)
+- `line` (text): the quote itself (long ones cut with …)
+- `group` (category): optional colour group, in the data's order (up to six; the rest are 'other')
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a card for the book and its downloads
+- hover or tap a card for its source and value
 - click a card to hear its line read aloud
 - Motion: Cards rise and fade in one by one, most downloaded first.
 - Sound: The lines are read aloud on click and while playing. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)

@@ -17,10 +17,11 @@
 - groups with fewer than about 20 values (use a strip plot)
 - readers need exact quartiles (use a box plot)
 - one group only (use a histogram or density)
+- more than 8 groups (the smallest fold into Other)
 
 ## Fields (data.json)
 - `name` (text): the laureate
-- `category` (category): the prize
+- `category` (category): the group (here the prize): any labels, one violin each; 2 to 8 groups, the smallest fold into Other past 8
 - `year` (year): the award year
 - `age` (number, unit "years", format count): award year minus birth year
 

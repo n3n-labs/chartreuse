@@ -19,7 +19,7 @@
 - the maps would be too small to read on a phone (use one map and Play)
 
 ## Fields (data.json)
-- `years` (year): the four years shown
+- `years` (year): the years shown, one map each, 2 to 9 (more are laid out but get small)
 - `rows.id` (id): ISO 3166-1 numeric code
 - `rows.name` (place): the country
 - `rows.v` (number, unit "%", format percent): share online in each year, % (null when missing)
@@ -27,7 +27,7 @@
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a country to read all four years; it is ringed on every map
+- hover or tap a country to read every year; it is ringed on every map
 - Motion: Each year inks in after the one before, like pages turning.
 - Sound: A pop on hover, pitched by year. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

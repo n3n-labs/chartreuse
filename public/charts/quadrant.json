@@ -39,6 +39,30 @@
     }
   ],
   "hints": {
+    "callouts": [
+      "Sweden",
+      "France",
+      "Brazil",
+      "Canada",
+      "Saudi Arabia",
+      "United States",
+      "China",
+      "India",
+      "Ethiopia",
+      "Kenya",
+      "Bangladesh",
+      "Nigeria",
+      "South Africa",
+      "Germany"
+    ],
+    "calloutsPhone": [
+      "Sweden",
+      "France",
+      "Saudi Arabia",
+      "United States",
+      "India",
+      "Ethiopia"
+    ],
     "ySplit": 50,
     "ySplitUnit": "%",
     "q1Name": "Plenty and clean",

@@ -20,6 +20,7 @@
   "fields": [
     {
       "name": "world",
+      "sign": "non-negative",
       "type": "number",
       "description": "world production, tonnes",
       "unit": "tonnes",

@@ -20,34 +20,43 @@
   "fields": [
     {
       "name": "Japan",
+      "series": true,
       "type": "id",
-      "description": "list of { age, men, women } for Japan, youngest first"
+      "description": "one group's list of { age, men, women }, first row at the bottom (Japan in the example; any names, one chip each)"
     },
     {
       "name": "Nigeria",
+      "series": true,
       "type": "id",
-      "description": "list of { age, men, women } for Nigeria, youngest first"
+      "description": "another group's list of { age, men, women } (Nigeria in the example)"
     },
     {
       "name": "age",
       "type": "category",
-      "description": "five-year age group"
+      "description": "the ordered row (a five-year age group in the example)"
     },
     {
       "name": "men",
       "type": "number",
-      "description": "men in the group, people",
+      "description": "the left side's value (men in the example, people); its name is hints.sides[0]",
       "unit": "people",
       "format": "count"
     },
     {
       "name": "women",
       "type": "number",
-      "description": "women in the group, people",
+      "description": "the right side's value (women in the example, people); its name is hints.sides[1]",
       "unit": "people",
       "format": "count"
     }
   ],
+  "hints": {
+    "sides": [
+      "men",
+      "women"
+    ],
+    "row": "ages"
+  },
   "interactions": [
     "hover or tap a row to read both sides and its share of everyone",
     "the country chips switch the pyramid"

@@ -21,7 +21,7 @@
     {
       "name": "fips",
       "type": "id",
-      "description": "state FIPS code"
+      "description": "state FIPS code (two digits); states missing from the data show as grey no-data tiles"
     },
     {
       "name": "state",
@@ -43,6 +43,12 @@
       "format": "decimal"
     }
   ],
+  "hints": {
+    "sides": {
+      "gain": "gained",
+      "loss": "lost"
+    }
+  },
   "interactions": [
     "hover or tap a hexagon to read the state's gain or loss",
     "switch between per 1,000 residents and number of people"

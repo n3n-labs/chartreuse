@@ -17,10 +17,11 @@
 - one of the measures is a category (use bars or a strip)
 - only a handful of items (use a labelled scatter or a dot plot)
 - the items are points in time (use a connected scatter or a line)
+- more than six colour groups (the rest share one grey "other")
 
 ## Fields (data.json)
 - `country` (category): the item
-- `continent` (category): colour group (Our World in Data continents)
+- `continent` (category): colour group: any labels; up to six get their own colour, the rest share one grey "other"
 - `gdp` (number, unit "USD", format currency): GDP per person, international $ at 2021 prices (PPP)
 - `co2` (number, unit "tonnes", format count): fossil and industry CO2 emissions per person, tonnes
 

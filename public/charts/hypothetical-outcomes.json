@@ -15,18 +15,18 @@
   "avoidWhen": [
     "print or a static image (use quantile dots or a gradient interval)",
     "readers need exact intervals",
-    "more than about four quantities at once"
+    "more than about four quantities at once (past six, only the first six lanes are drawn)"
   ],
   "fields": [
     {
       "name": "city",
       "type": "place",
-      "description": "the city"
+      "description": "the city; one lane each, in the data's order (up to six); the counter compares meta.hints.pair, else the first two"
     },
     {
       "name": "date",
       "type": "date",
-      "description": "the July day"
+      "description": "the day (July in the example); only days with a value for every city are drawn"
     },
     {
       "name": "tmax",
@@ -50,6 +50,10 @@
       "in": "title"
     }
   ],
+  "hints": {
+    "pair": "London; Paris",
+    "noun": "cities"
+  },
   "tags": [
     "uncertainty",
     "HOPs",

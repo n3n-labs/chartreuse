@@ -21,12 +21,12 @@
     {
       "name": "country",
       "type": "place",
-      "description": "the item; \"World\" is the dashed reference"
+      "description": "the item; the row named hints.reference (\"World\" in the example), if present, is the dashed reference"
     },
     {
       "name": "y2010",
       "type": "number",
-      "description": "share of people online in 2010, %",
+      "description": "the start value: share of people online in 2010, % (the left column is labelled hints.from, else the year in this description)",
       "unit": "%",
       "format": "percent"
     },
@@ -40,13 +40,14 @@
     {
       "name": "latestYear",
       "type": "year",
-      "description": "the latest year with data"
+      "optional": true,
+      "description": "optional: the latest year with data, the right column's label (else hints.to, else the year in latest's description)"
     }
   ],
   "interactions": [
     "hover or tap a line to isolate it and read both values"
   ],
-  "motion": "Every line starts flat at its 2010 value and tilts up to today; India's follows a beat later.",
+  "motion": "Every line starts flat at its start value and tilts to its end value; the focus line (India) follows a beat later.",
   "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
@@ -69,7 +70,9 @@
     "two points"
   ],
   "hints": {
-    "focus": "India"
+    "focus": "India",
+    "reference": "World",
+    "from": "2010"
   },
   "mobile": "adapts",
   "mobileNote": "Draws its own phone layout below 520px",

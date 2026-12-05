@@ -21,6 +21,7 @@
     {
       "name": "totalWords",
       "type": "number",
+      "sign": "non-negative",
       "description": "words in the text",
       "unit": "words",
       "format": "count"
@@ -33,6 +34,7 @@
     {
       "name": "rows[].count",
       "type": "number",
+      "sign": "non-negative",
       "description": "times it appears",
       "unit": "times",
       "format": "count"
@@ -40,16 +42,25 @@
     {
       "name": "names[].word",
       "type": "text",
-      "description": "a name the narrator uses for the creature"
+      "description": "optional: a second list of chosen words, drawn on the same scale (its heading is the hint namesHead)",
+      "optional": true
     },
     {
       "name": "names[].count",
       "type": "number",
+      "sign": "non-negative",
       "description": "times it appears",
       "unit": "times",
-      "format": "count"
+      "format": "count",
+      "optional": true
     }
   ],
+  "hints": {
+    "namesHead": "What Victor calls his creation",
+    "namesNote": "a name for the creature",
+    "pair": "father; monster",
+    "leftOut": "very common ones like “the” and “upon” left out"
+  },
   "interactions": [
     "hover or tap a bar for its count and rate per 10,000 words"
   ],

@@ -12,6 +12,7 @@
 - many places, many close together
 - values span a wide range
 - you want a striking skyline of where amounts pile up
+- points anywhere: a US map when every point is in the US, else a world or regional map fitted to them
 
 ## Avoid it when
 - readers must compare exact heights (use bars)
@@ -19,11 +20,11 @@
 - the values are rates (use a choropleth)
 
 ## Fields (data.json)
-- `city` (place): municipality
-- `st` (category): state abbreviation
-- `p2025` (number, unit "people", format count): 1 July 2025 estimate, people
-- `p2020` (number, unit "people", format count): 2020 census, people
-- `lat` (number, unit "°", format decimal): latitude
+- `city` (place): each spike's label (municipality)
+- `st` (category): optional: a short note after the label (state abbreviation)
+- `p2025` (number, unit "people", format count): the spike's height (1 July 2025 estimate, people)
+- `p2020` (number, unit "people", format count): optional: a baseline that colours each spike by rise or fall (2020 census, people); the key's words come from the hints up, down, from and noun
+- `lat` (number, unit "°", format decimal): latitude; the US map when every point is in the US, else a world or regional map fitted to the points
 - `lon` (number, unit "°", format decimal): longitude
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.

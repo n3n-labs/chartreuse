@@ -19,14 +19,15 @@
 - an audience unfamiliar with log scales and no time to explain
 
 ## Fields (data.json)
-- `system` (category): the AI system
-- `date` (date): publication date
+- `system` (category): the item on each bar
+- `date` (date): the date or year; sets the colour era (hints.eras when all fall inside the data, else about three even steps) when there is no group
 - `flop` (number, unit "FLOP", format compact): training compute, FLOP
+- `group` (category): optional colour group, in the data's order (up to six; the rest are 'other')
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a row to read the compute and how many times Theseus it is
+- hover or tap a row to read the value and how many times the first row it is
 - switch between log and linear axes
 - Motion: Bars grow from the left, oldest first; switching to linear squashes all but the newest to nothing.
 - Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)

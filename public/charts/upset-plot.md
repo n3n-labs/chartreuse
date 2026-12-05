@@ -20,8 +20,8 @@
 
 ## Fields (data.json)
 - `total` (number, unit "planets", format count): confirmed planets in the archive
-- `sets` (text): each method with how many planets it has detected (name, size)
-- `combos` (text): each exact combination of methods with its planet count (sets, count)
+- `sets` (text): each set with its size (name, size); the six largest get rows, the rest fold into one row named by hints.other
+- `combos` (text): each exact combination of sets with its count (sets, count)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

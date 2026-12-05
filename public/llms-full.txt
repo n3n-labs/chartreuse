@@ -71,11 +71,11 @@ Live: /charts/archipelago · Manifest: /charts/archipelago.json · Tags: fantasy
 - the exact difference between sides matters most (plot the difference)
 
 ## Fields (data.json)
-- `Japan` (id): list of { age, men, women } for Japan, youngest first
-- `Nigeria` (id): list of { age, men, women } for Nigeria, youngest first
-- `age` (category): five-year age group
-- `men` (number, unit "people", format count): men in the group, people
-- `women` (number, unit "people", format count): women in the group, people
+- `Japan` (id): one group's list of { age, men, women }, first row at the bottom (Japan in the example; any names, one chip each)
+- `Nigeria` (id): another group's list of { age, men, women } (Nigeria in the example)
+- `age` (category): the ordered row (a five-year age group in the example)
+- `men` (number, unit "people", format count): the left side's value (men in the example, people); its name is hints.sides[0]
+- `women` (number, unit "people", format count): the right side's value (women in the example, people); its name is hints.sides[1]
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -164,7 +164,7 @@ Live: /charts/big-number · Manifest: /charts/big-number.json · Tags: big numbe
 
 ## Use it when
 - values that are heights, counts or totals people can picture as stacks
-- 5 to 12 items
+- 5 to 12 items, in up to six colour groups (more share an "other" colour)
 - a unit (a block, a storey) helps people feel the size
 
 ## Avoid it when
@@ -173,12 +173,12 @@ Live: /charts/big-number · Manifest: /charts/big-number.json · Tags: big numbe
 - a precise comparison of close values is the point
 
 ## Fields (data.json)
-- `building` (category): building name
-- `city` (place): city
-- `country` (place): country
+- `building` (category): each tower's label (the building name)
+- `city` (place): optional: a short note under the label (the city)
+- `country` (place): optional: the colour group (the country); short names for the key in the hint short
 - `heightM` (number, unit "m", format count): architectural height, metres
-- `floors` (number, unit "floors", format count): floors above ground
-- `built` (year): year completed
+- `floors` (number, unit "floors", format count): optional: floors above ground, for the tooltip
+- `built` (year): optional: year completed, for the tooltip (after the hint builtWord)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -338,15 +338,15 @@ Live: /charts/bullet-chart · Manifest: /charts/bullet-chart.json · Tags: bulle
 - more than about 20 items
 
 ## Fields (data.json)
-- `country` (place): the country
-- `y1970` (number, unit "births per woman", format decimal): children per woman in 1970
-- `y2023` (number, unit "births per woman", format decimal): children per woman in 2023
+- `country` (place): the item (a country in the example)
+- `y1970` (number, unit "births per woman", format decimal): the start value: children per woman in 1970 (the arrow's tail is labelled hints.from, else the year in this description)
+- `y2023` (number, unit "births per woman", format decimal): the end value: children per woman in 2023 (the arrowhead is labelled hints.to, else the year in this description)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a row to read both rates and the change
-- Motion: The arrows shoot from their 1970 values to their 2023 values, one after another.
+- Motion: The arrows shoot from their start values to their end values (1970 to 2023 in the example), one after another.
 - Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
@@ -388,11 +388,12 @@ Live: /charts/change-arrows · Manifest: /charts/change-arrows.json · Tags: arr
 - there are hundreds of rows (use a searchable table)
 - the values are all close and the chart says nothing a table doesn't
 - space allows both at once (show both)
+- more than six series (the tail folds into Other)
 
 ## Fields (data.json)
-- `code` (id): the IOC country code
-- `country` (category): the team
-- `gold` (number, unit "medals", format count): gold medals
+- `code` (id): a short unique code for the row (the IOC country code)
+- `country` (category): the row's name (the team)
+- `gold` (number, unit "medals", format count): one stacked segment and table column per number key, in the data's order; 1 to 6 series (more fold into Other), any names. Here: gold medals
 - `silver` (number, unit "medals", format count): silver medals
 - `bronze` (number, unit "medals", format count): bronze medals
 
@@ -400,7 +401,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - Chart and Table switch the view
-- Sort by golds or by total reorders both views
+- Sort by the first series or by total reorders both views
 - hover or tap a segment or a row to read it
 - Motion: Bars grow from the left; switching view slides one out and the other in, and a re-sort moves each row to its new place.
 - Sound: A chime on switching; a whoosh on re-sorting; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
@@ -495,16 +496,16 @@ Live: /charts/coin-stack · Manifest: /charts/coin-stack.json · Tags: money, in
 - more than two framings (use small multiples)
 
 ## Fields (data.json)
-- `year` (year): the year
-- `world` (number, unit "tonnes", format compact): the world's total and per-person emissions, for the reference line
+- `year` (year): optional: the year, shown in the heading
+- `world` (number, unit "tonnes", format compact): optional: the whole's two measures (the world in the example), for the reference line (hints.reference names it); without it the detail compares with the sum of the rows
 - `countries[].country` (category): the country
-- `countries[].total` (number, unit "tonnes", format compact): CO2 emitted, tonnes
-- `countries[].perPerson` (number, unit "tonnes", format decimal): CO2 emitted per person, tonnes
+- `countries[].total` (number, unit "tonnes", format compact): the first measure, a total (CO2 emitted, tonnes); its button is hints.names.total, else this description up to the comma
+- `countries[].perPerson` (number, unit "tonnes", format decimal): the second measure, the same thing per person or as a rate (CO2 emitted per person, tonnes); its button is hints.names.perPerson
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- Total and Per person switch the comparison
+- the two measure buttons (Total and Per person) switch the comparison
 - hover or tap a bar to read both measures
 - Motion: On switching, bars resize to the new scale and slide to their new rank, so you can follow each country.
 - Sound: A whoosh on the switch; a pop on hover pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
@@ -652,9 +653,9 @@ Live: /charts/diverging-bars · Manifest: /charts/diverging-bars.json · Tags: d
 - the change over time matters more than the gap (use a dumbbell)
 
 ## Fields (data.json)
-- `country` (category): the row
-- `women` (number, unit "years", format decimal): life expectancy at birth for women, years
-- `men` (number, unit "years", format decimal): life expectancy at birth for men, years
+- `country` (category): the row (a country in the example)
+- `women` (number, unit "years", format decimal): the first value, drawn in the first ink; the gap is it minus the second (women's life expectancy at birth in the example, years); its name is hints.sides[0]
+- `men` (number, unit "years", format decimal): the second value (men's life expectancy at birth in the example, years); its name is hints.sides[1]
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -705,8 +706,8 @@ Live: /charts/dot-plot · Manifest: /charts/dot-plot.json · Tags: dot plot, Cle
 
 ## Fields (data.json)
 - `region` (category): the item
-- `y1950` (number, unit "years", format decimal): the start value, years
-- `y2023` (number, unit "years", format decimal): the end value, years
+- `y1950` (number, unit "years", format decimal): the start value (the hollow dot): life expectancy in 1950, years; its label is hints.from, else the year in this description, else "start"
+- `y2023` (number, unit "years", format decimal): the end value (the filled dot): life expectancy in 2023, years; its label is hints.to, else the year in this description, else "end"
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -803,14 +804,15 @@ Live: /charts/face-off · Manifest: /charts/face-off.json · Tags: face-off, ver
 - the outcome is not part of the total
 - counts run into hundreds (flowers stop being countable)
 - readers need exact comparisons (use grouped bars)
+- more than 15 items (the plants crowd)
 
 ## Fields (data.json)
-- `country` (category): the nation
-- `code` (id): the IOC country code shown under the plant
-- `gold` (number, unit "medals", format count): gold medals; one flower each
+- `country` (category): the plant's name (the nation)
+- `code` (id): a short code shown under the plant (the IOC country code)
+- `gold` (number, unit "medals", format count): the parts of the total, one number key each, any names; the first one sets the flowers (one each, or a round amount each). Here: gold medals
 - `silver` (number, unit "medals", format count): silver medals
 - `bronze` (number, unit "medals", format count): bronze medals
-- `total` (number, unit "medals", format count): all medals; sets the plant's height
+- `total` (number, unit "medals", format count): sets the plant's height; optional, the sum of the parts when absent. Here: all medals
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -913,8 +915,8 @@ Live: /charts/gravity-sort · Manifest: /charts/gravity-sort.json · Tags: sort,
 - many items, which makes the groups unreadable
 
 ## Fields (data.json)
-- `country` (category): the group
-- `solar` (number, unit "TWh", format count): solar electricity, TWh
+- `country` (category): the group (a country here); hints.short can shorten long names under the bars
+- `solar` (number, unit "TWh", format count): one bar in every group per number key, in the data's order; 2 to 4 series read best, up to 6 drawn (the rest are named in a note), any names. Here: solar electricity, TWh
 - `wind` (number, unit "TWh", format count): wind electricity, TWh
 - `hydro` (number, unit "TWh", format count): hydroelectricity, TWh
 
@@ -922,7 +924,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a bar to read its value and share
-- the Solar, Wind and Hydro chips toggle each series and rescale the axis
+- a chip per series (Solar, Wind, Hydro) toggles it and rescales the axis
 - Motion: Bars rise country by country; toggling a source slides the others to fill the gap and rescales smoothly.
 - Sound: A chime on each toggle; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
@@ -1061,11 +1063,11 @@ Live: /charts/highlight-bar · Manifest: /charts/highlight-bar.json · Tags: hig
 ## Avoid it when
 - readers must compare similar heights exactly (towers at different depths are hard to compare)
 - values near zero matter
-- more than about 20 items
+- more than about 20 items (past 25 only the largest 25 are drawn)
 
 ## Fields (data.json)
 - `year` (year): the year of the emissions
-- `countries[].country` (category): the country; one tower each
+- `countries[].country` (category): the country; one tower each. An optional `group` on each row (e.g. its continent) colours the towers, up to six groups; without it, meta.hints.groups maps names to groups, and unmapped ones are Other
 - `countries[].tonnes` (number, unit "tonnes", format count): CO₂ emitted that year, tonnes; sets the tower's height
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
@@ -1219,21 +1221,23 @@ Live: /charts/marble-race · Manifest: /charts/marble-race.json · Tags: race, s
 - readers must compare values precisely (use bars in a row)
 - the categories have no cycle
 - the categories are close in size and would hide one another
+- more than five overlaid categories (the tail folds into Other)
+- more than three years of months (only the last 36 are drawn)
 
 ## Fields (data.json)
-- `month` (date): month and year
-- `army` (number, unit "soldiers", format count): average size of the army that month
-- `disease` (number, unit "deaths", format count): deaths from zymotic (preventable) disease
+- `month` (date): the wedge's label, one row per wedge. Month names ("Apr 1854", "2023-04") make one 12-wedge rose per year, up to three; any other labels (hours, directions) make one rose with a wedge each, up to 36
+- `army` (number, unit "soldiers", format count): optional: what the counts are out of (the army's average size that month), shown on hover
+- `disease` (number, unit "deaths", format count): optional: a count behind a rate (a key with a matching "…Rate" key is shown on hover, not drawn). Here: deaths from zymotic (preventable) disease
 - `wounds` (number, unit "deaths", format count): deaths from wounds
 - `other` (number, unit "deaths", format count): deaths from all other causes
-- `diseaseRate` (number, unit "per 1,000", format decimal): annual death rate from disease, per 1,000
+- `diseaseRate` (number, unit "per 1,000", format decimal): one overlaid layer per number key (bar army and counts), in the data's order; 1 to 5 causes (more fold into Other), any names. Here: annual death rate from disease, per 1,000
 - `woundsRate` (number, unit "per 1,000", format decimal): annual death rate from wounds, per 1,000
 - `otherRate` (number, unit "per 1,000", format decimal): annual death rate from other causes, per 1,000
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a wedge to read that month's three rates and the deaths behind them
+- hover or tap a wedge to read its values and, when the data has them, the counts behind them
 - Motion: Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.
 - Sound: A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
@@ -1280,7 +1284,7 @@ Live: /charts/nightingale-rose · Manifest: /charts/nightingale-rose.json · Tag
 - the pairs would trick rather than teach
 
 ## Fields (data.json)
-- `food` (category): the food product
+- `food` (category): the item (at least 2); the pairs asked come from hints.pairs when both items are in the data, else are picked from the data
 - `kgCO2e` (number, unit "kg CO₂e", format decimal): greenhouse gases per kilogram of food, kg CO2-equivalents
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
@@ -1480,7 +1484,7 @@ Live: /charts/range-bars · Manifest: /charts/range-bars.json · Tags: range bar
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
-- readers need exact values and two or three attributes per item
+- readers need exact values and two or three attributes per item (a label, the ranked value, and up to three columns named in the hint columns: [{ field, head }])
 - the ranking matters and the list is up to about 25 rows
 - a scale is hard to feel (logarithmic magnitudes, money) and an inline bar helps
 
@@ -1490,12 +1494,12 @@ Live: /charts/range-bars · Manifest: /charts/range-bars.json · Tags: range bar
 - only one attribute per item (use sorted bars)
 
 ## Fields (data.json)
-- `place` (place): USGS place name of the epicentre
-- `mag` (number, unit "magnitude", format decimal): moment magnitude
-- `depth` (number, unit "km", format count): depth of the hypocentre, km
-- `date` (date): date (UTC)
-- `tsunami` (number, unit "flag (0 or 1)", format count): USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami)
-- `url` (text): the USGS event page
+- `place` (place): each row's label (the USGS place name of the epicentre; tidied by the hints trim and short)
+- `mag` (number, unit "magnitude", format decimal): the value rows are ranked by (moment magnitude; with the unit magnitude the bars can show energy)
+- `depth` (number, unit "km", format count): optional column: depth of the hypocentre, km
+- `date` (date): optional column: date (UTC); also breaks ties, earliest first
+- `tsunami` (number, unit "flag (0 or 1)", format count): optional: USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami); not drawn
+- `url` (text): optional: the USGS event page; not drawn
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -1596,16 +1600,16 @@ Live: /charts/sea-depths · Manifest: /charts/sea-depths.json · Tags: depth, ta
 - the values are in different units
 
 ## Fields (data.json)
-- `country` (place): the item; "World" is the dashed reference
-- `y2010` (number, unit "%", format percent): share of people online in 2010, %
+- `country` (place): the item; the row named hints.reference ("World" in the example), if present, is the dashed reference
+- `y2010` (number, unit "%", format percent): the start value: share of people online in 2010, % (the left column is labelled hints.from, else the year in this description)
 - `latest` (number, unit "%", format percent): share of people online in the latest year, %
-- `latestYear` (year): the latest year with data
+- `latestYear` (year): optional: the latest year with data, the right column's label (else hints.to, else the year in latest's description)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - hover or tap a line to isolate it and read both values
-- Motion: Every line starts flat at its 2010 value and tilts up to today; India's follows a beat later.
+- Motion: Every line starts flat at its start value and tilts to its end value; the focus line (India) follows a beat later.
 - Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
@@ -1647,7 +1651,7 @@ Live: /charts/slope-chart · Manifest: /charts/slope-chart.json · Tags: slope c
 
 ## Fields (data.json)
 - `city` (place): the panel
-- `months` (number, unit "mm", format count): twelve monthly rainfall totals, January to December, mm
+- `months` (number, unit "mm", format count): one rainfall total per period, in order, mm (twelve months, January to December, in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -1748,7 +1752,7 @@ Live: /charts/sorted-bars · Manifest: /charts/sorted-bars.json · Tags: ranking
 
 ## Fields (data.json)
 - `year` (year): the latest year of the index
-- `regions[].region` (category): World, a region or a habitat
+- `regions[].region` (category): the item (4 to 12); the row named in hints.anchor is pinned on top; an optional regions[].group key (or hints.groups) splits the rows into headed sections
 - `regions[].change` (number, unit "%", format percent): average change since 1970, %
 - `regions[].low` (number, unit "%", format percent): lower end of the confidence interval, %
 - `regions[].high` (number, unit "%", format percent): upper end of the confidence interval, %
@@ -1800,9 +1804,10 @@ Live: /charts/spring-bars · Manifest: /charts/spring-bars.json · Tags: bars, s
 - the parts do not add up to the change
 - the order of steps implies a sequence that did not happen
 - the shares of a total matter more than its change (use a treemap or stacked bar)
+- more than 12 parts (the smallest changes fold into one Other step)
 
 ## Fields (data.json)
-- `region` (category): a UN continent, or World
+- `region` (category): one part (a UN continent in the example); an optional row named as hints.total (World) gives the start and end totals, else the parts are summed
 - `y2013` (number, unit "people", format count): population in 2013, people
 - `y2023` (number, unit "people", format count): population in 2023, people
 
@@ -1835,7 +1840,7 @@ Live: /charts/waterfall · Manifest: /charts/waterfall.json · Tags: waterfall, 
 
 # Adjacency matrix
 
-> Use an adjacency matrix to show who links to whom in a dense network: one row and one column per node, a filled cell for each link, and reordering to reveal clusters.
+> Use an adjacency matrix to show who links to whom in a dense network: one row and one column per node, a filled cell for each link, and reordering to reveal clusters. Takes the example's Eurovision votes or any { rows, cols, layers: [{ name, matrix }] }, with a button per layer.
 
 - Data type: Movement between stages (`flow`)
 - Free (MIT): install with `npx chartreuse add adjacency-matrix`, or registry item `/r/adjacency-matrix.json`
@@ -1848,6 +1853,7 @@ Live: /charts/waterfall · Manifest: /charts/waterfall.json · Tags: waterfall, 
 - the network is dense, so lines would tangle
 - readers must look up any one pair
 - reordering rows and columns can reveal blocs or clusters
+- any who-to-whom counts (reviews between engineers, trade between regions, messages between teams): pass { rows, cols, layers }; a row and column with the same name is drawn dashed as itself
 
 ## Avoid it when
 - you want to show paths through the network (use a node-link drawing)
@@ -1892,7 +1898,7 @@ Live: /charts/adjacency-matrix · Manifest: /charts/adjacency-matrix.json · Tag
 
 # Alluvial
 
-> Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to.
+> Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to. Takes the example's three-year table or any tracked items as { steps: [...], items: [{ name, value?, path: [category per step] }] }, with 2 to 5 steps.
 
 - Data type: Movement between stages (`flow`)
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add alluvial`, or registry item `/api/r/alluvial.json`
@@ -1904,6 +1910,7 @@ Live: /charts/adjacency-matrix · Manifest: /charts/adjacency-matrix.json · Tag
 - the same items are classified again at each step
 - you want to see switching, not just totals
 - there are 2 to 5 steps and up to about 8 categories
+- customers moving between plans, users between states, anything re-classified at each step: pass { steps, items } with each item's path
 
 ## Avoid it when
 - items are not tracked individually (use stacked bars per step)
@@ -1961,13 +1968,14 @@ Live: /charts/alluvial · Manifest: /charts/alluvial.json · Tags: switching, ca
 - there are up to about 30 items and 60 links
 
 ## Avoid it when
+- more than six colour groups (the rest share one grey ink)
 - the network is dense (use an adjacency matrix)
 - position in two dimensions matters (use a force network)
 - links have large volumes (use a chord or Sankey)
 
 ## Fields (data.json)
 - `year` (year): the tournament
-- `winner` (category): the team that won the final
+- `winner` (category): the team that won the final; its arc takes the colour of its group in hints.groupOf (one ink when there are no groups)
 - `runnerUp` (category): the team that lost it
 - `score` (text): the score after extra time, before penalties
 - `extraTime` (category): true when the final went to extra time
@@ -1979,7 +1987,7 @@ Live: /charts/alluvial · Manifest: /charts/alluvial.json · Tags: switching, ca
 - hover a team to light every final it played
 - Play replays the finals from 1930
 - Motion: The arcs draw themselves in the order the finals were played; the team circles pop up along the line.
-- Sound: A pop per arc on hover, lower for South American winners. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop per arc on hover, pitched by the winner's colour group. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2002,7 +2010,7 @@ Live: /charts/arc-diagram · Manifest: /charts/arc-diagram.json · Tags: network
 
 # Two-column links
 
-> Use a two-column link chart (a bipartite graph) to show which items on the left connect to which items on the right, and how strongly.
+> Use a two-column link chart (a bipartite graph) to show which items on the left connect to which items on the right, and how strongly. Takes the example's crops-and-producers table or any two-sided links as { left: [{ name, total? }], links: [{ left, right, value }] }.
 
 - Data type: Movement between stages (`flow`)
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add bipartite`, or registry item `/api/r/bipartite.json`
@@ -2014,6 +2022,7 @@ Live: /charts/arc-diagram · Manifest: /charts/arc-diagram.json · Tags: network
 - there are two kinds of thing and links only run between the kinds
 - some items on one side link to several on the other
 - there are up to about 15 items a side
+- any items linked to another kind with a weight (products to suppliers, skills to teams, topics to sources): pass { left, links }; a left item's total is the whole its links are a share of, else their sum
 
 ## Avoid it when
 - links also run within a side (use a network)
@@ -2177,18 +2186,19 @@ Live: /charts/edge-bundling · Manifest: /charts/edge-bundling.json · Tags: net
 - there is no natural in and out (use grouped bars)
 - you need to show where the flow goes next (use a Sankey)
 - the stages are not in an order
+- more than about 20 stages (labels thin out)
 
 ## Fields (data.json)
-- `decades[].decade` (year): the first year of the decade
-- `decades[].births` (number, unit "people", format count): people born in the decade (in)
-- `decades[].deaths` (number, unit "people", format count): people who died in the decade (out)
-- `decades[].projectedYears` (number, unit "years", format count): how many of the decade's years are projections
-- `lastEstimate` (year): the last year of estimates
+- `decades[].decade` (year): the period, in order: its first year (decades show as 1950s) or any label
+- `decades[].births` (number, unit "people", format count): what came in during the period (named by hints.inWord and inNoun)
+- `decades[].deaths` (number, unit "people", format count): what went out during the period (named by hints.outWord and outNoun)
+- `decades[].projectedYears` (number, unit "years", format count): how many of the period's years are projections (0 to hints.periodYears; optional)
+- `lastEstimate` (year): the last year of estimates (optional)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a decade to read births, deaths and the net change
+- hover or tap a period to read births, deaths and the net change
 - Motion: Births grow up from the line and deaths grow down, decade by decade; then the net line appears.
 - Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
@@ -2213,7 +2223,7 @@ Live: /charts/flow-bars · Manifest: /charts/flow-bars.json · Tags: in and out,
 
 # Force network
 
-> Use a force network to show who connects to whom when the shape of the web matters more than exact positions; readers can drag it apart.
+> Use a force network to show who connects to whom when the shape of the web matters more than exact positions; readers can drag it apart. Takes any { nodes: [{ name, group?, <number>? }], links: [[i, j] or { source, target }] }: links count each node's degree, circles are sized by any number field, and nodes with no links get a dashed ring.
 
 - Data type: Movement between stages (`flow`)
 - Free (MIT): install with `npx chartreuse add force-network`, or registry item `/r/force-network.json`
@@ -2226,6 +2236,7 @@ Live: /charts/flow-bars · Manifest: /charts/flow-bars.json · Tags: in and out,
 - the data is a set of links with no natural layout
 - clusters, hubs and loners are the story
 - there are 20 to 150 nodes
+- any who-links-to-whom data (people, services, papers, stations): links can be node indices, ids or names
 
 ## Avoid it when
 - readers need to look up a specific pair (use an adjacency matrix)
@@ -2233,12 +2244,12 @@ Live: /charts/flow-bars · Manifest: /charts/flow-bars.json · Tags: in and out,
 - positions carry meaning, such as places on a map (use a map)
 
 ## Fields (data.json)
-- `groups` (category): the five UN subregions, in ink order
+- `groups` (category): the five UN subregions, in ink order (optional: else groups come in order of first use; past six share one ink and the key says other)
 - `nodes[].name` (place): the country
-- `nodes[].group` (category): its UN subregion
-- `nodes[].population` (number, unit "people", format count): people, 2024 (null where the World Bank has no figure)
-- `nodes[].borders` (number, unit "neighbours", format count): number of African land neighbours
-- `links` (id): pairs of node indices that share a land border
+- `nodes[].group` (category): its UN subregion (optional: a group sets colour and a loose home; the hint homes places groups)
+- `nodes[].population` (number, unit "people", format count): people, 2024 (null where the World Bank has no figure): the circle's size (optional: any number field works, or name it with the hint size; none sizes by links)
+- `nodes[].borders` (number, unit "neighbours", format count): number of African land neighbours (optional: the chart counts each node's links itself)
+- `links` (id): pairs of node indices that share a land border; also [id, id], [name, name] or { source, target }
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -2507,19 +2518,20 @@ Live: /charts/particle-flow · Manifest: /charts/particle-flow.json · Tags: par
 - flows split and rejoin (use a Sankey)
 - the order of the losses means nothing (use stacked bars)
 - readers need exact comparisons across many groups
+- more than five ways out (the middle ones fold into Other)
 
 ## Fields (data.json)
 - `year` (year): the year of the figures
-- `regions[].region` (place): the world or an OECD region
-- `regions[].mismanaged` (number, unit "million tonnes", format decimal): littered or mismanaged, million tonnes
-- `regions[].landfilled` (number, unit "million tonnes", format decimal): sent to landfill, million tonnes
-- `regions[].incinerated` (number, unit "million tonnes", format decimal): incinerated, million tonnes
-- `regions[].recycled` (number, unit "million tonnes", format decimal): recycled, million tonnes
+- `regions[].region` (place): the row's name (the world or an OECD region); the first row is drawn
+- `regions[].mismanaged` (number, unit "million tonnes", format decimal): the ways out, one number key each, in order along the pipe: the first leaks, then a drain, a chimney and a spout; the last comes out of the end. 2 to 5 (past five the middle ones fold into the spout as Other), any names. Here: littered or mismanaged, million tonnes
+- `regions[].landfilled` (number, unit "million tonnes", format decimal): sent to landfill (the drain), million tonnes
+- `regions[].incinerated` (number, unit "million tonnes", format decimal): incinerated (the chimney), million tonnes
+- `regions[].recycled` (number, unit "million tonnes", format decimal): recycled (out of the end), million tonnes
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a pipe, a drip or the smoke to read its tonnes and share
+- hover or tap a pipe, a drip, the smoke or the spout to read its amount and share
 - Motion: The flow fills the pipe, the drain and chimney extend, and the puddle spreads; then the leak drips and the smoke rises slowly. The pipe reshapes for each region.
 - Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
@@ -2596,7 +2608,7 @@ Live: /charts/river-delta · Manifest: /charts/river-delta.json · Tags: river, 
 
 # Sankey
 
-> Use a Sankey to show how a total splits and merges across two or more stages, with each ribbon's width as its volume.
+> Use a Sankey to show how a total splits and merges across two or more stages, with each ribbon's width as its volume. Takes either the example's countries-by-source table or any process flow as { nodes?, links: [{ source, target, value }] }, with 2 to 5 stages found from the links.
 
 - Data type: Movement between stages (`flow`)
 - Free (MIT): install with `npx chartreuse add sankey`, or registry item `/r/sankey.json`
@@ -2608,6 +2620,7 @@ Live: /charts/river-delta · Manifest: /charts/river-delta.json · Tags: river, 
 - one total splits into parts and those parts regroup at a later stage
 - the volumes matter as much as the routes
 - there are 2 to 4 stages with up to about 12 nodes in each
+- any process or funnel with drop-offs (a pipeline, a budget, a sign-up flow): pass { nodes?, links } and the stages come from the links
 
 ## Avoid it when
 - the flows loop back on themselves (use a chord or a network)
@@ -2777,10 +2790,13 @@ Live: /charts/circle-packing · Manifest: /charts/circle-packing.json · Tags: c
 - the tree is shallow and small enough to draw open
 
 ## Fields (data.json)
-- `name` (category): a prize category, a decade, or a laureate's name
-- `year` (year): a laureate's award year
-- `org` (category): true when the laureate is an organisation
-- `children` (id): the nodes below
+- `name` (category): a node's name: the root (drawn as the tree's first label), a branch or a leaf
+- `children` (id): the nodes below; any depth (2 to about 6 levels), leaves have none
+- `value` (number, unit "items", format count): optional: a leaf's size (1 when left out); a branch counts the sum of its leaves
+- `year` (year): optional: a leaf's year, shown after its name; the root's tooltip spans the years
+- `org` (category): optional: true marks a leaf whose tooltip says the hint flag
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - click a prize or a decade to open or close it
@@ -2829,7 +2845,7 @@ Live: /charts/collapsible-tree · Manifest: /charts/collapsible-tree.json · Tag
 
 ## Fields (data.json)
 - `name` (category): a leaf: the city
-- `months` (number, unit "°C", format decimal): a leaf's 12 monthly mean temperatures in 2024, °C
+- `months` (number, unit "°C", format decimal): a leaf's values, one per period, in order (12 monthly mean temperatures in 2024, °C, in the example; any count works, named by hints.periods, else month initials for twelve, else 1 to N)
 - `height` (number, unit "°C", format decimal): an inner node: the average distance between the two groups it joins
 - `children` (id): an inner node's two subtrees
 
@@ -3572,7 +3588,7 @@ Live: /charts/flow-field · Manifest: /charts/flow-field.json · Tags: flow fiel
 
 ## Fields (data.json)
 - `airports` (place): airport name to [longitude, latitude]
-- `routes.kind` (category): domestic or international
+- `routes.kind` (category): the kind of route (any values; colours, key and tooltip follow them)
 - `routes.rank` (number, unit "rank", format count): rank within its list
 - `routes.a` (place): first airport
 - `routes.b` (place): second airport
@@ -3729,9 +3745,11 @@ Live: /charts/map-year-slider · Manifest: /charts/map-year-slider.json · Tags:
 - the shape the dots form says nothing
 
 ## Fields (data.json)
-- `id` (id): ISO 3166 numeric code, matches the map
+- `id` (id): ISO 3166 numeric code, matches the map (else the country name is tried)
 - `country` (place): the country
-- `continent` (category): UN region: Africa, Americas, Asia, Europe or Oceania
+- `continent` (category): the group that colours its dots and makes its pile (any values; past six the smallest fold into Other)
+- `lat` (number, unit "degrees", format decimal): optional: latitude, to place a row the map lacks (else its id or name finds the country)
+- `lon` (number, unit "degrees", format decimal): optional: longitude, with lat
 - `population` (number, unit "people", format count): people, 2023
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
@@ -3782,9 +3800,9 @@ Live: /charts/particle-portrait · Manifest: /charts/particle-portrait.json · T
 - timing matters more than place (use a timeline)
 
 ## Fields (data.json)
-- `id` (id): HURDAT2 storm code
-- `name` (category): storm name
-- `pts` (number, unit "° and knots", format decimal): track points: [longitude, latitude, wind in knots, yyyymmdd]
+- `id` (id): a code for the path
+- `name` (category): the path's name
+- `pts` (number, unit "° and knots", format decimal): points along the path in order: [longitude, latitude, a value such as wind speed (its levels: the hint breaks, else thirds), date yyyymmdd]
 
 ## Interactions, motion, sound
 - hover or tap a track to read the storm, its peak and its dates
@@ -3830,13 +3848,14 @@ Live: /charts/route-lines · Manifest: /charts/route-lines.json · Tags: route m
 - readers must compare values precisely
 - more than about a thousand marks
 - a formal report needs a conventional chart
+- a span of many years (columns become years)
 
 ## Fields (data.json)
-- `generated` (date): when the USGS feed was produced; the week ends here
-- `quakes[].time` (date): the quake's time, UTC
+- `generated` (date): when the data ends (optional; else the last event); columns are hours, days, weeks, months or years, whichever fits the span in about ten
+- `quakes[].time` (date): the event's time, UTC
 - `quakes[].mag` (number, unit "magnitude", format decimal): magnitude
 - `quakes[].depth` (number, unit "km", format count): depth, km
-- `quakes[].place` (place): USGS description of where
+- `quakes[].place` (place): where it happened ("… of Town, Region" reads best)
 - `quakes[].lat` (number, unit "°", format decimal): latitude
 - `quakes[].lon` (number, unit "°", format decimal): longitude
 
@@ -3890,7 +3909,7 @@ Live: /charts/self-portrait · Manifest: /charts/self-portrait.json · Tags: dea
 - the maps would be too small to read on a phone (use one map and Play)
 
 ## Fields (data.json)
-- `years` (year): the four years shown
+- `years` (year): the years shown, one map each, 2 to 9 (more are laid out but get small)
 - `rows.id` (id): ISO 3166-1 numeric code
 - `rows.name` (place): the country
 - `rows.v` (number, unit "%", format percent): share online in each year, % (null when missing)
@@ -3898,7 +3917,7 @@ Live: /charts/self-portrait · Manifest: /charts/self-portrait.json · Tags: dea
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a country to read all four years; it is ringed on every map
+- hover or tap a country to read every year; it is ringed on every map
 - Motion: Each year inks in after the one before, like pages turning.
 - Sound: A pop on hover, pitched by year. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
@@ -3933,6 +3952,7 @@ Live: /charts/small-multiple-maps · Manifest: /charts/small-multiple-maps.json 
 - many places, many close together
 - values span a wide range
 - you want a striking skyline of where amounts pile up
+- points anywhere: a US map when every point is in the US, else a world or regional map fitted to them
 
 ## Avoid it when
 - readers must compare exact heights (use bars)
@@ -3940,11 +3960,11 @@ Live: /charts/small-multiple-maps · Manifest: /charts/small-multiple-maps.json 
 - the values are rates (use a choropleth)
 
 ## Fields (data.json)
-- `city` (place): municipality
-- `st` (category): state abbreviation
-- `p2025` (number, unit "people", format count): 1 July 2025 estimate, people
-- `p2020` (number, unit "people", format count): 2020 census, people
-- `lat` (number, unit "°", format decimal): latitude
+- `city` (place): each spike's label (municipality)
+- `st` (category): optional: a short note after the label (state abbreviation)
+- `p2025` (number, unit "people", format count): the spike's height (1 July 2025 estimate, people)
+- `p2020` (number, unit "people", format count): optional: a baseline that colours each spike by rise or fall (2020 census, people); the key's words come from the hints up, down, from and noun
+- `lat` (number, unit "°", format decimal): latitude; the US map when every point is in the US, else a world or regional map fitted to the points
 - `lon` (number, unit "°", format decimal): longitude
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
@@ -4097,7 +4117,7 @@ Live: /charts/us-choropleth · Manifest: /charts/us-choropleth.json · Tags: cho
 - you have counties or finer areas
 
 ## Fields (data.json)
-- `fips` (id): state FIPS code
+- `fips` (id): state FIPS code (two digits); states missing from the data show as grey no-data tiles
 - `state` (place): the state or DC
 - `mig` (number, unit "people", format count): net domestic migration, people, April 2020 to July 2024
 - `per1000` (number, unit "per 1,000", format decimal): the same per 1,000 residents of 2020
@@ -4313,10 +4333,10 @@ Live: /charts/world-tile-grid · Manifest: /charts/world-tile-grid.json · Tags:
 - small gaps matter (the tilt is approximate; read the numbers)
 
 ## Fields (data.json)
-- `place` (place): country, the EU or the world
+- `place` (place): the place (a country, the EU or the world); a trailing "(…)" is left off its button
 - `years[].year` (year): year
-- `years[].fossil` (number, unit "%", format percent): share of electricity from coal, gas and oil, %
-- `years[].lowCarbon` (number, unit "%", format percent): share of electricity from renewables and nuclear, %
+- `years[].fossil` (number, unit "%", format percent): the left pan, any key name: share of electricity from coal, gas and oil, % (labelled hints.names, notes in hints.notes, order in hints.sides)
+- `years[].lowCarbon` (number, unit "%", format percent): the right pan, any key name: share of electricity from renewables and nuclear, %; the verdict says when it outweighs the left
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -4421,11 +4441,11 @@ Live: /charts/donut · Manifest: /charts/donut.json · Tags: donut, pie, highlig
 - precise comparison of close shares
 
 ## Fields (data.json)
-- `decade` (year): the decade's first year
-- `women` (number, unit "prizes", format count): prizes to women that decade
-- `prizes` (number, unit "prizes", format count): prizes to people that decade
-- `all` (number, unit "prizes", format count): the same two counts over every year
-- `through` (year): the last award year counted
+- `decade` (year): the period's first year, evenly spaced (decades in the example, named 1900s…; other periods by their value)
+- `women` (number, unit "prizes", format count): the part's count that period (prizes to women in the example); its name is hints.part
+- `prizes` (number, unit "prizes", format count): the whole count that period (all prizes to people in the example)
+- `all` (number, unit "prizes", format count): the same two counts over every period (optional: else the periods are summed)
+- `through` (year): the last year counted (optional: else the last period)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -4476,10 +4496,10 @@ Live: /charts/icon-array · Manifest: /charts/icon-array.json · Tags: icon arra
 - the thing counted has no natural pictogram
 
 ## Fields (data.json)
-- `category` (category): the Nobel Prize
-- `women` (number, unit "prizes", format count): prizes awarded to women
-- `men` (number, unit "prizes", format count): prizes awarded to men
-- `through` (year): the last award year counted
+- `category` (category): the row (a Nobel Prize in the example), 2 to 8 rows
+- `women` (number, unit "prizes", format count): the coloured part of the row's count (prizes to women in the example); its name is hints.sides[0]
+- `men` (number, unit "prizes", format count): the rest of the row's count (prizes to men in the example); its name is hints.sides[1]
+- `through` (year): the last year counted, shown in the tooltip (optional)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -4638,15 +4658,17 @@ Live: /charts/magnet-clusters · Manifest: /charts/magnet-clusters.json · Tags:
 - many tiny columns (they become slivers)
 - readers need exact values (area is hard to compare)
 - the groups are about the same size (use a 100% stacked bar)
+- more than six parts (the tail folds into Other)
 
 ## Fields (data.json)
-- `continent` (category): the column
-- `Coal` (number, unit "TWh", format count): electricity from coal, TWh
-- `Gas` (number, unit "TWh", format count): electricity from gas, TWh
-- `Hydro` (number, unit "TWh", format count): electricity from hydropower, TWh
-- `Nuclear` (number, unit "TWh", format count): electricity from nuclear, TWh
-- `Wind and solar` (number, unit "TWh", format count): electricity from wind and solar, TWh
-- `Other` (number, unit "TWh", format count): oil, bioenergy and other renewables, TWh
+- `year` (year): the year of the figures, named in each block's note
+- `continents[].continent` (category): the column's name (a continent); 2 to 8 columns
+- `continents[].Coal` (number, unit "TWh", format count): one block per number key in every column, in the data's order; up to 6 parts (more fold into Other), any names. Here: electricity from coal, TWh
+- `continents[].Gas` (number, unit "TWh", format count): electricity from gas, TWh
+- `continents[].Hydro` (number, unit "TWh", format count): electricity from hydropower, TWh
+- `continents[].Nuclear` (number, unit "TWh", format count): electricity from nuclear, TWh
+- `continents[].Wind and solar` (number, unit "TWh", format count): electricity from wind and solar, TWh
+- `continents[].Other` (number, unit "TWh", format count): oil, bioenergy and other renewables, TWh
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -4795,7 +4817,7 @@ Live: /charts/parliament · Manifest: /charts/parliament.json · Tags: parliamen
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
-- counting individual items into 2 to 6 groups
+- counting individual items into 2 to 8 groups
 - each item is worth reading on its own (a name, a date)
 - the size of the piles and one highlighted kind tell the story
 
@@ -4803,13 +4825,14 @@ Live: /charts/parliament · Manifest: /charts/parliament.json · Tags: parliamen
 - more than about 1,500 items (aggregate first)
 - you need exact comparisons of close totals (use bars)
 - the items have no natural groups
+- more than 8 groups (from the 8th on they share one Other bin)
 
 ## Fields (data.json)
-- `categories` (category): the six Nobel Prize categories, in bin order
-- `laureates[0]` (text): laureate's name
-- `laureates[1]` (year): award year
+- `categories` (category): the groups, one bin each in this order (2 to 8; the example: the six Nobel Prize categories)
+- `laureates[0]` (text): the item's name (the example: a laureate)
+- `laureates[1]` (year): its year; balls drop and Play steps in year order
 - `laureates[2]` (id): index into categories
-- `laureates[3]` (category): w (woman), m (man) or o (organisation)
+- `laureates[3]` (category): its colour group code; names and colours from hints.groups (the example: w woman, m man, o organisation, men in the resting colour); without the hint the codes are the legend
 
 ## Interactions, motion, sound
 - hover or tap a ball to read the laureate, prize and year
@@ -5069,14 +5092,14 @@ Live: /charts/reveal-wipe · Manifest: /charts/reveal-wipe.json · Tags: reveal,
 
 ## Fields (data.json)
 - `years` (year): the years, in order
-- `places[].place` (place): country, or World
+- `places[].place` (place): the item, one jar each (2 to 10); the one named in hints.highlight is set apart
 - `places[].shares` (number, unit "%", format percent): solar share of electricity, %, one per year
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a jar to read its share and its 2014 starting point
-- Play pours the jars year by year from 2014
+- hover or tap a jar to read its share and its first-year starting point
+- Play pours the jars year by year from the first year
 - Motion: When the chart comes into view grains rain into every jar, bottom rows first, while the level and the number count up; each Play step pours in new grains or sifts the top ones away.
 - Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, size, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
@@ -5173,10 +5196,10 @@ Live: /charts/share-or-count · Manifest: /charts/share-or-count.json · Tags: s
 - many outcome categories
 
 ## Fields (data.json)
-- `class` (category): 1st, 2nd, 3rd or crew
-- `sex` (category): Female or Male (children included)
-- `survived` (number, unit "people", format count): people who survived
-- `died` (number, unit "people", format count): people who died
+- `class` (category): the column, 2 to 8 of them in the data's order (1st, 2nd, 3rd or crew in the example; long names in hints.groupNames)
+- `sex` (category): an optional second grouping, a filter button each (Female or Male in the example; names in hints.sexNames)
+- `survived` (number, unit "people", format count): the coloured outcome's count (people who survived in the example); its name is hints.outcomes[0]
+- `died` (number, unit "people", format count): the other outcome's count (people who died in the example); its name is hints.outcomes[1]
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -5276,11 +5299,12 @@ Live: /charts/stacked-100 · Manifest: /charts/stacked-100.json · Tags: part to
 - more than five parts (the middle segments are hard to compare)
 - only the mix matters (use a 100% bar or a marimekko)
 - the parts don't add to a meaningful total
+- values below zero (bars stack from zero)
 
 ## Fields (data.json)
-- `code` (id): IOC country code
-- `country` (category): the nation
-- `gold` (number, unit "medals", format count): gold medals
+- `code` (id): a short unique code for the row (IOC country code)
+- `country` (category): the bar's name (the nation)
+- `gold` (number, unit "medals", format count): one stacked part per number key, in the data's order; 2 to 5 parts (more fold into Other), any names. Here: gold medals
 - `silver` (number, unit "medals", format count): silver medals
 - `bronze` (number, unit "medals", format count): bronze medals
 
@@ -5288,7 +5312,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a segment to read the medal count and its share of the nation's haul
-- Gold, Silver and Bronze buttons switch each medal on or off and restack the bars
+- a button per part (Gold, Silver, Bronze) switches it on or off and restacks the bars
 - the % button rescales every bar to 100%
 - Motion: Gold segments grow first, then silver, then bronze; toggles and the % switch restack the bars smoothly.
 - Sound: A chime on toggles; a whoosh on the % switch; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
@@ -5380,7 +5404,7 @@ Live: /charts/treemap · Manifest: /charts/treemap.json · Tags: part to whole, 
 ## Use it when
 - the whole is a set of 20 to 500 real items
 - you want readers to feel the count, not just the share
-- the same items can be grouped more than one way
+- the same items can be grouped more than one way: the hint views ([{ name, field, cuts?, labels?, unit? }]; cuts only while the field keeps that unit), else one view per number, date or category field
 
 ## Avoid it when
 - thousands of items (bin them)
@@ -5388,11 +5412,11 @@ Live: /charts/treemap · Manifest: /charts/treemap.json · Tags: part to whole, 
 - exact shares matter more than the count
 
 ## Fields (data.json)
-- `place` (place): where the earthquake struck
-- `mag` (number, unit "magnitude", format decimal): magnitude
-- `depth` (number, unit "km", format count): depth of the source, km
-- `date` (date): the day it struck (UTC)
-- `tsunami` (number, unit "flag (0 or 1)", format count): 1 when a tsunami alert flag was set
+- `place` (place): each dot's label (where the earthquake struck)
+- `mag` (number, unit "magnitude", format decimal): the value that sizes each dot (magnitude); also the largest dot's ring
+- `depth` (number, unit "km", format count): optional: a number to group by (depth of the source, km)
+- `date` (date): optional: a date to group by (the day it struck, UTC): quarters within one year, else years
+- `tsunami` (number, unit "flag (0 or 1)", format count): optional: 1 when a tsunami alert flag was set (the hint flags words it in the tooltip)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -5547,10 +5571,11 @@ Live: /charts/waffle · Manifest: /charts/waffle.json · Tags: part to whole, wa
 - readers must compare the sizes exactly (use bars)
 - the third measure is not a size (use colour or small multiples)
 - thousands of items would bury each other
+- more than six colour groups (the rest share one grey "other")
 
 ## Fields (data.json)
 - `country` (category): the item
-- `continent` (category): colour group
+- `continent` (category): colour group: any labels; up to six get their own colour, the rest share one grey "other"
 - `fertility` (number, unit "births per woman", format decimal): children per woman (total fertility rate)
 - `lifeExp` (number, unit "years", format decimal): life expectancy at birth, years
 - `population` (number, unit "people", format count): people; sets the bubble's area
@@ -5602,15 +5627,16 @@ Live: /charts/bubble · Manifest: /charts/bubble.json · Tags: bubble, gapminder
 - readers need any value exactly
 - some features are seen as more important than others (a smile outweighs a face width)
 - the topic is too serious for cartoon faces
+- more than three measures (only three become features)
 
 ## Fields (data.json)
-- `country` (place): country
+- `country` (place): the item, one face each; its first three number columns (or hints.roles) are the smile, eyes and face width
 - `happiness` (number, unit "points (0–10)", format decimal): average life evaluation, 0 to 10 (Cantril ladder)
-- `happinessYear` (year): year of the happiness score
+- `happinessYear` (year): optional: year of the happiness score (hints.yearOf pairs a measure with its year column)
 - `lifeExpectancy` (number, unit "years", format decimal): life expectancy at birth, years
-- `lifeYear` (year): year of the life expectancy
+- `lifeYear` (year): optional: year of the life expectancy
 - `gdpPerCapita` (number, unit "USD", format currency): GDP per person, international $ at 2021 prices (PPP)
-- `gdpYear` (year): year of GDP per person
+- `gdpYear` (year): optional: year of GDP per person
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -5770,9 +5796,10 @@ Live: /charts/constellations · Manifest: /charts/constellations.json · Tags: s
 - you need to show the shape of one relationship (use a scatter)
 - the measures are on very few items (r is unstable below about 20)
 - readers may read correlation as cause
+- more than 15 measures (only the first 15 are drawn)
 
 ## Fields (data.json)
-- `country` (category): the item
+- `country` (category): the item, one row each; every other number column is a measure
 - `lifeExp` (number, unit "years", format decimal): life expectancy at birth, years
 - `infantMort` (number, unit "per 1,000 births", format decimal): infant deaths per 1,000 live births
 - `fertility` (number, unit "births per woman", format decimal): births per woman
@@ -5829,12 +5856,13 @@ Live: /charts/correlation-heatmap · Manifest: /charts/correlation-heatmap.json 
 - the overlaps cannot be drawn with circles without distortion
 
 ## Fields (data.json)
-- `sets` (category): the three organisations: EU, NATO, Council of Europe
-- `countries` (text): one row per member country with the sets it belongs to (country, in)
+- `sets` (category): the 2 or 3 sets, in colour order (4 or more: use upset-plot)
+- `countries` (text): one row per member with the sets it belongs to (country: its name, in: its sets); whether a set sits inside, overlaps or stays apart from another comes from these
 
 ## Interactions, motion, sound
-- hover or tap a dot to read which of the three a country belongs to
+- hover or tap a dot to read which sets a member belongs to
 - hover a set's name to light its members
+- Play steps through the regions, listing each one's members
 - Motion: The three circles open one after another, then the countries drop into place.
 - Sound: A pop on hover, higher for countries in more sets. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
@@ -5878,13 +5906,14 @@ Live: /charts/euler · Manifest: /charts/euler.json · Tags: euler, venn, set ov
 - the mapping of parts to measures would feel arbitrary or silly for the topic
 
 ## Fields (data.json)
-- `body` (category): planet or dwarf planet
-- `diameterKm` (number, unit "km", format count): diameter, km
-- `moons` (number, unit "moons", format count): number of known moons
-- `dayHours` (number, unit "hours", format decimal): length of a solar day, hours
-- `meanTempC` (number, unit "°C", format decimal): mean temperature, °C
+- `body` (category): the name under each creature
+- `diameterKm` (number, unit "km", format count): diameter, km (body size: the first number, or hints.roles.body)
+- `moons` (number, unit "moons", format count): number of known moons (one hair each: the second number, or hints.roles.hairs)
+- `dayHours` (number, unit "hours", format decimal): length of a solar day, hours (leg length: the third number, or hints.roles.legs)
+- `meanTempC` (number, unit "°C", format decimal): mean temperature, °C (in the tooltip: the fourth number, or hints.roles.extra)
 - `distanceFromSunMillionKm` (number, unit "million km", format decimal): mean distance from the Sun, million km
-- `rings` (category): whether it has a ring system
+- `group` (category): optional: the group that colours a creature (else hints.groupOf by name; else one colour)
+- `rings` (category): whether it has a ring system (a halo: the first yes/no field, or hints.roles.halo)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -5935,10 +5964,10 @@ Live: /charts/glyph-creatures · Manifest: /charts/glyph-creatures.json · Tags:
 - the bins would cut across a meaningful border
 
 ## Fields (data.json)
-- `quakes` (text): one row per quake: [longitude, latitude, magnitude, month index 0 = Dec 2025]
-- `biggest` (text): the five strongest quakes with place, magnitude, date and position
-- `from` (date): start of the window
-- `to` (date): end of the window
+- `quakes` (text): one row per point: [longitude, latitude, value, time bin], the bin counted from `from` in hints.bin units (months in the example: 0 = Dec 2025); Play steps through the bins. Words from hints: noun/nouns, valueWord, valuePrefix, maxWord
+- `biggest` (text): up to five points to ring and name, with place, value (mag), date and position (the five strongest quakes in the example)
+- `from` (date): start of the window (YYYY-MM-DD); time bin 0 starts here
+- `to` (date): end of the window (YYYY-MM-DD); the bins run to here
 
 ## Interactions, motion, sound
 - hover or tap a hexagon to read its count and strongest quake
@@ -5990,7 +6019,7 @@ Live: /charts/hexbin · Manifest: /charts/hexbin.json · Tags: hexbin, binning, 
 - `country` (category): the item and its label
 - `men` (number, unit "cm", format decimal): mean height of 18-year-old men, cm
 - `women` (number, unit "cm", format decimal): mean height of 18-year-old women, cm
-- `year` (year): birth year of the cohort
+- `year` (year): birth year of the cohort (optional; shown in the tooltip)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -6040,8 +6069,9 @@ Live: /charts/labelled-scatter · Manifest: /charts/labelled-scatter.json · Tag
 - readers will print or screenshot the chart
 
 ## Fields (data.json)
-- `methods` (category): the discovery methods, in colour order
-- `rows` (text): one planet per row: [name, method index, orbital period in days, mass in Earth masses, discovery year]
+- `methods` (category): the groups, in colour order (any names; past six share the resting colour)
+- `cols` (text): optional: the row columns' names; the x and y names title the axes when hints.xTitle and yTitle are absent
+- `rows` (text): one point per row: [name, group index, x value (log scale, above zero), y value (log scale, above zero), optional year]; in the example a planet: orbital period in days, mass in Earth masses, discovery year
 
 ## Interactions, motion, sound
 - click a chip to take that method in or out
@@ -6141,9 +6171,11 @@ Live: /charts/orbit-system · Manifest: /charts/orbit-system.json · Tags: orbit
 - readers need exact values (use a table)
 - the order of the axes would change the story and you cannot justify one
 - thousands of items with no brushing (lines turn to mud)
+- more than 12 measures (only the first 12 are drawn) or more than six groups (the rest share one grey)
 
 ## Fields (data.json)
-- `body` (category): the planet or dwarf planet
+- `body` (category): the item, one line each (a planet in the example); every number column is an axis (2 to 12)
+- `group` (category): optional: the item's group, for colour and the legend (else hints.groupOf names it)
 - `distance` (number, unit "million km", format decimal): mean distance from the Sun, million km
 - `diameter` (number, unit "km", format count): equatorial diameter, km
 - `mass` (number, unit "× 10²⁴ kg", format decimal): mass, 10^24 kg
@@ -6251,10 +6283,11 @@ Live: /charts/quadrant · Manifest: /charts/quadrant.json · Tags: quadrant, 2x2
 ## Avoid it when
 - readers must compare values exactly (use grouped bars)
 - the measures have different units or scales
-- more than six items (the shapes pile up)
+- more than six items (the shapes pile up; past six they share one grey)
+- more than 8 measures (only the first 8 are drawn)
 
 ## Fields (data.json)
-- `country` (category): the item; 'World' is drawn dashed as a reference
+- `country` (category): the item; the row named in hints.reference, if present, is drawn dashed as a yardstick; every number column but year is a spoke (5 to 8, one unit)
 - `year` (year): the year of the data
 - `coal` (number, unit "%", format percent): share of electricity from coal, %
 - `gas` (number, unit "%", format percent): share from gas, %
@@ -6310,10 +6343,11 @@ Live: /charts/radar · Manifest: /charts/radar.json · Tags: radar, spider, star
 - one of the measures is a category (use bars or a strip)
 - only a handful of items (use a labelled scatter or a dot plot)
 - the items are points in time (use a connected scatter or a line)
+- more than six colour groups (the rest share one grey "other")
 
 ## Fields (data.json)
 - `country` (category): the item
-- `continent` (category): colour group (Our World in Data continents)
+- `continent` (category): colour group: any labels; up to six get their own colour, the rest share one grey "other"
 - `gdp` (number, unit "USD", format currency): GDP per person, international $ at 2021 prices (PPP)
 - `co2` (number, unit "tonnes", format count): fossil and industry CO2 emissions per person, tonnes
 
@@ -6360,12 +6394,12 @@ Live: /charts/scatter · Manifest: /charts/scatter.json · Tags: scatter, correl
 - you want to follow one item across all pairs
 
 ## Avoid it when
-- more than about 6 measures (use a correlation heatmap first)
+- more than about 6 measures (only the first 6 are drawn; use a correlation heatmap first)
 - readers need one clear message (pick the one scatter that carries it)
 - small screens with thousands of items
 
 ## Fields (data.json)
-- `country` (category): the item
+- `country` (category): the item, one row each; every other number column is a measure (2 to 6)
 - `gdp` (number, unit "USD", format currency): GDP per person, PPP, constant 2021 international $
 - `electricity` (number, unit "%", format percent): share of people with electricity, %
 - `internet` (number, unit "%", format percent): share of people using the internet, %
@@ -6420,7 +6454,7 @@ Live: /charts/scatter-matrix · Manifest: /charts/scatter-matrix.json · Tags: s
 
 ## Fields (data.json)
 - `country` (category): the item
-- `continent` (category): Our World in Data continent
+- `continent` (category): a group (kept with the data; not drawn)
 - `gdp` (number, unit "USD", format currency): GDP per person, international $ at 2021 prices (PPP)
 - `meat` (number, unit "kg", format decimal): meat available for eating per person, kg a year
 
@@ -6473,8 +6507,8 @@ Live: /charts/trend-scatter · Manifest: /charts/trend-scatter.json · Tags: tre
 
 ## Fields (data.json)
 - `total` (number, unit "planets", format count): confirmed planets in the archive
-- `sets` (text): each method with how many planets it has detected (name, size)
-- `combos` (text): each exact combination of methods with its planet count (sets, count)
+- `sets` (text): each set with its size (name, size); the six largest get rows, the rest fold into one row named by hints.other
+- `combos` (text): each exact combination of sets with its count (sets, count)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -6526,10 +6560,10 @@ Live: /charts/upset-plot · Manifest: /charts/upset-plot.json · Tags: upset, se
 - the page is a still image or printed
 
 ## Fields (data.json)
-- `year` (year): the year the rates come from
-- `births` (number, unit "people", format count): babies born in the world that year
-- `deaths` (number, unit "people", format count): deaths in the world that year
-- `history` (number, unit "people", format count): births and deaths by decade since 1950, for the small chart
+- `year` (year): optional: the year the rates come from
+- `births` (number, unit "people", format count): what comes in over the year (babies born in the world in the example); the first counter, named hints.in
+- `deaths` (number, unit "people", format count): what goes out over the year (deaths in the world in the example); the second counter, named hints.out, and the third is in minus out, named hints.net
+- `history` (number, unit "people", format count): optional: the same two totals in earlier years (rows of year and the two keys), for the small chart (hints.history titles it, hints.names labels its lines)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -6581,7 +6615,7 @@ Live: /charts/counter-ticker · Manifest: /charts/counter-ticker.json · Tags: l
 
 ## Fields (data.json)
 - `thing` (category): the everyday activity
-- `unit` (category): what is counted
+- `unit` (category): what is counted (plural); charges, miles, pounds, gallons, trees, barrels and home-years have their own pictogram, any other unit a plain counter (or map it with hints.icons)
 - `tonnesEach` (number, unit "tonnes CO₂", format decimal): tonnes of CO₂ (or CO₂-equivalent) per unit, from the EPA
 - `perTonne` (number, unit "per tonne", format decimal): units per tonne of CO₂ (1 ÷ tonnesEach)
 
@@ -6742,14 +6776,15 @@ Live: /charts/how-many-fit · Manifest: /charts/how-many-fit.json · Tags: how m
 - an audience unfamiliar with log scales and no time to explain
 
 ## Fields (data.json)
-- `system` (category): the AI system
-- `date` (date): publication date
+- `system` (category): the item on each bar
+- `date` (date): the date or year; sets the colour era (hints.eras when all fall inside the data, else about three even steps) when there is no group
 - `flop` (number, unit "FLOP", format compact): training compute, FLOP
+- `group` (category): optional colour group, in the data's order (up to six; the rest are 'other')
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a row to read the compute and how many times Theseus it is
+- hover or tap a row to read the value and how many times the first row it is
 - switch between log and linear axes
 - Motion: Bars grow from the left, oldest first; switching to linear squashes all but the newest to nothing.
 - Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
@@ -6948,12 +6983,13 @@ Live: /charts/proportional-circles · Manifest: /charts/proportional-circles.jso
 
 ## Avoid it when
 - close values (use bars)
-- more than about 10 items
+- more than about 10 items (past 12 the smallest fold into Other)
 - parts must sum visibly to a whole (use a treemap or waffle)
 
 ## Fields (data.json)
-- `source` (category): energy source
+- `source` (category): the item each square stands for
 - `twh` (number, unit "TWh", format count): primary energy, TWh
+- `group` (category): optional: the group that colours a square (else hints.groupOf by name; the first group heads the headline and is drawn light)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -7105,7 +7141,7 @@ Live: /charts/scroll-length · Manifest: /charts/scroll-length.json · Tags: scr
 
 ## Use it when
 - physical objects whose size people can picture
-- 2 to 10 items where the shape helps recognition
+- 2 to 10 items where the shape helps recognition; the outline is the hint shape: tower (setbacks, a spire, floor lines), box or column
 - the gap between the biggest and the rest is the story
 
 ## Avoid it when
@@ -7114,13 +7150,13 @@ Live: /charts/scroll-length · Manifest: /charts/scroll-length.json · Tags: scr
 - the real shapes matter more than the heights (use photos or real outlines)
 
 ## Fields (data.json)
-- `rank` (number, unit "rank", format count): rank by height
-- `building` (category): the building
-- `metres` (number, unit "m", format count): architectural height, metres; sets the tower's height
-- `floors` (number, unit "floors", format count): floors above ground
-- `city` (place): the city
-- `country` (place): the country
-- `year` (year): the year completed
+- `rank` (number, unit "rank", format count): optional: rank by height (the rows' order is used)
+- `building` (category): each object's label (the building)
+- `metres` (number, unit "m", format count): architectural height, metres; sets the outline's height
+- `floors` (number, unit "floors", format count): optional: floors above ground; draws a faint line every fifth floor
+- `city` (place): optional: a note under the label (the city)
+- `country` (place): optional: shown in the tooltip (the country)
+- `year` (year): optional: a year under the label (the year completed; the hint yearWord goes before it in the tooltip)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -7274,11 +7310,12 @@ Live: /charts/zoom-ladder · Manifest: /charts/zoom-ladder.json · Tags: powers 
 - thousands of items (use a histogram or density)
 - exact comparison of two items (use bars)
 - the items have no identity worth hovering
+- more than six colour groups (the rest share one grey "other")
 
 ## Fields (data.json)
 - `year` (year): the year shown
 - `rows[].country` (place): the country
-- `rows[].continent` (category): its continent, sets the colour
+- `rows[].continent` (category): its group, sets the colour: any labels; up to six get their own colour, the rest share one grey "other"
 - `rows[].tonnes` (number, unit "tonnes", format count): CO₂ emissions per person, tonnes
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
@@ -7326,11 +7363,12 @@ Live: /charts/beeswarm · Manifest: /charts/beeswarm.json · Tags: distribution,
 - a general audience new to quartiles (use a strip plot)
 - the distribution has two peaks (a box hides them; use a violin)
 - a group has fewer than about 8 values
+- more than 12 groups (the smallest fold into Other)
 
 ## Fields (data.json)
 - `year` (year): the year shown
 - `rows[].country` (place): the country
-- `rows[].continent` (category): the group
+- `rows[].continent` (category): the group: any labels, one box each; 3 to 12 groups, the smallest fold into Other past 12
 - `rows[].share` (number, unit "%", format percent): share of people online, %
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
@@ -7490,10 +7528,11 @@ Live: /charts/dice-odds · Manifest: /charts/dice-odds.json · Tags: probability
 - thousands of items (use a histogram)
 - values need precise positions (dots snap to bins)
 - groups should be compared side by side (use a strip plot)
+- more than six eras (later ones join the sixth)
 
 ## Fields (data.json)
-- `name` (text): the laureate
-- `year` (year): the award year
+- `name` (text): the item (a person or thing)
+- `year` (year): the year, which sets the era colour (hints.eras when all fall inside the data, else about three even steps)
 - `age` (number, unit "years", format count): award year minus birth year
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
@@ -7601,8 +7640,8 @@ Live: /charts/ecdf · Manifest: /charts/ecdf.json · Tags: cumulative, ECDF, per
 - `value` (number, unit "km/s/Mpc", format decimal): the measured Hubble constant, km/s/Mpc
 - `lo` (number, unit "km/s/Mpc", format decimal): value minus its reported uncertainty
 - `hi` (number, unit "km/s/Mpc", format decimal): value plus its reported uncertainty
-- `observer` (text): the team or instrument
-- `group` (category): the kind of method, sets the colour
+- `observer` (text): the team or instrument; up to two rows named in hints.references get shaded reference bands
+- `group` (category): the kind of method, sets the colour (up to 6 coloured, the rest grey; hints.groups sets the order)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -7865,11 +7904,11 @@ Live: /charts/histogram · Manifest: /charts/histogram.json · Tags: distributio
 ## Avoid it when
 - print or a static image (use quantile dots or a gradient interval)
 - readers need exact intervals
-- more than about four quantities at once
+- more than about four quantities at once (past six, only the first six lanes are drawn)
 
 ## Fields (data.json)
-- `city` (place): the city
-- `date` (date): the July day
+- `city` (place): the city; one lane each, in the data's order (up to six); the counter compares meta.hints.pair, else the first two
+- `date` (date): the day (July in the example); only days with a value for every city are drawn
 - `tmax` (number, unit "°C", format decimal): the day's maximum temperature, °C
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
@@ -7925,7 +7964,7 @@ Live: /charts/hypothetical-outcomes · Manifest: /charts/hypothetical-outcomes.j
 ## Fields (data.json)
 - `year` (year): the year shown
 - `rows[].country` (place): the country
-- `rows[].code` (id): ISO 3166 alpha-3 code
+- `rows[].code` (id): a short code for the item (ISO 3166 alpha-3 for countries); callouts and short names may use it
 - `rows[].gdp` (number, unit "USD", format currency): GDP per person, PPP, current international $
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
@@ -8026,11 +8065,12 @@ Live: /charts/quantile-dots · Manifest: /charts/quantile-dots.json · Tags: unc
 - thousands of values per group (the rain becomes fog)
 - small screens with many groups
 - readers only need the medians (use a dot plot)
+- more than 8 groups (the smallest fold into Other)
 
 ## Fields (data.json)
 - `year` (year): the year shown
 - `rows[].country` (place): the country
-- `rows[].continent` (category): the group
+- `rows[].continent` (category): the group: any labels, one row each; 2 to 8 groups, the smallest fold into Other past 8
 - `rows[].years` (number, unit "years", format decimal): life expectancy at birth, years
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
@@ -8081,16 +8121,17 @@ Live: /charts/raincloud · Manifest: /charts/raincloud.json · Tags: distributio
 - groups are unordered categories (use a violin)
 - fewer than about 4 groups (use overlaid densities)
 - readers need to read exact values
+- more than about 30 groups (the chart grows tall)
 
 ## Fields (data.json)
-- `year` (year): the year
-- `month` (number, unit "month", format count): the month, 1 to 12
+- `year` (year): the year; grouped into hints.bin-wide bins (decades by default) unless hints.groupBy names another ordered field
+- `month` (number, unit "month", format count): the month, 1 to 12 (a group of its own with hints.groupBy = month)
 - `anomaly` (number, unit "°C", format decimal): difference from the 1951–1980 average for that month, °C
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a ridge for the decade's average and range
+- hover or tap a ridge for the group's average and range
 - Motion: Ridges rise out of their baselines one decade after another, oldest first.
 - Sound: A soft pop on hover, pitched by decade. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
@@ -8132,11 +8173,12 @@ Live: /charts/ridgeline · Manifest: /charts/ridgeline.json · Tags: distributio
 - hundreds of values per group (use a violin or box plot)
 - the vertical jitter could be read as data
 - only the averages matter (use bars)
+- more than 8 groups (the smallest fold into Other)
 
 ## Fields (data.json)
 - `year` (year): the year shown
 - `rows[].country` (place): the country
-- `rows[].continent` (category): the group
+- `rows[].continent` (category): the group: any labels, one row each; 2 to 8 groups, the smallest fold into Other past 8
 - `rows[].share` (number, unit "%", format percent): share of electricity from renewables, %
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
@@ -8184,10 +8226,11 @@ Live: /charts/strip-plot · Manifest: /charts/strip-plot.json · Tags: jitter, d
 - groups with fewer than about 20 values (use a strip plot)
 - readers need exact quartiles (use a box plot)
 - one group only (use a histogram or density)
+- more than 8 groups (the smallest fold into Other)
 
 ## Fields (data.json)
 - `name` (text): the laureate
-- `category` (category): the prize
+- `category` (category): the group (here the prize): any labels, one violin each; 2 to 8 groups, the smallest fold into Other past 8
 - `year` (year): the award year
 - `age` (number, unit "years", format count): award year minus birth year
 
@@ -8447,11 +8490,13 @@ Live: /charts/kwic · Manifest: /charts/kwic.json · Tags: concordance, KWIC, te
 ## Avoid it when
 - you care about words, not letters (use word frequency)
 - there is no reference to compare with and the order means nothing
+- more than 4 texts (only the first ones and the reference are drawn; the key says how many are left out)
+- more than about 30 symbols (past 32 the least common fold into one "…" bar)
 - the text is very short (shares are noisy)
 
 ## Fields (data.json)
-- `books[].title` (category): the novel
-- `books[].counts` (number, unit "letters", format count): times each letter a to z appears (accents removed, case ignored)
+- `books[].title` (category): the text: 1 to 4 of them, side by side; the last is the reference (or the one titled hints.reference), and with one there is no comparison
+- `books[].counts` (number, unit "letters", format count): times each letter or symbol appears; its keys, in order, are the alphabet (a to z here, accents removed, case ignored)
 - `books[].letters` (number, unit "letters", format count): all letters counted
 - `books[].words` (number, unit "words", format count): words counted
 
@@ -8459,8 +8504,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a bar to read the share and count
-- sort a to z or by how common each letter is in Pride and Prejudice
-- Motion: The bars grow letter by letter; then the missing e is called out.
+- sort in alphabet order or by how common each letter is in the reference text
+- Motion: The bars grow letter by letter; then one letter is called out (hints.letter if set, else the one that differs most from the reference: e in the example).
 - Sound: A whoosh on re-sort. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
@@ -8503,17 +8548,18 @@ Live: /charts/letter-frequency · Manifest: /charts/letter-frequency.json · Tag
 - quotes longer than two or three sentences
 
 ## Fields (data.json)
-- `id` (id): Project Gutenberg eBook number
-- `title` (text): the book
-- `author` (text): the author, surname first
-- `authorBorn` (year): the author's birth year, sets the colour
+- `id` (id): an id for each text
+- `title` (text): where the text is from (book, product, respondent)
+- `author` (text): who wrote or said it ("Surname, First" is shown as First Surname)
+- `authorBorn` (year): a year that sets the colour era (hints.eras when all fall inside the data, else about three even steps) when there is no group
 - `downloads` (number, unit "downloads", format count): downloads in the last 30 days, sets the type size
-- `line` (text): the novel's first sentence, from its text (long ones cut with …)
+- `line` (text): the quote itself (long ones cut with …)
+- `group` (category): optional colour group, in the data's order (up to six; the rest are 'other')
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a card for the book and its downloads
+- hover or tap a card for its source and value
 - click a card to hear its line read aloud
 - Motion: Cards rise and fade in one by one, most downloaded first.
 - Sound: The lines are read aloud on click and while playing. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
@@ -8558,9 +8604,9 @@ Live: /charts/quote-wall · Manifest: /charts/quote-wall.json · Tags: text, quo
 - the text is very long (sample a chapter or bin the sentences)
 
 ## Fields (data.json)
-- `chapters` (category): the chapter titles, in order
+- `chapters` (category): the chapter titles, in order; numbered with Roman numerals, and named in tooltips with hints.part, else "Part"
 - `columns` (text): the order of values in each sentence row
-- `sentences[][0] chapter` (id): the chapter it is in
+- `sentences[][0] chapter` (id): the chapter it is in (0 is the first)
 - `sentences[][1] words` (number, unit "words", format count): its length in words
 - `sentences[][2] text` (text): its opening words
 
@@ -8611,9 +8657,9 @@ Live: /charts/sentence-lengths · Manifest: /charts/sentence-lengths.json · Tag
 - the language is not covered by the word list
 
 ## Fields (data.json)
-- `staves` (category): the five parts of the book
+- `staves` (category): the parts of the text, in order (staves, chapters, acts); headed with hints.part, else "Part", and a Roman numeral
 - `columns` (text): the order of values in each sentence row
-- `sentences[][0] stave` (id): which stave the sentence is in
+- `sentences[][0] stave` (id): which part the sentence is in (0 is the first)
 - `sentences[][1] score` (number, unit "AFINN score", format decimal): sum of AFINN scores of its words (negative is darker)
 - `sentences[][2] words` (number, unit "words", format count): number of words; sets the bar's width
 - `sentences[][3] text` (text): the sentence's opening words
@@ -8656,18 +8702,20 @@ Live: /charts/sentiment-strip · Manifest: /charts/sentiment-strip.json · Tags:
 
 ## Use it when
 - the data is short text with a date (headlines, slogans, firsts, words of the year)
-- a few parallel sources over 5 to 30 periods
+- 1 to 5 parallel sources (columns) over 5 to 30 periods
 - the shift in themes is the story
 
 ## Avoid it when
 - the texts are longer than a few words (use a list or quote wall)
 - irregular, dense dates (use a timeline with a time axis)
 - a number per period matters more than the words (use a line)
+- more than 5 sources (only the first 5 columns are drawn)
 
 ## Fields (data.json)
-- `dictionary` (category): the dictionary that chose the word
+- `dictionary` (category): the source, one column each in the data's order (the example: the dictionary that chose the word); up to 5
 - `year` (year): the year it was chosen for
-- `phrase` (text): the word or phrase
+- `phrase` (text): the word or phrase; empty means none chosen that year
+- `theme` (category): optional: what the phrase is about, which colours its pill (the legend lists these in the data's order; past six they share one 'other' colour); without it the example's own word-to-theme grouping is used
 
 ## Interactions, motion, sound
 - hover or tap a word to read it with its dictionary and year
@@ -8718,7 +8766,7 @@ Live: /charts/text-timeline · Manifest: /charts/text-timeline.json · Tags: tex
 - `totalWords` (number, unit "words", format count): words in the text
 - `rows[].word` (text): a word, lower case
 - `rows[].count` (number, unit "times", format count): times it appears
-- `names[].word` (text): a name the narrator uses for the creature
+- `names[].word` (text): optional: a second list of chosen words, drawn on the same scale (its heading is the hint namesHead)
 - `names[].count` (number, unit "times", format count): times it appears
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
@@ -8972,8 +9020,8 @@ Live: /charts/area · Manifest: /charts/area.json · Tags: area, growth, single 
 
 ## Fields (data.json)
 - `years` (year): the time steps
-- `countries[].name` (category): every country that was ever in the top ten
-- `countries[].mt` (number, unit "million tonnes", format count): CO₂ emissions, million tonnes, one per year
+- `countries[].name` (category): every item that was ever in the top ten (2 or more; the top ten of each year are drawn)
+- `countries[].mt` (number, unit "million tonnes", format count): CO₂ emissions, million tonnes, one per year (the value each bar shows)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -8981,7 +9029,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play races through the years; the slider jumps to any year
 - hover or tap a bar to read its emissions and rank
 - Motion: Bars grow at first view; while playing they slide to their new rank and stretch to their new length each year.
-- Sound: A chime in the year China passes the United States; a pop on hover; a settle at the last year. Quiet while it draws and between years; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime in the year the last leader passes the first one; a pop on hover; a settle at the last year. Quiet while it draws and between years; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9082,11 +9130,11 @@ Live: /charts/before-after-slider · Manifest: /charts/before-after-slider.json 
 - the reader shouldn't have to explore to see the point
 
 ## Fields (data.json)
-- `start` (date): the first day; points count days from here
-- `record.low.extent` (number, unit "million km²", format decimal): the record low and high in the full daily data, with their dates
-- `record.high.extent` (number, unit "million km²", format decimal): the record high in the full daily data
-- `points[][0]` (number, unit "days", format count): days since start
-- `points[][1]` (number, unit "million km²", format decimal): pairs of [days since start, extent in million km²], every other day
+- `start` (date): when the points start, at any grain: a year, month, day (as in the example) or ISO date-time; points count steps from here
+- `record.low.extent` (number, unit "million km²", format decimal): optional: the record low (with record.low.date) from fuller data than the points, marked and offered as a preset; without it the lowest point is marked
+- `record.high.extent` (number, unit "million km²", format decimal): optional: the record high, which only widens the value axis
+- `points[][0]` (number, unit "days", format count): steps since start: days in the example, or the unit in hints.step (second, minute, hour, day, week, month, year)
+- `points[][1]` (number, unit "million km²", format decimal): pairs of [steps since start, value] (sea ice extent in million km², every other day, in the example)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -9138,7 +9186,7 @@ Live: /charts/brush-zoom · Manifest: /charts/brush-zoom.json · Tags: zoom, bru
 
 ## Fields (data.json)
 - `years` (year): the time points
-- `countries[].name` (category): the country
+- `countries[].name` (category): the item being ranked (5 to 12)
 - `countries[].gdp` (number, unit "billion USD", format count): GDP in current US dollars, billions, one per year; the rank is computed from it
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
@@ -9187,13 +9235,14 @@ Live: /charts/bump-chart · Manifest: /charts/bump-chart.json · Tags: bump, ran
 ## Avoid it when
 - you need the trend more than the days (use a line)
 - fewer than a few weeks of data
+- more than three years of days (only the latest 36 months show)
 - exact values matter (shade is approximate)
 
 ## Fields (data.json)
-- `date` (date): the day (UTC)
-- `count` (number, unit "earthquakes", format count): earthquakes of magnitude 4.5 or more that day
-- `maxMag` (number, unit "magnitude", format decimal): the strongest magnitude that day
-- `place` (place): where the strongest quake that day struck
+- `date` (date): the day (YYYY-MM-DD, UTC); any range of days, laid out month by month under each year (up to 36 months; longer data shows the latest 36). Missing days stay blank
+- `count` (number, unit "earthquakes", format count): the day's value, which sets its shade (earthquakes of magnitude 4.5 or more in the example)
+- `maxMag` (number, unit "magnitude", format decimal): optional: the day's top value, shown in its tooltip after hints.maxWord (the strongest magnitude that day in the example)
+- `place` (place): optional: what or where the top value was, shown in the tooltip and under the busiest day (where the strongest quake struck in the example)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -9292,7 +9341,7 @@ Live: /charts/callout · Manifest: /charts/callout.json · Tags: annotation, arr
 
 ## Fields (data.json)
 - `year` (year): calendar year (complete years only)
-- `ppm` (number, unit "ppm", format decimal): twelve monthly mean CO₂ mole fractions, ppm, January to December
+- `ppm` (number, unit "ppm", format decimal): one value per period of the cycle, in order, ppm (twelve monthly means, January to December, in the example; any count works, named by hints.periods, else month initials for twelve, else 1 to N)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -9343,8 +9392,8 @@ Live: /charts/contour-lines · Manifest: /charts/contour-lines.json · Tags: rid
 - the audience needs a single headline trend
 
 ## Fields (data.json)
-- `[month][].year` (year): one list per month, January first; the year
-- `[month][].extent` (number, unit "million km²", format decimal): monthly mean Arctic sea ice extent, million km²
+- `[month][].year` (year): one list per period of the cycle, in order (twelve months, January first, in the example), or an object keyed by period name; the year. Periods are named by their keys, else hints.periods, else month names for twelve, else 1 to N
+- `[month][].extent` (number, unit "million km²", format decimal): the value for that period and year (monthly mean Arctic sea ice extent, million km², in the example)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -9396,7 +9445,7 @@ Live: /charts/cycle-plot · Manifest: /charts/cycle-plot.json · Tags: cycle plo
 
 ## Fields (data.json)
 - `years[].year` (year): calendar year
-- `years[].months` (number, unit "sunspots", format decimal): twelve monthly mean total sunspot numbers, January to December
+- `years[].months` (number, unit "sunspots", format decimal): one value per period of the year, in order, one stitch each (twelve monthly mean total sunspot numbers, January to December, in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -9449,7 +9498,7 @@ Live: /charts/data-quilt · Manifest: /charts/data-quilt.json · Tags: textile, 
 
 ## Fields (data.json)
 - `year` (year): the year (one upright thread)
-- `months` (number, unit "°C", format decimal): the 12 monthly anomalies, January to December, °C against 1951 to 1980
+- `months` (number, unit "°C", format decimal): one value per period, in order, one weft thread each (the 12 monthly anomalies, January to December, °C against 1951 to 1980, in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -9499,9 +9548,9 @@ Live: /charts/data-weave · Manifest: /charts/data-weave.json · Tags: weave, te
 - the values matter more than the dates
 
 ## Fields (data.json)
-- `date` (date): the day of the earthquake (UTC)
-- `mag` (number, unit "magnitude", format decimal): moment magnitude
-- `place` (place): the USGS name for the location
+- `date` (date): when the event happened: a year, month, day (the day of the earthquake in the example) or an ISO date-time, UTC unless it says otherwise; the axis and the longest-gap note pick years, days or hours from the span
+- `mag` (number, unit "magnitude", format decimal): the value that sizes each dot (moment magnitude in the example)
+- `place` (place): the label next to each event (the USGS name for the location in the example)
 - `lat` (number, unit "°", format decimal): latitude of the epicentre
 - `lon` (number, unit "°", format decimal): longitude of the epicentre
 
@@ -9602,17 +9651,18 @@ Live: /charts/game-board · Manifest: /charts/game-board.json · Tags: snakes an
 
 ## Avoid it when
 - items are single moments (use an event timeline)
+- more than six kinds of item (the rest share one colour)
 - hundreds of items (aggregate them)
 - only the totals matter (use bars)
 
 ## Fields (data.json)
-- `episodes[].type` (category): El Niño or La Niña
-- `episodes[].start` (date): first month of the episode (centre month of the first season)
-- `episodes[].end` (date): last month of the episode
-- `episodes[].seasons` (number, unit "seasons", format count): overlapping three-month seasons in the episode
-- `episodes[].peak` (number, unit "°C", format decimal): the strongest Oceanic Niño Index value, °C
+- `episodes[].type` (category): the kind of item, which sets its colour (El Niño or La Niña in the example); kinds in order of first appearance, up to six, the rest share one 'other' colour. meta.hints.<kind> adds a word to its key
+- `episodes[].start` (date): when the item starts: a year, a month (YYYY-MM, as in the example: the centre month of the first season), a day or an ISO date-time
+- `episodes[].end` (date): when the item ends, at any grain: a year, month or day counts through its end; a date-time is the exact end
+- `episodes[].seasons` (number, unit "seasons", format count): a count shown for each item (overlapping three-month seasons in the example)
+- `episodes[].peak` (number, unit "°C", format decimal): the item's peak value, which sets its shade (the strongest Oceanic Niño Index value, °C, in the example); a + sign shows only when values run both sides of zero
 - `episodes[].ongoing` (category): true when the episode was still running in the latest data
-- `last` (date): the latest month in the data
+- `last` (date): the latest date in the data, at any grain (the end of the timeline); without it the latest end is used
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -10077,12 +10127,13 @@ Live: /charts/mountain-range · Manifest: /charts/mountain-range.json · Tags: m
 ## Avoid it when
 - readers need exact comparisons between hours (use bars)
 - the data has no daily cycle
-- many series to compare
+- many series to compare (it draws the first two number keys)
+- more than about 36 periods (wedges get thin)
 
 ## Fields (data.json)
-- `hour` (number, unit "hour (UTC)", format count): hour of the day, UTC (0 to 23)
-- `weekday` (number, unit "page views", format count): average page views in that hour on Monday to Friday
-- `weekend` (number, unit "page views", format count): average page views in that hour on Saturday and Sunday
+- `hour` (number, unit "hour (UTC)", format count): the period's place in the cycle; rows run round the clock in order, one wedge each. 24 rows numbered 0 to 23 read as hours (UTC in the example, hints.zone); other cycles are labelled from hints.periods or this value
+- `weekday` (number, unit "page views", format count): the first number key: the bars (average page views in that hour on Monday to Friday in the example); its name from hints.names, else the key
+- `weekend` (number, unit "page views", format count): optional second number key: the line (average page views on Saturday and Sunday in the example)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -10288,7 +10339,7 @@ Live: /charts/sparkline-sentence · Manifest: /charts/sparkline-sentence.json ·
 
 ## Fields (data.json)
 - `start` (year): the first year
-- `months` (number, unit "ppm", format decimal): one list per year of twelve monthly means, ppm (null where not yet measured); the chart computes each month's distance from its centred 12-month average
+- `months` (number, unit "ppm", format decimal): one list per year (one ring) of values per period, in order, ppm (twelve monthly means in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N; null where not yet measured); the chart computes each period's distance from its centred one-cycle average
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
@@ -10340,9 +10391,9 @@ Live: /charts/spiral · Manifest: /charts/spiral.json · Tags: spiral, radial, s
 - more than about six cycles (the flowers blur together)
 
 ## Fields (data.json)
-- `cycle` (id): the solar cycle number
-- `start` (date): the month the cycle began (the sunspot minimum)
-- `months` (number, unit "sunspots", format decimal): the monthly mean total sunspot number for each month of the cycle
+- `cycle` (id): the cycle's name or number, after hints.cycleWord (the solar cycle number in the example: "Cycle 20")
+- `start` (date): when the cycle began, at any grain: a year, month (YYYY-MM, the sunspot minimum in the example), day or ISO date-time; its grain is the step between values unless hints.step names one (year, month, day, hour, minute)
+- `months` (number, unit "sunspots", format decimal): one value per step of the cycle, in order (the monthly mean total sunspot number in the example); the pen turns once per hints.turn steps (132 months) and loops once per hints.loop steps (12, a year)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

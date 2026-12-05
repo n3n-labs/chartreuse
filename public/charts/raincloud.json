@@ -15,7 +15,8 @@
   "avoidWhen": [
     "thousands of values per group (the rain becomes fog)",
     "small screens with many groups",
-    "readers only need the medians (use a dot plot)"
+    "readers only need the medians (use a dot plot)",
+    "more than 8 groups (the smallest fold into Other)"
   ],
   "fields": [
     {
@@ -31,7 +32,7 @@
     {
       "name": "rows[].continent",
       "type": "category",
-      "description": "the group"
+      "description": "the group: any labels, one row each; 2 to 8 groups, the smallest fold into Other past 8"
     },
     {
       "name": "rows[].years",
@@ -41,6 +42,17 @@
       "format": "decimal"
     }
   ],
+  "hints": {
+    "noun": "countries",
+    "groups": [
+      "Asia",
+      "Europe",
+      "Africa",
+      "North America",
+      "South America",
+      "Oceania"
+    ]
+  },
   "interactions": [
     "hover or tap a cloud for its median and range",
     "hover a raindrop to read the country"

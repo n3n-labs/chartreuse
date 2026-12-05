@@ -18,15 +18,16 @@
 - readers need any value exactly
 - some features are seen as more important than others (a smile outweighs a face width)
 - the topic is too serious for cartoon faces
+- more than three measures (only three become features)
 
 ## Fields (data.json)
-- `country` (place): country
+- `country` (place): the item, one face each; its first three number columns (or hints.roles) are the smile, eyes and face width
 - `happiness` (number, unit "points (0–10)", format decimal): average life evaluation, 0 to 10 (Cantril ladder)
-- `happinessYear` (year): year of the happiness score
+- `happinessYear` (year): optional: year of the happiness score (hints.yearOf pairs a measure with its year column)
 - `lifeExpectancy` (number, unit "years", format decimal): life expectancy at birth, years
-- `lifeYear` (year): year of the life expectancy
+- `lifeYear` (year): optional: year of the life expectancy
 - `gdpPerCapita` (number, unit "USD", format currency): GDP per person, international $ at 2021 prices (PPP)
-- `gdpYear` (year): year of GDP per person
+- `gdpYear` (year): optional: year of GDP per person
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

@@ -17,11 +17,12 @@
 - thousands of items (use a histogram or density)
 - exact comparison of two items (use bars)
 - the items have no identity worth hovering
+- more than six colour groups (the rest share one grey "other")
 
 ## Fields (data.json)
 - `year` (year): the year shown
 - `rows[].country` (place): the country
-- `rows[].continent` (category): its continent, sets the colour
+- `rows[].continent` (category): its group, sets the colour: any labels; up to six get their own colour, the rest share one grey "other"
 - `rows[].tonnes` (number, unit "tonnes", format count): CO₂ emissions per person, tonnes
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.

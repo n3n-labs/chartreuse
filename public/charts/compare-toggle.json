@@ -21,12 +21,14 @@
     {
       "name": "year",
       "type": "year",
-      "description": "the year"
+      "optional": true,
+      "description": "optional: the year, shown in the heading"
     },
     {
       "name": "world",
       "type": "number",
-      "description": "the world's total and per-person emissions, for the reference line",
+      "optional": true,
+      "description": "optional: the whole's two measures (the world in the example), for the reference line (hints.reference names it); without it the detail compares with the sum of the rows",
       "unit": "tonnes",
       "format": "compact"
     },
@@ -38,20 +40,22 @@
     {
       "name": "countries[].total",
       "type": "number",
-      "description": "CO2 emitted, tonnes",
+      "sign": "non-negative",
+      "description": "the first measure, a total (CO2 emitted, tonnes); its button is hints.names.total, else this description up to the comma",
       "unit": "tonnes",
       "format": "compact"
     },
     {
       "name": "countries[].perPerson",
       "type": "number",
-      "description": "CO2 emitted per person, tonnes",
+      "sign": "non-negative",
+      "description": "the second measure, the same thing per person or as a rate (CO2 emitted per person, tonnes); its button is hints.names.perPerson",
       "unit": "tonnes",
       "format": "decimal"
     }
   ],
   "interactions": [
-    "Total and Per person switch the comparison",
+    "the two measure buttons (Total and Per person) switch the comparison",
     "hover or tap a bar to read both measures"
   ],
   "motion": "On switching, bars resize to the new scale and slide to their new rank, so you can follow each country.",
@@ -84,7 +88,12 @@
       "United States",
       "India",
       "Saudi Arabia"
-    ]
+    ],
+    "names": {
+      "total": "Total",
+      "perPerson": "Per person"
+    },
+    "reference": "world"
   },
   "mobile": "adapts",
   "mobileNote": "Draws its own phone layout below 520px",

@@ -19,10 +19,10 @@
 - the thing counted has no natural pictogram
 
 ## Fields (data.json)
-- `category` (category): the Nobel Prize
-- `women` (number, unit "prizes", format count): prizes awarded to women
-- `men` (number, unit "prizes", format count): prizes awarded to men
-- `through` (year): the last award year counted
+- `category` (category): the row (a Nobel Prize in the example), 2 to 8 rows
+- `women` (number, unit "prizes", format count): the coloured part of the row's count (prizes to women in the example); its name is hints.sides[0]
+- `men` (number, unit "prizes", format count): the rest of the row's count (prizes to men in the example); its name is hints.sides[1]
+- `through` (year): the last year counted, shown in the tooltip (optional)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

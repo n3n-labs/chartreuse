@@ -15,36 +15,43 @@
   "avoidWhen": [
     "the outcome is not part of the total",
     "counts run into hundreds (flowers stop being countable)",
-    "readers need exact comparisons (use grouped bars)"
+    "readers need exact comparisons (use grouped bars)",
+    "more than 15 items (the plants crowd)"
   ],
   "fields": [
     {
       "name": "country",
       "type": "category",
-      "description": "the nation"
+      "description": "the plant's name (the nation)"
     },
     {
       "name": "code",
       "type": "id",
-      "description": "the IOC country code shown under the plant"
+      "description": "a short code shown under the plant (the IOC country code)"
     },
     {
       "name": "gold",
+      "series": true,
       "type": "number",
-      "description": "gold medals; one flower each",
+      "sign": "non-negative",
+      "description": "the parts of the total, one number key each, any names; the first one sets the flowers (one each, or a round amount each). Here: gold medals",
       "unit": "medals",
       "format": "count"
     },
     {
       "name": "silver",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "silver medals",
       "unit": "medals",
       "format": "count"
     },
     {
       "name": "bronze",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "bronze medals",
       "unit": "medals",
       "format": "count"
@@ -52,7 +59,8 @@
     {
       "name": "total",
       "type": "number",
-      "description": "all medals; sets the plant's height",
+      "sign": "non-negative",
+      "description": "sets the plant's height; optional, the sum of the parts when absent. Here: all medals",
       "unit": "medals",
       "format": "count"
     }

@@ -21,26 +21,28 @@
     {
       "name": "year",
       "type": "year",
-      "description": "the year the rates come from"
+      "optional": true,
+      "description": "optional: the year the rates come from"
     },
     {
       "name": "births",
       "type": "number",
-      "description": "babies born in the world that year",
+      "description": "what comes in over the year (babies born in the world in the example); the first counter, named hints.in",
       "unit": "people",
       "format": "count"
     },
     {
       "name": "deaths",
       "type": "number",
-      "description": "deaths in the world that year",
+      "description": "what goes out over the year (deaths in the world in the example); the second counter, named hints.out, and the third is in minus out, named hints.net",
       "unit": "people",
       "format": "count"
     },
     {
       "name": "history",
       "type": "number",
-      "description": "births and deaths by decade since 1950, for the small chart",
+      "optional": true,
+      "description": "optional: the same two totals in earlier years (rows of year and the two keys), for the small chart (hints.history titles it, hints.names labels its lines)",
       "unit": "people",
       "format": "count"
     }
@@ -59,6 +61,16 @@
       "in": "title"
     }
   ],
+  "hints": {
+    "in": "Born",
+    "out": "Died",
+    "net": "More people",
+    "history": "Births and deaths per year",
+    "names": {
+      "births": "births",
+      "deaths": "deaths"
+    }
+  },
   "tags": [
     "live counter",
     "per second",

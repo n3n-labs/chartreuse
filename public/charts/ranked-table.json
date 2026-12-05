@@ -8,7 +8,7 @@
   "subtitle": "Every earthquake of magnitude 7 or more in 2025, ranked by magnitude; bars show energy as a share of the largest",
   "howToRead": "Each row is one earthquake, strongest first; the bar is its energy compared with the 8.8, and the toggle switches the bars to magnitude.",
   "useWhen": [
-    "readers need exact values and two or three attributes per item",
+    "readers need exact values and two or three attributes per item (a label, the ranked value, and up to three columns named in the hint columns: [{ field, head }])",
     "the ranking matters and the list is up to about 25 rows",
     "a scale is hard to feel (logarithmic magnitudes, money) and an inline bar helps"
   ],
@@ -21,39 +21,43 @@
     {
       "name": "place",
       "type": "place",
-      "description": "USGS place name of the epicentre"
+      "description": "each row's label (the USGS place name of the epicentre; tidied by the hints trim and short)"
     },
     {
       "name": "mag",
       "type": "number",
-      "description": "moment magnitude",
+      "description": "the value rows are ranked by (moment magnitude; with the unit magnitude the bars can show energy)",
       "unit": "magnitude",
       "format": "decimal"
     },
     {
       "name": "depth",
       "type": "number",
-      "description": "depth of the hypocentre, km",
+      "description": "optional column: depth of the hypocentre, km",
       "unit": "km",
-      "format": "count"
+      "format": "count",
+      "optional": true
     },
     {
       "name": "date",
       "type": "date",
-      "description": "date (UTC)"
+      "description": "optional column: date (UTC); also breaks ties, earliest first",
+      "optional": true
     },
     {
       "name": "tsunami",
       "type": "number",
-      "description": "USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami)",
+      "description": "optional: USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami); not drawn",
       "unit": "flag (0 or 1)",
       "format": "count",
-      "fixed": true
+      "fixed": true,
+      "optional": true
     },
     {
       "name": "url",
       "type": "text",
-      "description": "the USGS event page"
+      "description": "optional: the USGS event page; not drawn",
+      "optional": true
     }
   ],
   "interactions": [
@@ -80,7 +84,23 @@
   ],
   "hints": {
     "barsFrom": 6.5,
-    "valueHead": "MAG"
+    "valueHead": "MAG",
+    "labelHead": "Where",
+    "columns": [
+      {
+        "field": "date",
+        "head": "Date"
+      },
+      {
+        "field": "depth",
+        "head": "Depth"
+      }
+    ],
+    "trim": "^\\d{4}\\s+|\\s+Earthquake$",
+    "short": {
+      "Burma (Myanmar)": "Myanmar"
+    },
+    "top": "the largest"
   },
   "mobile": "adapts",
   "mobileNote": "Draws its own phone layout below 520px",

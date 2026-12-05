@@ -21,6 +21,7 @@
     {
       "name": "world",
       "type": "number",
+      "sign": "non-negative",
       "description": "world production, tonnes",
       "unit": "tonnes",
       "format": "count"

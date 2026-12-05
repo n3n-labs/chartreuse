@@ -15,25 +15,30 @@
   "avoidWhen": [
     "readers must compare values precisely",
     "more than about a thousand marks",
-    "a formal report needs a conventional chart"
+    "a formal report needs a conventional chart",
+    "a span of many years (columns become years)"
   ],
   "hints": {
     "filled": 5,
     "depthBands": [
       70,
       300
-    ]
+    ],
+    "activity": "shaking",
+    "verb": "struck",
+    "noun": "quakes"
   },
   "fields": [
     {
       "name": "generated",
       "type": "date",
-      "description": "when the USGS feed was produced; the week ends here"
+      "description": "when the data ends (optional; else the last event); columns are hours, days, weeks, months or years, whichever fits the span in about ten",
+      "optional": true
     },
     {
       "name": "quakes[].time",
       "type": "date",
-      "description": "the quake's time, UTC"
+      "description": "the event's time, UTC"
     },
     {
       "name": "quakes[].mag",
@@ -52,7 +57,7 @@
     {
       "name": "quakes[].place",
       "type": "place",
-      "description": "USGS description of where"
+      "description": "where it happened (\"… of Town, Region\" reads best)"
     },
     {
       "name": "quakes[].lat",

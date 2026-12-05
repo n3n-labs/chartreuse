@@ -20,8 +20,8 @@
 
 ## Fields (data.json)
 - `region` (category): the item
-- `y1950` (number, unit "years", format decimal): the start value, years
-- `y2023` (number, unit "years", format decimal): the end value, years
+- `y1950` (number, unit "years", format decimal): the start value (the hollow dot): life expectancy in 1950, years; its label is hints.from, else the year in this description, else "start"
+- `y2023` (number, unit "years", format decimal): the end value (the filled dot): life expectancy in 2023, years; its label is hints.to, else the year in this description, else "end"
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

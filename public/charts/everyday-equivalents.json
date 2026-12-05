@@ -26,7 +26,7 @@
     {
       "name": "unit",
       "type": "category",
-      "description": "what is counted"
+      "description": "what is counted (plural); charges, miles, pounds, gallons, trees, barrels and home-years have their own pictogram, any other unit a plain counter (or map it with hints.icons)"
     },
     {
       "name": "tonnesEach",

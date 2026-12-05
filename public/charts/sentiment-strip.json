@@ -21,7 +21,7 @@
     {
       "name": "staves",
       "type": "category",
-      "description": "the five parts of the book"
+      "description": "the parts of the text, in order (staves, chapters, acts); headed with hints.part, else \"Part\", and a Roman numeral"
     },
     {
       "name": "columns",
@@ -31,7 +31,7 @@
     {
       "name": "sentences[][0] stave",
       "type": "id",
-      "description": "which stave the sentence is in"
+      "description": "which part the sentence is in (0 is the first)"
     },
     {
       "name": "sentences[][1] score",
@@ -53,6 +53,9 @@
       "description": "the sentence's opening words"
     }
   ],
+  "hints": {
+    "part": "Stave"
+  },
   "interactions": [
     "hover or tap a bar to read the sentence and its score"
   ],

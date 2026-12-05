@@ -14,13 +14,14 @@
 - there are up to about 30 items and 60 links
 
 ## Avoid it when
+- more than six colour groups (the rest share one grey ink)
 - the network is dense (use an adjacency matrix)
 - position in two dimensions matters (use a force network)
 - links have large volumes (use a chord or Sankey)
 
 ## Fields (data.json)
 - `year` (year): the tournament
-- `winner` (category): the team that won the final
+- `winner` (category): the team that won the final; its arc takes the colour of its group in hints.groupOf (one ink when there are no groups)
 - `runnerUp` (category): the team that lost it
 - `score` (text): the score after extra time, before penalties
 - `extraTime` (category): true when the final went to extra time
@@ -32,7 +33,7 @@
 - hover a team to light every final it played
 - Play replays the finals from 1930
 - Motion: The arcs draw themselves in the order the finals were played; the team circles pop up along the line.
-- Sound: A pop per arc on hover, lower for South American winners. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop per arc on hover, pitched by the winner's colour group. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -1,6 +1,6 @@
 # Sankey
 
-> Use a Sankey to show how a total splits and merges across two or more stages, with each ribbon's width as its volume.
+> Use a Sankey to show how a total splits and merges across two or more stages, with each ribbon's width as its volume. Takes either the example's countries-by-source table or any process flow as { nodes?, links: [{ source, target, value }] }, with 2 to 5 stages found from the links.
 
 - Data type: Movement between stages (`flow`)
 - Free (MIT): install with `npx chartreuse add sankey`, or registry item `/r/sankey.json`
@@ -12,6 +12,7 @@
 - one total splits into parts and those parts regroup at a later stage
 - the volumes matter as much as the routes
 - there are 2 to 4 stages with up to about 12 nodes in each
+- any process or funnel with drop-offs (a pipeline, a budget, a sign-up flow): pass { nodes?, links } and the stages come from the links
 
 ## Avoid it when
 - the flows loop back on themselves (use a chord or a network)

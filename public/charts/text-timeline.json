@@ -9,19 +9,20 @@
   "howToRead": "Read down for time and across for the three dictionaries; each pill is one year's word, coloured by what it is about.",
   "useWhen": [
     "the data is short text with a date (headlines, slogans, firsts, words of the year)",
-    "a few parallel sources over 5 to 30 periods",
+    "1 to 5 parallel sources (columns) over 5 to 30 periods",
     "the shift in themes is the story"
   ],
   "avoidWhen": [
     "the texts are longer than a few words (use a list or quote wall)",
     "irregular, dense dates (use a timeline with a time axis)",
-    "a number per period matters more than the words (use a line)"
+    "a number per period matters more than the words (use a line)",
+    "more than 5 sources (only the first 5 columns are drawn)"
   ],
   "fields": [
     {
       "name": "dictionary",
       "type": "category",
-      "description": "the dictionary that chose the word"
+      "description": "the source, one column each in the data's order (the example: the dictionary that chose the word); up to 5"
     },
     {
       "name": "year",
@@ -31,9 +32,18 @@
     {
       "name": "phrase",
       "type": "text",
-      "description": "the word or phrase"
+      "description": "the word or phrase; empty means none chosen that year"
+    },
+    {
+      "name": "theme",
+      "type": "category",
+      "description": "optional: what the phrase is about, which colours its pill (the legend lists these in the data's order; past six they share one 'other' colour); without it the example's own word-to-theme grouping is used"
     }
   ],
+  "hints": {
+    "entry": "word of the year",
+    "entries": "Words of the year"
+  },
   "interactions": [
     "hover or tap a word to read it with its dictionary and year",
     "Play steps through the years and reads each year's words aloud"

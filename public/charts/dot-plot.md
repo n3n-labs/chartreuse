@@ -20,9 +20,9 @@
 - the change over time matters more than the gap (use a dumbbell)
 
 ## Fields (data.json)
-- `country` (category): the row
-- `women` (number, unit "years", format decimal): life expectancy at birth for women, years
-- `men` (number, unit "years", format decimal): life expectancy at birth for men, years
+- `country` (category): the row (a country in the example)
+- `women` (number, unit "years", format decimal): the first value, drawn in the first ink; the gap is it minus the second (women's life expectancy at birth in the example, years); its name is hints.sides[0]
+- `men` (number, unit "years", format decimal): the second value (men's life expectancy at birth in the example, years); its name is hints.sides[1]
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

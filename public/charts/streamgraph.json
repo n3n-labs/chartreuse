@@ -25,35 +25,45 @@
     },
     {
       "name": "poultry",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "poultry meat, million tonnes",
       "unit": "million tonnes",
       "format": "decimal"
     },
     {
       "name": "pig",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "pig meat, million tonnes",
       "unit": "million tonnes",
       "format": "decimal"
     },
     {
       "name": "beef",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "beef and buffalo meat, million tonnes",
       "unit": "million tonnes",
       "format": "decimal"
     },
     {
       "name": "sheepGoat",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "sheep and goat meat, million tonnes",
       "unit": "million tonnes",
       "format": "decimal"
     },
     {
       "name": "other",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "game, horse and camel meat, million tonnes",
       "unit": "million tonnes",
       "format": "decimal"

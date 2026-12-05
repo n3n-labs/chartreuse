@@ -19,11 +19,11 @@
 - precise comparison of close shares
 
 ## Fields (data.json)
-- `decade` (year): the decade's first year
-- `women` (number, unit "prizes", format count): prizes to women that decade
-- `prizes` (number, unit "prizes", format count): prizes to people that decade
-- `all` (number, unit "prizes", format count): the same two counts over every year
-- `through` (year): the last award year counted
+- `decade` (year): the period's first year, evenly spaced (decades in the example, named 1900s…; other periods by their value)
+- `women` (number, unit "prizes", format count): the part's count that period (prizes to women in the example); its name is hints.part
+- `prizes` (number, unit "prizes", format count): the whole count that period (all prizes to people in the example)
+- `all` (number, unit "prizes", format count): the same two counts over every period (optional: else the periods are summed)
+- `through` (year): the last year counted (optional: else the last period)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

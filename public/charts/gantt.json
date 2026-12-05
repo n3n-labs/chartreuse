@@ -14,6 +14,7 @@
   ],
   "avoidWhen": [
     "items are single moments (use an event timeline)",
+    "more than six kinds of item (the rest share one colour)",
     "hundreds of items (aggregate them)",
     "only the totals matter (use bars)"
   ],
@@ -21,29 +22,29 @@
     {
       "name": "episodes[].type",
       "type": "category",
-      "description": "El Niño or La Niña"
+      "description": "the kind of item, which sets its colour (El Niño or La Niña in the example); kinds in order of first appearance, up to six, the rest share one 'other' colour. meta.hints.<kind> adds a word to its key"
     },
     {
       "name": "episodes[].start",
       "type": "date",
-      "description": "first month of the episode (centre month of the first season)"
+      "description": "when the item starts: a year, a month (YYYY-MM, as in the example: the centre month of the first season), a day or an ISO date-time"
     },
     {
       "name": "episodes[].end",
       "type": "date",
-      "description": "last month of the episode"
+      "description": "when the item ends, at any grain: a year, month or day counts through its end; a date-time is the exact end"
     },
     {
       "name": "episodes[].seasons",
       "type": "number",
-      "description": "overlapping three-month seasons in the episode",
+      "description": "a count shown for each item (overlapping three-month seasons in the example)",
       "unit": "seasons",
       "format": "count"
     },
     {
       "name": "episodes[].peak",
       "type": "number",
-      "description": "the strongest Oceanic Niño Index value, °C",
+      "description": "the item's peak value, which sets its shade (the strongest Oceanic Niño Index value, °C, in the example); a + sign shows only when values run both sides of zero",
       "unit": "°C",
       "format": "decimal"
     },
@@ -55,11 +56,12 @@
     {
       "name": "last",
       "type": "date",
-      "description": "the latest month in the data"
+      "description": "the latest date in the data, at any grain (the end of the timeline); without it the latest end is used"
     }
   ],
   "hints": {
     "start": "1990-01",
+    "covered": "in an episode",
     "El Niño": "warm",
     "La Niña": "cool"
   },

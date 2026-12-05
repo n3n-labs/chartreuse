@@ -14,23 +14,44 @@
   ],
   "avoidWhen": [
     "close values (use bars)",
-    "more than about 10 items",
+    "more than about 10 items (past 12 the smallest fold into Other)",
     "parts must sum visibly to a whole (use a treemap or waffle)"
   ],
   "fields": [
     {
       "name": "source",
       "type": "category",
-      "description": "energy source"
+      "description": "the item each square stands for"
     },
     {
       "name": "twh",
+      "sign": "non-negative",
       "type": "number",
       "description": "primary energy, TWh",
       "unit": "TWh",
       "format": "count"
+    },
+    {
+      "name": "group",
+      "type": "category",
+      "description": "optional: the group that colours a square (else hints.groupOf by name; the first group heads the headline and is drawn light)",
+      "optional": true
     }
   ],
+  "hints": {
+    "groups": [
+      "fossil",
+      "nuclear",
+      "renewable"
+    ],
+    "groupOf": {
+      "Oil": "fossil",
+      "Coal": "fossil",
+      "Gas": "fossil",
+      "Nuclear": "nuclear"
+    },
+    "otherGroup": "renewable"
+  },
   "interactions": [
     "hover or tap a square or label to read the source's energy and share"
   ],

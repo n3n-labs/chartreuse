@@ -21,7 +21,7 @@
 ## Fields (data.json)
 - `year` (year): the year shown
 - `rows[].country` (place): the country
-- `rows[].code` (id): ISO 3166 alpha-3 code
+- `rows[].code` (id): a short code for the item (ISO 3166 alpha-3 for countries); callouts and short names may use it
 - `rows[].gdp` (number, unit "USD", format currency): GDP per person, PPP, current international $
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.

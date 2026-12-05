@@ -17,11 +17,13 @@
 ## Avoid it when
 - you care about words, not letters (use word frequency)
 - there is no reference to compare with and the order means nothing
+- more than 4 texts (only the first ones and the reference are drawn; the key says how many are left out)
+- more than about 30 symbols (past 32 the least common fold into one "…" bar)
 - the text is very short (shares are noisy)
 
 ## Fields (data.json)
-- `books[].title` (category): the novel
-- `books[].counts` (number, unit "letters", format count): times each letter a to z appears (accents removed, case ignored)
+- `books[].title` (category): the text: 1 to 4 of them, side by side; the last is the reference (or the one titled hints.reference), and with one there is no comparison
+- `books[].counts` (number, unit "letters", format count): times each letter or symbol appears; its keys, in order, are the alphabet (a to z here, accents removed, case ignored)
 - `books[].letters` (number, unit "letters", format count): all letters counted
 - `books[].words` (number, unit "words", format count): words counted
 
@@ -29,8 +31,8 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a bar to read the share and count
-- sort a to z or by how common each letter is in Pride and Prejudice
-- Motion: The bars grow letter by letter; then the missing e is called out.
+- sort in alphabet order or by how common each letter is in the reference text
+- Motion: The bars grow letter by letter; then one letter is called out (hints.letter if set, else the one that differs most from the reference: e in the example).
 - Sound: A whoosh on re-sort. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec

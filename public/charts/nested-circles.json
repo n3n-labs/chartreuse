@@ -26,6 +26,7 @@
     {
       "name": "km3",
       "type": "number",
+      "sign": "non-negative",
       "description": "volume, cubic kilometres; sets the ball's size",
       "unit": "km³",
       "format": "count"

@@ -14,12 +14,12 @@
 - you want to follow one item across all pairs
 
 ## Avoid it when
-- more than about 6 measures (use a correlation heatmap first)
+- more than about 6 measures (only the first 6 are drawn; use a correlation heatmap first)
 - readers need one clear message (pick the one scatter that carries it)
 - small screens with thousands of items
 
 ## Fields (data.json)
-- `country` (category): the item
+- `country` (category): the item, one row each; every other number column is a measure (2 to 6)
 - `gdp` (number, unit "USD", format currency): GDP per person, PPP, constant 2021 international $
 - `electricity` (number, unit "%", format percent): share of people with electricity, %
 - `internet` (number, unit "%", format percent): share of people using the internet, %

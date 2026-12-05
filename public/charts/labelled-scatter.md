@@ -22,7 +22,7 @@
 - `country` (category): the item and its label
 - `men` (number, unit "cm", format decimal): mean height of 18-year-old men, cm
 - `women` (number, unit "cm", format decimal): mean height of 18-year-old women, cm
-- `year` (year): birth year of the cohort
+- `year` (year): birth year of the cohort (optional; shown in the tooltip)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

@@ -21,16 +21,19 @@
     {
       "name": "[month][].year",
       "type": "year",
-      "description": "one list per month, January first; the year"
+      "description": "one list per period of the cycle, in order (twelve months, January first, in the example), or an object keyed by period name; the year. Periods are named by their keys, else hints.periods, else month names for twelve, else 1 to N"
     },
     {
       "name": "[month][].extent",
       "type": "number",
-      "description": "monthly mean Arctic sea ice extent, million km²",
+      "description": "the value for that period and year (monthly mean Arctic sea ice extent, million km², in the example)",
       "unit": "million km²",
       "format": "decimal"
     }
   ],
+  "hints": {
+    "period": "month"
+  },
   "interactions": [
     "hover a panel to see that year's value in every month"
   ],

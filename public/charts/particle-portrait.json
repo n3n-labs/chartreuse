@@ -21,7 +21,7 @@
     {
       "name": "id",
       "type": "id",
-      "description": "ISO 3166 numeric code, matches the map"
+      "description": "ISO 3166 numeric code, matches the map (else the country name is tried)"
     },
     {
       "name": "country",
@@ -31,7 +31,25 @@
     {
       "name": "continent",
       "type": "category",
-      "description": "UN region: Africa, Americas, Asia, Europe or Oceania"
+      "description": "the group that colours its dots and makes its pile (any values; past six the smallest fold into Other)"
+    },
+    {
+      "name": "lat",
+      "type": "number",
+      "description": "optional: latitude, to place a row the map lacks (else its id or name finds the country)",
+      "unit": "degrees",
+      "format": "decimal",
+      "fixed": true,
+      "optional": true
+    },
+    {
+      "name": "lon",
+      "type": "number",
+      "description": "optional: longitude, with lat",
+      "unit": "degrees",
+      "format": "decimal",
+      "fixed": true,
+      "optional": true
     },
     {
       "name": "population",
@@ -41,6 +59,43 @@
       "format": "count"
     }
   ],
+  "hints": {
+    "groups": [
+      "Asia",
+      "Africa",
+      "Americas",
+      "Europe",
+      "Oceania"
+    ],
+    "pilesLabel": "Continents",
+    "whole": "The world",
+    "coords": {
+      "344": [
+        114.17,
+        22.32
+      ],
+      "446": [
+        113.54,
+        22.2
+      ],
+      "462": [
+        73.51,
+        4.18
+      ],
+      "470": [
+        14.51,
+        35.9
+      ],
+      "702": [
+        103.82,
+        1.35
+      ],
+      "048": [
+        50.56,
+        26.07
+      ]
+    }
+  },
   "interactive": [
     "regroup"
   ],

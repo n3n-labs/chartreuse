@@ -15,7 +15,8 @@
   "avoidWhen": [
     "readers must compare the sizes exactly (use bars)",
     "the third measure is not a size (use colour or small multiples)",
-    "thousands of items would bury each other"
+    "thousands of items would bury each other",
+    "more than six colour groups (the rest share one grey \"other\")"
   ],
   "fields": [
     {
@@ -26,7 +27,7 @@
     {
       "name": "continent",
       "type": "category",
-      "description": "colour group"
+      "description": "colour group: any labels; up to six get their own colour, the rest share one grey \"other\""
     },
     {
       "name": "fertility",
@@ -45,12 +46,21 @@
     {
       "name": "population",
       "type": "number",
+      "sign": "non-negative",
       "description": "people; sets the bubble's area",
       "unit": "people",
       "format": "count"
     }
   ],
   "hints": {
+    "groups": [
+      "Asia",
+      "Africa",
+      "Europe",
+      "North America",
+      "South America",
+      "Oceania"
+    ],
     "xRef": 2.1,
     "xRefLabel": "replacement level",
     "xRefUnit": "births per woman"

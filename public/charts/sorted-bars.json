@@ -26,6 +26,7 @@
     {
       "name": "share",
       "type": "number",
+      "sign": "non-negative",
       "description": "share of electricity from renewables, %",
       "unit": "%",
       "format": "percent"

@@ -19,9 +19,9 @@
 - the language is not covered by the word list
 
 ## Fields (data.json)
-- `staves` (category): the five parts of the book
+- `staves` (category): the parts of the text, in order (staves, chapters, acts); headed with hints.part, else "Part", and a Roman numeral
 - `columns` (text): the order of values in each sentence row
-- `sentences[][0] stave` (id): which stave the sentence is in
+- `sentences[][0] stave` (id): which part the sentence is in (0 is the first)
 - `sentences[][1] score` (number, unit "AFINN score", format decimal): sum of AFINN scores of its words (negative is darker)
 - `sentences[][2] words` (number, unit "words", format count): number of words; sets the bar's width
 - `sentences[][3] text` (text): the sentence's opening words

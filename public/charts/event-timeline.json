@@ -21,19 +21,19 @@
     {
       "name": "date",
       "type": "date",
-      "description": "the day of the earthquake (UTC)"
+      "description": "when the event happened: a year, month, day (the day of the earthquake in the example) or an ISO date-time, UTC unless it says otherwise; the axis and the longest-gap note pick years, days or hours from the span"
     },
     {
       "name": "mag",
       "type": "number",
-      "description": "moment magnitude",
+      "description": "the value that sizes each dot (moment magnitude in the example)",
       "unit": "magnitude",
       "format": "decimal"
     },
     {
       "name": "place",
       "type": "place",
-      "description": "the USGS name for the location"
+      "description": "the label next to each event (the USGS name for the location in the example)"
     },
     {
       "name": "lat",

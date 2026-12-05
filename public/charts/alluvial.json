@@ -3,14 +3,15 @@
   "name": "Alluvial",
   "family": "flow",
   "tier": "pro",
-  "summary": "Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to.",
+  "summary": "Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to. Takes the example's three-year table or any tracked items as { steps: [...], items: [{ name, value?, path: [category per step] }] }, with 2 to 5 steps.",
   "title": "Eight countries now get the most power from wind, solar and other renewables; none did in 2000",
   "subtitle": "Largest source of electricity in each country generating at least 20 TWh, 2000, 2012 and 2024",
   "howToRead": "Each strand is one country; it sits in the block of its largest electricity source in each year, so a strand that changes block switched.",
   "useWhen": [
     "the same items are classified again at each step",
     "you want to see switching, not just totals",
-    "there are 2 to 5 steps and up to about 8 categories"
+    "there are 2 to 5 steps and up to about 8 categories",
+    "customers moving between plans, users between states, anything re-classified at each step: pass { steps, items } with each item's path"
   ],
   "avoidWhen": [
     "items are not tracked individually (use stacked bars per step)",
@@ -44,6 +45,43 @@
       "name": "countries[].y2000, y2012, y2024",
       "type": "category",
       "description": "the country's largest source in each year"
+    }
+  ],
+  "shapes": [
+    {
+      "when": [
+        "steps",
+        "items"
+      ],
+      "fields": [
+        {
+          "name": "steps",
+          "type": "category",
+          "description": "the step labels, left to right (2 to 5)"
+        },
+        {
+          "name": "categories",
+          "type": "category",
+          "description": "optional: the categories in stacking and ink order (else in order of first use)",
+          "optional": true
+        },
+        {
+          "name": "items[].name",
+          "type": "category",
+          "description": "one strand"
+        },
+        {
+          "name": "items[].path",
+          "type": "category",
+          "description": "the item's category at each step, one per step"
+        },
+        {
+          "name": "items[].value",
+          "type": "number",
+          "description": "optional: a size shown in its tooltip and used to order strands within a block",
+          "optional": true
+        }
+      ]
     }
   ],
   "hints": {

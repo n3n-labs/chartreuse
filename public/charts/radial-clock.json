@@ -15,32 +15,45 @@
   "avoidWhen": [
     "readers need exact comparisons between hours (use bars)",
     "the data has no daily cycle",
-    "many series to compare"
+    "many series to compare (it draws the first two number keys)",
+    "more than about 36 periods (wedges get thin)"
   ],
   "fields": [
     {
       "name": "hour",
       "type": "number",
-      "description": "hour of the day, UTC (0 to 23)",
+      "description": "the period's place in the cycle; rows run round the clock in order, one wedge each. 24 rows numbered 0 to 23 read as hours (UTC in the example, hints.zone); other cycles are labelled from hints.periods or this value",
       "unit": "hour (UTC)",
       "format": "count",
       "fixed": true
     },
     {
       "name": "weekday",
+      "series": true,
       "type": "number",
-      "description": "average page views in that hour on Monday to Friday",
+      "sign": "non-negative",
+      "description": "the first number key: the bars (average page views in that hour on Monday to Friday in the example); its name from hints.names, else the key",
       "unit": "page views",
       "format": "count"
     },
     {
       "name": "weekend",
+      "series": true,
       "type": "number",
-      "description": "average page views in that hour on Saturday and Sunday",
+      "sign": "non-negative",
+      "description": "optional second number key: the line (average page views on Saturday and Sunday in the example)",
       "unit": "page views",
       "format": "count"
     }
   ],
+  "hints": {
+    "names": {
+      "weekday": "weekdays",
+      "weekend": "weekends"
+    },
+    "on": "on",
+    "zone": "UTC"
+  },
   "interactions": [
     "hover or tap a wedge to read that hour's weekday and weekend views",
     "Play sweeps a clock hand round the day"

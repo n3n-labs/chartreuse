@@ -17,16 +17,17 @@
 - groups are unordered categories (use a violin)
 - fewer than about 4 groups (use overlaid densities)
 - readers need to read exact values
+- more than about 30 groups (the chart grows tall)
 
 ## Fields (data.json)
-- `year` (year): the year
-- `month` (number, unit "month", format count): the month, 1 to 12
+- `year` (year): the year; grouped into hints.bin-wide bins (decades by default) unless hints.groupBy names another ordered field
+- `month` (number, unit "month", format count): the month, 1 to 12 (a group of its own with hints.groupBy = month)
 - `anomaly` (number, unit "°C", format decimal): difference from the 1951–1980 average for that month, °C
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a ridge for the decade's average and range
+- hover or tap a ridge for the group's average and range
 - Motion: Ridges rise out of their baselines one decade after another, oldest first.
 - Sound: A soft pop on hover, pitched by decade. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

@@ -40,7 +40,8 @@
     {
       "name": "year",
       "type": "year",
-      "description": "birth year of the cohort"
+      "description": "birth year of the cohort (optional; shown in the tooltip)",
+      "optional": true
     }
   ],
   "hints": {
@@ -48,7 +49,14 @@
     "gapHigh": 13.5,
     "guideA": 10,
     "guideB": 14,
-    "gapUnit": "cm"
+    "gapUnit": "cm",
+    "sides": [
+      "men",
+      "women"
+    ],
+    "more": "taller",
+    "year": "born",
+    "items": "countries"
   },
   "interactions": [
     "hover or tap a dot or a name to read both heights and the gap"

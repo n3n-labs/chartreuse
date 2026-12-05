@@ -20,7 +20,7 @@
 
 ## Fields (data.json)
 - `thing` (category): the everyday activity
-- `unit` (category): what is counted
+- `unit` (category): what is counted (plural); charges, miles, pounds, gallons, trees, barrels and home-years have their own pictogram, any other unit a plain counter (or map it with hints.icons)
 - `tonnesEach` (number, unit "tonnes CO₂", format decimal): tonnes of CO₂ (or CO₂-equivalent) per unit, from the EPA
 - `perTonne` (number, unit "per tonne", format decimal): units per tonne of CO₂ (1 ÷ tonnesEach)
 

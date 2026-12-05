@@ -20,7 +20,7 @@
 
 ## Fields (data.json)
 - `years[].year` (year): calendar year
-- `years[].months` (number, unit "sunspots", format decimal): twelve monthly mean total sunspot numbers, January to December
+- `years[].months` (number, unit "sunspots", format decimal): one value per period of the year, in order, one stitch each (twelve monthly mean total sunspot numbers, January to December, in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

@@ -17,13 +17,14 @@
 - readers must compare values precisely
 - more than about a thousand marks
 - a formal report needs a conventional chart
+- a span of many years (columns become years)
 
 ## Fields (data.json)
-- `generated` (date): when the USGS feed was produced; the week ends here
-- `quakes[].time` (date): the quake's time, UTC
+- `generated` (date): when the data ends (optional; else the last event); columns are hours, days, weeks, months or years, whichever fits the span in about ten
+- `quakes[].time` (date): the event's time, UTC
 - `quakes[].mag` (number, unit "magnitude", format decimal): magnitude
 - `quakes[].depth` (number, unit "km", format count): depth, km
-- `quakes[].place` (place): USGS description of where
+- `quakes[].place` (place): where it happened ("… of Town, Region" reads best)
 - `quakes[].lat` (number, unit "°", format decimal): latitude
 - `quakes[].lon` (number, unit "°", format decimal): longitude
 

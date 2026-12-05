@@ -17,9 +17,10 @@
 - the parts do not add up to the change
 - the order of steps implies a sequence that did not happen
 - the shares of a total matter more than its change (use a treemap or stacked bar)
+- more than 12 parts (the smallest changes fold into one Other step)
 
 ## Fields (data.json)
-- `region` (category): a UN continent, or World
+- `region` (category): one part (a UN continent in the example); an optional row named as hints.total (World) gives the start and end totals, else the parts are summed
 - `y2013` (number, unit "people", format count): population in 2013, people
 - `y2023` (number, unit "people", format count): population in 2023, people
 

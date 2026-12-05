@@ -17,11 +17,12 @@
 - thousands of values per group (the rain becomes fog)
 - small screens with many groups
 - readers only need the medians (use a dot plot)
+- more than 8 groups (the smallest fold into Other)
 
 ## Fields (data.json)
 - `year` (year): the year shown
 - `rows[].country` (place): the country
-- `rows[].continent` (category): the group
+- `rows[].continent` (category): the group: any labels, one row each; 2 to 8 groups, the smallest fold into Other past 8
 - `rows[].years` (number, unit "years", format decimal): life expectancy at birth, years
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.

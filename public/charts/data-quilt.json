@@ -26,11 +26,15 @@
     {
       "name": "years[].months",
       "type": "number",
-      "description": "twelve monthly mean total sunspot numbers, January to December",
+      "sign": "non-negative",
+      "description": "one value per period of the year, in order, one stitch each (twelve monthly mean total sunspot numbers, January to December, in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N)",
       "unit": "sunspots",
       "format": "decimal"
     }
   ],
+  "hints": {
+    "period": "month"
+  },
   "interactions": [
     "hover or tap a patch to read the year's average and busiest month",
     "Listen to the cycle plays every year as a note"

@@ -37,6 +37,29 @@
     }
   ],
   "hints": {
+    "noun": "countries",
+    "callouts": [
+      "Democratic Republic of Congo",
+      "India",
+      "Japan",
+      "China",
+      "United Kingdom",
+      "Brazil",
+      "United States",
+      "Tonga"
+    ],
+    "calloutsPhone": [
+      "Democratic Republic of Congo",
+      "India",
+      "China",
+      "Brazil",
+      "United States"
+    ],
+    "shortNames": {
+      "Democratic Republic of Congo": "DR Congo",
+      "United Kingdom": "UK",
+      "United States": "US"
+    },
     "you": 47,
     "youLabel": "Your meat a year"
   },

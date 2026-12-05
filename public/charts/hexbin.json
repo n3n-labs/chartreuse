@@ -21,24 +21,33 @@
     {
       "name": "quakes",
       "type": "text",
-      "description": "one row per quake: [longitude, latitude, magnitude, month index 0 = Dec 2025]"
+      "description": "one row per point: [longitude, latitude, value, time bin], the bin counted from `from` in hints.bin units (months in the example: 0 = Dec 2025); Play steps through the bins. Words from hints: noun/nouns, valueWord, valuePrefix, maxWord"
     },
     {
       "name": "biggest",
       "type": "text",
-      "description": "the five strongest quakes with place, magnitude, date and position"
+      "description": "up to five points to ring and name, with place, value (mag), date and position (the five strongest quakes in the example)"
     },
     {
       "name": "from",
       "type": "date",
-      "description": "start of the window"
+      "description": "start of the window (YYYY-MM-DD); time bin 0 starts here"
     },
     {
       "name": "to",
       "type": "date",
-      "description": "end of the window"
+      "description": "end of the window (YYYY-MM-DD); the bins run to here"
     }
   ],
+  "hints": {
+    "bin": "month",
+    "noun": "quake",
+    "nouns": "quakes",
+    "valueWord": "magnitude",
+    "valuePrefix": "M",
+    "maxWord": "strongest",
+    "trim": " Earthquake"
+  },
   "interactions": [
     "hover or tap a hexagon to read its count and strongest quake",
     "hover a ring to read that quake",

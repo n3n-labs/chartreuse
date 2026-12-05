@@ -1,6 +1,6 @@
 # Alluvial
 
-> Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to.
+> Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to. Takes the example's three-year table or any tracked items as { steps: [...], items: [{ name, value?, path: [category per step] }] }, with 2 to 5 steps.
 
 - Data type: Movement between stages (`flow`)
 - Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add alluvial`, or registry item `/api/r/alluvial.json`
@@ -12,6 +12,7 @@
 - the same items are classified again at each step
 - you want to see switching, not just totals
 - there are 2 to 5 steps and up to about 8 categories
+- customers moving between plans, users between states, anything re-classified at each step: pass { steps, items } with each item's path
 
 ## Avoid it when
 - items are not tracked individually (use stacked bars per step)

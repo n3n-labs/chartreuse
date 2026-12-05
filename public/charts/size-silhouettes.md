@@ -10,7 +10,7 @@
 
 ## Use it when
 - physical objects whose size people can picture
-- 2 to 10 items where the shape helps recognition
+- 2 to 10 items where the shape helps recognition; the outline is the hint shape: tower (setbacks, a spire, floor lines), box or column
 - the gap between the biggest and the rest is the story
 
 ## Avoid it when
@@ -19,13 +19,13 @@
 - the real shapes matter more than the heights (use photos or real outlines)
 
 ## Fields (data.json)
-- `rank` (number, unit "rank", format count): rank by height
-- `building` (category): the building
-- `metres` (number, unit "m", format count): architectural height, metres; sets the tower's height
-- `floors` (number, unit "floors", format count): floors above ground
-- `city` (place): the city
-- `country` (place): the country
-- `year` (year): the year completed
+- `rank` (number, unit "rank", format count): optional: rank by height (the rows' order is used)
+- `building` (category): each object's label (the building)
+- `metres` (number, unit "m", format count): architectural height, metres; sets the outline's height
+- `floors` (number, unit "floors", format count): optional: floors above ground; draws a faint line every fifth floor
+- `city` (place): optional: a note under the label (the city)
+- `country` (place): optional: shown in the tooltip (the country)
+- `year` (year): optional: a year under the label (the year completed; the hint yearWord goes before it in the tooltip)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

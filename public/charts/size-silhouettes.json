@@ -9,7 +9,7 @@
   "howToRead": "Each tower is drawn to the same scale on the same ground, its height to the tip; the faint lines inside mark every fifth floor.",
   "useWhen": [
     "physical objects whose size people can picture",
-    "2 to 10 items where the shape helps recognition",
+    "2 to 10 items where the shape helps recognition; the outline is the hint shape: tower (setbacks, a spire, floor lines), box or column",
     "the gap between the biggest and the rest is the story"
   ],
   "avoidWhen": [
@@ -21,46 +21,59 @@
     {
       "name": "rank",
       "type": "number",
-      "description": "rank by height",
+      "description": "optional: rank by height (the rows' order is used)",
       "unit": "rank",
       "format": "count",
-      "fixed": true
+      "fixed": true,
+      "optional": true
     },
     {
       "name": "building",
       "type": "category",
-      "description": "the building"
+      "description": "each object's label (the building)"
     },
     {
       "name": "metres",
       "type": "number",
-      "description": "architectural height, metres; sets the tower's height",
+      "sign": "non-negative",
+      "description": "architectural height, metres; sets the outline's height",
       "unit": "m",
       "format": "count"
     },
     {
       "name": "floors",
       "type": "number",
-      "description": "floors above ground",
+      "description": "optional: floors above ground; draws a faint line every fifth floor",
       "unit": "floors",
-      "format": "count"
+      "format": "count",
+      "optional": true
     },
     {
       "name": "city",
       "type": "place",
-      "description": "the city"
+      "description": "optional: a note under the label (the city)",
+      "optional": true
     },
     {
       "name": "country",
       "type": "place",
-      "description": "the country"
+      "description": "optional: shown in the tooltip (the country)",
+      "optional": true
     },
     {
       "name": "year",
       "type": "year",
-      "description": "the year completed"
+      "description": "optional: a year under the label (the year completed; the hint yearWord goes before it in the tooltip)",
+      "optional": true
     }
   ],
+  "hints": {
+    "shape": "tower",
+    "sizeWord": "tall",
+    "yearWord": "completed",
+    "top": "the tallest",
+    "measure": "height"
+  },
   "interactions": [
     "hover or tap a tower to read its height, floors and year"
   ],

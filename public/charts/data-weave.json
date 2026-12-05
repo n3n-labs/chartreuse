@@ -26,12 +26,13 @@
     {
       "name": "months",
       "type": "number",
-      "description": "the 12 monthly anomalies, January to December, °C against 1951 to 1980",
+      "description": "one value per period, in order, one weft thread each (the 12 monthly anomalies, January to December, °C against 1951 to 1980, in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N)",
       "unit": "°C",
       "format": "decimal"
     }
   ],
   "hints": {
+    "period": "month",
     "baseline": "the 1951–1980 average",
     "above": "warmer than",
     "below": "cooler than"

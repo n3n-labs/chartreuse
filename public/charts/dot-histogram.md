@@ -17,10 +17,11 @@
 - thousands of items (use a histogram)
 - values need precise positions (dots snap to bins)
 - groups should be compared side by side (use a strip plot)
+- more than six eras (later ones join the sixth)
 
 ## Fields (data.json)
-- `name` (text): the laureate
-- `year` (year): the award year
+- `name` (text): the item (a person or thing)
+- `year` (year): the year, which sets the era colour (hints.eras when all fall inside the data, else about three even steps)
 - `age` (number, unit "years", format count): award year minus birth year
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.

@@ -20,11 +20,11 @@
 - the reader shouldn't have to explore to see the point
 
 ## Fields (data.json)
-- `start` (date): the first day; points count days from here
-- `record.low.extent` (number, unit "million km²", format decimal): the record low and high in the full daily data, with their dates
-- `record.high.extent` (number, unit "million km²", format decimal): the record high in the full daily data
-- `points[][0]` (number, unit "days", format count): days since start
-- `points[][1]` (number, unit "million km²", format decimal): pairs of [days since start, extent in million km²], every other day
+- `start` (date): when the points start, at any grain: a year, month, day (as in the example) or ISO date-time; points count steps from here
+- `record.low.extent` (number, unit "million km²", format decimal): optional: the record low (with record.low.date) from fuller data than the points, marked and offered as a preset; without it the lowest point is marked
+- `record.high.extent` (number, unit "million km²", format decimal): optional: the record high, which only widens the value axis
+- `points[][0]` (number, unit "days", format count): steps since start: days in the example, or the unit in hints.step (second, minute, hour, day, week, month, year)
+- `points[][1]` (number, unit "million km²", format decimal): pairs of [steps since start, value] (sea ice extent in million km², every other day, in the example)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

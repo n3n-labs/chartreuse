@@ -15,16 +15,23 @@
   "avoidWhen": [
     "readers need exact values (use a table)",
     "the order of the axes would change the story and you cannot justify one",
-    "thousands of items with no brushing (lines turn to mud)"
+    "thousands of items with no brushing (lines turn to mud)",
+    "more than 12 measures (only the first 12 are drawn) or more than six groups (the rest share one grey)"
   ],
   "fields": [
     {
       "name": "body",
       "type": "category",
-      "description": "the planet or dwarf planet"
+      "description": "the item, one line each (a planet in the example); every number column is an axis (2 to 12)"
+    },
+    {
+      "name": "group",
+      "type": "category",
+      "description": "optional: the item's group, for colour and the legend (else hints.groupOf names it)"
     },
     {
       "name": "distance",
+      "series": true,
       "type": "number",
       "description": "mean distance from the Sun, million km",
       "unit": "million km",
@@ -32,6 +39,7 @@
     },
     {
       "name": "diameter",
+      "series": true,
       "type": "number",
       "description": "equatorial diameter, km",
       "unit": "km",
@@ -39,6 +47,7 @@
     },
     {
       "name": "mass",
+      "series": true,
       "type": "number",
       "description": "mass, 10^24 kg",
       "unit": "× 10²⁴ kg",
@@ -46,6 +55,7 @@
     },
     {
       "name": "density",
+      "series": true,
       "type": "number",
       "description": "mean density, kg/m3",
       "unit": "kg/m³",
@@ -53,6 +63,7 @@
     },
     {
       "name": "gravity",
+      "series": true,
       "type": "number",
       "description": "surface gravity, m/s2",
       "unit": "m/s²",
@@ -60,6 +71,7 @@
     },
     {
       "name": "dayHours",
+      "series": true,
       "type": "number",
       "description": "length of a day (sunrise to sunrise), hours",
       "unit": "hours",
@@ -67,6 +79,7 @@
     },
     {
       "name": "yearDays",
+      "series": true,
       "type": "number",
       "description": "orbital period, Earth days",
       "unit": "days",
@@ -74,6 +87,7 @@
     },
     {
       "name": "temp",
+      "series": true,
       "type": "number",
       "description": "mean temperature, °C",
       "unit": "°C",
@@ -81,12 +95,38 @@
     },
     {
       "name": "moons",
+      "series": true,
       "type": "number",
       "description": "number of known moons",
       "unit": "moons",
       "format": "count"
     }
   ],
+  "hints": {
+    "names": {
+      "distance": "From Sun",
+      "diameter": "Diameter",
+      "mass": "Mass",
+      "density": "Density",
+      "gravity": "Gravity",
+      "dayHours": "Day",
+      "yearDays": "Year",
+      "temp": "Temp.",
+      "moons": "Moons"
+    },
+    "groupOf": {
+      "Mercury": "Rocky planets",
+      "Venus": "Rocky planets",
+      "Earth": "Rocky planets",
+      "Mars": "Rocky planets",
+      "Jupiter": "Gas giants",
+      "Saturn": "Gas giants",
+      "Uranus": "Ice giants",
+      "Neptune": "Ice giants",
+      "Pluto": "Dwarf planet"
+    },
+    "items": "bodies"
+  },
   "interactive": [
     "filter"
   ],

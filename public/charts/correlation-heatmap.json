@@ -15,16 +15,18 @@
   "avoidWhen": [
     "you need to show the shape of one relationship (use a scatter)",
     "the measures are on very few items (r is unstable below about 20)",
-    "readers may read correlation as cause"
+    "readers may read correlation as cause",
+    "more than 15 measures (only the first 15 are drawn)"
   ],
   "fields": [
     {
       "name": "country",
       "type": "category",
-      "description": "the item"
+      "description": "the item, one row each; every other number column is a measure"
     },
     {
       "name": "lifeExp",
+      "series": true,
       "type": "number",
       "description": "life expectancy at birth, years",
       "unit": "years",
@@ -32,6 +34,7 @@
     },
     {
       "name": "infantMort",
+      "series": true,
       "type": "number",
       "description": "infant deaths per 1,000 live births",
       "unit": "per 1,000 births",
@@ -39,6 +42,7 @@
     },
     {
       "name": "fertility",
+      "series": true,
       "type": "number",
       "description": "births per woman",
       "unit": "births per woman",
@@ -46,6 +50,7 @@
     },
     {
       "name": "gdp",
+      "series": true,
       "type": "number",
       "description": "GDP per person, PPP, constant 2021 international $",
       "unit": "USD",
@@ -53,6 +58,7 @@
     },
     {
       "name": "internet",
+      "series": true,
       "type": "number",
       "description": "share of people using the internet, %",
       "unit": "%",
@@ -60,6 +66,7 @@
     },
     {
       "name": "electricity",
+      "series": true,
       "type": "number",
       "description": "share of people with electricity, %",
       "unit": "%",
@@ -67,6 +74,7 @@
     },
     {
       "name": "urban",
+      "series": true,
       "type": "number",
       "description": "share of people living in urban areas, %",
       "unit": "%",
@@ -74,12 +82,28 @@
     },
     {
       "name": "forest",
+      "series": true,
       "type": "number",
       "description": "forest area as a share of land, %",
       "unit": "%",
       "format": "percent"
     }
   ],
+  "hints": {
+    "names": {
+      "lifeExp": "Life expectancy",
+      "infantMort": "Infant deaths",
+      "fertility": "Fertility rate",
+      "gdp": "GDP per person",
+      "internet": "Internet users",
+      "electricity": "Electricity access",
+      "urban": "Living in cities",
+      "forest": "Forest cover"
+    },
+    "log": [
+      "gdp"
+    ]
+  },
   "interactions": [
     "hover or tap a square to read r and open that pair's scatter"
   ],

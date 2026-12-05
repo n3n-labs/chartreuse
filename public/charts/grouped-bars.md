@@ -20,8 +20,8 @@
 - many items, which makes the groups unreadable
 
 ## Fields (data.json)
-- `country` (category): the group
-- `solar` (number, unit "TWh", format count): solar electricity, TWh
+- `country` (category): the group (a country here); hints.short can shorten long names under the bars
+- `solar` (number, unit "TWh", format count): one bar in every group per number key, in the data's order; 2 to 4 series read best, up to 6 drawn (the rest are named in a note), any names. Here: solar electricity, TWh
 - `wind` (number, unit "TWh", format count): wind electricity, TWh
 - `hydro` (number, unit "TWh", format count): hydroelectricity, TWh
 
@@ -29,7 +29,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a bar to read its value and share
-- the Solar, Wind and Hydro chips toggle each series and rescale the axis
+- a chip per series (Solar, Wind, Hydro) toggles it and rescales the axis
 - Motion: Bars rise country by country; toggling a source slides the others to fill the gap and rescales smoothly.
 - Sound: A chime on each toggle; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

@@ -1,6 +1,6 @@
 # Force network
 
-> Use a force network to show who connects to whom when the shape of the web matters more than exact positions; readers can drag it apart.
+> Use a force network to show who connects to whom when the shape of the web matters more than exact positions; readers can drag it apart. Takes any { nodes: [{ name, group?, <number>? }], links: [[i, j] or { source, target }] }: links count each node's degree, circles are sized by any number field, and nodes with no links get a dashed ring.
 
 - Data type: Movement between stages (`flow`)
 - Free (MIT): install with `npx chartreuse add force-network`, or registry item `/r/force-network.json`
@@ -13,6 +13,7 @@
 - the data is a set of links with no natural layout
 - clusters, hubs and loners are the story
 - there are 20 to 150 nodes
+- any who-links-to-whom data (people, services, papers, stations): links can be node indices, ids or names
 
 ## Avoid it when
 - readers need to look up a specific pair (use an adjacency matrix)
@@ -20,12 +21,12 @@
 - positions carry meaning, such as places on a map (use a map)
 
 ## Fields (data.json)
-- `groups` (category): the five UN subregions, in ink order
+- `groups` (category): the five UN subregions, in ink order (optional: else groups come in order of first use; past six share one ink and the key says other)
 - `nodes[].name` (place): the country
-- `nodes[].group` (category): its UN subregion
-- `nodes[].population` (number, unit "people", format count): people, 2024 (null where the World Bank has no figure)
-- `nodes[].borders` (number, unit "neighbours", format count): number of African land neighbours
-- `links` (id): pairs of node indices that share a land border
+- `nodes[].group` (category): its UN subregion (optional: a group sets colour and a loose home; the hint homes places groups)
+- `nodes[].population` (number, unit "people", format count): people, 2024 (null where the World Bank has no figure): the circle's size (optional: any number field works, or name it with the hint size; none sizes by links)
+- `nodes[].borders` (number, unit "neighbours", format count): number of African land neighbours (optional: the chart counts each node's links itself)
+- `links` (id): pairs of node indices that share a land border; also [id, id], [name, name] or { source, target }
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

@@ -19,9 +19,9 @@
 - the values matter more than the dates
 
 ## Fields (data.json)
-- `date` (date): the day of the earthquake (UTC)
-- `mag` (number, unit "magnitude", format decimal): moment magnitude
-- `place` (place): the USGS name for the location
+- `date` (date): when the event happened: a year, month, day (the day of the earthquake in the example) or an ISO date-time, UTC unless it says otherwise; the axis and the longest-gap note pick years, days or hours from the span
+- `mag` (number, unit "magnitude", format decimal): the value that sizes each dot (moment magnitude in the example)
+- `place` (place): the label next to each event (the USGS name for the location in the example)
 - `lat` (number, unit "°", format decimal): latitude of the epicentre
 - `lon` (number, unit "°", format decimal): longitude of the epicentre
 

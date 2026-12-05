@@ -20,7 +20,7 @@
 
 ## Fields (data.json)
 - `year` (year): the latest year of the index
-- `regions[].region` (category): World, a region or a habitat
+- `regions[].region` (category): the item (4 to 12); the row named in hints.anchor is pinned on top; an optional regions[].group key (or hints.groups) splits the rows into headed sections
 - `regions[].change` (number, unit "%", format percent): average change since 1970, %
 - `regions[].low` (number, unit "%", format percent): lower end of the confidence interval, %
 - `regions[].high` (number, unit "%", format percent): upper end of the confidence interval, %

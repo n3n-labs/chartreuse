@@ -15,18 +15,19 @@
   "avoidWhen": [
     "thousands of items (use a histogram)",
     "values need precise positions (dots snap to bins)",
-    "groups should be compared side by side (use a strip plot)"
+    "groups should be compared side by side (use a strip plot)",
+    "more than six eras (later ones join the sixth)"
   ],
   "fields": [
     {
       "name": "name",
       "type": "text",
-      "description": "the laureate"
+      "description": "the item (a person or thing)"
     },
     {
       "name": "year",
       "type": "year",
-      "description": "the award year"
+      "description": "the year, which sets the era colour (hints.eras when all fall inside the data, else about three even steps)"
     },
     {
       "name": "age",
@@ -36,6 +37,14 @@
       "format": "count"
     }
   ],
+  "hints": {
+    "eras": [
+      1950,
+      2000
+    ],
+    "topic": "Physics",
+    "items": "laureates"
+  },
   "interactions": [
     "hover or tap a dot to meet the laureate",
     "Play lights one era at a time with its youngest winner"

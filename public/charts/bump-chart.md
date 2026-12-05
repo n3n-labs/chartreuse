@@ -20,7 +20,7 @@
 
 ## Fields (data.json)
 - `years` (year): the time points
-- `countries[].name` (category): the country
+- `countries[].name` (category): the item being ranked (5 to 12)
 - `countries[].gdp` (number, unit "billion USD", format count): GDP in current US dollars, billions, one per year; the rank is computed from it
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.

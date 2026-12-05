@@ -20,7 +20,7 @@
 
 ## Fields (data.json)
 - `name` (category): a leaf: the city
-- `months` (number, unit "°C", format decimal): a leaf's 12 monthly mean temperatures in 2024, °C
+- `months` (number, unit "°C", format decimal): a leaf's values, one per period, in order (12 monthly mean temperatures in 2024, °C, in the example; any count works, named by hints.periods, else month initials for twelve, else 1 to N)
 - `height` (number, unit "°C", format decimal): an inner node: the average distance between the two groups it joins
 - `children` (id): an inner node's two subtrees
 

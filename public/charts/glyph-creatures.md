@@ -19,13 +19,14 @@
 - the mapping of parts to measures would feel arbitrary or silly for the topic
 
 ## Fields (data.json)
-- `body` (category): planet or dwarf planet
-- `diameterKm` (number, unit "km", format count): diameter, km
-- `moons` (number, unit "moons", format count): number of known moons
-- `dayHours` (number, unit "hours", format decimal): length of a solar day, hours
-- `meanTempC` (number, unit "°C", format decimal): mean temperature, °C
+- `body` (category): the name under each creature
+- `diameterKm` (number, unit "km", format count): diameter, km (body size: the first number, or hints.roles.body)
+- `moons` (number, unit "moons", format count): number of known moons (one hair each: the second number, or hints.roles.hairs)
+- `dayHours` (number, unit "hours", format decimal): length of a solar day, hours (leg length: the third number, or hints.roles.legs)
+- `meanTempC` (number, unit "°C", format decimal): mean temperature, °C (in the tooltip: the fourth number, or hints.roles.extra)
 - `distanceFromSunMillionKm` (number, unit "million km", format decimal): mean distance from the Sun, million km
-- `rings` (category): whether it has a ring system
+- `group` (category): optional: the group that colours a creature (else hints.groupOf by name; else one colour)
+- `rings` (category): whether it has a ring system (a halo: the first yes/no field, or hints.roles.halo)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

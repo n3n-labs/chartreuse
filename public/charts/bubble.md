@@ -17,10 +17,11 @@
 - readers must compare the sizes exactly (use bars)
 - the third measure is not a size (use colour or small multiples)
 - thousands of items would bury each other
+- more than six colour groups (the rest share one grey "other")
 
 ## Fields (data.json)
 - `country` (category): the item
-- `continent` (category): colour group
+- `continent` (category): colour group: any labels; up to six get their own colour, the rest share one grey "other"
 - `fertility` (number, unit "births per woman", format decimal): children per woman (total fertility rate)
 - `lifeExp` (number, unit "years", format decimal): life expectancy at birth, years
 - `population` (number, unit "people", format count): people; sets the bubble's area

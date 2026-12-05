@@ -26,11 +26,14 @@
     {
       "name": "months",
       "type": "number",
-      "description": "one list per year of twelve monthly means, ppm (null where not yet measured); the chart computes each month's distance from its centred 12-month average",
+      "description": "one list per year (one ring) of values per period, in order, ppm (twelve monthly means in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N; null where not yet measured); the chart computes each period's distance from its centred one-cycle average",
       "unit": "ppm",
       "format": "decimal"
     }
   ],
+  "hints": {
+    "period": "month"
+  },
   "interactions": [
     "hover or tap any cell to read that month's level and its distance from the running average",
     "Play lights the spiral one year at a time"

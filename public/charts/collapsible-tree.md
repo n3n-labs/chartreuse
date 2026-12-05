@@ -20,10 +20,13 @@
 - the tree is shallow and small enough to draw open
 
 ## Fields (data.json)
-- `name` (category): a prize category, a decade, or a laureate's name
-- `year` (year): a laureate's award year
-- `org` (category): true when the laureate is an organisation
-- `children` (id): the nodes below
+- `name` (category): a node's name: the root (drawn as the tree's first label), a branch or a leaf
+- `children` (id): the nodes below; any depth (2 to about 6 levels), leaves have none
+- `value` (number, unit "items", format count): optional: a leaf's size (1 when left out); a branch counts the sum of its leaves
+- `year` (year): optional: a leaf's year, shown after its name; the root's tooltip spans the years
+- `org` (category): optional: true marks a leaf whose tooltip says the hint flag
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
 - click a prize or a decade to open or close it

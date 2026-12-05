@@ -68,7 +68,8 @@
     "pages": "node --experimental-strip-types --no-warnings scripts/pages.ts",
     "build:node": "node --experimental-strip-types --no-warnings scripts/build-node.ts",
     "prepack": "npm run build:node",
-    "themes": "node --experimental-strip-types --no-warnings scripts/themes.ts"
+    "themes": "node --experimental-strip-types --no-warnings scripts/themes.ts",
+    "grade": "node --experimental-strip-types --no-warnings qa/grade-chart.mjs"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

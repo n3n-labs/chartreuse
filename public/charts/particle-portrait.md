@@ -20,9 +20,11 @@
 - the shape the dots form says nothing
 
 ## Fields (data.json)
-- `id` (id): ISO 3166 numeric code, matches the map
+- `id` (id): ISO 3166 numeric code, matches the map (else the country name is tried)
 - `country` (place): the country
-- `continent` (category): UN region: Africa, Americas, Asia, Europe or Oceania
+- `continent` (category): the group that colours its dots and makes its pile (any values; past six the smallest fold into Other)
+- `lat` (number, unit "degrees", format decimal): optional: latitude, to place a row the map lacks (else its id or name finds the country)
+- `lon` (number, unit "degrees", format decimal): optional: longitude, with lat
 - `population` (number, unit "people", format count): people, 2023
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.

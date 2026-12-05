@@ -26,6 +26,7 @@
     {
       "name": "au",
       "type": "number",
+      "sign": "non-negative",
       "description": "orbit's semi-major axis, astronomical units; sets the ring",
       "unit": "AU",
       "format": "decimal",
@@ -34,6 +35,7 @@
     {
       "name": "radius",
       "type": "number",
+      "sign": "non-negative",
       "description": "planet radius, Earth radii; sets the dot",
       "unit": "Earth radii",
       "format": "decimal",
@@ -42,6 +44,7 @@
     {
       "name": "days",
       "type": "number",
+      "sign": "non-negative",
       "description": "orbital period, Earth days; sets the speed",
       "unit": "days",
       "format": "decimal",
@@ -50,6 +53,7 @@
     {
       "name": "insolation",
       "type": "number",
+      "sign": "non-negative",
       "description": "starlight received, relative to Earth; sets the colour",
       "unit": "× Earth",
       "format": "decimal",

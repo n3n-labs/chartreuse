@@ -21,22 +21,53 @@
     {
       "name": "id",
       "type": "id",
-      "description": "HURDAT2 storm code"
+      "description": "a code for the path"
     },
     {
       "name": "name",
       "type": "category",
-      "description": "storm name"
+      "description": "the path's name"
     },
     {
       "name": "pts",
       "type": "number",
-      "description": "track points: [longitude, latitude, wind in knots, yyyymmdd]",
+      "description": "points along the path in order: [longitude, latitude, a value such as wind speed (its levels: the hint breaks, else thirds), date yyyymmdd]",
       "unit": "° and knots",
       "format": "decimal",
       "fixed": true
     }
   ],
+  "hints": {
+    "breaks": [
+      {
+        "min": 0,
+        "name": "tropical storm"
+      },
+      {
+        "min": 64,
+        "name": "category 1"
+      },
+      {
+        "min": 83,
+        "name": "category 2"
+      },
+      {
+        "min": 96,
+        "name": "category 3"
+      },
+      {
+        "min": 113,
+        "name": "category 4"
+      },
+      {
+        "min": 137,
+        "name": "category 5"
+      }
+    ],
+    "midName": "hurricane",
+    "prefixes": "Tropical Storm; Hurricane",
+    "rankHead": "Strongest, by peak wind"
+  },
   "interactions": [
     "hover or tap a track to read the storm, its peak and its dates",
     "Play draws the storms one at a time in the order they formed"

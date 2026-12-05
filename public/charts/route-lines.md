@@ -19,9 +19,9 @@
 - timing matters more than place (use a timeline)
 
 ## Fields (data.json)
-- `id` (id): HURDAT2 storm code
-- `name` (category): storm name
-- `pts` (number, unit "° and knots", format decimal): track points: [longitude, latitude, wind in knots, yyyymmdd]
+- `id` (id): a code for the path
+- `name` (category): the path's name
+- `pts` (number, unit "° and knots", format decimal): points along the path in order: [longitude, latitude, a value such as wind speed (its levels: the hint breaks, else thirds), date yyyymmdd]
 
 ## Interactions, motion, sound
 - hover or tap a track to read the storm, its peak and its dates

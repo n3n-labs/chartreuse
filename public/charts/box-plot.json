@@ -15,7 +15,8 @@
   "avoidWhen": [
     "a general audience new to quartiles (use a strip plot)",
     "the distribution has two peaks (a box hides them; use a violin)",
-    "a group has fewer than about 8 values"
+    "a group has fewer than about 8 values",
+    "more than 12 groups (the smallest fold into Other)"
   ],
   "fields": [
     {
@@ -31,7 +32,7 @@
     {
       "name": "rows[].continent",
       "type": "category",
-      "description": "the group"
+      "description": "the group: any labels, one box each; 3 to 12 groups, the smallest fold into Other past 12"
     },
     {
       "name": "rows[].share",
@@ -43,7 +44,16 @@
   ],
   "hints": {
     "refLine": 50,
-    "refLabel": "half the people online"
+    "refLabel": "half the people online",
+    "noun": "countries",
+    "groups": [
+      "Asia",
+      "Europe",
+      "Africa",
+      "North America",
+      "South America",
+      "Oceania"
+    ]
   },
   "interactions": [
     "hover or tap a box for its quartiles",

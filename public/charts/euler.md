@@ -19,12 +19,13 @@
 - the overlaps cannot be drawn with circles without distortion
 
 ## Fields (data.json)
-- `sets` (category): the three organisations: EU, NATO, Council of Europe
-- `countries` (text): one row per member country with the sets it belongs to (country, in)
+- `sets` (category): the 2 or 3 sets, in colour order (4 or more: use upset-plot)
+- `countries` (text): one row per member with the sets it belongs to (country: its name, in: its sets); whether a set sits inside, overlaps or stays apart from another comes from these
 
 ## Interactions, motion, sound
-- hover or tap a dot to read which of the three a country belongs to
+- hover or tap a dot to read which sets a member belongs to
 - hover a set's name to light its members
+- Play steps through the regions, listing each one's members
 - Motion: The three circles open one after another, then the countries drop into place.
 - Sound: A pop on hover, higher for countries in more sets. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

@@ -10,7 +10,7 @@
   "useWhen": [
     "the whole is a set of 20 to 500 real items",
     "you want readers to feel the count, not just the share",
-    "the same items can be grouped more than one way"
+    "the same items can be grouped more than one way: the hint views ([{ name, field, cuts?, labels?, unit? }]; cuts only while the field keeps that unit), else one view per number, date or category field"
   ],
   "avoidWhen": [
     "thousands of items (bin them)",
@@ -21,34 +21,37 @@
     {
       "name": "place",
       "type": "place",
-      "description": "where the earthquake struck"
+      "description": "each dot's label (where the earthquake struck)"
     },
     {
       "name": "mag",
       "type": "number",
-      "description": "magnitude",
+      "description": "the value that sizes each dot (magnitude); also the largest dot's ring",
       "unit": "magnitude",
       "format": "decimal"
     },
     {
       "name": "depth",
       "type": "number",
-      "description": "depth of the source, km",
+      "description": "optional: a number to group by (depth of the source, km)",
       "unit": "km",
-      "format": "count"
+      "format": "count",
+      "optional": true
     },
     {
       "name": "date",
       "type": "date",
-      "description": "the day it struck (UTC)"
+      "description": "optional: a date to group by (the day it struck, UTC): quarters within one year, else years",
+      "optional": true
     },
     {
       "name": "tsunami",
       "type": "number",
-      "description": "1 when a tsunami alert flag was set",
+      "description": "optional: 1 when a tsunami alert flag was set (the hint flags words it in the tooltip)",
       "unit": "flag (0 or 1)",
       "format": "count",
-      "fixed": true
+      "fixed": true,
+      "optional": true
     }
   ],
   "interactive": [
@@ -72,8 +75,10 @@
     "part to whole"
   ],
   "hints": {
-    "bands": {
-      "mag": {
+    "views": [
+      {
+        "name": "Magnitude",
+        "field": "mag",
         "unit": "magnitude",
         "cuts": [
           6.5,
@@ -85,7 +90,9 @@
           "7.0 and up"
         ]
       },
-      "depth": {
+      {
+        "name": "Depth",
+        "field": "depth",
         "unit": "km",
         "cuts": [
           70,
@@ -96,7 +103,19 @@
           "70 to 300 km",
           "Deep, over 300 km"
         ]
+      },
+      {
+        "name": "Season",
+        "field": "date"
       }
+    ],
+    "ring": "Strongest",
+    "trim": "^\\d{4} | Earthquake$",
+    "flags": {
+      "tsunami": "tsunami alert issued"
+    },
+    "after": {
+      "depth": "deep"
     }
   },
   "mobile": "desktop",

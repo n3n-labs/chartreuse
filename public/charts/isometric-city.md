@@ -16,11 +16,11 @@
 ## Avoid it when
 - readers must compare similar heights exactly (towers at different depths are hard to compare)
 - values near zero matter
-- more than about 20 items
+- more than about 20 items (past 25 only the largest 25 are drawn)
 
 ## Fields (data.json)
 - `year` (year): the year of the emissions
-- `countries[].country` (category): the country; one tower each
+- `countries[].country` (category): the country; one tower each. An optional `group` on each row (e.g. its continent) colours the towers, up to six groups; without it, meta.hints.groups maps names to groups, and unmapped ones are Other
 - `countries[].tonnes` (number, unit "tonnes", format count): CO₂ emitted that year, tonnes; sets the tower's height
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.

@@ -25,14 +25,18 @@
     },
     {
       "name": "india",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "India's population, people",
       "unit": "people",
       "format": "count"
     },
     {
       "name": "china",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "China's population, people",
       "unit": "people",
       "format": "count"

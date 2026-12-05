@@ -15,52 +15,70 @@
   "avoidWhen": [
     "many tiny columns (they become slivers)",
     "readers need exact values (area is hard to compare)",
-    "the groups are about the same size (use a 100% stacked bar)"
+    "the groups are about the same size (use a 100% stacked bar)",
+    "more than six parts (the tail folds into Other)"
   ],
   "fields": [
     {
-      "name": "continent",
-      "type": "category",
-      "description": "the column"
+      "name": "year",
+      "type": "year",
+      "description": "the year of the figures, named in each block's note"
     },
     {
-      "name": "Coal",
+      "name": "continents[].continent",
+      "type": "category",
+      "description": "the column's name (a continent); 2 to 8 columns"
+    },
+    {
+      "name": "continents[].Coal",
+      "series": true,
       "type": "number",
-      "description": "electricity from coal, TWh",
+      "sign": "non-negative",
+      "description": "one block per number key in every column, in the data's order; up to 6 parts (more fold into Other), any names. Here: electricity from coal, TWh",
       "unit": "TWh",
       "format": "count"
     },
     {
-      "name": "Gas",
+      "name": "continents[].Gas",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "electricity from gas, TWh",
       "unit": "TWh",
       "format": "count"
     },
     {
-      "name": "Hydro",
+      "name": "continents[].Hydro",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "electricity from hydropower, TWh",
       "unit": "TWh",
       "format": "count"
     },
     {
-      "name": "Nuclear",
+      "name": "continents[].Nuclear",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "electricity from nuclear, TWh",
       "unit": "TWh",
       "format": "count"
     },
     {
-      "name": "Wind and solar",
+      "name": "continents[].Wind and solar",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "electricity from wind and solar, TWh",
       "unit": "TWh",
       "format": "count"
     },
     {
-      "name": "Other",
+      "name": "continents[].Other",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "oil, bioenergy and other renewables, TWh",
       "unit": "TWh",
       "format": "count"

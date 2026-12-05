@@ -10,18 +10,20 @@
 
 ## Use it when
 - the data is short text with a date (headlines, slogans, firsts, words of the year)
-- a few parallel sources over 5 to 30 periods
+- 1 to 5 parallel sources (columns) over 5 to 30 periods
 - the shift in themes is the story
 
 ## Avoid it when
 - the texts are longer than a few words (use a list or quote wall)
 - irregular, dense dates (use a timeline with a time axis)
 - a number per period matters more than the words (use a line)
+- more than 5 sources (only the first 5 columns are drawn)
 
 ## Fields (data.json)
-- `dictionary` (category): the dictionary that chose the word
+- `dictionary` (category): the source, one column each in the data's order (the example: the dictionary that chose the word); up to 5
 - `year` (year): the year it was chosen for
-- `phrase` (text): the word or phrase
+- `phrase` (text): the word or phrase; empty means none chosen that year
+- `theme` (category): optional: what the phrase is about, which colours its pill (the legend lists these in the data's order; past six they share one 'other' colour); without it the example's own word-to-theme grouping is used
 
 ## Interactions, motion, sound
 - hover or tap a word to read it with its dictionary and year

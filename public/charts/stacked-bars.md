@@ -18,11 +18,12 @@
 - more than five parts (the middle segments are hard to compare)
 - only the mix matters (use a 100% bar or a marimekko)
 - the parts don't add to a meaningful total
+- values below zero (bars stack from zero)
 
 ## Fields (data.json)
-- `code` (id): IOC country code
-- `country` (category): the nation
-- `gold` (number, unit "medals", format count): gold medals
+- `code` (id): a short unique code for the row (IOC country code)
+- `country` (category): the bar's name (the nation)
+- `gold` (number, unit "medals", format count): one stacked part per number key, in the data's order; 2 to 5 parts (more fold into Other), any names. Here: gold medals
 - `silver` (number, unit "medals", format count): silver medals
 - `bronze` (number, unit "medals", format count): bronze medals
 
@@ -30,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 
 ## Interactions, motion, sound
 - hover or tap a segment to read the medal count and its share of the nation's haul
-- Gold, Silver and Bronze buttons switch each medal on or off and restack the bars
+- a button per part (Gold, Silver, Bronze) switches it on or off and restacks the bars
 - the % button rescales every bar to 100%
 - Motion: Gold segments grow first, then silver, then bronze; toggles and the % switch restack the bars smoothly.
 - Sound: A chime on toggles; a whoosh on the % switch; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)

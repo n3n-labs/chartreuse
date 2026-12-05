@@ -19,11 +19,11 @@
 - the exact difference between sides matters most (plot the difference)
 
 ## Fields (data.json)
-- `Japan` (id): list of { age, men, women } for Japan, youngest first
-- `Nigeria` (id): list of { age, men, women } for Nigeria, youngest first
-- `age` (category): five-year age group
-- `men` (number, unit "people", format count): men in the group, people
-- `women` (number, unit "people", format count): women in the group, people
+- `Japan` (id): one group's list of { age, men, women }, first row at the bottom (Japan in the example; any names, one chip each)
+- `Nigeria` (id): another group's list of { age, men, women } (Nigeria in the example)
+- `age` (category): the ordered row (a five-year age group in the example)
+- `men` (number, unit "people", format count): the left side's value (men in the example, people); its name is hints.sides[0]
+- `women` (number, unit "people", format count): the right side's value (women in the example, people); its name is hints.sides[1]
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

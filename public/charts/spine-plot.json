@@ -21,24 +21,25 @@
     {
       "name": "class",
       "type": "category",
-      "description": "1st, 2nd, 3rd or crew"
+      "description": "the column, 2 to 8 of them in the data's order (1st, 2nd, 3rd or crew in the example; long names in hints.groupNames)"
     },
     {
       "name": "sex",
       "type": "category",
-      "description": "Female or Male (children included)"
+      "description": "an optional second grouping, a filter button each (Female or Male in the example; names in hints.sexNames)",
+      "optional": true
     },
     {
       "name": "survived",
       "type": "number",
-      "description": "people who survived",
+      "description": "the coloured outcome's count (people who survived in the example); its name is hints.outcomes[0]",
       "unit": "people",
       "format": "count"
     },
     {
       "name": "died",
       "type": "number",
-      "description": "people who died",
+      "description": "the other outcome's count (people who died in the example); its name is hints.outcomes[1]",
       "unit": "people",
       "format": "count"
     }
@@ -95,7 +96,12 @@
     "sexNames": {
       "Female": "Women and girls",
       "Male": "Men and boys"
-    }
+    },
+    "outcomes": [
+      "survived",
+      "died"
+    ],
+    "everyone": "Everyone"
   },
   "note": "The 1912 Board of Trade counts; later research revises some numbers slightly."
 }

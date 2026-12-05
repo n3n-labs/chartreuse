@@ -17,21 +17,23 @@
 - readers must compare values precisely (use bars in a row)
 - the categories have no cycle
 - the categories are close in size and would hide one another
+- more than five overlaid categories (the tail folds into Other)
+- more than three years of months (only the last 36 are drawn)
 
 ## Fields (data.json)
-- `month` (date): month and year
-- `army` (number, unit "soldiers", format count): average size of the army that month
-- `disease` (number, unit "deaths", format count): deaths from zymotic (preventable) disease
+- `month` (date): the wedge's label, one row per wedge. Month names ("Apr 1854", "2023-04") make one 12-wedge rose per year, up to three; any other labels (hours, directions) make one rose with a wedge each, up to 36
+- `army` (number, unit "soldiers", format count): optional: what the counts are out of (the army's average size that month), shown on hover
+- `disease` (number, unit "deaths", format count): optional: a count behind a rate (a key with a matching "…Rate" key is shown on hover, not drawn). Here: deaths from zymotic (preventable) disease
 - `wounds` (number, unit "deaths", format count): deaths from wounds
 - `other` (number, unit "deaths", format count): deaths from all other causes
-- `diseaseRate` (number, unit "per 1,000", format decimal): annual death rate from disease, per 1,000
+- `diseaseRate` (number, unit "per 1,000", format decimal): one overlaid layer per number key (bar army and counts), in the data's order; 1 to 5 causes (more fold into Other), any names. Here: annual death rate from disease, per 1,000
 - `woundsRate` (number, unit "per 1,000", format decimal): annual death rate from wounds, per 1,000
 - `otherRate` (number, unit "per 1,000", format decimal): annual death rate from other causes, per 1,000
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a wedge to read that month's three rates and the deaths behind them
+- hover or tap a wedge to read its values and, when the data has them, the counts behind them
 - Motion: Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.
 - Sound: A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

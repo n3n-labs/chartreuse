@@ -29,7 +29,7 @@
     {
       "name": "regions[].region",
       "type": "category",
-      "description": "World, a region or a habitat"
+      "description": "the item (4 to 12); the row named in hints.anchor is pinned on top; an optional regions[].group key (or hints.groups) splits the rows into headed sections"
     },
     {
       "name": "regions[].change",
@@ -83,7 +83,21 @@
   ],
   "hints": {
     "from": 1970,
-    "caption": "average change in monitored wildlife populations, 1970 to {year}"
+    "caption": "average change in monitored wildlife populations, 1970 to {year}",
+    "anchor": "World",
+    "group": "By region",
+    "groups": {
+      "By habitat": [
+        "Freshwater",
+        "Terrestrial",
+        "Marine"
+      ]
+    },
+    "names": {
+      "Latin America and the Caribbean": "Latin America & Caribbean",
+      "Europe and Central Asia": "Europe & Central Asia",
+      "Asia and Pacific": "Asia & Pacific"
+    }
   },
   "mobile": "works",
   "mobileNote": "Reads on a 390px phone as drawn",

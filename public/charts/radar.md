@@ -16,10 +16,11 @@
 ## Avoid it when
 - readers must compare values exactly (use grouped bars)
 - the measures have different units or scales
-- more than six items (the shapes pile up)
+- more than six items (the shapes pile up; past six they share one grey)
+- more than 8 measures (only the first 8 are drawn)
 
 ## Fields (data.json)
-- `country` (category): the item; 'World' is drawn dashed as a reference
+- `country` (category): the item; the row named in hints.reference, if present, is drawn dashed as a yardstick; every number column but year is a spoke (5 to 8, one unit)
 - `year` (year): the year of the data
 - `coal` (number, unit "%", format percent): share of electricity from coal, %
 - `gas` (number, unit "%", format percent): share from gas, %

@@ -15,7 +15,8 @@
   "avoidWhen": [
     "flows split and rejoin (use a Sankey)",
     "the order of the losses means nothing (use stacked bars)",
-    "readers need exact comparisons across many groups"
+    "readers need exact comparisons across many groups",
+    "more than five ways out (the middle ones fold into Other)"
   ],
   "fields": [
     {
@@ -26,44 +27,65 @@
     {
       "name": "regions[].region",
       "type": "place",
-      "description": "the world or an OECD region"
+      "description": "the row's name (the world or an OECD region); the first row is drawn"
     },
     {
       "name": "regions[].mismanaged",
+      "series": true,
       "type": "number",
-      "description": "littered or mismanaged, million tonnes",
+      "sign": "non-negative",
+      "description": "the ways out, one number key each, in order along the pipe: the first leaks, then a drain, a chimney and a spout; the last comes out of the end. 2 to 5 (past five the middle ones fold into the spout as Other), any names. Here: littered or mismanaged, million tonnes",
       "unit": "million tonnes",
       "format": "decimal"
     },
     {
       "name": "regions[].landfilled",
+      "series": true,
       "type": "number",
-      "description": "sent to landfill, million tonnes",
+      "sign": "non-negative",
+      "description": "sent to landfill (the drain), million tonnes",
       "unit": "million tonnes",
       "format": "decimal"
     },
     {
       "name": "regions[].incinerated",
+      "series": true,
       "type": "number",
-      "description": "incinerated, million tonnes",
+      "sign": "non-negative",
+      "description": "incinerated (the chimney), million tonnes",
       "unit": "million tonnes",
       "format": "decimal"
     },
     {
       "name": "regions[].recycled",
+      "series": true,
       "type": "number",
-      "description": "recycled, million tonnes",
+      "sign": "non-negative",
+      "description": "recycled (out of the end), million tonnes",
       "unit": "million tonnes",
       "format": "decimal"
     }
   ],
   "hints": {
-    "names": "Recycled; Landfilled; Burned; Leaked",
-    "verbs": "comes out of the end as recycled plastic; drains into managed landfill; goes up the chimney in incinerators; leaks out: littered, dumped or burned in the open",
-    "what": "plastic waste"
+    "names": {
+      "recycled": "Recycled",
+      "landfilled": "Landfilled",
+      "incinerated": "Burned",
+      "mismanaged": "Leaked"
+    },
+    "verbs": {
+      "recycled": "comes out of the end as recycled plastic",
+      "landfilled": "drains into managed landfill",
+      "incinerated": "goes up the chimney in incinerators",
+      "mismanaged": "leaks out: littered, dumped or burned in the open"
+    },
+    "what": "plastic waste",
+    "rowNames": {
+      "World": "the world"
+    }
   },
   "interactions": [
-    "hover or tap a pipe, a drip or the smoke to read its tonnes and share"
+    "hover or tap a pipe, a drip, the smoke or the spout to read its amount and share"
   ],
   "motion": "The flow fills the pipe, the drain and chimney extend, and the puddle spreads; then the leak drips and the smoke rises slowly. The pipe reshapes for each region.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",

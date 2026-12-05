@@ -19,9 +19,9 @@
 - the text is very long (sample a chapter or bin the sentences)
 
 ## Fields (data.json)
-- `chapters` (category): the chapter titles, in order
+- `chapters` (category): the chapter titles, in order; numbered with Roman numerals, and named in tooltips with hints.part, else "Part"
 - `columns` (text): the order of values in each sentence row
-- `sentences[][0] chapter` (id): the chapter it is in
+- `sentences[][0] chapter` (id): the chapter it is in (0 is the first)
 - `sentences[][1] words` (number, unit "words", format count): its length in words
 - `sentences[][2] text` (text): its opening words
 

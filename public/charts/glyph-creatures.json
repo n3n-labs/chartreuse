@@ -21,33 +21,33 @@
     {
       "name": "body",
       "type": "category",
-      "description": "planet or dwarf planet"
+      "description": "the name under each creature"
     },
     {
       "name": "diameterKm",
       "type": "number",
-      "description": "diameter, km",
+      "description": "diameter, km (body size: the first number, or hints.roles.body)",
       "unit": "km",
       "format": "count"
     },
     {
       "name": "moons",
       "type": "number",
-      "description": "number of known moons",
+      "description": "number of known moons (one hair each: the second number, or hints.roles.hairs)",
       "unit": "moons",
       "format": "count"
     },
     {
       "name": "dayHours",
       "type": "number",
-      "description": "length of a solar day, hours",
+      "description": "length of a solar day, hours (leg length: the third number, or hints.roles.legs)",
       "unit": "hours",
       "format": "decimal"
     },
     {
       "name": "meanTempC",
       "type": "number",
-      "description": "mean temperature, °C",
+      "description": "mean temperature, °C (in the tooltip: the fourth number, or hints.roles.extra)",
       "unit": "°C",
       "format": "decimal"
     },
@@ -59,11 +59,43 @@
       "format": "decimal"
     },
     {
+      "name": "group",
+      "type": "category",
+      "description": "optional: the group that colours a creature (else hints.groupOf by name; else one colour)",
+      "optional": true
+    },
+    {
       "name": "rings",
       "type": "category",
-      "description": "whether it has a ring system"
+      "description": "whether it has a ring system (a halo: the first yes/no field, or hints.roles.halo)"
     }
   ],
+  "hints": {
+    "roles": {
+      "body": "diameterKm",
+      "hairs": "moons",
+      "legs": "dayHours",
+      "halo": "rings",
+      "extra": "meanTempC"
+    },
+    "groups": [
+      "Rocky",
+      "Gas giant",
+      "Ice giant",
+      "Dwarf planet"
+    ],
+    "groupOf": {
+      "Mercury": "Rocky",
+      "Venus": "Rocky",
+      "Earth": "Rocky",
+      "Mars": "Rocky",
+      "Jupiter": "Gas giant",
+      "Saturn": "Gas giant",
+      "Uranus": "Ice giant",
+      "Neptune": "Ice giant",
+      "Pluto": "Dwarf planet"
+    }
+  },
   "interactions": [
     "hover or tap a creature to read its numbers; it wiggles"
   ],

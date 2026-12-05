@@ -19,10 +19,10 @@
 - small gaps matter (the tilt is approximate; read the numbers)
 
 ## Fields (data.json)
-- `place` (place): country, the EU or the world
+- `place` (place): the place (a country, the EU or the world); a trailing "(…)" is left off its button
 - `years[].year` (year): year
-- `years[].fossil` (number, unit "%", format percent): share of electricity from coal, gas and oil, %
-- `years[].lowCarbon` (number, unit "%", format percent): share of electricity from renewables and nuclear, %
+- `years[].fossil` (number, unit "%", format percent): the left pan, any key name: share of electricity from coal, gas and oil, % (labelled hints.names, notes in hints.notes, order in hints.sides)
+- `years[].lowCarbon` (number, unit "%", format percent): the right pan, any key name: share of electricity from renewables and nuclear, %; the verdict says when it outweighs the left
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

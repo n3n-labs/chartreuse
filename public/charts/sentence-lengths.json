@@ -21,7 +21,7 @@
     {
       "name": "chapters",
       "type": "category",
-      "description": "the chapter titles, in order"
+      "description": "the chapter titles, in order; numbered with Roman numerals, and named in tooltips with hints.part, else \"Part\""
     },
     {
       "name": "columns",
@@ -31,7 +31,7 @@
     {
       "name": "sentences[][0] chapter",
       "type": "id",
-      "description": "the chapter it is in"
+      "description": "the chapter it is in (0 is the first)"
     },
     {
       "name": "sentences[][1] words",
@@ -46,6 +46,9 @@
       "description": "its opening words"
     }
   ],
+  "hints": {
+    "part": "Chapter"
+  },
   "interactions": [
     "hover or tap a sentence to read its length and opening"
   ],

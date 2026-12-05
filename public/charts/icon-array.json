@@ -21,33 +21,35 @@
     {
       "name": "decade",
       "type": "year",
-      "description": "the decade's first year"
+      "description": "the period's first year, evenly spaced (decades in the example, named 1900s…; other periods by their value)"
     },
     {
       "name": "women",
       "type": "number",
-      "description": "prizes to women that decade",
+      "description": "the part's count that period (prizes to women in the example); its name is hints.part",
       "unit": "prizes",
       "format": "count"
     },
     {
       "name": "prizes",
       "type": "number",
-      "description": "prizes to people that decade",
+      "description": "the whole count that period (all prizes to people in the example)",
       "unit": "prizes",
       "format": "count"
     },
     {
       "name": "all",
       "type": "number",
-      "description": "the same two counts over every year",
+      "description": "the same two counts over every period (optional: else the periods are summed)",
       "unit": "prizes",
-      "format": "count"
+      "format": "count",
+      "optional": true
     },
     {
       "name": "through",
       "type": "year",
-      "description": "the last award year counted"
+      "description": "the last year counted (optional: else the last period)",
+      "optional": true
     }
   ],
   "interactions": [
@@ -95,7 +97,10 @@
     "retrieved": "2026-12-01"
   },
   "hints": {
-    "from": 1901
+    "from": 1901,
+    "part": "women",
+    "rest": "men",
+    "verb": "went to"
   },
   "note": "Counts prizes to people (organisations left out); shares are rounded to whole figures. The 2020s run to 2026."
 }

@@ -17,19 +17,20 @@
 - flows split and rejoin (use a Sankey)
 - the order of the losses means nothing (use stacked bars)
 - readers need exact comparisons across many groups
+- more than five ways out (the middle ones fold into Other)
 
 ## Fields (data.json)
 - `year` (year): the year of the figures
-- `regions[].region` (place): the world or an OECD region
-- `regions[].mismanaged` (number, unit "million tonnes", format decimal): littered or mismanaged, million tonnes
-- `regions[].landfilled` (number, unit "million tonnes", format decimal): sent to landfill, million tonnes
-- `regions[].incinerated` (number, unit "million tonnes", format decimal): incinerated, million tonnes
-- `regions[].recycled` (number, unit "million tonnes", format decimal): recycled, million tonnes
+- `regions[].region` (place): the row's name (the world or an OECD region); the first row is drawn
+- `regions[].mismanaged` (number, unit "million tonnes", format decimal): the ways out, one number key each, in order along the pipe: the first leaks, then a drain, a chimney and a spout; the last comes out of the end. 2 to 5 (past five the middle ones fold into the spout as Other), any names. Here: littered or mismanaged, million tonnes
+- `regions[].landfilled` (number, unit "million tonnes", format decimal): sent to landfill (the drain), million tonnes
+- `regions[].incinerated` (number, unit "million tonnes", format decimal): incinerated (the chimney), million tonnes
+- `regions[].recycled` (number, unit "million tonnes", format decimal): recycled (out of the end), million tonnes
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
-- hover or tap a pipe, a drip or the smoke to read its tonnes and share
+- hover or tap a pipe, a drip, the smoke or the spout to read its amount and share
 - Motion: The flow fills the pipe, the drain and chimney extend, and the puddle spreads; then the leak drips and the smoke rises slowly. The pipe reshapes for each region.
 - Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 

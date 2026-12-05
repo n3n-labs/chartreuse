@@ -19,10 +19,10 @@
 - the bins would cut across a meaningful border
 
 ## Fields (data.json)
-- `quakes` (text): one row per quake: [longitude, latitude, magnitude, month index 0 = Dec 2025]
-- `biggest` (text): the five strongest quakes with place, magnitude, date and position
-- `from` (date): start of the window
-- `to` (date): end of the window
+- `quakes` (text): one row per point: [longitude, latitude, value, time bin], the bin counted from `from` in hints.bin units (months in the example: 0 = Dec 2025); Play steps through the bins. Words from hints: noun/nouns, valueWord, valuePrefix, maxWord
+- `biggest` (text): up to five points to ring and name, with place, value (mag), date and position (the five strongest quakes in the example)
+- `from` (date): start of the window (YYYY-MM-DD); time bin 0 starts here
+- `to` (date): end of the window (YYYY-MM-DD); the bins run to here
 
 ## Interactions, motion, sound
 - hover or tap a hexagon to read its count and strongest quake

@@ -26,11 +26,14 @@
     {
       "name": "ppm",
       "type": "number",
-      "description": "twelve monthly mean CO₂ mole fractions, ppm, January to December",
+      "description": "one value per period of the cycle, in order, ppm (twelve monthly means, January to December, in the example; any count works, named by hints.periods, else month initials for twelve, else 1 to N)",
       "unit": "ppm",
       "format": "decimal"
     }
   ],
+  "hints": {
+    "wiggle": "seasonal wiggle"
+  },
   "interactions": [
     "hover or tap a line to read the year's average, its seasonal swing and its rise on the year before"
   ],

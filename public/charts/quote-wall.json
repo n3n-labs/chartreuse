@@ -21,22 +21,22 @@
     {
       "name": "id",
       "type": "id",
-      "description": "Project Gutenberg eBook number"
+      "description": "an id for each text"
     },
     {
       "name": "title",
       "type": "text",
-      "description": "the book"
+      "description": "where the text is from (book, product, respondent)"
     },
     {
       "name": "author",
       "type": "text",
-      "description": "the author, surname first"
+      "description": "who wrote or said it (\"Surname, First\" is shown as First Surname)"
     },
     {
       "name": "authorBorn",
       "type": "year",
-      "description": "the author's birth year, sets the colour"
+      "description": "a year that sets the colour era (hints.eras when all fall inside the data, else about three even steps) when there is no group"
     },
     {
       "name": "downloads",
@@ -48,11 +48,25 @@
     {
       "name": "line",
       "type": "text",
-      "description": "the novel's first sentence, from its text (long ones cut with …)"
+      "description": "the quote itself (long ones cut with …)"
+    },
+    {
+      "name": "group",
+      "type": "category",
+      "description": "optional colour group, in the data's order (up to six; the rest are 'other')",
+      "optional": true
     }
   ],
+  "hints": {
+    "eras": [
+      1800,
+      1850
+    ],
+    "eraWord": "Author born",
+    "topWord": "most downloaded"
+  },
   "interactions": [
-    "hover or tap a card for the book and its downloads",
+    "hover or tap a card for its source and value",
     "click a card to hear its line read aloud"
   ],
   "motion": "Cards rise and fade in one by one, most downloaded first.",

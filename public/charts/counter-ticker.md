@@ -19,10 +19,10 @@
 - the page is a still image or printed
 
 ## Fields (data.json)
-- `year` (year): the year the rates come from
-- `births` (number, unit "people", format count): babies born in the world that year
-- `deaths` (number, unit "people", format count): deaths in the world that year
-- `history` (number, unit "people", format count): births and deaths by decade since 1950, for the small chart
+- `year` (year): optional: the year the rates come from
+- `births` (number, unit "people", format count): what comes in over the year (babies born in the world in the example); the first counter, named hints.in
+- `deaths` (number, unit "people", format count): what goes out over the year (deaths in the world in the example); the second counter, named hints.out, and the third is in minus out, named hints.net
+- `history` (number, unit "people", format count): optional: the same two totals in earlier years (rows of year and the two keys), for the small chart (hints.history titles it, hints.names labels its lines)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

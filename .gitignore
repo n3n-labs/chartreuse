@@ -7,3 +7,4 @@ dist-pro/
 public/r/
 .wrangler/
 dist-node/
+qa/grades/

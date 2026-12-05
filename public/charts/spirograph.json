@@ -21,21 +21,28 @@
     {
       "name": "cycle",
       "type": "id",
-      "description": "the solar cycle number"
+      "description": "the cycle's name or number, after hints.cycleWord (the solar cycle number in the example: \"Cycle 20\")"
     },
     {
       "name": "start",
       "type": "date",
-      "description": "the month the cycle began (the sunspot minimum)"
+      "description": "when the cycle began, at any grain: a year, month (YYYY-MM, the sunspot minimum in the example), day or ISO date-time; its grain is the step between values unless hints.step names one (year, month, day, hour, minute)"
     },
     {
       "name": "months",
       "type": "number",
-      "description": "the monthly mean total sunspot number for each month of the cycle",
+      "sign": "non-negative",
+      "description": "one value per step of the cycle, in order (the monthly mean total sunspot number in the example); the pen turns once per hints.turn steps (132 months) and loops once per hints.loop steps (12, a year)",
       "unit": "sunspots",
       "format": "decimal"
     }
   ],
+  "hints": {
+    "turn": 132,
+    "loop": 12,
+    "cycleWord": "Cycle",
+    "loopWord": "year"
+  },
   "interactions": [
     "hover or tap along a flower to read a month",
     "Overlay stacks the six flowers on one centre"

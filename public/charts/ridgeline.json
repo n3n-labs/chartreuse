@@ -15,18 +15,19 @@
   "avoidWhen": [
     "groups are unordered categories (use a violin)",
     "fewer than about 4 groups (use overlaid densities)",
-    "readers need to read exact values"
+    "readers need to read exact values",
+    "more than about 30 groups (the chart grows tall)"
   ],
   "fields": [
     {
       "name": "year",
       "type": "year",
-      "description": "the year"
+      "description": "the year; grouped into hints.bin-wide bins (decades by default) unless hints.groupBy names another ordered field"
     },
     {
       "name": "month",
       "type": "number",
-      "description": "the month, 1 to 12",
+      "description": "the month, 1 to 12 (a group of its own with hints.groupBy = month)",
       "unit": "month",
       "format": "count",
       "fixed": true
@@ -41,10 +42,12 @@
   ],
   "hints": {
     "zeroLabel": "1951–1980 average",
-    "before": 1980
+    "before": 1980,
+    "item": "month",
+    "items": "months"
   },
   "interactions": [
-    "hover or tap a ridge for the decade's average and range"
+    "hover or tap a ridge for the group's average and range"
   ],
   "motion": "Ridges rise out of their baselines one decade after another, oldest first.",
   "sound": "A soft pop on hover, pitched by decade. Quiet while it draws and between steps; mute it from its card.",

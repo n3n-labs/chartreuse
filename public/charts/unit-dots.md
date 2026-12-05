@@ -12,7 +12,7 @@
 ## Use it when
 - the whole is a set of 20 to 500 real items
 - you want readers to feel the count, not just the share
-- the same items can be grouped more than one way
+- the same items can be grouped more than one way: the hint views ([{ name, field, cuts?, labels?, unit? }]; cuts only while the field keeps that unit), else one view per number, date or category field
 
 ## Avoid it when
 - thousands of items (bin them)
@@ -20,11 +20,11 @@
 - exact shares matter more than the count
 
 ## Fields (data.json)
-- `place` (place): where the earthquake struck
-- `mag` (number, unit "magnitude", format decimal): magnitude
-- `depth` (number, unit "km", format count): depth of the source, km
-- `date` (date): the day it struck (UTC)
-- `tsunami` (number, unit "flag (0 or 1)", format count): 1 when a tsunami alert flag was set
+- `place` (place): each dot's label (where the earthquake struck)
+- `mag` (number, unit "magnitude", format decimal): the value that sizes each dot (magnitude); also the largest dot's ring
+- `depth` (number, unit "km", format count): optional: a number to group by (depth of the source, km)
+- `date` (date): optional: a date to group by (the day it struck, UTC): quarters within one year, else years
+- `tsunami` (number, unit "flag (0 or 1)", format count): optional: 1 when a tsunami alert flag was set (the hint flags words it in the tooltip)
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

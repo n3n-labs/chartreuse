@@ -13,6 +13,7 @@
     "there are up to about 30 items and 60 links"
   ],
   "avoidWhen": [
+    "more than six colour groups (the rest share one grey ink)",
     "the network is dense (use an adjacency matrix)",
     "position in two dimensions matters (use a force network)",
     "links have large volumes (use a chord or Sankey)"
@@ -26,7 +27,7 @@
     {
       "name": "winner",
       "type": "category",
-      "description": "the team that won the final"
+      "description": "the team that won the final; its arc takes the colour of its group in hints.groupOf (one ink when there are no groups)"
     },
     {
       "name": "runnerUp",
@@ -54,13 +55,39 @@
       "description": "true for 1950, which ended in a final group rather than a final"
     }
   ],
+  "hints": {
+    "groups": [
+      "South American",
+      "European"
+    ],
+    "groupKey": "Won by a {group} team",
+    "groupOf": {
+      "Uruguay": 0,
+      "Argentina": 0,
+      "Brazil": 0,
+      "Italy": 1,
+      "Czechoslovakia": 1,
+      "Hungary": 1,
+      "West Germany": 1,
+      "Germany": 1,
+      "Sweden": 1,
+      "England": 1,
+      "Netherlands": 1,
+      "France": 1,
+      "Spain": 1,
+      "Croatia": 1
+    },
+    "nextTo": {
+      "Germany": "West Germany"
+    }
+  },
   "interactions": [
     "hover or tap an arc to read the final's score",
     "hover a team to light every final it played",
     "Play replays the finals from 1930"
   ],
   "motion": "The arcs draw themselves in the order the finals were played; the team circles pop up along the line.",
-  "sound": "A pop per arc on hover, lower for South American winners. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop per arc on hover, pitched by the winner's colour group. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

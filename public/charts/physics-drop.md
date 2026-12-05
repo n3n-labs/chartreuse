@@ -9,7 +9,7 @@
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
-- counting individual items into 2 to 6 groups
+- counting individual items into 2 to 8 groups
 - each item is worth reading on its own (a name, a date)
 - the size of the piles and one highlighted kind tell the story
 
@@ -17,13 +17,14 @@
 - more than about 1,500 items (aggregate first)
 - you need exact comparisons of close totals (use bars)
 - the items have no natural groups
+- more than 8 groups (from the 8th on they share one Other bin)
 
 ## Fields (data.json)
-- `categories` (category): the six Nobel Prize categories, in bin order
-- `laureates[0]` (text): laureate's name
-- `laureates[1]` (year): award year
+- `categories` (category): the groups, one bin each in this order (2 to 8; the example: the six Nobel Prize categories)
+- `laureates[0]` (text): the item's name (the example: a laureate)
+- `laureates[1]` (year): its year; balls drop and Play steps in year order
 - `laureates[2]` (id): index into categories
-- `laureates[3]` (category): w (woman), m (man) or o (organisation)
+- `laureates[3]` (category): its colour group code; names and colours from hints.groups (the example: w woman, m man, o organisation, men in the resting colour); without the hint the codes are the legend
 
 ## Interactions, motion, sound
 - hover or tap a ball to read the laureate, prize and year

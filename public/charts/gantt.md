@@ -15,17 +15,18 @@
 
 ## Avoid it when
 - items are single moments (use an event timeline)
+- more than six kinds of item (the rest share one colour)
 - hundreds of items (aggregate them)
 - only the totals matter (use bars)
 
 ## Fields (data.json)
-- `episodes[].type` (category): El Niño or La Niña
-- `episodes[].start` (date): first month of the episode (centre month of the first season)
-- `episodes[].end` (date): last month of the episode
-- `episodes[].seasons` (number, unit "seasons", format count): overlapping three-month seasons in the episode
-- `episodes[].peak` (number, unit "°C", format decimal): the strongest Oceanic Niño Index value, °C
+- `episodes[].type` (category): the kind of item, which sets its colour (El Niño or La Niña in the example); kinds in order of first appearance, up to six, the rest share one 'other' colour. meta.hints.<kind> adds a word to its key
+- `episodes[].start` (date): when the item starts: a year, a month (YYYY-MM, as in the example: the centre month of the first season), a day or an ISO date-time
+- `episodes[].end` (date): when the item ends, at any grain: a year, month or day counts through its end; a date-time is the exact end
+- `episodes[].seasons` (number, unit "seasons", format count): a count shown for each item (overlapping three-month seasons in the example)
+- `episodes[].peak` (number, unit "°C", format decimal): the item's peak value, which sets its shade (the strongest Oceanic Niño Index value, °C, in the example); a + sign shows only when values run both sides of zero
 - `episodes[].ongoing` (category): true when the episode was still running in the latest data
-- `last` (date): the latest month in the data
+- `last` (date): the latest date in the data, at any grain (the end of the timeline); without it the latest end is used
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 

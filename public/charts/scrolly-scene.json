@@ -26,6 +26,7 @@
     {
       "name": "objects",
       "type": "number",
+      "sign": "non-negative",
       "description": "objects launched into Earth orbit or beyond that year",
       "unit": "objects",
       "format": "count"

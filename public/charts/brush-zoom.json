@@ -21,26 +21,28 @@
     {
       "name": "start",
       "type": "date",
-      "description": "the first day; points count days from here"
+      "description": "when the points start, at any grain: a year, month, day (as in the example) or ISO date-time; points count steps from here"
     },
     {
       "name": "record.low.extent",
+      "optional": true,
       "type": "number",
-      "description": "the record low and high in the full daily data, with their dates",
+      "description": "optional: the record low (with record.low.date) from fuller data than the points, marked and offered as a preset; without it the lowest point is marked",
       "unit": "million km²",
       "format": "decimal"
     },
     {
       "name": "record.high.extent",
+      "optional": true,
       "type": "number",
-      "description": "the record high in the full daily data",
+      "description": "optional: the record high, which only widens the value axis",
       "unit": "million km²",
       "format": "decimal"
     },
     {
       "name": "points[][0]",
       "type": "number",
-      "description": "days since start",
+      "description": "steps since start: days in the example, or the unit in hints.step (second, minute, hour, day, week, month, year)",
       "unit": "days",
       "format": "count",
       "fixed": true
@@ -48,11 +50,14 @@
     {
       "name": "points[][1]",
       "type": "number",
-      "description": "pairs of [days since start, extent in million km²], every other day",
+      "description": "pairs of [steps since start, value] (sea ice extent in million km², every other day, in the example)",
       "unit": "million km²",
       "format": "decimal"
     }
   ],
+  "hints": {
+    "step": "day"
+  },
   "interactive": [
     "zoom"
   ],

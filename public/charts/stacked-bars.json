@@ -15,47 +15,57 @@
   "avoidWhen": [
     "more than five parts (the middle segments are hard to compare)",
     "only the mix matters (use a 100% bar or a marimekko)",
-    "the parts don't add to a meaningful total"
+    "the parts don't add to a meaningful total",
+    "values below zero (bars stack from zero)"
   ],
   "fields": [
     {
       "name": "code",
       "type": "id",
-      "description": "IOC country code"
+      "description": "a short unique code for the row (IOC country code)"
     },
     {
       "name": "country",
       "type": "category",
-      "description": "the nation"
+      "description": "the bar's name (the nation)"
     },
     {
       "name": "gold",
+      "series": true,
       "type": "number",
-      "description": "gold medals",
+      "sign": "non-negative",
+      "description": "one stacked part per number key, in the data's order; 2 to 5 parts (more fold into Other), any names. Here: gold medals",
       "unit": "medals",
       "format": "count"
     },
     {
       "name": "silver",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "silver medals",
       "unit": "medals",
       "format": "count"
     },
     {
       "name": "bronze",
+      "series": true,
       "type": "number",
+      "sign": "non-negative",
       "description": "bronze medals",
       "unit": "medals",
       "format": "count"
     }
   ],
+  "hints": {
+    "item": "country"
+  },
   "interactive": [
     "filter"
   ],
   "interactions": [
     "hover or tap a segment to read the medal count and its share of the nation's haul",
-    "Gold, Silver and Bronze buttons switch each medal on or off and restack the bars",
+    "a button per part (Gold, Silver, Bronze) switches it on or off and restacks the bars",
     "the % button rescales every bar to 100%"
   ],
   "motion": "Gold segments grow first, then silver, then bronze; toggles and the % switch restack the bars smoothly.",

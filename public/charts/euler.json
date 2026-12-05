@@ -21,17 +21,21 @@
     {
       "name": "sets",
       "type": "category",
-      "description": "the three organisations: EU, NATO, Council of Europe"
+      "description": "the 2 or 3 sets, in colour order (4 or more: use upset-plot)"
     },
     {
       "name": "countries",
       "type": "text",
-      "description": "one row per member country with the sets it belongs to (country, in)"
+      "description": "one row per member with the sets it belongs to (country: its name, in: its sets); whether a set sits inside, overlaps or stays apart from another comes from these"
     }
   ],
+  "hints": {
+    "noun": "countries"
+  },
   "interactions": [
-    "hover or tap a dot to read which of the three a country belongs to",
-    "hover a set's name to light its members"
+    "hover or tap a dot to read which sets a member belongs to",
+    "hover a set's name to light its members",
+    "Play steps through the regions, listing each one's members"
   ],
   "motion": "The three circles open one after another, then the countries drop into place.",
   "sound": "A pop on hover, higher for countries in more sets. Quiet while it draws and between steps; mute it from its card.",

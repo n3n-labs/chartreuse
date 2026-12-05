@@ -9,7 +9,7 @@
   "howToRead": "Each tower is one building built from 50-metre blocks, coloured by country; the number on top is its height in metres.",
   "useWhen": [
     "values that are heights, counts or totals people can picture as stacks",
-    "5 to 12 items",
+    "5 to 12 items, in up to six colour groups (more share an \"other\" colour)",
     "a unit (a block, a storey) helps people feel the size"
   ],
   "avoidWhen": [
@@ -21,21 +21,24 @@
     {
       "name": "building",
       "type": "category",
-      "description": "building name"
+      "description": "each tower's label (the building name)"
     },
     {
       "name": "city",
       "type": "place",
-      "description": "city"
+      "description": "optional: a short note under the label (the city)",
+      "optional": true
     },
     {
       "name": "country",
       "type": "place",
-      "description": "country"
+      "description": "optional: the colour group (the country); short names for the key in the hint short",
+      "optional": true
     },
     {
       "name": "heightM",
       "type": "number",
+      "sign": "non-negative",
       "description": "architectural height, metres",
       "unit": "m",
       "format": "count"
@@ -43,16 +46,26 @@
     {
       "name": "floors",
       "type": "number",
-      "description": "floors above ground",
+      "sign": "non-negative",
+      "description": "optional: floors above ground, for the tooltip",
       "unit": "floors",
-      "format": "count"
+      "format": "count",
+      "optional": true
     },
     {
       "name": "built",
       "type": "year",
-      "description": "year completed"
+      "description": "optional: year completed, for the tooltip (after the hint builtWord)",
+      "optional": true
     }
   ],
+  "hints": {
+    "short": {
+      "United Arab Emirates": "UAE",
+      "United States": "US"
+    },
+    "builtWord": "completed"
+  },
   "interactions": [
     "hover or tap a tower to read its height, floors and year; it lifts slightly"
   ],
