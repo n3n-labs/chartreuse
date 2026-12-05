@@ -1,0 +1,30 @@
+[
+  {
+    "label": "Birch",
+    "value": -12.4
+  },
+  {
+    "label": "Cedar",
+    "value": -3.2
+  },
+  {
+    "label": "Elm",
+    "value": 0
+  },
+  {
+    "label": "Fir",
+    "value": 1.5
+  },
+  {
+    "label": "Maple",
+    "value": 6.8
+  },
+  {
+    "label": "Oak",
+    "value": 19.1
+  },
+  {
+    "label": "Pine",
+    "value": 24.7
+  }
+]
