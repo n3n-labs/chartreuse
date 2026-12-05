@@ -38,7 +38,11 @@ const PATTERN_OPTS: SelectOption[] = [
   { value: "graph", label: "Graph paper", hint: "A faint squared grid", preview: <i className="st-pat st-pat-graph" /> },
 ];
 const MOB = { works: "Works on mobile", adapts: "Adapts to mobile", desktop: "Best on a wider screen" } as const;
-const TABS = [["look", "Look"], ["type", "Type"], ["frame", "Frame"], ["motion", "Motion"], ["sound", "Sound"], ["physics", "Physics"], ["annotations", "Notes"], ["data", "Data"], ["export", "Export"]] as const;
+const TABS = [["look", "Look"], ["type", "Type"], ["frame", "Frame"], ["motion", "Speed"], ["sound", "Sound"], ["physics", "Physics"], ["annotations", "Notes"], ["data", "Data"], ["export", "Export"]] as const;
+// the settings in four groups (the top row); a group with more than one page shows them in a second row
+const GROUPS: { id: string; label: string; tabs: string[] }[] = [
+  { id: "style", label: "Style", tabs: ["look", "type", "frame"] }, { id: "motion", label: "Motion", tabs: ["motion", "sound", "physics"] },
+  { id: "content", label: "Content", tabs: ["annotations", "data"] }, { id: "export", label: "Export", tabs: ["export"] }];
 type Tab = (typeof TABS)[number][0];
 
 // ---------- a time warp for the preview's speed: d3 timers, timeouts and intervals run at `speed` ----------
@@ -206,14 +210,14 @@ export function Studio() {
             <button type="button" className="cr-chip" onClick={redo} disabled={hist.i >= hist.stack.length - 1} aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z">Redo</button>
             <span className="cr-spacer" />
             {format !== "png" && <FasterControl look={look} seconds={seconds} edit={edit} />}
-            <button type="button" className="cr-chip st-main" onClick={() => { setTab("export"); document.getElementById("st-tab-export")?.focus(); }}>Export</button>
+            <button type="button" className="cr-chip st-main" onClick={() => { setTab("export"); document.getElementById("st-group-export")?.focus(); }}>Export</button>
           </div>
           {RM && <p className="st-note">Your system asks for reduced motion, so the preview shows the finished chart. The video still moves at the speed you set.</p>}
         </div>
 
         <aside className="st-panel" aria-label="Settings">
           <Tabs tabs={tabs as unknown as [Tab, string][]} value={shown} onChange={setTab} />
-          <div className="st-tabpanel" role="tabpanel" id={`st-panel-${shown}`} aria-labelledby={`st-tab-${shown}`} tabIndex={0}>
+          <div className="st-tabpanel" role="tabpanel" id={`st-panel-${shown}`} aria-labelledby={shown === "export" ? "st-group-export" : `st-tab-${shown}`} tabIndex={0}>
             {shown === "look" && <Group title="Look" onReset={() => reset("look")}>
               <div className="st-presets" role="group" aria-label="Presets">
                 {STUDIO_PRESETS.map((p) => <button key={p.name} type="button" className="cr-chip" onClick={() => edit(p.set)}>{p.name}</button>)}</div>
@@ -353,16 +357,28 @@ function FasterControl({ look, seconds, edit }: { look: Look; seconds: number; e
   );
 }
 
-// ---------- tabs (WAI-ARIA tabs: arrows move and select, Home/End) ----------
+// ---------- tabs: groups on top, their pages under them (WAI-ARIA tabs in each row: arrows move and select, Home/End) ----------
 function Tabs({ tabs, value, onChange }: { tabs: [Tab, string][]; value: Tab; onChange: (t: Tab) => void }) {
-  const go = (i: number) => { const t = tabs[(i + tabs.length) % tabs.length][0]; onChange(t); requestAnimationFrame(() => document.getElementById(`st-tab-${t}`)?.focus()); };
-  const at = tabs.findIndex(([k]) => k === value);
+  const have = new Set(tabs.map(([k]) => k)), label = Object.fromEntries(tabs) as Record<Tab, string>;
+  const groups = GROUPS.map((g) => ({ ...g, tabs: g.tabs.filter((t) => have.has(t as Tab)) as Tab[] })).filter((g) => g.tabs.length);
+  const group = groups.find((g) => g.tabs.includes(value)) ?? groups[0];
+  const last = useRef<Record<string, Tab>>({}); last.current[group.id] = value; // each group reopens on the page it was left on
+  const keys = (list: string[], at: number, go: (i: number) => void) => (e: React.KeyboardEvent) => {
+    const n = list.length, i = e.key === "ArrowRight" || e.key === "ArrowDown" ? at + 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? at - 1 : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : null;
+    if (i == null) return; e.preventDefault(); e.stopPropagation(); go((i + n) % n); };
+  const pickGroup = (i: number, focus = false) => { const g = groups[i], t = last.current[g.id] ?? g.tabs[0]; onChange(t); if (focus) requestAnimationFrame(() => document.getElementById(`st-group-${g.id}`)?.focus()); };
+  const pickTab = (i: number, focus = false) => { const t = group.tabs[i]; onChange(t); if (focus) requestAnimationFrame(() => document.getElementById(`st-tab-${t}`)?.focus()); };
+  const gi = groups.indexOf(group), ti = group.tabs.indexOf(value);
   return (
-    <div className={`st-tabs${tabs.length % 2 ? " is-odd" : ""}`} role="tablist" aria-label="Settings" style={{ "--n": tabs.length, "--cols": Math.ceil(tabs.length / 2) } as React.CSSProperties} onKeyDown={(e) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); go(at + 1); } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); go(at - 1); }
-      else if (e.key === "Home") { e.preventDefault(); go(0); } else if (e.key === "End") { e.preventDefault(); go(tabs.length - 1); } }}>
-      {tabs.map(([k, l]) => <button key={k} id={`st-tab-${k}`} type="button" role="tab" aria-selected={k === value} aria-controls={`st-panel-${k}`} tabIndex={k === value ? 0 : -1}
-        className="st-tab" onClick={() => onChange(k)}>{l}</button>)}
+    <div className="st-nav">
+      <div className="st-tabs" role="tablist" aria-label="Settings" style={{ "--cols": groups.length } as React.CSSProperties} onKeyDown={keys(groups.map((g) => g.id), gi, (i) => pickGroup(i, true))}>
+        {groups.map((g) => <button key={g.id} id={`st-group-${g.id}`} type="button" role="tab" aria-selected={g === group} aria-controls={group.tabs.length > 1 ? "st-subtabs" : `st-panel-${value}`}
+          tabIndex={g === group ? 0 : -1} className="st-tab" onClick={() => pickGroup(groups.indexOf(g))}>{g.label}</button>)}
+      </div>
+      {group.tabs.length > 1 && <div className="st-subtabs" id="st-subtabs" role="tablist" aria-label={group.label} onKeyDown={keys(group.tabs, ti, (i) => pickTab(i, true))}>
+        {group.tabs.map((t) => <button key={t} id={`st-tab-${t}`} type="button" role="tab" aria-selected={t === value} aria-controls={`st-panel-${t}`} tabIndex={t === value ? 0 : -1}
+          className="st-subtab" onClick={() => pickTab(group.tabs.indexOf(t))}>{label[t]}</button>)}
+      </div>}
     </div>
   );
 }
