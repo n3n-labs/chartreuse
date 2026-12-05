@@ -1,4 +1,4 @@
-// App UI must look the same in every theme (docs/ui-vs-theme.md): shoots /charts, a chart page, /studio/area, /themes and
+// App UI must look the same in every theme (docs/ui-vs-theme.md): shoots /charts, a chart page, /studio/area (on its Theme page) and
 // /pricing in all 8 themes (Soft, dark, 1280) and compares computed styles of the chrome; then checks every page fits a
 // 390px phone, and text contrast on each theme's paper.   CR_URL=http://127.0.0.1:5291 node qa/ui-consistency.mjs
 import { chromium } from "playwright-core";
@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const BASE = process.env.CR_URL || "http://127.0.0.1:5274", OUT = new URL("./shots/ui/", import.meta.url).pathname;
 const EXE = process.env.CR_CHROME || `${process.env.HOME}/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell`;
 const THEMES = ["iroshizuku", "ink", "newsprint", "mono", "neon", "nebula", "sorbet", "blueprint"];
-const PAGES = { charts: "/charts", chart: "/charts/archipelago", studio: "/studio/area", themes: "/themes", pricing: "/pricing" };
+const PAGES = { charts: "/charts", chart: "/charts/archipelago", studio: "/studio/area", themes: "/themes", pricing: "/pricing" }; // /themes redirects to the Studio's Theme page (preset cards, builder)
 // app chrome only: each probe is [selector, css properties]
 const PROBES = {
   "body": ["body", ["fontFamily"]],

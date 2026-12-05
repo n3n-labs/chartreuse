@@ -33,6 +33,6 @@ The fonts are the ones `index.html` already loads. Inside `.cr-frame`, `.cr-viz`
 
 ## Proof
 
-`qa/ui-consistency.mjs` (needs a running server, `CR_URL=…`) opens /charts, /charts/archipelago, /studio/area, /themes and /pricing in all 8 themes (Soft, dark, 1280) and compares computed styles of 18 chrome probes (top bar, logo, nav, chips, cards, titles, inputs, selects, dropdowns, Studio tabs, presets, builder, plans, buy button). On 2026-12-03 every UI probe matched across themes; only `.cr-frame` differs, as intended. It also checks that every page fits a 390px phone (the top bar folds its nav into a Menu button) and text contrast on each theme's paper.
+`qa/ui-consistency.mjs` (needs a running server, `CR_URL=…`) opens /charts, /charts/archipelago, /studio/area, /themes (now the Studio's Style › Theme page) and /pricing in all 8 themes (Soft, dark, 1280) and compares computed styles of 18 chrome probes (top bar, logo, nav, chips, cards, titles, inputs, selects, dropdowns, Studio tabs, presets, builder, plans, buy button). On 2026-12-03 every UI probe matched across themes; only `.cr-frame` differs, as intended. It also checks that every page fits a 390px phone (the top bar folds its nav into a Menu button) and text contrast on each theme's paper.
 
 Known contrast gap (from the theme preset, not this change): Iroshizuku light `--brand-ink` on `--brand` is 3.89:1 (buy button text).

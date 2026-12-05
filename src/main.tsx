@@ -1,6 +1,6 @@
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Link, NavLink, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Navigate, NavLink, Route, Routes } from "react-router-dom";
 import "./theme.css";
 import { Home } from "./pages/Home";
 import { Browse } from "./pages/Browse";
@@ -8,7 +8,6 @@ import { ChartPage } from "./pages/ChartPage";
 import { QA } from "./pages/QA";
 import { Pricing } from "./pages/Pricing";
 import { Static } from "./pages/Static";
-import { Themes } from "./pages/Themes";
 import { Design } from "./pages/Design";
 import { Privacy, Watermark } from "./pages/Privacy";
 import { useTrackChange } from "./lib/track"; // analytics: no-op without VITE_POSTHOG_KEY (docs/metrics.md)
@@ -19,6 +18,9 @@ import "./lib/themeswitch"; // applies the remembered theme, tone, paper and pat
 import { sound, onSound } from "./lib/sound";
 import { CHARTS } from "./lib/registry";
 import { useScrollKeeper } from "./lib/scroll"; // scroll position on route changes, Back/Forward and reload
+
+// /themes moved into the Studio (Style › Theme): old links land there
+function ThemesMoved() { try { localStorage.setItem("cr.studio.tab", "theme"); } catch {} return <Navigate to="/studio" replace />; }
 
 function Top() {
   useScrollKeeper();
@@ -32,7 +34,7 @@ function Top() {
   return (
     <div className={`cr-top${menu ? " open" : ""}`}><div className="wrap">
       <Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link>
-      <nav className="cr-nav cr-fold-nav" id="cr-nav" onClick={(e) => { if ((e.target as Element).closest("a")) setMenu(false); }}><NavLink to="/" end>Search</NavLink><NavLink to="/charts">All {CHARTS.length}</NavLink><NavLink to="/themes">Themes</NavLink><NavLink to="/studio">Studio</NavLink><NavLink to="/pricing">Pricing</NavLink><a href="/llms.txt">For agents</a></nav>
+      <nav className="cr-nav cr-fold-nav" id="cr-nav" onClick={(e) => { if ((e.target as Element).closest("a")) setMenu(false); }}><NavLink to="/" end>Search</NavLink><NavLink to="/charts">All {CHARTS.length}</NavLink><NavLink to="/studio">Studio</NavLink><NavLink to="/pricing">Pricing</NavLink><a href="/llms.txt">For agents</a></nav>
       <span className="cr-spacer" />
       <button type="button" className="cr-chip" aria-pressed={on} onClick={() => { sound.on = !on; if (!on) sound.chime(); }} aria-label="Sound">♪<span className="cr-long">{on ? " Sound on" : " Sound off"}</span></button>
       <button type="button" className="cr-chip" onClick={() => { setTheme(dark ? "light" : "dark"); sound.tick(); }} aria-label={dark ? "Switch to light" : "Switch to dark"}>{dark ? "☀" : "☾"}<span className="cr-long">{dark ? " Light" : " Dark"}</span></button>
@@ -54,7 +56,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/for/*" element={<Static />} />
         <Route path="/guides/*" element={<Static />} />
         <Route path="/compare" element={<Static />} />
-        <Route path="/themes" element={<Themes />} />
+        <Route path="/themes" element={<ThemesMoved />} />
         <Route path="/design" element={<Design />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/m" element={<Watermark />} />

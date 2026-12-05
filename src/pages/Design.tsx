@@ -33,7 +33,7 @@ export function Design() {
           <figure key={i}><svg width="44" height="56" viewBox="0 0 44 56" aria-hidden="true"><rect x="4" y="4" width="36" height="34" rx="6" fill={`var(--c${i})`} /><line x1="4" y1="48" x2="40" y2="48" stroke={`var(--c${i}-line, var(--c${i}))`} strokeWidth="2" /><circle cx="22" cy="48" r="3" fill={`var(--c${i}-line, var(--c${i}))`} /></svg><figcaption>c{i}</figcaption></figure>
         ))}
         <figure><svg width="44" height="56" viewBox="0 0 44 56" aria-hidden="true"><rect x="4" y="4" width="36" height="34" rx="6" fill="var(--rest)" /></svg><figcaption>rest</figcaption></figure>
-        <p className="cr-note" style={{ flexBasis: "100%" }}>Fills use the ink; the line and dot under each use its line shade automatically. Change the look on <Link to="/themes">Themes</Link>.</p>
+        <p className="cr-note" style={{ flexBasis: "100%" }}>Fills use the ink; the line and dot under each use its line shade automatically. Change the look in the <Link to="/studio">Studio</Link> (Style › Theme).</p>
       </div>
       <SoundDemo />
       <article className="cr-design">{render(md.split("\n").slice(md.split("\n").indexOf(intro) + 1).join("\n"))}</article>

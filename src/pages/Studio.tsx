@@ -16,6 +16,7 @@ import * as soundLib from "../lib/sound";
 import { Select as Pick, type SelectOption } from "../components/Select";
 import { addonsOf, markFor, markLabels, type Addon } from "../lib/addons";
 import "./studio.css";
+import { ThemeStudio } from "../components/ThemeStudio";
 import type { EmbedState } from "./Embed";
 
 const { sound } = soundLib;
@@ -38,10 +39,10 @@ const PATTERN_OPTS: SelectOption[] = [
   { value: "graph", label: "Graph paper", hint: "A faint squared grid", preview: <i className="st-pat st-pat-graph" /> },
 ];
 const MOB = { works: "Works on mobile", adapts: "Adapts to mobile", desktop: "Best on a wider screen" } as const;
-const TABS = [["look", "Look"], ["type", "Type"], ["frame", "Frame"], ["motion", "Speed"], ["sound", "Sound"], ["physics", "Physics"], ["annotations", "Notes"], ["data", "Data"], ["export", "Export"]] as const;
+const TABS = [["look", "Look"], ["theme", "Theme"], ["type", "Type"], ["frame", "Frame"], ["motion", "Speed"], ["sound", "Sound"], ["physics", "Physics"], ["annotations", "Notes"], ["data", "Data"], ["export", "Export"]] as const;
 // the settings in four groups (the top row); a group with more than one page shows them in a second row
 const GROUPS: { id: string; label: string; tabs: string[] }[] = [
-  { id: "style", label: "Style", tabs: ["look", "type", "frame"] }, { id: "motion", label: "Motion", tabs: ["motion", "sound", "physics"] },
+  { id: "style", label: "Style", tabs: ["look", "theme", "type", "frame"] }, { id: "motion", label: "Motion", tabs: ["motion", "sound", "physics"] },
   { id: "content", label: "Content", tabs: ["annotations", "data"] }, { id: "export", label: "Export", tabs: ["export"] }];
 type Tab = (typeof TABS)[number][0];
 
@@ -239,6 +240,7 @@ export function Studio() {
               <p className="st-note">The sound set is part of the look: every chart plays the same set with this look.</p>
             </Group>}
 
+            {shown === "theme" && <ThemeStudio theme={look.theme} tone={look.tone} onTheme={(p) => edit((l) => { l.theme = p; })} onTone={(t) => edit((l) => { l.tone = t; })} />}
             {shown === "type" && <Group title="Type" onReset={() => reset("text")}>
               <Slider id="t-title" label="Title size" unit="px" min={16} max={160} step={1} value={look.text.title} auto={Math.round(fd.title * D)} onChange={(v) => edit((l) => { l.text.title = v; }, "t-title")} />
               <Slider id="t-sub" label="How-to-read size" unit="px" min={10} max={80} step={1} value={look.text.subtitle} auto={Math.round(fd.subtitle * D)} onChange={(v) => edit((l) => { l.text.subtitle = v; }, "t-sub")} />
