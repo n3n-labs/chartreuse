@@ -2,6 +2,7 @@
 """Decide whether a commit is worth a content-log entry, and what kind (stdlib only).
 
   triage.py [REV] [--print] [--json] [--no-jev]       default REV: HEAD
+  triage.py --doctor                                    is it set up here (hook, triage copy, Jev key and a live call)
 
 Reads the commit (subject, body, changed files, diffstat) and the media that go with it (images and videos in the
 commit, and renders or screenshots made in the hour before it whose path shares a word with the changed files), and
@@ -123,15 +124,20 @@ def still(f):
         return None
 
 
+KEY_FROM = None
+
+
 def key():
-    k = os.environ.get("TYPESAFE_API_KEY") or os.environ.get("JEV_API_KEY")
-    if k: return k
+    global KEY_FROM
+    for n in ("TYPESAFE_API_KEY", "JEV_API_KEY"):
+        if os.environ.get(n): KEY_FROM = f"environment ({n})"; return os.environ[n]
+    k = None
     inf, d = shutil.which("infisical"), os.environ.get("CONTENT_LOG_INFISICAL_DIR", os.path.expanduser("~/Neha/Content"))
     if not inf or not os.path.isdir(d): return None
     for name in ("TYPESAFE_API_KEY", "JEV_API_KEY", "TYPESAFE_API_KEY"):  # one retry: Infisical can be slow to answer
         try:
             r = subprocess.run([inf, "secrets", "get", name, "--env=dev", "--plain", "--silent"], cwd=d, text=True, capture_output=True, timeout=8)
-            if r.returncode == 0 and r.stdout.strip() and "\n" not in r.stdout.strip(): return r.stdout.strip()
+            if r.returncode == 0 and r.stdout.strip() and "\n" not in r.stdout.strip(): KEY_FROM = f"Infisical dev in {d} ({name})"; return r.stdout.strip()
         except Exception:
             pass
     return None
@@ -230,10 +236,48 @@ def reminder(root, c, v):
     return "\n".join(lines)
 
 
+def doctor(root):
+    """Is the content triage set up here? One line per check; never prints the key. Exit 1 when the hook can't run."""
+    ok = True
+    def line(good, text, fix=""):
+        nonlocal ok
+        print(("ok    " if good else "fix   ") + text + (f"\n      → {fix}" if fix and not good else ""))
+        if good is False and fix.startswith("run"): ok = False
+    here = Path(__file__).resolve()
+    c = Path(root) / "content"
+    line(c.joinpath("log.md").is_file(), "content/log.md", "run content_log.py init")
+    hook = Path(git("rev-parse", "--git-path", "hooks/post-commit", cwd=root)); hook = hook if hook.is_absolute() else Path(root) / hook
+    line(hook.is_file() and "content-log dispatcher" in hook.read_text(errors="ignore"), f"git hook ({hook.relative_to(root) if str(hook).startswith(str(root)) else hook})", "run content_log.py init (hooks are local: again after a clone or new worktree)")
+    pc, tp = c / ".hooks" / "post-commit.sh", c / ".hooks" / "triage.py"
+    line(pc.is_file() and "post-commit v2" in pc.read_text(), "content/.hooks/post-commit.sh is v2 (Jev triage)", "run content_log.py init to upgrade")
+    line(tp.is_file() and (tp.resolve() == here or tp.read_bytes() == here.read_bytes()), "content/.hooks/triage.py matches the skill's", "run content_log.py init to copy the current one")
+    if os.environ.get("CONTENT_LOG_TRIAGE") == "off": print("note  CONTENT_LOG_TRIAGE=off: the hook prints nothing")
+    try:
+        import PIL  # noqa
+        line(True, "Pillow (resizes screenshots for Jev)")
+    except ImportError:
+        line(None, "Pillow missing: only JPEG screenshots reach Jev (pip install pillow)")
+    line(True if shutil.which("ffmpeg") else None, "ffmpeg (a still from each video)" if shutil.which("ffmpeg") else "ffmpeg missing: videos are skipped")
+    k = key()
+    if not k:
+        line(None, "Jev key not found: commits are judged by path and wording rules only",
+             "set TYPESAFE_API_KEY, or keep it in Infisical (dev) and point CONTENT_LOG_INFISICAL_DIR at the folder that holds .infisical.json")
+    else:
+        print(f"ok    Jev key from {KEY_FROM}")
+        t0 = time.time()
+        try:
+            ans, tok = ask(k, {"commit_subject": "Fix typo in README"}, {"routine": {"type": "noul", "instructions": "Is this a routine change?"}}, {})
+            line(True, f"Jev answered in {time.time() - t0:.1f}s ({tok} tokens; a commit costs about $0.0003)")
+        except Exception as e:
+            line(None, f"Jev call failed: {str(e)[:80]}", "check the network (a sandboxed agent may block api.typesafe.ai) and the key")
+    return ok
+
+
 def main():
     a = [x for x in sys.argv[1:] if not x.startswith("--")]; flags = {x for x in sys.argv[1:] if x.startswith("--")}
     root = git("rev-parse", "--show-toplevel")
     if not root: sys.exit(0)
+    if "--doctor" in flags: sys.exit(0 if doctor(root) else 1)
     rev = a[0] if a else "HEAD"
     if "--print" in flags and busy(root): sys.exit(0)  # rebases and cherry-picks replay old commits
     c = commit_facts(root, rev)
