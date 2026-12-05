@@ -136,8 +136,24 @@ function pointOf(node: Element): { svg: SVGSVGElement; p: Pt; box?: Box; end?: b
   return { svg, p: at(b.x + b.width / 2, b.y + b.height / 2), box, shape: el };
 }
 
+// ---------- what was placed: read by `chartreuse render --callout-report` and qa/callout-jev.py ----------
+// Each drawn callout leaves a record on the drawing's element: `el.__crCallouts` (live elements, to measure in page px) and
+// `data-cr-callouts` (JSON, the svg's units). Recording never changes where or how anything is drawn.
+export type PlacedCallout = {
+  at: string | number; asked: string | null; style: "label" | "arrow" | "ring"; text: string; label: string; value: string;
+  svg: SVGSVGElement; note: Element; p: Pt; mbox: Box | null; tip: Pt | null; rings: Element[]; noteBox: Box | null;
+  strokes: Element[]; // the arrow's or the ring's drawn lines, to measure where they cross text
+};
+function record(viz: Element, c: PlacedCallout) {
+  const list: PlacedCallout[] = ((viz as any).__crCallouts ??= []); list.push(c);
+  const r2 = (n: number) => Math.round(n * 100) / 100, bx = (b: Box | null) => b && { x: r2(b.x), y: r2(b.y), w: r2(b.w), h: r2(b.h) };
+  viz.setAttribute("data-cr-callouts", JSON.stringify(list.map((x) => ({ at: x.at, asked: x.asked, style: x.style, text: x.text, label: x.label, value: x.value,
+    p: x.p.map(r2), mark: bx(x.mbox), note: bx(x.noteBox), tip: x.tip && x.tip.map(r2), rings: x.rings.length }))));
+}
+function forget(viz: Element) { (viz as any).__crCallouts = []; viz.removeAttribute("data-cr-callouts"); }
+
 // ---------- drawing ----------
-const colour = (ink = 0) => { const n = (((ink | 0) % 6) + 6) % 6 + 1; return `var(--c${n}-line, var(--c${n}))`; };
+const colour =(ink = 0) => { const n = (((ink | 0) % 6) + 6) % 6 + 1; return `var(--c${n}-line, var(--c${n}))`; };
 function wrap(text: string, n = 24): string[] {
   const out: string[] = []; let cur = "";
   for (const w of text.split(/\s+/)) { if (cur && (cur + " " + w).length > n) { out.push(cur); cur = w; } else cur = cur ? `${cur} ${w}` : w; }
@@ -176,7 +192,7 @@ function callout(ctx: Ctx, a: Callout, delay: number): (() => void) | null {
   // (many marks near the point); `end` (a bar's or a line's end) keeps the label on the side the mark points to
   const near0 = marks.filter((o) => Math.hypot(o.x + o.w / 2 - p![0], o.y + o.h / 2 - p![1]) < 90 * Math.max(0.8, k)).length;
   const style = a.style ?? (near0 > 24 ? "ring" : "label"); // an arrow only when asked: most marks read best with the note beside them
-  if (style !== "arrow") return tied(ctx, svg, g, t, mb, tw, th, size, p, mbox, end, shape, style, texts, marks, { X0, Y0, W, H }, a, delay, text);
+  if (style !== "arrow") return tied(ctx, svg, g, t, mb, tw, th, size, p, mbox, end, shape, style, texts, marks, { X0, Y0, W, H }, a, delay, text, { label, value });
   const d = 64 * Math.max(0.8, k), ring: [number, number][] = [[1, -1], [-1, -1], [1.4, -0.4], [-1.4, -0.4], [0.3, -1.4], [-0.3, -1.4], [1, 0.9], [-1, 0.9], [1.5, 0.3], [-1.5, 0.3]];
   const cands = [...ring, ...ring.map(([x, y]) => [x * 1.8, y * 1.8] as [number, number]), ...ring.map(([x, y]) => [x * 2.8, y * 2.8] as [number, number])]; // near first, further out when crowded
   let best: { box: Box; anchor: "start" | "end"; score: number; hits: number; cover: number } | null = null;
@@ -212,6 +228,7 @@ function callout(ctx: Ctx, a: Callout, delay: number): (() => void) | null {
   const edge = mbox && mbox.w > 0 && mbox.h > 0 ? 1 / Math.hypot(ux / (mbox.w / 2), uy / (mbox.h / 2)) : 0;
   const back = Math.min(edge, L * 0.5) + 2, to: Pt = [p[0] - ux * back, p[1] - uy * back];
   const arr = ctx.note.arrow(near, to, { in: g.node()!, ink: a.ink ?? "fg", curve: (to[0] > near[0]) === (to[1] > near[1]) ? -0.28 : 0.28, delay });
+  record(viz, { at: a.at, asked: a.style ?? null, style: "arrow", text, label, value, svg, note: t.node()!, p, mbox: mbox ?? null, tip: to, rings: [], noteBox: b, strokes: [...((arr.g as any).node() as Element).querySelectorAll("path")] });
   if (!ctx.reduced) ctx.onEnter(() => t.style("opacity", 0).attr("transform", "translate(0,4)").transition().delay(delay + 640).duration(450).ease(d3.easeCubicOut).style("opacity", 1).attr("transform", "translate(0,0)"));
   return () => { g.remove(); arr.remove(); };
 }
@@ -288,7 +305,7 @@ function underline(ctx: Ctx, a: Underline, delay: number, about?: string | numbe
 // the chart's text. ring: the mark ringed in the note's ink, the note in the clearest place in the drawing (top-left first),
 // led by a small matching ring so the two read as one. Neither draws an arrow.
 function tied(ctx: Ctx, svg: SVGSVGElement, g: d3.Selection<SVGGElement, unknown, null, undefined>, t: d3.Selection<SVGTextElement, unknown, null, undefined>,
-  mb: DOMRect, tw: number, th: number, size: number, p: Pt, mbox: Box | undefined, end: boolean, shape: SVGGraphicsElement | undefined, style: "label" | "ring", texts: Box[], marks: Box[], f: { X0: number; Y0: number; W: number; H: number }, a: Callout, delay: number, full: string): (() => void) | null {
+  mb: DOMRect, tw: number, th: number, size: number, p: Pt, mbox: Box | undefined, end: boolean, shape: SVGGraphicsElement | undefined, style: "label" | "ring", texts: Box[], marks: Box[], f: { X0: number; Y0: number; W: number; H: number }, a: Callout, delay: number, full: string, mk: { label: string; value: string }): (() => void) | null {
   const { X0, Y0, W, H } = f, ink = a.ink != null ? colour(a.ink) : "var(--fg)";
   const inside = (b: Box) => b.x >= X0 + 2 && b.y >= Y0 + 2 && b.x + b.w <= X0 + W - 2 && b.y + b.h <= Y0 + H - 2;
   const hitsText = (b: Box) => texts.some((o) => overlap({ x: b.x - 4, y: b.y - 3, w: b.w + 8, h: b.h + 6 }, o) > 0);
@@ -340,6 +357,7 @@ function tied(ctx: Ctx, svg: SVGSVGElement, g: d3.Selection<SVGGElement, unknown
     t.attr("text-anchor", anchor).attr("x", tx).attr("y", b.y - mb.y).selectAll("tspan").attr("x", tx);
     if (a.ink != null) t.style("fill", colour(a.ink));
   }
+  record(ctx.el, { at: a.at, asked: a.style ?? null, style, text: full, label: mk.label, value: mk.value, svg, note: caption ?? t.node()!, p, mbox: mbox ?? null, tip: null, rings, noteBox: box, strokes: rings });
   if (!ctx.reduced) ctx.onEnter(() => { (caption ? d3.select(caption) : t).style("opacity", 0).transition().delay(delay + 200).duration(450).ease(d3.easeCubicOut).style("opacity", 1);
     rings.forEach((c) => d3.select(c).style("opacity", 0).transition().delay(delay).duration(400).style("opacity", 1)); });
   void svg; return () => { g.remove(); if (caption) { caption.textContent = ""; caption.className = "cr-ring-hold"; caption.style.visibility = "hidden"; } };
@@ -371,7 +389,7 @@ export function drawAddons(ctx: Ctx, list: Addon[]): () => void {
     const m = findMark(ctx.el, (a as Callout).at, ctx.data), t = m && pointOf(m.node); return t ? t.p : null; });
   let drawn: (() => void)[] = [], last: (Pt | null)[] = [], checks = 0;
   const want = list.filter((a) => a.type === "callout").slice(0, 2).length;
-  const draw = (delay: number) => { if (dead || !ctx.el.isConnected) return; drawn.forEach((f) => f()); drawn = []; ctx.el.removeAttribute("data-cr-callout-missing");
+  const draw = (delay: number) => { if (dead || !ctx.el.isConnected) return; drawn.forEach((f) => f()); drawn = []; forget(ctx.el); ctx.el.removeAttribute("data-cr-callout-missing");
     list.filter((a) => a.type === "callout").slice(0, 2).forEach((a, i) => { const s = callout(ctx, a as Callout, delay + i * 500); if (s) drawn.push(s); }); last = where(); };
   const settle = () => { if (dead || !ctx.el.isConnected || checks++ > 12) return; const now = where();
     // moved since drawn, or not there yet when first looked for (a mark still fading in): draw again

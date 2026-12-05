@@ -2,6 +2,12 @@
 
 Newest first. Backfilled on 2026-12-02 from the build sessions of 2026-11-30 to 2026-12-02, and on 2026-12-05 for 2–3 December from commits and dated quotes (skill: content-log). 4 December: no Chartreuse work.
 
+## 2026-12-05 · Measure what you can, ask the model only for meaning
+What happened: the Jev callout check was rebuilt after its scores flipped run to run (one render: 0.63, 0.34, 0.42, 0.39). Placement is now measured in the page while rendering, exactly and at no cost: the note against every other text, the arrow tip against its mark, a label's distance, a ring's lines against text. Jev sees only full-resolution crops of the note and its mark, and answers three single claims asked as contradictions (does the note name its mark, does a reader take it as about that mark, do its numbers match), with borderline answers asked twice more. Bars were calibrated on 23 cases judged by eye, including notes made deliberately wrong.
+Numbers: 12/28 → 20/28 pass, and the 8 fails are confirmed defects (rings crossing neighbours' labels, an arrowhead on "DR Congo", a map note that reads as the wrong region), not noise · calibration 23/23 agree with the eye · about $0.007 a run.
+Bug: Jev refuses images under about 230 px on the short side or wider than 3:1; crops are grown to fit.
+Angles: "Our AI checker flip-flopped on the same picture. So we stopped asking it things a ruler can answer."
+
 ## 2026-12-05 · Jev decides which commits become content
 What happened: the commit reminder fired on every commit (and twice: a Claude hook and a Git hook said the same thing), so it became noise. Now one Git hook, for every agent and the terminal, asks Jev about each commit: how much it is worth (0–3), what kind it is (first, bug, decision, number, visual, process, routine), whether the last two weeks' log already tells it, and, with screenshots or renders made with the commit, whether one shows a finished result. It reminds only for an untold entry (≥ 1.8) or a story (≥ 2.4), naming where it goes and the media to copy. Merges, rebases, chores, content-only commits and commits that log themselves cost nothing.
 Numbers: back-tested on chartreuse's last 90 commits: 20 reminders (the first commit of each series: phones, units, sound, callouts), about $0.0003 a commit, $0.0065 for all 90.

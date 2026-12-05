@@ -92,6 +92,10 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
   --callout at=text          one callout (repeatable, at most 2): an arrow draws itself to the point named by \`at\` (a mark's label, a
                              data value like 2024 or India, or a row index), then the note fades in. {label} and {value} quote
                              the mark: --callout "2024={label}: {value}, the warmest". Write it from your data. none: no callout
+  --callout-style label|arrow|ring   pins the style of every --callout given (left out: chosen from the mark, docs/addons.md)
+  --callout-report file      writes what each drawn callout placed, as JSON in page (CSS) px: its style, the note's box, the mark's
+                             box, the arrow's tip, the rings, and the geometry checks (the note's overlap with any other text,
+                             with its mark, the tip's distance to the mark, the label's distance from it); qa/callout-jev.py reads it
   --underline words[=ink]    a hand-drawn underline under those words of the title, in theme colour ink 0-5 (default 0);
                              none: no underline. Both replace the chart's own (meta.annotations) and the look's \`addons\`
   --seconds N                video length; default: until the motion settles (Play steps run through first) plus 1.5 s
@@ -339,6 +343,69 @@ window.__crStart = () => {
   return { steps: +(el.dataset.steps || 0), scale: k, err: el.querySelector(".cr-err")?.textContent || "" };
 };`;
 
+// --callout-report: measured in the page once the frame has settled, from the records addons.ts leaves on each drawing
+// (el.__crCallouts). Every box is in page (CSS) px from the frame's top-left; × dpr gives the PNG's pixels.
+// text: the note against every other visible text on the frame (svg text, the title, legends, the credit), never the chart's
+// own overlaps; overlap is the depth of the worst intersection (the smaller of its width and height)
+export const CALLOUT_RULES = { textOverlap: 2, tipToMark: 8, labelToMark: 24, strokeOverText: 4 };
+const CALLOUT_REPORT = `(() => {
+  const R = ${JSON.stringify(CALLOUT_RULES)}, r1 = (n) => Math.round(n * 10) / 10;
+  const box = (r) => ({ x: r1(r.left ?? r.x), y: r1(r.top ?? r.y), w: r1(r.width ?? r.w), h: r1(r.height ?? r.h) });
+  const depth = (a, b) => { const ix = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), iy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y); return ix > 0 && iy > 0 ? Math.min(ix, iy) : 0; };
+  const gap = (a, b) => Math.hypot(Math.max(0, a.x - (b.x + b.w), b.x - (a.x + a.w)), Math.max(0, a.y - (b.y + b.h), b.y - (a.y + a.h)));
+  const ptBox = (q, b) => Math.hypot(Math.max(0, b.x - q[0], q[0] - (b.x + b.w)), Math.max(0, b.y - q[1], q[1] - (b.y + b.h)));
+  const toPage = (svg, q) => { const m = svg.getScreenCTM(); const r = new DOMPoint(q[0], q[1]).matrixTransform(m); return [r.x, r.y]; };
+  const boxPage = (svg, b) => { const c = [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]].map((q) => toPage(svg, q)), xs = c.map((q) => q[0]), ys = c.map((q) => q[1]);
+    return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }; };
+  const shown = (e) => { if (!e || !e.isConnected) return false; const cv = e.checkVisibility; if (typeof cv === "function" && !cv.call(e, { opacityProperty: true, visibilityProperty: true })) return false;
+    for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const cs = getComputedStyle(n); if (+cs.opacity === 0) return false; } return true; };
+  const frame = document.getElementById("chart"), vw = innerWidth, vh = innerHeight;
+  const onScreen = (b) => b.w > 0.5 && b.h > 0.5 && b.x < vw && b.y < vh && b.x + b.w > 0 && b.y + b.h > 0;
+  // every visible text on the frame, one box per line of HTML text and per svg text/tspan, the callouts' own left out
+  const texts = [], walker = document.createTreeWalker(frame, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walker.nextNode()); ) { const s = (n.nodeValue || "").trim(), el = n.parentElement; if (!s || !el || el.closest(".cr-addon, .cr-ring-note, .cr-ring-hold, .cr-mark")) continue;
+    if (!shown(el)) continue; const inSvg = el instanceof SVGElement;
+    const rects = inSvg ? [el.getBoundingClientRect()] : (() => { const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()]; })();
+    for (const q of rects) { const b = box(q); if (onScreen(b)) texts.push({ b, s: s.slice(0, 40) }); } }
+  const out = [];
+  for (const viz of frame.querySelectorAll(".cr-viz")) for (const c of viz.__crCallouts || []) {
+    if (!c.note.isConnected) continue;
+    let note;
+    if (c.style === "ring") { const r = document.createRange(), tn = [...c.note.childNodes].find((n) => n.nodeType === 3); if (tn) r.selectNodeContents(tn); else r.selectNodeContents(c.note);
+      const rs = [...r.getClientRects()]; note = box({ x: Math.min(...rs.map((q) => q.left)), y: Math.min(...rs.map((q) => q.top)), w: Math.max(...rs.map((q) => q.right)) - Math.min(...rs.map((q) => q.left)), h: Math.max(...rs.map((q) => q.bottom)) - Math.min(...rs.map((q) => q.top)) }); }
+    else note = box(c.note.getBoundingClientRect());
+    const p = toPage(c.svg, c.p), mark = c.mbox ? box(boxPage(c.svg, c.mbox)) : { x: r1(p[0]), y: r1(p[1]), w: 0, h: 0 };
+    // the note's own box can hold the mark's text when a label covers it: compare against every text but the note's own
+    let worst = { px: 0, text: null };
+    for (const t of texts) { const d = depth(note, t.b); if (d > worst.px) worst = { px: r1(d), text: t.s }; }
+    const rings = c.rings.filter((e) => e.isConnected && shown(e)).map((e) => box(e.getBoundingClientRect())).filter((b) => b.w > 1 && b.h > 1);
+    const tip = c.tip ? toPage(c.svg, c.tip) : null;
+    // the arrow's or ring's line where it runs over text: sampled every page px along each visible stroke
+    let over = 0, crossed = null;
+    for (const e of c.strokes || []) { if (!e.isConnected || !shown(e) || typeof e.getTotalLength !== "function") continue;
+      let L = 0; try { L = e.getTotalLength(); } catch { continue; } const m = e.getScreenCTM(); if (!m || !(L > 0)) continue;
+      const a = new DOMPoint(0, 0).matrixTransform(m), b = new DOMPoint(1, 0).matrixTransform(m), k = Math.hypot(b.x - a.x, b.y - a.y) || 1, n = Math.min(600, Math.ceil(L * k));
+      let run = 0;
+      for (let i = 0; i <= n; i++) { const q = e.getPointAtLength((L * i) / n), r = new DOMPoint(q.x, q.y).matrixTransform(m);
+        const t = texts.find((t) => r.x > t.b.x + 0.5 && r.x < t.b.x + t.b.w - 0.5 && r.y > t.b.y + 0.5 && r.y < t.b.y + t.b.h - 0.5);
+        if (t) { run += (L * k) / n; crossed ??= t.s; } }
+      over = Math.max(over, run); }
+    const g = { textOverlap: worst.px, overlapsText: worst.text, markOverlap: r1(depth(note, mark)),
+      strokeOverText: r1(over), strokeCrosses: crossed, tipToMark: tip ? r1(ptBox(tip, mark)) : null, labelToMark: c.style === "label" ? r1(gap(note, mark)) : null, ringsDrawn: c.style === "ring" ? rings.length : null };
+    const fails = [];
+    if (g.textOverlap > R.textOverlap) fails.push("note covers text (" + g.textOverlap + "px: " + JSON.stringify(g.overlapsText) + ")");
+    if (g.strokeOverText > R.strokeOverText) fails.push((c.style === "arrow" ? "arrow" : "ring") + " runs over text (" + g.strokeOverText + "px: " + JSON.stringify(crossed) + ")");
+    if (c.style === "arrow" && !(g.tipToMark <= R.tipToMark)) fails.push("arrow tip " + g.tipToMark + "px from its mark");
+    if (c.style === "label" && !(g.labelToMark <= R.labelToMark)) fails.push("label " + g.labelToMark + "px from its mark");
+    if (c.style === "ring" && !g.ringsDrawn) fails.push("no ring or outline drawn on the mark");
+    if (!onScreen(note)) fails.push("note off the frame");
+    out.push({ at: c.at, asked: c.asked, style: c.style, text: c.text, label: c.label, value: c.value,
+      note, mark, point: p.map(r1), tip: tip && tip.map(r1), rings, ...g, pass: !fails.length, fails });
+  }
+  const missing = document.querySelector("[data-cr-callout-missing]")?.getAttribute("data-cr-callout-missing") ?? null;
+  return { rules: R, frame: { w: vw, h: vh }, missing, callouts: out };
+})()`;
+
 export async function render(argv) {
   const o = parse(argv);
   if (o.help || !o._.length) { console.log(HELP); return; }
@@ -388,7 +455,7 @@ export async function render(argv) {
     addons = look?.addons ?? (meta.annotations || []).filter((a) => a && (a.type === "callout" || a.type === "underline"));
     if (o.callout?.length) addons = addons.filter((a) => a.type !== "callout").concat(o.callout.filter((v) => v !== "none").map((v) => {
       const m = String(v).match(/^([^=]+)=(.+)$/s); if (!m) die(`--callout takes at=text, e.g. --callout "2024={label}: {value}" (or none)`);
-      const at = m[1].trim(); return { type: "callout", at: /^\d+$/.test(at) && Array.isArray(example) && +at < example.length && !example.some((r) => r && Object.values(r).some((x) => String(x) === at)) ? +at : at, text: m[2].trim() }; }));
+      const at = m[1].trim(); return { type: "callout", at: /^\d+$/.test(at) && Array.isArray(example) && +at < example.length && !example.some((r) => r && Object.values(r).some((x) => String(x) === at)) ? +at : at, text: m[2].trim(), ...(o["callout-style"] ? { style: o["callout-style"] } : {}) }; }));
     if (o.underline?.length) addons = addons.filter((a) => a.type !== "underline").concat(o.underline.filter((v) => v !== "none").map((v) => {
       const m = String(v).match(/^(.*?)(?:=([0-5]))?$/s); const words = m[1].trim(); if (!words) die('--underline takes the words of the title, e.g. --underline "warmest" or --underline "warmest=1"');
       const title = o.title != null ? String(o.title) : meta.title; if (!o["no-title"] && !title.toLowerCase().includes(words.toLowerCase())) console.error(`note: "${words}" is not in the title ("${title}"), so the underline won't draw.`);
@@ -543,6 +610,7 @@ export async function render(argv) {
     const real = errors.filter((e) => !/fonts\.g|net::ERR/.test(e));
     if (real.length) console.error(`page errors:\n  ${real.slice(0, 5).join("\n  ")}`);
     if (shown.length) console.error(`on screen: ${shown.map((t) => JSON.stringify(t)).join(", ")}`);
+    if (o["callout-report"]) { const rep = await page.evaluate(CALLOUT_REPORT); writeFileSync(resolve(String(o["callout-report"])), JSON.stringify({ id, size: `${W}x${H}`, dpr, ...rep }, null, 1) + "\n"); }
     const lost = await page.evaluate(() => document.querySelector("[data-cr-callout-missing]")?.getAttribute("data-cr-callout-missing") ?? null);
     if (lost != null) console.error(`note: the callout at "${lost}" found no drawn mark (or one too small or too big to point at), so it isn't drawn; check its "at" against the marks' labels`);
     failed = real.length || shown.length ? `${id} drew with ${real.length ? `${real.length} page error${real.length > 1 ? "s" : ""}` : ""}${real.length && shown.length ? " and " : ""}${shown.length ? "values that didn't compute" : ""}, so ${basename(out)} is likely broken (kept for a look). Check your data against chartreuse/charts/${id}/data.json.` : null;
