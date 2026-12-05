@@ -2,6 +2,7 @@
 
 | Date | What | Value | Note |
 |---|---|---|---|
+| 2026-12-05 | Commits a content reminder would fire on (back-test) | 20 of 90 | Jev triage; about $0.0003 a commit |
 | 2026-12-05 | Issues the agent sweep found (unique) | 115 (62 high, 49 medium, 4 low) | 6 Codex agents, all 201 charts |
 | 2026-12-05 | Charts tied to their example data | 100 of 201 (15 crashed on other data) | all generalised except 9 single-topic |
 | 2026-12-05 | Phone-landscape charts that collapsed | 197 of 201 → 0 | 844x390 now lays out at phone size |

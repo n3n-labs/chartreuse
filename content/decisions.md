@@ -2,6 +2,7 @@
 
 | Date | Decision | Why | Alternatives turned down |
 |---|---|---|---|
+| 2026-12-05 | One Git commit hook for content, with Jev deciding what is worth logging | a reminder on every commit is noise; Git hooks reach every agent | A Claude-only hook; reminding on every commit |
 | 2026-12-05 | Charts take any data in their shape; key names are free | agents and users bring their own data; 100 charts only worked with their example | One chart per dataset; requiring the example's key names |
 | 2026-12-05 | Users' data never gets the example's hints (words, groups, settings) | wrong words are worse than neutral ones | Keeping example words until overridden |
 | 2026-12-05 | Callouts: label by default, ring for crowded charts, arrow only on request | arrows everywhere stopped meaning anything ("overindexed") | Arrow on every chart |
