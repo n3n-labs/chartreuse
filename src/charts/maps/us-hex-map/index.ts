@@ -1,8 +1,8 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num as numFmt } from "../../../lib/kit";
+import { bind, dur, hint, num as numFmt } from "../../../lib/kit";
 
-type Row = { fips: string; state: string; mig: number; per1000: number };
+type Row = { fips: string; state: string; mig: number | null; per1000: number | null };
 
 // One equal hexagon per state, placed roughly where the state is (odd rows shift right by half a hexagon).
 const GRID: [string, string, number, number][] = [
@@ -20,46 +20,55 @@ const hex = (r: number) => "M" + d3.range(6).map((i) => { const a = (i * Math.PI
 const tint = (ctx: Ctx, v: number, max: number) => `color-mix(in oklab, ${ctx.ink(v < 0 ? 3 : 0)} ${Math.round(10 + Math.min(1, Math.abs(v) / max) * 85)}%, var(--surface))`;
 
 const render: ChartRender = (ctx) => {
-  const d = ctx.data as Row[], by = new Map(d.map((r) => [r.fips, r]));
+  // states missing from the data (or without a value) draw as grey "no data" tiles and stay out of the scales and the key
+  const all = ctx.data as Row[], by = new Map(all.map((r) => [String(r.fips).padStart(2, "0"), r])), on = new Set(GRID.map((c) => c[0]));
+  const d = all.filter((r) => on.has(String(r.fips).padStart(2, "0")));
+  // the key's end words ("lost", "gained" for the example) come from meta.hints
+  const sides = hint<{ gain: string; loss: string }>(ctx, "sides") ?? { gain: "above zero", loss: "below zero" };
   const W = 600, R = 26, dx = R * Math.sqrt(3), dy = R * 1.5, ox = 44, oy = 34, g = ctx.svg(W, oy + 7 * dy + R + 50);
   const fm = numFmt(ctx, "mig"), fr = numFmt(ctx, "per1000"), sg = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "");
-  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1), maxRate = d3.max(d, (r) => Math.abs(r.per1000)) || 1;
+  const ok = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1), maxRate = d3.max(d, (r) => (ok(r.per1000) ? Math.abs(r.per1000) : 0)) || 1;
   let mode: "rate" | "people" = "rate";
-  const val = (r: Row) => (mode === "rate" ? r.per1000 : r.mig), max = () => d3.max(d, (r) => Math.abs(val(r)))! * 0.8;
-  const cells = GRID.map(([fips, ab, c, r]) => ({ r: by.get(fips)!, ab, x: ox + (c + (r & 1 ? 0.5 : 0)) * dx, y: oy + r * dy }));
+  const val = (r?: Row) => (r ? (mode === "rate" ? r.per1000 : r.mig) : null), has = (r?: Row) => ok(val(r));
+  const max = () => (d3.max(d, (r) => (has(r) ? Math.abs(val(r)!) : 0)) || 1) * 0.8;
+  const cells = GRID.map(([fips, ab, c, r]) => ({ r: by.get(fips), ab, x: ox + (c + (r & 1 ? 0.5 : 0)) * dx, y: oy + r * dy }));
   const tile = g.append("g").selectAll("g").data(cells).join("g").attr("transform", (c) => `translate(${c.x},${c.y})`);
   const shape = tile.append("path").attr("d", hex(R - 1.2)).style("stroke", "var(--surface)").attr("stroke-width", 1);
   const ab = tile.append("text").attr("text-anchor", "middle").attr("y", -2).style("font-size", "11px").style("font-weight", 700).style("pointer-events", "none").text((c) => c.ab);
   const num = tile.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 11).style("font-size", "9.5px").style("pointer-events", "none");
   // short tile numbers: the rate in its own format, totals of 1,000 or more as 523k / 1.2m
   const shortN = (v: number) => (Math.abs(v) >= 1000 ? d3.format(".2~s")(Math.abs(v)).replace("M", "m").replace("G", "bn") : fm.short(Math.abs(v)));
-  const fmtV = (r: Row) => (mode === "rate" ? `${sg(r.per1000)}${fr.short(Math.abs(r.per1000))}` : `${sg(r.mig)}${shortN(r.mig)}`);
+  const fmtV = (r?: Row) => (!has(r) ? "" : mode === "rate" ? `${sg(r!.per1000!)}${fr.short(Math.abs(r!.per1000!))}` : `${sg(r!.mig!)}${shortN(r!.mig!)}`);
   const paint = (t = 0) => {
     const m = max();
-    shape.transition().duration(t).style("fill", (c) => tint(ctx, val(c.r), m));
+    shape.transition().duration(t).style("fill", (c) => (has(c.r) ? tint(ctx, val(c.r)!, m) : "var(--hl)"));
     // text flips to the surface colour on the darkest tiles so it stays readable
-    const dark = (c: any) => Math.abs(val(c.r)) / m > 0.55;
-    ab.style("fill", (c) => (dark(c) ? "var(--surface)" : "var(--fg)")); num.style("fill", (c) => (dark(c) ? "var(--surface)" : "var(--fg-2)")).text((c) => fmtV(c.r));
+    const dark = (c: any) => has(c.r) && Math.abs(val(c.r)!) / m > 0.55;
+    ab.style("fill", (c) => (dark(c) ? "var(--surface)" : has(c.r) ? "var(--fg)" : "var(--muted)")); num.style("fill", (c) => (dark(c) ? "var(--surface)" : "var(--fg-2)")).text((c) => fmtV(c.r));
   };
   paint();
-  const info = (r: Row) => ({ label: r.state, value: `${sg(r.mig)}${fm(Math.abs(r.mig))}`, note: `${sg(r.per1000)}${fr(Math.abs(r.per1000))}` });
-  const rank = d.slice().sort((a, b) => b.mig - a.mig);
-  bind(ctx, tile, (c) => info(c.r), (c) => (c.r.mig > 0 ? 4 : 1));
+  const both = (v: number | null, f: (x: number) => string) => (ok(v) ? `${sg(v)}${f(Math.abs(v))}` : "no data");
+  const info = (c: { r?: Row; ab: string }) => (c.r ? { label: c.r.state, value: both(c.r.mig, fm), note: both(c.r.per1000, fr) } : { label: c.ab, value: "no data", note: "" });
+  bind(ctx, tile, info, (c) => ((c.r?.mig ?? 0) > 0 ? 4 : 1));
   // key
   const ky = oy + 7 * dy + R + 22, unit = g.append("text").attr("x", W - 20).attr("y", ky + 4).attr("text-anchor", "end").style("font-size", "10.5px");
   const kx = d3.scaleLinear().domain([-1, 1]).range([W / 2 - 130, W / 2 + 130]), steps = d3.range(-1, 1.001, 0.25);
   const key = g.append("g").selectAll("rect").data(steps).join("rect").attr("x", (s) => kx(s) - 15).attr("y", ky - 6).attr("width", 30).attr("height", 10).attr("rx", 2);
-  g.append("text").attr("x", kx(-1) - 22).attr("y", ky + 3).attr("text-anchor", "end").style("font-size", "10.5px").text("lost");
-  g.append("text").attr("x", kx(1) + 22).attr("y", ky + 3).style("font-size", "10.5px").text("gained");
+  g.append("text").attr("x", kx(-1) - 22).attr("y", ky + 3).attr("text-anchor", "end").style("font-size", "10.5px").text(sides.loss);
+  g.append("text").attr("x", kx(1) + 22).attr("y", ky + 3).style("font-size", "10.5px").text(sides.gain);
   const relabel = () => { const m = max(); key.style("fill", (s) => tint(ctx, s * m, m)); unit.text(mode === "rate" ? fr.word : fm.word); };
   relabel();
   ctx.button(fr.word ? cap(fr.word) : "Rate", (b) => { mode = "rate"; b.setAttribute("aria-pressed", "true"); other.setAttribute("aria-pressed", "false"); paint(dur(ctx, 500)); relabel(); }, true);
   const other = ctx.button(fm.word ? `Number of ${fm.word}` : "Total", (b) => { mode = "people"; b.setAttribute("aria-pressed", "true"); b.previousElementSibling?.setAttribute("aria-pressed", "false"); paint(dur(ctx, 500)); relabel(); }, false);
   ctx.onEnter(() => {
     // tiles flip up from the coasts inwards: biggest movers first
-    tile.attr("transform", (c) => `translate(${c.x},${c.y}) scale(0.01)`).transition().delay((c) => (1 - Math.abs(c.r.per1000) / maxRate) * dur(ctx, 900)).duration(dur(ctx, 500)).ease(d3.easeBackOut.overshoot(1.6))
+    tile.attr("transform", (c) => `translate(${c.x},${c.y}) scale(0.01)`).transition().delay((c) => (1 - (ok(c.r?.per1000) ? Math.abs(c.r!.per1000!) : 0) / maxRate) * dur(ctx, 900)).duration(dur(ctx, 500)).ease(d3.easeBackOut.overshoot(1.6))
       .attr("transform", (c) => `translate(${c.x},${c.y}) scale(1)`);
     ctx.sound.whoosh();
+    // once every tile has landed, rewrite the numbers: the phone text pass (src/lib/textfit.ts) re-runs on that change and sizes
+    // the labels at full scale, not the 0.01 they started from (without a late callout nothing else would wake it)
+    d3.timeout(() => paint(0), dur(ctx, 900) + dur(ctx, 500) + 50);
   });
 };
 export default render;

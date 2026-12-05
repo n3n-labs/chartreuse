@@ -8,13 +8,14 @@
   "subtitle": "Share of electricity from hydro, wind, solar, bioenergy and other renewables, by country, 2024",
   "howToRead": "Each dot is a country; dots are spread up and down only so they don't hide each other, and the dark bar is the continent's median.",
   "useWhen": ["2 to 8 groups with 10 to 100 values each", "you want every item visible, not a summary", "a general audience (easier than a box plot)"],
-  "avoidWhen": ["hundreds of values per group (use a violin or box plot)", "the vertical jitter could be read as data", "only the averages matter (use bars)"],
+  "avoidWhen": ["hundreds of values per group (use a violin or box plot)", "the vertical jitter could be read as data", "only the averages matter (use bars)", "more than 8 groups (the smallest fold into Other)"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year shown" },
     { "name": "rows[].country", "type": "place", "description": "the country" },
-    { "name": "rows[].continent", "type": "category", "description": "the group" },
+    { "name": "rows[].continent", "type": "category", "description": "the group: any labels, one row each; 2 to 8 groups, the smallest fold into Other past 8" },
     { "name": "rows[].share", "type": "number", "description": "share of electricity from renewables, %", "unit": "%", "format": "percent" }
   ],
+  "hints": { "item": "country", "groups": ["Asia", "Europe", "Africa", "North America", "South America", "Oceania"] },
   "interactions": ["hover or tap a dot to read the country"],
   "motion": "Dots slide in from zero to their share, then the median bars drop into place.",
   "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",

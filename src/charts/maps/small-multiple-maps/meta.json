@@ -21,7 +21,7 @@
     {
       "name": "years",
       "type": "year",
-      "description": "the four years shown"
+      "description": "the years shown, one map each, 2 to 9 (more are laid out but get small)"
     },
     {
       "name": "rows.id",
@@ -39,7 +39,7 @@
       "description": "share online in each year, % (null when missing)", "unit": "%", "format": "percent"
     }
   ],
-  "interactions": ["hover or tap a country to read all four years; it is ringed on every map"],
+  "interactions": ["hover or tap a country to read every year; it is ringed on every map"],
   "motion": "Each year inks in after the one before, like pages turning.",
   "sound": "A pop on hover, pitched by year. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "141", "in": "title"}],

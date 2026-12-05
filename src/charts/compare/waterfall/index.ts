@@ -1,28 +1,39 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillRow } from "../../../lib/kit";
+import { bind, dur, num, fillRow, clip } from "../../../lib/kit";
 
 type Row = { region: string; y2013: number; y2023: number };
 type Step = { name: string[]; kind: "total" | "step"; from: number; to: number; row?: Row };
 
 const LINES: Record<string, string[]> = { "Latin America and the Caribbean": ["Latin America", "& Caribbean"], "Northern America": ["Northern", "America"] };
+// other long names break at the space nearest the middle, each line clipped to 14 characters
+const wrap = (n: string) => { if (n.length <= 12 || !n.includes(" ")) return [clip(n, 14)]; const sp = [...n.matchAll(/ /g)].map((m) => m.index!), k = d3.least(sp, (i) => Math.abs(i - n.length / 2))!; return [clip(n.slice(0, k), 14), clip(n.slice(k + 1), 14)]; };
 const render: ChartRender = (ctx) => {
-  // labels on marks: short SI numbers for big counts (7.18B, +389M), else the field's own short form
+  // labels on marks: short SI numbers for big counts (7.18B, +389M, +440k), else the field's own short form
   const f = num(ctx, "y2023");
-  const bn = (v: number) => (f.format !== "percent" && f.format !== "currency" && !/^[°‰′″]/.test(f.unit) && Math.abs(v) >= 1e6 ? d3.format(".3~s")(v).replace("G", "B") : f.short(v));
+  const bn = (v: number) => (f.format !== "percent" && f.format !== "currency" && !/^[°‰′″]/.test(f.unit) && Math.abs(v) >= 1e4 ? d3.format(".3~s")(v).replace("G", "B") : f.short(v));
   const mn = (v: number) => `${v >= 0 ? "+" : "−"}${bn(Math.abs(v))}`;
   const full = (v: number) => `${v >= 0 ? "+" : "−"}${f(Math.abs(v))}`;
   const rows = ctx.data as Row[];
-  const world = rows.find((r) => r.region === "World")!;
-  const parts = rows.filter((r) => r !== world).sort((a, b) => b.y2023 - b.y2013 - (a.y2023 - a.y2013));
-  const steps: Step[] = [{ name: ["World", "2013"], kind: "total", from: 0, to: world.y2013 }];
-  let run = world.y2013;
-  parts.forEach((r) => { const ch = r.y2023 - r.y2013; steps.push({ name: LINES[r.region] ?? [r.region], kind: "step", from: run, to: run + ch, row: r }); run += ch; });
-  steps.push({ name: ["World", "2023"], kind: "total", from: 0, to: world.y2023 });
-  const growth = world.y2023 - world.y2013;
-  const per100 = (v: number) => (growth ? `${Math.round((v / growth) * 100)} in every 100 of the world's change` : undefined);
+  // words from meta.hints (the example's "World", 2013, 2023), else the field descriptions, else neutral ones
+  const hs = ctx.meta.hints ?? {}, yr = (k: string) => ctx.meta.fields.find((fd) => fd.name === k)?.description.match(/\b\d{4}\b/)?.[0];
+  const A = String(hs.from ?? yr("y2013") ?? "start"), Z = String(hs.to ?? yr("y2023") ?? "end");
+  // the total row (hints.total) is optional: used when present, else the parts are summed and called "Total"
+  const world = rows.find((r) => r.region.toLowerCase() === String(hs.total ?? "Total").toLowerCase());
+  const TOT = world?.region ?? "Total", whole = world && hs.whole ? String(hs.whole) : "the total change";
+  let parts = rows.filter((r) => r !== world).sort((a, b) => b.y2023 - b.y2013 - (a.y2023 - a.y2013));
+  // past 12 steps the smallest changes fold into one "Other" step
+  if (parts.length > 12) { const keep = new Set(parts.slice().sort((a, b) => Math.abs(b.y2023 - b.y2013) - Math.abs(a.y2023 - a.y2013)).slice(0, 11)), rest = parts.filter((r) => !keep.has(r));
+    parts = [...parts.filter((r) => keep.has(r)), { region: `Other (${rest.length})`, y2013: d3.sum(rest, (r) => r.y2013), y2023: d3.sum(rest, (r) => r.y2023) }].sort((a, b) => b.y2023 - b.y2013 - (a.y2023 - a.y2013)); }
+  const t0 = world?.y2013 ?? d3.sum(parts, (r) => r.y2013), t1 = world?.y2023 ?? d3.sum(parts, (r) => r.y2023);
+  const steps: Step[] = [{ name: [TOT, A], kind: "total", from: 0, to: t0 }];
+  let run = t0;
+  parts.forEach((r) => { const ch = r.y2023 - r.y2013; steps.push({ name: LINES[r.region] ?? wrap(r.region), kind: "step", from: run, to: run + ch, row: r }); run += ch; });
+  steps.push({ name: [TOT, Z], kind: "total", from: 0, to: t1 });
+  const growth = t1 - t0;
+  const per100 = (v: number) => (growth ? `${Math.round((v / growth) * 100)} in every 100 of ${whole}` : undefined);
   const info = (s: Step) => (s.kind === "total" ? { label: s.name.join(" "), value: f(s.to) } : { label: s.row!.region, value: full(s.to - s.from), note: per100(s.to - s.from) });
-  if (ctx.width < 520) return phone(ctx, steps, info, bn, mn, growth, parts);
+  if (ctx.width < 520) return phone(ctx, steps, info, bn, mn, growth, parts, whole, `${A} to ${Z}`);
   const W = 600,
     H = 360, L = 48, R = 8, top = 30, base = H - 52, g = ctx.svg(W, H);
   const x = d3.scaleBand<number>().domain(d3.range(steps.length)).range([L, W - R]).padding(0.26);
@@ -55,7 +66,7 @@ const render: ChartRender = (ctx) => {
   col.on("pointerenter.f", function () { col.style("opacity", 0.35); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => col.style("opacity", 1));
   ctx.play(steps.length, (i) => { col.style("opacity", (_s, j) => (j <= i ? 1 : 0.15)); ctx.detail(info(steps[i])); }, steps.map((s) => s.name.join(" ")));
   const aa = parts.slice(0, 2), share = d3.sum(aa, (r) => r.y2023 - r.y2013) / growth;
-  ctx.detail({ label: `${aa.map((r) => r.region).join(" and ")}`, value: growth ? `${Math.round(share * 100)} in every 100 of the world's change` : full(0), note: `${full(growth)}, 2013 to 2023` });
+  ctx.detail({ label: `${aa.map((r) => r.region).join(" and ")}`, value: growth ? `${Math.round(share * 100)} in every 100 of ${whole}` : full(0), note: `${full(growth)}, ${A} to ${Z}` });
   ctx.onEnter(() => {
     // the steps drop in one after another, like blocks stacking up
     const T = dur(ctx, 500), gap = 260;
@@ -68,7 +79,7 @@ const render: ChartRender = (ctx) => {
 
 // phones (docs/mobile.md): the waterfall runs top to bottom, one row per step, the name above its bar and the change at
 // its end; rows fill the height they are given
-function phone(ctx: Parameters<ChartRender>[0], steps: Step[], info: (s: Step) => { label: string; value: string; note?: string }, bn: (v: number) => string, mn: (v: number) => string, growth: number, parts: Row[]) {
+function phone(ctx: Parameters<ChartRender>[0], steps: Step[], info: (s: Step) => { label: string; value: string; note?: string }, bn: (v: number) => string, mn: (v: number) => string, growth: number, parts: Row[], whole: string, span: string) {
   const W = 340, top = 6, RH = fillRow(ctx, W, steps.length, top + 30, 40, 84), H = top + steps.length * RH + 26, L = 4, R = 52, g = ctx.svg(W, H);
   const ends = steps.flatMap((s) => (s.kind === "total" ? [s.to] : [s.from, s.to])), vlo = d3.min(ends)!, vhi = d3.max(ends)!, pad = (vhi - vlo || Math.abs(vhi) || 1) * 0.25;
   const x = d3.scaleLinear().domain([Math.max(0, vlo - pad), vhi + pad * 0.2]).nice().range([L, W - R]), broken = x.domain()[0] > 0;
@@ -93,7 +104,7 @@ function phone(ctx: Parameters<ChartRender>[0], steps: Step[], info: (s: Step) =
   row.on("pointerenter.f", function () { row.style("opacity", 0.35); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));
   ctx.play(steps.length, (i) => { row.style("opacity", (_s, j) => (j <= i ? 1 : 0.15)); ctx.detail(info(steps[i])); }, steps.map((s) => s.name.join(" ")));
   const aa = parts.slice(0, 2), share = d3.sum(aa, (r) => r.y2023 - r.y2013) / growth;
-  ctx.detail({ label: `${aa.map((r) => r.region).join(" and ")}`, value: growth ? `${Math.round(share * 100)} in every 100 of the world's change` : mn(0), note: `${mn(growth)}, 2013 to 2023` });
+  ctx.detail({ label: `${aa.map((r) => r.region).join(" and ")}`, value: growth ? `${Math.round(share * 100)} in every 100 of ${whole}` : mn(0), note: `${mn(growth)}, ${span}` });
   ctx.onEnter(() => {
     const T = dur(ctx, 500), gap = 220;
     bar.style("opacity", 0).attr("transform", "translate(-16,0)").transition().duration(T).delay((_s, i) => i * gap).ease(d3.easeBackOut.overshoot(1.6))

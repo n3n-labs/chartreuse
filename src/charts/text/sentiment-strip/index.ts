@@ -1,13 +1,18 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillRow } from "../../../lib/kit";
+import { bind, dur, num, fillRow, hint } from "../../../lib/kit";
 
 type Data = { title: string; author: string; year: number; staves: string[]; columns: string[]; sentences: [number, number, number, string][] };
 type S = { stave: number; score: number; words: number; text: string; x0: number; x1: number; k: number };
 
+// a part's number in Roman numerals, for any count
+const roman = (n: number) => { let s = ""; for (const [v, r] of [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]] as const) while (n >= v) { s += r; n -= v; } return s; };
+
 const render: ChartRender = (ctx) => {
   // phones (docs/mobile.md): 340 wide, the note on its own line under the key
   const narrow = ctx.width < 520, D = ctx.data as Data, W = narrow ? 340 : 600, top = narrow ? 50 : 34, sh = 38, POS = 1, NEG = 0, rowH = narrow ? fillRow(ctx, 340, D.staves.length, 50, 84, 110) : 84;
+  // the part word (Stave in the example) comes from hints.part, else "Part"
+  const pw = hint<string>(ctx, "part") || "Part";
   const sents: S[] = D.sentences.map(([stave, score, words, text], k) => ({ stave, score, words, text, x0: 0, x1: 0, k }));
   const staves = D.staves.map((t, i) => ({ i, title: t, list: sents.filter((s) => s.stave === i) }));
   // each stave's strip is as long as the stave: x runs through its words
@@ -24,10 +29,10 @@ const render: ChartRender = (ctx) => {
   key.append("text").attr("class", "lab").attr("x", narrow ? 0 : W).attr("y", narrow ? 18 : 0).attr("text-anchor", narrow ? "start" : "end").style("font-size", "11px").style("fill", "var(--muted)").text(narrow ? "a bar per sentence, as wide as it is long" : "one bar per sentence, as wide as its length · line: running mood");
 
   const row = g.selectAll("g.s").data(staves).join("g").attr("class", "s").attr("transform", (s) => `translate(0,${top + s.i * rowH + 18})`);
-  row.append("text").attr("class", "lab").attr("y", -6).style("font-size", "12px").call((t) => { t.append("tspan").style("font-weight", 700).text((s) => `Stave ${["I", "II", "III", "IV", "V"][s.i]} `); t.append("tspan").text((s) => s.title); });
-  const avg = (s: (typeof staves)[number]) => d3.mean(s.list, (x) => x.score)!;
+  row.append("text").attr("class", "lab").attr("y", -6).style("font-size", "12px").call((t) => { t.append("tspan").style("font-weight", 700).text((s) => `${pw} ${roman(s.i + 1)} `); t.append("tspan").text((s) => s.title); });
+  const avg = (s: (typeof staves)[number]) => d3.mean(s.list, (x) => x.score) ?? 0;
   row.append("text").attr("class", "v").attr("x", W).attr("y", -6).attr("text-anchor", "end").style("font-size", "11px").style("fill", (s) => (avg(s) >= sc * 0.05 ? ctx.ink(POS) : avg(s) <= -sc * 0.008 ? ctx.ink(NEG) : "var(--fg-2)"))
-    .text((s) => `mean ${sgn(avg(s))}`);
+    .text((s) => (s.list.length ? `mean ${sgn(avg(s))}` : "no sentences"));
   row.append("rect").attr("width", (s) => x(d3.sum(s.list, (q) => q.words))).attr("height", sh).attr("rx", 3).style("fill", "var(--grid)");
   const bar = row.selectAll("rect.b").data((s) => s.list).join("rect").attr("class", "b").attr("x", (s) => s.x0).attr("width", (s) => Math.max(0.6, s.x1 - s.x0 - 0.25)).attr("height", sh)
     .style("fill", (s) => (s.score > 0 ? ctx.ink(POS) : s.score < 0 ? ctx.ink(NEG) : "transparent")).style("opacity", (s) => op(Math.abs(s.score)));
@@ -37,7 +42,7 @@ const render: ChartRender = (ctx) => {
   row.append("line").attr("x1", 0).attr("x2", (s) => x(d3.sum(s.list, (q) => q.words))).attr("y1", ym(0)).attr("y2", ym(0)).style("stroke", "var(--fg-2)").style("opacity", 0.35).attr("stroke-dasharray", "2 3");
   const run = row.append("path").attr("d", runPath).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 1.6).style("pointer-events", "none");
 
-  bind(ctx, bar, (s) => ({ label: `Stave ${["I", "II", "III", "IV", "V"][s.stave]}, sentence ${staves[s.stave].list.indexOf(s) + 1}`, value: `score ${sgn(s.score)}`, note: s.text }), (s) => (s.score > 0 ? 4 : s.score < 0 ? 0 : 2));
+  bind(ctx, bar, (s) => ({ label: `${pw} ${roman(s.stave + 1)}, sentence ${staves[s.stave].list.indexOf(s) + 1}`, value: `score ${sgn(s.score)}`, note: s.text }), (s) => (s.score > 0 ? 4 : s.score < 0 ? 0 : 2));
   bar.on("pointerenter.f", function () { d3.select(this).style("opacity", 1).style("stroke", "var(--fg)").attr("stroke-width", 1); }).on("pointerleave.f", function (_e, s) { d3.select(this).style("opacity", op(Math.abs((s as S).score))).style("stroke", "none"); });
 
 

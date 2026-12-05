@@ -8,14 +8,14 @@
   "subtitle": "Share of people who used the internet in the last three months, by country, 2023",
   "howToRead": "Each box holds the middle half of a continent's countries, the thick line is the median, whiskers reach the rest and hollow dots are outliers.",
   "useWhen": ["comparing 3 to 12 groups of numbers", "the middle and the spread matter more than the exact shape", "outliers should stand out"],
-  "avoidWhen": ["a general audience new to quartiles (use a strip plot)", "the distribution has two peaks (a box hides them; use a violin)", "a group has fewer than about 8 values"],
+  "avoidWhen": ["a general audience new to quartiles (use a strip plot)", "the distribution has two peaks (a box hides them; use a violin)", "a group has fewer than about 8 values", "more than 12 groups (the smallest fold into Other)"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year shown" },
     { "name": "rows[].country", "type": "place", "description": "the country" },
-    { "name": "rows[].continent", "type": "category", "description": "the group" },
+    { "name": "rows[].continent", "type": "category", "description": "the group: any labels, one box each; 3 to 12 groups, the smallest fold into Other past 12" },
     { "name": "rows[].share", "type": "number", "description": "share of people online, %", "unit": "%", "format": "percent" }
   ],
-  "hints": { "refLine": 50, "refLabel": "half the people online" },
+  "hints": { "refLine": 50, "refLabel": "half the people online", "noun": "countries", "groups": ["Asia", "Europe", "Africa", "North America", "South America", "Oceania"] },
   "interactions": ["hover or tap a box for its quartiles", "hover an outlier to see which country it is"],
   "motion": "Each box opens out from its median, one continent after another; outliers appear last.",
   "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
