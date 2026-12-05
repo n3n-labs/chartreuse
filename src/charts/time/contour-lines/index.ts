@@ -1,9 +1,12 @@
 import * as d3 from "d3";
-import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillH } from "../../../lib/kit";
+import type { ChartRender, Ctx } from "../../../lib/types";
+import { bind, dur, num, hint, fillH } from "../../../lib/kit";
 
 type Row = { year: number; ppm: number[] };
 const MONTHS = "JFMAMJJASOND".split("");
+// period names: hints.periods (a list), else month initials when there are twelve, else 1..N
+const periods = (ctx: Ctx, n: number) => { const h = hint<string[] | string>(ctx, "periods"), p = typeof h === "string" ? h.split(",") : h;
+  return d3.range(n).map((i) => (p?.[i] != null ? `${p[i]}`.trim() : n === 12 ? MONTHS[i] : `${i + 1}`)); };
 
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Row[], N = D.length;
@@ -11,11 +14,15 @@ const render: ChartRender = (ctx) => {
   const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 560, 760) : 600, xa = narrow ? 50 : 70, xb = narrow ? 262 : 520;
   const lo = d3.min(D, (d) => d3.min(d.ppm))!, hi = d3.max(D, (d) => d3.max(d.ppm))!;
   const f = num(ctx, "ppm"), padY = (hi - lo || Math.abs(hi) || 1) * 0.07;
-  const y = d3.scaleLinear().domain([lo - padY, hi + padY]).range([H - 46, 34]);
-  const mx = (m: number) => xa + (m / 11) * (xb - xa);
   const mean = (d: Row) => d3.mean(d.ppm)!;
-  const AMP = 3; // the yearly wiggle is drawn three times taller than the value scale, so the ridges read
-  // each year a ridge: flat lead-in at its mean, the twelve months, flat lead-out
+  // the yearly wiggle is drawn up to three times taller than the value scale, so the ridges read: 3× in the example, less (down to true scale) when the cycle is large against the drift
+  const swing = d3.max(D, (d) => d3.max(d.ppm)! - d3.min(d.ppm)!) || 1, AMP = Math.max(1, Math.min(3, Math.floor((0.2 * (hi - lo)) / swing)));
+  const drawn = D.flatMap((d) => d.ppm.map((v) => mean(d) + (v - mean(d)) * AMP)); // the scale grows only if a drawn wiggle would leave it
+  const y = d3.scaleLinear().domain([Math.min(lo - padY, d3.min(drawn)!), Math.max(hi + padY, d3.max(drawn)!)]).range([H - 46, 34]);
+  // any number of periods a line (twelve months in the example)
+  const M = d3.max(D, (d) => d.ppm.length) || 1, P = periods(ctx, M);
+  const mx = (m: number) => xa + (M > 1 ? m / (M - 1) : 0.5) * (xb - xa);
+  // each year a ridge: flat lead-in at its mean, its periods, flat lead-out
   const pts = (d: Row): [number, number][] => [[36, y(mean(d))], [xa - 22, y(mean(d))], ...d.ppm.map((v, m) => [mx(m), y(mean(d) + (v - mean(d)) * AMP)] as [number, number]), [xb + 22, y(mean(d))], [W - 54, y(mean(d))]];
   const line = d3.line().curve(d3.curveBasis);
   const area = (d: Row) => `${line(pts(d))}L${W - 54},${H}L36,${H}Z`;
@@ -23,8 +30,9 @@ const render: ChartRender = (ctx) => {
 
   // value scale at right (nice steps inside the data), months at the bottom
   y.ticks(6).filter((v) => v >= lo && v <= hi).forEach((v) => g.append("text").attr("class", "v").attr("x", W).attr("y", y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(f(v)));
-  MONTHS.forEach((m, i) => g.append("text").attr("class", "v").attr("x", mx(i)).attr("y", H - 18).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(m));
-  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 14).style("font-size", "11px").style("fill", "var(--muted)").text(narrow ? "a line per year, oldest at the bottom; wiggle 3× taller" : "one line per year at its average, oldest at the bottom; the seasonal wiggle is drawn 3× taller");
+  const every = Math.max(1, Math.ceil((d3.max(P, (m) => m.length)! * 5.6 + 4) / ((xb - xa) / Math.max(1, M - 1))));
+  P.forEach((m, i) => i % every || g.append("text").attr("class", "v").attr("x", mx(i)).attr("y", H - 18).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(m));
+  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 14).style("font-size", "11px").style("fill", "var(--muted)").text(narrow ? `a line per year, oldest at the bottom; wiggle ${AMP > 1 ? `${AMP}× taller` : "to scale"}` : `one line per year at its average, oldest at the bottom; the ${hint<string>(ctx, "wiggle") ?? "wiggle"} is drawn ${AMP > 1 ? `${AMP}× taller` : "to scale"}`);
 
   // ridges drawn from the top (newest) down, so each older ridge hides what lies behind it
   const order = D.slice().reverse();

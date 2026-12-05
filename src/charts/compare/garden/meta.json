@@ -8,14 +8,14 @@
   "subtitle": "Paris 2024 Olympic medals, top 12 nations by the official ranking (golds first)",
   "howToRead": "Each plant is a nation: its height is all medals won, and each flower on the spike is one gold.",
   "useWhen": ["each item has a total and a count of a special outcome inside it", "5 to 15 items in a ranked row", "a warm, playful view for a young audience"],
-  "avoidWhen": ["the outcome is not part of the total", "counts run into hundreds (flowers stop being countable)", "readers need exact comparisons (use grouped bars)"],
+  "avoidWhen": ["the outcome is not part of the total", "counts run into hundreds (flowers stop being countable)", "readers need exact comparisons (use grouped bars)", "more than 15 items (the plants crowd)"],
   "fields": [
-    { "name": "country", "type": "category", "description": "the nation" },
-    { "name": "code", "type": "id", "description": "the IOC country code shown under the plant" },
-    { "name": "gold", "type": "number", "sign": "non-negative", "description": "gold medals; one flower each", "unit": "medals", "format": "count" },
-    { "name": "silver", "type": "number", "sign": "non-negative", "description": "silver medals", "unit": "medals", "format": "count" },
-    { "name": "bronze", "type": "number", "sign": "non-negative", "description": "bronze medals", "unit": "medals", "format": "count" },
-    { "name": "total", "type": "number", "sign": "non-negative", "description": "all medals; sets the plant's height", "unit": "medals", "format": "count" }
+    { "name": "country", "type": "category", "description": "the plant's name (the nation)" },
+    { "name": "code", "type": "id", "description": "a short code shown under the plant (the IOC country code)" },
+    { "name": "gold", "series": true, "type": "number", "sign": "non-negative", "description": "the parts of the total, one number key each, any names; the first one sets the flowers (one each, or a round amount each). Here: gold medals", "unit": "medals", "format": "count" },
+    { "name": "silver", "series": true, "type": "number", "sign": "non-negative", "description": "silver medals", "unit": "medals", "format": "count" },
+    { "name": "bronze", "series": true, "type": "number", "sign": "non-negative", "description": "bronze medals", "unit": "medals", "format": "count" },
+    { "name": "total", "type": "number", "sign": "non-negative", "description": "sets the plant's height; optional, the sum of the parts when absent. Here: all medals", "unit": "medals", "format": "count" }
   ],
   "interactions": ["hover or tap a plant to read its medals"],
   "motion": "Stems grow up out of the soil, leaves unfurl, then each nation's gold flowers pop open one by one; the plants sway gently in a breeze.",

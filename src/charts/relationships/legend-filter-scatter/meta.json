@@ -10,9 +10,12 @@
   "useWhen": ["2 to 6 groups share one scatter and hide each other", "readers want to compare one group with another, or see one alone", "the legend would otherwise sit far from the data"],
   "avoidWhen": ["more than six groups (fold the rest into Other, or use small multiples)", "one group is the whole story (just highlight it)", "readers will print or screenshot the chart"],
   "fields": [
-    { "name": "methods", "type": "category", "description": "the discovery methods, in colour order" },
-    { "name": "rows", "type": "text", "description": "one planet per row: [name, method index, orbital period in days, mass in Earth masses, discovery year]" }
+    { "name": "methods", "type": "category", "description": "the groups, in colour order (any names; past six share the resting colour)" },
+    { "name": "cols", "type": "text", "description": "optional: the row columns' names; the x and y names title the axes when hints.xTitle and yTitle are absent", "optional": true },
+    { "name": "rows", "type": "text", "description": "one point per row: [name, group index, x value (log scale, above zero), y value (log scale, above zero), optional year]; in the example a planet: orbital period in days, mass in Earth masses, discovery year" }
   ],
+  "hints": { "xTitle": "days to go once round its star", "yTitle": "mass, Earths", "xUnit": "days", "yUnit": "Earth masses", "noun": "planets", "groupWord": "method", "groupPrefix": "found by ",
+    "references": [{ "name": "Earth", "x": 365.2, "y": 1 }, { "name": "Jupiter", "x": 4331, "y": 318 }] },
   "interactive": ["filter"],
   "interactions": ["click a chip to take that method in or out", "hover or tap a dot to read the planet", "Play shows one method at a time"],
   "motion": "Methods arrive one after another, the crowded transit cloud first and the rare imaging finds last; filtered dots shrink away and grow back.",

@@ -1,0 +1,338 @@
+[
+ {
+  "country": "Tokyo",
+  "continent": "East Asia",
+  "fertility": 0.8,
+  "lifeExp": 85.5,
+  "population": 2612232
+ },
+ {
+  "country": "Seoul",
+  "continent": "East Asia",
+  "fertility": 0.82,
+  "lifeExp": 85.7,
+  "population": 5570403
+ },
+ {
+  "country": "Shanghai",
+  "continent": "East Asia",
+  "fertility": 1.14,
+  "lifeExp": 82.6,
+  "population": 3155638
+ },
+ {
+  "country": "Beijing",
+  "continent": "East Asia",
+  "fertility": 0.92,
+  "lifeExp": 82.8,
+  "population": 7155708
+ },
+ {
+  "country": "Osaka",
+  "continent": "East Asia",
+  "fertility": 0.89,
+  "lifeExp": 82.9,
+  "population": 7865238
+ },
+ {
+  "country": "Taipei",
+  "continent": "East Asia",
+  "fertility": 1.09,
+  "lifeExp": 85.3,
+  "population": 2500645
+ },
+ {
+  "country": "Hong Kong",
+  "continent": "East Asia",
+  "fertility": 1,
+  "lifeExp": 81.7,
+  "population": 2500001
+ },
+ {
+  "country": "Guangzhou",
+  "continent": "East Asia",
+  "fertility": 0.94,
+  "lifeExp": 85.6,
+  "population": 19716432
+ },
+ {
+  "country": "Delhi",
+  "continent": "South Asia",
+  "fertility": 1.48,
+  "lifeExp": 71.7,
+  "population": 2658357
+ },
+ {
+  "country": "Mumbai",
+  "continent": "South Asia",
+  "fertility": 2.09,
+  "lifeExp": 72.2,
+  "population": 2605532
+ },
+ {
+  "country": "Dhaka",
+  "continent": "South Asia",
+  "fertility": 2.11,
+  "lifeExp": 69.6,
+  "population": 36894248
+ },
+ {
+  "country": "Karachi",
+  "continent": "South Asia",
+  "fertility": 3.2,
+  "lifeExp": 70.8,
+  "population": 4211721
+ },
+ {
+  "country": "Kolkata",
+  "continent": "South Asia",
+  "fertility": 2.46,
+  "lifeExp": 72.4,
+  "population": 19633724
+ },
+ {
+  "country": "Lahore",
+  "continent": "South Asia",
+  "fertility": 2.3,
+  "lifeExp": 71.9,
+  "population": 4302122
+ },
+ {
+  "country": "Bangalore",
+  "continent": "South Asia",
+  "fertility": 2.37,
+  "lifeExp": 70,
+  "population": 8337900
+ },
+ {
+  "country": "Chennai",
+  "continent": "South Asia",
+  "fertility": 2.1,
+  "lifeExp": 73.8,
+  "population": 2518011
+ },
+ {
+  "country": "London",
+  "continent": "Europe",
+  "fertility": 0.87,
+  "lifeExp": 80.2,
+  "population": 8185670
+ },
+ {
+  "country": "Paris",
+  "continent": "Europe",
+  "fertility": 1.57,
+  "lifeExp": 81.8,
+  "population": 22371818
+ },
+ {
+  "country": "Madrid",
+  "continent": "Europe",
+  "fertility": 1.12,
+  "lifeExp": 80.8,
+  "population": 5122265
+ },
+ {
+  "country": "Berlin",
+  "continent": "Europe",
+  "fertility": 0.6,
+  "lifeExp": 83,
+  "population": 13066501
+ },
+ {
+  "country": "Rome",
+  "continent": "Europe",
+  "fertility": 1.71,
+  "lifeExp": 83.8,
+  "population": 9612513
+ },
+ {
+  "country": "Milan",
+  "continent": "Europe",
+  "fertility": 2.11,
+  "lifeExp": 83.3,
+  "population": 2500588
+ },
+ {
+  "country": "Barcelona",
+  "continent": "Europe",
+  "fertility": 1.39,
+  "lifeExp": 84.8,
+  "population": 14068377
+ },
+ {
+  "country": "Lagos",
+  "continent": "Africa",
+  "fertility": 3.88,
+  "lifeExp": 64.1,
+  "population": 6772781
+ },
+ {
+  "country": "Kinshasa",
+  "continent": "Africa",
+  "fertility": 2.79,
+  "lifeExp": 62.7,
+  "population": 2788322
+ },
+ {
+  "country": "Cairo",
+  "continent": "Africa",
+  "fertility": 2.9,
+  "lifeExp": 65,
+  "population": 2500032
+ },
+ {
+  "country": "Luanda",
+  "continent": "Africa",
+  "fertility": 4.23,
+  "lifeExp": 61.7,
+  "population": 22142239
+ },
+ {
+  "country": "Nairobi",
+  "continent": "Africa",
+  "fertility": 4.02,
+  "lifeExp": 65.5,
+  "population": 4248198
+ },
+ {
+  "country": "Dar es Salaam",
+  "continent": "Africa",
+  "fertility": 5.54,
+  "lifeExp": 64,
+  "population": 11844544
+ },
+ {
+  "country": "Johannesburg",
+  "continent": "Africa",
+  "fertility": 3.8,
+  "lifeExp": 61.1,
+  "population": 23376300
+ },
+ {
+  "country": "Abidjan",
+  "continent": "Africa",
+  "fertility": 1.75,
+  "lifeExp": 65.3,
+  "population": 11602818
+ },
+ {
+  "country": "Istanbul",
+  "continent": "Middle East",
+  "fertility": 3.11,
+  "lifeExp": 75.1,
+  "population": 27693741
+ },
+ {
+  "country": "Tehran",
+  "continent": "Middle East",
+  "fertility": 0.88,
+  "lifeExp": 73.5,
+  "population": 3351717
+ },
+ {
+  "country": "Riyadh",
+  "continent": "Middle East",
+  "fertility": 2.06,
+  "lifeExp": 74.5,
+  "population": 16901251
+ },
+ {
+  "country": "Baghdad",
+  "continent": "Middle East",
+  "fertility": 2.4,
+  "lifeExp": 77,
+  "population": 3867817
+ },
+ {
+  "country": "Dubai",
+  "continent": "Middle East",
+  "fertility": 3.18,
+  "lifeExp": 76.4,
+  "population": 29316632
+ },
+ {
+  "country": "Mexico City",
+  "continent": "Latin America",
+  "fertility": 1.6,
+  "lifeExp": 77.2,
+  "population": 23381418
+ },
+ {
+  "country": "S\u00e3o Paulo",
+  "continent": "Latin America",
+  "fertility": 1.48,
+  "lifeExp": 77.2,
+  "population": 2503156
+ },
+ {
+  "country": "Buenos Aires",
+  "continent": "Latin America",
+  "fertility": 1.62,
+  "lifeExp": 76.7,
+  "population": 2511962
+ },
+ {
+  "country": "Lima",
+  "continent": "Latin America",
+  "fertility": 1.5,
+  "lifeExp": 73.8,
+  "population": 2577589
+ },
+ {
+  "country": "Bogot\u00e1",
+  "continent": "Latin America",
+  "fertility": 1.25,
+  "lifeExp": 73.8,
+  "population": 32911750
+ },
+ {
+  "country": "Santiago",
+  "continent": "Latin America",
+  "fertility": 2.11,
+  "lifeExp": 79,
+  "population": 3766656
+ },
+ {
+  "country": "Rio de Janeiro",
+  "continent": "Latin America",
+  "fertility": 1.6,
+  "lifeExp": 77,
+  "population": 7897137
+ },
+ {
+  "country": "New York",
+  "continent": "North America",
+  "fertility": 1.7,
+  "lifeExp": 80.1,
+  "population": 2787398
+ },
+ {
+  "country": "Los Angeles",
+  "continent": "North America",
+  "fertility": 1.83,
+  "lifeExp": 80.1,
+  "population": 4817033
+ },
+ {
+  "country": "Chicago",
+  "continent": "North America",
+  "fertility": 1.56,
+  "lifeExp": 79,
+  "population": 3275916
+ },
+ {
+  "country": "Toronto",
+  "continent": "North America",
+  "fertility": 1.05,
+  "lifeExp": 79.9,
+  "population": 3030705
+ },
+ {
+  "country": "Houston",
+  "continent": "North America",
+  "fertility": 2.24,
+  "lifeExp": 77.2,
+  "population": 6601205
+ }
+]

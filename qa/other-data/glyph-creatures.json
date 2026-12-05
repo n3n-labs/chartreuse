@@ -1,0 +1,112 @@
+[
+ {
+  "body": "Pluto",
+  "group": "Dwarf planet",
+  "diameterKm": 2377,
+  "moons": 5,
+  "dayHours": 153.3,
+  "meanTempC": -229,
+  "distanceFromSunMillionKm": 5906,
+  "rings": false
+ },
+ {
+  "body": "Eris",
+  "group": "Dwarf planet",
+  "diameterKm": 2326,
+  "moons": 1,
+  "dayHours": 378.9,
+  "meanTempC": -243,
+  "distanceFromSunMillionKm": 10125,
+  "rings": false
+ },
+ {
+  "body": "Haumea",
+  "group": "Dwarf planet",
+  "diameterKm": 1560,
+  "moons": 2,
+  "dayHours": 3.9,
+  "meanTempC": -241,
+  "distanceFromSunMillionKm": 6452,
+  "rings": true
+ },
+ {
+  "body": "Makemake",
+  "group": "Dwarf planet",
+  "diameterKm": 1430,
+  "moons": 1,
+  "dayHours": 22.8,
+  "meanTempC": -239,
+  "distanceFromSunMillionKm": 6850,
+  "rings": false
+ },
+ {
+  "body": "Ceres",
+  "group": "Dwarf planet",
+  "diameterKm": 939,
+  "moons": 0,
+  "dayHours": 9.07,
+  "meanTempC": -105,
+  "distanceFromSunMillionKm": 414,
+  "rings": false
+ },
+ {
+  "body": "Gonggong",
+  "group": "Dwarf planet candidate",
+  "diameterKm": 1230,
+  "moons": 1,
+  "dayHours": 22.4,
+  "meanTempC": -243,
+  "distanceFromSunMillionKm": 10072,
+  "rings": false
+ },
+ {
+  "body": "Quaoar",
+  "group": "Dwarf planet candidate",
+  "diameterKm": 1110,
+  "moons": 1,
+  "dayHours": 17.7,
+  "meanTempC": -230,
+  "distanceFromSunMillionKm": 6535,
+  "rings": true
+ },
+ {
+  "body": "Orcus",
+  "group": "Dwarf planet candidate",
+  "diameterKm": 910,
+  "moons": 1,
+  "dayHours": 13.2,
+  "meanTempC": -228,
+  "distanceFromSunMillionKm": 5867,
+  "rings": false
+ },
+ {
+  "body": "Sedna",
+  "group": "Dwarf planet candidate",
+  "diameterKm": 995,
+  "moons": 0,
+  "dayHours": 10.3,
+  "meanTempC": -261,
+  "distanceFromSunMillionKm": 76000,
+  "rings": false
+ },
+ {
+  "body": "Vesta",
+  "group": "Asteroid",
+  "diameterKm": 525,
+  "moons": 0,
+  "dayHours": 5.34,
+  "meanTempC": -93,
+  "distanceFromSunMillionKm": 353,
+  "rings": false
+ },
+ {
+  "body": "Pallas",
+  "group": "Asteroid",
+  "diameterKm": 512,
+  "moons": 0,
+  "dayHours": 7.8,
+  "meanTempC": -109,
+  "distanceFromSunMillionKm": 414,
+  "rings": false
+ }
+]

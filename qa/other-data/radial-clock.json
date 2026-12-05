@@ -1,0 +1,37 @@
+[
+ {
+  "hour": 0,
+  "deliveries": 1840,
+  "returns": 210
+ },
+ {
+  "hour": 1,
+  "deliveries": 1610,
+  "returns": 260
+ },
+ {
+  "hour": 2,
+  "deliveries": 1555,
+  "returns": 240
+ },
+ {
+  "hour": 3,
+  "deliveries": 1720,
+  "returns": 250
+ },
+ {
+  "hour": 4,
+  "deliveries": 2380,
+  "returns": 300
+ },
+ {
+  "hour": 5,
+  "deliveries": 2960,
+  "returns": 180
+ },
+ {
+  "hour": 6,
+  "deliveries": 940,
+  "returns": 90
+ }
+]

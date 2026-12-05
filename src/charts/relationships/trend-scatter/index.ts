@@ -1,9 +1,8 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor, fillH } from "../../../lib/kit";
+import { bind, dur, num, domainFor, fillH, hint } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; gdp: number; meat: number };
-const CALLOUTS = ["Mongolia", "Tonga", "United States", "Argentina", "India", "Bangladesh", "Sri Lanka", "Japan", "Nigeria"];
 
 // 1-3-10 ticks across a log scale's domain (every other one when crowded)
 const logTicks = (s: d3.ScaleContinuousNumeric<number, number>) => { const [a, b] = s.domain(), t = d3.range(Math.floor(Math.log10(a)), Math.ceil(Math.log10(b)) + 1).flatMap((e) => [10 ** e, 3 * 10 ** e]).filter((v) => v >= a && v <= b); return t.length > 7 ? t.filter((_v, i) => i % 2 === 0) : t; };
@@ -34,7 +33,7 @@ const render: ChartRender = (ctx) => {
   g.append("text").attr("x", W - M.r - 48).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text(narrow ? desc(fx, "gdp").split(", ")[0] : desc(fx, "gdp"));
   g.append("text").attr("x", 6).attr("y", M.t - 14).style("font-size", "11px").text("↑");
   g.append("text").attr("x", 18).attr("y", M.t - 14).style("font-size", "11px").text(narrow ? desc(fy, "meat").split(", ")[0] : desc(fy, "meat"));
-  const yv = (r: Row) => y(r.meat), yf = (r: Row) => y(f.at(r.gdp));
+  const yv = (r: Row) => y(r.meat), yf = (r: Row) => y(f.at(r.gdp)), res = (r: Row) => r.meat - f.at(r.gdp);
   // residual sticks (hidden until toggled)
   const sticks = g.append("g").selectAll("line").data(d).join("line").attr("x1", (r) => x(r.gdp)).attr("x2", (r) => x(r.gdp)).attr("y1", yf).attr("y2", yf)
     .style("stroke", (r) => (r.meat > f.at(r.gdp) ? ctx.ink(0) : ctx.ink(2))).style("stroke-opacity", 0.55).attr("stroke-width", 1.2);
@@ -46,14 +45,15 @@ const render: ChartRender = (ctx) => {
   const badge = g.append("g").attr("transform", `translate(${M.l + 10},${M.t + 26})`);
   badge.append("text").attr("class", "big").style("font-size", "30px").text(`r = ${f.r.toFixed(2)}`);
   badge.append("text").attr("y", narrow ? 22 : 18).style("font-size", "11px").text(`each 10× along the x axis ≈ ${f.b >= 0 ? "+" : "−"}${fy(Math.abs(f.b))}`);
-  const res = (r: Row) => r.meat - f.at(r.gdp);
   bind(ctx, dots, (r) => ({ label: r.country, value: fy(r.meat), note: `${fy(Math.abs(res(r)))} ${res(r) > 0 ? "above" : "below"} the trend at ${fx(r.gdp)}` }), (r) => (res(r) > 0 ? 4 : 1));
   dots.on("pointerenter.k", function (_e, r) { d3.select(this).raise().style("fill-opacity", 1).attr("r", 6.5); sticks.filter((s) => s === r).attr("y2", yv); })
     .on("pointerleave.k", function (_e, r) { d3.select(this).style("fill-opacity", 0.55).attr("r", narrow ? 5.2 : 4.2); if (!shown) sticks.filter((s) => s === r).attr("y2", yf); });
-  // callouts on chosen outliers and anchors, left or right of the dot
+  // callouts, left or right of the dot: the names in hints.callouts when the data has three of them, else the largest gaps to the trend
   type B = { x: number; y: number; w: number; h: number };
   const boxes: B[] = [narrow ? { x: M.l, y: M.t, w: 236, h: 54 } : { x: M.l, y: M.t, w: 230, h: 46 }], labs: { r: Row; x: number; y: number; a: string }[] = [];
-  for (const r of (narrow ? CALLOUTS.slice(0, 5) : CALLOUTS).map((c) => d.find((k) => k.country === c)).filter((k): k is Row => !!k)) {
+  const named = (hint<string[]>(ctx, "callouts") ?? []).map((c) => d.find((k) => k.country === c)).filter((k): k is Row => !!k);
+  const picks = named.length >= 3 ? named : d.slice().sort((a, b) => Math.abs(res(b)) - Math.abs(res(a))).slice(0, 9);
+  for (const r of narrow ? picks.slice(0, 5) : picks) {
     const px = x(r.gdp), py = yv(r), w = r.country.length * 6.1 + 4;
     for (const [dx, dy, a] of [[8, 4, "start"], [-8, 4, "end"], [0, -9, "middle"], [0, 17, "middle"], [8, 14, "start"], [-8, 14, "end"]] as const) {
       const b = { x: a === "start" ? px + dx : a === "end" ? px + dx - w : px - w / 2, y: py + dy - 10, w, h: 12 };

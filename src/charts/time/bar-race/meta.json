@@ -11,13 +11,14 @@
   "avoidWhen": ["readers need to compare trends precisely (use lines)", "the ranking barely changes", "it will be read as a still image only"],
   "fields": [
     { "name": "years", "type": "year", "description": "the time steps" },
-    { "name": "countries[].name", "type": "category", "description": "every country that was ever in the top ten" },
-    { "name": "countries[].mt", "type": "number", "sign": "non-negative", "description": "CO₂ emissions, million tonnes, one per year", "unit": "million tonnes", "format": "count" }
+    { "name": "countries[].name", "type": "category", "description": "every item that was ever in the top ten (2 or more; the top ten of each year are drawn)" },
+    { "name": "countries[].mt", "type": "number", "sign": "non-negative", "description": "CO₂ emissions, million tonnes, one per year (the value each bar shows)", "unit": "million tonnes", "format": "count" }
   ],
+  "hints": { "ink": ["China", "United States", "India", "Russia", "Japan", "Germany"], "lead": "emits the most" },
   "interactions": ["Play races through the years; the slider jumps to any year", "hover or tap a bar to read its emissions and rank"],
   "motion": "Bars grow at first view; while playing they slide to their new rank and stretch to their new length each year.",
   "soundSet": "bold",
-  "sound": "A chime in the year China passes the United States; a pop on hover; a settle at the last year. Quiet while it draws and between years; mute it from its card.",
+  "sound": "A chime in the year the last leader passes the first one; a pop on hover; a settle at the last year. Quiet while it draws and between years; mute it from its card.",
   "annotations": [{"type": "underline", "words": "largest", "in": "title"}],
   "tags": ["bar race", "racing bars", "ranking over time", "climate", "emissions", "CO2"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",

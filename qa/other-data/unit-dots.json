@@ -1,0 +1,240 @@
+[
+ {
+  "place": "Middlemarch",
+  "mag": 880,
+  "date": "2025-01-11",
+  "genre": "Novel",
+  "rating": 3.5
+ },
+ {
+  "place": "Moby-Dick",
+  "mag": 635,
+  "date": "2025-01-13",
+  "genre": "Novel",
+  "rating": 5
+ },
+ {
+  "place": "The Left Hand of Darkness",
+  "mag": 304,
+  "date": "2025-01-02",
+  "genre": "Science fiction",
+  "rating": 3
+ },
+ {
+  "place": "Dune",
+  "mag": 412,
+  "date": "2025-02-27",
+  "genre": "Science fiction",
+  "rating": 4.5
+ },
+ {
+  "place": "Beloved",
+  "mag": 324,
+  "date": "2025-02-04",
+  "genre": "Novel",
+  "rating": 4
+ },
+ {
+  "place": "The Remains of the Day",
+  "mag": 258,
+  "date": "2025-02-19",
+  "genre": "Novel",
+  "rating": 3
+ },
+ {
+  "place": "Sapiens",
+  "mag": 443,
+  "date": "2025-03-17",
+  "genre": "History",
+  "rating": 3.5
+ },
+ {
+  "place": "The Guns of August",
+  "mag": 511,
+  "date": "2025-03-02",
+  "genre": "History",
+  "rating": 3
+ },
+ {
+  "place": "SPQR",
+  "mag": 608,
+  "date": "2025-03-14",
+  "genre": "History",
+  "rating": 4
+ },
+ {
+  "place": "Neuromancer",
+  "mag": 271,
+  "date": "2025-04-03",
+  "genre": "Science fiction",
+  "rating": 3.5
+ },
+ {
+  "place": "Foundation",
+  "mag": 255,
+  "date": "2025-04-03",
+  "genre": "Science fiction",
+  "rating": 4.5
+ },
+ {
+  "place": "Kindred",
+  "mag": 264,
+  "date": "2025-04-14",
+  "genre": "Science fiction",
+  "rating": 3
+ },
+ {
+  "place": "The Sixth Extinction",
+  "mag": 319,
+  "date": "2025-05-27",
+  "genre": "Science",
+  "rating": 4.5
+ },
+ {
+  "place": "The Gene",
+  "mag": 592,
+  "date": "2025-05-04",
+  "genre": "Science",
+  "rating": 3.5
+ },
+ {
+  "place": "Cosmos",
+  "mag": 396,
+  "date": "2025-05-21",
+  "genre": "Science",
+  "rating": 5
+ },
+ {
+  "place": "Silent Spring",
+  "mag": 378,
+  "date": "2025-06-19",
+  "genre": "Science",
+  "rating": 3
+ },
+ {
+  "place": "Rebecca",
+  "mag": 410,
+  "date": "2025-06-19",
+  "genre": "Mystery",
+  "rating": 4.5
+ },
+ {
+  "place": "The Big Sleep",
+  "mag": 231,
+  "date": "2025-07-13",
+  "genre": "Mystery",
+  "rating": 3
+ },
+ {
+  "place": "Gone Girl",
+  "mag": 432,
+  "date": "2025-07-08",
+  "genre": "Mystery",
+  "rating": 3
+ },
+ {
+  "place": "In Cold Blood",
+  "mag": 343,
+  "date": "2025-07-18",
+  "genre": "True crime",
+  "rating": 3.5
+ },
+ {
+  "place": "The Stranger",
+  "mag": 123,
+  "date": "2025-08-10",
+  "genre": "Novel",
+  "rating": 4
+ },
+ {
+  "place": "Giovanni's Room",
+  "mag": 169,
+  "date": "2025-08-05",
+  "genre": "Novel",
+  "rating": 4.5
+ },
+ {
+  "place": "Hiroshima",
+  "mag": 152,
+  "date": "2025-08-04",
+  "genre": "History",
+  "rating": 4.5
+ },
+ {
+  "place": "H Is for Hawk",
+  "mag": 300,
+  "date": "2025-09-10",
+  "genre": "Memoir",
+  "rating": 4.5
+ },
+ {
+  "place": "Educated",
+  "mag": 334,
+  "date": "2025-09-27",
+  "genre": "Memoir",
+  "rating": 5
+ },
+ {
+  "place": "Just Kids",
+  "mag": 304,
+  "date": "2025-09-06",
+  "genre": "Memoir",
+  "rating": 3
+ },
+ {
+  "place": "The Year of Magical Thinking",
+  "mag": 227,
+  "date": "2025-10-19",
+  "genre": "Memoir",
+  "rating": 4.5
+ },
+ {
+  "place": "Station Eleven",
+  "mag": 333,
+  "date": "2025-10-21",
+  "genre": "Science fiction",
+  "rating": 3.5
+ },
+ {
+  "place": "The Name of the Rose",
+  "mag": 536,
+  "date": "2025-10-12",
+  "genre": "Mystery",
+  "rating": 3
+ },
+ {
+  "place": "Pachinko",
+  "mag": 490,
+  "date": "2025-11-18",
+  "genre": "Novel",
+  "rating": 5
+ },
+ {
+  "place": "Wolf Hall",
+  "mag": 653,
+  "date": "2025-11-03",
+  "genre": "Novel",
+  "rating": 4.5
+ },
+ {
+  "place": "Piranesi",
+  "mag": 272,
+  "date": "2025-11-02",
+  "genre": "Fantasy",
+  "rating": 4.5
+ },
+ {
+  "place": "A Wizard of Earthsea",
+  "mag": 183,
+  "date": "2025-12-07",
+  "genre": "Fantasy",
+  "rating": 4
+ },
+ {
+  "place": "The Hobbit",
+  "mag": 310,
+  "date": "2025-12-22",
+  "genre": "Fantasy",
+  "rating": 4.5
+ }
+]

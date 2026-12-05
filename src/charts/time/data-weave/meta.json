@@ -11,9 +11,9 @@
   "avoidWhen": ["readers need to read exact values (use a heatmap with labels)", "the rule for over and under would be arbitrary", "more than about 120 threads either way"],
   "fields": [
     { "name": "year", "type": "year", "description": "the year (one upright thread)" },
-    { "name": "months", "type": "number", "description": "the 12 monthly anomalies, January to December, °C against 1951 to 1980", "unit": "°C", "format": "decimal" }
+    { "name": "months", "type": "number", "description": "one value per period, in order, one weft thread each (the 12 monthly anomalies, January to December, °C against 1951 to 1980, in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N)", "unit": "°C", "format": "decimal" }
   ],
-  "hints": { "baseline": "the 1951–1980 average", "above": "warmer than", "below": "cooler than" },
+  "hints": { "period": "month", "baseline": "the 1951–1980 average", "above": "warmer than", "below": "cooler than" },
   "interactions": ["hover or tap a crossing to read that month", "Play walks through the decades"],
   "motion": "The upright threads are laid on the loom one after another from 1950, as if being woven.",
   "sound": "A pop on hover pitched by temperature; a paper unrolling when Play reaches the last decade. Quiet while it weaves and between steps; mute it from its card.",

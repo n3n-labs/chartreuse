@@ -1,0 +1,92 @@
+[
+ {
+  "country": "Bangladesh",
+  "men": 58,
+  "women": 49
+ },
+ {
+  "country": "Bolivia",
+  "men": 68,
+  "women": 51
+ },
+ {
+  "country": "Cambodia",
+  "men": 44,
+  "women": 30
+ },
+ {
+  "country": "Colombia",
+  "men": 64,
+  "women": 46
+ },
+ {
+  "country": "Egypt",
+  "men": 38,
+  "women": 24
+ },
+ {
+  "country": "Ghana",
+  "men": 72,
+  "women": 61
+ },
+ {
+  "country": "Guatemala",
+  "men": 49,
+  "women": 31
+ },
+ {
+  "country": "Kenya",
+  "men": 86,
+  "women": 76
+ },
+ {
+  "country": "Laos",
+  "men": 45,
+  "women": 31
+ },
+ {
+  "country": "Morocco",
+  "men": 54,
+  "women": 32
+ },
+ {
+  "country": "Nepal",
+  "men": 59,
+  "women": 52
+ },
+ {
+  "country": "Pakistan",
+  "men": 29,
+  "women": 17
+ },
+ {
+  "country": "Senegal",
+  "men": 61,
+  "women": 41
+ },
+ {
+  "country": "Tanzania",
+  "men": 61,
+  "women": 46
+ },
+ {
+  "country": "Uganda",
+  "men": 71,
+  "women": 62
+ },
+ {
+  "country": "Vietnam",
+  "men": 64,
+  "women": 48
+ },
+ {
+  "country": "Zambia",
+  "men": 59,
+  "women": 41
+ },
+ {
+  "country": "Mongolia",
+  "men": 97,
+  "women": 98
+ }
+]

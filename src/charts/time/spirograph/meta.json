@@ -10,10 +10,11 @@
   "useWhen": ["a series repeats in cycles and the shape of each cycle matters", "you want a memorable, decorative view with real data in it", "comparing a handful of cycles at a glance"],
   "avoidWhen": ["readers need exact values or dates", "the series has no natural period", "more than about six cycles (the flowers blur together)"],
   "fields": [
-    { "name": "cycle", "type": "id", "description": "the solar cycle number" },
-    { "name": "start", "type": "date", "description": "the month the cycle began (the sunspot minimum)" },
-    { "name": "months", "type": "number", "sign": "non-negative", "description": "the monthly mean total sunspot number for each month of the cycle", "unit": "sunspots", "format": "decimal" }
+    { "name": "cycle", "type": "id", "description": "the cycle's name or number, after hints.cycleWord (the solar cycle number in the example: \"Cycle 20\")" },
+    { "name": "start", "type": "date", "description": "when the cycle began, at any grain: a year, month (YYYY-MM, the sunspot minimum in the example), day or ISO date-time; its grain is the step between values unless hints.step names one (year, month, day, hour, minute)" },
+    { "name": "months", "type": "number", "sign": "non-negative", "description": "one value per step of the cycle, in order (the monthly mean total sunspot number in the example); the pen turns once per hints.turn steps (132 months) and loops once per hints.loop steps (12, a year)", "unit": "sunspots", "format": "decimal" }
   ],
+  "hints": { "turn": 132, "loop": 12, "cycleWord": "Cycle", "loopWord": "year" },
   "interactions": ["hover or tap along a flower to read a month", "Overlay stacks the six flowers on one centre"],
   "motion": "The pens trace all six flowers at once, month by month, like a spirograph turning.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",

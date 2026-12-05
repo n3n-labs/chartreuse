@@ -3,13 +3,15 @@ import type { ChartRender } from "../../../lib/types";
 import { bind, dur, num, hint } from "../../../lib/kit";
 
 type F = { food: string; kgCO2e: number };
-const PAIRS: [string, string][] = [["Dark Chocolate", "Poultry Meat"], ["Pig Meat", "Cheese"], ["Fish (farmed)", "Coffee"], ["Tofu", "Rice"], ["Milk", "Soy milk"], ["Bananas", "Tomatoes"], ["Rice", "Eggs"]];
 
 const render: ChartRender = (ctx) => {
   const all = (ctx.data as F[]).slice().sort((a, b) => a.kgCO2e - b.kgCO2e), by = new Map(all.map((f) => [f.food, f]));
-  let pairs = PAIRS.filter(([a, b]) => by.has(a) && by.has(b)).map(([a, b]) => [by.get(a)!, by.get(b)!] as [F, F]);
-  // other data: seven pairs spread across the range, a few places apart so they are close enough to be a real question
-  if (!pairs.length && all.length > 1) pairs = d3.range(Math.min(7, all.length - 1)).map((i) => { const n = all.length, a = (i * 5) % n, b = (a + Math.min(3, n - 1)) % n; return (i % 2 ? [all[a], all[b]] : [all[b], all[a]]) as [F, F]; });
+  // the pairs to ask, from hints.pairs ([[a, b], …]), each kept only when both items are in the data
+  const pairs = (hint<[string, string][]>(ctx, "pairs") ?? []).filter((p) => Array.isArray(p) && by.has(p[0]) && by.has(p[1]) && p[0] !== p[1]).map(([a, b]) => [by.get(a)!, by.get(b)!] as [F, F]);
+  // too few (other data): top up to seven with pairs spread across the range, a few places apart so they are close enough to be a real question
+  const want = Math.min(7, all.length - 1), key = (p: [F, F]) => [p[0].food, p[1].food].sort().join("|"), seen = new Set(pairs.map(key));
+  for (let i = 0; pairs.length < want && i < all.length * 2; i++) { const n = all.length, a = (i * 5) % n, b = (a + Math.min(3, n - 1)) % n, p = (i % 2 ? [all[a], all[b]] : [all[b], all[a]]) as [F, F];
+    if (a !== b && !seen.has(key(p))) { seen.add(key(p)); pairs.push(p); } }
   const f = num(ctx, "kgCO2e");
   const W = 600, H = 360, g = ctx.svg(W, H), CW = 250, CH = 170, CY = 50, gap = W - 2 * CW - 40;
   const q = g.append("text").attr("class", "lab").attr("x", 20).attr("y", 24).style("font-size", "14px").style("font-weight", 600).style("fill", "var(--fg)");

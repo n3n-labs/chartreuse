@@ -13,9 +13,10 @@
     { "name": "totalWords", "type": "number", "sign": "non-negative", "description": "words in the text", "unit": "words", "format": "count" },
     { "name": "rows[].word", "type": "text", "description": "a word, lower case" },
     { "name": "rows[].count", "type": "number", "sign": "non-negative", "description": "times it appears", "unit": "times", "format": "count" },
-    { "name": "names[].word", "type": "text", "description": "a name the narrator uses for the creature" },
-    { "name": "names[].count", "type": "number", "sign": "non-negative", "description": "times it appears", "unit": "times", "format": "count" }
+    { "name": "names[].word", "type": "text", "description": "optional: a second list of chosen words, drawn on the same scale (its heading is the hint namesHead)", "optional": true },
+    { "name": "names[].count", "type": "number", "sign": "non-negative", "description": "times it appears", "unit": "times", "format": "count", "optional": true }
   ],
+  "hints": { "namesHead": "What Victor calls his creation", "namesNote": "a name for the creature", "pair": "father; monster", "leftOut": "very common ones like “the” and “upon” left out" },
   "interactions": ["hover or tap a bar for its count and rate per 10,000 words"],
   "motion": "Bars grow from zero in rank order, then the creature's names follow.",
   "sound": "A soft pop on hover; Play speaks each word. Quiet while it draws and between steps; mute it from its card.",

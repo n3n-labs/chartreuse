@@ -10,15 +10,16 @@
   "useWhen": ["a yearly or daily total is too big to feel", "the rate itself is the story (per second, per minute)", "a page or a talk needs a live, ambient element"],
   "avoidWhen": ["the rate is uneven and the average would mislead", "readers need the totals, not the speed", "the page is a still image or printed"],
   "fields": [
-    { "name": "year", "type": "year", "description": "the year the rates come from" },
-    { "name": "births", "type": "number", "description": "babies born in the world that year", "unit": "people", "format": "count" },
-    { "name": "deaths", "type": "number", "description": "deaths in the world that year", "unit": "people", "format": "count" },
-    { "name": "history", "type": "number", "description": "births and deaths by decade since 1950, for the small chart", "unit": "people", "format": "count" }
+    { "name": "year", "type": "year", "optional": true, "description": "optional: the year the rates come from" },
+    { "name": "births", "type": "number", "description": "what comes in over the year (babies born in the world in the example); the first counter, named hints.in", "unit": "people", "format": "count" },
+    { "name": "deaths", "type": "number", "description": "what goes out over the year (deaths in the world in the example); the second counter, named hints.out, and the third is in minus out, named hints.net", "unit": "people", "format": "count" },
+    { "name": "history", "type": "number", "optional": true, "description": "optional: the same two totals in earlier years (rows of year and the two keys), for the small chart (hints.history titles it, hints.names labels its lines)", "unit": "people", "format": "count" }
   ],
   "interactions": ["watch the counters", "Restart sets them back to zero", "hover or tap the small chart's points to read a year"],
   "motion": "A dot pops in for every birth and every death at the real average rate; the small chart draws on once.",
   "sound": "Silent while the counters run (Pause stops them); a soft pop on hover; mute it from its card.",
   "annotations": [{"type": "underline", "words": "four babies", "in": "title"}],
+  "hints": { "in": "Born", "out": "Died", "net": "More people", "history": "Births and deaths per year", "names": { "births": "births", "deaths": "deaths" } },
   "tags": ["live counter", "per second", "rate", "ticker", "population", "births", "deaths"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Number of births and deaths per year", "publisher": "Our World in Data (UN World Population Prospects 2024)", "url": "https://ourworldindata.org/grapher/number-of-births-per-year", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

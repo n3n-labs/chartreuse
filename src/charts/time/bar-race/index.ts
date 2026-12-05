@@ -1,19 +1,19 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillH, fillRow } from "../../../lib/kit";
+import { bind, dur, num, hint, clip, fillRow } from "../../../lib/kit";
 
 type Data = { years: number[]; countries: { name: string; mt: number[] }[] };
-const INK = ["China", "United States", "India", "Russia", "Japan", "Germany"];
-const TOP = 10;
 
 const render: ChartRender = (ctx) => {
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
-  const { years, countries } = ctx.data as Data, f = num(ctx, "mt");
-  // inks follow the example's names when present, else the six biggest in the last year
-  const ink = INK.some((n) => countries.some((c) => c.name === n)) ? INK : countries.slice().sort((a, b) => b.mt[years.length - 1] - a.mt[years.length - 1]).slice(0, 6).map((c) => c.name);
+  const { years, countries } = ctx.data as Data, f = num(ctx, "mt"), TOP = Math.min(10, countries.length);
+  // inks follow the names in hints.ink (a list, or comma-separated) when any is in the data, else the six biggest in the last year
+  const named = ((v) => (Array.isArray(v) ? v : typeof v === "string" ? v.split(",") : []).map((s) => String(s).trim()))(hint<unknown>(ctx, "ink"));
+  const ink = named.some((n) => countries.some((c) => c.name === n)) ? named : countries.slice().sort((a, b) => b.mt[years.length - 1] - a.mt[years.length - 1]).slice(0, 6).map((c) => c.name);
+  const leads = hint<string>(ctx, "lead") ?? "is first"; // the Play line's verb ("emits the most" in the example)
   const W = narrow ? 340 : 600, barH = fillRow(ctx, narrow ? 340 : 600, TOP, narrow ? 102 : 98, 26), T = narrow ? 24 : 40, H = T + TOP * barH + (narrow ? 78 : 58), L = 112, R = 70, g = ctx.svg(W, H);
   const x = d3.scaleLinear().range([L, W - R]);
-  const col = (n: string) => (ink.includes(n) ? ctx.ink(ink.indexOf(n)) : ctx.rest);
+  const col = (n: string) => (ink.includes(n) && ink.indexOf(n) < 6 ? ctx.ink(ink.indexOf(n)) : ctx.rest);
   const axis = g.append("g");
   const bars = g.append("g");
   // wide: the axis numbers sit on top and the year and the leader share a band under the bars, so no text overlaps
@@ -34,7 +34,7 @@ const render: ChartRender = (ctx) => {
     const b = bars.selectAll<SVGGElement, { name: string; v: number }>("g.b").data(top, (r) => r.name);
     const enter = b.enter().append("g").attr("class", "b").attr("transform", `translate(0,${T + TOP * barH})`).style("opacity", 0);
     enter.append("rect").attr("x", L).attr("height", barH - 6).attr("rx", 4).style("fill", (r) => col(r.name)).attr("width", 0);
-    enter.append("text").attr("class", "lab n").attr("x", L - 8).attr("y", (barH - 6) / 2 + 4).attr("text-anchor", "end").style("font-size", "12px").text((r) => r.name);
+    enter.append("text").attr("class", "lab n").attr("x", L - 8).attr("y", (barH - 6) / 2 + 4).attr("text-anchor", "end").style("font-size", "12px").text((r) => clip(r.name, 17));
     enter.append("text").attr("class", "v val").attr("y", (barH - 6) / 2 + 4).style("font-size", "11px");
     const all = enter.merge(b);
     all.transition().duration(t).ease(ease).attr("transform", (r) => `translate(0,${T + rank.get(r.name)! * barH})`).style("opacity", 1);
@@ -46,11 +46,11 @@ const render: ChartRender = (ctx) => {
     bind(ctx, all, (r) => ({ label: `${r.name}, ${years[cur]}`, value: f(r.v), note: `#${rank.get(r.name)! + 1} that year` }), (r) => rank.get(r.name) ?? 0);
   };
   frame(cur, 0);
-  // the year the last leader passed the first one (China and the United States in the example)
+  // the year the last leader passed the first one
   const lead = (j: number) => countries.reduce((m, c) => (c.mt[j] > m.mt[j] ? c : m)), ci = lead(years.length - 1), us = lead(0);
   const pass = ci === us ? undefined : years.find((_y, j) => ci.mt[j] > us.mt[j]);
   ctx.play(years.length, (j) => { const prev = cur; cur = j; frame(j, Math.abs(j - prev) === 1 ? dur(ctx, 650) : 0); if (years[j] === pass) ctx.sound.chime();
-    ctx.detail({ label: `${years[j]}`, value: `${countries.map((c) => ({ n: c.name, v: c.mt[j] })).sort((a, b) => b.v - a.v)[0].n} emits the most`, note: pass == null ? undefined : years[j] >= pass ? `${ci.name} passed ${us.name} in ${pass}` : `${ci.name}: ${f(ci.mt[j])}, ${us.name}: ${f(us.mt[j])}` }); }, years.map(String));
+    ctx.detail({ label: `${years[j]}`, value: `${countries.map((c) => ({ n: c.name, v: c.mt[j] })).sort((a, b) => b.v - a.v)[0].n} ${leads}`, note: pass == null ? undefined : years[j] >= pass ? `${ci.name} passed ${us.name} in ${pass}` : `${ci.name}: ${f(ci.mt[j])}, ${us.name}: ${f(us.mt[j])}` }); }, years.map(String));
   ctx.onEnter(() => { bars.selectAll<SVGRectElement, any>("rect").attr("width", 0).transition().duration(dur(ctx, 900)).delay((_r, i) => i * 60).ease(d3.easeCubicOut).attr("width", (r) => Math.max(0, x(r.v) - L)); });
 };
 export default render;

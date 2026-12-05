@@ -10,11 +10,12 @@
   "useWhen": ["counts of people or things readers can picture", "a few rows (2 to 8) compared by length", "a share within each row matters (colour some figures)"],
   "avoidWhen": ["the amounts are huge or tiny (figures stop being countable)", "precise comparison of close values", "the thing counted has no natural pictogram"],
   "fields": [
-    { "name": "category", "type": "category", "description": "the Nobel Prize" },
-    { "name": "women", "type": "number", "description": "prizes awarded to women", "unit": "prizes", "format": "count" },
-    { "name": "men", "type": "number", "description": "prizes awarded to men", "unit": "prizes", "format": "count" },
-    { "name": "through", "type": "year", "description": "the last award year counted" }
+    { "name": "category", "type": "category", "description": "the row (a Nobel Prize in the example), 2 to 8 rows" },
+    { "name": "women", "type": "number", "description": "the coloured part of the row's count (prizes to women in the example); its name is hints.sides[0]", "unit": "prizes", "format": "count" },
+    { "name": "men", "type": "number", "description": "the rest of the row's count (prizes to men in the example); its name is hints.sides[1]", "unit": "prizes", "format": "count" },
+    { "name": "through", "type": "year", "description": "the last year counted, shown in the tooltip (optional)", "optional": true }
   ],
+  "hints": { "sides": ["women", "men"] },
   "interactions": ["hover or tap a figure or a row to read the counts and share"],
   "motion": "Figures stamp in along each row, women first, like type set by hand.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",

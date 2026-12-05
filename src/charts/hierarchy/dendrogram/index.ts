@@ -10,6 +10,9 @@ const render: ChartRender = (ctx) => {
   const leaves = root.leaves(), n = leaves.length;
   // phones (docs/mobile.md): a 340-wide drawing with a narrower tree, a short axis note and the group count under the axis
   const narrow = ctx.width < 520, W = narrow ? 340 : 600, T = 34, rowH = narrow ? fillRow(ctx, 340, n, T + 44, 19, 30) : 19, H = T + n * rowH + (narrow ? 44 : 30), X0 = narrow ? 8 : 14, X1 = narrow ? 108 : 318, g = ctx.svg(W, H);
+  // any number of periods in a leaf's strip (twelve months in the example): named by hints.periods, else month initials for twelve, else 1..N
+  const N = d3.max(leaves, (l) => l.data.months?.length ?? 0) || 1, hp = hint<string[] | string>(ctx, "periods"), hl = typeof hp === "string" ? hp.split(",") : hp;
+  const PL = d3.range(N).map((i) => (hl?.[i] != null ? `${hl[i]}`.trim() : N === 12 ? MON[i] : `${i + 1}`));
   const hmax = root.data.height!, fm = num(ctx, "months"), noun = hint<string>(ctx, "noun") ?? "items", period = hint<string>(ctx, "period");
   // distances are in the months' own unit; the strips' colour turns at the hint "pivot" (15 °C in the example), else at the median
   const dist = (v: number) => (fm.word ? `${fm.short(v)} ${fm.word}` : fm.short(v)) + " apart";
@@ -25,15 +28,15 @@ const render: ChartRender = (ctx) => {
   g.append("g").selectAll("line").data(ticks).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", T - 6).attr("y2", AY).style("stroke", "var(--grid)");
   g.append("g").selectAll("text").data(ticks).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", AY + 14).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => v);
   g.append("text").attr("x", X1).attr("y", T - 14).attr("text-anchor", "end").style("font-size", "10.5px").text(narrow ? "← less alike" : `← less alike (${fm.unit ? fm.unit + " " : ""}apart, average linkage)`);
-  // the month header over the strips
-  const SX = narrow ? 214 : 452, cw = (W - SX - 4) / 12;
-  if (!narrow) g.append("g").selectAll("text").data(MON).join("text").attr("class", "v").attr("x", (_m, i) => SX + i * cw + cw / 2).attr("y", T - 6).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text((m) => m);
+  // the period header over the strips, thinned to fit
+  const SX = narrow ? 214 : 452, cw = (W - SX - 4) / N, every = Math.max(1, Math.ceil((d3.max(PL, (m) => m.length)! * 5 + 2) / cw));
+  if (!narrow) g.append("g").selectAll("text").data(PL.map((m, i) => (i % every ? "" : m))).join("text").attr("class", "v").attr("x", (_m, i) => SX + i * cw + cw / 2).attr("y", T - 6).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text((m) => m);
   // links as elbows
   const links = root.links();
   const link = g.append("g").style("fill", "none").selectAll("path").data(links).join("path")
     .attr("d", (l) => `M${hx(l.source)},${Y(l.source)}V${Y(l.target)}H${hx(l.target)}`).style("stroke", "var(--muted)").attr("stroke-width", 1.6);
   const inner = g.append("g").selectAll("circle").data(root.descendants().filter((nd) => nd.children)).join("circle").attr("cx", hx).attr("cy", Y).attr("r", 3.5).style("fill", "var(--surface)").style("stroke", "var(--muted)").attr("stroke-width", 1.4);
-  // leaves: name, then a strip of 12 months, cold to warm
+  // leaves: name, then a strip of its periods, cold to warm
   const ext = d3.extent(allM) as [number, number], t = d3.scaleLinear().domain(ext[0] === ext[1] ? [ext[0] - 1, ext[1] + 1] : ext).range([0, 1]);
   const leaf = g.append("g").selectAll("g").data(leaves).join("g").attr("transform", (l) => `translate(0,${Y(l)})`);
   const lname = leaf.append("text").attr("class", "lab").attr("x", X1 + 8).attr("y", 4).style("font-size", "11.5px").text((l) => l.data.name!);
@@ -42,7 +45,7 @@ const render: ChartRender = (ctx) => {
       .style("fill", (v) => (v >= pivot ? ctx.ink(1) : ctx.ink(0))).style("fill-opacity", (v) => Math.min(1, 0.15 + Math.abs(t(v) - t(pivot)) * 1.6));
   });
   leaf.append("text").attr("class", "v").attr("x", SX - 6).attr("y", 4).attr("text-anchor", "end").style("font-size", "10px").text((l) => fm.short(d3.mean(l.data.months!)!));
-  g.append("text").attr("x", SX - 6).attr("y", T - 6).attr("text-anchor", "end").style("font-size", "9px").text("year");
+  g.append("text").attr("x", SX - 6).attr("y", T - 6).attr("text-anchor", "end").style("font-size", "9px").text(hint<string>(ctx, "whole") ?? "mean");
   // clusters at a cut: every subtree whose own height is below the cut and whose parent's is above
   const cutFor = (k: number) => { const hs = root.descendants().filter((nd) => nd.children).map((nd) => nd.data.height!).sort((a, b) => b - a); return (hs[k - 2] + (hs[k - 1] ?? 0)) / 2; };
   const cutLine = g.append("line").attr("y1", T - 6).attr("y2", AY).style("stroke", "var(--fg)").attr("stroke-dasharray", "4 4").style("opacity", 0);
@@ -58,7 +61,7 @@ const render: ChartRender = (ctx) => {
   };
   const members = (nd: d3.HierarchyNode<Node>) => nd.leaves().map((l) => l.data.name).join(", ");
   bind(ctx, inner, (nd) => ({ label: `${nd.leaves().length} ${noun} join here`, value: `${dist(nd.data.height!)} on average`, note: members(nd) }), (nd) => Math.min(5, Math.floor((nd.data.height! / (hmax || 1)) * 6)));
-  bind(ctx, leaf, (l) => ({ label: l.data.name!, value: `${fm.short(d3.min(l.data.months!)!)} to ${fm(d3.max(l.data.months!)!)}${period ? " across " + period : ""}`, note: l.data.months!.map((v, i) => `${MON[i]} ${fm.short(v)}`).join(" · ") }), (l) => Math.round(t(d3.mean(l.data.months!)!) * 5));
+  bind(ctx, leaf, (l) => ({ label: l.data.name!, value: `${fm.short(d3.min(l.data.months!)!)} to ${fm(d3.max(l.data.months!)!)}${period ? " across " + period : ""}`, note: l.data.months!.map((v, i) => `${PL[i]} ${fm.short(v)}`).join(" · ") }), (l) => Math.round(t(d3.mean(l.data.months!)!) * 5));
   const twin = (l: d3.HierarchyNode<Node>) => l.parent!.leaves().filter((o) => o !== l).map((o) => o.data.name).join(", ");
   leaf.on("pointerenter.twin", (_e, l) => { lname.style("opacity", (o) => (l.parent!.leaves().includes(o) ? 1 : 0.35)); ctx.detail({ label: l.data.name!, value: `closest: ${twin(l)}`, note: `joined at ${dist(l.parent!.data.height!)}` }); })
     .on("pointerleave.twin", () => lname.style("opacity", 1));

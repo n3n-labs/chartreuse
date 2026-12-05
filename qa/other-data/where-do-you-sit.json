@@ -1,0 +1,245 @@
+{
+ "year": 2025,
+ "countries": [
+  {
+   "country": "Chihuahua",
+   "kg": 2.3
+  },
+  {
+   "country": "Yorkshire Terrier",
+   "kg": 3.1
+  },
+  {
+   "country": "Pomeranian",
+   "kg": 2.7
+  },
+  {
+   "country": "Maltese",
+   "kg": 3.2
+  },
+  {
+   "country": "Toy Poodle",
+   "kg": 3
+  },
+  {
+   "country": "Papillon",
+   "kg": 3.8
+  },
+  {
+   "country": "Shih Tzu",
+   "kg": 6
+  },
+  {
+   "country": "Pug",
+   "kg": 8
+  },
+  {
+   "country": "Dachshund",
+   "kg": 9.5
+  },
+  {
+   "country": "Cavalier King Charles Spaniel",
+   "kg": 7.5
+  },
+  {
+   "country": "Bichon Frise",
+   "kg": 6
+  },
+  {
+   "country": "Miniature Schnauzer",
+   "kg": 7.5
+  },
+  {
+   "country": "Jack Russell Terrier",
+   "kg": 6.5
+  },
+  {
+   "country": "West Highland Terrier",
+   "kg": 8
+  },
+  {
+   "country": "Boston Terrier",
+   "kg": 9.5
+  },
+  {
+   "country": "French Bulldog",
+   "kg": 11
+  },
+  {
+   "country": "Beagle",
+   "kg": 10.5
+  },
+  {
+   "country": "Cocker Spaniel",
+   "kg": 13
+  },
+  {
+   "country": "Shetland Sheepdog",
+   "kg": 10
+  },
+  {
+   "country": "Corgi",
+   "kg": 12.5
+  },
+  {
+   "country": "Whippet",
+   "kg": 13
+  },
+  {
+   "country": "Shiba Inu",
+   "kg": 9
+  },
+  {
+   "country": "Border Terrier",
+   "kg": 6.5
+  },
+  {
+   "country": "Basenji",
+   "kg": 10.5
+  },
+  {
+   "country": "Australian Cattle Dog",
+   "kg": 20
+  },
+  {
+   "country": "Border Collie",
+   "kg": 19
+  },
+  {
+   "country": "English Bulldog",
+   "kg": 23
+  },
+  {
+   "country": "Staffordshire Bull Terrier",
+   "kg": 15
+  },
+  {
+   "country": "Springer Spaniel",
+   "kg": 22
+  },
+  {
+   "country": "Australian Shepherd",
+   "kg": 25
+  },
+  {
+   "country": "Brittany",
+   "kg": 16
+  },
+  {
+   "country": "Siberian Husky",
+   "kg": 23
+  },
+  {
+   "country": "Samoyed",
+   "kg": 25
+  },
+  {
+   "country": "Dalmatian",
+   "kg": 26
+  },
+  {
+   "country": "Vizsla",
+   "kg": 25
+  },
+  {
+   "country": "Basset Hound",
+   "kg": 28
+  },
+  {
+   "country": "Standard Poodle",
+   "kg": 25
+  },
+  {
+   "country": "Airedale Terrier",
+   "kg": 24
+  },
+  {
+   "country": "Chow Chow",
+   "kg": 25
+  },
+  {
+   "country": "Boxer",
+   "kg": 29
+  },
+  {
+   "country": "Labrador Retriever",
+   "kg": 32
+  },
+  {
+   "country": "Golden Retriever",
+   "kg": 31
+  },
+  {
+   "country": "German Shepherd",
+   "kg": 34
+  },
+  {
+   "country": "Weimaraner",
+   "kg": 32
+  },
+  {
+   "country": "Doberman",
+   "kg": 38
+  },
+  {
+   "country": "Belgian Malinois",
+   "kg": 28
+  },
+  {
+   "country": "Rhodesian Ridgeback",
+   "kg": 36
+  },
+  {
+   "country": "Akita",
+   "kg": 45
+  },
+  {
+   "country": "Rottweiler",
+   "kg": 48
+  },
+  {
+   "country": "Bernese Mountain Dog",
+   "kg": 44
+  },
+  {
+   "country": "Alaskan Malamute",
+   "kg": 38
+  },
+  {
+   "country": "Great Pyrenees",
+   "kg": 48
+  },
+  {
+   "country": "Bloodhound",
+   "kg": 43
+  },
+  {
+   "country": "Irish Wolfhound",
+   "kg": 58
+  },
+  {
+   "country": "Newfoundland",
+   "kg": 62
+  },
+  {
+   "country": "Leonberger",
+   "kg": 58
+  },
+  {
+   "country": "Great Dane",
+   "kg": 64
+  },
+  {
+   "country": "Saint Bernard",
+   "kg": 72
+  },
+  {
+   "country": "Mastiff",
+   "kg": 80
+  },
+  {
+   "country": "Greyhound",
+   "kg": 31
+  }
+ ]
+}

@@ -11,8 +11,9 @@
   "avoidWhen": ["readers need to compare exact values", "the series has no rhythm or pattern to find", "fewer than about 10 periods"],
   "fields": [
     { "name": "years[].year", "type": "year", "description": "calendar year" },
-    { "name": "years[].months", "type": "number", "sign": "non-negative", "description": "twelve monthly mean total sunspot numbers, January to December", "unit": "sunspots", "format": "decimal" }
+    { "name": "years[].months", "type": "number", "sign": "non-negative", "description": "one value per period of the year, in order, one stitch each (twelve monthly mean total sunspot numbers, January to December, in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N)", "unit": "sunspots", "format": "decimal" }
   ],
+  "hints": { "period": "month" },
   "interactions": ["hover or tap a patch to read the year's average and busiest month", "Listen to the cycle plays every year as a note"],
   "motion": "Patches are stitched in one by one from 1950, popping into place with a small overshoot.",
   "sound": "A pop on hover, pitched by sunspots; a page riffle when Play reaches the last year; Listen plays the whole record. Quiet while the quilt is sewn and between steps; mute it from its card.",

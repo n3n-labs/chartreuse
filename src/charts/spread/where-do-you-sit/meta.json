@@ -14,7 +14,7 @@
     { "name": "countries[].country", "type": "place", "description": "the country" },
     { "name": "countries[].kg", "type": "number", "description": "meat supplied for food per person per year, kg", "unit": "kg", "format": "decimal" }
   ],
-  "hints": { "you": 47, "youLabel": "Your meat a year" },
+  "hints": { "noun": "countries", "callouts": ["Democratic Republic of Congo", "India", "Japan", "China", "United Kingdom", "Brazil", "United States", "Tonga"], "calloutsPhone": ["Democratic Republic of Congo", "India", "China", "Brazil", "United States"], "shortNames": { "Democratic Republic of Congo": "DR Congo", "United Kingdom": "UK", "United States": "US" }, "you": 47, "youLabel": "Your meat a year" },
   "interactive": ["slider"],
   "interactions": ["drag the slider to set your grams of meat a week", "hover or tap a dot to read a country"],
   "motion": "Countries drop into the swarm from the left; your dot glides to its place as you slide.",

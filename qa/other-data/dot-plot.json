@@ -1,0 +1,62 @@
+[
+ {
+  "country": "Bangladesh",
+  "women": 61.2,
+  "men": 49.8
+ },
+ {
+  "country": "Ethiopia",
+  "women": 34.1,
+  "men": 22.9
+ },
+ {
+  "country": "Ghana",
+  "women": 68.3,
+  "men": 52.0
+ },
+ {
+  "country": "India",
+  "women": 80.4,
+  "men": 66.1
+ },
+ {
+  "country": "Indonesia",
+  "women": 88.5,
+  "men": 73.9
+ },
+ {
+  "country": "Kenya",
+  "women": 71.2,
+  "men": 56.3
+ },
+ {
+  "country": "Mexico",
+  "women": 96.1,
+  "men": 84.7
+ },
+ {
+  "country": "Nigeria",
+  "women": 62.0,
+  "men": 41.5
+ },
+ {
+  "country": "Pakistan",
+  "women": 63.2,
+  "men": 47.6
+ },
+ {
+  "country": "Peru",
+  "women": 94.8,
+  "men": 72.3
+ },
+ {
+  "country": "Philippines",
+  "women": 91.0,
+  "men": 79.6
+ },
+ {
+  "country": "Vietnam",
+  "women": 90.7,
+  "men": 82.4
+ }
+]

@@ -1,0 +1,7 @@
+[
+ { "city": "London", "winter": 157, "spring": 136, "summer": 145, "autumn": 182 },
+ { "city": "Paris", "winter": 141, "spring": 158, "summer": 167, "autumn": 171 },
+ { "city": "Madrid", "winter": 112, "spring": 118, "summer": 38, "autumn": 152 },
+ { "city": "Rome", "winter": 214, "spring": 168, "summer": 72, "autumn": 324 },
+ { "city": "Berlin", "winter": 124, "spring": 131, "summer": 191, "autumn": 123 }
+]

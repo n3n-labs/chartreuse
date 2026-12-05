@@ -12,9 +12,10 @@
   "fields": [
     { "name": "year", "type": "year", "description": "the year shown" },
     { "name": "rows[].country", "type": "place", "description": "the country" },
-    { "name": "rows[].code", "type": "id", "description": "ISO 3166 alpha-3 code" },
+    { "name": "rows[].code", "type": "id", "description": "a short code for the item (ISO 3166 alpha-3 for countries); callouts and short names may use it" },
     { "name": "rows[].gdp", "type": "number", "sign": "positive", "description": "GDP per person, PPP, current international $", "unit": "USD", "format": "currency" }
   ],
+  "hints": { "noun": "countries", "callouts": ["NGA", "IND", "BRA", "CHN", "JPN", "GBR", "DEU", "USA"], "calloutsPhone": ["NGA", "BRA", "JPN", "USA"], "shortNames": { "USA": "US", "GBR": "UK" } },
   "interactions": ["hover or tap any tick to read the country and its percentile"],
   "motion": "Ticks grow out of the strip's centre line, then the named countries drop their pins one by one.",
   "sound": "A soft pop on hover, higher for richer countries. Quiet while it draws and between steps; mute it from its card.",

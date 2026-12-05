@@ -1,0 +1,10 @@
+[{"city":"Lisbon","sunHours":2806,"rentEur":1350,"parkShare":9.5,"cafesPer10k":38},
+{"city":"Copenhagen","sunHours":1539,"rentEur":1700,"parkShare":25.2,"cafesPer10k":24},
+{"city":"Vienna","sunHours":1884,"rentEur":1150,"parkShare":45.5,"cafesPer10k":30},
+{"city":"Athens","sunHours":2771,"rentEur":800,"parkShare":4.1,"cafesPer10k":52},
+{"city":"Dublin","sunHours":1453,"rentEur":2200,"parkShare":26.1,"cafesPer10k":19},
+{"city":"Warsaw","sunHours":1571,"rentEur":950,"parkShare":21.8,"cafesPer10k":15},
+{"city":"Madrid","sunHours":2769,"rentEur":1400,"parkShare":19.3,"cafesPer10k":44},
+{"city":"Helsinki","sunHours":1858,"rentEur":1250,"parkShare":36.1,"cafesPer10k":17},
+{"city":"Prague","sunHours":1668,"rentEur":1000,"parkShare":24.9,"cafesPer10k":27},
+{"city":"Amsterdam","sunHours":1662,"rentEur":2100,"parkShare":13.4,"cafesPer10k":35}]

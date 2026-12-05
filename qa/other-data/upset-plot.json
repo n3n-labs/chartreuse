@@ -1,0 +1,130 @@
+{
+ "total": 10130,
+ "sets": [
+  {
+   "name": "SQL",
+   "size": 6460
+  },
+  {
+   "name": "Python",
+   "size": 4220
+  },
+  {
+   "name": "Excel",
+   "size": 3180
+  },
+  {
+   "name": "Tableau",
+   "size": 1900
+  },
+  {
+   "name": "R",
+   "size": 980
+  }
+ ],
+ "combos": [
+  {
+   "sets": [
+    "SQL",
+    "Python"
+   ],
+   "count": 1840
+  },
+  {
+   "sets": [
+    "SQL"
+   ],
+   "count": 1520
+  },
+  {
+   "sets": [
+    "Excel"
+   ],
+   "count": 1410
+  },
+  {
+   "sets": [
+    "SQL",
+    "Excel"
+   ],
+   "count": 1180
+  },
+  {
+   "sets": [
+    "Python"
+   ],
+   "count": 960
+  },
+  {
+   "sets": [
+    "SQL",
+    "Python",
+    "Tableau"
+   ],
+   "count": 620
+  },
+  {
+   "sets": [
+    "SQL",
+    "Tableau"
+   ],
+   "count": 540
+  },
+  {
+   "sets": [
+    "Python",
+    "R"
+   ],
+   "count": 430
+  },
+  {
+   "sets": [
+    "SQL",
+    "Excel",
+    "Tableau"
+   ],
+   "count": 390
+  },
+  {
+   "sets": [
+    "SQL",
+    "Python",
+    "R"
+   ],
+   "count": 310
+  },
+  {
+   "sets": [
+    "R"
+   ],
+   "count": 180
+  },
+  {
+   "sets": [
+    "Tableau"
+   ],
+   "count": 150
+  },
+  {
+   "sets": [
+    "Excel",
+    "Tableau"
+   ],
+   "count": 140
+  },
+  {
+   "sets": [
+    "SQL",
+    "Python",
+    "Excel",
+    "Tableau",
+    "R"
+   ],
+   "count": 60
+  },
+  {
+   "sets": [],
+   "count": 400
+  }
+ ]
+}

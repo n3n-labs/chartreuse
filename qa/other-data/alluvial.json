@@ -1,0 +1,370 @@
+{
+ "steps": [
+  "Q1 2025",
+  "Q2 2025",
+  "Q3 2025",
+  "Q4 2025",
+  "Q1 2026"
+ ],
+ "categories": [
+  "Free",
+  "Starter",
+  "Team",
+  "Enterprise",
+  "Churned"
+ ],
+ "items": [
+  {
+   "name": "Acme Labs",
+   "value": 588,
+   "path": [
+    "Free",
+    "Starter",
+    "Starter",
+    "Team",
+    "Starter"
+   ]
+  },
+  {
+   "name": "Birch & Co",
+   "value": 588,
+   "path": [
+    "Team",
+    "Team",
+    "Team",
+    "Starter",
+    "Starter"
+   ]
+  },
+  {
+   "name": "Cobalt AI",
+   "value": 0,
+   "path": [
+    "Team",
+    "Team",
+    "Team",
+    "Starter",
+    "Churned"
+   ]
+  },
+  {
+   "name": "Dune Studio",
+   "value": 0,
+   "path": [
+    "Starter",
+    "Starter",
+    "Starter",
+    "Starter",
+    "Free"
+   ]
+  },
+  {
+   "name": "Ember Health",
+   "value": 0,
+   "path": [
+    "Free",
+    "Churned",
+    "Churned",
+    "Churned",
+    "Churned"
+   ]
+  },
+  {
+   "name": "Fable Books",
+   "value": 0,
+   "path": [
+    "Starter",
+    "Starter",
+    "Starter",
+    "Churned",
+    "Churned"
+   ]
+  },
+  {
+   "name": "Gridline",
+   "value": 0,
+   "path": [
+    "Starter",
+    "Free",
+    "Churned",
+    "Churned",
+    "Churned"
+   ]
+  },
+  {
+   "name": "Harbor Freight Tech",
+   "value": 0,
+   "path": [
+    "Starter",
+    "Starter",
+    "Starter",
+    "Starter",
+    "Churned"
+   ]
+  },
+  {
+   "name": "Iris Analytics",
+   "value": 0,
+   "path": [
+    "Free",
+    "Free",
+    "Churned",
+    "Churned",
+    "Churned"
+   ]
+  },
+  {
+   "name": "Juniper Ops",
+   "value": 21600,
+   "path": [
+    "Starter",
+    "Free",
+    "Starter",
+    "Team",
+    "Enterprise"
+   ]
+  },
+  {
+   "name": "Kestrel",
+   "value": 3588,
+   "path": [
+    "Team",
+    "Team",
+    "Team",
+    "Team",
+    "Team"
+   ]
+  },
+  {
+   "name": "Lumen Retail",
+   "value": 3588,
+   "path": [
+    "Team",
+    "Team",
+    "Team",
+    "Team",
+    "Team"
+   ]
+  },
+  {
+   "name": "Maple Logistics",
+   "value": 3588,
+   "path": [
+    "Team",
+    "Team",
+    "Team",
+    "Team",
+    "Team"
+   ]
+  },
+  {
+   "name": "Nimbus Games",
+   "value": 0,
+   "path": [
+    "Starter",
+    "Churned",
+    "Churned",
+    "Churned",
+    "Churned"
+   ]
+  },
+  {
+   "name": "Orchid Bio",
+   "value": 0,
+   "path": [
+    "Starter",
+    "Starter",
+    "Starter",
+    "Starter",
+    "Free"
+   ]
+  },
+  {
+   "name": "Pylon Energy",
+   "value": 0,
+   "path": [
+    "Starter",
+    "Starter",
+    "Starter",
+    "Starter",
+    "Free"
+   ]
+  },
+  {
+   "name": "Quarry Data",
+   "value": 3588,
+   "path": [
+    "Team",
+    "Team",
+    "Team",
+    "Team",
+    "Team"
+   ]
+  },
+  {
+   "name": "Rook Security",
+   "value": 588,
+   "path": [
+    "Starter",
+    "Starter",
+    "Starter",
+    "Starter",
+    "Starter"
+   ]
+  },
+  {
+   "name": "Saffron Foods",
+   "value": 588,
+   "path": [
+    "Free",
+    "Free",
+    "Free",
+    "Starter",
+    "Starter"
+   ]
+  },
+  {
+   "name": "Tidal Media",
+   "value": 0,
+   "path": [
+    "Free",
+    "Churned",
+    "Churned",
+    "Churned",
+    "Churned"
+   ]
+  },
+  {
+   "name": "Umber Legal",
+   "value": 0,
+   "path": [
+    "Starter",
+    "Starter",
+    "Free",
+    "Free",
+    "Free"
+   ]
+  },
+  {
+   "name": "Vela Robotics",
+   "value": 21600,
+   "path": [
+    "Team",
+    "Enterprise",
+    "Enterprise",
+    "Enterprise",
+    "Enterprise"
+   ]
+  },
+  {
+   "name": "Wren Travel",
+   "value": 588,
+   "path": [
+    "Free",
+    "Free",
+    "Free",
+    "Free",
+    "Starter"
+   ]
+  },
+  {
+   "name": "Xylo Music",
+   "value": 21600,
+   "path": [
+    "Starter",
+    "Team",
+    "Team",
+    "Enterprise",
+    "Enterprise"
+   ]
+  },
+  {
+   "name": "Yarrow Farms",
+   "value": 588,
+   "path": [
+    "Free",
+    "Free",
+    "Starter",
+    "Starter",
+    "Starter"
+   ]
+  },
+  {
+   "name": "Zephyr Air",
+   "value": 0,
+   "path": [
+    "Starter",
+    "Churned",
+    "Churned",
+    "Churned",
+    "Churned"
+   ]
+  },
+  {
+   "name": "Atlas Print",
+   "value": 3588,
+   "path": [
+    "Starter",
+    "Starter",
+    "Starter",
+    "Starter",
+    "Team"
+   ]
+  },
+  {
+   "name": "Beacon Ed",
+   "value": 0,
+   "path": [
+    "Starter",
+    "Churned",
+    "Churned",
+    "Churned",
+    "Churned"
+   ]
+  },
+  {
+   "name": "Cinder Labs",
+   "value": 3588,
+   "path": [
+    "Starter",
+    "Starter",
+    "Team",
+    "Team",
+    "Team"
+   ]
+  },
+  {
+   "name": "Delta Mesh",
+   "value": 588,
+   "path": [
+    "Starter",
+    "Free",
+    "Free",
+    "Free",
+    "Starter"
+   ]
+  },
+  {
+   "name": "Echo Voice",
+   "value": 588,
+   "path": [
+    "Free",
+    "Free",
+    "Starter",
+    "Starter",
+    "Starter"
+   ]
+  },
+  {
+   "name": "Flint Pay",
+   "value": 0,
+   "path": [
+    "Free",
+    "Free",
+    "Free",
+    "Churned",
+    "Churned"
+   ]
+  }
+ ]
+}

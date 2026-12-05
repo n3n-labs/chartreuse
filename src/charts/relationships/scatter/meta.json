@@ -8,13 +8,14 @@
   "subtitle": "GDP per person (international $, PPP) and CO2 emissions per person (tonnes), 2022, 194 countries",
   "howToRead": "Each dot is a country: further right is richer, higher emits more CO2 per person; both axes are logarithmic.",
   "useWhen": ["two numeric measures per item and you want to see if they move together", "there are 20 to a few thousand items", "the outliers matter as much as the trend"],
-  "avoidWhen": ["one of the measures is a category (use bars or a strip)", "only a handful of items (use a labelled scatter or a dot plot)", "the items are points in time (use a connected scatter or a line)"],
+  "avoidWhen": ["one of the measures is a category (use bars or a strip)", "only a handful of items (use a labelled scatter or a dot plot)", "the items are points in time (use a connected scatter or a line)", "more than six colour groups (the rest share one grey \"other\")"],
   "fields": [
     { "name": "country", "type": "category", "description": "the item" },
-    { "name": "continent", "type": "category", "description": "colour group (Our World in Data continents)" },
+    { "name": "continent", "type": "category", "description": "colour group: any labels; up to six get their own colour, the rest share one grey \"other\"" },
     { "name": "gdp", "type": "number", "sign": "positive", "description": "GDP per person, international $ at 2021 prices (PPP)", "unit": "USD", "format": "currency" },
     { "name": "co2", "type": "number", "sign": "positive", "description": "fossil and industry CO2 emissions per person, tonnes", "unit": "tonnes", "format": "count" }
   ],
+  "hints": { "groups": ["Asia", "Africa", "Europe", "North America", "South America", "Oceania"], "callouts": ["Qatar", "United States", "Switzerland", "China", "India", "Saudi Arabia", "Sweden", "Ethiopia"], "calloutsPhone": ["Qatar", "United States", "Switzerland", "India", "Ethiopia"] },
   "interactions": ["hover or tap a dot to read the country, its CO2 and its GDP", "hover a continent in the key to light only its countries"],
   "motion": "Dots rise from the floor to their places, poorest first, so the upward slope draws itself; the callout labels fade in last.",
   "sound": "A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card.",

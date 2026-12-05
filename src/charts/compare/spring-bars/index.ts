@@ -1,25 +1,30 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor, hint } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint, clip } from "../../../lib/kit";
 
-type Row = { region: string; change: number; low: number; high: number };
+type Row = { region: string; change: number; low: number; high: number; group?: string };
 type Data = { year: number; regions: Row[] };
-
-const HABITATS = ["Freshwater", "Terrestrial", "Marine"];
-const NICE: Record<string, string> = { "Latin America and the Caribbean": "Latin America & Caribbean", "Europe and Central Asia": "Europe & Central Asia", "Asia and Pacific": "Asia & Pacific" };
 
 const render: ChartRender = (ctx) => {
   const D = ctx.data as Data;
-  const world = D.regions.find((r) => r.region === "World");
-  const regions = D.regions.filter((r) => r !== world && !HABITATS.includes(r.region)).sort((a, b) => a.change - b.change);
-  const habitats = D.regions.filter((r) => HABITATS.includes(r.region)).sort((a, b) => a.change - b.change);
+  // hints: anchor = a row pinned on top (World in the example); names = short labels; groups = { section: [rows] } for data
+  // without a group field; group = the heading for rows in no section (shown only when there are two or more sections)
+  const names = hint<Record<string, string>>(ctx, "names") ?? {}, nm = (r: Row) => clip(names[r.region] ?? r.region, 30);
+  const anchorName = hint<string>(ctx, "anchor"), world = anchorName == null ? undefined : D.regions.find((r) => r.region === anchorName);
+  const hinted = hint<Record<string, string[]>>(ctx, "groups") ?? {}, rest = hint<string>(ctx, "group") ?? "Other";
+  const sec = (r: Row) => r.group ?? Object.keys(hinted).find((k) => hinted[k].includes(r.region)) ?? "";
+  // sections in the data's order of first appearance, the rows in no section first
+  const secs = [...new Set(D.regions.filter((r) => r !== world).map(sec))].sort((a, b) => (a === "" ? -1 : b === "" ? 1 : 0));
   type Item = Row & { kind: number; y: number };
   const rowH = 34, items: Item[] = []; let y = 70;
   const head: { t: string; y: number }[] = [];
   if (world) { items.push({ ...world, kind: 0, y }); y += rowH + 16; }
-  if (habitats.length) { head.push({ t: "By region", y: y - 6 }); y += 10; }
-  regions.forEach((r) => { items.push({ ...r, kind: 1, y }); y += rowH; }); y += 16;
-  if (habitats.length) { head.push({ t: "By habitat", y: y - 6 }); y += 10; habitats.forEach((r) => { items.push({ ...r, kind: 2, y }); y += rowH; }); }
+  secs.forEach((t, si) => {
+    if (si) y += 16;
+    if (secs.length > 1) { head.push({ t: t || rest, y: y - 6 }); y += 10; }
+    D.regions.filter((r) => r !== world && sec(r) === t).sort((a, b) => a.change - b.change).forEach((r) => { items.push({ ...r, kind: Math.min(si + 1, 6), y }); y += rowH; });
+  });
+  const ink = (k: number) => (k < 6 ? ctx.ink(k) : ctx.rest);
   const W = 600, H = y + 10, g = ctx.svg(W, H);
   // the scale from the data (−100 % to 0 in the example); the wall sits at zero
   const f = num(ctx, "change"), pct = f.format === "percent";
@@ -40,12 +45,12 @@ const render: ChartRender = (ctx) => {
   const spring = (len: number) => { const s = len < 0 ? -1 : 1, a = Math.abs(len), n = Math.max(4, Math.round(a / 11)), lead = Math.min(7, a / 2), body = Math.max(0, a - 2 * lead), pts: [number, number][] = [[x0, 0], [x0 - s * lead, 0]];
     for (let i = 0; i < n; i++) pts.push([x0 - s * (lead + (body * (i + 0.5)) / n), i % 2 ? 6 : -6]); pts.push([x0 - s * (lead + body), 0], [x0 - s * a, 0]); return d3.line()(pts)!; };
   const row = g.selectAll("g.r").data(items).join("g").attr("class", "r").attr("transform", (r) => `translate(0,${r.y})`);
-  const ci = row.append("rect").attr("x", (r) => x(r.low)).attr("width", (r) => x(r.high) - x(r.low)).attr("y", -9).attr("height", 18).attr("rx", 9).style("fill", (r) => ctx.ink(r.kind)).style("opacity", 0.12);
-  const coil = row.append("path").attr("d", (r) => spring(x0 - x(r.change))).style("fill", "none").style("stroke", (r) => ctx.ink(r.kind)).attr("stroke-width", (r) => (r.kind ? 2 : 2.6)).attr("stroke-linejoin", "round");
-  const bob = row.append("circle").attr("cx", (r) => x(r.change)).attr("r", (r) => (r.kind ? 7 : 9)).style("fill", (r) => ctx.ink(r.kind));
-  row.append("text").attr("class", "lab").attr("x", 0).attr("y", 4).style("font-size", (r) => (r.kind ? "12px" : "13.5px")).style("font-weight", (r) => (r.kind ? 500 : 700)).text((r) => NICE[r.region] ?? r.region);
-  row.append("text").attr("class", "v").attr("x", W).attr("y", 4).attr("text-anchor", "end").style("font-size", (r) => (r.kind ? "12px" : "14px")).style("font-weight", 700).style("fill", (r) => ctx.ink(r.kind)).text((r) => sh(r.change));
-  const info = (r: Item) => ({ label: NICE[r.region] ?? r.region, value: `${f(r.change)}${wall != null ? ` since ${wall}` : ""}`, note: `likely range ${f.short(r.low)} to ${f(r.high)}` });
+  const ci = row.append("rect").attr("x", (r) => x(r.low)).attr("width", (r) => x(r.high) - x(r.low)).attr("y", -9).attr("height", 18).attr("rx", 9).style("fill", (r) => ink(r.kind)).style("opacity", 0.12);
+  const coil = row.append("path").attr("d", (r) => spring(x0 - x(r.change))).style("fill", "none").style("stroke", (r) => ink(r.kind)).attr("stroke-width", (r) => (r.kind ? 2 : 2.6)).attr("stroke-linejoin", "round");
+  const bob = row.append("circle").attr("cx", (r) => x(r.change)).attr("r", (r) => (r.kind ? 7 : 9)).style("fill", (r) => ink(r.kind));
+  row.append("text").attr("class", "lab").attr("x", 0).attr("y", 4).style("font-size", (r) => (r.kind ? "12px" : "13.5px")).style("font-weight", (r) => (r.kind ? 500 : 700)).text(nm);
+  row.append("text").attr("class", "v").attr("x", W).attr("y", 4).attr("text-anchor", "end").style("font-size", (r) => (r.kind ? "12px" : "14px")).style("font-weight", 700).style("fill", (r) => ink(r.kind)).text((r) => sh(r.change));
+  const info = (r: Item) => ({ label: names[r.region] ?? r.region, value: `${f(r.change)}${wall != null ? ` since ${wall}` : ""}`, note: `likely range ${f.short(r.low)} to ${f(r.high)}` });
   bind(ctx, row, info, (r) => items.indexOf(r));
   const b = ctx.button("Show uncertainty", () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); ci.transition().duration(300).style("opacity", on ? 0.12 : 0); }, true);
 

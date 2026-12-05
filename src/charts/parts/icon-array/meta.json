@@ -10,11 +10,11 @@
   "useWhen": ["one share that readers should feel as people (risks, odds, rates)", "audiences who find percentages abstract", "a share that changes over time or between groups"],
   "avoidWhen": ["shares below about 1 in 100 (use 1 in 1,000)", "several parts (use a waffle)", "precise comparison of close shares"],
   "fields": [
-    { "name": "decade", "type": "year", "description": "the decade's first year" },
-    { "name": "women", "type": "number", "description": "prizes to women that decade", "unit": "prizes", "format": "count" },
-    { "name": "prizes", "type": "number", "description": "prizes to people that decade", "unit": "prizes", "format": "count" },
-    { "name": "all", "type": "number", "description": "the same two counts over every year", "unit": "prizes", "format": "count" },
-    { "name": "through", "type": "year", "description": "the last award year counted" }
+    { "name": "decade", "type": "year", "description": "the period's first year, evenly spaced (decades in the example, named 1900s…; other periods by their value)" },
+    { "name": "women", "type": "number", "description": "the part's count that period (prizes to women in the example); its name is hints.part", "unit": "prizes", "format": "count" },
+    { "name": "prizes", "type": "number", "description": "the whole count that period (all prizes to people in the example)", "unit": "prizes", "format": "count" },
+    { "name": "all", "type": "number", "description": "the same two counts over every period (optional: else the periods are summed)", "unit": "prizes", "format": "count", "optional": true },
+    { "name": "through", "type": "year", "description": "the last year counted (optional: else the last period)", "optional": true }
   ],
   "interactions": ["hover or tap a figure to read the share", "tap a decade's column to refill the 100 figures for it; All years returns", "Play steps through the decades"],
   "motion": "All 100 figures appear grey, then the women's share fills in one figure at a time while the number counts up.",
@@ -23,6 +23,6 @@
   "tags": ["icon array", "pictogram", "out of 100", "risk", "nobel", "gender", "science", "share", "frequency"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Nobel Prize laureates (API v2.1)", "publisher": "Nobel Prize Outreach", "url": "https://www.nobelprize.org/about/developer-zone-2/", "license": "CC0 1.0", "retrieved": "2026-12-01" },
-  "hints": { "from": 1901 },
+  "hints": { "from": 1901, "part": "women", "rest": "men", "verb": "went to" },
   "note": "Counts prizes to people (organisations left out); shares are rounded to whole figures. The 2020s run to 2026."
 }

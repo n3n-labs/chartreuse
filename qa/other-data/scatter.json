@@ -1,0 +1,302 @@
+[
+ {
+  "country": "Connecticut",
+  "continent": "Northeast",
+  "gdp": 53553,
+  "co2": 19.2
+ },
+ {
+  "country": "Maine",
+  "continent": "Northeast",
+  "gdp": 56909,
+  "co2": 14.7
+ },
+ {
+  "country": "Massachusetts",
+  "continent": "Northeast",
+  "gdp": 98000,
+  "co2": 9.2
+ },
+ {
+  "country": "New Hampshire",
+  "continent": "Northeast",
+  "gdp": 52530,
+  "co2": 21
+ },
+ {
+  "country": "Rhode Island",
+  "continent": "Northeast",
+  "gdp": 58855,
+  "co2": 17.1
+ },
+ {
+  "country": "Vermont",
+  "continent": "Northeast",
+  "gdp": 63000,
+  "co2": 8.8
+ },
+ {
+  "country": "New Jersey",
+  "continent": "Northeast",
+  "gdp": 52828,
+  "co2": 12.5
+ },
+ {
+  "country": "New York",
+  "continent": "Northeast",
+  "gdp": 105000,
+  "co2": 8.6
+ },
+ {
+  "country": "Pennsylvania",
+  "continent": "Northeast",
+  "gdp": 56937,
+  "co2": 14.3
+ },
+ {
+  "country": "Illinois",
+  "continent": "Midwest",
+  "gdp": 72266,
+  "co2": 7.6
+ },
+ {
+  "country": "Indiana",
+  "continent": "Midwest",
+  "gdp": 48753,
+  "co2": 16.5
+ },
+ {
+  "country": "Michigan",
+  "continent": "Midwest",
+  "gdp": 64244,
+  "co2": 21.8
+ },
+ {
+  "country": "Ohio",
+  "continent": "Midwest",
+  "gdp": 72510,
+  "co2": 16.8
+ },
+ {
+  "country": "Wisconsin",
+  "continent": "Midwest",
+  "gdp": 59214,
+  "co2": 14.7
+ },
+ {
+  "country": "Iowa",
+  "continent": "Midwest",
+  "gdp": 72491,
+  "co2": 9.7
+ },
+ {
+  "country": "Kansas",
+  "continent": "Midwest",
+  "gdp": 49229,
+  "co2": 15.7
+ },
+ {
+  "country": "Minnesota",
+  "continent": "Midwest",
+  "gdp": 46991,
+  "co2": 14.9
+ },
+ {
+  "country": "Missouri",
+  "continent": "Midwest",
+  "gdp": 53044,
+  "co2": 11.7
+ },
+ {
+  "country": "Nebraska",
+  "continent": "Midwest",
+  "gdp": 58515,
+  "co2": 10.2
+ },
+ {
+  "country": "North Dakota",
+  "continent": "Midwest",
+  "gdp": 96000,
+  "co2": 70
+ },
+ {
+  "country": "South Dakota",
+  "continent": "Midwest",
+  "gdp": 50322,
+  "co2": 17.2
+ },
+ {
+  "country": "Delaware",
+  "continent": "South",
+  "gdp": 58766,
+  "co2": 16.6
+ },
+ {
+  "country": "Florida",
+  "continent": "South",
+  "gdp": 64049,
+  "co2": 17.5
+ },
+ {
+  "country": "Georgia",
+  "continent": "South",
+  "gdp": 49834,
+  "co2": 8.3
+ },
+ {
+  "country": "Maryland",
+  "continent": "South",
+  "gdp": 77306,
+  "co2": 13.5
+ },
+ {
+  "country": "North Carolina",
+  "continent": "South",
+  "gdp": 47195,
+  "co2": 16.2
+ },
+ {
+  "country": "South Carolina",
+  "continent": "South",
+  "gdp": 63110,
+  "co2": 15.3
+ },
+ {
+  "country": "Virginia",
+  "continent": "South",
+  "gdp": 56283,
+  "co2": 9.5
+ },
+ {
+  "country": "West Virginia",
+  "continent": "South",
+  "gdp": 52000,
+  "co2": 47
+ },
+ {
+  "country": "Alabama",
+  "continent": "South",
+  "gdp": 64736,
+  "co2": 12.1
+ },
+ {
+  "country": "Kentucky",
+  "continent": "South",
+  "gdp": 55278,
+  "co2": 15.6
+ },
+ {
+  "country": "Mississippi",
+  "continent": "South",
+  "gdp": 47000,
+  "co2": 20
+ },
+ {
+  "country": "Tennessee",
+  "continent": "South",
+  "gdp": 61269,
+  "co2": 16.5
+ },
+ {
+  "country": "Arkansas",
+  "continent": "South",
+  "gdp": 54790,
+  "co2": 9.1
+ },
+ {
+  "country": "Louisiana",
+  "continent": "South",
+  "gdp": 66000,
+  "co2": 40
+ },
+ {
+  "country": "Oklahoma",
+  "continent": "South",
+  "gdp": 69533,
+  "co2": 15.3
+ },
+ {
+  "country": "Texas",
+  "continent": "South",
+  "gdp": 65003,
+  "co2": 12.7
+ },
+ {
+  "country": "Arizona",
+  "continent": "West",
+  "gdp": 60285,
+  "co2": 21.8
+ },
+ {
+  "country": "Colorado",
+  "continent": "West",
+  "gdp": 63854,
+  "co2": 14.9
+ },
+ {
+  "country": "Idaho",
+  "continent": "West",
+  "gdp": 59910,
+  "co2": 13
+ },
+ {
+  "country": "Montana",
+  "continent": "West",
+  "gdp": 59115,
+  "co2": 9.7
+ },
+ {
+  "country": "Nevada",
+  "continent": "West",
+  "gdp": 61056,
+  "co2": 13.8
+ },
+ {
+  "country": "New Mexico",
+  "continent": "West",
+  "gdp": 67212,
+  "co2": 12.5
+ },
+ {
+  "country": "Utah",
+  "continent": "West",
+  "gdp": 64940,
+  "co2": 19.4
+ },
+ {
+  "country": "Wyoming",
+  "continent": "West",
+  "gdp": 90000,
+  "co2": 103
+ },
+ {
+  "country": "Alaska",
+  "continent": "West",
+  "gdp": 90000,
+  "co2": 48
+ },
+ {
+  "country": "California",
+  "continent": "West",
+  "gdp": 100000,
+  "co2": 8.9
+ },
+ {
+  "country": "Hawaii",
+  "continent": "West",
+  "gdp": 74626,
+  "co2": 17
+ },
+ {
+  "country": "Oregon",
+  "continent": "West",
+  "gdp": 52249,
+  "co2": 8.3
+ },
+ {
+  "country": "Washington",
+  "continent": "West",
+  "gdp": 57388,
+  "co2": 21.8
+ }
+]

@@ -1,21 +1,43 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
 import { bind, clip, dur, num, hint, fillRow } from "../../../lib/kit";
+import { fieldOf } from "../../../lib/fmt";
 
-type Row = { place: string; mag: number; depth: number; date: string; tsunami: number; url: string };
+// place = each row's label, mag = the ranked value; any other field can be a column (hints.columns: [{ field, head }])
+type Row = { place: string; mag: number; [k: string]: unknown };
+type Ctx = Parameters<ChartRender>[0];
+type Col = { field: string; head: string; x: number; text: (r: Row) => string };
+const isDate = (v: unknown) => typeof v === "string" && /^\d{4}-\d{2}(-\d{2})?/.test(v);
 
-// "2025 Kamchatka Peninsula, Russia Earthquake" → "Kamchatka Peninsula, Russia"
-const tidy = (s: string) => s.replace(/^\d{4}\s+/, "").replace(/\s+Earthquake$/i, "").replace("Burma (Myanmar)", "Myanmar");
-const fmtDate = d3.utcFormat("%e %b");
+// labels tidied by hints: trim (a pattern to cut, "2025 … Earthquake" → "…") and short ({ long name: short name })
+const tidier = (ctx: Ctx) => { const t = hint<string>(ctx, "trim"), sh = hint<Record<string, string>>(ctx, "short") ?? {}, re = t ? new RegExp(t, "gi") : null;
+  return (s: string) => Object.entries(sh).reduce((a, [k, v]) => a.replace(k, v), re ? String(s).replace(re, "").trim() : String(s)); };
+// the columns: hints.columns ([{ field, head }] or { field: head }), those the rows have, at most 3 (2 on phones)
+function columns(ctx: Ctx, d: Row[], narrow: boolean, bar: number): Col[] {
+  const h = hint<unknown>(ctx, "columns"), list = (Array.isArray(h) ? h : h && typeof h === "object" ? Object.entries(h).map(([field, head]) => ({ field, head })) : []) as { field: string; head?: string }[];
+  const use = list.filter((c) => c && d.some((r) => r[c.field] != null && r[c.field] !== "")).slice(0, narrow ? 2 : 3);
+  return use.map((c, i) => {
+    const vals = d.map((r) => r[c.field]).filter((v) => v != null && v !== ""), fn = num(ctx, c.field);
+    const dated = vals.every(isDate), oneYear = new Set(vals.map((v) => String(v).slice(0, 4))).size === 1, df = d3.utcFormat(oneYear ? "%e %b" : "%e %b %Y");
+    const text = (r: Row) => { const v = r[c.field]; if (v == null || v === "") return "–"; if (dated) return df(new Date(String(v)));
+      if (typeof v === "number") return fn(fn.format === "count" ? Math.round(v) : v); return clip(String(v), 10); };
+    // desktop: right to left from the bars (68 apart, the last 54 before them); phones: the second line, 60 apart
+    const x = narrow ? 32 + i * 60 : bar - 54 - (use.length - 1 - i) * 68;
+    return { field: c.field, head: c.head ?? (fieldOf(ctx.meta, c.field) as { description?: string } | undefined)?.description ?? c.field, x, text };
+  });
+}
 
 const render: ChartRender = (ctx) => {
-  const d = (ctx.data as Row[]).slice().sort((a, b) => b.mag - a.mag || a.date.localeCompare(b.date));
+  // biggest first; ties keep a date column's order (earliest first), else the rows' order
+  const dk = Object.keys((ctx.data as Row[])[0] ?? {}).find((k) => k !== "place" && (ctx.data as Row[]).every((r) => r[k] == null || isDate(r[k])));
+  const d = (ctx.data as Row[]).slice().sort((a, b) => b.mag - a.mag || (dk ? String(a[dk] ?? "").localeCompare(String(b[dk] ?? "")) : 0));
   // phones (docs/mobile.md): two lines a row on a 340-wide drawing, the place and value on the first, date, depth and the bar
   // on the second; rows fill the height
   const narrow = ctx.width < 520, top = 36, W = narrow ? 340 : 600, RH = narrow ? fillRow(ctx, W, d.length, top + 8, 40, 64) : 25, H = top + d.length * RH + 8, g = ctx.svg(W, H);
   const L2 = narrow ? 16 : 0; // the second line's offset
-  const C = narrow ? { rank: 14, place: 32, date: 32, depth: 92, bar: 168, barW: 168, val: 336 } : { rank: 16, place: 38, date: 262, depth: 330, bar: 384, barW: 168, val: 596 };
-  const top1 = d[0], f = num(ctx, "mag"), fd = num(ctx, "depth");
+  const C = narrow ? { rank: 14, place: 32, bar: 168, barW: 168, val: 336 } : { rank: 16, place: 38, bar: 384, barW: 168, val: 596 };
+  const cols = columns(ctx, d, narrow, C.bar), tidy = tidier(ctx), room = narrow ? 34 : Math.round(((cols[0]?.x ?? C.bar) - C.place) / 6.8);
+  const top1 = d[0], f = num(ctx, "mag");
   // energy bars only make sense for earthquake magnitudes; any other unit gets plain bars of its value
   const isMag = f.unit === "magnitude";
   const energy = (m: number) => Math.pow(10, 1.5 * (m - top1.mag)); // share of the largest quake's energy
@@ -25,7 +47,8 @@ const render: ChartRender = (ctx) => {
   const len = (r: Row) => (mode === "energy" ? energy(r.mag) : top1.mag - from ? (r.mag - from) / (top1.mag - from) : 1) * C.barW;
   // header
   const hd = g.append("g").style("font-size", "10px");
-  (narrow ? [["#", C.rank, "middle"], ["Where", C.place, "start"]] : [["#", C.rank, "middle"], ["Where", C.place, "start"], ["Date", C.date, "start"], ["Depth", C.depth, "start"]]).forEach(([t, x, a]) =>
+  const lh = hint<string>(ctx, "labelHead") ?? "Name";
+  ([["#", C.rank, "middle"], [lh, C.place, "start"], ...(narrow ? [] : cols.map((c) => [c.head, c.x, "start"]))]).forEach(([t, x, a]) =>
     hd.append("text").attr("class", "lab").attr("x", x as number).attr("y", 16).attr("text-anchor", a as string).style("font-size", "10px").style("fill", "var(--muted)").style("letter-spacing", "0.06em").text(String(t).toUpperCase()));
   const barHead = hd.append("text").attr("class", "lab").attr("x", narrow ? 90 : C.bar).attr("y", 16).style("font-size", "10px").style("fill", "var(--muted)").style("letter-spacing", "0.06em");
   hd.append("text").attr("class", "lab").attr("x", C.val).attr("y", 16).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").style("letter-spacing", "0.06em").text((isMag ? hint<string>(ctx, "valueHead") : undefined) ?? clip((f.word || "value").toUpperCase(), 10));
@@ -37,9 +60,8 @@ const render: ChartRender = (ctx) => {
   row.append("circle").attr("cx", C.rank).attr("cy", RH / 2 - 4).attr("r", 10).style("fill", (r) => (rank(r) === 1 ? ctx.ink(4) : rank(r) <= 3 ? ctx.ink(4) : "var(--raise)"))
     .style("opacity", (r) => (rank(r) === 1 ? 1 : rank(r) <= 3 ? 0.55 : 1)).style("stroke", "var(--line)");
   row.append("text").attr("class", "v").attr("x", C.rank).attr("y", RH / 2).attr("text-anchor", "middle").style("font-size", "10px").style("font-weight", 700).text((r) => rank(r));
-  row.append("text").attr("class", "lab").attr("x", C.place).attr("y", RH / 2).style("font-size", "12px").style("fill", "var(--fg)").text((r) => clip(tidy(r.place), narrow ? 34 : 33));
-  row.append("text").attr("class", "v").attr("x", C.date).attr("y", RH / 2 + L2).style("font-size", narrow ? "11px" : "10.5px").style("fill", "var(--muted)").text((r) => fmtDate(new Date(r.date)));
-  row.append("text").attr("class", "v").attr("x", C.depth).attr("y", RH / 2 + L2).style("font-size", narrow ? "11px" : "10.5px").style("fill", "var(--muted)").text((r) => fd(Math.round(r.depth)));
+  row.append("text").attr("class", "lab").attr("x", C.place).attr("y", RH / 2).style("font-size", "12px").style("fill", "var(--fg)").text((r) => clip(tidy(r.place), room));
+  cols.forEach((c) => row.append("text").attr("class", "v").attr("x", c.x).attr("y", RH / 2 + L2).style("font-size", narrow ? "11px" : "10.5px").style("fill", "var(--muted)").text(c.text));
   row.append("rect").attr("x", C.bar).attr("y", RH / 2 - 9 + L2).attr("width", C.barW).attr("height", 7).attr("rx", 3.5).style("fill", "var(--grid)");
   const bar = row.append("rect").attr("x", C.bar).attr("y", RH / 2 - 9 + L2).attr("height", 7).attr("rx", 3.5).style("fill", (r) => (r === top1 ? ctx.ink(1) : ctx.ink(0)));
   row.append("text").attr("class", "v").attr("x", C.val).attr("y", RH / 2).attr("text-anchor", "end").style("font-size", "12px").style("font-weight", 700).text((r) => f.short(r.mag));
@@ -48,8 +70,10 @@ const render: ChartRender = (ctx) => {
     (T ? bar.transition().duration(T).ease(d3.easeCubicInOut) : bar).attr("width", (r) => Math.max(2, len(r)));
   };
   draw();
-  const info = (r: Row) => ({ label: tidy(r.place), value: `${isMag ? "Magnitude " + f.short(r.mag) : f(r.mag)} · ${r.date}`,
-    note: r === top1 ? `the largest, at ${fd(Math.round(r.depth))} deep` : isMag ? `about 1/${Math.round(1 / energy(r.mag))} of the energy of #1` : top1.mag ? `${(r.mag / top1.mag).toFixed(2)}× #1` : undefined });
+  // tooltip: the value, then its place against #1 and the columns the row has
+  const info = (r: Row) => ({ label: tidy(r.place), value: isMag ? "Magnitude " + f.short(r.mag) : f(r.mag),
+    note: [r === top1 ? hint<string>(ctx, "top") ?? "#1" : isMag ? `about 1/${Math.round(1 / energy(r.mag))} of the energy of #1` : top1.mag ? `${(r.mag / top1.mag).toFixed(2)}× #1` : "",
+      ...cols.filter((c) => r[c.field] != null && r[c.field] !== "").map((c) => `${c.head} ${c.text(r)}`)].filter(Boolean).join(" · ") || undefined });
   bind(ctx, row, info, (r) => d.indexOf(r));
   row.on("pointerenter.f", function () { row.style("opacity", 0.4); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));
   if (isMag) {

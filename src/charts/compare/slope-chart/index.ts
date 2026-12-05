@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
 import { bind, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
 
-type Row = { country: string; y2010: number; latest: number; latestYear: number };
+type Row = { country: string; y2010: number; latest: number; latestYear?: number };
 
 /** Push label positions apart so none sit closer than `gap`, keeping them near their points. */
 function dodge(ys: number[], gap: number, lo: number, hi: number) {
@@ -20,17 +20,21 @@ function dodge(ys: number[], gap: number, lo: number, hi: number) {
 const render: ChartRender = (ctx) => {
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
   const d = ctx.data as Row[];
-  const yr = d[0].latestYear;
-  // phones: the 2010 column carries values only and names sit on the right, so the slopes keep most of the width
+  // the two columns' labels: hints.from / hints.to (the right one else the data's latestYear), else the year in the field's
+  // description, else "start" / "end"
+  const side = (h: string, k: string, alt: string) => String(hint<string>(ctx, h) ?? "") || ctx.meta.fields.find((x) => x.name === k)?.description.match(/\b(1[5-9]|20)\d\d\b/)?.[0] || alt;
+  const yr = d3.max(d, (r) => r.latestYear), y0 = side("from", "y2010", "start"), y1 = String(hint<string>(ctx, "to") ?? "") || (yr != null ? String(yr) : side("to", "latest", "end"));
+  // phones: the start column carries values only and names sit on the right, so the slopes keep most of the width
   const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 480, 760) : 440, top = 44, bot = H - 20, xa = narrow ? 50 : 190, xb = narrow ? 200 : 410, g = ctx.svg(W, H), gap = narrow ? 16 : 13;
   const f = num(ctx, "latest"), pct = f.format === "percent";
   const y = d3.scaleLinear().domain(domainFor(ctx, d.flatMap((r) => [r.y2010, r.latest]), "latest", { whole: true })).range([bot, top]);
   const focus = hint<string>(ctx, "focus");
   const hl = (r: Row) => r.country === focus;
-  const world = (r: Row) => r.country === "World";
+  // an optional reference row (the world in the example), dashed, named by hints.reference
+  const refName = hint<string>(ctx, "reference"), world = (r: Row) => refName != null && r.country === refName;
   const colour = (r: Row) => (hl(r) ? ctx.ink(0) : world(r) ? ctx.ink(1) : ctx.rest);
   // the two columns
-  [[xa, "2010"], [xb, String(yr)]].forEach(([x, t]) => {
+  [[xa, y0], [xb, y1]].forEach(([x, t]) => {
     g.append("line").attr("x1", x).attr("x2", x).attr("y1", top - 6).attr("y2", bot).style("stroke", "var(--grid)").attr("stroke-width", 1.5);
     g.append("text").attr("class", "v").attr("x", x).attr("y", top - 18).attr("text-anchor", "middle").style("font-size", "13px").style("font-weight", 700).text(t);
   });
@@ -51,12 +55,12 @@ const render: ChartRender = (ctx) => {
   // fat invisible hit lines
   item.append("line").attr("x1", xa).attr("x2", xb).attr("y1", (r) => y(r.y2010)).attr("y2", (r) => y(r.latest)).style("stroke", "transparent").attr("stroke-width", 12);
   const info = (r: Row) => { const dv = r.latest - r.y2010, sg = dv >= 0 ? "+" : "−";
-    return { label: r.country, value: `${f.short(r.y2010)} → ${f(r.latest)}`, note: `${sg}${pct ? Math.abs(dv).toFixed(1) + " points" : f(Math.abs(dv))} since 2010` }; };
+    return { label: r.country, value: `${f.short(r.y2010)} → ${f(r.latest)}`, note: `${sg}${pct ? Math.abs(dv).toFixed(1) + " points" : f(Math.abs(dv))} ${/^\d{4}$/.test(y0) ? "since" : "from"} ${y0}` }; };
   bind(ctx, item, info, (r) => d.indexOf(r));
   item.on("pointerenter.f", function () { item.style("opacity", 0.18); d3.select(this).style("opacity", 1).raise(); }).on("pointerleave.f", () => item.style("opacity", 1));
   const steps = d.slice().sort((a, b) => b.latest - b.y2010 - (a.latest - a.y2010));
   ctx.onEnter(() => {
-    // every line starts flat at its 2010 value and tilts up to today
+    // every line starts flat at its start value and tilts up to today
     line.attr("y2", (r) => y(r.y2010)).transition().duration(dur(ctx, 1200)).delay((r) => (hl(r) ? 500 : 0)).ease(d3.easeCubicInOut).attr("y2", (r) => y(r.latest));
     end.attr("cy", (r) => y(r.y2010)).transition().duration(dur(ctx, 1200)).delay((r) => (hl(r) ? 500 : 0)).ease(d3.easeCubicInOut).attr("cy", (r) => y(r.latest));
     rl.style("opacity", 0).transition().duration(400).delay(dur(ctx, 1300)).style("opacity", 1);

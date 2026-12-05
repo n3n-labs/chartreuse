@@ -10,9 +10,9 @@
   "useWhen": ["a handful to a few dozen dated events", "clusters and quiet gaps are part of the story", "each event needs its own label"],
   "avoidWhen": ["events have durations (use time ranges)", "hundreds of events (use a histogram or a calendar)", "the values matter more than the dates"],
   "fields": [
-    { "name": "date", "type": "date", "description": "the day of the earthquake (UTC)" },
-    { "name": "mag", "type": "number", "description": "moment magnitude", "unit": "magnitude", "format": "decimal" },
-    { "name": "place", "type": "place", "description": "the USGS name for the location" },
+    { "name": "date", "type": "date", "description": "when the event happened: a year, month, day (the day of the earthquake in the example) or an ISO date-time, UTC unless it says otherwise; the axis and the longest-gap note pick years, days or hours from the span" },
+    { "name": "mag", "type": "number", "description": "the value that sizes each dot (moment magnitude in the example)", "unit": "magnitude", "format": "decimal" },
+    { "name": "place", "type": "place", "description": "the label next to each event (the USGS name for the location in the example)" },
     { "name": "lat", "type": "number", "description": "latitude of the epicentre", "unit": "°", "format": "decimal", "fixed": true },
     { "name": "lon", "type": "number", "description": "longitude of the epicentre", "unit": "°", "format": "decimal", "fixed": true }
   ],

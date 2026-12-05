@@ -7,17 +7,20 @@ type Data = Record<string, Row[]>;
 
 const render: ChartRender = (ctx) => {
   const data = ctx.data as Data;
-  const names = Object.keys(data), f = num(ctx, "men");
+  const names = Object.keys(data).filter((k) => Array.isArray(data[k]) && data[k].length), f = num(ctx, "men");
+  // the two sides' names (men / women in the example) from meta.hints.sides, as they read mid-sentence; headings capitalise them
+  const hs = (ctx.meta.hints ?? {}) as Record<string, any>, sv = typeof hs.sides === "string" ? hs.sides.split(/\s*;\s*/) : Array.isArray(hs.sides) ? hs.sides : [];
+  const S = [String(sv[0] ?? "A"), String(sv[1] ?? "B")], cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   let cur = names[0];
   const ages = data[cur].map((r) => r.age);
-  // phones (docs/mobile.md): a 340-wide drawing, the place name above the Men / Women heads, one guide a side, rows fill the height
+  // phones (docs/mobile.md): a 340-wide drawing, the group name above the two side heads, one guide a side, rows fill the height
   const narrow = ctx.width < 520, W = narrow ? 340 : 600, top = narrow ? 56 : 40, RH = narrow ? fillRow(ctx, W, ages.length, top + 30, 17, 34) : 19;
   const mid = W / 2, gapW = narrow ? 20 : 25, H = top + ages.length * RH + 30, g = ctx.svg(W, H);
   const span = mid - gapW - (narrow ? 8 : 30);
   const x = d3.scaleLinear().range([0, span]);
-  const yOf = (i: number) => top + (ages.length - 1 - i) * RH; // oldest at the top
-  g.append("text").attr("class", "lab").attr("x", mid - gapW).attr("y", narrow ? 46 : 18).attr("text-anchor", "end").style("font-size", "13px").style("font-weight", 700).style("fill", ctx.ink(0)).text("Men");
-  g.append("text").attr("class", "lab").attr("x", mid + gapW).attr("y", narrow ? 46 : 18).style("font-size", "13px").style("font-weight", 700).style("fill", ctx.ink(1)).text("Women");
+  const yOf = (i: number) => top + (ages.length - 1 - i) * RH; // the last row (the oldest) at the top
+  g.append("text").attr("class", "lab").attr("x", mid - gapW).attr("y", narrow ? 46 : 18).attr("text-anchor", "end").style("font-size", "13px").style("font-weight", 700).style("fill", ctx.ink(0)).text(cap(S[0]));
+  g.append("text").attr("class", "lab").attr("x", mid + gapW).attr("y", narrow ? 46 : 18).style("font-size", "13px").style("font-weight", 700).style("fill", ctx.ink(1)).text(cap(S[1]));
   const title = g.append("text").attr("class", "big").attr("x", 8).attr("y", 26).style("font-size", "22px");
   const axis = g.append("g");
   // age labels in the spine
@@ -43,7 +46,7 @@ const render: ChartRender = (ctx) => {
     axis.lower();
   };
   draw();
-  const info = (i: number) => { const r = at(i); const tot = d3.sum(data[cur], (q) => q.men + q.women); return { label: `${cur}, ages ${r.age}`, value: `${f.short(r.men)} men · ${f.short(r.women)} women`, note: `${(((r.men + r.women) / tot) * 100).toFixed(1)} of every 100 in ${cur}` }; };
+  const info = (i: number) => { const r = at(i); const tot = d3.sum(data[cur], (q) => q.men + q.women); return { label: `${cur}, ${hs.row ? `${hs.row} ` : ""}${r.age}`, value: `${f.short(r.men)} ${S[0]} · ${f.short(r.women)} ${S[1]}`, note: `${(((r.men + r.women) / tot) * 100).toFixed(1)} of every 100 in ${cur}` }; };
   bind(ctx, row, (a) => info(ages.indexOf(a)), (a) => ages.indexOf(a));
   row.on("pointerenter.f", function () { row.style("opacity", 0.4); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));
   const btn = names.map((n) => ctx.button(n, () => {
@@ -51,7 +54,7 @@ const render: ChartRender = (ctx) => {
     cur = n; btn.forEach((b, j) => b.setAttribute("aria-pressed", String(names[j] === n)));
     draw(dur(ctx, 800)); ctx.sound.whoosh();
   }, n === cur));
-  // Play climbs the pyramid from babies to the oldest
+  // Play climbs the pyramid from the first row (the youngest) to the last
   ctx.onEnter(() => {
     men.attr("x", mid - gapW).attr("width", 0).transition().duration(dur(ctx, 700)).delay((_a, i) => i * 40).ease(d3.easeCubicOut)
       .attr("x", (_a, i) => mid - gapW - x(at(i).men)).attr("width", (_a, i) => x(at(i).men));

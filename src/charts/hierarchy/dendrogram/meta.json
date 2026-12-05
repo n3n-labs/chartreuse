@@ -11,11 +11,11 @@
   "avoidWhen": ["the tree is a real hierarchy, not a clustering (use a tree or an indented tree)", "hundreds of leaves (use a heatmap with a dendrogram edge, or a radial tree)", "the distance measure is not explained"],
   "fields": [
     { "name": "name", "type": "category", "description": "a leaf: the city" },
-    { "name": "months", "type": "number", "description": "a leaf's 12 monthly mean temperatures in 2024, °C", "unit": "°C", "format": "decimal" },
+    { "name": "months", "type": "number", "description": "a leaf's values, one per period, in order (12 monthly mean temperatures in 2024, °C, in the example; any count works, named by hints.periods, else month initials for twelve, else 1 to N)", "unit": "°C", "format": "decimal" },
     { "name": "height", "type": "number", "description": "an inner node: the average distance between the two groups it joins", "unit": "°C", "format": "decimal", "fixed": true },
     { "name": "children", "type": "id", "description": "an inner node's two subtrees" }
   ],
-  "hints": { "pivot": 15, "noun": "cities", "period": "2024" },
+  "hints": { "pivot": 15, "noun": "cities", "period": "2024", "whole": "year" },
   "interactions": ["hover or tap a city to read its months and its closest twin", "hover a join to read who merges there and how far apart they are", "Play cuts the tree into 2 to 6 groups"],
   "motion": "Branches grow from the cities back towards the root, in the order the clustering merged them.",
   "sound": "A pop on hover, warmer cities higher. Quiet while it draws and between steps; mute it from its card.",

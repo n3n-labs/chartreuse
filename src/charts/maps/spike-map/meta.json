@@ -10,7 +10,8 @@
   "useWhen": [
     "many places, many close together",
     "values span a wide range",
-    "you want a striking skyline of where amounts pile up"
+    "you want a striking skyline of where amounts pile up",
+    "points anywhere: a US map when every point is in the US, else a world or regional map fitted to them"
   ],
   "avoidWhen": [
     "readers must compare exact heights (use bars)",
@@ -21,27 +22,27 @@
     {
       "name": "city",
       "type": "place",
-      "description": "municipality"
+      "description": "each spike's label (municipality)"
     },
     {
       "name": "st",
       "type": "category",
-      "description": "state abbreviation"
+      "description": "optional: a short note after the label (state abbreviation)", "optional": true
     },
     {
       "name": "p2025", "sign": "non-negative",
       "type": "number",
-      "description": "1 July 2025 estimate, people", "unit": "people", "format": "count"
+      "description": "the spike's height (1 July 2025 estimate, people)", "unit": "people", "format": "count"
     },
     {
       "name": "p2020", "sign": "non-negative",
       "type": "number",
-      "description": "2020 census, people", "unit": "people", "format": "count"
+      "description": "optional: a baseline that colours each spike by rise or fall (2020 census, people); the key's words come from the hints up, down, from and noun", "unit": "people", "format": "count", "optional": true
     },
     {
       "name": "lat",
       "type": "number",
-      "description": "latitude", "unit": "°", "format": "decimal", "fixed": true
+      "description": "latitude; the US map when every point is in the US, else a world or regional map fitted to the points", "unit": "°", "format": "decimal", "fixed": true
     },
     {
       "name": "lon",
@@ -49,6 +50,7 @@
       "description": "longitude", "unit": "°", "format": "decimal", "fixed": true
     }
   ],
+  "hints": { "up": "grew", "down": "shrank", "from": "2020", "noun": "cities" },
   "interactions": ["hover or tap a spike to read the city, its population and its change"],
   "motion": "Spikes rise from west to east across the country.",
   "sound": "A pop on hover, higher for growing cities. Quiet while it draws and between steps; mute it from its card.",

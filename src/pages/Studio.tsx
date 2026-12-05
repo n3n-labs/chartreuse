@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { CHARTS, byId, loadChart } from "../lib/registry";
 import { FAMILIES, type ChartMeta } from "../lib/types";
@@ -145,6 +145,8 @@ export function Studio() {
   const rowsCsv = Array.isArray(mine) ? toCsv(mine as Record<string, unknown>[]) : mine ? JSON.stringify(mine) : "";
   const prompt = `Render the Chartreuse chart "${meta.id}" (${meta.name}) as a ${W}×${H} ${format.toUpperCase()} with this look. In the project that has Chartreuse (\`npx chartreuse add ${meta.id}\` adds the chart and its core, including chartreuse/lib/look.ts), save the look JSON below as look.json${mine ? `, save the rows below as rows.${Array.isArray(mine) ? "csv" : "json"} (and use that name after --data)` : ""}, then run \`${cmd}\` and report the file it wrote. Flags given on the command line override the look; the look's format is documented in docs/look-format.md, and \`chartreuse render --help\` lists the flags. look.json:\n${JSON.stringify(lookDiff(look))}${mine ? `\nrows:\n${rowsCsv}` : ""}`;
   const own = !!mine;
+  // your rows never get the example's words or tuned settings (meta.hints), as with render --data
+  const ownMeta = useMemo(() => ({ ...meta, hints: {} }), [meta]);
   const seconds = videoSeconds({ steps, speed }), base = look.motion.speed ?? autoSpeed({ steps });
   const sizeWarn = format === "png" ? null : sizeWarning(estimate({ format, W, H, seconds }), format);
 
@@ -194,7 +196,7 @@ export function Studio() {
           </div>
           <section className="st-preview" aria-label="Preview">
             {device === "video"
-              ? <Stage meta={meta} look={look} data={mine} source={own ? (look.frame.citation ? (credit.trim() || "your data") : false) : meta.source} nonce={nonce} play={format !== "png"} onPhysics={setOwn} onSteps={setSteps} />
+              ? <Stage meta={mine ? ownMeta : meta} look={look} data={mine} source={own ? (look.frame.citation ? (credit.trim() || "your data") : false) : meta.source} nonce={nonce} play={format !== "png"} onPhysics={setOwn} onSteps={setSteps} />
               : <Device kind={device} turned={turned} id={meta.id} state={{ theme: look.theme, tone: look.tone, paper: look.paper, pattern: look.pattern, mode: look.mode, data: mine ?? undefined, source: own ? (look.frame.citation ? (credit.trim() || "your data") : false) : undefined, addons: look.addons, nonce }} />}
           </section>
           <div className="st-bar">

@@ -11,12 +11,13 @@
   "avoidWhen": ["you have many time points (use a line or a slope)", "the two values are in different units", "only one item changes (use a big number)"],
   "fields": [
     { "name": "region", "type": "category", "description": "the item" },
-    { "name": "y1950", "type": "number", "description": "the start value, years", "unit": "years", "format": "decimal" },
-    { "name": "y2023", "type": "number", "description": "the end value, years", "unit": "years", "format": "decimal" }
+    { "name": "y1950", "type": "number", "description": "the start value (the hollow dot): life expectancy in 1950, years; its label is hints.from, else the year in this description, else \"start\"", "unit": "years", "format": "decimal" },
+    { "name": "y2023", "type": "number", "description": "the end value (the filled dot): life expectancy in 2023, years; its label is hints.to, else the year in this description, else \"end\"", "unit": "years", "format": "decimal" }
   ],
   "interactions": ["hover or tap a row to read both values and the gain"],
   "motion": "The filled dot travels from the start to the end value when the chart comes into view, drawing the gain.",
   "sound": "A soft pop on hover, pitched by row. Quiet while it draws and between steps; mute it from its card.",
+  "hints": { "from": "1950", "to": "2023" },
   "tags": ["before and after", "change", "gap", "two values", "comparison"],
   "annotations": [{"kind": "highlight", "on": "the biggest gain's number"}, {"type": "callout", "at": "Asia", "text": "{label}: {value}, the biggest gain"}, {"type": "underline", "words": "decades", "in": "title"}],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "16:9",

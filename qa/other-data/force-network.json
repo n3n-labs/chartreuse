@@ -1,0 +1,344 @@
+{
+ "nodes": [
+  {
+   "id": "api-gateway",
+   "name": "api-gateway",
+   "group": "Platform",
+   "requestsPerSec": 9400
+  },
+  {
+   "id": "auth-proxy",
+   "name": "auth-proxy",
+   "group": "Platform",
+   "requestsPerSec": 28
+  },
+  {
+   "id": "config",
+   "name": "config",
+   "group": "Platform",
+   "requestsPerSec": 137
+  },
+  {
+   "id": "service-mesh",
+   "name": "service-mesh",
+   "group": "Platform",
+   "requestsPerSec": 180
+  },
+  {
+   "id": "logging",
+   "name": "logging",
+   "group": "Platform",
+   "requestsPerSec": 270
+  },
+  {
+   "id": "metrics",
+   "name": "metrics",
+   "group": "Platform",
+   "requestsPerSec": 285
+  },
+  {
+   "id": "queue",
+   "name": "queue",
+   "group": "Platform",
+   "requestsPerSec": 191
+  },
+  {
+   "id": "accounts",
+   "name": "accounts",
+   "group": "Identity",
+   "requestsPerSec": 74
+  },
+  {
+   "id": "sessions",
+   "name": "sessions",
+   "group": "Identity",
+   "requestsPerSec": 187
+  },
+  {
+   "id": "sso",
+   "name": "sso",
+   "group": "Identity",
+   "requestsPerSec": 428
+  },
+  {
+   "id": "permissions",
+   "name": "permissions",
+   "group": "Identity",
+   "requestsPerSec": 108
+  },
+  {
+   "id": "audit-log",
+   "name": "audit-log",
+   "group": "Identity",
+   "requestsPerSec": 58
+  },
+  {
+   "id": "checkout",
+   "name": "checkout",
+   "group": "Payments",
+   "requestsPerSec": 95
+  },
+  {
+   "id": "billing",
+   "name": "billing",
+   "group": "Payments",
+   "requestsPerSec": 472
+  },
+  {
+   "id": "invoices",
+   "name": "invoices",
+   "group": "Payments",
+   "requestsPerSec": 76
+  },
+  {
+   "id": "fraud-check",
+   "name": "fraud-check",
+   "group": "Payments",
+   "requestsPerSec": 224
+  },
+  {
+   "id": "ledger",
+   "name": "ledger",
+   "group": "Payments",
+   "requestsPerSec": 82
+  },
+  {
+   "id": "refunds",
+   "name": "refunds",
+   "group": "Payments",
+   "requestsPerSec": 14
+  },
+  {
+   "id": "search-api",
+   "name": "search-api",
+   "group": "Search",
+   "requestsPerSec": 94
+  },
+  {
+   "id": "indexer",
+   "name": "indexer",
+   "group": "Search",
+   "requestsPerSec": 183
+  },
+  {
+   "id": "ranker",
+   "name": "ranker",
+   "group": "Search",
+   "requestsPerSec": 46
+  },
+  {
+   "id": "spellcheck",
+   "name": "spellcheck",
+   "group": "Search",
+   "requestsPerSec": 1907
+  },
+  {
+   "id": "autocomplete",
+   "name": "autocomplete",
+   "group": "Search",
+   "requestsPerSec": 168
+  },
+  {
+   "id": "crawler",
+   "name": "crawler",
+   "group": "Search",
+   "requestsPerSec": 97
+  },
+  {
+   "id": "products",
+   "name": "products",
+   "group": "Catalogue",
+   "requestsPerSec": 118
+  },
+  {
+   "id": "pricing",
+   "name": "pricing",
+   "group": "Catalogue",
+   "requestsPerSec": 412
+  },
+  {
+   "id": "inventory",
+   "name": "inventory",
+   "group": "Catalogue",
+   "requestsPerSec": 128
+  },
+  {
+   "id": "images",
+   "name": "images",
+   "group": "Catalogue",
+   "requestsPerSec": 26
+  },
+  {
+   "id": "reviews",
+   "name": "reviews",
+   "group": "Catalogue",
+   "requestsPerSec": 309
+  }
+ ],
+ "links": [
+  {
+   "source": "api-gateway",
+   "target": "auth-proxy"
+  },
+  {
+   "source": "api-gateway",
+   "target": "service-mesh"
+  },
+  {
+   "source": "service-mesh",
+   "target": "config"
+  },
+  {
+   "source": "service-mesh",
+   "target": "logging"
+  },
+  {
+   "source": "logging",
+   "target": "metrics"
+  },
+  {
+   "source": "service-mesh",
+   "target": "metrics"
+  },
+  {
+   "source": "service-mesh",
+   "target": "queue"
+  },
+  {
+   "source": "auth-proxy",
+   "target": "sessions"
+  },
+  {
+   "source": "accounts",
+   "target": "sessions"
+  },
+  {
+   "source": "sessions",
+   "target": "sso"
+  },
+  {
+   "source": "accounts",
+   "target": "permissions"
+  },
+  {
+   "source": "sso",
+   "target": "permissions"
+  },
+  {
+   "source": "permissions",
+   "target": "api-gateway"
+  },
+  {
+   "source": "api-gateway",
+   "target": "checkout"
+  },
+  {
+   "source": "checkout",
+   "target": "billing"
+  },
+  {
+   "source": "billing",
+   "target": "invoices"
+  },
+  {
+   "source": "checkout",
+   "target": "fraud-check"
+  },
+  {
+   "source": "billing",
+   "target": "ledger"
+  },
+  {
+   "source": "ledger",
+   "target": "refunds"
+  },
+  {
+   "source": "invoices",
+   "target": "refunds"
+  },
+  {
+   "source": "ledger",
+   "target": "queue"
+  },
+  {
+   "source": "api-gateway",
+   "target": "search-api"
+  },
+  {
+   "source": "search-api",
+   "target": "ranker"
+  },
+  {
+   "source": "search-api",
+   "target": "spellcheck"
+  },
+  {
+   "source": "search-api",
+   "target": "autocomplete"
+  },
+  {
+   "source": "ranker",
+   "target": "indexer"
+  },
+  {
+   "source": "indexer",
+   "target": "queue"
+  },
+  {
+   "source": "autocomplete",
+   "target": "spellcheck"
+  },
+  {
+   "source": "api-gateway",
+   "target": "products"
+  },
+  {
+   "source": "products",
+   "target": "pricing"
+  },
+  {
+   "source": "products",
+   "target": "inventory"
+  },
+  {
+   "source": "products",
+   "target": "images"
+  },
+  {
+   "source": "products",
+   "target": "reviews"
+  },
+  {
+   "source": "pricing",
+   "target": "inventory"
+  },
+  {
+   "source": "checkout",
+   "target": "pricing"
+  },
+  {
+   "source": "checkout",
+   "target": "inventory"
+  },
+  {
+   "source": "checkout",
+   "target": "accounts"
+  },
+  {
+   "source": "fraud-check",
+   "target": "sessions"
+  },
+  {
+   "source": "indexer",
+   "target": "products"
+  },
+  {
+   "source": "ranker",
+   "target": "reviews"
+  },
+  {
+   "source": "billing",
+   "target": "accounts"
+  }
+ ]
+}

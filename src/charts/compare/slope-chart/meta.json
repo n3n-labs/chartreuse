@@ -10,17 +10,17 @@
   "useWhen": ["exactly two time points or two conditions per item", "the change in rank matters as well as the change in value", "5 to 15 items"],
   "avoidWhen": ["more than two time points (use a line chart)", "items cluster so tightly that labels cannot be placed", "the values are in different units"],
   "fields": [
-    { "name": "country", "type": "place", "description": "the item; \"World\" is the dashed reference" },
-    { "name": "y2010", "type": "number", "description": "share of people online in 2010, %", "unit": "%", "format": "percent" },
+    { "name": "country", "type": "place", "description": "the item; the row named hints.reference (\"World\" in the example), if present, is the dashed reference" },
+    { "name": "y2010", "type": "number", "description": "the start value: share of people online in 2010, % (the left column is labelled hints.from, else the year in this description)", "unit": "%", "format": "percent" },
     { "name": "latest", "type": "number", "description": "share of people online in the latest year, %", "unit": "%", "format": "percent" },
-    { "name": "latestYear", "type": "year", "description": "the latest year with data" }
+    { "name": "latestYear", "type": "year", "optional": true, "description": "optional: the latest year with data, the right column's label (else hints.to, else the year in latest's description)" }
   ],
   "interactions": ["hover or tap a line to isolate it and read both values"],
-  "motion": "Every line starts flat at its 2010 value and tilts up to today; India's follows a beat later.",
+  "motion": "Every line starts flat at its start value and tilts to its end value; the focus line (India) follows a beat later.",
   "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "India", "text": "{label}: {value}"}, {"type": "underline", "words": "nearly 2 in 3", "in": "title"}],
   "tags": ["slope chart", "slopegraph", "before and after", "internet", "technology", "two points"],
-  "hints": { "focus": "India" },
+  "hints": { "focus": "India", "reference": "World", "from": "2010" },
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Share of the population using the internet (ITU, via World Bank WDI IT.NET.USER.ZS)", "publisher": "Our World in Data", "url": "https://ourworldindata.org/grapher/share-of-individuals-using-the-internet", "license": "CC BY 4.0", "retrieved": "2026-12-01" }
 }

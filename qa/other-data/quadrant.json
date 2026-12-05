@@ -1,0 +1,182 @@
+[
+ {
+  "country": "axios",
+  "lowCarbon": 44,
+  "kwh": 32775
+ },
+ {
+  "country": "lodash",
+  "lowCarbon": 88.7,
+  "kwh": 11569094
+ },
+ {
+  "country": "dayjs",
+  "lowCarbon": 42.3,
+  "kwh": 27633
+ },
+ {
+  "country": "zod",
+  "lowCarbon": 62.2,
+  "kwh": 3239283
+ },
+ {
+  "country": "vite",
+  "lowCarbon": 62.4,
+  "kwh": 166174
+ },
+ {
+  "country": "rollup",
+  "lowCarbon": 54.3,
+  "kwh": 32788020
+ },
+ {
+  "country": "esbuild",
+  "lowCarbon": 70.2,
+  "kwh": 15956529
+ },
+ {
+  "country": "prettier",
+  "lowCarbon": 64.6,
+  "kwh": 2139146
+ },
+ {
+  "country": "eslint",
+  "lowCarbon": 79.8,
+  "kwh": 60219
+ },
+ {
+  "country": "jest",
+  "lowCarbon": 47.2,
+  "kwh": 36231
+ },
+ {
+  "country": "vitest",
+  "lowCarbon": 26.6,
+  "kwh": 36196
+ },
+ {
+  "country": "mocha",
+  "lowCarbon": 65,
+  "kwh": 18593
+ },
+ {
+  "country": "chalk",
+  "lowCarbon": 33.8,
+  "kwh": 493000
+ },
+ {
+  "country": "commander",
+  "lowCarbon": 58.7,
+  "kwh": 27061
+ },
+ {
+  "country": "yargs",
+  "lowCarbon": 60,
+  "kwh": 1597460
+ },
+ {
+  "country": "express",
+  "lowCarbon": 74.8,
+  "kwh": 30012
+ },
+ {
+  "country": "fastify",
+  "lowCarbon": 50.8,
+  "kwh": 30896505
+ },
+ {
+  "country": "koa",
+  "lowCarbon": 49.2,
+  "kwh": 145993
+ },
+ {
+  "country": "hono",
+  "lowCarbon": 40.7,
+  "kwh": 25845
+ },
+ {
+  "country": "react-query",
+  "lowCarbon": 50.3,
+  "kwh": 31321
+ },
+ {
+  "country": "swr",
+  "lowCarbon": 71.7,
+  "kwh": 54253
+ },
+ {
+  "country": "redux",
+  "lowCarbon": 70.9,
+  "kwh": 21038
+ },
+ {
+  "country": "zustand",
+  "lowCarbon": 53.7,
+  "kwh": 39200
+ },
+ {
+  "country": "jotai",
+  "lowCarbon": 88.1,
+  "kwh": 3115335
+ },
+ {
+  "country": "immer",
+  "lowCarbon": 64.4,
+  "kwh": 1179497
+ },
+ {
+  "country": "d3",
+  "lowCarbon": 81.4,
+  "kwh": 2700425
+ },
+ {
+  "country": "chart.js",
+  "lowCarbon": 59.1,
+  "kwh": 25457532
+ },
+ {
+  "country": "three",
+  "lowCarbon": 43.3,
+  "kwh": 3146060
+ },
+ {
+  "country": "pixi.js",
+  "lowCarbon": 35.8,
+  "kwh": 631657
+ },
+ {
+  "country": "leaflet",
+  "lowCarbon": 91.4,
+  "kwh": 37388803
+ },
+ {
+  "country": "sharp",
+  "lowCarbon": 70.9,
+  "kwh": 7797731
+ },
+ {
+  "country": "jimp",
+  "lowCarbon": 45.3,
+  "kwh": 248864
+ },
+ {
+  "country": "pino",
+  "lowCarbon": 36.5,
+  "kwh": 34505
+ },
+ {
+  "country": "winston",
+  "lowCarbon": 46.6,
+  "kwh": 4200114
+ },
+ {
+  "country": "uuid",
+  "lowCarbon": 55.6,
+  "kwh": 1716463
+ },
+ {
+  "country": "nanoid",
+  "lowCarbon": 65.9,
+  "kwh": 388427
+ }
+]

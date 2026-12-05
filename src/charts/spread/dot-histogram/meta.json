@@ -8,12 +8,13 @@
   "subtitle": "Age of every Physics laureate in the year of the award, 1901 to 2026, stacked in two-year bins",
   "howToRead": "Each dot is one laureate, coloured by when they won; the dashed lines mark each era's median age.",
   "useWhen": ["50 to 300 items, where each one is a person or thing worth hovering", "the shape of the distribution and the count both matter", "a colour can split the items into up to six groups"],
-  "avoidWhen": ["thousands of items (use a histogram)", "values need precise positions (dots snap to bins)", "groups should be compared side by side (use a strip plot)"],
+  "avoidWhen": ["thousands of items (use a histogram)", "values need precise positions (dots snap to bins)", "groups should be compared side by side (use a strip plot)", "more than six eras (later ones join the sixth)"],
   "fields": [
-    { "name": "name", "type": "text", "description": "the laureate" },
-    { "name": "year", "type": "year", "description": "the award year" },
+    { "name": "name", "type": "text", "description": "the item (a person or thing)" },
+    { "name": "year", "type": "year", "description": "the year, which sets the era colour (hints.eras when all fall inside the data, else about three even steps)" },
     { "name": "age", "type": "number", "description": "award year minus birth year", "unit": "years", "format": "count" }
   ],
+  "hints": { "eras": [1950, 2000], "topic": "Physics", "items": "laureates" },
   "interactions": ["hover or tap a dot to meet the laureate", "Play lights one era at a time with its youngest winner"],
   "motion": "Dots drop and bounce into their stacks in award order, from 1901 to today; the median lines appear last.",
   "sound": "A soft pop on hover, pitched by era. Quiet while it draws and between steps; mute it from its card.",

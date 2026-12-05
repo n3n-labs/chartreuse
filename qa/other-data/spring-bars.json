@@ -1,0 +1,68 @@
+{
+ "year": 2023,
+ "regions": [
+  {
+   "region": "Alps",
+   "change": -39,
+   "low": -44,
+   "high": -34,
+   "group": "Europe"
+  },
+  {
+   "region": "Scandinavia",
+   "change": -14,
+   "low": -19,
+   "high": -9,
+   "group": "Europe"
+  },
+  {
+   "region": "Iceland",
+   "change": -17,
+   "low": -21,
+   "high": -13,
+   "group": "Europe"
+  },
+  {
+   "region": "Caucasus",
+   "change": -26,
+   "low": -33,
+   "high": -19,
+   "group": "Asia"
+  },
+  {
+   "region": "High Mountain Asia",
+   "change": -12,
+   "low": -16,
+   "high": -8,
+   "group": "Asia"
+  },
+  {
+   "region": "Western Canada and US",
+   "change": -31,
+   "low": -37,
+   "high": -25,
+   "group": "Americas"
+  },
+  {
+   "region": "Southern Andes",
+   "change": -15,
+   "low": -19,
+   "high": -11,
+   "group": "Americas"
+  },
+  {
+   "region": "Alaska",
+   "change": -13,
+   "low": -16,
+   "high": -10,
+   "group": "Americas"
+  },
+  {
+   "region": "New Zealand",
+   "change": -41,
+   "low": -50,
+   "high": -32,
+   "group": "Oceania"
+  }
+ ]
+}

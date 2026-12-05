@@ -10,10 +10,11 @@
   "useWhen": ["two or three sets, where containment and overlap are the story", "the sizes of the sets and overlaps should be felt, not read", "members can be shown as dots or listed on hover"],
   "avoidWhen": ["four or more sets (use an UpSet plot)", "exact overlap counts matter more than the picture (use a table or bars)", "the overlaps cannot be drawn with circles without distortion"],
   "fields": [
-    { "name": "sets", "type": "category", "description": "the three organisations: EU, NATO, Council of Europe" },
-    { "name": "countries", "type": "text", "description": "one row per member country with the sets it belongs to (country, in)" }
+    { "name": "sets", "type": "category", "description": "the 2 or 3 sets, in colour order (4 or more: use upset-plot)" },
+    { "name": "countries", "type": "text", "description": "one row per member with the sets it belongs to (country: its name, in: its sets); whether a set sits inside, overlaps or stays apart from another comes from these" }
   ],
-  "interactions": ["hover or tap a dot to read which of the three a country belongs to", "hover a set's name to light its members"],
+  "hints": { "noun": "countries" },
+  "interactions": ["hover or tap a dot to read which sets a member belongs to", "hover a set's name to light its members", "Play steps through the regions, listing each one's members"],
   "motion": "The three circles open one after another, then the countries drop into place.",
   "sound": "A pop on hover, higher for countries in more sets. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "all but four", "in": "title"}],

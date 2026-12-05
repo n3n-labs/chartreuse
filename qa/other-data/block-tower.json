@@ -1,0 +1,10 @@
+[
+  { "building": "Statue of Unity", "city": "Kevadia", "country": "India", "heightM": 182, "built": 2018 },
+  { "building": "Spring Temple Buddha", "city": "Lushan", "country": "China", "heightM": 128, "built": 2008 },
+  { "building": "Laykyun Sekkya", "city": "Monywa", "country": "Myanmar", "heightM": 116, "built": 2008 },
+  { "building": "Statue of Belief", "city": "Nathdwara", "country": "India", "heightM": 106, "built": 2022 },
+  { "building": "Ushiku Daibutsu", "city": "Ushiku", "country": "Japan", "heightM": 100, "built": 1993 },
+  { "building": "Sendai Daikannon", "city": "Sendai", "country": "Japan", "heightM": 100, "built": 1991 },
+  { "building": "Guishan Guanyin", "country": "China", "heightM": 99, "built": 2009 },
+  { "building": "Great Buddha of Thailand", "city": "Ang Thong", "country": "Thailand", "heightM": 92, "built": 2008 }
+]

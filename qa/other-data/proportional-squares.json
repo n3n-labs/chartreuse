@@ -1,0 +1,9 @@
+[
+ { "source": "Hydropower", "twh": 410, "group": "renewable" },
+ { "source": "Wind", "twh": 96, "group": "renewable" },
+ { "source": "Sugarcane bagasse", "twh": 38, "group": "bioenergy" },
+ { "source": "Solar", "twh": 70, "group": "renewable" },
+ { "source": "Natural gas", "twh": 44, "group": "fossil" },
+ { "source": "Wood and other biomass", "twh": 17, "group": "bioenergy" },
+ { "source": "Coal", "twh": 12, "group": "fossil" }
+]

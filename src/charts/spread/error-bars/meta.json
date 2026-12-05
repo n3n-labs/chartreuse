@@ -14,9 +14,10 @@
     { "name": "value", "type": "number", "description": "the measured Hubble constant, km/s/Mpc", "unit": "km/s/Mpc", "format": "decimal" },
     { "name": "lo", "type": "number", "description": "value minus its reported uncertainty", "unit": "km/s/Mpc", "format": "decimal" },
     { "name": "hi", "type": "number", "description": "value plus its reported uncertainty", "unit": "km/s/Mpc", "format": "decimal" },
-    { "name": "observer", "type": "text", "description": "the team or instrument" },
-    { "name": "group", "type": "category", "description": "the kind of method, sets the colour" }
+    { "name": "observer", "type": "text", "description": "the team or instrument; up to two rows named in hints.references get shaded reference bands" },
+    { "name": "group", "type": "category", "description": "the kind of method, sets the colour (up to 6 coloured, the rest grey; hints.groups sets the order)" }
   ],
+  "hints": { "groups": ["Early universe", "Distance ladder", "Other methods"], "references": [{ "observer": "Planck Mission", "date": "2018", "label": "Planck 2018" }, { "observer": "SH0ES", "label": "SH0ES 2021" }] },
   "interactions": ["hover or tap a row for the team, value and range"],
   "motion": "Each bar stretches out from its dot, oldest measurement first.",
   "sound": "A soft pop on hover, pitched by method. Quiet while it draws and between steps; mute it from its card.",

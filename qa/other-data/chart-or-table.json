@@ -1,0 +1,12 @@
+[
+ { "code": "DJO", "player": "Novak Djokovic", "australianOpen": 10, "frenchOpen": 3, "wimbledon": 7, "usOpen": 4 },
+ { "code": "NAD", "player": "Rafael Nadal", "australianOpen": 2, "frenchOpen": 14, "wimbledon": 2, "usOpen": 4 },
+ { "code": "FED", "player": "Roger Federer", "australianOpen": 6, "frenchOpen": 1, "wimbledon": 8, "usOpen": 5 },
+ { "code": "SAM", "player": "Pete Sampras", "australianOpen": 2, "frenchOpen": 0, "wimbledon": 7, "usOpen": 5 },
+ { "code": "EME", "player": "Roy Emerson", "australianOpen": 6, "frenchOpen": 2, "wimbledon": 2, "usOpen": 2 },
+ { "code": "BOR", "player": "Björn Borg", "australianOpen": 0, "frenchOpen": 6, "wimbledon": 5, "usOpen": 0 },
+ { "code": "LAV", "player": "Rod Laver", "australianOpen": 3, "frenchOpen": 2, "wimbledon": 4, "usOpen": 2 },
+ { "code": "CON", "player": "Jimmy Connors", "australianOpen": 1, "frenchOpen": 0, "wimbledon": 2, "usOpen": 5 },
+ { "code": "LEN", "player": "Ivan Lendl", "australianOpen": 2, "frenchOpen": 3, "wimbledon": 0, "usOpen": 3 },
+ { "code": "AGA", "player": "Andre Agassi", "australianOpen": 4, "frenchOpen": 1, "wimbledon": 1, "usOpen": 2 }
+]

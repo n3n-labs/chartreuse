@@ -1,0 +1,58 @@
+[
+ {
+  "food": "Apples",
+  "kgCO2e": 820
+ },
+ {
+  "food": "Beef",
+  "kgCO2e": 15400
+ },
+ {
+  "food": "Bread",
+  "kgCO2e": 1600
+ },
+ {
+  "food": "Cheese",
+  "kgCO2e": 3200
+ },
+ {
+  "food": "Chicken",
+  "kgCO2e": 4300
+ },
+ {
+  "food": "Chocolate",
+  "kgCO2e": 17000
+ },
+ {
+  "food": "Eggs",
+  "kgCO2e": 3300
+ },
+ {
+  "food": "Lamb",
+  "kgCO2e": 10400
+ },
+ {
+  "food": "Milk",
+  "kgCO2e": 1000
+ },
+ {
+  "food": "Pork",
+  "kgCO2e": 6000
+ },
+ {
+  "food": "Potatoes",
+  "kgCO2e": 290
+ },
+ {
+  "food": "Rice",
+  "kgCO2e": 2500
+ },
+ {
+  "food": "Tofu",
+  "kgCO2e": 2500
+ },
+ {
+  "food": "Tomatoes",
+  "kgCO2e": 210
+ }
+]

@@ -6,7 +6,6 @@ type Row = { country: string; lowCarbon: number; kwh: number };
 // The four corners, clockwise from top right. Ink order follows this list.
 // Corner names come from meta hints (q1Name, q1Note … q4Name, q4Note); without them, plain "high/low" names.
 const QIDS = ["both", "fossil", "short", "clean"];
-const CALLOUTS = ["Sweden", "France", "Brazil", "Canada", "Saudi Arabia", "United States", "China", "India", "Ethiopia", "Kenya", "Bangladesh", "Nigeria", "South Africa", "Germany"];
 
 type Box = { x: number; y: number; w: number; h: number };
 const hits = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
@@ -61,9 +60,9 @@ const render: ChartRender = (ctx) => {
   // callouts without collisions
   const labs: { r: Row; x: number; y: number; a: string }[] = [];
   d.forEach((r) => taken.push({ x: x(r.kwh) - 4, y: y(r.lowCarbon) - 4, w: 8, h: 8 }));
-  // the example's named countries, or, for other data, the extremes on each axis
-  let picks = (narrow ? ["Sweden", "France", "Saudi Arabia", "United States", "India", "Ethiopia"] : CALLOUTS).map((name) => d.find((k) => k.country === name)).filter((r): r is Row => !!r);
-  if (picks.length < 3) { const by = (k: "kwh" | "lowCarbon") => d.slice().sort((a, b) => a[k] - b[k]); picks = [...new Set([...by("kwh").slice(0, 3), ...by("kwh").slice(-3), ...by("lowCarbon").slice(0, 3), ...by("lowCarbon").slice(-3)])]; }
+  // the names in hints.callouts (calloutsPhone on phones) when the data has at least three of them, else the extremes on each axis
+  let picks = ((narrow ? hint<string[]>(ctx, "calloutsPhone") : null) ?? hint<string[]>(ctx, "callouts") ?? []).map((name) => d.find((k) => k.country === name)).filter((r): r is Row => !!r);
+  if (picks.length < 3) { const by = (k: "kwh" | "lowCarbon") => d.slice().sort((a, b) => a[k] - b[k]); picks = [...new Set([...by("kwh").slice(0, 3), ...by("kwh").slice(-3), ...by("lowCarbon").slice(0, 3), ...by("lowCarbon").slice(-3)])].slice(0, narrow ? 6 : 12); }
   for (const r of picks) {
     const name = r.country;
     const px = x(r.kwh), py = y(r.lowCarbon), w = name.length * 6.2 + 4;

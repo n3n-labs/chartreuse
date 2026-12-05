@@ -1,0 +1,10 @@
+[
+ { "code": "DE", "state": "Germany", "onshoreWind": 136, "offshoreWind": 26, "solar": 72, "biomass": 45 },
+ { "code": "ES", "state": "Spain", "onshoreWind": 61, "offshoreWind": 0, "solar": 44, "biomass": 6 },
+ { "code": "GB", "state": "United Kingdom", "onshoreWind": 35, "offshoreWind": 50, "solar": 14, "biomass": 33 },
+ { "code": "FR", "state": "France", "onshoreWind": 47, "offshoreWind": 2, "solar": 23, "biomass": 10 },
+ { "code": "IT", "state": "Italy", "onshoreWind": 23, "offshoreWind": 0, "solar": 31, "biomass": 17 },
+ { "code": "NL", "state": "Netherlands", "onshoreWind": 13, "offshoreWind": 16, "solar": 21, "biomass": 7 },
+ { "code": "PL", "state": "Poland", "onshoreWind": 23, "offshoreWind": 0, "solar": 13, "biomass": 9 },
+ { "code": "SE", "state": "Sweden", "onshoreWind": 34, "offshoreWind": 1, "solar": 3, "biomass": 11 }
+]

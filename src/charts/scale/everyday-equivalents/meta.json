@@ -11,7 +11,7 @@
   "avoidWhen": ["the factors are not from one trusted source", "you compare different quantities (use bars)", "the equivalents would mislead (say so when they are averages for one country)"],
   "fields": [
     { "name": "thing", "type": "category", "description": "the everyday activity" },
-    { "name": "unit", "type": "category", "description": "what is counted" },
+    { "name": "unit", "type": "category", "description": "what is counted (plural); charges, miles, pounds, gallons, trees, barrels and home-years have their own pictogram, any other unit a plain counter (or map it with hints.icons)" },
     { "name": "tonnesEach", "type": "number", "description": "tonnes of CO₂ (or CO₂-equivalent) per unit, from the EPA", "unit": "tonnes CO₂", "format": "decimal" },
     { "name": "perTonne", "type": "number", "description": "units per tonne of CO₂ (1 ÷ tonnesEach)", "unit": "per tonne", "format": "decimal" }
   ],

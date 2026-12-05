@@ -10,12 +10,13 @@
   "useWhen": ["thousands of points over a long time", "readers need both the big picture and the detail of any stretch", "seasons or events are too small to see at full length"],
   "avoidWhen": ["the series is short enough to show whole", "a printed or static view", "the reader shouldn't have to explore to see the point"],
   "fields": [
-    { "name": "start", "type": "date", "description": "the first day; points count days from here" },
-    { "name": "record.low.extent", "type": "number", "description": "the record low and high in the full daily data, with their dates", "unit": "million km²", "format": "decimal" },
-    { "name": "record.high.extent", "type": "number", "description": "the record high in the full daily data", "unit": "million km²", "format": "decimal" },
-    { "name": "points[][0]", "type": "number", "description": "days since start", "unit": "days", "format": "count", "fixed": true },
-    { "name": "points[][1]", "type": "number", "description": "pairs of [days since start, extent in million km²], every other day", "unit": "million km²", "format": "decimal" }
+    { "name": "start", "type": "date", "description": "when the points start, at any grain: a year, month, day (as in the example) or ISO date-time; points count steps from here" },
+    { "name": "record.low.extent", "optional": true, "type": "number", "description": "optional: the record low (with record.low.date) from fuller data than the points, marked and offered as a preset; without it the lowest point is marked", "unit": "million km²", "format": "decimal" },
+    { "name": "record.high.extent", "optional": true, "type": "number", "description": "optional: the record high, which only widens the value axis", "unit": "million km²", "format": "decimal" },
+    { "name": "points[][0]", "type": "number", "description": "steps since start: days in the example, or the unit in hints.step (second, minute, hour, day, week, month, year)", "unit": "days", "format": "count", "fixed": true },
+    { "name": "points[][1]", "type": "number", "description": "pairs of [steps since start, value] (sea ice extent in million km², every other day, in the example)", "unit": "million km²", "format": "decimal" }
   ],
+  "hints": { "step": "day" },
   "interactive": ["zoom"],
   "interactions": ["drag across the strip to zoom; drag the window to pan", "presets jump to all years, 2012, or the last 12 months", "hover the main chart to read any day"],
   "motion": "The view opens on the whole record, then the window glides in to the last ten years.",

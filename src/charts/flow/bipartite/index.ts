@@ -1,17 +1,22 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillH } from "../../../lib/kit";
+import { bind, dur, num, fillH, hint } from "../../../lib/kit";
 
-type Crop = { crop: string; year: number; worldTonnes: number };
+type Crop = { crop: string; year?: number; worldTonnes: number };
 type Link = { crop: string; country: string; tonnes: number };
 type Data = { crops: Crop[]; links: Link[] };
 type L2 = Link & { share: number; ci: number; y0: number; y1: number; h: number };
+// the generic shape: left items (with the whole they are part of, else the sum of their links) and weighted links to the right
+type Generic = { left: { name: string; total?: number; year?: number }[]; links: { left: string; right: string; value: number }[] };
 
 const render: ChartRender = (ctx) => {
   // phones (docs/mobile.md): 340 wide, the two columns closer, the crop notes at 11px, and the height filled when given
-  const D = ctx.data as Data, narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 520, 760) : 470, top = 30, bot = H - 14, xL = narrow ? 112 : 150, xR = narrow ? 226 : 420, NW = narrow ? 12 : 14;
-  const g = ctx.svg(W, H);
-  const ft = num(ctx, "worldTonnes"), fl = num(ctx, "tonnes");
+  const raw = ctx.data as Data, G = ctx.data as Generic, gen = Array.isArray(G.left), narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 520, 760) : 470, top = 30, bot = H - 14, xL = narrow ? 112 : 150, xR = narrow ? 226 : 420, NW = narrow ? 12 : 14;
+  // the generic shape maps onto the example's names: left → crops, right → countries, value → tonnes
+  const D: Data = !gen ? raw : { crops: G.left.map((l) => ({ crop: String(l.name), year: l.year, worldTonnes: +(l.total ?? d3.sum(G.links.filter((k) => String(k.left) === String(l.name)), (k) => +k.value)) })),
+    links: G.links.map((k) => ({ crop: String(k.left), country: String(k.right), tonnes: +k.value })) };
+  const g = ctx.svg(W, H), names = hint<Record<string, string>>(ctx, "names") ?? {}, restWord = hint<string>(ctx, "rest") ?? "the rest", low = (s: string) => (gen ? s : s.toLowerCase());
+  const ft = num(ctx, gen ? "left[].total" : "worldTonnes"), fl = num(ctx, gen ? "links[].value" : "tonnes"), paint = (i: number) => (i < 6 ? ctx.ink(i) : ctx.rest);
   // crops ordered so countries shared by two crops sit between them: each next crop is the one sharing most countries with the last
   const has = (c: string) => new Set(D.links.filter((l) => l.crop === c).map((l) => l.country));
   const crops: Crop[] = [], left = D.crops.slice(), shared = (a: string, b: string) => { const s = has(b); return [...has(a)].filter((n) => s.has(n)).length; };
@@ -28,27 +33,28 @@ const render: ChartRender = (ctx) => {
   const ch = countries.map((n) => d3.sum(links.filter((l) => l.country === n), (l) => l.share * k)), gapR = 16, totR = d3.sum(ch) + gapR * (countries.length - 1);
   const ry: number[] = []; y = top + (bot - top - totR) / 2; countries.forEach((n, i) => { ry.push(y); let o = y; links.filter((l) => l.country === n).sort((a, b) => a.ci - b.ci).forEach((l) => { l.y1 = o + l.h / 2; o += l.h; }); y += ch[i] + gapR; });
 
+  const linked = (c: Crop) => d3.sum(links.filter((l) => l.crop === c.crop), (l) => l.share);
   const topN = (c: Crop) => { const n = links.filter((l) => l.crop === c.crop).length; return `top ${["", "one", "two", "three", "four", "five", "six"][n] || n}`; };
   const rib = g.append("g").selectAll("path").data(links).join("path").attr("d", (l) => { const xm = (xL + NW + xR) / 2; return `M${xL + NW},${l.y0}C${xm},${l.y0} ${xm},${l.y1} ${xR},${l.y1}`; })
-    .style("fill", "none").style("stroke", (l) => ctx.ink(l.ci)).attr("stroke-width", (l) => Math.max(1, l.h)).style("stroke-opacity", 0.5);
+    .style("fill", "none").style("stroke", (l) => paint(l.ci)).attr("stroke-width", (l) => Math.max(1, l.h)).style("stroke-opacity", 0.5);
   // crop bars: the linked part solid, the rest of the world faint
   const cg = g.append("g").selectAll("g").data(crops).join("g");
-  cg.append("rect").attr("x", xL).attr("y", (_c, i) => cy[i]).attr("width", NW).attr("height", 100 * k).attr("rx", 3).style("fill", (_c, i) => ctx.ink(i)).style("opacity", 0.22);
-  cg.append("rect").attr("x", xL).attr("y", (_c, i) => cy[i]).attr("width", NW).attr("height", (c) => d3.sum(links.filter((l) => l.crop === c.crop), (l) => l.h)).attr("rx", 3).style("fill", (_c, i) => ctx.ink(i));
+  cg.append("rect").attr("x", xL).attr("y", (_c, i) => cy[i]).attr("width", NW).attr("height", 100 * k).attr("rx", 3).style("fill", (_c, i) => paint(i)).style("opacity", 0.22);
+  cg.append("rect").attr("x", xL).attr("y", (_c, i) => cy[i]).attr("width", NW).attr("height", (c) => d3.sum(links.filter((l) => l.crop === c.crop), (l) => l.h)).attr("rx", 3).style("fill", (_c, i) => paint(i));
   cg.append("text").attr("class", "lab").attr("x", xL - 10).attr("y", (_c, i) => cy[i] + 12).attr("text-anchor", "end").style("font-weight", 700).style("font-size", narrow ? "13px" : "14px").text((c) => c.crop)
-    .append("tspan").attr("class", "v").style("font-weight", 400).style("font-size", narrow ? "11px" : "10px").style("fill", "var(--muted)").text((c) => (narrow ? "" : ` ${c.year}`));
+    .append("tspan").attr("class", "v").style("font-weight", 400).style("font-size", narrow ? "11px" : "10px").style("fill", "var(--muted)").text((c) => (narrow || c.year == null ? "" : ` ${c.year}`));
   cg.append("text").attr("class", "v").attr("x", xL - 10).attr("y", (_c, i) => cy[i] + 27).attr("text-anchor", "end").style("font-size", narrow ? "11px" : "10.5px").style("fill", "var(--muted)").text((c) => (narrow ? ft.short(c.worldTonnes) : ft(c.worldTonnes)));
   cg.append("text").attr("class", "v").attr("x", xL - 10).attr("y", (_c, i) => cy[i] + 41).attr("text-anchor", "end").style("font-size", narrow ? "11px" : "10.5px")
     .text((c) => `${topN(c)}: ${Math.round(d3.sum(links.filter((l) => l.crop === c.crop), (l) => l.share))}%`);
-  cg.append("text").attr("class", "lab").attr("x", xL + NW + 6).attr("y", (_c, i) => cy[i] + 100 * k - 5).style("font-size", narrow ? "11px" : "10px").style("fill", "var(--muted)").text("everyone else");
+  cg.append("text").attr("class", "lab").attr("x", xL + NW + 6).attr("y", (_c, i) => cy[i] + 100 * k - 5).style("font-size", narrow ? "11px" : "10px").style("fill", "var(--muted)").text((c) => ((100 - linked(c)) * k >= 14 ? restWord : "")); // only where the faint rest has room for it
   const rg = g.append("g").selectAll("g").data(countries).join("g");
   rg.append("rect").attr("x", xR).attr("y", (_n, i) => ry[i]).attr("width", NW).attr("height", (_n, i) => ch[i]).attr("rx", 3).style("fill", "var(--fg-2)");
-  rg.append("text").attr("class", "lab").attr("x", xR + NW + 8).attr("y", (_n, i) => ry[i] + ch[i] / 2 + 4).style("font-weight", 600).text((n) => { const t = n.replace("Cote d'Ivoire", "Côte d'Ivoire"); return narrow ? t.replace(/ Republic$/, " Rep.").replace(/^United States.*/, "USA") : t; });
+  rg.append("text").attr("class", "lab").attr("x", xR + NW + 8).attr("y", (_n, i) => ry[i] + ch[i] / 2 + 4).style("font-weight", 600).text((n) => { const t = names[n] ?? n; return narrow ? t.replace(/ Republic$/, " Rep.").replace(/^United States.*/, "USA") : t; });
 
   const pct = (v: number) => `${v < 10 ? v.toFixed(1) : Math.round(v)}%`;
-  bind(ctx, rib, (l) => ({ label: `${l.country}: ${l.crop.toLowerCase()}`, value: `${pct(l.share)} of the world total`, note: `${fl(l.tonnes)} in ${crops[l.ci].year}` }), (l) => l.ci);
-  bind(ctx, cg, (c) => ({ label: c.crop, value: `${topN(c)} make ${pct(d3.sum(links.filter((l) => l.crop === c.crop), (l) => l.share))}`, note: links.filter((l) => l.crop === c.crop).map((l) => `${l.country} ${pct(l.share)}`).join(" · ") }), (c) => crops.indexOf(c));
-  bind(ctx, rg, (n) => ({ label: n, value: links.filter((l) => l.country === n).map((l) => `${pct(l.share)} of ${l.crop.toLowerCase()}`).join(", ") }), (n) => countries.indexOf(n) % 6);
+  bind(ctx, rib, (l) => ({ label: `${names[l.country] ?? l.country}: ${low(l.crop)}`, value: `${pct(l.share)} of ${hint<string>(ctx, "whole") ?? "the total"}`, note: `${fl(l.tonnes)}${crops[l.ci].year == null ? "" : ` in ${crops[l.ci].year}`}` }), (l) => Math.min(5, l.ci));
+  bind(ctx, cg, (c) => ({ label: c.crop, value: `${topN(c)} make ${pct(d3.sum(links.filter((l) => l.crop === c.crop), (l) => l.share))}`, note: links.filter((l) => l.crop === c.crop).map((l) => `${names[l.country] ?? l.country} ${pct(l.share)}`).join(" · ") }), (c) => Math.min(5, crops.indexOf(c)));
+  bind(ctx, rg, (n) => ({ label: names[n] ?? n, value: links.filter((l) => l.country === n).map((l) => `${pct(l.share)} of ${low(l.crop)}`).join(", ") }), (n) => countries.indexOf(n) % 6);
   const light = (on: (l: L2) => boolean) => rib.style("stroke-opacity", (l) => (on(l) ? 0.85 : 0.08));
   rib.on("pointerenter.f", (_e, x) => light((l) => l === x)).on("pointerleave.f", () => rib.style("stroke-opacity", 0.5));
   cg.on("pointerenter.f", (_e, c) => light((l) => l.crop === c.crop)).on("pointerleave.f", () => rib.style("stroke-opacity", 0.5));

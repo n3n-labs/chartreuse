@@ -11,8 +11,9 @@
   "avoidWhen": ["you have only a few periods (use small multiples)", "readers need exact values month by month", "periods overlap so much the lines become a solid mass"],
   "fields": [
     { "name": "year", "type": "year", "description": "calendar year (complete years only)" },
-    { "name": "ppm", "type": "number", "description": "twelve monthly mean CO₂ mole fractions, ppm, January to December", "unit": "ppm", "format": "decimal" }
+    { "name": "ppm", "type": "number", "description": "one value per period of the cycle, in order, ppm (twelve monthly means, January to December, in the example; any count works, named by hints.periods, else month initials for twelve, else 1 to N)", "unit": "ppm", "format": "decimal" }
   ],
+  "hints": { "wiggle": "seasonal wiggle" },
   "interactions": ["hover or tap a line to read the year's average, its seasonal swing and its rise on the year before"],
   "motion": "The ridges rise into place one year at a time from 1959, like the record building up.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",

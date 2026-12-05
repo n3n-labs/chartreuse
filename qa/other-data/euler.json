@@ -1,0 +1,263 @@
+{
+ "sets": [
+  "English",
+  "Spanish",
+  "French"
+ ],
+ "countries": [
+  {
+   "country": "Ana",
+   "in": [
+    "English"
+   ]
+  },
+  {
+   "country": "Ben",
+   "in": [
+    "English"
+   ]
+  },
+  {
+   "country": "Chloé",
+   "in": [
+    "English"
+   ]
+  },
+  {
+   "country": "Dev",
+   "in": [
+    "English"
+   ]
+  },
+  {
+   "country": "Elif",
+   "in": [
+    "English"
+   ]
+  },
+  {
+   "country": "Farid",
+   "in": [
+    "English"
+   ]
+  },
+  {
+   "country": "Grace",
+   "in": [
+    "English"
+   ]
+  },
+  {
+   "country": "Hugo",
+   "in": [
+    "English"
+   ]
+  },
+  {
+   "country": "Ines",
+   "in": [
+    "English"
+   ]
+  },
+  {
+   "country": "Jonas",
+   "in": [
+    "Spanish"
+   ]
+  },
+  {
+   "country": "Kemi",
+   "in": [
+    "Spanish"
+   ]
+  },
+  {
+   "country": "Luca",
+   "in": [
+    "Spanish"
+   ]
+  },
+  {
+   "country": "Maya",
+   "in": [
+    "Spanish"
+   ]
+  },
+  {
+   "country": "Noor",
+   "in": [
+    "Spanish"
+   ]
+  },
+  {
+   "country": "Omar",
+   "in": [
+    "French"
+   ]
+  },
+  {
+   "country": "Priya",
+   "in": [
+    "French"
+   ]
+  },
+  {
+   "country": "Quentin",
+   "in": [
+    "French"
+   ]
+  },
+  {
+   "country": "Rosa",
+   "in": [
+    "English",
+    "Spanish"
+   ]
+  },
+  {
+   "country": "Sami",
+   "in": [
+    "English",
+    "Spanish"
+   ]
+  },
+  {
+   "country": "Tara",
+   "in": [
+    "English",
+    "Spanish"
+   ]
+  },
+  {
+   "country": "Uma",
+   "in": [
+    "English",
+    "Spanish"
+   ]
+  },
+  {
+   "country": "Victor",
+   "in": [
+    "English",
+    "Spanish"
+   ]
+  },
+  {
+   "country": "Wen",
+   "in": [
+    "English",
+    "Spanish"
+   ]
+  },
+  {
+   "country": "Ximena",
+   "in": [
+    "English",
+    "Spanish"
+   ]
+  },
+  {
+   "country": "Yusuf",
+   "in": [
+    "English",
+    "Spanish"
+   ]
+  },
+  {
+   "country": "Zara",
+   "in": [
+    "English",
+    "French"
+   ]
+  },
+  {
+   "country": "Aiko",
+   "in": [
+    "English",
+    "French"
+   ]
+  },
+  {
+   "country": "Bruno",
+   "in": [
+    "English",
+    "French"
+   ]
+  },
+  {
+   "country": "Carmen",
+   "in": [
+    "English",
+    "French"
+   ]
+  },
+  {
+   "country": "Dario",
+   "in": [
+    "English",
+    "French"
+   ]
+  },
+  {
+   "country": "Emma",
+   "in": [
+    "English",
+    "French"
+   ]
+  },
+  {
+   "country": "Felix",
+   "in": [
+    "Spanish",
+    "French"
+   ]
+  },
+  {
+   "country": "Gaia",
+   "in": [
+    "Spanish",
+    "French"
+   ]
+  },
+  {
+   "country": "Hamid",
+   "in": [
+    "English",
+    "Spanish",
+    "French"
+   ]
+  },
+  {
+   "country": "Ivy",
+   "in": [
+    "English",
+    "Spanish",
+    "French"
+   ]
+  },
+  {
+   "country": "Jakub",
+   "in": [
+    "English",
+    "Spanish",
+    "French"
+   ]
+  },
+  {
+   "country": "Kai",
+   "in": [
+    "English",
+    "Spanish",
+    "French"
+   ]
+  },
+  {
+   "country": "Lena",
+   "in": [
+    "English",
+    "Spanish",
+    "French"
+   ]
+  }
+ ]
+}

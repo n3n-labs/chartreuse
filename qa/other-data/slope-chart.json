@@ -1,0 +1,47 @@
+[
+ {
+  "country": "Denmark",
+  "y2010": 59,
+  "latest": 83
+ },
+ {
+  "country": "United Kingdom",
+  "y2010": 25,
+  "latest": 47
+ },
+ {
+  "country": "Germany",
+  "y2010": 30,
+  "latest": 52
+ },
+ {
+  "country": "Spain",
+  "y2010": 35,
+  "latest": 50
+ },
+ {
+  "country": "France",
+  "y2010": 16,
+  "latest": 27
+ },
+ {
+  "country": "Italy",
+  "y2010": 39,
+  "latest": 44
+ },
+ {
+  "country": "Poland",
+  "y2010": 14,
+  "latest": 27
+ },
+ {
+  "country": "Netherlands",
+  "y2010": 11,
+  "latest": 48
+ },
+ {
+  "country": "EU",
+  "y2010": 29,
+  "latest": 44
+ }
+]

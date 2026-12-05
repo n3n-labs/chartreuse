@@ -1,0 +1,216 @@
+[
+ {
+  "id": "356",
+  "country": "India",
+  "continent": "Asia",
+  "population": 1438000000
+ },
+ {
+  "id": "156",
+  "country": "China",
+  "continent": "Asia",
+  "population": 1422000000
+ },
+ {
+  "id": "360",
+  "country": "Indonesia",
+  "continent": "Asia",
+  "population": 279000000
+ },
+ {
+  "id": "586",
+  "country": "Pakistan",
+  "continent": "Asia",
+  "population": 240000000
+ },
+ {
+  "id": "050",
+  "country": "Bangladesh",
+  "continent": "Asia",
+  "population": 173000000
+ },
+ {
+  "id": "392",
+  "country": "Japan",
+  "continent": "Asia",
+  "population": 124000000
+ },
+ {
+  "id": "608",
+  "country": "Philippines",
+  "continent": "Asia",
+  "population": 117000000
+ },
+ {
+  "id": "704",
+  "country": "Vietnam",
+  "continent": "Asia",
+  "population": 99000000
+ },
+ {
+  "id": "764",
+  "country": "Thailand",
+  "continent": "Asia",
+  "population": 72000000
+ },
+ {
+  "id": "566",
+  "country": "Nigeria",
+  "continent": "Africa",
+  "population": 224000000
+ },
+ {
+  "id": "231",
+  "country": "Ethiopia",
+  "continent": "Africa",
+  "population": 127000000
+ },
+ {
+  "id": "818",
+  "country": "Egypt",
+  "continent": "Africa",
+  "population": 113000000
+ },
+ {
+  "id": "180",
+  "country": "DR Congo",
+  "continent": "Africa",
+  "population": 105000000
+ },
+ {
+  "id": "834",
+  "country": "Tanzania",
+  "continent": "Africa",
+  "population": 67000000
+ },
+ {
+  "id": "710",
+  "country": "South Africa",
+  "continent": "Africa",
+  "population": 61000000
+ },
+ {
+  "id": "404",
+  "country": "Kenya",
+  "continent": "Africa",
+  "population": 55000000
+ },
+ {
+  "id": "643",
+  "country": "Russia",
+  "continent": "Europe",
+  "population": 145000000
+ },
+ {
+  "id": "276",
+  "country": "Germany",
+  "continent": "Europe",
+  "population": 84000000
+ },
+ {
+  "id": "826",
+  "country": "United Kingdom",
+  "continent": "Europe",
+  "population": 68000000
+ },
+ {
+  "id": "250",
+  "country": "France",
+  "continent": "Europe",
+  "population": 66000000
+ },
+ {
+  "id": "380",
+  "country": "Italy",
+  "continent": "Europe",
+  "population": 59000000
+ },
+ {
+  "id": "724",
+  "country": "Spain",
+  "continent": "Europe",
+  "population": 48000000
+ },
+ {
+  "id": "616",
+  "country": "Poland",
+  "continent": "Europe",
+  "population": 38000000
+ },
+ {
+  "id": "840",
+  "country": "United States",
+  "continent": "Northern America",
+  "population": 343000000
+ },
+ {
+  "id": "124",
+  "country": "Canada",
+  "continent": "Northern America",
+  "population": 39000000
+ },
+ {
+  "id": "076",
+  "country": "Brazil",
+  "continent": "Latin America",
+  "population": 216000000
+ },
+ {
+  "id": "484",
+  "country": "Mexico",
+  "continent": "Latin America",
+  "population": 129000000
+ },
+ {
+  "id": "170",
+  "country": "Colombia",
+  "continent": "Latin America",
+  "population": 52000000
+ },
+ {
+  "id": "032",
+  "country": "Argentina",
+  "continent": "Latin America",
+  "population": 46000000
+ },
+ {
+  "id": "604",
+  "country": "Peru",
+  "continent": "Latin America",
+  "population": 34000000
+ },
+ {
+  "id": "036",
+  "country": "Australia",
+  "continent": "Oceania",
+  "population": 27000000
+ },
+ {
+  "id": "598",
+  "country": "Papua New Guinea",
+  "continent": "Oceania",
+  "population": 10000000
+ },
+ {
+  "id": "554",
+  "country": "New Zealand",
+  "continent": "Oceania",
+  "population": 5000000
+ },
+ {
+  "id": "",
+  "country": "Singapore",
+  "continent": "Asia",
+  "population": 6000000,
+  "lat": 1.35,
+  "lon": 103.82
+ },
+ {
+  "id": "",
+  "country": "Hong Kong",
+  "continent": "Asia",
+  "population": 7500000,
+  "lat": 22.32,
+  "lon": 114.17
+ }
+]

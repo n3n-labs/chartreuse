@@ -10,11 +10,14 @@
   "useWhen": ["a count can be shown as units that form a meaningful shape", "an opening image for a story or a talk", "you want to move from where to how many with one transition"],
   "avoidWhen": ["precision matters more than impression", "small places would vanish and they are the story", "the shape the dots form says nothing"],
   "fields": [
-    { "name": "id", "type": "id", "description": "ISO 3166 numeric code, matches the map" },
+    { "name": "id", "type": "id", "description": "ISO 3166 numeric code, matches the map (else the country name is tried)" },
     { "name": "country", "type": "place", "description": "the country" },
-    { "name": "continent", "type": "category", "description": "UN region: Africa, Americas, Asia, Europe or Oceania" },
+    { "name": "continent", "type": "category", "description": "the group that colours its dots and makes its pile (any values; past six the smallest fold into Other)" },
+    { "name": "lat", "type": "number", "description": "optional: latitude, to place a row the map lacks (else its id or name finds the country)", "unit": "degrees", "format": "decimal", "fixed": true, "optional": true },
+    { "name": "lon", "type": "number", "description": "optional: longitude, with lat", "unit": "degrees", "format": "decimal", "fixed": true, "optional": true },
     { "name": "population", "type": "number", "description": "people, 2023", "unit": "people", "format": "count" }
   ],
+  "hints": { "groups": ["Asia", "Africa", "Americas", "Europe", "Oceania"], "pilesLabel": "Continents", "whole": "The world", "coords": { "344": [114.17, 22.32], "702": [103.82, 1.35], "446": [113.54, 22.2], "048": [50.56, 26.07], "462": [73.51, 4.18], "470": [14.51, 35.9] } },
   "interactive": ["regroup"],
   "interactions": ["hover or tap a dot to read its country", "Map and Continents regroup the particles"],
   "motion": "The particles drift in from a loose cloud and settle into their countries; switching view sends them flying to their continent's pile and back.",

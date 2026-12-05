@@ -2,14 +2,17 @@ import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
 import { bind, dur, num as numFmt, fillRow } from "../../../lib/kit";
 
-type Row = { country: string; solar: number; wind: number; hydro: number };
-const KEYS = ["solar", "wind", "hydro"] as const;
-type Key = (typeof KEYS)[number];
-const NAME: Record<Key, string> = { solar: "Solar", wind: "Wind", hydro: "Hydro" };
+type Row = { country: string } & Record<string, number>;
+type Key = string;
+const OLD = ["solar", "wind", "hydro"]; // the example's series keep their order (and colours); a buyer's own number keys follow
 
 const render: ChartRender = (ctx) => {
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
-  const d = ctx.data as Row[], f = numFmt(ctx, "solar");
+  const d = ctx.data as Row[], f = numFmt(ctx, "solar"), H0 = (ctx.meta as any).hints ?? {}, names: Record<string, string> = H0.names ?? {}, short: Record<string, string> = H0.short ?? {};
+  // the series: every number key of the rows, the example's first; six at most (one colour each), the rest named in a note
+  const ALL = [...new Set(d.flatMap((r) => Object.keys(r).filter((k) => k !== "country" && typeof r[k] === "number")))].sort((a, b) => (OLD.indexOf(a) + 1 || 99) - (OLD.indexOf(b) + 1 || 99));
+  const KEYS = ALL.slice(0, 6), val = (r: Row, k: Key) => (Number.isFinite(r[k]) ? r[k] : 0);
+  const NAME = (k: string) => names[k] ?? k.replace(/([a-z])([A-Z])/g, (_m, a, b) => `${a} ${b.toLowerCase()}`).replace(/[_-]+/g, " ").replace(/^\w/, (c) => c.toUpperCase());
   // phones: groups become rows (the name above, one bar per source under it, values at the bar ends); rows fill the height
   const RH = narrow ? fillRow(ctx, 340, d.length, 30, 70, 130) : 0, NH = 18;
   const W = narrow ? 340 : 600, H = narrow ? 8 + d.length * RH + 22 : 340, L = narrow ? 2 : 44, R = narrow ? 50 : 10, top = 22, base = H - 40, g = ctx.svg(W, H);
@@ -19,12 +22,12 @@ const render: ChartRender = (ctx) => {
   const x1 = d3.scaleBand<Key>().domain(KEYS as any).range([0, x0.bandwidth()]).padding(0.08);
   const y = d3.scaleLinear().range([base, top]);
   const grid = g.append("g");
-  const flat = d.flatMap((r) => KEYS.map((k) => ({ r, k, v: r[k] })));
+  const flat = d.flatMap((r) => KEYS.map((k) => ({ r, k, v: val(r, k) })));
   const grp = g.selectAll("g.grp").data(d).join("g").attr("class", "grp").attr("transform", (r, i) => (narrow ? `translate(0,${8 + i * RH})` : `translate(${x0(r.country)},0)`));
-  grp.append("text").attr("class", "lab").attr("x", narrow ? L : x0.bandwidth() / 2).attr("y", narrow ? 13 : base + 18).attr("text-anchor", narrow ? "start" : "middle").style("font-size", "12px").text((r) => (r.country === "United States" ? "US" : r.country));
-  const bar = grp.selectAll("rect.b").data((r) => KEYS.map((k) => ({ r, k, v: r[k] }))).join("rect").attr("class", "b").attr("rx", 3)
+  grp.append("text").attr("class", "lab").attr("x", narrow ? L : x0.bandwidth() / 2).attr("y", narrow ? 13 : base + 18).attr("text-anchor", narrow ? "start" : "middle").style("font-size", "12px").text((r) => short[r.country] ?? r.country);
+  const bar = grp.selectAll("rect.b").data((r) => KEYS.map((k) => ({ r, k, v: val(r, k) }))).join("rect").attr("class", "b").attr("rx", 3)
     .style("fill", (q) => ctx.ink(KEYS.indexOf(q.k)));
-  const num = grp.selectAll("text.n").data((r) => KEYS.map((k) => ({ r, k, v: r[k] }))).join("text").attr("class", "v n").attr("text-anchor", "middle").style("font-size", narrow ? "11px" : "9px").style("fill", "var(--muted)");
+  const num = grp.selectAll("text.n").data((r) => KEYS.map((k) => ({ r, k, v: val(r, k) }))).join("text").attr("class", "v n").attr("text-anchor", "middle").style("font-size", narrow ? "11px" : "9px").style("fill", "var(--muted)");
   const layout = (T = 0) => {
     const ks = KEYS.filter((k) => on.has(k));
     x1.domain(ks as any);
@@ -48,12 +51,12 @@ const render: ChartRender = (ctx) => {
       .style("opacity", (q: any) => (on.has(q.k) && x1.bandwidth() > 18 ? 1 : 0)).text((q: any) => f.short(q.v));
   };
   layout();
-  const info = (q: { r: Row; k: Key; v: number }) => ({ label: `${q.r.country} · ${NAME[q.k]}`, value: f(q.v), note: `${Math.round((q.v / (q.r.solar + q.r.wind + q.r.hydro || 1)) * 100)} in every 100 of its ${KEYS.map((k) => NAME[k].toLowerCase()).join(", ")} together` });
+  const info = (q: { r: Row; k: Key; v: number }) => ({ label: `${q.r.country} · ${NAME(q.k)}`, value: f(q.v), note: `${Math.round((q.v / (d3.sum(KEYS, (k) => val(q.r, k)) || 1)) * 100)} in every 100 of its ${KEYS.map((k) => NAME(k).toLowerCase()).join(", ")} together` });
   bind(ctx, bar as any, info as any, (q: any) => KEYS.indexOf(q.k) * 2 + d.indexOf(q.r));
   // legend toggles: a chip per source, drawn by the frame
   const chips: HTMLButtonElement[] = [];
   KEYS.forEach((k, i) => {
-    const b = ctx.button(NAME[k], () => {
+    const b = ctx.button(NAME(k), () => {
       if (on.has(k) && on.size === 1) return; // keep at least one
       on.has(k) ? on.delete(k) : on.add(k);
       b.setAttribute("aria-pressed", String(on.has(k)));
@@ -62,6 +65,7 @@ const render: ChartRender = (ctx) => {
     b.style.borderLeft = `6px solid ${ctx.ink(i)}`;
     chips.push(b);
   });
+  if (ALL.length > 6) g.append("text").attr("x", W - R).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(`not shown: ${ALL.slice(6).map(NAME).join(", ")}`);
   ctx.onEnter(() => {
     if (narrow) bar.attr("width", 0).transition().duration(dur(ctx, 800)).delay((q: any) => d.indexOf(q.r) * 90 + KEYS.indexOf(q.k) * 60).ease(d3.easeCubicOut).attr("width", (q: any) => Math.max(2, xs(q.v) - L));
     else bar.attr("y", base).attr("height", 0).transition().duration(dur(ctx, 800)).delay((q: any) => d.indexOf(q.r) * 90 + KEYS.indexOf(q.k) * 60).ease(d3.easeCubicOut)

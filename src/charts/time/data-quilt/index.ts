@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num, hint } from "../../../lib/kit";
 
 type Year = { year: number; months: (number | null)[] };
 type Data = { years: Year[] };
@@ -11,30 +11,36 @@ const render: ChartRender = (ctx) => {
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide quilt, shorter header
   const W = narrow ? 340 : 600, left = narrow ? 44 : 50, top = 74, gap = narrow ? 3 : 5, ps = (W - left - gap * 9) / 10, H = top + Math.ceil((Y[Y.length - 1].year - Math.floor(first / 10) * 10 + 1) / 10) * (ps + gap) + 14;
   const vmax = d3.max(Y, (y) => d3.max(y.months, (v) => v ?? 0))! || 1, f = num(ctx, "months");
+  // any number of stitches a patch (twelve months in the example): named by hints.periods, else month names for twelve, else 1..N
+  const N = d3.max(Y, (y) => y.months.length) || 1, hp = hint<string[] | string>(ctx, "periods"), hl = typeof hp === "string" ? hp.split(",") : hp, pn = hint<string>(ctx, "period") ?? "period";
+  const PL = d3.range(N).map((i) => (hl?.[i] != null ? `${hl[i]}`.trim() : N === 12 ? MON[i] : `${i + 1}`));
   const shade = d3.scalePow().exponent(0.75).domain([0, vmax]).range([0.05, 1]);
-  const cw = (ps - 8) / 3, ch = (ps - 8) / 4;           // 12 months: 3 across, 4 down
+  const C = Math.max(1, Math.round(Math.sqrt(N * 0.75))), R = Math.ceil(N / C); // stitches a little taller than wide: 12 months 3 across, 4 down
+  const cw = (ps - 8) / C, ch = (ps - 8) / R;
   const g = ctx.svg(W, H);
   const dec0 = Math.floor(first / 10) * 10;
   const pos = (yr: number) => ({ x: left + (yr % 10) * (ps + gap), y: top + Math.floor((yr - dec0) / 10) * (ps + gap) });
 
   // header: a swatch strip and column digits
-  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 14).style("font-size", "11px").style("fill", "var(--muted)").text(narrow ? "a patch per year, a stitch per month" : `one patch per year, one stitch per month; deeper thread, ${f.word ? `more ${f.word}` : "higher value"}`);
+  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 14).style("font-size", "11px").style("fill", "var(--muted)").text(narrow ? `a patch per year, a stitch per ${pn}` : `one patch per year, one stitch per ${pn}; deeper thread, ${f.word ? `more ${f.word}` : "higher value"}`);
   const sw = g.append("g").attr("transform", "translate(0,24)");
-  d3.ticks(0, vmax, 5).slice(0, 7).forEach((v, i) => { sw.append("rect").attr("x", i * 34).attr("width", 30).attr("height", 9).attr("rx", 2).style("fill", ctx.ink(0)).style("fill-opacity", shade(v));
-    sw.append("text").attr("class", "v").attr("x", i * 34 + 15).attr("y", 21).attr("text-anchor", "middle").style("font-size", "9.5px").style("fill", "var(--muted)").text(f.short(v)); });
+  const sv = d3.ticks(0, vmax, 5).slice(0, 7), skip = d3.max(sv, (v) => f.short(v).length)! * (narrow ? 8 : 6) > 32; // long numbers: label every other swatch
+  sv.forEach((v, i) => { sw.append("rect").attr("x", i * 34).attr("width", 30).attr("height", 9).attr("rx", 2).style("fill", ctx.ink(0)).style("fill-opacity", shade(v));
+    sw.append("text").attr("class", "v").attr("x", i * 34 + 15).attr("y", 21).attr("text-anchor", "middle").style("font-size", "9.5px").style("fill", "var(--muted)").text(skip && i % 2 ? "" : f.short(v)); });
   d3.range(10).forEach((k) => g.append("text").attr("class", "v").attr("x", left + k * (ps + gap) + ps / 2).attr("y", top - 6).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(narrow ? `${k}` : `…${k}`));
   d3.range(dec0, Y[Y.length - 1].year + 1, 10).forEach((d) => g.append("text").attr("class", "v").attr("x", left - 8).attr("y", pos(d).y + ps / 2 + 4).attr("text-anchor", "end").style("font-size", "11px").text(`${d}s`));
 
-  // patches: a cloth square, a stitched border, twelve basket-weave stitches
+  // patches: a cloth square, a stitched border, one basket-weave stitch per period
+  const up = (m: number) => (Math.floor(m / C) + m) % 2 === 1; // upright stitches alternate with flat ones
   const patch = g.selectAll("g.p").data(Y).join("g").attr("class", "p").attr("transform", (y) => `translate(${pos(y.year).x},${pos(y.year).y})`);
   patch.append("rect").attr("width", ps).attr("height", ps).attr("rx", 4).style("fill", "var(--hl)");
   patch.append("rect").attr("x", 2).attr("y", 2).attr("width", ps - 4).attr("height", ps - 4).attr("rx", 3).style("fill", "none").style("stroke", "var(--muted)").attr("stroke-dasharray", "2 2.5").style("opacity", 0.5);
   patch.selectAll("rect.s").data((y) => y.months.map((v, m) => ({ v, m }))).join("rect").attr("class", "s")
-    .attr("x", (s) => 4 + (s.m % 3) * cw + ((Math.floor(s.m / 3) + s.m) % 2 ? cw * 0.3 : 0.8)).attr("y", (s) => 4 + Math.floor(s.m / 3) * ch + ((Math.floor(s.m / 3) + s.m) % 2 ? 0.8 : ch * 0.22))
-    .attr("width", (s) => ((Math.floor(s.m / 3) + s.m) % 2 ? cw * 0.4 : cw - 1.6)).attr("height", (s) => ((Math.floor(s.m / 3) + s.m) % 2 ? ch - 1.6 : ch * 0.56)).attr("rx", 1.8)
+    .attr("x", (s) => 4 + (s.m % C) * cw + (up(s.m) ? cw * 0.3 : 0.8)).attr("y", (s) => 4 + Math.floor(s.m / C) * ch + (up(s.m) ? 0.8 : ch * 0.22))
+    .attr("width", (s) => (up(s.m) ? cw * 0.4 : cw - 1.6)).attr("height", (s) => (up(s.m) ? ch - 1.6 : ch * 0.56)).attr("rx", 1.8)
     .style("fill", ctx.ink(0)).style("fill-opacity", (s) => (s.v == null ? 0 : shade(s.v)));
   const mean = (y: Year) => d3.mean(y.months, (v) => v ?? undefined)!;
-  const info = (y: Year) => { const i = d3.maxIndex(y.months, (v) => v ?? -1); return { label: `${y.year}`, value: `${f(mean(y))} a month on average`, note: `highest month ${MON[i]} (${f.short(y.months[i] ?? NaN)})` }; };
+  const info = (y: Year) => { const i = d3.maxIndex(y.months, (v) => v ?? -1); return { label: `${y.year}`, value: `${f(mean(y))} a month on average`, note: `highest ${pn} ${PL[i]} (${f.short(y.months[i] ?? NaN)})` }; };
   bind(ctx, patch, info, (y) => Math.min(7, Math.floor((mean(y) / vmax) * 8)));
 
   // the busiest year, ringed

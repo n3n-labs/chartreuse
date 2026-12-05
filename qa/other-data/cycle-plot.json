@@ -1,0 +1,376 @@
+[
+ [
+  {
+   "year": 2012,
+   "extent": 10.3
+  },
+  {
+   "year": 2013,
+   "extent": 10.6
+  },
+  {
+   "year": 2014,
+   "extent": 10.9
+  },
+  {
+   "year": 2015,
+   "extent": 11.4
+  },
+  {
+   "year": 2016,
+   "extent": 11.4
+  },
+  {
+   "year": 2017,
+   "extent": 12.2
+  },
+  {
+   "year": 2018,
+   "extent": 12.5
+  },
+  {
+   "year": 2019,
+   "extent": 12.7
+  },
+  {
+   "year": 2020,
+   "extent": 9.1
+  },
+  {
+   "year": 2021,
+   "extent": 13.3
+  },
+  {
+   "year": 2022,
+   "extent": 13.8
+  },
+  {
+   "year": 2023,
+   "extent": 13.9
+  },
+  {
+   "year": 2024,
+   "extent": 14.4
+  }
+ ],
+ [
+  {
+   "year": 2012,
+   "extent": 10.9
+  },
+  {
+   "year": 2013,
+   "extent": 11
+  },
+  {
+   "year": 2014,
+   "extent": 11.6
+  },
+  {
+   "year": 2015,
+   "extent": 12.1
+  },
+  {
+   "year": 2016,
+   "extent": 12.1
+  },
+  {
+   "year": 2017,
+   "extent": 12.9
+  },
+  {
+   "year": 2018,
+   "extent": 12.9
+  },
+  {
+   "year": 2019,
+   "extent": 13.5
+  },
+  {
+   "year": 2020,
+   "extent": 9.4
+  },
+  {
+   "year": 2021,
+   "extent": 14.4
+  },
+  {
+   "year": 2022,
+   "extent": 14.6
+  },
+  {
+   "year": 2023,
+   "extent": 14.8
+  },
+  {
+   "year": 2024,
+   "extent": 15.4
+  }
+ ],
+ [
+  {
+   "year": 2012,
+   "extent": 10.9
+  },
+  {
+   "year": 2013,
+   "extent": 11.4
+  },
+  {
+   "year": 2014,
+   "extent": 11.7
+  },
+  {
+   "year": 2015,
+   "extent": 12.4
+  },
+  {
+   "year": 2016,
+   "extent": 12.7
+  },
+  {
+   "year": 2017,
+   "extent": 13.2
+  },
+  {
+   "year": 2018,
+   "extent": 13.5
+  },
+  {
+   "year": 2019,
+   "extent": 13.5
+  },
+  {
+   "year": 2020,
+   "extent": 9.7
+  },
+  {
+   "year": 2021,
+   "extent": 14.5
+  },
+  {
+   "year": 2022,
+   "extent": 14.9
+  },
+  {
+   "year": 2023,
+   "extent": 15
+  },
+  {
+   "year": 2024,
+   "extent": 15.7
+  }
+ ],
+ [
+  {
+   "year": 2012,
+   "extent": 10.5
+  },
+  {
+   "year": 2013,
+   "extent": 10.9
+  },
+  {
+   "year": 2014,
+   "extent": 11.4
+  },
+  {
+   "year": 2015,
+   "extent": 11.9
+  },
+  {
+   "year": 2016,
+   "extent": 12
+  },
+  {
+   "year": 2017,
+   "extent": 12.3
+  },
+  {
+   "year": 2018,
+   "extent": 12.7
+  },
+  {
+   "year": 2019,
+   "extent": 13.1
+  },
+  {
+   "year": 2020,
+   "extent": 9.3
+  },
+  {
+   "year": 2021,
+   "extent": 14.1
+  },
+  {
+   "year": 2022,
+   "extent": 14.4
+  },
+  {
+   "year": 2023,
+   "extent": 14.8
+  },
+  {
+   "year": 2024,
+   "extent": 15.2
+  }
+ ],
+ [
+  {
+   "year": 2012,
+   "extent": 9.2
+  },
+  {
+   "year": 2013,
+   "extent": 9.8
+  },
+  {
+   "year": 2014,
+   "extent": 10.2
+  },
+  {
+   "year": 2015,
+   "extent": 10.2
+  },
+  {
+   "year": 2016,
+   "extent": 10.7
+  },
+  {
+   "year": 2017,
+   "extent": 11
+  },
+  {
+   "year": 2018,
+   "extent": 11.5
+  },
+  {
+   "year": 2019,
+   "extent": 11.8
+  },
+  {
+   "year": 2020,
+   "extent": 8.6
+  },
+  {
+   "year": 2021,
+   "extent": 12.1
+  },
+  {
+   "year": 2022,
+   "extent": 12.5
+  },
+  {
+   "year": 2023,
+   "extent": 13.2
+  },
+  {
+   "year": 2024,
+   "extent": 13.5
+  }
+ ],
+ [
+  {
+   "year": 2012,
+   "extent": 7.9
+  },
+  {
+   "year": 2013,
+   "extent": 8
+  },
+  {
+   "year": 2014,
+   "extent": 8.7
+  },
+  {
+   "year": 2015,
+   "extent": 9.1
+  },
+  {
+   "year": 2016,
+   "extent": 9.7
+  },
+  {
+   "year": 2017,
+   "extent": 10.2
+  },
+  {
+   "year": 2018,
+   "extent": 10.5
+  },
+  {
+   "year": 2019,
+   "extent": 10.9
+  },
+  {
+   "year": 2020,
+   "extent": 14.9
+  },
+  {
+   "year": 2021,
+   "extent": 12.1
+  },
+  {
+   "year": 2022,
+   "extent": 12.9
+  },
+  {
+   "year": 2023,
+   "extent": 13.3
+  },
+  {
+   "year": 2024,
+   "extent": 13.9
+  }
+ ],
+ [
+  {
+   "year": 2012,
+   "extent": 7.3
+  },
+  {
+   "year": 2014,
+   "extent": 8
+  },
+  {
+   "year": 2015,
+   "extent": 8.2
+  },
+  {
+   "year": 2016,
+   "extent": 8.8
+  },
+  {
+   "year": 2017,
+   "extent": 9.3
+  },
+  {
+   "year": 2018,
+   "extent": 9.7
+  },
+  {
+   "year": 2019,
+   "extent": 10.1
+  },
+  {
+   "year": 2020,
+   "extent": 13.8
+  },
+  {
+   "year": 2021,
+   "extent": 11.1
+  },
+  {
+   "year": 2022,
+   "extent": 11.5
+  },
+  {
+   "year": 2023,
+   "extent": 11.8
+  },
+  {
+   "year": 2024,
+   "extent": 12.7
+  }
+ ]
+]

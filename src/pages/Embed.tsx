@@ -33,7 +33,7 @@ export function Embed() {
     if (!meta || !st || !el.current) return;
     let dead = false, stop = () => {};
     loadChart(meta.id).then((m) => { if (dead || !m || !el.current) return;
-      stop = mount(el.current, m.render, { meta, data: st.data ?? m.data, source: st.source === undefined ? meta.source : st.source, addons: st.addons ?? undefined }); });
+      stop = mount(el.current, m.render, { meta: st.data ? { ...meta, hints: {} } : meta, data: st.data ?? m.data, /* your rows: no example words */ source: st.source === undefined ? meta.source : st.source, addons: st.addons ?? undefined }); });
     return () => { dead = true; stop(); };
   }, [meta, st?.data, st?.source, JSON.stringify(st?.addons), st?.theme, st?.tone, st?.paper, st?.nonce]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!meta) return <p className="wrap">No chart "{id}".</p>;

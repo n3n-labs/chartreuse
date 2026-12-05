@@ -1,0 +1,157 @@
+{
+ "airports": {
+  "New York–JFK": [
+   -73.78,
+   40.64
+  ],
+  "Los Angeles–LAX": [
+   -118.41,
+   33.94
+  ],
+  "Chicago–O'Hare": [
+   -87.9,
+   41.98
+  ],
+  "Atlanta": [
+   -84.43,
+   33.64
+  ],
+  "Miami": [
+   -80.29,
+   25.79
+  ],
+  "San Francisco": [
+   -122.38,
+   37.62
+  ],
+  "Toronto–Pearson": [
+   -79.63,
+   43.68
+  ],
+  "Mexico City": [
+   -99.07,
+   19.44
+  ],
+  "Cancún": [
+   -86.88,
+   21.04
+  ],
+  "London–Heathrow": [
+   -0.45,
+   51.47
+  ],
+  "Paris–CDG": [
+   2.55,
+   49.01
+  ],
+  "Madrid": [
+   -3.57,
+   40.47
+  ],
+  "Bogotá": [
+   -74.15,
+   4.7
+  ],
+  "São Paulo–Guarulhos": [
+   -46.47,
+   -23.43
+  ],
+  "Rio de Janeiro": [
+   -43.25,
+   -22.81
+  ]
+ },
+ "routes": [
+  {
+   "kind": "domestic",
+   "rank": 1,
+   "a": "São Paulo–Guarulhos",
+   "b": "Rio de Janeiro",
+   "seats": 4600000
+  },
+  {
+   "kind": "transatlantic",
+   "rank": 1,
+   "a": "London–Heathrow",
+   "b": "New York–JFK",
+   "seats": 4000000
+  },
+  {
+   "kind": "domestic",
+   "rank": 2,
+   "a": "New York–JFK",
+   "b": "Los Angeles–LAX",
+   "seats": 3900000
+  },
+  {
+   "kind": "domestic",
+   "rank": 3,
+   "a": "Los Angeles–LAX",
+   "b": "San Francisco",
+   "seats": 3500000
+  },
+  {
+   "kind": "domestic",
+   "rank": 4,
+   "a": "Chicago–O'Hare",
+   "b": "New York–JFK",
+   "seats": 2700000
+  },
+  {
+   "kind": "transatlantic",
+   "rank": 2,
+   "a": "Paris–CDG",
+   "b": "New York–JFK",
+   "seats": 2300000
+  },
+  {
+   "kind": "domestic",
+   "rank": 5,
+   "a": "Atlanta",
+   "b": "Miami",
+   "seats": 2100000
+  },
+  {
+   "kind": "within the Americas",
+   "rank": 1,
+   "a": "Mexico City",
+   "b": "Los Angeles–LAX",
+   "seats": 1800000
+  },
+  {
+   "kind": "within the Americas",
+   "rank": 2,
+   "a": "Toronto–Pearson",
+   "b": "New York–JFK",
+   "seats": 1600000
+  },
+  {
+   "kind": "within the Americas",
+   "rank": 3,
+   "a": "Miami",
+   "b": "Bogotá",
+   "seats": 1400000
+  },
+  {
+   "kind": "transatlantic",
+   "rank": 3,
+   "a": "Madrid",
+   "b": "Bogotá",
+   "seats": 1300000
+  },
+  {
+   "kind": "within the Americas",
+   "rank": 4,
+   "a": "Cancún",
+   "b": "Chicago–O'Hare",
+   "seats": 1100000
+  },
+  {
+   "kind": "transatlantic",
+   "rank": 4,
+   "a": "Madrid",
+   "b": "São Paulo–Guarulhos",
+   "seats": 900000
+  }
+ ]
+}

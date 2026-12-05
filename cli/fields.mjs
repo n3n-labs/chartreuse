@@ -18,7 +18,9 @@ function objectsAt(root, level) {
   let cur = Array.isArray(root) ? root.filter(isObj) : isObj(root) ? [root] : [];
   if (!level) return cur;
   for (const seg of level.split(".")) { const list = seg.endsWith("[]"), k = list ? seg.slice(0, -2) : seg;
-    cur = cur.flatMap((o) => { const v = o[k]; return list ? (Array.isArray(v) ? v.filter(isObj) : []) : isObj(v) ? [v] : []; }); }
+    // "*[]": the rows under every series key ({Japan: [...], Nigeria: [...]}: one level for all of them)
+    cur = k === "*" ? cur.flatMap((o) => Object.values(o).flatMap((v) => (Array.isArray(v) ? v.filter(isObj) : [])))
+      : cur.flatMap((o) => { const v = o[k]; return list ? (Array.isArray(v) ? v.filter(isObj) : []) : isObj(v) ? [v] : []; }); }
   return cur;
 }
 // a key's kind across objects (first value that isn't null), with year/date refinements
@@ -58,7 +60,7 @@ export function adaptKeys(data, example, meta, explicit = []) {
   const levels = [""], seen = new Set([""]);
   for (let i = 0; i < levels.length && i < 40; i++) {
     const L = levels[i], objs = objectsAt(example, L);
-    for (const k of keysOf(objs)) { const p = profile(objs, k), next = p.kind === "rows" ? `${L ? L + "." : ""}${k}[]` : p.kind === "object" && !series.has(L ? `${L}.${k}` : k) ? `${L ? L + "." : ""}${k}` : null;
+    for (const k of keysOf(objs)) { const p = profile(objs, k), sk = series.has(L ? `${L}.${k}` : k), next = p.kind === "rows" ? `${L ? L + "." : ""}${sk ? "*" : k}[]` : p.kind === "object" && !series.has(L ? `${L}.${k}` : k) ? `${L ? L + "." : ""}${k}` : null;
       if (next && !seen.has(next)) { seen.add(next); levels.push(next); } }
   }
   for (const L of levels) {
@@ -87,13 +89,12 @@ export function adaptKeys(data, example, meta, explicit = []) {
         let hits = mineOf.filter((m) => norm(m).includes(norm(k)) || norm(k).includes(norm(m))).sort((a, b) => close(a) - close(b));
         if (hits.length > 1 && close(hits[0]) < close(hits[1])) hits = [hits[0]];
         if (hits.length === 1) { map.set(k, hits[0]); used.add(hits[0]); mineOf = mineOf.filter((m) => m !== hits[0]); reqL = reqL.filter((x) => x !== k); optL = optL.filter((x) => x !== k); } }
-      const ask = (ks, of) => problems.push(`${ks.map((k) => `"${path(k)}"`).join(", ")}: which ${ks.length > 1 ? "is which " : ""}of your ${tag === "rows" ? "lists of rows" : tag.replace("list:", "lists of ")} keys ${of.map((k) => `"${k}"`).join(", ")}? Pass --field ${path(ks[0])}=<your key>${ks.length > 1 ? " for each" : ""}`);
-      const all = [...reqL, ...optL];
-      if (mineOf.length === all.length && all.length) { if (all.length === 1) { map.set(all[0], mineOf[0]); used.add(mineOf[0]); } else ask(all, mineOf); }
-      else if (mineOf.length === reqL.length && reqL.length) { if (reqL.length === 1) { map.set(reqL[0], mineOf[0]); used.add(mineOf[0]); } else ask(reqL, mineOf); }
+      const ask = (ks, of) => problems.push((`${ks.map((k) => `"${path(k)}"`).join(", ")}: which ${ks.length > 1 ? "is which " : ""}of your ${tag === "rows" ? "lists of rows" : tag.replace("list:", "lists of ")} keys ${of.map((k) => `"${k}"`).join(", ")}? Pass --field ${path(ks[0])}=<your key>${ks.length > 1 ? " for each" : ""}`).replace(/\*\[\]\./g, "")); // rows under series keys: name the key alone
+      // optional keys pair only by name (above): an extra column of yours must never land in one and vanish
+      if (mineOf.length === reqL.length && reqL.length) { if (reqL.length === 1) { map.set(reqL[0], mineOf[0]); used.add(mineOf[0]); } else ask(reqL, mineOf); }
       else if (reqL.length && mineOf.length > reqL.length) ask(reqL, mineOf);
     }
-    for (const [c, y] of map) if (c !== y) { for (const o of objs) if (y in o) { o[c] = o[y]; delete o[y]; } renamed.push(`${L ? L + "." : ""}${y} → ${c}`); }
+    for (const [c, y] of map) if (c !== y) { for (const o of objs) if (y in o) { o[c] = o[y]; delete o[y]; } renamed.push(`${L ? L.replace(/^\*\[\]$/, "each group's rows") + "." : ""}${y} → ${c}`); }
   }
   return { data: out, renamed, problems };
 }

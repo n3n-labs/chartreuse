@@ -10,10 +10,11 @@
   "useWhen": ["two or three values per item on the same scale", "the axis need not start at zero", "10 to 30 rows that should stay quiet and precise"],
   "avoidWhen": ["the values are amounts that should start at zero (use bars)", "more than three values per row", "the change over time matters more than the gap (use a dumbbell)"],
   "fields": [
-    { "name": "country", "type": "category", "description": "the row" },
-    { "name": "women", "type": "number", "description": "life expectancy at birth for women, years", "unit": "years", "format": "decimal" },
-    { "name": "men", "type": "number", "description": "life expectancy at birth for men, years", "unit": "years", "format": "decimal" }
+    { "name": "country", "type": "category", "description": "the row (a country in the example)" },
+    { "name": "women", "type": "number", "description": "the first value, drawn in the first ink; the gap is it minus the second (women's life expectancy at birth in the example, years); its name is hints.sides[0]", "unit": "years", "format": "decimal" },
+    { "name": "men", "type": "number", "description": "the second value (men's life expectancy at birth in the example, years); its name is hints.sides[1]", "unit": "years", "format": "decimal" }
   ],
+  "hints": { "sides": ["women", "men"] },
   "interactive": ["sort"],
   "interactions": ["hover or tap a row to read both values and the gap", "the sort buttons reorder the rows"],
   "motion": "The two dots in each row start together and part to their values, so the gap opens up as you watch.",

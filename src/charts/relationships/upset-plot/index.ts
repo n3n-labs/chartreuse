@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillRow } from "../../../lib/kit";
+import { bind, dur, num, fillRow, hint, clip } from "../../../lib/kit";
 
 type Data = { total: number; sets: { name: string; size: number }[]; combos: { sets: string[]; count: number }[] };
 
@@ -8,16 +8,17 @@ const render: ChartRender = (ctx) => {
   const D = ctx.data as Data;
   // counts read in the total's unit ("planets" in the example), the sets are named generically
   const f = num(ctx, "total"), what = f.word || "items";
-  // keep the six biggest methods; fold the rest into "Other methods"
-  const keep = D.sets.slice(0, 6).map((s) => s.name), OTHER = "Other methods";
-  const setNames = [...keep, OTHER];
+  // keep the six biggest sets; fold the rest into one row named by hints.other ("Other methods" in the example), drawn only when something was folded
+  const keep = D.sets.slice().sort((a, b) => b.size - a.size).slice(0, 6).map((s) => s.name), OTHER = hint<string>(ctx, "other") ?? "Other";
+  const folded = D.combos.some((c) => c.sets.some((x) => !keep.includes(x)));
+  const setNames = folded ? [...keep, OTHER] : keep;
   const merged = new Map<string, { sets: string[]; count: number }>();
   for (const c of D.combos) {
     const s = [...new Set(c.sets.map((x) => (keep.includes(x) ? x : OTHER)))].sort((a, b) => setNames.indexOf(a) - setNames.indexOf(b));
     if (!s.length) continue; // planets with no detection flag set
     const k = s.join("|"), m = merged.get(k) || { sets: s, count: 0 }; m.count += c.count; merged.set(k, m);
   }
-  const combos = [...merged.values()].sort((a, b) => b.count - a.count).slice(0, 12);
+  const combos = [...merged.values()].sort((a, b) => b.count - a.count).slice(0, 12), top0 = combos[0]?.count || 1;
   const sizes = setNames.map((n) => d3.sum([...merged.values()].filter((c) => c.sets.includes(n)), (c) => c.count));
   const multi0 = (c: { sets: string[] }) => c.sets.length > 1, nMulti0 = d3.sum([...merged.values()].filter(multi0), (c) => c.count);
   const info0 = (c: { sets: string[]; count: number }) => ({ label: c.sets.join(" + "), value: f(c.count), note: c.sets.length > 1 ? `in ${c.sets.length} sets at once` : "in this set alone" });
@@ -28,10 +29,10 @@ const render: ChartRender = (ctx) => {
     g.append("text").attr("class", "big").attr("x", 0).attr("y", 26).style("font-size", "28px").text(f.short(nMulti0));
     g.append("text").attr("x", 0).attr("y", 46).style("font-size", "11px").text(`${what} in`);
     g.append("text").attr("x", 0).attr("y", 60).style("font-size", "11px").style("fill", ctx.ink(0)).style("font-weight", 600).text("two or more sets");
-    const hd = g.append("g").selectAll("text").data(setNames).join("text").attr("class", "lab").attr("transform", (_s, k) => `translate(${cx(k) + 4},${top - 8}) rotate(-90)`).style("font-size", "11px").text((s) => s);
+    const hd = g.append("g").selectAll("text").data(setNames).join("text").attr("class", "lab").attr("transform", (_s, k) => `translate(${cx(k) + 4},${top - 8}) rotate(-90)`).style("font-size", "11px").text((s) => clip(s, 18));
     bind(ctx, hd, (s) => ({ label: s, value: f(sizes[setNames.indexOf(s)]), note: `of ${f(D.total)} in all` }), (s) => setNames.indexOf(s));
     g.append("text").attr("x", bx).attr("y", top - 8).style("font-size", "11px").text(`${what} in exactly this mix`);
-    const x = d3.scaleLinear().domain([0, combos[0].count]).range([0, W - bx - 44]);
+    const x = d3.scaleLinear().domain([0, top0]).range([0, W - bx - 44]);
     g.append("g").selectAll("rect").data(combos).join("rect").attr("x", 2).attr("width", W - 4).attr("y", (_c, i) => ry(i) - rh / 2 + 1).attr("height", rh - 2).attr("rx", 4).style("fill", (_c, i) => (i % 2 ? "none" : "var(--hl)"));
     const row = g.append("g").selectAll("g").data(combos).join("g").attr("transform", (_c, i) => `translate(0,${ry(i)})`);
     row.append("line").attr("x1", (c) => cx(setNames.indexOf(c.sets[0]))).attr("x2", (c) => cx(setNames.indexOf(c.sets[c.sets.length - 1]))).style("stroke", ctx.ink(0)).attr("stroke-width", 3);
@@ -44,7 +45,7 @@ const render: ChartRender = (ctx) => {
   }
   const W = 600, L = 196, T = 44, BH = 190, R = 22, H = T + BH + 14 + setNames.length * R + 16, g = ctx.svg(W, H);
   const cw = (W - L - 6) / combos.length, cx = (i: number) => L + i * cw + cw / 2;
-  const y = d3.scaleLinear().domain([0, combos[0].count]).nice().range([T + BH, T]);
+  const y = d3.scaleLinear().domain([0, top0]).nice().range([T + BH, T]);
   const my = (k: number) => T + BH + 14 + k * R + R / 2;
   // intersection bars
   g.append("g").selectAll("line").data(y.ticks(4)).join("line").attr("x1", L).attr("x2", W - 6).attr("y1", (v) => y(v)).attr("y2", (v) => y(v)).style("stroke", "var(--grid)");
@@ -66,7 +67,7 @@ const render: ChartRender = (ctx) => {
   const sx = d3.scaleLinear().domain([0, d3.max(sizes)!]).range([0, 64]);
   const setRow = g.append("g").selectAll("g").data(setNames).join("g").attr("transform", (_s, k) => `translate(0,${my(k)})`);
   setRow.append("rect").attr("x", (_s, k) => 66 - sx(sizes[k])).attr("width", (_s, k) => sx(sizes[k])).attr("y", -6).attr("height", 12).attr("rx", 2).style("fill", ctx.ink(2)).style("opacity", 0.75);
-  setRow.append("text").attr("class", "lab").attr("x", 74).attr("y", 4).style("font-size", "11.5px").text((s) => s);
+  setRow.append("text").attr("class", "lab").attr("x", 74).attr("y", 4).style("font-size", "11.5px").text((s) => clip(s, 18));
   setRow.append("text").attr("class", "v").attr("x", 62 - 0).attr("y", 4).attr("text-anchor", "end").style("font-size", "9.5px").style("fill", "var(--fg)").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3)
     .text((_s, k) => f.short(sizes[k]));
   g.append("text").attr("x", 66).attr("y", my(0) - R / 2 - 6).attr("text-anchor", "end").style("font-size", "10px").text("all in each set");

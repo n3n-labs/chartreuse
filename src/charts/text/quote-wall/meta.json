@@ -10,14 +10,16 @@
   "useWhen": ["the words themselves are the data (quotes, reviews, survey answers)", "5 to 20 short texts, each with one number and one category", "a playful page that invites reading"],
   "avoidWhen": ["exact comparison of the numbers (use bars)", "dozens of quotes (use a searchable table)", "quotes longer than two or three sentences"],
   "fields": [
-    { "name": "id", "type": "id", "description": "Project Gutenberg eBook number" },
-    { "name": "title", "type": "text", "description": "the book" },
-    { "name": "author", "type": "text", "description": "the author, surname first" },
-    { "name": "authorBorn", "type": "year", "description": "the author's birth year, sets the colour" },
+    { "name": "id", "type": "id", "description": "an id for each text" },
+    { "name": "title", "type": "text", "description": "where the text is from (book, product, respondent)" },
+    { "name": "author", "type": "text", "description": "who wrote or said it (\"Surname, First\" is shown as First Surname)" },
+    { "name": "authorBorn", "type": "year", "description": "a year that sets the colour era (hints.eras when all fall inside the data, else about three even steps) when there is no group" },
     { "name": "downloads", "type": "number", "description": "downloads in the last 30 days, sets the type size", "unit": "downloads", "format": "count" },
-    { "name": "line", "type": "text", "description": "the novel's first sentence, from its text (long ones cut with …)" }
+    { "name": "line", "type": "text", "description": "the quote itself (long ones cut with …)" },
+    { "name": "group", "type": "category", "description": "optional colour group, in the data's order (up to six; the rest are 'other')", "optional": true }
   ],
-  "interactions": ["hover or tap a card for the book and its downloads", "click a card to hear its line read aloud"],
+  "hints": { "eras": [1800, 1850], "eraWord": "Author born", "topWord": "most downloaded" },
+  "interactions": ["hover or tap a card for its source and value", "click a card to hear its line read aloud"],
   "motion": "Cards rise and fade in one by one, most downloaded first.",
   "sound": "The lines are read aloud on click and while playing. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "most downloaded", "in": "title"}],
