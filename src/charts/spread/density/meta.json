@@ -20,7 +20,7 @@
   "interactions": ["drag the marker, or click the chart, to read the share of countries below any age", "hover a curve for its median and range"],
   "motion": "The 2023 curve slides out of the 1950 shape to its own place, carrying the marker with it.",
   "sound": "A settle when the marker reaches the last year. Quiet while it draws, between steps and while you drag the slider; mute it from its card.",
-  "annotations": [{"type": "callout", "at": "2023", "text": "{label}: {value}"}, {"type": "underline", "words": "75 in 2023", "in": "title"}],
+  "annotations": [{"type": "underline", "words": "75 in 2023", "in": "title"}],
   "tags": ["distribution", "KDE", "smooth", "life expectancy", "health", "threshold", "slider"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Life expectancy", "publisher": "Our World in Data (UN World Population Prospects; Human Mortality Database; Zijdeman et al.)", "url": "https://ourworldindata.org/grapher/life-expectancy", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

@@ -17,7 +17,7 @@
   "interactions": ["hover or tap a dot to read that year's three biggest sources and how much the mix moved", "Play walks a ring along the curve year by year"],
   "motion": "The curve draws itself through time, with each year's dot appearing as the line reaches it, then arrows show the direction.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
-  "annotations": [{"type": "callout", "at": "2022", "text": "{label}: {value}"}, {"type": "underline", "words": "looped back", "in": "title"}],
+  "annotations": [{"type": "underline", "words": "looped back", "in": "title"}],
   "tags": ["time curve", "trajectory", "state space", "MDS", "energy", "electricity", "Germany"],
   "mobile": "desktop", "mobileNote": "3 labels are cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Share of electricity production by source", "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)", "url": "https://ourworldindata.org/grapher/share-elec-by-source", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

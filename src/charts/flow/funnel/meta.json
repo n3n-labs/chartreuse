@@ -22,7 +22,7 @@
   "interactions": ["hover or tap a stage to read its count", "hover a planet to read its size, sunlight and year", "Play walks down the stages"],
   "motion": "The stages pour in one under the other, each narrower than the last; the ten survivors pop out at the bottom.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
-  "annotations": [{"type": "callout", "at": "Earth-sized and temperate", "text": "{label}: {value}"}, {"type": "underline", "words": "ten are Earth-sized", "in": "title"}],
+  "annotations": [{"type": "underline", "words": "ten are Earth-sized", "in": "title", "style": "underline"}],
   "tags": ["drop-off", "conversion", "pipeline", "stages", "space", "exoplanets", "Kepler"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Kepler Objects of Interest, cumulative table", "publisher": "NASA Exoplanet Archive (NASA Exoplanet Science Institute, Caltech/IPAC)", "url": "https://exoplanetarchive.ipac.caltech.edu/docs/data.html", "license": "Public domain (NASA); acknowledgement requested", "retrieved": "2026-12-01" },

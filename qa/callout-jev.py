@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Jev checks every callout: renders each chart that has a callout (meta.annotations, docs/addons.md) at 1080x1920 and
 1920x1080, then asks, per view, whether the note is tied to one data mark you can tell (beside it, an arrow's tip on it, or
-a matching ring on it) and whether it stays clear of the chart's text and marks. One request per chart; yes/no "noul" answers (0-1, higher = yes). Writes
-qa/callout-jev.json; prints the charts under the bar and the cost. Exit 1 when any answer is under PASS.
+a matching ring on it) and whether it stays clear of the chart's text and marks. One request per chart; yes/no "noul" answers (0-1, higher = yes). Merges into
+qa/callout-jev.json (named charts without a callout are skipped); prints the charts under the bar and the cost. Exit 1 when any answer is under PASS.
 
   cd ~/Neha/Content && infisical run --env=dev --silent -- python3 ~/Neha/Devpod/chartreuse/qa/callout-jev.py [ids...] [--no-render]
 --no-render reuses the PNGs in qa/shots/callouts/ (they are rendered when missing).
@@ -78,14 +78,19 @@ def check(cid):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    ids = args or charts_with_callouts(); OUT.mkdir(parents=True, exist_ok=True)
+    have = charts_with_callouts(); skipped = [i for i in args if i not in have]
+    if skipped: print("no callout, skipped: " + " ".join(skipped))
+    ids = [i for i in args if i in have] if args else have; OUT.mkdir(parents=True, exist_ok=True)
     if "--no-render" not in sys.argv or any(not (OUT / f"{i}-portrait.png").exists() for i in ids):
         proj = project(); print(f"rendering {len(ids)} charts…")
         with cf.ThreadPoolExecutor(4) as ex: list(ex.map(lambda i: render(i, proj), ids))
     results, tokens = {}, 0
     with cf.ThreadPoolExecutor(6) as ex:
         for cid, answers, t in ex.map(check, ids): results[cid] = answers; tokens += t
-    REPORT.write_text(json.dumps({"pass": PASS, "charts": results}, indent=1) + "\n")
+    # merge into the report: a run on a few charts keeps the others' scores, and charts that lost their callout drop out
+    old = json.loads(REPORT.read_text()).get("charts", {}) if REPORT.exists() else {}
+    merged = {c: a for c, a in {**old, **results}.items() if c in have}
+    REPORT.write_text(json.dumps({"pass": PASS, "charts": dict(sorted(merged.items()))}, indent=1) + "\n")
     low = {c: {k: v for k, v in a.items() if v < PASS} for c, a in results.items()}; low = {c: a for c, a in low.items() if a}
     for c, a in sorted(low.items()): print(f"✗ {c}: " + ", ".join(f"{k} {v:.2f}" for k, v in a.items()))
     print(f"{len(results) - len(low)}/{len(results)} charts: every note is tied to its mark and clear · {tokens} input tokens · ${tokens * USD_PER_TOKEN:.4f}")

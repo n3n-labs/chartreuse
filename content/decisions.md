@@ -8,6 +8,7 @@
 | 2026-12-05 | Title emphasis: ink (the finding's mark colour, pastel) on multicoloured charts, underline on one-colour ones | colour should tie the words to a mark; on one-colour charts it ties to nothing | Underline everywhere; ink everywhere |
 | 2026-12-05 | Retire /themes; the theme gallery and brand builder live in the Studio | one place to style a chart | A separate Themes page |
 | 2026-12-05 | An add-chart skill plus a grader for any agent adding a chart | correctness is checkable; taste gets a written quality bar | Rules in AGENTS.md only |
+| 2026-12-05 | A callout only where it names the proving mark and the drawing does not already | redundant notes were most of the clutter | Keeping callouts and restyling them |
 | 2026-12-03 | Play steps only where the story unfolds in time or stages | hover already reads items; steps were tours | Steps on every chart |
 | 2026-12-03 | One sound budget: silent steps, at most ~3 sounds/s, quiet while drawing, per-chart mute | sound must support, never startle | Sound per step; per-chart rules |
 | 2026-12-03 | Annotations are data (meta.annotations), not code | agents and the Studio can set them | Hand-drawn notes in each chart |

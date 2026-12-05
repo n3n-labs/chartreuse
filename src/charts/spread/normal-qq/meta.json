@@ -73,7 +73,7 @@
     {
       "type": "callout",
       "at": "Sangay, Philippines",
-      "text": "{label}: {value} down, far below the rest"
+      "text": "{label}: {value} down"
     },
     {
       "type": "underline",

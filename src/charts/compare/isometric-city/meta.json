@@ -17,7 +17,7 @@
   "interactions": ["hover or tap a tower to read its emissions"],
   "motion": "The towers rise out of the street grid one after another, back row first, and the tallest roofs get their numbers last.",
   "sound": "Soft pops on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card.",
-  "annotations": [{"type": "callout", "at": "China", "text": "{label}: {value}"}, {"type": "underline", "words": "taller", "in": "title"}],
+  "annotations": [{"type": "underline", "words": "taller", "in": "title"}],
   "tags": ["isometric", "city", "skyline", "3d", "buildings", "climate", "co2", "emissions"],
   "hints": { "floor": 250000000, "groups": "China=Asia; India=Asia; Japan=Asia; Iran=Asia; Indonesia=Asia; Saudi Arabia=Asia; South Korea=Asia; Turkey=Asia; United States=North America; Canada=North America; Mexico=North America; Russia=Europe; Germany=Europe; Brazil=South America; South Africa=Africa; Australia=Oceania" },
   "mobile": "desktop", "mobileNote": "3 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

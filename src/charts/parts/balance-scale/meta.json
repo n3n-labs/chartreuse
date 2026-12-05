@@ -18,7 +18,7 @@
   "interactions": ["choose a place with the buttons", "tap a year on the lines to weigh it", "Play steps through the years", "hover a pan for its share"],
   "motion": "The beam swings to its tilt with a springy overshoot whenever the year or place changes, the way a real scale settles.",
   "sound": "A chime on a new place. Quiet while it draws and between steps; mute it from its card.",
-  "annotations": [{"type": "callout", "at": "World, 2025", "text": "2025: {value}"}, {"type": "underline", "words": "outweigh", "in": "title"}],
+  "annotations": [{"type": "underline", "words": "outweigh", "in": "title"}],
   "hints": { "sides": ["fossil", "lowCarbon"], "names": { "fossil": "Fossil fuels", "lowCarbon": "Low-carbon" }, "notes": { "fossil": "coal, gas and oil", "lowCarbon": "renewables and nuclear" } },
   "tags": ["two parts", "balance", "tipping point", "energy", "electricity", "climate", "renewables"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

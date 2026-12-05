@@ -2,6 +2,13 @@
 
 Newest first. Backfilled on 2026-12-02 from the build sessions of 2026-11-30 to 2026-12-02, and on 2026-12-05 for 2–3 December from commits and dated quotes (skill: content-log). 4 December: no Chartreuse work.
 
+## 2026-12-05 · Callouts 80 → 28, and the code that draws the rest
+What happened: six agents went chart by chart through the callouts Jev flagged and asked one question: does this note name the mark that proves the title, where the drawing doesn't already? Most didn't (a direct label, a highlighted mark, a big number already said it), so 52 were removed and a handful re-pinned (ring, arrow, a shorter note). Removing a callout moved some titles' ink to the wrong mark (Japan's pink on a World line), so those were pinned back. The agents' reports found a dozen problems in the shared callout code, fixed together: a ring now outlines the mark's own shape (a donut slice, Texas, a negative bar at its real end) instead of a circle at a guessed point; the caption's line is reserved when the chart mounts so it never prints over the source; a callout that finds no mark says so instead of vanishing; a mark still fading in is retried; a pinned label tries further out before it gives up.
+Bug: in portrait videos the caption landed on the source line because add-ons draw a microtask after the frame is measured. Fix: reserve the line synchronously in mount.
+Numbers: callouts 80 → 28 · Jev 8/81 (first run) → 12/28, every remaining fail between 0.25 and 0.49 (noise band) · 202 portrait renders, 0 failures · about 1¢ a Jev run.
+Learnings: Jev's "clear" score flips run to run on the same render (0.63, 0.34, 0.42, 0.39); the next step is measuring overlap and arrow landing in the page and keeping Jev for meaning, on crops.
+Angles: "We put a callout on 80 charts. Six agents took 52 away."
+
 ## 2026-12-05 · Jev as the eye on 162 renders, and what it taught us
 What happened: a Jev check (qa/callout-jev.py) rendered all 81 charts with callouts in portrait and landscape and asked two yes/no questions per view. First run: 8/81 passed; it found arrows pointing at empty space (scatter), at a value pill (dumbbell), mid-line (slope-chart). After fixes to the shared code: 25/81; then six agents decided chart by chart (keep, restyle, or remove). About $0.03 a run.
 Learnings: Jev is a filter, not a verdict (scores near 0.5 flip; it called a label right beside Tonga "not tied"). Compound questions are noisy; the storyboard app's pattern of atomic claims asked as "is this contradicted?" on one still is sharper. Next: send crops around the note, measure "does the arrow land" in the page (exact, free), calibrate thresholds on known good/bad renders.

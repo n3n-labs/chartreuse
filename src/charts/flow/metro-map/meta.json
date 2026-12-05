@@ -21,7 +21,7 @@
   "interactions": ["hover or tap a line to read a team's whole journey", "hover or tap a station to read the match", "Play steps through the matches in date order"],
   "motion": "The lines are laid like track from the first round to the final, and the stations appear round by round.",
   "sound": "A soft pop on hover, pitched by team. Quiet while it draws and between steps; mute it from its card.",
-  "annotations": [{"type": "callout", "at": "Argentina", "text": "{label}: {value}"}, {"type": "underline", "words": "longest line", "in": "title"}],
+  "annotations": [{"type": "underline", "words": "longest line", "in": "title"}],
   "tags": ["metro map", "subway map", "transit", "bracket", "tournament", "stages", "football", "sport", "playful"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "World Cup 2022 (worldcup.json)", "publisher": "openfootball (football.db)", "url": "https://github.com/openfootball/worldcup.json", "license": "CC0 1.0 (public domain)", "retrieved": "2026-12-01" },

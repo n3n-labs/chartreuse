@@ -8,12 +8,13 @@
 | 2026-12-05 | Time for a fresh agent to add a chart from the skill | 9 minutes, 0 fails | normal-qq, chart 202 |
 | 2026-12-05 | Jev callout check, charts passing | 8 → 25 of 81 (then chart-by-chart fixes) | about $0.03 a run |
 | 2026-12-05 | Renamed-key datasets the CLI maps back exactly | 199 of 201 | opaque names in a new order: it asks instead of guessing |
-| 2026-12-05 | Charts with a callout after the review | 80 → about 30 | three styles; removed where the drawing already shows the finding |
+| 2026-12-05 | Charts with a callout after the review | 80 → 28 | three styles; removed where the drawing already shows the finding |
 | 2026-12-03 | Charts that kept Play steps | 45 of 195 (150 removed) | reasons in docs/steps.md |
 | 2026-12-03 | Interactive charts | 39 | slider, guess, drag, zoom, sort, roll… |
 | 2026-12-03 | Sound cap | ~3 sounds/s (320 ms) | steps silent; quiet while drawing up to 2.5 s |
 | 2026-12-03 | Default title underlines / callouts | 189 / 80 | first version of add-ons |
 | 2026-12-03 | Auto video length | 8–15 s | from Play steps; Faster 1–3x |
+| 2026-12-05 | Jev callout check after the review and code fixes | 12 of 28 pass; all 16 fails score 0.25–0.49 | same render scored 0.63/0.34/0.42/0.39 across runs |
 | 2026-12-01 | Charts built in the first parallel build | 200 | 10 agents, about 68 minutes, about 3.4M subagent tokens |
 | 2026-12-01 | Jev QA cost for the first full screenshot check | about $0.08 | Jev, TypeSafe System One, $0.042 per 1M input tokens |
 | 2026-12-01 | Search answers the agent test found wrong | 4 of 5 | fixed; now a regression test |

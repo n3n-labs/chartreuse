@@ -17,7 +17,7 @@
   "interactions": ["hover or tap a line to read the year's average, its seasonal swing and its rise on the year before"],
   "motion": "The ridges rise into place one year at a time from 1959, like the record building up.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
-  "annotations": [{"type": "callout", "at": "2025", "text": "{label}: {value}"}, {"type": "underline", "words": "starts higher", "in": "title"}],
+  "annotations": [{"type": "underline", "words": "starts higher", "in": "title"}],
   "tags": ["ridgeline", "joy plot", "data art", "CO2", "climate", "seasonal cycle", "Keeling curve"],
   "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Mauna Loa CO₂ monthly mean data", "publisher": "NOAA Global Monitoring Laboratory (Scripps Institution of Oceanography before 1974)", "url": "https://gml.noaa.gov/ccgg/trends/data.html", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },

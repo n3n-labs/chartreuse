@@ -330,6 +330,10 @@ window.__crStart = () => {
   // charts scale with their width (viewBox svg, aspect-ratio canvas): narrow the chart until it fits the height left
   const full = viz.clientWidth; let k = 1;
   for (let i = 0; i < 4 && viz.scrollHeight > avail + 1; i++) { k *= avail / viz.scrollHeight; viz.style.width = Math.floor(full * k) + "px"; }
+  // the source line sits over the frame's bottom padding; one that wraps to more lines rises into the drawing's space: keep
+  // the drawing (and a callout's caption under it) above it
+  const cite = el.querySelector(".cr-cite"), over = () => cite && !cite.hidden && !window.__crSide ? viz.getBoundingClientRect().bottom - (cite.getBoundingClientRect().top - 6) : 0;
+  for (let i = 0; i < 4 && over() > 1; i++) { const hgt = viz.getBoundingClientRect().height; k *= Math.max(0.5, (hgt - over()) / hgt); viz.style.width = Math.floor(full * k) + "px"; }
   // HTML text in the drawing only grows taller when narrowed: if narrowing didn't fit it, scale it down whole instead
   if (viz.scrollHeight > avail + 1) { viz.style.width = ""; k = Math.max(0.45, avail / viz.scrollHeight); viz.style.zoom = String(k); }
   return { steps: +(el.dataset.steps || 0), scale: k, err: el.querySelector(".cr-err")?.textContent || "" };
@@ -539,6 +543,8 @@ export async function render(argv) {
     const real = errors.filter((e) => !/fonts\.g|net::ERR/.test(e));
     if (real.length) console.error(`page errors:\n  ${real.slice(0, 5).join("\n  ")}`);
     if (shown.length) console.error(`on screen: ${shown.map((t) => JSON.stringify(t)).join(", ")}`);
+    const lost = await page.evaluate(() => document.querySelector("[data-cr-callout-missing]")?.getAttribute("data-cr-callout-missing") ?? null);
+    if (lost != null) console.error(`note: the callout at "${lost}" found no drawn mark (or one too small or too big to point at), so it isn't drawn; check its "at" against the marks' labels`);
     failed = real.length || shown.length ? `${id} drew with ${real.length ? `${real.length} page error${real.length > 1 ? "s" : ""}` : ""}${real.length && shown.length ? " and " : ""}${shown.length ? "values that didn't compute" : ""}, so ${basename(out)} is likely broken (kept for a look). Check your data against chartreuse/charts/${id}/data.json.` : null;
     const secs = (frames / fps).toFixed(1);
     console.log(`${basename(out)}  ${gif ? `${gif.w}x${gif.h}` : `${W}x${H}`}  ${gif ? `${Math.round(frames * gif.fps / fps / (gif.speedup || 1))} frames at ${gif.fps} fps, ${(frames / fps / (gif.speedup || 1)).toFixed(1)} s, loops, silent, ${(gif.bytes / 1e6).toFixed(2)} MB${gif.speedup ? ` (sped up ${gif.speedup}× to fit ${GIF_MAX / 1e6} MB)` : gif.tries > 1 ? ` (re-encoded to fit ${GIF_MAX / 1e6} MB)` : ""}` : format === "mp4" ? `${frames} frames, ${secs} s, ${snd ? `sound: ${snd.count} events (${Object.entries(snd.roles).map(([k, v]) => `${v} ${k}`).join(", ")}), ${snd.lufs == null ? "no audible sound" : `${snd.lufs.toFixed(1)} LUFS (${soundLevel}${soundVolume < 1 ? ` × ${soundVolume}` : ""}), peak ${snd.peak?.toFixed(1)} dBFS, noise floor ${snd.floor.before?.toFixed(1) ?? "-"} → ${snd.floor.after?.toFixed(1) ?? "-"} dB, typical hit ${snd.hits.before.toFixed(1)} → ${snd.hits.after?.toFixed(1) ?? "-"} dBFS${snd.tones.length ? `, ${snd.tones.length} tones notched` : ""}`}` : "silent"}` : `at ${((atMs ?? t) / 1000).toFixed(1)} s`}${source === false ? "  ·  no credit line" : `  ·  credit: ${source ?? meta.source.publisher}`}${mark ? `  ·  "Made with Chartreuse" mark (Pro renders are clean)` : ""}`);

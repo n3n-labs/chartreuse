@@ -19,7 +19,7 @@
   "interactions": ["hover or tap a square or a step to read its volume and share", "tap a step on the ladder, or a square, to zoom to it", "Play zooms down the chain from all water to rivers"],
   "motion": "Squares unfold from the corner largest first; each step zooms smoothly so the next square grows to fill the frame.",
   "sound": "A whoosh for each zoom. Quiet while it draws and between steps; mute it from its card.",
-  "annotations": [{"type": "callout", "at": "Rivers", "text": "{label}: {value}"}, {"type": "underline", "words": "0.0002%", "in": "title"}],
+  "annotations": [{"type": "underline", "words": "0.0002%", "in": "title", "style": "underline"}],
   "tags": ["nested squares", "zoom", "scale", "orders of magnitude", "part to whole", "water", "earth science", "rivers"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Where is Earth's water? (Water Science School, after Shiklomanov 1993)", "publisher": "U.S. Geological Survey", "url": "https://www.usgs.gov/special-topics/water-science-school/science/where-earths-water", "license": "Public domain (U.S. Government work)", "retrieved": "2026-12-01" },

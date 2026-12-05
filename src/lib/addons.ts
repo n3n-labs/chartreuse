@@ -32,7 +32,8 @@ export function setAnchor(el: Element, fn: AnchorFn) { reg(el).anchor = fn; }
 export function resetMarks(el: Element) { REG.delete(el); }
 
 const norm = (s: unknown) => String(s).trim().toLowerCase();
-const visible = (n: Element) => { try { const b = (n as SVGGraphicsElement).getBBox(); return b.width > 0 || b.height > 0; } catch { return false; } };
+const visible = (n: Element) => { try { const b = (n as SVGGraphicsElement).getBBox(); if (!(b.width > 0 || b.height > 0)) return false;
+  const cv = (n as any).checkVisibility; return typeof cv === "function" ? cv.call(n, { opacityProperty: true, visibilityProperty: true }) : true; } catch { return false; } };
 /** The mark for `at` in a drawing: [node, its label] or null. */
 export function findMark(viz: Element, at: string | number, data?: unknown): { node: Element; label: string; value: string } | null {
   const r = REG.get(viz); if (!r) return null;
@@ -91,7 +92,7 @@ export function markLabels(viz: Element, max = 400): { label: string; value: str
 
 // where an arrow should land on a mark, in the units of the svg it sits in: a bound group points at its main shape (a row's
 // bar, not its full-width band); a long horizontal shape at its end, anything else at its top centre
-function pointOf(node: Element): { svg: SVGSVGElement; p: Pt; box?: Box; end?: boolean } | null {
+function pointOf(node: Element): { svg: SVGSVGElement; p: Pt; box?: Box; end?: boolean; shape?: SVGGraphicsElement } | null {
   const svg = (node as SVGElement).ownerSVGElement; if (!svg) return null;
   const vw = svg.viewBox.baseVal?.width || 600;
   let el = node as SVGGraphicsElement;
@@ -123,9 +124,16 @@ function pointOf(node: Element): { svg: SVGSVGElement; p: Pt; box?: Box; end?: b
   const wide = b.width > 12 && b.width > b.height * 1.5 && el.tagName.toLowerCase() === "rect";
   const at = (x: number, y: number) => { const q = new DOMPoint(x, y).matrixTransform(m).matrixTransform(s.inverse()); return [q.x, q.y] as Pt; };
   // a long bar: its end; anything else: its centre, and its box, so the arrow can stop at the edge that faces the note
-  if (wide) return { svg, p: at(b.x + b.width, b.y + b.height / 2), end: true };
-  const c = at(b.x + b.width / 2, b.y + b.height / 2), q0 = at(b.x, b.y), q1 = at(b.x + b.width, b.y + b.height);
-  return { svg, p: c, box: { x: Math.min(q0[0], q1[0]), y: Math.min(q0[1], q1[1]), w: Math.abs(q1[0] - q0[0]), h: Math.abs(q1[1] - q0[1]) } };
+  const q0 = at(b.x, b.y), q1 = at(b.x + b.width, b.y + b.height), box = { x: Math.min(q0[0], q1[0]), y: Math.min(q0[1], q1[1]), w: Math.abs(q1[0] - q0[0]), h: Math.abs(q1[1] - q0[1]) };
+  if (wide) { const neg = !!el.closest("[data-neg]") || (el as any).__data__ && typeof (el as any).__data__ === "object" && Object.values((el as any).__data__).some((v) => typeof v === "number" && v < 0) && b.x < (el.ownerSVGElement?.viewBox.baseVal.width || 600) / 2;
+    return { svg, p: neg ? at(b.x, b.y + b.height / 2) : at(b.x + b.width, b.y + b.height / 2), end: true, box, shape: el }; } // a negative bar ends on its left
+  const tag = el.tagName.toLowerCase(), cs0 = getComputedStyle(el), clear0 = (v: string) => v === "none" || v === "transparent" || v === "rgba(0, 0, 0, 0)";
+  const invisible = (clear0(cs0.fill) || +cs0.fillOpacity === 0) && (clear0(cs0.stroke) || +cs0.strokeOpacity === 0) || +cs0.opacity === 0;
+  if (invisible) return { svg, p: at(b.x + b.width / 2, b.y + b.height / 2) };
+  if ((tag === "path" || tag === "polygon") && b.width > 8 && b.height > 8) { try { const g2 = el as unknown as SVGGeometryElement, L = g2.getTotalLength();
+    if (L > 0) { let sx = 0, sy = 0; const N = 32; for (let i = 0; i < N; i++) { const q = g2.getPointAtLength((L * i) / N); sx += q.x; sy += q.y; }
+      return { svg, p: at(sx / N, sy / N), box, shape: el }; } } catch { /* fall back to the box */ } }
+  return { svg, p: at(b.x + b.width / 2, b.y + b.height / 2), box, shape: el };
 }
 
 // ---------- drawing ----------
@@ -141,15 +149,15 @@ const overlap = (a: Box, b: Box) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) -
 /** One callout: the arrow draws itself to the point, then the note fades in beside it, where it covers the fewest marks. */
 function callout(ctx: Ctx, a: Callout, delay: number): (() => void) | null {
   const viz = ctx.el, r = REG.get(viz);
-  let svg: SVGSVGElement | null = null, p: Pt | null = null, mbox: Box | undefined, end = false;
+  let svg: SVGSVGElement | null = null, p: Pt | null = null, mbox: Box | undefined, end = false, shape: SVGGraphicsElement | undefined;
   let label = String(a.at), value = "";
   const own = r?.anchor?.(a.at); if (own) { svg = viz.querySelector("svg"); p = own; }
-  else { const m = findMark(viz, a.at, ctx.data); const t = m && pointOf(m.node); if (t) { svg = t.svg; p = t.p; mbox = t.box; end = !!t.end; label = m!.label; value = m!.value; } }
-  if (!svg || !p) return null;
+  else { const m = findMark(viz, a.at, ctx.data); const t = m && pointOf(m.node); if (t) { svg = t.svg; p = t.p; mbox = t.box; end = !!t.end; shape = t.shape; label = m!.label; value = m!.value; } }
+  if (!svg || !p) { console.warn(`chartreuse: callout at "${a.at}" found no drawn mark; nothing drawn`); viz.setAttribute("data-cr-callout-missing", String(a.at)); return null; }
   // {label} and {value} are the mark's own words (what its tooltip says), so a note can quote the data without retyping it
   const text = a.text.replace(/\{label\}/g, label).replace(/\{value\}/g, value).replace(/\s+/g, " ").trim();
   const vb = svg.viewBox.baseVal, W = vb?.width || 600, H = vb?.height || 400, X0 = vb?.x || 0, Y0 = vb?.y || 0, k = W / 600;
-  const size = Math.max(11, 14 * Math.min(1.2, k)), lines = wrap(text, W < 450 ? 20 : 26), lh = size * 1.22;
+  const size = Math.max(11, 14 * Math.min(1.2, k)), lines = wrap(text, W < 450 ? 22 : 34), lh = size * 1.22;
   const g = d3.select(svg).append("g").attr("class", "cr-n cr-addon").attr("pointer-events", "none"); markTone(g as any);
   const t = g.append("text").attr("class", "cr-n-hand").attr("x", 0).attr("y", 0).style("font-size", `${size}px`).style("font-weight", 500)
     .style("paint-order", "stroke").style("stroke", "var(--surface, var(--paper))").style("stroke-width", `${Math.max(3, size * 0.32)}px`).style("stroke-linejoin", "round"); // a halo of the card's colour, so the note reads over marks
@@ -168,7 +176,7 @@ function callout(ctx: Ctx, a: Callout, delay: number): (() => void) | null {
   // (many marks near the point); `end` (a bar's or a line's end) keeps the label on the side the mark points to
   const near0 = marks.filter((o) => Math.hypot(o.x + o.w / 2 - p![0], o.y + o.h / 2 - p![1]) < 90 * Math.max(0.8, k)).length;
   const style = a.style ?? (near0 > 24 ? "ring" : "label"); // an arrow only when asked: most marks read best with the note beside them
-  if (style !== "arrow") return tied(ctx, svg, g, t, mb, tw, th, size, p, mbox, style, texts, marks, { X0, Y0, W, H }, a, delay, text);
+  if (style !== "arrow") return tied(ctx, svg, g, t, mb, tw, th, size, p, mbox, end, shape, style, texts, marks, { X0, Y0, W, H }, a, delay, text);
   const d = 64 * Math.max(0.8, k), ring: [number, number][] = [[1, -1], [-1, -1], [1.4, -0.4], [-1.4, -0.4], [0.3, -1.4], [-0.3, -1.4], [1, 0.9], [-1, 0.9], [1.5, 0.3], [-1.5, 0.3]];
   const cands = [...ring, ...ring.map(([x, y]) => [x * 1.8, y * 1.8] as [number, number]), ...ring.map(([x, y]) => [x * 2.8, y * 2.8] as [number, number])]; // near first, further out when crowded
   let best: { box: Box; anchor: "start" | "end"; score: number; hits: number; cover: number } | null = null;
@@ -280,35 +288,53 @@ function underline(ctx: Ctx, a: Underline, delay: number, about?: string | numbe
 // the chart's text. ring: the mark ringed in the note's ink, the note in the clearest place in the drawing (top-left first),
 // led by a small matching ring so the two read as one. Neither draws an arrow.
 function tied(ctx: Ctx, svg: SVGSVGElement, g: d3.Selection<SVGGElement, unknown, null, undefined>, t: d3.Selection<SVGTextElement, unknown, null, undefined>,
-  mb: DOMRect, tw: number, th: number, size: number, p: Pt, mbox: Box | undefined, style: "label" | "ring", texts: Box[], marks: Box[], f: { X0: number; Y0: number; W: number; H: number }, a: Callout, delay: number, full: string): (() => void) | null {
+  mb: DOMRect, tw: number, th: number, size: number, p: Pt, mbox: Box | undefined, end: boolean, shape: SVGGraphicsElement | undefined, style: "label" | "ring", texts: Box[], marks: Box[], f: { X0: number; Y0: number; W: number; H: number }, a: Callout, delay: number, full: string): (() => void) | null {
   const { X0, Y0, W, H } = f, ink = a.ink != null ? colour(a.ink) : "var(--fg)";
   const inside = (b: Box) => b.x >= X0 + 2 && b.y >= Y0 + 2 && b.x + b.w <= X0 + W - 2 && b.y + b.h <= Y0 + H - 2;
   const hitsText = (b: Box) => texts.some((o) => overlap({ x: b.x - 4, y: b.y - 3, w: b.w + 8, h: b.h + 6 }, o) > 0);
   const cover = (b: Box) => marks.reduce((s, o) => s + overlap(b, o), 0);
-  const r0 = mbox ? Math.max(mbox.w, mbox.h) / 2 : 0, gap = 8 + r0;
+  const r0 = mbox && !end ? Math.min(Math.max(mbox.w, mbox.h) / 2, 40) : 0, gap = 8 + r0;
+  const boxy = !shape || shape.tagName.toLowerCase() === "rect";
+  if (mbox && ((boxy && mbox.w * mbox.h > W * H * 0.35) || Math.max(mbox.w, mbox.h) < 1.5)) { // the whole drawing, or too small to see: a ring would circle nothing
+    console.warn(`chartreuse: callout at "${a.at}": the mark is ${Math.max(mbox.w, mbox.h) < 1.5 ? "too small to point at" : "most of the drawing"}; nothing drawn`); ctx.el.setAttribute("data-cr-callout-missing", String(a.at)); g.remove(); return null; }
   let box: Box | null = null, anchor: "start" | "end" = "start";
   if (style === "label") {
-    const cands: [Box, "start" | "end"][] = [
-      [{ x: p[0] + gap, y: p[1] - th / 2, w: tw, h: th }, "start"], [{ x: p[0] - gap - tw, y: p[1] - th / 2, w: tw, h: th }, "end"],
-      [{ x: p[0] - tw / 2, y: p[1] - gap - th, w: tw, h: th }, "start"], [{ x: p[0] - tw / 2, y: p[1] + gap, w: tw, h: th }, "start"]];
-    const ok = cands.filter(([b]) => inside(b) && !hitsText(b) && cover(b) < b.w * b.h * 0.15).sort((x, y) => cover(x[0]) - cover(y[0])); // never on the marks
-    if (ok.length) { [box, anchor] = ok[0]; if (box.x !== p[0] + gap && box.x !== p[0] - gap - tw) anchor = "start"; }
+    // beside the mark, then a little further out (a pinned label tries harder before it becomes a ring); never on the marks
+    for (const gp of a.style === "label" ? [gap, gap + 16, gap + 36] : [gap]) {
+      const cands: [Box, "start" | "end"][] = [
+        [{ x: p[0] + gp, y: p[1] - th / 2, w: tw, h: th }, "start"], [{ x: p[0] - gp - tw, y: p[1] - th / 2, w: tw, h: th }, "end"],
+        [{ x: p[0] - tw / 2, y: p[1] - gp - th, w: tw, h: th }, "start"], [{ x: p[0] - tw / 2, y: p[1] + gp, w: tw, h: th }, "start"]];
+      const ok = cands.filter(([b]) => inside(b) && !hitsText(b) && cover(b) < b.w * b.h * 0.15).sort((x, y) => cover(x[0]) - cover(y[0]));
+      if (ok.length) { [box, anchor] = ok[0]; if (box.x !== p[0] + gp && box.x !== p[0] - gp - tw) anchor = "start"; break; }
+    }
   }
   if (!box) style = "ring"; // a label with no clear side becomes a ring
   const rings: SVGElement[] = [];
   let caption: HTMLElement | null = null;
   if (style === "ring") {
     // the mark's ring (a thin outline round a big tile or block, a small ring on a dot or a line's point) …
-    if (mbox && Math.min(mbox.w, mbox.h) > 40) rings.push(g.append("rect").attr("x", mbox.x - 3).attr("y", mbox.y - 3).attr("width", mbox.w + 6).attr("height", mbox.h + 6).attr("rx", 6)
+    // a bar, tile or block (longer than a dot either way) gets its outline, whichever end its value label sits at; a dot or a
+    // line's point gets a small ring
+    const outline = mbox && Math.max(mbox.w, mbox.h) > 24 && Math.min(mbox.w, mbox.h) > 1.5;
+    // the mark's own outline (a slice, a state, a bar): a copy of its shape, stroked, in the svg's units
+    const traced = outline && shape && /^(rect|path|polygon|ellipse|circle)$/.test(shape.tagName.toLowerCase()) ? (() => { try {
+      const m = svg.getScreenCTM()!.inverse().multiply(shape.getScreenCTM()!), c = shape.cloneNode(false) as SVGElement;
+      ["class", "id", "style", "filter", "clip-path", "mask", "opacity"].forEach((k) => c.removeAttribute(k));
+      c.setAttribute("transform", `matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})`);
+      Object.assign(c.style, { fill: "none", stroke: ink, strokeWidth: "2.5", strokeLinejoin: "round", vectorEffect: "non-scaling-stroke" });
+      g.node()!.appendChild(c); return c; } catch { return null; } })() : null;
+    if (traced) rings.push(traced);
+    else if (outline) rings.push(g.append("rect").attr("x", mbox!.x - 2).attr("y", mbox!.y - 2).attr("width", mbox!.w + 4).attr("height", mbox!.h + 4).attr("rx", Math.min(6, Math.min(mbox!.w, mbox!.h) / 2 + 2))
       .style("fill", "none").style("stroke", ink).style("stroke-width", 2).node()!);
-    else rings.push(g.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", Math.min(18, Math.max(7, (mbox && Math.max(mbox.w, mbox.h) < 40 ? r0 : 4) + 5))).style("fill", "none").style("stroke", ink).style("stroke-width", 2).node()!);
+    else rings.push(g.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", Math.min(18, Math.max(7, (mbox ? Math.max(mbox.w, mbox.h) / 2 : 4) + 5))).style("fill", "none").style("stroke", ink).style("stroke-width", 2).node()!);
     // … and the note as a caption under the drawing, led by a matching ring: a crowded chart has no clear place inside it
     t.remove();
-    caption = document.createElement("p"); caption.className = "cr-n cr-addon cr-ring-note";
+    const held = ctx.el.querySelector<HTMLElement>(":scope > .cr-ring-hold"); // the line reserved at mount (drawAddons), so the fitted frame has room
+    caption = held ?? document.createElement("p"); caption.className = "cr-n cr-addon cr-ring-note"; caption.textContent = ""; caption.style.visibility = "";
     Object.assign(caption.style, { display: "flex", alignItems: "baseline", gap: "8px", margin: "8px 0 0", font: `500 ${Math.round(size)}px/1.3 var(--f-hand, var(--f-body))`, color: a.ink != null ? colour(a.ink) : "var(--fg)" });
     const dot = document.createElement("span"); Object.assign(dot.style, { flex: "none", width: "10px", height: "10px", borderRadius: "50%", border: `2px solid ${ink}`, transform: "translateY(1px)" });
     caption.append(dot, document.createTextNode(full));
-    ctx.el.appendChild(caption);
+    if (!held) ctx.el.appendChild(caption);
   } else {
     const b = box!, tx = anchor === "start" ? b.x : b.x + b.w;
     t.attr("text-anchor", anchor).attr("x", tx).attr("y", b.y - mb.y).selectAll("tspan").attr("x", tx);
@@ -316,7 +342,16 @@ function tied(ctx: Ctx, svg: SVGSVGElement, g: d3.Selection<SVGGElement, unknown
   }
   if (!ctx.reduced) ctx.onEnter(() => { (caption ? d3.select(caption) : t).style("opacity", 0).transition().delay(delay + 200).duration(450).ease(d3.easeCubicOut).style("opacity", 1);
     rings.forEach((c) => d3.select(c).style("opacity", 0).transition().delay(delay).duration(400).style("opacity", 1)); });
-  void svg; return () => { g.remove(); caption?.remove(); };
+  void svg; return () => { g.remove(); if (caption) { caption.textContent = ""; caption.className = "cr-ring-hold"; caption.style.visibility = "hidden"; } };
+}
+
+/** A ring callout's caption goes under the drawing: reserve its line straight after the chart draws (mount calls this), before
+ *  anything measures the frame (render fits the drawing to it once), so the caption arriving later never pushes past it. */
+export function reserveRing(el: Element, list: Addon[]): HTMLElement | null {
+  const maybe = list.some((a) => a.type === "callout" && (a as Callout).style !== "label" && (a as Callout).style !== "arrow");
+  if (!maybe || el.querySelector(":scope > .cr-ring-hold, :scope > .cr-ring-note")) return null;
+  const hold = document.createElement("p"); hold.className = "cr-ring-hold";
+  Object.assign(hold.style, { margin: "8px 0 0", minHeight: "2.6em", font: "500 17px/1.3 var(--f-body)", visibility: "hidden" }); el.appendChild(hold); return hold;
 }
 
 export function drawAddons(ctx: Ctx, list: Addon[]): () => void {
@@ -329,18 +364,21 @@ export function drawAddons(ctx: Ctx, list: Addon[]): () => void {
   // measured once the chart has drawn itself and settled (its marks may grow or drop in), then the arrow draws and the note
   // fades in; under reduced motion, straight away (two frames, so marks placed in the first frame have arrived)
   let dead = false, timer = 0;
+  const hold = reserveRing(ctx.el, list);
   // a mark still growing, dropping or settling (a force layout) when the callout is drawn moves away from its arrow: look
   // again until it holds still, and redraw the callout (no second entry) whenever it has moved
   const where = () => list.filter((a) => a.type === "callout").slice(0, 2).map((a) => { const own = REG.get(ctx.el)?.anchor?.((a as Callout).at); if (own) return own;
     const m = findMark(ctx.el, (a as Callout).at, ctx.data), t = m && pointOf(m.node); return t ? t.p : null; });
   let drawn: (() => void)[] = [], last: (Pt | null)[] = [], checks = 0;
-  const draw = (delay: number) => { if (dead || !ctx.el.isConnected) return; drawn.forEach((f) => f()); drawn = [];
+  const want = list.filter((a) => a.type === "callout").slice(0, 2).length;
+  const draw = (delay: number) => { if (dead || !ctx.el.isConnected) return; drawn.forEach((f) => f()); drawn = []; ctx.el.removeAttribute("data-cr-callout-missing");
     list.filter((a) => a.type === "callout").slice(0, 2).forEach((a, i) => { const s = callout(ctx, a as Callout, delay + i * 500); if (s) drawn.push(s); }); last = where(); };
   const settle = () => { if (dead || !ctx.el.isConnected || checks++ > 12) return; const now = where();
-    if (now.some((q, i) => q && last[i] && Math.hypot(q[0] - last[i]![0], q[1] - last[i]![1]) > 2)) draw(0);
+    // moved since drawn, or not there yet when first looked for (a mark still fading in): draw again
+    if (now.some((q, i) => q && last[i] && Math.hypot(q[0] - last[i]![0], q[1] - last[i]![1]) > 2) || (drawn.length < want && now.some((q) => q))) draw(0);
     timer = window.setTimeout(settle, 500); };
   if (ctx.reduced) requestAnimationFrame(() => requestAnimationFrame(() => draw(0)));
   else ctx.onEnter(() => { timer = window.setTimeout(() => { draw(0); timer = window.setTimeout(settle, 500); }, 1100); });
-  stops.push(() => { clearTimeout(timer); drawn.forEach((f) => f()); });
+  stops.push(() => { clearTimeout(timer); drawn.forEach((f) => f()); ctx.el.querySelector(":scope > .cr-ring-hold, :scope > .cr-ring-note")?.remove(); void hold; });
   return () => { dead = true; stops.forEach((f) => f()); };
 }

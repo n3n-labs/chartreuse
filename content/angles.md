@@ -22,7 +22,7 @@ Post ideas and hooks noticed along the way (ranked in virality_potential.md).
 - I made my AI keep a diary of everything we built, so launch posts write themselves.
 - Most chart animations are a guided tour nobody asked for: we cut Play steps from 150 of 195 charts.
 - Charts with a sound budget: at most three sounds a second, silent steps, a mute on every card.
-- We put a callout on 80 charts, then took most of them away.
+- We put a callout on 80 charts, then took 52 away.
 - Paste your data, we'll show what fits: chart types in everyday words.
 - We built a toy box mode for our charts and threw it away the same evening.
 - The title that kept growing: two features sharing one attribute.

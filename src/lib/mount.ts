@@ -14,6 +14,7 @@ import { sound } from "./sound";
 import { cardSoundControl } from "./soundgate";
 import type { ChartMeta, ChartRender, Detail } from "./types";
 import type { Addon } from "./addons";
+import { reserveRing, addonsOf } from "./addons";
 import { applyLook, resolveLook, type Look, type ApplyOpts, type Feel, type Physics, type PhysicsValues } from "./look"; // a Studio look: type, frame and motion (src/lib/look.ts)
 
 // autoplay (used by `chartreuse render`): step through the chart's Play steps by themselves, once, every `every` ms, starting
@@ -64,7 +65,8 @@ export function mount(el: HTMLElement, render: ChartRender, { meta, data, title 
   try { const ctx = makeCtx(viz, ctl, meta, data, { setDetail, setPlay, height: typeof height === "function" ? height() : height,
     physics: { ...(look ? resolveLook(look).physics : {}), ...(physics ?? {}) }, onPhysics, feel: { ...(look ? resolveLook(look).feel : {}), ...(feel ?? {}) },
     addons: addons ?? (look ? resolveLook(look).addons : null) });
-    stopFeel = (ctx as unknown as { _stop: () => void })._stop; ctx.onEnter(() => cr.play(viz)); cleanup = render(ctx); }
+    stopFeel = (ctx as unknown as { _stop: () => void })._stop; ctx.onEnter(() => cr.play(viz)); cleanup = render(ctx);
+    reserveRing(viz, addons ?? (look ? resolveLook(look).addons : null) ?? addonsOf(meta.annotations)); } // a ring callout's caption line, before the frame is measured
   catch (e) { viz.append(h("p", "cr-err", `This chart couldn't draw: ${(e as Error).message}`)); cr.play(); }
   lk?.scan();
   return () => { lk?.stop(); stopFeel(); mute.stop(); clearInterval(timer); cr.destroy(); if (typeof cleanup === "function") cleanup(); el.innerHTML = ""; };
