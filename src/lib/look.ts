@@ -305,7 +305,7 @@ export function videoDefaults(w: number, h: number) {
 }
 export const RENDER_DPR = 1.5;
 /** Output pixels per CSS px in a render of W×H (mirrors dprFor in cli/render.mjs): portrait lays out at a phone's 390 CSS px. */
-export const renderDpr = (W: number, H: number) => (H > W ? W / 390 : RENDER_DPR);
+export const renderDpr = (W: number, H: number) => (H > W ? W / 390 : Math.min(RENDER_DPR, Math.max(1, H / 390))); // landscape: at least a phone's 390 CSS px of height (844x390 lays out like a phone turned sideways)
 
 export type ApplyOpts = { dpr?: number; video?: boolean };
 const q = (f: string) => `"${f}"`;
@@ -447,10 +447,13 @@ export function applyLook(frame: HTMLElement, input: Look | object, opts: ApplyO
 export function fitToFrame(el: HTMLElement) {
   const viz = el.querySelector(".cr-viz") as HTMLElement | null, head = el.querySelector(".cr-head") as HTMLElement | null; if (!viz) return 1;
   viz.style.width = "";
-  const cs = getComputedStyle(el), headH = head && getComputedStyle(head).display !== "none" ? head.offsetHeight + parseFloat(cs.rowGap || "0") : 0;
+  // a wide strip lays the title out beside the drawing (a grid), so it takes no height from it (cli/render.mjs sideCss)
+  const cs = getComputedStyle(el), side = cs.display === "grid", headH = head && !side && getComputedStyle(head).display !== "none" ? head.offsetHeight + parseFloat(cs.rowGap || "0") : 0;
   const avail = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - headH;
   const full = viz.clientWidth; let k = 1;
   for (let i = 0; i < 4 && viz.scrollHeight > avail + 1; i++) { k *= avail / viz.scrollHeight; viz.style.width = Math.floor(full * k) + "px"; }
+  // HTML text only grows taller when narrowed: if narrowing didn't fit it, scale it down whole (as the render does)
+  viz.style.zoom = ""; if (viz.scrollHeight > avail + 1) { viz.style.width = ""; k = Math.max(0.45, avail / viz.scrollHeight); viz.style.zoom = String(k); }
   return k;
 }
 

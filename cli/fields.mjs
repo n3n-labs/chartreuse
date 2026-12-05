@@ -6,6 +6,7 @@
 //
 // Series fields (meta.fields[].series): a chart that draws one series per key (stacked-area: coal, gas, …) takes any number
 // of keys with any names there; those keys are never renamed.
+import { shapeFor } from "./validate.mjs";
 const SIMPLE = /^[A-Za-z_$][\w$]*(\[\])?(\.[A-Za-z_$][\w$]*(\[\])?)*$/;
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const yearLike = (v) => Number.isInteger(v) && v >= 1000 && v <= 2999;
@@ -47,11 +48,12 @@ export function parseFieldFlags(list = []) {
  */
 export function adaptKeys(data, example, meta, explicit = []) {
   const renamed = [], problems = [];
+  if (shapeFor(data, example, meta)) return { data, renamed, problems }; // the chart's second shape (meta.shapes): keys as given
   if (data === null || typeof data !== "object" || Array.isArray(data) !== Array.isArray(example)) return { data, renamed, problems };
   const out = structuredClone(data);
   const fields = (meta.fields || []).filter((f) => SIMPLE.test(f.name));
   const types = Object.fromEntries(fields.map((f) => [f.name, f.type]));
-  const series = new Set(fields.filter((f) => f.series).map((f) => f.name));
+  const series = new Set((meta.fields || []).filter((f) => f.series).map((f) => f.name)), optional = new Set(fields.filter((f) => f.optional).map((f) => f.name.replace(/\[\]/g, "")));
   // the levels the example has: "" and every list or object key under it, shallow first
   const levels = [""], seen = new Set([""]);
   for (let i = 0; i < levels.length && i < 40; i++) {
@@ -71,26 +73,25 @@ export function adaptKeys(data, example, meta, explicit = []) {
     const groups = new Map();
     for (const k of want.filter((k) => !mine.includes(k) && !map.has(k))) {
       const tag = tagOf(profile(exObjs, k)), g = groups.get(tag) ?? groups.set(tag, { req: [], opt: [] }).get(tag);
-      (exObjs.every((o) => k in o) ? g.req : g.opt).push(k);
+      (exObjs.every((o) => k in o) && !optional.has(path(k).replace(/\[\]/g, "")) ? g.req : g.opt).push(k);
     }
     const free = mine.filter((k) => !used.has(k)), tags = new Map(free.map((k) => [k, tagOf(profile(objs, k))]));
     for (const [tag, { req, opt }] of groups) {
-      const mineOf = free.filter((k) => tags.get(k) === tag && !used.has(k));
-      // as many of yours as the chart's (all of them, or the required ones): pair in order. More of yours than it needs:
-      // a guess, so ask. Fewer: the check that follows names what's missing
-      // names that contain one another pair (lo80 ↔ lo80_pct); then a last one of its kind on each side. Never by order:
-      // two numbers with unrelated names could be either way round, so that asks for --field
+      // 1. names that contain one another pair first, whatever the counts (lo80 ↔ lo80_pct; disease ↔ my_disease, not
+      //    my_diseaseRate). 2. Then as many of yours as the chart's (all, or the required ones) pair if only one of each is
+      //    left. Never by order: two numbers with unrelated names could be either way round, so that asks for --field.
+      //    More of yours than it needs: ask. Fewer: the check that follows names what's missing
       const norm = (x) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
-      const pair = (ks) => { const left = [...mineOf], rest = [];
-        for (const k of ks) { const close = (m) => Math.abs(norm(m).length - norm(k).length);
-          let hits = left.filter((m) => norm(m).includes(norm(k)) || norm(k).includes(norm(m))).sort((a, b) => close(a) - close(b));
-          if (hits.length > 1 && close(hits[0]) < close(hits[1])) hits = [hits[0]]; // disease ↔ my_disease, not my_diseaseRate
-          if (hits.length === 1) { map.set(k, hits[0]); used.add(hits[0]); left.splice(left.indexOf(hits[0]), 1); } else rest.push(k); }
-        if (rest.length === 1 && left.length === 1) { map.set(rest[0], left[0]); used.add(left[0]); }
-        else if (rest.length) problems.push(`${rest.map((k) => `"${path(k)}"`).join(", ")}: which is which of your ${left.map((k) => `"${k}"`).join(", ")}? Pass --field ${path(rest[0])}=<your key> for each`); };
-      if (mineOf.length === req.length + opt.length) pair([...req, ...opt].sort((a, b) => want.indexOf(a) - want.indexOf(b)));
-      else if (mineOf.length === req.length) pair(req);
-      else if (req.length && mineOf.length > req.length) problems.push(`${req.map((k) => `"${path(k)}"`).join(", ")}: which of your ${tag === "rows" ? "lists of rows" : tag.replace("list:", "lists of ")} keys ${mineOf.map((k) => `"${k}"`).join(", ")}? Pass --field ${path(req[0])}=<your key>`);
+      let mineOf = free.filter((k) => tags.get(k) === tag && !used.has(k)), reqL = [...req], optL = [...opt];
+      for (const k of [...req, ...opt]) { const close = (m) => Math.abs(norm(m).length - norm(k).length);
+        let hits = mineOf.filter((m) => norm(m).includes(norm(k)) || norm(k).includes(norm(m))).sort((a, b) => close(a) - close(b));
+        if (hits.length > 1 && close(hits[0]) < close(hits[1])) hits = [hits[0]];
+        if (hits.length === 1) { map.set(k, hits[0]); used.add(hits[0]); mineOf = mineOf.filter((m) => m !== hits[0]); reqL = reqL.filter((x) => x !== k); optL = optL.filter((x) => x !== k); } }
+      const ask = (ks, of) => problems.push(`${ks.map((k) => `"${path(k)}"`).join(", ")}: which ${ks.length > 1 ? "is which " : ""}of your ${tag === "rows" ? "lists of rows" : tag.replace("list:", "lists of ")} keys ${of.map((k) => `"${k}"`).join(", ")}? Pass --field ${path(ks[0])}=<your key>${ks.length > 1 ? " for each" : ""}`);
+      const all = [...reqL, ...optL];
+      if (mineOf.length === all.length && all.length) { if (all.length === 1) { map.set(all[0], mineOf[0]); used.add(mineOf[0]); } else ask(all, mineOf); }
+      else if (mineOf.length === reqL.length && reqL.length) { if (reqL.length === 1) { map.set(reqL[0], mineOf[0]); used.add(mineOf[0]); } else ask(reqL, mineOf); }
+      else if (reqL.length && mineOf.length > reqL.length) ask(reqL, mineOf);
     }
     for (const [c, y] of map) if (c !== y) { for (const o of objs) if (y in o) { o[c] = o[y]; delete o[y]; } renamed.push(`${L ? L + "." : ""}${y} → ${c}`); }
   }

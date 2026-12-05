@@ -36,7 +36,7 @@ export type NumberFormat = "percent" | "count" | "decimal" | "currency" | "compa
 // sign: what the chart can draw. "non-negative": sizes from zero (bars, areas, circles), so no values below zero and not all zeros;
 // "positive": a log scale, so above zero. series: one of the keys the chart draws a series each for (any number, any names;
 // the example's are just examples). `chartreuse render --data` refuses data that breaks it (cli/validate.mjs).
-export type Field = { name: string; type: FieldType; description: string; unit?: string; format?: NumberFormat; fixed?: boolean; percentOnly?: boolean; sign?: "non-negative" | "positive"; series?: boolean };
+export type Field = { name: string; type: FieldType; description: string; unit?: string; format?: NumberFormat; fixed?: boolean; percentOnly?: boolean; sign?: "non-negative" | "positive"; series?: boolean; optional?: boolean }; // optional: rows may leave it out
 
 export type ChartMeta = {
   id: string;                    // kebab-case, unique, the folder name
@@ -52,6 +52,7 @@ export type ChartMeta = {
   useWhen: string[];
   avoidWhen: string[];
   fields: Field[];               // describes data.json
+  shapes?: { when: string[]; fields: (Field & { optional?: boolean })[] }[]; // other input shapes it also takes (e.g. sankey's nodes/links), picked by their `when` keys
   interactions: string[];        // "hover a mark", "Play steps through years", "drag to zoom"
   interactive?: InteractiveKind[]; // the hands-on part, if any: "slider", "guess", "filter", "drag", "zoom", "regroup", "sort", "expand", "scroll", "roll"
   motion: string;                // what moves and why

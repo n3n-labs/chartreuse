@@ -116,3 +116,52 @@
 .st-addon { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .st-addon input[type="text"] { flex: 1 1 200px; min-width: 0; }
 .st-addon .st-l { min-width: 88px; }
+
+/* ---------- /embed/<id>: a chart's card alone on a page (the iPhone and MacBook previews frame it) ---------- */
+.cr-embed body { min-height: 0; }
+.cr-embed-page { padding: 16px; }
+@media (min-width: 900px) { .cr-embed-page { padding: 40px; max-width: 1100px; margin: 0 auto; } }
+
+/* ---------- Preview on: iPhone and MacBook bodies around /embed/<id> (fixed colours: they're the devices, not the theme) ---------- */
+.st-screens { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; }
+.st-screens .cr-chip[aria-checked="true"] { background: var(--fg); color: var(--surface); border-color: var(--fg); }
+.st-screen-note { margin: 0 0 0 6px; flex: 1 1 260px; }
+.st-device { transform-origin: 0 0; position: relative; display: flex; flex-direction: column; align-items: center; }
+.st-dev-body { position: relative; box-sizing: border-box; padding: var(--bz); background: #0b0b0c; }
+.st-dev-screen { position: relative; overflow: hidden; background: var(--paper, #111); }
+.st-dev-screen iframe { display: block; background: transparent; }
+/* iPhone: titanium edge, 55 pt corners, Dynamic Island, status bar, Safari's bottom bar and the home indicator */
+.is-iphone .st-dev-body, .is-turned .st-dev-body { border-radius: 62px; box-shadow: 0 0 0 2px #8f8f94, 0 0 0 4px #3a3a3c, 0 24px 60px rgba(0, 0, 0, .35); }
+.is-iphone .st-dev-screen { border-radius: 48px; }
+.st-dev-island { position: absolute; z-index: 3; background: #000; border-radius: 20px; width: 125px; height: 36px; left: 50%; top: 11px; transform: translateX(-50%); }
+.is-turned .st-dev-island { width: 36px; height: 125px; left: 11px; top: 50%; transform: translateY(-50%); }
+.st-dev-status { position: absolute; z-index: 2; inset: 0 0 auto 0; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 46px; box-sizing: border-box; color: var(--fg); font: 600 17px/1 -apple-system, "SF Pro Text", "Hanken Grotesk", system-ui, sans-serif; }
+.st-dev-status span { display: flex; gap: 6px; align-items: center; }
+.st-dev-status i { display: block; background: currentColor; }
+.st-dev-status .sig { width: 18px; height: 11px; clip-path: polygon(0 100%, 0 70%, 22% 70%, 22% 45%, 44% 45%, 44% 22%, 66% 22%, 66% 0, 88% 0, 88% 100%); }
+.st-dev-status .wifi { width: 16px; height: 12px; clip-path: polygon(50% 100%, 0 30%, 15% 12%, 50% 0, 85% 12%, 100% 30%); }
+.st-dev-status .bat { width: 25px; height: 12px; border-radius: 3.5px; box-shadow: inset 0 0 0 1.5px currentColor; background: linear-gradient(90deg, currentColor 70%, transparent 70%) content-box; padding: 2.5px; box-sizing: border-box; opacity: .9; }
+.st-dev-safari { position: absolute; z-index: 2; inset: auto 0 0 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; padding-top: 8px; box-sizing: border-box; background: var(--surface); border-top: 1px solid var(--line); }
+.is-turned .st-dev-safari { border-top: 0; background: transparent; padding-top: 0; justify-content: flex-end; }
+.st-dev-safari .url, .st-dev-toolbar .url { font: 500 15px/1 -apple-system, "SF Pro Text", "Hanken Grotesk", system-ui, sans-serif; color: var(--fg); background: var(--raise); border-radius: 12px; padding: 10px 18px; min-width: 60%; text-align: center; box-sizing: border-box; }
+.st-dev-safari .home { position: absolute; bottom: 8px; width: 134px; height: 5px; border-radius: 3px; background: var(--fg); opacity: .8; }
+/* MacBook Air 13": a thin black lid bezel with the notch, the menu bar and a browser toolbar, then the aluminium base */
+.is-mac .st-dev-body { border-radius: 22px 22px 6px 6px; box-shadow: 0 0 0 2px #b8b9bd, 0 20px 50px rgba(0, 0, 0, .3); }
+.is-mac .st-dev-body::before { content: ""; position: absolute; z-index: 3; top: var(--bz); left: 50%; transform: translateX(-50%); width: 200px; height: 32px; background: #0b0b0c; border-radius: 0 0 12px 12px; }
+.is-mac .st-dev-screen { border-radius: 10px 10px 0 0; }
+.st-dev-menubar { position: absolute; z-index: 2; inset: 0 0 auto 0; height: 24px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; box-sizing: border-box; background: color-mix(in oklab, var(--surface) 80%, #000); color: var(--fg); font: 600 13px/1 -apple-system, "SF Pro Text", "Hanken Grotesk", system-ui, sans-serif; }
+.st-dev-menubar b { font-weight: 500; }
+.st-dev-toolbar { position: absolute; z-index: 2; top: 24px; left: 0; right: 0; height: 52px; display: flex; align-items: center; gap: 18px; padding: 0 18px; box-sizing: border-box; background: var(--raise); border-bottom: 1px solid var(--line); }
+.st-dev-toolbar .dots { display: flex; gap: 8px; } .st-dev-toolbar .dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; } .st-dev-toolbar .dots i:nth-child(2) { background: #febc2e; } .st-dev-toolbar .dots i:nth-child(3) { background: #28c840; }
+.st-dev-toolbar .url { min-width: 0; flex: 0 1 560px; margin: 0 auto; padding: 8px 18px; font-size: 14px; }
+.st-dev-base { position: relative; width: 100%; height: 30px; background: linear-gradient(#e3e4e6, #b9babe 70%, #9d9ea2); border-radius: 2px 2px 18px 18px / 2px 2px 14px 14px; box-shadow: 0 14px 30px rgba(0, 0, 0, .3); }
+.st-dev-base i { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 15%; height: 9px; background: linear-gradient(#a4a5a9, #c9cacd); border-radius: 0 0 10px 10px; }
+.st-fit.is-device { box-shadow: none; overflow: visible; border-radius: 0; background: none; }
+/* a wide strip (844x390, 1500x600; the render's sideCss): the title, how-to-read and credit in a left column, the drawing at full height */
+.is-side > .cr-frame { display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); column-gap: var(--st-p); row-gap: 0; align-items: center; }
+.is-side .cr-head { grid-column: 1; grid-row: 1; align-self: center; padding-bottom: 40px; }
+.is-side .cr-viz { grid-column: 2; grid-row: 1; align-self: center; justify-self: center; }
+.is-side .cr-frame .cr-title { font-size: 22px; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.is-side .cr-frame .cr-sub { font-size: 12px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.is-side .cr-cite { max-width: calc((100% - 3 * var(--st-p)) * 0.32); font-size: 11px; }
+.is-side .cr-cite-txt { white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }

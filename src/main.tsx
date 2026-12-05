@@ -14,6 +14,7 @@ import { Privacy, Watermark } from "./pages/Privacy";
 import { useTrackChange } from "./lib/track"; // analytics: no-op without VITE_POSTHOG_KEY (docs/metrics.md)
 import { useLook } from "./lib/themeswitch";
 import { Studio } from "./pages/Studio";
+import { Embed } from "./pages/Embed";
 import "./lib/themeswitch"; // applies the remembered theme, tone, paper and pattern
 import { sound, onSound } from "./lib/sound";
 import { CHARTS } from "./lib/registry";
@@ -43,7 +44,7 @@ function Top() {
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
-      <Top />
+      {!location.pathname.startsWith("/embed/") && <Top />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/charts" element={<Browse />} />
@@ -58,8 +59,9 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/m" element={<Watermark />} />
         <Route path="/studio/:id?" element={<Studio />} />
+        <Route path="/embed/:id" element={<Embed />} />
       </Routes>
-      <footer className="foot wrap">Chartreuse · charts with motion and sound, for people and agents · colours: Iroshizuku inks · every example uses real public data with its source · <a href="/guides/animated-charts-for-video/">Animated charts for video</a> · <a href="/compare/">Compare</a> · <a href="/llms.txt">llms.txt</a> · <a href="/catalog.json">catalog.json</a> · <a href="/privacy">Privacy</a></footer>
+      {!location.pathname.startsWith("/embed/") && <footer className="foot wrap">Chartreuse · charts with motion and sound, for people and agents · colours: Iroshizuku inks · every example uses real public data with its source · <a href="/guides/animated-charts-for-video/">Animated charts for video</a> · <a href="/compare/">Compare</a> · <a href="/llms.txt">llms.txt</a> · <a href="/catalog.json">catalog.json</a> · <a href="/privacy">Privacy</a></footer>}
     </BrowserRouter>
   </StrictMode>,
 );

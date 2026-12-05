@@ -16,6 +16,7 @@ import * as soundLib from "../lib/sound";
 import { Select as Pick, type SelectOption } from "../components/Select";
 import { addonsOf, markFor, markLabels, type Addon } from "../lib/addons";
 import "./studio.css";
+import type { EmbedState } from "./Embed";
 
 const { sound } = soundLib;
 const KEY = "cr.studio.look", TAB_KEY = "cr.studio.tab";
@@ -63,7 +64,8 @@ const warp = (() => {
 // Portrait: the title starts at 5.56% of the width and shrinks to fit 2 lines, down to 4.07%.
 export function frameDefaults(w: number, h: number) {
   const portrait = h > w, sq = h === w, pp = +(0.045 * Math.min(w, h)).toFixed(2);
-  return { portrait, pp, title: portrait ? +(w * 0.0556).toFixed(2) : sq ? 28 : 30, titleMin: +(w * 0.0407).toFixed(2), subtitle: 12, gap: 18, padBottom: pp + (portrait ? 56 : 26) };
+  // side: a strip at least 1.9 times as wide as tall puts the title in a left column (cli/render.mjs SIDE)
+  return { portrait, side: !portrait && w / h >= 1.9, pp, title: portrait ? +(w * 0.0556).toFixed(2) : sq ? 28 : 30, titleMin: +(w * 0.0407).toFixed(2), subtitle: 12, gap: 18, padBottom: pp + (portrait ? 56 : 26) };
 }
 
 function initialLook(q: URLSearchParams): { look: Look; errors: string[] } {
@@ -79,6 +81,11 @@ export function Studio() {
   const [hist, setHist] = useState({ stack: [boot.look], i: 0 }); const last = useRef({ key: "", at: 0 });
   const look = hist.stack[hist.i];
   const [nonce, setNonce] = useState(0);
+  // Preview on: the video frame, or the chart as a web page on an iPhone (turned either way) or a MacBook
+  // remembered for this tab (a reload keeps it)
+  const [device, setDevice] = useState<Screen>(() => { try { const v = sessionStorage.getItem("cr.studio.screen"); return v === "iphone" || v === "mac" ? v : "video"; } catch { return "video"; } });
+  const [turned, setTurned] = useState(() => { try { return sessionStorage.getItem("cr.studio.turned") === "1"; } catch { return false; } });
+  useEffect(() => { try { sessionStorage.setItem("cr.studio.screen", device); sessionStorage.setItem("cr.studio.turned", turned ? "1" : "0"); } catch {} }, [device, turned]);
   const [paste, setPaste] = useState(""), [parsed, setParsed] = useState<Parsed | null>(null), [mine, setMine] = useState<unknown>(null), [credit, setCredit] = useState("");
   const [format, setFormat] = useState<"mp4" | "gif" | "png">(() => (q.get("format") === "png" ? "png" : q.get("format") === "gif" ? "gif" : "mp4")); // ?format=png: the preview shows the resting chart
   const [said, setSaid] = useState("");
@@ -180,8 +187,15 @@ export function Studio() {
               {meta.tier === "pro" ? <Link to="/pricing" className="cr-pro">Pro</Link> : <span className="st-tag">Free</span>}
             </span>
           </div>
+          <div className="st-screens" role="radiogroup" aria-label="Preview on">
+            {SCREENS.map((s) => <button key={s.id} type="button" role="radio" className="cr-chip" aria-checked={device === s.id} onClick={() => { setDevice(s.id); soundLib.sound.tick(); }}>{s.label}</button>)}
+            {device === "iphone" && <button type="button" className="cr-chip" aria-pressed={turned} onClick={() => { setTurned(!turned); soundLib.sound.tick(); }}>{turned ? "Turn upright" : "Turn sideways"}</button>}
+            {device !== "video" && <span className="st-note st-screen-note">The chart as a web page at this screen's size. Theme, data and add-ons apply; type sizes and the frame are for video.</span>}
+          </div>
           <section className="st-preview" aria-label="Preview">
-            <Stage meta={meta} look={look} data={mine} source={own ? (look.frame.citation ? (credit.trim() || "your data") : false) : meta.source} nonce={nonce} play={format !== "png"} onPhysics={setOwn} onSteps={setSteps} />
+            {device === "video"
+              ? <Stage meta={meta} look={look} data={mine} source={own ? (look.frame.citation ? (credit.trim() || "your data") : false) : meta.source} nonce={nonce} play={format !== "png"} onPhysics={setOwn} onSteps={setSteps} />
+              : <Device kind={device} turned={turned} id={meta.id} state={{ theme: look.theme, tone: look.tone, paper: look.paper, pattern: look.pattern, mode: look.mode, data: mine ?? undefined, source: own ? (look.frame.citation ? (credit.trim() || "your data") : false) : undefined, addons: look.addons, nonce }} />}
           </section>
           <div className="st-bar">
             <span className="st-px"><b>{W} × {H}</b></span>
@@ -369,7 +383,7 @@ function Stage({ meta, look, data, source, nonce, play, onPhysics, onSteps }: { 
     if (!d.portrait || lookRef.current.text.title != null) return;
     for (let s = d.title; s >= d.titleMin - 0.01; s -= 0.25) { t.style.fontSize = s + "px"; if (t.offsetHeight <= s * 1.12 * 2 + 2) return; } t.style.fontSize = d.titleMin + "px"; };
   const space = (el: HTMLElement) => { const head = el.querySelector<HTMLElement>(".cr-head"), cs = getComputedStyle(el);
-    return el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (head && getComputedStyle(head).display !== "none" ? head.offsetHeight + parseFloat(cs.rowGap || "0") : 0); };
+    return el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (head && !d.side && getComputedStyle(head).display !== "none" ? head.offsetHeight + parseFloat(cs.rowGap || "0") : 0); };
   const refit = () => requestAnimationFrame(() => { if (frame.current) { fitTitle(frame.current); fitToFrame(frame.current); } });
   const siteKey = [look.theme, look.tone, look.paper, look.pattern, look.mode].join();
   useEffect(() => {
@@ -389,9 +403,56 @@ function Stage({ meta, look, data, source, nonce, play, onPhysics, onSteps }: { 
   return (
     <div ref={box} className="st-stagebox">
       <div className="st-fit" style={{ width: w * k, height: h * k }} role="img" aria-label={`Preview at ${W} by ${H} pixels, shown at ${Math.round(k * 100 / D)}%`}>
-        <div className={`st-canvas${d.portrait ? " is-portrait" : ""}`} style={vars}>
+        <div className={`st-canvas${d.portrait ? " is-portrait" : ""}${d.side ? " is-side" : ""}`} style={vars}>
           <div ref={frame} />
           {look.frame.watermark && <div className="st-mark" aria-hidden="true"><i />Made with Chartreuse</div>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---------- Preview on an iPhone or a MacBook: /embed/<id> in an iframe at the device's screen size, in its body ----------
+type Screen = "video" | "iphone" | "mac";
+const SCREENS: { id: Screen; label: string }[] = [{ id: "video", label: "Video" }, { id: "iphone", label: "iPhone" }, { id: "mac", label: "MacBook" }];
+// CSS px: iPhone 16 (393 × 852) under its status bar and above Safari's bottom bar; MacBook Air 13" (1470 × 956) under the menu
+// bar and a browser toolbar. The body around them is drawn in CSS (studio.css), scaled to fit the room.
+const DEVICE = {
+  iphone: { screen: [393, 852], top: 54, bottom: 80, side: 0, bezel: 14 },
+  iphoneTurned: { screen: [852, 393], top: 24, bottom: 21, side: 59, bezel: 14 }, // sideways, Safari keeps pages clear of the island
+  mac: { screen: [1470, 956], top: 24 + 52, bottom: 0, side: 0, bezel: 18 },
+} as const;
+function Device({ kind, turned, id, state }: { kind: Exclude<Screen, "video">; turned: boolean; id: string; state: EmbedState }) {
+  const spec = kind === "mac" ? DEVICE.mac : turned ? DEVICE.iphoneTurned : DEVICE.iphone, [sw, sh] = spec.screen;
+  const box = useRef<HTMLDivElement>(null), frame = useRef<HTMLIFrameElement>(null), stateRef = useRef(state); stateRef.current = state;
+  const [room, setRoom] = useState({ w: 600, h: 700 });
+  useLayoutEffect(() => { const el = box.current!; const on = () => { const top = el.getBoundingClientRect().top + scrollY;
+      setRoom({ w: el.clientWidth, h: innerWidth < 900 ? innerHeight * 0.62 : innerHeight - Math.min(top, 240) - 64 }); };
+    on(); const ro = new ResizeObserver(on); ro.observe(el); addEventListener("resize", on); return () => { ro.disconnect(); removeEventListener("resize", on); }; }, []);
+  // the body's size around the screen: the phone's bezel all round; the laptop's lid bezel plus its base below
+  const ow = sw + spec.bezel * 2, oh = sh + spec.bezel * 2 + (kind === "mac" ? 30 : 0), outerW = kind === "mac" ? ow * 1.12 : ow;
+  const k = Math.min(room.w / outerW, Math.max(260, room.h) / oh, 1);
+  const send = () => frame.current?.contentWindow?.postMessage({ type: "cr-embed", ...stateRef.current }, location.origin);
+  useEffect(() => { const on = (e: MessageEvent) => { if (e.origin === location.origin && e.data?.type === "cr-embed-ready" && e.source === frame.current?.contentWindow) send(); };
+    addEventListener("message", on); return () => removeEventListener("message", on); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(send, [JSON.stringify(state)]); // eslint-disable-line react-hooks/exhaustive-deps
+  const now = new Date(), clock = `${now.getHours() % 12 || 12}:${String(now.getMinutes()).padStart(2, "0")}`;
+  const name = kind === "mac" ? "MacBook" : `iPhone, ${turned ? "sideways" : "upright"}`;
+  return (
+    <div ref={box} className="st-stagebox">
+      <div className="st-fit is-device" style={{ width: outerW * k, height: oh * k }} role="group" aria-label={`Preview on ${name}: ${sw} by ${sh} points, shown at ${Math.round(k * 100)}%`}>
+        <div className={`st-device is-${kind}${turned ? " is-turned" : ""}`} style={{ width: outerW, height: oh, transform: `scale(${k})`, "--bz": `${spec.bezel}px` } as React.CSSProperties}>
+          <div className="st-dev-body" style={{ width: ow, height: sh + spec.bezel * 2 }}>
+            <div className="st-dev-screen" style={{ width: sw, height: sh }}>
+              {kind !== "mac" && <div className="st-dev-island" aria-hidden="true" />}
+              {kind === "iphone" && !turned && <div className="st-dev-status" aria-hidden="true"><b>{clock}</b><span><i className="sig" /><i className="wifi" /><i className="bat" /></span></div>}
+              {kind === "mac" && <><div className="st-dev-menubar" aria-hidden="true"><span>Chartreuse</span><b>{clock}</b></div>
+                <div className="st-dev-toolbar" aria-hidden="true"><span className="dots"><i /><i /><i /></span><span className="url">chartreuse · {id}</span></div></>}
+              <iframe ref={frame} title={`${id} on ${name}`} src={`/embed/${id}`} style={{ position: "absolute", left: spec.side, top: spec.top, width: sw - 2 * spec.side, height: sh - spec.top - spec.bottom, border: 0 }} />
+              {kind === "iphone" && <div className="st-dev-safari" aria-hidden="true" style={{ height: spec.bottom }}>{!turned && <span className="url">chartreuse · {id}</span>}<i className="home" /></div>}
+            </div>
+          </div>
+          {kind === "mac" && <div className="st-dev-base" aria-hidden="true"><i /></div>}
         </div>
       </div>
     </div>

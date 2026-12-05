@@ -30,10 +30,38 @@ function walk(root, path) {
 }
 
 const nums = (v) => (Array.isArray(v) ? v.flatMap(nums) : [v]);
+const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+
+/** A second input shape the chart also takes (meta.shapes: [{ when: ["links"], fields: [...] }]): the one whose `when` keys
+ * are all at the data's top level (and not the example's), or null for the example's shape. */
+export function shapeFor(data, example, meta) {
+  return (meta.shapes || []).find((s) => isObj(data) && s.when.every((k) => k in data) && !(isObj(example) && s.when.every((k) => k in example))) ?? null;
+}
+
+// a second shape has no example to compare with: its fields say what's required (unless "optional": true) and their kinds
+function checkShape(data, shape, meta) {
+  const problems = [], add = (s) => { if (problems.length < 6) problems.push(s); };
+  for (const f of shape.fields || []) {
+    if (!SIMPLE.test(f.name)) continue;
+    const got = walk(data, f.name);
+    if (!f.optional) { for (const m of got.missing.slice(0, 3)) add(`${m}: missing (field "${f.name}")`); for (const m of got.empty.slice(0, 2)) add(`${m}: an empty list; there is nothing to draw`); }
+    if (!got.values.length && !got.missing.length && !f.optional) add(`"${f.name}": no values; there is nothing to draw`);
+    if (f.type !== "number") continue;
+    const vals = got.values.flatMap(({ v, at }) => nums(v).map((x) => ({ x, at }))).filter(({ x }) => !(f.optional && (x === null || x === undefined)));
+    const bad = vals.filter(({ x }) => !(typeof x === "number" && Number.isFinite(x)));
+    for (const { x, at } of bad.slice(0, 3)) add(`${at}: "${f.name}" is ${show(x)}, not a number`);
+    const real = vals.filter(({ x }) => typeof x === "number" && Number.isFinite(x));
+    if (f.sign === "positive" && real.some(({ x }) => x <= 0)) add(`"${f.name}" must be above zero`);
+    if (f.sign === "non-negative") { const neg = real.find(({ x }) => x < 0); if (neg) add(`${neg.at}: "${f.name}" is ${neg.x}; ${meta.id} draws sizes from zero, so it can't show values below zero`);
+      else if (real.length && real.every(({ x }) => x === 0)) add(`"${f.name}" is zero everywhere; ${meta.id} has nothing to size its marks by`); }
+  }
+  return problems;
+}
 
 export function checkData(data, example, meta) {
   const problems = [], add = (s) => { if (problems.length < 6) problems.push(s); };
   if (data === null || data === undefined) return [`the file holds ${show(data)}; it needs ${Array.isArray(example) ? "a list of rows" : "an object"} like the example's`];
+  const shape = shapeFor(data, example, meta); if (shape) return checkShape(data, shape, meta);
   if (Array.isArray(example) !== Array.isArray(data) || typeof data !== "object")
     return [`it is ${kind(data)}; ${meta.id}'s data is ${kind(example)} (see chartreuse/charts/${meta.id}/data.json)`];
   if (Array.isArray(data) && !data.length) return ["it has no rows; there is nothing to draw"];
@@ -64,9 +92,10 @@ export function checkData(data, example, meta) {
     if (!SIMPLE.test(f.name) || f.series) continue;
     const ex = walk(example, f.name); if (!ex.values.length || ex.missing.length) continue; // the example itself leaves it out somewhere: optional
     const got = walk(data, f.name);
-    for (const m of got.missing.slice(0, 3)) add(`${m}: missing (field "${f.name}")`);
-    for (const m of got.empty.slice(0, 2)) add(`${m}: an empty list; there is nothing to draw`);
-    if (!got.missing.length && !got.values.length) { add(`"${f.name}": no values; there is nothing to draw`); continue; }
+    if (!f.optional) { // optional fields (meta.fields[].optional) may be left out; when given, they're checked like the rest
+      for (const m of got.missing.slice(0, 3)) add(`${m}: missing (field "${f.name}")`);
+      for (const m of got.empty.slice(0, 2)) add(`${m}: an empty list; there is nothing to draw`);
+      if (!got.missing.length && !got.values.length) { add(`"${f.name}": no values; there is nothing to draw`); continue; } }
     if (f.type !== "number") continue;
     const exVals = ex.values.flatMap((e) => nums(e.v));
     if (!exVals.every((v) => typeof v === "number" || v === null)) continue; // the example keeps something else there

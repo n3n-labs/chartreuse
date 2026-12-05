@@ -97,7 +97,7 @@ test("pasted rows: CSV typed by the fields, JSON checked, problems named", () =>
   assert.match(parseRows('{"a":1}', meta, example).errors[0], /it is an object; dumbbell's data is a list/);
   // any key names: similar names pair by name, the last key of a kind pairs up, and two numbers named unlike the chart's
   // could be either way round, so it asks
-  assert.match(parseRows("place,start,end\nNorth,40,70\n", meta, example).errors[0], /which is which of your "start", "end"\? Pass --field y1950=/);
+  assert.match(parseRows("place,start,end\nNorth,40,70\n", meta, example).errors[0], /which is which of your number keys "start", "end"\? Pass --field y1950=/);
   const named = parseRows("area,y1950_pct,y2023_pct\nNorth,40,70\n", meta, example);
   assert.deepEqual(named.data, [{ region: "North", y1950: 40, y2023: 70 }]); assert.match(named.warnings[0], /area → region/);
   assert.deepEqual(parseRows('[{"region":"A","y1950":1,"y2023":2}]', meta, example).errors, []);

@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { hasPro } from "./pro.mjs";
 import { hasSynth, synthEntry, startLog, addSoundTrack, LEVELS } from "./soundtrack.mjs";
 import { FASTER, GIF_MAX, effectiveSpeed, estimate, sizeWarning, videoSeconds } from "./estimate.mjs";
-import { checkData, dataError } from "./validate.mjs";
+import { checkData, dataError, shapeFor } from "./validate.mjs";
 import { adaptKeys, parseFieldFlags } from "./fields.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url)), PKG_ROOT = resolve(HERE, "..");
@@ -68,6 +68,7 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
                              year with a year, text with text); when that's a guess, render asks for --field
   --hint key=value           a word or constant the chart takes from meta.hints (repeatable): --hint noun=people,
                              --hint 'groups=["North","South"]'. With --data, render lists the hints that still hold the example's words
+  --label field=text         your words for a field (its description: axis titles, tooltips), repeatable: --label gdp="income per person"
   --unit field=text          your data's unit for a number field, as readers see it ("orders", "people", "USD", "%"); repeat per field
   --format field=kind        (with "=") how that field's numbers print: count, decimal, percent, currency or compact; repeat per field
                              (scales, ticks and labels follow your data; units default to the example's, see meta.json fields)
@@ -135,7 +136,7 @@ function parse(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]; if (!a.startsWith("--")) { o._.push(a); continue; }
     let [k, v] = a.slice(2).split(/=(.*)/s); if (v === undefined && !bool.has(k)) v = argv[++i];
-    if (k === "unit" || k === "field" || k === "hint" || k === "physics" || k === "callout" || k === "underline" || (k === "format" && /=/.test(v ?? ""))) (o[k === "format" ? "fieldFormat" : k] ??= []).push(v ?? ""); else o[k] = v ?? true;
+    if (k === "unit" || k === "field" || k === "hint" || k === "label" || k === "physics" || k === "callout" || k === "underline" || (k === "format" && /=/.test(v ?? ""))) (o[k === "format" ? "fieldFormat" : k] ??= []).push(v ?? ""); else o[k] = v ?? true;
   }
   return o;
 }
@@ -145,6 +146,14 @@ async function loadData(file, meta, example) {
   const p = resolve(file); if (!existsSync(p)) die(`No data file at ${p}`);
   const text = readFileSync(p, "utf8");
   if (/\.json$/i.test(p)) { try { return JSON.parse(text); } catch (e) { die(`${file} is not valid JSON: ${e.message}`); } }
+  // a second shape that is one list of rows (sankey's links: source, target, value) takes CSV whose columns cover it
+  const listShape = !Array.isArray(example) && (meta.shapes || []).find((s) => s.when.length === 1 && (s.fields || []).some((f) => f.name.startsWith(`${s.when[0]}[].`)));
+  if (listShape) { const { csvParse, tsvParse } = await import("d3"), rows = (/\.tsv$/i.test(p) ? tsvParse : csvParse)(text.replace(/^\uFEFF/, ""));
+    const need = listShape.fields.filter((f) => f.name.startsWith(`${listShape.when[0]}[].`) && !f.optional).map((f) => f.name.split(".").pop());
+    const miss = need.filter((k) => !rows.columns.includes(k));
+    if (miss.length) die(`${file}: as CSV, ${meta.id} takes ${listShape.when[0]} with columns ${need.join(", ")}; missing ${miss.join(", ")}.`);
+    const num = (v) => v !== "" && !Number.isNaN(+v), numeric = new Set(rows.columns.filter((k) => rows.some((r) => r[k] !== "") && rows.every((r) => r[k] === "" || num(r[k]))));
+    return { [listShape.when[0]]: rows.map((r) => Object.fromEntries(rows.columns.map((k) => [k, numeric.has(k) && num(r[k]) ? +r[k] : r[k]]))) }; }
   if (!Array.isArray(example)) die(`${meta.id}'s data isn't a flat list of rows (see chartreuse/charts/${meta.id}/data.json), so CSV can't fill it. Pass --data rows.json in that shape.`);
   const { csvParse, tsvParse } = await import("d3");
   const rows = (/\.tsv$/i.test(p) ? tsvParse : csvParse)(text.replace(/^﻿/, ""));
@@ -168,8 +177,16 @@ export function unitFields(meta, o, data) {
   const out = new Map();
   for (const s of units) { const [n, u] = kv(s, "unit"); const f = find(n, "unit"); out.set(f.name, { ...(out.get(f.name) || f), unit: u, ...(u === "%" ? { format: "percent" } : f.format === "percent" ? { format: "decimal" } : {}) }); }
   for (const s of formats) { const [n, k] = kv(s, "format"); if (!FORMATS.includes(k)) die(`--format ${n}=${k}: the format is one of ${FORMATS.join(", ")}`); const f = find(n, "format"); out.set(f.name, { ...(out.get(f.name) || f), format: k }); }
+  // --label field=text: the field's description, which charts use for axis titles and tooltips
+  for (const s of o.label || []) { if (!o.data) die("--label is for your own data (--data); the example keeps its own words.");
+    const m = String(s).match(/^([^=]+)=(.+)$/s); if (!m) die(`--label takes field=text, e.g. --label ${meta.fields?.[0]?.name ?? "value"}="weekly orders"`);
+    const n = m[1].trim(), f = (meta.fields || []).find((x) => x.name === n || x.name.replace(/\[[^\]]*\]/g, "").split(".").pop() === n);
+    if (!f) die(`--label ${n}=…: ${meta.id} has no field "${n}". Its fields: ${(meta.fields || []).map((x) => x.name).join(", ")}`);
+    out.set(f.name, { ...(out.get(f.name) || f), description: m[2].trim() }); }
   for (const f of out.values()) if (f.percentOnly && f.format !== "percent") die(`${meta.id} only works for shares of a whole: "${f.name}" must stay a percentage (0–100). Pick another chart for ${f.unit}: npx chartreuse mcp → suggest_charts, or see llms.txt.`);
-  if (data && !out.size) { const keep = nums.filter((f) => !f.fixed); if (keep.length) console.error(`note: your data keeps the example's units: ${keep.map((f) => `${f.name}="${f.unit}"${f.format ? ` (${f.format})` : ""}`).join(", ")}. If yours differ, pass --unit ${keep[0].name}=… (and --format ${keep[0].name}=count|decimal|percent|currency|compact).`); }
+  if (data && !out.size && !shapeFor(data, null, meta)) { const keep = nums.filter((f) => !f.fixed); if (keep.length) console.error(`note: your data keeps the example's units: ${keep.map((f) => `${f.name}="${f.unit}"${f.format ? ` (${f.format})` : ""}`).join(", ")}. If yours differ, pass --unit ${keep[0].name}=… (and --format ${keep[0].name}=count|decimal|percent|currency|compact).`); }
+  if (data && !(o.label || []).length && !shapeFor(data, null, meta)) { const d = (meta.fields || []).filter((f) => f.type === "number" && !f.series && !f.fixed && f.description);
+    if (d.length) console.error(`note: axis titles and tooltips use the example's field descriptions (${d.slice(0, 3).map((f) => `${f.name}="${f.description.slice(0, 30)}"`).join(", ")}${d.length > 3 ? ", …" : ""}); set yours with --label ${d[0].name}="…"`); }
   return out.size ? meta.fields.map((f) => out.get(f.name) || f) : null;
 }
 
@@ -386,7 +403,7 @@ export async function render(argv) {
   const hints = {};
   for (const h of o.hint || []) { const m = String(h).match(/^([\w.-]+)=(.*)$/s); if (!m) die(`--hint takes key=value, e.g. --hint noun=people`);
     let v = m[2]; if (/^[[{]/.test(v)) { try { v = JSON.parse(v); } catch { die(`--hint ${m[1]}: ${v} is not valid JSON`); } } else if (v !== "" && !Number.isNaN(+v)) v = +v; hints[m[1]] = v; }
-  if (o.data) { const words = Object.entries(meta.hints || {}).filter(([k, v]) => !(k in hints) && (typeof v === "string" || (Array.isArray(v) && v.every((x) => typeof x === "string"))));
+  if (o.data && !shapeFor(data, example, meta)) { const words = Object.entries(meta.hints || {}).filter(([k, v]) => !(k in hints) && (typeof v === "string" || (Array.isArray(v) && v.every((x) => typeof x === "string"))));
     if (words.length) console.error(`note: these words come from the example (meta.hints); set yours with --hint: ${words.map(([k, v]) => `${k}=${JSON.stringify(v).slice(0, 40)}`).join(", ")}`); }
   const hinted = Object.keys(hints).length ? { hints: { ...(meta.hints || {}), ...hints } } : {};
   const patch = o.title != null || o.how != null || fields || hinted.hints ? { ...(o.title != null ? { title: String(o.title) } : {}), ...(o.how != null ? { howToRead: String(o.how) } : {}), ...(fields ? { fields } : {}), ...hinted } : null;
