@@ -14,7 +14,7 @@ export type Callout = { type: "callout"; at: string | number; text: string; ink?
 /** label: the note beside the mark (bars, lines, steps); arrow: a hand-drawn arrow from the note (a mark among others, with room round it); ring: the mark ringed, the note in the quietest corner (dense grids). Absent: chosen from the mark. */
 export type CalloutStyle = "label" | "arrow" | "ring";
 export const CALLOUT_STYLES: CalloutStyle[] = ["label", "arrow", "ring"];
-export type Underline = { type: "underline"; words: string; in?: "title"; ink?: number; style?: "ink" | "underline" }; // ink (default): the words take a theme ink; underline: a hand-drawn line under them
+export type Underline = { type: "underline"; words: string; in?: "title"; ink?: number; style?: "ink" | "underline" }; // ink: the words take the colour of the finding's mark; underline: a hand-drawn line; left out, ink when the marks are multicoloured, else underline
 export type Addon = Callout | Underline;
 
 const isAddon = (a: unknown): a is Addon => !!a && typeof a === "object" && ((a as Addon).type === "callout" || (a as Addon).type === "underline");

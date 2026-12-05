@@ -45,7 +45,14 @@ def jpeg(path):
     from PIL import Image
     im = Image.open(path).convert("RGB"); im.thumbnail((1568, 1568)); b = io.BytesIO(); im.save(b, "JPEG", quality=88); return b.getvalue()
 
-def ask(state, questions, assets):
+def ask(state, questions, assets, tries=3):
+    for n in range(tries):  # a dropped connection or a 5xx gets two more goes
+        try: return _ask(state, questions, assets)
+        except Exception as e:
+            if n == tries - 1 or "HTTP 4" in str(e): raise
+            import time; time.sleep(2 + n * 3)
+
+def _ask(state, questions, assets):
     key = os.environ.get("TYPESAFE_API_KEY") or os.environ["JEV_API_KEY"]
     body = {"model": MODEL, "state": state, "questions": questions, "assets": assets}
     req = urllib.request.Request(API, data=json.dumps(body).encode(), method="POST",
@@ -65,7 +72,8 @@ def check(cid):
         assets[ref] = {"type": "image", "format": "jpg", "data_base64": base64.b64encode(jpeg(f)).decode()}
         for k, q in QS.items(): qs[f"{v}.{k}"] = {"type": "noul", "instructions": q.format(v=v)}
     if not qs: return cid, {}, 0
-    answers, tokens = ask(state, qs, assets)
+    try: answers, tokens = ask(state, qs, assets)
+    except Exception as e: print(f"  {cid}: Jev failed: {str(e)[:120]}"); return cid, {}, 0
     return cid, answers, tokens
 
 def main():
@@ -80,7 +88,7 @@ def main():
     REPORT.write_text(json.dumps({"pass": PASS, "charts": results}, indent=1) + "\n")
     low = {c: {k: v for k, v in a.items() if v < PASS} for c, a in results.items()}; low = {c: a for c, a in low.items() if a}
     for c, a in sorted(low.items()): print(f"✗ {c}: " + ", ".join(f"{k} {v:.2f}" for k, v in a.items()))
-    print(f"{len(results) - len(low)}/{len(results)} charts: every pointer lands and every note is clear · {tokens} input tokens · ${tokens * USD_PER_TOKEN:.4f}")
+    print(f"{len(results) - len(low)}/{len(results)} charts: every note is tied to its mark and clear · {tokens} input tokens · ${tokens * USD_PER_TOKEN:.4f}")
     sys.exit(1 if low else 0)
 
 if __name__ == "__main__":

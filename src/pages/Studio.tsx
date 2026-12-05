@@ -519,8 +519,8 @@ function AddonsGroup({ meta, look, edit }: { meta: ChartMeta; look: Look; edit: 
         <button type="button" className="cr-chip" onMouseDown={(e) => e.preventDefault()} onClick={pickWords} title="Select words in the title first, then press">Underline</button>
         {under && <button type="button" className="cr-chip" onClick={() => { put("underline", null); setWords(null); }}>Remove</button>}
       </div>
-      {under && <Seg label="Title words" value={under.style ?? "ink"} options={[["ink", "Ink"], ["underline", "Underline"]]}
-        onChange={(v) => put("underline", { ...under, style: v === "ink" ? undefined : "underline" })} />}
+      {under && <Seg label="Title words" value={under.style ?? "auto"} options={[["auto", "Auto"], ["ink", "Ink"], ["underline", "Underline"]]}
+        onChange={(v) => put("underline", { ...under, style: v === "auto" ? undefined : (v as "ink" | "underline") })} />}
       {words != null && <div className="st-addon">
         <label className="st-l" htmlFor="ad-words">Words</label>
         <input id="ad-words" type="text" maxLength={80} value={words} onChange={(e) => setWords(e.target.value)} />

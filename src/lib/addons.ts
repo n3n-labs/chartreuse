@@ -64,6 +64,16 @@ export function markInk(viz: Element, at?: string | number, data?: unknown): str
   return null;
 }
 
+/** How many distinct (non-grey) colours a drawing's marks use, up to 6. */
+export function markInks(viz: Element): number {
+  const r = REG.get(viz); if (!r) return 0; const seen = new Set<string>(); let n = 0;
+  for (const g of r.groups) for (const node of g.nodes) { if (n++ > 300 || seen.size >= 6) return seen.size;
+    for (const el of [node, ...node.querySelectorAll("rect, circle, ellipse, path, polygon, line")].slice(0, 4)) { if (el.closest(".cr-n")) continue; const cs = getComputedStyle(el);
+      for (const c of [cs.fill, cs.stroke]) { const m = c?.match(/\d+(\.\d+)?/g)?.map(Number); if (!m || m.length < 3 || (m.length > 3 && m[3] === 0)) continue;
+        if (Math.max(m[0], m[1], m[2]) - Math.min(m[0], m[1], m[2]) >= 24) seen.add(`${Math.round(m[0] / 12)},${Math.round(m[1] / 12)},${Math.round(m[2] / 12)}`); } } }
+  return seen.size;
+}
+
 /** The mark under a page element (the Studio's "pick a point"): its label and value. */
 export function markFor(viz: Element, target: Element): { at: string; label: string; value: string } | null {
   const r = REG.get(viz); if (!r) return null;
@@ -206,7 +216,12 @@ function underline(ctx: Ctx, a: Underline, delay: number, about?: string | numbe
   // ink (the default): the words take the theme ink, mixed with the text colour as the cards' titles are on hover, so they
   // keep text contrast; they turn as the chart comes into view. underline: the hand-drawn line below, for the few charts
   // where a gesture is worth it
-  if ((a.style ?? "ink") === "ink") {
+  // the style when the chart doesn't say: ink when the marks use two or more colours and the finding's mark has one (the
+  // words then match that mark); an underline when the chart is one colour or the finding's mark is grey (the colour would
+  // tie the words to nothing, the gesture still lifts them)
+  const found = a.ink != null ? null : markInk(ctx.el, about, ctx.data);
+  const style = a.style ?? (a.ink != null || (found && markInks(ctx.el) >= 2) ? "ink" : "underline");
+  if (style === "ink") {
     const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT), w = a.words.trim(); let pos = 0, n: Node | null, start: [Node, number] | null = null, end: [Node, number] | null = null;
     while ((n = walker.nextNode())) { const L = (n.nodeValue || "").length;
       if (!start && at < pos + L) start = [n, at - pos];
@@ -216,7 +231,7 @@ function underline(ctx: Ctx, a: Underline, delay: number, about?: string | numbe
     const span = document.createElement("span"); span.className = "cr-n cr-u cr-u-ink";
     // the colour of the mark the finding is about (the callout's, else the highest value), unless an ink is named; kept pastel:
     // mixed with the text colour, as the cards' titles are on hover
-    const base = a.ink != null ? colour(a.ink) : markInk(ctx.el, about, ctx.data) ?? colour(0);
+    const base = a.ink != null ? colour(a.ink) : found ?? colour(0);
     const tint = `color-mix(in oklab, ${base} 55%, var(--fg))`;
     span.appendChild(range.extractContents()); range.insertNode(span);
     if (ctx.reduced) span.style.color = tint;
