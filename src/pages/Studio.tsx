@@ -38,7 +38,7 @@ const PATTERN_OPTS: SelectOption[] = [
   { value: "graph", label: "Graph paper", hint: "A faint squared grid", preview: <i className="st-pat st-pat-graph" /> },
 ];
 const MOB = { works: "Works on mobile", adapts: "Adapts to mobile", desktop: "Best on a wider screen" } as const;
-const TABS = [["look", "Look"], ["type", "Type"], ["frame", "Frame"], ["motion", "Motion"], ["sound", "Sound"], ["physics", "Physics"], ["annotations", "Annotations"], ["data", "Data"], ["export", "Export"]] as const;
+const TABS = [["look", "Look"], ["type", "Type"], ["frame", "Frame"], ["motion", "Motion"], ["sound", "Sound"], ["physics", "Physics"], ["annotations", "Notes"], ["data", "Data"], ["export", "Export"]] as const;
 type Tab = (typeof TABS)[number][0];
 
 // ---------- a time warp for the preview's speed: d3 timers, timeouts and intervals run at `speed` ----------
@@ -358,7 +358,7 @@ function Tabs({ tabs, value, onChange }: { tabs: [Tab, string][]; value: Tab; on
   const go = (i: number) => { const t = tabs[(i + tabs.length) % tabs.length][0]; onChange(t); requestAnimationFrame(() => document.getElementById(`st-tab-${t}`)?.focus()); };
   const at = tabs.findIndex(([k]) => k === value);
   return (
-    <div className="st-tabs" role="tablist" aria-label="Settings" onKeyDown={(e) => {
+    <div className={`st-tabs${tabs.length % 2 ? " is-odd" : ""}`} role="tablist" aria-label="Settings" style={{ "--n": tabs.length, "--cols": Math.ceil(tabs.length / 2) } as React.CSSProperties} onKeyDown={(e) => {
       if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); go(at + 1); } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); go(at - 1); }
       else if (e.key === "Home") { e.preventDefault(); go(0); } else if (e.key === "End") { e.preventDefault(); go(tabs.length - 1); } }}>
       {tabs.map(([k, l]) => <button key={k} id={`st-tab-${k}`} type="button" role="tab" aria-selected={k === value} aria-controls={`st-panel-${k}`} tabIndex={k === value ? 0 : -1}

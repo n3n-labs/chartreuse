@@ -29,11 +29,15 @@
 }
 
 /* tabs */
-.st-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-.st-tab { all: unset; box-sizing: border-box; cursor: pointer; font: 500 13px/1 var(--ui-font); color: var(--fg-2); padding: 8px 10px; border-radius: 10px; min-height: 32px; display: inline-flex; align-items: center; }
+/* tabs: a segmented control in two even rows (one row when the panel is full width); the chosen one raised, never inverted */
+.st-tabs { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.st-tab { all: unset; box-sizing: border-box; cursor: pointer; font: 500 13px/1 var(--ui-font); color: var(--fg-2); padding: 0 6px; border-radius: 9px; min-height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; transition: background-color .15s, color .15s, box-shadow .15s; }
 .st-tab:hover { color: var(--fg); background: var(--hl); }
-.st-tab[aria-selected="true"] { background: var(--fg); color: var(--paper); }
+.st-tab[aria-selected="true"] { color: var(--fg); font-weight: 600; background: var(--raise); box-shadow: 0 0 0 1px var(--line), 0 1px 2px color-mix(in oklab, var(--fg) 12%, transparent); }
 .st-tab:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.st-tabs.is-odd .st-tab:last-child { grid-column: span 2; } /* an odd count: the last tab fills the second row */
+@media (max-width: 900px) and (min-width: 600px) { .st-tabs { grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr)); } .st-tabs.is-odd .st-tab:last-child { grid-column: auto; } }
+@media (prefers-reduced-motion: reduce) { .st-tab { transition: none; } }
 .st-tabpanel { display: grid; gap: 12px; } .st-tabpanel:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 16px; }
 
 /* the stage */
