@@ -64,7 +64,7 @@ put("data", "the example passes the --data checks", !checkData(structuredClone(e
 const odd = (meta.fields || []).filter((f) => !SIMPLE.test(f.name) && !f.series);
 put("data", "field names are paths the checks can follow (a.b, list[].c)", !odd.length, `${odd.map((f) => f.name).join(", ")}: those fields aren't checked; use paths, or mark keys-as-data fields "series"`, "warn");
 const nosign = (meta.fields || []).filter((f) => f.type === "number" && !f.sign && !f.series && SIMPLE.test(f.name));
-put("data", "number fields say whether they can go below zero", !nosign.length, `${nosign.map((f) => f.name).join(", ")}: add "sign": "non-negative" (sizes from zero) or "positive" (log scale) if the drawing can't show negatives, or leave unsigned if it can`, "warn");
+put("data", "number fields say whether they can go below zero", !nosign.length, `${nosign.map((f) => f.name).join(", ")}: add "sign": "non-negative" (sizes from zero), "positive" (log scale) or "any" (the drawing shows values below zero)`, "warn");
 // keys renamed: the mapper must find them again
 const sk = new Set((meta.fields || []).filter((f) => f.series).map((f) => f.name.split(".").pop()));
 const ren = (v) => (Array.isArray(v) ? v.map(ren) : isObj(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [sk.has(k) ? k : `my_${k}`, ren(x)])) : v);

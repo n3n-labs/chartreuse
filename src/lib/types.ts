@@ -34,9 +34,9 @@ export type NumberFormat = "percent" | "count" | "decimal" | "currency" | "compa
 // fixed: a position or identifier (latitude, rank, row index), not an amount: data in another unit doesn't rescale it.
 // percentOnly: the chart only works for shares of a whole (0–100), so this field must stay format "percent".
 // sign: what the chart can draw. "non-negative": sizes from zero (bars, areas, circles), so no values below zero and not all zeros;
-// "positive": a log scale, so above zero. series: one of the keys the chart draws a series each for (any number, any names;
+// "positive": a log scale, so above zero; "any": below zero is drawn (a zero line, a signed axis). series: one of the keys the chart draws a series each for (any number, any names;
 // the example's are just examples). `chartreuse render --data` refuses data that breaks it (cli/validate.mjs).
-export type Field = { name: string; type: FieldType; description: string; unit?: string; format?: NumberFormat; fixed?: boolean; percentOnly?: boolean; sign?: "non-negative" | "positive"; series?: boolean; optional?: boolean }; // optional: rows may leave it out
+export type Field = { name: string; type: FieldType; description: string; unit?: string; format?: NumberFormat; fixed?: boolean; percentOnly?: boolean; sign?: "non-negative" | "positive" | "any"; series?: boolean; optional?: boolean }; // optional: rows may leave it out
 
 export type ChartMeta = {
   id: string;                    // kebab-case, unique, the folder name
@@ -65,7 +65,7 @@ export type ChartMeta = {
   // phones and video formats (docs/mobile.md; required in the catalogue): works = reads on a 390px phone as drawn; adapts = draws
   // its own phone layout; desktop = best on a wider screen. ratios: the formats it passes at; bestRatio: the one it suits most
   mobile?: MobileFit; mobileNote?: string; mobileChecked?: string; ratios?: Ratio[]; bestRatio?: Ratio;
-  hints?: Record<string, number | string>; // optional design constants tied to the data (a reference line's value); charts skip them when absent
+  hints?: Record<string, unknown>; // the example's words and tuned settings (strings, numbers, lists, objects); charts read them with a neutral fallback and skip them when absent (users' data never gets them)
   physics?: import("./look").PhysicsKey[]; // physics charts: the settings it reads with ctx.physics (gravity, restitution, friction, drag, size, count, seed)
   // what the chart marks with ctx.note (entries with `kind`, for agents), and its add-ons (entries with `type`, drawn by the frame,
   // src/lib/addons.ts): one callout at the key data point, one coloured underline under the title's key word

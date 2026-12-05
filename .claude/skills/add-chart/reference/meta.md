@@ -13,6 +13,7 @@ One entry per key the chart reads, named by its path: `gw` for a key of each row
 | `description` | always | axis titles and tooltips read it; `--label field=text` overrides; never wording only the example can use |
 | `sign: "non-negative"` | sizes drawn from zero (bars, areas, circles, counts) | refuses values below zero and all zeros, with a reason |
 | `sign: "positive"` | log scales | refuses zero and below |
+| `sign: "any"` | the drawing shows values below zero (a zero line, a signed axis, quantiles) | nothing refused; records that you decided |
 | `series: true` | keys that are themselves data (one series per key: coal, gas…; letters; months) | any number of keys with any names; never renamed; checked for numbers and sign |
 | `optional: true` | a key rows may leave out (a note, a record, a size) | not required; checked when given; the chart must draw without it |
 | `fixed: true` | positions such as latitude | keeps its unit |
