@@ -107,8 +107,18 @@ function pointOf(node: Element): { svg: SVGSVGElement; p: Pt; box?: Box; end?: b
     const plainBg = (c: Element) => { const cs = getComputedStyle(c); return +cs.opacity < 0.35 || +cs.fillOpacity < 0.35 && cs.stroke === "none" || !!c.closest(".cr-n") || /hit|band|bg|track/.test(c.getAttribute("class") || ""); };
     const dots = [...el.querySelectorAll<SVGGraphicsElement>("circle, ellipse")].filter((c) => !plainBg(c) && (() => { try { return c.getBBox().width > 1; } catch { return false; } })());
     if (dots.length) { el = dots.reduce((a, b) => (b.getBBox().width > a.getBBox().width ? b : a)); }
-    else { const lines = [...el.querySelectorAll<SVGGraphicsElement>("path, polyline, line")].filter((c) => !plainBg(c)).map((c) => ({ c, e: lineEnd(c) })).filter((x) => x.e);
-      if (lines.length) return { svg, p: lines.reduce((a, b) => { try { return (b.c as SVGGeometryElement).getTotalLength() > (a.c as SVGGeometryElement).getTotalLength() ? b : a; } catch { return a; } }).e!, end: true }; }
+    else {
+      // a region drawn as a group (a territory and its stroked borders, a tile and its text): its filled shape, when it fills
+      // the group; a closed border around it has no end to aim at
+      const gb = el.getBBox(); let area: SVGGraphicsElement | null = null, A = 0;
+      el.querySelectorAll<SVGGraphicsElement>("path, polygon, rect, ellipse").forEach((c) => { if (plainBg(c)) return; const cs = getComputedStyle(c); if (cs.fill === "none" || +cs.fillOpacity < 0.35) return;
+        try { const q = c.getBBox(); if (q.width * q.height > A) { A = q.width * q.height; area = c; } } catch { /* not drawn */ } });
+      if (A < gb.width * gb.height * 0.6) area = null;
+      const closed = (c: SVGGraphicsElement) => { try { const g2 = c as unknown as SVGGeometryElement, L = g2.getTotalLength(), a0 = g2.getPointAtLength(0), a1 = g2.getPointAtLength(L); return Math.hypot(a1.x - a0.x, a1.y - a0.y) < 1; } catch { return false; } };
+      const all = [...el.querySelectorAll<SVGGraphicsElement>("path, polyline, line")].filter((c) => !plainBg(c)).map((c) => ({ c, e: lineEnd(c) })).filter((x) => x.e);
+      const lines = area ? all.filter((x) => !closed(x.c)) : all;
+      if (lines.length) return { svg, p: lines.reduce((a, b) => { try { return (b.c as SVGGeometryElement).getTotalLength() > (a.c as SVGGeometryElement).getTotalLength() ? b : a; } catch { return a; } }).e!, end: true };
+      if (area && all.length) el = area; } // only borders: the region itself
   }
   if (gw > vw * 0.35 && el === node) {
     let best: SVGGraphicsElement | null = null, area = -1;
@@ -183,8 +193,9 @@ function callout(ctx: Ctx, a: Callout, delay: number): (() => void) | null {
   // what the note must not cover: text (never), and marks a little (not the bands and areas that span the chart)
   const texts: Box[] = [], marks: Box[] = [];
   const toSvg = (n: Element): Box | null => { try { const b = (n as SVGGraphicsElement).getBBox(), m = (n as SVGGraphicsElement).getScreenCTM(), s = svg!.getScreenCTM(); if (!m || !s || (!b.width && !b.height)) return null;
-    const q0 = new DOMPoint(b.x, b.y).matrixTransform(m).matrixTransform(s.inverse()), q1 = new DOMPoint(b.x + b.width, b.y + b.height).matrixTransform(m).matrixTransform(s.inverse());
-    return { x: Math.min(q0.x, q1.x), y: Math.min(q0.y, q1.y), w: Math.abs(q1.x - q0.x), h: Math.abs(q1.y - q0.y) }; } catch { return null; } };
+    const c = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(m).matrixTransform(s.inverse())); // all four corners: rotated text (a bar's slanted name) too
+    const xs = c.map((q) => q.x), ys = c.map((q) => q.y), x0 = Math.min(...xs), y0 = Math.min(...ys);
+    return { x: x0, y: y0, w: Math.max(...xs) - x0, h: Math.max(...ys) - y0 }; } catch { return null; } };
   svg.querySelectorAll("text, rect, circle, ellipse, path, polygon").forEach((n) => {
     if (n.closest(".cr-addon")) return; const q = toSvg(n); if (!q) return;
     if (n.tagName.toLowerCase() === "text") { if (q.w * q.h < W * H * 0.2) texts.push(q); } else if (q.w * q.h < W * H * 0.06) marks.push(q); });
@@ -195,39 +206,55 @@ function callout(ctx: Ctx, a: Callout, delay: number): (() => void) | null {
   if (style !== "arrow") return tied(ctx, svg, g, t, mb, tw, th, size, p, mbox, end, shape, style, texts, marks, { X0, Y0, W, H }, a, delay, text, { label, value });
   const d = 64 * Math.max(0.8, k), ring: [number, number][] = [[1, -1], [-1, -1], [1.4, -0.4], [-1.4, -0.4], [0.3, -1.4], [-0.3, -1.4], [1, 0.9], [-1, 0.9], [1.5, 0.3], [-1.5, 0.3]];
   const cands = [...ring, ...ring.map(([x, y]) => [x * 1.8, y * 1.8] as [number, number]), ...ring.map(([x, y]) => [x * 2.8, y * 2.8] as [number, number])]; // near first, further out when crowded
-  let best: { box: Box; anchor: "start" | "end"; score: number; hits: number; cover: number } | null = null;
+  // the arrow for a note in box b: from the note's edge nearest the point to the mark's edge (an ellipse in its box), plus a
+  // hair of air; a bar end or an anchor point (no box) gets the hair only
+  const aim = (b: Box) => {
+    const near: Pt = [Math.max(b.x, Math.min(p![0], b.x + b.w)), p![1] < b.y ? b.y - 5 : p![1] > b.y + b.h ? b.y + b.h + 5 : b.y + b.h / 2];
+    if (near[1] === b.y + b.h / 2) near[0] = p![0] < b.x ? b.x - 6 : b.x + b.w + 6;
+    const dx = p![0] - near[0], dy = p![1] - near[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    const edge = mbox && mbox.w > 0 && mbox.h > 0 ? 1 / Math.hypot(ux / (mbox.w / 2), uy / (mbox.h / 2)) : 0;
+    const back = Math.min(edge, L * 0.5) + 2, to: Pt = [p![0] - ux * back, p![1] - uy * back];
+    return { near, to, curve: (to[0] > near[0]) === (to[1] > near[1]) ? -0.28 : 0.28 };
+  };
+  // how far that arrow (its curve as annotate.ts draws it, and its head) would run over the chart's text, with room for the
+  // hand's wobble: an arrow never lands through a label
+  const crossing = (b: Box) => { const { near: a0, to, curve } = aim(b), dx = to[0] - a0[0], dy = to[1] - a0[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, kk = curve * L;
+    const c1: Pt = [a0[0] + dx * 0.3 + nx * kk, a0[1] + dy * 0.3 + ny * kk], c2: Pt = [a0[0] + dx * 0.75 + nx * kk * 0.7, a0[1] + dy * 0.75 + ny * kk * 0.7];
+    const m = 1.5 + L * 0.02, inText = (x: number, y: number) => texts.some((o) => x > o.x - m && x < o.x + o.w + m && y > o.y - m && y < o.y + o.h + m);
+    let run = 0; const n = Math.max(8, Math.ceil(L / 2));
+    for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t, x = u * u * u * a0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * to[0], y = u * u * u * a0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * to[1];
+      if (inText(x, y)) run += L / n; }
+    const ta = Math.atan2(to[1] - c2[1], to[0] - c2[0]);
+    for (const sp of [-0.5, 0.5]) for (let j = 1; j <= 9; j++) if (inText(to[0] - j * Math.cos(ta + sp), to[1] - j * Math.sin(ta + sp))) run += 1;
+    return run > 3 ? run : 0; };
+  let best: { box: Box; anchor: "start" | "end"; score: number; hits: number; cover: number; cross: number } | null = null;
   for (const [cx, cy] of cands) {
     const right = cx >= 0, nx = p[0] + cx * d, ny = p[1] + cy * d;
     const box: Box = { x: right ? nx : nx - tw, y: cy < 0 ? ny - th : ny, w: tw, h: th };
     const out = Math.max(0, X0 + 2 - box.x) + Math.max(0, box.x + box.w - (X0 + W - 2)) + Math.max(0, Y0 + 2 - box.y) + Math.max(0, box.y + box.h - (Y0 + H - 2));
     const pad = { x: box.x - 6, y: box.y - 5, w: box.w + 12, h: box.h + 10 }; // a little air round the note
-    const hits = texts.reduce((s, o) => s + overlap(pad, o), 0) + out * 50;
+    const hits = texts.reduce((s, o) => s + overlap(pad, o), 0) + out * 50, cross = crossing(box);
     const cover = marks.reduce((s, o) => s + overlap(box, o), 0);
-    const score = hits * 1000 + cover * 4 + Math.hypot(cx, cy) * 30;
-    if (!best || score < best.score) best = { box, anchor: right ? "start" : "end", score, hits, cover };
+    const score = hits * 1000 + cross * 2000 + cover * 4 + Math.hypot(cx, cy) * 30;
+    if (!best || score < best.score) best = { box, anchor: right ? "start" : "end", score, hits, cover, cross };
   }
   // crowded round the point (a label in the way, or a note that would sit on the marks): the clearest place anywhere
-  if (best && (best.hits > 0 || best.cover > tw * th * 0.12)) { // the ring round the point is crowded: the nearest clear place anywhere in the drawing
+  if (best && (best.hits > 0 || best.cross > 0 || best.cover > tw * th * 0.12)) { // the ring round the point is crowded: the nearest clear place anywhere in the drawing
     for (let y = Y0 + 4; y + th < Y0 + H - 2; y += 12) for (let x = X0 + 4; x + tw < X0 + W - 2; x += 12) {
       const box: Box = { x, y, w: tw, h: th }, pad = { x: x - 6, y: y - 5, w: tw + 12, h: th + 10 };
       if (texts.some((o) => overlap(pad, o) > 0)) continue;
       const cover = marks.reduce((s, o) => s + overlap(box, o), 0), dist = Math.hypot(x + tw / 2 - p[0], y + th / 2 - p[1]);
-      const score = cover * 4 + dist * 2, now = best.hits > 0 ? Infinity : best.cover * 4 + Math.hypot(best.box.x + best.box.w / 2 - p[0], best.box.y + best.box.h / 2 - p[1]) * 2;
-      if (score < now) best = { box, anchor: x + tw / 2 >= p[0] ? "start" : "end", score, hits: 0, cover };
+      const now = best.hits > 0 ? Infinity : best.cross * 2000 + best.cover * 4 + Math.hypot(best.box.x + best.box.w / 2 - p[0], best.box.y + best.box.h / 2 - p[1]) * 2;
+      if (cover * 4 + dist * 2 >= now) continue; // the arrow's path is measured only where the place could win
+      const cross = crossing(box), score = cross * 2000 + cover * 4 + dist * 2;
+      if (score < now) best = { box, anchor: x + tw / 2 >= p[0] ? "start" : "end", score, hits: 0, cover, cross };
     }
   }
   if (!best || best.hits > 0) { g.remove(); return null; } // nowhere clear: no note rather than a note over the labels
   const b = best.box, tx = best.anchor === "start" ? b.x : b.x + b.w;
   t.attr("text-anchor", best.anchor).attr("x", tx).attr("y", b.y - mb.y).selectAll("tspan").attr("x", tx);
-  // the arrow: from the note's edge nearest the point to just short of it
-  const near: Pt = [Math.max(b.x, Math.min(p[0], b.x + b.w)), p[1] < b.y ? b.y - 5 : p[1] > b.y + b.h ? b.y + b.h + 5 : b.y + b.h / 2];
-  if (near[1] === b.y + b.h / 2) near[0] = p[0] < b.x ? b.x - 6 : b.x + b.w + 6;
-  // the tip lands on the mark: from the note towards the mark's centre, stopping at its edge (an ellipse in its box), plus a
-  // hair of air; a bar end or an anchor point (no box) gets the hair only
-  const dx = p[0] - near[0], dy = p[1] - near[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
-  const edge = mbox && mbox.w > 0 && mbox.h > 0 ? 1 / Math.hypot(ux / (mbox.w / 2), uy / (mbox.h / 2)) : 0;
-  const back = Math.min(edge, L * 0.5) + 2, to: Pt = [p[0] - ux * back, p[1] - uy * back];
-  const arr = ctx.note.arrow(near, to, { in: g.node()!, ink: a.ink ?? "fg", curve: (to[0] > near[0]) === (to[1] > near[1]) ? -0.28 : 0.28, delay });
+  const { near, to, curve } = aim(b);
+  const arr = ctx.note.arrow(near, to, { in: g.node()!, ink: a.ink ?? "fg", curve, delay });
   record(viz, { at: a.at, asked: a.style ?? null, style: "arrow", text, label, value, svg, note: t.node()!, p, mbox: mbox ?? null, tip: to, rings: [], noteBox: b, strokes: [...((arr.g as any).node() as Element).querySelectorAll("path")] });
   if (!ctx.reduced) ctx.onEnter(() => t.style("opacity", 0).attr("transform", "translate(0,4)").transition().delay(delay + 640).duration(450).ease(d3.easeCubicOut).style("opacity", 1).attr("transform", "translate(0,0)"));
   return () => { g.remove(); arr.remove(); };
@@ -334,16 +361,76 @@ function tied(ctx: Ctx, svg: SVGSVGElement, g: d3.Selection<SVGGElement, unknown
     // line's point gets a small ring
     const outline = mbox && Math.max(mbox.w, mbox.h) > 24 && Math.min(mbox.w, mbox.h) > 1.5;
     // the mark's own outline (a slice, a state, a bar): a copy of its shape, stroked, in the svg's units
-    const traced = outline && shape && /^(rect|path|polygon|ellipse|circle)$/.test(shape.tagName.toLowerCase()) ? (() => { try {
-      const m = svg.getScreenCTM()!.inverse().multiply(shape.getScreenCTM()!), c = shape.cloneNode(false) as SVGElement;
+    const trace = (s: SVGGraphicsElement | undefined) => () => s && /^(rect|path|polygon|ellipse|circle)$/.test(s.tagName.toLowerCase()) ? (() => { try {
+      const m = svg.getScreenCTM()!.inverse().multiply(s.getScreenCTM()!), c = s.cloneNode(false) as SVGElement;
       ["class", "id", "style", "filter", "clip-path", "mask", "opacity"].forEach((k) => c.removeAttribute(k));
       c.setAttribute("transform", `matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})`);
       Object.assign(c.style, { fill: "none", stroke: ink, strokeWidth: "2.5", strokeLinejoin: "round", vectorEffect: "non-scaling-stroke" });
-      g.node()!.appendChild(c); return c; } catch { return null; } })() : null;
-    if (traced) rings.push(traced);
-    else if (outline) rings.push(g.append("rect").attr("x", mbox!.x - 2).attr("y", mbox!.y - 2).attr("width", mbox!.w + 4).attr("height", mbox!.h + 4).attr("rx", Math.min(6, Math.min(mbox!.w, mbox!.h) / 2 + 2))
-      .style("fill", "none").style("stroke", ink).style("stroke-width", 2).node()!);
-    else rings.push(g.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", Math.min(18, Math.max(7, (mbox ? Math.max(mbox.w, mbox.h) / 2 : 4) + 5))).style("fill", "none").style("stroke", ink).style("stroke-width", 2).node()!);
+      g.node()!.appendChild(c); return c as unknown as SVGGeometryElement; } catch { return null; } })() : null;
+    const rect = (x0: number, y0: number, x1: number, y1: number, rx: number) => () => g.append("rect").attr("x", x0).attr("y", y0).attr("width", x1 - x0).attr("height", y1 - y0).attr("rx", rx)
+      .style("fill", "none").style("stroke", ink).style("stroke-width", 2).node()! as SVGGeometryElement;
+    const circle = (cx: number, cy: number, r: number) => () => g.append("circle").attr("cx", cx).attr("cy", cy).attr("r", r).style("fill", "none").style("stroke", ink).style("stroke-width", 2).node()! as SVGGeometryElement;
+    // how far a drawn line runs over the chart's text (svg units), sampled along its own geometry as the callout check does
+    const overText = (el: SVGGeometryElement) => { let L = 0; try { L = el.getTotalLength(); } catch { return 0; } const s = svg.getScreenCTM(), e = el.getScreenCTM(); if (!s || !e || !(L > 0)) return 0;
+      const m = s.inverse().multiply(e), k = Math.hypot(m.a, m.b) || 1, n = Math.min(500, Math.ceil(L * k)); let run = 0;
+      for (let i = 0; i <= n; i++) { const q = el.getPointAtLength((L * i) / n), r = new DOMPoint(q.x, q.y).matrixTransform(m);
+        if (texts.some((o) => r.x > o.x + 0.5 && r.x < o.x + o.w - 0.5 && r.y > o.y + 0.5 && r.y < o.y + o.h - 0.5)) run += (L * k) / n; }
+      return run; };
+    // the ways to ring this mark, today's first: the first that crosses the chart's text by at most a unit (a touch) is kept, else
+    // the one crossing least. A neighbour's label or the mark's own sits close to many marks; a tighter, nudged or trimmed ring often clears it
+    const ways: (() => SVGGeometryElement | null)[] = [];
+    // a mark drawn as a group (a hex tile and its text): its main shape, when it fills the group
+    const main = shape && shape.tagName.toLowerCase() === "g" ? (() => { const gb = shape.getBBox(); let best: SVGGraphicsElement | undefined, A = 0;
+      shape.querySelectorAll<SVGGraphicsElement>("rect, path, polygon, ellipse, circle").forEach((c) => { try { const q = c.getBBox(), a2 = q.width * q.height; if (a2 > A) { A = a2; best = c; } } catch { /* not drawn */ } });
+      return best && A >= gb.width * gb.height * 0.6 ? best : undefined; })() : undefined;
+    // a box pulled in off the text that touches it from outside (a bar's axis letter under it), never into a tenth of the mark
+    const trimmed = (pad: number) => { if (!mbox) return null; let x0 = mbox.x - pad, y0 = mbox.y - pad, x1 = mbox.x + mbox.w + pad, y1 = mbox.y + mbox.h + pad; const cx = mbox.x + mbox.w / 2, cy = mbox.y + mbox.h / 2;
+      for (const o of texts) { if (o.x >= mbox.x && o.y >= mbox.y && o.x + o.w <= mbox.x + mbox.w && o.y + o.h <= mbox.y + mbox.h) continue; // the mark's own text, inside it
+        if (overlap({ x: x0 - 2, y: y0 - 2, w: x1 - x0 + 4, h: y1 - y0 + 4 }, o) <= 0) continue;
+        const ox = o.x + o.w / 2 - cx, oy = o.y + o.h / 2 - cy;
+        if (Math.abs(oy) / Math.max(1, mbox.h) > Math.abs(ox) / Math.max(1, mbox.w)) { if (oy > 0) y1 = Math.min(y1, o.y - 2); else y0 = Math.max(y0, o.y + o.h + 2); }
+        else if (ox > 0) x1 = Math.min(x1, o.x - 2); else x0 = Math.max(x0, o.x + o.w + 2); }
+      return x1 - x0 >= Math.max(2, mbox.w * 0.9) && y1 - y0 >= Math.max(2, mbox.h * 0.9) ? rect(x0, y0, x1, y1, Math.min(4, (Math.min(x1 - x0, y1 - y0)) / 2)) : null; };
+    const box2 = () => { if (mbox) ways.push(rect(mbox.x - 2, mbox.y - 2, mbox.x + mbox.w + 2, mbox.y + mbox.h + 2, Math.min(6, Math.min(mbox.w, mbox.h) / 2 + 2))); };
+    const tighter = () => { if (!mbox) return; ways.push(rect(mbox.x - 1, mbox.y - 1, mbox.x + mbox.w + 1, mbox.y + mbox.h + 1, Math.min(6, Math.min(mbox.w, mbox.h) / 2 + 1)));
+      for (const pd of [2, 0]) { const tr = trimmed(pd); if (tr) ways.push(tr); } };
+    // a big round mark (a bubble) is ringed like a dot when its traced edge meets text, never boxed
+    const round = !!shape && /^(circle|ellipse)$/.test(shape.tagName.toLowerCase()) && !!mbox && Math.abs(mbox.w - mbox.h) < Math.max(mbox.w, mbox.h) * 0.2;
+    const dotRings = (rs: number[]) => { // a ring round it, then tighter, then nudged away from the text (still round the whole dot)
+      const R = mbox ? Math.max(mbox.w, mbox.h) / 2 : 2.5;
+      rs.forEach((r) => ways.push(circle(p[0], p[1], r)));
+      for (const r of rs) { const off = r - R - 0.75; if (off < 0.75) continue;
+        for (let i = 0; i < 8; i++) { const a2 = (i * Math.PI) / 4; ways.push(circle(p[0] + Math.cos(a2) * off, p[1] + Math.sin(a2) * off, r)); } } };
+    const R0 = mbox ? Math.max(mbox.w, mbox.h) / 2 : 2.5;
+    if (outline && round) { ways.push(trace(shape)); dotRings([R0 + 3.5, R0 + 2.5]); }
+    else if (outline) { ways.push(trace(shape)); box2(); if (main) ways.push(trace(main)); tighter(); }
+    else {
+      const r0 = Math.min(18, Math.max(7, (mbox ? Math.max(mbox.w, mbox.h) / 2 : 4) + 5));
+      dotRings([r0, ...[R0 + 3.5, R0 + 2.5].filter((r) => r < r0 - 0.5)]);
+      if (mbox && Math.max(mbox.w, mbox.h) > 3 && Math.max(mbox.w, mbox.h) > Math.min(mbox.w, mbox.h) * 2) { box2(); tighter(); } // a thin bar or a stalk (not a dot): its box
+    }
+    let kept: SVGGeometryElement | null = null, least = Infinity;
+    for (const make of ways) { const el = make(); if (!el) continue; const o = overText(el);
+      if (o < least) { kept?.remove(); kept = el; least = o; } else el.remove();
+      if (least <= 1) break; }
+    // a dot whose own or a neighbour's label box reaches into it (a scatter's names hug their dots): no whole ring clears it, so
+    // the ring breaks where the text sits, as a map's halo does, when the break is at most a third of the way round
+    if (least > 1 && (!outline || round)) {
+      const R = R0, N = 90;
+      for (const r of [R + 3.5, R + 2.5, Math.min(18, Math.max(7, R + 5))]) {
+        const free = d3.range(N).map((i) => { const a2 = (i / N) * 2 * Math.PI, x = p[0] + Math.cos(a2) * r, y = p[1] + Math.sin(a2) * r;
+          return !texts.some((o) => x > o.x - 2 && x < o.x + o.w + 2 && y > o.y - 2 && y < o.y + o.h + 2); });
+        const nFree = free.filter(Boolean).length; if (nFree === N || nFree < N * 0.5) continue;
+        const s0 = free.findIndex((f, i) => f && !free[(i + N - 1) % N]); if (s0 < 0) continue; // the start of a free run
+        let d = ""; for (let j = 0; j < N; ) { const i = (s0 + j) % N; if (!free[i]) { j++; continue; }
+          let e = j; while (e + 1 < N && free[(s0 + e + 1) % N]) e++;
+          const a0 = ((s0 + j) / N) * 2 * Math.PI, a1 = ((s0 + e) / N) * 2 * Math.PI;
+          d += `M${p[0] + Math.cos(a0) * r},${p[1] + Math.sin(a0) * r}A${r},${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${p[0] + Math.cos(a1) * r},${p[1] + Math.sin(a1) * r}`; j = e + 1; }
+        const arc = g.append("path").attr("d", d).style("fill", "none").style("stroke", ink).style("stroke-width", 2).style("stroke-linecap", "round").node()! as SVGGeometryElement;
+        const o = overText(arc); if (o < least) { kept?.remove(); kept = arc; least = o; } else arc.remove();
+        if (least <= 1) break; }
+    }
+    if (kept) rings.push(kept as unknown as SVGElement);
     // … and the note as a caption under the drawing, led by a matching ring: a crowded chart has no clear place inside it
     t.remove();
     const held = ctx.el.querySelector<HTMLElement>(":scope > .cr-ring-hold"); // the line reserved at mount (drawAddons), so the fitted frame has room

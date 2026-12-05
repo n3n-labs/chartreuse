@@ -25,7 +25,10 @@ const render: ChartRender = (ctx) => {
   const d = all.filter((r) => on.has(String(r.fips).padStart(2, "0")));
   // the key's end words ("lost", "gained" for the example) come from meta.hints
   const sides = hint<{ gain: string; loss: string }>(ctx, "sides") ?? { gain: "above zero", loss: "below zero" };
-  const W = 600, R = 26, dx = R * Math.sqrt(3), dy = R * 1.5, ox = 44, oy = 34, g = ctx.svg(W, oy + 7 * dy + R + 50);
+  // phones: the core keeps text at 11 CSS px (src/lib/textfit.ts), which makes a tile's number wider than its tile, so a narrow
+  // drawing names each tile and leaves the numbers to a tap (and puts the key's unit on a line of its own)
+  const narrow = ctx.width < 520;
+  const W = 600, R = 26, dx = R * Math.sqrt(3), dy = R * 1.5, ox = 44, oy = 34, g = ctx.svg(W, oy + 7 * dy + R + (narrow ? 72 : 50));
   const fm = numFmt(ctx, "mig"), fr = numFmt(ctx, "per1000"), sg = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "");
   const ok = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
   const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1), maxRate = d3.max(d, (r) => (ok(r.per1000) ? Math.abs(r.per1000) : 0)) || 1;
@@ -35,8 +38,8 @@ const render: ChartRender = (ctx) => {
   const cells = GRID.map(([fips, ab, c, r]) => ({ r: by.get(fips), ab, x: ox + (c + (r & 1 ? 0.5 : 0)) * dx, y: oy + r * dy }));
   const tile = g.append("g").selectAll("g").data(cells).join("g").attr("transform", (c) => `translate(${c.x},${c.y})`);
   const shape = tile.append("path").attr("d", hex(R - 1.2)).style("stroke", "var(--surface)").attr("stroke-width", 1);
-  const ab = tile.append("text").attr("text-anchor", "middle").attr("y", -2).style("font-size", "11px").style("font-weight", 700).style("pointer-events", "none").text((c) => c.ab);
-  const num = tile.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 11).style("font-size", "9.5px").style("pointer-events", "none");
+  const ab = tile.append("text").attr("text-anchor", "middle").attr("y", narrow ? 4 : -2).style("font-size", "11px").style("font-weight", 700).style("pointer-events", "none").text((c) => c.ab);
+  const num = tile.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 11).style("font-size", "9.5px").style("pointer-events", "none").style("display", () => (narrow ? "none" : null));
   // short tile numbers: the rate in its own format, totals of 1,000 or more as 523k / 1.2m
   const shortN = (v: number) => (Math.abs(v) >= 1000 ? d3.format(".2~s")(Math.abs(v)).replace("M", "m").replace("G", "bn") : fm.short(Math.abs(v)));
   const fmtV = (r?: Row) => (!has(r) ? "" : mode === "rate" ? `${sg(r!.per1000!)}${fr.short(Math.abs(r!.per1000!))}` : `${sg(r!.mig!)}${shortN(r!.mig!)}`);
@@ -52,7 +55,7 @@ const render: ChartRender = (ctx) => {
   const info = (c: { r?: Row; ab: string }) => (c.r ? { label: c.r.state, value: both(c.r.mig, fm), note: both(c.r.per1000, fr) } : { label: c.ab, value: "no data", note: "" });
   bind(ctx, tile, info, (c) => ((c.r?.mig ?? 0) > 0 ? 4 : 1));
   // key
-  const ky = oy + 7 * dy + R + 22, unit = g.append("text").attr("x", W - 20).attr("y", ky + 4).attr("text-anchor", "end").style("font-size", "10.5px");
+  const ky = oy + 7 * dy + R + 22, unit = g.append("text").attr("x", W - 20).attr("y", ky + (narrow ? 30 : 4)).attr("text-anchor", "end").style("font-size", "10.5px");
   const kx = d3.scaleLinear().domain([-1, 1]).range([W / 2 - 130, W / 2 + 130]), steps = d3.range(-1, 1.001, 0.25);
   const key = g.append("g").selectAll("rect").data(steps).join("rect").attr("x", (s) => kx(s) - 15).attr("y", ky - 6).attr("width", 30).attr("height", 10).attr("rx", 2);
   g.append("text").attr("x", kx(-1) - 22).attr("y", ky + 3).attr("text-anchor", "end").style("font-size", "10.5px").text(sides.loss);

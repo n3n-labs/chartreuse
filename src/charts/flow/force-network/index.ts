@@ -40,9 +40,15 @@ const render: ChartRender = (ctx) => {
 
   // key: 118 apart when they fit on one line, else as wide as each name, wrapping; past six inks one "other" swatch
   const keys = groups.length > 6 ? [...groups.slice(0, 6), hint<string>(ctx, "other") ?? "other"] : groups.filter((gr) => gr);
-  const kx: [number, number][] = []; let x = 0, row = 0; keys.forEach((k) => { const w = keys.length * 118 <= W - 8 ? 118 : 26 + k.length * 6.2; if (x + w > W - 8 && x) { x = 0; row++; } kx.push([x, row * 16]); x += w; });
-  const key = g.append("g").attr("transform", "translate(8,12)").selectAll("g").data(keys).join("g").attr("transform", (_d, i) => `translate(${kx[i][0]},${kx[i][1]})`);
-  key.append("circle").attr("r", 5).attr("cy", -4).style("fill", (_d, i) => paint(i)); key.append("text").attr("class", "lab").attr("x", 10).style("font-size", "11px").text((d) => d);
+  // each entry is at least as wide as its drawn name: on a phone the core sets text larger (src/lib/textfit.ts), so the key is laid
+  // out again whenever its names change size
+  const est = (k: string) => (keys.length * 118 <= W - 8 ? 118 : 26 + k.length * 6.2);
+  const key = g.append("g").attr("transform", "translate(8,12)").selectAll("g").data(keys).join("g");
+  key.append("circle").attr("r", 5).attr("cy", -4).style("fill", (_d, i) => paint(i)); const keyText = key.append("text").attr("class", "lab").attr("x", 10).style("font-size", "11px").text((d) => d);
+  const flowKey = () => { let x = 0, row = 0; const tb = keyText.nodes().map((t) => { try { return t.getBBox(); } catch { return null; } }), pitch = Math.max(16, ...tb.map((b) => (b ? b.height * 1.15 : 0)));
+    key.attr("transform", (k, i) => { const w = Math.max(est(k), tb[i] ? 10 + tb[i]!.width + 14 : 0); if (x + w > W - 8 && x) { x = 0; row++; } const at = `translate(${x},${row * pitch})`; x += w; return at; }); };
+  flowKey();
+  if (typeof MutationObserver !== "undefined") { const mo = new MutationObserver(() => { if (!g.node()!.isConnected) return mo.disconnect(); flowKey(); }); keyText.each(function () { mo.observe(this, { attributes: true, attributeFilter: ["style"] }); }); }
 
   const link = g.append("g").selectAll("line").data(links).join("line").style("stroke", "var(--muted)").style("stroke-opacity", 0.35).attr("stroke-width", 1.2);
   const node = g.append("g").selectAll("g").data(nodes).join("g");
