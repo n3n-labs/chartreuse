@@ -10,8 +10,11 @@
 // No runtime imports: Node (the CLI, the tests) loads this file as it is.
 
 // ---------- add-ons (drawn by src/lib/addons.ts; checked here so Node can check a look without the DOM) ----------
-export type Callout = { type: "callout"; at: string | number; text: string; ink?: number }; // text may quote the mark: {label}, {value}
-export type Underline = { type: "underline"; words: string; in?: "title"; ink?: number };
+export type Callout = { type: "callout"; at: string | number; text: string; ink?: number; style?: CalloutStyle }; // text may quote the mark: {label}, {value}
+/** label: the note beside the mark (bars, lines, steps); arrow: a hand-drawn arrow from the note (a mark among others, with room round it); ring: the mark ringed, the note in the quietest corner (dense grids). Absent: chosen from the mark. */
+export type CalloutStyle = "label" | "arrow" | "ring";
+export const CALLOUT_STYLES: CalloutStyle[] = ["label", "arrow", "ring"];
+export type Underline = { type: "underline"; words: string; in?: "title"; ink?: number; style?: "ink" | "underline" }; // ink (default): the words take a theme ink; underline: a hand-drawn line under them
 export type Addon = Callout | Underline;
 
 const isAddon = (a: unknown): a is Addon => !!a && typeof a === "object" && ((a as Addon).type === "callout" || (a as Addon).type === "underline");
@@ -31,11 +34,13 @@ export function checkAddons(v: unknown, path = "addons"): string[] {
     if (o.type === "callout") {
       if (!(typeof o.at === "string" && o.at.trim()) && !(Number.isInteger(o.at) && (o.at as number) >= 0)) e.push(`${p}.at: is a mark's label or a data key ("2024", "India") or a row index, not ${JSON.stringify(o.at)}`);
       if (!(typeof o.text === "string" && o.text.trim() && o.text.length <= 120)) e.push(`${p}.text: is the note, 1-120 characters`);
-      for (const k of Object.keys(o)) if (!["type", "at", "text", "ink"].includes(k)) e.push(`${p}.${k}: unknown key (a callout has at, text, ink)`);
+      if (o.style != null && !CALLOUT_STYLES.includes(o.style as CalloutStyle)) e.push(`${p}.style: is ${CALLOUT_STYLES.join(", ")} (or left out: chosen from the mark), not ${JSON.stringify(o.style)}`);
+      for (const k of Object.keys(o)) if (!["type", "at", "text", "ink", "style"].includes(k)) e.push(`${p}.${k}: unknown key (a callout has at, text, ink, style)`);
     } else if (o.type === "underline") {
       if (!(typeof o.words === "string" && o.words.trim() && o.words.length <= 80)) e.push(`${p}.words: is the words of the title to underline, 1-80 characters`);
       if (o.in != null && o.in !== "title") e.push(`${p}.in: is "title"`);
-      for (const k of Object.keys(o)) if (!["type", "words", "in", "ink"].includes(k)) e.push(`${p}.${k}: unknown key (an underline has words, in, ink)`);
+      if (o.style != null && o.style !== "ink" && o.style !== "underline") e.push(`${p}.style: is "ink" (the words take a theme colour) or "underline" (a hand-drawn line), not ${JSON.stringify(o.style)}`);
+      for (const k of Object.keys(o)) if (!["type", "words", "in", "ink", "style"].includes(k)) e.push(`${p}.${k}: unknown key (an underline has words, in, ink, style)`);
     } else e.push(`${p}.type: is "callout" or "underline", not ${JSON.stringify(o.type)}`);
   });
   return e;

@@ -6,11 +6,16 @@
 // Its attributes are its own (data-cr-tf*): a look's text pass (src/lib/look.ts) keeps data-cr-fs*, and sharing that name
 // made each pass take the other's size as the original, so sizes compounded (the Studio's title-size bug, 2026-12-03).
 // A frame with a look (data-look: the Studio, a render with --look) is drawn at its output size, so it is left to the look.
-const MIN = 11, NARROW = "(max-width: 640px)";
+// GROW: a label never grows past 3× its own size. TINY: text drawn this small is mid-entry (marks that grow from scale
+// 0.01: archipelago's islands, us-hex-map's tiles); measuring it then made 1,800 px glyphs that covered the chart, and
+// nothing re-measured once the marks landed. Such text is skipped and checked again shortly after.
+const MIN = 11, NARROW = "(max-width: 640px)", GROW = 3, TINY = 0.15;
 
-function pass(el: HTMLElement) {
+/** One pass; true when some text was mid-entry and needs another look. */
+function pass(el: HTMLElement): boolean {
   const narrow = typeof matchMedia !== "undefined" && matchMedia(NARROW).matches;
-  if (el.closest("[data-look]")) return;
+  if (el.closest("[data-look]")) return false;
+  let again = false;
   for (const t of el.querySelectorAll<SVGTextElement>("svg text")) {
     const d = t.dataset as DOMStringMap & { crTf?: string; crTfOwn?: string; crTfSet?: string };
     // the chart set a new size since our last pass: that is its own size now
@@ -18,17 +23,21 @@ function pass(el: HTMLElement) {
     if (!narrow) { if (d.crTf != null) { t.style.fontSize = d.crTfOwn || ""; delete d.crTf; delete d.crTfOwn; delete d.crTfSet; } continue; }
     const m = t.getScreenCTM(); if (!m) continue;
     const k = Math.hypot(m.a, m.b); if (!(k > 0)) continue;
+    if (k < TINY) { again = true; continue; }
     if (d.crTf == null) { d.crTfOwn = t.style.fontSize; d.crTf = String(parseFloat(getComputedStyle(t).fontSize) || MIN); }
-    const own = +d.crTf, want = own * k < MIN ? MIN / k : own, v = `${+want.toFixed(2)}px`;
+    const own = +d.crTf, want = own * k < MIN ? Math.min(MIN / k, own * GROW) : own, v = `${+want.toFixed(2)}px`;
     if (t.style.fontSize !== v) t.style.fontSize = v;
     d.crTfSet = t.style.fontSize;
   }
+  return again;
 }
 
 export function fitText(el: HTMLElement) {
   if (typeof MutationObserver === "undefined" || typeof requestAnimationFrame === "undefined") return;
-  let queued = false;
-  const later = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; if (!el.isConnected) { mo.disconnect(); ro?.disconnect(); return; } pass(el); }); };
+  let queued = false, retries = 0;
+  const later = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; if (!el.isConnected) { mo.disconnect(); ro?.disconnect(); return; }
+    // text mid-entry: look again once it has landed (entries run well under 5 s)
+    if (pass(el) && retries++ < 20) setTimeout(later, 250); else if (!queued) retries = 0; }); };
   const mo = new MutationObserver(later); mo.observe(el, { childList: true, subtree: true, characterData: true });
   const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(later) : null; ro?.observe(el);
   later(); setTimeout(later, 0);

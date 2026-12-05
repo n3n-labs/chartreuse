@@ -24,6 +24,7 @@ Each one broke real charts (the 2026-12-05 sweep of all 201 charts and its fixes
 - **Labels measured at entry scale**: text fitting (`src/lib/textfit.ts`) measures labels when marks first draw; marks that start at scale 0.01 got 1,800 px labels (us-hex-map). Start labelled marks at full size, or redraw labels once they land.
 - **The frame's height**: portrait renders lay out at 390 CSS px wide and pass `ctx.height`; a drawing that ignores it leaves the bottom third empty. Phone landscape (844x390) puts the title in a left column and gives the drawing full height.
 - **The video can't interact**: guess, quiz, drag and scroll charts rendered stuck on "Draw your guess here". The resting state or the Play steps must reveal the answer.
+- **A callout is tied to its mark, and an arrow is the exception**: pick the style per chart (`"style"` in `meta.annotations`): `label` beside the mark for bars, lines and steps (the default), `ring` for dense charts (the note becomes a caption under the drawing), `arrow` only for a mark among others with room round it. Callouts aim at the mark `bind()` recorded for `at`. Draw the mark as one main shape per bound group (a dot, a bar), keep washes and highlights out of it (they are skipped as targets), and let marks settle: the arrow is re-aimed while they move. Check with `qa/callout-jev.py` (dumbbell's arrow once landed on its value's highlighter, scatter's on empty space).
 - **Text colour comes from classes** (`lab`, `v`, `big`): a fill set in code goes black on dark paper when the theme changes.
 
 ## Keys and hints

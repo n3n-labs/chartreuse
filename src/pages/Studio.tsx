@@ -497,13 +497,16 @@ function AddonsGroup({ meta, look, edit }: { meta: ChartMeta; look: Look; edit: 
     const w = sel && t && sel.anchorNode && t.contains(sel.anchorNode) ? sel.toString().trim() : ""; setWords(w || under?.words || ""); };
   return (
     <Group title="Callout and underline" onReset={() => { edit((l) => { l.addons = null; }); setDraft(null); setWords(null); }} resetLabel="Chart's own">
-      <p className="st-note">A callout points at one data point with a note; an underline marks the title's key words in a theme colour. Write notes from the chart's own data: <code>{"{label}"}</code> and <code>{"{value}"}</code> quote the mark.</p>
+      <p className="st-note">A callout ties a note to one data point; the title's key words take a theme ink (or a hand-drawn underline). Write notes from the chart's own data: <code>{"{label}"}</code> and <code>{"{value}"}</code> quote the mark.</p>
       <div className="st-addon">
         <span className="st-l">Callout</span>
         {callout && !draft && <span className="st-px">{callout.text.replace("{label}", String(callout.at)).replace("{value}", "…")} <i>at {String(callout.at)}</i></span>}
         <button type="button" className="cr-chip" aria-pressed={picking} onClick={() => { setPicking(!picking); setDraft(null); }}>{picking ? "Click a mark in the preview…" : callout ? "Move callout" : "Add callout"}</button>
         {callout && <button type="button" className="cr-chip" onClick={() => put("callout", null)}>Remove</button>}
       </div>
+      {callout && <Seg label="Callout style" value={callout.style ?? "auto"} options={[["auto", "Auto"], ["label", "Label"], ["arrow", "Arrow"], ["ring", "Ring"]]}
+        onChange={(v) => put("callout", { ...callout, style: v === "auto" ? undefined : (v as "label" | "arrow" | "ring") })} />}
+      {callout && <p className="st-note">Label sits beside the mark (bars, lines); Arrow points from the note (a mark with room round it); Ring circles the mark and puts the note in the quietest corner (dense grids). Auto picks from the mark.</p>}
       {picking && points.length > 0 && <Select id="ad-point" label="Or pick a point" value="" options={[{ value: "", label: "Choose…" }, ...points.map((p) => ({ value: p.label, label: `${p.label}: ${p.value}` }))]} onChange={(v) => { if (v) { setDraft({ at: v, text: "{label}: {value}" }); setPicking(false); } }} />}
       {draft && <div className="st-addon">
         <label className="st-l" htmlFor="ad-text">Note at {draft.at}</label>
@@ -516,6 +519,8 @@ function AddonsGroup({ meta, look, edit }: { meta: ChartMeta; look: Look; edit: 
         <button type="button" className="cr-chip" onMouseDown={(e) => e.preventDefault()} onClick={pickWords} title="Select words in the title first, then press">Underline</button>
         {under && <button type="button" className="cr-chip" onClick={() => { put("underline", null); setWords(null); }}>Remove</button>}
       </div>
+      {under && <Seg label="Title words" value={under.style ?? "ink"} options={[["ink", "Ink"], ["underline", "Underline"]]}
+        onChange={(v) => put("underline", { ...under, style: v === "ink" ? undefined : "underline" })} />}
       {words != null && <div className="st-addon">
         <label className="st-l" htmlFor="ad-words">Words</label>
         <input id="ad-words" type="text" maxLength={80} value={words} onChange={(e) => setWords(e.target.value)} />

@@ -1,6 +1,9 @@
 // Add-ons: two reusable accessories any chart can carry, declared in data rather than drawn by the chart.
-//   { "type": "callout", "at": "2024", "text": "the warmest year on record" }   an arrow draws itself to a data point, then the note fades in
-//   { "type": "underline", "words": "warmest", "in": "title", "ink": 1 }       a hand-drawn underline in a theme colour under words of the title
+//   { "type": "callout", "at": "2024", "text": "the warmest year on record", "style": "label" }   a note tied to one data point, in one of
+//     three styles: label (beside the mark: bars, lines, steps), arrow (a hand-drawn arrow from the note: a mark among others,
+//     with room round it), ring (the mark ringed, the note in the quietest corner: dense grids); left out, chosen from the mark
+//   { "type": "underline", "words": "warmest", "in": "title", "ink": 1 }       the title's key words in a theme ink (style "ink", the
+//     default), or a hand-drawn underline under them (style "underline")
 // They come from meta.annotations (each chart's defaults), a look's `addons` (the Studio, `render --look`), or
 // `render --callout at=text --underline words`. A look's or a render's list replaces the chart's own (an empty list: none).
 // `at` finds a point: a chart can say where its points are with ctx.anchor((at) => [x, y]) in its svg's units; otherwise the
@@ -41,6 +44,26 @@ export function findMark(viz: Element, at: string | number, data?: unknown): { n
   if (typeof at === "number" && Array.isArray(data)) { const row = data[at]; for (const x of all) if ((x.n as any).__data__ === row && visible(x.n)) { const i = read(x); return { node: x.n, label: i?.label ?? String(at), value: i?.value ?? "" }; } }
   return null;
 }
+// the number in a mark's value as its tooltip writes it ("1.4 billion", "+32.6%", "12k")
+const MULT: Record<string, number> = { k: 1e3, thousand: 1e3, m: 1e6, million: 1e6, bn: 1e9, b: 1e9, billion: 1e9, t: 1e12, trillion: 1e12 };
+const numOf = (v: string) => { const m = String(v).replace(/−/g, "-").replace(/,/g, "").match(/(-?\d+(?:\.\d+)?)\s*(k|thousand|m|million|bn|b|billion|t|trillion)?\b/i); return m ? +m[1] * (MULT[(m[2] || "").toLowerCase()] ?? 1) : NaN; };
+/** The colour of the mark a chart's finding is about: the callout's mark (`at`), else the mark with the highest value; its
+ * own fill (a line's stroke), or null when that is grey or none (the caller falls back to ink 0). */
+export function markInk(viz: Element, at?: string | number, data?: unknown): string | null {
+  const r = REG.get(viz); if (!r) return null;
+  let node: Element | null = at != null ? findMark(viz, at, data)?.node ?? null : null;
+  if (!node) { let best = -Infinity;
+    for (const g of r.groups) for (const n of g.nodes) { if (!visible(n)) continue; let v = NaN; try { v = numOf(g.info((n as any).__data__).value); } catch { /* no value */ } if (v > best) { best = v; node = n; } } }
+  if (!node) return null;
+  const shapes = [node, ...node.querySelectorAll("rect, circle, ellipse, path, polygon, line")];
+  for (const el of shapes) { if (el.closest(".cr-n")) continue; const cs = getComputedStyle(el);
+    for (const c of [cs.fill, cs.stroke]) { if (!c || c === "none" || /^rgba\(.*,\s*0\)$/.test(c)) continue;
+      const m = c.match(/\d+(\.\d+)?/g)?.map(Number); if (!m || m.length < 3) continue;
+      const [R, G, B] = m, spread = Math.max(R, G, B) - Math.min(R, G, B); if (spread < 24) continue; // grey: the rest, the grid, text
+      return c; } }
+  return null;
+}
+
 /** The mark under a page element (the Studio's "pick a point"): its label and value. */
 export function markFor(viz: Element, target: Element): { at: string; label: string; value: string } | null {
   const r = REG.get(viz); if (!r) return null;
@@ -58,25 +81,41 @@ export function markLabels(viz: Element, max = 400): { label: string; value: str
 
 // where an arrow should land on a mark, in the units of the svg it sits in: a bound group points at its main shape (a row's
 // bar, not its full-width band); a long horizontal shape at its end, anything else at its top centre
-function pointOf(node: Element): { svg: SVGSVGElement; p: Pt } | null {
+function pointOf(node: Element): { svg: SVGSVGElement; p: Pt; box?: Box; end?: boolean } | null {
   const svg = (node as SVGElement).ownerSVGElement; if (!svg) return null;
   const vw = svg.viewBox.baseVal?.width || 600;
   let el = node as SVGGraphicsElement;
   const gw = el.tagName.toLowerCase() === "g" ? el.getBBox().width : 0;
-  if (gw > vw * 0.35) {
+  const lineEnd = (c: SVGGraphicsElement) => { // a stroked line: aim at its end, where a series ends and its label sits
+    const tag = c.tagName.toLowerCase(), cs = getComputedStyle(c), unfilled = cs.fill === "none" || +cs.fillOpacity === 0;
+    if (!(tag === "line" || (unfilled && (tag === "path" || tag === "polyline")))) return null;
+    try { const L = (c as SVGGeometryElement).getTotalLength(); if (!(L > 0)) return null; const q = (c as SVGGeometryElement).getPointAtLength(L);
+      const m = c.getScreenCTM(), s2 = svg.getScreenCTM(); if (!m || !s2) return null; const r = new DOMPoint(q.x, q.y).matrixTransform(m).matrixTransform(s2.inverse()); return [r.x, r.y] as Pt; } catch { return null; } };
+  if (el.tagName.toLowerCase() !== "g") { const e = lineEnd(el); if (e) return { svg, p: e, end: true }; }
+  if (el.tagName.toLowerCase() === "g") { // a mark drawn as a group: its dot if it has one, else its line's end
+    const plainBg = (c: Element) => { const cs = getComputedStyle(c); return +cs.opacity < 0.35 || +cs.fillOpacity < 0.35 && cs.stroke === "none" || !!c.closest(".cr-n") || /hit|band|bg|track/.test(c.getAttribute("class") || ""); };
+    const dots = [...el.querySelectorAll<SVGGraphicsElement>("circle, ellipse")].filter((c) => !plainBg(c) && (() => { try { return c.getBBox().width > 1; } catch { return false; } })());
+    if (dots.length) { el = dots.reduce((a, b) => (b.getBBox().width > a.getBBox().width ? b : a)); }
+    else { const lines = [...el.querySelectorAll<SVGGraphicsElement>("path, polyline, line")].filter((c) => !plainBg(c)).map((c) => ({ c, e: lineEnd(c) })).filter((x) => x.e);
+      if (lines.length) return { svg, p: lines.reduce((a, b) => { try { return (b.c as SVGGeometryElement).getTotalLength() > (a.c as SVGGeometryElement).getTotalLength() ? b : a; } catch { return a; } }).e!, end: true }; }
+  }
+  if (gw > vw * 0.35 && el === node) {
     let best: SVGGraphicsElement | null = null, area = -1;
     const root = getComputedStyle(document.documentElement), plain = new Set(["none", "transparent", "rgba(0, 0, 0, 0)"]);
-    const bg = ["--grid", "--surface", "--paper", "--rest"].map((v) => root.getPropertyValue(v).trim().toLowerCase()).filter(Boolean);
+    const bg = ["--grid", "--surface", "--paper", "--rest", "--hl"].map((v) => root.getPropertyValue(v).trim().toLowerCase()).filter(Boolean); // --hl: the wash behind a value's text
     const backdrop = (c: Element) => { const cs = getComputedStyle(c), f = cs.fill.toLowerCase(); // hit areas and bands behind the data
-      return (plain.has(f) && plain.has(cs.stroke)) || +cs.opacity < 0.35 || +cs.fillOpacity < 0.35 || bg.some((b) => f === b) || /hit|band|bg|track/.test(c.getAttribute("class") || ""); };
+      return (plain.has(f) && plain.has(cs.stroke)) || +cs.opacity < 0.35 || +cs.fillOpacity < 0.35 || bg.some((b) => f === b) || /hit|band|bg|track|hl|wash/.test(c.getAttribute("class") || "") || /var\(--(hl|c\d-highlight)/.test((c as SVGElement).style?.fill || c.getAttribute("fill") || "") || !!c.closest(".cr-n"); }; // annotations (highlighter washes, notes) are never the mark
     el.querySelectorAll("rect, circle, ellipse, path, polygon, line").forEach((c) => { if (backdrop(c)) return; try { const q = (c as SVGGraphicsElement).getBBox(), A = Math.max(q.width, 1) * Math.max(q.height, 1);
       if (q.width < gw * 0.9 && (q.width > 0 || q.height > 0) && A > area) { area = A; best = c as SVGGraphicsElement; } } catch { /* not drawn */ } });
     if (best) el = best;
   }
   const b = el.getBBox(), m = el.getScreenCTM(), s = svg.getScreenCTM(); if (!m || !s) return null;
   const wide = b.width > 12 && b.width > b.height * 1.5 && el.tagName.toLowerCase() === "rect";
-  const pt = new DOMPoint(wide ? b.x + b.width : b.x + b.width / 2, wide ? b.y + b.height / 2 : b.y).matrixTransform(m).matrixTransform(s.inverse());
-  return { svg, p: [pt.x, pt.y] };
+  const at = (x: number, y: number) => { const q = new DOMPoint(x, y).matrixTransform(m).matrixTransform(s.inverse()); return [q.x, q.y] as Pt; };
+  // a long bar: its end; anything else: its centre, and its box, so the arrow can stop at the edge that faces the note
+  if (wide) return { svg, p: at(b.x + b.width, b.y + b.height / 2), end: true };
+  const c = at(b.x + b.width / 2, b.y + b.height / 2), q0 = at(b.x, b.y), q1 = at(b.x + b.width, b.y + b.height);
+  return { svg, p: c, box: { x: Math.min(q0[0], q1[0]), y: Math.min(q0[1], q1[1]), w: Math.abs(q1[0] - q0[0]), h: Math.abs(q1[1] - q0[1]) } };
 }
 
 // ---------- drawing ----------
@@ -92,10 +131,10 @@ const overlap = (a: Box, b: Box) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) -
 /** One callout: the arrow draws itself to the point, then the note fades in beside it, where it covers the fewest marks. */
 function callout(ctx: Ctx, a: Callout, delay: number): (() => void) | null {
   const viz = ctx.el, r = REG.get(viz);
-  let svg: SVGSVGElement | null = null, p: Pt | null = null;
+  let svg: SVGSVGElement | null = null, p: Pt | null = null, mbox: Box | undefined, end = false;
   let label = String(a.at), value = "";
   const own = r?.anchor?.(a.at); if (own) { svg = viz.querySelector("svg"); p = own; }
-  else { const m = findMark(viz, a.at, ctx.data); const t = m && pointOf(m.node); if (t) { svg = t.svg; p = t.p; label = m!.label; value = m!.value; } }
+  else { const m = findMark(viz, a.at, ctx.data); const t = m && pointOf(m.node); if (t) { svg = t.svg; p = t.p; mbox = t.box; end = !!t.end; label = m!.label; value = m!.value; } }
   if (!svg || !p) return null;
   // {label} and {value} are the mark's own words (what its tooltip says), so a note can quote the data without retyping it
   const text = a.text.replace(/\{label\}/g, label).replace(/\{value\}/g, value).replace(/\s+/g, " ").trim();
@@ -115,9 +154,14 @@ function callout(ctx: Ctx, a: Callout, delay: number): (() => void) | null {
   svg.querySelectorAll("text, rect, circle, ellipse, path, polygon").forEach((n) => {
     if (n.closest(".cr-addon")) return; const q = toSvg(n); if (!q) return;
     if (n.tagName.toLowerCase() === "text") { if (q.w * q.h < W * H * 0.2) texts.push(q); } else if (q.w * q.h < W * H * 0.06) marks.push(q); });
+  // the style: as asked, else a label beside the mark, or a ring and a note in the quietest corner where the spot is crowded
+  // (many marks near the point); `end` (a bar's or a line's end) keeps the label on the side the mark points to
+  const near0 = marks.filter((o) => Math.hypot(o.x + o.w / 2 - p![0], o.y + o.h / 2 - p![1]) < 90 * Math.max(0.8, k)).length;
+  const style = a.style ?? (near0 > 24 ? "ring" : "label"); // an arrow only when asked: most marks read best with the note beside them
+  if (style !== "arrow") return tied(ctx, svg, g, t, mb, tw, th, size, p, mbox, style, texts, marks, { X0, Y0, W, H }, a, delay, text);
   const d = 64 * Math.max(0.8, k), ring: [number, number][] = [[1, -1], [-1, -1], [1.4, -0.4], [-1.4, -0.4], [0.3, -1.4], [-0.3, -1.4], [1, 0.9], [-1, 0.9], [1.5, 0.3], [-1.5, 0.3]];
   const cands = [...ring, ...ring.map(([x, y]) => [x * 1.8, y * 1.8] as [number, number]), ...ring.map(([x, y]) => [x * 2.8, y * 2.8] as [number, number])]; // near first, further out when crowded
-  let best: { box: Box; anchor: "start" | "end"; score: number; hits: number } | null = null;
+  let best: { box: Box; anchor: "start" | "end"; score: number; hits: number; cover: number } | null = null;
   for (const [cx, cy] of cands) {
     const right = cx >= 0, nx = p[0] + cx * d, ny = p[1] + cy * d;
     const box: Box = { x: right ? nx : nx - tw, y: cy < 0 ? ny - th : ny, w: tw, h: th };
@@ -126,14 +170,16 @@ function callout(ctx: Ctx, a: Callout, delay: number): (() => void) | null {
     const hits = texts.reduce((s, o) => s + overlap(pad, o), 0) + out * 50;
     const cover = marks.reduce((s, o) => s + overlap(box, o), 0);
     const score = hits * 1000 + cover * 4 + Math.hypot(cx, cy) * 30;
-    if (!best || score < best.score) best = { box, anchor: right ? "start" : "end", score, hits };
+    if (!best || score < best.score) best = { box, anchor: right ? "start" : "end", score, hits, cover };
   }
-  if (best && best.hits > 0) { // the ring round the point is crowded: the nearest clear place anywhere in the drawing
+  // crowded round the point (a label in the way, or a note that would sit on the marks): the clearest place anywhere
+  if (best && (best.hits > 0 || best.cover > tw * th * 0.12)) { // the ring round the point is crowded: the nearest clear place anywhere in the drawing
     for (let y = Y0 + 4; y + th < Y0 + H - 2; y += 12) for (let x = X0 + 4; x + tw < X0 + W - 2; x += 12) {
       const box: Box = { x, y, w: tw, h: th }, pad = { x: x - 6, y: y - 5, w: tw + 12, h: th + 10 };
       if (texts.some((o) => overlap(pad, o) > 0)) continue;
       const cover = marks.reduce((s, o) => s + overlap(box, o), 0), dist = Math.hypot(x + tw / 2 - p[0], y + th / 2 - p[1]);
-      const score = cover * 4 + dist * 2; if (best.hits > 0 || score < best.score) best = { box, anchor: x + tw / 2 >= p[0] ? "start" : "end", score, hits: 0 };
+      const score = cover * 4 + dist * 2, now = best.hits > 0 ? Infinity : best.cover * 4 + Math.hypot(best.box.x + best.box.w / 2 - p[0], best.box.y + best.box.h / 2 - p[1]) * 2;
+      if (score < now) best = { box, anchor: x + tw / 2 >= p[0] ? "start" : "end", score, hits: 0, cover };
     }
   }
   if (!best || best.hits > 0) { g.remove(); return null; } // nowhere clear: no note rather than a note over the labels
@@ -142,17 +188,41 @@ function callout(ctx: Ctx, a: Callout, delay: number): (() => void) | null {
   // the arrow: from the note's edge nearest the point to just short of it
   const near: Pt = [Math.max(b.x, Math.min(p[0], b.x + b.w)), p[1] < b.y ? b.y - 5 : p[1] > b.y + b.h ? b.y + b.h + 5 : b.y + b.h / 2];
   if (near[1] === b.y + b.h / 2) near[0] = p[0] < b.x ? b.x - 6 : b.x + b.w + 6;
-  const dx = p[0] - near[0], dy = p[1] - near[1], L = Math.hypot(dx, dy) || 1, to: Pt = [p[0] - (dx / L) * 4, p[1] - (dy / L) * 4];
+  // the tip lands on the mark: from the note towards the mark's centre, stopping at its edge (an ellipse in its box), plus a
+  // hair of air; a bar end or an anchor point (no box) gets the hair only
+  const dx = p[0] - near[0], dy = p[1] - near[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+  const edge = mbox && mbox.w > 0 && mbox.h > 0 ? 1 / Math.hypot(ux / (mbox.w / 2), uy / (mbox.h / 2)) : 0;
+  const back = Math.min(edge, L * 0.5) + 2, to: Pt = [p[0] - ux * back, p[1] - uy * back];
   const arr = ctx.note.arrow(near, to, { in: g.node()!, ink: a.ink ?? "fg", curve: (to[0] > near[0]) === (to[1] > near[1]) ? -0.28 : 0.28, delay });
   if (!ctx.reduced) ctx.onEnter(() => t.style("opacity", 0).attr("transform", "translate(0,4)").transition().delay(delay + 640).duration(450).ease(d3.easeCubicOut).style("opacity", 1).attr("transform", "translate(0,0)"));
   return () => { g.remove(); arr.remove(); };
 }
 
 /** The title's underline: an overlay on the HTML title, measured from the words' own boxes, so it follows wraps and resizes. */
-function underline(ctx: Ctx, a: Underline, delay: number): (() => void) | null {
+function underline(ctx: Ctx, a: Underline, delay: number, about?: string | number): (() => void) | null {
   const frame = ctx.el.closest(".cr-frame, .cr-card"), title = frame?.querySelector(".cr-title") as HTMLElement | null;
   if (!title) return null;
   const text = title.textContent || "", at = text.toLowerCase().indexOf(a.words.trim().toLowerCase()); if (at < 0) return null;
+  // ink (the default): the words take the theme ink, mixed with the text colour as the cards' titles are on hover, so they
+  // keep text contrast; they turn as the chart comes into view. underline: the hand-drawn line below, for the few charts
+  // where a gesture is worth it
+  if ((a.style ?? "ink") === "ink") {
+    const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT), w = a.words.trim(); let pos = 0, n: Node | null, start: [Node, number] | null = null, end: [Node, number] | null = null;
+    while ((n = walker.nextNode())) { const L = (n.nodeValue || "").length;
+      if (!start && at < pos + L) start = [n, at - pos];
+      if (start && at + w.length <= pos + L) { end = [n, at + w.length - pos]; break; } pos += L; }
+    if (!start || !end) return null;
+    const range = document.createRange(); range.setStart(...start); range.setEnd(...end);
+    const span = document.createElement("span"); span.className = "cr-n cr-u cr-u-ink";
+    // the colour of the mark the finding is about (the callout's, else the highest value), unless an ink is named; kept pastel:
+    // mixed with the text colour, as the cards' titles are on hover
+    const base = a.ink != null ? colour(a.ink) : markInk(ctx.el, about, ctx.data) ?? colour(0);
+    const tint = `color-mix(in oklab, ${base} 55%, var(--fg))`;
+    span.appendChild(range.extractContents()); range.insertNode(span);
+    if (ctx.reduced) span.style.color = tint;
+    else { span.style.color = "inherit"; span.style.transition = `color 700ms ease ${delay}ms`; ctx.onEnter(() => requestAnimationFrame(() => { span.style.color = tint; })); }
+    return () => { if (!span.isConnected) return; span.replaceWith(...span.childNodes); title.normalize(); };
+  }
   noteStyles();
   if (getComputedStyle(title).position === "static") title.style.position = "relative";
   const host = document.createElementNS(SVGNS, "svg"); host.setAttribute("class", "cr-n cr-u"); host.setAttribute("aria-hidden", "true");
@@ -191,19 +261,71 @@ function underline(ctx: Ctx, a: Underline, delay: number): (() => void) | null {
 }
 
 /** Draw a chart's add-ons. Runs right after the chart's render (it has drawn its resting frame and registered its marks). */
+// label: the note right beside the mark (after a bar's end, past a line's end, next to a dot), the first side that clears
+// the chart's text. ring: the mark ringed in the note's ink, the note in the clearest place in the drawing (top-left first),
+// led by a small matching ring so the two read as one. Neither draws an arrow.
+function tied(ctx: Ctx, svg: SVGSVGElement, g: d3.Selection<SVGGElement, unknown, null, undefined>, t: d3.Selection<SVGTextElement, unknown, null, undefined>,
+  mb: DOMRect, tw: number, th: number, size: number, p: Pt, mbox: Box | undefined, style: "label" | "ring", texts: Box[], marks: Box[], f: { X0: number; Y0: number; W: number; H: number }, a: Callout, delay: number, full: string): (() => void) | null {
+  const { X0, Y0, W, H } = f, ink = a.ink != null ? colour(a.ink) : "var(--fg)";
+  const inside = (b: Box) => b.x >= X0 + 2 && b.y >= Y0 + 2 && b.x + b.w <= X0 + W - 2 && b.y + b.h <= Y0 + H - 2;
+  const hitsText = (b: Box) => texts.some((o) => overlap({ x: b.x - 4, y: b.y - 3, w: b.w + 8, h: b.h + 6 }, o) > 0);
+  const cover = (b: Box) => marks.reduce((s, o) => s + overlap(b, o), 0);
+  const r0 = mbox ? Math.max(mbox.w, mbox.h) / 2 : 0, gap = 8 + r0;
+  let box: Box | null = null, anchor: "start" | "end" = "start";
+  if (style === "label") {
+    const cands: [Box, "start" | "end"][] = [
+      [{ x: p[0] + gap, y: p[1] - th / 2, w: tw, h: th }, "start"], [{ x: p[0] - gap - tw, y: p[1] - th / 2, w: tw, h: th }, "end"],
+      [{ x: p[0] - tw / 2, y: p[1] - gap - th, w: tw, h: th }, "start"], [{ x: p[0] - tw / 2, y: p[1] + gap, w: tw, h: th }, "start"]];
+    const ok = cands.filter(([b]) => inside(b) && !hitsText(b) && cover(b) < b.w * b.h * 0.15).sort((x, y) => cover(x[0]) - cover(y[0])); // never on the marks
+    if (ok.length) { [box, anchor] = ok[0]; if (box.x !== p[0] + gap && box.x !== p[0] - gap - tw) anchor = "start"; }
+  }
+  if (!box) style = "ring"; // a label with no clear side becomes a ring
+  const rings: SVGElement[] = [];
+  let caption: HTMLElement | null = null;
+  if (style === "ring") {
+    // the mark's ring (a thin outline round a big tile or block, a small ring on a dot or a line's point) …
+    if (mbox && Math.min(mbox.w, mbox.h) > 40) rings.push(g.append("rect").attr("x", mbox.x - 3).attr("y", mbox.y - 3).attr("width", mbox.w + 6).attr("height", mbox.h + 6).attr("rx", 6)
+      .style("fill", "none").style("stroke", ink).style("stroke-width", 2).node()!);
+    else rings.push(g.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", Math.min(18, Math.max(7, (mbox && Math.max(mbox.w, mbox.h) < 40 ? r0 : 4) + 5))).style("fill", "none").style("stroke", ink).style("stroke-width", 2).node()!);
+    // … and the note as a caption under the drawing, led by a matching ring: a crowded chart has no clear place inside it
+    t.remove();
+    caption = document.createElement("p"); caption.className = "cr-n cr-addon cr-ring-note";
+    Object.assign(caption.style, { display: "flex", alignItems: "baseline", gap: "8px", margin: "8px 0 0", font: `500 ${Math.round(size)}px/1.3 var(--f-hand, var(--f-body))`, color: a.ink != null ? colour(a.ink) : "var(--fg)" });
+    const dot = document.createElement("span"); Object.assign(dot.style, { flex: "none", width: "10px", height: "10px", borderRadius: "50%", border: `2px solid ${ink}`, transform: "translateY(1px)" });
+    caption.append(dot, document.createTextNode(full));
+    ctx.el.appendChild(caption);
+  } else {
+    const b = box!, tx = anchor === "start" ? b.x : b.x + b.w;
+    t.attr("text-anchor", anchor).attr("x", tx).attr("y", b.y - mb.y).selectAll("tspan").attr("x", tx);
+    if (a.ink != null) t.style("fill", colour(a.ink));
+  }
+  if (!ctx.reduced) ctx.onEnter(() => { (caption ? d3.select(caption) : t).style("opacity", 0).transition().delay(delay + 200).duration(450).ease(d3.easeCubicOut).style("opacity", 1);
+    rings.forEach((c) => d3.select(c).style("opacity", 0).transition().delay(delay).duration(400).style("opacity", 1)); });
+  void svg; return () => { g.remove(); caption?.remove(); };
+}
+
 export function drawAddons(ctx: Ctx, list: Addon[]): () => void {
   const frame = ctx.el.closest(".cr-frame, .cr-card");
-  frame?.querySelectorAll(".cr-title .cr-u").forEach((n) => n.remove()); // a redraw replaces the last ones
+  frame?.querySelectorAll(".cr-title .cr-u").forEach((n) => { if (n.classList.contains("cr-u-ink")) n.replaceWith(...n.childNodes); else n.remove(); }); // a redraw replaces the last ones
   const stops: (() => void)[] = [];
-  list.filter((a) => a.type === "underline").slice(0, 2).forEach((a) => { const s = underline(ctx, a as Underline, ctx.reduced ? 0 : 350); if (s) stops.push(s); });
+  const about = (list.find((a) => a.type === "callout") as Callout | undefined)?.at;
+  list.filter((a) => a.type === "underline").slice(0, 2).forEach((a) => { const s = underline(ctx, a as Underline, ctx.reduced ? 0 : 350, about); if (s) stops.push(s); });
   // the callout comes once the chart has drawn itself (most charts settle within a second)
   // measured once the chart has drawn itself and settled (its marks may grow or drop in), then the arrow draws and the note
   // fades in; under reduced motion, straight away (two frames, so marks placed in the first frame have arrived)
   let dead = false, timer = 0;
-  const draw = (delay: number) => { if (dead || !ctx.el.isConnected) return;
-    list.filter((a) => a.type === "callout").slice(0, 2).forEach((a, i) => { const s = callout(ctx, a as Callout, delay + i * 500); if (s) stops.push(s); }); };
+  // a mark still growing, dropping or settling (a force layout) when the callout is drawn moves away from its arrow: look
+  // again until it holds still, and redraw the callout (no second entry) whenever it has moved
+  const where = () => list.filter((a) => a.type === "callout").slice(0, 2).map((a) => { const own = REG.get(ctx.el)?.anchor?.((a as Callout).at); if (own) return own;
+    const m = findMark(ctx.el, (a as Callout).at, ctx.data), t = m && pointOf(m.node); return t ? t.p : null; });
+  let drawn: (() => void)[] = [], last: (Pt | null)[] = [], checks = 0;
+  const draw = (delay: number) => { if (dead || !ctx.el.isConnected) return; drawn.forEach((f) => f()); drawn = [];
+    list.filter((a) => a.type === "callout").slice(0, 2).forEach((a, i) => { const s = callout(ctx, a as Callout, delay + i * 500); if (s) drawn.push(s); }); last = where(); };
+  const settle = () => { if (dead || !ctx.el.isConnected || checks++ > 12) return; const now = where();
+    if (now.some((q, i) => q && last[i] && Math.hypot(q[0] - last[i]![0], q[1] - last[i]![1]) > 2)) draw(0);
+    timer = window.setTimeout(settle, 500); };
   if (ctx.reduced) requestAnimationFrame(() => requestAnimationFrame(() => draw(0)));
-  else ctx.onEnter(() => { timer = window.setTimeout(() => draw(0), 1100); });
-  stops.push(() => clearTimeout(timer));
+  else ctx.onEnter(() => { timer = window.setTimeout(() => { draw(0); timer = window.setTimeout(settle, 500); }, 1100); });
+  stops.push(() => { clearTimeout(timer); drawn.forEach((f) => f()); });
   return () => { dead = true; stops.forEach((f) => f()); };
 }
