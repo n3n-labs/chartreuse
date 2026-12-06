@@ -31,8 +31,10 @@ const render: ChartRender = (ctx) => {
   }
   const line = d3.line<number | null>().defined((v) => v != null).x((_v, i) => x(years[i])).y((v) => y(v!)).curve(d3.curveMonotoneX);
   // where the source skips years, a faint dashed bridge joins the known points (nothing is filled in)
-  const known = (s: Data["series"][number]) => s.values.map((v, i) => [x(years[i]), v == null ? null : y(v)] as const).filter((p) => p[1] != null) as [number, number][];
-  g.append("g").selectAll("path").data(series).join("path").attr("d", (s) => d3.line()(known(s))).style("fill", "none").style("stroke", (_s, i) => ctx.ink(i)).attr("stroke-width", 1.5).attr("stroke-dasharray", "2 4").style("opacity", 0.7);
+  // only across the gaps: a bridge under the whole line strays from the curve on steep bends and shows as stray dots
+  const bridges = (s: Data["series"][number]) => { const pts = s.values.map((v, i) => (v == null ? null : [x(years[i]), y(v)] as [number, number])); let d = "", prev: [number, number] | null = null, gap = false;
+    for (const p of pts) { if (!p) { gap = !!prev; continue; } if (gap && prev) d += `M${prev[0]},${prev[1]}L${p[0]},${p[1]}`; prev = p; gap = false; } return d; };
+  g.append("g").selectAll("path").data(series).join("path").attr("d", bridges).style("fill", "none").style("stroke", (_s, i) => ctx.ink(i)).attr("stroke-width", 1.5).attr("stroke-dasharray", "2 4").style("opacity", 0.7);
   const paths = g.append("g").selectAll("path").data(series).join("path").attr("d", (s) => line(s.values)).style("fill", "none").style("stroke", (_s, i) => ctx.ink(i)).attr("stroke-width", (s) => (s.name === "World" ? 3.5 : 2.2)).attr("stroke-linecap", "round");
   bind(ctx, paths, (s) => ({ label: s.name, value: `${f(s.values[s.values.length - 1]!)} in ${years[years.length - 1]}`, note: `${f(s.values.find((v) => v != null)!)} in ${years[0]}` }), (s) => series.indexOf(s));
   // end labels, dodged

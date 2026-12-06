@@ -7,6 +7,7 @@
 //   npx chartreuse theme --preset newsprint | --from "#hex,#hex" [--font "Inter"] [--name brand]   (cli/theme.mjs)
 // Free charts and the core are MIT. Pro charts ($49 once, MIT once bought) come from the private GitHub repo that buying
 // Pro gives your GitHub account access to; the CLI reads them with your GitHub login (GITHUB_TOKEN, or `gh auth token`).
+import "./node-check.mjs"; // first: names the Node version instead of "fetch is not defined"
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 
@@ -20,10 +21,16 @@ const args = rest.filter((a, i) => !a.startsWith("--") && !(rest[i - 1] === "--d
 if (rest.includes("--dir")) flags.dir = rest[rest.indexOf("--dir") + 1];
 if (rest.includes("--type")) flags.type = rest[rest.indexOf("--type") + 1];
 const die = (msg) => { console.error(msg); process.exit(1); };
-const get = async (url, auth) => { const r = await fetch(url, { headers: auth ? { authorization: `Bearer ${auth}`, accept: "application/vnd.github.raw+json", "user-agent": "chartreuse-cli" } : {} });
+// the index bakes the site address it was built with; a CHARTREUSE_URL elsewhere fetches its files from there too
+let built = "";
+const here = (url) => (built && url.startsWith(built + "/") ? SITE + url.slice(built.length) : url);
+const get = async (url, auth) => { url = here(url); let r;
+  try { r = await fetch(url, { headers: auth ? { authorization: `Bearer ${auth}`, accept: "application/vnd.github.raw+json", "user-agent": "chartreuse-cli" } : {} }); }
+  catch (e) { const site = url.startsWith(SITE);
+    throw new Error(`Couldn't reach ${url} (${e.cause?.code || e.cause?.message || e.message}).` + (site ? ` Is the Chartreuse site running there? Start it (npm run dev in the chartreuse repo, or serve dist/ on that port) or point CHARTREUSE_URL at a running one.` : "")); }
   if (auth && (r.status === 404 || r.status === 403 || r.status === 401)) throw new Error(`no access to the Pro repo with this GitHub login. ${PRO_HELP}`);
   const body = await r.json().catch(() => ({})); if (!r.ok) throw new Error(body.error ? `${body.error}${body.next ? `\n${body.next}` : ""}` : `${r.status} from ${url}`); return body; };
-const index = () => get(`${SITE}/r/index.json`);
+const index = () => get(`${SITE}/r/index.json`).then((ix) => { built = String(ix.homepage || "").replace(/\/$/, ""); return ix; });
 
 async function list() {
   const { items } = await index();

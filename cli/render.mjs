@@ -187,9 +187,14 @@ export function unitFields(meta, o, data) {
     const n = m[1].trim(), f = (meta.fields || []).find((x) => x.name === n || x.name.replace(/\[[^\]]*\]/g, "").split(".").pop() === n);
     if (!f) die(`--label ${n}=…: ${meta.id} has no field "${n}". Its fields: ${(meta.fields || []).map((x) => x.name).join(", ")}`);
     out.set(f.name, { ...(out.get(f.name) || f), description: m[2].trim() }); }
+  // --unit changes how numbers print, not the field's words: say so when the example's description (axis titles, tooltips) still names the old unit
+  const labelled = new Set((o.label || []).map((l) => String(l).split("=")[0].trim())), told = new Set();
+  for (const f of out.values()) { const was = nums.find((x) => x.name === f.name);
+    if (was && f.unit !== was.unit && was.unit && was.description?.includes(was.unit) && !labelled.has(f.name) && !labelled.has(f.name.replace(/\[[^\]]*\]/g, "").split(".").pop())) {
+      told.add(f.name); console.error(`note: --unit ${f.name}=${f.unit} sets how its numbers print ("${f.unit}" in tooltips), but its description still says "${was.description.slice(0, 50)}" (axis titles and tooltips). Set yours: --label ${f.name}="…"`); } }
   for (const f of out.values()) if (f.percentOnly && f.format !== "percent") die(`${meta.id} only works for shares of a whole: "${f.name}" must stay a percentage (0–100). Pick another chart for ${f.unit}: npx chartreuse mcp → suggest_charts, or see llms.txt.`);
   if (data && !out.size && !shapeFor(data, null, meta)) { const keep = nums.filter((f) => !f.fixed); if (keep.length) console.error(`note: your data keeps the example's units: ${keep.map((f) => `${f.name}="${f.unit}"${f.format ? ` (${f.format})` : ""}`).join(", ")}. If yours differ, pass --unit ${keep[0].name}=… (and --format ${keep[0].name}=count|decimal|percent|currency|compact).`); }
-  if (data && !(o.label || []).length && !shapeFor(data, null, meta)) { const d = (meta.fields || []).filter((f) => f.type === "number" && !f.series && !f.fixed && f.description);
+  if (data && !(o.label || []).length && !shapeFor(data, null, meta)) { const d = (meta.fields || []).filter((f) => f.type === "number" && !f.series && !f.fixed && f.description && !told.has(f.name));
     if (d.length) console.error(`note: axis titles and tooltips use the example's field descriptions (${d.slice(0, 3).map((f) => `${f.name}="${f.description.slice(0, 30)}"`).join(", ")}${d.length > 3 ? ", …" : ""}); set yours with --label ${d[0].name}="…"`); }
   return out.size ? meta.fields.map((f) => out.get(f.name) || f) : null;
 }

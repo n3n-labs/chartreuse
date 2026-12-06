@@ -31,7 +31,7 @@ const str = (v) => (typeof v === "string" ? v : undefined);
 async function presetCss(name) {
   const local = new URL(`../src/themes/${name}.css`, import.meta.url);
   if (existsSync(local)) return readFileSync(local, "utf8");
-  const r = await fetch(`${SITE}/themes/${name}.css`);
+  const r = await fetch(`${SITE}/themes/${name}.css`).catch((e) => { throw new Error(`Couldn't reach ${SITE} for the ${name} theme (${e.cause?.code || e.message}). Is the Chartreuse site running there, or should CHARTREUSE_URL point elsewhere?`); });
   if (!r.ok) throw new Error(`Couldn't fetch the ${name} theme from ${SITE} (${r.status}).`);
   return r.text();
 }
