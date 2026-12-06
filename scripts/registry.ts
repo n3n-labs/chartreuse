@@ -5,7 +5,7 @@
 //   public/r/<id>.json      free charts, MIT
 //   dist-pro/r/<id>.json    Pro charts: never in public/; committed to the private repo buyers get access to (CHARTREUSE_PRO_REPO)
 // The base address in registryDependencies comes from CHARTREUSE_SITE (set it to the real domain when building for launch).
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { PRO_ON_SALE, PRO_NOT_RELEASED } from "../cli/offer.mjs"; // free first: no price or Buy wording until CHARTREUSE_PRO_SALE=1
 
@@ -61,6 +61,7 @@ for (const fam of readdirSync(join(SRC, "charts")).sort()) for (const id of read
       file(`chartreuse/charts/${id}/data.json`, readFileSync(join(dir, "data.json"), "utf8"))],
     meta: { tier: meta.tier, family: meta.family, license: "MIT", data: meta.source } };
   writeFileSync(join(meta.tier === "pro" ? PRO : PUB, `${id}.json`), JSON.stringify(item, null, 2));
+  if (meta.tier === "pro") rmSync(join(PUB, `${id}.json`), { force: true }); // a chart moved to Pro leaves no copy in public/ (72 did, and shipped in a deploy)
   meta.tier === "pro" ? pro++ : free++;
   index.push({ name: id, title: meta.name, tier: meta.tier, family: meta.family, description: meta.summary,
     url: meta.tier === "pro" ? `https://api.github.com/repos/${PRO_REPO}/contents/r/${id}.json` : `${SITE}/r/${id}.json` });

@@ -2,6 +2,7 @@
 
 | Date | Decision | Why | Alternatives turned down |
 |---|---|---|---|
+| 2026-12-06 | Launch free first: Pro charts live to try, not on sale; one switch turns the sale on later | reach first; selling waits on an open question (personal, not for posts) | Selling Pro at launch |
 | 2026-12-05 | Geometry owns placement checks; Jev judges only meaning, on crops, as single contradiction claims | measured answers are exact and free; Jev flipped on whole frames | Asking Jev whether a note is clear of text |
 | 2026-12-05 | One Git commit hook for content, with Jev deciding what is worth logging | a reminder on every commit is noise; Git hooks reach every agent | A Claude-only hook; reminding on every commit |
 | 2026-12-05 | Charts take any data in their shape; key names are free | agents and users bring their own data; 100 charts only worked with their example | One chart per dataset; requiring the example's key names |
