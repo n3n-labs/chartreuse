@@ -16,7 +16,7 @@ const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(`--${k}`); const eq = argv.find((a) => a.startsWith(`--${k}=`)); return eq ? eq.split("=")[1] : i >= 0 ? argv[i + 1] : d; };
 const DRY = argv.includes("--dry-run") || !process.env.POSTHOG_KEY;
 const DATE = opt("date", new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10)); // two days ago, UTC: npm and GitHub traffic are final by then
-const PKG = opt("package", "chartreuse"), REPO = opt("repo", "neha-nupoor/chartreuse"), PRO_REPO = opt("pro-repo", process.env.CHARTREUSE_PRO_REPO || "neha-nupoor/chartreuse-pro");
+const PKG = opt("package", "chartreuse"), REPO = opt("repo", "neha-nupoor/chartreuse"), PRO_REPO = opt("pro-repo", process.env.CHARTREUSE_PRO_REPO || "n3n-labs/chartreuse-pro");
 const DAYS = Number(opt("days", 35));
 const GH = process.env.GITHUB_TOKEN, POLAR = process.env.POLAR_TOKEN, POLAR_API = (process.env.POLAR_API || "https://api.polar.sh").replace(/\/$/, "");
 const HOST = (process.env.POSTHOG_HOST || "https://us.i.posthog.com").replace(/\/$/, "");

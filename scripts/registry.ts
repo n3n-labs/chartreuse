@@ -10,7 +10,7 @@ import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname, SRC = join(ROOT, "src");
 const SITE = (process.env.CHARTREUSE_SITE || "http://127.0.0.1:5274").replace(/\/$/, "");
-const PRO_REPO = process.env.CHARTREUSE_PRO_REPO || "neha-nupoor/chartreuse-pro";
+const PRO_REPO = process.env.CHARTREUSE_PRO_REPO || "n3n-labs/chartreuse-pro";
 const PUB = join(ROOT, "public", "r"), PRO = join(ROOT, "dist-pro", "r");
 const SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const PKG = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));

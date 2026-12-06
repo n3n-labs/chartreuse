@@ -7,7 +7,7 @@ import { join, dirname } from "node:path";
 import { homedir } from "node:os";
 
 export const SITE = (process.env.CHARTREUSE_URL || "http://127.0.0.1:5274").replace(/\/$/, ""); // the launch build sets the real domain
-export const PRO_REPO = process.env.CHARTREUSE_PRO_REPO || "neha-nupoor/chartreuse-pro";
+export const PRO_REPO = process.env.CHARTREUSE_PRO_REPO || "n3n-labs/chartreuse-pro";
 export const PRO_HELP = `This is part of Chartreuse Pro ($49 once): ${SITE}/pricing. After buying, accept the GitHub invite, then sign in with \`gh auth login\` (or set GITHUB_TOKEN).`;
 const CACHE = join(homedir(), ".config", "chartreuse", "pro.json");
 
