@@ -5,7 +5,7 @@ Charts with motion and sound, picked by the data you have: 200 chart types you i
 ![Chartreuse charts in motion](docs/media/hero.gif)
 <!-- placeholder: a 6–8 s loop of a few charts animating (bar race, dumbbell, waffle, archipelago) -->
 
-Every chart is live on the site with real public data and its source. 62 are free and open source (MIT); Pro adds 138 more for $49 once.
+Every chart is live on the site with real public data and its source. 64 are free and open source (MIT); 138 more are Pro, not released yet, and live on the site to try.
 
 ## Which chart for which data
 
@@ -68,14 +68,14 @@ Motion plays once when the chart scrolls into view; sound stays off until the vi
 
 ## Free and Pro
 
-| | Free | Pro ($49 once) |
+| | Free | Pro (not released yet) |
 |---|---|---|
 | Charts | 62 everyday forms, in all ten data types | all 200: bar race, annotations, story steps, physics, imagined maps, data art |
 | Video and images | MP4, GIF and PNG with a small "Made with Chartreuse" mark | clean MP4, GIF and PNG |
 | Themes | ready-made themes, dark and light | brand-theme builder |
-| Licence | MIT | MIT once bought |
+| Licence | MIT | MIT |
 
-Pro gives your GitHub account access to a private repo; `npx chartreuse add` and the MCP server then install Pro charts with that login. Details: `/pricing` on the site.
+Pro isn't released yet: every Pro chart is live on the site to try, and its code isn't available. When it is, it will come as access to a private repo, and `npx chartreuse add` and the MCP server will install Pro charts with that GitHub login.
 
 ## For agents
 
@@ -95,4 +95,4 @@ Turn it off with `CHARTREUSE_TELEMETRY=0`; `DO_NOT_TRACK=1` and `CI=true` turn i
 
 ## Licence
 
-The core and free charts: MIT ([LICENSE](LICENSE)). Pro charts: MIT for buyers once bought. Every example's data is public, with its source and licence on its chart.
+The core and free charts: MIT ([LICENSE](LICENSE)). Pro charts: not released yet. Every example's data is public, with its source and licence on its chart.

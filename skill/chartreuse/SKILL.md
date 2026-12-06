@@ -31,7 +31,7 @@ Done when you can say the data type in one line ("weekly counts for a year: valu
 - With the MCP server: `suggest_charts` with `need` (what the reader should take away) and `data_sample` (a few real rows), then `get_chart` on the top two for their use/avoid lists.
 - Without it: read `https://<site>/llms.txt`, or `npx chartreuse list --type <id>`, then the chart's page `/charts/<id>.md`.
 
-Choose a **free** chart. Choose a Pro chart only when the user has Pro, or when it is clearly better for this data (a bar race, annotations, story steps, physics, imagined maps): then name it, say it is Pro ($49 once, `/pricing`), and give the best free alternative next to it.
+Choose a **free** chart. Pro is not released yet, so its code is not available: install free charts only. When a Pro chart is clearly better for this data (a bar race, annotations, story steps, physics, imagined maps), you may name it as "Pro, not released yet" with its page link to try, and install the best free alternative.
 
 For a phone video (9:16 reel) or a post read on mobile, prefer charts marked works on mobile (`mobile.ok` in the manifest; `suggest_charts` with `mobile_only: true`).
 
@@ -43,7 +43,7 @@ Done when you have one chart id, its tier, and its `fields` (name and type of ea
 npx chartreuse add <id> [--dir src]      # copies the chart and its core as source the user owns
 ```
 
-Run every `npx chartreuse` command with `CHARTREUSE_VIA=skill` set (or add `--via skill`), so anonymous usage counts can tell skill runs apart; `CHARTREUSE_TELEMETRY=0` turns the counts off. Pro charts install with the buyer's GitHub login (`gh auth login` or `GITHUB_TOKEN`). The registry items also work with shadcn: `npx shadcn add <site>/r/<id>.json`. With the MCP server, `get_code` returns the same files.
+Run every `npx chartreuse` command with `CHARTREUSE_VIA=skill` set (or add `--via skill`), so anonymous usage counts can tell skill runs apart; `CHARTREUSE_TELEMETRY=0` turns the counts off. The registry items also work with shadcn: `npx shadcn add <site>/r/<id>.json`. With the MCP server, `get_code` returns the same files.
 
 Done when `chartreuse/charts/<id>/` exists and any printed `npm i ...` has run.
 

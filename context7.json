@@ -10,6 +10,6 @@
     "Install a chart with `npx chartreuse add <id>`; it copies source into chartreuse/ in the project.",
     "Mount with mount(el, render, { meta, data }) and pass the user's real rows in the shape meta.fields describes; never invent data.",
     "Use at most six colours, in the theme's fixed order; grey for marks that aren't highlighted.",
-    "Free charts are MIT; Pro charts ($49 once) install with a GitHub login that has access to the private Pro repo."
+    "Free charts are MIT. Pro charts are not released yet: they are live on the site to try, and their code is not available; use a free chart of the same data type."
   ]
 }

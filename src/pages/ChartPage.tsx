@@ -5,6 +5,7 @@ import { CHARTS, byId } from "../lib/registry";
 import { FAMILIES } from "../lib/types";
 import { ChartFrame } from "../components/ChartFrame";
 import { track, chartProps } from "../lib/track";
+import { PRO_ON_SALE, PRO_NOT_RELEASED } from "../lib/offer";
 
 export function ChartPage() {
   const { id = "" } = useParams(); const m = byId.get(id); const [copied, setCopied] = useState(false);
@@ -19,7 +20,9 @@ export function ChartPage() {
         <ChartFrame meta={m} key={m.id} />
         <aside className="side">
           <div className="getcode"><b>Get the code</b>
-            {m.tier === "pro" ? <><p>Included in <Link to="/pricing">Pro</Link> ($49 once). Installs from your Pro access:</p><code>npx chartreuse add {m.id}</code></>
+            {m.tier === "pro" ? PRO_ON_SALE ? <><p>Included in <Link to="/pricing">Pro</Link> ($49 once). Installs from your Pro access:</p><code>npx chartreuse add {m.id}</code></>
+              : <><p><Link to="/pricing">{PRO_NOT_RELEASED}</Link>. Its code is not available; try it here, or use a free chart of the same data type:</p>
+                <ul>{CHARTS.filter((c) => c.family === m.family && c.tier === "free").slice(0, 3).map((c) => <li key={c.id}><Link to={`/charts/${c.id}`}>{c.name}</Link></li>)}</ul></>
               : <><p>Free and open source (MIT). Installs as source you own.</p>
                 <button type="button" className="cr-chip" onClick={() => { navigator.clipboard?.writeText(`npx chartreuse add ${m.id}`); setCopied(true); sound.pop(2); track("code.copied", { ...chartProps(m), surface: "chart_page" }); }}>{copied ? "Copied" : `npx chartreuse add ${m.id}`}</button></>}
           </div>

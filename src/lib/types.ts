@@ -44,7 +44,7 @@ export type ChartMeta = {
   family: FamilyId;
   soundSet?: "soft" | "bold" | "quiet"; // the chart's own default sound set, used when the page sets none (e.g. bar-race: bold)
   soundPicks?: Partial<Record<"appear" | "highlight" | "land" | "reveal" | "done", string>>; // the chart's own voice for a single moment (soundsynth.ts PICKS, e.g. done: "paper-roll")
-  tier: "free" | "pro";           // free: MIT, in the open repo; pro: $49 once, from the private repo buyers get access to (MIT once bought)
+  tier: "free" | "pro";           // free: MIT, in the open repo; pro: from the private Pro repo (not on sale yet: src/lib/offer.ts)
   summary: string;               // answer-first: "Use a dumbbell to show one change per item: before and after."
   title: string;                 // the example's claim, sentence case: "Life expectancy rose in every region since 1950"
   subtitle: string;              // what is measured, unit

@@ -17,6 +17,7 @@ import { Select as Pick, type SelectOption } from "../components/Select";
 import { addonsOf, markFor, markLabels, type Addon } from "../lib/addons";
 import "./studio.css";
 import { ThemeStudio } from "../components/ThemeStudio";
+import { PRO_ON_SALE, PRO_NOT_RELEASED } from "../lib/offer";
 import type { EmbedState } from "./Embed";
 
 const { sound } = soundLib;
@@ -191,7 +192,7 @@ export function Studio() {
               <span className="st-tag">{fam}</span>
               {meta.mobile && <span className="st-tag" title={meta.mobileNote}>{MOB[meta.mobile]}</span>}
               {!!interactive?.length && <span className="st-tag" title={`Interactive: ${interactive.join(", ")}`}>Interactive</span>}
-              {meta.tier === "pro" ? <Link to="/pricing" className="cr-pro">Pro</Link> : <span className="st-tag">Free</span>}
+              {meta.tier === "pro" ? <Link to="/pricing" className="cr-pro" title={PRO_ON_SALE ? undefined : PRO_NOT_RELEASED}>Pro</Link> : <span className="st-tag">Free</span>}
             </span>
           </div>
           <div className="st-screens" role="radiogroup" aria-label="Preview on">

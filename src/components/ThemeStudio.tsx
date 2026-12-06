@@ -4,6 +4,7 @@ import { makeTheme, isHex, TONES, MODES, type Report, type Tone } from "../lib/t
 import { applyCss, getLook, presetCss, PRESETS, blurbOf, inksOf, patternsOf, swatchBg, useDark, DEFAULT_PRESET, TONE_INFO } from "../lib/themeswitch";
 import { sound } from "../lib/sound";
 import { Select } from "./Select";
+import { PRO_ON_SALE } from "../lib/offer";
 import "../pages/themes.css";
 
 const FONTS = ["", "Inter", "Space Grotesk", "DM Sans", "Manrope", "Work Sans", "IBM Plex Sans", "Archivo", "Nunito", "Fraunces", "Source Serif 4", "Playfair Display"];
@@ -73,7 +74,8 @@ export function ThemeStudio({ theme, tone, onTheme, onTone }: { theme: string; t
               <h3>Use it <Link to="/pricing" className="cr-pro">Pro</Link></h3>
               <p className="st-note">Run this in your project. It writes <code>chartreuse/themes/{built.name}.css</code> (both tones, dark and light, with its paper overrides) and prints the same checks. A look then names it: <code>--theme {built.name}</code>.</p>
               <button type="button" className="cr-buy ghost" onClick={() => { navigator.clipboard?.writeText(cmd); setCopied(true); sound.pop(2); }}>{copied ? "Copied" : cmd}</button>
-              <p className="st-note">No Pro yet? <Link to="/pricing">$49 once</Link> gets the builder, clean video export and every chart.</p>
+              {PRO_ON_SALE ? <p className="st-note">No Pro yet? <Link to="/pricing">$49 once</Link> gets the builder, clean video export and every chart.</p>
+                : <p className="st-note">The command needs <Link to="/pricing">Pro</Link>, which is not released yet. You can build and preview a theme here now.</p>}
             </div>
           </div>
         )}

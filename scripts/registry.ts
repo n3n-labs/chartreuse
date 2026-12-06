@@ -7,6 +7,7 @@
 // The base address in registryDependencies comes from CHARTREUSE_SITE (set it to the real domain when building for launch).
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { PRO_ON_SALE, PRO_NOT_RELEASED } from "../cli/offer.mjs"; // free first: no price or Buy wording until CHARTREUSE_PRO_SALE=1
 
 const ROOT = new URL("..", import.meta.url).pathname, SRC = join(ROOT, "src");
 const SITE = (process.env.CHARTREUSE_SITE || "http://127.0.0.1:5274").replace(/\/$/, "");
@@ -65,5 +66,6 @@ for (const fam of readdirSync(join(SRC, "charts")).sort()) for (const id of read
     url: meta.tier === "pro" ? `https://api.github.com/repos/${PRO_REPO}/contents/r/${id}.json` : `${SITE}/r/${id}.json` });
 }
 writeFileSync(join(PUB, "index.json"), JSON.stringify({ name: "chartreuse", homepage: SITE, core: `${SITE}/r/core.json`,
-  pro: `Pro items live in the private repo ${PRO_REPO}; buying Pro ($49 once, ${SITE}/pricing) gives your GitHub account access. Fetch the url with a GitHub token and 'Accept: application/vnd.github.raw+json'.`, items: index }, null, 2));
+  pro: PRO_ON_SALE ? `Pro items live in the private repo ${PRO_REPO}; buying Pro ($49 once, ${SITE}/pricing) gives your GitHub account access. Fetch the url with a GitHub token and 'Accept: application/vnd.github.raw+json'.`
+    : `${PRO_NOT_RELEASED}: Pro items are listed, but their code is not available. Every chart is live to try at ${SITE}/charts; use a free item of the same family.`, items: index }, null, 2));
 console.log(`registry: ${free} free in public/r, ${pro} Pro in dist-pro/r, core ${(JSON.stringify(core).length / 1024).toFixed(0)} KB · base ${SITE}`);

@@ -4,6 +4,7 @@ import { CHARTS } from "../lib/registry";
 import { ChartFrame } from "../components/ChartFrame";
 import { sound } from "../lib/sound";
 import { track, checkoutUrl } from "../lib/track";
+import { PRO_ON_SALE, proNotReleased } from "../lib/offer";
 
 // One price, paid once, through Polar (merchant of record: card, Apple Pay, Google Pay, tax, receipts). Buying adds the
 // buyer's GitHub account to the private Pro repo. The checkout link is set at build time; until then the button waits.
@@ -14,7 +15,24 @@ const SHOW = ["bar-race", "archipelago", "galton-board"];
 export function Pricing() {
   const [copied, setCopied] = useState(false);
   const cmd = "npx chartreuse add dumbbell";
-  useEffect(() => track("pricing.viewed", { checkout_open: Boolean(CHECKOUT) }), []);
+  useEffect(() => track("pricing.viewed", { checkout_open: Boolean(CHECKOUT), on_sale: PRO_ON_SALE }), []);
+  const copy = <button type="button" className="cr-buy ghost" onClick={() => { navigator.clipboard?.writeText(cmd); setCopied(true); sound.pop(3); track("code.copied", { chart_id: "dumbbell", tier: "free", surface: "pricing" }); }}>{copied ? "Copied" : cmd}</button>;
+  // Free first (docs/launch.md): until the switch is on, this page says what is free and that Pro is not released yet
+  if (!PRO_ON_SALE) return (
+    <main className="wrap">
+      <header className="page-h"><h1>Free charts, and Pro to come</h1><p>{proNotReleased(pro)}</p></header>
+      <div className="plans">
+        <section className="plan">
+          <h2>Free</h2>
+          <ul><li>{free} charts across all ten data types</li><li>Ready-made themes, dark and light</li><li>MP4 and PNG export with a small Chartreuse mark</li><li>MIT licence, CLI, registry and MCP server for agents</li></ul>
+          {copy}
+        </section>
+      </div>
+      <h2 className="sec">Pro charts to try</h2>
+      <div className="grid">{SHOW.map((id) => CHARTS.find((c) => c.id === id)).filter(Boolean).map((m) => <ChartFrame key={m!.id} meta={m!} compact />)}</div>
+      <p style={{ padding: "8px 0 48px" }}><Link to="/charts">See all {CHARTS.length} charts</Link></p>
+    </main>
+  );
   return (
     <main className="wrap">
       <header className="page-h"><h1>Free to start. $49 for everything.</h1>
@@ -23,7 +41,7 @@ export function Pricing() {
         <section className="plan">
           <h2>Free</h2><p className="price">$0</p>
           <ul><li>{free} charts across all ten data types</li><li>Ready-made themes, dark and light</li><li>MP4 and PNG export with a small Chartreuse mark</li><li>MIT licence, CLI, registry and MCP server for agents</li></ul>
-          <button type="button" className="cr-buy ghost" onClick={() => { navigator.clipboard?.writeText(cmd); setCopied(true); sound.pop(3); track("code.copied", { chart_id: "dumbbell", tier: "free", surface: "pricing" }); }}>{copied ? "Copied" : cmd}</button>
+          {copy}
         </section>
         <section className="plan hot">
           <h2>Pro</h2><p className="price">$49 <small>once</small></p>

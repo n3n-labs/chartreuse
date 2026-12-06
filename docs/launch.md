@@ -1,5 +1,7 @@
 # Chartreuse launch plan (agreed with Neha, 2026-12-01)
 
+Free first (Neha 2026-12-06): Pro is not on sale until immigration advice clears selling; the switch is VITE_PRO_SALE / CHARTREUSE_PRO_SALE=1. When the sale opens, also restore the Pro wording in README.md, context7.json and skill/chartreuse/SKILL.md (static files the switch can't reach).
+
 ## Goal
 
 **Reach, plus Neha using Chartreuse in her own posts and videos, plus a minimal proof that people will pay.**

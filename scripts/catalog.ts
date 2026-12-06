@@ -12,6 +12,7 @@ import { FAMILIES as FAMS, INTERACTIVE as IK } from "../src/lib/types.ts";
 const INTERACTIVE: readonly string[] = IK;
 import { PHYSICS_KEYS as PK } from "../src/lib/look.ts";
 const PHYSICS_KEYS: readonly string[] = PK;
+import { PRO_ON_SALE, PRO_NOT_RELEASED, proNotReleased } from "../cli/offer.mjs"; // free first: no price or Buy wording until CHARTREUSE_PRO_SALE=1
 
 const FAMILIES: Record<string, string> = Object.fromEntries(FAMS.map((f) => [f.id, f.name]));
 const FIELD_TYPES = ["number", "category", "date", "year", "place", "text", "id"];
@@ -68,7 +69,7 @@ const md = (m: any) => `# ${m.name}
 > ${m.summary}
 
 - Data type: ${FAMILIES[m.family]} (\`${m.family}\`)
-- ${m.tier === "pro" ? "Pro ($49 once; the code comes from the private repo buyers get access to)" : "Free (MIT)"}: install with \`npx chartreuse add ${m.id}\`, or registry item \`/${m.tier === "pro" ? "api/" : ""}r/${m.id}.json\`
+- ${m.tier === "pro" && !PRO_ON_SALE ? `${PRO_NOT_RELEASED}: its code is not available; try it on its page, or use a free chart of the same data type (\`${m.family}\`)` : `${m.tier === "pro" ? "Pro ($49 once; the code comes from the private repo buyers get access to)" : "Free (MIT)"}: install with \`npx chartreuse add ${m.id}\`, or registry item \`/${m.tier === "pro" ? "api/" : ""}r/${m.id}.json\``}
 - Example: **${m.title}** (${m.subtitle})
 - How to read it: ${m.howToRead}
 ${m.interactive?.length ? `- Interactive: ${m.interactive.join(", ")}\n` : ""}- Phone: ${mobileLabel(m)} (${m.mobileNote}) · Video formats: ${ratioText(m)}
@@ -114,7 +115,8 @@ function main() {
 How to choose a chart: decide what data you have first (${FAMS.map((f) => `${f.name.toLowerCase()} (\`${f.id}\`)`).join(", ")}), then read the "use it when / avoid it when" of each chart in that type. Every chart has a Markdown page, a manifest (JSON) and example data.
 
 ## Use the code
-${ok.filter((m) => m.tier === "free").length} charts are free (MIT); ${ok.filter((m) => m.tier === "pro").length} marked (Pro) come with Pro, $49 once ([pricing](/pricing)), which gives your GitHub account access to the private repo; Pro code is MIT once bought. Charts install as source into the project, with no runtime package:
+${PRO_ON_SALE ? `${ok.filter((m) => m.tier === "free").length} charts are free (MIT); ${ok.filter((m) => m.tier === "pro").length} marked (Pro) come with Pro, $49 once ([pricing](/pricing)), which gives your GitHub account access to the private repo; Pro code is MIT once bought.`
+  : `${ok.filter((m) => m.tier === "free").length} charts are free (MIT). ${proNotReleased(ok.filter((m) => m.tier === "pro").length)} Charts marked (Pro) have no code available yet; choose a free chart of the same data type.`} Charts install as source into the project, with no runtime package:
 - CLI: \`npx chartreuse add <id>\` (Pro charts use your GitHub login: \`gh auth login\` or env \`GITHUB_TOKEN\`)
 - Registry (shadcn format): [/r/index.json](/r/index.json) lists every item; free items at \`/r/<id>.json\`; Pro items in the private GitHub repo named in the index
 - MCP server: \`npx -y chartreuse mcp\` (stdio), tools list_families, suggest_charts, profile_data, get_chart, get_example_data, get_code; listed as \`io.github.neha-nupoor/chartreuse\`
