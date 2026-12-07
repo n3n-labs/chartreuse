@@ -14,7 +14,7 @@ Track Chartreuse like a startup, with one store and no personal data (decisions 
 
 ## North star
 
-**Charts made per week, by people and agents:** `chart.installed` + `render.completed` + successful `mcp.tool_called` where `tool = get_code`. Own use is excluded, and so are Pro charts asked for without access.
+**Charts made per week, by people and agents:** `chart.installed` + `render.completed` + successful `mcp.tool_called` where `tool = get_code` + `registry.fetched` (a chart's registry item fetched by anything but a browser, mostly `npx shadcn add <url>` and agents). Own use is excluded, and so are Pro charts asked for without access. **By agents** = every `mcp.tool_called`, CLI events with `invoked_by_agent`, and `registry.fetched` with `client = ai_agent`; registry fetches from shadcn or node can't tell a person from an agent, so the agent share is a floor.
 
 It counts the moment a chart leaves the site and lands in someone's project, video or agent. Visits and stars feed it; revenue follows it.
 
@@ -90,6 +90,7 @@ Chart interactions are read from the DOM in `track.ts` (by class names: `article
 |---|---|---|
 | `cli.command_run` | every CLI command | **`command`** (`list`, `add`, `render`, `theme`, `mcp`, `help`), **`success`**, **`duration_ms`**, **`exit_code`**, `chart_ids`, `chart_count`, `error_class`, `format`, `size`, `tone`, `paper`, `pattern`, `mode`, `theme` (preset name, or `file` for a path), `theme_kind` |
 | `chart.installed` | `chartreuse add`, per chart written | **`chart_id`**, **`tier`** |
+| `registry.fetched` | the site (`functions/r/_middleware.js`), each GET of `/r/<id>.json` except `index` and `core` | **`item`**, **`client`** (`shadcn`, `ai_agent`, `node`, `script`, `browser`, `internal`, `other`, from the user agent); a random id per fetch, no IP or person |
 | `chart.install_blocked` | `chartreuse add` of a chart it couldn't install | **`chart_id`**, **`tier`**, **`reason`** (`no_github_login`, `no_pro_access`, `error`) |
 | `render.completed` / `render.failed` | `chartreuse render` | **`chart_id`**, **`duration_ms`**, `format`, `size`, `theme`, `tone`, `paper`, `pattern`, `mode`, `error_class` |
 | `theme.built` | `chartreuse theme --preset` / `--from` | **`theme_kind`** (`preset`, `brand`), **`success`**, `theme`, `tone`, `paper`, `pattern`, `error_class` (`checks_or_pro` when checks failed or Pro was missing) |
