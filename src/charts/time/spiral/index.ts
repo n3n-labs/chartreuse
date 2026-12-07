@@ -59,7 +59,7 @@ const render: ChartRender = (ctx) => {
   const show = (c: (typeof cells)[number], e?: Event) => {
     ring.attr("d", cell(c));
     const info = { label: `${word(c.m, true)} ${c.year}`, value: f(c.v), note: c.dev == null ? "no running average at the ends of the record" : `${sg(c.dev)}${f(c.dev)} against its ${N}-${pn} average` };
-    ctx.detail(info); if (e) ctx.tip.show(`${info.label}<br><b>${info.value}</b><br>${info.note}`, e);
+    ctx.detail(info); if (e) ctx.tip.say(info.label, info.value, info.note, e);
     if (c.k !== curK) { curK = c.k; ctx.sound.pop(Math.floor((c.m * 12) / N)); } };
   g.append("circle").attr("cx", cx).attr("cy", cy).attr("r", r1 + 4).style("fill", "transparent").style("cursor", "crosshair")
     .on("pointermove pointerdown", (e: PointerEvent) => { const c = pick(e); if (c) show(c, e); else { ring.attr("d", null); ctx.tip.hide(); } })

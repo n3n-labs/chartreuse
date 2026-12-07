@@ -47,7 +47,7 @@ const render: ChartRender = (ctx) => {
     vals.attr("x", px + (right ? -6 : 6)).attr("text-anchor", right ? "end" : "start").text((b) => sv(b.values[j]));
     const b = band ?? bands[0], avg = d3.mean(bands, (q) => q.values[j])!;
     ctx.detail({ label: `${b.name}, ${years[j]}`, value: fv(b.values[j]), note: `average across all rows that year: ${fv(avg)} (unweighted)` });
-    if (e && band) ctx.tip.show(`${band.name}, ${years[j]}<br><b>${fv(band.values[j])}</b>`, e);
+    if (e && band) ctx.tip.say(`${band.name}, ${years[j]}`, fv(band.values[j]), undefined, e);
     if (j !== last) { last = j; if (band) ctx.sound.pop(bands.indexOf(band)); }
   };
   rows.append("rect").attr("x", L).attr("width", W - L - R).attr("height", rowH).style("fill", "transparent").style("cursor", "crosshair")

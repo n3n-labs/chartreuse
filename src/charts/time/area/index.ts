@@ -32,7 +32,7 @@ const render: ChartRender = (ctx) => {
     ht.attr("x", px + (px > W - 140 ? -10 : 10)).attr("y", Math.max(T + 10, py - 10)).attr("text-anchor", px > W - 140 ? "end" : "start").text(`${r.year}: ${f(r.gw)}`);
     const x2 = prev ? `${(r.gw / prev.gw).toFixed(2)}× the year before` : "";
     ctx.detail({ label: `${r.year}`, value: f(r.gw), note: x2 });
-    if (e) { ctx.tip.show(`${r.year}<br><b>${f(r.gw)}</b>${x2 ? `<br>${x2}` : ""}`, e); }
+    if (e) { ctx.tip.say(String(r.year), f(r.gw), x2 || undefined, e); }
     if (i !== cur) { cur = i; ctx.sound.pop(Math.round((r.gw / last.gw) * 8)); }
   };
   g.append("rect").attr("x", L).attr("y", T).attr("width", W - L - R).attr("height", H - B - T).style("fill", "transparent").style("cursor", "pointer")

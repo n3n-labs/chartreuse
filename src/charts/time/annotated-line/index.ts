@@ -62,7 +62,7 @@ const render: ChartRender = (ctx) => {
     .on("pointermove pointerdown", (e: PointerEvent) => { const yr = Math.round(x.invert(d3.pointer(e, g.node())[0])), r = d.find((q) => q.year === yr); if (!r) return;
       hov.style("opacity", 1).select("circle").attr("cx", x(r.year)).attr("cy", y(r.anomaly));
       const rank = d.filter((q) => q.anomaly > r.anomaly).length + 1;
-      ctx.tip.show(`${r.year}<br><b>${sgf(r.anomaly)}</b><br>#${rank} ${hiW} of ${d.length}`, e);
+      ctx.tip.say(String(r.year), sgf(r.anomaly), `#${rank} ${hiW} of ${d.length}`, e);
       ctx.detail({ label: `${r.year}`, value: sgf(r.anomaly), note: `#${rank} ${hiW} of ${d.length} years` });
       if (r.year !== cur) { cur = r.year; ctx.sound.pop(Math.max(0, Math.round(((r.anomaly - dlo) / (dhi - dlo || 1)) * 7))); } })
     .on("pointerleave", () => { hov.style("opacity", 0); ctx.tip.hide(); cur = -1; });

@@ -88,7 +88,7 @@ export type Ctx = {
   fmt: (v: number, unit?: string) => string;
   svg: (w: number, h: number) => import("d3").Selection<SVGSVGElement, unknown, null, undefined>; // responsive viewBox svg appended to el
   canvas: (w: number, h: number) => { cv: HTMLCanvasElement; g: CanvasRenderingContext2D }; // hi-dpi canvas appended to el
-  tip: { show: (html: string, e: Event) => void; move: (e: Event) => void; hide: () => void };
+  tip: { show: (html: string, e: Event) => void; say: (label: string, value: string, note: string | undefined, e: Event) => void; move: (e: Event) => void; hide: () => void };
   detail: (d: Detail) => void;   // the strip under the chart: the selected mark's label and value, large
   sound: Sound;
   play: (steps: number, onStep: (i: number) => void, labels?: string[]) => void; // registers the Play scrubber

@@ -1,6 +1,7 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
 import { bind, dur, fillH, hint } from "../../../lib/kit";
+import { esc } from "../../../lib/table";
 
 type Data = { methods: string[]; cols?: string[]; rows: [string, number, number, number, number?][] };
 // yardsticks drawn as rings (hints.references: { name, x, y }), axis titles and tooltip words from hints, else the data's column names
@@ -48,7 +49,7 @@ const render: ChartRender = (ctx) => {
   };
   D.methods.forEach((m, i) => {
     const b = ctx.button(m, (bt) => { on[i] = !on[i]; bt.setAttribute("aria-pressed", String(on[i])); apply(); ctx.sound.pop(i); }, true);
-    b.innerHTML = `<span style="color:${inkOf(ctx, i)}">●</span> ${m} <span style="opacity:.7">${d3.format(",")(counts[i])}</span>`;
+    b.innerHTML = `<span style="color:${inkOf(ctx, i)}">●</span> ${esc(m)} <span style="opacity:.7">${d3.format(",")(counts[i])}</span>`;
   });
   const only = (i: number) => { on.forEach((_v, j) => (on[j] = j === i)); ctx.controls.querySelectorAll("button").forEach((b, j) => j < on.length && b.setAttribute("aria-pressed", String(on[j]))); apply(); };
   ctx.play(D.methods.length, (i) => only(i), D.methods);
