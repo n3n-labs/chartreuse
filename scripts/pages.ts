@@ -17,7 +17,7 @@ import { PRO_ON_SALE, PRO_NOT_RELEASED, proNotReleased } from "../cli/offer.mjs"
 
 const ROOT = new URL("..", import.meta.url).pathname, DIST = join(ROOT, "dist");
 const SITE = (process.env.CHARTREUSE_SITE || "http://127.0.0.1:5274").replace(/\/$/, "");
-const REPO = "https://github.com/neha-nupoor/chartreuse";
+const REPO = "https://github.com/n3n-labs/chartreuse";
 
 type Meta = { mobile?: "works" | "adapts" | "desktop"; mobileNote?: string; ratios?: string[]; bestRatio?: string; id: string; name: string; family: string; tier: "free" | "pro"; summary: string; title: string; subtitle: string; howToRead: string;
   useWhen: string[]; avoidWhen: string[]; fields: { name: string; type: string; description: string }[]; interactions: string[]; motion: string; sound: string;

@@ -3,7 +3,7 @@
 Prepared on 2026-12-02; nothing here is submitted yet. Do them after the public repo is pushed and `chartreuse` is on npm
 (the npm name was free on 2026-12-02). Every file named below is already in the repo root unless noted.
 
-Placeholders to fix first, in one pass: the GitHub owner `neha-nupoor` (package.json `repository`, `mcpName`; server.json;
+Owner placeholders done 2026-12-07 (GTM): listing files now name `n3n-labs/chartreuse` and `io.github.n3n-labs/chartreuse`; glama.json keeps `neha-nupoor` as the maintainer (her GitHub login). The official MCP registry publishes from `.github/workflows/publish-mcp.yml` (GitHub OIDC; the device-flow login cannot publish to an org namespace). Still to fix: the GitHub owner `neha-nupoor` (package.json `repository`, `mcpName`; server.json;
 .claude-plugin/*; glama.json) and the site address (`CHARTREUSE_URL` default in `cli/pro.mjs`, `CHARTREUSE_SITE` when
 building). Bump the version in package.json, server.json (twice) and .claude-plugin/plugin.json together.
 
