@@ -1,0 +1,220 @@
+{
+ "sankey": [
+  "sankey diagram",
+  "flow diagram"
+ ],
+ "bar-race": [
+  "bar chart race",
+  "racing bar chart"
+ ],
+ "ridgeline": [
+  "joyplot",
+  "joy plot",
+  "ridge plot"
+ ],
+ "radar": [
+  "spider chart",
+  "web chart",
+  "star plot",
+  "radar chart"
+ ],
+ "calendar-quilt": [
+  "calendar heatmap",
+  "github contribution chart"
+ ],
+ "chord": [
+  "chord diagram"
+ ],
+ "alluvial": [
+  "alluvial diagram",
+  "parallel sets"
+ ],
+ "isotype": [
+  "pictogram",
+  "pictograph",
+  "icon chart"
+ ],
+ "icon-array": [
+  "pictograph",
+  "people chart",
+  "100 dots chart"
+ ],
+ "back-to-back-bars": [
+  "population pyramid",
+  "butterfly chart",
+  "tornado chart"
+ ],
+ "waterfall": [
+  "bridge chart",
+  "cascade chart"
+ ],
+ "marimekko": [
+  "mekko chart",
+  "mosaic plot",
+  "variable-width bar chart"
+ ],
+ "nightingale-rose": [
+  "coxcomb chart",
+  "polar area chart",
+  "rose chart"
+ ],
+ "slope-chart": [
+  "slopegraph",
+  "slope graph"
+ ],
+ "bump-chart": [
+  "ranking chart",
+  "rank over time"
+ ],
+ "dumbbell": [
+  "dumbbell plot",
+  "DNA chart",
+  "connected dot plot"
+ ],
+ "streamgraph": [
+  "stream graph",
+  "theme river"
+ ],
+ "warming-stripes": [
+  "climate stripes",
+  "show your stripes"
+ ],
+ "horizon": [
+  "horizon graph"
+ ],
+ "hexbin": [
+  "hexbin map",
+  "hexagonal binning"
+ ],
+ "beeswarm": [
+  "swarm plot",
+  "bee swarm"
+ ],
+ "strip-plot": [
+  "jitter plot",
+  "dot strip"
+ ],
+ "box-plot": [
+  "box and whisker plot"
+ ],
+ "raincloud": [
+  "raincloud plot"
+ ],
+ "normal-qq": [
+  "QQ plot",
+  "Q-Q plot",
+  "quantile-quantile plot"
+ ],
+ "ecdf": [
+  "cumulative distribution plot",
+  "CDF plot"
+ ],
+ "upset-plot": [
+  "UpSet plot"
+ ],
+ "euler": [
+  "Euler diagram",
+  "Venn diagram"
+ ],
+ "sunburst": [
+  "sunburst chart",
+  "multilevel pie chart",
+  "ring chart"
+ ],
+ "icicle": [
+  "icicle chart",
+  "partition chart"
+ ],
+ "circle-packing": [
+  "circle packing",
+  "bubble hierarchy"
+ ],
+ "zoomable-pack": [
+  "zoomable circle packing"
+ ],
+ "dendrogram": [
+  "cluster tree",
+  "tree diagram"
+ ],
+ "force-network": [
+  "network graph",
+  "force-directed graph"
+ ],
+ "edge-bundling": [
+  "hierarchical edge bundling"
+ ],
+ "parliament": [
+  "parliament chart",
+  "hemicycle chart",
+  "seat chart"
+ ],
+ "radial-bars": [
+  "radial bar chart",
+  "circular bar plot"
+ ],
+ "stacked-100": [
+  "100% stacked bar chart",
+  "percent stacked bar"
+ ],
+ "index-to-100": [
+  "indexed chart",
+  "rebased chart"
+ ],
+ "small-multiple-lines": [
+  "small multiples",
+  "trellis chart",
+  "facet grid"
+ ],
+ "small-multiple-bars": [
+  "small multiples",
+  "trellis chart",
+  "facet grid"
+ ],
+ "small-multiple-maps": [
+  "small multiples",
+  "trellis chart",
+  "facet grid"
+ ],
+ "connected-scatter": [
+  "connected scatterplot"
+ ],
+ "bivariate-map": [
+  "bivariate choropleth"
+ ],
+ "us-hex-map": [
+  "hex tile map",
+  "US hexbin map"
+ ],
+ "world-tile-grid": [
+  "tile grid map"
+ ],
+ "dorling-cartogram": [
+  "Dorling cartogram",
+  "cartogram"
+ ],
+ "big-number": [
+  "KPI card",
+  "stat tile",
+  "big number chart"
+ ],
+ "fan-chart": [
+  "forecast fan chart",
+  "uncertainty fan"
+ ],
+ "hypothetical-outcomes": [
+  "hypothetical outcome plots",
+  "HOPs"
+ ],
+ "galton-board": [
+  "bean machine",
+  "Plinko board"
+ ],
+ "kwic": [
+  "keyword in context",
+  "concordance"
+ ],
+ "gantt": [
+  "Gantt chart",
+  "project timeline"
+ ]
+}

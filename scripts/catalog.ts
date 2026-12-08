@@ -124,6 +124,7 @@ All ${ok.length} charts are free and open source (MIT). Charts install as source
 
 ## Read more
 - [Docs](/docs/): quickstart, using your own data, video, themes, the MCP server, the CLI and mount() reference; all of it in one file at [/docs/llms-full.txt](/docs/llms-full.txt)
+- [Chartreuse and AI agents](/docs/agents/): set-up per agent, what the MCP server, skill and CLI do, an example prompt · [Chart to MP4 from data](/docs/guides/chart-to-mp4/) · [Charts with sound](/docs/guides/charts-with-sound/)
 - Answer pages, one per data type: ${FAMS.map((f) => `[${f.name.toLowerCase()}](/for/${f.id}/)`).join(", ")}
 - [Animated charts for video](/guides/animated-charts-for-video/) · [How Chartreuse compares](/compare/) with Recharts, Chart.js, D3, Flourish and Datawrapper
 - [Full catalogue in one file](/llms-full.txt)

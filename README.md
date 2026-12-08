@@ -71,6 +71,8 @@ Every chart, the core, the CLI, the MCP server, video export and the brand-theme
 
 ## For agents
 
+Set-up for Claude Code, Cursor, Codex and others, with an example prompt: [Chartreuse and AI agents](https://chartreuse.dev/docs/agents/).
+
 - `https://chartreuse.dev/llms.txt`: what Chartreuse is and how to choose; `/llms-full.txt`: every chart in one file.
 - `/charts/<id>.md`: one page per chart (use/avoid, fields, source); `/catalog.json`: everything as JSON.
 - `/for/<type>/`: one answer page per data type; `/compare/`: how Chartreuse compares with Recharts, Chart.js, D3, Flourish and Datawrapper.

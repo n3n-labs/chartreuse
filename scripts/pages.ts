@@ -16,6 +16,10 @@ import { toTables, tableHtml } from "../src/lib/table.ts";
 import { fmt } from "../src/lib/fmt.ts";
 
 const ROOT = new URL("..", import.meta.url).pathname, DIST = join(ROOT, "dist");
+// other names people search for, by chart id (CMO, chartreuse-hq drafts/seo-copy-2026-12-08.md)
+const ALIASES: Record<string, string[]> = JSON.parse(readFileSync(join(ROOT, "scripts/aliases.json"), "utf8"));
+export const aliasesFor = (id: string, cn: string) => (ALIASES[id] ?? []).filter((a) => a.toLowerCase() !== cn.toLowerCase());
+const orList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} or ${xs[xs.length - 1]}`;
 const SITE = siteFrom(process.env.CHARTREUSE_SITE); // the public site unless CHARTREUSE_SITE says otherwise (cli/site.mjs)
 const REPO = "https://github.com/n3n-labs/chartreuse";
 
@@ -59,21 +63,22 @@ export const dataTable = (m: Meta & { __data?: unknown }) => m.__data === undefi
 // ---------- pages
 function chartPage(m: Meta, all: Meta[]): Page {
   const fam = FAMILIES.find((f) => f.id === m.family)!, same = all.filter((c) => c.family === m.family && c.id !== m.id).slice(0, 12);
-  const cn = chartName(m.name), desc = clip(`${cn}: ${lower(m.summary)} Free, MIT, with code and real data.`);
+  const cn = chartName(m.name), aka = aliasesFor(m.id, cn);
+  const desc = clip(`${cn}${aka.length ? ` (also called ${orList(aka.slice(0, 3))})` : ""}: ${lower(m.summary)} Free, MIT, with code and real data.`);
   const body = `<main class="wrap static">
-<header class="page-h"><p style="font:500 13px var(--f-mono)"><a href="/for/${fam.id}/">${esc(fam.name)}</a> / ${esc(m.name)}</p><h1>${esc(m.name)}</h1><p>${esc(m.summary)}</p></header>
+<header class="page-h"><p style="font:500 13px var(--f-mono)"><a href="/for/${fam.id}/">${esc(fam.name)}</a> / ${esc(m.name)}</p><h1>${esc(m.name)}</h1>${aka.length ? `<p class="aka">Also called ${esc(orList(aka.slice(0, 2)))}.</p>` : ""}<p>${esc(m.summary)}</p></header>
 <div class="two"><section class="cr-frame"><p class="cr-eyebrow">${esc(tierLabel(m))} · ${esc(fam.name)} · <span title="${esc(m.mobileNote ?? "")}">${m.mobile === "works" ? "Works on mobile" : m.mobile === "adapts" ? "Adapts to mobile" : "Not recommended for mobile"}</span></p><h2 class="cr-title">${esc(m.title)}</h2><p class="cr-sub">${esc(m.subtitle)}</p>
 <p>${esc(m.howToRead)}</p><p>On phones: ${m.mobile === "works" ? "works on mobile" : m.mobile === "adapts" ? "adapts to mobile with its own phone layout" : "best on a wider screen"}${m.mobileNote ? ` (${esc(m.mobileNote)})` : ""}. Video formats: ${m.ratios?.length ? `${esc(m.ratios.join(", "))}, best ${esc(m.bestRatio ?? "")}` : "best kept to the page"}.</p><p>Motion: ${esc(m.motion)}</p><p>Sound: ${esc(m.sound)} Sound is off until the viewer turns it on.</p>
 <p>Source: <a href="${esc(m.source.url)}">${esc(m.source.title)}</a>, ${esc(m.source.publisher)} (${esc(m.source.license)}), retrieved ${esc(m.source.retrieved)}.${m.note ? ` ${esc(m.note)}` : ""}</p>
 ${dataTable(m)}</section>
 <aside class="side"><div class="getcode"><b>Get the code</b><p>Free and open source (MIT). Installs as source you own.</p><code>npx chartreuse add ${esc(m.id)}</code></div>
-<div><b>Use it when</b>${ul(m.useWhen)}</div><div><b>Avoid it when</b>${ul(m.avoidWhen)}</div>
+${aka.length > 2 ? `<div><b>Also called</b><p>${esc(aka.join(", "))}</p></div>` : ""}<div><b>Use it when</b>${ul(m.useWhen)}</div><div><b>Avoid it when</b>${ul(m.avoidWhen)}</div>
 <div><h2 class="sec" style="font-size:inherit">How to make ${/^[aeiou]/i.test(cn) ? "an" : "a"} ${esc(cn)}</h2><p>Install it as source, then pass rows with the fields below. Works in plain JavaScript, React, Vue or Svelte.</p>${installBlock(m.id)}<p>As a video: <code>npx chartreuse render ${esc(m.id)} --data rows.csv --format mp4</code>.</p></div>
 <div><b>Fields</b><ul>${m.fields.map((f) => `<li><code>${esc(f.name)}</code> (${esc(f.type)}): ${esc(f.description)}</li>`).join("")}</ul></div>
 <div><b>Interactions</b>${ul(m.interactions)}</div>
 <div><a href="/charts/${m.id}.md">Markdown for agents</a> · <a href="/charts/${m.id}.json">full manifest</a> · <a href="/charts/${m.id}.data.json">example data</a></div>
 <div><b>More ${esc(fam.name.toLowerCase())}</b><ul>${same.map((c) => `<li><a href="/charts/${c.id}">${esc(c.name)}</a></li>`).join("")}</ul></div></aside></div></main>`;
-  const code = { "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: `${m.name} chart (Chartreuse)`, description: m.summary, url: `${SITE}/charts/${m.id}`,
+  const code = { "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: `${cn} (Chartreuse)`, ...(aka.length ? { alternateName: aka } : {}), description: m.summary, url: `${SITE}/charts/${m.id}`,
     programmingLanguage: "TypeScript", runtimePlatform: "Web browser", codeRepository: REPO, keywords: m.tags.join(", "), author: org,
     license: "https://opensource.org/licenses/MIT", isAccessibleForFree: true };
   return { path: `/charts/${m.id}`, file: `charts/${m.id}.html`, title: `${cn}: when to use it, example and code · Chartreuse`, description: desc, body,

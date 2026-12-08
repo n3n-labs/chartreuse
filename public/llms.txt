@@ -15,6 +15,7 @@ All 202 charts are free and open source (MIT). Charts install as source into the
 
 ## Read more
 - [Docs](/docs/): quickstart, using your own data, video, themes, the MCP server, the CLI and mount() reference; all of it in one file at [/docs/llms-full.txt](/docs/llms-full.txt)
+- [Chartreuse and AI agents](/docs/agents/): set-up per agent, what the MCP server, skill and CLI do, an example prompt · [Chart to MP4 from data](/docs/guides/chart-to-mp4/) · [Charts with sound](/docs/guides/charts-with-sound/)
 - Answer pages, one per data type: [values per item](/for/compare/), [shares of a total](/for/parts/), [values over time](/for/time/), [several measures per item](/for/relationships/), [many values of one measure](/for/spread/), [movement between stages](/for/flow/), [groups within groups](/for/hierarchy/), [values by place](/for/maps/), [one very big or small number](/for/scale/), [words and text](/for/text/)
 - [Animated charts for video](/guides/animated-charts-for-video/) · [How Chartreuse compares](/compare/) with Recharts, Chart.js, D3, Flourish and Datawrapper
 - [Full catalogue in one file](/llms-full.txt)

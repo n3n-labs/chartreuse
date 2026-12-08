@@ -46,3 +46,9 @@ test("chart names read as search terms", () => {
   assert.equal(chartName("World choropleth map"), "World choropleth map");
   assert.equal(chartName("Bar chart race"), "Bar chart race");
 });
+
+test("chart aliases are known ids and never repeat the chart's own name", async () => {
+  const { aliasesFor } = await import("../scripts/pages.ts");
+  assert.deepEqual(aliasesFor("ridgeline", "Ridgeline chart").slice(0, 2), ["joyplot", "joy plot"]);
+  assert.ok(!aliasesFor("chord", "Chord diagram").includes("chord diagram"));
+});
