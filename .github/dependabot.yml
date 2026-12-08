@@ -1,0 +1,27 @@
+# Dependency updates, grouped so each ecosystem opens at most one PR per run (each PR runs CI once, ~1.5 min).
+# Security updates are separate: turn on "Dependabot security updates" in Settings > Code security; they open as needed.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    labels: [dependencies]
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Majors are done by hand: they change chart output, the MCP SDK protocol or the Node floor.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    labels: [dependencies]
+    groups:
+      actions:
+        patterns: ["*"]

@@ -1,0 +1,29 @@
+name: Bug report
+description: A chart draws wrong, or the CLI, MCP server or video export fails.
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Chart id or command
+      placeholder: "dumbbell, or: npx chartreuse render bar-race --format mp4"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: Paste the error output or attach a screenshot or render.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The smallest data or steps that show it. A few rows of CSV or JSON is ideal.
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: Chartreuse version, Node version (node -v), OS, and browser or agent (Claude Code, Cursor, ...) if it matters.
+      placeholder: "chartreuse 0.1.0, Node 22.11, macOS 15, Chrome 131"

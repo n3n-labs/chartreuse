@@ -1,0 +1,6 @@
+# GitHub shows SECURITY.md on the new-issue page by itself, so security reports are pointed to private reporting there.
+blank_issues_enabled: true
+contact_links:
+  - name: Browse the charts
+    url: https://chartreuse.dev
+    about: Every chart, with real data, "use it when / avoid it when" and its source.

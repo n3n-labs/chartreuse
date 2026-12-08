@@ -1,9 +1,12 @@
 # Every PR and every push to main: install, type check, test, build (Node 22), then check the public export.
+# Skipped when a change only touches docs/ or content/ (private notes, not exported, not read by tests or the build).
 name: ci
 on:
-  pull_request: {}
+  pull_request:
+    paths-ignore: ["docs/**", "content/**"]
   push:
     branches: [main]
+    paths-ignore: ["docs/**", "content/**"]
 permissions:
   contents: read
 concurrency:
