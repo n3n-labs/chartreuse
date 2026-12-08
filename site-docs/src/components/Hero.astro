@@ -1,0 +1,15 @@
+---
+// The docs home's hero in the main site's hero style (src/theme.css .hero): the big wordmark with the green "reuse".
+const { data } = Astro.locals.starlightRoute.entry;
+const { tagline, actions = [] } = data.hero || {};
+---
+<section class="hero cr-docs-hero">
+  <p class="cr-docs-kicker">Docs</p>
+  <h1 id="_top">Chart<span>reuse</span></h1>
+  {tagline && <p set:html={tagline} />}
+  <div class="cr-docs-actions">
+    {actions.map((a: { text: string; link: string; variant?: string }) => (
+      <a class:list={["cr-btn", a.variant === "primary" || !a.variant ? "cr-btn-main" : a.variant === "minimal" ? "cr-btn-plain" : ""]} href={a.link}>{a.text}</a>
+    ))}
+  </div>
+</section>

@@ -56,7 +56,9 @@
   },
   "scripts": {
     "dev": "vite --port 5274 --strictPort",
-    "build": "npm run catalog && npm run themes && npm run registry && vite build && npm run pages && npm run build:node",
+    "build": "npm run catalog && npm run themes && npm run registry && vite build && npm run pages && npm run docs:build && npm run build:node",
+    "docs:dev": "npm --prefix site-docs run dev",
+    "docs:build": "npm --prefix site-docs ci --no-audit --no-fund && npm --prefix site-docs run build",
     "catalog": "node --experimental-strip-types scripts/catalog.ts",
     "check": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",

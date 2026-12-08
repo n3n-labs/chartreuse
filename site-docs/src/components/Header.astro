@@ -1,0 +1,39 @@
+---
+// The main site's top bar (src/main.tsx `Top`, styles in src/theme.css .cr-top), with the docs search and the site's light/dark chip.
+import Search from "virtual:starlight/components/Search";
+import catalog from "../../../public/catalog.json";
+const nav = [["/", "Search"], ["/charts", `All ${catalog.count}`], ["/studio", "Studio"], ["/docs/", "Docs"], ["/llms.txt", "For agents"]];
+---
+<div class="cr-top cr-docs-top"><div class="wrap">
+  <a href="/" class="cr-logo"><i aria-hidden="true"></i>Chartreuse</a>
+  <nav class="cr-nav" aria-label="Site">
+    {nav.map(([href, label]) => <a href={href} aria-current={href === "/docs/" ? "page" : undefined}>{label}</a>)}
+  </nav>
+  <span class="cr-spacer"></span>
+  <div class="cr-docs-search"><Search /></div>
+  <button type="button" class="cr-chip" data-cr-sound aria-pressed="false" aria-label="Sound">♪<span class="cr-long" data-cr-sound-label> Sound off</span></button>
+  <button type="button" class="cr-chip cr-mode" data-cr-mode aria-label="Switch theme"><span data-cr-mode-icon>☾</span><span class="cr-long" data-cr-mode-label> Dark</span></button>
+</div></div>
+<script>
+  // the site's chip: shows the mode you'd switch to, remembers it under the site's own key (cr.theme) so the site and the docs agree
+  const btn = document.querySelector<HTMLButtonElement>("[data-cr-mode]")!;
+  const paint = () => {
+    const dark = document.documentElement.dataset.theme !== "light";
+    btn.querySelector("[data-cr-mode-icon]")!.textContent = dark ? "☀" : "☾";
+    btn.querySelector("[data-cr-mode-label]")!.textContent = dark ? " Light" : " Dark";
+    btn.setAttribute("aria-label", dark ? "Switch to light" : "Switch to dark");
+  };
+  btn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("cr.theme", next); localStorage.setItem("starlight-theme", next); } catch {}
+    paint();
+  });
+  paint();
+  // the site's Sound chip: the same stored choice (cr.sound) the site's charts read; the docs themselves make no sound
+  const snd = document.querySelector<HTMLButtonElement>("[data-cr-sound]")!;
+  const paintSound = () => { let on = false; try { on = localStorage.getItem("cr.sound") === "1"; } catch {}
+    snd.setAttribute("aria-pressed", String(on)); snd.querySelector("[data-cr-sound-label]")!.textContent = on ? " Sound on" : " Sound off"; };
+  snd.addEventListener("click", () => { let on = false; try { on = localStorage.getItem("cr.sound") === "1"; localStorage.setItem("cr.sound", on ? "0" : "1"); } catch {} paintSound(); });
+  paintSound();
+</script>

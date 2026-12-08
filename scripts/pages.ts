@@ -34,9 +34,9 @@ export type Page = { path: string; file: string; title: string; description: str
 
 // ---------- shared chrome (the same classes the app uses, so the page looks right before the app takes over)
 const nav = (total: number) => `<div class="cr-top"><div class="wrap"><a href="/" class="cr-logo"><i aria-hidden="true"></i>Chartreuse</a>
-<nav class="cr-nav"><a href="/">Search</a><a href="/charts">All ${total}</a><a href="/compare/">Compare</a><a href="/llms.txt">For agents</a></nav></div></div>`;
+<nav class="cr-nav"><a href="/">Search</a><a href="/charts">All ${total}</a><a href="/studio">Studio</a><a href="/docs/">Docs</a><a href="/llms.txt">For agents</a></nav></div></div>`;
 const foot = `<footer class="foot wrap">Chartreuse · charts with motion and sound, for people and agents · every example uses real public data with its source ·
-<a href="/guides/animated-charts-for-video/">Animated charts for video</a> · <a href="/compare/">Compare</a> · <a href="/llms.txt">llms.txt</a> · <a href="/catalog.json">catalog.json</a></footer>`;
+<a href="/guides/animated-charts-for-video/">Animated charts for video</a> · <a href="/compare/">Compare</a> · <a href="/docs/">Docs</a> · <a href="/llms.txt">llms.txt</a> · <a href="/catalog.json">catalog.json</a></footer>`;
 const famLinks = (except = "") => `<ul>${FAMILIES.filter((f) => f.id !== except).map((f) => `<li><a href="/for/${f.id}/">${esc(f.name)}</a>: ${esc(f.blurb)}</li>`).join("")}</ul>`;
 const installBlock = (id: string) => `<pre><code>npx chartreuse add ${esc(id)}</code></pre>
 <pre><code>import "./chartreuse/chartreuse.css";
@@ -192,7 +192,7 @@ function main() {
   const today = new Date().toISOString().slice(0, 10);
   writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${esc(SITE + p.path)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n  <url><loc>${SITE}/llms.txt</loc></url>\n</urlset>\n`);
   const bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot", "Bytespider", "Amazonbot", "meta-externalagent", "DuckAssistBot", "MistralAI-User"];
-  writeFileSync(join(DIST, "robots.txt"), `# Everyone, including AI crawlers and answer engines, may read every page. Agents: start at /llms.txt.\nUser-agent: *\nAllow: /\n\n${bots.map((b) => `User-agent: ${b}\nAllow: /`).join("\n\n")}\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  writeFileSync(join(DIST, "robots.txt"), `# Everyone, including AI crawlers and answer engines, may read every page. Agents: start at /llms.txt.\nUser-agent: *\nAllow: /\n\n${bots.map((b) => `User-agent: ${b}\nAllow: /`).join("\n\n")}\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/docs/sitemap-index.xml\n`);
   console.log(`pages: ${pages.length} static pages, sitemap.xml, robots.txt · base ${SITE}`);
 }
 if (import.meta.url === `file://${process.argv[1]}`) main();

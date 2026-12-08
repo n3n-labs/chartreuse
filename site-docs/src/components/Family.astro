@@ -1,0 +1,21 @@
+---
+// One data type's charts as a table, from the site's own catalogue (public/catalog.json), so this page never goes stale.
+import catalog from "../../../public/catalog.json";
+const { id } = Astro.props as { id: string };
+const charts = catalog.charts.filter((c) => c.family === id);
+const fit: Record<string, string> = { works: "Phone ✓", adapts: "Adapts", desktop: "Desktop" };
+---
+<p>{charts.length} charts · type id <code>{id}</code> · <a href={`/for/${id}/`}>When to use each</a></p>
+<table class="cr-cat">
+  <thead><tr><th>Chart</th><th>Summary</th><th>Phone</th><th>Formats</th></tr></thead>
+  <tbody>
+    {charts.map((c) => (
+      <tr>
+        <td><a href={`/charts/${c.id}`}>{c.name}</a><br /><code>{c.id}</code></td>
+        <td>{c.summary}</td>
+        <td><span class="cr-pill">{fit[c.mobile] ?? c.mobile}</span></td>
+        <td>{c.ratios?.length ? c.ratios.join(" ") : "—"}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

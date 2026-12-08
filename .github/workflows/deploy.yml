@@ -1,0 +1,52 @@
+# Deploy the site (and /docs) to Cloudflare Pages. Run by hand only (Actions > deploy > Run workflow): nothing deploys on
+# its own while the home page is still being reviewed. Choose:
+#   target: preview     a preview at https://<branch>.chartreuse.pages.dev (production untouched)
+#   target: production  chartreuse.pages.dev, and chartreuse.dev once the domain is added to the Pages project
+# Secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   token with Account > Cloudflare Pages: Edit
+#   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account id
+# Deploys go to the existing Pages project "chartreuse" (chartreuse.pages.dev, serving chartreuse.dev); the run stops if
+# it isn't on the account rather than create a new one. Unknown paths fall back to index.html
+# (the app's router), because dist/ has no top-level 404.html; public/_redirects applies first.
+name: deploy
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "preview or production"
+        type: choice
+        options: [preview, production]
+        default: preview
+permissions:
+  contents: read
+concurrency:
+  group: deploy-${{ inputs.target }}
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CHARTREUSE_TELEMETRY: "0"
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Secrets are set
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::Add the CLOUDFLARE_API_TOKEN secret"; exit 1; }
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::Add the CLOUDFLARE_ACCOUNT_ID secret"; exit 1; }
+      - run: npm ci
+      - run: npm run build
+      - name: The build points at the public site, never a dev server
+        run: "! grep -rl '127\\.0\\.0\\.1:5274' dist dist-node"
+      - name: The existing Pages project is there (chartreuse.pages.dev); never create another
+        run: npx -y wrangler@4.171.1 pages project list | grep -qw chartreuse || { echo "::error::No Pages project named chartreuse on this account. Check CLOUDFLARE_ACCOUNT_ID."; exit 1; }
+      - name: Deploy
+        run: |
+          if [ "${{ inputs.target }}" = production ]; then BRANCH=main; else BRANCH="preview-${GITHUB_REF_NAME//\//-}"; fi
+          npx -y wrangler@4.171.1 pages deploy dist --project-name chartreuse --branch "${BRANCH:0:28}" --commit-hash "$GITHUB_SHA" --commit-dirty=true

@@ -1,0 +1,3 @@
+/* The main site's stylesheet, as is: tokens (Iroshizuku inks, papers, dark and light), fonts, grain, the top bar, chips,
+   cards and footer. Imported into Starlight's lowest layer so Starlight's own component rules still apply on top of it. */
+@import "../../../src/theme.css" layer(starlight.base);

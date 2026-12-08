@@ -1,0 +1,18 @@
+{
+  "name": "chartreuse-docs",
+  "private": true,
+  "type": "module",
+  "description": "The Chartreuse docs at chartreuse.dev/docs (Astro Starlight). Builds into ../dist/docs after the site's own build.",
+  "scripts": {
+    "dev": "astro dev --port 5275",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.14",
+    "sharp": "^0.34.0",
+    "starlight-llms-txt": "0.12.0",
+    "starlight-page-actions": "0.7.1"
+  }
+}

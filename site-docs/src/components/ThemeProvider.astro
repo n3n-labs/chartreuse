@@ -1,0 +1,11 @@
+---
+// Light or dark before first paint, from the site's own choice (cr.theme, set by the site's chip), else the system setting.
+---
+<script is:inline>
+  (() => {
+    let t = "";
+    try { t = localStorage.getItem("cr.theme") || ""; } catch {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
