@@ -2,8 +2,7 @@
 
 A chart library for AI agents and the people they work for: 202 chart types with motion and sound, picked by the data you have, installed as source. Free and open source (MIT).
 
-![Chartreuse charts in motion](docs/media/hero.gif)
-<!-- placeholder: a 6–8 s loop of a few charts animating (bar race, dumbbell, waffle, archipelago) -->
+![Chartreuse charts in motion](media/hero.gif)
 
 Every chart is live on [chartreuse.dev](https://chartreuse.dev) with real public data and its source. All 202 are free and open source (MIT): no paid tier, no account.
 
