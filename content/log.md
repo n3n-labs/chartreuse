@@ -2,6 +2,19 @@
 
 Newest first. Backfilled on 2026-12-02 from the build sessions of 2026-11-30 to 2026-12-02, and on 2026-12-05 for 2–3 December from commits and dated quotes (skill: content-log). 4 December: no Chartreuse work.
 
+## 2026-12-08 · Docs for people and agents, and a README that finally has its picture
+What happened: chartreuse.dev/docs went in: 23 pages (quickstart, your own data, React/Vue/Svelte, video, themes, callouts, the MCP server with all 7 tools, the agent skill, llms.txt, the CLI, a catalogue built from the registry). It wears the main site's design, and every page has Copy Markdown and "Open in Claude/ChatGPT/Cursor" for agents. The README had pointed at a GIF that never existed; now it shows bar race, dumbbell, waffle and archipelago, rendered by the library's own CLI.
+Bug: the dumbbell labelled a gap between two percentages "+37.4%", which reads as a relative change. It now says "+37.4 pts".
+Numbers: 23 docs pages · `npm test` 105/105 · hero GIF 1.8 MB, 4 charts.
+Angles: "My docs have a button that opens them in Claude. Half my readers are agents." / "The README picture was made by the library itself."
+Media: README hero GIF (`media/`).
+
+## 2026-12-07 · Everything free, and a security audit before anyone could see it
+What happened: Neha dropped the Pro tier: all 202 charts are free and MIT, and every price, "Buy" and Polar line came out of the code and site. The MCP server's `get_code` had crashed on former Pro charts (a branch that never imported `search`); with no Pro branch it now returns code for every chart, with a test that calls the real server. A pre-launch security audit found that a label in someone's data like `<img src=x onerror=…>` ran as HTML in tooltips and in 3 charts, so it could run script in any app using the chart; data is escaped everywhere now. CI now runs install, type check, tests and build on every PR, and the build can no longer bake a dev address into the site.
+Numbers: 202 of 202 charts free (was 62 free, 138 Pro on 12-01) · `npm test` 99/99 after the fixes.
+Decision: all open source; adoption by people and agents is the goal. (Never post about selling or pricing: Neha 12-07.)
+Angles: "All 202 charts are free and MIT, no tiers." / "My chart library would have run your users' data as code. An audit caught it first."
+
 ## 2026-12-06 · Using it for real: five rough edges in one video
 What happened: making the coffee-cards explainer (the Inkling training loss as a line) outside the repo hit five things no test had: an old default Node gave a bare "fetch is not defined"; with the local site down, `add` said only "fetch failed"; pointing `CHARTREUSE_URL` at another port fetched the index and then failed, because the index bakes absolute addresses; `--unit values=loss` seemed ignored (the unit was applied, but the field's description still said "subscriptions per 100 people"); and faint dots sat beside the steep start of the line. Each now says what is wrong and what to do, the CLI follows `CHARTREUSE_URL` all the way, and the dots are gone.
 Bug: the dots were the dashed "bridge" meant for missing years, drawn straight under the whole curved line; on a steep bend the straight segments stray from the curve. It is drawn only across real gaps now.
