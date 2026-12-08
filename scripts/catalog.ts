@@ -119,7 +119,7 @@ ${PRO_ON_SALE ? `${ok.filter((m) => m.tier === "free").length} charts are free (
   : `${ok.filter((m) => m.tier === "free").length} charts are free (MIT). ${proNotReleased(ok.filter((m) => m.tier === "pro").length)} Charts marked (Pro) have no code available yet; choose a free chart of the same data type.`} Charts install as source into the project, with no runtime package:
 - CLI: \`npx chartreuse add <id>\` (Pro charts use your GitHub login: \`gh auth login\` or env \`GITHUB_TOKEN\`)
 - Registry (shadcn format): [/r/index.json](/r/index.json) lists every item; free items at \`/r/<id>.json\`; Pro items in the private GitHub repo named in the index
-- MCP server: \`npx -y chartreuse mcp\` (stdio), tools list_families, suggest_charts, profile_data, get_chart, get_example_data, get_code; listed as \`io.github.neha-nupoor/chartreuse\`
+- MCP server: \`npx -y chartreuse mcp\` (stdio), tools list_families, suggest_charts, profile_data, get_chart, get_example_data, get_code; listed as \`io.github.n3n-labs/chartreuse\`
 - Agent skill: \`skill/chartreuse/SKILL.md\` in the repo (pick by data type, install, mount with real data, theme, render); also in the Claude Code plugin (\`.claude-plugin/\`)
 - Video: \`npx chartreuse render <id> --data rows.csv --format mp4|gif|png --size 1080x1920\`; brand theme: \`npx chartreuse theme --from "#hex,#hex"\`
 - Draw one: \`mount(el, render, { meta, data })\` from \`chartreuse/lib/mount\`, styles in \`chartreuse/chartreuse.css\`

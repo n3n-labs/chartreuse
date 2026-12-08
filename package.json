@@ -31,16 +31,16 @@
     "sonification"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/neha-nupoor/chartreuse#readme",
+  "homepage": "https://github.com/n3n-labs/chartreuse#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/neha-nupoor/chartreuse.git"
+    "url": "git+https://github.com/n3n-labs/chartreuse.git"
   },
   "bugs": {
-    "url": "https://github.com/neha-nupoor/chartreuse/issues"
+    "url": "https://github.com/n3n-labs/chartreuse/issues"
   },
   "author": "Neha Nupoor",
-  "mcpName": "io.github.neha-nupoor/chartreuse",
+  "mcpName": "io.github.n3n-labs/chartreuse",
   "bin": {
     "chartreuse": "cli/chartreuse.mjs"
   },

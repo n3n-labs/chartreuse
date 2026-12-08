@@ -44,8 +44,8 @@ npx chartreuse add dumbbell            # --dir src to choose where; Pro charts u
 
 **Agent skill**: [`skill/chartreuse/SKILL.md`](skill/chartreuse/SKILL.md) tells an agent how to pick, install and mount a chart with your real data.
 
-- Claude Code plugin (skill and MCP server together): `/plugin marketplace add neha-nupoor/chartreuse`, then `/plugin install chartreuse@chartreuse`.
-- Any agent that reads skills: `npx skills add neha-nupoor/chartreuse`.
+- Claude Code plugin (skill and MCP server together): `/plugin marketplace add n3n-labs/chartreuse`, then `/plugin install chartreuse@chartreuse`.
+- Any agent that reads skills: `npx skills add n3n-labs/chartreuse`.
 
 ## Use it
 
