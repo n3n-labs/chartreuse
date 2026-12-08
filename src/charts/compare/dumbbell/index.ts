@@ -11,7 +11,10 @@ const render: ChartRender = (ctx) => {
   // the two ends' labels (tooltips): hints.from / hints.to, else the year in the field's description, else "start" / "end"
   const side = (h: string, k: string, alt: string) => String(hint<string>(ctx, h) ?? "") || ctx.meta.fields.find((x) => x.name === k)?.description.match(/\b(1[5-9]|20)\d\d\b/)?.[0] || alt;
   const y0 = side("from", "y1950", "start"), y1 = side("to", "y2023", "end");
-  const f = num(ctx, "y2023"), sg = (v: number) => `${v >= 0 ? "+" : "−"}${f.short(Math.abs(v))}`, sgf = (v: number) => `${v >= 0 ? "+" : "−"}${f(Math.abs(v))}`;
+  // the gap between two percentages is in percentage points, not percent: "+37.4 pts" on the mark, "+37.4 points" in the tooltip
+  const f = num(ctx, "y2023"), pct = f.format === "percent", pts = (v: number) => f.short(v).replace(/%$/, "");
+  const sg = (v: number) => `${v >= 0 ? "+" : "−"}${pct ? pts(Math.abs(v)) + " pts" : f.short(Math.abs(v))}`;
+  const sgf = (v: number) => `${v >= 0 ? "+" : "−"}${pct ? pts(Math.abs(v)) + " points" : f(Math.abs(v))}`;
   const x = d3.scaleLinear().domain(domainFor(ctx, d.flatMap((r) => [r.y1950, r.y2023]), "y2023", { zero: false })).range([L, W - 24 - 7 * Math.max(...d.map((r) => sg(r.y2023 - r.y1950).length))]);
   // as many ticks as fit their labels (about 6px a character) in the plot's width
   const tw = 6 * Math.max(...x.domain().map((v) => f.short(v).length)) + 6;
