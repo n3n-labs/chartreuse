@@ -2,7 +2,7 @@
   "id": "kwic",
   "name": "Key word in context",
   "family": "text",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a key-word-in-context view (a concordance) to line up every use of a word with the words around it, so patterns in how it is used jump out.",
   "title": "Frankenstein calls its creation a fiend as often as a monster",
   "subtitle": "Every use of five words for Victor's creation in Mary Shelley's Frankenstein (first published 1818)",

@@ -2,7 +2,7 @@
   "id": "state-transitions",
   "name": "State transitions",
   "family": "flow",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a state-transition diagram to show a transition matrix as arrows: how likely each state is to lead to each other state next.",
   "title": "In Seattle, three dry days in four are followed by another dry day",
   "subtitle": "What tomorrow brings, given today's weather, Seattle–Tacoma airport, every day 2016–2025",
@@ -58,11 +58,6 @@
   "motion": "The states pop up, then each arrow draws itself from today to tomorrow.",
   "sound": "A pop on hover pitched by the next state. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
-    {
-      "type": "callout",
-      "at": "Dry → Dry",
-      "text": "{label}: {value}"
-    },
     {
       "type": "underline",
       "words": "three dry days in four",

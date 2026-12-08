@@ -4,14 +4,13 @@ import { makeTheme, isHex, TONES, MODES, type Report, type Tone } from "../lib/t
 import { applyCss, getLook, presetCss, PRESETS, blurbOf, inksOf, patternsOf, swatchBg, useDark, DEFAULT_PRESET, TONE_INFO } from "../lib/themeswitch";
 import { sound } from "../lib/sound";
 import { Select } from "./Select";
-import { PRO_ON_SALE } from "../lib/offer";
 import "../pages/themes.css";
 
 const FONTS = ["", "Inter", "Space Grotesk", "DM Sans", "Manrope", "Work Sans", "IBM Plex Sans", "Archivo", "Nunito", "Fraunces", "Source Serif 4", "Playfair Display"];
 const START = ["#3366ff", "#ff9933"];
 
 // The Studio's Theme page (it replaced /themes): the ready-made themes as swatch cards, each with its blurb, and the brand
-// theme builder (Pro), which turns 1-3 brand colours into a theme that passes every check, previewed on the Studio's chart.
+// theme builder, which turns 1-3 brand colours into a theme that passes every check, previewed on the Studio's chart.
 // Previewing is open to everyone; the file comes from the CLI.
 export function ThemeStudio({ theme, tone, onTheme, onTone }: { theme: string; tone: Tone; onTheme: (p: string) => void; onTone: (t: Tone) => void }) {
   const dark = useDark(), mode = dark ? "dark" : "light";
@@ -41,7 +40,7 @@ export function ThemeStudio({ theme, tone, onTheme, onTone }: { theme: string; t
         </div>
       </section>
       <section className="st-group cr-builder" aria-labelledby="th-brand">
-        <div className="st-gh"><h2 id="th-brand">Your brand theme <Link to="/pricing" className="cr-pro" title="The builder's file is part of Pro">Pro</Link></h2></div>
+        <div className="st-gh"><h2 id="th-brand">Your brand theme</h2></div>
         <p className="st-note">Pick 1 to 3 brand colours. The builder keeps them where it can, fills the other inks, and moves lightness until every check passes in both tones, dark and light, on every paper. Show it on the preview to see it on this chart.</p>
         <div className="cr-bform">
           {colors.map((c, i) => (
@@ -71,11 +70,9 @@ export function ThemeStudio({ theme, tone, onTheme, onTone }: { theme: string; t
             </div>
             <ReportTable r={built.report} />
             <div className="cr-use">
-              <h3>Use it <Link to="/pricing" className="cr-pro">Pro</Link></h3>
+              <h3>Use it</h3>
               <p className="st-note">Run this in your project. It writes <code>chartreuse/themes/{built.name}.css</code> (both tones, dark and light, with its paper overrides) and prints the same checks. A look then names it: <code>--theme {built.name}</code>.</p>
               <button type="button" className="cr-buy ghost" onClick={() => { navigator.clipboard?.writeText(cmd); setCopied(true); sound.pop(2); }}>{copied ? "Copied" : cmd}</button>
-              {PRO_ON_SALE ? <p className="st-note">No Pro yet? <Link to="/pricing">$49 once</Link> gets the builder, clean video export and every chart.</p>
-                : <p className="st-note">The command needs <Link to="/pricing">Pro</Link>, which is not released yet. You can build and preview a theme here now.</p>}
             </div>
           </div>
         )}

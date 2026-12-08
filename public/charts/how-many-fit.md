@@ -3,7 +3,7 @@
 > Use a how-many-fit chart to make a ratio of sizes countable: pour the smaller thing into the bigger one and count them as they land.
 
 - Data type: One very big or small number (`scale`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add how-many-fit`, or registry item `/api/r/how-many-fit.json`
+- Free (MIT): install with `npx chartreuse add how-many-fit`, or registry item `/r/how-many-fit.json`
 - Example: **About 1,400 Earths would fit inside Jupiter, and 1.3 million inside the Sun** (How many of a smaller body fit inside a bigger one, by volume)
 - How to read it: The big circle is the larger body; each dot is one of the smaller body (or a thousand, for the Sun), poured in from the bottom.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)

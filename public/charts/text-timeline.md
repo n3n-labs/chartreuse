@@ -3,7 +3,7 @@
 > Use a text timeline to place words or phrases along time, so the language of each period can be read in order.
 
 - Data type: Words and text (`text`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add text-timeline`, or registry item `/api/r/text-timeline.json`
+- Free (MIT): install with `npx chartreuse add text-timeline`, or registry item `/r/text-timeline.json`
 - Example: **A pandemic, then AI: what three dictionaries chose as words of the year** (Words of the year from Oxford, Collins and Merriam-Webster, 2013 to 2026)
 - How to read it: Read down for time and across for the three dictionaries; each pill is one year's word, coloured by what it is about.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)

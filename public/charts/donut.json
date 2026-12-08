@@ -47,11 +47,6 @@
   "sound": "A chime on the year buttons. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "Poultry, 2024",
-      "text": "{label}: {value}"
-    },
-    {
       "type": "underline",
       "words": "the biggest share",
       "in": "title"

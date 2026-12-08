@@ -12,7 +12,6 @@ import { FAMILIES as FAMS, INTERACTIVE as IK } from "../src/lib/types.ts";
 const INTERACTIVE: readonly string[] = IK;
 import { PHYSICS_KEYS as PK } from "../src/lib/look.ts";
 const PHYSICS_KEYS: readonly string[] = PK;
-import { PRO_ON_SALE, PRO_NOT_RELEASED, proNotReleased } from "../cli/offer.mjs"; // free first: no price or Buy wording until CHARTREUSE_PRO_SALE=1
 
 const FAMILIES: Record<string, string> = Object.fromEntries(FAMS.map((f) => [f.id, f.name]));
 const FIELD_TYPES = ["number", "category", "date", "year", "place", "text", "id"];
@@ -45,7 +44,7 @@ export function loadAll() {
       if (m.id !== id) p(`meta.id "${m.id}" must equal the folder name "${id}"`);
       if (m.family !== fam) p(`meta.family "${m.family}" must equal the folder "${fam}"`);
       if (!FAMILIES[m.family]) p(`family must be one of ${Object.keys(FAMILIES).join(", ")}`);
-      if (!["free", "pro"].includes(m.tier)) p(`tier must be "free" or "pro"`);
+      if (m.tier !== "free") p(`tier must be "free" (every chart is MIT)`);
       for (const k of ["name", "summary", "title", "subtitle", "howToRead", "motion", "sound"]) if (typeof m[k] !== "string" || !m[k].trim()) p(`${k}: a non-empty string`);
       for (const k of ["useWhen", "avoidWhen", "interactions", "tags"]) if (!Array.isArray(m[k]) || !m[k].length) p(`${k}: a non-empty list`);
       if (!Array.isArray(m.fields) || !m.fields.length) p("fields: list the fields of data.json"); else m.fields.forEach((f: any, i: number) => { if (!f.name || !FIELD_TYPES.includes(f.type) || !f.description) p(`fields[${i}]: needs name, type (${FIELD_TYPES.join("|")}) and description`);
@@ -69,7 +68,7 @@ const md = (m: any) => `# ${m.name}
 > ${m.summary}
 
 - Data type: ${FAMILIES[m.family]} (\`${m.family}\`)
-- ${m.tier === "pro" && !PRO_ON_SALE ? `${PRO_NOT_RELEASED}: its code is not available; try it on its page, or use a free chart of the same data type (\`${m.family}\`)` : `${m.tier === "pro" ? "Pro ($49 once; the code comes from the private repo buyers get access to)" : "Free (MIT)"}: install with \`npx chartreuse add ${m.id}\`, or registry item \`/${m.tier === "pro" ? "api/" : ""}r/${m.id}.json\``}
+- Free (MIT): install with \`npx chartreuse add ${m.id}\`, or registry item \`/r/${m.id}.json\`
 - Example: **${m.title}** (${m.subtitle})
 - How to read it: ${m.howToRead}
 ${m.interactive?.length ? `- Interactive: ${m.interactive.join(", ")}\n` : ""}- Phone: ${mobileLabel(m)} (${m.mobileNote}) · Video formats: ${ratioText(m)}
@@ -107,7 +106,7 @@ function main() {
   for (const m of ok) { writeFileSync(join(PUB, "charts", `${m.id}.md`), md(m)); writeFileSync(join(PUB, "charts", `${m.id}.json`), JSON.stringify(strip(m), null, 2)); writeFileSync(join(PUB, "charts", `${m.id}.data.json`), JSON.stringify(m.__data)); }
   const cat = ok.map((m) => ({ id: m.id, name: m.name, family: m.family, tier: m.tier, summary: m.summary, useWhen: m.useWhen, avoidWhen: m.avoidWhen, fields: m.fields, tags: m.tags, mobile: m.mobile, mobileNote: m.mobileNote, ratios: m.ratios, bestRatio: m.bestRatio, page: `/charts/${m.id}`, markdown: `/charts/${m.id}.md`, manifest: `/charts/${m.id}.json` }));
   writeFileSync(join(PUB, "catalog.json"), JSON.stringify({ name: "Chartreuse", version: "0.1.0", count: cat.length, families: FAMILIES, charts: cat }, null, 2));
-  const byFam = Object.keys(FAMILIES).map((f) => `## ${FAMILIES[f]} (\`${f}\`)\n${ok.filter((m) => m.family === f).map((m) => `- [${m.name}](/charts/${m.id}.md)${m.tier === "pro" ? " (Pro)" : ""}: ${m.summary} ${mobileLabel(m)}; formats ${m.ratios.length ? m.ratios.join(", ") : "none"}.`).join("\n")}`).join("\n\n");
+  const byFam = Object.keys(FAMILIES).map((f) => `## ${FAMILIES[f]} (\`${f}\`)\n${ok.filter((m) => m.family === f).map((m) => `- [${m.name}](/charts/${m.id}.md): ${m.summary} ${mobileLabel(m)}; formats ${m.ratios.length ? m.ratios.join(", ") : "none"}.`).join("\n")}`).join("\n\n");
   writeFileSync(join(PUB, "llms.txt"), `# Chartreuse
 
 > A chart library with motion and sound, built for people and agents: ${cat.length} chart types grouped by data type, each live with real public data and its source.
@@ -115,11 +114,10 @@ function main() {
 How to choose a chart: decide what data you have first (${FAMS.map((f) => `${f.name.toLowerCase()} (\`${f.id}\`)`).join(", ")}), then read the "use it when / avoid it when" of each chart in that type. Every chart has a Markdown page, a manifest (JSON) and example data.
 
 ## Use the code
-${PRO_ON_SALE ? `${ok.filter((m) => m.tier === "free").length} charts are free (MIT); ${ok.filter((m) => m.tier === "pro").length} marked (Pro) come with Pro, $49 once ([pricing](/pricing)), which gives your GitHub account access to the private repo; Pro code is MIT once bought.`
-  : `${ok.filter((m) => m.tier === "free").length} charts are free (MIT). ${proNotReleased(ok.filter((m) => m.tier === "pro").length)} Charts marked (Pro) have no code available yet; choose a free chart of the same data type.`} Charts install as source into the project, with no runtime package:
-- CLI: \`npx chartreuse add <id>\` (Pro charts use your GitHub login: \`gh auth login\` or env \`GITHUB_TOKEN\`)
-- Registry (shadcn format): [/r/index.json](/r/index.json) lists every item; free items at \`/r/<id>.json\`; Pro items in the private GitHub repo named in the index
-- MCP server: \`npx -y chartreuse mcp\` (stdio), tools list_families, suggest_charts, profile_data, get_chart, get_example_data, get_code; listed as \`io.github.neha-nupoor/chartreuse\`
+All ${ok.length} charts are free and open source (MIT). Charts install as source into the project, with no runtime package:
+- CLI: \`npx chartreuse add <id>\`
+- Registry (shadcn format): [/r/index.json](/r/index.json) lists every item; each at \`/r/<id>.json\`
+- MCP server: \`npx -y chartreuse mcp\` (stdio), tools list_families, suggest_charts, profile_data, get_chart, get_example_data, get_code; listed as \`io.github.n3n-labs/chartreuse\`
 - Agent skill: \`skill/chartreuse/SKILL.md\` in the repo (pick by data type, install, mount with real data, theme, render); also in the Claude Code plugin (\`.claude-plugin/\`)
 - Video: \`npx chartreuse render <id> --data rows.csv --format mp4|gif|png --size 1080x1920\`; brand theme: \`npx chartreuse theme --from "#hex,#hex"\`
 - Draw one: \`mount(el, render, { meta, data })\` from \`chartreuse/lib/mount\`, styles in \`chartreuse/chartreuse.css\`
@@ -137,7 +135,7 @@ ${byFam}
   writeFileSync(join(PUB, "llms-full.txt"), ok.map(md).join("\n---\n\n"));
   writeFileSync(join(PUB, "schema/v1/meta.json"), JSON.stringify({ $schema: "https://json-schema.org/draft/2020-12/schema", title: "Chartreuse chart meta", type: "object",
     required: ["id", "name", "family", "tier", "summary", "title", "subtitle", "howToRead", "useWhen", "avoidWhen", "fields", "interactions", "motion", "sound", "tags", "source", "mobile", "mobileNote", "mobileChecked", "ratios", "bestRatio"],
-    properties: { id: { type: "string", pattern: "^[a-z0-9-]+$" }, name: { type: "string" }, family: { enum: Object.keys(FAMILIES) }, tier: { enum: ["free", "pro"] }, summary: { type: "string" }, title: { type: "string" }, subtitle: { type: "string" }, howToRead: { type: "string" },
+    properties: { id: { type: "string", pattern: "^[a-z0-9-]+$" }, name: { type: "string" }, family: { enum: Object.keys(FAMILIES) }, tier: { const: "free" }, summary: { type: "string" }, title: { type: "string" }, subtitle: { type: "string" }, howToRead: { type: "string" },
       useWhen: { type: "array", items: { type: "string" }, minItems: 1 }, avoidWhen: { type: "array", items: { type: "string" }, minItems: 1 }, interactions: { type: "array", items: { type: "string" } }, interactive: { type: "array", items: { enum: [...INTERACTIVE] }, minItems: 1, description: "what the reader can do beyond hover and Play" }, motion: { type: "string" }, sound: { type: "string" }, tags: { type: "array", items: { type: "string" } },
       fields: { type: "array", items: { type: "object", required: ["name", "type", "description"], properties: { name: { type: "string" }, type: { enum: FIELD_TYPES }, description: { type: "string" }, unit: { type: "string", description: "how a number reads to people: %, people, USD, °C; required for number fields" }, format: { enum: NUM_FORMATS }, fixed: { type: "boolean", description: "a position or identifier, not an amount" }, percentOnly: { type: "boolean", description: "the chart only works for shares of a whole; format must be percent" } } } },
       source: { type: "object", required: ["title", "publisher", "url", "license", "retrieved"] },

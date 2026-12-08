@@ -2,7 +2,7 @@
   "id": "galton-board",
   "name": "Galton board",
   "family": "spread",
-  "tier": "pro",
+  "tier": "free",
   "physics": [
     "gravity",
     "restitution",

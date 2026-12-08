@@ -2,7 +2,7 @@
   "id": "unit-dots",
   "name": "One dot per item",
   "family": "parts",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use one dot per item when the whole is a countable set: every dot is a real thing, and regrouping them shows the shares.",
   "title": "Earth had 99 magnitude 6 earthquakes in 2024, and ten reached magnitude 7",
   "subtitle": "Every earthquake of magnitude 6 or more worldwide, 2024; dot size grows with magnitude",

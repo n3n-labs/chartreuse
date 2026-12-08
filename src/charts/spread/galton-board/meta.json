@@ -2,7 +2,7 @@
   "id": "galton-board",
   "name": "Galton board",
   "family": "spread",
-  "tier": "pro",
+  "tier": "free",
   "physics": ["gravity", "restitution", "size", "seed"],
   "summary": "Use a Galton board to build a histogram one item at a time: each ball bounces down the pegs into its bin, so the shape of the distribution grows in front of the reader.",
   "title": "In half the world's countries, a newborn can expect to live past 75",

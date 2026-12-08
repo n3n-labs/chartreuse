@@ -67,14 +67,10 @@
   "sound": "A chime on each toggle; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "China · Solar",
-      "text": "{label}: {value}"
-    },
-    {
       "type": "underline",
       "words": "more solar power",
-      "in": "title"
+      "in": "title",
+      "ink": 0
     }
   ],
   "tags": [

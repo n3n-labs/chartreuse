@@ -2,7 +2,7 @@
   "id": "explorable",
   "name": "Explorable",
   "family": "scale",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use an explorable when the reader should own one input: drag a number in a sentence and the chart recomputes from real data.",
   "title": "At airliner speed, Neptune is more than five centuries away",
   "subtitle": "Travel time from Earth's orbit to each planet's orbit at a speed you choose, using NASA's mean distances from the Sun",
@@ -42,11 +42,6 @@
   "motion": "Bars stretch and shrink live as you drag; a preset glides the speed to its value.",
   "sound": "A chime on presets. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
-    {
-      "type": "callout",
-      "at": "Earth to Neptune",
-      "text": "{label}: {value}"
-    },
     {
       "type": "underline",
       "words": "five centuries",

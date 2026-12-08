@@ -2,7 +2,7 @@
   "id": "spring-bars",
   "name": "Spring bars",
   "family": "compare",
-  "tier": "pro",
+  "tier": "free",
   "physics": [
     "restitution"
   ],
@@ -61,14 +61,10 @@
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "World",
-      "text": "{label}: {value}"
-    },
-    {
       "type": "underline",
       "words": "73%",
-      "in": "title"
+      "in": "title",
+      "style": "underline"
     }
   ],
   "tags": [

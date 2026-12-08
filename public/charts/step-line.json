@@ -44,14 +44,10 @@
   "sound": "A soft pop on each stretch. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "From July 2009",
-      "text": "{label}: {value}"
-    },
-    {
       "type": "underline",
       "words": "$7.25",
-      "in": "title"
+      "in": "title",
+      "ink": 0
     }
   ],
   "tags": [

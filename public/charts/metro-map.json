@@ -2,7 +2,7 @@
   "id": "metro-map",
   "name": "Metro map",
   "family": "flow",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a metro map to show journeys through stages: each item is a coloured line, each stage a station, and where two lines meet is an interchange.",
   "title": "Argentina rode the longest line of the 2022 World Cup, through two penalty shoot-outs",
   "subtitle": "2022 FIFA World Cup knockout stage, every match from the last 16 to the final",
@@ -62,11 +62,6 @@
   "motion": "The lines are laid like track from the first round to the final, and the stations appear round by round.",
   "sound": "A soft pop on hover, pitched by team. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
-    {
-      "type": "callout",
-      "at": "Argentina",
-      "text": "{label}: {value}"
-    },
     {
       "type": "underline",
       "words": "longest line",

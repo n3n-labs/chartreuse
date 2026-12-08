@@ -9,7 +9,6 @@ import { tmpdir } from "node:os";
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { hasPro } from "./pro.mjs";
 import { hasSynth, synthEntry, startLog, addSoundTrack, LEVELS } from "./soundtrack.mjs";
 import { FASTER, GIF_MAX, effectiveSpeed, estimate, sizeWarning, videoSeconds } from "./estimate.mjs";
 import { checkData, dataError, shapeFor } from "./validate.mjs";
@@ -106,12 +105,13 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
   --paper warm|cream|frost|steel   background (needs chartreuse/themes/papers.css, installed with the core)
   --pattern none|page-dots|card-dots|graph   dot grid or Midori-style graph behind the chart
   --no-title                 the chart only, without its title and how-to-read line
+  --no-mark                  leave off the small "Made with Chartreuse" mark
   --no-play                  don't step through the chart's Play steps in the video
   --fps N                    default 30 (GIF 15)
   --dir path                 the project folder that holds chartreuse/ (default: here)
   --out file                 default <id>.mp4, <id>.gif or <id>.png
 Every render credits its data, small, bottom-left: the example's source (CC BY and similar licences ask for it), or yours.
-Free charts carry a small "Made with Chartreuse" mark, bottom-right; Pro renders are clean.
+Renders carry a small "Made with Chartreuse" mark, bottom-right; --no-mark leaves it off.
 Exit 1 when --data doesn't fit the chart (empty or null, a missing field, text where a number goes, a value below zero for a
 size, see meta.fields[].sign), or when the chart drew with page errors or printed NaN/undefined (the file is kept to look at).`;
 
@@ -136,7 +136,7 @@ async function loadLook(file, lib) {
 }
 
 function parse(argv) {
-  const o = { _: [] }, bool = new Set(["no-title", "no-play", "no-source", "illustrative", "help", "keep", "silent"]);
+  const o = { _: [] }, bool = new Set(["no-title", "no-play", "no-source", "illustrative", "help", "keep", "silent", "no-mark"]);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]; if (!a.startsWith("--")) { o._.push(a); continue; }
     let [k, v] = a.slice(2).split(/=(.*)/s); if (v === undefined && !bool.has(k)) v = argv[++i];
@@ -493,7 +493,7 @@ export async function render(argv) {
   const attrs = pick("tone", ["soft", "bold"]) + pick("paper", ["warm", "cream", "frost", "steel"]) + pick("pattern", ["none", "page-dots", "card-dots", "graph"]);
   const papersFile = join(root, "chartreuse", "themes", "papers.css");
   const papers = (o.paper || o.pattern) ? (existsSync(papersFile) ? readFileSync(papersFile, "utf8") : die("No chartreuse/themes/papers.css; run npx chartreuse add <chart> --overwrite to update the core.")) : "";
-  const mark = !(meta.tier === "pro" || (await hasPro()));
+  const mark = !o["no-mark"] && look?.frame.watermark !== false; // every chart is free (MIT): the mark is a credit you can turn off
   const autoplay = video && !o["no-play"];
   const baseSpeed = o.speed != null ? +o.speed : (look?.motion.speed ?? null); // null: automatic, once the chart's steps are known
   if (baseSpeed != null && !(baseSpeed >= 0.25 && baseSpeed <= 3)) die("--speed is a number from 0.25 to 3");
@@ -620,7 +620,7 @@ export async function render(argv) {
     if (lost != null) console.error(`note: the callout at "${lost}" found no drawn mark (or one too small or too big to point at), so it isn't drawn; check its "at" against the marks' labels`);
     failed = real.length || shown.length ? `${id} drew with ${real.length ? `${real.length} page error${real.length > 1 ? "s" : ""}` : ""}${real.length && shown.length ? " and " : ""}${shown.length ? "values that didn't compute" : ""}, so ${basename(out)} is likely broken (kept for a look). Check your data against chartreuse/charts/${id}/data.json.` : null;
     const secs = (frames / fps).toFixed(1);
-    console.log(`${basename(out)}  ${gif ? `${gif.w}x${gif.h}` : `${W}x${H}`}  ${gif ? `${Math.round(frames * gif.fps / fps / (gif.speedup || 1))} frames at ${gif.fps} fps, ${(frames / fps / (gif.speedup || 1)).toFixed(1)} s, loops, silent, ${(gif.bytes / 1e6).toFixed(2)} MB${gif.speedup ? ` (sped up ${gif.speedup}× to fit ${GIF_MAX / 1e6} MB)` : gif.tries > 1 ? ` (re-encoded to fit ${GIF_MAX / 1e6} MB)` : ""}` : format === "mp4" ? `${frames} frames, ${secs} s, ${snd ? `sound: ${snd.count} events (${Object.entries(snd.roles).map(([k, v]) => `${v} ${k}`).join(", ")}), ${snd.lufs == null ? "no audible sound" : `${snd.lufs.toFixed(1)} LUFS (${soundLevel}${soundVolume < 1 ? ` × ${soundVolume}` : ""}), peak ${snd.peak?.toFixed(1)} dBFS, noise floor ${snd.floor.before?.toFixed(1) ?? "-"} → ${snd.floor.after?.toFixed(1) ?? "-"} dB, typical hit ${snd.hits.before.toFixed(1)} → ${snd.hits.after?.toFixed(1) ?? "-"} dBFS${snd.tones.length ? `, ${snd.tones.length} tones notched` : ""}`}` : "silent"}` : `at ${((atMs ?? t) / 1000).toFixed(1)} s`}${source === false ? "  ·  no credit line" : `  ·  credit: ${source ?? meta.source.publisher}`}${mark ? `  ·  "Made with Chartreuse" mark (Pro renders are clean)` : ""}`);
+    console.log(`${basename(out)}  ${gif ? `${gif.w}x${gif.h}` : `${W}x${H}`}  ${gif ? `${Math.round(frames * gif.fps / fps / (gif.speedup || 1))} frames at ${gif.fps} fps, ${(frames / fps / (gif.speedup || 1)).toFixed(1)} s, loops, silent, ${(gif.bytes / 1e6).toFixed(2)} MB${gif.speedup ? ` (sped up ${gif.speedup}× to fit ${GIF_MAX / 1e6} MB)` : gif.tries > 1 ? ` (re-encoded to fit ${GIF_MAX / 1e6} MB)` : ""}` : format === "mp4" ? `${frames} frames, ${secs} s, ${snd ? `sound: ${snd.count} events (${Object.entries(snd.roles).map(([k, v]) => `${v} ${k}`).join(", ")}), ${snd.lufs == null ? "no audible sound" : `${snd.lufs.toFixed(1)} LUFS (${soundLevel}${soundVolume < 1 ? ` × ${soundVolume}` : ""}), peak ${snd.peak?.toFixed(1)} dBFS, noise floor ${snd.floor.before?.toFixed(1) ?? "-"} → ${snd.floor.after?.toFixed(1) ?? "-"} dB, typical hit ${snd.hits.before.toFixed(1)} → ${snd.hits.after?.toFixed(1) ?? "-"} dBFS${snd.tones.length ? `, ${snd.tones.length} tones notched` : ""}`}` : "silent"}` : `at ${((atMs ?? t) / 1000).toFixed(1)} s`}${source === false ? "  ·  no credit line" : `  ·  credit: ${source ?? meta.source.publisher}`}${mark ? `  ·  "Made with Chartreuse" mark (--no-mark leaves it off)` : ""}`);
     console.log(`  ${out}`);
   } finally {
     if (ff) { try { ff.stdin.destroy(); ff.kill("SIGKILL"); } catch {} }

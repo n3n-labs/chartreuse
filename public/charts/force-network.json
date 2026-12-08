@@ -76,7 +76,8 @@
     {
       "type": "callout",
       "at": "DR Congo",
-      "text": "{label}: {value}"
+      "text": "{label}: {value}",
+      "style": "arrow"
     },
     {
       "type": "underline",

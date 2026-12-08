@@ -47,11 +47,6 @@
   "sound": "A chime for the final total; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "Asia",
-      "text": "{label}: {value}"
-    },
-    {
       "type": "underline",
       "words": "nine in ten",
       "in": "title"

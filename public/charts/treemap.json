@@ -59,11 +59,6 @@
   "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "China",
-      "text": "{label}: {value}"
-    },
-    {
       "type": "underline",
       "words": "almost a third",
       "in": "title"

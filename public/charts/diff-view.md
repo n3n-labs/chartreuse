@@ -3,7 +3,7 @@
 > Use a diff view to show how a text changed between two versions: what was kept, cut and added, word by word.
 
 - Data type: Words and text (`text`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add diff-view`, or registry item `/api/r/diff-view.json`
+- Free (MIT): install with `npx chartreuse add diff-view`, or registry item `/r/diff-view.json`
 - Example: **Lincoln's signed Gettysburg Address keeps 200 of his first draft's 237 words exactly** (The Nicolay draft against the Bliss copy, compared word by word, punctuation included)
 - How to read it: Struck-through words were in the first draft only; highlighted words are new in the signed copy; the strip above maps every word in reading order.
 - Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: none passed; closest 9:16

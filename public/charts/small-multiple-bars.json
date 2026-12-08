@@ -41,7 +41,8 @@
     {
       "type": "callout",
       "at": "Mumbai, Jul 2024",
-      "text": "{label}: {value}"
+      "text": "{label}: {value}",
+      "style": "ring"
     },
     {
       "type": "underline",

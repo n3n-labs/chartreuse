@@ -3,7 +3,7 @@
 > Use a block tower to show heights or totals as stacks of equal blocks, so readers can count units as well as compare heights.
 
 - Data type: Values per item (`compare`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add block-tower`, or registry item `/api/r/block-tower.json`
+- Free (MIT): install with `npx chartreuse add block-tower`, or registry item `/r/block-tower.json`
 - Example: **Half of the world's ten tallest buildings are in China** (Height of the ten tallest completed buildings, metres; each block is 50 m)
 - How to read it: Each tower is one building built from 50-metre blocks, coloured by country; the number on top is its height in metres.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)

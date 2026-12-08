@@ -72,7 +72,7 @@ const render: ChartRender = (ctx) => {
   let last = -1;
   g.append("rect").attr("x", L).attr("y", T).attr("width", W - L - R).attr("height", mainH).style("fill", "transparent").style("cursor", "crosshair")
     .on("pointermove pointerdown", (e: PointerEvent) => { const i = bis(d, x.invert(d3.pointer(e, g.node())[0])), p = d[i]; hov.style("opacity", 1); hov.select("line").attr("x1", x(p.t)).attr("x2", x(p.t)); hov.select("circle").attr("cx", x(p.t)).attr("cy", y(p.v));
-      ctx.tip.show(`${dayF(p.t)}<br><b>${f(p.v)}</b>`, e); ctx.detail({ label: dayF(p.t), value: f(p.v), note: `${f(p.v - low.extent)} above the ${lowWord}` });
+      ctx.tip.say(dayF(p.t), f(p.v), undefined, e); ctx.detail({ label: dayF(p.t), value: f(p.v), note: `${f(p.v - low.extent)} above the ${lowWord}` });
       if (i !== last) { last = i; if (i % 3 === 0) ctx.sound.tick(); } })
     .on("pointerleave", () => { hov.style("opacity", 0); ctx.tip.hide(); last = -1; });
   // presets sized to the span: the low's year and the last 12 months over many years; the low's day and the last day or hour over short spans

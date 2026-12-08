@@ -3,7 +3,7 @@
 > Use a Galton board to build a histogram one item at a time: each ball bounces down the pegs into its bin, so the shape of the distribution grows in front of the reader.
 
 - Data type: Many values of one measure (`spread`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add galton-board`, or registry item `/api/r/galton-board.json`
+- Free (MIT): install with `npx chartreuse add galton-board`, or registry item `/r/galton-board.json`
 - Example: **In half the world's countries, a newborn can expect to live past 75** (Life expectancy at birth, 2023; 236 countries and territories in two-year bins)
 - How to read it: Each ball is one country, landing in the bin for its life expectancy; the dashed line is the median.
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 9:16)

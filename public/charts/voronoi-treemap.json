@@ -2,7 +2,7 @@
   "id": "voronoi-treemap",
   "name": "Voronoi treemap",
   "family": "parts",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a Voronoi treemap to show nested shares as organic cells inside a circle: each cell's area is its value, grouped by colour.",
   "title": "Wheat and rice give the world twice the calories of all animal foods",
   "subtitle": "Calories available per person per day, world, by food, 2024",

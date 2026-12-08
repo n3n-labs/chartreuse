@@ -2,7 +2,7 @@
   "id": "balance-scale",
   "name": "Balance scale",
   "family": "parts",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a balance scale to compare two totals that add up to one whole: the beam tips towards the heavier side, and stepping through years shows when it tips the other way.",
   "title": "Fossil fuels still outweigh clean sources in the world's electricity",
   "subtitle": "Share of electricity from fossil fuels and from low-carbon sources (renewables and nuclear), %, 1990–2025",
@@ -54,11 +54,6 @@
   "motion": "The beam swings to its tilt with a springy overshoot whenever the year or place changes, the way a real scale settles.",
   "sound": "A chime on a new place. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
-    {
-      "type": "callout",
-      "at": "World, 2025",
-      "text": "2025: {value}"
-    },
     {
       "type": "underline",
       "words": "outweigh",

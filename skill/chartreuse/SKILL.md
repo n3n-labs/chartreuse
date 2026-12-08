@@ -29,13 +29,13 @@ Done when you can say the data type in one line ("weekly counts for a year: valu
 ## 2. Pick the chart
 
 - With the MCP server: `suggest_charts` with `need` (what the reader should take away) and `data_sample` (a few real rows), then `get_chart` on the top two for their use/avoid lists.
-- Without it: read `https://<site>/llms.txt`, or `npx chartreuse list --type <id>`, then the chart's page `/charts/<id>.md`.
+- Without it: read `https://chartreuse.dev/llms.txt`, or `npx chartreuse list --type <id>`, then the chart's page `/charts/<id>.md`.
 
-Choose a **free** chart. Pro is not released yet, so its code is not available: install free charts only. When a Pro chart is clearly better for this data (a bar race, annotations, story steps, physics, imagined maps), you may name it as "Pro, not released yet" with its page link to try, and install the best free alternative.
+Every chart is free and MIT, so pick the one that fits the data best, including the story forms (a bar race, annotations, story steps, physics, imagined maps).
 
 For a phone video (9:16 reel) or a post read on mobile, prefer charts marked works on mobile (`mobile.ok` in the manifest; `suggest_charts` with `mobile_only: true`).
 
-Done when you have one chart id, its tier, and its `fields` (name and type of each column it expects).
+Done when you have one chart id and its `fields` (name and type of each column it expects).
 
 ## 3. Install
 
@@ -43,7 +43,7 @@ Done when you have one chart id, its tier, and its `fields` (name and type of ea
 npx chartreuse add <id> [--dir src]      # copies the chart and its core as source the user owns
 ```
 
-Run every `npx chartreuse` command with `CHARTREUSE_VIA=skill` set (or add `--via skill`), so anonymous usage counts can tell skill runs apart; `CHARTREUSE_TELEMETRY=0` turns the counts off. The registry items also work with shadcn: `npx shadcn add <site>/r/<id>.json`. With the MCP server, `get_code` returns the same files.
+Run every `npx chartreuse` command with `CHARTREUSE_VIA=skill` set (or add `--via skill`), so anonymous usage counts can tell skill runs apart; `CHARTREUSE_TELEMETRY=0` turns the counts off. The registry items also work with shadcn: `npx shadcn add https://chartreuse.dev/r/<id>.json`. With the MCP server, `get_code` returns the same files.
 
 Done when `chartreuse/charts/<id>/` exists and any printed `npm i ...` has run.
 
@@ -78,7 +78,7 @@ npx chartreuse theme --from "#0f766e,#f59e0b"          # brand colours in, a che
 npx chartreuse render <id> --data rows.csv --format mp4 --size 1080x1920 --theme theme.css   # or --format gif | png
 ```
 
-`render` runs a headless browser on the user's machine and steps the chart's motion frame by frame into an MP4 with the chart's own sounds (AAC, ambient by default: about -30 LUFS so it sits under a voice-over; `--sound-level soft|normal` for -24 or -18, `--sound-volume 0-1`, `--silent` for none), a looping silent GIF (`--format gif`: 15 fps, 1080 wide, shrunk to stay under 5 MB, sped up to fit if it must; it warns before rendering) or a PNG. Free renders carry a small "Made with Chartreuse" mark; Pro renders are clean. Common sizes: 1080x1920 (vertical video), 1920x1080, 1080x1080, 844x390 (a phone held sideways). Frames about twice as wide as tall (844x390, 1500x600) put the title in a column left of the drawing.
+`render` runs a headless browser on the user's machine and steps the chart's motion frame by frame into an MP4 with the chart's own sounds (AAC, ambient by default: about -30 LUFS so it sits under a voice-over; `--sound-level soft|normal` for -24 or -18, `--sound-volume 0-1`, `--silent` for none), a looping silent GIF (`--format gif`: 15 fps, 1080 wide, shrunk to stay under 5 MB, sped up to fit if it must; it warns before rendering) or a PNG. Renders carry a small "Made with Chartreuse" mark; `--no-mark` leaves it off. Common sizes: 1080x1920 (vertical video), 1920x1080, 1080x1080, 844x390 (a phone held sideways). Frames about twice as wide as tall (844x390, 1500x600) put the title in a column left of the drawing.
 
 ## Design rules
 

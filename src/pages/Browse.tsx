@@ -10,14 +10,14 @@ import { Drop, LookBar } from "../components/ThemePicker";
 import { useThemeVersion } from "../lib/themeswitch";
 
 const RATIO_HINT: Record<string, string> = { "16:9": "Wide: video, slides", "1:1": "Square post", "4:5": "Portrait post", "9:16": "Reels and stories" };
-const CHIPS = [["mobile", "Works on mobile", "Charts that read on a 390px phone"], ["interactive", "Interactive", "Charts you can drag, slide, sort, filter, zoom or guess (hover doesn't count)"], ["free", "Free", "MIT, in the open repo"]] as const;
+const CHIPS = [["mobile", "Works on mobile", "Charts that read on a 390px phone"], ["interactive", "Interactive", "Charts you can drag, slide, sort, filter, zoom or guess (hover doesn't count)"]] as const;
 
 // Every chart. The box takes plain words ("sales by month") or pasted data (CSV, TSV, JSON or a list of numbers): data is
 // profiled in the page and the grid shows the charts that fit it. Every filter lives in the address so a link shares it.
 export function Browse() {
   const [p, setP] = useSearchParams();
   const q = p.get("q") || "", type = p.get("type") || p.get("family") || "", ratio = p.get("ratio") || "";
-  const on = { mobile: p.get("mobile") === "1", interactive: p.get("interactive") === "1", free: p.get("free") === "1" };
+  const on = { mobile: p.get("mobile") === "1", interactive: p.get("interactive") === "1" };
   const set = (k: string, v: string) => { const n = new URLSearchParams(p); if (k === "type") n.delete("family"); if (v) n.set(k, v); else n.delete(k); setP(n, { replace: true }); sound.tick(); };
   const clear = () => { const n = new URLSearchParams(p); ["type", "family", "ratio", "mobile", "interactive", "free"].forEach((k) => n.delete(k)); setP(n, { replace: true }); sound.tick(); };
   const isData = looksLikeData(q);
@@ -32,14 +32,14 @@ export function Browse() {
       } catch { base = []; note = "Couldn't read that as data. Try CSV rows with a header line, JSON, or a list of numbers."; }
     } else if (q.trim()) base = search(q, CHARTS).map((h) => h.meta);
     const list = base.filter((c) => (!type || c.family === type) && (!ratio || !!c.ratios?.includes(ratio as never)) && (!on.mobile || c.mobile === "works" || c.mobile === "adapts")
-      && (!on.interactive || !!c.interactive?.length) && (!on.free || c.tier === "free"));
+      && (!on.interactive || !!c.interactive?.length));
     return { list, note };
-  }, [q, isData, type, ratio, on.mobile, on.interactive, on.free]);
+  }, [q, isData, type, ratio, on.mobile, on.interactive]);
 
   const box = useRef<HTMLTextAreaElement>(null); // grows to show pasted rows (up to about six), one line for words
   useLayoutEffect(() => { const t = box.current; if (!t) return; t.style.height = "auto"; t.style.height = `${Math.min(t.scrollHeight + 2, 150)}px`; }, [q]);
   const famInfo = FAMILIES.find((f) => f.id === type), v = useThemeVersion(); // v: redraw canvas charts in a new look
-  const none = !type && !ratio && !on.mobile && !on.interactive && !on.free;
+  const none = !type && !ratio && !on.mobile && !on.interactive;
   return (
     <main className="wrap">
       <header className="page-h"><h1>{famInfo ? famInfo.everyday : "All charts"}</h1><p>{famInfo ? famInfo.blurb : `${CHARTS.length} chart types. Describe your data or paste it, and see the charts that fit. Each is live, with real public data and its source.`}</p></header>

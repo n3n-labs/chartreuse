@@ -2,7 +2,7 @@
   "id": "reveal-wipe",
   "name": "Reveal wipe",
   "family": "parts",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a reveal wipe to hold back one answer behind a curtain, so readers pause and guess before the real value appears.",
   "title": "Only 9% of the world's plastic waste is recycled",
   "subtitle": "What happened to the world's plastic waste in 2019, % of 353 million tonnes",
@@ -48,14 +48,10 @@
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "Recycled",
-      "text": "{label}: {value}"
-    },
-    {
       "type": "underline",
       "words": "9%",
-      "in": "title"
+      "in": "title",
+      "ink": 0
     }
   ],
   "tags": [

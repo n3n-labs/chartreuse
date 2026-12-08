@@ -3,7 +3,7 @@
 > Use a chart-or-table switch when some readers want the shape and others want the exact numbers: one toggle, the same rows, the same order.
 
 - Data type: Values per item (`compare`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add chart-or-table`, or registry item `/api/r/chart-or-table.json`
+- Free (MIT): install with `npx chartreuse add chart-or-table`, or registry item `/r/chart-or-table.json`
 - Example: **The US and China tied on 40 golds at Paris 2024; the US won 35 more medals in all** (Gold, silver and bronze medals won at the Paris 2024 Olympic Games, top 15 by golds)
 - How to read it: Each bar stacks one team's gold, silver and bronze; switch to Table for the exact counts, and sort either view by golds or total.
 - Interactive: sort

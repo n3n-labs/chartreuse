@@ -2,7 +2,7 @@
   "id": "gradient-interval",
   "name": "Gradient interval",
   "family": "spread",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a gradient interval to show uncertainty as a band that fades towards its edges, dark where the true value most likely lies.",
   "title": "We know 2024's temperature four times more precisely than 1850's, and it was the hottest year",
   "subtitle": "Global surface temperature against the 1861–1890 average, °C, 1850–2025, with its 95% uncertainty",

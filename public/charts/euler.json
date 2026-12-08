@@ -2,7 +2,7 @@
   "id": "euler",
   "name": "Proportional Euler",
   "family": "relationships",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a proportional Euler diagram to show two or three sets whose circles are sized to their members and overlap only where members are shared.",
   "title": "Every EU country is in the Council of Europe, and all but four are in NATO",
   "subtitle": "Current members of the European Union (27), NATO (32) and the Council of Europe (46); circle area is proportional to members",

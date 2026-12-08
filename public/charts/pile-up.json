@@ -2,7 +2,7 @@
   "id": "pile-up",
   "name": "Pile-up",
   "family": "parts",
-  "tier": "pro",
+  "tier": "free",
   "physics": [
     "gravity",
     "restitution",

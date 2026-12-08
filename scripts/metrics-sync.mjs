@@ -1,24 +1,21 @@
 #!/usr/bin/env node
 // Daily numbers that live outside the site and the CLI, sent to PostHog as events (docs/metrics.md, "Sources outside PostHog").
 // Run by .github/workflows/metrics.yml every morning; safe to run again (each event has a fixed uuid, so PostHog keeps one).
-//   node scripts/metrics-sync.mjs [--dry-run] [--date YYYY-MM-DD] [--package chartreuse] [--repo owner/name] [--pro-repo owner/name] [--days 35]
+//   node scripts/metrics-sync.mjs [--dry-run] [--date YYYY-MM-DD] [--package chartreuse] [--repo owner/name]
 // Sources, each skipped with a log line when its secret or the thing itself is missing:
 //   npm      api.npmjs.org downloads (public)                         -> snapshot.daily {source: "npm"}
 //   github   repo stars/forks/watchers (public), traffic views,
 //            clones, referrers, paths (GITHUB_TOKEN, push access)     -> snapshot.daily {source: "github" | "github_referrer" | "github_path"}
-//   pro repo collaborators and pending invites (GITHUB_TOKEN, admin)  -> snapshot.daily {source: "github_pro"}
-//   polar    orders and refunds (POLAR_TOKEN, orders:read)            -> order.paid, order.refunded, snapshot.daily {source: "polar"}
-// Env: POSTHOG_KEY (project key), POSTHOG_HOST (default https://us.i.posthog.com), GITHUB_TOKEN, POLAR_TOKEN, POLAR_API (sandbox: https://sandbox-api.polar.sh).
-// No personal data: Polar orders become amounts, currency, country, product and UTM tags; never names, emails or customer ids.
+// Env: POSTHOG_KEY (project key), POSTHOG_HOST (default https://us.i.posthog.com), GITHUB_TOKEN.
+// Each snapshot is dated two days back (--date): a run on the 8th writes the 6th, when npm and GitHub traffic are final.
 import { createHash } from "node:crypto";
 
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(`--${k}`); const eq = argv.find((a) => a.startsWith(`--${k}=`)); return eq ? eq.split("=")[1] : i >= 0 ? argv[i + 1] : d; };
 const DRY = argv.includes("--dry-run") || !process.env.POSTHOG_KEY;
 const DATE = opt("date", new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10)); // two days ago, UTC: npm and GitHub traffic are final by then
-const PKG = opt("package", "chartreuse"), REPO = opt("repo", "neha-nupoor/chartreuse"), PRO_REPO = opt("pro-repo", process.env.CHARTREUSE_PRO_REPO || "n3n-labs/chartreuse-pro");
-const DAYS = Number(opt("days", 35));
-const GH = process.env.GITHUB_TOKEN, POLAR = process.env.POLAR_TOKEN, POLAR_API = (process.env.POLAR_API || "https://api.polar.sh").replace(/\/$/, "");
+const PKG = opt("package", "chartreuse"), REPO = opt("repo", "n3n-labs/chartreuse"); // the public repo, where stars count
+const GH = process.env.GITHUB_TOKEN;
 const HOST = (process.env.POSTHOG_HOST || "https://us.i.posthog.com").replace(/\/$/, "");
 const DISTINCT = "chartreuse-metrics-sync";
 
@@ -62,44 +59,9 @@ async function github() {
   return out;
 }
 
-// ---------- the private Pro repo: buyers who accepted the invite, and invites still waiting (counts only)
-async function proRepo() {
-  if (!GH) { log("github_pro: skipped (no GITHUB_TOKEN)"); return []; }
-  const count = async (path) => { let n = 0; for (let page = 1; page < 50; page++) { const r = await gh(`${path}${path.includes("?") ? "&" : "?"}per_page=100&page=${page}`); if (!r.ok) return r.ok === false && page === 1 ? null : n; n += r.body.length; if (r.body.length < 100) return n; } return n; };
-  const collaborators = await count(`/repos/${PRO_REPO}/collaborators?affiliation=direct`), pending = await count(`/repos/${PRO_REPO}/invitations`);
-  if (collaborators === null) { log(`github_pro: skipped (no admin access to ${PRO_REPO})`); return []; }
-  return [snap("github_pro", { repo: PRO_REPO, collaborators, pending_invites: pending ?? undefined })];
-}
-
-// ---------- Polar: orders of the last DAYS days (refunds can come later), one event each, plus the day's totals
-async function polar() {
-  if (!POLAR) { log("polar: skipped (no POLAR_TOKEN)"); return []; }
-  const since = new Date(Date.now() - DAYS * 864e5).toISOString(), orders = [];
-  for (let page = 1; page < 100; page++) {
-    const r = await getJson(`${POLAR_API}/v1/orders/?limit=100&page=${page}&sorting=-created_at&created_after=${encodeURIComponent(since)}`, { authorization: `Bearer ${POLAR}`, accept: "application/json" });
-    if (!r.ok) { log(`polar: ${r.status} on page ${page}${page === 1 ? "; skipped" : ""}`); if (page === 1) return []; break; }
-    orders.push(...r.body.items); if (page >= (r.body.pagination?.max_page ?? 1)) break;
-  }
-  const out = [], day = { orders: 0, gross_cents: 0, net_cents: 0, tax_cents: 0, fee_cents: 0, refunded_cents: 0 };
-  for (const o of orders) {
-    if (!["paid", "refunded", "partially_refunded"].includes(o.status)) continue;
-    const md = o.metadata || {}, oid = createHash("sha256").update(String(o.id)).digest("hex").slice(0, 16);
-    const props = { order: oid, product: o.product?.name, currency: o.currency, country: o.billing_address?.country || "unknown",
-      gross_cents: o.total_amount, net_cents: o.net_amount, tax_cents: o.tax_amount, fee_cents: o.platform_fee_amount, refunded_cents: o.refunded_amount,
-      utm_source: md.utm_source || "none", utm_medium: md.utm_medium, utm_campaign: md.utm_campaign, utm_content: md.utm_content,
-      checkout_ref: typeof md.reference_id === "string" ? md.reference_id.slice(0, 40) : undefined,
-      $process_person_profile: false, $geoip_disable: true, $lib: "chartreuse-metrics-sync" };
-    out.push({ event: "order.paid", uuid: uuid("order.paid", o.id), distinct_id: `order_${oid}`, timestamp: o.created_at, properties: props });
-    if (o.refunded_amount > 0) out.push({ event: "order.refunded", uuid: uuid("order.refunded", o.id, o.refunded_amount), distinct_id: `order_${oid}`, timestamp: o.modified_at || o.created_at, properties: props });
-    if (String(o.created_at).startsWith(DATE)) { day.orders++; day.gross_cents += o.total_amount || 0; day.net_cents += o.net_amount || 0; day.tax_cents += o.tax_amount || 0; day.fee_cents += o.platform_fee_amount || 0; day.refunded_cents += o.refunded_amount || 0; }
-  }
-  out.push(snap("polar", { ...day, orders_in_window: orders.length, window_days: DAYS }));
-  return out;
-}
-
 async function main() {
   const batch = [];
-  for (const [name, f] of [["npm", npm], ["github", github], ["github_pro", proRepo], ["polar", polar]]) {
+  for (const [name, f] of [["npm", npm], ["github", github]]) {
     try { const ev = await f(); batch.push(...ev); log(`${name}: ${ev.length} event${ev.length === 1 ? "" : "s"}`); } catch (e) { log(`${name}: failed (${e.name}: ${String(e.message).slice(0, 120)}); skipped`); }
   }
   for (const e of batch) for (const k of Object.keys(e.properties)) if (e.properties[k] === undefined) delete e.properties[k];

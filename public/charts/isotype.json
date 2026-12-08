@@ -2,7 +2,7 @@
   "id": "isotype",
   "name": "Isotype rows",
   "family": "parts",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use isotype rows to make counts countable: each pictogram stands for a fixed amount, repeated in rows, never stretched.",
   "title": "Women have won 2% of physics Nobel Prizes and 19% of peace prizes",
   "subtitle": "Nobel Prizes awarded to people, by category and gender, 1901 to 2026; each figure is ten prizes",
@@ -56,11 +56,6 @@
   "motion": "Figures stamp in along each row, women first, like type set by hand.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
-    {
-      "type": "callout",
-      "at": "Physics: women",
-      "text": "Physics: {value}"
-    },
     {
       "type": "underline",
       "words": "2%",
