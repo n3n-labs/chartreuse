@@ -77,28 +77,28 @@
     "@modelcontextprotocol/sdk": "1.32.2",
     "@types/d3": "7.4.3",
     "@types/matter-js": "0.19.7",
-    "@types/node": "22.7.4",
+    "@types/node": "22.20.7",
     "@types/react": "18.3.5",
     "@types/react-dom": "18.3.0",
     "@types/topojson-client": "3.1.5",
-    "@vitejs/plugin-react": "4.3.1",
-    "d3": "7.9.0",
-    "matter-js": "0.19.0",
+    "@vitejs/plugin-react": "4.7.0",
+    "d3": "7.9.2",
+    "matter-js": "0.20.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "react-router-dom": "6.26.2",
+    "react-router-dom": "6.30.6",
     "roughjs": "4.6.6",
-    "simplex-noise": "4.0.1",
+    "simplex-noise": "4.0.3",
     "topojson-client": "3.1.0",
-    "typescript": "5.5.4",
+    "typescript": "5.9.3",
     "us-atlas": "3.0.1",
-    "vite": "5.4.8",
+    "vite": "5.4.21",
     "world-atlas": "2.0.2",
     "zod": "3.25.76"
   },
   "dependencies": {
-    "esbuild": "0.21.5",
-    "playwright-core": "1.65.1"
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.2"
   },
   "optionalDependencies": {
     "ffmpeg-static": "5.3.0"
