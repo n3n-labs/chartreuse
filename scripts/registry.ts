@@ -4,13 +4,14 @@
 //   public/r/core.json      the runtime every chart needs (lib/*, mount, chartreuse.css), MIT
 //   public/r/<id>.json      free charts, MIT
 //   dist-pro/r/<id>.json    Pro charts: never in public/; committed to the private repo buyers get access to (CHARTREUSE_PRO_REPO)
-// The base address in registryDependencies comes from CHARTREUSE_SITE (set it to the real domain when building for launch).
+// The base address in registryDependencies is the public site (cli/site.mjs); CHARTREUSE_SITE overrides it, e.g. for a local test.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
+import { siteFrom } from "../cli/site.mjs";
 import { PRO_ON_SALE, PRO_NOT_RELEASED } from "../cli/offer.mjs"; // free first: no price or Buy wording until CHARTREUSE_PRO_SALE=1
 
 const ROOT = new URL("..", import.meta.url).pathname, SRC = join(ROOT, "src");
-const SITE = (process.env.CHARTREUSE_SITE || "http://127.0.0.1:5274").replace(/\/$/, "");
+const SITE = siteFrom(process.env.CHARTREUSE_SITE); // the public site unless CHARTREUSE_SITE says otherwise (cli/site.mjs)
 const PRO_REPO = process.env.CHARTREUSE_PRO_REPO || "n3n-labs/chartreuse-pro";
 const PUB = join(ROOT, "public", "r"), PRO = join(ROOT, "dist-pro", "r");
 const SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";

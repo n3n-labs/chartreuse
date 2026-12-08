@@ -5,10 +5,11 @@
 //   /for/<type>/           for/<type>/index.html: "Animated charts for <plain label>", free and Pro, when to use each
 //   /guides/animated-charts-for-video/                  /compare/         Chartreuse vs Recharts, Chart.js, D3, Flourish, Datawrapper
 //   sitemap.xml, robots.txt (AI crawlers allowed)
-// Every page gets a <title>, meta description, canonical, Open Graph tags and JSON-LD. The base address comes from
-// CHARTREUSE_SITE (set it to the real domain when building for launch).
+// Every page gets a <title>, meta description, canonical, Open Graph tags and JSON-LD. The base address is the
+// public site (cli/site.mjs); CHARTREUSE_SITE overrides it.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { siteFrom } from "../cli/site.mjs";
 import { FAMILIES } from "../src/lib/types.ts";
 import { loadAll } from "./catalog.ts";
 import { toTables, tableHtml } from "../src/lib/table.ts";
@@ -16,7 +17,7 @@ import { fmt } from "../src/lib/fmt.ts";
 import { PRO_ON_SALE, PRO_NOT_RELEASED, proNotReleased } from "../cli/offer.mjs"; // free first: no price, Buy or Offer markup until CHARTREUSE_PRO_SALE=1
 
 const ROOT = new URL("..", import.meta.url).pathname, DIST = join(ROOT, "dist");
-const SITE = (process.env.CHARTREUSE_SITE || "http://127.0.0.1:5274").replace(/\/$/, "");
+const SITE = siteFrom(process.env.CHARTREUSE_SITE); // the public site unless CHARTREUSE_SITE says otherwise (cli/site.mjs)
 const REPO = "https://github.com/n3n-labs/chartreuse";
 
 type Meta = { mobile?: "works" | "adapts" | "desktop"; mobileNote?: string; ratios?: string[]; bestRatio?: string; id: string; name: string; family: string; tier: "free" | "pro"; summary: string; title: string; subtitle: string; howToRead: string;

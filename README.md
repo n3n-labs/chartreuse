@@ -91,7 +91,7 @@ Turn it off with `CHARTREUSE_TELEMETRY=0`; `DO_NOT_TRACK=1` and `CI=true` turn i
 
 ## Develop
 
-`npm run dev` (site on http://127.0.0.1:5274), `npm run catalog` (validates every chart, writes the agent files), `npm test`, `npm run build`. Adding a chart: [AGENTS.md](AGENTS.md).
+`npm run dev` (site on http://127.0.0.1:5274; point the CLI at it with `CHARTREUSE_URL=http://127.0.0.1:5274`, which otherwise uses https://chartreuse.dev), `npm run catalog` (validates every chart, writes the agent files), `npm test`, `npm run build`. Adding a chart: [AGENTS.md](AGENTS.md).
 
 ## Licence
 

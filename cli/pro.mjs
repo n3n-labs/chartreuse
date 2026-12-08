@@ -5,9 +5,10 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { homedir } from "node:os";
+import { siteFrom } from "./site.mjs";
 import { PRO_ON_SALE } from "./offer.mjs"; // free first: no price or Buy wording until CHARTREUSE_PRO_SALE=1
 
-export const SITE = (process.env.CHARTREUSE_URL || "http://127.0.0.1:5274").replace(/\/$/, ""); // the launch build sets the real domain
+export const SITE = siteFrom(process.env.CHARTREUSE_URL); // the public site unless CHARTREUSE_URL says otherwise (cli/site.mjs)
 export const PRO_REPO = process.env.CHARTREUSE_PRO_REPO || "n3n-labs/chartreuse-pro";
 export const PRO_HELP = PRO_ON_SALE ? `This is part of Chartreuse Pro ($49 once): ${SITE}/pricing. After buying, accept the GitHub invite, then sign in with \`gh auth login\` (or set GITHUB_TOKEN).`
   : `This is part of Chartreuse Pro, which is not released yet, so its code is not available. Every chart is live to try at ${SITE}/charts; free charts of the same data type install now.`;

@@ -3,8 +3,9 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { siteFrom } from "../cli/site.mjs";
 
-export const SITE = (process.env.CHARTREUSE_URL || "http://127.0.0.1:5274").replace(/\/$/, "");
+export const SITE = siteFrom(process.env.CHARTREUSE_URL); // the public site unless CHARTREUSE_URL says otherwise (cli/site.mjs)
 // mcp/source.ts in the repo, or dist-node/mcp.mjs in the package: public/ is one level up either way
 const PUB = join(fileURLToPath(new URL("..", import.meta.url)), "public");
 const LOCAL = existsSync(join(PUB, "catalog.json"));
