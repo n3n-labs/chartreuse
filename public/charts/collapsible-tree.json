@@ -69,11 +69,6 @@
   "sound": "A pop on hover pitched by prize. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "Physics",
-      "text": "{label}: {value}"
-    },
-    {
       "type": "underline",
       "words": "the most",
       "in": "title"

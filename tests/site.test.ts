@@ -18,7 +18,7 @@ test("the default site is the public https domain", () => {
 });
 
 test("the CLI and the MCP server read the public site when no env is set", () => {
-  assert.equal(nodeEval(`import { SITE } from "./cli/pro.mjs"; console.log(SITE)`), DEFAULT_SITE);
+  assert.equal(nodeEval(`import { SITE } from "./cli/site.mjs"; console.log(SITE)`), DEFAULT_SITE);
   assert.equal(nodeEval(`import { SITE } from "./mcp/source.ts"; console.log(SITE)`), DEFAULT_SITE);
 });
 

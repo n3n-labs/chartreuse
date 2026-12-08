@@ -3,7 +3,7 @@
 > Use a key-word-in-context view (a concordance) to line up every use of a word with the words around it, so patterns in how it is used jump out.
 
 - Data type: Words and text (`text`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add kwic`, or registry item `/api/r/kwic.json`
+- Free (MIT): install with `npx chartreuse add kwic`, or registry item `/r/kwic.json`
 - Example: **Frankenstein calls its creation a fiend as often as a monster** (Every use of five words for Victor's creation in Mary Shelley's Frankenstein (first published 1818))
 - How to read it: The strip shows where each word falls in the book, first page to last; below, every use of the chosen word is lined up in the middle with the words before and after it.
 - Interactive: filter, sort

@@ -3,7 +3,7 @@
 > Use contour lines (stacked ridgelines) to show the same yearly shape repeated many times, like a record sleeve, so both the cycle and its drift show at once.
 
 - Data type: Values over time (`time`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add contour-lines`, or registry item `/api/r/contour-lines.json`
+- Free (MIT): install with `npx chartreuse add contour-lines`, or registry item `/r/contour-lines.json`
 - Example: **Each year Earth breathes CO₂ in and out, and each breath starts higher** (Monthly mean CO₂ at Mauna Loa, Hawaii, parts per million, 1959–2025; one line per year)
 - How to read it: Each line is one year of monthly CO₂, placed at its average height (the wiggle drawn 3× taller); the wiggle is plants drawing CO₂ down each northern summer, and the widening gaps show the rise speeding up.
 - Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: none passed; closest 16:9

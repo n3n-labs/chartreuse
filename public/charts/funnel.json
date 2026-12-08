@@ -83,14 +83,10 @@
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "Earth-sized and temperate",
-      "text": "{label}: {value}"
-    },
-    {
       "type": "underline",
       "words": "ten are Earth-sized",
-      "in": "title"
+      "in": "title",
+      "style": "underline"
     }
   ],
   "tags": [

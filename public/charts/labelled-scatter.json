@@ -2,7 +2,7 @@
   "id": "labelled-scatter",
   "name": "Labelled scatter",
   "family": "relationships",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a labelled scatter when there are few enough items (up to about 40) that every point deserves its name on the chart.",
   "title": "The Dutch are the tallest men and women; everywhere, men stand about 9 to 15 cm taller",
   "subtitle": "Mean adult height of men and women born in 1996, 32 countries, cm",
@@ -64,11 +64,6 @@
   "motion": "Dots pop in one by one and their names fade in after; leader lines appear last, only where a name had to move away from its dot.",
   "sound": "A pop on hover pitched by the size of the gap. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
-    {
-      "type": "callout",
-      "at": "Netherlands",
-      "text": "{label}: {value}"
-    },
     {
       "type": "underline",
       "words": "tallest",

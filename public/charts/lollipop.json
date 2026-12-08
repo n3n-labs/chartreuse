@@ -50,11 +50,6 @@
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "United States",
-      "text": "{label}: {value}"
-    },
-    {
       "type": "underline",
       "words": "combined",
       "in": "title"

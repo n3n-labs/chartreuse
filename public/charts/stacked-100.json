@@ -43,14 +43,10 @@
   "sound": "A soft pop on hover, pitched by part. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "Recycled",
-      "text": "{label}: {value}"
-    },
-    {
       "type": "underline",
       "words": "a tenth",
-      "in": "title"
+      "in": "title",
+      "ink": 3
     }
   ],
   "tags": [

@@ -1,40 +1,40 @@
 # Chartreuse
 
-Charts with motion and sound, picked by the data you have: 200 chart types you install as source, for people and AI agents.
+A chart library for AI agents and the people they work for: 202 chart types with motion and sound, picked by the data you have, installed as source. Free and open source (MIT).
 
 ![Chartreuse charts in motion](docs/media/hero.gif)
 <!-- placeholder: a 6–8 s loop of a few charts animating (bar race, dumbbell, waffle, archipelago) -->
 
-Every chart is live on the site with real public data and its source. 64 are free and open source (MIT); 138 more are Pro, not released yet, and live on the site to try.
+Every chart is live on [chartreuse.dev](https://chartreuse.dev) with real public data and its source. All 202 are free and open source (MIT): no paid tier, no account.
 
 ## Which chart for which data
 
-Start from the data, not the chart. Each type has free charts and Pro charts, with "use it when / avoid it when" on every page.
+Start from the data, not the chart. Every chart has "use it when / avoid it when" on its page.
 
-| Your data | Type | Free charts (ids) |
+| Your data | Type | A few of its charts (ids) |
 |---|---|---|
-| A number for each item, to see which is bigger | `compare` | `sorted-bars`, `dumbbell`, `lollipop`, `bullet-chart` |
-| Counts or percentages that add up to one whole | `parts` | `stacked-100`, `waffle`, `donut`, `treemap` |
-| Years, months or dates: the trend, cycle or change | `time` | `line-crosshair`, `area`, `small-multiple-lines`, `warming-stripes` |
-| Two or more numbers per item that move together | `relationships` | `scatter`, `bubble`, `correlation-heatmap` |
-| Many readings of one measure: range, typical value, odds | `spread` | `histogram`, `box-plot`, `strip-plot`, `violin` |
-| Things moving from one state, place or step to the next | `flow` | `sankey`, `funnel`, `chord` |
-| Categories nested inside categories | `hierarchy` | `sunburst`, `icicle`, `circle-packing` |
-| Each value belongs to a country, region or point | `maps` | `world-choropleth`, `us-choropleth`, `bubble-map` |
-| One very big or small number to make people feel | `scale` | `proportional-circles`, `nested-circles`, `log-bars` |
-| Words, quotes or sentences | `text` | `word-frequency`, `letter-frequency`, `sentence-lengths` |
+| A number for each item, to see which is bigger | `compare` | `sorted-bars`, `dumbbell`, `lollipop`, `bullet-chart`, `marble-race` |
+| Counts or percentages that add up to one whole | `parts` | `stacked-100`, `waffle`, `donut`, `treemap`, `parliament` |
+| Years, months or dates: the trend, cycle or change | `time` | `line-crosshair`, `area`, `bar-race`, `bump-chart`, `warming-stripes` |
+| Two or more numbers per item that move together | `relationships` | `scatter`, `bubble`, `quadrant`, `correlation-heatmap` |
+| Many readings of one measure: range, typical value, odds | `spread` | `histogram`, `box-plot`, `violin`, `galton-board` |
+| Things moving from one state, place or step to the next | `flow` | `sankey`, `funnel`, `chord`, `alluvial` |
+| Categories nested inside categories | `hierarchy` | `sunburst`, `icicle`, `circle-packing`, `zoomable-pack` |
+| Each value belongs to a country, region or point | `maps` | `world-choropleth`, `us-choropleth`, `bubble-map`, `dorling-cartogram` |
+| One very big or small number to make people feel | `scale` | `proportional-circles`, `nested-circles`, `log-bars`, `counter-ticker` |
+| Words, quotes or sentences | `text` | `word-frequency`, `word-tree`, `sentence-lengths` |
 
-See them all with `npx chartreuse list`, or by type: `npx chartreuse list --type time --free`.
+See them all with `npx chartreuse list`, or by type: `npx chartreuse list --type time`.
 
 ## Install
 
 **CLI** (copies the chart and a small core into your project; no runtime package):
 
 ```bash
-npx chartreuse add dumbbell            # --dir src to choose where; Pro charts use your GitHub login
+npx chartreuse add dumbbell            # --dir src to choose where
 ```
 
-**shadcn**: every chart is a registry item: `npx shadcn add https://<site>/r/dumbbell.json`.
+**shadcn**: every chart is a registry item: `npx shadcn add https://chartreuse.dev/r/dumbbell.json`.
 
 **MCP server** for Claude, Cursor and other agents (suggest a chart for your data, read its page, get its code):
 
@@ -66,20 +66,13 @@ Motion plays once when the chart scrolls into view; sound stays off until the vi
 
 **Video and themes:** `npx chartreuse render dumbbell --data rows.csv --format mp4 --size 1080x1920` records the chart's motion to an MP4 (or a looping GIF with `--format gif`) on your machine; `npx chartreuse theme --from "#0f766e,#f59e0b"` turns brand colours into a checked dark and light theme.
 
-## Free and Pro
+## Free, all of it
 
-| | Free | Pro (not released yet) |
-|---|---|---|
-| Charts | 62 everyday forms, in all ten data types | all 200: bar race, annotations, story steps, physics, imagined maps, data art |
-| Video and images | MP4, GIF and PNG with a small "Made with Chartreuse" mark | clean MP4, GIF and PNG |
-| Themes | ready-made themes, dark and light | brand-theme builder |
-| Licence | MIT | MIT |
-
-Pro isn't released yet: every Pro chart is live on the site to try, and its code isn't available. When it is, it will come as access to a private repo, and `npx chartreuse add` and the MCP server will install Pro charts with that GitHub login.
+Every chart, the core, the CLI, the MCP server, video export and the brand-theme builder are MIT. Renders carry a small "Made with Chartreuse" mark; `--no-mark` leaves it off.
 
 ## For agents
 
-- `/llms.txt`: what Chartreuse is and how to choose; `/llms-full.txt`: every chart in one file.
+- `https://chartreuse.dev/llms.txt`: what Chartreuse is and how to choose; `/llms-full.txt`: every chart in one file.
 - `/charts/<id>.md`: one page per chart (use/avoid, fields, source); `/catalog.json`: everything as JSON.
 - `/for/<type>/`: one answer page per data type; `/compare/`: how Chartreuse compares with Recharts, Chart.js, D3, Flourish and Datawrapper.
 
@@ -95,4 +88,4 @@ Turn it off with `CHARTREUSE_TELEMETRY=0`; `DO_NOT_TRACK=1` and `CI=true` turn i
 
 ## Licence
 
-The core and free charts: MIT ([LICENSE](LICENSE)). Pro charts: not released yet. Every example's data is public, with its source and licence on its chart.
+The core and every chart: MIT ([LICENSE](LICENSE)). Every example's data is public, with its source and licence on its chart.

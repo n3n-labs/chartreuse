@@ -3,7 +3,7 @@
 > Use a radar chart to compare the shape of a few items' profiles across 5 to 8 measures on the same scale.
 
 - Data type: Several measures per item (`relationships`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add radar`, or registry item `/api/r/radar.json`
+- Free (MIT): install with `npx chartreuse add radar`, or registry item `/r/radar.json`
 - Example: **Each country leans on one source: France on nuclear, Norway on water, Poland on coal, Denmark on wind** (Share of electricity generated from each source, 2023; the dashed outline is the world)
 - How to read it: Each coloured shape is one country; the further a corner reaches along a spoke, the bigger that source's share (square-root scale).
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)

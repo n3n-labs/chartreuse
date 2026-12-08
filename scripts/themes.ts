@@ -3,7 +3,7 @@
 //   public/themes/<name>.css the same files, served by the site (and fetched by the CLI when it runs outside the repo)
 //   src/theme.css            its token region (between the tokens:start/end comments) is rewritten from iroshizuku
 //   cli/themegen.mjs         src/lib/themegen.ts with its types stripped, so the plain-JS CLI can import it
-// Fails (exit 1) if any preset fails a check. Iroshizuku light uses a slightly deeper brand green (#4f7311) so the Buy
+// Fails (exit 1) if any preset fails a check. Iroshizuku light uses a slightly deeper brand green (#4f7311) so brand-coloured
 // button text passes 4.5:1.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";

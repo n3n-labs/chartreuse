@@ -56,11 +56,6 @@
   "sound": "A pop on hover, higher for longer sentences. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "Chapter I, sentence 1",
-      "text": "The opening sentence: {value}"
-    },
-    {
       "type": "underline",
       "words": "118-word",
       "in": "title"

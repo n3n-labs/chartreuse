@@ -2,7 +2,7 @@
   "id": "spine-plot",
   "name": "Spine plot",
   "family": "parts",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a spine plot to show two-way shares: each group is one 100% bar, as wide as the group is big, split by the outcome.",
   "title": "Six in ten first-class passengers survived the Titanic; one in four in third class",
   "subtitle": "People aboard RMS Titanic by class and whether they survived, April 1912",
@@ -51,11 +51,6 @@
   "motion": "The survivors' share rises from the bottom class by class; switching groups slides the columns to their new widths and heights.",
   "sound": "A chime on the group buttons; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
-    {
-      "type": "callout",
-      "at": "First class",
-      "text": "{label}: {value}"
-    },
     {
       "type": "underline",
       "words": "Six in ten",

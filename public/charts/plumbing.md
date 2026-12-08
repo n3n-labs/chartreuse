@@ -3,7 +3,7 @@
 > Use a plumbing diagram to show one flow that loses volume along the way, with each leak drawn where and how the value escapes.
 
 - Data type: Movement between stages (`flow`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add plumbing`, or registry item `/api/r/plumbing.json`
+- Free (MIT): install with `npx chartreuse add plumbing`, or registry item `/r/plumbing.json`
 - Example: **Only 9% of the world's plastic waste comes out the other end recycled** (Plastic waste by fate, million tonnes, 2019)
 - How to read it: All plastic waste enters the pipe on the left; it leaks out, drains to landfill and goes up the chimney, and what is left at the right was recycled.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)

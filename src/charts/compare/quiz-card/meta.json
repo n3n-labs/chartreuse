@@ -2,7 +2,7 @@
   "id": "quiz-card",
   "name": "Which is bigger?",
   "family": "compare",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a which-is-bigger quiz to make readers commit to a guess between two items before showing the real values and where both sit among the rest.",
   "title": "A kilo of dark chocolate has a bigger footprint than a kilo of chicken",
   "subtitle": "Greenhouse gas emissions per kilogram of food, kg CO2-equivalents, global median across the supply chain",

@@ -2,7 +2,7 @@
   "id": "sentiment-strip",
   "name": "Sentiment strip",
   "family": "text",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a sentiment strip to show how the mood of a text moves from start to end: every sentence as a thin bar, coloured by its sentiment score.",
   "title": "A Christmas Carol is gloomiest in its first stave and brightest in its last",
   "subtitle": "Every sentence of Dickens's A Christmas Carol (1843), scored with the AFINN word list",

@@ -3,7 +3,7 @@
 > Use a weather map to show a value that varies over places as a pressure field: isobars join equal values, and H and L mark the regional highs and lows.
 
 - Data type: Values by place (`maps`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add weather-map`, or registry item `/api/r/weather-map.json`
+- Free (MIT): install with `npx chartreuse add weather-map`, or registry item `/r/weather-map.json`
 - Example: **A high of happiness sits over Finland, and the deepest low over Afghanistan** (Life satisfaction, average answer on a 0–10 ladder, 2025)
 - How to read it: Lines join places of equal life satisfaction, half a point apart; H marks a country happier than all its neighbours, L one less happy.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)

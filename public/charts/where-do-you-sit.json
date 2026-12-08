@@ -2,7 +2,7 @@
   "id": "where-do-you-sit",
   "name": "Where do you sit?",
   "family": "spread",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a where-do-you-sit chart to let readers place themselves among real values with a slider, so a distribution becomes personal.",
   "title": "Tonga has almost fifty times more meat per person than DR Congo",
   "subtitle": "Meat supplied for food per person per year, kg, 181 countries, 2024",
@@ -53,7 +53,8 @@
       "India",
       "China",
       "Brazil",
-      "United States"
+      "United States",
+      "Tonga"
     ],
     "shortNames": {
       "Democratic Republic of Congo": "DR Congo",
@@ -73,11 +74,6 @@
   "motion": "Countries drop into the swarm from the left; your dot glides to its place as you slide.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
-    {
-      "type": "callout",
-      "at": "Tonga",
-      "text": "{label}: {value}"
-    },
     {
       "type": "underline",
       "words": "fifty times",

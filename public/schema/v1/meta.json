@@ -48,10 +48,7 @@
       ]
     },
     "tier": {
-      "enum": [
-        "free",
-        "pro"
-      ]
+      "const": "free"
     },
     "summary": {
       "type": "string"

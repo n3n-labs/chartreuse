@@ -60,11 +60,6 @@
       "on": "the biggest gain's number"
     },
     {
-      "type": "callout",
-      "at": "Asia",
-      "text": "{label}: {value}, the biggest gain"
-    },
-    {
       "type": "underline",
       "words": "decades",
       "in": "title"

@@ -3,7 +3,7 @@
 > Use a counter ticker to turn a yearly total into a rate people can feel, counting up live at its real speed per second.
 
 - Data type: One very big or small number (`scale`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add counter-ticker`, or registry item `/api/r/counter-ticker.json`
+- Free (MIT): install with `npx chartreuse add counter-ticker`, or registry item `/r/counter-ticker.json`
 - Example: **About four babies are born every second, and two people die** (World births and deaths, 2023, counted at their average rate per second since you opened this page)
 - How to read it: The counters start when the chart appears and tick at 2023's average rate; each dot is one person.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)

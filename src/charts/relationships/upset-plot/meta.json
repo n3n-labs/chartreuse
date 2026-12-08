@@ -2,7 +2,7 @@
   "id": "upset-plot",
   "name": "UpSet plot",
   "family": "relationships",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use an UpSet plot to count every overlap between more than three sets, as bars over a dot matrix, where a Venn diagram would tangle.",
   "title": "Three in ten known exoplanets have been confirmed by more than one method",
   "subtitle": "6,473 confirmed exoplanets by the detection methods that have seen each one; the 12 largest combinations",

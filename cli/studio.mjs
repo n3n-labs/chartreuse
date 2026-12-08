@@ -2,7 +2,7 @@
 // No server: the Studio is a page on the Chartreuse site (CHARTREUSE_URL), and the look travels in the link.
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { SITE } from "./pro.mjs";
+import { SITE } from "./site.mjs";
 
 export function studio(argv) {
   const id = argv.find((a, i) => !a.startsWith("--") && argv[i - 1] !== "--look");

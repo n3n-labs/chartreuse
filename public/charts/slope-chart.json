@@ -51,11 +51,6 @@
   "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "India",
-      "text": "{label}: {value}"
-    },
-    {
       "type": "underline",
       "words": "nearly 2 in 3",
       "in": "title"

@@ -17,7 +17,6 @@ import { Select as Pick, type SelectOption } from "../components/Select";
 import { addonsOf, markFor, markLabels, type Addon } from "../lib/addons";
 import "./studio.css";
 import { ThemeStudio } from "../components/ThemeStudio";
-import { PRO_ON_SALE, PRO_NOT_RELEASED } from "../lib/offer";
 import type { EmbedState } from "./Embed";
 
 const { sound } = soundLib;
@@ -171,7 +170,7 @@ export function Studio() {
   const D = renderDpr(W, H), fd = frameDefaults(W / D, H / D);
   const fam = FAMILIES.find((f) => f.id === meta.family)?.name ?? meta.family;
   const interactive = (meta as ChartMeta & { interactive?: string[] }).interactive;
-  const chartOpts: SelectOption[] = FAMILIES.flatMap((f) => CHARTS.filter((c) => c.family === f.id).map((c) => ({ value: c.id, label: `${c.name}${c.tier === "pro" ? " (Pro)" : ""}`, group: f.name })));
+  const chartOpts: SelectOption[] = FAMILIES.flatMap((f) => CHARTS.filter((c) => c.family === f.id).map((c) => ({ value: c.id, label: c.name, group: f.name })));
   const tabs = TABS.filter(([k]) => k !== "physics" || meta.physics?.length);
   const shown: Tab = tabs.some(([k]) => k === tab) ? tab : "look";
 
@@ -192,7 +191,7 @@ export function Studio() {
               <span className="st-tag">{fam}</span>
               {meta.mobile && <span className="st-tag" title={meta.mobileNote}>{MOB[meta.mobile]}</span>}
               {!!interactive?.length && <span className="st-tag" title={`Interactive: ${interactive.join(", ")}`}>Interactive</span>}
-              {meta.tier === "pro" ? <Link to="/pricing" className="cr-pro" title={PRO_ON_SALE ? undefined : PRO_NOT_RELEASED}>Pro</Link> : <span className="st-tag">Free</span>}
+              <span className="st-tag">Free</span>
             </span>
           </div>
           <div className="st-screens" role="radiogroup" aria-label="Preview on">
@@ -275,7 +274,7 @@ export function Studio() {
                 <Toggle label="Watermark preview" on={look.frame.watermark} set={(v) => edit((l) => { l.frame.watermark = v; })} />
               </fieldset>
               {!own && <p className="st-note" id="source-why">The source line stays on the example's data: its licence asks for the credit. Paste your own rows to drop it.</p>}
-              {look.frame.watermark && meta.tier === "free" && <p className="st-note">Free charts carry the mark; Pro renders are clean.</p>}
+              {look.frame.watermark && <p className="st-note">Renders carry the mark; turn it off here or with <code>--no-mark</code>.</p>}
             </Group>}
 
             {shown === "motion" && <>

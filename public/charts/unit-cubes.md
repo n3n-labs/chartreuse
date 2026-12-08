@@ -3,7 +3,7 @@
 > Use unit cubes to make a large count tangible: stack one small cube per fixed number of things, so the total becomes a pile you can see.
 
 - Data type: One very big or small number (`scale`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add unit-cubes`, or registry item `/api/r/unit-cubes.json`
+- Free (MIT): install with `npx chartreuse add unit-cubes`, or registry item `/r/unit-cubes.json`
 - Example: **Three in four of the 6,473 known exoplanets were found by the dip in starlight as they crossed their star** (Confirmed exoplanets by discovery method; one cube = 10 planets)
 - How to read it: Each cube is ten planets, stacked 25 to a layer; the tallest tower, transits, holds three quarters of all known planets.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)

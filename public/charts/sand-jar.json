@@ -2,7 +2,7 @@
   "id": "sand-jar",
   "name": "Sand jar",
   "family": "parts",
-  "tier": "pro",
+  "tier": "free",
   "physics": [
     "gravity",
     "size",
@@ -51,11 +51,6 @@
   "motion": "When the chart comes into view grains rain into every jar, bottom rows first, while the level and the number count up; each Play step pours in new grains or sifts the top ones away.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
-    {
-      "type": "callout",
-      "at": "Chile, 2025",
-      "text": "Chile: {value}"
-    },
     {
       "type": "underline",
       "words": "a quarter",

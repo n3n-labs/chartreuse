@@ -2,7 +2,7 @@
   "id": "plumbing",
   "name": "Plumbing",
   "family": "flow",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a plumbing diagram to show one flow that loses volume along the way, with each leak drawn where and how the value escapes.",
   "title": "Only 9% of the world's plastic waste comes out the other end recycled",
   "subtitle": "Plastic waste by fate, million tonnes, 2019",

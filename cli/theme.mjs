@@ -1,7 +1,7 @@
 // `chartreuse theme`: write a theme file (docs/theme-format.md) and print its checks. Every theme has two tones, Soft and
 // Bold, each in dark and light; papers (backgrounds) and patterns are separate and work with any theme.
-//   chartreuse theme --preset newsprint [--tone soft|bold] [--paper warm|cream|frost|steel] [--pattern page-dots] [--out path]   free
-//   chartreuse theme --from "#3366ff,#ff9933" [--tone soft|bold] [--font "Inter"] [--name brand] [--paper …] [--pattern …]          Pro
+//   chartreuse theme --preset newsprint [--tone soft|bold] [--paper warm|cream|frost|steel] [--pattern page-dots] [--out path]
+//   chartreuse theme --from "#3366ff,#ff9933" [--tone soft|bold] [--font "Inter"] [--name brand] [--paper …] [--pattern …]
 //   chartreuse theme --list
 // --tone sets the tone the file uses when the page sets no data-tone (default soft). --paper bakes that paper into the file
 // so it stands alone; --paper or --pattern also write papers.css next to it (data-paper / data-pattern on <html>).
@@ -9,12 +9,12 @@
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { makeTheme, parseThemeCss, checkTheme, themeCss, paperOverrides, papersCss, themeOnPaper, formatReport, slug, PAPERS, PATTERNS } from "./themegen.mjs";
-import { hasPro, PRO_HELP, SITE } from "./pro.mjs";
+import { SITE } from "./site.mjs";
 
 const PRESETS = ["iroshizuku", "ink", "newsprint", "mono", "neon", "nebula", "sorbet", "blueprint"];
 const LENIENT = { iroshizuku: ["brand-contrast", "brand-ink"] }; // the default keeps Neha's chosen light brand green
 const HELP = `chartreuse theme --preset <${PRESETS.join("|")}> [--tone soft|bold] [--paper <${PAPERS.map((p) => p.name).join("|")}>] [--pattern <${PATTERNS.join("|")}>] [--out path]
-chartreuse theme --from "#hex,#hex" [--tone soft|bold] [--font "Google Font"] [--name brand] [--paper …] [--pattern …] [--out path]   (Pro)
+chartreuse theme --from "#hex,#hex" [--tone soft|bold] [--font "Google Font"] [--name brand] [--paper …] [--pattern …] [--out path]
 chartreuse theme --list`;
 
 function opts(argv) {
@@ -71,7 +71,6 @@ export async function theme(argv = []) {
     return write(str(raw.out) || join("chartreuse", "themes", `${name}.css`), css, { ...o, tone });
   }
   if (raw.from) {
-    if (!(await hasPro())) { console.error(`The brand-theme builder is part of Pro. Preview it free at ${SITE}/themes.\n${PRO_HELP}`); process.exitCode = 1; return; }
     const brand = String(raw.from).split(",").map((s) => s.trim()).filter(Boolean);
     const name = slug(str(raw.name) || "brand"), font = str(raw.font), tone = o.tone || "soft";
     const t = makeTheme({ brand, name, tone, fonts: font ? { body: font, display: str(raw["display-font"]) || font } : undefined });

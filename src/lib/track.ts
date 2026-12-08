@@ -90,21 +90,6 @@ export function trackSearch(q: string, hits: Hit[]) {
       matched_family: top?.family, top_chart_id: top?.id, top_tier: top?.tier, top_why: hits[0]?.why }); }, 1200);
 }
 
-// ---------- checkout: a random reference ties a Polar order to this visit's source (no person, no cookie)
-/** The Polar checkout link with reference_id and the visit's UTM source; also sends checkout.clicked with the same reference. */
-export function checkoutUrl(base: string, plan = "pro"): string {
-  const ref = (crypto.randomUUID?.() || String(Math.random()).slice(2)).replace(/-/g, "").slice(0, 16);
-  let url: URL; try { url = new URL(base); } catch { return base; }
-  url.searchParams.set("reference_id", `cr_${ref}`);
-  const src = landing?.utm_source || (landing?.referrer_kind === "ai_assistant" ? landing.ai_assistant : landing?.referrer_domain) || "direct";
-  if (!url.searchParams.has("utm_source")) url.searchParams.set("utm_source", String(src).slice(0, 60));
-  if (landing?.utm_medium && !url.searchParams.has("utm_medium")) url.searchParams.set("utm_medium", landing.utm_medium);
-  if (landing?.utm_campaign && !url.searchParams.has("utm_campaign")) url.searchParams.set("utm_campaign", landing.utm_campaign);
-  if (!url.searchParams.has("utm_content")) url.searchParams.set("utm_content", (landing?.referrer_kind || "direct").slice(0, 40));
-  track("checkout.clicked", { plan, price_usd: 49, checkout_ref: `cr_${ref}` });
-  return url.toString();
-}
-
 // ---------- chart frames: interactions read from the DOM, so ChartFrame needs no tracking code
 // Each kind is sent once per chart per page view (except plays), so a scrub or a hover storm is one event.
 const seen = new Set<string>();
@@ -121,7 +106,6 @@ if (enabled && typeof document !== "undefined") {
   document.addEventListener("click", (e) => {
     const t = e.target as Element | null; if (!t?.closest) return;
     const id = chartOf(t);
-    if (t.closest("a.cr-pro")) { track("pro.interest", { chart_id: id, surface: "pro_badge", page: location.pathname }); return; }
     if (!id) return;
     const btn = t.closest("button"), label = (btn?.getAttribute("aria-label") || btn?.textContent || "").trim();
     if (btn && /^▶ Play$/.test(label)) track("chart.played", { chart_id: id, page: location.pathname });

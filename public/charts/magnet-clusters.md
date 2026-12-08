@@ -3,7 +3,7 @@
 > Use magnet clusters to sort items into groups you can see: each item is a dot pulled to its group's magnet, and switching what a dot weighs re-sorts the story.
 
 - Data type: Shares of a total (`parts`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add magnet-clusters`, or registry item `/api/r/magnet-clusters.json`
+- Free (MIT): install with `npx chartreuse add magnet-clusters`, or registry item `/r/magnet-clusters.json`
 - Example: **Most countries are high-income, but three in four people live in middle-income ones** (Countries by World Bank income group; dot area is population, 2025)
 - How to read it: Each dot is one country, pulled to the magnet for its income group; switch to one dot per country to count countries instead of people.
 - Interactive: regroup

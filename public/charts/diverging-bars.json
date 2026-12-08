@@ -48,14 +48,10 @@
   "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "Brazil",
-      "text": "{label}: {value} a year"
-    },
-    {
       "type": "underline",
       "words": "twice as much",
-      "in": "title"
+      "in": "title",
+      "style": "underline"
     }
   ],
   "tags": [

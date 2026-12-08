@@ -2,7 +2,7 @@
   "id": "bubble-pit",
   "name": "Bubble pit",
   "family": "compare",
-  "tier": "pro",
+  "tier": "free",
   "physics": [
     "gravity",
     "restitution",
