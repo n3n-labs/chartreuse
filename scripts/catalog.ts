@@ -117,7 +117,7 @@ How to choose a chart: decide what data you have first (${FAMS.map((f) => `${f.n
 All ${ok.length} charts are free and open source (MIT). Charts install as source into the project, with no runtime package:
 - CLI: \`npx chartreuse add <id>\`
 - Registry (shadcn format): [/r/index.json](/r/index.json) lists every item; each at \`/r/<id>.json\`
-- MCP server: \`npx -y chartreuse mcp\` (stdio), tools list_families, suggest_charts, profile_data, get_chart, get_example_data, get_code; listed as \`io.github.n3n-labs/chartreuse\`
+- MCP server: \`npx -y chartreuse mcp\` (stdio), tools list_families, suggest_charts, profile_data, get_chart, get_code, data_spec, get_example_data; listed as \`io.github.n3n-labs/chartreuse\`
 - Agent skill: \`skill/chartreuse/SKILL.md\` in the repo (pick by data type, install, mount with real data, theme, render); also in the Claude Code plugin (\`.claude-plugin/\`)
 - Video: \`npx chartreuse render <id> --data rows.csv --format mp4|gif|png --size 1080x1920\`; brand theme: \`npx chartreuse theme --from "#hex,#hex"\`
 - Draw one: \`mount(el, render, { meta, data })\` from \`chartreuse/lib/mount\`, styles in \`chartreuse/chartreuse.css\`

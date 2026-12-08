@@ -1,7 +1,7 @@
 // Chartreuse MCP server (stdio): how agents find and use charts without scraping the site.
 //   npx -y chartreuse mcp                                 (the published package: reads the catalogue from CHARTREUSE_URL)
 //   node --experimental-strip-types mcp/server.ts        (in this repo: reads public/catalog.json; run `npm run catalog` first)
-// Tools: list_families, suggest_charts, profile_data, get_chart, get_example_data, get_code.
+// Tools: list_families, suggest_charts, profile_data, get_chart, get_code, data_spec, get_example_data.
 // Env: CHARTREUSE_URL (the site; default https://chartreuse.dev). Every chart is free and MIT.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
