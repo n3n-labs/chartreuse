@@ -24,6 +24,12 @@ export default defineConfig({
       // the site's fonts (index.html)
       head: [
         { tag: "link", attrs: { rel: "preconnect", href: "https://fonts.googleapis.com" } },
+        { tag: "link", attrs: { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: true } },
+        // share cards: the site's image (Starlight already sets twitter:card to summary_large_image)
+        { tag: "meta", attrs: { property: "og:image", content: `${SITE}/og.png` } },
+        { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
+        { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
+        { tag: "meta", attrs: { name: "twitter:image", content: `${SITE}/og.png` } },
         { tag: "link", attrs: { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist:wght@400..800&family=Geist+Mono:wght@400;500;600&family=Shantell+Sans:wght@400..700&display=swap" } },
       ],
       // the site's own top bar, footer, hero and light/dark choice in place of Starlight's

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { render, esc } from "../scripts/pages.ts";
+import { render, esc, clip, chartName } from "../scripts/pages.ts";
 
 const TPL = `<!doctype html><html><head><title>Chartreuse</title>\n    <meta name="description" content="x" />\n<script type="module" src="/assets/a.js"></script></head><body>\n    <div id="root"></div>\n  </body></html>`;
 const page = { path: "/for/time/", file: "for/time/index.html", title: "Animated charts for values over time · Chartreuse", description: "Lines & areas", body: `<main class="wrap static"><h1>Animated charts</h1></main>`, jsonld: [{ "@type": "Thing", name: "</script>" }] };
@@ -23,4 +23,26 @@ test("rendering twice replaces, never stacks", () => {
   assert.match(twice, /<title>Second<\/title>/);
   assert.ok(!twice.includes("Animated charts</h1>"));
   assert.equal(esc(`<a href="x">`), "&lt;a href=&quot;x&quot;&gt;");
+});
+
+test("every page carries a share image, a large Twitter card and indexable robots", () => {
+  const html = render(TPL, page, 200);
+  assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+\/og\.png" \/>/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image" \/>/);
+  assert.match(html, /<meta name="twitter:image" content="[^"]+\/og\.png" \/>/);
+  assert.match(html, /<meta name="robots" content="index, follow[^"]*" \/>/);
+});
+
+test("descriptions are cut at a whole word, near 155 characters", () => {
+  const long = "word ".repeat(80);
+  const c = clip(long);
+  assert.ok(c.length <= 155, `length ${c.length}`);
+  assert.ok(c.endsWith("…") && !c.endsWith(" …"));
+  assert.equal(clip("Short and whole."), "Short and whole.");
+});
+
+test("chart names read as search terms", () => {
+  assert.equal(chartName("Sankey"), "Sankey chart");
+  assert.equal(chartName("World choropleth map"), "World choropleth map");
+  assert.equal(chartName("Bar chart race"), "Bar chart race");
 });

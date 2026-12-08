@@ -28,6 +28,11 @@ const ld = (o: unknown) => `<script type="application/ld+json">${JSON.stringify(
 const famName = (id: string) => FAMILIES.find((f) => f.id === id)?.name ?? id;
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const ul = (xs: string[]) => `<ul>${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+// meta description: whole words, at most n characters (search results cut near 155)
+export const clip = (s: string, n = 155) => { const t = s.replace(/\s+/g, " ").trim(); if (t.length <= n) return t; const c = t.slice(0, n - 1); return c.slice(0, Math.max(c.lastIndexOf(" "), n * 0.6)).replace(/[\s,.;:(]+$/, "") + "…"; };
+// "Sankey" -> "Sankey chart"; names that already say what they are keep their name ("World choropleth map")
+export const chartName = (name: string) => /\b(chart|map|diagram|plot|graph|table|matrix|race|tree|cloud|stripes|gauge|calendar|timeline|grid|treemap|heatmap|histogram)s?$/i.test(name) ? name : `${name} chart`;
+const crumbs = (items: [string, string][]) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + path })) });
 const tierLabel = (_m: Meta) => "Free (MIT)"; // every chart is free and open source (Neha 2026-12-07)
 
 export type Page = { path: string; file: string; title: string; description: string; body: string; jsonld: unknown[]; type?: string; extraHead?: string };
@@ -54,7 +59,7 @@ export const dataTable = (m: Meta & { __data?: unknown }) => m.__data === undefi
 // ---------- pages
 function chartPage(m: Meta, all: Meta[]): Page {
   const fam = FAMILIES.find((f) => f.id === m.family)!, same = all.filter((c) => c.family === m.family && c.id !== m.id).slice(0, 12);
-  const desc = `${m.summary} ${tierLabel(m)}. Example: ${m.title}.`.slice(0, 300);
+  const cn = chartName(m.name), desc = clip(`${cn}: ${lower(m.summary)} Free, MIT, with code and real data.`);
   const body = `<main class="wrap static">
 <header class="page-h"><p style="font:500 13px var(--f-mono)"><a href="/for/${fam.id}/">${esc(fam.name)}</a> / ${esc(m.name)}</p><h1>${esc(m.name)}</h1><p>${esc(m.summary)}</p></header>
 <div class="two"><section class="cr-frame"><p class="cr-eyebrow">${esc(tierLabel(m))} · ${esc(fam.name)} · <span title="${esc(m.mobileNote ?? "")}">${m.mobile === "works" ? "Works on mobile" : m.mobile === "adapts" ? "Adapts to mobile" : "Not recommended for mobile"}</span></p><h2 class="cr-title">${esc(m.title)}</h2><p class="cr-sub">${esc(m.subtitle)}</p>
@@ -63,6 +68,7 @@ function chartPage(m: Meta, all: Meta[]): Page {
 ${dataTable(m)}</section>
 <aside class="side"><div class="getcode"><b>Get the code</b><p>Free and open source (MIT). Installs as source you own.</p><code>npx chartreuse add ${esc(m.id)}</code></div>
 <div><b>Use it when</b>${ul(m.useWhen)}</div><div><b>Avoid it when</b>${ul(m.avoidWhen)}</div>
+<div><h2 class="sec" style="font-size:inherit">How to make ${/^[aeiou]/i.test(cn) ? "an" : "a"} ${esc(cn)}</h2><p>Install it as source, then pass rows with the fields below. Works in plain JavaScript, React, Vue or Svelte.</p>${installBlock(m.id)}<p>As a video: <code>npx chartreuse render ${esc(m.id)} --data rows.csv --format mp4</code>.</p></div>
 <div><b>Fields</b><ul>${m.fields.map((f) => `<li><code>${esc(f.name)}</code> (${esc(f.type)}): ${esc(f.description)}</li>`).join("")}</ul></div>
 <div><b>Interactions</b>${ul(m.interactions)}</div>
 <div><a href="/charts/${m.id}.md">Markdown for agents</a> · <a href="/charts/${m.id}.json">full manifest</a> · <a href="/charts/${m.id}.data.json">example data</a></div>
@@ -70,8 +76,8 @@ ${dataTable(m)}</section>
   const code = { "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: `${m.name} chart (Chartreuse)`, description: m.summary, url: `${SITE}/charts/${m.id}`,
     programmingLanguage: "TypeScript", runtimePlatform: "Web browser", codeRepository: REPO, keywords: m.tags.join(", "), author: org,
     license: "https://opensource.org/licenses/MIT", isAccessibleForFree: true };
-  return { path: `/charts/${m.id}`, file: `charts/${m.id}.html`, title: `${m.name} chart: ${lower(m.summary.replace(/\.$/, ""))} · Chartreuse`.slice(0, 110), description: desc, body,
-    jsonld: [code], extraHead: `<link rel="alternate" type="text/markdown" href="/charts/${m.id}.md" />` };
+  return { path: `/charts/${m.id}`, file: `charts/${m.id}.html`, title: `${cn}: when to use it, example and code · Chartreuse`, description: desc, body,
+    jsonld: [code, crumbs([["Charts", "/charts"], [fam.name, `/for/${fam.id}/`], [cn, `/charts/${m.id}`]])], extraHead: `<link rel="alternate" type="text/markdown" href="/charts/${m.id}.md" />` };
 }
 
 function familyPage(f: (typeof FAMILIES)[number], all: Meta[]): Page {
@@ -91,7 +97,8 @@ function familyPage(f: (typeof FAMILIES)[number], all: Meta[]): Page {
   const list = { "@context": "https://schema.org", "@type": "CollectionPage", name: `Animated charts for ${label}`, description: f.blurb, url: `${SITE}/for/${f.id}/`,
     mainEntity: { "@type": "ItemList", numberOfItems: cs.length, itemListElement: cs.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.name, url: `${SITE}/charts/${m.id}` })) } };
   return { path: `/for/${f.id}/`, file: `for/${f.id}/index.html`, title: `Animated charts for ${label} · Chartreuse`,
-    description: `${cs.length} animated chart types for ${label}, all free (MIT). ${f.blurb} When to use each, with real data and the code.`, body, jsonld: [list] };
+    description: clip(`${cs.length} animated chart types for ${label}, all free (MIT). ${f.blurb} When to use each, with real data and the code.`), body,
+    jsonld: [list, crumbs([["Charts", "/charts"], [f.name, `/for/${f.id}/`]])] };
 }
 
 function homePage(all: Meta[]): Page {
@@ -166,6 +173,15 @@ function comparePage(all: Meta[]): Page {
     jsonld: [{ "@context": "https://schema.org", "@type": "Article", headline: "Chartreuse compared with Recharts, Chart.js, D3, Flourish and Datawrapper", url: `${SITE}/compare/`, author: org, dateModified: new Date().toISOString().slice(0, 10) }] };
 }
 
+function studioPage(all: Meta[]): Page {
+  const body = `<main class="wrap static"><header class="page-h"><h1>Studio</h1><p>Set the type, size and motion of a chart before you record it, then render it on your machine.</p></header>
+<section class="side" style="padding-block:24px 48px"><p>Pick any of the ${all.length} charts, choose a theme, a sound set, a video size (vertical 1080 by 1920, square or landscape) and the motion speed, then copy the <code>npx chartreuse render</code> command that records it to MP4 or PNG.</p>
+<p>See <a href="/guides/animated-charts-for-video/">animated charts for video</a> for how to pick and pace a chart for a post or reel.</p></section></main>`;
+  return { path: "/studio", file: "studio.html", title: "Studio: theme a chart and record it to MP4 · Chartreuse",
+    description: clip("Set a chart's theme, sound, video size and motion, then render it to MP4 or PNG on your own machine with one command. Free and open source."), body,
+    jsonld: [{ "@context": "https://schema.org", "@type": "WebApplication", name: "Chartreuse Studio", url: `${SITE}/studio`, applicationCategory: "DesignApplication", operatingSystem: "Any", isAccessibleForFree: true }] };
+}
+
 // ---------- write
 const HEAD_RE = /<!--seo-->[\s\S]*?<!--\/seo-->|<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*>/;
 export function render(tpl: string, p: Page, total: number) {
@@ -175,7 +191,9 @@ export function render(tpl: string, p: Page, total: number) {
     <link rel="canonical" href="${esc(url)}" />
     <meta property="og:type" content="${p.type ?? "website"}" /><meta property="og:site_name" content="Chartreuse" />
     <meta property="og:title" content="${esc(p.title)}" /><meta property="og:description" content="${esc(p.description)}" /><meta property="og:url" content="${esc(url)}" />
-    <meta name="twitter:card" content="summary" />${p.extraHead ?? ""}
+    <meta property="og:image" content="${SITE}/og.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Chartreuse: chart types with motion and sound, for people and AI agents" />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="${esc(p.title)}" /><meta name="twitter:description" content="${esc(p.description)}" /><meta name="twitter:image" content="${SITE}/og.png" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />${p.extraHead ?? ""}
     ${p.jsonld.map(ld).join("\n    ")}<!--/seo-->`;
   if (!HEAD_RE.test(tpl)) throw new Error("dist/index.html has no <title> + description to replace");
   return tpl.replace(HEAD_RE, () => head).replace(/<div id="root">[\s\S]*?<\/div>(?=\s*<\/body>|\s*<script)|<div id="root"><!--static-->[\s\S]*?<!--\/static--><\/div>/,
@@ -187,7 +205,7 @@ function main() {
   if (!existsSync(tplPath)) { console.error("pages: run `vite build` first (no dist/index.html)"); process.exit(1); }
   const tpl = readFileSync(tplPath, "utf8");
   const all = (loadAll().out as Meta[]).sort((a, b) => a.name.localeCompare(b.name));
-  const pages: Page[] = [homePage(all), chartsPage(all), guidePage(all), comparePage(all), ...FAMILIES.map((f) => familyPage(f, all)), ...all.map((m) => chartPage(m, all))];
+  const pages: Page[] = [homePage(all), chartsPage(all), studioPage(all), guidePage(all), comparePage(all), ...FAMILIES.map((f) => familyPage(f, all)), ...all.map((m) => chartPage(m, all))];
   for (const p of pages) { const f = join(DIST, p.file); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, render(tpl, p, all.length)); }
   const today = new Date().toISOString().slice(0, 10);
   writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${esc(SITE + p.path)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n  <url><loc>${SITE}/llms.txt</loc></url>\n</urlset>\n`);

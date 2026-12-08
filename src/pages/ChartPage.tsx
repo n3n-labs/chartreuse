@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { NoIndex } from "../lib/seo";
 import { sound } from "../lib/sound";
 import { CHARTS, byId } from "../lib/registry";
 import { FAMILIES } from "../lib/types";
@@ -9,7 +10,7 @@ import { track, chartProps } from "../lib/track";
 export function ChartPage() {
   const { id = "" } = useParams(); const m = byId.get(id); const [copied, setCopied] = useState(false);
   useEffect(() => { if (m) track("chart.viewed", chartProps(m)); else track("chart.not_found", { chart_id: id }); }, [id]);
-  if (!m) return <main className="wrap page-h"><h1>No chart called "{id}"</h1><p><Link to="/charts">See all charts</Link></p></main>;
+  if (!m) return <main className="wrap page-h"><NoIndex /><h1>No chart called "{id}"</h1><p><Link to="/charts">See all charts</Link></p></main>;
   const fam = FAMILIES.find((f) => f.id === m.family)!, same = CHARTS.filter((c) => c.family === m.family && c.id !== m.id).slice(0, 12);
   const spec = { chart: m.id, data: `/charts/${m.id}.data.json`, title: m.title, subtitle: m.subtitle, fields: m.fields.map((f) => f.name) };
   return (
