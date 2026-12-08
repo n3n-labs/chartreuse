@@ -2,7 +2,7 @@
   "id": "gravity-sort",
   "name": "Gravity sort",
   "family": "compare",
-  "tier": "pro",
+  "tier": "free",
   "physics": [
     "gravity",
     "size"

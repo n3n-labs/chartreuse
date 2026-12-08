@@ -1,4 +1,4 @@
-# The site is static: Cloudflare serves dist/ with no Worker code. Pro code lives in a private GitHub repo, not here.
+# The site is static: Cloudflare serves dist/ with no Worker code.
 # Not deployed yet. Launch steps: docs/launch.md.
 name = "chartreuse"
 compatibility_date = "2026-11-01"

@@ -39,11 +39,6 @@
   "sound": "A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "Brazil",
-      "text": "{label}: {value}"
-    },
-    {
       "type": "underline",
       "words": "Five G20 countries",
       "in": "title"

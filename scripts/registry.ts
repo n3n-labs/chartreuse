@@ -1,18 +1,16 @@
 // Build the code registry: every chart as an installable item, in shadcn's registry-item format, so both
 // `npx chartreuse add <id>` and `npx shadcn add <url>` can install it.
-//   public/r/index.json     every item: name, tier, data type, title (free and Pro; Pro items list but carry no code)
+//   public/r/index.json     every item: name, data type, title, url
 //   public/r/core.json      the runtime every chart needs (lib/*, mount, chartreuse.css), MIT
-//   public/r/<id>.json      free charts, MIT
-//   dist-pro/r/<id>.json    Pro charts: never in public/; committed to the private repo buyers get access to (CHARTREUSE_PRO_REPO)
-// The base address in registryDependencies comes from CHARTREUSE_SITE (set it to the real domain when building for launch).
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from "node:fs";
+//   public/r/<id>.json      every chart, MIT (all open source since 2026-12-07)
+// The base address in registryDependencies is the public site (cli/site.mjs); CHARTREUSE_SITE overrides it, e.g. for a local test.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { PRO_ON_SALE, PRO_NOT_RELEASED } from "../cli/offer.mjs"; // free first: no price or Buy wording until CHARTREUSE_PRO_SALE=1
+import { siteFrom } from "../cli/site.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname, SRC = join(ROOT, "src");
-const SITE = (process.env.CHARTREUSE_SITE || "http://127.0.0.1:5274").replace(/\/$/, "");
-const PRO_REPO = process.env.CHARTREUSE_PRO_REPO || "n3n-labs/chartreuse-pro";
-const PUB = join(ROOT, "public", "r"), PRO = join(ROOT, "dist-pro", "r");
+const SITE = siteFrom(process.env.CHARTREUSE_SITE); // the public site unless CHARTREUSE_SITE says otherwise (cli/site.mjs)
+const PUB = join(ROOT, "public", "r");
 const SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const PKG = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 const ver = (name: string) => PKG.dependencies?.[name] ?? PKG.devDependencies?.[name] ?? "latest"; // the site's deps are dev-only: the npm package ships none
@@ -46,9 +44,9 @@ const core = { $schema: SCHEMA, name: "core", type: "registry:lib", title: "Char
     ...readdirSync(join(SRC, "themes")).filter((f) => f.endsWith(".css")).sort().map((f) => file(`chartreuse/themes/${f}`, readFileSync(join(SRC, "themes", f), "utf8")))], // ready-made themes (scripts/themes.ts)
   meta: { tier: "free", license: "MIT" } };
 
-mkdirSync(PUB, { recursive: true }); mkdirSync(PRO, { recursive: true });
+mkdirSync(PUB, { recursive: true });
 writeFileSync(join(PUB, "core.json"), JSON.stringify(core, null, 2));
-const index: unknown[] = []; let free = 0, pro = 0;
+const index: unknown[] = []; let n = 0;
 for (const fam of readdirSync(join(SRC, "charts")).sort()) for (const id of readdirSync(join(SRC, "charts", fam)).sort()) {
   const dir = join(SRC, "charts", fam, id); if (!existsSync(join(dir, "index.ts"))) continue;
   const meta = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
@@ -60,13 +58,9 @@ for (const fam of readdirSync(join(SRC, "charts")).sort()) for (const id of read
     files: [file(`chartreuse/charts/${id}/index.ts`, code), file(`chartreuse/charts/${id}/meta.json`, readFileSync(join(dir, "meta.json"), "utf8")),
       file(`chartreuse/charts/${id}/data.json`, readFileSync(join(dir, "data.json"), "utf8"))],
     meta: { tier: meta.tier, family: meta.family, license: "MIT", data: meta.source } };
-  writeFileSync(join(meta.tier === "pro" ? PRO : PUB, `${id}.json`), JSON.stringify(item, null, 2));
-  if (meta.tier === "pro") rmSync(join(PUB, `${id}.json`), { force: true }); // a chart moved to Pro leaves no copy in public/ (72 did, and shipped in a deploy)
-  meta.tier === "pro" ? pro++ : free++;
-  index.push({ name: id, title: meta.name, tier: meta.tier, family: meta.family, description: meta.summary,
-    url: meta.tier === "pro" ? `https://api.github.com/repos/${PRO_REPO}/contents/r/${id}.json` : `${SITE}/r/${id}.json` });
+  writeFileSync(join(PUB, `${id}.json`), JSON.stringify(item, null, 2)); n++;
+  index.push({ name: id, title: meta.name, tier: meta.tier, family: meta.family, description: meta.summary, url: `${SITE}/r/${id}.json` });
 }
 writeFileSync(join(PUB, "index.json"), JSON.stringify({ name: "chartreuse", homepage: SITE, core: `${SITE}/r/core.json`,
-  pro: PRO_ON_SALE ? `Pro items live in the private repo ${PRO_REPO}; buying Pro ($49 once, ${SITE}/pricing) gives your GitHub account access. Fetch the url with a GitHub token and 'Accept: application/vnd.github.raw+json'.`
-    : `${PRO_NOT_RELEASED}: Pro items are listed, but their code is not available. Every chart is live to try at ${SITE}/charts; use a free item of the same family.`, items: index }, null, 2));
-console.log(`registry: ${free} free in public/r, ${pro} Pro in dist-pro/r, core ${(JSON.stringify(core).length / 1024).toFixed(0)} KB · base ${SITE}`);
+  license: "MIT", items: index }, null, 2));
+console.log(`registry: ${n} charts in public/r, core ${(JSON.stringify(core).length / 1024).toFixed(0)} KB · base ${SITE}`);

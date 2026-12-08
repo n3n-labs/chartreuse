@@ -3,7 +3,7 @@
 > Use a fan chart to show a forecast whose uncertainty widens with time: a central line inside nested bands.
 
 - Data type: Many values of one measure (`spread`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add fan-chart`, or registry item `/api/r/fan-chart.json`
+- Free (MIT): install with `npx chartreuse add fan-chart`, or registry item `/r/fan-chart.json`
 - Example: **By 2100 the world will most likely hold between 9 and 11.4 billion people** (World population, billions: UN estimates 1950–2023 and the probabilistic projection to 2100)
 - How to read it: The solid line is what happened; the dashed line is the UN's central projection, the darker band holds 80% of likely futures and the lighter one 95%.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)

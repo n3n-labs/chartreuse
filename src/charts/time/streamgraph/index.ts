@@ -34,7 +34,7 @@ const render: ChartRender = (ctx) => {
     return { label: `${name(k)}, ${r.year}`, value: f(v), note: `${((v / tot) * 100).toFixed(0)} of every 100 in a total of ${f(tot)}` }; };
   let last = "";
   streams.style("cursor", "pointer")
-    .on("pointermove", (e: PointerEvent, s) => { const r = yearAt(e), info = read(r, s.key); ctx.tip.show(`${info.label}<br><b>${info.value}</b><br>${info.note}`, e); ctx.detail(info);
+    .on("pointermove", (e: PointerEvent, s) => { const r = yearAt(e), info = read(r, s.key); ctx.tip.say(info.label, info.value, info.note, e); ctx.detail(info);
       cursor.attr("x1", x(r.year)).attr("x2", x(r.year)).style("opacity", 0.4); const id = s.key + r.year; if (id !== last) { last = id; ctx.sound.pop(KEYS.indexOf(s.key as any)); } })
     .on("pointerenter", function () { streams.style("opacity", 0.35); d3.select(this).style("opacity", 1); })
     .on("pointerleave", () => { streams.style("opacity", 0.92); cursor.style("opacity", 0); ctx.tip.hide(); last = ""; });

@@ -2,7 +2,7 @@
   "id": "coin-stack",
   "name": "Coin stack",
   "family": "compare",
-  "tier": "pro",
+  "tier": "free",
   "physics": ["gravity"],
   "summary": "Use coin stacks to show money per item as piles of coins, so the gap between rich and poor reads as a tower beside a sliver.",
   "title": "Output per person in Switzerland is about 94 times Nigeria's",

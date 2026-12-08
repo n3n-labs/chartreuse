@@ -3,7 +3,7 @@
 > Use coin stacks to show money per item as piles of coins, so the gap between rich and poor reads as a tower beside a sliver.
 
 - Data type: Values per item (`compare`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add coin-stack`, or registry item `/api/r/coin-stack.json`
+- Free (MIT): install with `npx chartreuse add coin-stack`, or registry item `/r/coin-stack.json`
 - Example: **Output per person in Switzerland is about 94 times Nigeria's** (GDP per person, current US dollars, 2025; each coin is $5,000)
 - How to read it: Each stack is one country's GDP per person in $5,000 coins; the top coin is cut to the remainder.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)

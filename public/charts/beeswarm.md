@@ -3,7 +3,7 @@
 > Use a beeswarm to show every item of a distribution as its own dot along one value axis, packed so none overlap.
 
 - Data type: Many values of one measure (`spread`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add beeswarm`, or registry item `/api/r/beeswarm.json`
+- Free (MIT): install with `npx chartreuse add beeswarm`, or registry item `/r/beeswarm.json`
 - Example: **A person in Qatar emits about 800 times the CO₂ of one in DR Congo** (CO₂ from fossil fuels and industry per person, tonnes, 2023; one dot per country, log scale)
 - How to read it: Each dot is a country placed at its emissions per person; dots stack up where many countries share a level.
 - Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 16:9 (best 9:16)

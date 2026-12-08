@@ -55,7 +55,6 @@ test("flags: files become 'file', values never include paths", () => {
 
 test("error classes never carry the message", () => {
   assert.equal(errorClass(new Error("No data file at /Users/x/rows.csv")), "missing_file");
-  assert.equal(errorClass(new Error('"bar-race" is a Pro chart. This is part of Chartreuse Pro')), "pro_required");
   assert.equal(errorClass(new Error("fetch failed")), "network");
   assert.equal(errorClass(new Error("something odd at /Users/x")), "unknown");
 });

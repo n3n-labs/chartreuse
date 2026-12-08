@@ -2,7 +2,7 @@
   "id": "weather-map",
   "name": "Weather map",
   "family": "maps",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a weather map to show a value that varies over places as a pressure field: isobars join equal values, and H and L mark the regional highs and lows.",
   "title": "A high of happiness sits over Finland, and the deepest low over Afghanistan",
   "subtitle": "Life satisfaction, average answer on a 0–10 ladder, 2025",
@@ -64,11 +64,6 @@
   "motion": "The isobars trace themselves across the map like a forecast being drawn, then the highs and lows drop into place.",
   "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
-    {
-      "type": "callout",
-      "at": "Afghanistan",
-      "text": "{label}: {value}, the deepest low"
-    },
     {
       "type": "underline",
       "words": "Finland",

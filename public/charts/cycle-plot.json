@@ -2,7 +2,7 @@
   "id": "cycle-plot",
   "name": "Cycle plot",
   "family": "time",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a cycle plot to separate a seasonal pattern from the long trend: one small line per month (or weekday) across the years, side by side.",
   "title": "September's Arctic sea ice has shrunk the most, by about a third since 1979",
   "subtitle": "Arctic sea ice extent by month, million km², 1979 to 2025",

@@ -2,7 +2,7 @@
   "id": "scale-journey",
   "name": "Scale journey",
   "family": "scale",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a scale journey to compare values across many orders of magnitude: the stops sit on a log line, and a slider zooms a plain linear view from one stop to the next.",
   "title": "The world's 8.1 billion people would fill about 844,000 Tuvalus",
   "subtitle": "Population of eight places, from Tuvalu to the whole world, 2024",
@@ -55,14 +55,10 @@
   "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
-      "type": "callout",
-      "at": "Tuvalu",
-      "text": "{label}: {value}"
-    },
-    {
       "type": "underline",
       "words": "844,000 Tuvalus",
-      "in": "title"
+      "in": "title",
+      "ink": 0
     }
   ],
   "tags": [

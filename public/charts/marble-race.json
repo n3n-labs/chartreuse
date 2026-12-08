@@ -2,7 +2,7 @@
   "id": "marble-race",
   "name": "Marble race",
   "family": "compare",
-  "tier": "pro",
+  "tier": "free",
   "physics": [
     "gravity",
     "size"

@@ -2,7 +2,7 @@
   "id": "brush-zoom",
   "name": "Drag to zoom",
   "family": "time",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use drag to zoom when a long, dense series hides detail: a small context strip shows everything, and the window you drag sets the main view.",
   "title": "Arctic sea ice melts and refreezes every year, and hit its lowest point in September 2012",
   "subtitle": "Daily Arctic sea ice extent, million km², October 1978 to November 2026 (every other day)",

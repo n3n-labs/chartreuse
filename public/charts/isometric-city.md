@@ -3,7 +3,7 @@
 > Use an isometric city to make a set of totals feel like a skyline: each item is a tower whose height is its value.
 
 - Data type: Values per item (`compare`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add isometric-city`, or registry item `/api/r/isometric-city.json`
+- Free (MIT): install with `npx chartreuse add isometric-city`, or registry item `/r/isometric-city.json`
 - Example: **China's tower of CO₂ stands taller than the next three emitters' put together** (Annual carbon dioxide emissions from fossil fuels and industry, the 16 largest emitters, 2025, tonnes)
 - How to read it: Each tower is a country; its height is the CO₂ it emitted in 2025, with a floor line for every 250 million tonnes.
 - Phone: Not recommended for mobile (3 labels overlap on a phone) · Video formats: 16:9 (best 16:9)

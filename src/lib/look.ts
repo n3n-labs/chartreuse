@@ -121,7 +121,7 @@ export type Look = {
     citation: boolean;         // only your own data can drop its credit; the example's source always stays
     legend: boolean;           // legends drawn with kit.legend (class cr-legend)
     detail: boolean;           // the detail strip under a chart on a web page (videos never show it)
-    watermark: boolean;        // Studio preview of the "Made with Chartreuse" mark (renders: free charts have it, Pro are clean)
+    watermark: boolean;        // Studio preview of the "Made with Chartreuse" mark (renders carry it unless this is off or --no-mark)
   };
   motion: { speed: number | null; faster: Faster; sound: boolean; soundTheme: SoundTheme; soundLevel: SoundLevel; soundVolume: number };
   annotations: boolean;        // underline, highlighter, badge, arrows, notes (the eyebrow has its own switch)

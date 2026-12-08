@@ -2,7 +2,7 @@
   "id": "contour-lines",
   "name": "Contour lines",
   "family": "time",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use contour lines (stacked ridgelines) to show the same yearly shape repeated many times, like a record sleeve, so both the cycle and its drift show at once.",
   "title": "Each year Earth breathes CO₂ in and out, and each breath starts higher",
   "subtitle": "Monthly mean CO₂ at Mauna Loa, Hawaii, parts per million, 1959–2025; one line per year",
@@ -40,11 +40,6 @@
   "motion": "The ridges rise into place one year at a time from 1959, like the record building up.",
   "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
-    {
-      "type": "callout",
-      "at": "2025",
-      "text": "{label}: {value}"
-    },
     {
       "type": "underline",
       "words": "starts higher",

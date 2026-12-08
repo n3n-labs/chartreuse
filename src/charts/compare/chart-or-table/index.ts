@@ -1,6 +1,7 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
 import { bind, dur, num, fillRow, clip } from "../../../lib/kit";
+import { esc } from "../../../lib/table";
 
 type Row = { code: string; country: string; total: number } & Record<string, number>;
 const OLD = ["gold", "silver", "bronze"], OTHER = " other"; // the example's series keep their order (and colours); a buyer's own number keys follow
@@ -43,11 +44,11 @@ const render: ChartRender = (ctx) => {
   // table
   const tb = document.createElement("div"); tb.style.cssText = "display:none;overflow-x:auto;transition:opacity .3s";
   const table = document.createElement("table"); table.style.cssText = "width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums";
-  table.innerHTML = `<caption style="text-align:left;color:var(--muted);font-size:12px;padding-bottom:6px">Top ${d.length}${f.word ? `, ${f.word}` : ""}</caption><thead><tr>${["#", H0.item ?? "Name", ...KINDS.map(name), "Total"].map((h, i) => `<th scope="col" style="text-align:${i > 1 ? "right" : "left"};padding:6px 8px;border-bottom:1.5px solid var(--line);font-weight:600;color:var(--fg-2)">${i >= 2 && i < 2 + KINDS.length ? `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${ink(i - 2)};margin-right:5px"></span>` : ""}${h}</th>`).join("")}</tr></thead><tbody></tbody>`;
+  table.innerHTML = `<caption style="text-align:left;color:var(--muted);font-size:12px;padding-bottom:6px">Top ${d.length}${f.word ? `, ${esc(f.word)}` : ""}</caption><thead><tr>${["#", H0.item ?? "Name", ...KINDS.map(name), "Total"].map((h, i) => `<th scope="col" style="text-align:${i > 1 ? "right" : "left"};padding:6px 8px;border-bottom:1.5px solid var(--line);font-weight:600;color:var(--fg-2)">${i >= 2 && i < 2 + KINDS.length ? `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${ink(i - 2)};margin-right:5px"></span>` : ""}${esc(h)}</th>`).join("")}</tr></thead><tbody></tbody>`;
   tb.appendChild(table); ctx.el.appendChild(tb);
   const body = table.querySelector("tbody")!;
   const fill = () => { body.innerHTML = ""; order.forEach((r, i) => { const tr = document.createElement("tr"); tr.style.cssText = "border-bottom:1px solid var(--grid);cursor:pointer";
-    tr.innerHTML = `<td style="padding:5px 8px;color:var(--muted)">${i + 1}</td><th scope="row" style="text-align:left;padding:5px 8px;font-weight:500">${r.country}</th>${KINDS.map((k) => r[k]).map((v) => `<td style="text-align:right;padding:5px 8px;font-family:var(--f-mono)">${f.short(v)}</td>`).join("")}<td style="text-align:right;padding:5px 8px;font-family:var(--f-mono);font-weight:700">${f.short(r.total)}</td>`;
+    tr.innerHTML = `<td style="padding:5px 8px;color:var(--muted)">${i + 1}</td><th scope="row" style="text-align:left;padding:5px 8px;font-weight:500">${esc(r.country)}</th>${KINDS.map((k) => r[k]).map((v) => `<td style="text-align:right;padding:5px 8px;font-family:var(--f-mono)">${f.short(v)}</td>`).join("")}<td style="text-align:right;padding:5px 8px;font-family:var(--f-mono);font-weight:700">${f.short(r.total)}</td>`;
     const show = () => { ctx.detail({ label: r.country, value: all(r), note: `${f(r.total)} in all` }); ctx.sound.pop(i % 8); };
     tr.addEventListener("pointerenter", () => { tr.style.background = "var(--hl)"; show(); }); tr.addEventListener("pointerleave", () => (tr.style.background = "")); tr.addEventListener("click", show);
     body.appendChild(tr); }); };

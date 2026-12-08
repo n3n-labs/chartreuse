@@ -37,7 +37,7 @@ const render: ChartRender = (ctx) => {
     // hover a layer: read its value in the year under the pointer
     all.style("cursor", "pointer")
       .on("pointermove", (e: PointerEvent, s: any) => { const r = yearAt(e), v = r[s.key as keyof Row] as number, tot = KEYS.reduce((a, k) => a + (r[k] as number), 0);
-        ctx.tip.show(`${name(s.key)}, ${r.year}<br><b>${f(v)}</b><br>${share(v, tot)}`, e);
+        ctx.tip.say(`${name(s.key)}, ${r.year}`, f(v), share(v, tot), e);
         ctx.detail({ label: `${name(s.key)}, ${r.year}`, value: f(v), note: share(v, tot) });
         if (r.year !== lastYear) { lastYear = r.year; ctx.sound.pop(KEYS.indexOf(s.key)); } })
       .on("pointerenter", function () { all.style("opacity", 0.45); d3.select(this).style("opacity", 1); })

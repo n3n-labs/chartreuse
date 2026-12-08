@@ -1,12 +1,12 @@
 // App UI must look the same in every theme (docs/ui-vs-theme.md): shoots /charts, a chart page, /studio/area (on its Theme page) and
-// /pricing in all 8 themes (Soft, dark, 1280) and compares computed styles of the chrome; then checks every page fits a
+// /privacy in all 8 themes (Soft, dark, 1280) and compares computed styles of the chrome; then checks every page fits a
 // 390px phone, and text contrast on each theme's paper.   CR_URL=http://127.0.0.1:5291 node qa/ui-consistency.mjs
 import { chromium } from "playwright-core";
 import { mkdirSync, writeFileSync } from "node:fs";
 const BASE = process.env.CR_URL || "http://127.0.0.1:5274", OUT = new URL("./shots/ui/", import.meta.url).pathname;
 const EXE = process.env.CR_CHROME || `${process.env.HOME}/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell`;
 const THEMES = ["iroshizuku", "ink", "newsprint", "mono", "neon", "nebula", "sorbet", "blueprint"];
-const PAGES = { charts: "/charts", chart: "/charts/archipelago", studio: "/studio/area", themes: "/themes", pricing: "/pricing" }; // /themes redirects to the Studio's Theme page (preset cards, builder)
+const PAGES = { charts: "/charts", chart: "/charts/archipelago", studio: "/studio/area", themes: "/themes", privacy: "/privacy" }; // /themes redirects to the Studio's Theme page (preset cards, builder)
 // app chrome only: each probe is [selector, css properties]
 const PROBES = {
   "body": ["body", ["fontFamily"]],
@@ -62,7 +62,7 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
 const low = [];
 for (const theme of THEMES) for (const mode of ["dark", "light"]) {
   const ctx = await browser.newContext({ colorScheme: mode }); await ctx.addInitScript(([t, m]) => { localStorage.setItem("cr.preset", t); localStorage.setItem("cr.tone", "soft"); localStorage.setItem("cr.theme", m); }, [theme, mode]);
-  const page = await ctx.newPage(); await page.goto(BASE + "/pricing", { waitUntil: "networkidle" });
+  const page = await ctx.newPage(); await page.goto(BASE + "/privacy", { waitUntil: "networkidle" });
   const c = await page.evaluate(() => { const d = document.createElement("i"); document.body.append(d); const get = (v) => { d.style.color = `var(${v})`; return getComputedStyle(d).color; };
     return Object.fromEntries(["--paper", "--surface", "--fg", "--fg-2", "--muted", "--brand", "--brand-ink"].map((v) => [v, get(v)])); });
   const checks = { "fg/paper": ratio(c["--fg"], c["--paper"]), "fg-2/surface": ratio(c["--fg-2"], c["--surface"]), "muted/surface": ratio(c["--muted"], c["--surface"]), "brand-ink/brand": ratio(c["--brand-ink"], c["--brand"]), "brand/paper": ratio(c["--brand"], c["--paper"]) };

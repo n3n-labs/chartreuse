@@ -3,7 +3,7 @@
 > Use a Voronoi treemap to show nested shares as organic cells inside a circle: each cell's area is its value, grouped by colour.
 
 - Data type: Shares of a total (`parts`)
-- Pro ($49 once; the code comes from the private repo buyers get access to): install with `npx chartreuse add voronoi-treemap`, or registry item `/api/r/voronoi-treemap.json`
+- Free (MIT): install with `npx chartreuse add voronoi-treemap`, or registry item `/r/voronoi-treemap.json`
 - Example: **Wheat and rice give the world twice the calories of all animal foods** (Calories available per person per day, world, by food, 2024)
 - How to read it: The circle is a day's food for an average person; each cell's area is one food's calories, inside thick borders for its food group.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)

@@ -1,8 +1,7 @@
-# Daily: npm downloads, GitHub stars/traffic, Pro repo invites and Polar orders into PostHog (scripts/metrics-sync.mjs).
+# Daily: npm downloads and the public repo's GitHub stars/traffic into PostHog (scripts/metrics-sync.mjs).
 # Secrets (Settings > Secrets and variables > Actions); any that is missing is skipped with a log line:
 #   POSTHOG_KEY       PostHog project API key (phc_...)
-#   METRICS_GH_TOKEN  fine-grained token: chartreuse (Administration: read for traffic) and chartreuse-pro (Administration: read)
-#   POLAR_TOKEN       Polar organization access token with orders:read
+#   METRICS_GH_TOKEN  fine-grained token on n3n-labs/chartreuse (Administration: read, for traffic)
 # Variables (optional): POSTHOG_HOST (default https://us.i.posthog.com)
 name: metrics
 on:
@@ -25,4 +24,3 @@ jobs:
           POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
           POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
           GITHUB_TOKEN: ${{ secrets.METRICS_GH_TOKEN }}
-          POLAR_TOKEN: ${{ secrets.POLAR_TOKEN }}

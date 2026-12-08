@@ -2,7 +2,7 @@
 //   npx -y chartreuse mcp                                 (the published package: reads the catalogue from CHARTREUSE_URL)
 //   node --experimental-strip-types mcp/server.ts        (in this repo: reads public/catalog.json; run `npm run catalog` first)
 // Tools: list_families, suggest_charts, profile_data, get_chart, get_example_data, get_code.
-// Env: CHARTREUSE_URL (the site), GITHUB_TOKEN (a GitHub login with access to the Pro repo, for Pro charts' code).
+// Env: CHARTREUSE_URL (the site; default https://chartreuse.dev). Every chart is free and MIT.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -11,22 +11,20 @@ import type { ChartMeta } from "../src/lib/types.ts";
 import { profile } from "./profile.ts";
 import { SITE, catalog, manifest, chartMarkdown, exampleData, registryItem } from "./source.ts";
 import { instrumentMcp } from "../cli/telemetry.mjs"; // anonymous tool-call counts; off with CHARTREUSE_TELEMETRY=0
-import { PRO_ON_SALE, PRO_NOT_RELEASED } from "../cli/offer.mjs"; // free first: no price or Buy wording until CHARTREUSE_PRO_SALE=1
 
 const text = (o: unknown) => ({ content: [{ type: "text" as const, text: typeof o === "string" ? o : JSON.stringify(o, null, 2) }] });
 const allManifests = async (): Promise<ChartMeta[]> => (await catalog()).charts as ChartMeta[]; // catalog rows carry every field search reads
 
 const server = new McpServer({ name: "chartreuse", version: "0.1.0" }, {
-  instructions: "Chartreuse is a chart library with motion and sound. To pick a chart: call suggest_charts with what the reader should take away (and a data sample if you have one), read the top results' use/avoid lists with get_chart, then install it (`npx chartreuse add <id>`) or fetch its source with get_code. Prefer free charts unless the user has Pro. Never invent data for a real chart; example data is for showing the form only.",
+  instructions: "Chartreuse is a chart library with motion and sound. To pick a chart: call suggest_charts with what the reader should take away (and a data sample if you have one), read the top results' use/avoid lists with get_chart, then install it (`npx chartreuse add <id>`) or fetch its source with get_code. Never invent data for a real chart; example data is for showing the form only.",
 });
 instrumentMcp(server); // every tool below reports mcp.tool_called (tool, chart id, success, duration; never the need text or data)
 
 server.tool("list_families", "The data types Chartreuse groups its charts by, with how many charts each has.", {}, async () => {
-  const c = await catalog(); return text(Object.entries(c.families).map(([id, name]) => ({ id, name, charts: c.charts.filter((x: any) => x.family === id).length,
-    free: c.charts.filter((x: any) => x.family === id && x.tier === "free").length })));
+  const c = await catalog(); return text(Object.entries(c.families).map(([id, name]) => ({ id, name, charts: c.charts.filter((x: any) => x.family === id).length })));
 });
 
-server.tool("suggest_charts", "Rank charts for what you want to show, in plain words, optionally with a sample of your data (CSV or JSON rows). Returns the best fits with why, tier (free or Pro), mobile (works | adapts | desktop: whether it reads on a phone), ratios and best_ratio (the video formats it passes at), and the data profile.",
+server.tool("suggest_charts", "Rank charts for what you want to show, in plain words, optionally with a sample of your data (CSV or JSON rows). Returns the best fits with why, mobile (works | adapts | desktop: whether it reads on a phone), ratios and best_ratio (the video formats it passes at), and the data profile.",
   { need: z.string().describe("what the reader should see or take away, e.g. 'how each region's life expectancy changed between two years'"),
     data_sample: z.string().optional().describe("a few rows of your data as CSV or a JSON array"), limit: z.number().int().min(1).max(20).optional(),
     verbose: z.boolean().optional().describe("include use/avoid lists and fields (default: compact id, name, why, summary)"),
@@ -38,9 +36,9 @@ server.tool("suggest_charts", "Rank charts for what you want to show, in plain w
     if (mobile_only) hits = hits.filter((h) => h.meta.mobile === "works" || h.meta.mobile === "adapts");
     if (ratio) hits = hits.filter((h) => h.meta.ratios?.includes(ratio));
     const top = hits.slice(0, limit);
-    if (!verbose) return text({ ...(prof ? { profile_families: prof.families } : {}), suggestions: top.map((h) => ({ id: h.meta.id, name: h.meta.name, why: h.why, summary: h.meta.summary, tier: h.meta.tier, mobile_ok: h.meta.mobile === "works" || h.meta.mobile === "adapts", mobile: h.meta.mobile, ratios: h.meta.ratios, best_ratio: h.meta.bestRatio,
+    if (!verbose) return text({ ...(prof ? { profile_families: prof.families } : {}), suggestions: top.map((h) => ({ id: h.meta.id, name: h.meta.name, why: h.why, summary: h.meta.summary, mobile_ok: h.meta.mobile === "works" || h.meta.mobile === "adapts", mobile: h.meta.mobile, ratios: h.meta.ratios, best_ratio: h.meta.bestRatio,
       shape: h.meta.fields.map((f) => `${f.name}:${f.type}`).join(", ") })), next: "get_chart {id} for use/avoid, fields and an example; or call again with verbose:true" });
-    return text({ profile: prof, suggestions: top.map((h) => ({ id: h.meta.id, name: h.meta.name, family: h.meta.family, tier: h.meta.tier, mobile_ok: h.meta.mobile === "works" || h.meta.mobile === "adapts", mobile: h.meta.mobile, mobile_note: h.meta.mobileNote, ratios: h.meta.ratios, best_ratio: h.meta.bestRatio, summary: h.meta.summary, why: h.why,
+    return text({ profile: prof, suggestions: top.map((h) => ({ id: h.meta.id, name: h.meta.name, family: h.meta.family, mobile_ok: h.meta.mobile === "works" || h.meta.mobile === "adapts", mobile: h.meta.mobile, mobile_note: h.meta.mobileNote, ratios: h.meta.ratios, best_ratio: h.meta.bestRatio, summary: h.meta.summary, why: h.why,
       useWhen: h.meta.useWhen, avoidWhen: h.meta.avoidWhen, fields: h.meta.fields, live: `${SITE}/charts/${h.meta.id}`, markdown: `${SITE}/charts/${h.meta.id}.md` })) });
   });
 
@@ -54,16 +52,9 @@ server.tool("get_chart", "One chart's full page as Markdown (use/avoid, fields, 
     const ad = addonsOf(m), adds = `\n\n## Add-ons\n${ad.length ? `Default: \`${JSON.stringify(ad)}\`.` : "No default add-ons."} ${ADDON_HOW}`;
     return text(`${await chartMarkdown(id)}${phys}${adds}\n\n## Manifest\n\`\`\`json\n${JSON.stringify(m, null, 2)}\n\`\`\`\n\nLive: ${SITE}/charts/${id}`); });
 
-server.tool("get_code", "A chart's source to drop into a project (shadcn registry-item JSON: files with target paths, npm dependencies, and the core it needs). Free charts are MIT; Pro charts need a GitHub login with Pro access (GITHUB_TOKEN).",
+server.tool("get_code", "A chart's source to drop into a project (shadcn registry-item JSON: files with target paths, npm dependencies, and the core it needs). Every chart is free and MIT.",
   { id: z.string() }, async ({ id }) => { const m = await manifest(id); if (!m) return text(`No chart "${id}".`);
-    if (m.tier !== "pro") return text(await registryItem(id));
-    const tok = process.env.GITHUB_TOKEN, repo = process.env.CHARTREUSE_PRO_REPO || "n3n-labs/chartreuse-pro";
-    const alt = search(m.summary, (await allManifests()).filter((c) => c.family === m.family && c.tier === "free")).slice(0, 3).map((h) => h.meta.id); // closest free forms first
-    const offer = PRO_ON_SALE ? `"${id}" is a Pro chart ($49 once, ${SITE}/pricing; MIT once bought). Its page, use/avoid lists and example data are open (get_chart, get_example_data). Without Pro, use a free chart of the same data type: ${alt.join(", ")} (get_code on one of them, or suggest_charts).`
-      : `"${id}" is a Pro chart (${PRO_NOT_RELEASED}), so its code is not available. Its page, use/avoid lists and example data are open (get_chart, get_example_data; live at ${SITE}/charts/${id}). Use a free chart of the same data type: ${alt.join(", ")} (get_code on one of them, or suggest_charts).`;
-    if (!tok) return text(offer);
-    const r = await fetch(`https://api.github.com/repos/${repo}/contents/r/${id}.json`, { headers: { authorization: `Bearer ${tok}`, accept: "application/vnd.github.raw+json", "user-agent": "chartreuse-mcp" } });
-    return text(r.ok ? await r.text() : `This GitHub login has no access to the Pro repo. ${offer}`); });
+    return text(await registryItem(id)); });
 
 // Add-ons (src/lib/addons.ts): the chart's default callout and title underline, and how to set your own
 const ADDON_HOW = "A callout's `at` names a point: a mark's label, a data value (\"2024\", \"India\") or a row index; `text` may quote the mark with {label} and {value}. An underline's `words` must appear in the title; `ink` 0-5 is a theme colour. Write notes from the data and title, never invented facts. Set them in meta.annotations (entries with `type`), a look's `addons` (null: the chart's own, []: none), or `npx chartreuse render <id> --callout \"at=text\" --underline \"words=ink\"` (none removes).";
@@ -88,7 +79,7 @@ server.tool("data_spec", `What to generate when the user has no data but wants t
   async ({ id, need }) => {
     const m = await manifest(id); if (!m) return text(`No chart "${id}". Call suggest_charts first.`);
     const raw = await exampleData(id); let ex: unknown = null; try { ex = raw ? JSON.parse(raw) : null; } catch { /* keep null */ }
-    return text({ chart: id, name: m.name, tier: m.tier, need: need ?? null,
+    return text({ chart: id, name: m.name, need: need ?? null,
       fields: m.fields, structure: shape(ex), example: trim(ex), example_source: m.source,
       units: Object.fromEntries(m.fields.filter((f) => f.type === "number").map((f) => [f.name, { unit: f.unit ?? null, format: f.format ?? null,
         can_change: !f.fixed && !f.percentOnly, ...(f.percentOnly ? { why: "this chart only works for shares of a whole (0–100)" } : f.fixed ? { why: "a position or identifier, not an amount" } : {}) }])),

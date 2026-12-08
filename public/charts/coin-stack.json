@@ -2,7 +2,7 @@
   "id": "coin-stack",
   "name": "Coin stack",
   "family": "compare",
-  "tier": "pro",
+  "tier": "free",
   "physics": [
     "gravity"
   ],

@@ -2,7 +2,7 @@
   "id": "isometric-city",
   "name": "Isometric city",
   "family": "compare",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use an isometric city to make a set of totals feel like a skyline: each item is a tower whose height is its value.",
   "title": "China's tower of CO₂ stands taller than the next three emitters' put together",
   "subtitle": "Annual carbon dioxide emissions from fossil fuels and industry, the 16 largest emitters, 2025, tonnes",
@@ -43,11 +43,6 @@
   "motion": "The towers rise out of the street grid one after another, back row first, and the tallest roofs get their numbers last.",
   "sound": "Soft pops on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card.",
   "annotations": [
-    {
-      "type": "callout",
-      "at": "China",
-      "text": "{label}: {value}"
-    },
     {
       "type": "underline",
       "words": "taller",

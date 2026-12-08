@@ -8,7 +8,6 @@ import { sound } from "../lib/sound";
 import { MuteButton } from "./MuteButton";
 import { savePng } from "../lib/snapshot";
 import { FAMILIES, type ChartMeta, type Detail } from "../lib/types";
-import { PRO_ON_SALE, PRO_NOT_RELEASED } from "../lib/offer";
 
 const famName = (id: string) => FAMILIES.find((f) => f.id === id)?.name ?? id;
 // each card wears its family's ink (the dot, and the border on hover)
@@ -63,7 +62,7 @@ export function ChartFrame({ meta, compact = false, eager = false }: { meta: Cha
   return (
     <article ref={host} className={compact ? "cr-card" : "cr-frame"} data-family={meta.family} data-id={compact ? meta.id : undefined} style={{ "--card-ink": famInk(meta.family) } as React.CSSProperties} onClick={open}>
       <header className="cr-head">
-        <div className="cr-eyebrow"><span className="cr-dot" data-f={meta.family} />{compact ? <Link to={`/charts/${meta.id}`} className="cr-name">{meta.name}</Link> : <span className="cr-name">{meta.name}</span>}<span className="cr-fam">{famName(meta.family)}</span>{meta.tier === "pro" && <Link to="/pricing" className="cr-pro" title={PRO_ON_SALE ? "Included in Pro" : PRO_NOT_RELEASED}>Pro</Link>}{meta.mobile && <MobileLabel meta={meta} />}{!!meta.interactive?.length && <span className="cr-int" title={`Interactive: ${meta.interactive.join(", ")}`}>Interactive</span>}</div>
+        <div className="cr-eyebrow"><span className="cr-dot" data-f={meta.family} />{compact ? <Link to={`/charts/${meta.id}`} className="cr-name">{meta.name}</Link> : <span className="cr-name">{meta.name}</span>}<span className="cr-fam">{famName(meta.family)}</span>{meta.mobile && <MobileLabel meta={meta} />}{!!meta.interactive?.length && <span className="cr-int" title={`Interactive: ${meta.interactive.join(", ")}`}>Interactive</span>}</div>
         <h3 className="cr-title">{meta.title}</h3>
         <p className="cr-sub">{meta.howToRead}</p>
       </header>

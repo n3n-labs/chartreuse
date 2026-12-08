@@ -2,7 +2,7 @@
   "id": "annotated-steps",
   "name": "Annotated steps",
   "family": "time",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use annotated steps when the captions lead: each caption slides a highlight to the stretch of data it talks about.",
   "title": "Solar panels cost a thousandth of what they did in 1975",
   "subtitle": "Price of solar photovoltaic modules, US dollars per watt, adjusted for inflation (2024 dollars), log scale, 1975 to 2025",

@@ -49,7 +49,7 @@ const render: ChartRender = (ctx) => {
   bind(ctx, hot, () => read(yearAt()));
   hot.on("pointermove.rule", (ev: PointerEvent) => {
     const yr = Math.max(Ys, Math.min(Y1, Math.round(x.invert(d3.pointer(ev)[0])))); rule.attr("x1", x(yr)).attr("x2", x(yr)).style("opacity", 0.5);
-    const r = read(yr); ctx.detail(r); ctx.tip.show(`${r.label}<br><b>${r.value}</b>${r.note ? `<br>${r.note}` : ""}`, ev);
+    const r = read(yr); ctx.detail(r); ctx.tip.say(r.label, r.value, r.note, ev);
   })
     .on("pointerleave.rule", () => rule.style("opacity", 0));
   const steps = d3.range(Math.ceil((Y0 + 1) / 10) * 10, Y1 + 1, 10);

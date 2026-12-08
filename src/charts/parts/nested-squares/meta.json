@@ -2,7 +2,7 @@
   "id": "nested-squares",
   "name": "Nested squares",
   "family": "parts",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use nested squares when each part is a slice of the one around it: a chain of ever-smaller wholes, zoomed one step at a time.",
   "title": "Only 2.5% of Earth's water is fresh, and rivers hold 0.0002% of it all",
   "subtitle": "Where Earth's water is, cubic kilometres; each square's area is its volume",

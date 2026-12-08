@@ -44,7 +44,7 @@ export type ChartMeta = {
   family: FamilyId;
   soundSet?: "soft" | "bold" | "quiet"; // the chart's own default sound set, used when the page sets none (e.g. bar-race: bold)
   soundPicks?: Partial<Record<"appear" | "highlight" | "land" | "reveal" | "done", string>>; // the chart's own voice for a single moment (soundsynth.ts PICKS, e.g. done: "paper-roll")
-  tier: "free" | "pro";           // free: MIT, in the open repo; pro: from the private Pro repo (not on sale yet: src/lib/offer.ts)
+  tier: "free";                  // every chart is free and MIT (Neha 2026-12-07: all open source, no paid tier)
   summary: string;               // answer-first: "Use a dumbbell to show one change per item: before and after."
   title: string;                 // the example's claim, sentence case: "Life expectancy rose in every region since 1950"
   subtitle: string;              // what is measured, unit
@@ -88,7 +88,7 @@ export type Ctx = {
   fmt: (v: number, unit?: string) => string;
   svg: (w: number, h: number) => import("d3").Selection<SVGSVGElement, unknown, null, undefined>; // responsive viewBox svg appended to el
   canvas: (w: number, h: number) => { cv: HTMLCanvasElement; g: CanvasRenderingContext2D }; // hi-dpi canvas appended to el
-  tip: { show: (html: string, e: Event) => void; move: (e: Event) => void; hide: () => void };
+  tip: { show: (html: string, e: Event) => void; say: (label: string, value: string, note: string | undefined, e: Event) => void; move: (e: Event) => void; hide: () => void };
   detail: (d: Detail) => void;   // the strip under the chart: the selected mark's label and value, large
   sound: Sound;
   play: (steps: number, onStep: (i: number) => void, labels?: string[]) => void; // registers the Play scrubber

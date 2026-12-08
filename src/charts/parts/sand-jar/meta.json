@@ -2,7 +2,7 @@
   "id": "sand-jar",
   "name": "Sand jar",
   "family": "parts",
-  "tier": "pro",
+  "tier": "free",
   "physics": ["gravity", "size", "seed"],
   "summary": "Use sand jars to show shares or levels that fill up over time: each jar fills with grains to its value, and stepping through years pours more in.",
   "title": "Chile now makes a quarter of its electricity from the sun",

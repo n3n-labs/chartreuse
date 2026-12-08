@@ -2,7 +2,7 @@
   "id": "magnet-clusters",
   "name": "Magnet clusters",
   "family": "parts",
-  "tier": "pro",
+  "tier": "free",
   "physics": ["gravity", "drag", "size", "seed"],
   "summary": "Use magnet clusters to sort items into groups you can see: each item is a dot pulled to its group's magnet, and switching what a dot weighs re-sorts the story.",
   "title": "Most countries are high-income, but three in four people live in middle-income ones",

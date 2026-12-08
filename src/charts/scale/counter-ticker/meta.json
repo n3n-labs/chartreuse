@@ -2,7 +2,7 @@
   "id": "counter-ticker",
   "name": "Counter ticker",
   "family": "scale",
-  "tier": "pro",
+  "tier": "free",
   "summary": "Use a counter ticker to turn a yearly total into a rate people can feel, counting up live at its real speed per second.",
   "title": "About four babies are born every second, and two people die",
   "subtitle": "World births and deaths, 2023, counted at their average rate per second since you opened this page",

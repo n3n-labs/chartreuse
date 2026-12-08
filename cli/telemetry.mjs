@@ -38,7 +38,7 @@ const clean = (v) => (typeof v === "string" ? (SLUG.test(v) ? v : "other") : und
 const STR = ["command", "chart_id", "format", "size", "tone", "paper", "pattern", "mode", "theme", "theme_kind", "error_class", "cli_version", "os",
   "via", "agent", "tool", "tier", "top_chart_id", "reason", "mcp_client", "mcp_client_version"];
 const NUM = ["duration_ms", "exit_code", "node_major", "chart_count", "added_count", "blocked_count", "result_count"];
-const BOOL = ["success", "invoked_by_agent", "own_use", "is_first_run", "pro_without_access", "checks_passed"];
+const BOOL = ["success", "invoked_by_agent", "own_use", "is_first_run", "checks_passed"];
 export const ALLOWED = new Set([...STR, ...NUM, ...BOOL, "chart_ids"]);
 
 /** Keep only allowed property names, with slug-safe strings, finite numbers and booleans. */
@@ -57,7 +57,7 @@ export function sanitize(props = {}) {
 /** Error class only, never the message (messages can hold paths). */
 export function errorClass(e) {
   const m = String(e?.message || e || "");
-  const rules = [[/no access to the pro repo|part of (chartreuse )?pro|is a pro chart/i, "pro_required"], [/^no chart|no chart "/i, "unknown_chart"],
+  const rules = [[/^no chart|no chart "/i, "unknown_chart"],
     [/no data file|no theme|no chartreuse\/|not found|ENOENT/i, "missing_file"], [/not valid json|missing column|can't fill/i, "bad_data"],
     [/--\w+ is|no preset|no paper|no pattern|name at least one|unknown option/i, "bad_option"], [/ffmpeg/i, "ffmpeg"],
     [/chromium|browser|playwright|executable/i, "browser"], [/fetch failed|ECONN|ENOTFOUND|ETIMEDOUT|network|\b5\d\d from/i, "network"]];
@@ -146,7 +146,7 @@ export async function runTracked(cmd, argv, run) {
   const events = [{ event: "cli.command_run", properties: { ...common, command: cmd || "help", chart_ids: ids, chart_count: ids.length, success: !failed,
     exit_code: error ? 1 : process.exitCode || 0, error_class: error ? errorClass(error) : failed ? "exit_code" : undefined } }];
   if (cmd === "render") events.push({ event: failed ? "render.failed" : "render.completed", properties: { ...common, chart_id: ids[0], error_class: error ? errorClass(error) : undefined } });
-  if (cmd === "theme" && common.theme_kind) events.push({ event: "theme.built", properties: { ...common, success: !failed, error_class: failed ? (error ? errorClass(error) : "checks_or_pro") : undefined } });
+  if (cmd === "theme" && common.theme_kind) events.push({ event: "theme.built", properties: { ...common, success: !failed, error_class: failed ? (error ? errorClass(error) : "checks") : undefined } });
   if (cmd === "add" && result) {
     for (const c of result.added || []) events.push({ event: "chart.installed", properties: { ...common, chart_id: c.id, tier: c.tier } });
     for (const c of result.blocked || []) events.push({ event: "chart.install_blocked", properties: { ...common, chart_id: c.id, tier: c.tier, reason: c.reason } });
@@ -172,7 +172,6 @@ export function instrumentMcp(server) {
         const client = server.server?.getClientVersion?.() || {};
         const props = { ...invocation(process.env, "mcp"), tool: name, chart_id: typeof args?.id === "string" && SLUG_ID.test(args.id) ? args.id : undefined,
           success: !error && !/^No chart "/.test(text), duration_ms: Date.now() - t0, error_class: error ? errorClass(error) : /^No chart "/.test(text) ? "unknown_chart" : undefined,
-          pro_without_access: name === "get_code" && /is a Pro chart|no access to the Pro repo/i.test(text),
           result_count: Array.isArray(sug) ? sug.length : undefined, top_chart_id: Array.isArray(sug) ? sug[0]?.id : undefined,
           mcp_client: client.name, mcp_client_version: client.version };
         send([{ event: "mcp.tool_called", properties: props }]); // not awaited: the agent gets its answer at once

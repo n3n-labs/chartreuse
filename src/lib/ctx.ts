@@ -9,6 +9,7 @@ import { resolvePhysics, type Feel, type Physics, type PhysicsValues } from "./l
 import { startFeel } from "./feel";
 import { cardSound } from "./soundgate";
 import { addonsOf, drawAddons, resetMarks, setAnchor, type Addon } from "./addons";
+import { esc } from "./table";
 
 const RM = typeof matchMedia !== "undefined" ? matchMedia("(prefers-reduced-motion: reduce)") : ({ matches: false } as MediaQueryList);
 export const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -23,7 +24,8 @@ let tipEl: HTMLDivElement | null = null;
 function tipNode() { if (!tipEl) { tipEl = document.createElement("div"); tipEl.className = "cr-tip"; tipEl.setAttribute("role", "status"); document.body.appendChild(tipEl); } return tipEl; }
 const pt = (e: any) => ({ x: e?.touches?.[0]?.clientX ?? e?.clientX ?? 0, y: e?.touches?.[0]?.clientY ?? e?.clientY ?? 0 });
 export const tip = {
-  show(html: string, e: Event) { const t = tipNode(); t.innerHTML = html; t.classList.add("on"); this.move(e); },
+  show(html: string, e: Event) { const t = tipNode(); t.innerHTML = html; t.classList.add("on"); this.move(e); }, // trusted markup only; data goes through say
+  say(label: string, value: string, note: string | undefined, e: Event) { this.show(`${esc(label)}<br><b>${esc(value)}</b>${note ? `<br>${esc(note)}` : ""}`, e); }, // escapes chart data
   move(e: Event) { const t = tipNode(), { x, y } = pt(e), w = t.offsetWidth; t.style.left = Math.min(innerWidth - w - 10, Math.max(10, x + 14)) + "px"; t.style.top = Math.max(10, y - 46) + "px"; },
   hide() { tipNode().classList.remove("on"); },
 };

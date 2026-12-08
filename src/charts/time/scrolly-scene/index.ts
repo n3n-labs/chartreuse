@@ -1,6 +1,7 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
 import { bind, axisX, dur, num, fillH } from "../../../lib/kit";
+import { esc } from "../../../lib/table";
 
 type Row = { year: number; objects: number };
 type Scene = { from: number; to: number; max: number; head: string; text: string };
@@ -43,7 +44,7 @@ const render: ChartRender = (ctx) => {
   box.style.cssText = narrow ? "border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:8px;padding:0 4px" : "height:150px;overflow-y:auto;scroll-snap-type:y mandatory;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:8px;padding:0 4px;overscroll-behavior:contain";
   const cards = scenes.map((s, i) => { const c = document.createElement("div");
     c.style.cssText = narrow ? "display:flex;flex-direction:column;gap:4px;padding:8px 4px" : "min-height:146px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:8px 4px;transition:opacity .3s";
-    c.innerHTML = `<span style="font:600 11px var(--f-mono);color:var(--muted)">${i + 1} / ${scenes.length}${narrow ? "" : i < scenes.length - 1 ? " · scroll ↓" : ""}</span><b style="font:700 20px var(--f-display);color:var(--fg)">${s.head}</b><span style="font-size:14px;color:var(--fg-2)">${s.text}</span>`;
+    c.innerHTML = `<span style="font:600 11px var(--f-mono);color:var(--muted)">${i + 1} / ${scenes.length}${narrow ? "" : i < scenes.length - 1 ? " · scroll ↓" : ""}</span><b style="font:700 20px var(--f-display);color:var(--fg)">${esc(s.head)}</b><span style="font-size:14px;color:var(--fg-2)">${esc(s.text)}</span>`;
     box.appendChild(c); return c; });
   ctx.el.appendChild(box);
   let cur = -1, mark = () => {};

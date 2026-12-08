@@ -2,7 +2,7 @@
   "name": "chartreuse",
   "version": "0.1.0",
   "type": "module",
-  "description": "Charts with motion and sound, by data type: 200 chart types you install as source, a CLI, an MCP server and an agent skill. Export to MP4 for video.",
+  "description": "Chart library for AI agents: 202 chart types with motion and sound, by data type, installed as source with a CLI, an MCP server and an agent skill. Export to MP4. MIT.",
   "keywords": [
     "charts",
     "chart",
@@ -31,16 +31,16 @@
     "sonification"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/neha-nupoor/chartreuse#readme",
+  "homepage": "https://github.com/n3n-labs/chartreuse#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/neha-nupoor/chartreuse.git"
+    "url": "git+https://github.com/n3n-labs/chartreuse.git"
   },
   "bugs": {
-    "url": "https://github.com/neha-nupoor/chartreuse/issues"
+    "url": "https://github.com/n3n-labs/chartreuse/issues"
   },
   "author": "Neha Nupoor",
-  "mcpName": "io.github.neha-nupoor/chartreuse",
+  "mcpName": "io.github.n3n-labs/chartreuse",
   "bin": {
     "chartreuse": "cli/chartreuse.mjs"
   },
