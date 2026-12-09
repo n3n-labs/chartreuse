@@ -35,6 +35,26 @@ export function legend(ctx: Ctx, g: d3.Selection<any, any, any, any>, items: str
   return L;
 }
 
+/** Where a wrapping colour key puts each item: swatch + name, left to right, a new row when the next one would pass `width`.
+ *  Positions are text baselines; `height` is the units the key takes from the top of its first row to under its last. */
+export function keyLayout(items: string[], width: number, size = 11, rowH = 17) {
+  let cx = 0, row = 0;
+  const at = items.map((t) => { const w = 15 + clip(t, 28).length * size * 0.58; if (cx > 0 && cx + w > width) { cx = 0; row++; } const p: [number, number] = [cx, row * rowH]; cx += w + 16; return p; });
+  return { at, height: row * rowH + 14 };
+}
+/** The colour key for a chart whose series are also switched on and off with chips. The chips are controls, and exports
+ *  (the PNG button, `chartreuse render` MP4/GIF/PNG) leave controls out, so the key has to live in the drawing as well:
+ *  without it a multi-series export has no way to tell the colours apart. Wraps inside `width` (keyLayout); `set(i, on)`
+ *  dims a series that is switched off. Class cr-legend, so the Studio's Legend toggle shows and hides it. */
+export function seriesKey(ctx: Ctx, g: d3.Selection<any, any, any, any>, items: string[], o: { x?: number; y?: number; width?: number; ink?: (i: number) => string; size?: number } = {}) {
+  const { x = 0, y = 0, width = 600, ink = (i: number) => ctx.ink(i), size = 11 } = o, { at, height } = keyLayout(items, width, size);
+  const K = g.append("g").attr("class", "cr-legend").attr("transform", `translate(${x},${y})`).style("pointer-events", "none");
+  const it = K.selectAll("g").data(items).join("g").attr("transform", (_d, i) => `translate(${at[i][0]},${at[i][1]})`);
+  it.append("rect").attr("width", 10).attr("height", 10).attr("rx", 3).attr("y", -9).style("fill", (_d, i) => ink(i));
+  it.append("text").attr("class", "lab").attr("x", 15).style("font-size", `${size}px`).text((d) => clip(d, 28));
+  return { node: K, height, set: (i: number, on: boolean) => { it.filter((_d, j) => j === i).style("opacity", on ? 1 : 0.35); } };
+}
+
 /** Bottom and left axes in the house style (no domain line, mono ticks). */
 export function axisX(g: d3.Selection<any, any, any, any>, scale: d3.AxisScale<any>, y: number, ticks = 6, format?: (v: any) => string) {
   // phone layouts (a viewBox under 520 wide; docs/mobile.md): at most 4 ticks

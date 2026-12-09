@@ -2,6 +2,12 @@
 
 Newest first. Backfilled on 2026-12-02 from the build sessions of 2026-11-30 to 2026-12-02, and on 2026-12-05 for 2–3 December from commits and dated quotes (skill: content-log). 4 December: no Chartreuse work.
 
+## 2026-12-09 · Exported charts lost their colour key
+What happened: a grouped-bars PNG or video had three colours and nothing saying which was solar, wind or hydro. Three charts (grouped bars, stacked bars, the exoplanet filter scatter) kept their only colour key in the toggle chips under the drawing, and every export leaves controls out: the PNG button copies just the drawing, and `chartreuse render` hides the controls. The key is now drawn inside the chart too (a new `seriesKey` in kit: wraps on phones, dims a series you switch off, and the Studio's Legend toggle still hides it). A test fails any chart that colours its chips without a key in the drawing.
+Numbers: 3 charts fixed of 202 swept (a browser pass over every chart page) · grade ✗ 0 on all three · `npm test` 111/111.
+Angles: "Your chart's legend was a button. Buttons don't export."
+Media: before/after grouped-bars PNG (`content/assets/2026-12-09/`).
+
 ## 2026-12-08 · Docs for people and agents, and a README that finally has its picture
 What happened: chartreuse.dev/docs went in: 23 pages (quickstart, your own data, React/Vue/Svelte, video, themes, callouts, the MCP server with all 7 tools, the agent skill, llms.txt, the CLI, a catalogue built from the registry). It wears the main site's design, and every page has Copy Markdown and "Open in Claude/ChatGPT/Cursor" for agents. The README had pointed at a GIF that never existed; now it shows bar race, dumbbell, waffle and archipelago, rendered by the library's own CLI.
 Bug: the dumbbell labelled a gap between two percentages "+37.4%", which reads as a relative change. It now says "+37.4 pts".

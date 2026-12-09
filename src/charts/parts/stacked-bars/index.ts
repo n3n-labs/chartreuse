@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, clip } from "../../../lib/kit";
+import { bind, dur, num, clip, keyLayout, seriesKey } from "../../../lib/kit";
 
 type Row = { code: string; country: string } & Record<string, number>;
 type Medal = string;
@@ -18,7 +18,9 @@ const render: ChartRender = (ctx) => {
   const d = raw.map((r) => { const o: any = { ...r }; if (fold.length) o[OTHER] = d3.sum(fold, (k) => r[k] ?? 0); MEDALS.forEach((k) => (o[k] = +o[k] || 0)); return o as Row; });
   const NAME = (k: string) => (k === OTHER ? "Other" : names[k] ?? k.replace(/([a-z])([A-Z])/g, (_m, a, b) => `${a} ${b.toLowerCase()}`).replace(/[_-]+/g, " ").replace(/^\w/, (c) => c.toUpperCase()));
   const ink = (k: number) => (k < 6 && MEDALS[k] !== OTHER ? ctx.ink(k) : ctx.rest), sum = (r: Row) => d3.sum(MEDALS, (m) => r[m]);
-  const W = narrow ? 340 : 600, L = 112, R = 46, rh = 27, top = 30, H = top + d.length * rh + 26, g = ctx.svg(W, H);
+  // the colour key sits in the drawing, above the rows, so a PNG or video export carries it (the chips below are controls)
+  const W = narrow ? 340 : 600, L = 112, R = 46, rh = 27, KH = keyLayout(MEDALS.map(NAME), W - 4).height + 8, top = 30 + KH, H = top + d.length * rh + 26, g = ctx.svg(W, H);
+  const keyG = seriesKey(ctx, g, MEDALS.map(NAME), { x: 2, y: 12, width: W - 4, ink });
   const on: Record<Medal, boolean> = Object.fromEntries(MEDALS.map((m) => [m, true]));
   let pct = false;
   const x = d3.scaleLinear().range([L, W - R]);
@@ -51,7 +53,7 @@ const render: ChartRender = (ctx) => {
   draw(0);
 
   bind(ctx, seg, (s) => { const all = sum(s.r) || 1; return { label: `${s.r.country}: ${NAME(s.m)}`, value: f(s.r[s.m]), note: `${Math.round(s.r[s.m] / all * 100)}% of its ${f(sum(s.r))}` }; }, (s) => s.k);
-  const key = MEDALS.map((m, k) => { const b = ctx.button(NAME(m), (el) => { on[m] = !on[m]; if (!MEDALS.some((q) => on[q])) on[m] = true; el.setAttribute("aria-pressed", String(on[m])); draw(dur(ctx, 600)); }, true);
+  const key = MEDALS.map((m, k) => { const b = ctx.button(NAME(m), (el) => { on[m] = !on[m]; if (!MEDALS.some((q) => on[q])) on[m] = true; el.setAttribute("aria-pressed", String(on[m])); MEDALS.forEach((q, j) => keyG.set(j, on[q])); draw(dur(ctx, 600)); }, true);
     b.style.borderLeft = `10px solid ${ink(k)}`; return b; });
   void key;
   ctx.button(`Show as % of each ${H0.item ?? "row"}`, (b) => { pct = !pct; b.setAttribute("aria-pressed", String(pct)); ctx.sound.whoosh(); draw(dur(ctx, 700)); }, false);

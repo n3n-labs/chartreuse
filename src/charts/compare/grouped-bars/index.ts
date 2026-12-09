@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num as numFmt, fillRow } from "../../../lib/kit";
+import { bind, dur, num as numFmt, fillRow, keyLayout, seriesKey } from "../../../lib/kit";
 
 type Row = { country: string } & Record<string, number>;
 type Key = string;
@@ -14,8 +14,11 @@ const render: ChartRender = (ctx) => {
   const KEYS = ALL.slice(0, 6), val = (r: Row, k: Key) => (Number.isFinite(r[k]) ? r[k] : 0);
   const NAME = (k: string) => names[k] ?? k.replace(/([a-z])([A-Z])/g, (_m, a, b) => `${a} ${b.toLowerCase()}`).replace(/[_-]+/g, " ").replace(/^\w/, (c) => c.toUpperCase());
   // phones: groups become rows (the name above, one bar per source under it, values at the bar ends); rows fill the height
-  const RH = narrow ? fillRow(ctx, 340, d.length, 30, 70, 130) : 0, NH = 18;
-  const W = narrow ? 340 : 600, H = narrow ? 8 + d.length * RH + 22 : 340, L = narrow ? 2 : 44, R = narrow ? 50 : 10, top = 22, base = H - 40, g = ctx.svg(W, H);
+  // the colour key sits in the drawing, above the bars, so a PNG or video export carries it (the chips below are controls)
+  const KW = narrow ? 336 : 546, KH = keyLayout(KEYS.map(NAME), KW).height + 8;
+  const RH = narrow ? fillRow(ctx, 340, d.length, 30 + KH, 70, 130) : 0, NH = 18;
+  const W = narrow ? 340 : 600, H = narrow ? 8 + KH + d.length * RH + 22 : 340 + KH, L = narrow ? 2 : 44, R = narrow ? 50 : 10, top = 22 + KH, base = H - 40, g = ctx.svg(W, H);
+  const key = seriesKey(ctx, g, KEYS.map(NAME), { x: L, y: 12, width: KW });
   const xs = d3.scaleLinear().range([L, W - R]);
   const on = new Set<Key>(KEYS);
   const x0 = d3.scaleBand<string>().domain(d.map((r) => r.country)).range([L, W - R]).paddingInner(0.22).paddingOuter(0.05);
@@ -23,7 +26,7 @@ const render: ChartRender = (ctx) => {
   const y = d3.scaleLinear().range([base, top]);
   const grid = g.append("g");
   const flat = d.flatMap((r) => KEYS.map((k) => ({ r, k, v: val(r, k) })));
-  const grp = g.selectAll("g.grp").data(d).join("g").attr("class", "grp").attr("transform", (r, i) => (narrow ? `translate(0,${8 + i * RH})` : `translate(${x0(r.country)},0)`));
+  const grp = g.selectAll("g.grp").data(d).join("g").attr("class", "grp").attr("transform", (r, i) => (narrow ? `translate(0,${8 + KH + i * RH})` : `translate(${x0(r.country)},0)`));
   grp.append("text").attr("class", "lab").attr("x", narrow ? L : x0.bandwidth() / 2).attr("y", narrow ? 13 : base + 18).attr("text-anchor", narrow ? "start" : "middle").style("font-size", "12px").text((r) => short[r.country] ?? r.country);
   const bar = grp.selectAll("rect.b").data((r) => KEYS.map((k) => ({ r, k, v: val(r, k) }))).join("rect").attr("class", "b").attr("rx", 3)
     .style("fill", (q) => ctx.ink(KEYS.indexOf(q.k)));
@@ -59,7 +62,7 @@ const render: ChartRender = (ctx) => {
     const b = ctx.button(NAME(k), () => {
       if (on.has(k) && on.size === 1) return; // keep at least one
       on.has(k) ? on.delete(k) : on.add(k);
-      b.setAttribute("aria-pressed", String(on.has(k)));
+      b.setAttribute("aria-pressed", String(on.has(k))); key.set(i, on.has(k));
       layout(dur(ctx, 650));
     }, true);
     b.style.borderLeft = `6px solid ${ctx.ink(i)}`;

@@ -1,11 +1,12 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, fillH, hint } from "../../../lib/kit";
+import { bind, dur, fillH, hint, keyLayout, seriesKey } from "../../../lib/kit";
 import { esc } from "../../../lib/table";
 
 type Data = { methods: string[]; cols?: string[]; rows: [string, number, number, number, number?][] };
 // yardsticks drawn as rings (hints.references: { name, x, y }), axis titles and tooltip words from hints, else the data's column names
 type Ref = { name: string; x: number; y: number };
+const W0 = (narrow: boolean) => (narrow ? 340 : 600);
 const inkOf = (ctx: Ctx, i: number) => (i < 6 ? ctx.ink(i) : ctx.rest); // six inks, then the resting colour
 
 const render: ChartRender = (ctx) => {
@@ -16,7 +17,10 @@ const render: ChartRender = (ctx) => {
   const REF = (hint<Ref[]>(ctx, "references") ?? []).filter((r) => r.x > 0 && r.y > 0);
   const fx = (v: number) => d3.format(",.3~r")(v), both = (p: (typeof pts)[number]) => `${yU ? `${fx(p.mass)} ${yU}` : `${yT} ${fx(p.mass)}`} · ${xU ? `${fx(p.period)} ${xU}` : `${xT} ${fx(p.period)}`}`;
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing that fills the height it is given
-  const W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 440) : 420, M = { t: 24, r: 14, b: 40, l: 46 }, g = ctx.svg(W, H);
+  // the colour key sits in the drawing, above the plot, so a PNG or video export carries it (the chips below are controls)
+  const KH = keyLayout(D.methods, W0(narrow) - 8).height + 8;
+  const W = W0(narrow), H = narrow ? fillH(ctx, 340, 440 + KH) : 420 + KH, M = { t: 24 + KH, r: 14, b: 40, l: 46 }, g = ctx.svg(W, H);
+  const key = seriesKey(ctx, g, D.methods, { x: 6, y: 12, width: W - 8, ink: (i) => inkOf(ctx, i) });
   // log axes over the data's own range (positive values), with the yardsticks kept in view
   const ext = (vs: number[]) => { const p = vs.filter((v) => v > 0); return [(d3.min(p) ?? 1) / 2, (d3.max(p) ?? 10) * 2] as [number, number]; };
   const x = d3.scaleLog().domain(ext([...pts.map((p) => p.period), ...REF.map((r) => r.x)])).range([M.l, W - M.r]).clamp(true);
@@ -27,7 +31,7 @@ const render: ChartRender = (ctx) => {
   g.append("g").selectAll("text").data(gy).join("text").attr("class", "v").attr("x", M.l - 6).attr("y", (v) => y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text((v) => (v < 1 ? `${v}` : d3.format("~s")(v)));
   g.append("g").selectAll("text").data(gx).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", H - M.b + 16).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => (v < 1 ? `${v}` : d3.format("~s")(v)));
   g.append("text").attr("x", W - M.r).attr("y", H - 4).attr("text-anchor", "end").style("font-size", "11px").text(`${xT} (log) →`);
-  g.append("text").attr("x", 6).attr("y", 12).style("font-size", "11px").text(`↑ ${yT} (log)`);
+  g.append("text").attr("x", 6).attr("y", 12 + KH).style("font-size", "11px").text(`↑ ${yT} (log)`);
   // groups drawn biggest first, so the rare ones sit on top of the crowd; all but the two biggest drawn larger and solid
   const counts = D.methods.map((_m, i) => pts.filter((p) => p.m === i).length);
   const order = d3.range(D.methods.length).sort((a, b) => counts[b] - counts[a] || a - b), rare = (m: number) => order.indexOf(m) >= 2, sorted = pts.slice().sort((a, b) => order.indexOf(a.m) - order.indexOf(b.m));
@@ -44,6 +48,7 @@ const render: ChartRender = (ctx) => {
   const on = D.methods.map(() => true);
   const apply = () => {
     dots.transition().duration(dur(ctx, 380)).attr("r", (p) => (on[p.m] ? rOf(p) : 0));
+    on.forEach((v, i) => key.set(i, v));
     const n = d3.sum(counts.filter((_c, i) => on[i]));
     ctx.detail({ label: "Showing", value: `${d3.format(",")(n)} of ${d3.format(",")(pts.length)} ${noun}`, note: D.methods.filter((_m, i) => on[i]).join(", ") || `nothing: turn a ${hint<string>(ctx, "groupWord") ?? "group"} back on` });
   };
