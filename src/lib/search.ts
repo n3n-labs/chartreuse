@@ -21,6 +21,9 @@ const STRONG: [RegExp, FamilyId, string, string[]][] = [
   [/\b(physics|playful|bounc\w*|marbles?|balls?|toy)\b/i, "compare", "you want it playful", ["physics-drop", "marble-race", "gravity-sort", "coin-stack", "galton-board"]],
   [/\b(guess|quiz|reveal|scrolly|walk (them|readers?) through)\b/i, "time", "you want readers to take part", ["guess-reveal", "quiz-card", "reveal-wipe", "scrolly-scene", "story-steps"]],
   [/\b(data art|generative|textile|quilt|abstract)\b/i, "time", "you want data art", ["warming-stripes", "data-quilt", "data-weave", "spirograph", "flow-field"]],
+  // networks: "graph" alone is a stop word (it usually means "chart"), so the words people use for a node-and-link graph
+  // (and for AI agents talking to each other) point here, and a query that is only "graph" or "graphs" counts as one
+  [/^\s*graphs?\s*$|\b(networks?|nodes?|edges?|links between|neurons?|neural|synap\w*|(multi-?)?agents?|orchestrat\w*|hub and spoke|knowledge graph|graph of|who talks to whom|messages between|agent traces?|traces? of (an )?agents?|subagents?)\b/i, "flow", "it's a network of nodes and links", ["message-network", "message-sequence", "span-waterfall", "force-network", "edge-bundling", "arc-diagram"]],
   [/\blog(arithmic)? scale\b|\bexponential\b|\bdoubl\w+\b|\borders? of magnitude\b/i, "time", "it grows exponentially", ["log-line", "log-bars", "scale-journey"]],
 ];
 const CUES: [RegExp, FamilyId, string][] = [

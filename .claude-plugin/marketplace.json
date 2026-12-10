@@ -6,7 +6,7 @@
     {
       "name": "chartreuse",
       "source": "./",
-      "description": "Pick, install and render charts with motion and sound: an MCP server and a skill for 207 chart types by data type.",
+      "description": "Pick, install and render charts with motion and sound: an MCP server and a skill for 210 chart types by data type.",
       "category": "development"
     }
   ]
