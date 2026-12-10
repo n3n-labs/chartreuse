@@ -2,6 +2,8 @@
 
 Chartreuse is a chart library with motion and sound, for AI agents and people. 202 chart types, grouped by **data type** (`src/lib/types.ts` → `FAMILIES`). Every chart is live with **real public data** and its source. Code ships as registry items (`npm run registry`), installed by `cli/chartreuse.mjs`; there is no server. The public site is https://chartreuse.dev (`cli/site.mjs`; set `CHARTREUSE_URL` / `CHARTREUSE_SITE` only for a local test). Launch plan: `docs/launch.md`.
 
+Before changing or running anything here, read `context/README.md`: it indexes the glossary, features, architecture, decision log and lessons.
+
 All open source (Neha 2026-12-07): every chart is free and MIT, and each `meta.json` has `"tier": "free"`. There is no paid tier: no price, Buy, checkout, sponsor or payment wording anywhere in the code, the site, the CLI or the MCP server.
 
 ## Add or change a chart
