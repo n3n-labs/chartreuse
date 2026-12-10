@@ -1,0 +1,378 @@
+{
+ "spans": [
+  {
+   "id": "root",
+   "name": "Answer a research question",
+   "agent": "Lead researcher",
+   "kind": "agent",
+   "start": 0,
+   "end": 130,
+   "status": "ok"
+  },
+  {
+   "id": "plan",
+   "parent": "root",
+   "name": "Make a plan",
+   "agent": "Lead researcher",
+   "kind": "llm",
+   "start": 0,
+   "end": 9,
+   "inputTokens": 2100,
+   "outputTokens": 640
+  },
+  {
+   "id": "s0",
+   "parent": "root",
+   "name": "Search: Prices",
+   "agent": "Searcher 1",
+   "kind": "agent",
+   "start": 10,
+   "end": 41
+  },
+  {
+   "id": "s0c0",
+   "parent": "s0",
+   "name": "Think",
+   "agent": "Searcher 1",
+   "kind": "llm",
+   "start": 10,
+   "end": 16,
+   "inputTokens": 2042,
+   "outputTokens": 112
+  },
+  {
+   "id": "s0w0",
+   "parent": "s0",
+   "name": "Web fetch",
+   "agent": "Searcher 1",
+   "kind": "tool",
+   "start": 16,
+   "end": 22,
+   "status": "ok"
+  },
+  {
+   "id": "s0c1",
+   "parent": "s0",
+   "name": "Think",
+   "agent": "Searcher 1",
+   "kind": "llm",
+   "start": 22,
+   "end": 31,
+   "inputTokens": 2761,
+   "outputTokens": 139
+  },
+  {
+   "id": "s0w1",
+   "parent": "s0",
+   "name": "Web fetch",
+   "agent": "Searcher 1",
+   "kind": "tool",
+   "start": 31,
+   "end": 32,
+   "status": "ok"
+  },
+  {
+   "id": "s0c2",
+   "parent": "s0",
+   "name": "Think",
+   "agent": "Searcher 1",
+   "kind": "llm",
+   "start": 32,
+   "end": 36,
+   "inputTokens": 881,
+   "outputTokens": 265
+  },
+  {
+   "id": "s0w2",
+   "parent": "s0",
+   "name": "Web fetch",
+   "agent": "Searcher 1",
+   "kind": "tool",
+   "start": 36,
+   "end": 41,
+   "status": "ok"
+  },
+  {
+   "id": "s1",
+   "parent": "root",
+   "name": "Search: Reviews",
+   "agent": "Searcher 2",
+   "kind": "agent",
+   "start": 11,
+   "end": 57
+  },
+  {
+   "id": "s1c0",
+   "parent": "s1",
+   "name": "Think",
+   "agent": "Searcher 2",
+   "kind": "llm",
+   "start": 11,
+   "end": 18,
+   "inputTokens": 3934,
+   "outputTokens": 90
+  },
+  {
+   "id": "s1w0",
+   "parent": "s1",
+   "name": "Web fetch",
+   "agent": "Searcher 2",
+   "kind": "tool",
+   "start": 18,
+   "end": 20,
+   "status": "ok"
+  },
+  {
+   "id": "s1c1",
+   "parent": "s1",
+   "name": "Think",
+   "agent": "Searcher 2",
+   "kind": "llm",
+   "start": 20,
+   "end": 31,
+   "inputTokens": 2998,
+   "outputTokens": 244
+  },
+  {
+   "id": "s1w1",
+   "parent": "s1",
+   "name": "Web fetch",
+   "agent": "Searcher 2",
+   "kind": "tool",
+   "start": 31,
+   "end": 34,
+   "status": "ok"
+  },
+  {
+   "id": "s1c2",
+   "parent": "s1",
+   "name": "Think",
+   "agent": "Searcher 2",
+   "kind": "llm",
+   "start": 34,
+   "end": 39,
+   "inputTokens": 1234,
+   "outputTokens": 194
+  },
+  {
+   "id": "s1w2",
+   "parent": "s1",
+   "name": "Web fetch",
+   "agent": "Searcher 2",
+   "kind": "tool",
+   "start": 39,
+   "end": 41,
+   "status": "ok"
+  },
+  {
+   "id": "s1c3",
+   "parent": "s1",
+   "name": "Think",
+   "agent": "Searcher 2",
+   "kind": "llm",
+   "start": 41,
+   "end": 44,
+   "inputTokens": 3424,
+   "outputTokens": 473
+  },
+  {
+   "id": "s1w3",
+   "parent": "s1",
+   "name": "Web fetch",
+   "agent": "Searcher 2",
+   "kind": "tool",
+   "start": 44,
+   "end": 47,
+   "status": "ok"
+  },
+  {
+   "id": "s1c4",
+   "parent": "s1",
+   "name": "Think",
+   "agent": "Searcher 2",
+   "kind": "llm",
+   "start": 47,
+   "end": 54,
+   "inputTokens": 1592,
+   "outputTokens": 144
+  },
+  {
+   "id": "s1w4",
+   "parent": "s1",
+   "name": "Web fetch",
+   "agent": "Searcher 2",
+   "kind": "tool",
+   "start": 54,
+   "end": 57,
+   "status": "ok"
+  },
+  {
+   "id": "s2",
+   "parent": "root",
+   "name": "Search: Regulation",
+   "agent": "Searcher 3",
+   "kind": "agent",
+   "start": 12,
+   "end": 92
+  },
+  {
+   "id": "s2c0",
+   "parent": "s2",
+   "name": "Think",
+   "agent": "Searcher 3",
+   "kind": "llm",
+   "start": 12,
+   "end": 19,
+   "inputTokens": 3368,
+   "outputTokens": 434
+  },
+  {
+   "id": "s2w0",
+   "parent": "s2",
+   "name": "Web fetch",
+   "agent": "Searcher 3",
+   "kind": "tool",
+   "start": 19,
+   "end": 22,
+   "status": "ok"
+  },
+  {
+   "id": "s2c1",
+   "parent": "s2",
+   "name": "Think",
+   "agent": "Searcher 3",
+   "kind": "llm",
+   "start": 22,
+   "end": 26,
+   "inputTokens": 3281,
+   "outputTokens": 232
+  },
+  {
+   "id": "s2w1",
+   "parent": "s2",
+   "name": "Web fetch",
+   "agent": "Searcher 3",
+   "kind": "tool",
+   "start": 26,
+   "end": 32,
+   "status": "ok"
+  },
+  {
+   "id": "s2c2",
+   "parent": "s2",
+   "name": "Think",
+   "agent": "Searcher 3",
+   "kind": "llm",
+   "start": 32,
+   "end": 41,
+   "inputTokens": 2872,
+   "outputTokens": 187
+  },
+  {
+   "id": "s2w2",
+   "parent": "s2",
+   "name": "Web fetch",
+   "agent": "Searcher 3",
+   "kind": "tool",
+   "start": 41,
+   "end": 43,
+   "status": "error",
+   "error": "HTTP 429 too many requests"
+  },
+  {
+   "id": "s2c3",
+   "parent": "s2",
+   "name": "Think",
+   "agent": "Searcher 3",
+   "kind": "llm",
+   "start": 43,
+   "end": 49,
+   "inputTokens": 2739,
+   "outputTokens": 203
+  },
+  {
+   "id": "s2w3",
+   "parent": "s2",
+   "name": "Web fetch",
+   "agent": "Searcher 3",
+   "kind": "tool",
+   "start": 49,
+   "end": 50,
+   "status": "ok"
+  },
+  {
+   "id": "s2c4",
+   "parent": "s2",
+   "name": "Think",
+   "agent": "Searcher 3",
+   "kind": "llm",
+   "start": 50,
+   "end": 61,
+   "inputTokens": 2029,
+   "outputTokens": 63
+  },
+  {
+   "id": "s2w4",
+   "parent": "s2",
+   "name": "Web fetch",
+   "agent": "Searcher 3",
+   "kind": "tool",
+   "start": 61,
+   "end": 64,
+   "status": "ok"
+  },
+  {
+   "id": "s2c5",
+   "parent": "s2",
+   "name": "Think",
+   "agent": "Searcher 3",
+   "kind": "llm",
+   "start": 64,
+   "end": 76,
+   "inputTokens": 3687,
+   "outputTokens": 219
+  },
+  {
+   "id": "s2w5",
+   "parent": "s2",
+   "name": "Web fetch",
+   "agent": "Searcher 3",
+   "kind": "tool",
+   "start": 76,
+   "end": 81,
+   "status": "ok"
+  },
+  {
+   "id": "s2c6",
+   "parent": "s2",
+   "name": "Think",
+   "agent": "Searcher 3",
+   "kind": "llm",
+   "start": 81,
+   "end": 87,
+   "inputTokens": 2495,
+   "outputTokens": 276
+  },
+  {
+   "id": "s2w6",
+   "parent": "s2",
+   "name": "Web fetch",
+   "agent": "Searcher 3",
+   "kind": "tool",
+   "start": 87,
+   "end": 92,
+   "status": "ok"
+  },
+  {
+   "id": "write",
+   "parent": "root",
+   "name": "Write the report",
+   "agent": "Lead researcher",
+   "kind": "llm",
+   "start": 93,
+   "end": 130,
+   "inputTokens": 14200,
+   "outputTokens": 2300
+  }
+ ]
+}
