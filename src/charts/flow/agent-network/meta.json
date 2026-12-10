@@ -1,0 +1,31 @@
+{
+  "id": "agent-network",
+  "name": "Agent network",
+  "family": "flow",
+  "tier": "free",
+  "summary": "Use an agent network to replay who messaged whom in a multi-agent run, so readers see which agent the work flows through. Takes any { messages: [{ from, to, at?, stage?, tokens? }] }: the busiest agent sits in the middle, the rest on a ring, and each message flies from sender to receiver in the order it was sent.",
+  "title": "The programmer was in 45 of the 53 messages that built an app; the four managers were in 12",
+  "subtitle": "Messages between ChatDev's AI agents while they built a music player app, 24 August 2023",
+  "howToRead": "Each circle is an agent, sized by the messages it sent or received and ringed by the stages it worked in; a curve's width is the messages sent that way, and the strip below puts every message in time.",
+  "useWhen": ["you have a log of messages or calls between agents, services or people, with a sender and a receiver", "one orchestrator or hub and its helpers is the story", "there are 3 to 12 agents (past twelve only the busiest are named) and up to a few hundred messages", "the order of the conversation matters (stages, loops, hand-offs)"],
+  "avoidWhen": ["there are dozens of agents (use a force network)", "only the totals matter, not the order (use a chord or an adjacency matrix)", "the flow has no senders and receivers, only stages (use a Sankey or a funnel)"],
+  "fields": [
+    { "name": "stages", "type": "category", "description": "the stages of the run, in ink order (optional: else stages come in order of first use; past six share one ink)", "optional": true },
+    { "name": "agents[].name", "type": "category", "description": "an agent, in ring order (optional: else agents come in order of first message)", "optional": true },
+    { "name": "messages[].from", "type": "category", "description": "the agent that sent the message" },
+    { "name": "messages[].to", "type": "category", "description": "the agent it was sent to" },
+    { "name": "messages[].at", "type": "date", "description": "when it was sent (optional: else the rows' order)", "optional": true },
+    { "name": "messages[].stage", "type": "category", "description": "the stage it belongs to: its colour (optional)", "optional": true },
+    { "name": "messages[].step", "type": "text", "description": "the finer phase inside the stage, shown on hover (optional)", "optional": true },
+    { "name": "messages[].tokens", "type": "number", "description": "length of the model's reply, null for a templated instruction: the dot's size (optional)", "unit": "tokens", "format": "count", "sign": "non-negative", "optional": true }
+  ],
+  "hints": { "hub": "Programmer", "noun": "messages" },
+  "interactions": ["hover or tap an agent to light its conversations", "hover or tap a curve for the messages each way and the stages they came in", "hover a tick on the strip for one message", "the button replays the run"],
+  "motion": "The run replays once: each message flies from sender to receiver as a comet coloured by its stage, the curves thicken as messages arrive, the receiver pulses and the strip fills in behind a playhead. Play steps through the stages. Reduced motion shows the finished network.",
+  "sound": "A soft tap as each message lands and a pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "45 of the 53 messages", "in": "title"}],
+  "tags": ["agents", "multi-agent", "AI", "LLM", "orchestrator", "orchestration", "network", "graph", "nodes", "messages", "hub and spoke", "animated", "replay", "neural"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-10", "ratios": [], "bestRatio": "1:1",
+  "source": { "title": "ChatDev run log: a music player app (WareHouse)", "publisher": "OpenBMB (Tsinghua University NLP group), ChatDev", "url": "https://github.com/OpenBMB/ChatDev/tree/chatdev1.0/WareHouse/musicplayer_THUNLP_20230824113404", "license": "Apache License 2.0", "retrieved": "2026-12-10" },
+  "note": "One run of ChatDev 1.0 with GPT-3.5, as its authors published it. A message is one instruction or one model reply; ChatDev logs a closing reply under both agents' names, so each is counted once. Stages fold ChatDev's phases: Plan (demand analysis, language), Code, Review, Test and Wrap up (environment doc, reflection, manual)."
+}
