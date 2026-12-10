@@ -3,7 +3,7 @@
 > Use a hexbin when thousands of points pile on top of each other: count them into hexagons and show each count as size and depth of colour.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add hexbin`, or registry item `/r/hexbin.json`
+- Free (MIT): install with `npx chartreuse add hexbin`, or registry item `/r/hexbin.json` (until the npm package is out, only the registry item works)
 - Example: **A year of strong earthquakes draws the outline of the Pacific** (Earthquakes of magnitude 4.5 or more, 1 December 2025 to 29 November 2026, counted in equal-area hexagons roughly 750 km across)
 - How to read it: Each hexagon counts the quakes inside it: bigger and darker means more; rings mark the five strongest of the year.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - fewer than a few hundred points (show them all)
 - single points matter, such as the one record-breaker (annotate it as here, or use dots)
 - the bins would cut across a meaningful border
+
+## Data it needs
+One object (not a list of rows) with keys `from`, `to`, `quakes`, `biggest`; its fields: `quakes`, `biggest`, `from`, `to` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `quakes` (text): one row per point: [longitude, latitude, value, time bin], the bin counted from `from` in hints.bin units (months in the example: 0 = Dec 2025); Play steps through the bins. Words from hints: noun/nouns, valueWord, valuePrefix, maxWord

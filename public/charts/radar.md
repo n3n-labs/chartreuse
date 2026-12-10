@@ -3,7 +3,7 @@
 > Use a radar chart to compare the shape of a few items' profiles across 5 to 8 measures on the same scale.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add radar`, or registry item `/r/radar.json`
+- Free (MIT): install with `npx chartreuse add radar`, or registry item `/r/radar.json` (until the npm package is out, only the registry item works)
 - Example: **Each country leans on one source: France on nuclear, Norway on water, Poland on coal, Denmark on wind** (Share of electricity generated from each source, 2023; the dashed outline is the world)
 - How to read it: Each coloured shape is one country; the further a corner reaches along a spoke, the bigger that source's share (square-root scale).
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
@@ -18,6 +18,9 @@
 - the measures have different units or scales
 - more than six items (the shapes pile up; past six they share one grey)
 - more than 8 measures (only the first 8 are drawn)
+
+## Data it needs
+A list of rows, one object per row (the example has 6): `country`, `year`, `coal`, `gas`, `oil`, `nuclear`, `hydro`, `wind`, `solar` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `country` (category): the item; the row named in hints.reference, if present, is drawn dashed as a yardstick; every number column but year is a spoke (5 to 8, one unit)

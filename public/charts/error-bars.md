@@ -3,7 +3,7 @@
 > Use error bars to show estimates with their uncertainty, so readers can see which differences are real and which are noise.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add error-bars`, or registry item `/r/error-bars.json`
+- Free (MIT): install with `npx chartreuse add error-bars`, or registry item `/r/error-bars.json` (until the npm package is out, only the registry item works)
 - Example: **Two ways of measuring how fast the universe expands still disagree** (Published measurements of the Hubble constant since 2013, km/s per megaparsec, with their reported uncertainty)
 - How to read it: Each row is one published measurement: the dot is the value and the bar its uncertainty; the two shaded columns are Planck's and SH0ES's results, which no longer overlap.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
@@ -17,6 +17,9 @@
 - the interval has no stated meaning (say what the bar is)
 - readers will treat the bar ends as hard limits (consider a gradient interval)
 - the estimates are a time series (use a band)
+
+## Data it needs
+A list of rows, one object per row (the example has 42): `date`, `value`, `lo`, `hi`, `observer`, `group` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `date` (date): publication date

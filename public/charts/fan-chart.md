@@ -3,7 +3,7 @@
 > Use a fan chart to show a forecast whose uncertainty widens with time: a central line inside nested bands.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add fan-chart`, or registry item `/r/fan-chart.json`
+- Free (MIT): install with `npx chartreuse add fan-chart`, or registry item `/r/fan-chart.json` (until the npm package is out, only the registry item works)
 - Example: **By 2100 the world will most likely hold between 9 and 11.4 billion people** (World population, billions: UN estimates 1950–2023 and the probabilistic projection to 2100)
 - How to read it: The solid line is what happened; the dashed line is the UN's central projection, the darker band holds 80% of likely futures and the lighter one 95%.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - several forecasts at once (the bands pile up)
 - the range has no stated probability
 - readers need one exact number (give the median and say so)
+
+## Data it needs
+A list of rows, one object per row (the example has 151): `year`, `median`, `lo80`, `hi80`, `lo95`, `hi95` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year

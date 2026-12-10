@@ -3,7 +3,7 @@
 > Use a radial tree to fit a wide hierarchy (dozens to a few hundred leaves) into a square, with the root in the centre and the leaves around the rim.
 
 - Data type: Groups within groups (`hierarchy`)
-- Free (MIT): install with `npx chartreuse add radial-tree`, or registry item `/r/radial-tree.json`
+- Free (MIT): install with `npx chartreuse add radial-tree`, or registry item `/r/radial-tree.json` (until the npm package is out, only the registry item works)
 - Example: **The weasel family outnumbers the cats and the dogs: 70 species against 46 and 39** (Living carnivores (order Carnivora): 16 families and their 128 genera; dot size is the number of species in each genus)
 - How to read it: Branches run from the order in the centre to each family, then out to its genera around the rim; blue is the dog-like half, orange the cat-like half.
 - Phone: Not recommended for mobile (400 labels overlap on a phone) · Video formats: none passed; closest 16:9
@@ -17,6 +17,9 @@
 - readers must compare depths or lengths exactly (use a dendrogram or indented tree)
 - leaf names are long
 - fewer than about 20 leaves (a plain tree reads better)
+
+## Data it needs
+One object (not a list of rows) with keys `name`, `children`; its fields: `name`, `suborder`, `value`, `example`, `children` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `name` (category): the taxon: order, family or genus

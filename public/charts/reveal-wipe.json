@@ -33,7 +33,8 @@
       "type": "number",
       "description": "tonnes of plastic waste",
       "unit": "tonnes",
-      "format": "count"
+      "format": "count",
+      "sign": "non-negative"
     }
   ],
   "interactive": [

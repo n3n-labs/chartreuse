@@ -3,7 +3,7 @@
 > Use sparklines in a sentence to put a trend right beside the words that describe it, word-sized and on one shared scale.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add sparkline-sentence`, or registry item `/r/sparkline-sentence.json`
+- Free (MIT): install with `npx chartreuse add sparkline-sentence`, or registry item `/r/sparkline-sentence.json` (until the npm package is out, only the registry item works)
 - Example: **Solar went from almost nothing to more than a fifth of Chile's electricity** (Share of electricity generated from solar, %, 2010 to 2024)
 - How to read it: Each tiny line beside a name is that country's solar share from 2010 to 2024, all on the same scale.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
@@ -17,6 +17,9 @@
 - readers must read exact values off the lines
 - more than about 8 sparklines in one paragraph
 - the series have different units
+
+## Data it needs
+One object (not a list of rows) with keys `years`, `series`; its fields: `years`, `series[].name`, `series[].values` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `years` (year): the shared time axis

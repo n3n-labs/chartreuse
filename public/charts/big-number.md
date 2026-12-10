@@ -3,7 +3,7 @@
 > Use a big number when one value is the story: state it large, show its change, and keep a small trend for context.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add big-number`, or registry item `/r/big-number.json`
+- Free (MIT): install with `npx chartreuse add big-number`, or registry item `/r/big-number.json` (until the npm package is out, only the registry item works)
 - Example: **Carbon dioxide in the air reached a record 427 parts per million in 2025** (Annual mean CO₂ at Mauna Loa Observatory, Hawaii, parts per million (ppm), 1959–2025)
 - How to read it: The large figure is the latest yearly average; the badge is the rise on the year before, and the line underneath is every year since 1959.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 16:9
@@ -17,6 +17,9 @@
 - several numbers compete for attention (use a ranked table or bars)
 - the trend is the story (lead with a line chart)
 - the number means little without its comparison
+
+## Data it needs
+A list of rows, one object per row (the example has 67): `year`, `ppm` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`. It needs a series: at least two years with a value each (the big figure is the latest, the badge the change on the year before, the line every year). One number with no history doesn't fit: never invent a series for it; set the number as text in your own layout instead.
 
 ## Fields (data.json)
 - `year` (year): the year

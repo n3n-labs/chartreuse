@@ -3,7 +3,7 @@
 > Use small-multiple maps to show the same map for several years or measures side by side, so change reads at a glance.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add small-multiple-maps`, or registry item `/r/small-multiple-maps.json`
+- Free (MIT): install with `npx chartreuse add small-multiple-maps`, or registry item `/r/small-multiple-maps.json` (until the npm package is out, only the registry item works)
 - Example: **In 2000 two countries had most people online; by 2023, 141 did** (Share of people using the internet, by country, 2000, 2008, 2016 and 2023, %)
 - How to read it: Each map is one year in the same colours; darker countries have more people online.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - many time steps (use a map with a year slider)
 - exact values matter (use a line chart)
 - the maps would be too small to read on a phone (use one map and Play)
+
+## Data it needs
+One object (not a list of rows) with keys `years`, `rows`; its fields: `years`, `rows.id`, `rows.name`, `rows.v` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `years` (year): the years shown, one map each, 2 to 9 (more are laid out but get small)

@@ -3,7 +3,7 @@
 > Use change arrows to show each item moving from an old value to a new one, so direction and distance read at once.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add change-arrows`, or registry item `/r/change-arrows.json`
+- Free (MIT): install with `npx chartreuse add change-arrows`, or registry item `/r/change-arrows.json` (until the npm package is out, only the registry item works)
 - Example: **South Korea's fertility fell from 4.5 children per woman in 1970 to 0.7** (Total fertility rate, children per woman, 1970 and 2023, twelve countries)
 - How to read it: Each arrow runs from a country's 1970 rate to its 2023 rate; blue arrows end below the 2.1 replacement level, orange ones above it.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - the path between the two dates matters (use a line chart)
 - the changes are tiny compared with the values (plot the change itself)
 - more than about 20 items
+
+## Data it needs
+A list of rows, one object per row (the example has 12): `country`, `y1970`, `y2023` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `country` (place): the item (a country in the example)

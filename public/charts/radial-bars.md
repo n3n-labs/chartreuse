@@ -3,7 +3,7 @@
 > Use radial bars for an eye-catching ranking: bars bent into rings, the longest on the outside.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add radial-bars`, or registry item `/r/radial-bars.json`
+- Free (MIT): install with `npx chartreuse add radial-bars`, or registry item `/r/radial-bars.json` (until the npm package is out, only the registry item works)
 - Example: **Brazil and Vietnam grow almost half the world's coffee** (Green coffee production, million tonnes, 2024, the twelve largest growers)
 - How to read it: Each ring is a country, biggest on the outside; how far its bar sweeps round shows how much coffee it grew.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
@@ -17,6 +17,9 @@
 - values must be compared precisely (outer rings look longer than inner rings for the same value; use sorted bars)
 - many items, which makes rings too thin
 - the order of items is not by size
+
+## Data it needs
+One object (not a list of rows) with keys `world`, `year`, `countries`; its fields: `world`, `year`, `countries`, `country`, `tonnes` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `world` (number, unit "tonnes", format count): world production, tonnes

@@ -15,6 +15,7 @@ import { cardSoundControl } from "./soundgate";
 import type { ChartMeta, ChartRender, Detail } from "./types";
 import type { Addon } from "./addons";
 import { reserveRing, addonsOf } from "./addons";
+import { hintsFor } from "./example"; // the example's words never land on your data (src/lib/example.ts)
 import { applyLook, resolveLook, type Look, type ApplyOpts, type Feel, type Physics, type PhysicsValues } from "./look"; // a Studio look: type, frame and motion (src/lib/look.ts)
 
 // autoplay (used by `chartreuse render`): step through the chart's Play steps by themselves, once, every `every` ms, starting
@@ -24,13 +25,17 @@ export type Autoplay = { after?: () => Promise<unknown>; every?: number; onDone?
 // physics: physics settings over the look's (physics charts, meta.physics); onPhysics: told the chart's own starting values
 export type MountOptions = { meta: ChartMeta; data: unknown; title?: boolean; autoplay?: boolean | Autoplay; source?: CiteSource; look?: Look | object; lookOpts?: ApplyOpts; height?: number | (() => number);
   physics?: Partial<Physics>; onPhysics?: (own: PhysicsValues) => void; feel?: Partial<Feel>;
-  addons?: Addon[] | null }; // look: a look.json (docs/look-format.md); feel: over the look's; addons: callouts and title underlines over the look's and meta.annotations's (src/lib/addons.ts)
+  addons?: Addon[] | null; hints?: Record<string, unknown> }; // hints: your words for the chart (meta.hints keys), over the example's; look: a look.json (docs/look-format.md); feel: over the look's; addons: callouts and title underlines over the look's and meta.annotations's (src/lib/addons.ts)
 
-export function mount(el: HTMLElement, render: ChartRender, { meta, data, title = true, autoplay, source = meta.source, look, lookOpts, height, physics, onPhysics, feel, addons }: MountOptions): () => void {
+export function mount(el: HTMLElement, render: ChartRender, { meta: given, data, title = true, autoplay, source = given.source, look, lookOpts, height, physics, onPhysics, feel, addons, hints: own }: MountOptions): () => void {
+  // your data never draws with the example's words: an installed meta.json carries a stamp of its example (src/lib/example.ts)
+  const h0 = hintsFor(given, data, own), meta: ChartMeta = h0.hints === given.hints ? given : { ...given, hints: h0.hints };
+  if (h0.words && title && typeof console !== "undefined") console.warn(`chartreuse: ${given.id} is drawing your data under the example's title or how-to-read line ("${given.title}"). Set meta.title and meta.howToRead to your own words.`);
+  if (h0.dropped.length && typeof console !== "undefined") console.warn(`chartreuse: ${given.id} is drawing your data, so the example's words are left out (meta.hints: ${h0.dropped.join(", ")}). Pass your own: mount(el, render, { meta, data, hints: { ${h0.dropped[0]}: "…" } }).`);
   el.innerHTML = ""; el.classList.add("cr-frame");
   if (meta.soundSet) document.documentElement.dataset.soundDefault = meta.soundSet; else delete document.documentElement.dataset.soundDefault; // the chart's own sound set, unless the page or theme picks one
   const h = (tag: string, cls: string, text = "") => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
-  if (title) { const head = h("header", "cr-head"); head.append(h("h3", "cr-title", meta.title), h("p", "cr-sub", meta.howToRead)); el.append(head); }
+  if (title) { const head = h("header", "cr-head"); head.append(h("h3", "cr-title", meta.title)); if (meta.howToRead) head.append(h("p", "cr-sub", meta.howToRead)); el.append(head); }
   const viz = h("div", "cr-viz"), ctl = h("div", "cr-ctl"), detail = h("div", "cr-detail"), bar = h("div", "cr-bar"), credit = h("div", "cr-cite"), cr = cite(credit, source);
   // Table: the chart's data as an accessible table in place of the drawing (built the first time it is asked for)
   const table = h("div", "cr-table"), tbtn = h("button", "cr-chip", "Table") as HTMLButtonElement;

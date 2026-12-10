@@ -3,7 +3,7 @@
 > Use a dot plot to compare two or three values per item on one shared scale, with less ink than bars.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add dot-plot`, or registry item `/r/dot-plot.json`
+- Free (MIT): install with `npx chartreuse add dot-plot`, or registry item `/r/dot-plot.json` (until the npm package is out, only the registry item works)
 - Example: **Women outlive men everywhere, and by more than a decade in Ukraine and Russia** (Life expectancy at birth, years, 2023)
 - How to read it: Each row is a country: the blue dot is women, the orange dot is men, and the number on the right is the gap.
 - Interactive: sort
@@ -18,6 +18,9 @@
 - the values are amounts that should start at zero (use bars)
 - more than three values per row
 - the change over time matters more than the gap (use a dumbbell)
+
+## Data it needs
+A list of rows, one object per row (the example has 14): `country`, `women`, `men` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `country` (category): the row (a country in the example)

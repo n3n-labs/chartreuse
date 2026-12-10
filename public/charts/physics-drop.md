@@ -3,7 +3,7 @@
 > Use a physics drop to count things into groups: one ball per item falls into its group's bin, so the piles are the totals and every ball can be read.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add physics-drop`, or registry item `/r/physics-drop.json`
+- Free (MIT): install with `npx chartreuse add physics-drop`, or registry item `/r/physics-drop.json` (until the npm package is out, only the registry item works)
 - Example: **Only 70 of 1,036 Nobel laureates have been women** (Nobel Prize laureates by prize, 1901–2026; one ball per award to a person or organisation)
 - How to read it: Each ball is one laureate, dropped in award order into its prize's bin; the blue balls are women.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
@@ -18,6 +18,9 @@
 - you need exact comparisons of close totals (use bars)
 - the items have no natural groups
 - more than 8 groups (from the 8th on they share one Other bin)
+
+## Data it needs
+One object (not a list of rows) with keys `categories`, `laureates`; its fields: `categories`, `laureates[0]`, `laureates[1]`, `laureates[2]`, `laureates[3]` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `categories` (category): the groups, one bin each in this order (2 to 8; the example: the six Nobel Prize categories)

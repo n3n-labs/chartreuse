@@ -3,7 +3,7 @@
 > Use a spiral timeline to wind a long monthly series into one ring per year, so the same month lines up on a spoke and a yearly cycle shows as a pattern.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add spiral`, or registry item `/r/spiral.json`
+- Free (MIT): install with `npx chartreuse add spiral`, or registry item `/r/spiral.json` (until the npm package is out, only the registry item works)
 - Example: **Every year the air's carbon dioxide peaks in May and bottoms out in October** (Monthly mean carbon dioxide at Mauna Loa, Hawaii, against its own 12-month running average, ppm, 1959 to 2026)
 - How to read it: The spiral winds out one ring per year from 1959 at the centre; each month is coloured by how far it sits above (orange) or below (blue) the average of the year around it.
 - Phone: Not recommended for mobile (5 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - readers must compare exact values (use a line or a cycle plot)
 - there is no cycle to line up
 - the series is short
+
+## Data it needs
+One object (not a list of rows) with keys `start`, `months`; its fields: `start`, `months` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `start` (year): the first year

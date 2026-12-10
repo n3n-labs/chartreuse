@@ -3,7 +3,7 @@
 > Use a bivariate map to colour places by two measures at once with a 3×3 key, when the link between them is the story.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add bivariate-map`, or registry item `/r/bivariate-map.json`
+- Free (MIT): install with `npx chartreuse add bivariate-map`, or registry item `/r/bivariate-map.json` (until the npm package is out, only the registry item works)
 - Example: **No low-income country is a high emitter: income and CO2 per person rise together** (GDP per person (PPP, 2021 dollars) and CO2 per person, by country, 2023, in thirds)
 - How to read it: One ink grows with income and the other with CO2 per person; grey countries are low on both, and the full blend of both inks is high on both.
 - Phone: Not recommended for mobile (1 label is cut off at the drawing's edge) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - exact values matter (use a scatter)
 - more than two measures
 - an audience new to maps (use two maps side by side)
+
+## Data it needs
+A list of rows, one object per row (the example has 193): `id`, `name`, `gdp`, `co2` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `id` (id): ISO 3166-1 numeric code

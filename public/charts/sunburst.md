@@ -3,7 +3,7 @@
 > Use a sunburst to show nested shares as rings: the inner ring is the groups, the outer ring their members; click to zoom into one group.
 
 - Data type: Groups within groups (`hierarchy`)
-- Free (MIT): install with `npx chartreuse add sunburst`, or registry item `/r/sunburst.json`
+- Free (MIT): install with `npx chartreuse add sunburst`, or registry item `/r/sunburst.json` (until the npm package is out, only the registry item works)
 - Example: **Five countries hold more than half of the world's forests** (Forest area by continent and country, 2025, square kilometres)
 - How to read it: The inner ring splits the world's forest by continent and the outer ring by country, each angle its share; tap a continent to zoom in.
 - Interactive: zoom
@@ -18,6 +18,9 @@
 - precise comparison (angles and arcs are hard to compare; use an icicle or bars)
 - deep hierarchies (outer rings become slivers)
 - values can be negative
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `countries`; its fields: `continent`, `country`, `km2`, `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `continent` (category): the inner ring

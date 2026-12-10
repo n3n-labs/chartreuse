@@ -3,7 +3,7 @@
 > Use a chart-or-table switch when some readers want the shape and others want the exact numbers: one toggle, the same rows, the same order.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add chart-or-table`, or registry item `/r/chart-or-table.json`
+- Free (MIT): install with `npx chartreuse add chart-or-table`, or registry item `/r/chart-or-table.json` (until the npm package is out, only the registry item works)
 - Example: **The US and China tied on 40 golds at Paris 2024; the US won 35 more medals in all** (Gold, silver and bronze medals won at the Paris 2024 Olympic Games, top 15 by golds)
 - How to read it: Each bar stacks one team's gold, silver and bronze; switch to Table for the exact counts, and sort either view by golds or total.
 - Interactive: sort
@@ -19,6 +19,9 @@
 - the values are all close and the chart says nothing a table doesn't
 - space allows both at once (show both)
 - more than six series (the tail folds into Other)
+
+## Data it needs
+A list of rows, one object per row (the example has 15): `code`, `country`, `gold`, `silver`, `bronze` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `code` (id): a short unique code for the row (the IOC country code)

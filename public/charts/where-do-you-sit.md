@@ -3,7 +3,7 @@
 > Use a where-do-you-sit chart to let readers place themselves among real values with a slider, so a distribution becomes personal.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add where-do-you-sit`, or registry item `/r/where-do-you-sit.json`
+- Free (MIT): install with `npx chartreuse add where-do-you-sit`, or registry item `/r/where-do-you-sit.json` (until the npm package is out, only the registry item works)
 - Example: **Tonga has almost fifty times more meat per person than DR Congo** (Meat supplied for food per person per year, kg, 181 countries, 2024)
 - How to read it: Each dot is a country; move the slider to your weekly meat and your dot lands among them.
 - Interactive: slider
@@ -18,6 +18,9 @@
 - readers cannot know their own value
 - the measure is sensitive (income, health) and placing people could shame them
 - fewer than about 20 values
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `countries`; its fields: `year`, `countries[].country`, `countries[].kg` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year of the supply figures

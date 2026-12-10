@@ -3,7 +3,7 @@
 > Use a before-and-after slider to lay two states of the same picture on top of each other and let readers drag between them.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add before-after-slider`, or registry item `/r/before-after-slider.json`
+- Free (MIT): install with `npx chartreuse add before-after-slider`, or registry item `/r/before-after-slider.json` (until the npm package is out, only the registry item works)
 - Example: **In 2005 one person in six was online; by 2024 it was seven in ten** (Share of people using the internet, by country, 2005 and 2024, %)
 - How to read it: Left of the divider is 2005, right of it is 2024; drag the divider across any country to watch it change.
 - Interactive: slider
@@ -18,6 +18,9 @@
 - there are more than two states (use a year slider)
 - the change is small and needs exact values (use a dumbbell)
 - the two states use different scales
+
+## Data it needs
+One object (not a list of rows) with keys `before`, `after`, `world`, `countries`; its fields: `before`, `after`, `world`, `countries[].id`, `countries[].name`, `countries[].before`, `countries[].after` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `before` (year): the earlier year

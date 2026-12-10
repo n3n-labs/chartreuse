@@ -3,7 +3,7 @@
 > Use grouped bars to compare two to four series within each item, side by side on one baseline.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add grouped-bars`, or registry item `/r/grouped-bars.json`
+- Free (MIT): install with `npx chartreuse add grouped-bars`, or registry item `/r/grouped-bars.json` (until the npm package is out, only the registry item works)
 - Example: **China made more solar power in 2024 than the US, India and Germany combined** (Electricity generated from solar, wind and hydro, terawatt-hours (TWh), 2024)
 - How to read it: Each group is a country and each colour a source; turn sources on or off with the chips below.
 - Interactive: filter
@@ -18,6 +18,9 @@
 - the series add up to a meaningful total (use stacked bars)
 - more than four series (use small multiples)
 - many items, which makes the groups unreadable
+
+## Data it needs
+A list of rows, one object per row (the example has 6): `country`, `solar`, `wind`, `hydro` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `country` (category): the group (a country here); hints.short can shorten long names under the bars

@@ -3,7 +3,7 @@
 > Use a lollipop to rank items like a bar chart with less ink, so the values (the dots) stand out.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add lollipop`, or registry item `/r/lollipop.json`
+- Free (MIT): install with `npx chartreuse add lollipop`, or registry item `/r/lollipop.json` (until the npm package is out, only the registry item works)
 - Example: **People born in the US have won more Nobel prizes than those born in the UK, Germany and France combined** (Nobel prizes won by people, by country of birth (today's borders), 1901–2026, top 12)
 - How to read it: Each stem is one country; the dot's height is the number of prizes won by people born there, and the dashed line is the UK, Germany and France added together.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - small differences between similar values must be judged exactly (use bars with a common baseline)
 - values can be negative (use diverging bars)
 - only two or three items (use a face-off or a big number)
+
+## Data it needs
+One object (not a list of rows) with keys `people`, `rows`; its fields: `people`, `rows`, `country`, `prizes` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `people` (number, unit "laureates", format count): laureates in the source with a known birth (people, not organisations)

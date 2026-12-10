@@ -3,7 +3,7 @@
 > Use a normal Q–Q plot to compare ordered observations with normal quantiles and reveal skew or unusual tails.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add normal-qq`, or registry item `/r/normal-qq.json`
+- Free (MIT): install with `npx chartreuse add normal-qq`, or registry item `/r/normal-qq.json` (until the npm package is out, only the registry item works)
 - Example: **One deep earthquake bends the depth distribution** (Depths of the 10 earthquakes of magnitude 7 or higher in 2024, km)
 - How to read it: Dots close to the quartile reference line suggest a normal distribution; bends and distant dots show departures.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 1:1, 4:5, 9:16 (best 4:5)
@@ -17,6 +17,9 @@
 - you need a formal normality test or a confidence band
 - comparing two empirical samples (use a two-sample Q–Q plot)
 - you need frequencies in bins (use a histogram)
+
+## Data it needs
+A list of rows, one object per row (the example has 10): `label`, `value` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `label` (category): the observation name, shown on hover or tap

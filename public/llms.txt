@@ -14,6 +14,7 @@ All 202 charts are free and open source (MIT). Charts install as source into the
 - Draw one: `mount(el, render, { meta, data })` from `chartreuse/lib/mount`, styles in `chartreuse/chartreuse.css`
 
 ## Read more
+- **Not on npm yet:** the `chartreuse` npm package and the GitHub repo aren't public, so `npx chartreuse`, the MCP server, the plugin and `npx skills add` don't work yet. Install a chart's source from the registry: [/r/<id>.json](/r/index.json) lists its files (write each `content` to its `target`, plus [/r/core.json](/r/core.json) once); [the one command](/docs/start/quickstart/#without-the-npm-package).
 - [Docs](/docs/): quickstart, using your own data, video, themes, the MCP server, the CLI and mount() reference; all of it in one file at [/docs/llms-full.txt](/docs/llms-full.txt)
 - [Chartreuse and AI agents](/docs/agents/): set-up per agent, what the MCP server, skill and CLI do, an example prompt · [Chart to MP4 from data](/docs/guides/chart-to-mp4/) · [Charts with sound](/docs/guides/charts-with-sound/)
 - Answer pages, one per data type: [values per item](/for/compare/), [shares of a total](/for/parts/), [values over time](/for/time/), [several measures per item](/for/relationships/), [many values of one measure](/for/spread/), [movement between stages](/for/flow/), [groups within groups](/for/hierarchy/), [values by place](/for/maps/), [one very big or small number](/for/scale/), [words and text](/for/text/)

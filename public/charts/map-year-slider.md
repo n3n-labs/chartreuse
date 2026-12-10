@@ -3,7 +3,7 @@
 > Use a map with a year slider to play a choropleth through time, so the spread of a change across countries can be watched.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add map-year-slider`, or registry item `/r/map-year-slider.json`
+- Free (MIT): install with `npx chartreuse add map-year-slider`, or registry item `/r/map-year-slider.json` (until the npm package is out, only the registry item works)
 - Example: **Countries where one adult in five is obese rose from 17 to 122 since 1990** (Share of adults (18+) with obesity, BMI 30 or more, by country, 1990–2022, %)
 - How to read it: Darker countries have more adults with obesity; press Play to watch the shades deepen from 1990 to 2022.
 - Interactive: slider
@@ -18,6 +18,9 @@
 - only two or three years (use small-multiple maps)
 - exact trends per country (use a line chart)
 - still images or print
+
+## Data it needs
+One object (not a list of rows) with keys `years`, `rows`; its fields: `years`, `rows.id`, `rows.name`, `rows.v` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `years` (year): the years on the slider

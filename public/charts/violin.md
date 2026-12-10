@@ -3,7 +3,7 @@
 > Use a violin to compare the full shape of several distributions: each is a mirrored density, wide where values crowd.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add violin`, or registry item `/r/violin.json`
+- Free (MIT): install with `npx chartreuse add violin`, or registry item `/r/violin.json` (until the npm package is out, only the registry item works)
 - Example: **Physics Nobels go to the youngest winners; economics and literature wait until 67** (Age of every Nobel laureate in the year of the award, by prize, 1901 to 2026)
 - How to read it: Each violin is wide at the ages where many laureates won; the white dot is the median and the dark bar the middle half.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -18,6 +18,9 @@
 - readers need exact quartiles (use a box plot)
 - one group only (use a histogram or density)
 - more than 8 groups (the smallest fold into Other)
+
+## Data it needs
+A list of rows, one object per row (the example has 1005): `name`, `category`, `year`, `age` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `name` (text): the laureate

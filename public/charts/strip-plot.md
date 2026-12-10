@@ -3,7 +3,7 @@
 > Use a strip plot to show every value in a few groups as jittered dots, with each group's median marked.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add strip-plot`, or registry item `/r/strip-plot.json`
+- Free (MIT): install with `npx chartreuse add strip-plot`, or registry item `/r/strip-plot.json` (until the npm package is out, only the registry item works)
 - Example: **South America's typical country makes two-thirds of its electricity from renewables** (Share of electricity from hydro, wind, solar, bioenergy and other renewables, by country, 2024)
 - How to read it: Each dot is a country; dots are spread up and down only so they don't hide each other, and the dark bar is the continent's median.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -18,6 +18,9 @@
 - the vertical jitter could be read as data
 - only the averages matter (use bars)
 - more than 8 groups (the smallest fold into Other)
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `rows`; its fields: `year`, `rows[].country`, `rows[].continent`, `rows[].share` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year shown

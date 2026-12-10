@@ -3,7 +3,7 @@
 > Use one dot per item when the whole is a countable set: every dot is a real thing, and regrouping them shows the shares.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add unit-dots`, or registry item `/r/unit-dots.json`
+- Free (MIT): install with `npx chartreuse add unit-dots`, or registry item `/r/unit-dots.json` (until the npm package is out, only the registry item works)
 - Example: **Earth had 99 magnitude 6 earthquakes in 2024, and ten reached magnitude 7** (Every earthquake of magnitude 6 or more worldwide, 2024; dot size grows with magnitude)
 - How to read it: Each dot is one earthquake; the buttons regroup the same dots by magnitude, depth or season.
 - Interactive: regroup
@@ -18,6 +18,9 @@
 - thousands of items (bin them)
 - the items have no identity worth hovering
 - exact shares matter more than the count
+
+## Data it needs
+A list of rows, one object per row (the example has 99): `place`, `mag` required; `depth`, `date`, `tsunami` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `place` (place): each dot's label (where the earthquake struck)

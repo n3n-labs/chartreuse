@@ -3,6 +3,11 @@ title: Record a video, GIF or PNG
 description: Turn any chart's motion into an MP4 with sound, a looping GIF or a still PNG, on your own machine.
 ---
 
+:::caution[Not on npm yet]
+<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
+The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse …` and `npx chartreuse render` (render ships in the package) don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
+:::
+
 `chartreuse render` opens the chart in a headless browser on your machine and steps its motion frame by frame. Nothing is uploaded.
 
 ```bash
@@ -45,9 +50,33 @@ See [Use your own data](/docs/guides/your-data/) for `--field`, `--hint`, `--lab
 
 ## Sound
 
+An MP4 carries the sounds the chart makes while it plays, and nothing else. Most charts (179 of 202) are quiet while they draw and only sound when someone hovers or taps, so their videos are silent or nearly so; charts that sound while they draw (races, counters, physics) have a real track. GIF and PNG are always silent, and so is a screen recording you make yourself. For a reel, treat Chartreuse as the motion and add voice-over or music in your editor.
+
 - `--sound-level ambient|soft|normal`: about -30, -24 or -18 LUFS (default `ambient`).
 - `--sound-volume 0-1` on top of that, or `--silent` for no sound track.
 - `--sound-theme soft|bold|quiet` picks the sound set. By default it follows the theme's tone.
+
+## Carousels and 4:5 slides
+
+Every chart renders at `--size 1080x1350` with the portrait layout (chart first, title fitted to two lines). The `ratios` a chart lists (16:9, 9:16) are the formats it was checked at, not the only ones it draws at.
+
+When the slide carries its own headline, eyebrow or page number, frame the chart instead: render it landscape without its title, and place it in the lower part of the 4:5 slide under your headline.
+
+```bash
+npx chartreuse render dumbbell --data rows.json --format png --size 1920x1080 --no-title --out chart.png
+```
+
+A 1080x1350 slide with a 1080-wide 16:9 chart leaves about 740 px above it for the headline. Keep the credit line (`--source`) on the chart or put it on the slide.
+
+## Fonts without a network
+
+Renders load the theme's fonts from Google Fonts. Where that's blocked (CI, sandboxes), install them as packages and every render uses them, with no network at all:
+
+```bash
+npm i -D @fontsource-variable/inter @fontsource-variable/hanken-grotesk @fontsource-variable/geist-mono @fontsource-variable/shantell-sans
+```
+
+A theme with other fonts needs those families too (`@fontsource-variable/<name>`, or `@fontsource/<name>`). `--offline` blocks every network request; any family not installed then falls back to system fonts, and `render` names the packages to add.
 
 ## Timing
 

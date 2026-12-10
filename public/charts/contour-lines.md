@@ -3,7 +3,7 @@
 > Use contour lines (stacked ridgelines) to show the same yearly shape repeated many times, like a record sleeve, so both the cycle and its drift show at once.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add contour-lines`, or registry item `/r/contour-lines.json`
+- Free (MIT): install with `npx chartreuse add contour-lines`, or registry item `/r/contour-lines.json` (until the npm package is out, only the registry item works)
 - Example: **Each year Earth breathes CO₂ in and out, and each breath starts higher** (Monthly mean CO₂ at Mauna Loa, Hawaii, parts per million, 1959–2025; one line per year)
 - How to read it: Each line is one year of monthly CO₂, placed at its average height (the wiggle drawn 3× taller); the wiggle is plants drawing CO₂ down each northern summer, and the widening gaps show the rise speeding up.
 - Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: none passed; closest 16:9
@@ -17,6 +17,9 @@
 - you have only a few periods (use small multiples)
 - readers need exact values month by month
 - periods overlap so much the lines become a solid mass
+
+## Data it needs
+A list of rows, one object per row (the example has 67): `year`, `ppm` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): calendar year (complete years only)

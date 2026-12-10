@@ -3,7 +3,7 @@
 > Use an area chart to show how one total grows or shrinks over time, when the amount under the line matters.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add area`, or registry item `/r/area.json`
+- Free (MIT): install with `npx chartreuse add area`, or registry item `/r/area.json` (until the npm package is out, only the registry item works)
 - Example: **The world's solar power capacity grew almost sixty-fold since 2010** (Installed solar photovoltaic capacity worldwide, gigawatts, 2000 to 2025)
 - How to read it: The height of the filled area is the solar capacity installed worldwide in that year.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 16:9)
@@ -17,6 +17,9 @@
 - several series overlap (use lines, or a stacked area if they add up)
 - values go below zero
 - the baseline can't be zero
+
+## Data it needs
+A list of rows, one object per row (the example has 26): `year`, `gw` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year

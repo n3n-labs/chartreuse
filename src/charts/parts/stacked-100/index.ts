@@ -1,8 +1,8 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, afterText } from "../../../lib/kit";
 
-type Row = { fate: string; tonnes: number; year: number };
+type Row = { fate: string; tonnes: number; year?: number };
 
 /** Text colour that reads on ink i: the darker of fg and paper on a light ink, else the lighter. */
 const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t.fg).l < d3.lab(t.paper).l; const dark = fgDark ? "var(--fg)" : "var(--paper)", light = fgDark ? "var(--paper)" : "var(--fg)"; return d3.lab(t[`ink${i}`] || t.fg).l > 60 ? dark : light; };
@@ -39,17 +39,21 @@ const render: ChartRender = (ctx) => {
   const ticks = narrow ? [] : [0, 0.25, 0.5, 0.75, 1];
   g.selectAll("text.t").data(ticks).join("text").attr("class", "v").attr("x", (t) => L + t * (R - L)).attr("y", top + bh + 70).attr("text-anchor", (t) => (t === 0 ? "start" : t === 1 ? "end" : "middle")).style("font-size", "11px").style("fill", "var(--muted)").text((t) => `${t * 100}%`);
   g.selectAll("line.t").data(ticks).join("line").attr("x1", (t) => L + t * (R - L)).attr("x2", (t) => L + t * (R - L)).attr("y1", top + bh + 52).attr("y2", top + bh + 56).style("stroke", "var(--muted)");
-  // the headline number
-  const rec = seg[seg.length - 1];
-  g.append("text").attr("class", "big").attr("x", L).attr("y", 40).style("font-size", "34px").text(`${(rec.share * 100).toFixed(1)}%`);
-  // phones: the sentence and the note under the number, each on its own line
-  g.append("text").attr("class", "lab").attr("x", narrow ? L : L + 102).attr("y", narrow ? 62 : 30).text(`of ${f(total)} ${hint<string>(ctx, "headlineVerb") ?? `was ${rec.fate.toLowerCase()}`} in ${d[0].year}`);
+  // the headline number: the last part's share. Its sentence comes from meta.hints (the example's words) or, for any other data,
+  // from the data alone ("of 17 stories: Product updates, 2026"), so it never claims what the rows don't say
+  const rec = seg[seg.length - 1], year = d.find((r) => r.year != null)?.year;
+  const big = g.append("text").attr("class", "big").attr("x", L).attr("y", 40).style("font-size", "34px").text(`${(rec.share * 100).toFixed(1)}%`);
+  const verb = hint<string>(ctx, "headlineVerb");
+  const said = verb ? `of ${f(total)} ${verb}${year != null ? ` in ${year}` : ""}` : `of ${f(total)}: ${rec.fate}${year != null ? `, ${year}` : ""}`;
+  // phones: the sentence and the note under the number, each on its own line; wider: beside the number, measured (never a fixed offset)
+  const sentence = g.append("text").attr("class", "lab").attr("x", L).attr("y", narrow ? 62 : 30).text(said);
   const restNote = hint<string>(ctx, "restNote");
-  if (restNote && !narrow) g.append("text").attr("class", "lab").attr("x", L + 102).attr("y", 46).style("fill", "var(--muted)").text(restNote);
+  const note = restNote && !narrow ? g.append("text").attr("class", "lab").attr("x", L).attr("y", 46).style("fill", "var(--muted)").text(restNote) : null;
+  if (!narrow) afterText(big.node(), (x) => { sentence.attr("x", x); note?.attr("x", x); }, 12, 100);
   if (restNote && narrow) { const w = restNote.split(" "), cut = Math.ceil(w.length / 2), t = g.append("text").attr("class", "lab").attr("x", L).attr("y", 80).style("fill", "var(--muted)");
     t.append("tspan").attr("x", L).text(w.slice(0, cut).join(" ")); t.append("tspan").attr("x", L).attr("dy", 15).text(w.slice(cut).join(" ")); }
 
-  const info = (s: (typeof seg)[number]) => ({ label: s.fate, value: f(s.tonnes), note: `${(s.share * 100).toFixed(1)}% of the total, ${s.year}` });
+  const info = (s: (typeof seg)[number]) => ({ label: s.fate, value: f(s.tonnes), note: `${(s.share * 100).toFixed(1)}% of the total${s.year != null ? `, ${s.year}` : ""}` });
   bind(ctx, parts, info, (s) => s.i);
   const focus = (i: number) => { parts.style("opacity", (s) => (s.i === i ? 1 : 0.3)); inside.style("opacity", (s) => (s.i === i ? 1 : 0.3)); };
   parts.on("pointerenter.f", (_e, s) => focus(s.i)).on("pointerleave.f", () => { parts.style("opacity", 1); inside.style("opacity", 1); });

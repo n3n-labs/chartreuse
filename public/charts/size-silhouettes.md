@@ -3,7 +3,7 @@
 > Use size silhouettes to compare physical sizes directly: draw each object to the same scale, side by side on one ground line.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add size-silhouettes`, or registry item `/r/size-silhouettes.json`
+- Free (MIT): install with `npx chartreuse add size-silhouettes`, or registry item `/r/size-silhouettes.json` (until the npm package is out, only the registry item works)
 - Example: **Finished in 2010, the Burj Khalifa still stands 149 metres above the next-tallest building** (The world's eight tallest completed buildings, architectural height in metres)
 - How to read it: Each tower is drawn to the same scale on the same ground, its height to the tip; the faint lines inside mark every fifth floor.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -17,6 +17,9 @@
 - the quantities are not physical sizes
 - exact differences of a few per cent matter (use a dot plot)
 - the real shapes matter more than the heights (use photos or real outlines)
+
+## Data it needs
+A list of rows, one object per row (the example has 8): `building`, `metres` required; `rank`, `floors`, `city`, `country`, `year` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `rank` (number, unit "rank", format count): optional: rank by height (the rows' order is used)

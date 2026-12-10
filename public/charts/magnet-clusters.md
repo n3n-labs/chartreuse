@@ -3,7 +3,7 @@
 > Use magnet clusters to sort items into groups you can see: each item is a dot pulled to its group's magnet, and switching what a dot weighs re-sorts the story.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add magnet-clusters`, or registry item `/r/magnet-clusters.json`
+- Free (MIT): install with `npx chartreuse add magnet-clusters`, or registry item `/r/magnet-clusters.json` (until the npm package is out, only the registry item works)
 - Example: **Most countries are high-income, but three in four people live in middle-income ones** (Countries by World Bank income group; dot area is population, 2025)
 - How to read it: Each dot is one country, pulled to the magnet for its income group; switch to one dot per country to count countries instead of people.
 - Interactive: regroup
@@ -18,6 +18,9 @@
 - the exact size of each cluster matters (use bars)
 - items belong to more than one group
 - more than six groups
+
+## Data it needs
+One object (not a list of rows) with keys `groups`, `countries`, `year`; its fields: `groups`, `countries[][0]`, `countries[][1]`, `countries[][2]`, `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `groups` (category): World Bank income groups, poorest first

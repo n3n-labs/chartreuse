@@ -3,7 +3,7 @@
 > Use route lines to draw paths across a map in the order they happened, when the journey itself is the data.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add route-lines`, or registry item `/r/route-lines.json`
+- Free (MIT): install with `npx chartreuse add route-lines`, or registry item `/r/route-lines.json` (until the npm package is out, only the registry item works)
 - Example: **Three storms of 2025's Atlantic hurricane season reached category 5** (Tracks of all 13 named storms, 2025 Atlantic season, every six hours; thicker lines for stronger storms)
 - How to read it: Each line is one storm's path; the thickest lines reached category 5, and the ringed dots mark where each of those peaked.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -17,6 +17,9 @@
 - hundreds of overlapping tracks (use a density map)
 - only start and end matter (use a flow map)
 - timing matters more than place (use a timeline)
+
+## Data it needs
+A list of rows, one object per row (the example has 13): `id`, `name`, `pts` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `id` (id): a code for the path

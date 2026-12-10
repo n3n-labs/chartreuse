@@ -3,7 +3,7 @@
 > Use a scrollytelling scene when one chart should change step by step as the reader scrolls through short captions.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add scrolly-scene`, or registry item `/r/scrolly-scene.json`
+- Free (MIT): install with `npx chartreuse add scrolly-scene`, or registry item `/r/scrolly-scene.json` (until the npm package is out, only the registry item works)
 - Example: **More objects went into space in 2025 than in the first 36 years of spaceflight combined** (Objects launched into space each year (satellites, probes, crewed spacecraft, landers), 1957 to 2025)
 - How to read it: Scroll the captions under the chart; each one lights a stretch of years and the scale stretches when it has to.
 - Interactive: scroll
@@ -18,6 +18,9 @@
 - readers need to compare beats side by side (use small multiples)
 - the story fits one annotation
 - the page is printed or exported as a still
+
+## Data it needs
+A list of rows, one object per row (the example has 69): `year`, `objects` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year

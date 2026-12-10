@@ -3,7 +3,7 @@
 > Use a linear-or-log toggle for exponential growth: the log scale shows the steady rate, the linear scale shows the size.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add log-line`, or registry item `/r/log-line.json`
+- Free (MIT): install with `npx chartreuse add log-line`, or registry item `/r/log-line.json` (until the npm package is out, only the registry item works)
 - Example: **Transistors on a chip doubled about every two years for fifty years** (Transistors per microprocessor, largest chips of each year, 1971 to 2021)
 - How to read it: On the log scale each gridline is 100 times the one below, so steady doubling is a straight line; switch to linear to feel the size.
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - values include zero or negatives (no log)
 - the range is narrow
 - the audience needs only the absolute size (use linear alone)
+
+## Data it needs
+A list of rows, one object per row (the example has 39): `year`, `transistors` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year the chip was released

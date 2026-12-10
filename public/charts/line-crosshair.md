@@ -3,7 +3,7 @@
 > Use a line chart with a crosshair when readers need to read every series at the same moment, not just see the shapes.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add line-crosshair`, or registry item `/r/line-crosshair.json`
+- Free (MIT): install with `npx chartreuse add line-crosshair`, or registry item `/r/line-crosshair.json` (until the npm package is out, only the registry item works)
 - Example: **There are now more mobile phone subscriptions than people** (Mobile phone subscriptions per 100 people, 1990 to 2023)
 - How to read it: Each line is one country or the world; move along the chart to read every line at that year.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -17,6 +17,9 @@
 - more than about 6 series (use small multiples or one line in focus)
 - only the overall trend matters (a plain line is enough)
 - the series are in different units
+
+## Data it needs
+One object (not a list of rows) with keys `years`, `series`; its fields: `years`, `series[].name`, `series[].values` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `years` (year): the shared time axis

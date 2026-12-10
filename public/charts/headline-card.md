@@ -3,7 +3,7 @@
 > Use a headline card when one number and one claim make the point: an eyebrow, a headline with one underlined word, a stat badge and the trend behind it.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add headline-card`, or registry item `/r/headline-card.json`
+- Free (MIT): install with `npx chartreuse add headline-card`, or registry item `/r/headline-card.json` (until the npm package is out, only the registry item works)
 - Example: **Six billion people now use the internet, almost six times as many as in 2005** (People who used the internet in the last three months, world, 2005 to 2025)
 - How to read it: The badge is the latest year's total; the line behind it is every year since 2005, with a dot every five years.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - several numbers matter equally (use bars or a ranked table)
 - the trend has turns that need explaining (use an annotated line)
 - the headline would claim more than the data shows
+
+## Data it needs
+A list of rows, one object per row (the example has 21): `year`, `users` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`. It needs a series: at least two years with a value each (the line, and the badge's change). A single number with no history doesn't fit: never invent a series for it; set it as text in your own layout instead.
 
 ## Fields (data.json)
 - `year` (year): the year

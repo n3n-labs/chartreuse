@@ -3,7 +3,7 @@
 > Use a bars-to-dots morph when a total hides real units: the bar shows how many, the dots show who and when.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add morph`, or registry item `/r/morph.json`
+- Free (MIT): install with `npx chartreuse add morph`, or registry item `/r/morph.json` (until the npm package is out, only the registry item works)
 - Example: **More than half of the 70 Nobel Prizes won by women came after 2000** (Nobel Prizes awarded to women, by category, 1903 to 2026; one dot per prize)
 - How to read it: Bars count prizes per category; press Dots and each bar breaks into one dot per prize, placed at its year.
 - Interactive: regroup
@@ -18,6 +18,9 @@
 - units run into thousands (dots become texture)
 - units are not countable things (tonnes, dollars)
 - readers only need the totals
+
+## Data it needs
+A list of rows, one object per row (the example has 70): `name`, `category`, `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `name` (text): the laureate

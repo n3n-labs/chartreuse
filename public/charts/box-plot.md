@@ -3,7 +3,7 @@
 > Use a box plot to compare the middle, the spread and the outliers of several groups at once.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add box-plot`, or registry item `/r/box-plot.json`
+- Free (MIT): install with `npx chartreuse add box-plot`, or registry item `/r/box-plot.json` (until the npm package is out, only the registry item works)
 - Example: **In the typical European country 92% of people are online; in the typical African one, 38%** (Share of people who used the internet in the last three months, by country, 2023)
 - How to read it: Each box holds the middle half of a continent's countries, the thick line is the median, whiskers reach the rest and hollow dots are outliers.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -18,6 +18,9 @@
 - the distribution has two peaks (a box hides them; use a violin)
 - a group has fewer than about 8 values
 - more than 12 groups (the smallest fold into Other)
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `rows`; its fields: `year`, `rows[].country`, `rows[].continent`, `rows[].share` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year shown

@@ -3,7 +3,7 @@
 > Use a zoom ladder, after Powers of Ten, to walk a reader across many orders of magnitude one familiar thing at a time, each about ten times bigger than the last.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add zoom-ladder`, or registry item `/r/zoom-ladder.json`
+- Free (MIT): install with `npx chartreuse add zoom-ladder`, or registry item `/r/zoom-ladder.json` (until the npm package is out, only the registry item works)
 - Example: **From a water molecule to the visible universe is a climb of more than 36 powers of ten** (Lengths of 30 things, from 280 picometres to 870 yottametres, in metres)
 - How to read it: The window zooms so each thing fills it; the ladder on the right lists every rung, smallest at the bottom, with its power of ten.
 - Interactive: zoom
@@ -18,6 +18,9 @@
 - the values sit within one or two orders of magnitude (use bars)
 - readers must compare many values at once (use a log axis)
 - there are no familiar things to anchor each step
+
+## Data it needs
+A list of rows, one object per row (the example has 30): `thing`, `metres`, `asListed`, `description` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `thing` (category): what is measured

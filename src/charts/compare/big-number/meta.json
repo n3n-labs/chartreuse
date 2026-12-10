@@ -9,6 +9,7 @@
   "howToRead": "The large figure is the latest yearly average; the badge is the rise on the year before, and the line underneath is every year since 1959.",
   "useWhen": ["one number matters more than any chart of it", "the change since last time is the second message", "a dashboard tile, a slide or the opening of a video"],
   "avoidWhen": ["several numbers compete for attention (use a ranked table or bars)", "the trend is the story (lead with a line chart)", "the number means little without its comparison"],
+  "needs": "It needs a series: at least two years with a value each (the big figure is the latest, the badge the change on the year before, the line every year). One number with no history doesn't fit: never invent a series for it; set the number as text in your own layout instead.",
   "fields": [
     { "name": "year", "type": "year", "description": "the year" },
     { "name": "ppm", "type": "number", "description": "annual mean CO₂ mole fraction, parts per million", "unit": "ppm", "format": "decimal" }

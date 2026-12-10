@@ -3,7 +3,7 @@
 > Use a horizon chart to fit many time series into little height: each area is cut into bands and folded, so darker means further from zero.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add horizon`, or registry item `/r/horizon.json`
+- Free (MIT): install with `npx chartreuse add horizon`, or registry item `/r/horizon.json` (until the npm package is out, only the registry item works)
 - Example: **The Arctic has warmed faster than any other part of the planet** (Annual surface temperature anomaly by latitude band, °C versus the 1951 to 1980 average, 1880 to 2025)
 - How to read it: Each row is one band of latitude; orange is warmer than 1951 to 1980 and blue cooler, and every darker shade adds 0.75 °C.
 - Phone: Not recommended for mobile (8 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - the audience has never seen one and there is no time to explain
 - exact values matter (use lines)
 - only two or three series
+
+## Data it needs
+One object (not a list of rows) with keys `years`, `bands`; its fields: `years`, `bands[].key`, `bands[].name`, `bands[].values` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `years` (year): the shared time axis

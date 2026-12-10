@@ -74,7 +74,7 @@ ${dataTable(m)}</section>
 <aside class="side"><div class="getcode"><b>Get the code</b><p>Free and open source (MIT). Installs as source you own.</p><code>npx chartreuse add ${esc(m.id)}</code></div>
 ${aka.length > 2 ? `<div><b>Also called</b><p>${esc(aka.join(", "))}</p></div>` : ""}<div><b>Use it when</b>${ul(m.useWhen)}</div><div><b>Avoid it when</b>${ul(m.avoidWhen)}</div>
 <div><h2 class="sec" style="font-size:inherit">How to make ${/^[aeiou]/i.test(cn) ? "an" : "a"} ${esc(cn)}</h2><p>Install it as source, then pass rows with the fields below. Works in plain JavaScript, React, Vue or Svelte.</p>${installBlock(m.id)}<p>As a video: <code>npx chartreuse render ${esc(m.id)} --data rows.csv --format mp4</code>.</p></div>
-<div><b>Fields</b><ul>${m.fields.map((f) => `<li><code>${esc(f.name)}</code> (${esc(f.type)}): ${esc(f.description)}</li>`).join("")}</ul></div>
+<div><b>Fields</b><ul>${m.fields.map((f) => `<li><code>${esc(f.name)}</code> (${esc(f.type)}): ${esc(f.description)}</li>`).join("")}</ul>${(m as { needs?: string }).needs ? `<p><b>Data it needs:</b> ${esc((m as { needs?: string }).needs!)}</p>` : ""}</div>
 <div><b>Interactions</b>${ul(m.interactions)}</div>
 <div><a href="/charts/${m.id}.md">Markdown for agents</a> · <a href="/charts/${m.id}.json">full manifest</a> · <a href="/charts/${m.id}.data.json">example data</a></div>
 <div><b>More ${esc(fam.name.toLowerCase())}</b><ul>${same.map((c) => `<li><a href="/charts/${c.id}">${esc(c.name)}</a></li>`).join("")}</ul></div></aside></div></main>`;

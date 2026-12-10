@@ -3,7 +3,7 @@
 > Use a sentence-length chart to show the rhythm of a text: every sentence as a bar, in reading order, as tall as its word count.
 
 - Data type: Words and text (`text`)
-- Free (MIT): install with `npx chartreuse add sentence-lengths`, or registry item `/r/sentence-lengths.json`
+- Free (MIT): install with `npx chartreuse add sentence-lengths`, or registry item `/r/sentence-lengths.json` (until the npm package is out, only the registry item works)
 - Example: **A Tale of Two Cities opens with a 118-word sentence; the typical one has 13** (Every sentence in Book the First of Dickens's A Tale of Two Cities (1859), length in words)
 - How to read it: Each row is a chapter read left to right; each bar is one sentence, as tall as its word count, with sentences of 100 words or more picked out.
 - Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: none passed; closest 9:16
@@ -17,6 +17,9 @@
 - only the average matters (use a single number or a histogram)
 - the text has no clear sentence boundaries (verse, transcripts)
 - the text is very long (sample a chapter or bin the sentences)
+
+## Data it needs
+One object (not a list of rows) with keys `title`, `part`, `author`, `year`, `chapters`, `columns`, `sentences`; its fields: `chapters`, `columns`, `sentences[][0] chapter`, `sentences[][1] words`, `sentences[][2] text` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `chapters` (category): the chapter titles, in order; numbered with Roman numerals, and named in tooltips with hints.part, else "Part"

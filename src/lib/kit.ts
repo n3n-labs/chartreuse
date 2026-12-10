@@ -78,3 +78,12 @@ export const num = (ctx: Ctx, field: string, fallback?: { unit?: string; format?
 export const domainFor = (ctx: Ctx, values: Iterable<number>, field: string, opts?: { zero?: boolean; whole?: boolean; nice?: boolean }) => niceDomain(values, fieldOf(ctx.meta, field), opts);
 /** An optional design hint a buyer can set in meta (e.g. a reference line); undefined when absent, so the chart skips it. */
 export const hint = <T = number>(ctx: Ctx, key: string): T | undefined => (ctx.meta as any).hints?.[key];
+/** Places text just right of another text (a big number), measured rather than at a fixed offset, so "100.0%" never runs into
+ *  the words beside it. Measures again once web fonts load (the first pass may use a fallback font). `guess`: the width to use
+ *  where text can't be measured (no layout, e.g. a server-side snapshot). Assumes text-anchor start. */
+export function afterText(big: SVGTextElement | null, place: (x: number) => void, gap = 10, guess = 0) {
+  if (!big) return;
+  const run = () => { let w = 0; try { w = big.getComputedTextLength(); } catch { /* no layout */ } place(+(big.getAttribute("x") || 0) + (w > 0 ? w : guess) + gap); };
+  run();
+  if (typeof document !== "undefined" && document.fonts?.status === "loading") document.fonts.ready.then(() => { if (big.isConnected) run(); });
+}

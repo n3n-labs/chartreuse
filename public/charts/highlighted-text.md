@@ -3,7 +3,7 @@
 > Use highlighted text to show a passage in full with words or phrases marked by category, so readers see both the pattern and the words themselves.
 
 - Data type: Words and text (`text`)
-- Free (MIT): install with `npx chartreuse add highlighted-text`, or registry item `/r/highlighted-text.json`
+- Free (MIT): install with `npx chartreuse add highlighted-text`, or registry item `/r/highlighted-text.json` (until the npm package is out, only the registry item works)
 - Example: **Lincoln's Gettysburg Address says "we" ten times and "here" eight** (The Bliss copy of the Gettysburg Address (1863), 272 words, five groups of words highlighted)
 - How to read it: Each highlighted word belongs to one group, shown in the bars above; click a group or play to see it alone.
 - Interactive: filter
@@ -18,6 +18,9 @@
 - the text is long (use counts or a sentiment strip)
 - categories overlap heavily
 - more than six categories
+
+## Data it needs
+One object (not a list of rows) with keys `title`, `author`, `year`, `text`, `categories`; its fields: `text`, `categories[].name`, `categories[].words`, `categories[].note` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `text` (text): the passage

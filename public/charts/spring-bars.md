@@ -3,7 +3,7 @@
 > Use spring bars for a bar chart with bounce: each bar is a spring pulled from a wall to its value, overshooting and settling as it arrives.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add spring-bars`, or registry item `/r/spring-bars.json`
+- Free (MIT): install with `npx chartreuse add spring-bars`, or registry item `/r/spring-bars.json` (until the npm package is out, only the registry item works)
 - Example: **Monitored wildlife populations shrank by 73% on average since 1970** (Living Planet Index, average change in population size since 1970, %, 2022)
 - How to read it: Each spring is pulled from the 1970 wall to the average change in one region's or habitat's monitored populations; longer springs are steeper declines.
 - Phone: Works on mobile (Reads on a 390px phone as drawn) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - exact, close comparisons matter more than feel
 - values cross zero
 - readers might take the coils for extra data
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `regions`; its fields: `year`, `regions[].region`, `regions[].change`, `regions[].low`, `regions[].high` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the latest year of the index

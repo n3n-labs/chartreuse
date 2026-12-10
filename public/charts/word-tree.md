@@ -3,7 +3,7 @@
 > Use a word tree to show what follows a word in a text: branches split wherever the next words differ, sized by how often each path appears.
 
 - Data type: Words and text (`text`)
-- Free (MIT): install with `npx chartreuse add word-tree`, or registry item `/r/word-tree.json`
+- Free (MIT): install with `npx chartreuse add word-tree`, or registry item `/r/word-tree.json` (until the npm package is out, only the registry item works)
 - Example: **In Alice in Wonderland, “I” is most often followed by “don't”** (The words that follow “I” in Lewis Carroll's Alice's Adventures in Wonderland (1865), within a clause)
 - How to read it: Read each branch left to right as a phrase; bigger words and thicker lines are more common, and only continuations used at least twice are shown.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
@@ -17,6 +17,9 @@
 - the root is rare (a tree of single uses says little)
 - comparing two texts (use side-by-side frequency bars)
 - readers need exact counts for many phrases (use a table)
+
+## Data it needs
+One object (not a list of rows) with keys `root`, `total`, `rows`; its fields: `root`, `total`, `rows[].phrase`, `rows[].count` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `root` (text): the root word

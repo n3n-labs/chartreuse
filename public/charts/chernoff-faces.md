@@ -3,7 +3,7 @@
 > Use Chernoff faces to show three or four measures per item as features of a face, for a quick, human read of which items are alike and which stand out; fun, not exact.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add chernoff-faces`, or registry item `/r/chernoff-faces.json`
+- Free (MIT): install with `npx chartreuse add chernoff-faces`, or registry item `/r/chernoff-faces.json` (until the npm package is out, only the registry item works)
 - Example: **Costa Rica smiles almost as wide as Finland on half the income** (Happiness (0–10 life evaluation), life expectancy and GDP per person (PPP) for 12 countries)
 - How to read it: Each face is one country: a wider smile is a higher happiness score, bigger eyes a longer life expectancy and a wider face a higher GDP per person (log scale).
 - Interactive: sort
@@ -19,6 +19,9 @@
 - some features are seen as more important than others (a smile outweighs a face width)
 - the topic is too serious for cartoon faces
 - more than three measures (only three become features)
+
+## Data it needs
+A list of rows, one object per row (the example has 12): `country`, `happiness`, `happinessYear`, `lifeExpectancy`, `lifeYear`, `gdpPerCapita`, `gdpYear` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `country` (place): the item, one face each; its first three number columns (or hints.roles) are the smile, eyes and face width

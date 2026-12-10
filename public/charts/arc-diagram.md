@@ -3,7 +3,7 @@
 > Use an arc diagram to show links between items laid out on one line, when the order of the items carries meaning.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add arc-diagram`, or registry item `/r/arc-diagram.json`
+- Free (MIT): install with `npx chartreuse add arc-diagram`, or registry item `/r/arc-diagram.json` (until the npm package is out, only the registry item works)
 - Example: **23 World Cup finals, and only eight nations have ever won one** (Men's FIFA World Cup finals, winner and runner-up, 1930–2026)
 - How to read it: Each arc is one final, running from the winner to the runner-up; teams are ordered by finals played.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -18,6 +18,9 @@
 - the network is dense (use an adjacency matrix)
 - position in two dimensions matters (use a force network)
 - links have large volumes (use a chord or Sankey)
+
+## Data it needs
+A list of rows, one object per row (the example has 23): `year`, `winner`, `runnerUp`, `score`, `extraTime`, `penalties`, `decisiveMatch` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the tournament

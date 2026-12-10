@@ -127,7 +127,8 @@ export async function addSoundTrack({ page, bin, video, out, dir, frames, fps, s
   // typical hit (rare stacked hits) is held there by a soft limiter with a slow-ish attack
   let gain = m.lufs == null || m.lufs <= -69 || want.lufs === -Infinity ? 0 : Math.min(MAX_GAIN, want.lufs - m.lufs, want.peak - 1 - typ);
   const tones = raw.tones; // steady tones in the quiet parts, notched before anything else
-  const ceilOf = (g) => Math.min(want.peak, typ + g + HIT_SPAN);
+  // alimiter takes a limit from -24 dBFS up: a chart that made no sound (typ -99) gets a silent track, not an ffmpeg error
+  const ceilOf = (g) => Math.max(-24, Math.min(want.peak, typ + g + HIT_SPAN));
   const cleanFile = join(dir, "sound-clean.wav"), lag = await nrDelay(bin, dir);
   const clean = (g, ceil) => run(bin, ["-y", "-loglevel", "error", "-i", wavFile, "-af", [...notches(tones), want.lufs === -Infinity ? "volume=0" : `volume=${g.toFixed(2)}dB`,
     `apad=pad_len=${lag}`, NR, `atrim=start_sample=${lag}`, "asetpts=PTS-STARTPTS",

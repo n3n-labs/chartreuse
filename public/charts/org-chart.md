@@ -3,7 +3,7 @@
 > Use an org chart to show who sits under whom as boxes joined top-down, with one small measure per box when it helps.
 
 - Data type: Groups within groups (`hierarchy`)
-- Free (MIT): install with `npx chartreuse add org-chart`, or registry item `/r/org-chart.json`
+- Free (MIT): install with `npx chartreuse add org-chart`, or registry item `/r/org-chart.json` (until the npm package is out, only the registry item works)
 - Example: **Weather and trade write four in five of the US Commerce Department's official notices** (The Department of Commerce and its agencies, with the documents each published in the Federal Register in 2025)
 - How to read it: The department sits at the top and its agencies hang beneath it, busiest first; each bar is that agency's share of the department's documents.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - the boxes' sizes are the story (use a treemap)
 - hundreds of units (use a collapsible or indented tree)
 - people, not units, unless they agreed to be shown
+
+## Data it needs
+One object (not a list of rows) with keys `name`, `short`, `docs`, `children`; its fields: `name`, `short`, `docs`, `children` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `name` (category): the unit's full name

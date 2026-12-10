@@ -3,7 +3,7 @@
 > Use proportional squares to compare amounts as squares sharing one corner, so each area can be seen inside the next.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add proportional-squares`, or registry item `/r/proportional-squares.json`
+- Free (MIT): install with `npx chartreuse add proportional-squares`, or registry item `/r/proportional-squares.json` (until the npm package is out, only the registry item works)
 - Example: **Oil, coal and gas still supplied 87% of the world's energy in 2024** (World primary energy by source, 2024, terawatt-hours (substitution method))
 - How to read it: Each square's area is one source's energy, all sharing the bottom-left corner; fossil fuels are the three biggest.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - close values (use bars)
 - more than about 10 items (past 12 the smallest fold into Other)
 - parts must sum visibly to a whole (use a treemap or waffle)
+
+## Data it needs
+A list of rows, one object per row (the example has 9): `source`, `twh` required; `group` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `source` (category): the item each square stands for

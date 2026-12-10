@@ -3,7 +3,7 @@
 > Use range bars to show each item's minimum to maximum with a typical value marked, so spread and centre read together.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add range-bars`, or registry item `/r/range-bars.json`
+- Free (MIT): install with `npx chartreuse add range-bars`, or registry item `/r/range-bars.json` (until the npm package is out, only the registry item works)
 - Example: **Yakutsk's 2024 swung 82 °C from coldest night to hottest day; Singapore's barely 13** (Lowest and highest temperature of 2024 and the year's mean, twelve cities, °C)
 - How to read it: Each bar runs from a city's coldest night (left) to its hottest day (right) in 2024; the ringed dot is the year's mean.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - you need the whole distribution, not just its ends (use a box or strip plot)
 - the extremes are outliers that hide the usual range
 - items are in different units
+
+## Data it needs
+A list of rows, one object per row (the example has 12): `city`, `min`, `minDate`, `max`, `maxDate`, `mean` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `city` (place): the city

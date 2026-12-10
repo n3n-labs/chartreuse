@@ -1,0 +1,17 @@
+{
+ "year": 2025,
+ "fates": [
+  {
+   "fate": "Read in full",
+   "tonnes": 120
+  },
+  {
+   "fate": "Skimmed",
+   "tonnes": 310
+  },
+  {
+   "fate": "Opened, not read",
+   "tonnes": 95
+  }
+ ]
+}

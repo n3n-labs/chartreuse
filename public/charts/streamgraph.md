@@ -3,7 +3,7 @@
 > Use a streamgraph to show the rise and fall of several parts over a long time, when the overall shape matters more than exact values.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add streamgraph`, or registry item `/r/streamgraph.json`
+- Free (MIT): install with `npx chartreuse add streamgraph`, or registry item `/r/streamgraph.json` (until the npm package is out, only the registry item works)
 - Example: **Chicken overtook pork in 2016 as the world's most produced meat** (Global meat production by animal, million tonnes, 1961 to 2024)
 - How to read it: Each stream is one kind of meat; its thickness in a year is how much the world produced.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - readers need exact totals (the baseline moves)
 - values can be negative
 - only two or three time points
+
+## Data it needs
+A list of rows, one object per row (the example has 64): `year`, `poultry`, `pig`, `beef`, `sheepGoat`, `other` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year

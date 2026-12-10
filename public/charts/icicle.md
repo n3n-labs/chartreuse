@@ -3,7 +3,7 @@
 > Use an icicle to show a hierarchy as stacked rectangles by level: each level is a column, each box as tall as its share; click to zoom.
 
 - Data type: Groups within groups (`hierarchy`)
-- Free (MIT): install with `npx chartreuse add icicle`, or registry item `/r/icicle.json`
+- Free (MIT): install with `npx chartreuse add icicle`, or registry item `/r/icicle.json` (until the npm package is out, only the registry item works)
 - Example: **China alone makes a third of the world's electricity, most of it from coal** (Electricity generation by continent, biggest countries and source, 2024, TWh)
 - How to read it: Read left to right from the world to continents, countries and sources; each box's height is its electricity. Tap a box to zoom into it.
 - Interactive: zoom
@@ -18,6 +18,9 @@
 - one or two levels (use a treemap or bars)
 - hundreds of leaves at once (they become slivers; zoom helps only so much)
 - values can be negative
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `continents`; its fields: `continents[].name`, `continents[].children[].name`, `continents[].children[].mix`, `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `continents[].name` (category): the continent

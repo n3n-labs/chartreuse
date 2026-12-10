@@ -3,7 +3,7 @@
 > Use an adjacency matrix to show who links to whom in a dense network: one row and one column per node, a filled cell for each link, and reordering to reveal clusters. Takes the example's Eurovision votes or any { rows, cols, layers: [{ name, matrix }] }, with a button per layer.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add adjacency-matrix`, or registry item `/r/adjacency-matrix.json`
+- Free (MIT): install with `npx chartreuse add adjacency-matrix`, or registry item `/r/adjacency-matrix.json` (until the npm package is out, only the registry item works)
 - Example: **Neighbours still trade Eurovision's top marks: Greece and Cyprus gave each other 12** (Points from each voting country to each finalist, Eurovision Song Contest 2026 grand final)
 - How to read it: Each row is a country giving points and each column a finalist receiving them; darker cells are more points, and the highlighted cells are 12s.
 - Interactive: sort
@@ -19,6 +19,9 @@
 - you want to show paths through the network (use a node-link drawing)
 - there are hundreds of nodes
 - most cells would be empty and the few links matter (use an arc diagram)
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `finalists`, `totals`, `juryVoters`, `televoters`, `jury`, `tele`; its fields: `finalists`, `televoters, juryVoters`, `tele, jury`, `totals` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `finalists` (category): the 25 countries in the grand final (columns)

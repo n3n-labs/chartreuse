@@ -3,7 +3,7 @@
 > Use a data quilt to lay out a long monthly or daily record as a patterned cloth, one patch per period, so cycles show up as a rhythm in the weave.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add data-quilt`, or registry item `/r/data-quilt.json`
+- Free (MIT): install with `npx chartreuse add data-quilt`, or registry item `/r/data-quilt.json` (until the npm package is out, only the registry item works)
 - Example: **Sunspots swell and fade every 11 years, and 1957 was the busiest year since 1950** (Monthly mean total sunspot number, 1950–2025; one patch per year, one stitch per month)
 - How to read it: Each patch is a year, set in rows by decade; its twelve stitches are the months, darker when the Sun had more spots.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
@@ -17,6 +17,9 @@
 - readers need to compare exact values
 - the series has no rhythm or pattern to find
 - fewer than about 10 periods
+
+## Data it needs
+One object (not a list of rows) with keys `years`; its fields: `years[].year`, `years[].months` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `years[].year` (year): calendar year

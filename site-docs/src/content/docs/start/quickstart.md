@@ -23,6 +23,24 @@ chartreuse/
     data.json             the real example data
 ```
 
+### Without the npm package
+
+<!-- prelaunch: remove this section once `chartreuse` is on npm -->
+Until `chartreuse` is published on npm, `npx chartreuse add` doesn't work. The registry it reads from does: each `https://chartreuse.dev/r/<id>.json` lists a chart's files, and `/r/core.json` the core. This writes them into `./chartreuse/`, the same layout as above:
+
+```bash
+node --input-type=module -e '
+const fs = await import("node:fs"), path = await import("node:path");
+for (const id of ["core", ...process.argv.slice(1)]) {
+  const r = await fetch(`https://chartreuse.dev/r/${id}.json`); if (!r.ok) throw new Error(`${id}: ${r.status}`);
+  for (const f of (await r.json()).files) { fs.mkdirSync(path.dirname(f.target), { recursive: true }); fs.writeFileSync(f.target, f.content); }
+  console.log("added", id);
+}' dumbbell
+npm i d3
+```
+
+Add more chart ids after `dumbbell`, and install any package an item lists under `dependencies` (most need only `d3`). `render`, the MCP server and the skill come with the package; until then, record a video by mounting the chart in a page and capturing it with Playwright and ffmpeg.
+
 ## 2. Draw it
 
 ```ts
@@ -45,11 +63,14 @@ Shape your rows like `data.json`, with the fields `meta.json` lists, then write 
 import myRows from "./life-expectancy.json";
 
 mount(document.getElementById("chart")!, render, {
-  meta: { ...meta, title: "Life expectancy rose in every region", subtitle: "Years at birth, 1950 and 2023" },
+  meta: { ...meta, title: "Life expectancy rose in every region", howToRead: "Years at birth, 1950 and 2023" },
   data: myRows,
   source: "Source: UN World Population Prospects 2024",
+  hints: { from: "1950", to: "2023" }, // optional: your words for the chart's labels (meta.hints keys)
 });
 ```
+
+Replace `title` and `howToRead` (the line under the title): they describe the example. The example's other words, `meta.hints` (phrases such as stacked-100's "was recycled"), are left out on your rows and the chart falls back to neutral wording; pass `hints` to set your own.
 
 `mount` returns a cleanup function. Call it when the element goes away (for example in a React effect's cleanup).
 

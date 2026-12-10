@@ -3,7 +3,7 @@
 > Use a US choropleth to show one rate per state, with a strip of dots underneath so the small north-eastern states can be read too.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add us-choropleth`, or registry item `/r/us-choropleth.json`
+- Free (MIT): install with `npx chartreuse add us-choropleth`, or registry item `/r/us-choropleth.json` (until the npm package is out, only the registry item works)
 - Example: **Idaho and Florida grew fastest since 2020; New York shrank most** (Change in resident population, April 2020 to July 2024, %)
 - How to read it: States in the first ink gained people and those in the second lost them; darker means a bigger change, and the dots below put every state on one scale.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -17,6 +17,9 @@
 - the value is a count (big states dominate; use a hex map or bubbles)
 - the tiny states carry the story (use a hex map)
 - there is no geographic pattern to show
+
+## Data it needs
+A list of rows, one object per row (the example has 51): `fips`, `state`, `p2020`, `p2024`, `pct` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `fips` (id): state FIPS code, matching us-atlas

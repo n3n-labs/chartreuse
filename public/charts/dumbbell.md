@@ -3,7 +3,7 @@
 > Use a dumbbell to show one change per item: where each started, where it ended, and the gap between.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add dumbbell`, or registry item `/r/dumbbell.json`
+- Free (MIT): install with `npx chartreuse add dumbbell`, or registry item `/r/dumbbell.json` (until the npm package is out, only the registry item works)
 - Example: **Every region gained decades of life since 1950** (Life expectancy at birth, years, 1950 and 2023)
 - How to read it: Each line joins 1950 (hollow) to 2023 (filled) for one region; longer lines are bigger gains.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 16:9)
@@ -17,6 +17,9 @@
 - you have many time points (use a line or a slope)
 - the two values are in different units
 - only one item changes (use a big number)
+
+## Data it needs
+A list of rows, one object per row (the example has 6): `region`, `y1950`, `y2023` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `region` (category): the item

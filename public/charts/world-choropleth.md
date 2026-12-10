@@ -3,7 +3,7 @@
 > Use a world choropleth to show one rate or share per country, coloured in shades of one ink, when where it happens is the story.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add world-choropleth`, or registry item `/r/world-choropleth.json`
+- Free (MIT): install with `npx chartreuse add world-choropleth`, or registry item `/r/world-choropleth.json` (until the npm package is out, only the registry item works)
 - Example: **Twenty countries make at least 90% of their electricity from renewables** (Share of electricity generated from renewable sources, by country, 2024, %)
 - How to read it: Darker countries make more of their electricity from wind, sun, water and other renewables; grey means no data.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - the value is a total such as people or tonnes (big countries look important; use bubbles or a cartogram)
 - readers must compare close values exactly (use sorted bars)
 - small countries carry the story (use a tile grid)
+
+## Data it needs
+A list of rows, one object per row (the example has 195): `id`, `code`, `name`, `v` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `id` (id): ISO 3166-1 numeric code, matching world-atlas

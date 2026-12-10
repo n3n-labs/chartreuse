@@ -3,7 +3,7 @@
 > Use hierarchical edge bundling to show many links between items that sit in a hierarchy: items go round a circle by group, and links bend along the tree so they gather into bundles.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add edge-bundling`, or registry item `/r/edge-bundling.json`
+- Free (MIT): install with `npx chartreuse add edge-bundling`, or registry item `/r/edge-bundling.json` (until the npm package is out, only the registry item works)
 - Example: **In the Flare toolkit, 39 classes import Transitioner, more than any other** (Imports between the 220 classes of Flare, an ActionScript visualisation library, grouped by package)
 - How to read it: Each dot on the ring is a class, grouped by package; each curve is one import, bent towards the package tree so related imports bundle together.
 - Phone: Not recommended for mobile (2 labels overlap on a phone) · Video formats: none passed; closest 16:9
@@ -17,6 +17,9 @@
 - readers must trace one link exactly (use a matrix)
 - the items have no hierarchy
 - there are only a few links (use an arc or chord diagram)
+
+## Data it needs
+One object (not a list of rows) with keys `root`, `classes`, `imports`; its fields: `root`, `classes`, `imports` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `root` (category): the top of the hierarchy

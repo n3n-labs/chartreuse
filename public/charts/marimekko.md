@@ -3,7 +3,7 @@
 > Use a marimekko to show two shares at once: each column's width is its share of the total, and its stack is its own mix.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add marimekko`, or registry item `/r/marimekko.json`
+- Free (MIT): install with `npx chartreuse add marimekko`, or registry item `/r/marimekko.json` (until the npm package is out, only the registry item works)
 - Example: **Asia makes almost 60% of the world's electricity, half of it from coal** (Electricity generation by continent and source, 2024; width is TWh generated, height is the mix)
 - How to read it: Each column is a continent, as wide as its share of the world's electricity; its blocks show where that electricity came from.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -18,6 +18,9 @@
 - readers need exact values (area is hard to compare)
 - the groups are about the same size (use a 100% stacked bar)
 - more than six parts (the tail folds into Other)
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `continents`; its fields: `year`, `continents[].continent`, `continents[].Coal`, `continents[].Gas`, `continents[].Hydro`, `continents[].Nuclear`, `continents[].Wind and solar`, `continents[].Other` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year of the figures, named in each block's note

@@ -3,7 +3,7 @@
 > Use a garden to show two linked counts per item: each plant's height is one value and its flowers count a standout outcome within it.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add garden`, or registry item `/r/garden.json`
+- Free (MIT): install with `npx chartreuse add garden`, or registry item `/r/garden.json` (until the npm package is out, only the registry item works)
 - Example: **China matched the United States on 40 golds at Paris 2024, but the US plant grew 35 medals taller** (Paris 2024 Olympic medals, top 12 nations by the official ranking (golds first))
 - How to read it: Each plant is a nation: its height is all medals won, and each flower on the spike is one gold.
 - Phone: Not recommended for mobile (13 labels overlap on a phone) · Video formats: none passed; closest 16:9
@@ -18,6 +18,9 @@
 - counts run into hundreds (flowers stop being countable)
 - readers need exact comparisons (use grouped bars)
 - more than 15 items (the plants crowd)
+
+## Data it needs
+A list of rows, one object per row (the example has 12): `country`, `code`, `gold`, `silver`, `bronze`, `total` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `country` (category): the plant's name (the nation)

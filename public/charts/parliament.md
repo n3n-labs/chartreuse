@@ -3,7 +3,7 @@
 > Use a parliament chart to show seats in a chamber: one dot per seat in a hemicycle, coloured by party, with the majority line marked.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add parliament`, or registry item `/r/parliament.json`
+- Free (MIT): install with `npx chartreuse add parliament`, or registry item `/r/parliament.json` (until the npm package is out, only the registry item works)
 - Example: **Labour won 63% of the seats in 2024 with 34% of the votes** (UK House of Commons, general election of 4 July 2024, 650 seats)
 - How to read it: Each dot is one MP's seat; the dashed line marks a majority. Switch to see the seats each party would hold if seats followed votes.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - the parts are not seats (use a waffle or bars)
 - dozens of parties (fold into Others)
 - the total is small (fewer than about 30 seats)
+
+## Data it needs
+One object (not a list of rows) with keys `votesCast`, `parties`; its fields: `party`, `seats`, `votes`, `members`, `votesCast` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `party` (category): the party, with small parties folded into Others

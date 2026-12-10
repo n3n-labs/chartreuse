@@ -3,7 +3,7 @@
 > Use a marble race to compare speeds or rates: every marble starts together and rolls at its value, and the frame freezes when the fastest crosses the line, so distance covered reads as a bar.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add marble-race`, or registry item `/r/marble-race.json`
+- Free (MIT): install with `npx chartreuse add marble-race`, or registry item `/r/marble-race.json` (until the npm package is out, only the registry item works)
 - Example: **A cheetah outruns every other land animal, by about 24 km/h** (Top recorded running speeds of fast land animals, km/h)
 - How to read it: Each marble rolls at one animal's top speed; when the cheetah finishes, the others are as far along as their speed allows.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -17,6 +17,9 @@
 - values can be negative
 - speeds are uncertain and the ranking hinges on small differences (show the ranges)
 - more than about 10 lanes
+
+## Data it needs
+A list of rows, one object per row (the example has 8): `animal`, `group`, `low`, `high` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `animal` (category): the runner

@@ -3,7 +3,7 @@
 > Use a block tower to show heights or totals as stacks of equal blocks, so readers can count units as well as compare heights.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add block-tower`, or registry item `/r/block-tower.json`
+- Free (MIT): install with `npx chartreuse add block-tower`, or registry item `/r/block-tower.json` (until the npm package is out, only the registry item works)
 - Example: **Half of the world's ten tallest buildings are in China** (Height of the ten tallest completed buildings, metres; each block is 50 m)
 - How to read it: Each tower is one building built from 50-metre blocks, coloured by country; the number on top is its height in metres.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -17,6 +17,9 @@
 - values differ by orders of magnitude (the small stacks vanish)
 - values can be negative
 - a precise comparison of close values is the point
+
+## Data it needs
+A list of rows, one object per row (the example has 10): `building`, `heightM` required; `city`, `country`, `floors`, `built` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `building` (category): each tower's label (the building name)

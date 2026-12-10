@@ -3,7 +3,7 @@
 > Use small-multiple lines to compare the shape of many series, one small chart each on a shared scale.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add small-multiple-lines`, or registry item `/r/small-multiple-lines.json`
+- Free (MIT): install with `npx chartreuse add small-multiple-lines`, or registry item `/r/small-multiple-lines.json` (until the npm package is out, only the registry item works)
 - Example: **Internet use climbed everywhere, but some countries got there twenty years later** (Share of people using the internet, %, 1990 to 2023, twelve countries)
 - How to read it: Each panel is one country in blue, over the other eleven in grey; the dashed line is half the population.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
@@ -17,6 +17,9 @@
 - readers must compare values at one year precisely (use a crosshair line)
 - only two or three series
 - series have very different scales
+
+## Data it needs
+One object (not a list of rows) with keys `years`, `countries`; its fields: `years`, `countries[].name`, `countries[].values` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `years` (year): the shared time axis

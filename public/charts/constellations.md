@@ -3,7 +3,7 @@
 > Use constellations to show items as stars joined by their relationships: dot size carries a value, the lines carry who connects to whom.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add constellations`, or registry item `/r/constellations.json`
+- Free (MIT): install with `npx chartreuse add constellations`, or registry item `/r/constellations.json` (until the npm package is out, only the registry item works)
 - Example: **Six of the sky's brightest stars ring Orion as the Winter Hexagon, and Sirius outshines them all** (Stars of Orion, Canis Major, Canis Minor, Taurus, Gemini and Auriga, apparent magnitude (lower is brighter))
 - How to read it: Each dot is a star sized by its brightness, joined into its constellation's traditional figure; the dashed ring is the Winter Hexagon.
 - Phone: Works on mobile (Reads on a 390px phone as drawn) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - the positions carry no meaning and many links cross
 - more than about 100 nodes
 - the link weights matter (use a force network or chord)
+
+## Data it needs
+One object (not a list of rows) with keys `lines`, `stars`; its fields: `stars[].hip`, `stars[].con`, `stars[].name`, `stars[].bayer`, `stars[].ra`, `stars[].dec`, `stars[].mag`, `stars[].bv`, `lines[].con`, `lines[].stars` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `stars[].hip` (id): Hipparcos catalogue number

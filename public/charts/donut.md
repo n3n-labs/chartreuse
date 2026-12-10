@@ -3,7 +3,7 @@
 > Use a donut with one highlight when a whole has at most five parts and one of them is the story: pull it out, grey the rest.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add donut`, or registry item `/r/donut.json`
+- Free (MIT): install with `npx chartreuse add donut`, or registry item `/r/donut.json` (until the npm package is out, only the registry item works)
 - Example: **Chicken went from an eighth of the world's meat in 1961 to the biggest share today** (World meat production by animal, tonnes, 1961 and 2024)
 - How to read it: The ring is all meat produced in a year; the pulled-out slice is poultry, and the buttons swap 1961 and 2024.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -17,6 +17,9 @@
 - more than five parts (use bars)
 - parts are close in size and must be ranked (use bars)
 - you compare several wholes (use stacked bars)
+
+## Data it needs
+One object (not a list of rows) with keys `thenYear`, `nowYear`, `parts`; its fields: `animal`, `then`, `now` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`. Each row needs two values, `then` and `now` (the year buttons swap the ring between them). For a single snapshot of shares, use stacked-100, waffle or sorted-bars instead of padding `then` with made-up numbers.
 
 ## Fields (data.json)
 - `animal` (category): the kind of meat

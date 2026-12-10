@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { siteFrom } from "../cli/site.mjs";
+import { stampOf } from "../src/lib/example.ts";
 
 const ROOT = new URL("..", import.meta.url).pathname, SRC = join(ROOT, "src");
 const SITE = siteFrom(process.env.CHARTREUSE_SITE); // the public site unless CHARTREUSE_SITE says otherwise (cli/site.mjs)
@@ -36,6 +37,7 @@ LIB.push("look.ts"); // the Studio look (own line so other core additions merge 
 LIB.push("feel.ts"); // subtle springs and hover (src/lib/feel.ts)
 LIB.push("addons.ts"); // callout and title underline add-ons (src/lib/addons.ts)
 LIB.push("textfit.ts"); // phones: SVG text stays readable (docs/mobile.md)
+LIB.push("example.ts"); // the example's words stay with the example's data (src/lib/example.ts)
 LIB.push("soundgate.ts"); // each chart's sound rules and mute (src/lib/soundgate.ts)
 const core = { $schema: SCHEMA, name: "core", type: "registry:lib", title: "Chartreuse core",
   description: "The runtime every Chartreuse chart needs: the draw context, helpers, synthesised sound, mount() and the chart styles.",
@@ -43,6 +45,9 @@ const core = { $schema: SCHEMA, name: "core", type: "registry:lib", title: "Char
   files: [...LIB.map((f) => file(`chartreuse/lib/${f}`, readFileSync(join(SRC, "lib", f), "utf8"))), file("chartreuse/chartreuse.css", chartCss),
     ...readdirSync(join(SRC, "themes")).filter((f) => f.endsWith(".css")).sort().map((f) => file(`chartreuse/themes/${f}`, readFileSync(join(SRC, "themes", f), "utf8")))], // ready-made themes (scripts/themes.ts)
   meta: { tier: "free", license: "MIT" } };
+
+// an installed meta.json carries a stamp of its example (data and hints), so mount() leaves the example's words off other data
+const stamped = (meta: { hints?: unknown; title?: string; howToRead?: string }, data: unknown) => JSON.stringify({ ...meta, example: stampOf(data, meta.hints, [meta.title, meta.howToRead]) }, null, 2) + "\n";
 
 mkdirSync(PUB, { recursive: true });
 writeFileSync(join(PUB, "core.json"), JSON.stringify(core, null, 2));
@@ -55,7 +60,7 @@ for (const fam of readdirSync(join(SRC, "charts")).sort()) for (const id of read
     .filter((d) => d !== "d3").map((d) => `${d}@${ver(d)}`);
   const item = { $schema: SCHEMA, name: id, type: "registry:block", title: meta.name, description: meta.summary,
     dependencies: deps, registryDependencies: [`${SITE}/r/core.json`],
-    files: [file(`chartreuse/charts/${id}/index.ts`, code), file(`chartreuse/charts/${id}/meta.json`, readFileSync(join(dir, "meta.json"), "utf8")),
+    files: [file(`chartreuse/charts/${id}/index.ts`, code), file(`chartreuse/charts/${id}/meta.json`, stamped(meta, JSON.parse(readFileSync(join(dir, "data.json"), "utf8")))),
       file(`chartreuse/charts/${id}/data.json`, readFileSync(join(dir, "data.json"), "utf8"))],
     meta: { tier: meta.tier, family: meta.family, license: "MIT", data: meta.source } };
   writeFileSync(join(PUB, `${id}.json`), JSON.stringify(item, null, 2)); n++;

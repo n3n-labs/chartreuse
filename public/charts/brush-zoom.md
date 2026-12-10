@@ -3,7 +3,7 @@
 > Use drag to zoom when a long, dense series hides detail: a small context strip shows everything, and the window you drag sets the main view.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add brush-zoom`, or registry item `/r/brush-zoom.json`
+- Free (MIT): install with `npx chartreuse add brush-zoom`, or registry item `/r/brush-zoom.json` (until the npm package is out, only the registry item works)
 - Example: **Arctic sea ice melts and refreezes every year, and hit its lowest point in September 2012** (Daily Arctic sea ice extent, million km², October 1978 to November 2026 (every other day))
 - How to read it: The strip at the bottom is the whole record; the window in it sets the main chart above, where each wave is one year's melt and refreeze.
 - Interactive: zoom
@@ -18,6 +18,9 @@
 - the series is short enough to show whole
 - a printed or static view
 - the reader shouldn't have to explore to see the point
+
+## Data it needs
+One object (not a list of rows) with keys `start`, `record`, `points`; its fields: `start`, `points[][0]`, `points[][1]` required; `record.low.extent`, `record.high.extent` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `start` (date): when the points start, at any grain: a year, month, day (as in the example) or ISO date-time; points count steps from here

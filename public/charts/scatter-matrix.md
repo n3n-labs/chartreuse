@@ -3,7 +3,7 @@
 > Use a scatter matrix to see the shape of every pairwise relationship in a handful of measures at once, and follow one item through all of them.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add scatter-matrix`, or registry item `/r/scatter-matrix.json`
+- Free (MIT): install with `npx chartreuse add scatter-matrix`, or registry item `/r/scatter-matrix.json` (until the npm package is out, only the registry item works)
 - Example: **Past $15,000 a head, nearly every country has electricity for everyone** (Five development measures for 174 countries, 2022; each small panel pairs two of them)
 - How to read it: Below the diagonal each panel is a scatter of its row against its column; above it is the r for the same pair; the diagonal shows each measure's spread.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
@@ -17,6 +17,9 @@
 - more than about 6 measures (only the first 6 are drawn; use a correlation heatmap first)
 - readers need one clear message (pick the one scatter that carries it)
 - small screens with thousands of items
+
+## Data it needs
+A list of rows, one object per row (the example has 174): `country`, `gdp`, `electricity`, `internet`, `lifeExp`, `fertility` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `country` (category): the item, one row each; every other number column is a measure (2 to 6)

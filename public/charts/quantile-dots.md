@@ -3,7 +3,7 @@
 > Use quantile dots to turn a distribution into odds people can count: 20 dots, each standing for 5% of outcomes.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add quantile-dots`, or registry item `/r/quantile-dots.json`
+- Free (MIT): install with `npx chartreuse add quantile-dots`, or registry item `/r/quantile-dots.json` (until the npm package is out, only the registry item works)
 - Example: **Half the time, the next magnitude 4.5+ earthquake comes within an hour** (Time between one magnitude 4.5+ earthquake and the next, anywhere on Earth, 1 November to 1 December 2026)
 - How to read it: Each of the 20 dots is 5% of the waits; count the dots left of any time to get the chance the wait is that short.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 16:9
@@ -17,6 +17,9 @@
 - comparing several distributions (use box plots or ridgelines)
 - the exact tail matters (20 dots round it to 5%)
 - fewer than about 40 observations behind the quantiles
+
+## Data it needs
+One object (not a list of rows) with keys `from`, `to`, `quakes`, `gapsHours`; its fields: `from`, `to`, `quakes`, `gapsHours` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `from` (date): first day of the period

@@ -3,7 +3,7 @@
 > Use a stacked area to show how a total and its parts change over time, when the parts add up to the whole.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add stacked-area`, or registry item `/r/stacked-area.json`
+- Free (MIT): install with `npx chartreuse add stacked-area`, or registry item `/r/stacked-area.json` (until the npm package is out, only the registry item works)
 - Example: **Wind and solar overtook hydropower in 2024 and now trail only coal and gas** (World electricity generation by source, terawatt-hours, 1985 to 2025)
 - How to read it: Each band is one source; its thickness is that source's electricity and the top edge is the world total.
 - Interactive: filter
@@ -18,6 +18,9 @@
 - readers must compare the middle bands exactly (use lines or small multiples)
 - parts don't add up
 - more than six parts
+
+## Data it needs
+A list of rows, one object per row (the example has 41): `year`, `coal`, `gas`, `nuclear`, `hydro`, `windSolar`, `other` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year

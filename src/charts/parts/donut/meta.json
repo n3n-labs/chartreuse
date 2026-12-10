@@ -9,6 +9,7 @@
   "howToRead": "The ring is all meat produced in a year; the pulled-out slice is poultry, and the buttons swap 1961 and 2024.",
   "useWhen": ["two to five parts of one whole", "one part is the point and the rest are context", "a then-and-now swap tells the change"],
   "avoidWhen": ["more than five parts (use bars)", "parts are close in size and must be ranked (use bars)", "you compare several wholes (use stacked bars)"],
+  "needs": "Each row needs two values, `then` and `now` (the year buttons swap the ring between them). For a single snapshot of shares, use stacked-100, waffle or sorted-bars instead of padding `then` with made-up numbers.",
   "fields": [
     { "name": "animal", "type": "category", "description": "the kind of meat" },
     { "name": "then", "type": "number", "description": "production in 1961, tonnes", "unit": "tonnes", "format": "count" },

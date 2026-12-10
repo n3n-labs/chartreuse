@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num as numFmt } from "../../../lib/kit";
+import { afterText, bind, dur, num as numFmt } from "../../../lib/kit";
 
 type Row = { continent: string; people: number; year: number };
 
@@ -29,8 +29,10 @@ const render: ChartRender = (ctx) => {
   const kx = narrow ? gx : 360, row = g.append("g").selectAll("g").data(d).join("g").attr("transform", (_r, i) => `translate(${kx},${(narrow ? keyTop : gy + 16) + i * KH})`);
   row.append("rect").attr("width", 14).attr("height", 14).attr("rx", 4).attr("y", -12).style("fill", (_r, i) => ctx.ink(i));
   const num = row.append("text").attr("class", "big").attr("x", 26).attr("y", 4).style("font-size", "26px").text((_r, i) => counts[i]);
-  row.append("text").attr("class", "lab").attr("x", 72).attr("y", -4).style("font-weight", 600).text((r) => r.continent);
-  row.append("text").attr("class", "lab").attr("x", 72).attr("y", 11).style("fill", "var(--muted)").text((r) => f(r.people));
+  const nameT = row.append("text").attr("class", "lab").attr("x", 72).attr("y", -4).style("font-weight", 600).text((r) => r.continent);
+  const peopleT = row.append("text").attr("class", "lab").attr("x", 72).attr("y", 11).style("fill", "var(--muted)").text((r) => f(r.people));
+  // the words sit right of the count, measured on its final value (it counts up to it), never under a 3-digit "100"
+  num.each(function (_r, i) { afterText(this as SVGTextElement, (x) => { const at = Math.max(72, x); nameT.filter((_q, j) => j === i).attr("x", at); peopleT.filter((_q, j) => j === i).attr("x", at); }, 10, 34); });
   bind(ctx, row, (r) => info(d.indexOf(r)), (r) => d.indexOf(r));
   g.append("text").attr("class", "lab").attr("x", gx).attr("y", H - 6).style("fill", "var(--muted)").text(`Each square is 1 in 100${per}, about ${f.short(total / 100)}`);
 

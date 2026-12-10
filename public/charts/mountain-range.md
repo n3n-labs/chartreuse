@@ -3,7 +3,7 @@
 > Use a mountain range to show a long series with repeating peaks: each peak becomes a summit, so the eye counts cycles and spots the tallest.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add mountain-range`, or registry item `/r/mountain-range.json`
+- Free (MIT): install with `npx chartreuse add mountain-range`, or registry item `/r/mountain-range.json` (until the npm package is out, only the registry item works)
 - Example: **The Sun's sunspots rise to a summit about every 11 years; the tallest came in 1957** (Yearly mean sunspot number, 1749–2025)
 - How to read it: The skyline is the number of sunspots each year; every flag marks a solar maximum, and the summits capped in snow topped 200.
 - Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - the series has no peaks worth naming
 - several series must be compared (use lines)
 - values can be negative
+
+## Data it needs
+A list of rows, one object per row (the example has 277): `year`, `sunspots` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year

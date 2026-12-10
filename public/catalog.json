@@ -45,6 +45,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 12): `country`, `population` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "fantasy map",
         "fantasy cartography",
@@ -113,6 +114,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `Japan`, `Nigeria`; its fields: `Japan`, `Nigeria`, `age`, `men`, `women` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "population pyramid",
         "back to back",
@@ -163,6 +165,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 67): `year`, `ppm` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`. It needs a series: at least two years with a value each (the big figure is the latest, the badge the change on the year before, the line every year). One number with no history doesn't fit: never invent a series for it; set the number as text in your own layout instead.",
       "tags": [
         "big number",
         "KPI",
@@ -238,6 +241,7 @@
           "optional": true
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 10): `building`, `heightM` required; `city`, `country`, `floors`, `built` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "stacked units",
         "height",
@@ -304,6 +308,7 @@
           "description": "latest year with data"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `world`, `countries`; its fields: `world.users`, `world.year`, `countries[].country`, `countries[].users`, `countries[].year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "physics",
         "Matter.js",
@@ -361,6 +366,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `rows`; its fields: `year`, `rows`, `country`, `pm25` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "bullet chart",
         "target",
@@ -417,6 +423,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 12): `country`, `y1970`, `y2023` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "arrow chart",
         "change",
@@ -492,6 +499,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 15): `code`, `country`, `gold`, `silver`, `bronze` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "table",
         "accessible",
@@ -547,6 +555,7 @@
           "description": "year"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 8): `country`, `usd`, `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "money",
         "income",
@@ -619,6 +628,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `world`, `countries`; its fields: `countries[].country`, `countries[].total`, `countries[].perPerson` required; `year`, `world` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "toggle",
         "switch",
@@ -670,6 +680,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 146): `year`, `anomaly` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "deviation",
         "anomaly",
@@ -727,6 +738,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `rows`; its fields: `year`, `rows`, `country`, `ha` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "diverging bars",
         "gains and losses",
@@ -784,6 +796,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 14): `country`, `women`, `men` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "dot plot",
         "Cleveland dot plot",
@@ -839,6 +852,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 6): `region`, `y1950`, `y2023` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "before and after",
         "change",
@@ -898,6 +912,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 66): `year`, `india`, `china` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "face-off",
         "versus",
@@ -981,6 +996,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 12): `country`, `code`, `gold`, `silver`, `bronze`, `total` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "garden",
         "plants",
@@ -1029,6 +1045,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 10): `body`, `gravity` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "sort",
         "rank",
@@ -1096,6 +1113,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 6): `country`, `solar`, `wind`, `hydro` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "grouped bars",
         "clustered bars",
@@ -1145,6 +1163,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 21): `year`, `users` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`. It needs a series: at least two years with a value each (the line, and the badge's change). A single number with no history doesn't fit: never invent a series for it; set it as text in your own layout instead.",
       "tags": [
         "cover",
         "headline",
@@ -1194,6 +1213,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 19): `country`, `kg` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "highlight",
         "one bar",
@@ -1250,6 +1270,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `countries`; its fields: `year`, `countries[].country`, `countries[].tonnes` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "isometric",
         "city",
@@ -1312,6 +1333,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `people`, `rows`; its fields: `people`, `rows`, `country`, `prizes` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "lollipop",
         "ranking",
@@ -1374,6 +1396,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 8): `animal`, `group`, `low`, `high` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "race",
         "speed",
@@ -1482,6 +1505,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 24): `month`, `army`, `disease`, `wounds`, `other`, `diseaseRate`, `woundsRate`, `otherRate` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "Nightingale rose",
         "coxcomb",
@@ -1529,6 +1553,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 38): `food`, `kgCO2e` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "quiz",
         "game",
@@ -1595,6 +1620,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `world`, `year`, `countries`; its fields: `world`, `year`, `countries`, `country`, `tonnes` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "radial bar",
         "circular bar",
@@ -1649,6 +1675,7 @@
           "description": "year of the World Bank release"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 9): `country`, `mm`, `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "fill",
         "accumulation",
@@ -1722,6 +1749,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 12): `city`, `min`, `minDate`, `max`, `maxDate`, `mean` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "range bars",
         "floating bars",
@@ -1800,6 +1828,7 @@
           "optional": true
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 16): `place`, `mag` required; `depth`, `date`, `tsunami`, `url` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "ranked table",
         "table",
@@ -1852,6 +1881,7 @@
           "format": "percent"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 14): `country`, `year`, `women` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "depth",
         "target",
@@ -1914,6 +1944,7 @@
           "description": "optional: the latest year with data, the right column's label (else hints.to, else the year in latest's description)"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 13): `country`, `y2010`, `latest` required; `latestYear` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "slope chart",
         "slopegraph",
@@ -1962,6 +1993,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 6): `city`, `months` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "small multiples",
         "trellis",
@@ -2014,6 +2046,7 @@
           "format": "percent"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 20): `country`, `share` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "ranking",
         "bar chart",
@@ -2082,6 +2115,7 @@
           "format": "percent"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `regions`; its fields: `year`, `regions[].region`, `regions[].change`, `regions[].low`, `regions[].high` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "bars",
         "springs",
@@ -2140,6 +2174,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 7): `region`, `y2013`, `y2023` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "waterfall",
         "bridge chart",
@@ -2201,6 +2236,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `finalists`, `totals`, `juryVoters`, `televoters`, `jury`, `tele`; its fields: `finalists`, `televoters, juryVoters`, `tele, jury`, `totals` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "matrix",
         "network",
@@ -2264,6 +2300,7 @@
           "description": "the country's largest source in each year"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`, `sources`, `countries`; its fields: `years`, `sources`, `countries[].country`, `countries[].twh2024`, `countries[].y2000, y2012, y2024` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "switching",
         "categories over time",
@@ -2336,6 +2373,7 @@
           "description": "true for 1950, which ended in a final group rather than a final"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 23): `year`, `winner`, `runnerUp`, `score`, `extraTime`, `penalties`, `decisiveMatch` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "network",
         "links",
@@ -2408,6 +2446,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `crops`, `links`; its fields: `crops[].crop`, `crops[].year`, `crops[].worldTonnes`, `links[].crop`, `links[].country`, `links[].tonnes` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "bipartite",
         "links",
@@ -2469,6 +2508,7 @@
           "description": "first and last award year in the data"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `groups`, `from`, `to`, `years`, `laureates`, `matrix`; its fields: `groups`, `matrix`, `laureates`, `years` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "migration",
         "flows",
@@ -2521,6 +2561,7 @@
           "description": "[importer, imported] pairs of indices into classes"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `root`, `classes`, `imports`; its fields: `root`, `classes`, `imports` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "network",
         "hierarchy",
@@ -2592,6 +2633,7 @@
           "optional": true
         }
       ],
+      "needs": "One object (not a list of rows) with keys `unit`, `lastEstimate`, `decades`; its fields: `decades[].decade`, `decades[].births`, `decades[].deaths` required; `decades[].projectedYears`, `lastEstimate` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "in and out",
         "inflow",
@@ -2669,6 +2711,7 @@
           "description": "pairs of node indices that share a land border; also [id, id], [name, name] or { source, target }"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `groups`, `nodes`, `links`; its fields: `nodes[].name`, `links` required; `groups`, `nodes[].group`, `nodes[].population`, `nodes[].borders` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "network",
         "graph",
@@ -2759,6 +2802,7 @@
           "fixed": true
         }
       ],
+      "needs": "One object (not a list of rows) with keys `stages`, `planets`; its fields: `stages[].stage`, `stages[].count`, `stages[].detail`, `stages[].lost`, `planets[].name`, `planets[].radius`, `planets[].insolation`, `planets[].periodDays` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "drop-off",
         "conversion",
@@ -2812,6 +2856,7 @@
           "description": "[module, dependency] pairs from package.json"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `package`, `version`, `modules`, `links`; its fields: `modules[].id`, `modules[].version`, `links` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "network",
         "dependencies",
@@ -2882,6 +2927,7 @@
           "description": "the team that went through"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 16): `round`, `date`, `team1`, `team2`, `score`, `pens`, `winner` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "metro map",
         "subway map",
@@ -2951,6 +2997,7 @@
           "description": "where sunlight turns to heat, or null if reflected"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `unit`, `incomingWm2`, `routes`; its fields: `incomingWm2`, `routes[].label`, `routes[].share`, `routes[].path`, `routes[].absorbedIn` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "particles",
         "states",
@@ -3036,6 +3083,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `unit`, `regions`; its fields: `year`, `regions[].region`, `regions[].mismanaged`, `regions[].landfilled`, `regions[].incinerated`, `regions[].recycled` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "losses",
         "leaks",
@@ -3095,6 +3143,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `branches`; its fields: `year`, `branches[].branch`, `branches[].sector`, `branches[].tonnes` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "river",
         "delta",
@@ -3162,6 +3211,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `unit`, `sources`, `lowCarbon`, `countries`; its fields: `year`, `sources`, `lowCarbon`, `countries[].country`, `countries[].<source>` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "flow",
         "energy",
@@ -3228,6 +3278,7 @@
           "description": "first and last year counted"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `place`, `years`, `states`, `definitions`, `days`, `counts`; its fields: `states`, `definitions`, `days`, `counts`, `years` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "Markov chain",
         "transition matrix",
@@ -3285,6 +3336,7 @@
           "description": "the year measured"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `countries`; its fields: `country`, `continent`, `people`, `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "circle packing",
         "bubbles",
@@ -3351,6 +3403,7 @@
           "optional": true
         }
       ],
+      "needs": "One object (not a list of rows) with keys `name`, `children`; its fields: `name`, `children` required; `value`, `year`, `org` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "collapsible tree",
         "expandable",
@@ -3411,6 +3464,7 @@
           "description": "an inner node's two subtrees"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `height`, `children`; its fields: `name`, `months`, `height`, `children` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "dendrogram",
         "cluster tree",
@@ -3470,6 +3524,7 @@
           "description": "the year measured"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `continents`; its fields: `continents[].name`, `continents[].children[].name`, `continents[].children[].mix`, `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "icicle",
         "partition",
@@ -3526,6 +3581,7 @@
           "description": "an order's families"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `name`, `children`; its fields: `name`, `value`, `children` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "indented tree",
         "outline",
@@ -3585,6 +3641,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `worldBn`, `countries`; its fields: `country`, `continent`, `usd`, `worldBn` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "nested treemap",
         "treemap",
@@ -3643,6 +3700,7 @@
           "description": "the units beneath it"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `name`, `short`, `docs`, `children`; its fields: `name`, `short`, `docs`, `children` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "org chart",
         "organisation",
@@ -3708,6 +3766,7 @@
           "description": "the taxa below"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `name`, `children`; its fields: `name`, `suborder`, `value`, `example`, `children` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "radial tree",
         "tree of life",
@@ -3766,6 +3825,7 @@
           "description": "the year measured"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `countries`; its fields: `continent`, `country`, `km2`, `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "sunburst",
         "radial",
@@ -3822,6 +3882,7 @@
           "description": "a continent's countries"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `name`, `children`; its fields: `name`, `value`, `children` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "circle packing",
         "zoom",
@@ -3883,6 +3944,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 193): `id`, `name`, `gdp`, `co2` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "bivariate",
         "choropleth",
@@ -3961,6 +4023,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 45): `place`, `mag`, `date`, `lon`, `lat`, `depth` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "bubble map",
         "proportional symbols",
@@ -4023,6 +4086,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `world`, `rows`; its fields: `world`, `rows.id`, `rows.name`, `rows.t` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "silhouettes",
         "shapes",
@@ -4077,6 +4141,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 82): `id`, `name`, `twh` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "cartogram",
         "Dorling",
@@ -4132,6 +4197,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 220): `id`, `name`, `t` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "dot density",
         "dot map",
@@ -4214,6 +4280,7 @@
           "description": "date, UTC"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `quakes`; its fields: `year`, `quakes[].place`, `quakes[].mag`, `quakes[].lon`, `quakes[].lat`, `quakes[].depth`, `quakes[].date` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "flow field",
         "generative art",
@@ -4286,6 +4353,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `airports`, `routes`; its fields: `airports`, `routes.kind`, `routes.rank`, `routes.a`, `routes.b`, `routes.seats` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "flow map",
         "routes",
@@ -4347,6 +4415,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 2130): `[0]`, `[1]`, `[2]` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "latitude",
         "marginal histogram",
@@ -4406,6 +4475,7 @@
           "format": "percent"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`, `rows`; its fields: `years`, `rows.id`, `rows.name`, `rows.v` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "animated map",
         "time slider",
@@ -4484,6 +4554,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 237): `id`, `country`, `continent`, `population` required; `lat`, `lon` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "particles",
         "unit chart",
@@ -4540,6 +4611,7 @@
           "fixed": true
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 13): `id`, `name`, `pts` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "route map",
         "paths",
@@ -4626,6 +4698,7 @@
           "fixed": true
         }
       ],
+      "needs": "One object (not a list of rows) with keys `generated`, `quakes`; its fields: `quakes[].time`, `quakes[].mag`, `quakes[].depth`, `quakes[].place`, `quakes[].lat`, `quakes[].lon` required; `generated` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "dear data",
         "hand-drawn",
@@ -4684,6 +4757,7 @@
           "format": "percent"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`, `rows`; its fields: `years`, `rows.id`, `rows.name`, `rows.v` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "small multiples",
         "maps",
@@ -4765,6 +4839,7 @@
           "fixed": true
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 348): `city`, `p2025`, `lat`, `lon` required; `st`, `p2020` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "spike map",
         "US cities",
@@ -4816,6 +4891,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 193): `id`, `name`, `v` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "globe",
         "orthographic",
@@ -4885,6 +4961,7 @@
           "format": "percent"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 51): `fips`, `state`, `p2020`, `p2024`, `pct` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "choropleth",
         "US map",
@@ -4947,6 +5024,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 51): `fips`, `state`, `mig`, `per1000` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "hex map",
         "tile map",
@@ -5020,6 +5098,7 @@
           "fixed": true
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `countries`; its fields: `year`, `countries[].country`, `countries[].iso3`, `countries[].score`, `countries[].lon`, `countries[].lat` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "weather map",
         "isobars",
@@ -5080,6 +5159,7 @@
           "format": "percent"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 195): `id`, `code`, `name`, `v` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "choropleth",
         "world map",
@@ -5156,6 +5236,7 @@
           "fixed": true
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 227): `id`, `code`, `name`, `v`, `lon`, `lat` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "tile grid map",
         "tile map",
@@ -5217,6 +5298,7 @@
           "format": "percent"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 6): `place` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "two parts",
         "balance",
@@ -5273,6 +5355,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `thenYear`, `nowYear`, `parts`; its fields: `animal`, `then`, `now` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`. Each row needs two values, `then` and `now` (the year buttons swap the ring between them). For a single snapshot of shares, use stacked-100, waffle or sorted-bars instead of padding `then` with made-up numbers.",
       "tags": [
         "donut",
         "pie",
@@ -5345,6 +5428,7 @@
           "optional": true
         }
       ],
+      "needs": "One object (not a list of rows) with keys `through`, `all`, `decades`; its fields: `decade`, `women`, `prizes` required; `all`, `through` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "icon array",
         "pictogram",
@@ -5409,6 +5493,7 @@
           "optional": true
         }
       ],
+      "needs": "One object (not a list of rows) with keys `through`, `categories`; its fields: `category`, `women`, `men` required; `through` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "isotype",
         "pictogram",
@@ -5466,6 +5551,7 @@
           "format": "percent"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `sources`; its fields: `year`, `sources[].source`, `sources[].share` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "fantasy map",
         "voronoi",
@@ -5532,6 +5618,7 @@
           "description": "population year"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `groups`, `countries`, `year`; its fields: `groups`, `countries[][0]`, `countries[][1]`, `countries[][2]`, `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "force",
         "clusters",
@@ -5634,6 +5721,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `continents`; its fields: `year`, `continents[].continent`, `continents[].Coal`, `continents[].Gas`, `continents[].Hydro`, `continents[].Nuclear`, `continents[].Wind and solar`, `continents[].Other` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "marimekko",
         "mosaic",
@@ -5698,6 +5786,7 @@
           "description": "what that remainder is"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 5): `level`, `km3`, `otherKm3`, `otherNote` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "nested squares",
         "zoom",
@@ -5767,6 +5856,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `votesCast`, `parties`; its fields: `party`, `seats`, `votes`, `members`, `votesCast` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "parliament",
         "hemicycle",
@@ -5831,6 +5921,7 @@
           "description": "its colour group code; names and colours from hints.groups (the example: w woman, m man, o organisation, men in the resting colour); without the hint the codes are the legend"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `categories`, `laureates`; its fields: `categories`, `laureates[0]`, `laureates[1]`, `laureates[2]`, `laureates[3]` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "physics",
         "Matter.js",
@@ -5903,6 +5994,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `world`, `groups`, `past`; its fields: `year`, `world`, `groups[].name`, `groups[].objects`, `past[].year`, `past[].world` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "physics",
         "Matter.js",
@@ -5953,6 +6045,7 @@
           "percentOnly": true
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 21): `year`, `share` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "progress",
         "ring",
@@ -6008,6 +6101,7 @@
           "description": "the year measured"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 11): `sector`, `tonnes`, `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "receipt",
         "itemised",
@@ -6061,9 +6155,11 @@
           "type": "number",
           "description": "tonnes of plastic waste",
           "unit": "tonnes",
-          "format": "count"
+          "format": "count",
+          "sign": "non-negative"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `fates`; its fields: `year`, `fates[].fate`, `fates[].tonnes` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "reveal",
         "wipe",
@@ -6117,6 +6213,7 @@
           "format": "percent"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`, `places`; its fields: `years`, `places[].place`, `places[].shares` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "fill",
         "level",
@@ -6174,6 +6271,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 2): `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "share",
         "count",
@@ -6237,6 +6335,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 8): `class`, `survived`, `died` required; `sex` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "spine plot",
         "mosaic",
@@ -6285,14 +6384,17 @@
           "type": "number",
           "description": "plastic waste, tonnes",
           "unit": "tonnes",
-          "format": "count"
+          "format": "count",
+          "sign": "non-negative"
         },
         {
           "name": "year",
           "type": "year",
-          "description": "the year measured"
+          "description": "the year measured",
+          "optional": true
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 4): `fate`, `tonnes` required; `year` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`. 2 to 6 rows, each a part of one total. The big number is the last row's share, so put the part your headline is about last. Its sentence reads \"of <total>: <last part>, <year>\" unless you give your own words (meta.hints `headlineVerb`, `restNote`); `year` is optional.",
       "tags": [
         "part to whole",
         "share",
@@ -6368,6 +6470,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 12): `code`, `country`, `gold`, `silver`, `bronze` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "stacked bar",
         "part to whole",
@@ -6437,6 +6540,7 @@
           "fixed": true
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `world`, `countries`; its fields: `country`, `continent`, `tonnes`, `world`, `count` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "part to whole",
         "treemap",
@@ -6508,6 +6612,7 @@
           "optional": true
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 99): `place`, `mag` required; `depth`, `date`, `tsunami` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "unit chart",
         "dot plot",
@@ -6568,6 +6673,7 @@
           "description": "the year measured"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `foods`; its fields: `food`, `group`, `kcal`, `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "voronoi treemap",
         "voronoi",
@@ -6617,7 +6723,8 @@
           "type": "number",
           "description": "population, people",
           "unit": "people",
-          "format": "count"
+          "format": "count",
+          "sign": "non-negative"
         },
         {
           "name": "year",
@@ -6625,6 +6732,7 @@
           "description": "the year measured"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 6): `continent`, `people`, `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "part to whole",
         "waffle",
@@ -6695,6 +6803,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 160): `country`, `continent`, `fertility`, `lifeExp`, `population` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "bubble",
         "gapminder",
@@ -6780,6 +6889,7 @@
           "description": "optional: year of GDP per person"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 12): `country`, `happiness`, `happinessYear`, `lifeExpectancy`, `lifeYear`, `gdpPerCapita`, `gdpYear` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "Chernoff faces",
         "glyphs",
@@ -6834,6 +6944,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 67): `year`, `ppm`, `anomaly` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "connected scatter",
         "path",
@@ -6934,6 +7045,7 @@
           "description": "the Hipparcos numbers the line joins, in order"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `lines`, `stars`; its fields: `stars[].hip`, `stars[].con`, `stars[].name`, `stars[].bayer`, `stars[].ra`, `stars[].dec`, `stars[].mag`, `stars[].bv`, `lines[].con`, `lines[].stars` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "stars",
         "constellations",
@@ -7041,6 +7153,7 @@
           "format": "percent"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 174): `country`, `lifeExp`, `infantMort`, `fertility`, `gdp`, `internet`, `electricity`, `urban`, `forest` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "correlation matrix",
         "heatmap",
@@ -7087,6 +7200,7 @@
           "description": "one row per member with the sets it belongs to (country: its name, in: its sets); whether a set sits inside, overlaps or stays apart from another comes from these"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `sets`, `countries`; its fields: `sets`, `countries` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "euler",
         "venn",
@@ -7177,6 +7291,7 @@
           "description": "whether it has a ring system (a halo: the first yes/no field, or hints.roles.halo)"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 9): `body`, `diameterKm`, `moons`, `dayHours`, `meanTempC`, `distanceFromSunMillionKm`, `rings` required; `group` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "glyphs",
         "multivariate",
@@ -7232,6 +7347,7 @@
           "description": "end of the window (YYYY-MM-DD); the bins run to here"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `from`, `to`, `quakes`, `biggest`; its fields: `quakes`, `biggest`, `from`, `to` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "hexbin",
         "binning",
@@ -7295,6 +7411,7 @@
           "optional": true
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 32): `country`, `men`, `women` required; `year` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "labelled scatter",
         "label placement",
@@ -7346,6 +7463,7 @@
           "description": "one point per row: [name, group index, x value (log scale, above zero), y value (log scale, above zero), optional year]; in the example a planet: orbital period in days, mass in Earth masses, discovery year"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `methods`, `cols`, `rows`; its fields: `methods`, `rows` required; `cols` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "filter",
         "legend",
@@ -7425,6 +7543,7 @@
           "fixed": true
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 7): `planet`, `au`, `radius`, `days`, `insolation` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "orbits",
         "planets",
@@ -7546,6 +7665,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 9): `body`, `group`, `distance`, `diameter`, `mass`, `density`, `gravity`, `dayHours`, `yearDays`, `temp`, `moons` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "parallel coordinates",
         "multivariate",
@@ -7600,6 +7720,7 @@
           "format": "percent"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 94): `country`, `kwh`, `lowCarbon` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "quadrant",
         "2x2",
@@ -7705,6 +7826,7 @@
           "format": "percent"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 6): `country`, `year`, `coal`, `gas`, `oil`, `nuclear`, `hydro`, `wind`, `solar` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "radar",
         "spider",
@@ -7769,6 +7891,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 194): `country`, `continent`, `gdp`, `co2` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "scatter",
         "correlation",
@@ -7851,6 +7974,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 174): `country`, `gdp`, `electricity`, `internet`, `lifeExp`, `fertility` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "splom",
         "scatter plot matrix",
@@ -7912,6 +8036,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 180): `country`, `continent`, `gdp`, `meat` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "trend line",
         "regression",
@@ -7968,6 +8093,7 @@
           "description": "each exact combination of sets with its count (sets, count)"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `total`, `sets`, `combos`; its fields: `total`, `sets`, `combos` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "upset",
         "set overlaps",
@@ -8033,6 +8159,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `births`, `deaths`, `history`; its fields: `births`, `deaths` required; `year`, `history` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "live counter",
         "per second",
@@ -8095,6 +8222,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 7): `thing`, `unit`, `tonnesEach`, `perTonne` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "equivalents",
         "restating numbers",
@@ -8146,6 +8274,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 9): `name`, `fromSun` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "explorable",
         "what if",
@@ -8215,6 +8344,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 6): `small`, `big`, `smallKm`, `bigKm`, `count` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "how many fit",
         "ratio",
@@ -8276,6 +8406,7 @@
           "optional": true
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 15): `system`, `date`, `flop` required; `group` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "log scale",
         "orders of magnitude",
@@ -8362,6 +8493,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`, `rows`; its fields: `years`, `rows.year`, `rows.China`, `rows.Europe`, `rows.United States`, `rows.Rest of the world`, `rows.world` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "unit dots",
         "magnitude",
@@ -8417,6 +8549,7 @@
           "description": "how a total was made, where it is a sum"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 7): `level`, `km3`, `note` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "nested circles",
         "proportional",
@@ -8476,6 +8609,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 10): `body`, `km`, `mass` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "proportional circles",
         "nested circles",
@@ -8532,6 +8666,7 @@
           "optional": true
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 9): `source`, `twh` required; `group` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "proportional squares",
         "area",
@@ -8591,6 +8726,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 8): `place`, `code`, `year`, `people` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "log scale",
         "orders of magnitude",
@@ -8648,6 +8784,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 10): `body`, `millionKm`, `diameterKm` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "scroll",
         "scrollytelling",
@@ -8734,6 +8871,7 @@
           "optional": true
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 8): `building`, `metres` required; `rank`, `floors`, `city`, `country`, `year` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "silhouettes",
         "to scale",
@@ -8784,6 +8922,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 5): `method`, `planets` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "unit chart",
         "isotype",
@@ -8844,6 +8983,7 @@
           "description": "the source's description, shortened"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 30): `thing`, `metres`, `asListed`, `description` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "powers of ten",
         "orders of magnitude",
@@ -8906,6 +9046,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `rows`; its fields: `year`, `rows[].country`, `rows[].continent`, `rows[].tonnes` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "distribution",
         "swarm",
@@ -8966,6 +9107,7 @@
           "format": "percent"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `rows`; its fields: `year`, `rows[].country`, `rows[].continent`, `rows[].share` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "quartiles",
         "outliers",
@@ -9025,6 +9167,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`, `rows`; its fields: `years`, `rows[].year`, `rows[].country`, `rows[].years` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "distribution",
         "KDE",
@@ -9092,6 +9235,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `dice`, `throws`, `counts`; its fields: `dice`, `throws`, `counts[].fives`, `counts[].throws` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "probability",
         "binomial",
@@ -9148,6 +9292,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 231): `name`, `year`, `age` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "distribution",
         "dot plot",
@@ -9205,6 +9350,7 @@
           "format": "percent"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`, `rows`; its fields: `years`, `rows[].year`, `rows[].country`, `rows[].share` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "cumulative",
         "ECDF",
@@ -9278,6 +9424,7 @@
           "description": "the kind of method, sets the colour (up to 6 coloured, the rest grey; hints.groups sets the order)"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 42): `date`, `value`, `lo`, `hi`, `observer`, `group` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "uncertainty",
         "confidence interval",
@@ -9353,6 +9500,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 151): `year`, `median`, `lo80`, `hi80`, `lo95`, `hi95` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "forecast",
         "projection",
@@ -9406,6 +9554,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `countries`; its fields: `year`, `countries[].country`, `countries[].value` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "Galton board",
         "bean machine",
@@ -9468,6 +9617,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 176): `year`, `anomaly`, `lower`, `upper` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "uncertainty",
         "confidence band",
@@ -9521,6 +9671,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `from`, `to`, `magnitudes`; its fields: `from`, `to`, `magnitudes` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "distribution",
         "bins",
@@ -9574,6 +9725,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 930): `city`, `date`, `tmax` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "uncertainty",
         "HOPs",
@@ -9624,6 +9776,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 10): `label`, `value` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "normal",
         "Q–Q",
@@ -9687,6 +9840,7 @@
           "format": "currency"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `rows`; its fields: `year`, `rows[].country`, `rows[].code`, `rows[].gdp` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "percentiles",
         "rank",
@@ -9748,6 +9902,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `from`, `to`, `quakes`, `gapsHours`; its fields: `from`, `to`, `quakes`, `gapsHours` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "uncertainty",
         "odds",
@@ -9805,6 +9960,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `rows`; its fields: `year`, `rows[].country`, `rows[].continent`, `rows[].years` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "distribution",
         "raincloud",
@@ -9863,6 +10019,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 1762): `year`, `month`, `anomaly` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "distribution",
         "density",
@@ -9923,6 +10080,7 @@
           "format": "percent"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `rows`; its fields: `year`, `rows[].country`, `rows[].continent`, `rows[].share` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "jitter",
         "dots",
@@ -9984,6 +10142,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 1005): `name`, `category`, `year`, `age` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "distribution",
         "density",
@@ -10039,6 +10198,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `year`, `countries`; its fields: `year`, `countries[].country`, `countries[].kg` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "you are here",
         "personal",
@@ -10091,6 +10251,7 @@
           "description": "the full text of each version"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `before`, `after`; its fields: `before.name, after.name`, `before.note, after.note`, `before.text, after.text` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "text",
         "diff",
@@ -10147,6 +10308,7 @@
           "description": "what the group means"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `title`, `author`, `year`, `text`, `categories`; its fields: `text`, `categories[].name`, `categories[].words`, `categories[].note` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "text",
         "highlight",
@@ -10216,6 +10378,7 @@
           "description": "the words after"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `title`, `author`, `year`, `words`, `hits`; its fields: `words`, `hits.<word>[].at`, `hits.<word>[].pos`, `hits.<word>[].left`, `hits.<word>[].word`, `hits.<word>[].right` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "concordance",
         "KWIC",
@@ -10283,6 +10446,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `books`; its fields: `books[].title`, `books[].counts`, `books[].letters`, `books[].words` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "letters",
         "alphabet",
@@ -10357,6 +10521,7 @@
           "optional": true
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 12): `id`, `title`, `author`, `authorBorn`, `downloads`, `line` required; `group` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "text",
         "quotes",
@@ -10421,6 +10586,7 @@
           "description": "its opening words"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `title`, `part`, `author`, `year`, `chapters`, `columns`, `sentences`; its fields: `chapters`, `columns`, `sentences[][0] chapter`, `sentences[][1] words`, `sentences[][2] text` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "text",
         "sentences",
@@ -10491,6 +10657,7 @@
           "description": "the sentence's opening words"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `title`, `author`, `year`, `staves`, `columns`, `sentences`; its fields: `staves`, `columns`, `sentences[][0] stave`, `sentences[][1] score`, `sentences[][2] words`, `sentences[][3] text` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "sentiment",
         "text",
@@ -10551,6 +10718,7 @@
           "description": "optional: what the phrase is about, which colours its pill (the legend lists these in the data's order; past six they share one 'other' colour); without it the example's own word-to-theme grouping is used"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 41): `dictionary`, `year`, `phrase`, `theme` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "text",
         "language",
@@ -10624,6 +10792,7 @@
           "optional": true
         }
       ],
+      "needs": "One object (not a list of rows) with keys `totalWords`, `rows`, `names`; its fields: `totalWords`, `rows[].word`, `rows[].count` required; `names[].word`, `names[].count` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "text",
         "words",
@@ -10686,6 +10855,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `root`, `total`, `rows`; its fields: `root`, `total`, `rows[].phrase`, `rows[].count` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "text",
         "language",
@@ -10733,6 +10903,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 146): `year`, `anomaly` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "annotation",
         "callouts",
@@ -10782,6 +10953,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 51): `year`, `cost` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "annotation",
         "captions",
@@ -10833,6 +11005,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 26): `year`, `gw` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "area",
         "growth",
@@ -10888,6 +11061,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`, `countries`; its fields: `years`, `countries[].name`, `countries[].mt` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "bar race",
         "racing bars",
@@ -10965,6 +11139,7 @@
           "format": "percent"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `before`, `after`, `world`, `countries`; its fields: `before`, `after`, `world`, `countries[].id`, `countries[].name`, `countries[].before`, `countries[].after` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "before and after",
         "swipe",
@@ -11038,6 +11213,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `start`, `record`, `points`; its fields: `start`, `points[][0]`, `points[][1]` required; `record.low.extent`, `record.high.extent` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "zoom",
         "brush",
@@ -11092,6 +11268,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`, `countries`; its fields: `years`, `countries[].name`, `countries[].gdp` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "bump",
         "rank",
@@ -11156,6 +11333,7 @@
           "description": "optional: what or where the top value was, shown in the tooltip and under the busiest day (where the strongest quake struck in the example)"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 366): `date`, `count` required; `maxMag`, `place` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "calendar",
         "heatmap",
@@ -11202,6 +11380,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 146): `year`, `anomaly` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "annotation",
         "arrow",
@@ -11251,6 +11430,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 67): `year`, `ppm` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "ridgeline",
         "joy plot",
@@ -11298,6 +11478,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 12): none required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "cycle plot",
         "seasonal",
@@ -11348,6 +11529,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`; its fields: `years[].year`, `years[].months` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "textile",
         "quilt",
@@ -11396,6 +11578,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 76): `year`, `months` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "weave",
         "textile",
@@ -11464,6 +11647,7 @@
           "fixed": true
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 17): `date`, `mag`, `place`, `lat`, `lon` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "timeline",
         "events",
@@ -11515,6 +11699,7 @@
           "description": "the Bulletin's stated reason, shortened"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 28): `year`, `seconds`, `reason` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "snakes and ladders",
         "board game",
@@ -11592,6 +11777,7 @@
           "description": "the latest date in the data, at any grain (the end of the timeline); without it the latest end is used"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `last`, `episodes`; its fields: `episodes[].type`, `episodes[].start`, `episodes[].end`, `episodes[].seasons`, `episodes[].peak`, `episodes[].ongoing`, `last` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "gantt",
         "time ranges",
@@ -11640,6 +11826,7 @@
           "format": "percent"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 26): `year`, `solar` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "you draw it",
         "guess",
@@ -11694,6 +11881,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`, `lowest`, `series`; its fields: `years`, `series[].name`, `series[].values` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "highlight",
         "focus",
@@ -11753,6 +11941,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`, `bands`; its fields: `years`, `bands[].key`, `bands[].name`, `bands[].values` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "horizon",
         "dense time series",
@@ -11806,6 +11995,7 @@
           "format": "count"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`, `countries`; its fields: `years`, `countries[].name`, `countries[].gdp` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "index",
         "rebased",
@@ -11859,6 +12049,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`, `series`; its fields: `years`, `series[].name`, `series[].values` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "line",
         "crosshair",
@@ -11908,6 +12099,7 @@
           "format": "compact"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 39): `year`, `transistors` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "log scale",
         "exponential",
@@ -11959,6 +12151,7 @@
           "description": "the year of the award"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 70): `name`, `category`, `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "morph",
         "unit chart",
@@ -12010,6 +12203,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 277): `year`, `sunspots` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "mountains",
         "skyline",
@@ -12075,6 +12269,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 24): `hour`, `weekday`, `weekend` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "radial",
         "clock",
@@ -12124,6 +12319,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 69): `year`, `objects` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "scrollytelling",
         "scroll",
@@ -12178,6 +12374,7 @@
           "format": "percent"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`, `countries`; its fields: `years`, `countries[].name`, `countries[].values` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "small multiples",
         "trellis",
@@ -12231,6 +12428,7 @@
           "format": "percent"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `years`, `series`; its fields: `years`, `series[].name`, `series[].values` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "sparkline",
         "inline chart",
@@ -12277,6 +12475,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `start`, `months`; its fields: `start`, `months` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "spiral",
         "radial",
@@ -12332,6 +12531,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 6): `cycle`, `start`, `months` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "spirograph",
         "cycles",
@@ -12429,6 +12629,7 @@
           "format": "count"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 41): `year`, `coal`, `gas`, `nuclear`, `hydro`, `windSolar`, `other` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "stacked area",
         "parts over time",
@@ -12482,6 +12683,7 @@
           "description": "the last month in the source, where the line ends"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `steps`, `last`; its fields: `steps[].date`, `steps[].wage`, `last` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "step",
         "rates",
@@ -12528,6 +12730,7 @@
           "format": "compact"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 39): `year`, `transistors` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "steps",
         "guided",
@@ -12615,6 +12818,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 64): `year`, `poultry`, `pig`, `beef`, `sheepGoat`, `other` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "streamgraph",
         "stream",
@@ -12668,6 +12872,7 @@
           "format": "percent"
         }
       ],
+      "needs": "One object (not a list of rows) with keys `sources`, `years`; its fields: `sources`, `years[].year`, `years[].shares` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "time curve",
         "trajectory",
@@ -12717,6 +12922,7 @@
           "format": "decimal"
         }
       ],
+      "needs": "A list of rows, one object per row (the example has 146): `year`, `anomaly` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "climate stripes",
         "data art",

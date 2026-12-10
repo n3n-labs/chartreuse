@@ -17,6 +17,7 @@
     "the trend has turns that need explaining (use an annotated line)",
     "the headline would claim more than the data shows"
   ],
+  "needs": "It needs a series: at least two years with a value each (the line, and the badge's change). A single number with no history doesn't fit: never invent a series for it; set it as text in your own layout instead.",
   "fields": [
     {
       "name": "year",

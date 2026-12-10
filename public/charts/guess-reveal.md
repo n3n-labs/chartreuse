@@ -3,7 +3,7 @@
 > Use a guess-then-reveal chart when the real trend will surprise people: they draw what they expect, then see the truth beside it.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add guess-reveal`, or registry item `/r/guess-reveal.json`
+- Free (MIT): install with `npx chartreuse add guess-reveal`, or registry item `/r/guess-reveal.json` (until the npm package is out, only the registry item works)
 - Example: **Solar went from a rounding error to almost a tenth of the world's electricity** (Solar's share of electricity generated worldwide, %, 2000 to 2025)
 - How to read it: The line stops in 2012; draw where you think it went, then press Show me to see the real line beside yours.
 - Interactive: guess
@@ -18,6 +18,9 @@
 - the trend is obvious or flat
 - readers need the answer immediately (a callout is faster)
 - the series is noisy, so a guess cannot be judged fairly
+
+## Data it needs
+A list of rows, one object per row (the example has 26): `year`, `solar` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year

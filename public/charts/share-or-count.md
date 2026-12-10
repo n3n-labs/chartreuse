@@ -3,7 +3,7 @@
 > Use a share-or-count switch when the same parts tell two stories: raw counts show the scale, % of total shows who dominates.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add share-or-count`, or registry item `/r/share-or-count.json`
+- Free (MIT): install with `npx chartreuse add share-or-count`, or registry item `/r/share-or-count.json` (until the npm package is out, only the registry item works)
 - Example: **The US launched 82% of everything sent into space in 2025, up from 47% in 2015** (Objects launched into space by country, 2015 and 2025; count, or % of that year's total)
 - How to read it: Each pair of bars is one country in 2015 and 2025; Count shows how many objects, % shows its share of that year's launches.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - only one of the two questions matters (show just that)
 - the parts don't add to a total
 - many parts or years (use small multiples)
+
+## Data it needs
+A list of rows, one object per row (the example has 2): `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the launch year

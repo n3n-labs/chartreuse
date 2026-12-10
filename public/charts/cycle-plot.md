@@ -3,7 +3,7 @@
 > Use a cycle plot to separate a seasonal pattern from the long trend: one small line per month (or weekday) across the years, side by side.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add cycle-plot`, or registry item `/r/cycle-plot.json`
+- Free (MIT): install with `npx chartreuse add cycle-plot`, or registry item `/r/cycle-plot.json` (until the npm package is out, only the registry item works)
 - Example: **September's Arctic sea ice has shrunk the most, by about a third since 1979** (Arctic sea ice extent by month, million km², 1979 to 2025)
 - How to read it: Each panel is one month, running 1979 to 2025 left to right; the panel's height shows the season and its slope the long-term change.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 16:9)
@@ -17,6 +17,9 @@
 - only one or two years of data (use a line)
 - there is no seasonal pattern
 - the audience needs a single headline trend
+
+## Data it needs
+A list of rows, one object per row (the example has 12): none required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `[month][].year` (year): one list per period of the cycle, in order (twelve months, January first, in the example), or an object keyed by period name; the year. Periods are named by their keys, else hints.periods, else month names for twelve, else 1 to N

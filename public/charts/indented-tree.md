@@ -3,7 +3,7 @@
 > Use an indented tree to show a hierarchy as an outline people can scan and open, with a value bar on every row.
 
 - Data type: Groups within groups (`hierarchy`)
-- Free (MIT): install with `npx chartreuse add indented-tree`, or registry item `/r/indented-tree.json`
+- Free (MIT): install with `npx chartreuse add indented-tree`, or registry item `/r/indented-tree.json` (until the npm package is out, only the registry item works)
 - Example: **Two in five mammal species are rodents, and more than one in five is a bat** (6,791 living mammal species by order and family; bars count species)
 - How to read it: Each row is an order of mammals with its species count; click an order to open its families, indented beneath it.
 - Interactive: expand
@@ -18,6 +18,9 @@
 - the overall shape matters more than the names (use a treemap or sunburst)
 - only one level (use sorted bars)
 - a very deep tree (the indents run off the page)
+
+## Data it needs
+One object (not a list of rows) with keys `name`, `children`; its fields: `name`, `value`, `children` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `name` (category): an order or a family

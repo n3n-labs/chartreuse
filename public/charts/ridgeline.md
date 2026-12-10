@@ -3,7 +3,7 @@
 > Use a ridgeline to show how a distribution shifts across many ordered groups: stacked densities that overlap like mountain ridges.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add ridgeline`, or registry item `/r/ridgeline.json`
+- Free (MIT): install with `npx chartreuse add ridgeline`, or registry item `/r/ridgeline.json` (until the npm package is out, only the registry item works)
 - Example: **Every month since 2020 was warmer than any month before 1980** (Global surface temperature of each month against the 1951–1980 average, °C, grouped by decade, 1880 to October 2026)
 - How to read it: Each ridge is one decade's 120 months; ridges move right as months get warmer, and the 2020s sit wholly beyond the dashed line.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -18,6 +18,9 @@
 - fewer than about 4 groups (use overlaid densities)
 - readers need to read exact values
 - more than about 30 groups (the chart grows tall)
+
+## Data it needs
+A list of rows, one object per row (the example has 1762): `year`, `month`, `anomaly` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year; grouped into hints.bin-wide bins (decades by default) unless hints.groupBy names another ordered field

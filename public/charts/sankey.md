@@ -3,7 +3,7 @@
 > Use a Sankey to show how a total splits and merges across two or more stages, with each ribbon's width as its volume. Takes either the example's countries-by-source table or any process flow as { nodes?, links: [{ source, target, value }] }, with 2 to 5 stages found from the links.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add sankey`, or registry item `/r/sankey.json`
+- Free (MIT): install with `npx chartreuse add sankey`, or registry item `/r/sankey.json` (until the npm package is out, only the registry item works)
 - Example: **Fossil fuels still made 59% of the world's electricity in 2024** (Electricity generation by country and source, terawatt-hours, 2024)
 - How to read it: Ribbons run from each country to the sources it burns or harnesses, then on to fossil or low-carbon; width is terawatt-hours.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -18,6 +18,9 @@
 - the flows loop back on themselves (use a chord or a network)
 - you need exact comparisons between similar ribbons (use bars)
 - there are dozens of tiny flows that turn into hair
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `unit`, `sources`, `lowCarbon`, `countries`; its fields: `year`, `sources`, `lowCarbon`, `countries[].country`, `countries[].<source>` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year of the figures

@@ -3,7 +3,7 @@
 > Use a bubble pit to show sizes as bubbles readers can grab: each item is a bubble whose area is its value, and they tumble, stack and bump like real balls.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add bubble-pit`, or registry item `/r/bubble-pit.json`
+- Free (MIT): install with `npx chartreuse add bubble-pit`, or registry item `/r/bubble-pit.json` (until the npm package is out, only the registry item works)
 - Example: **China and India alone have 2.3 billion people online** (Internet users in the 16 countries with the most, latest year (2024 or 2025); bubble area is people)
 - How to read it: Each bubble's area is the number of people online in one country, coloured by region; drag one to shove the others.
 - Interactive: drag
@@ -18,6 +18,9 @@
 - readers must compare close values (use sorted bars)
 - positions should mean something (bubbles land where physics puts them)
 - more than about 25 items
+
+## Data it needs
+One object (not a list of rows) with keys `world`, `countries`; its fields: `world.users`, `world.year`, `countries[].country`, `countries[].users`, `countries[].year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `world.users` (number, unit "people", format count): internet users worldwide

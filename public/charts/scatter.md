@@ -3,7 +3,7 @@
 > Use a scatter to show how two measures relate across many items, and to spot the ones that break the pattern.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add scatter`, or registry item `/r/scatter.json`
+- Free (MIT): install with `npx chartreuse add scatter`, or registry item `/r/scatter.json` (until the npm package is out, only the registry item works)
 - Example: **Switzerland is richer per person than the US, yet emits a quarter of the CO2** (GDP per person (international $, PPP) and CO2 emissions per person (tonnes), 2022, 194 countries)
 - How to read it: Each dot is a country: further right is richer, higher emits more CO2 per person; both axes are logarithmic.
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
@@ -18,6 +18,9 @@
 - only a handful of items (use a labelled scatter or a dot plot)
 - the items are points in time (use a connected scatter or a line)
 - more than six colour groups (the rest share one grey "other")
+
+## Data it needs
+A list of rows, one object per row (the example has 194): `country`, `continent`, `gdp`, `co2` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `country` (category): the item

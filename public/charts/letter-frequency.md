@@ -3,7 +3,7 @@
 > Use a letter-frequency chart to show how often each letter appears in a text, usually against a reference text so the differences stand out.
 
 - Data type: Words and text (`text`)
-- Free (MIT): install with `npx chartreuse add letter-frequency`, or registry item `/r/letter-frequency.json`
+- Free (MIT): install with `npx chartreuse add letter-frequency`, or registry item `/r/letter-frequency.json` (until the npm package is out, only the registry item works)
 - Example: **Gadsby's 51,810 words use the letter e four times, all of them printing slips** (Share of all letters, a to z, in Gadsby (1939) and Pride and Prejudice (1813))
 - How to read it: Each pair of bars is one letter: its share of every letter in each novel; Gadsby was written to avoid e altogether.
 - Interactive: sort
@@ -20,6 +20,9 @@
 - more than 4 texts (only the first ones and the reference are drawn; the key says how many are left out)
 - more than about 30 symbols (past 32 the least common fold into one "…" bar)
 - the text is very short (shares are noisy)
+
+## Data it needs
+One object (not a list of rows) with keys `books`; its fields: `books[].title`, `books[].counts`, `books[].letters`, `books[].words` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `books[].title` (category): the text: 1 to 4 of them, side by side; the last is the reference (or the one titled hints.reference), and with one there is no comparison

@@ -3,7 +3,7 @@
 > Use a quote wall to show many short quotes at once, each card sized by a measure and coloured by its source or theme.
 
 - Data type: Words and text (`text`)
-- Free (MIT): install with `npx chartreuse add quote-wall`, or registry item `/r/quote-wall.json`
+- Free (MIT): install with `npx chartreuse add quote-wall`, or registry item `/r/quote-wall.json` (until the npm package is out, only the registry item works)
 - Example: **Project Gutenberg's most downloaded book opens: “It is a truth universally acknowledged”** (Opening sentences of twelve of Project Gutenberg's most downloaded novels; text size shows downloads in the last 30 days)
 - How to read it: Each card is one novel's first sentence; bigger type means more downloads, and the colour says when the author was born.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 9:16 (best 9:16)
@@ -17,6 +17,9 @@
 - exact comparison of the numbers (use bars)
 - dozens of quotes (use a searchable table)
 - quotes longer than two or three sentences
+
+## Data it needs
+A list of rows, one object per row (the example has 12): `id`, `title`, `author`, `authorBorn`, `downloads`, `line` required; `group` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `id` (id): an id for each text

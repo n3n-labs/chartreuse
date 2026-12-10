@@ -3,7 +3,7 @@
 > Use nested squares when each part is a slice of the one around it: a chain of ever-smaller wholes, zoomed one step at a time.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add nested-squares`, or registry item `/r/nested-squares.json`
+- Free (MIT): install with `npx chartreuse add nested-squares`, or registry item `/r/nested-squares.json` (until the npm package is out, only the registry item works)
 - Example: **Only 2.5% of Earth's water is fresh, and rivers hold 0.0002% of it all** (Where Earth's water is, cubic kilometres; each square's area is its volume)
 - How to read it: Each square sits inside the one before it, its area its share of that square; step down the ladder to zoom in, since rivers are too small to see from the top.
 - Interactive: zoom
@@ -18,6 +18,9 @@
 - the parts are siblings, not nested (use a treemap or bars)
 - readers need every level in one static view
 - the chain has more than about six steps
+
+## Data it needs
+A list of rows, one object per row (the example has 5): `level`, `km3`, `otherKm3`, `otherNote` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `level` (category): the whole at this step

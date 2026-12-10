@@ -3,7 +3,7 @@
 > Use filter chips on a scatter when several groups overlap: each chip is both the legend and a switch that takes its group in or out.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add legend-filter-scatter`, or registry item `/r/legend-filter-scatter.json`
+- Free (MIT): install with `npx chartreuse add legend-filter-scatter`, or registry item `/r/legend-filter-scatter.json` (until the npm package is out, only the registry item works)
 - Example: **Transits catch planets that race round their stars in days; radial velocity reaches slower giants** (3,052 confirmed exoplanets with a measured mass: orbital period (days) and mass (Earths), by discovery method)
 - How to read it: Each dot is a planet: further right takes longer to orbit, higher is heavier; switch methods off and on with the chips under the chart.
 - Interactive: filter
@@ -18,6 +18,9 @@
 - more than six groups (fold the rest into Other, or use small multiples)
 - one group is the whole story (just highlight it)
 - readers will print or screenshot the chart
+
+## Data it needs
+One object (not a list of rows) with keys `methods`, `cols`, `rows`; its fields: `methods`, `rows` required; `cols` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `methods` (category): the groups, in colour order (any names; past six share the resting colour)

@@ -3,6 +3,11 @@ title: Chartreuse for agents
 description: The four ways an AI agent can use Chartreuse, and which to set up for Claude Code, Claude Desktop, Cursor and others.
 ---
 
+:::caution[Not on npm yet]
+<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
+The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse …`, `npx -y chartreuse mcp`, the Claude Code plugin and `npx skills add` don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
+:::
+
 Chartreuse is made so an agent can take someone's data and a question, pick the right chart, and set it up with the real rows. There are four ways in; most setups use two.
 
 | Way in | Best for | Set up |

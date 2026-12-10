@@ -3,7 +3,7 @@
 > Use an explorable when the reader should own one input: drag a number in a sentence and the chart recomputes from real data.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add explorable`, or registry item `/r/explorable.json`
+- Free (MIT): install with `npx chartreuse add explorable`, or registry item `/r/explorable.json` (until the npm package is out, only the registry item works)
 - Example: **At airliner speed, Neptune is more than five centuries away** (Travel time from Earth's orbit to each planet's orbit at a speed you choose, using NASA's mean distances from the Sun)
 - How to read it: Drag the underlined speed left or right (or use the presets); every bar is the time to cover that gap at that speed.
 - Interactive: slider
@@ -18,6 +18,9 @@
 - the input has no sensible range
 - the model is too simple and the result would mislead
 - readers need a single answer, not a tool
+
+## Data it needs
+A list of rows, one object per row (the example has 9): `name`, `fromSun` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `name` (category): the planet, or the Moon

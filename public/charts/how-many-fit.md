@@ -3,7 +3,7 @@
 > Use a how-many-fit chart to make a ratio of sizes countable: pour the smaller thing into the bigger one and count them as they land.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add how-many-fit`, or registry item `/r/how-many-fit.json`
+- Free (MIT): install with `npx chartreuse add how-many-fit`, or registry item `/r/how-many-fit.json` (until the npm package is out, only the registry item works)
 - Example: **About 1,400 Earths would fit inside Jupiter, and 1.3 million inside the Sun** (How many of a smaller body fit inside a bigger one, by volume)
 - How to read it: The big circle is the larger body; each dot is one of the smaller body (or a thousand, for the Sun), poured in from the bottom.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - the shapes would not really pack (say so in a note)
 - the ratio is under about 5 (side-by-side silhouettes are clearer)
 - you compare many items at once
+
+## Data it needs
+A list of rows, one object per row (the example has 6): `small`, `big`, `smallKm`, `bigKm`, `count` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `small` (category): the smaller body

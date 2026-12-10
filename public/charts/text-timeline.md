@@ -3,7 +3,7 @@
 > Use a text timeline to place words or phrases along time, so the language of each period can be read in order.
 
 - Data type: Words and text (`text`)
-- Free (MIT): install with `npx chartreuse add text-timeline`, or registry item `/r/text-timeline.json`
+- Free (MIT): install with `npx chartreuse add text-timeline`, or registry item `/r/text-timeline.json` (until the npm package is out, only the registry item works)
 - Example: **A pandemic, then AI: what three dictionaries chose as words of the year** (Words of the year from Oxford, Collins and Merriam-Webster, 2013 to 2026)
 - How to read it: Read down for time and across for the three dictionaries; each pill is one year's word, coloured by what it is about.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -18,6 +18,9 @@
 - irregular, dense dates (use a timeline with a time axis)
 - a number per period matters more than the words (use a line)
 - more than 5 sources (only the first 5 columns are drawn)
+
+## Data it needs
+A list of rows, one object per row (the example has 41): `dictionary`, `year`, `phrase`, `theme` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `dictionary` (category): the source, one column each in the data's order (the example: the dictionary that chose the word); up to 5

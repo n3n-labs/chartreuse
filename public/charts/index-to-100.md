@@ -3,7 +3,7 @@
 > Use an index to 100 to compare growth between series of very different sizes: each is divided by its own value in a start year.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add index-to-100`, or registry item `/r/index-to-100.json`
+- Free (MIT): install with `npx chartreuse add index-to-100`, or registry item `/r/index-to-100.json` (until the npm package is out, only the registry item works)
 - Example: **China's economy grew seventeen-fold since 1990; Japan's grew by a third** (Real GDP (constant 2015 US dollars), indexed to 100 in the start year, 1990 to 2023, log scale)
 - How to read it: Every line starts at 100 in the base year; 200 means the economy doubled since then, whatever its size.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - the absolute sizes matter (use plain lines)
 - the base year is unusual and would distort growth
 - values can be zero or negative
+
+## Data it needs
+One object (not a list of rows) with keys `years`, `countries`; its fields: `years`, `countries[].name`, `countries[].gdp` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `years` (year): the shared time axis

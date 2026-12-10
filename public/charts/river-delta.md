@@ -3,7 +3,7 @@
 > Use a river delta to show one total splitting into branches and sub-branches: each channel's width is its share of the flow.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add river-delta`, or registry item `/r/river-delta.json`
+- Free (MIT): install with `npx chartreuse add river-delta`, or registry item `/r/river-delta.json` (until the npm package is out, only the registry item works)
 - Example: **Three quarters of the world's greenhouse gases flow down the energy channel, and electricity is its widest arm** (World greenhouse gas emissions by sector, 2023, billion tonnes of CO₂-equivalent)
 - How to read it: The river starts as the world's total on the left and splits by sector; each channel's width is that sector's emissions.
 - Phone: Not recommended for mobile (17 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - flows merge as well as split (use a Sankey)
 - more than about 15 end channels
 - the parts are negative or do not add up
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `branches`; its fields: `year`, `branches[].branch`, `branches[].sector`, `branches[].tonnes` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year of the emissions

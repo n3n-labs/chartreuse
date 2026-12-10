@@ -3,7 +3,7 @@
 > Use sorted bars to rank items by one value so the order and the gaps read at a glance.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add sorted-bars`, or registry item `/r/sorted-bars.json`
+- Free (MIT): install with `npx chartreuse add sorted-bars`, or registry item `/r/sorted-bars.json` (until the npm package is out, only the registry item works)
 - Example: **Five G20 countries already make most of their electricity from renewables** (Share of electricity generated from renewables, G20 countries and the world, 2024, %)
 - How to read it: Each bar is one country's share of electricity from renewables; the orange bar is the world average.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
@@ -17,6 +17,9 @@
 - the order of items is meaningful in itself, like months (keep that order)
 - values change over time (use a line or a bump chart)
 - two values per item (use a dumbbell or grouped bars)
+
+## Data it needs
+A list of rows, one object per row (the example has 20): `country`, `share` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `country` (category): the item; "World" is drawn as the reference bar

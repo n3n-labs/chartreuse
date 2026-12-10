@@ -66,6 +66,8 @@ export type ChartMeta = {
   // its own phone layout; desktop = best on a wider screen. ratios: the formats it passes at; bestRatio: the one it suits most
   mobile?: MobileFit; mobileNote?: string; mobileChecked?: string; ratios?: Ratio[]; bestRatio?: Ratio;
   hints?: Record<string, unknown>; // the example's words and tuned settings (strings, numbers, lists, objects); charts read them with a neutral fallback and skip them when absent (users' data never gets them)
+  needs?: string; // plain words on the data it needs and what it can't do ("needs a series; one number doesn't fit"), shown in the catalogue
+  example?: { data: string; hints: string }; // stamped by the registry on installed copies: fingerprints of data.json and hints (src/lib/example.ts)
   physics?: import("./look").PhysicsKey[]; // physics charts: the settings it reads with ctx.physics (gravity, restitution, friction, drag, size, count, seed)
   // what the chart marks with ctx.note (entries with `kind`, for agents), and its add-ons (entries with `type`, drawn by the frame,
   // src/lib/addons.ts): one callout at the key data point, one coloured underline under the title's key word

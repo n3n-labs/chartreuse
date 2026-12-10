@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, afterText } from "../../../lib/kit";
 
 type Dec = { decade: number; women: number; prizes: number };
 type Data = { through?: number; all?: { women: number; prizes: number }; decades: Dec[] };
@@ -39,7 +39,8 @@ const render: ChartRender = (ctx) => {
   const in100 = g.append("text").attr("class", "lab").attr("x", tx + 72).attr("y", oy + 62).style("font-size", "16px").style("font-weight", 600).text(`in 100${of}`);
   const what = g.append("text").attr("class", "lab").attr("x", tx + 72).attr("y", oy + 80).style("fill", "var(--muted)").text(`${went}, ${label}`);
   // the words sit just right of the number, further right as it gains digits
-  const words = (v: number) => [in100, what].forEach((t) => t.attr("x", tx + 72 + Math.max(0, String(v).length - 1) * 28)); words(n);
+  // measured on the final number (the count tweens up to it), so the words never sit under its last digit
+  const words = (_v: number) => afterText(big.node(), (x) => [in100, what].forEach((t) => t.attr("x", Math.max(tx + 72, x))), 14, 58); words(n);
 
   // periods as a strip of small columns: also the way to choose one; names every third (every one when few), and the last unless it would crowd
   const bx = d3.scaleBand<number>().domain(decades.map((d) => d.decade)).range([tx, W - 8]).padding(0.22), by = d3.scaleLinear().domain([0, d3.max(decades, (d) => per100(d.women, d.prizes)) || 1]).nice().range([oy + 272, oy + 140]);

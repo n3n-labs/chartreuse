@@ -3,7 +3,7 @@
 > Use a flow map to show volumes moving between places, with curved lines whose width is the volume.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add flow-map`, or registry item `/r/flow-map.json`
+- Free (MIT): install with `npx chartreuse add flow-map`, or registry item `/r/flow-map.json` (until the npm package is out, only the registry item works)
 - Example: **All ten of the world's busiest flight routes are domestic; Jeju to Seoul tops them** (Scheduled seats both ways, 2025: the ten busiest domestic and ten busiest international routes)
 - How to read it: Each arc joins two airports and thicker arcs carry more seats a year; the inset enlarges crowded East Asia.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -17,6 +17,9 @@
 - hundreds of flows (they tangle; use a matrix or chord)
 - the places' positions do not matter (use a Sankey)
 - flows have no direction or size
+
+## Data it needs
+One object (not a list of rows) with keys `airports`, `routes`; its fields: `airports`, `routes.kind`, `routes.rank`, `routes.a`, `routes.b`, `routes.seats` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `airports` (place): airport name to [longitude, latitude]

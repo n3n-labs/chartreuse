@@ -3,7 +3,7 @@
 > Use a sentiment strip to show how the mood of a text moves from start to end: every sentence as a thin bar, coloured by its sentiment score.
 
 - Data type: Words and text (`text`)
-- Free (MIT): install with `npx chartreuse add sentiment-strip`, or registry item `/r/sentiment-strip.json`
+- Free (MIT): install with `npx chartreuse add sentiment-strip`, or registry item `/r/sentiment-strip.json` (until the npm package is out, only the registry item works)
 - Example: **A Christmas Carol is gloomiest in its first stave and brightest in its last** (Every sentence of Dickens's A Christmas Carol (1843), scored with the AFINN word list)
 - How to read it: Each stave is a strip read left to right; each bar is one sentence, as wide as its words and coloured by whether its words lean warm or dark; the line is the running mood.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -17,6 +17,9 @@
 - precise sentiment matters (word lists miss irony and negation)
 - the text is a few sentences (show the text itself)
 - the language is not covered by the word list
+
+## Data it needs
+One object (not a list of rows) with keys `title`, `author`, `year`, `staves`, `columns`, `sentences`; its fields: `staves`, `columns`, `sentences[][0] stave`, `sentences[][1] score`, `sentences[][2] words`, `sentences[][3] text` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `staves` (category): the parts of the text, in order (staves, chapters, acts); headed with hints.part, else "Part", and a Roman numeral

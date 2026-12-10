@@ -3,7 +3,7 @@
 > Use stacked bars to compare totals across items and see what each total is made of, with a switch to compare the mix instead.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add stacked-bars`, or registry item `/r/stacked-bars.json`
+- Free (MIT): install with `npx chartreuse add stacked-bars`, or registry item `/r/stacked-bars.json` (until the npm package is out, only the registry item works)
 - Example: **The US and China tied on gold at Paris 2024, but the US won 35 more medals** (Paris 2024 Olympic medals, top 12 nations by golds, count of medals)
 - How to read it: Each bar is one nation's medals stacked gold, silver, bronze; switch to % to compare the mix rather than the haul.
 - Interactive: filter
@@ -19,6 +19,9 @@
 - only the mix matters (use a 100% bar or a marimekko)
 - the parts don't add to a meaningful total
 - values below zero (bars stack from zero)
+
+## Data it needs
+A list of rows, one object per row (the example has 12): `code`, `country`, `gold`, `silver`, `bronze` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `code` (id): a short unique code for the row (IOC country code)

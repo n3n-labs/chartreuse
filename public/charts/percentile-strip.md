@@ -3,7 +3,7 @@
 > Use a percentile strip to show where particular items fall within a whole distribution: one tick per item over shaded percentile bands.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add percentile-strip`, or registry item `/r/percentile-strip.json`
+- Free (MIT): install with `npx chartreuse add percentile-strip`, or registry item `/r/percentile-strip.json` (until the npm package is out, only the registry item works)
 - Example: **Half the world's countries have an average income below $20,600 a year** (GDP per person by country, adjusted for prices (PPP), 2024; percentile bands from the poorest tenth to the richest)
 - How to read it: Each thin tick is a country; the shaded bands mark the 10th, 25th, 50th, 75th and 90th percentiles, and labelled countries show their percentile.
 - Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - comparing distributions of several groups (use box plots)
 - the gaps between items matter more than their rank
 - readers would mistake a country's average for every person's
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `rows`; its fields: `year`, `rows[].country`, `rows[].code`, `rows[].gdp` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year shown

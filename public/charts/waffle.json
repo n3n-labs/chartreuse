@@ -28,7 +28,8 @@
       "type": "number",
       "description": "population, people",
       "unit": "people",
-      "format": "count"
+      "format": "count",
+      "sign": "non-negative"
     },
     {
       "name": "year",

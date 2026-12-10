@@ -3,7 +3,7 @@
 > Use a correlation heatmap to scan how every pair in a set of measures moves together, then open the pairs that matter.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add correlation-heatmap`, or registry item `/r/correlation-heatmap.json`
+- Free (MIT): install with `npx chartreuse add correlation-heatmap`, or registry item `/r/correlation-heatmap.json` (until the npm package is out, only the registry item works)
 - Example: **Health, wealth and the internet move together; forest cover moves with none of them** (Spearman rank correlation between eight development measures across 174 countries, 2022)
 - How to read it: Each square is one pair of measures: blue squares rise together, warm squares move in opposite directions, and paler means weaker.
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
@@ -18,6 +18,9 @@
 - the measures are on very few items (r is unstable below about 20)
 - readers may read correlation as cause
 - more than 15 measures (only the first 15 are drawn)
+
+## Data it needs
+A list of rows, one object per row (the example has 174): `country`, `lifeExp`, `infantMort`, `fertility`, `gdp`, `internet`, `electricity`, `urban`, `forest` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `country` (category): the item, one row each; every other number column is a measure

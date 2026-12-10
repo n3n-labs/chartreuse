@@ -3,7 +3,7 @@
 > Use back-to-back bars (a population pyramid) to compare two groups across the same ordered categories, mirrored on a shared spine.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add back-to-back-bars`, or registry item `/r/back-to-back-bars.json`
+- Free (MIT): install with `npx chartreuse add back-to-back-bars`, or registry item `/r/back-to-back-bars.json` (until the npm package is out, only the registry item works)
 - Example: **Japan has three times as many people over 80 as under 5; Nigeria is its mirror image** (People by five-year age group and sex, 2023; switch between Japan and Nigeria)
 - How to read it: Men extend left and women right from the age labels in the middle, youngest at the bottom; each country has its own scale.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -17,6 +17,9 @@
 - more than two groups
 - the categories have no order
 - the exact difference between sides matters most (plot the difference)
+
+## Data it needs
+One object (not a list of rows) with keys `Japan`, `Nigeria`; its fields: `Japan`, `Nigeria`, `age`, `men`, `women` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `Japan` (id): one group's list of { age, men, women }, first row at the bottom (Japan in the example; any names, one chip each)

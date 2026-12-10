@@ -3,7 +3,7 @@
 > Use a funnel to show how many survive each step of a process, and where most of them drop out.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add funnel`, or registry item `/r/funnel.json`
+- Free (MIT): install with `npx chartreuse add funnel`, or registry item `/r/funnel.json` (until the npm package is out, only the registry item works)
 - Example: **Of 9,564 signals Kepler flagged, ten are Earth-sized planets in temperate orbits** (Kepler Objects of Interest by stage, NASA Exoplanet Archive cumulative table)
 - How to read it: Each bar's width is how many signals reached that stage; the pipes between them show what was lost and why.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -17,6 +17,9 @@
 - items can skip or return to stages (use a Sankey or state transitions)
 - stages are not nested subsets of each other
 - you want to compare several funnels (use grouped bars)
+
+## Data it needs
+One object (not a list of rows) with keys `stages`, `planets`; its fields: `stages[].stage`, `stages[].count`, `stages[].detail`, `stages[].lost`, `planets[].name`, `planets[].radius`, `planets[].insolation`, `planets[].periodDays` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `stages[].stage` (category): the stage, in order

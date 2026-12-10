@@ -11,7 +11,7 @@
   "avoidWhen": ["shares below about half a per cent matter (they vanish or round up)", "more than six parts", "you compare several wholes (use stacked bars)"],
   "fields": [
     { "name": "continent", "type": "category", "description": "the part" },
-    { "name": "people", "type": "number", "description": "population, people", "unit": "people", "format": "count" },
+    { "name": "people", "type": "number", "description": "population, people", "unit": "people", "format": "count", "sign": "non-negative" },
     { "name": "year", "type": "year", "description": "the year measured" }
   ],
   "interactions": ["hover or tap a square or a key row to light that continent"],

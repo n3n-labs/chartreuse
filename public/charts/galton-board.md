@@ -3,7 +3,7 @@
 > Use a Galton board to build a histogram one item at a time: each ball bounces down the pegs into its bin, so the shape of the distribution grows in front of the reader.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add galton-board`, or registry item `/r/galton-board.json`
+- Free (MIT): install with `npx chartreuse add galton-board`, or registry item `/r/galton-board.json` (until the npm package is out, only the registry item works)
 - Example: **In half the world's countries, a newborn can expect to live past 75** (Life expectancy at birth, 2023; 236 countries and territories in two-year bins)
 - How to read it: Each ball is one country, landing in the bin for its life expectancy; the dashed line is the median.
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 9:16)
@@ -17,6 +17,9 @@
 - you need the exact shape of a smooth distribution (use a density or histogram)
 - more than about 500 items
 - readers might take the bouncing for real chance: the balls are steered to their true bins
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `countries`; its fields: `year`, `countries[].country`, `countries[].value` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year of the estimates

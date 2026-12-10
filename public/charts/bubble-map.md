@@ -3,7 +3,7 @@
 > Use a bubble map to show amounts at places, with each circle's area set by the amount, when totals matter more than territory.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add bubble-map`, or registry item `/r/bubble-map.json`
+- Free (MIT): install with `npx chartreuse add bubble-map`, or registry item `/r/bubble-map.json` (until the npm package is out, only the registry item works)
 - Example: **One Kamchatka quake released 85% of the energy of 2025's big earthquakes** (Earthquakes of magnitude 6.5 or more, 2025; circle area is energy released)
 - How to read it: Each circle is one earthquake; its area is the energy it released, so a magnitude 8.8 dwarfs a 7.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
@@ -17,6 +17,9 @@
 - values are rates or shares (use a choropleth)
 - hundreds of points overlap (use a hexbin or density)
 - readers need exact values (use sorted bars)
+
+## Data it needs
+A list of rows, one object per row (the example has 45): `place`, `mag`, `date`, `lon`, `lat`, `depth` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `place` (place): USGS place description

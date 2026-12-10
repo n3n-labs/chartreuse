@@ -3,7 +3,7 @@
 > Use a plumbing diagram to show one flow that loses volume along the way, with each leak drawn where and how the value escapes.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add plumbing`, or registry item `/r/plumbing.json`
+- Free (MIT): install with `npx chartreuse add plumbing`, or registry item `/r/plumbing.json` (until the npm package is out, only the registry item works)
 - Example: **Only 9% of the world's plastic waste comes out the other end recycled** (Plastic waste by fate, million tonnes, 2019)
 - How to read it: All plastic waste enters the pipe on the left; it leaks out, drains to landfill and goes up the chimney, and what is left at the right was recycled.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -18,6 +18,9 @@
 - the order of the losses means nothing (use stacked bars)
 - readers need exact comparisons across many groups
 - more than five ways out (the middle ones fold into Other)
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `unit`, `regions`; its fields: `year`, `regions[].region`, `regions[].mismanaged`, `regions[].landfilled`, `regions[].incinerated`, `regions[].recycled` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year of the figures

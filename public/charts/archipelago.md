@@ -3,7 +3,7 @@
 > Use an archipelago to make sizes feel like places: each item is an island whose land area is its value.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add archipelago`, or registry item `/r/archipelago.json`
+- Free (MIT): install with `npx chartreuse add archipelago`, or registry item `/r/archipelago.json` (until the npm package is out, only the registry item works)
 - Example: **The twelve most populous countries, drawn as islands** (Population, 2023; island area is proportional to people)
 - How to read it: Each island's area is one country's population; India and China are the two continents.
 - Phone: Works on mobile (Reads on a 390px phone as drawn) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - readers must compare close values exactly (use sorted bars)
 - the items have no sense of size
 - more than about 20 items
+
+## Data it needs
+A list of rows, one object per row (the example has 12): `country`, `population` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `country` (category): the island's name

@@ -3,7 +3,7 @@
 > Use a bubble chart when a scatter needs a third measure, shown as each dot's area, usually how big or how many.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add bubble`, or registry item `/r/bubble.json`
+- Free (MIT): install with `npx chartreuse add bubble`, or registry item `/r/bubble.json` (until the npm package is out, only the registry item works)
 - Example: **Where families are small, lives are long** (Children per woman and life expectancy at birth, 2023; bubble area is population; 160 countries over 1 million people)
 - How to read it: Each bubble is a country: left means fewer children, higher means longer lives, and bigger bubbles hold more people.
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
@@ -18,6 +18,9 @@
 - the third measure is not a size (use colour or small multiples)
 - thousands of items would bury each other
 - more than six colour groups (the rest share one grey "other")
+
+## Data it needs
+A list of rows, one object per row (the example has 160): `country`, `continent`, `fertility`, `lifeExp`, `population` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `country` (category): the item

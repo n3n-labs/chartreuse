@@ -3,7 +3,7 @@
 > Use a Nightingale rose to compare a value across the months of a cycle, with wedge size showing the value, so seasonal peaks jump out.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add nightingale-rose`, or registry item `/r/nightingale-rose.json`
+- Free (MIT): install with `npx chartreuse add nightingale-rose`, or registry item `/r/nightingale-rose.json` (until the npm package is out, only the registry item works)
 - Example: **Disease, not wounds, killed most British soldiers in the Crimean War** (Deaths in the British army in the East, annual rate per 1,000 soldiers, by cause, April 1854 to March 1856)
 - How to read it: Each wedge is a month, clockwise from the top; its area shows the death rate, blue for preventable disease, orange for wounds and purple for other causes.
 - Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: none passed; closest 16:9
@@ -19,6 +19,9 @@
 - the categories are close in size and would hide one another
 - more than five overlaid categories (the tail folds into Other)
 - more than three years of months (only the last 36 are drawn)
+
+## Data it needs
+A list of rows, one object per row (the example has 24): `month`, `army`, `disease`, `wounds`, `other`, `diseaseRate`, `woundsRate`, `otherRate` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `month` (date): the wedge's label, one row per wedge. Month names ("Apr 1854", "2023-04") make one 12-wedge rose per year, up to three; any other labels (hours, directions) make one rose with a wedge each, up to 36

@@ -53,6 +53,10 @@
     "summary": {
       "type": "string"
     },
+    "needs": {
+      "type": "string",
+      "description": "the data it needs and what it can't do, in plain words"
+    },
     "title": {
       "type": "string"
     },

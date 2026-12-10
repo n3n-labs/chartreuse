@@ -3,7 +3,7 @@
 > Use a 24-hour clock to show activity around the hours of a day, so the rhythm of night and day reads like a clock face.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add radial-clock`, or registry item `/r/radial-clock.json`
+- Free (MIT): install with `npx chartreuse add radial-clock`, or registry item `/r/radial-clock.json` (until the npm package is out, only the registry item works)
 - Example: **English Wikipedia is busiest at 19:00 UTC and quietest at 07:00** (Average English Wikipedia page views per hour by people (not bots), UTC, 7 October to 3 November 2024)
 - How to read it: Each wedge is one hour of the day, midnight UTC at the top; longer wedges mean more page views, and the orange line is weekends.
 - Phone: Not recommended for mobile (2 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
@@ -18,6 +18,9 @@
 - the data has no daily cycle
 - many series to compare (it draws the first two number keys)
 - more than about 36 periods (wedges get thin)
+
+## Data it needs
+A list of rows, one object per row (the example has 24): `hour`, `weekday`, `weekend` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `hour` (number, unit "hour (UTC)", format count): the period's place in the cycle; rows run round the clock in order, one wedge each. 24 rows numbered 0 to 23 read as hours (UTC in the example, hints.zone); other cycles are labelled from hints.periods or this value

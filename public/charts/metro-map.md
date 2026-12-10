@@ -3,7 +3,7 @@
 > Use a metro map to show journeys through stages: each item is a coloured line, each stage a station, and where two lines meet is an interchange.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add metro-map`, or registry item `/r/metro-map.json`
+- Free (MIT): install with `npx chartreuse add metro-map`, or registry item `/r/metro-map.json` (until the npm package is out, only the registry item works)
 - Example: **Argentina rode the longest line of the 2022 World Cup, through two penalty shoot-outs** (2022 FIFA World Cup knockout stage, every match from the last 16 to the final)
 - How to read it: Each line is a team; every station is a match where two lines meet, and a line ends with a bar where its team went out.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -17,6 +17,9 @@
 - the stages have no order
 - the values at each stage matter more than the path (use a Sankey)
 - more than about 20 lines
+
+## Data it needs
+A list of rows, one object per row (the example has 16): `round`, `date`, `team1`, `team2`, `score`, `pens`, `winner` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `round` (category): the stage: Round of 16, Quarter-finals, Semi-finals, Final or Match for third place

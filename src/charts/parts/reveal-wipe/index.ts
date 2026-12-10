@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, afterText } from "../../../lib/kit";
 
 type F = { fate: string; tonnes: number };
 
@@ -17,9 +17,10 @@ const render: ChartRender = (ctx) => {
   if (q && narrow) { const words = q.split(" "), cut = Math.ceil(words.length / 2), qt = g.append("text").attr("class", "lab").attr("x", L).attr("y", 20).style("font-size", "15px").style("font-weight", 600).style("fill", "var(--fg)");
     if (q.length > 40) { qt.append("tspan").attr("x", L).text(words.slice(0, cut).join(" ")); qt.append("tspan").attr("x", L).attr("dy", 19).text(words.slice(cut).join(" ")); } else qt.text(q); }
   const big = g.append("text").attr("class", "big").attr("x", L).attr("y", narrow ? 92 : 76).style("font-size", "44px").style("fill", ctx.ink(0)).text(pct(segs[0].share));
-  const bigNote = g.append("text").attr("class", "lab").attr("x", narrow ? L : L + 96).attr("y", narrow ? 112 : 70).style("font-size", "13px").text(`${segs[0].fate.toLowerCase()}, of ${fm(total)} in ${year}`);
+  const bigNote = g.append("text").attr("class", "lab").attr("x", L).attr("y", narrow ? 112 : 70).style("font-size", "13px").text(`${segs[0].fate.toLowerCase()}, of ${fm(total)} in ${year}`);
+  if (!narrow) afterText(big.node(), (x) => bigNote.attr("x", x), 12, 84); // measured: "100%" at 44 px is wider than a fixed offset
   const bar = g.append("g").selectAll("g").data(segs).join("g");
-  bar.append("rect").attr("x", (s) => x(s.x0) + 1).attr("y", BY).attr("width", (s) => x(s.share) - L - 2).attr("height", BH).attr("rx", 6).style("fill", (s) => ctx.ink(s.i));
+  bar.append("rect").attr("x", (s) => x(s.x0) + 1).attr("y", BY).attr("width", (s) => Math.max(0, x(s.share) - L - 2)).attr("height", BH).attr("rx", 6).style("fill", (s) => ctx.ink(s.i));
   const val = bar.append("text").attr("class", "v").attr("x", (s) => x(s.x0) + 10).attr("y", BY + 30).style("font-size", "18px").style("font-weight", 700).style("fill", "var(--surface)").text((s) => pct(s.share));
   // names below, staggered so the narrow first segment never collides
   if (narrow) { bar.append("rect").attr("x", L).attr("y", (s) => BY + BH + 16 + s.i * 24).attr("width", 12).attr("height", 12).attr("rx", 3).style("fill", (s) => ctx.ink(s.i));

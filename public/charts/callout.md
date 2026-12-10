@@ -3,7 +3,7 @@
 > Use a callout to point straight at the one value that matters, with an arrow and a sentence, so nobody misses it.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add callout`, or registry item `/r/callout.json`
+- Free (MIT): install with `npx chartreuse add callout`, or registry item `/r/callout.json` (until the npm package is out, only the registry item works)
 - Example: **2024 was the warmest year since records began in 1880** (Global surface temperature, difference from the 1951 to 1980 average, °C, 1880 to 2025)
 - How to read it: Each bar is one year, above or below the 1951 to 1980 average; the arrow points at the record.
 - Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - several points matter equally (use story steps)
 - the striking point is obvious without help
 - the note would cover data
+
+## Data it needs
+A list of rows, one object per row (the example has 146): `year`, `anomaly` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year

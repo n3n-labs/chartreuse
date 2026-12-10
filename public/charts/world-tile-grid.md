@@ -3,7 +3,7 @@
 > Use a world tile grid to give every country one equal square roughly where it is, so small nations count as much as large ones.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add world-tile-grid`, or registry item `/r/world-tile-grid.json`
+- Free (MIT): install with `npx chartreuse add world-tile-grid`, or registry item `/r/world-tile-grid.json` (until the npm package is out, only the registry item works)
 - Example: **The world's youngest countries are in Africa: in 40 of them, half the people are under 20** (Median age by country, 2023 estimates, years)
 - How to read it: Each square is one country near its real position; darker squares have older populations.
 - Phone: Not recommended for mobile (196 labels overlap on a phone) · Video formats: none passed; closest 16:9
@@ -17,6 +17,9 @@
 - readers need real shapes to find countries
 - the value is a total (equal squares hide size)
 - regional detail inside countries matters
+
+## Data it needs
+A list of rows, one object per row (the example has 227): `id`, `code`, `name`, `v`, `lon`, `lat` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `id` (id): ISO 3166-1 numeric code

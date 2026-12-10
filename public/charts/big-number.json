@@ -17,6 +17,7 @@
     "the trend is the story (lead with a line chart)",
     "the number means little without its comparison"
   ],
+  "needs": "It needs a series: at least two years with a value each (the big figure is the latest, the badge the change on the year before, the line every year). One number with no history doesn't fit: never invent a series for it; set the number as text in your own layout instead.",
   "fields": [
     {
       "name": "year",

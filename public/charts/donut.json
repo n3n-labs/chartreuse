@@ -17,6 +17,7 @@
     "parts are close in size and must be ranked (use bars)",
     "you compare several wholes (use stacked bars)"
   ],
+  "needs": "Each row needs two values, `then` and `now` (the year buttons swap the ring between them). For a single snapshot of shares, use stacked-100, waffle or sorted-bars instead of padding `then` with made-up numbers.",
   "fields": [
     {
       "name": "animal",

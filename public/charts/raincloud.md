@@ -3,7 +3,7 @@
 > Use a raincloud to show a distribution three ways at once: a half-violin cloud for the shape, a box for the summary and raw dots as rain.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add raincloud`, or registry item `/r/raincloud.json`
+- Free (MIT): install with `npx chartreuse add raincloud`, or registry item `/r/raincloud.json` (until the npm package is out, only the registry item works)
 - Example: **Europe's countries cluster near 82 years of life; Africa's spread across almost three decades** (Life expectancy at birth by country and continent, years, 2023)
 - How to read it: The cloud is the shape of each continent's distribution, the bar under it the middle half with the median dot, and each raindrop one country.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -18,6 +18,9 @@
 - small screens with many groups
 - readers only need the medians (use a dot plot)
 - more than 8 groups (the smallest fold into Other)
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `rows`; its fields: `year`, `rows[].country`, `rows[].continent`, `rows[].years` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year shown

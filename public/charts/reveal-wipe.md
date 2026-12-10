@@ -3,7 +3,7 @@
 > Use a reveal wipe to hold back one answer behind a curtain, so readers pause and guess before the real value appears.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add reveal-wipe`, or registry item `/r/reveal-wipe.json`
+- Free (MIT): install with `npx chartreuse add reveal-wipe`, or registry item `/r/reveal-wipe.json` (until the npm package is out, only the registry item works)
 - Example: **Only 9% of the world's plastic waste is recycled** (What happened to the world's plastic waste in 2019, % of 353 million tonnes)
 - How to read it: Drag the curtain to the right, or press Reveal, to uncover how the world's plastic waste ends up.
 - Interactive: drag
@@ -18,6 +18,9 @@
 - readers need the answer at a glance (reports, dashboards)
 - nothing about the value is surprising
 - the chart will be printed
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `fates`; its fields: `year`, `fates[].fate`, `fates[].tonnes` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year of the estimate

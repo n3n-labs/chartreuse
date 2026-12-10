@@ -3,7 +3,7 @@
 > Use an annotated line to tell a story along a trend: a few callouts mark the moments that explain its shape.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add annotated-line`, or registry item `/r/annotated-line.json`
+- Free (MIT): install with `npx chartreuse add annotated-line`, or registry item `/r/annotated-line.json` (until the npm package is out, only the registry item works)
 - Example: **2024 was the warmest year on record, 1.28 °C above the 1951 to 1980 average** (Global mean surface temperature, land and ocean, difference from the 1951 to 1980 average, °C, 1880 to 2025)
 - How to read it: The line is each year's global temperature against the 1951 to 1980 average; orange bars are warmer years, blue cooler, and callouts mark turning points.
 - Phone: Not recommended for mobile (9 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - many series (callouts get lost)
 - more than about six callouts
 - the explanations are guesses
+
+## Data it needs
+A list of rows, one object per row (the example has 146): `year`, `anomaly` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year

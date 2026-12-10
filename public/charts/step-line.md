@@ -3,7 +3,7 @@
 > Use a step line for values that hold flat and then jump, such as rates, prices and rules set by decision.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add step-line`, or registry item `/r/step-line.json`
+- Free (MIT): install with `npx chartreuse add step-line`, or registry item `/r/step-line.json` (until the npm package is out, only the registry item works)
 - Example: **The US federal minimum wage has been $7.25 since July 2009** (Federal minimum hourly wage for non-farm workers, US dollars (not adjusted for inflation), 1938 to 2026)
 - How to read it: Each flat run is one legal rate; each rise is the day a new rate took effect.
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: none passed; closest 9:16
@@ -17,6 +17,9 @@
 - the value changes continuously (use a plain line)
 - there are hundreds of tiny changes
 - you want to compare many series
+
+## Data it needs
+One object (not a list of rows) with keys `steps`, `last`; its fields: `steps[].date`, `steps[].wage`, `last` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `steps[].date` (date): the day a new rate took effect

@@ -3,6 +3,11 @@ title: CLI
 description: Every chartreuse command and option, for list, add, render, theme, studio and mcp.
 ---
 
+:::caution[Not on npm yet]
+<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
+The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse …` (every command on this page) don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
+:::
+
 The CLI has no dependencies beyond Node 18.17 or later. Run it with `npx chartreuse <command>`.
 
 ## `list`
@@ -54,6 +59,7 @@ Records a chart you've added to an MP4, GIF or PNG on your machine. Guide: [Reco
 | `--fps N` | Default 30 (GIF 15) |
 | `--seconds N` | Video length. Default: until the motion settles, plus 1.5 s |
 | `--at S` | PNG: the frame at S seconds |
+| `--offline` | No network: fonts only from installed Fontsource packages (`npm i -D @fontsource-variable/inter …`), else system fonts. With those packages installed, every render uses them |
 | `--dir path` | The folder that holds `chartreuse/` (default: here) |
 
 **Sound and timing**

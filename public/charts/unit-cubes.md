@@ -3,7 +3,7 @@
 > Use unit cubes to make a large count tangible: stack one small cube per fixed number of things, so the total becomes a pile you can see.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add unit-cubes`, or registry item `/r/unit-cubes.json`
+- Free (MIT): install with `npx chartreuse add unit-cubes`, or registry item `/r/unit-cubes.json` (until the npm package is out, only the registry item works)
 - Example: **Three in four of the 6,473 known exoplanets were found by the dip in starlight as they crossed their star** (Confirmed exoplanets by discovery method; one cube = 10 planets)
 - How to read it: Each cube is ten planets, stacked 25 to a layer; the tallest tower, transits, holds three quarters of all known planets.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - exact values must be read (use bars with labels)
 - the groups are nearly equal
 - the unit would be fractional for most groups
+
+## Data it needs
+A list of rows, one object per row (the example has 5): `method`, `planets` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `method` (category): how the planets were discovered (small methods folded into Other)

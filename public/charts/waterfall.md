@@ -3,7 +3,7 @@
 > Use a waterfall to show how a starting total becomes an ending total through a series of gains and losses.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add waterfall`, or registry item `/r/waterfall.json`
+- Free (MIT): install with `npx chartreuse add waterfall`, or registry item `/r/waterfall.json` (until the npm package is out, only the registry item works)
 - Example: **Asia and Africa added nearly nine in ten of the world's 800 million new people since 2013** (World population, 2013 to 2023, and the change in each UN continent, people)
 - How to read it: Start at the 2013 total on the left; each green block is one continent's growth, stacked until they reach the 2023 total on the right.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -18,6 +18,9 @@
 - the order of steps implies a sequence that did not happen
 - the shares of a total matter more than its change (use a treemap or stacked bar)
 - more than 12 parts (the smallest changes fold into one Other step)
+
+## Data it needs
+A list of rows, one object per row (the example has 7): `region`, `y2013`, `y2023` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `region` (category): one part (a UN continent in the example); an optional row named as hints.total (World) gives the start and end totals, else the parts are summed

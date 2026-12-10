@@ -9,10 +9,11 @@
   "howToRead": "The bar is all plastic waste thrown away in 2019; each part is one fate, its width its share.",
   "useWhen": ["one total splits into 2 to 6 parts", "the parts are read as shares of the whole", "you want a compact strip that fits a sentence"],
   "avoidWhen": ["you compare shares across many groups (use stacked bars)", "more than six parts", "readers need the absolute amounts more than the shares"],
+  "needs": "2 to 6 rows, each a part of one total. The big number is the last row's share, so put the part your headline is about last. Its sentence reads \"of <total>: <last part>, <year>\" unless you give your own words (meta.hints `headlineVerb`, `restNote`); `year` is optional.",
   "fields": [
     { "name": "fate", "type": "category", "description": "what happened to the plastic" },
-    { "name": "tonnes", "type": "number", "description": "plastic waste, tonnes", "unit": "tonnes", "format": "count" },
-    { "name": "year", "type": "year", "description": "the year measured" }
+    { "name": "tonnes", "type": "number", "description": "plastic waste, tonnes", "unit": "tonnes", "format": "count", "sign": "non-negative" },
+    { "name": "year", "type": "year", "description": "the year measured", "optional": true }
   ],
   "interactions": ["hover or tap a part to read its tonnes and share"],
   "motion": "The parts fill the bar from left to right one after another, so the small recycled sliver arrives last.",

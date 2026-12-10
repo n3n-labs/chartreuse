@@ -63,12 +63,26 @@ export function loadAll() {
   return { out, problems };
 }
 
+// "Data it needs": the shape of data.json in one plain line, from the example and meta.fields, then the chart's own `needs`
+// (what it can't do: a single number, a snapshot without a then/now pair). Agents read it before shaping rows.
+export function dataShape(m: any): string {
+  const d = m.__data, req = (fs: any[]) => fs.filter((f) => !f.optional).map((f) => `\`${f.name}\``).join(", "), opt = (fs: any[]) => fs.filter((f) => f.optional).map((f) => `\`${f.name}\``).join(", ");
+  const top = (m.fields || []).filter((f: any) => !f.name.includes("."));
+  const fields = (fs: any[]) => `${req(fs) || "none"} required${opt(fs) ? `; ${opt(fs)} optional` : ""}`;
+  const shape = Array.isArray(d) ? `A list of rows, one object per row (the example has ${d.length}): ${fields(top)}.`
+    : d && typeof d === "object" ? `One object (not a list of rows) with keys ${Object.keys(d).map((k) => `\`${k}\``).join(", ")}; its fields: ${fields(m.fields || [])}.` : "See data.json.";
+  return `${shape} Field names are the chart's: rename yours to match, or pass \`--field chart=yours\` to \`chartreuse render\`.${m.needs ? ` ${m.needs}` : ""}`;
+}
+
+// prelaunch: true until `chartreuse` is on npm and the repo is public; then set it false (and drop the docs' "Not on npm yet" notes)
+const PRELAUNCH = true;
+
 const md = (m: any) => `# ${m.name}
 
 > ${m.summary}
 
 - Data type: ${FAMILIES[m.family]} (\`${m.family}\`)
-- Free (MIT): install with \`npx chartreuse add ${m.id}\`, or registry item \`/r/${m.id}.json\`
+- Free (MIT): install with \`npx chartreuse add ${m.id}\`, or registry item \`/r/${m.id}.json\`${PRELAUNCH ? " (until the npm package is out, only the registry item works)" : ""}
 - Example: **${m.title}** (${m.subtitle})
 - How to read it: ${m.howToRead}
 ${m.interactive?.length ? `- Interactive: ${m.interactive.join(", ")}\n` : ""}- Phone: ${mobileLabel(m)} (${m.mobileNote}) · Video formats: ${ratioText(m)}
@@ -78,6 +92,9 @@ ${m.useWhen.map((x: string) => `- ${x}`).join("\n")}
 
 ## Avoid it when
 ${m.avoidWhen.map((x: string) => `- ${x}`).join("\n")}
+
+## Data it needs
+${dataShape(m)}
 
 ## Fields (data.json)
 ${m.fields.map((f: any) => `- \`${f.name}\` (${f.type}${f.unit ? `, unit "${f.unit}"${f.format ? `, format ${f.format}` : ""}${f.percentOnly ? ", must stay a percentage" : ""}` : ""}): ${f.description}`).join("\n")}${m.fields.some((f: any) => f.type === "number" && !f.fixed && !f.percentOnly) ? "\n\nUnits are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data." : ""}
@@ -104,7 +121,7 @@ function main() {
   const ok = out.filter((m) => !problems.some((p) => p.id.endsWith("/" + m.id)));
   const strip = (m: any) => { const { __data, ...r } = m; return r; };
   for (const m of ok) { writeFileSync(join(PUB, "charts", `${m.id}.md`), md(m)); writeFileSync(join(PUB, "charts", `${m.id}.json`), JSON.stringify(strip(m), null, 2)); writeFileSync(join(PUB, "charts", `${m.id}.data.json`), JSON.stringify(m.__data)); }
-  const cat = ok.map((m) => ({ id: m.id, name: m.name, family: m.family, tier: m.tier, summary: m.summary, useWhen: m.useWhen, avoidWhen: m.avoidWhen, fields: m.fields, tags: m.tags, mobile: m.mobile, mobileNote: m.mobileNote, ratios: m.ratios, bestRatio: m.bestRatio, page: `/charts/${m.id}`, markdown: `/charts/${m.id}.md`, manifest: `/charts/${m.id}.json` }));
+  const cat = ok.map((m) => ({ id: m.id, name: m.name, family: m.family, tier: m.tier, summary: m.summary, useWhen: m.useWhen, avoidWhen: m.avoidWhen, fields: m.fields, needs: dataShape(m), tags: m.tags, mobile: m.mobile, mobileNote: m.mobileNote, ratios: m.ratios, bestRatio: m.bestRatio, page: `/charts/${m.id}`, markdown: `/charts/${m.id}.md`, manifest: `/charts/${m.id}.json` }));
   writeFileSync(join(PUB, "catalog.json"), JSON.stringify({ name: "Chartreuse", version: "0.1.0", count: cat.length, families: FAMILIES, charts: cat }, null, 2));
   const byFam = Object.keys(FAMILIES).map((f) => `## ${FAMILIES[f]} (\`${f}\`)\n${ok.filter((m) => m.family === f).map((m) => `- [${m.name}](/charts/${m.id}.md): ${m.summary} ${mobileLabel(m)}; formats ${m.ratios.length ? m.ratios.join(", ") : "none"}.`).join("\n")}`).join("\n\n");
   writeFileSync(join(PUB, "llms.txt"), `# Chartreuse
@@ -123,7 +140,7 @@ All ${ok.length} charts are free and open source (MIT). Charts install as source
 - Draw one: \`mount(el, render, { meta, data })\` from \`chartreuse/lib/mount\`, styles in \`chartreuse/chartreuse.css\`
 
 ## Read more
-- [Docs](/docs/): quickstart, using your own data, video, themes, the MCP server, the CLI and mount() reference; all of it in one file at [/docs/llms-full.txt](/docs/llms-full.txt)
+${PRELAUNCH ? `- **Not on npm yet:** the \`chartreuse\` npm package and the GitHub repo aren't public, so \`npx chartreuse\`, the MCP server, the plugin and \`npx skills add\` don't work yet. Install a chart's source from the registry: [/r/<id>.json](/r/index.json) lists its files (write each \`content\` to its \`target\`, plus [/r/core.json](/r/core.json) once); [the one command](/docs/start/quickstart/#without-the-npm-package).\n` : ""}- [Docs](/docs/): quickstart, using your own data, video, themes, the MCP server, the CLI and mount() reference; all of it in one file at [/docs/llms-full.txt](/docs/llms-full.txt)
 - [Chartreuse and AI agents](/docs/agents/): set-up per agent, what the MCP server, skill and CLI do, an example prompt · [Chart to MP4 from data](/docs/guides/chart-to-mp4/) · [Charts with sound](/docs/guides/charts-with-sound/)
 - Answer pages, one per data type: ${FAMS.map((f) => `[${f.name.toLowerCase()}](/for/${f.id}/)`).join(", ")}
 - [Animated charts for video](/guides/animated-charts-for-video/) · [How Chartreuse compares](/compare/) with Recharts, Chart.js, D3, Flourish and Datawrapper
@@ -137,7 +154,7 @@ ${byFam}
   writeFileSync(join(PUB, "llms-full.txt"), ok.map(md).join("\n---\n\n"));
   writeFileSync(join(PUB, "schema/v1/meta.json"), JSON.stringify({ $schema: "https://json-schema.org/draft/2020-12/schema", title: "Chartreuse chart meta", type: "object",
     required: ["id", "name", "family", "tier", "summary", "title", "subtitle", "howToRead", "useWhen", "avoidWhen", "fields", "interactions", "motion", "sound", "tags", "source", "mobile", "mobileNote", "mobileChecked", "ratios", "bestRatio"],
-    properties: { id: { type: "string", pattern: "^[a-z0-9-]+$" }, name: { type: "string" }, family: { enum: Object.keys(FAMILIES) }, tier: { const: "free" }, summary: { type: "string" }, title: { type: "string" }, subtitle: { type: "string" }, howToRead: { type: "string" },
+    properties: { id: { type: "string", pattern: "^[a-z0-9-]+$" }, name: { type: "string" }, family: { enum: Object.keys(FAMILIES) }, tier: { const: "free" }, summary: { type: "string" }, needs: { type: "string", description: "the data it needs and what it can't do, in plain words" }, title: { type: "string" }, subtitle: { type: "string" }, howToRead: { type: "string" },
       useWhen: { type: "array", items: { type: "string" }, minItems: 1 }, avoidWhen: { type: "array", items: { type: "string" }, minItems: 1 }, interactions: { type: "array", items: { type: "string" } }, interactive: { type: "array", items: { enum: [...INTERACTIVE] }, minItems: 1, description: "what the reader can do beyond hover and Play" }, motion: { type: "string" }, sound: { type: "string" }, tags: { type: "array", items: { type: "string" } },
       fields: { type: "array", items: { type: "object", required: ["name", "type", "description"], properties: { name: { type: "string" }, type: { enum: FIELD_TYPES }, description: { type: "string" }, unit: { type: "string", description: "how a number reads to people: %, people, USD, °C; required for number fields" }, format: { enum: NUM_FORMATS }, fixed: { type: "boolean", description: "a position or identifier, not an amount" }, percentOnly: { type: "boolean", description: "the chart only works for shares of a whole; format must be percent" } } } },
       source: { type: "object", required: ["title", "publisher", "url", "license", "retrieved"] },

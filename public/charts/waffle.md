@@ -3,7 +3,7 @@
 > Use a waffle to show shares as countable squares: 100 squares, each one per cent of the whole.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add waffle`, or registry item `/r/waffle.json`
+- Free (MIT): install with `npx chartreuse add waffle`, or registry item `/r/waffle.json` (until the npm package is out, only the registry item works)
 - Example: **Almost six in every ten people on Earth live in Asia** (World population by continent, 2023, squares out of 100)
 - How to read it: The grid is everyone alive in 2023; each square is one in a hundred people, coloured by continent.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - shares below about half a per cent matter (they vanish or round up)
 - more than six parts
 - you compare several wholes (use stacked bars)
+
+## Data it needs
+A list of rows, one object per row (the example has 6): `continent`, `people`, `year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `continent` (category): the part

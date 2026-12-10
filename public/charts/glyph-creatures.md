@@ -3,7 +3,7 @@
 > Use glyph creatures to show several measures per item at once: each item becomes a small creature whose body parts are its values, so outliers jump out as odd-looking animals.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add glyph-creatures`, or registry item `/r/glyph-creatures.json`
+- Free (MIT): install with `npx chartreuse add glyph-creatures`, or registry item `/r/glyph-creatures.json` (until the npm package is out, only the registry item works)
 - Example: **Saturn is the furriest planet: every hair is one of its 274 moons** (The planets and Pluto as creatures: size, moons, length of day and rings)
 - How to read it: Each creature is one world: its body grows with diameter (log scale), it has one hair per moon, longer legs for a longer day, and a halo if it has rings.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
@@ -17,6 +17,9 @@
 - readers need to compare one measure precisely (use bars)
 - many items (glyphs get hard to scan)
 - the mapping of parts to measures would feel arbitrary or silly for the topic
+
+## Data it needs
+A list of rows, one object per row (the example has 9): `body`, `diameterKm`, `moons`, `dayHours`, `meanTempC`, `distanceFromSunMillionKm`, `rings` required; `group` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `body` (category): the name under each creature

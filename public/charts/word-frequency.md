@@ -3,7 +3,7 @@
 > Use word frequency bars to show the most used words in a text, sorted, once the common little words are removed.
 
 - Data type: Words and text (`text`)
-- Free (MIT): install with `npx chartreuse add word-frequency`, or registry item `/r/word-frequency.json`
+- Free (MIT): install with `npx chartreuse add word-frequency`, or registry item `/r/word-frequency.json` (until the npm package is out, only the registry item works)
 - Example: **In Frankenstein, “father” comes up four times as often as “monster”** (The 20 most used words in Mary Shelley's Frankenstein (1818 text), and the names Victor gives his creation, counts)
 - How to read it: Each bar counts one word across the whole novel; the right-hand bars use the same scale for the creature's names.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
@@ -17,6 +17,9 @@
 - comparing texts of different lengths (use rates per 10,000 words)
 - meaning depends on context (use a word tree or keyword in context)
 - word clouds are tempting: sorted bars are easier to read
+
+## Data it needs
+One object (not a list of rows) with keys `totalWords`, `rows`, `names`; its fields: `totalWords`, `rows[].word`, `rows[].count` required; `names[].word`, `names[].count` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `totalWords` (number, unit "words", format count): words in the text

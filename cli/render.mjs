@@ -108,6 +108,10 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
   --no-mark                  leave off the small "Made with Chartreuse" mark
   --no-play                  don't step through the chart's Play steps in the video
   --fps N                    default 30 (GIF 15)
+  --offline                  no network at all: fonts come only from Fontsource packages in your project (npm i -D
+                             @fontsource-variable/inter @fontsource-variable/hanken-grotesk @fontsource-variable/geist-mono
+                             @fontsource-variable/shantell-sans, plus your theme's), else system fonts. With those packages
+                             installed every render uses them, offline or not; without them fonts come from Google Fonts
   --dir path                 the project folder that holds chartreuse/ (default: here)
   --out file                 default <id>.mp4, <id>.gif or <id>.png
 Every render credits its data, small, bottom-left: the example's source (CC BY and similar licences ask for it), or yours.
@@ -136,7 +140,7 @@ async function loadLook(file, lib) {
 }
 
 function parse(argv) {
-  const o = { _: [] }, bool = new Set(["no-title", "no-play", "no-source", "illustrative", "help", "keep", "silent", "no-mark"]);
+  const o = { _: [] }, bool = new Set(["no-title", "no-play", "no-source", "illustrative", "help", "keep", "silent", "no-mark", "offline"]);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]; if (!a.startsWith("--")) { o._.push(a); continue; }
     let [k, v] = a.slice(2).split(/=(.*)/s); if (v === undefined && !bool.has(k)) v = argv[++i];
@@ -259,7 +263,41 @@ const CLOCK = () => {
   };
 };
 
-function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit, z = 1, dpr = DPR, titled = true }) {
+// Fonts without the network. A render loads the theme's fonts from Google Fonts by default; where that host is blocked (CI,
+// sandboxes, offline) the frame falls back to system fonts after a few seconds. Fontsource packages in the project (or next
+// to the CLI) are inlined as @font-face instead, so the real fonts draw with no network at all:
+//   npm i -D @fontsource-variable/inter @fontsource-variable/hanken-grotesk @fontsource-variable/geist @fontsource-variable/geist-mono @fontsource-variable/shantell-sans
+// The families are the ones the stylesheet and theme name in --f-display, --f-body, --f-mono and --f-hand.
+const FONT_VARS = /--f-(?:display|body|mono|hand)\s*:\s*["']?([^"',;]+)/g;
+export const fontFamilies = (...css) => [...new Set(css.flatMap((c) => [...String(c || "").matchAll(FONT_VARS)].map((m) => m[1].trim())))];
+export const fontPackage = (fam) => `@fontsource-variable/${fam.toLowerCase().replace(/\s+/g, "-")}`;
+function fontDir(slug, roots) {
+  for (const r of roots) for (let d = resolve(r); ; d = dirname(d)) {
+    for (const p of [`@fontsource-variable/${slug}`, `@fontsource/${slug}`]) { const f = join(d, "node_modules", p, "files"); if (existsSync(f)) return f; }
+    if (dirname(d) === d) break;
+  }
+  return null;
+}
+/** @font-face rules (Latin, inlined as data: URLs) for every family found in a Fontsource package; the rest are `missing`. */
+export function localFonts(families, roots) {
+  const faces = [], missing = [];
+  for (const fam of families) {
+    const slug = fam.toLowerCase().replace(/\s+/g, "-"), dir = fontDir(slug, roots); if (!dir) { missing.push(fam); continue; }
+    const files = readdirSync(dir).filter((n) => n.startsWith(`${slug}-latin-`) && n.endsWith(".woff2")), n0 = faces.length;
+    const face = (file, style, weight) => `@font-face { font-family: "${fam}"; font-style: ${style}; font-weight: ${weight}; font-display: block; src: url(data:font/woff2;base64,${readFileSync(join(dir, file)).toString("base64")}) format("woff2"); }`;
+    for (const style of ["normal", "italic"]) {
+      const v = ["opsz", "wght", "standard", "full"].map((a) => `${slug}-latin-${a}-${style}.woff2`).find((n) => files.includes(n)); // variable: one file, every weight
+      if (v) { faces.push(face(v, style, "100 900")); continue; }
+      for (const n of files) { const m = n.match(new RegExp(`^${slug}-latin-(\\d{3})-${style}\\.woff2$`)); if (m) faces.push(face(n, style, m[1])); } // static: one per weight
+    }
+    if (faces.length === n0) missing.push(fam);
+  }
+  return { css: faces.join("\n"), missing };
+}
+const GOOGLE = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist:wght@400..800&family=Geist+Mono:wght@400;500;600&family=Shantell+Sans:wght@400..700&display=block">';
+const noImports = (css) => String(css || "").replace(/@import\s+url\(["']?https?:[^)]*\)[^;]*;/g, "");
+
+function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit, z = 1, dpr = DPR, titled = true, fonts = { css: "", google: true } }) {
   // z: the frame's own sizes (title, padding, credit) shrink with a higher DPR so they keep the same size in the video
   const portrait = h > w, sq = h === w, q = (v) => +(v * z).toFixed(2);
   const T = q(portrait ? 34 : sq ? 28 : 30), S = q(portrait ? 13.6 : 12), /* subtitle: 0.8x body */ P = q(portrait ? 40 : 32);
@@ -294,8 +332,8 @@ function pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit, z =
 #chart .cr-cite-txt { white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .cr-mark { left: ${PP}px; right: auto; bottom: ${q(12)}px; }`;
   return `<!doctype html><html data-theme="${mode}"${attrs}><head><meta charset="utf-8"><meta name="viewport" content="width=${w}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist:wght@400..800&family=Geist+Mono:wght@400;500;600&family=Shantell+Sans:wght@400..700&display=block">
-<style>${css}</style>${theme ? `<style>${theme}</style>` : ""}${papers ? `<style>${papers}</style>` : ""}
+${fonts.google ? GOOGLE : ""}${fonts.css ? `<style>${fonts.css}</style>` : ""}
+<style>${fonts.google ? css : noImports(css)}</style>${theme ? `<style>${fonts.google ? theme : noImports(theme)}</style>` : ""}${papers ? `<style>${papers}</style>` : ""}
 <style>
 html, body { margin: 0; width: ${w}px; height: ${h}px; overflow: hidden; background: var(--surface); }
 body::after { display: none; }
@@ -483,7 +521,10 @@ export async function render(argv) {
     if (words.length) console.error(`note: the example's hints are left out for your data (neutral words instead): ${words.map(([k, v]) => `${k}=${JSON.stringify(v).slice(0, 40)}`).join(", ")}. Set yours with --hint key=value (JSON for lists and objects).`); }
   // your data never gets the example's words or tuned settings (a chart skips a hint that's absent): only the hints you give
   const hinted = o.data ? { hints } : Object.keys(hints).length ? { hints: { ...(meta.hints || {}), ...hints } } : {};
-  const patch = o.title != null || o.how != null || fields || hinted.hints ? { ...(o.title != null ? { title: String(o.title) } : {}), ...(o.how != null ? { howToRead: String(o.how) } : {}), ...(fields ? { fields } : {}), ...hinted } : null;
+  // your data never gets the example's "how to read it" line either (it describes the example: "all plastic waste thrown away in 2019")
+  const how = o.how != null ? String(o.how) : o.data && meta.howToRead ? "" : null;
+  if (how === "" && !o["no-title"]) console.error(`note: the example's how-to-read line is left out for your data ("${meta.howToRead.slice(0, 60)}…"). Pass --how "how to read it".`);
+  const patch = o.title != null || how != null || fields || hinted.hints ? { ...(o.title != null ? { title: String(o.title) } : {}), ...(how != null ? { howToRead: how } : {}), ...(fields ? { fields } : {}), ...hinted } : null;
   if (o.data && !o.title && !o["no-title"]) console.error(`note: with your own data the video keeps the example's title ("${meta.title}"). Pass --title "your finding" (and --how "how to read it"), or --no-title.`);
   const source = o.illustrative ? "Illustrative data, generated by AI, not real" : o["no-source"] ? false : o.source != null ? String(o.source) : o.data ? "your data" : null; // null: meta.source
   const css = existsSync(join(root, "chartreuse", "chartreuse.css")) ? readFileSync(join(root, "chartreuse", "chartreuse.css"), "utf8") : die("No chartreuse/chartreuse.css; run npx chartreuse add again.");
@@ -526,7 +567,10 @@ export async function render(argv) {
   }
   const [W, H] = size, dpr = dprFor(W, H), w = W / dpr, h = H / dpr;
   const dir = mkdtempSync(join(tmpdir(), "chartreuse-render-")), html = join(dir, "index.html");
-  writeFileSync(html, pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit: source !== false, z: DPR / dpr, dpr, titled: !o["no-title"] }));
+  // fonts: inlined from Fontsource packages when the project has them; Google Fonts only for the rest (never with --offline)
+  const families = fontFamilies(css, theme), local = localFonts(families, [root, PKG_ROOT]), offline = !!o.offline;
+  const fonts = { css: local.css, google: !offline && local.missing.length > 0 };
+  writeFileSync(html, pageHtml({ css, theme, papers, attrs, mode, w, h, js, mark, credit: source !== false, z: DPR / dpr, dpr, titled: !o["no-title"], fonts }));
 
   // 2. browser on the virtual clock
   const browser = await launch(pw);
@@ -534,6 +578,7 @@ export async function render(argv) {
   try {
     const page = await browser.newPage({ viewport: { width: Math.round(w), height: Math.ceil(h) }, deviceScaleFactor: dpr, colorScheme: mode });
     const errors = []; page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+    if (offline) await page.route(/^https?:/, (r) => r.abort()); // --offline: nothing leaves the machine
     await page.addInitScript(CLOCK);
     if (audio) await page.addInitScript(startLog);
 
@@ -541,6 +586,8 @@ export async function render(argv) {
     await page.goto("file://" + html, { waitUntil: "load", timeout: 30000 }).catch(() => {}); // fonts may be offline: system fonts then
     // load every Latin face up front: the title is fitted to its lines once, before the chart draws
     await Promise.race([page.evaluate(() => Promise.all([...document.fonts].filter((f) => /^U\+0+-0*FF\b|U\+0-10FFFF/i.test(f.unicodeRange)).map((f) => f.load().catch(() => 0))).then(() => document.fonts.ready)), new Promise((r) => setTimeout(r, 8000))]);
+    if (local.missing.length) { const off = await page.evaluate((fs) => fs.filter((f) => ![...document.fonts].some((x) => x.family.replace(/["']/g, "") === f && x.status === "loaded")), local.missing).catch(() => []);
+      if (off.length) console.error(`note: ${off.join(", ")} couldn't load${offline ? " (--offline)" : " from Google Fonts"}, so system fonts stand in. For the real fonts with no network: npm i -D ${off.map(fontPackage).join(" ")}`); }
     if (data) await page.evaluate((d) => { window.__crData = d; }, data);
     if (source !== null) await page.evaluate((s) => { window.__crSource = s; }, source);
     if (patch) await page.evaluate((m) => { window.__crMetaPatch = m; }, patch);

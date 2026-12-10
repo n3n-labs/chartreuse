@@ -3,7 +3,7 @@
 > Use sea depths to show how far each item sits below a target: the target is the water's surface, and each item hangs at its gap below it.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add sea-depths`, or registry item `/r/sea-depths.json`
+- Free (MIT): install with `npx chartreuse add sea-depths`, or registry item `/r/sea-depths.json` (until the npm package is out, only the registry item works)
 - Example: **Only Rwanda and Mexico have surfaced at gender parity in parliament; Nigeria is 46 points down** (Share of members of parliament who are women, 14 countries, 2025, %; the surface is parity (50%))
 - How to read it: The surface is 50% women; each diver hangs as many points below it as that parliament falls short, and boats sit above it.
 - Phone: Not recommended for mobile (13 labels overlap on a phone) · Video formats: none passed; closest 9:16
@@ -17,6 +17,9 @@
 - there is no meaningful target
 - most items are above the target (flip it, or use a bullet chart)
 - more than about 20 items
+
+## Data it needs
+A list of rows, one object per row (the example has 14): `country`, `year`, `women` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `country` (category): the country

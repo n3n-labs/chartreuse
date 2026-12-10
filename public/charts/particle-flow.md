@@ -3,7 +3,7 @@
 > Use a particle flow to show units moving between states, so readers see both the routes and how many take each one.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add particle-flow`, or registry item `/r/particle-flow.json`
+- Free (MIT): install with `npx chartreuse add particle-flow`, or registry item `/r/particle-flow.json` (until the npm package is out, only the registry item works)
 - Example: **Of every 100 units of sunlight reaching Earth, 29 bounce straight back to space** (Earth's energy budget, global average, percent of incoming sunlight)
 - How to read it: Each dot is 1% of the sunlight arriving at the top of the atmosphere; it turns from sunlight to heat where it is absorbed, then rises back to space.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - readers need exact values at a glance (use a Sankey or bars)
 - the page must work without motion (the still frame is only a snapshot)
 - there are many states or routes
+
+## Data it needs
+One object (not a list of rows) with keys `unit`, `incomingWm2`, `routes`; its fields: `incomingWm2`, `routes[].label`, `routes[].share`, `routes[].path`, `routes[].absorbedIn` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `incomingWm2` (number, unit "W/m²", format decimal): average sunlight at the top of the atmosphere, watts per square metre

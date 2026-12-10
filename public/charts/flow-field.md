@@ -3,7 +3,7 @@
 > Use a flow field to turn point data into a texture: thousands of strokes follow a current that swirls around each data point, so clusters become storms you can see from across a room.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add flow-field`, or registry item `/r/flow-field.json`
+- Free (MIT): install with `npx chartreuse add flow-field`, or registry item `/r/flow-field.json` (until the npm package is out, only the registry item works)
 - Example: **Most of 2025's 145 strongest earthquakes struck around the rim of the Pacific** (Earthquakes of magnitude 6 or more, 2025; strokes swirl around each quake, wider and brighter for bigger ones)
 - How to read it: Each orange dot is one earthquake; the strokes around it bend into a whirl whose size grows with its magnitude, and quiet areas keep a calm drift.
 - Phone: Not recommended for mobile (1 label is cut off at the drawing's edge) · Video formats: 16:9 (best 16:9)
@@ -17,6 +17,9 @@
 - readers need to compare magnitudes precisely (use a dot map or a table)
 - the strokes could be mistaken for a real flow such as wind
 - very dense points (the swirls merge into noise)
+
+## Data it needs
+One object (not a list of rows) with keys `year`, `quakes`; its fields: `year`, `quakes[].place`, `quakes[].mag`, `quakes[].lon`, `quakes[].lat`, `quakes[].depth`, `quakes[].date` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): calendar year

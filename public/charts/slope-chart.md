@@ -3,7 +3,7 @@
 > Use a slope chart to compare each item at two moments, so both the change and any re-ordering show as the tilt and crossing of lines.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add slope-chart`, or registry item `/r/slope-chart.json`
+- Free (MIT): install with `npx chartreuse add slope-chart`, or registry item `/r/slope-chart.json` (until the npm package is out, only the registry item works)
 - Example: **India went from 1 in 13 people online in 2010 to nearly 2 in 3** (Share of the population using the internet, %, 2010 and 2024, selected large countries and the world)
 - How to read it: Each line joins a country's 2010 share (left) to its 2024 share (right); steeper lines are faster growth, and India is in blue.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
@@ -17,6 +17,9 @@
 - more than two time points (use a line chart)
 - items cluster so tightly that labels cannot be placed
 - the values are in different units
+
+## Data it needs
+A list of rows, one object per row (the example has 13): `country`, `y2010`, `latest` required; `latestYear` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `country` (place): the item; the row named hints.reference ("World" in the example), if present, is the dashed reference

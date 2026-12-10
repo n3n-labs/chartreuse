@@ -3,7 +3,7 @@
 > Use a progress ring to show one share of one whole, big and at a glance, with the number in the centre.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add progress-ring`, or registry item `/r/progress-ring.json`
+- Free (MIT): install with `npx chartreuse add progress-ring`, or registry item `/r/progress-ring.json` (until the npm package is out, only the registry item works)
 - Example: **Almost three in four people now use the internet, up from one in six in 2005** (Share of the world's population using the internet, %, 2005 to 2025)
 - How to read it: The ring fills to the share of people online; the bars beside it are every year, and clicking one turns the ring back to it.
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 9:16)
@@ -17,6 +17,9 @@
 - several parts (use a donut or a bar)
 - comparing many rings side by side (use bars)
 - the share can exceed 100%
+
+## Data it needs
+A list of rows, one object per row (the example has 21): `year`, `share` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year
