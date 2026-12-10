@@ -1,7 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
 import { bind, dur, hint, fillH, clip } from "../../../lib/kit";
-import { glowKit } from "../../../lib/glow";
 
 // Signal flow: a process map drawn as thin threads with glowing orbs running along them. Steps sit in order on a spine; a
 // thread joins every step to the step that came next, forward threads bowed one side and the threads that go back the
@@ -14,10 +13,11 @@ type Data = { runs?: Run[]; links?: Link[] } | Run[];
 type N = { id: string; i: number; pos: number; visits: number; x: number; y: number; end: boolean };
 type E = { a: N; b: N; n: number; back: boolean; self: boolean; lit: boolean; d: string; el?: SVGPathElement; mid: [number, number] };
 
+let uid = 0;
 const START = "Start", END = "End";
 
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Data;
+  const D = ctx.data as Data, id = `sf${++uid}`;
   // steps run left to right; the spine turns to run down on phones, tall frames, or with hints.layout "vertical"
   const narrow = ctx.width < 520, wide = !narrow && hint<string>(ctx, "layout") !== "vertical" && (!ctx.height || ctx.height < ctx.width * 1.15);
   const W = narrow ? 360 : !wide ? 600 : ctx.height ? Math.round(Math.min(960, Math.max(640, (470 * ctx.width) / ctx.height))) : 900;
@@ -65,7 +65,9 @@ const render: ChartRender = (ctx) => {
     else { const my = (A.y + B.y) / 2, mx = A.x + bow * 1.33; e.d = `M${A.x},${A.y}Q${mx},${my} ${B.x},${B.y}`; e.mid = [A.x + bow * 0.66, my]; } });
 
   // glow
-  const GL = glowKit(g.append("defs"));
+  const defs = g.append("defs");
+  defs.append("filter").attr("id", `${id}-glow`).attr("x", "-300%").attr("y", "-300%").attr("width", "700%").attr("height", "700%").append("feGaussianBlur").attr("stdDeviation", 3);
+  defs.append("filter").attr("id", `${id}-soft`).attr("x", "-20%").attr("y", "-20%").attr("width", "140%").attr("height", "140%").append("feGaussianBlur").attr("stdDeviation", 2.4);
   const lit = ctx.ink(0);
 
   // the headline: the lit loop's share of every hand-off
@@ -78,9 +80,7 @@ const render: ChartRender = (ctx) => {
 
   // threads: the lit ones with a soft halo under them
   const TG = g.append("g").style("pointer-events", "none");
-  // every thread is a luminous strand: a blurred copy of itself underneath, brighter and wider on the lit loop
-  TG.selectAll("path.halo").data(edges).join("path").attr("class", "halo").attr("d", (e) => e.d).style("fill", "none").style("stroke", (e) => (e.lit ? lit : "var(--fg)"))
-    .attr("stroke-width", (e) => wN(e.n) + (e.lit ? 6 : 2.5)).style("stroke-opacity", (e) => (e.lit ? 0.45 : 0.14)).attr("filter", GL.soft);
+  TG.selectAll("path.halo").data(edges.filter((e) => e.lit)).join("path").attr("class", "halo").attr("d", (e) => e.d).style("fill", "none").style("stroke", lit).attr("stroke-width", (e) => wN(e.n) + 4).style("stroke-opacity", 0.3).attr("filter", `url(#${id}-soft)`);
   const thread = TG.selectAll<SVGPathElement, E>("path.t").data(edges).join("path").attr("class", "t").attr("d", (e) => e.d).style("fill", "none")
     .style("stroke", (e) => (e.lit ? lit : "var(--muted)")).attr("stroke-width", (e) => (e.lit ? Math.max(1.4, wN(e.n)) : wN(e.n))).style("stroke-opacity", (e) => (e.lit ? 0.95 : 0.45)).attr("stroke-linecap", "round")
     .each(function (e) { e.el = this; });
@@ -92,13 +92,11 @@ const render: ChartRender = (ctx) => {
   const hit = g.append("g").selectAll<SVGPathElement, E>("path").data(edges).join("path").attr("d", (e) => e.d).style("fill", "none").style("stroke", "transparent").attr("stroke-width", 14);
 
   // steps: a glowing bead on the spine, its name beside it
-  const rN = d3.scaleSqrt().domain([0, d3.max(nodes, (n) => n.visits)!]).range([wide ? 3.5 : 2.5, narrow ? 7 : wide ? 11 : 8.5]);
+  const rN = d3.scaleSqrt().domain([0, d3.max(nodes, (n) => n.visits)!]).range([2.5, narrow ? 7 : 8.5]);
   const litNode = (n: N) => n === top.a || n === top.b;
   const NG = g.append("g").selectAll<SVGGElement, N>("g").data(nodes).join("g").attr("transform", (n) => `translate(${n.x},${n.y})`);
-  // beads are lit spheres with no outline: a halo behind, light from the top left, shade at the rim
-  const nInk = (n: N) => (litNode(n) ? lit : n.end ? "var(--muted)" : "var(--fg)"), nR = (n: N) => (n.end ? 3.5 : rN(n.visits));
-  NG.append("circle").attr("r", (n) => nR(n) * 2.1 + 3).style("fill", nInk).style("opacity", (n) => (litNode(n) ? 0.6 : 0.28)).attr("filter", GL.halo);
-  NG.append("circle").attr("r", nR).style("fill", (n) => GL.sphere(nInk(n))).attr("filter", GL.bloom);
+  NG.filter((n) => litNode(n)).append("circle").attr("r", (n) => rN(n.visits) + 4).style("fill", lit).style("opacity", 0.5).attr("filter", `url(#${id}-glow)`);
+  NG.append("circle").attr("r", (n) => (n.end ? 4 : rN(n.visits))).style("fill", (n) => (n.end ? "var(--surface)" : litNode(n) ? lit : "var(--fg)")).style("stroke", (n) => (n.end ? "var(--muted)" : "var(--surface)")).attr("stroke-width", (n) => (n.end ? 1.4 : 1.5));
   NG.append("text").attr("class", "lab").style("font-size", narrow ? "11px" : "12px").style("font-weight", (n) => (litNode(n) ? 700 : 400))
     .style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 4).attr("stroke-linejoin", "round")
     .each(function (n, i) { const t = d3.select(this), r = (n.end ? 4 : rN(n.visits)) + 6;
@@ -111,6 +109,7 @@ const render: ChartRender = (ctx) => {
       else t.attr("x", -r - 4).attr("text-anchor", "end").attr("dy", "0.35em").text(clip(n.id, Math.floor((cross - r - 14) / (narrow ? 6.2 : 6.6)))); });
   // counts go on the busiest threads, but never over a step's name, a bead or another count
   type Box = [number, number, number, number];
+  const nR = (n: N) => (n.end ? 4 : rN(n.visits));
   const hitBox = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3], taken: Box[] = [];
   NG.each(function (n) { const r = nR(n) + 3; taken.push([n.x - r, n.y - r, n.x + r, n.y + r]);
     const t = d3.select(this).select<SVGTextElement>("text").node(); if (!t) return; let b: DOMRect | null = null; try { b = t.getBBox(); } catch { /* no layout */ }
@@ -137,8 +136,8 @@ const render: ChartRender = (ctx) => {
   const maxN = d3.max(edges, (e) => e.n)!, next = new Map<E, number>();
   const gapOf = (e: E) => 380 + 5200 * (1 - Math.sqrt(e.n / maxN));
   const spawn = (e: E, now: number) => { const len = e.el?.getTotalLength?.() ?? 0; if (!len || live.length > 70) return;
-    const halo = OG.append("circle").attr("r", e.lit ? 8 : 5).style("fill", e.lit ? lit : "var(--fg)").attr("filter", GL.halo).style("opacity", 0) as any;
-    const core = OG.append("circle").attr("r", e.lit ? 3 : 2).style("fill", GL.sphere(e.lit ? lit : "var(--fg)")).attr("filter", GL.bloom).style("opacity", 0) as any;
+    const halo = OG.append("circle").attr("r", e.lit ? 6.5 : 4).style("fill", e.lit ? lit : "var(--muted)").attr("filter", `url(#${id}-glow)`).style("opacity", 0) as any;
+    const core = OG.append("circle").attr("r", e.lit ? 2.4 : 1.6).style("fill", e.lit ? lit : "var(--fg)").style("opacity", 0) as any;
     live.push({ e, t0: now, ms: Math.max(700, Math.min(2600, len * 6)), halo, core }); };
   const run = () => { if (ctx.reduced || gone) return; timer?.stop(); still.style("display", "none"); let lastSound = -1e9;
     edges.forEach((e) => next.set(e, Math.random() * gapOf(e)));
@@ -152,8 +151,8 @@ const render: ChartRender = (ctx) => {
   const still = OG.append("g");
   edges.forEach((e) => { const L = e.el?.getTotalLength?.() ?? 0; if (!L) return; const k = Math.max(1, Math.round((e.n / maxN) * (e.lit ? 4 : 3)));
     for (let j = 0; j < k; j++) { const p = e.el!.getPointAtLength(((j + 0.5) / k) * L);
-      still.append("circle").attr("cx", p.x).attr("cy", p.y).attr("r", e.lit ? 8 : 5).style("fill", e.lit ? lit : "var(--fg)").attr("filter", GL.halo).style("opacity", e.lit ? 0.8 : 0.35);
-      still.append("circle").attr("cx", p.x).attr("cy", p.y).attr("r", e.lit ? 3 : 2).style("fill", GL.sphere(e.lit ? lit : "var(--fg)")).attr("filter", GL.bloom); } });
+      still.append("circle").attr("cx", p.x).attr("cy", p.y).attr("r", e.lit ? 6.5 : 4).style("fill", e.lit ? lit : "var(--muted)").attr("filter", `url(#${id}-glow)`).style("opacity", e.lit ? 0.8 : 0.5);
+      still.append("circle").attr("cx", p.x).attr("cy", p.y).attr("r", e.lit ? 2.4 : 1.6).style("fill", e.lit ? lit : "var(--fg)"); } });
   CG.raise(); // counts stay readable over the orbs
   let gone = false;
   const stop = () => { gone = true; timer?.stop(); timer = null; live.forEach((o) => { o.halo.remove(); o.core.remove(); }); live.length = 0; };

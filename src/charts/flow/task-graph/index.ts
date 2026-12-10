@@ -1,6 +1,5 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { glowKit } from "../../../lib/glow";
 import { bind, dur, num, hint, fillH, clip } from "../../../lib/kit";
 
 // A dependency graph (a DAG): tasks and the tasks they wait for, laid out in layers, with the critical path (the chain of
@@ -82,7 +81,7 @@ const render: ChartRender = (ctx) => {
     if (wide) { t.x = padX + m; t.y = top + c; } else { t.x = padX + c; t.y = top + m; } t.w = wide ? pillW : cl - 6; });
 
   // glow: a soft blur for the orbs' halo and the lit thread
-  const defs = g.append("defs"), GL = glowKit(defs);
+  const defs = g.append("defs");
   const f = defs.append("filter").attr("id", `${id}-glow`).attr("x", "-200%").attr("y", "-200%").attr("width", "500%").attr("height", "500%");
   f.append("feGaussianBlur").attr("stdDeviation", 3.2);
   const f2 = defs.append("filter").attr("id", `${id}-soft`).attr("x", "-20%").attr("y", "-20%").attr("width", "140%").attr("height", "140%");
@@ -97,17 +96,15 @@ const render: ChartRender = (ctx) => {
   const critInk = ctx.ink(0);
   const threadG = g.append("g").style("pointer-events", "none");
   // the lit thread's halo under it
-  threadG.selectAll("path.halo").data(edges).join("path").attr("class", "halo").attr("d", (e) => e.d).style("fill", "none").style("stroke", (e) => (e.crit ? critInk : "var(--fg)")).attr("stroke-width", (e) => (e.crit ? 6 : 3)).style("stroke-opacity", (e) => (e.crit ? 0.45 : 0.12)).attr("filter", `url(#${id}-soft)`);
+  threadG.selectAll("path.halo").data(edges.filter((e) => e.crit)).join("path").attr("class", "halo").attr("d", (e) => e.d).style("fill", "none").style("stroke", critInk).attr("stroke-width", 5).style("stroke-opacity", 0.35).attr("filter", `url(#${id}-soft)`);
   const thread = threadG.selectAll<SVGPathElement, E>("path.t").data(edges).join("path").attr("class", "t").attr("d", (e) => e.d).style("fill", "none")
     .style("stroke", (e) => (e.crit ? critInk : "var(--muted)")).attr("stroke-width", (e) => (e.crit ? 1.8 : 0.9)).style("stroke-opacity", (e) => (e.crit ? 0.95 : 0.45)).attr("stroke-linecap", "round")
     .each(function (e) { e.el = this; });
 
   // pills
   const node = g.append("g").selectAll<SVGGElement, T>("g").data(tasks).join("g").attr("transform", (t) => `translate(${t.x},${t.y})`);
-  // no outlines: each pill glows from behind, the critical ones brighter
-  node.append("rect").attr("x", (t) => -t.w / 2).attr("y", -pillH / 2).attr("width", (t) => t.w).attr("height", pillH).attr("rx", 9).style("fill", (t) => (t.crit ? critInk : "var(--fg)"))
-    .style("opacity", (t) => (t.crit ? 0.55 : 0.16)).attr("filter", GL.halo).style("pointer-events", "none");
-  node.append("rect").attr("x", (t) => -t.w / 2).attr("y", -pillH / 2).attr("width", (t) => t.w).attr("height", pillH).attr("rx", 9).style("fill", "var(--surface)");
+  node.append("rect").attr("x", (t) => -t.w / 2).attr("y", -pillH / 2).attr("width", (t) => t.w).attr("height", pillH).attr("rx", 9).style("fill", "var(--surface)")
+    .style("stroke", (t) => (t.crit ? critInk : "var(--muted)")).attr("stroke-width", (t) => (t.crit ? 1.6 : 0.8)).style("stroke-opacity", (t) => (t.crit ? 1 : 0.55));
   // progress fill, clipped to the pill: full at rest; the replay fills it while the task runs
   node.append("clipPath").attr("id", (t) => `${id}-c${t.i}`).append("rect").attr("x", (t) => -t.w / 2).attr("y", -pillH / 2).attr("width", (t) => t.w).attr("height", pillH).attr("rx", 9);
   const fill = node.append("rect").attr("clip-path", (t) => `url(#${id}-c${t.i})`).attr("x", (t) => -t.w / 2).attr("y", -pillH / 2).attr("height", pillH).attr("width", (t) => t.w)
@@ -144,8 +141,8 @@ const render: ChartRender = (ctx) => {
   let timers: d3.Timer[] = [], ambient: d3.Timer | null = null;
   const orb = (e: E, ms: number, delay = 0, bright = e.crit) => {
     const el = e.el!, len = el.getTotalLength?.() ?? 0; if (!len) return;
-    const halo = orbG.append("circle").attr("r", bright ? 8 : 5.5).style("fill", bright ? critInk : "var(--fg)").style("opacity", 0).attr("filter", GL.halo);
-    const core = orbG.append("circle").attr("r", bright ? 3.2 : 2.2).style("fill", GL.sphere(bright ? critInk : "var(--fg)")).attr("filter", GL.bloom).style("opacity", 0);
+    const halo = orbG.append("circle").attr("r", bright ? 7 : 5).style("fill", bright ? critInk : "var(--muted)").style("opacity", 0).attr("filter", `url(#${id}-glow)`);
+    const core = orbG.append("circle").attr("r", bright ? 2.6 : 1.9).style("fill", bright ? critInk : "var(--fg)").style("opacity", 0);
     const t = d3.timer((el2) => { const u = (el2 - delay) / ms; if (u < 0) return;
       if (u >= 1) { t.stop(); halo.remove(); core.remove(); return; }
       const p = el.getPointAtLength(d3.easeSinInOut(u) * len), a = Math.min(1, u * 6, (1 - u) * 6);

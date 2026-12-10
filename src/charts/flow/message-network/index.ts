@@ -1,6 +1,5 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { glowKit } from "../../../lib/glow";
 import { bind, dur, num, hint, fillH, clip, keyLayout } from "../../../lib/kit";
 
 type Msg = { at?: string | number | null; from: string; to: string; stage?: string | null; step?: string | null; tokens?: number | null };
@@ -125,19 +124,18 @@ const render: ChartRender = (ctx) => {
   const uid = Math.random().toString(36).slice(2, 8), defs = g.append("defs");
   const glowF = (id: string, sd: number) => { const f = defs.append("filter").attr("id", id).attr("x", "-150%").attr("y", "-150%").attr("width", "400%").attr("height", "400%");
     f.append("feGaussianBlur").attr("in", "SourceGraphic").attr("stdDeviation", sd).attr("result", "b"); const mg = f.append("feMerge"); mg.append("feMergeNode").attr("in", "b"); mg.append("feMergeNode").attr("in", "SourceGraphic"); };
-  glowF(`cr-orb-${uid}`, 2.6); glowF(`cr-halo-${uid}`, 5); const GL = glowKit(defs);
+  glowF(`cr-orb-${uid}`, 2.6); glowF(`cr-halo-${uid}`, 5);
   const fly = g.append("g").style("pointer-events", "none").attr("filter", `url(#cr-orb-${uid})`), pulse = g.append("g").style("pointer-events", "none").attr("filter", `url(#cr-orb-${uid})`);
 
   // nodes: a ring split by the stages that agent took part in, the hub larger and labelled with its share
   const node = g.append("g").selectAll("g").data(agents).join("g").attr("transform", (a) => `translate(${pos.get(a)!.x},${pos.get(a)!.y})`);
   const mainInk = (a: string) => { const b = inv.get(a)!.by, k = b.indexOf(Math.max(...b)); return k >= 0 && b[k] > 0 ? ink(k) : ctx.rest; };
   node.append("circle").attr("r", (a) => rad(a) + 5).style("fill", mainInk).style("opacity", 0.22).attr("filter", `url(#cr-halo-${uid})`).style("pointer-events", "none");
-  // no outlines: a lit sphere of the node's main stage sits inside its ring
   node.append("circle").attr("r", (a) => rad(a) + 2).style("fill", "var(--surface)");
-  node.append("circle").attr("r", (a) => Math.max(1.5, rad(a) - Math.max(2.5, rad(a) * 0.32) - 1.5)).style("fill", (a) => GL.sphere(mainInk(a))).style("opacity", 0.9).style("pointer-events", "none");
   const pie = d3.pie<number>().sort(null).padAngle(0.04);
   node.each(function (a) { const r = rad(a), th = Math.max(2.5, r * 0.32), I = inv.get(a)!, vals = [...I.by, I.other];
     d3.select(this).selectAll("path").data(pie(vals)).join("path").attr("d", d3.arc<d3.PieArcDatum<number>>().innerRadius(r - th).outerRadius(r)).style("fill", (_d, i) => (i < stages.length ? ink(i) : ctx.rest)); });
+  node.filter((a) => a === hub).append("circle").attr("r", (a) => rad(a) + 6).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 1.2).style("stroke-opacity", 0.55);
   // names: beside the node on the ring (under it on phones), the hub's under it with its share
   const lines = (a: string) => wrap(a, narrow ? 11 : 15);
   // past twelve agents only the busiest twelve are named; the rest read on hover
@@ -221,7 +219,7 @@ const render: ChartRender = (ctx) => {
       const dots = live.flatMap((q) => d3.range(TAIL + 2).map((s) => ({ ...q, s, key: q.m.i * 10 + s })));
       fly.selectAll<SVGCircleElement, (typeof dots)[number]>("circle").data(dots, (d) => d.key).join("circle")
         .attr("r", (d) => { const r = dotR(d.m.tokens ?? 0); return d.s === 0 ? r * 2.4 : d.s === 1 ? r : r * (0.75 - (d.s - 2) * 0.12); })
-        .style("fill", (d) => (d.s === 1 ? GL.sphere(ink(d.m.stage)) : ink(d.m.stage))).style("opacity", (d) => (d.s === 0 ? 0.3 : d.s === 1 ? 1 : 0.55 / (d.s - 1)))
+        .style("fill", (d) => ink(d.m.stage)).style("opacity", (d) => (d.s === 0 ? 0.3 : d.s === 1 ? 1 : 0.55 / (d.s - 1)))
         .each(function (d) { const u = Math.max(0, d3.easeCubicInOut(d.u) - Math.max(0, d.s - 1) * 0.028), [x, y] = at(lanes[d.j], u); d3.select(this).attr("cx", x).attr("cy", y); });
       list.forEach((m, j) => { if (done.has(j) || e < m.launch + FLY) return; done.add(j);
         const key = m.from + "\u0000" + m.to; sentSoFar.set(key, (sentSoFar.get(key) ?? 0) + 1);
