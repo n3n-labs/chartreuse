@@ -53,7 +53,7 @@ const wiki: Source = { id: "wikipedia-most-read", fetch: async (day) => {
   const y = new Date(day.getTime() - 864e5), p = (n: number) => String(n).padStart(2, "0");
   const j = await getJson(`https://en.wikipedia.org/api/rest_v1/feed/featured/${y.getUTCFullYear()}/${p(y.getUTCMonth() + 1)}/${p(y.getUTCDate())}`);
   const rows = ((j.mostread?.articles || []) as any[]).filter((a) => a.namespace?.id === 0 || a.namespace === undefined)
-    .map((a) => ({ country: ((t: string) => (t.length > 30 ? `${t.slice(0, 29)}…` : t))(String(a.normalizedtitle || a.title)), share: a.views as number })).filter((r) => r.share > 0).slice(0, 10);
+    .map((a) => ({ country: ((t: string) => (t.length > 26 ? `${t.slice(0, 25).trim()}…` : t))(String(a.normalizedtitle || a.title)), share: a.views as number })).filter((r) => r.share > 0).slice(0, 10);
   if (rows.length < 3) throw new Error("no most-read list yet");
   return { shape: "ranked-items", rows,
     title: `${rows[0].country} was the most-read page on English Wikipedia yesterday, with ${Math.round(rows[0].share / 1000)} thousand views`,

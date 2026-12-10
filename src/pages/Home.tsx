@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CHARTS } from "../lib/registry";
-import { search } from "../lib/search";
+import { forgivingSearch } from "../lib/forgive";
 import { sound } from "../lib/sound";
 import { ChartFrame } from "../components/ChartFrame";
 import { trackSearch } from "../lib/track";
@@ -22,9 +22,9 @@ const PRESETS = [
 const ROUND = `${Math.floor(CHARTS.length / 100) * 100}+`; // "200+"
 
 // ---------------------------------------------------------------- the bubbles
-// Ink bubbles that roam the whole window and bounce off its edges and off each other with a springy squash and stretch, and jump
-// when you type or scroll. The cursor passes through them, except, once in a while, one special bubble (a faint glint ring):
-// that one wobbles when you touch it and pops, with a sound, when you click it. Then it's a while before another turns up.
+// Ink bubbles that roam the whole window, bounce off its edges and off each other with a springy squash and stretch, shy away
+// from the cursor and jump when you type or scroll. Click one and it boings away; click empty paper and it blows new ones. Once in a
+// while one bubble wears a faint glint ring: only that one can be popped (with a sound). Then it's a while before another turns up.
 type B = { x: number; y: number; vx: number; vy: number; r: number; c: number; sq: number; sv: number; ax: number; s: number; sgv: number; dead: number; rare?: boolean };
 type Drop = { x: number; y: number; vx: number; vy: number; r: number; c: number; life: number };
 const INTERACTIVE = "a, button, input, select, textarea, label, summary, details, .cr-card, .cr-frame, .cr-viz, .hm-how, .hm-today, pre, code, .cr-top, footer";
@@ -56,9 +56,12 @@ function Bubbles({ pulse }: { pulse: number }) {
       document.body.style.cursor = over ? "pointer" : ""; };
     const onLeave = () => { mouse.x = mouse.y = -1e4; };
     const onDown = (e: PointerEvent) => { if ((e.target as Element).closest?.(INTERACTIVE)) return; const x = e.clientX, y = e.clientY;
-      const hit = bs.find((b) => b.rare && !b.dead && Math.hypot(b.x - x, b.y - y) < b.r + 10);
-      if (hit) pop(hit); };
-    const onScroll = () => { const dy = scrollY - lastY; lastY = scrollY; for (const b of bs) { b.vy -= dy * 2.2; } };
+      const hit = bs.find((b) => !b.dead && Math.hypot(b.x - x, b.y - y) < b.r + 10);
+      if (hit?.rare) { pop(hit); return; }
+      // any other bubble you click just boings away; empty paper blows a few new ones
+      if (hit) { const dx = hit.x - x || 0.1, dy = hit.y - y || -1, d = Math.hypot(dx, dy); hit.vx += (dx / d) * 260; hit.vy += (dy / d) * 260; squash(hit, dx / d, dy / d, 220); sound.tick(); return; }
+      if (bs.length < 60) { for (let k = 0; k < 3; k++) bs.push(make(x, y, 5 + Math.random() * 10, 120)); sound.tick(); } };
+    const onScroll = () => { const dy = Math.max(-60, Math.min(60, scrollY - lastY)); lastY = scrollY; for (const b of bs) { b.vy -= dy * 1.2; b.vx += (Math.random() - .5) * Math.abs(dy) * 1.2; } };
     addEventListener("resize", size); addEventListener("pointermove", onMove, { passive: true }); document.addEventListener("pointerleave", onLeave);
     addEventListener("pointerdown", onDown); addEventListener("scroll", onScroll, { passive: true });
     const MAX = 420;
@@ -66,13 +69,14 @@ function Bubbles({ pulse }: { pulse: number }) {
       const k = kick.current; kick.current *= 0.9;
       if (!bs.some((b) => b.rare && !b.dead) && performance.now() > nextRare) { const pool = bs.filter((b) => !b.dead && b.r > 10); const b = pool[Math.floor(Math.random() * pool.length)]; if (b) { b.rare = true; b.sv += 0.6; } }
       for (const b of bs) { if (b.dead) continue;
-        // only the rare one feels the cursor: touched, it wobbles and drifts away a little
-        if (b.rare) { const dx = b.x - mouse.x, dy = b.y - mouse.y, dist = Math.hypot(dx, dy);
-          if (dist < b.r + 6 && dist > 0.1) { b.vx += (dx / dist) * 60 * dt * 10; b.vy += (dy / dist) * 60 * dt * 10; squash(b, dx / dist, dy / dist, 70); } }
+        // a soft spring away from the cursor (the rare one lets you get close enough to touch it)
+        { const dx = b.x - mouse.x, dy = b.y - mouse.y, dist = Math.hypot(dx, dy), reach = b.r + (b.rare ? 14 : 90);
+          if (dist < reach && dist > 0.1) { const f = (reach - dist) * 9; b.vx += (dx / dist) * f * dt; b.vy += (dy / dist) * f * dt; if (dist < b.r + 20) squash(b, dx / dist, dy / dist, 40); } }
         if (k > 0.3) { b.vy -= 260 * k * dt * (0.5 + Math.random()); }
         // keep everyone gently moving: a floor on speed, a ceiling too
         const sp = Math.hypot(b.vx, b.vy); if (sp < 30) { b.vx *= 1.02; b.vy *= 1.02; if (sp < 1) { b.vx += (Math.random() - .5) * 20; } } if (sp > MAX) { b.vx *= MAX / sp; b.vy *= MAX / sp; }
-        b.vx *= 0.997; b.vy *= 0.997;
+        if (sp > 140) { b.vx *= 0.985; b.vy *= 0.985; } else { b.vx *= 0.999; b.vy *= 0.999; }
+        if (Math.abs(b.vx) < Math.abs(b.vy) * 0.25) b.vx += (b.vx >= 0 ? 1 : -1) * 18 * dt;
         b.x += b.vx * dt; b.y += b.vy * dt;
         // the window's edges: bounce, squash
         if (b.x < b.r) { b.x = b.r; squash(b, 1, 0, Math.abs(b.vx)); b.vx = Math.abs(b.vx) * 0.92; }
@@ -166,7 +170,7 @@ function HowTo({ onTry }: { onTry: () => void }) {
 export function Home() {
   const [params, setParams] = useSearchParams(); const [q, setQ] = useState(params.get("q") || "");
   const [ph, setPh] = useState(""); const input = useRef<HTMLInputElement>(null);
-  const hits = useMemo(() => search(q, CHARTS).slice(0, 9), [q]);
+  const found = useMemo(() => forgivingSearch(q, CHARTS, 9), [q]), hits = found.hits;
   // three to try: different kinds of data each time
   const featured = useMemo(() => { const seen = new Set<string>(); return [...CHARTS].sort(() => Math.random() - .5).filter((m) => !seen.has(m.family) && seen.add(m.family)).slice(0, 3); }, []);
   useEffect(() => { const t = setTimeout(() => setParams(q ? { q } : {}, { replace: true }), 300); return () => clearTimeout(t); }, [q]);
@@ -187,14 +191,14 @@ export function Home() {
         <div className="search">
           <svg className="glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input ref={input} autoFocus value={q} onChange={(e) => { setQ(e.target.value); sound.tick(); }} placeholder={ph || "Describe your data"} aria-label="Describe what you want to show, or the data you have" />
-          {q && <span className="count">{hits.length ? `${hits.length} ideas` : "no match yet"}</span>}
+          {q && <span className="count">{found.guessed ? "closest ideas" : `${hits.length} ideas`}</span>}
         </div>
         <p className="hm-presets-h">Or start from data like yours</p>
         <div className="hm-presets">{PRESETS.map((p) => <button key={p.label} type="button" className="hm-preset" aria-pressed={active === p} onClick={() => { setQ(active === p ? "" : p.q); sound.chime(); }}><b>{p.label}</b><span>{p.kind}</span></button>)}</div>
       </section>
       <section className="wrap">
-        {q ? (hits.length ? <div className="results" key={hits.map((h) => h.meta.id).join()}>{hits.map((h, i) => (
-            <div key={h.meta.id} style={{ animationDelay: `${i * 60}ms`, display: "grid", gap: 6 }}>{h.why && <span style={{ font: "500 12px var(--ui-mono)", color: "var(--brand)" }}>{h.why}</span>}<ChartFrame meta={h.meta} compact /></div>))}</div>
+        {q ? (hits.length ? <>{found.guessed && <p className="hm-guess">No exact match for “{q}”, so here are the closest charts. Try words like “over time”, “share of a total” or “by country”.</p>}<div className="results" key={hits.map((h) => h.meta.id).join()}>{hits.map((h, i) => (
+            <div key={h.meta.id} style={{ animationDelay: `${i * 60}ms`, display: "grid", gap: 6 }}>{h.why && <span style={{ font: "500 12px var(--ui-mono)", color: "var(--brand)" }}>{h.why}</span>}<ChartFrame meta={h.meta} compact /></div>))}</div></>
           : <p style={{ textAlign: "center", color: "var(--muted)", padding: "24px 0 48px" }}>Nothing yet for that. Try "over time", "share of a total", "a map", or <Link to="/charts">browse all {CHARTS.length}</Link>.</p>)
         : <>
             <div className="hm-row-h"><h2 className="sec">A few to try</h2><Link to="/charts">See all {CHARTS.length} →</Link></div>
