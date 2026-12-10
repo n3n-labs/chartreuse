@@ -1,0 +1,62 @@
+/* /charts/<id>: the chart, and a compact sidebar styled like Studio's settings panel. Colours only from tokens.
+   Desktop: fixed 340px column, sticky under the site bar, scrolls inside itself. Phones: one column, the sidebar under the chart. */
+.cp-two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; padding-block: 24px 64px; }
+.cp-main { display: grid; gap: 20px; min-width: 0; }
+.cp-side { position: sticky; top: calc(var(--cp-top, 56px) + 16px); max-height: calc(100vh - var(--cp-top, 56px) - 32px); max-height: calc(100dvh - var(--cp-top, 56px) - 32px);
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; scrollbar-width: thin;
+  display: grid; gap: 14px; align-content: start; min-width: 0; font-size: 13px; line-height: 1.45; padding-right: 4px; }
+@media (max-width: 900px) {
+  .cp-two { grid-template-columns: minmax(0, 1fr); }
+  .cp-side { position: static; max-height: none; overflow: visible; padding-right: 0; }
+  .cp-main { display: contents; }
+  .cp-more { order: 3; }
+}
+
+/* labels and notes: Studio's small mono capitals */
+.cp-l { font: 600 11px var(--ui-mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.cp-note { margin: 0; font-size: 13px; color: var(--fg-2); }
+.cp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.cp-tag { font: 500 11.5px var(--ui-font); color: var(--fg-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+
+/* get the code: the command in a field with its copy button */
+.cp-get { display: grid; gap: 8px; }
+.cp-cmd { display: flex; align-items: center; gap: 6px; background: var(--raise); border: 1px solid var(--line); border-radius: 10px; padding: 4px 4px 4px 10px; min-width: 0; }
+.cp-cmd code { flex: 1; min-width: 0; font: 12px var(--ui-mono); color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-cmd button { all: unset; box-sizing: border-box; cursor: pointer; font: 600 12px/1 var(--ui-font); color: var(--fg); padding: 0 10px; min-height: 28px; min-width: 64px; text-align: center;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; background: var(--hl); transition: background-color .15s; }
+.cp-cmd button:hover { background: color-mix(in oklab, var(--fg) 12%, transparent); }
+.cp-cmd button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.cp-get-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.cp-get-row .cr-chip { padding: 6px 10px; font-size: 12px; text-decoration: none; }
+
+/* the details: Studio's segmented control, the chosen one raised */
+.cp-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.cp-tab { all: unset; box-sizing: border-box; cursor: pointer; font: 500 13px/1 var(--ui-font); color: var(--fg-2); padding: 0 6px; border-radius: 9px; min-height: 32px;
+  display: flex; align-items: center; justify-content: center; white-space: nowrap; transition: background-color .15s, color .15s, box-shadow .15s; }
+.cp-tab:hover { color: var(--fg); background: var(--hl); }
+.cp-tab[aria-selected="true"] { color: var(--fg); font-weight: 600; background: var(--raise); box-shadow: 0 0 0 1px var(--line), 0 1px 2px color-mix(in oklab, var(--fg) 12%, transparent); }
+.cp-tab:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .cp-tab, .cp-cmd button { transition: none; } }
+
+/* the panel keeps a floor height so switching tabs doesn't make the column jump */
+.cp-panel { display: grid; gap: 14px; align-content: start; min-height: 240px; overflow-wrap: anywhere; }
+.cp-panel:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 8px; }
+.cp-panel a { color: var(--fg); }
+.cp-group { display: grid; gap: 6px; }
+.cp-group ul { margin: 0; padding-left: 16px; color: var(--fg-2); display: grid; gap: 3px; }
+.cp-group li::marker { color: var(--muted); }
+.cp-yes::before, .cp-no::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.cp-yes::before { background: var(--brand); } .cp-no::before { background: var(--muted); }
+.cp-fields { margin: 0; display: grid; gap: 8px; }
+.cp-fields > div { display: grid; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.cp-fields > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.cp-fields dt { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.cp-fields dt code { font: 600 12px var(--ui-mono); color: var(--fg); }
+.cp-type { font: 500 10.5px var(--ui-mono); color: var(--muted); }
+.cp-fields dd { margin: 0; color: var(--fg-2); font-size: 12.5px; }
+.cp-pre { margin: 0; background: var(--hl); border-radius: 10px; padding: 10px; overflow: auto; font: 11.5px/1.5 var(--ui-mono); max-height: 260px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* more of the same data type, under the chart */
+.cp-more { display: grid; gap: 8px; }
+.cp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cp-chips .cr-chip { padding: 6px 10px; font-size: 12px; text-decoration: none; }
