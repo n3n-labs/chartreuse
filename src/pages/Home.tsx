@@ -3,69 +3,197 @@ import { Link, useSearchParams } from "react-router-dom";
 import { CHARTS } from "../lib/registry";
 import { search } from "../lib/search";
 import { sound } from "../lib/sound";
-import { FAMILIES } from "../lib/types";
 import { ChartFrame } from "../components/ChartFrame";
 import { trackSearch } from "../lib/track";
+import { today, type Today } from "../lib/today";
 
-const EXAMPLES = ["I have weekly counts for a year", "show before and after for each country", "what share each group makes up", "something playful with physics", "a fantasy map of my data", "how big is a trillion", "the odds of success", "how people flow through a funnel", "words people use most"];
+const TYPED = ["I have weekly counts for a year", "show before and after for each country", "what share each group makes up", "something playful with physics", "a fantasy map of my data", "how big is a trillion", "how people flow through a funnel", "words people use most"];
+// Preset data in everyday words. `q` is what the search hears (the words it already knows); `kind` says what the data is.
+const PRESETS = [
+  { label: "My monthly sales", kind: "values over time", q: "monthly sales over time" },
+  { label: "Our budget split", kind: "shares of a total", q: "what share each group makes up" },
+  { label: "Where my customers live", kind: "values by place", q: "customers by country on a map" },
+  { label: "Sign-ups to purchases", kind: "movement between stages", q: "how people flow through a funnel" },
+  { label: "Test scores in a class", kind: "many values of one measure", q: "distribution of scores" },
+  { label: "Before and after", kind: "values per item", q: "show before and after for each country" },
+  { label: "What reviews say", kind: "words and text", q: "words people use most" },
+  { label: "A fantasy map", kind: "just for fun", q: "a fantasy map of my data" },
+];
+const ROUND = `${Math.floor(CHARTS.length / 100) * 100}+`; // "200+"
 
-// A field of ink dots that drifts, and jumps when results change: the page's one playful moment.
-function Inkfield({ pulse }: { pulse: number }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  const kick = useRef(0);
+// ---------------------------------------------------------------- the bubbles
+// Ink bubbles that roam the whole window, bounce off its edges and off each other with a springy squash and stretch, shy away
+// from the cursor, jump when you type or scroll, and pop (with a sound) when you click one. Clicking empty paper blows new ones.
+type B = { x: number; y: number; vx: number; vy: number; r: number; c: number; sq: number; sv: number; ax: number; s: number; sgv: number; dead: number };
+type Drop = { x: number; y: number; vx: number; vy: number; r: number; c: number; life: number };
+const INTERACTIVE = "a, button, input, select, textarea, label, summary, details, .cr-card, .cr-frame, .cr-viz, .hm-how, .hm-today, pre, code, .cr-top, footer";
+
+function Bubbles({ pulse }: { pulse: number }) {
+  const ref = useRef<HTMLCanvasElement>(null); const kick = useRef(0);
   useEffect(() => { kick.current = 1; }, [pulse]);
   useEffect(() => {
-    const cv = ref.current!; const g = cv.getContext("2d")!; let raf = 0; const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const dots = Array.from({ length: 46 }, (_, i) => ({ x: Math.random(), y: Math.random(), r: 3 + Math.random() * 9, c: i % 6, vx: (Math.random() - .5) * .0006, vy: (Math.random() - .5) * .0006, p: Math.random() * 6.28 }));
-    const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = r.width * d; cv.height = r.height * d; g.setTransform(d, 0, 0, d, 0, 0); };
-    size(); addEventListener("resize", size);
-    const draw = (t: number) => { const r = cv.getBoundingClientRect(), cs = getComputedStyle(document.documentElement), ink = [1, 2, 3, 4, 5, 6].map((i) => cs.getPropertyValue(`--c${i}`).trim());
-      g.clearRect(0, 0, r.width, r.height); const k = kick.current; kick.current *= 0.94;
-      for (const d of dots) { if (!reduced) { d.x += d.vx + Math.sin(t / 1800 + d.p) * .0002; d.y += d.vy + Math.cos(t / 2100 + d.p) * .0002; if (d.x < 0 || d.x > 1) d.vx *= -1; if (d.y < 0 || d.y > 1) d.vy *= -1; }
-        g.globalAlpha = .55; g.fillStyle = ink[d.c]; g.beginPath(); g.arc(d.x * r.width, d.y * r.height - k * 14 * Math.sin(d.p + t / 90), d.r * (1 + k * .6), 0, 7); g.fill(); }
-      if (!reduced) raf = requestAnimationFrame(draw); };
-    raf = requestAnimationFrame(draw); return () => { cancelAnimationFrame(raf); removeEventListener("resize", size); };
+    const cv = ref.current!, g = cv.getContext("2d")!; let raf = 0, W = 0, H = 0, last = performance.now(), lastY = scrollY;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const make = (x: number, y: number, r = 5 + Math.random() * 16, burst = 0): B => { const a = Math.random() * 6.28, sp = 40 + Math.random() * 70 + burst;
+      return { x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r, c: Math.floor(Math.random() * 6), sq: 0, sv: 0, ax: 0, s: reduced ? 1 : 0, sgv: 0, dead: 0 }; };
+    const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); };
+    size();
+    const n = Math.round(Math.min(34, Math.max(14, (W * H) / 42000)));
+    const bs: B[] = Array.from({ length: n }, () => make(Math.random() * W, Math.random() * H));
+    const drops: Drop[] = []; const mouse = { x: -1e4, y: -1e4 };
+    const ink = () => { const cs = getComputedStyle(document.documentElement); return [1, 2, 3, 4, 5, 6].map((i) => cs.getPropertyValue(`--c${i}`).trim() || "#888"); };
+    let inks = ink(); const mo = new MutationObserver(() => { inks = ink(); }); mo.observe(document.documentElement, { attributes: true });
+    const squash = (b: B, nx: number, ny: number, speed: number) => { b.ax = Math.atan2(ny, nx); b.sv += Math.min(0.9, speed / 260); };
+    const pop = (b: B) => { b.dead = 1; sound.pop(b.c + 1);
+      for (let k = 0; k < 9; k++) { const a = (k / 9) * 6.28 + Math.random() * .3, sp = 120 + Math.random() * 160; drops.push({ x: b.x, y: b.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 1.5 + Math.random() * b.r * .18, c: b.c, life: 1 }); }
+      setTimeout(() => { const i = bs.indexOf(b); if (i >= 0) bs[i] = make(Math.random() * W, H + 20, b.r); }, 900); };
+    const onMove = (e: PointerEvent) => { mouse.x = e.clientX; mouse.y = e.clientY; };
+    const onLeave = () => { mouse.x = mouse.y = -1e4; };
+    const onDown = (e: PointerEvent) => { if ((e.target as Element).closest?.(INTERACTIVE)) return; const x = e.clientX, y = e.clientY;
+      const hit = bs.find((b) => !b.dead && Math.hypot(b.x - x, b.y - y) < b.r + 8);
+      if (hit) { pop(hit); return; }
+      if (bs.length < 60) { for (let k = 0; k < 3; k++) bs.push(make(x, y, 5 + Math.random() * 10, 120)); sound.tick(); } };
+    const onScroll = () => { const dy = scrollY - lastY; lastY = scrollY; for (const b of bs) { b.vy -= dy * 2.2; } };
+    addEventListener("resize", size); addEventListener("pointermove", onMove, { passive: true }); document.addEventListener("pointerleave", onLeave);
+    addEventListener("pointerdown", onDown); addEventListener("scroll", onScroll, { passive: true });
+    const MAX = 420;
+    const step = (dt: number) => {
+      const k = kick.current; kick.current *= 0.9;
+      for (const b of bs) { if (b.dead) continue;
+        // a soft spring away from the cursor
+        const dx = b.x - mouse.x, dy = b.y - mouse.y, dist = Math.hypot(dx, dy), reach = b.r + 90;
+        if (dist < reach && dist > 0.1) { const f = (reach - dist) * 9; b.vx += (dx / dist) * f * dt; b.vy += (dy / dist) * f * dt; if (dist < b.r + 20) squash(b, dx / dist, dy / dist, 40); }
+        if (k > 0.3) { b.vy -= 260 * k * dt * (0.5 + Math.random()); }
+        // keep everyone gently moving: a floor on speed, a ceiling too
+        const sp = Math.hypot(b.vx, b.vy); if (sp < 30) { b.vx *= 1.02; b.vy *= 1.02; if (sp < 1) { b.vx += (Math.random() - .5) * 20; } } if (sp > MAX) { b.vx *= MAX / sp; b.vy *= MAX / sp; }
+        b.vx *= 0.997; b.vy *= 0.997;
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        // the window's edges: bounce, squash
+        if (b.x < b.r) { b.x = b.r; squash(b, 1, 0, Math.abs(b.vx)); b.vx = Math.abs(b.vx) * 0.92; }
+        if (b.x > W - b.r) { b.x = W - b.r; squash(b, -1, 0, Math.abs(b.vx)); b.vx = -Math.abs(b.vx) * 0.92; }
+        if (b.y < b.r) { b.y = b.r; squash(b, 0, 1, Math.abs(b.vy)); b.vy = Math.abs(b.vy) * 0.92; }
+        if (b.y > H - b.r) { b.y = H - b.r; squash(b, 0, -1, Math.abs(b.vy)); b.vy = -Math.abs(b.vy) * 0.92; }
+        // springs: the squash wobbles back, and a newborn bubble overshoots to its size
+        b.sv += (-170 * b.sq - 9 * b.sv) * dt; b.sq += b.sv * dt; b.sq = Math.max(-0.45, Math.min(0.45, b.sq));
+        b.sgv += (190 * (1 - b.s) - 11 * b.sgv) * dt; b.s += b.sgv * dt; }
+      // bubbles meet: push apart and bounce
+      for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) { const a = bs[i], c = bs[j]; if (a.dead || c.dead) continue;
+        const dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy), min = a.r + c.r; if (d >= min || d < 0.01) continue;
+        const nx = dx / d, ny = dy / d, over = (min - d) / 2; a.x -= nx * over; a.y -= ny * over; c.x += nx * over; c.y += ny * over;
+        const rel = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny; if (rel < 0) { const ma = a.r * a.r, mc = c.r * c.r, imp = (-1.9 * rel) / (1 / ma + 1 / mc);
+          a.vx -= (imp / ma) * nx; a.vy -= (imp / ma) * ny; c.vx += (imp / mc) * nx; c.vy += (imp / mc) * ny; squash(a, -nx, -ny, -rel * .6); squash(c, nx, ny, -rel * .6); } }
+      for (const d of drops) { d.vy += 500 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.life -= dt * 1.6; }
+      for (let i = drops.length - 1; i >= 0; i--) if (drops[i].life <= 0) drops.splice(i, 1);
+    };
+    const draw = () => { g.clearRect(0, 0, W, H);
+      for (const b of bs) { if (b.dead) continue; const r = b.r * Math.max(0, b.s);
+        g.save(); g.translate(b.x, b.y); g.rotate(b.ax); g.scale(1 - b.sq, 1 + b.sq * .8); g.rotate(-b.ax);
+        g.globalAlpha = .5; g.fillStyle = inks[b.c]; g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.fill();
+        // a cartoon shine, top left
+        g.globalAlpha = .55; g.fillStyle = "#fff"; g.beginPath(); g.ellipse(-r * .38, -r * .4, r * .22, r * .13, -0.7, 0, 6.2832); g.fill();
+        g.restore(); }
+      for (const d of drops) { g.globalAlpha = Math.max(0, d.life) * .7; g.fillStyle = inks[d.c]; g.beginPath(); g.arc(d.x, d.y, d.r, 0, 6.2832); g.fill(); }
+      g.globalAlpha = 1; };
+    const loop = (t: number) => { const dt = Math.min(0.033, (t - last) / 1000); last = t; step(dt); draw(); raf = requestAnimationFrame(loop); };
+    if (reduced) draw(); else raf = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(raf); mo.disconnect(); removeEventListener("resize", size); removeEventListener("pointermove", onMove); document.removeEventListener("pointerleave", onLeave); removeEventListener("pointerdown", onDown); removeEventListener("scroll", onScroll); };
   }, []);
-  return <canvas ref={ref} aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", zIndex: -1, opacity: .5 }} />;
+  return <canvas ref={ref} className="hm-bubbles" aria-hidden="true" />;
 }
 
+// ---------------------------------------------------------------- real world data for today
+function DataToday() {
+  const [t, setT] = useState<Today | null>(null);
+  useEffect(() => { let dead = false; today().then((x) => { if (!dead) setT(x); }); return () => { dead = true; }; }, []);
+  return (
+    <section className="wrap hm-today" aria-labelledby="hm-today-h">
+      <div className="hm-today-head">
+        <h2 className="sec" id="hm-today-h">Real world data for today</h2>
+        <p>Every day this page fetches fresh public data, works out what shape it has, and picks the chart that fits it best.</p>
+      </div>
+      {t ? <div className="hm-today-grid">
+        <ChartFrame meta={t.meta} data={t.data} eager />
+        <ol className="hm-pipe" aria-label="How today's chart was picked">
+          <li><span className="hm-live" data-live={t.live}>{t.live ? `Today · ${t.date}` : "Saved copy"}</span></li>
+          <li><b>Fetched</b><span>{t.meta.source.publisher}{t.rows ? `, ${t.rows} ${t.rows === 1 ? "row" : "rows"}` : ""}</span></li>
+          <li><b>Saw its shape</b><span>{t.why.split(":")[0]}</span></li>
+          <li><b>Picked</b><span>{t.meta.name}</span></li>
+          {t.note && <li className="hm-pipe-note">{t.note}</li>}
+          <li><Link className="cr-chip" to={`/charts/${t.meta.id}`}>About the {t.meta.name.toLowerCase()} →</Link></li>
+        </ol>
+      </div> : <div className="hm-today-wait" aria-busy="true">Fetching today's data…</div>}
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- how to use
+const SETUPS = [
+  { id: "cli", label: "CLI", code: "npx chartreuse add bar-race" },
+  { id: "mcp", label: "MCP", code: '{ "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] } } }' },
+  { id: "skill", label: "Agent skill", code: "npx skills add n3n-labs/chartreuse" },
+];
+function Copy({ text }: { text: string }) {
+  const [done, setDone] = useState(false);
+  return <button type="button" className="cr-chip hm-copy" onClick={() => { navigator.clipboard?.writeText(text).then(() => { setDone(true); sound.chime(); setTimeout(() => setDone(false), 1400); }, () => {}); }}>{done ? "Copied" : "Copy"}</button>;
+}
+function HowTo({ onTry }: { onTry: () => void }) {
+  const [tab, setTab] = useState(SETUPS[0].id); const s = SETUPS.find((x) => x.id === tab)!;
+  return (
+    <section className="wrap hm-how" aria-labelledby="hm-how-h">
+      <h2 className="sec" id="hm-how-h">How to use</h2>
+      <ol className="hm-steps">
+        <li><b>Say what data you have</b><p>Type it in your own words, or tap one of the examples. You get charts that fit that kind of data, each drawn with real public data.</p><button type="button" className="cr-chip" onClick={onTry}>Try the search ↑</button></li>
+        <li><b>Make it yours</b><p>Open a chart in the Studio to paste your own rows, change the look and the sound, and export a PNG, GIF or MP4.</p><Link className="cr-chip" to="/studio">Open the Studio</Link></li>
+        <li><b>Put it in your project</b><p>Install the chart as source with the CLI, or give your AI agent the MCP server or the skill so it picks and installs charts itself.</p>
+          <div className="hm-tabs" role="tablist" aria-label="Install">{SETUPS.map((x) => <button key={x.id} type="button" role="tab" aria-selected={x.id === tab} className="cr-chip" aria-pressed={x.id === tab} onClick={() => setTab(x.id)}>{x.label}</button>)}</div>
+          <div className="hm-code" role="tabpanel"><pre><code>{s.code}</code></pre><Copy text={s.code} /></div>
+          <a href="/docs/">Read the docs</a></li>
+      </ol>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- the page
 export function Home() {
   const [params, setParams] = useSearchParams(); const [q, setQ] = useState(params.get("q") || "");
   const [ph, setPh] = useState(""); const input = useRef<HTMLInputElement>(null);
   const hits = useMemo(() => search(q, CHARTS).slice(0, 9), [q]);
-  const counts = useMemo(() => Object.fromEntries(FAMILIES.map((f) => [f.id, CHARTS.filter((c) => c.family === f.id).length])), []);
-  const featured = useMemo(() => [...CHARTS].sort(() => Math.random() - .5).slice(0, 6), []);
+  // three to try: different kinds of data each time
+  const featured = useMemo(() => { const seen = new Set<string>(); return [...CHARTS].sort(() => Math.random() - .5).filter((m) => !seen.has(m.family) && seen.add(m.family)).slice(0, 3); }, []);
   useEffect(() => { const t = setTimeout(() => setParams(q ? { q } : {}, { replace: true }), 300); return () => clearTimeout(t); }, [q]);
   useEffect(() => { if (hits.length) sound.pop(hits.length); }, [hits.map((h) => h.meta.id).join()]);
   useEffect(() => trackSearch(q, hits), [q]); // search.performed once typing pauses
   // typewriter placeholder, cycling the examples
-  useEffect(() => { let i = 0, j = 0, dir = 1, t: number; const step = () => { const s = EXAMPLES[i]; j += dir; setPh(s.slice(0, j));
-      if (j === s.length) { dir = -1; t = window.setTimeout(step, 1600); return; } if (j === 0) { dir = 1; i = (i + 1) % EXAMPLES.length; } t = window.setTimeout(step, dir > 0 ? 55 : 22); };
+  useEffect(() => { let i = 0, j = 0, dir = 1, t: number; const step = () => { const s = TYPED[i]; j += dir; setPh(s.slice(0, j));
+      if (j === s.length) { dir = -1; t = window.setTimeout(step, 1600); return; } if (j === 0) { dir = 1; i = (i + 1) % TYPED.length; } t = window.setTimeout(step, dir > 0 ? 55 : 22); };
     t = window.setTimeout(step, 600); return () => clearTimeout(t); }, []);
+  const active = PRESETS.find((p) => p.q === q);
+  const toSearch = () => { input.current?.focus(); scrollTo({ top: 0, behavior: "smooth" }); };
   return (
-    <main>
-      <section className="hero wrap" style={{ position: "relative" }}>
-        <Inkfield pulse={hits.length + q.length} />
+    <main className="hm">
+      <Bubbles pulse={hits.length + q.length} />
+      <section className="hero wrap">
         <h1>Chart<span>reuse</span></h1>
-        <p>{CHARTS.length} chart types with motion and sound, from bar charts to fantasy maps. Say what you want to show, or what data you have.</p>
+        <p className="hm-sub"><b className="hm-count">{ROUND} charts</b> with motion and sound, from bar charts to fantasy maps. Tell us what data you have and get the chart that fits it.</p>
         <div className="search">
           <svg className="glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input ref={input} autoFocus value={q} onChange={(e) => { setQ(e.target.value); sound.tick(); }} placeholder={ph || "Describe your data"} aria-label="Describe what you want to show, or the data you have" />
           {q && <span className="count">{hits.length ? `${hits.length} ideas` : "no match yet"}</span>}
         </div>
-        <div className="examples">{EXAMPLES.slice(0, 6).map((e) => <button key={e} type="button" className="cr-chip" onClick={() => { setQ(e); sound.chime(); input.current?.focus(); }}>{e}</button>)}</div>
+        <p className="hm-presets-h">Or start from data like yours</p>
+        <div className="hm-presets">{PRESETS.map((p) => <button key={p.label} type="button" className="hm-preset" aria-pressed={active === p} onClick={() => { setQ(active === p ? "" : p.q); sound.chime(); }}><b>{p.label}</b><span>{p.kind}</span></button>)}</div>
       </section>
       <section className="wrap">
         {q ? (hits.length ? <div className="results" key={hits.map((h) => h.meta.id).join()}>{hits.map((h, i) => (
             <div key={h.meta.id} style={{ animationDelay: `${i * 60}ms`, display: "grid", gap: 6 }}>{h.why && <span style={{ font: "500 12px var(--ui-mono)", color: "var(--brand)" }}>{h.why}</span>}<ChartFrame meta={h.meta} compact /></div>))}</div>
           : <p style={{ textAlign: "center", color: "var(--muted)", padding: "24px 0 48px" }}>Nothing yet for that. Try "over time", "share of a total", "a map", or <Link to="/charts">browse all {CHARTS.length}</Link>.</p>)
         : <>
-            <h2 className="sec">What data do you have?</h2>
-            <div className="families">{FAMILIES.map((f) => <Link key={f.id} to={`/charts?type=${f.id}`} className="fam" onMouseEnter={() => sound.pop(f.id.length)}><b>{f.name}</b><span>{f.blurb}</span><em>{counts[f.id] || 0} charts</em></Link>)}</div>
-            <h2 className="sec">A few to try</h2>
-            <div className="results">{featured.map((m, i) => <div key={m.id} style={{ animationDelay: `${i * 60}ms` }}><ChartFrame meta={m} compact /></div>)}</div>
+            <div className="hm-row-h"><h2 className="sec">A few to try</h2><Link to="/charts">See all {CHARTS.length} →</Link></div>
+            <div className="results hm-three">{featured.map((m, i) => <div key={m.id} style={{ animationDelay: `${i * 60}ms` }}><ChartFrame meta={m} compact /></div>)}</div>
           </>}
       </section>
+      <DataToday />
+      <HowTo onTry={toSearch} />
     </main>
   );
 }

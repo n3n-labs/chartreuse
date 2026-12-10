@@ -44,6 +44,19 @@ function Top() {
   );
 }
 
+// The site footer: what it is, then the usual links (product, learn, for agents, project), then the small print.
+function Foot() {
+  return (
+    <footer className="cr-foot"><div className="wrap cr-foot-in">
+      <div className="cr-foot-brand"><Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link><p>{CHARTS.length} chart types with motion and sound, for people and AI agents. Every example uses real public data with its source.</p></div>
+      <nav aria-label="Product"><h3>Product</h3><ul><li><Link to="/">Search</Link></li><li><Link to="/charts">All {CHARTS.length} charts</Link></li><li><Link to="/studio">Studio</Link></li><li><a href="/compare/">Compare</a></li></ul></nav>
+      <nav aria-label="Learn"><h3>Learn</h3><ul><li><a href="/docs/">Docs</a></li><li><a href="/docs/start/quickstart/">Quickstart</a></li><li><a href="/guides/animated-charts-for-video/">Animated charts for video</a></li></ul></nav>
+      <nav aria-label="For agents"><h3>For agents</h3><ul><li><a href="/llms.txt">llms.txt</a></li><li><a href="/catalog.json">catalog.json</a></li><li><a href="/docs/agents/">MCP and skill</a></li></ul></nav>
+      <nav aria-label="Project"><h3>Project</h3><ul><li><a href="https://github.com/n3n-labs/chartreuse" rel="noopener">GitHub</a></li><li><a href="https://github.com/n3n-labs/chartreuse/blob/main/LICENSE" rel="noopener">MIT licence</a></li><li><Link to="/privacy">Privacy</Link></li></ul></nav>
+    </div><div className="wrap cr-foot-base"><span>© {new Date().getFullYear()} Chartreuse · free and open source, MIT</span><span>Colours: Iroshizuku inks · data: Our World in Data, USGS, World Bank and more</span></div></footer>
+  );
+}
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
@@ -67,7 +80,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="*" element={<main className="wrap page-h"><NoIndex /><h1>Page not found</h1><p><Link to="/charts">See all charts</Link></p></main>} />
       </Routes>
       </Suspense>
-      {!location.pathname.startsWith("/embed/") && <footer className="foot wrap">Chartreuse · charts with motion and sound, for people and agents · colours: Iroshizuku inks · every example uses real public data with its source · <a href="/guides/animated-charts-for-video/">Animated charts for video</a> · <a href="/compare/">Compare</a> · <a href="/docs/">Docs</a> · <a href="/llms.txt">llms.txt</a> · <a href="/catalog.json">catalog.json</a> · <a href="/privacy">Privacy</a></footer>}
+      {!location.pathname.startsWith("/embed/") && <Foot />}
     </BrowserRouter>
   </StrictMode>,
 );
