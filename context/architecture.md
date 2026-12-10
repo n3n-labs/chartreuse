@@ -45,7 +45,7 @@ flowchart LR
 | `content/` | private content log, decisions, numbers, quotes, angles (skill `content-log`) |
 | `posthog/dashboards.json` | PostHog dashboards as code |
 
-`docs/` and `content/` are private: `export-oss.mjs` leaves them out of the public copy.
+`docs/`, `content/` and `context/` are private: `export-oss.mjs` leaves them out of the public copy.
 
 ## Data
 

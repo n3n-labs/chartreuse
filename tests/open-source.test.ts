@@ -8,7 +8,7 @@ import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const tracked = execFileSync("git", ["ls-files"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
-const exported = tracked.filter((f) => !/^(docs\/|content\/|qa\/pages)/.test(f)); // what scripts/export-oss.mjs copies
+const exported = tracked.filter((f) => !/^(docs\/|content\/|context\/|qa\/pages)/.test(f)); // what scripts/export-oss.mjs copies
 
 test("the public .mcp.json runs the published package, not the dev server", async () => {
   const { PUBLIC_OVERRIDES } = await import("../scripts/export-oss.mjs");

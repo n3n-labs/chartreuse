@@ -16,7 +16,7 @@ Lessons and gotchas worth keeping. Chart-drawing gotchas live in `.claude/skills
 - **Set `CHARTREUSE_TELEMETRY=0`** for local runs so they stay out of the stats.
 - **The registry index bakes absolute addresses.** A build made with a dev address breaks every install; CI and `deploy.yml` grep `dist` for `127.0.0.1:5274`. Use `CHARTREUSE_URL` / `CHARTREUSE_SITE` only for a local test.
 - **`public/r/` is generated.** The first deploy shipped 72 stale items from charts that had changed tier; rebuild it rather than editing it.
-- **`docs/` and `content/` never go public.** `export-oss.mjs` skips them; keep private strategy there, not in code comments.
+- **`docs/`, `content/` and `context/` never go public.** `export-oss.mjs` skips them; keep private strategy there, not in code comments.
 
 ## What real use showed
 

@@ -1,4 +1,4 @@
-// Make the public open-source copy: every tracked file except private notes (docs/, content/: launch content and decisions stay private).
+// Make the public open-source copy: every tracked file except private notes (docs/, content/, context/: launch content and decisions stay private).
 // Every chart is free and MIT (all open source since 2026-12-07), so all of them go out.
 //   node scripts/export-oss.mjs ../chartreuse-oss      (then commit and push that folder to the public repo)
 // This private repo stays the one source of truth; the public repo is regenerated from it on each release.
@@ -12,7 +12,7 @@ import { dirname, join, resolve } from "node:path";
 export const PUBLIC_OVERRIDES = {
   ".mcp.json": JSON.stringify({ mcpServers: { chartreuse: { command: "npx", args: ["-y", "chartreuse", "mcp"] } } }, null, 2) + "\n",
 };
-export const skip = (f) => /^(docs\/|content\/|qa\/pages)/.test(f);
+export const skip = (f) => /^(docs\/|content\/|context\/|qa\/pages)/.test(f);
 
 function main() {
   const out = resolve(process.argv[2] || "../chartreuse-oss");
@@ -22,6 +22,6 @@ function main() {
     if (skip(f)) continue; mkdirSync(dirname(join(out, f)), { recursive: true });
     if (f in PUBLIC_OVERRIDES) writeFileSync(join(out, f), PUBLIC_OVERRIDES[f]); else copyFileSync(f, join(out, f)); n++;
   }
-  console.log(`exported ${n} files to ${out}; left out docs/ and content/. Next: cd ${out} && npm i && npm run catalog && npm test`);
+  console.log(`exported ${n} files to ${out}; left out docs/, content/ and context/. Next: cd ${out} && npm i && npm run catalog && npm test`);
 }
 if (import.meta.url === `file://${process.argv[1]}`) main();

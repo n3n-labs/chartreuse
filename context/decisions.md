@@ -4,6 +4,7 @@ Newest first. Quotes are Neha's words. Fuller logs: `content/decisions.md` (prod
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-10 | Production deploy, npm publish and making `n3n-labs/chartreuse` public are pre-approved for launch day, only after Neha approves the home page. Public posts under her name still need her OK each time. | She wants launch day hands-off; the home page stays her one gate. |
 | 2026-12-09 | Public repos live in the GitHub org `n3n-labs`; Chartreuse's public copy is `n3n-labs/chartreuse`. | "Public repo should be in N3N labs going forward." |
 | 2026-12-08 | Launch stays Show HN on Tue 2026-12-15; 12-22 only if the home page or the production redeploy isn't done by Sun 12-13. | "Aim for 15." |
 | 2026-12-08 | The public repo and first npm publish wait until the website is set up. | She wants the site right first. |

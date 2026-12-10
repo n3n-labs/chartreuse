@@ -104,4 +104,4 @@ flowchart LR
   D --> F[directory listings, docs/listings.md]
 ```
 
-Each step is public or irreversible, so each waits for Neha's go.
+Production deploy, the public repo and npm publish are pre-approved for launch day, but only after Neha approves the home page (2026-12-10); until then none of them runs. Public posts and listings under her name still need her OK each time.
