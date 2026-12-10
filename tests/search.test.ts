@@ -18,6 +18,12 @@ const CASES: [string, string[]][] = [
   ["what share each group makes up", ["share-or-count", "stacked-100", "waffle", "unit-dots", "icon-array"]],
   ["how people flow through a funnel", ["funnel", "sankey", "flow-bars", "particle-flow", "plumbing"]],
   ["a fantasy map of my data", ["kingdom-map", "archipelago"]],
+  // agent data (Neha 2026-12-10): plans, runs, token budgets, event logs and embeddings
+  ["the critical path of my orchestrator's task dependencies", ["task-graph"]],
+  ["tokens in the context window per call, with compaction", ["context-budget"]],
+  ["compare 200 agent trajectories side by side", ["run-strips"]],
+  ["a process map of hand-offs from an event log", ["signal-flow"]],
+  ["topic clusters from embeddings", ["cluster-map"]],
 ];
 for (const [q, want] of CASES) test(q, () => { const got = top(q); assert.ok(got.some((id) => want.includes(id)), `top 3 ${JSON.stringify(got)} has none of ${JSON.stringify(want)}`); });
 

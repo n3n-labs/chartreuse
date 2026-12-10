@@ -2,6 +2,12 @@
 
 Newest first. Backfilled on 2026-12-02 from the build sessions of 2026-11-30 to 2026-12-02, and on 2026-12-05 for 2–3 December from commits and dated quotes (skill: content-log). 4 December: no Chartreuse work.
 
+## 2026-12-10 · Five charts for agent runs, and an impulse along a thread
+What happened: Neha liked the agent network chart and asked for more. Five new charts, each defined by its data type so any data of that shape fits, with AI agents as the example: a task graph (a dependency graph whose critical path is lit as a glowing thread, with orbs running down it as tasks finish), run strips (one thin row per run, one cell per step), a context-window budget (what fills the prompt call by call, against the limit), a cluster map (labelled hulls round an embedding) and a signal flow (a process map drawn as thin threads with glowing orbs flowing as often as each hand-off happened, the look Neha asked for). Three use every published ChatDev run (57 runs, Apache-2.0); the task graph and cluster map use labelled sample data, because no public dataset publishes agent plans with durations or request embeddings.
+Findings: ChatDev runs whose tests never passed took 25 steps on average, against 16 for runs that passed; two in five of one run's 148,123 tokens were the app's own code, sent again with every GPT-4 call; review and fix passed work back and forth 451 times, 45% of all 1,010 hand-offs.
+Numbers: 202 to 207 charts · grade ✗ 0 △ 0 on all five · `npm test` 122/122.
+Angles: "Half the tokens an agent spends can be the same code, sent again." / "Agents loop. Here is the loop, glowing."
+
 ## 2026-12-09 · Exported charts lost their colour key
 What happened: a grouped-bars PNG or video had three colours and nothing saying which was solar, wind or hydro. Three charts (grouped bars, stacked bars, the exoplanet filter scatter) kept their only colour key in the toggle chips under the drawing, and every export leaves controls out: the PNG button copies just the drawing, and `chartreuse render` hides the controls. The key is now drawn inside the chart too (a new `seriesKey` in kit: wraps on phones, dims a series you switch off, and the Studio's Legend toggle still hides it). A test fails any chart that colours its chips without a key in the drawing.
 Numbers: 3 charts fixed of 202 swept (a browser pass over every chart page) · grade ✗ 0 on all three · `npm test` 111/111.
