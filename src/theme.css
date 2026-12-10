@@ -301,3 +301,4 @@ footer.cr-foot { border-top: 1px solid var(--line); background: color-mix(in okl
 .hm-pipe li:first-child { justify-items: start; } .hm-pipe .cr-chip { text-decoration: none; justify-self: start; } .hm-pipe-note { color: var(--muted); font-size: 13px; }
 @media (max-width: 900px) { .hm-today-grid { grid-template-columns: 1fr; } .hm-pipe { position: static; order: -1; } }
 .hm-guess { text-align: center; color: var(--muted); margin: 8px 0 0; }
+.hm-bubbles-top { z-index: 9; opacity: .85; }
