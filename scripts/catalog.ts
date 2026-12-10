@@ -6,7 +6,11 @@
 //   public/charts/<id>.json  the manifest; public/charts/<id>.data.json its example data
 //   public/schema/v1/meta.json  JSON Schema for meta.json
 // Exit 1 with every problem listed when a chart breaks the contract.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync as writeRaw, renameSync, mkdirSync, readdirSync, existsSync, statSync } from "node:fs";
+
+// Write to a temp name, then rename: a reader (a test, the dev server) running while the catalogue rebuilds sees the old
+// file or the new one, never a half-written one ("Unexpected end of JSON input", gate 2026-12-09).
+const writeFileSync = (path: string, text: string) => { const tmp = `${path}.${process.pid}.tmp`; writeRaw(tmp, text); renameSync(tmp, path); };
 import { join } from "node:path";
 import { FAMILIES as FAMS, INTERACTIVE as IK } from "../src/lib/types.ts";
 const INTERACTIVE: readonly string[] = IK;

@@ -10,6 +10,19 @@ const ROOT = new URL("..", import.meta.url).pathname;
 const tracked = execFileSync("git", ["ls-files"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
 const exported = tracked.filter((f) => !/^(docs\/|content\/|qa\/pages)/.test(f)); // what scripts/export-oss.mjs copies
 
+test("the public .mcp.json runs the published package, not the dev server", async () => {
+  const { PUBLIC_OVERRIDES } = await import("../scripts/export-oss.mjs");
+  const cfg = JSON.parse(PUBLIC_OVERRIDES[".mcp.json"]).mcpServers.chartreuse;
+  assert.deepEqual([cfg.command, ...cfg.args], ["npx", "-y", "chartreuse", "mcp"]);
+});
+
+test("listing files state the real chart count", () => {
+  const n = tracked.filter((f) => /^src\/charts\/[^/]+\/[^/]+\/meta\.json$/.test(f)).length;
+  const wrong = ["package.json", "context7.json", ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "server.json", "skill/chartreuse/SKILL.md", "README.md"]
+    .filter((f) => tracked.includes(f)).flatMap((f) => [...readFileSync(join(ROOT, f), "utf8").matchAll(/(\d+) chart types/g)].filter((m) => +m[1] !== n).map((m) => `${f}: "${m[0]}"`));
+  assert.deepEqual(wrong, [], `there are ${n} charts`);
+});
+
 test("every chart is free", () => {
   const metas = tracked.filter((f) => /^src\/charts\/[^/]+\/[^/]+\/meta\.json$/.test(f));
   assert.ok(metas.length >= 200, `${metas.length} charts`);
