@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num as numFmt, fillRow, keyLayout, seriesKey } from "../../../lib/kit";
+import { bind, dur, num as numFmt, fillRow, keyLayout, seriesKey, clip } from "../../../lib/kit";
 
 type Row = { country: string } & Record<string, number>;
 type Key = string;
@@ -27,7 +27,7 @@ const render: ChartRender = (ctx) => {
   const grid = g.append("g");
   const flat = d.flatMap((r) => KEYS.map((k) => ({ r, k, v: val(r, k) })));
   const grp = g.selectAll("g.grp").data(d).join("g").attr("class", "grp").attr("transform", (r, i) => (narrow ? `translate(0,${8 + KH + i * RH})` : `translate(${x0(r.country)},0)`));
-  grp.append("text").attr("class", "lab").attr("x", narrow ? L : x0.bandwidth() / 2).attr("y", narrow ? 13 : base + 18).attr("text-anchor", narrow ? "start" : "middle").style("font-size", "12px").text((r) => short[r.country] ?? r.country);
+  grp.append("text").attr("class", "lab").attr("x", narrow ? L : x0.bandwidth() / 2).attr("y", narrow ? 13 : base + 18).attr("text-anchor", narrow ? "start" : "middle").style("font-size", "12px").text((r) => clip(short[r.country] ?? r.country, Math.max(4, Math.floor((narrow ? W - 60 : x0.step()) / 6.6)))).call((t) => t.filter(function () { return (this as SVGTextElement).textContent!.endsWith("…"); }).append("title").text((r) => r.country));
   const bar = grp.selectAll("rect.b").data((r) => KEYS.map((k) => ({ r, k, v: val(r, k) }))).join("rect").attr("class", "b").attr("rx", 3)
     .style("fill", (q) => ctx.ink(KEYS.indexOf(q.k)));
   const num = grp.selectAll("text.n").data((r) => KEYS.map((k) => ({ r, k, v: val(r, k) }))).join("text").attr("class", "v n").attr("text-anchor", "middle").style("font-size", narrow ? "11px" : "9px").style("fill", "var(--muted)");

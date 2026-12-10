@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor, hint, fillRow } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint, fillRow, clip } from "../../../lib/kit";
 
 type Row = { country: string; kg: number };
 
@@ -28,7 +28,7 @@ const render: ChartRender = (ctx) => {
   const bar = col.append("rect").attr("width", x.bandwidth()).attr("rx", 3).attr("y", (r) => y(r.kg)).attr("height", (r) => base - y(r.kg)).style("fill", (r) => (isF(r) ? ctx.ink(1) : ctx.rest));
   // names, angled so all 19 fit; the focus in bold and colour
   col.append("text").attr("class", "lab").attr("transform", `translate(${x.bandwidth() / 2},${base + 10}) rotate(-45)`).attr("text-anchor", "end").attr("dy", "0.35em").style("font-size", "11px")
-    .style("font-weight", (r) => (isF(r) ? 700 : 400)).style("fill", (r) => (isF(r) ? ctx.ink(1) : null)).text((r) => SHORT[r.country] ?? r.country);
+    .style("font-weight", (r) => (isF(r) ? 700 : 400)).style("fill", (r) => (isF(r) ? ctx.ink(1) : null)).text((r) => clip(SHORT[r.country] ?? r.country, 12)).call((t) => t.filter(function () { return (this as SVGTextElement).textContent!.endsWith("…"); }).append("title").text((r) => r.country));
   col.filter(isF).append("text").attr("class", "v").attr("x", x.bandwidth() / 2).attr("y", (r) => y(r.kg) - 6).attr("text-anchor", "middle").style("font-size", "12px").style("font-weight", 700).text((r) => nf.short(r.kg));
   col.filter((r) => r === d[0]).append("text").attr("class", "v").attr("x", x.bandwidth() / 2).attr("y", (r) => y(r.kg) - 6).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((r) => nf.short(r.kg));
   // the annotation: a curved arrow from a note down to the one bar that matters
@@ -67,7 +67,7 @@ function phone(ctx: Parameters<ChartRender>[0], d: Row[]) {
   if (axisName) g.append("text").attr("class", "lab").attr("x", 2).attr("y", 13).style("font-size", "11px").style("fill", "var(--muted)").text(axisName.length > 46 ? axisName.slice(0, 45) + "…" : axisName);
   const row = g.selectAll("g.r").data(d).join("g").attr("class", "r").attr("transform", (_r, i) => `translate(0,${top + i * RH})`);
   row.append("rect").attr("width", W).attr("height", RH).style("fill", "transparent");
-  row.append("text").attr("class", "lab").attr("x", L - 6).attr("y", RH / 2 + 4).attr("text-anchor", "end").style("font-size", "11px").style("font-weight", (r) => (isF(r) ? 700 : 400)).style("fill", (r) => (isF(r) ? ctx.ink(1) : null)).text((r) => SHORT[r.country] ?? r.country);
+  row.append("text").attr("class", "lab").attr("x", L - 6).attr("y", RH / 2 + 4).attr("text-anchor", "end").style("font-size", "11px").style("font-weight", (r) => (isF(r) ? 700 : 400)).style("fill", (r) => (isF(r) ? ctx.ink(1) : null)).text((r) => clip(SHORT[r.country] ?? r.country, Math.floor((L - 10) / 5.9))).call((t) => t.filter(function () { return (this as SVGTextElement).textContent!.endsWith("…"); }).append("title").text((r) => r.country));
   const bar = row.append("rect").attr("x", L).attr("y", (RH - bh) / 2).attr("height", bh).attr("rx", 3).attr("width", (r) => Math.max(1, x(r.kg) - L)).style("fill", (r) => (isF(r) ? ctx.ink(1) : ctx.rest));
   row.append("text").attr("class", "v").attr("x", (r) => x(r.kg) + 4).attr("y", RH / 2 + 4).style("font-size", "11px").style("font-weight", (r) => (isF(r) ? 700 : 400)).style("fill", (r) => (isF(r) ? "var(--fg)" : "var(--muted)")).text((r) => nf.short(r.kg));
   const ratio = f.kg > 0 ? d[0].kg / f.kg : 0;

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint, fillRow } from "../../../lib/kit";
+import { bind, dur, num, hint, fillRow, clip } from "../../../lib/kit";
 
 type Row = { country: string; ha: number };
 type Data = { year: number; rows: Row[] };
@@ -35,7 +35,7 @@ const render: ChartRender = (ctx) => {
   const bar = row.append("rect").attr("y", 4).attr("height", RH - 8).attr("rx", 3)
     .attr("x", (r) => Math.min(x0, x(r.ha))).attr("width", (r) => Math.abs(x(r.ha) - x0)).style("fill", (r) => (r.ha > 0 ? ctx.ink(2) : ctx.ink(1)));
   // names sit on the opposite side of zero; values at the bar's end
-  row.append("text").attr("class", "lab").attr("x", (r) => (r.ha > 0 ? x0 - 8 : x0 + 8)).attr("y", RH / 2 + 4).attr("text-anchor", (r) => (r.ha > 0 ? "end" : "start")).style("font-size", "12px").text((r) => SHORT[r.country] ?? r.country);
+  row.append("text").attr("class", "lab").attr("x", (r) => (r.ha > 0 ? x0 - 8 : x0 + 8)).attr("y", RH / 2 + 4).attr("text-anchor", (r) => (r.ha > 0 ? "end" : "start")).style("font-size", "12px").text((r) => clip(SHORT[r.country] ?? r.country, Math.floor(((r.ha > 0 ? x0 : W - x0) - 12) / 6.6))).call((t) => t.filter(function () { return (this as SVGTextElement).textContent!.endsWith("…"); }).append("title").text((r) => r.country));
   const val = row.append("text").attr("class", "v").attr("y", RH / 2 + 4).style("font-size", narrow ? "11px" : "10.5px")
     .attr("x", (r) => (r.ha > 0 ? x(r.ha) + 5 : x(r.ha) - 5)).attr("text-anchor", (r) => (r.ha > 0 ? "start" : "end")).text((r) => sg(r.ha));
   // Brazil's bar is long enough to carry its value inside
