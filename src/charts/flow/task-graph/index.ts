@@ -86,29 +86,48 @@ const render: ChartRender = (ctx) => {
   f.append("feGaussianBlur").attr("stdDeviation", 3.2);
   const f2 = defs.append("filter").attr("id", `${id}-soft`).attr("x", "-20%").attr("y", "-20%").attr("width", "140%").attr("height", "140%");
   f2.append("feGaussianBlur").attr("stdDeviation", 2.2);
+  const f3 = defs.append("filter").attr("id", `${id}-neon`).attr("x", "-30%").attr("y", "-60%").attr("width", "160%").attr("height", "220%");
+  f3.append("feGaussianBlur").attr("stdDeviation", 5);
 
-  // threads: a cubic curve from the end of one pill to the start of the next
+  // colour: one ink per kind of worker ("Search agent 2" is a Search agent) when there are six kinds or fewer
+  const kindOf = (t: T) => t.group.replace(/\s*#?\d+$/, "").trim(), kinds = [...new Set(tasks.map(kindOf).filter(Boolean))];
+  const coloured = kinds.length > 0 && kinds.length <= 6, inkOf = (t: T) => (coloured && kindOf(t) ? ctx.ink(kinds.indexOf(kindOf(t))) : t.crit ? ctx.ink(0) : "var(--muted)");
+
+  // threads: thin elbows with rounded corners, from the end of one card to the start of the next
   type E = { a: T; b: T; crit: boolean; d: string; el?: SVGPathElement };
   const edges: E[] = tasks.flatMap((b) => b.after.map((a) => byId.get(a)!).map((a) => ({ a, b, crit: critEdge(a, b), d: "" })));
+  const elbow = (u1: number, v1: number, u2: number, v2: number, flip: boolean) => { // u runs along the flow, v across it
+    const P = (u: number, v: number) => (flip ? `${u},${v}` : `${v},${u}`), dv = v2 - v1, mu = (u1 + u2) / 2;
+    if (Math.abs(dv) < 1) return `M${P(u1, v1)}L${P(u2, v2)}`;
+    const r = Math.min(9, Math.abs(dv) / 2, (u2 - u1) / 2), s = Math.sign(dv);
+    return `M${P(u1, v1)}L${P(mu - r, v1)}Q${P(mu, v1)} ${P(mu, v1 + s * r)}L${P(mu, v2 - s * r)}Q${P(mu, v2)} ${P(mu + r, v2)}L${P(u2, v2)}`; };
   edges.forEach((e) => { const { a, b } = e;
-    if (wide) { const x1 = a.x + a.w / 2, x2 = b.x - b.w / 2, mx = (x1 + x2) / 2; e.d = `M${x1},${a.y}C${mx},${a.y} ${mx},${b.y} ${x2},${b.y}`; }
-    else { const y1 = a.y + pillH / 2, y2 = b.y - pillH / 2, my = (y1 + y2) / 2; e.d = `M${a.x},${y1}C${a.x},${my} ${b.x},${my} ${b.x},${y2}`; } });
-  const critInk = ctx.ink(0);
+    e.d = wide ? elbow(a.x + a.w / 2, a.y, b.x - b.w / 2, b.y, true) : elbow(a.y + pillH / 2, a.x, b.y - pillH / 2, b.x, false); });
+  const critInk = "var(--fg)";
   const threadG = g.append("g").style("pointer-events", "none");
   // the lit thread's halo under it
   threadG.selectAll("path.halo").data(edges.filter((e) => e.crit)).join("path").attr("class", "halo").attr("d", (e) => e.d).style("fill", "none").style("stroke", critInk).attr("stroke-width", 5).style("stroke-opacity", 0.35).attr("filter", `url(#${id}-soft)`);
   const thread = threadG.selectAll<SVGPathElement, E>("path.t").data(edges).join("path").attr("class", "t").attr("d", (e) => e.d).style("fill", "none")
-    .style("stroke", (e) => (e.crit ? critInk : "var(--muted)")).attr("stroke-width", (e) => (e.crit ? 1.8 : 0.9)).style("stroke-opacity", (e) => (e.crit ? 0.95 : 0.45)).attr("stroke-linecap", "round")
+    .style("stroke", (e) => (e.crit ? critInk : inkOf(e.a))).attr("stroke-width", (e) => (e.crit ? 1.6 : 1)).style("stroke-opacity", (e) => (e.crit ? 0.95 : 0.45)).attr("stroke-linecap", "round")
     .each(function (e) { e.el = this; });
+  // small bright dots where a thread meets a card
+  const ends = edges.flatMap((e) => { const L = e.el?.getTotalLength?.() ?? 0, p0 = L ? e.el!.getPointAtLength(0) : null, p1 = L ? e.el!.getPointAtLength(L) : null;
+    return p0 && p1 ? [{ e, p: p0 }, { e, p: p1 }] : []; });
+  threadG.selectAll("circle.j").data(ends).join("circle").attr("class", "j").attr("cx", (d) => d.p.x).attr("cy", (d) => d.p.y).attr("r", (d) => (d.e.crit ? 2.6 : 2))
+    .style("fill", (d) => (d.e.crit ? critInk : inkOf(d.e.a))).style("opacity", (d) => (d.e.crit ? 1 : 0.8));
 
   // pills
   const node = g.append("g").selectAll<SVGGElement, T>("g").data(tasks).join("g").attr("transform", (t) => `translate(${t.x},${t.y})`);
-  node.append("rect").attr("x", (t) => -t.w / 2).attr("y", -pillH / 2).attr("width", (t) => t.w).attr("height", pillH).attr("rx", 9).style("fill", "var(--surface)")
-    .style("stroke", (t) => (t.crit ? critInk : "var(--muted)")).attr("stroke-width", (t) => (t.crit ? 1.6 : 0.8)).style("stroke-opacity", (t) => (t.crit ? 1 : 0.55));
+  // cards: a dark face with a thin neon edge in the worker's ink and a soft glow around it; brighter on the critical path
+  node.append("rect").attr("x", (t) => -t.w / 2).attr("y", -pillH / 2).attr("width", (t) => t.w).attr("height", pillH).attr("rx", 9).style("fill", "none")
+    .style("stroke", inkOf).attr("stroke-width", 3).style("stroke-opacity", (t) => (t.crit ? 0.75 : 0.35)).attr("filter", `url(#${id}-neon)`).style("pointer-events", "none");
+  node.append("rect").attr("x", (t) => -t.w / 2).attr("y", -pillH / 2).attr("width", (t) => t.w).attr("height", pillH).attr("rx", 9)
+    .style("fill", (t) => `color-mix(in oklab, ${inkOf(t)} 9%, var(--surface))`)
+    .style("stroke", inkOf).attr("stroke-width", (t) => (t.crit ? 1.6 : 1.1)).style("stroke-opacity", (t) => (t.crit ? 1 : 0.7));
   // progress fill, clipped to the pill: full at rest; the replay fills it while the task runs
   node.append("clipPath").attr("id", (t) => `${id}-c${t.i}`).append("rect").attr("x", (t) => -t.w / 2).attr("y", -pillH / 2).attr("width", (t) => t.w).attr("height", pillH).attr("rx", 9);
   const fill = node.append("rect").attr("clip-path", (t) => `url(#${id}-c${t.i})`).attr("x", (t) => -t.w / 2).attr("y", -pillH / 2).attr("height", pillH).attr("width", (t) => t.w)
-    .style("fill", (t) => (t.crit ? critInk : ctx.rest)).style("opacity", (t) => (t.crit ? 0.2 : 0.35)).style("pointer-events", "none");
+    .style("fill", inkOf).style("opacity", 0.16).style("pointer-events", "none");
   node.filter((t) => t.w >= 52 && pillH >= 30).append("text").attr("class", "lab").attr("text-anchor", "middle").style("font-size", `${font}px`).style("font-weight", (t) => (t.crit ? 700 : 500)).style("pointer-events", "none")
     .each(function (t) { const chars = charsFor(t.w), subTxt = [hasD ? short(t.d) : "", narrow && t.w < 120 ? "" : t.group].filter(Boolean).join(" · ");
       const lines = wrap(t.label, chars, Math.max(1, maxLines - (subTxt ? 1 : 0))), tt = d3.select(this), n = lines.length + (subTxt ? 1 : 0), lh = font + 2, y0 = -((n - 1) * lh) / 2 + font * 0.36;
@@ -117,7 +136,7 @@ const render: ChartRender = (ctx) => {
 
   // the summary under the graph: the critical path's length against all the work
   const sy = H - sumH + (narrow ? 8 : 22), S = g.append("g");
-  const big = S.append("text").attr("class", "big").attr("x", padX + 2).attr("y", sy + 10).style("font-size", narrow ? "26px" : "30px").style("fill", critInk).text(hasD ? fD(end) : `${path.length}`);
+  const big = S.append("text").attr("class", "big").attr("x", padX + 2).attr("y", sy + 10).style("font-size", narrow ? "26px" : "30px").style("fill", "var(--fg)").text(hasD ? fD(end) : `${path.length}`);
   const note = S.append("text").attr("class", "lab").attr("y", sy + 4).style("font-size", narrow ? "11.5px" : "13px");
   const l1 = hasD ? `critical path: ${path.length} of ${tasks.length} ${noun} set the finish` : `${noun} on the longest chain, of ${tasks.length}`;
   const l2 = hasD ? `${fD(work)} of work in all; the rest ran alongside` : `${edges.length} links`;

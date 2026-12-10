@@ -6,7 +6,7 @@
   "summary": "Use a cluster map to show points on a 2D map grouped into labelled clusters: what sits near what, how big each group is, and where groups overlap. Takes any { points: [{ x, y, cluster, label?, size? }] }: embeddings laid out with UMAP or t-SNE (topics of requests to an AI agent, documents, support tickets), customer segments, or two measures per item with a group.",
   "title": "Building web and mobile apps was the biggest cluster: one in four requests",
   "subtitle": "Sample data: 456 requests to an AI coding agent, embedded and grouped by topic",
-  "howToRead": "Each dot is one request, placed so that similar requests sit close together, and each soft outline wraps one topic cluster with its size and share.",
+  "howToRead": "Each dot is one request, placed so that similar requests sit close together, threaded to its nearest neighbours; each tag names a topic cluster and its share, and every cluster links to the hub of all requests.",
   "useWhen": [
     "you have points with two coordinates (an embedding, a projection, two measures) and a cluster or group for each",
     "the story is which groups exist, how big they are and which sit near each other",
@@ -65,7 +65,7 @@
     "hover or tap a dot for what it is",
     "hover or tap a cluster for its size, share and examples; the rest fade"
   ],
-  "motion": "The points drift in from the middle and settle into their places, then each cluster's outline closes around its points, largest first, and its name appears. Reduced motion shows the finished map.",
+  "motion": "The points drift in from the middle and settle into their places, then the threads between neighbours light up and each cluster's link to the hub draws in, largest first, with its tag. Reduced motion shows the finished map.",
   "sound": "A soft note as each cluster closes and a chime at the end; a pop on hover. Quiet otherwise; mute it from its card.",
   "annotations": [
     {
