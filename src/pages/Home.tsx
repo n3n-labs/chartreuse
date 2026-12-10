@@ -6,19 +6,11 @@ import { sound } from "../lib/sound";
 import { ChartFrame } from "../components/ChartFrame";
 import { trackSearch } from "../lib/track";
 import { today, type Today } from "../lib/today";
+import { PRELAUNCH, REPO, ISSUE_BUG, ISSUE_CHART, TODAY_INSTALL, install } from "../lib/launch";
 
 const TYPED = ["I have weekly counts for a year", "show before and after for each country", "what share each group makes up", "something playful with physics", "a fantasy map of my data", "how big is a trillion", "how people flow through a funnel", "words people use most"];
-// Preset data in everyday words. `q` is what the search hears (the words it already knows); `kind` says what the data is.
-const PRESETS = [
-  { label: "My monthly sales", kind: "values over time", q: "monthly sales over time" },
-  { label: "Our budget split", kind: "shares of a total", q: "what share each group makes up" },
-  { label: "Where my customers live", kind: "values by place", q: "customers by country on a map" },
-  { label: "Sign-ups to purchases", kind: "movement between stages", q: "how people flow through a funnel" },
-  { label: "Test scores in a class", kind: "many values of one measure", q: "distribution of scores" },
-  { label: "Before and after", kind: "values per item", q: "show before and after for each country" },
-  { label: "What reviews say", kind: "words and text", q: "words people use most" },
-  { label: "A fantasy map", kind: "just for fun", q: "a fantasy map of my data" },
-];
+// The small example buttons under the search, as on the first home page: each one fills the search.
+const EXAMPLES = TYPED.slice(0, 6);
 const ROUND = `${Math.floor(CHARTS.length / 100) * 100}+`; // "200+"
 
 // ---------------------------------------------------------------- the bubbles
@@ -129,7 +121,7 @@ function DataToday() {
   const [t, setT] = useState<Today | null>(null);
   useEffect(() => { let dead = false; today().then((x) => { if (!dead) setT(x); }); return () => { dead = true; }; }, []);
   return (
-    <section className="wrap hm-today" aria-labelledby="hm-today-h">
+    <section className="wrap hm-today hm-sec" aria-labelledby="hm-today-h">
       <div className="hm-today-head">
         <h2 className="sec" id="hm-today-h">Real world data for today</h2>
         <p>Every day this page fetches fresh public data, works out what shape it has, and picks the chart that fits it best.</p>
@@ -143,6 +135,7 @@ function DataToday() {
           <li><b>Picked</b><span>{t.meta.name}</span></li>
           {t.note && <li className="hm-pipe-note">{t.note}</li>}
           <li><Link className="cr-chip" to={`/charts/${t.meta.id}`}>About the {t.meta.name.toLowerCase()} →</Link></li>
+          <li><span>Use it</span><Install id={t.meta.id} /></li>
         </ol>
       </div> : <div className="hm-today-wait" aria-busy="true">Fetching today's data…</div>}
     </section>
@@ -155,34 +148,76 @@ const SETUPS = [
   { id: "mcp", label: "MCP", code: '{ "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] } } }' },
   { id: "skill", label: "Agent skill", code: "npx skills add n3n-labs/chartreuse" },
 ];
-function Copy({ text }: { text: string }) {
+function Copy({ text, label = "Copy" }: { text: string; label?: string }) {
   const [done, setDone] = useState(false);
-  return <button type="button" className="cr-chip hm-copy" onClick={() => { navigator.clipboard?.writeText(text).then(() => { setDone(true); sound.chime(); setTimeout(() => setDone(false), 1400); }, () => {}); }}>{done ? "Copied" : "Copy"}</button>;
+  return <button type="button" className="cr-chip hm-copy" onClick={() => { navigator.clipboard?.writeText(text).then(() => { setDone(true); sound.chime(); setTimeout(() => setDone(false), 1400); }, () => {}); }}>{done ? "Copied" : label}</button>;
 }
+// The install command with a copy button; before launch it also points to the way that works today.
+export function Install({ id, note = true }: { id: string; note?: boolean }) {
+  return (<div className="hm-install">
+    <div className="hm-code"><pre><code><span aria-hidden="true">$ </span>{install(id)}</code></pre><Copy text={install(id)} /></div>
+    {note && PRELAUNCH && <a className="hm-pre" href={TODAY_INSTALL}>On npm at launch. Install it today from the registry →</a>}
+  </div>);
+}
+const GH = <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg>;
+export const StarLink = ({ label = "Star on GitHub" }: { label?: string }) => <a className="cr-chip hm-gh" href={REPO} rel="noopener">{GH}{label}</a>;
 function HowTo({ onTry }: { onTry: () => void }) {
   const [tab, setTab] = useState(SETUPS[0].id); const s = SETUPS.find((x) => x.id === tab)!;
   return (
-    <section className="wrap hm-how" aria-labelledby="hm-how-h">
+    <section className="wrap hm-how hm-sec" aria-labelledby="hm-how-h">
       <h2 className="sec" id="hm-how-h">How to use</h2>
+      <p className="hm-lede">From install to a GIF in four steps.</p>
       <ol className="hm-steps">
-        <li><b>Say what data you have</b><p>Type it in your own words, or tap one of the examples. You get charts that fit that kind of data, each drawn with real public data.</p><button type="button" className="cr-chip" onClick={onTry}>Try the search ↑</button></li>
-        <li><b>Make it yours</b><p>Open a chart in the Studio to paste your own rows, change the look and the sound, and export a PNG, GIF or MP4.</p><Link className="cr-chip" to="/studio">Open the Studio</Link></li>
-        <li><b>Put it in your project</b><p>Install the chart as source with the CLI, or give your AI agent the MCP server or the skill so it picks and installs charts itself.</p>
+        <li><b>Install</b><p>Add a chart to your project as source you own, or give your AI agent the MCP server or the skill so it picks and installs charts itself.</p>
           <div className="hm-tabs" role="tablist" aria-label="Install">{SETUPS.map((x) => <button key={x.id} type="button" role="tab" aria-selected={x.id === tab} className="cr-chip" aria-pressed={x.id === tab} onClick={() => setTab(x.id)}>{x.label}</button>)}</div>
           <div className="hm-code" role="tabpanel"><pre><code>{s.code}</code></pre><Copy text={s.code} /></div>
-          <a href="/docs/">Read the docs</a></li>
+          {PRELAUNCH && <a className="hm-pre" href={TODAY_INSTALL}>On npm at launch. Install from the registry today →</a>}</li>
+        <li><b>Describe your data</b><p>Say what you have in your own words, or tap an example. You get the charts that fit it, each drawn with real public data.</p><button type="button" className="cr-chip" onClick={onTry}>Try the search ↑</button></li>
+        <li><b>Make it yours</b><p>Open the chart in the Studio: paste your rows, then change the look, the type, the speed and the sound.</p><Link className="cr-chip" to="/studio">Open the Studio</Link></li>
+        <li><b>Export the GIF</b><p>Download a GIF, MP4 or PNG from the Studio, or render one from the command line.</p><div className="hm-code"><pre><code>npx chartreuse render bar-race --format gif</code></pre><Copy text="npx chartreuse render bar-race --format gif" /></div><Link className="cr-chip" to="/studio/bar-race?format=gif">Export a GIF</Link></li>
       </ol>
+      <div className="hm-cta"><StarLink /><a className="cr-chip" href={ISSUE_CHART} rel="noopener">Request a chart</a><a className="cr-chip" href={ISSUE_BUG} rel="noopener">Report an issue</a><a className="cr-chip" href="/docs/">Read the docs</a></div>
     </section>
   );
+}
+
+
+// A wheel step moves to the next or previous section. Inside a section taller than the window it scrolls normally until
+// that section's end is in view. Keyboard and touch scroll as usual (with gentle CSS snapping); off with reduced motion.
+function useSectionWheel() {
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let lockUntil = 0;
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || innerWidth < 861) return;
+      const now = performance.now();
+      if (now < lockUntil) { e.preventDefault(); lockUntil = Math.max(lockUntil, now + 180); return; }
+      if (Math.abs(e.deltaY) < 4) return;
+      for (let el = e.target as Element | null; el && el !== document.body; el = el.parentElement) { const cs = getComputedStyle(el); if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 2) return; }
+      const top = (document.querySelector(".cr-top") as HTMLElement | null)?.offsetHeight ?? 54;
+      const secs = [...document.querySelectorAll<HTMLElement>("main.hm .hm-sec, footer.cr-foot")];
+      const y = scrollY, vh = innerHeight, at = (el: HTMLElement) => el.getBoundingClientRect().top + y - top;
+      const cur = secs.reduce((k, el, i) => (at(el) <= y + 4 ? i : k), 0), el = secs[cur], end = at(el) + el.offsetHeight + top - vh;
+      let to: number | null = null;
+      if (e.deltaY > 0) { if (y >= end - 4 && cur < secs.length - 1) to = Math.min(at(secs[cur + 1]), document.documentElement.scrollHeight - vh); }
+      else if (y <= at(el) + 4 && cur > 0) { const prev = secs[cur - 1]; to = Math.max(at(prev), at(prev) + prev.offsetHeight + top - vh); }
+      else if (y > at(el) + 4 && y - at(el) < vh * 0.6) to = at(el);
+      if (to == null) return;
+      e.preventDefault(); lockUntil = now + 750; scrollTo({ top: to, behavior: "smooth" });
+    };
+    addEventListener("wheel", onWheel, { passive: false });
+    return () => removeEventListener("wheel", onWheel);
+  }, []);
 }
 
 // ---------------------------------------------------------------- the page
 export function Home() {
   const [params, setParams] = useSearchParams(); const [q, setQ] = useState(params.get("q") || "");
+  useSectionWheel();
   const [ph, setPh] = useState(""); const input = useRef<HTMLInputElement>(null);
-  const found = useMemo(() => forgivingSearch(q, CHARTS, 9), [q]), hits = found.hits;
-  // three to try: different kinds of data each time
-  const featured = useMemo(() => { const seen = new Set<string>(); return [...CHARTS].sort(() => Math.random() - .5).filter((m) => !seen.has(m.family) && seen.add(m.family)).slice(0, 3); }, []);
+  const found = useMemo(() => forgivingSearch(q, CHARTS, 6), [q]), hits = found.hits;
+  // six to try: different kinds of data each time
+  const featured = useMemo(() => { const seen = new Set<string>(); return [...CHARTS].sort(() => Math.random() - .5).filter((m) => !seen.has(m.family) && seen.add(m.family)).slice(0, 6); }, []);
   useEffect(() => { const t = setTimeout(() => setParams(q ? { q } : {}, { replace: true }), 300); return () => clearTimeout(t); }, [q]);
   useEffect(() => { if (hits.length) sound.pop(hits.length); }, [hits.map((h) => h.meta.id).join()]);
   useEffect(() => trackSearch(q, hits), [q]); // search.performed once typing pauses
@@ -190,12 +225,11 @@ export function Home() {
   useEffect(() => { let i = 0, j = 0, dir = 1, t: number; const step = () => { const s = TYPED[i]; j += dir; setPh(s.slice(0, j));
       if (j === s.length) { dir = -1; t = window.setTimeout(step, 1600); return; } if (j === 0) { dir = 1; i = (i + 1) % TYPED.length; } t = window.setTimeout(step, dir > 0 ? 55 : 22); };
     t = window.setTimeout(step, 600); return () => clearTimeout(t); }, []);
-  const active = PRESETS.find((p) => p.q === q);
-  const toSearch = () => { input.current?.focus(); scrollTo({ top: 0, behavior: "smooth" }); };
+    const toSearch = () => { input.current?.focus(); scrollTo({ top: 0, behavior: "smooth" }); };
   return (
     <main className="hm">
       <Bubbles pulse={hits.length + q.length} />
-      <section className="hero wrap">
+      <section className="hero wrap hm-sec">
         <h1>Chart<span>reuse</span></h1>
         <p className="hm-sub"><b className="hm-count">{ROUND} charts</b> with motion and sound, from bar charts to fantasy maps. Tell us what data you have and get the chart that fits it.</p>
         <div className="search">
@@ -203,16 +237,16 @@ export function Home() {
           <input ref={input} autoFocus value={q} onChange={(e) => { setQ(e.target.value); sound.tick(); }} placeholder={ph || "Describe your data"} aria-label="Describe what you want to show, or the data you have" />
           {q && <span className="count">{found.guessed ? "closest ideas" : `${hits.length} ideas`}</span>}
         </div>
-        <p className="hm-presets-h">Or start from data like yours</p>
-        <div className="hm-presets">{PRESETS.map((p) => <button key={p.label} type="button" className="hm-preset" aria-pressed={active === p} onClick={() => { setQ(active === p ? "" : p.q); sound.chime(); }}><b>{p.label}</b><span>{p.kind}</span></button>)}</div>
+        <div className="examples">{EXAMPLES.map((e) => <button key={e} type="button" className="cr-chip" aria-pressed={q === e} onClick={() => { setQ(q === e ? "" : e); sound.chime(); input.current?.focus(); }}>{e}</button>)}</div>
+        <div className="hm-hero-cta"><Install id="bar-race" /><StarLink /></div>
       </section>
-      <section className="wrap">
-        {q ? (hits.length ? <>{found.guessed && <p className="hm-guess">No exact match for “{q}”, so here are the closest charts. Try words like “over time”, “share of a total” or “by country”.</p>}<div className="results" key={hits.map((h) => h.meta.id).join()}>{hits.map((h, i) => (
-            <div key={h.meta.id} style={{ animationDelay: `${i * 60}ms`, display: "grid", gap: 6 }}>{h.why && <span style={{ font: "500 12px var(--ui-mono)", color: "var(--brand)" }}>{h.why}</span>}<ChartFrame meta={h.meta} compact /></div>))}</div></>
+      <section className="wrap hm-sec hm-try">
+        {q ? (hits.length ? <>{found.guessed && <p className="hm-guess">No exact match for “{q}”, so here are the closest charts. Try words like “over time”, “share of a total” or “by country”.</p>}<div className="results hm-grid" key={hits.map((h) => h.meta.id).join()}>{hits.map((h, i) => (
+            <div key={h.meta.id} style={{ animationDelay: `${i * 60}ms` }}><span className="hm-why" title={h.why || undefined}>{h.why || "\u00a0"}</span><ChartFrame meta={h.meta} compact /></div>))}</div></>
           : <p style={{ textAlign: "center", color: "var(--muted)", padding: "24px 0 48px" }}>Nothing yet for that. Try "over time", "share of a total", "a map", or <Link to="/charts">browse all {CHARTS.length}</Link>.</p>)
         : <>
             <div className="hm-row-h"><h2 className="sec">A few to try</h2><Link to="/charts">See all {CHARTS.length} →</Link></div>
-            <div className="results hm-three">{featured.map((m, i) => <div key={m.id} style={{ animationDelay: `${i * 60}ms` }}><ChartFrame meta={m} compact /></div>)}</div>
+            <div className="results hm-grid">{featured.map((m, i) => <div key={m.id} style={{ animationDelay: `${i * 60}ms` }}><ChartFrame meta={m} compact /></div>)}</div>
           </>}
       </section>
       <DataToday />

@@ -250,22 +250,6 @@ footer.foot { color: var(--muted); font-size: 13px; padding-block: 24px 48px; bo
 .hm-sub { font-size: 19px !important; }
 .hm-count { display: inline-block; color: var(--brand); font-weight: 800; background: color-mix(in oklab, var(--brand) 13%, transparent); border-radius: 999px; padding: 0 10px; animation: hm-boing 2.8s cubic-bezier(.3, 1.6, .5, 1) infinite; }
 @keyframes hm-boing { 0%, 70%, 100% { transform: scale(1); } 78% { transform: scale(1.12, .9); } 86% { transform: scale(.95, 1.06); } 93% { transform: scale(1.02, .99); } }
-.hm-presets-h { font: 600 12px var(--ui-mono) !important; color: var(--muted) !important; text-transform: uppercase; letter-spacing: .08em; margin-top: 6px !important; }
-.hm-presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: min(860px, 100%); }
-.hm-preset { display: grid; gap: 2px; text-align: left; padding: 12px 14px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; font: inherit;
-  transition: transform .35s cubic-bezier(.3, 1.7, .5, 1), border-color .2s, background .2s; }
-.hm-preset b { font: 700 15px/1.25 var(--ui-display); } .hm-preset span { font: 500 12px var(--ui-mono); color: var(--muted); }
-.hm-preset:hover { transform: translateY(-3px) rotate(-.6deg); border-color: var(--brand); }
-.hm-preset:active { transform: scale(.95); }
-.hm-preset[aria-pressed="true"] { background: var(--fg); color: var(--paper); border-color: var(--fg); } .hm-preset[aria-pressed="true"] span { color: color-mix(in oklab, var(--paper) 75%, transparent); }
-@media (max-width: 760px) { .hm-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.hm-row-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .hm-row-h a { font-weight: 600; }
-.hm-three { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 24px; }
-/* equal-height cards: each stretches to the row, the drawing takes the spare room (centred), controls sit on one line at the bottom */
-.hm-three > div { display: flex; min-width: 0; }
-.hm-three .cr-card { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-.hm-three .cr-card > .cr-viz { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-@media (max-width: 980px) { .hm-three { grid-template-columns: 1fr; } }
 .hm-today { padding-block: 24px 40px; }
 .hm-today-head { display: grid; gap: 4px; } .hm-today-head p { margin: 0; color: var(--fg-2); max-width: 70ch; }
 .hm-today-why { color: var(--muted); font-size: 14px; margin: 14px 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -302,3 +286,36 @@ footer.cr-foot { border-top: 1px solid var(--line); background: color-mix(in okl
 @media (max-width: 900px) { .hm-today-grid { grid-template-columns: 1fr; } .hm-pipe { position: static; order: -1; } }
 .hm-guess { text-align: center; color: var(--muted); margin: 8px 0 0; }
 .hm-bubbles-top { z-index: 9; opacity: .85; }
+
+/* Home grids (results and "A few to try"): 2 columns, rows of equal height, the reason line in a fixed slot above each card. */
+.hm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; align-items: stretch; gap: 24px; }
+.hm-grid > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.hm-why { font: 500 12px/18px var(--ui-mono); height: 18px; color: var(--brand); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hm-grid .cr-card { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.hm-grid .cr-card > .cr-viz { flex: 1; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+@media (max-width: 860px) { .hm-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; } }
+.hm .examples .cr-chip { backdrop-filter: blur(2px); }
+.hm-row-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .hm-row-h a { font-weight: 600; }
+
+/* Home sections: each block reads as its own section, and a scroll moves to the next one (snapping; free scrolling inside tall ones). */
+html:has(main.hm) { scroll-snap-type: y proximity; scroll-padding-top: 54px; }
+@media (prefers-reduced-motion: no-preference) { html:has(main.hm) { scroll-behavior: smooth; } }
+.hm .hm-sec { scroll-snap-align: start; padding-block: 88px; }
+.hm .hm-sec + .hm-sec { border-top: 1px solid var(--line); }
+.hm .hero.hm-sec { min-height: calc(100svh - 54px); align-content: center; padding-block: 40px; }
+.hm .hm-try.hm-sec { padding-top: 72px; }
+html:has(main.hm) footer.cr-foot { scroll-snap-align: end; }
+@media (max-width: 860px) { .hm .hm-sec { padding-block: 56px; } }
+
+/* Install and GitHub calls to action */
+.hm-install { display: grid; gap: 6px; min-width: 0; width: 100%; }
+.hm-pre { font-size: 12px; color: var(--muted); }
+.hm-hero-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; justify-content: center; width: min(620px, 100%); margin-top: 8px; }
+.hm-hero-cta .hm-install { flex: 1 1 320px; text-align: left; }
+.hm-gh { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; padding: 12px 14px; }
+.hm-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .hm-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .hm-steps { grid-template-columns: 1fr; } }
+.hm-lede { color: var(--fg-2); margin: 4px 0 0; }
+.hm-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; } .hm-cta a { text-decoration: none; }
+.cr-foot-cta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; } .cr-foot-cta code { font: 500 12px var(--ui-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; } .cr-foot-cta a { text-decoration: none; }

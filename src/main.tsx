@@ -1,6 +1,7 @@
 import { StrictMode, Suspense, lazy, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Link, Navigate, NavLink, Route, Routes } from "react-router-dom";
+import { REPO, ISSUE_BUG, ISSUE_CHART } from "./lib/launch";
+import { BrowserRouter, Link, Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import "./theme.css";
 import { Home } from "./pages/Home";
 import { Browse } from "./pages/Browse";
@@ -25,6 +26,7 @@ function ThemesMoved() { try { localStorage.setItem("cr.studio.tab", "theme"); }
 
 function Top() {
   useScrollKeeper();
+  const path = useLocation().pathname, home = path === "/" || path === "/charts"; // Home covers the search and the full list of charts
   const [on, setOn] = useState(sound.on), [menu, setMenu] = useState(false); // menu: the nav on phones
   useEffect(() => onSound(setOn) as unknown as () => void, []);
   const [theme, setTheme] = useState(() => { try { return localStorage.getItem("cr.theme") || ""; } catch { return ""; } });
@@ -35,7 +37,7 @@ function Top() {
   return (
     <div className={`cr-top${menu ? " open" : ""}`}><div className="wrap">
       <Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link>
-      <nav className="cr-nav cr-fold-nav" id="cr-nav" onClick={(e) => { if ((e.target as Element).closest("a")) setMenu(false); }}><NavLink to="/" end>Search</NavLink><NavLink to="/charts">All {CHARTS.length}</NavLink><NavLink to="/studio">Studio</NavLink><a href="/docs/">Docs</a><a href="/llms.txt">For agents</a></nav>
+      <nav className="cr-nav cr-fold-nav" id="cr-nav" onClick={(e) => { if ((e.target as Element).closest("a")) setMenu(false); }}><NavLink to="/" end className={() => (home ? "active" : "")} aria-current={home ? "page" : undefined}>Home</NavLink><NavLink to="/studio">Studio</NavLink><a href="/docs/">Docs</a><a href="/llms.txt">For agents</a><a href={REPO} rel="noopener">GitHub</a></nav>
       <span className="cr-spacer" />
       <button type="button" className="cr-chip" aria-pressed={on} onClick={() => { sound.on = !on; if (!on) sound.chime(); }} aria-label="Sound">♪<span className="cr-long">{on ? " Sound on" : " Sound off"}</span></button>
       <button type="button" className="cr-chip" onClick={() => { setTheme(dark ? "light" : "dark"); sound.tick(); }} aria-label={dark ? "Switch to light" : "Switch to dark"}>{dark ? "☀" : "☾"}<span className="cr-long">{dark ? " Light" : " Dark"}</span></button>
@@ -48,11 +50,11 @@ function Top() {
 function Foot() {
   return (
     <footer className="cr-foot"><div className="wrap cr-foot-in">
-      <div className="cr-foot-brand"><Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link><p>{CHARTS.length} chart types with motion and sound, for people and AI agents. Every example uses real public data with its source.</p></div>
-      <nav aria-label="Product"><h3>Product</h3><ul><li><Link to="/">Search</Link></li><li><Link to="/charts">All {CHARTS.length} charts</Link></li><li><Link to="/studio">Studio</Link></li><li><a href="/compare/">Compare</a></li></ul></nav>
+      <div className="cr-foot-brand"><Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link><p>{CHARTS.length} chart types with motion and sound, for people and AI agents. Every example uses real public data with its source.</p><div className="cr-foot-cta"><code>npx chartreuse add bar-race</code><a className="cr-chip" href={REPO} rel="noopener">★ Star on GitHub</a></div></div>
+      <nav aria-label="Product"><h3>Product</h3><ul><li><Link to="/">Home</Link></li><li><Link to="/charts">All {CHARTS.length} charts</Link></li><li><Link to="/studio">Studio</Link></li><li><a href="/compare/">Compare</a></li></ul></nav>
       <nav aria-label="Learn"><h3>Learn</h3><ul><li><a href="/docs/">Docs</a></li><li><a href="/docs/start/quickstart/">Quickstart</a></li><li><a href="/guides/animated-charts-for-video/">Animated charts for video</a></li></ul></nav>
       <nav aria-label="For agents"><h3>For agents</h3><ul><li><a href="/llms.txt">llms.txt</a></li><li><a href="/catalog.json">catalog.json</a></li><li><a href="/docs/agents/">MCP and skill</a></li></ul></nav>
-      <nav aria-label="Project"><h3>Project</h3><ul><li><a href="https://github.com/n3n-labs/chartreuse" rel="noopener">GitHub</a></li><li><a href="https://github.com/n3n-labs/chartreuse/blob/main/LICENSE" rel="noopener">MIT licence</a></li><li><Link to="/privacy">Privacy</Link></li></ul></nav>
+      <nav aria-label="Project"><h3>Project</h3><ul><li><a href={REPO} rel="noopener">GitHub</a></li><li><a href={ISSUE_CHART} rel="noopener">Request a chart</a></li><li><a href={ISSUE_BUG} rel="noopener">Report an issue</a></li><li><a href={`${REPO}/blob/main/LICENSE`} rel="noopener">MIT licence</a></li><li><Link to="/privacy">Privacy</Link></li></ul></nav>
     </div><div className="wrap cr-foot-base"><span>© {new Date().getFullYear()} Chartreuse · free and open source, MIT</span><span>Colours: Iroshizuku inks · data: Our World in Data, USGS, World Bank and more</span></div></footer>
   );
 }

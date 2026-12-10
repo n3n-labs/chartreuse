@@ -1,3 +1,4 @@
+import { install } from "../lib/launch";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { loadChart } from "../lib/registry";
@@ -28,6 +29,11 @@ function MobileLabel({ meta }: { meta: ChartMeta }) {
 
 // One chart, live. `compact` is the card in a grid (rendered only once near the viewport); full is the chart's own page.
 // `data` (optional) draws the chart with other rows than its example, e.g. the home page's data for today.
+// Copies the install command for this chart (cards only; the chart page has its own "Get the code").
+function InstallChip({ id }: { id: string }) {
+  const [done, setDone] = useState(false), cmd = install(id);
+  return <button type="button" className="cr-chip" title={`Copy: ${cmd}`} aria-label={`Copy the install command, ${cmd}`} onClick={() => navigator.clipboard?.writeText(cmd).then(() => { setDone(true); sound.chime(); setTimeout(() => setDone(false), 1400); }, () => {})}>{done ? "Copied" : "Install"}</button>;
+}
 export function ChartFrame({ meta, compact = false, eager = false, data: given }: { meta: ChartMeta; compact?: boolean; eager?: boolean; data?: unknown }) {
   const host = useRef<HTMLDivElement>(null), viz = useRef<HTMLDivElement>(null), ctl = useRef<HTMLDivElement>(null), credit = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<unknown>(undefined), [table, setTable] = useState(false);
@@ -85,6 +91,7 @@ export function ChartFrame({ meta, compact = false, eager = false, data: given }
         <MuteButton id={meta.id} name={meta.name} />
         <span className="cr-bar-end">
           <button type="button" className="cr-chip" onClick={png} disabled={saving || !!err} aria-label={`Save ${meta.name} as a PNG image`} title="Save as a PNG image">{saving ? "Saving…" : "PNG"}</button>
+          {compact && <InstallChip id={meta.id} />}
           {compact && <Link className="cr-chip" to={`/studio/${meta.id}`} title="Change the look, add your data, export video">Studio ↗</Link>}
         </span>
       </div>
