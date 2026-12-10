@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint, fillH, clip } from "../../../lib/kit";
 
 type Row = { country: string; y2010: number; latest: number; latestYear?: number };
 
@@ -49,9 +49,9 @@ const render: ChartRender = (ctx) => {
   const end = item.append("circle").attr("cx", xb).attr("cy", (r) => y(r.latest)).attr("r", 4.5).style("fill", colour);
   const strong = (r: Row) => (hl(r) || world(r) ? "var(--fg)" : null);
   item.append("text").attr("class", "lab").attr("x", xa - 10).attr("y", (r) => ly[d.indexOf(r)] + 4).attr("text-anchor", "end").style("font-size", "11px").style("fill", strong).style("font-weight", (r) => (hl(r) || world(r) ? 700 : 400))
-    .text((r) => `${narrow ? "" : r.country + " "}${f.short(pct ? Math.round(r.y2010) : r.y2010)}`);
+    .text((r) => { const v = f.short(pct ? Math.round(r.y2010) : r.y2010); return narrow ? v : `${clip(r.country, Math.max(4, Math.floor((xa - 14) / 6) - v.length - 1))} ${v}`; }).call((t) => t.filter(function () { return (this as SVGTextElement).textContent!.endsWith("…"); }).append("title").text((r) => r.country));
   const rl = item.append("text").attr("class", "lab").attr("x", xb + 10).attr("y", (r) => ry[d.indexOf(r)] + 4).style("font-size", "11px").style("fill", strong).style("font-weight", (r) => (hl(r) || world(r) ? 700 : 400))
-    .text((r) => `${f.short(pct ? Math.round(r.latest) : r.latest)} ${r.country}`);
+    .text((r) => { const v = f.short(pct ? Math.round(r.latest) : r.latest); return `${v} ${clip(r.country, Math.max(4, Math.floor((W - xb - 14) / 6) - v.length - 1))}`; }).call((t) => t.filter(function () { return (this as SVGTextElement).textContent!.endsWith("…"); }).append("title").text((r) => r.country));
   // fat invisible hit lines
   item.append("line").attr("x1", xa).attr("x2", xb).attr("y1", (r) => y(r.y2010)).attr("y2", (r) => y(r.latest)).style("stroke", "transparent").attr("stroke-width", 12);
   const info = (r: Row) => { const dv = r.latest - r.y2010, sg = dv >= 0 ? "+" : "−";

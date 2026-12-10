@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, legend, num, domainFor, fillH, fillRow } from "../../../lib/kit";
+import { bind, dur, legend, num, domainFor, fillH, fillRow, clip } from "../../../lib/kit";
 
 type Row = { country: string; women: number; men: number };
 
@@ -26,7 +26,7 @@ const render: ChartRender = (ctx) => {
   const yOf = (r: Row) => top + sorted.indexOf(r) * RH;
   const row = g.selectAll("g.r").data(d).join("g").attr("class", "r").attr("transform", (r) => `translate(0,${yOf(r)})`);
   row.append("line").attr("x1", L).attr("x2", W - R).style("stroke", "var(--grid)").attr("stroke-width", 1);
-  row.append("text").attr("class", "lab").attr("x", L - 10).attr("y", 4).attr("text-anchor", "end").style("font-size", "12px").text((r) => r.country);
+  row.append("text").attr("class", "lab").attr("x", L - 10).attr("y", 4).attr("text-anchor", "end").style("font-size", "12px").text((r) => clip(r.country, Math.floor((L - 14) / 6.4))).call((t) => t.filter(function () { return (this as SVGTextElement).textContent!.endsWith("…"); }).append("title").text((r) => r.country));
   const link = row.append("line").attr("x1", (r) => x(r.men)).attr("x2", (r) => x(r.women)).style("stroke", ctx.rest).attr("stroke-width", 3);
   const men = row.append("circle").attr("cx", (r) => x(r.men)).attr("r", 6).style("fill", ctx.ink(1)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
   const women = row.append("circle").attr("cx", (r) => x(r.women)).attr("r", 6).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);

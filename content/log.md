@@ -21,6 +21,13 @@ Numbers: 7 agents, 53 messages, 37 minutes (example) · 30-agent sample with 101
 Angles: "The CEO agent was in 8 messages. The programmer was in 45." / "My search didn't know what a graph was."
 Media: example and 30-agent stills (`content/assets/2026-12-10/`).
 
+## 2026-12-10 · The home page gets bouncier, and fetches its own chart every day
+What happened: Neha's home page notes, built in one go. Ink bubbles now roam the whole window with springy squash and stretch, bounce off each other, shy from the cursor, jump when you scroll and pop with a sound when clicked. "What data do you have?" is gone; the six small example buttons stay under the search, and a search that matches nothing shows common starter charts instead of nothing. "A few to try" is six charts in two columns, then "Real world data for today": the browser fetches one free public source a day (USGS quakes, Open-Meteo city temperatures or Wikipedia's most read), reads its shape and picks the chart that fits, with a saved copy when offline. Then "How to use" in three steps and a proper footer. The kingdom map tried a cartoon and then a sepia treasure-map look; Neha kept the original colours, minus the compass rose.
+Bug: the kingdom map drew NaN circles when every share was zero; it now refuses with a reason.
+Numbers: kingdom-map grade ✗ 0 △ 0 · `npm test` 117/117 · 3 daily sources, all keyless.
+Angles: "My home page fetches today's earthquakes and picks its own chart."
+Media: home page screenshot (`content/assets/2026-12-10/`).
+
 ## 2026-12-09 · Exported charts lost their colour key
 What happened: a grouped-bars PNG or video had three colours and nothing saying which was solar, wind or hydro. Three charts (grouped bars, stacked bars, the exoplanet filter scatter) kept their only colour key in the toggle chips under the drawing, and every export leaves controls out: the PNG button copies just the drawing, and `chartreuse render` hides the controls. The key is now drawn inside the chart too (a new `seriesKey` in kit: wraps on phones, dims a series you switch off, and the Studio's Legend toggle still hides it). A test fails any chart that colours its chips without a key in the drawing.
 Numbers: 3 charts fixed of 202 swept (a browser pass over every chart page) · grade ✗ 0 on all three · `npm test` 111/111.

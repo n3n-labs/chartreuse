@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor, hint, fillRow } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint, fillRow, clip } from "../../../lib/kit";
 
 type Row = { city: string; min: number; minDate: string; max: number; maxDate: string; mean: number };
 const day = d3.utcFormat("%e %b");
@@ -27,7 +27,7 @@ const render: ChartRender = (ctx) => {
   });
   const row = g.selectAll("g.r").data(d).join("g").attr("class", "r").attr("transform", (_r, i) => `translate(0,${top + i * RH})`);
   row.append("rect").attr("x", 0).attr("width", W).attr("y", 0).attr("height", RH).style("fill", "transparent");
-  row.append("text").attr("class", "lab").attr("x", narrow ? 2 : L - 10).attr("y", narrow ? by - 12 : RH / 2 + 4).attr("text-anchor", narrow ? "start" : "end").style("font-size", "12px").text((r) => r.city);
+  row.append("text").attr("class", "lab").attr("x", narrow ? 2 : L - 10).attr("y", narrow ? by - 12 : RH / 2 + 4).attr("text-anchor", narrow ? "start" : "end").style("font-size", "12px").text((r) => clip(r.city, Math.floor((narrow ? W - 8 : L - 14) / 6.4))).call((t) => t.filter(function () { return (this as SVGTextElement).textContent!.endsWith("…"); }).append("title").text((r) => r.city));
   const bar = row.append("rect").attr("y", by - 5).attr("height", 10).attr("rx", 5).attr("x", (r) => x(r.min)).attr("width", (r) => x(r.max) - x(r.min)).style("fill", `url(#${id})`);
   // the year's mean, a ringed dot on the bar
   const mean = row.append("circle").attr("cx", (r) => x(r.mean)).attr("cy", by).attr("r", 6).style("fill", "var(--surface)").style("stroke", "var(--fg)").attr("stroke-width", 2.5);
