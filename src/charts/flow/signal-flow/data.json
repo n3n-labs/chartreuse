@@ -57,5 +57,21 @@
   {"id": "Trippy avoid game", "outcome": "Tests passed", "steps": ["Pick the product", "Pick a language", "Write code", "Review", "Fix after review", "Review", "Fix after review", "Review", "Fix after review", "Human review", "Write requirements", "Reflect", "Write manual"]},
   {"id": "Umbrella stops raindrops", "outcome": "Tests passed", "steps": ["Pick the product", "Pick a language", "Write code", "Review", "Fix after review", "Review", "Fix after review", "Review", "Fix after review", "Human review", "Write requirements", "Reflect", "Write manual"]},
   {"id": "Videoplayer", "outcome": "Tests never passed", "steps": ["Pick the product", "Pick a language", "Write code", "Review", "Fix after review", "Review", "Fix after review", "Review", "Fix after review", "Review", "Fix after review", "Review", "Fix after review", "Test", "Fix after test", "Test", "Fix after test", "Test", "Fix after test", "Test", "Fix after test", "Test", "Fix after test", "Write requirements", "Reflect", "Write manual"]}
+ ],
+ "stages": [
+  {"step": "Pick the product", "group": "Plan"},
+  {"step": "Pick a language", "group": "Plan"},
+  {"step": "Write code", "group": "Code"},
+  {"step": "Finish code", "group": "Code"},
+  {"step": "Design art", "group": "Code"},
+  {"step": "Add art", "group": "Code"},
+  {"step": "Review", "group": "Review"},
+  {"step": "Fix after review", "group": "Review"},
+  {"step": "Human review", "group": "Review"},
+  {"step": "Test", "group": "Test"},
+  {"step": "Fix after test", "group": "Test"},
+  {"step": "Write requirements", "group": "Wrap up"},
+  {"step": "Reflect", "group": "Wrap up"},
+  {"step": "Write manual", "group": "Wrap up"}
  ]
 }

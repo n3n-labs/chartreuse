@@ -67,81 +67,57 @@ const render: ChartRender = (ctx) => {
     seq.forEach((t, i) => slot.set(t.id, i - (seq.length - 1) / 2)); layers[l] = seq; });
   layers[0].sort((a, b) => Number(b.crit) - Number(a.crit)); // a single root sits in the middle anyway
 
-  // frame
-  const maxRow = d3.max(layers, (l) => l.length)!, sumH = narrow ? 76 : 64;
-  const H0 = wide ? 440 : narrow ? Math.max(480, L * 46 + sumH + 30) : Math.max(520, L * 58 + sumH + 30);
+  // frame: the headline on top, then the graph with room to breathe
+  const maxRow = d3.max(layers, (l) => l.length)!, headH = narrow ? 84 : 62;
+  const H0 = wide ? 440 : narrow ? Math.max(480, L * 52 + headH + 40) : Math.max(520, L * 62 + headH + 40);
   const H = fillH(ctx, W, H0, Math.max(H0, 1400)), g = ctx.svg(W, H);
-  const font = narrow ? 11 : 12, sub = 11, padX = 10;
-  const top = 18, bot = H - sumH - 8;
-  // cross-axis room per task: a pill as wide as its slot allows
-  const crossLen = wide ? bot - top : W - 2 * padX, mainLen = wide ? W - 2 * padX : bot - top;
-  const cell = crossLen / maxRow, pitch = mainLen / L, pillW = wide ? Math.min(180, pitch * 0.86) : Math.min(180, cell - 6), pillH = wide ? Math.max(12, Math.min(60, cell - 8)) : Math.max(34, Math.min(62, pitch * 0.76));
-  const charsFor = (w: number) => Math.max(7, Math.floor((w - 12) / (font * 0.64))), maxLines = pillH >= 56 ? 3 : pillH >= 46 ? 2 : 1;
-  tasks.forEach((t) => { const k = layers[t.layer].indexOf(t), n = layers[t.layer].length, cl = wide ? cell : Math.min(crossLen / n, (narrow ? 200 : 220) + 6), c = (crossLen - n * cl) / 2 + (k + 0.5) * cl, m = (t.layer + 0.5) * (mainLen / L);
-    if (wide) { t.x = padX + m; t.y = top + c; } else { t.x = padX + c; t.y = top + m; } t.w = wide ? pillW : cl - 6; });
+  const font = narrow ? 11 : 12, padX = 12, top = headH + 18, bot = H - 22;
+  const crossLen = wide ? bot - top : W - 2 * padX, mainLen = wide ? W - 2 * padX - 40 : bot - top;
+  const cell = crossLen / maxRow, pitch = mainLen / Math.max(1, L - 1 || 1);
+  const R = (t: T) => (t.crit ? (narrow ? 6 : 7) : narrow ? 4 : 4.5);
+  tasks.forEach((t) => { const k = layers[t.layer].indexOf(t), n = layers[t.layer].length, cl = crossLen / n, c = (k + 0.5) * cl, m = L > 1 ? (t.layer / (L - 1)) * mainLen : mainLen / 2;
+    if (wide) { t.x = padX + 20 + m; t.y = top + c; t.w = Math.min(pitch - 4, 190); } else { t.x = padX + c; t.y = top + m; t.w = cl; } });
 
-  // glow: a soft blur for the orbs' halo and the lit thread
+  // glow, for the critical path and the orbs only
   const defs = g.append("defs");
   const f = defs.append("filter").attr("id", `${id}-glow`).attr("x", "-200%").attr("y", "-200%").attr("width", "500%").attr("height", "500%");
   f.append("feGaussianBlur").attr("stdDeviation", 3.2);
   const f2 = defs.append("filter").attr("id", `${id}-soft`).attr("x", "-20%").attr("y", "-20%").attr("width", "140%").attr("height", "140%");
   f2.append("feGaussianBlur").attr("stdDeviation", 2.2);
-  const f3 = defs.append("filter").attr("id", `${id}-neon`).attr("x", "-30%").attr("y", "-60%").attr("width", "160%").attr("height", "220%");
-  f3.append("feGaussianBlur").attr("stdDeviation", 5);
 
-  // colour: one ink per kind of worker ("Search agent 2" is a Search agent) when there are six kinds or fewer
-  const kindOf = (t: T) => t.group.replace(/\s*#?\d+$/, "").trim(), kinds = [...new Set(tasks.map(kindOf).filter(Boolean))];
-  const coloured = kinds.length > 0 && kinds.length <= 6, inkOf = (t: T) => (coloured && kindOf(t) ? ctx.ink(kinds.indexOf(kindOf(t))) : t.crit ? ctx.ink(0) : "var(--muted)");
-
-  // threads: thin elbows with rounded corners, from the end of one card to the start of the next
+  // threads: thin curves from task to task; the critical path is the one accent
   type E = { a: T; b: T; crit: boolean; d: string; el?: SVGPathElement };
   const edges: E[] = tasks.flatMap((b) => b.after.map((a) => byId.get(a)!).map((a) => ({ a, b, crit: critEdge(a, b), d: "" })));
-  const elbow = (u1: number, v1: number, u2: number, v2: number, flip: boolean) => { // u runs along the flow, v across it
-    const P = (u: number, v: number) => (flip ? `${u},${v}` : `${v},${u}`), dv = v2 - v1, mu = (u1 + u2) / 2;
-    if (Math.abs(dv) < 1) return `M${P(u1, v1)}L${P(u2, v2)}`;
-    const r = Math.min(9, Math.abs(dv) / 2, (u2 - u1) / 2), s = Math.sign(dv);
-    return `M${P(u1, v1)}L${P(mu - r, v1)}Q${P(mu, v1)} ${P(mu, v1 + s * r)}L${P(mu, v2 - s * r)}Q${P(mu, v2)} ${P(mu + r, v2)}L${P(u2, v2)}`; };
   edges.forEach((e) => { const { a, b } = e;
-    e.d = wide ? elbow(a.x + a.w / 2, a.y, b.x - b.w / 2, b.y, true) : elbow(a.y + pillH / 2, a.x, b.y - pillH / 2, b.x, false); });
-  const critInk = "var(--fg)";
+    if (wide) { const mx = (a.x + b.x) / 2; e.d = `M${a.x},${a.y}C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`; }
+    else { const my = (a.y + b.y) / 2; e.d = `M${a.x},${a.y}C${a.x},${my} ${b.x},${my} ${b.x},${b.y}`; } });
+  const critInk = ctx.ink(0);
   const threadG = g.append("g").style("pointer-events", "none");
-  // the lit thread's halo under it
-  threadG.selectAll("path.halo").data(edges.filter((e) => e.crit)).join("path").attr("class", "halo").attr("d", (e) => e.d).style("fill", "none").style("stroke", critInk).attr("stroke-width", 5).style("stroke-opacity", 0.35).attr("filter", `url(#${id}-soft)`);
   const thread = threadG.selectAll<SVGPathElement, E>("path.t").data(edges).join("path").attr("class", "t").attr("d", (e) => e.d).style("fill", "none")
-    .style("stroke", (e) => (e.crit ? critInk : inkOf(e.a))).attr("stroke-width", (e) => (e.crit ? 1.6 : 1)).style("stroke-opacity", (e) => (e.crit ? 0.95 : 0.45)).attr("stroke-linecap", "round")
+    .style("stroke", (e) => (e.crit ? critInk : "var(--muted)")).attr("stroke-width", (e) => (e.crit ? 2.2 : 0.9)).style("stroke-opacity", (e) => (e.crit ? 0.95 : 0.4)).attr("stroke-linecap", "round")
     .each(function (e) { e.el = this; });
-  // small bright dots where a thread meets a card
-  const ends = edges.flatMap((e) => { const L = e.el?.getTotalLength?.() ?? 0, p0 = L ? e.el!.getPointAtLength(0) : null, p1 = L ? e.el!.getPointAtLength(L) : null;
-    return p0 && p1 ? [{ e, p: p0 }, { e, p: p1 }] : []; });
-  threadG.selectAll("circle.j").data(ends).join("circle").attr("class", "j").attr("cx", (d) => d.p.x).attr("cy", (d) => d.p.y).attr("r", (d) => (d.e.crit ? 2.6 : 2))
-    .style("fill", (d) => (d.e.crit ? critInk : inkOf(d.e.a))).style("opacity", (d) => (d.e.crit ? 1 : 0.8));
 
-  // pills
+  // tasks: a small dot and a short name; minutes, role and slack are on hover
   const node = g.append("g").selectAll<SVGGElement, T>("g").data(tasks).join("g").attr("transform", (t) => `translate(${t.x},${t.y})`);
-  // cards: a dark face with a thin neon edge in the worker's ink and a soft glow around it; brighter on the critical path
-  node.append("rect").attr("x", (t) => -t.w / 2).attr("y", -pillH / 2).attr("width", (t) => t.w).attr("height", pillH).attr("rx", 9).style("fill", "none")
-    .style("stroke", inkOf).attr("stroke-width", 3).style("stroke-opacity", (t) => (t.crit ? 0.75 : 0.35)).attr("filter", `url(#${id}-neon)`).style("pointer-events", "none");
-  node.append("rect").attr("x", (t) => -t.w / 2).attr("y", -pillH / 2).attr("width", (t) => t.w).attr("height", pillH).attr("rx", 9)
-    .style("fill", (t) => `color-mix(in oklab, ${inkOf(t)} 9%, var(--surface))`)
-    .style("stroke", inkOf).attr("stroke-width", (t) => (t.crit ? 1.6 : 1.1)).style("stroke-opacity", (t) => (t.crit ? 1 : 0.7));
-  // progress fill, clipped to the pill: full at rest; the replay fills it while the task runs
-  node.append("clipPath").attr("id", (t) => `${id}-c${t.i}`).append("rect").attr("x", (t) => -t.w / 2).attr("y", -pillH / 2).attr("width", (t) => t.w).attr("height", pillH).attr("rx", 9);
-  const fill = node.append("rect").attr("clip-path", (t) => `url(#${id}-c${t.i})`).attr("x", (t) => -t.w / 2).attr("y", -pillH / 2).attr("height", pillH).attr("width", (t) => t.w)
-    .style("fill", inkOf).style("opacity", 0.16).style("pointer-events", "none");
-  node.filter((t) => t.w >= 52 && pillH >= 30).append("text").attr("class", "lab").attr("text-anchor", "middle").style("font-size", `${font}px`).style("font-weight", (t) => (t.crit ? 700 : 500)).style("pointer-events", "none")
-    .each(function (t) { const chars = charsFor(t.w), subTxt = [hasD ? short(t.d) : "", narrow && t.w < 120 ? "" : t.group].filter(Boolean).join(" · ");
-      const lines = wrap(t.label, chars, Math.max(1, maxLines - (subTxt ? 1 : 0))), tt = d3.select(this), n = lines.length + (subTxt ? 1 : 0), lh = font + 2, y0 = -((n - 1) * lh) / 2 + font * 0.36;
-      lines.forEach((l, i) => tt.append("tspan").attr("x", 0).attr("y", y0 + i * lh).text(l));
-      if (subTxt) tt.append("tspan").attr("class", "v").attr("x", 0).attr("y", y0 + lines.length * lh).style("font-size", `${sub}px`).style("font-weight", 400).style("fill", "var(--muted)").text(clip(subTxt, chars + 2)); });
+  node.append("circle").attr("r", 14).style("fill", "transparent");
+  node.append("circle").attr("r", R).style("fill", "var(--surface)").style("stroke", (t) => (t.crit ? critInk : "var(--muted)")).attr("stroke-width", 1.4);
+  const fill = node.append("circle").attr("r", R).style("fill", (t) => (t.crit ? critInk : "var(--muted)")).style("pointer-events", "none");
+  const nameOf = (t: T, room: number) => clip(t.label, Math.max(6, Math.floor(room / (font * 0.53))));
+  node.append("text").attr("class", "lab").style("font-size", `${font}px`).style("font-weight", (t) => (t.crit ? 600 : 400)).style("fill", (t) => (t.crit ? "var(--fg)" : "var(--muted)"))
+    .style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 4).attr("stroke-linejoin", "round").style("pointer-events", "none")
+    .each(function (t) { const tt = d3.select(this);
+      if (wide) tt.attr("text-anchor", "middle").attr("y", R(t) + font + 3).text(nameOf(t, t.w));
+      else tt.attr("x", R(t) + 6).attr("dy", "0.35em").text(nameOf(t, Math.min(t.w - R(t) - 14, W - t.x - R(t) - 10))); });
 
-  // the summary under the graph: the critical path's length against all the work
-  const sy = H - sumH + (narrow ? 8 : 22), S = g.append("g");
-  const big = S.append("text").attr("class", "big").attr("x", padX + 2).attr("y", sy + 10).style("font-size", narrow ? "26px" : "30px").style("fill", "var(--fg)").text(hasD ? fD(end) : `${path.length}`);
-  const note = S.append("text").attr("class", "lab").attr("y", sy + 4).style("font-size", narrow ? "11.5px" : "13px");
-  const l1 = hasD ? `critical path: ${path.length} of ${tasks.length} ${noun} set the finish` : `${noun} on the longest chain, of ${tasks.length}`;
-  const l2 = hasD ? `${fD(work)} of work in all; the rest ran alongside` : `${edges.length} links`;
-  note.append("tspan").text(l1); note.append("tspan").attr("dy", 16).style("fill", "var(--muted)").text(l2);
-  const placeNote = () => { if (narrow) { note.attr("x", padX + 2).attr("y", sy + 30); note.selectAll("tspan").attr("x", padX + 2); return; } let w = 0; try { w = (big.node() as SVGTextElement).getComputedTextLength(); } catch { /* no layout */ } note.attr("x", padX + 2 + (w > 0 ? w : 90) + 12); note.selectAll("tspan").attr("x", padX + 2 + (w > 0 ? w : 90) + 12); };
+  // the headline: how long the critical path took, against all the work
+  const S = g.append("g");
+  const big = S.append("text").attr("class", "big").attr("x", padX).attr("y", narrow ? 34 : 40).style("font-size", narrow ? "30px" : "38px").style("fill", critInk).text(hasD ? fD(end) : `${path.length}`);
+  const note = S.append("text").attr("class", "lab").style("font-size", narrow ? "12px" : "13px");
+  const l1 = hasD ? `critical path: ${path.length} of ${tasks.length} ${noun}` : `${noun} on the longest chain, of ${tasks.length}`;
+  const l2 = hasD ? `${fD(work)} of work in all ran alongside` : `${edges.length} links`;
+  note.append("tspan").style("font-weight", 600).text(l1); note.append("tspan").attr("dy", 17).style("fill", "var(--muted)").text(l2);
+  const placeNote = () => { if (narrow) { note.attr("x", padX).attr("y", 56); note.selectAll("tspan").attr("x", padX); return; }
+    let w = 0; try { w = (big.node() as SVGTextElement).getComputedTextLength(); } catch { /* no layout */ } const x = padX + (w > 0 ? w : 110) + 14; note.attr("x", x).attr("y", 24); note.selectAll("tspan").attr("x", x); };
   placeNote(); if (typeof document !== "undefined" && document.fonts?.status === "loading") document.fonts.ready.then(placeNote);
 
   // hover
@@ -174,15 +150,15 @@ const render: ChartRender = (ctx) => {
   const replay = () => {
     if (ctx.reduced) return; stopAll();
     const T = Math.max(5000, Math.min(9000, tasks.length * 450)), k = end > 0 ? T / end : 0, fly = 650;
-    fill.attr("width", 0); thread.style("stroke-opacity", (e) => (e.crit ? 0.35 : 0.2));
+    fill.attr("r", 0); thread.style("stroke-opacity", (e) => (e.crit ? 0.35 : 0.2));
     let last = -1e9;
     const run = d3.timer((el) => {
       const now = k ? el / k : 0;
-      fill.attr("width", (t) => t.w * (t.d ? Math.max(0, Math.min(1, (now - t.es) / t.d)) : now >= t.es ? 1 : 0));
+      fill.attr("r", (t) => R(t) * (t.d ? Math.max(0, Math.min(1, (now - t.es) / t.d)) : now >= t.es ? 1 : 0));
       tasks.forEach((t) => { if ((t as any)._done || now < t.ef) return; (t as any)._done = true;
         t.next.forEach((n) => { const e = edges.find((x) => x.a === t && x.b.id === n)!; orb(e, fly); setTimeout(() => thread.filter((x) => x === e).style("stroke-opacity", e.crit ? 0.95 : 0.45), ctx.reduced ? 0 : fly); });
         if (el - last > 120) { last = el; ctx.sound.tap(t.x / W); } });
-      if (now >= end + (fly / (k || 1))) { run.stop(); tasks.forEach((t) => delete (t as any)._done); fill.attr("width", (t) => t.w); thread.style("stroke-opacity", (e) => (e.crit ? 0.95 : 0.45)); ctx.sound.done(); pulse(); }
+      if (now >= end + (fly / (k || 1))) { run.stop(); tasks.forEach((t) => delete (t as any)._done); fill.attr("r", R); thread.style("stroke-opacity", (e) => (e.crit ? 0.95 : 0.45)); ctx.sound.done(); pulse(); }
     });
     timers.push(run);
   };

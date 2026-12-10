@@ -106,7 +106,7 @@ const render: ChartRender = (ctx) => {
     const T = Math.max(3500, Math.min(8000, maxLen * 120)), per = T / maxLen;
     cells.style("opacity", 0); lenT.style("opacity", 0); meanG.style("opacity", 0);
     const heads = orbG.selectAll<SVGGElement, { r: R; y: number }>("g").data(place).join("g");
-    heads.append("circle").attr("r", Math.max(2.5, Math.min(6, rowH * 0.45))).style("fill", (p) => ink(p.r.steps[0])).attr("filter", `url(#${id}-glow)`).style("opacity", 0.9);
+    heads.append("circle").attr("r", Math.max(2.5, Math.min(6, rowH * 0.45))).style("fill", (p) => ink(p.r.steps[0])).style("opacity", 0.9);
     heads.append("circle").attr("r", Math.max(1, Math.min(2.4, rowH * 0.18))).style("fill", "var(--fg)");
     let shown = 0, lastSound = -1e9;
     timer = d3.timer((e) => {

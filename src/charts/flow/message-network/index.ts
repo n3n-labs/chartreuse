@@ -130,12 +130,11 @@ const render: ChartRender = (ctx) => {
   // nodes: a ring split by the stages that agent took part in, the hub larger and labelled with its share
   const node = g.append("g").selectAll("g").data(agents).join("g").attr("transform", (a) => `translate(${pos.get(a)!.x},${pos.get(a)!.y})`);
   const mainInk = (a: string) => { const b = inv.get(a)!.by, k = b.indexOf(Math.max(...b)); return k >= 0 && b[k] > 0 ? ink(k) : ctx.rest; };
-  node.append("circle").attr("r", (a) => rad(a) + 5).style("fill", mainInk).style("opacity", 0.22).attr("filter", `url(#cr-halo-${uid})`).style("pointer-events", "none");
-  node.append("circle").attr("r", (a) => rad(a) + 2).style("fill", "var(--surface)");
+  node.append("circle").attr("r", rad).style("fill", "var(--surface)");
   const pie = d3.pie<number>().sort(null).padAngle(0.04);
   node.each(function (a) { const r = rad(a), th = Math.max(2.5, r * 0.32), I = inv.get(a)!, vals = [...I.by, I.other];
     d3.select(this).selectAll("path").data(pie(vals)).join("path").attr("d", d3.arc<d3.PieArcDatum<number>>().innerRadius(r - th).outerRadius(r)).style("fill", (_d, i) => (i < stages.length ? ink(i) : ctx.rest)); });
-  node.filter((a) => a === hub).append("circle").attr("r", (a) => rad(a) + 6).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 1.2).style("stroke-opacity", 0.55);
+  node.filter((a) => a === hub).append("circle").attr("r", (a) => rad(a) + 6).style("fill", "none").style("stroke", mainInk).attr("stroke-width", 1.2).style("stroke-opacity", 0.6);
   // names: beside the node on the ring (under it on phones), the hub's under it with its share
   const lines = (a: string) => wrap(a, narrow ? 11 : 15);
   // past twelve agents only the busiest twelve are named; the rest read on hover

@@ -48,10 +48,6 @@ const render: ChartRender = (ctx) => {
   const hasS = pts.some((p) => Number.isFinite(p.s) && p.s > 0), rS = d3.scaleSqrt().domain([0, d3.max(pts, (p) => (Number.isFinite(p.s) ? p.s : 0)) || 1]).range([1.5, narrow ? 7 : 9]);
   const base = Math.max(1.6, Math.min(narrow ? 3 : 3.6, 900 / Math.sqrt(n) / 18)), rad = (p: (typeof pts)[number]) => (hasS && Number.isFinite(p.s) ? rS(Math.max(0, p.s)) : base);
 
-  // glow
-  const uid = Math.random().toString(36).slice(2, 8), defs = g.append("defs");
-  const blur = (name: string, sd: number) => { defs.append("filter").attr("id", `cm-${name}-${uid}`).attr("x", "-50%").attr("y", "-50%").attr("width", "200%").attr("height", "200%").append("feGaussianBlur").attr("stdDeviation", sd); return `url(#cm-${name}-${uid})`; };
-  const GLOW = blur("glow", 3.2), NEON = blur("neon", 4);
 
   // each cluster's centre, and an invisible hull that carries the cluster's hover
   const centre = groups.map((_g, k) => { const P = pts.filter((p) => p.c === k); return P.length ? [d3.mean(P, (p) => p.px)!, d3.mean(P, (p) => p.py)!] as [number, number] : [W / 2, H / 2] as [number, number]; });
@@ -78,14 +74,13 @@ const render: ChartRender = (ctx) => {
 
   // points: a soft glow under each, then the dot; the lead cluster on top
   const order = [...pts].sort((a, b) => Number(a.c === lead) - Number(b.c === lead));
-  const glow = g.append("g").attr("filter", GLOW).style("pointer-events", "none").selectAll("circle").data(order).join("circle").attr("cx", (p) => p.px).attr("cy", (p) => p.py).attr("r", (p) => rad(p) * 1.8)
+  const glow = g.append("g").style("pointer-events", "none").selectAll("circle").data([] as P2[]).join("circle").attr("cx", (p) => p.px).attr("cy", (p) => p.py).attr("r", (p) => rad(p) * 1.8)
     .style("fill", (p) => ink(p.c)).style("opacity", (p) => (p.c === lead ? 0.55 : 0.35));
   const dotG = g.append("g");
   const dot = dotG.selectAll<SVGCircleElement, P2>("circle").data(order).join("circle")
     .attr("cx", (p) => p.px).attr("cy", (p) => p.py).attr("r", rad).style("fill", (p) => ink(p.c)).style("opacity", (p) => (p.c === lead ? 1 : 0.8));
   // the hub: a bright node with the total
   const HB = g.append("g").attr("transform", `translate(${hub[0]},${hub[1]})`).style("pointer-events", "none");
-  HB.append("circle").attr("r", 18).style("fill", ink(lead)).style("opacity", 0.45).attr("filter", GLOW);
   HB.append("circle").attr("r", 12).style("fill", ink(lead));
   HB.append("text").attr("class", "v").attr("text-anchor", "middle").attr("dy", "0.35em").style("font-size", "10px").style("font-weight", 700).style("fill", "var(--surface)").text(n >= 1000 ? d3.format(".2~s")(n) : String(n));
   HB.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", 28).style("font-size", "11.5px").style("font-weight", 700).style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 4).text(`all ${noun}`);
@@ -101,7 +96,6 @@ const render: ChartRender = (ctx) => {
   labs.forEach((l) => { l.x = Math.max(mx0 + l.w / 2 + 4, Math.min(W - l.w / 2 - 4, l.x)); l.y = Math.max(my0 + chipH, Math.min(bottom - chipH, l.y)); });
   const LG = g.append("g").style("pointer-events", "none");
   const lab = LG.selectAll<SVGGElement, L>("g").data(labs).join("g").attr("transform", (l) => `translate(${l.x},${l.y})`);
-  lab.append("rect").attr("x", (l) => -l.w / 2).attr("y", -chipH / 2).attr("width", (l) => l.w).attr("height", chipH).attr("rx", chipH / 2).style("fill", "none").style("stroke", (l) => ink(l.k)).attr("stroke-width", 3).style("stroke-opacity", (l) => (l.k === lead ? 0.8 : 0.45)).attr("filter", NEON);
   lab.append("rect").attr("x", (l) => -l.w / 2).attr("y", -chipH / 2).attr("width", (l) => l.w).attr("height", chipH).attr("rx", chipH / 2).style("fill", "var(--surface)").style("fill-opacity", 0.9).style("stroke", (l) => ink(l.k)).attr("stroke-width", (l) => (l.k === lead ? 1.5 : 1));
   lab.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("dy", "0.35em").style("font-size", `${fs}px`).style("font-weight", (l) => (l.k === lead ? 700 : 600)).style("fill", (l) => (l.k === lead ? ink(l.k) : "var(--fg)")).text((l) => l.t);
   g.append("text").attr("class", "lab").attr("x", 8).attr("y", H - 8).style("font-size", "11px").style("fill", "var(--muted)").text(`${n} ${noun} in ${groups.filter((x) => x !== OTHER).length} clusters${groups.includes(OTHER) ? `, ${counts[groups.indexOf(OTHER)]} in no named cluster` : ""}; nearer means more alike`);

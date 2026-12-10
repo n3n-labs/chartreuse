@@ -97,6 +97,8 @@ for (const [dir, file] of RUNS) {
 // names must be unique
 const seen = new Map(); for (const r of runs) { const n = (seen.get(r.id) ?? 0) + 1; seen.set(r.id, n); if (n > 1) r.id += ` (${n})`; }
 const row = (o) => JSON.stringify(o).replace(/":/g, '": ').replace(/,"/g, ', "');
-writeFileSync(new URL("./data.json", import.meta.url), `{\n "runs": [\n  ${runs.map(({ date, ...r }) => row(r)).join(",\n  ")}\n ]\n}\n`);
+// each step's stage, so the chart can colour steps by stage
+const stages = []; const seenStep = new Set(); for (const [k, v] of Object.entries(NAME)) if (!seenStep.has(v)) { seenStep.add(v); stages.push({ step: v, group: STAGE[k] }); }
+writeFileSync(new URL("./data.json", import.meta.url), `{\n "runs": [\n  ${runs.map(({ date, ...r }) => row(r)).join(",\n  ")}\n ],\n "stages": [\n  ${stages.map(row).join(",\n  ")}\n ]\n}\n`);
 const c = new Map(); for (const r of runs) { const s = ["Start", ...r.steps, "End"]; for (let i = 1; i < s.length; i++) { const k = s[i - 1] + " > " + s[i]; c.set(k, (c.get(k) ?? 0) + 1); } }
 console.log(runs.length, "runs"); console.log([...c].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}: ${v}`).join("\n"));
