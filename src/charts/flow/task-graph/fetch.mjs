@@ -6,11 +6,11 @@
 import { writeFileSync } from "node:fs";
 const tasks = [
   ["plan", "Plan the report", "Lead agent", 3, []],
-  ["market", "Search market size", "Search agent 1", 8, ["plan"]],
-  ["rivals", "Search competitors", "Search agent 2", 11, ["plan"]],
-  ["prices", "Search pricing pages", "Search agent 3", 6, ["plan"]],
-  ["filings", "Pull company filings", "Search agent 4", 14, ["plan"]],
-  ["read", "Read and summarise sources", "Reader", 9, ["market", "rivals"]],
+  ["market", "Size the market", "Search agent 1", 8, ["plan"]],
+  ["rivals", "Find rivals", "Search agent 2", 11, ["plan"]],
+  ["prices", "Find prices", "Search agent 3", 6, ["plan"]],
+  ["filings", "Pull filings", "Search agent 4", 14, ["plan"]],
+  ["read", "Summarise sources", "Reader", 9, ["market", "rivals"]],
   ["table", "Extract a pricing table", "Reader", 4, ["prices"]],
   ["facts", "Check facts", "Critic", 7, ["read", "filings"]],
   ["charts", "Build charts", "Analyst", 6, ["table", "market"]],

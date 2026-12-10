@@ -102,12 +102,13 @@ const render: ChartRender = (ctx) => {
   node.append("circle").attr("r", 14).style("fill", "transparent");
   node.append("circle").attr("r", R).style("fill", "var(--surface)").style("stroke", (t) => (t.crit ? critInk : "var(--muted)")).attr("stroke-width", 1.4);
   const fill = node.append("circle").attr("r", R).style("fill", (t) => (t.crit ? critInk : "var(--muted)")).style("pointer-events", "none");
-  const nameOf = (t: T, room: number) => clip(t.label, Math.max(6, Math.floor(room / (font * 0.53))));
   node.append("text").attr("class", "lab").style("font-size", `${font}px`).style("font-weight", (t) => (t.crit ? 600 : 400)).style("fill", (t) => (t.crit ? "var(--fg)" : "var(--muted)"))
     .style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 4).attr("stroke-linejoin", "round").style("pointer-events", "none")
     .each(function (t) { const tt = d3.select(this);
-      if (wide) tt.attr("text-anchor", "middle").attr("y", R(t) + font + 3).text(nameOf(t, t.w));
-      else tt.attr("x", R(t) + 6).attr("dy", "0.35em").text(nameOf(t, Math.min(t.w - R(t) - 14, W - t.x - R(t) - 10))); });
+      // the full name on up to two lines, shortened only when even that does not fit
+      const room = wide ? t.w : Math.min(t.w - R(t) - 12, W - t.x - R(t) - 4), lines = wrap(t.label, Math.max(6, Math.floor(room / (font * 0.5))), wide ? 2 : 3), lh = font + 2;
+      if (wide) { tt.attr("text-anchor", "middle"); lines.forEach((l, i) => tt.append("tspan").attr("x", 0).attr("y", R(t) + font + 3 + i * lh).text(l)); }
+      else { const y0 = -((lines.length - 1) * lh) / 2 + font * 0.35; lines.forEach((l, i) => tt.append("tspan").attr("x", R(t) + 6).attr("y", y0 + i * lh).text(l)); } });
 
   // the headline: how long the critical path took, against all the work
   const S = g.append("g");
