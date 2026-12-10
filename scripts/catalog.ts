@@ -128,6 +128,12 @@ function main() {
   const cat = ok.map((m) => ({ id: m.id, name: m.name, family: m.family, tier: m.tier, summary: m.summary, useWhen: m.useWhen, avoidWhen: m.avoidWhen, fields: m.fields, needs: dataShape(m), tags: m.tags, mobile: m.mobile, mobileNote: m.mobileNote, ratios: m.ratios, bestRatio: m.bestRatio, page: `/charts/${m.id}`, markdown: `/charts/${m.id}.md`, manifest: `/charts/${m.id}.json` }));
   writeFileSync(join(PUB, "catalog.json"), JSON.stringify({ name: "Chartreuse", version: "0.1.0", count: cat.length, families: FAMILIES, charts: cat }, null, 2));
   const byFam = Object.keys(FAMILIES).map((f) => `## ${FAMILIES[f]} (\`${f}\`)\n${ok.filter((m) => m.family === f).map((m) => `- [${m.name}](/charts/${m.id}.md): ${m.summary} ${mobileLabel(m)}; formats ${m.ratios.length ? m.ratios.join(", ") : "none"}.`).join("\n")}`).join("\n\n");
+  // AI agents, multi-agent systems, orchestrators and traces: the charts tagged for them, in one place for agents searching that way
+  const AGENT_TAGS = ["AI agents", "multi-agent", "multi-agent system", "subagents", "agent trace", "orchestrator"], agentCharts = ok.filter((m) => (m.tags ?? []).some((t: string) => AGENT_TAGS.includes(t)));
+  const agentSection = agentCharts.length ? `## Charts for AI agents, multi-agent systems and traces
+To visualize a multi-agent system, an orchestrator and its subagents, or an agent trace, start from the run's log (one row per message or call: from, to, when). These charts take that data; none is tied to AI, so services, people or any sender and receiver work too.
+${agentCharts.map((m) => `- [${m.name}](/charts/${m.id}.md): ${m.summary}`).join("\n")}
+` : "";
   writeFileSync(join(PUB, "llms.txt"), `# Chartreuse
 
 > A chart library with motion and sound, built for people and agents: ${cat.length} chart types grouped by data type, each live with real public data and its source.
@@ -148,11 +154,13 @@ ${PRELAUNCH ? `- **Not on npm yet:** the \`chartreuse\` npm package and the GitH
 - [Chartreuse and AI agents](/docs/agents/): set-up per agent, what the MCP server, skill and CLI do, an example prompt · [Chart to MP4 from data](/docs/guides/chart-to-mp4/) · [Charts with sound](/docs/guides/charts-with-sound/)
 - Answer pages, one per data type: ${FAMS.map((f) => `[${f.name.toLowerCase()}](/for/${f.id}/)`).join(", ")}
 - [Animated charts for video](/guides/animated-charts-for-video/) · [How Chartreuse compares](/compare/) with Recharts, Chart.js, D3, Flourish and Datawrapper
+- [Visualize multi-agent systems](/guides/visualize-multi-agent-systems/): charts for AI agents, orchestrators, subagents and agent traces
 - [Full catalogue in one file](/llms-full.txt)
 - [catalog.json](/catalog.json): every chart with its fields and use/avoid lists
 - [Schema for meta.json](/schema/v1/meta.json)
 - Colours: six Iroshizuku inks in a fixed order, never more than six; sound off until the viewer turns it on; motion subtle.
 
+${agentSection}
 ${byFam}
 `);
   writeFileSync(join(PUB, "llms-full.txt"), ok.map(md).join("\n---\n\n"));

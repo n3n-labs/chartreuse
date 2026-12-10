@@ -2,6 +2,13 @@
 
 Newest first. Backfilled on 2026-12-02 from the build sessions of 2026-11-30 to 2026-12-02, and on 2026-12-05 for 2–3 December from commits and dated quotes (skill: content-log). 4 December: no Chartreuse work.
 
+## 2026-12-10 · A chart for agents talking to agents, and a search that knew "graph"
+What happened: Neha asked for a beautiful moving chart of AI agents interacting, one orchestrator controlling the rest. The new message network takes any log of messages (from, to, when) and replays it: each message flies from sender to receiver as a comet in its stage's colour, the curves thicken as they fill, the receiver pulses, and a strip below puts every message in time. Give nodes a parent and it draws the control tree instead: the orchestrator in the middle, sub-orchestrators on an inner ring, their workers fanned out behind them, with dashed arrows for who directs whom. It is named by its data, not by AI: services calling services or a team's email fit too. The example is a real published run: ChatDev's agents building a music player app (OpenBMB, Apache 2.0). Its programmer was in 45 of the 53 messages; the four managers were in 12.
+Bug: Neha searched the home page for "graph" and "neuron" and got nothing. "graph" was a stop word (it usually means "chart") and nothing mentioned neurons; a network cue now sends graph, network, node, neuron, agent and orchestrator searches to the network charts. ChatDev also logs each closing reply twice under both agents' names; counted once.
+Numbers: 7 agents, 53 messages, 37 minutes (example) · 30-agent sample with 101 messages · grade ✗ 0, △ 0 · `npm test` 122/122.
+Angles: "The CEO agent was in 8 messages. The programmer was in 45." / "My search didn't know what a graph was."
+Media: example and 30-agent stills (`content/assets/2026-12-10/`).
+
 ## 2026-12-09 · Exported charts lost their colour key
 What happened: a grouped-bars PNG or video had three colours and nothing saying which was solar, wind or hydro. Three charts (grouped bars, stacked bars, the exoplanet filter scatter) kept their only colour key in the toggle chips under the drawing, and every export leaves controls out: the PNG button copies just the drawing, and `chartreuse render` hides the controls. The key is now drawn inside the chart too (a new `seriesKey` in kit: wraps on phones, dims a series you switch off, and the Studio's Legend toggle still hides it). A test fails any chart that colours its chips without a key in the drawing.
 Numbers: 3 charts fixed of 202 swept (a browser pass over every chart page) · grade ✗ 0 on all three · `npm test` 111/111.

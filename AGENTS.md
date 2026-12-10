@@ -1,6 +1,6 @@
 # Chartreuse: rules for agents
 
-Chartreuse is a chart library with motion and sound, for AI agents and people. 202 chart types, grouped by **data type** (`src/lib/types.ts` → `FAMILIES`). Every chart is live with **real public data** and its source. Code ships as registry items (`npm run registry`), installed by `cli/chartreuse.mjs`; there is no server. The public site is https://chartreuse.dev (`cli/site.mjs`; set `CHARTREUSE_URL` / `CHARTREUSE_SITE` only for a local test). Launch plan: `docs/launch.md`.
+Chartreuse is a chart library with motion and sound, for AI agents and people. 203 chart types, grouped by **data type** (`src/lib/types.ts` → `FAMILIES`). Every chart is live with **real public data** and its source. Code ships as registry items (`npm run registry`), installed by `cli/chartreuse.mjs`; there is no server. The public site is https://chartreuse.dev (`cli/site.mjs`; set `CHARTREUSE_URL` / `CHARTREUSE_SITE` only for a local test). Launch plan: `docs/launch.md`.
 
 In the private repo, before changing or running anything, read `context/README.md` (the public copy leaves `context/` out): it indexes the glossary, features, architecture, decision log and lessons.
 

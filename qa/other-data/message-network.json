@@ -1,0 +1,832 @@
+{
+ "agents": [
+  {
+   "name": "Orchestrator"
+  },
+  {
+   "name": "Research lead",
+   "parent": "Orchestrator"
+  },
+  {
+   "name": "Web scout",
+   "parent": "Research lead"
+  },
+  {
+   "name": "Paper reader",
+   "parent": "Research lead"
+  },
+  {
+   "name": "Patent search",
+   "parent": "Research lead"
+  },
+  {
+   "name": "Data puller",
+   "parent": "Research lead"
+  },
+  {
+   "name": "Summariser",
+   "parent": "Research lead"
+  },
+  {
+   "name": "Citation check",
+   "parent": "Research lead"
+  },
+  {
+   "name": "Build lead",
+   "parent": "Orchestrator"
+  },
+  {
+   "name": "Planner",
+   "parent": "Build lead"
+  },
+  {
+   "name": "Backend coder",
+   "parent": "Build lead"
+  },
+  {
+   "name": "Frontend coder",
+   "parent": "Build lead"
+  },
+  {
+   "name": "Schema designer",
+   "parent": "Build lead"
+  },
+  {
+   "name": "Refactorer",
+   "parent": "Build lead"
+  },
+  {
+   "name": "Doc writer",
+   "parent": "Build lead"
+  },
+  {
+   "name": "Integrator",
+   "parent": "Build lead"
+  },
+  {
+   "name": "QA lead",
+   "parent": "Orchestrator"
+  },
+  {
+   "name": "Unit tester",
+   "parent": "QA lead"
+  },
+  {
+   "name": "Load tester",
+   "parent": "QA lead"
+  },
+  {
+   "name": "Security scan",
+   "parent": "QA lead"
+  },
+  {
+   "name": "Accessibility check",
+   "parent": "QA lead"
+  },
+  {
+   "name": "Regression bot",
+   "parent": "QA lead"
+  },
+  {
+   "name": "Bug triager",
+   "parent": "QA lead"
+  },
+  {
+   "name": "Ops lead",
+   "parent": "Orchestrator"
+  },
+  {
+   "name": "Deployer",
+   "parent": "Ops lead"
+  },
+  {
+   "name": "Monitor",
+   "parent": "Ops lead"
+  },
+  {
+   "name": "Cost watcher",
+   "parent": "Ops lead"
+  },
+  {
+   "name": "Rollback guard",
+   "parent": "Ops lead"
+  },
+  {
+   "name": "Release notes",
+   "parent": "Ops lead"
+  },
+  {
+   "name": "Incident bot",
+   "parent": "Ops lead"
+  }
+ ],
+ "messages": [
+  {
+   "at": "2026-05-14T10:00:08",
+   "from": "Orchestrator",
+   "to": "Research lead",
+   "stage": "Plan",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:00:16",
+   "from": "Research lead",
+   "to": "Orchestrator",
+   "stage": "Plan",
+   "tokens": 223
+  },
+  {
+   "at": "2026-05-14T10:00:24",
+   "from": "Orchestrator",
+   "to": "Build lead",
+   "stage": "Plan",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:00:28",
+   "from": "Build lead",
+   "to": "Orchestrator",
+   "stage": "Plan",
+   "tokens": 210
+  },
+  {
+   "at": "2026-05-14T10:00:31",
+   "from": "Orchestrator",
+   "to": "QA lead",
+   "stage": "Plan",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:00:40",
+   "from": "QA lead",
+   "to": "Orchestrator",
+   "stage": "Plan",
+   "tokens": 285
+  },
+  {
+   "at": "2026-05-14T10:00:48",
+   "from": "Orchestrator",
+   "to": "Ops lead",
+   "stage": "Plan",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:00:51",
+   "from": "Ops lead",
+   "to": "Orchestrator",
+   "stage": "Plan",
+   "tokens": 241
+  },
+  {
+   "at": "2026-05-14T10:00:53",
+   "from": "Research lead",
+   "to": "Web scout",
+   "stage": "Research",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:00:58",
+   "from": "Web scout",
+   "to": "Research lead",
+   "stage": "Research",
+   "tokens": 1014
+  },
+  {
+   "at": "2026-05-14T10:00:59",
+   "from": "Research lead",
+   "to": "Web scout",
+   "stage": "Research",
+   "tokens": 177
+  },
+  {
+   "at": "2026-05-14T10:01:06",
+   "from": "Web scout",
+   "to": "Research lead",
+   "stage": "Research",
+   "tokens": 709
+  },
+  {
+   "at": "2026-05-14T10:01:14",
+   "from": "Research lead",
+   "to": "Paper reader",
+   "stage": "Research",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:01:17",
+   "from": "Paper reader",
+   "to": "Research lead",
+   "stage": "Research",
+   "tokens": 1439
+  },
+  {
+   "at": "2026-05-14T10:01:26",
+   "from": "Research lead",
+   "to": "Patent search",
+   "stage": "Research",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:01:27",
+   "from": "Patent search",
+   "to": "Research lead",
+   "stage": "Research",
+   "tokens": 229
+  },
+  {
+   "at": "2026-05-14T10:01:28",
+   "from": "Research lead",
+   "to": "Patent search",
+   "stage": "Research",
+   "tokens": 101
+  },
+  {
+   "at": "2026-05-14T10:01:36",
+   "from": "Patent search",
+   "to": "Research lead",
+   "stage": "Research",
+   "tokens": 896
+  },
+  {
+   "at": "2026-05-14T10:01:42",
+   "from": "Research lead",
+   "to": "Data puller",
+   "stage": "Research",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:01:46",
+   "from": "Data puller",
+   "to": "Research lead",
+   "stage": "Research",
+   "tokens": 1002
+  },
+  {
+   "at": "2026-05-14T10:01:51",
+   "from": "Research lead",
+   "to": "Summariser",
+   "stage": "Research",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:01:52",
+   "from": "Summariser",
+   "to": "Research lead",
+   "stage": "Research",
+   "tokens": 1123
+  },
+  {
+   "at": "2026-05-14T10:02:00",
+   "from": "Research lead",
+   "to": "Citation check",
+   "stage": "Research",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:02:05",
+   "from": "Citation check",
+   "to": "Research lead",
+   "stage": "Research",
+   "tokens": 1441
+  },
+  {
+   "at": "2026-05-14T10:02:07",
+   "from": "Research lead",
+   "to": "Citation check",
+   "stage": "Research",
+   "tokens": 181
+  },
+  {
+   "at": "2026-05-14T10:02:12",
+   "from": "Citation check",
+   "to": "Research lead",
+   "stage": "Research",
+   "tokens": 824
+  },
+  {
+   "at": "2026-05-14T10:02:16",
+   "from": "Research lead",
+   "to": "Orchestrator",
+   "stage": "Research",
+   "tokens": 311
+  },
+  {
+   "at": "2026-05-14T10:02:25",
+   "from": "Build lead",
+   "to": "Planner",
+   "stage": "Build",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:02:26",
+   "from": "Planner",
+   "to": "Build lead",
+   "stage": "Build",
+   "tokens": 691
+  },
+  {
+   "at": "2026-05-14T10:02:33",
+   "from": "Build lead",
+   "to": "Planner",
+   "stage": "Build",
+   "tokens": 67
+  },
+  {
+   "at": "2026-05-14T10:02:38",
+   "from": "Planner",
+   "to": "Build lead",
+   "stage": "Build",
+   "tokens": 210
+  },
+  {
+   "at": "2026-05-14T10:02:45",
+   "from": "Build lead",
+   "to": "Backend coder",
+   "stage": "Build",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:02:46",
+   "from": "Backend coder",
+   "to": "Build lead",
+   "stage": "Build",
+   "tokens": 236
+  },
+  {
+   "at": "2026-05-14T10:02:47",
+   "from": "Build lead",
+   "to": "Frontend coder",
+   "stage": "Build",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:02:51",
+   "from": "Frontend coder",
+   "to": "Build lead",
+   "stage": "Build",
+   "tokens": 537
+  },
+  {
+   "at": "2026-05-14T10:02:52",
+   "from": "Build lead",
+   "to": "Schema designer",
+   "stage": "Build",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:02:59",
+   "from": "Schema designer",
+   "to": "Build lead",
+   "stage": "Build",
+   "tokens": 1062
+  },
+  {
+   "at": "2026-05-14T10:03:06",
+   "from": "Build lead",
+   "to": "Refactorer",
+   "stage": "Build",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:03:08",
+   "from": "Refactorer",
+   "to": "Build lead",
+   "stage": "Build",
+   "tokens": 959
+  },
+  {
+   "at": "2026-05-14T10:03:12",
+   "from": "Build lead",
+   "to": "Doc writer",
+   "stage": "Build",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:03:17",
+   "from": "Doc writer",
+   "to": "Build lead",
+   "stage": "Build",
+   "tokens": 1482
+  },
+  {
+   "at": "2026-05-14T10:03:23",
+   "from": "Build lead",
+   "to": "Doc writer",
+   "stage": "Build",
+   "tokens": 119
+  },
+  {
+   "at": "2026-05-14T10:03:30",
+   "from": "Doc writer",
+   "to": "Build lead",
+   "stage": "Build",
+   "tokens": 115
+  },
+  {
+   "at": "2026-05-14T10:03:32",
+   "from": "Build lead",
+   "to": "Integrator",
+   "stage": "Build",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:03:36",
+   "from": "Integrator",
+   "to": "Build lead",
+   "stage": "Build",
+   "tokens": 375
+  },
+  {
+   "at": "2026-05-14T10:03:44",
+   "from": "Unit tester",
+   "to": "Planner",
+   "stage": "Test",
+   "tokens": 179
+  },
+  {
+   "at": "2026-05-14T10:03:53",
+   "from": "Planner",
+   "to": "Unit tester",
+   "stage": "Test",
+   "tokens": 150
+  },
+  {
+   "at": "2026-05-14T10:03:57",
+   "from": "Accessibility check",
+   "to": "Backend coder",
+   "stage": "Test",
+   "tokens": 190
+  },
+  {
+   "at": "2026-05-14T10:04:04",
+   "from": "Backend coder",
+   "to": "Accessibility check",
+   "stage": "Test",
+   "tokens": 127
+  },
+  {
+   "at": "2026-05-14T10:04:11",
+   "from": "Accessibility check",
+   "to": "Doc writer",
+   "stage": "Test",
+   "tokens": 89
+  },
+  {
+   "at": "2026-05-14T10:04:15",
+   "from": "Doc writer",
+   "to": "Accessibility check",
+   "stage": "Test",
+   "tokens": 275
+  },
+  {
+   "at": "2026-05-14T10:04:20",
+   "from": "Security scan",
+   "to": "Planner",
+   "stage": "Test",
+   "tokens": 281
+  },
+  {
+   "at": "2026-05-14T10:04:24",
+   "from": "Planner",
+   "to": "Security scan",
+   "stage": "Test",
+   "tokens": 70
+  },
+  {
+   "at": "2026-05-14T10:04:31",
+   "from": "Build lead",
+   "to": "Orchestrator",
+   "stage": "Build",
+   "tokens": 245
+  },
+  {
+   "at": "2026-05-14T10:04:33",
+   "from": "QA lead",
+   "to": "Unit tester",
+   "stage": "Test",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:04:36",
+   "from": "Unit tester",
+   "to": "QA lead",
+   "stage": "Test",
+   "tokens": 186
+  },
+  {
+   "at": "2026-05-14T10:04:37",
+   "from": "QA lead",
+   "to": "Unit tester",
+   "stage": "Test",
+   "tokens": 106
+  },
+  {
+   "at": "2026-05-14T10:04:43",
+   "from": "Unit tester",
+   "to": "QA lead",
+   "stage": "Test",
+   "tokens": 891
+  },
+  {
+   "at": "2026-05-14T10:04:48",
+   "from": "QA lead",
+   "to": "Load tester",
+   "stage": "Test",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:04:50",
+   "from": "Load tester",
+   "to": "QA lead",
+   "stage": "Test",
+   "tokens": 890
+  },
+  {
+   "at": "2026-05-14T10:04:54",
+   "from": "QA lead",
+   "to": "Load tester",
+   "stage": "Test",
+   "tokens": 93
+  },
+  {
+   "at": "2026-05-14T10:05:00",
+   "from": "Load tester",
+   "to": "QA lead",
+   "stage": "Test",
+   "tokens": 115
+  },
+  {
+   "at": "2026-05-14T10:05:06",
+   "from": "QA lead",
+   "to": "Security scan",
+   "stage": "Test",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:05:14",
+   "from": "Security scan",
+   "to": "QA lead",
+   "stage": "Test",
+   "tokens": 1374
+  },
+  {
+   "at": "2026-05-14T10:05:22",
+   "from": "QA lead",
+   "to": "Security scan",
+   "stage": "Test",
+   "tokens": 190
+  },
+  {
+   "at": "2026-05-14T10:05:25",
+   "from": "Security scan",
+   "to": "QA lead",
+   "stage": "Test",
+   "tokens": 688
+  },
+  {
+   "at": "2026-05-14T10:05:32",
+   "from": "QA lead",
+   "to": "Accessibility check",
+   "stage": "Test",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:05:35",
+   "from": "Accessibility check",
+   "to": "QA lead",
+   "stage": "Test",
+   "tokens": 474
+  },
+  {
+   "at": "2026-05-14T10:05:39",
+   "from": "QA lead",
+   "to": "Accessibility check",
+   "stage": "Test",
+   "tokens": 98
+  },
+  {
+   "at": "2026-05-14T10:05:43",
+   "from": "Accessibility check",
+   "to": "QA lead",
+   "stage": "Test",
+   "tokens": 842
+  },
+  {
+   "at": "2026-05-14T10:05:46",
+   "from": "QA lead",
+   "to": "Regression bot",
+   "stage": "Test",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:05:55",
+   "from": "Regression bot",
+   "to": "QA lead",
+   "stage": "Test",
+   "tokens": 1388
+  },
+  {
+   "at": "2026-05-14T10:06:03",
+   "from": "QA lead",
+   "to": "Regression bot",
+   "stage": "Test",
+   "tokens": 139
+  },
+  {
+   "at": "2026-05-14T10:06:05",
+   "from": "Regression bot",
+   "to": "QA lead",
+   "stage": "Test",
+   "tokens": 718
+  },
+  {
+   "at": "2026-05-14T10:06:12",
+   "from": "QA lead",
+   "to": "Bug triager",
+   "stage": "Test",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:06:14",
+   "from": "Bug triager",
+   "to": "QA lead",
+   "stage": "Test",
+   "tokens": 197
+  },
+  {
+   "at": "2026-05-14T10:06:19",
+   "from": "QA lead",
+   "to": "Bug triager",
+   "stage": "Test",
+   "tokens": 171
+  },
+  {
+   "at": "2026-05-14T10:06:26",
+   "from": "Bug triager",
+   "to": "QA lead",
+   "stage": "Test",
+   "tokens": 344
+  },
+  {
+   "at": "2026-05-14T10:06:33",
+   "from": "QA lead",
+   "to": "Orchestrator",
+   "stage": "Test",
+   "tokens": 281
+  },
+  {
+   "at": "2026-05-14T10:06:41",
+   "from": "Ops lead",
+   "to": "Deployer",
+   "stage": "Ship",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:06:50",
+   "from": "Deployer",
+   "to": "Ops lead",
+   "stage": "Ship",
+   "tokens": 700
+  },
+  {
+   "at": "2026-05-14T10:06:53",
+   "from": "Ops lead",
+   "to": "Deployer",
+   "stage": "Ship",
+   "tokens": 57
+  },
+  {
+   "at": "2026-05-14T10:07:01",
+   "from": "Deployer",
+   "to": "Ops lead",
+   "stage": "Ship",
+   "tokens": 333
+  },
+  {
+   "at": "2026-05-14T10:07:10",
+   "from": "Ops lead",
+   "to": "Monitor",
+   "stage": "Ship",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:07:12",
+   "from": "Monitor",
+   "to": "Ops lead",
+   "stage": "Ship",
+   "tokens": 1438
+  },
+  {
+   "at": "2026-05-14T10:07:13",
+   "from": "Ops lead",
+   "to": "Monitor",
+   "stage": "Ship",
+   "tokens": 92
+  },
+  {
+   "at": "2026-05-14T10:07:18",
+   "from": "Monitor",
+   "to": "Ops lead",
+   "stage": "Ship",
+   "tokens": 170
+  },
+  {
+   "at": "2026-05-14T10:07:25",
+   "from": "Ops lead",
+   "to": "Cost watcher",
+   "stage": "Ship",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:07:29",
+   "from": "Cost watcher",
+   "to": "Ops lead",
+   "stage": "Ship",
+   "tokens": 1012
+  },
+  {
+   "at": "2026-05-14T10:07:34",
+   "from": "Ops lead",
+   "to": "Cost watcher",
+   "stage": "Ship",
+   "tokens": 85
+  },
+  {
+   "at": "2026-05-14T10:07:43",
+   "from": "Cost watcher",
+   "to": "Ops lead",
+   "stage": "Ship",
+   "tokens": 477
+  },
+  {
+   "at": "2026-05-14T10:07:46",
+   "from": "Ops lead",
+   "to": "Rollback guard",
+   "stage": "Ship",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:07:52",
+   "from": "Rollback guard",
+   "to": "Ops lead",
+   "stage": "Ship",
+   "tokens": 288
+  },
+  {
+   "at": "2026-05-14T10:07:58",
+   "from": "Ops lead",
+   "to": "Rollback guard",
+   "stage": "Ship",
+   "tokens": 155
+  },
+  {
+   "at": "2026-05-14T10:08:07",
+   "from": "Rollback guard",
+   "to": "Ops lead",
+   "stage": "Ship",
+   "tokens": 772
+  },
+  {
+   "at": "2026-05-14T10:08:10",
+   "from": "Ops lead",
+   "to": "Release notes",
+   "stage": "Ship",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:08:11",
+   "from": "Release notes",
+   "to": "Ops lead",
+   "stage": "Ship",
+   "tokens": 1308
+  },
+  {
+   "at": "2026-05-14T10:08:19",
+   "from": "Ops lead",
+   "to": "Incident bot",
+   "stage": "Ship",
+   "tokens": null
+  },
+  {
+   "at": "2026-05-14T10:08:24",
+   "from": "Incident bot",
+   "to": "Ops lead",
+   "stage": "Ship",
+   "tokens": 832
+  },
+  {
+   "at": "2026-05-14T10:08:26",
+   "from": "Ops lead",
+   "to": "Orchestrator",
+   "stage": "Ship",
+   "tokens": 160
+  },
+  {
+   "at": "2026-05-14T10:08:34",
+   "from": "Orchestrator",
+   "to": "Ops lead",
+   "stage": "Ship",
+   "tokens": null
+  }
+ ]
+}

@@ -154,6 +154,29 @@ npx chartreuse render bar-race --data rows.csv --format mp4 --size 1080x1920 --t
     jsonld: [{ "@context": "https://schema.org", "@type": "TechArticle", headline: "Animated charts for video", description: "Pick, animate and render a chart to MP4 for a post, reel or explainer.", url: `${SITE}/guides/animated-charts-for-video/`, author: org, dateModified: new Date().toISOString().slice(0, 10) }] };
 }
 
+// Charts for AI agents: every chart tagged for agents, multi-agent systems or traces, so the page grows as such charts are added
+export const AGENT_TAGS = ["AI agents", "multi-agent", "multi-agent system", "subagents", "agent trace", "orchestrator"];
+export const isAgentChart = (m: Meta) => (m.tags ?? []).some((t) => AGENT_TAGS.includes(t));
+function agentsGuidePage(all: Meta[]): Page {
+  const charts = all.filter(isAgentChart), path = "/guides/visualize-multi-agent-systems/";
+  const faq: [string, string][] = [
+    ["How do I visualize a multi-agent system?", "Start from the log your framework already writes: one row per message or call, with who sent it, who received it and when. A message network replays those rows as a graph: each agent is a node, each message flies from sender to receiver in order, and the busiest agent or the orchestrator sits in the middle."],
+    ["How do I show which agent controls which?", "Give each agent a parent: the orchestrator, sub-orchestrator or manager that directs it. With parents, the message network draws a radial control tree (the orchestrator in the middle, sub-orchestrators on the inner ring, their workers fanned out behind them) and the messages flow over it."],
+    ["Is this only for AI agents?", "No. The data is a directed message log, so the same charts fit microservices calling each other, people emailing, or any sender and receiver over time."],
+    ["What data format do the charts take?", "JSON or CSV rows such as { from, to, at, stage, tokens }, plus an optional agents list with a parent for each. Each chart's page lists its fields."]];
+  const body = `<main class="wrap static"><header class="page-h"><p style="font:500 13px var(--f-mono)">Guide</p><h1>Visualize multi-agent systems</h1>
+<p>Charts for AI agents, orchestrators, subagents and agent traces: who talks to whom, who directs whom, and how a run unfolds over time. The charts are not tied to AI: they take any log of messages between senders and receivers.</p></header>
+<section class="side" style="padding-block:24px 48px">
+<h2 class="sec">Charts for agents and traces</h2><ul>${charts.map(chartItem).join("")}</ul>
+${faq.map(([q, a]) => `<h2 class="sec">${esc(q)}</h2><p>${esc(a)}</p>`).join("\n")}
+<p>Install one as source: <code>npx chartreuse add ${esc(charts[0]?.id ?? "message-network")}</code>, then <code>npx chartreuse render ${esc(charts[0]?.id ?? "message-network")} --data run.json --format mp4</code> for a video of the run.</p>
+<p>More by data type: <a href="/for/flow/">movement between stages</a> · <a href="/for/hierarchy/">groups within groups</a> · <a href="/llms.txt">llms.txt</a></p></section></main>`;
+  return { path, file: "guides/visualize-multi-agent-systems/index.html", title: "Visualize multi-agent systems: agent network, orchestrator and trace charts · Chartreuse",
+    description: "Animated charts for AI agents and multi-agent systems: replay who messaged whom, show which orchestrator directs which subagents, and read an agent trace over time. Open source, from any message log.", body, type: "article",
+    jsonld: [{ "@context": "https://schema.org", "@type": "TechArticle", headline: "Visualize multi-agent systems", description: "Charts for AI agents, orchestrators, subagents and agent traces.", url: `${SITE}${path}`, author: org, dateModified: new Date().toISOString().slice(0, 10) },
+      { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] };
+}
+
 const COMPARE: [string, string, string][] = [
   ["Chartreuse", "Charts that move and make sound, picked by data type, installed as source you own; an agent can choose, install and render one to MP4.", "You want animated charts for posts or videos, unusual forms (races, physics, imagined maps), or an AI agent to pick and install the chart. It is young, with a small community, and charts are drawn by a mount() call rather than a declarative component API."],
   ["Recharts", "React components for standard charts, configured with props.", "You are building a dashboard in React and want standard charts that update with your app's state, backed by a large community and many examples."],
@@ -210,7 +233,7 @@ function main() {
   if (!existsSync(tplPath)) { console.error("pages: run `vite build` first (no dist/index.html)"); process.exit(1); }
   const tpl = readFileSync(tplPath, "utf8");
   const all = (loadAll().out as Meta[]).sort((a, b) => a.name.localeCompare(b.name));
-  const pages: Page[] = [homePage(all), chartsPage(all), studioPage(all), guidePage(all), comparePage(all), ...FAMILIES.map((f) => familyPage(f, all)), ...all.map((m) => chartPage(m, all))];
+  const pages: Page[] = [homePage(all), chartsPage(all), studioPage(all), guidePage(all), agentsGuidePage(all), comparePage(all), ...FAMILIES.map((f) => familyPage(f, all)), ...all.map((m) => chartPage(m, all))];
   for (const p of pages) { const f = join(DIST, p.file); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, render(tpl, p, all.length)); }
   const today = new Date().toISOString().slice(0, 10);
   writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${esc(SITE + p.path)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n  <url><loc>${SITE}/llms.txt</loc></url>\n</urlset>\n`);
