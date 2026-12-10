@@ -1,7 +1,7 @@
 {
   "name": "Chartreuse",
   "version": "0.1.0",
-  "count": 202,
+  "count": 210,
   "families": {
     "compare": "Values per item",
     "parts": "Shares of a total",
@@ -2875,6 +2875,216 @@
       "manifest": "/charts/hive-plot.json"
     },
     {
+      "id": "message-network",
+      "name": "Message network",
+      "family": "flow",
+      "tier": "free",
+      "summary": "Use a message network to replay who sent what to whom, in order, and to see which node everything runs through or who directs whom. Takes any { messages: [{ from, to, at?, stage?, tokens? }], agents?: [{ name, parent? }] }: a log of directed messages or calls between senders and receivers, such as AI agents and their orchestrator, subagents, microservices calling each other, or a team's email. The busiest node, or the top of the control tree when nodes have a parent, sits in the middle; each message flies from sender to receiver.",
+      "useWhen": [
+        "you have a log of directed messages, calls or hand-offs between senders and receivers (AI agents, subagents, services, people)",
+        "one hub, orchestrator or manager and the nodes it drives is the story",
+        "a control hierarchy (orchestrator, sub-orchestrators, workers) and the traffic over it: give each node a parent and it draws as a radial tree, up to about 60 nodes",
+        "the order of the conversation matters (stages, review loops, hand-offs)"
+      ],
+      "avoidWhen": [
+        "there are hundreds of nodes (use a force network or edge bundling)",
+        "only the totals matter, not the order (use a chord or an adjacency matrix)",
+        "the flow has no senders and receivers, only stages (use a Sankey or a funnel)",
+        "you need each call's duration (use a trace waterfall)"
+      ],
+      "fields": [
+        {
+          "name": "stages",
+          "type": "category",
+          "description": "the stages of the run, in ink order (optional: else stages come in order of first use; past six share one ink)",
+          "optional": true
+        },
+        {
+          "name": "agents[].name",
+          "type": "category",
+          "description": "a node (an agent, a service, a person), in ring order (optional: else nodes come in order of first message)",
+          "optional": true
+        },
+        {
+          "name": "agents[].parent",
+          "type": "category",
+          "description": "the node that directs this one (an orchestrator, a manager, a calling service); with parents the chart draws the control tree (optional)",
+          "optional": true
+        },
+        {
+          "name": "messages[].from",
+          "type": "category",
+          "description": "the node that sent the message or made the call"
+        },
+        {
+          "name": "messages[].to",
+          "type": "category",
+          "description": "the node it was sent to"
+        },
+        {
+          "name": "messages[].at",
+          "type": "date",
+          "description": "when it was sent (optional: else the rows' order)",
+          "optional": true
+        },
+        {
+          "name": "messages[].stage",
+          "type": "category",
+          "description": "the stage it belongs to: its colour (optional)",
+          "optional": true
+        },
+        {
+          "name": "messages[].step",
+          "type": "text",
+          "description": "the finer phase inside the stage, shown on hover (optional)",
+          "optional": true
+        },
+        {
+          "name": "messages[].tokens",
+          "type": "number",
+          "description": "length of the model's reply, null for a templated instruction: the dot's size (optional)",
+          "unit": "tokens",
+          "format": "count",
+          "sign": "non-negative",
+          "optional": true
+        }
+      ],
+      "needs": "One object (not a list of rows) with keys `run`, `stages`, `agents`, `messages`; its fields: `messages[].from`, `messages[].to` required; `stages`, `agents[].name`, `agents[].parent`, `messages[].at`, `messages[].stage`, `messages[].step`, `messages[].tokens` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "tags": [
+        "network",
+        "graph",
+        "nodes",
+        "edges",
+        "directed graph",
+        "messages",
+        "message log",
+        "event log",
+        "who talks to whom",
+        "hub and spoke",
+        "control hierarchy",
+        "orchestrator",
+        "orchestration",
+        "AI agents",
+        "multi-agent",
+        "multi-agent system",
+        "subagents",
+        "agent trace",
+        "LLM",
+        "microservices",
+        "service calls",
+        "org chart",
+        "animated",
+        "replay",
+        "neural"
+      ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [],
+      "bestRatio": "1:1",
+      "page": "/charts/message-network",
+      "markdown": "/charts/message-network.md",
+      "manifest": "/charts/message-network.json"
+    },
+    {
+      "id": "message-sequence",
+      "name": "Message sequence",
+      "family": "flow",
+      "tier": "free",
+      "summary": "Use a message sequence (a sequence diagram) to show who sent what to whom, in order: one lifeline per agent, service or person, one arrow per message, so hand-offs and back-and-forth loops read top to bottom. Takes any { messages: [{ from, to, at?, stage?, tokens? }] }, the same data as the message network.",
+      "useWhen": [
+        "you have a log of messages, calls or hand-offs with a sender and a receiver",
+        "the order matters: who handed off to whom, where it looped, where it waited",
+        "2 to 10 agents or services and up to about 150 messages"
+      ],
+      "avoidWhen": [
+        "only the totals between agents matter (use a message network or a chord)",
+        "the spans' lengths matter more than who talks to whom (use a trace waterfall)",
+        "more than ten agents (the quietest share one lane)",
+        "thousands of messages (aggregate them)"
+      ],
+      "fields": [
+        {
+          "name": "stages",
+          "type": "category",
+          "description": "the stages of the run, in ink order (optional: else stages come in order of first use; past six share one ink)",
+          "optional": true
+        },
+        {
+          "name": "agents[].name",
+          "type": "category",
+          "description": "an agent, in lane order from left to right (optional: else agents come in order of first message)",
+          "optional": true
+        },
+        {
+          "name": "messages[].from",
+          "type": "category",
+          "description": "the agent that sent the message"
+        },
+        {
+          "name": "messages[].to",
+          "type": "category",
+          "description": "the agent it was sent to"
+        },
+        {
+          "name": "messages[].at",
+          "type": "date",
+          "description": "when it was sent (optional: else the rows' order); an ISO date-time or seconds from the start",
+          "optional": true
+        },
+        {
+          "name": "messages[].stage",
+          "type": "category",
+          "description": "the stage it belongs to: its colour and its band (optional)",
+          "optional": true
+        },
+        {
+          "name": "messages[].step",
+          "type": "text",
+          "description": "the finer phase inside the stage, shown on hover (optional)",
+          "optional": true
+        },
+        {
+          "name": "messages[].tokens",
+          "type": "number",
+          "description": "length of the model's reply, null for a templated instruction (a dashed arrow): the arrow's weight (optional)",
+          "unit": "tokens",
+          "format": "count",
+          "sign": "non-negative",
+          "optional": true
+        },
+        {
+          "name": "run",
+          "type": "text",
+          "description": "the run's name",
+          "optional": true
+        }
+      ],
+      "needs": "One object (not a list of rows) with keys `run`, `stages`, `agents`, `messages`; its fields: `messages[].from`, `messages[].to` required; `stages`, `agents[].name`, `messages[].at`, `messages[].stage`, `messages[].step`, `messages[].tokens`, `run` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "tags": [
+        "sequence diagram",
+        "swimlanes",
+        "lifelines",
+        "messages",
+        "hand-offs",
+        "multi-agent",
+        "AI agents",
+        "agent trace",
+        "orchestrator",
+        "LLM",
+        "protocol",
+        "conversation",
+        "animated",
+        "replay"
+      ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [],
+      "bestRatio": "9:16",
+      "page": "/charts/message-sequence",
+      "markdown": "/charts/message-sequence.md",
+      "manifest": "/charts/message-sequence.json"
+    },
+    {
       "id": "metro-map",
       "name": "Metro map",
       "family": "flow",
@@ -3166,6 +3376,85 @@
       "manifest": "/charts/river-delta.json"
     },
     {
+      "id": "run-strips",
+      "name": "Run strips",
+      "family": "flow",
+      "tier": "free",
+      "summary": "Use run strips to compare many sequences of steps side by side: one thin row per run, one cell per step coloured by its type, rows grouped by outcome and sorted by length, so loops, dead ends and long tails show at a glance. Takes any { runs: [{ id, outcome?, steps: [type] }] }: AI agent trajectories (think, search, edit, test), user sessions, support tickets, patient pathways or build logs.",
+      "useWhen": [
+        "you have many runs, sessions or cases, each an ordered list of typed steps",
+        "the story is how sequences differ: loops, retries, dead ends, which runs go long",
+        "comparing groups of runs by outcome (passed and failed, converted and dropped)",
+        "between 5 and about 200 runs of up to a few hundred steps"
+      ],
+      "avoidWhen": [
+        "steps have real durations and overlap (use a Gantt chart or a trace waterfall)",
+        "only the counts per step type matter (use stacked bars)",
+        "you want the most common paths, not each run (use a Sankey or a process map)"
+      ],
+      "fields": [
+        {
+          "name": "runs[].id",
+          "type": "text",
+          "description": "the run's name"
+        },
+        {
+          "name": "runs[].outcome",
+          "type": "category",
+          "description": "how the run ended: rows group by it (optional)",
+          "optional": true
+        },
+        {
+          "name": "runs[].steps",
+          "type": "category",
+          "description": "the run's steps in order, each a step type (a list, or text split by commas); past six types the rarest share one ink"
+        },
+        {
+          "name": "stages",
+          "type": "category",
+          "description": "the step types in ink order (optional)",
+          "optional": true
+        },
+        {
+          "name": "outcomes",
+          "type": "category",
+          "description": "the outcomes in group order (optional)",
+          "optional": true
+        }
+      ],
+      "needs": "One object (not a list of rows) with keys `stages`, `outcomes`, `runs`; its fields: `runs[].id`, `runs[].steps` required; `runs[].outcome`, `stages`, `outcomes` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "tags": [
+        "sequences",
+        "sequence index plot",
+        "trajectories",
+        "agent trajectories",
+        "agent runs",
+        "agent trace",
+        "event sequences",
+        "sessions",
+        "AI agents",
+        "multi-agent",
+        "multi-agent system",
+        "LLM",
+        "evals",
+        "retries",
+        "loops",
+        "process mining",
+        "user journeys",
+        "clickstream",
+        "patient pathways",
+        "categorical sequences",
+        "animated"
+      ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [],
+      "bestRatio": "9:16",
+      "page": "/charts/run-strips",
+      "markdown": "/charts/run-strips.md",
+      "manifest": "/charts/run-strips.json"
+    },
+    {
       "id": "sankey",
       "name": "Sankey",
       "family": "flow",
@@ -3232,6 +3521,86 @@
       "manifest": "/charts/sankey.json"
     },
     {
+      "id": "signal-flow",
+      "name": "Signal flow",
+      "family": "flow",
+      "tier": "free",
+      "summary": "Use a signal flow to show how work moves between steps and where it loops: a process map drawn as thin threads with glowing orbs that keep flowing along each hand-off, as often as it happened. Takes runs of ordered steps { runs: [{ id, steps: [step] }] } (it counts which step follows which) or { links: [{ source, target, value }] }. Fits AI agent and orchestrator traces, review and retry loops, support tickets, user journeys and any event log.",
+      "useWhen": [
+        "you have event logs or runs of steps and want the paths between steps (a directly-follows graph, a process map)",
+        "the story is a loop: review and fix, test and retry, a ticket bouncing between teams",
+        "you want the flow to feel alive: a looping animation for a page, a talk or a video",
+        "between 3 and about 25 steps"
+      ],
+      "avoidWhen": [
+        "you need each run on its own (use run strips)",
+        "the flow only goes forward, with amounts that split and merge (use a Sankey)",
+        "who talks to whom matters more than the order of steps (use a message network)"
+      ],
+      "fields": [
+        {
+          "name": "runs[].id",
+          "type": "text",
+          "description": "the run's name (optional)",
+          "optional": true
+        },
+        {
+          "name": "runs[].steps",
+          "type": "category",
+          "description": "the run's steps in order (a list, or text split by commas or >); a start and an end are added"
+        },
+        {
+          "name": "stages[].step",
+          "type": "category",
+          "description": "a step's name, to give it a stage (optional)",
+          "optional": true
+        },
+        {
+          "name": "stages[].group",
+          "type": "category",
+          "description": "the stage it belongs to: steps are coloured by stage, up to six (optional)",
+          "optional": true
+        }
+      ],
+      "needs": "One object (not a list of rows) with keys `runs`, `stages`; its fields: `runs[].steps` required; `runs[].id`, `stages[].step`, `stages[].group` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "tags": [
+        "process map",
+        "process mining",
+        "directly-follows graph",
+        "event log",
+        "flow",
+        "loops",
+        "retries",
+        "workflow",
+        "state machine",
+        "AI agents",
+        "multi-agent",
+        "multi-agent system",
+        "orchestrator",
+        "agent trace",
+        "agent trajectories",
+        "signal",
+        "impulse",
+        "thread",
+        "glow",
+        "neural",
+        "network",
+        "graph",
+        "nodes",
+        "edges",
+        "user journeys",
+        "animated",
+        "ambient"
+      ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [],
+      "bestRatio": "9:16",
+      "page": "/charts/signal-flow",
+      "markdown": "/charts/signal-flow.md",
+      "manifest": "/charts/signal-flow.json"
+    },
+    {
       "id": "state-transitions",
       "name": "State transitions",
       "family": "flow",
@@ -3295,6 +3664,95 @@
       "page": "/charts/state-transitions",
       "markdown": "/charts/state-transitions.md",
       "manifest": "/charts/state-transitions.json"
+    },
+    {
+      "id": "task-graph",
+      "name": "Task graph",
+      "family": "flow",
+      "tier": "free",
+      "summary": "Use a task graph to show which tasks wait for which, and the critical path: the one chain of tasks that decides when everything is done. Takes any dependency graph (a DAG): { tasks: [{ id, label?, group?, duration?, after?: [ids] }] }, or nodes plus edges. Fits an orchestrator agent's plan and its subagents, a build or CI pipeline, a project plan, or a recipe.",
+      "useWhen": [
+        "you have tasks and the tasks each one waits for (a dependency graph or DAG), with or without durations",
+        "the story is what decides the finish time: the critical path and the slack everywhere else",
+        "an orchestrator plan, parallel subagents that fan out and merge, a CI pipeline, a build graph or a project plan",
+        "between 3 and about 40 tasks"
+      ],
+      "avoidWhen": [
+        "tasks have real start and end times and overlap matters more than order (use a Gantt chart or a trace waterfall)",
+        "the graph has loops (draw it as a network or a state diagram)",
+        "a strict tree with no merges (use a tree)",
+        "hundreds of tasks (use an adjacency matrix)"
+      ],
+      "fields": [
+        {
+          "name": "tasks[].id",
+          "type": "id",
+          "description": "the task's key, used in other tasks' after lists"
+        },
+        {
+          "name": "tasks[].label",
+          "type": "text",
+          "description": "the task's name (optional: else its id)",
+          "optional": true
+        },
+        {
+          "name": "tasks[].group",
+          "type": "category",
+          "description": "who or what runs it: an agent, a team, a machine (optional, shown under the name)",
+          "optional": true
+        },
+        {
+          "name": "tasks[].duration",
+          "type": "number",
+          "description": "how long the task takes (optional: without durations the longest chain of steps is the critical path)",
+          "unit": "minutes",
+          "format": "count",
+          "sign": "non-negative",
+          "optional": true
+        },
+        {
+          "name": "tasks[].after",
+          "type": "id",
+          "description": "the ids of the tasks this one waits for, as a list or comma-separated (optional: none for a starting task)",
+          "optional": true
+        }
+      ],
+      "needs": "One object (not a list of rows) with keys `sample`, `tasks`; its fields: `tasks[].id` required; `tasks[].label`, `tasks[].group`, `tasks[].duration`, `tasks[].after` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "tags": [
+        "dependency graph",
+        "DAG",
+        "directed acyclic graph",
+        "critical path",
+        "task graph",
+        "workflow",
+        "pipeline",
+        "plan",
+        "project plan",
+        "orchestrator",
+        "orchestration",
+        "AI agents",
+        "multi-agent",
+        "multi-agent system",
+        "subagents",
+        "agent workflow",
+        "fan-out fan-in",
+        "CI pipeline",
+        "build graph",
+        "PERT",
+        "graph",
+        "nodes",
+        "edges",
+        "network",
+        "animated",
+        "glow"
+      ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [],
+      "bestRatio": "9:16",
+      "page": "/charts/task-graph",
+      "markdown": "/charts/task-graph.md",
+      "manifest": "/charts/task-graph.json"
     },
     {
       "id": "circle-packing",
@@ -5548,7 +6006,8 @@
           "type": "number",
           "description": "share of world electricity generation, %; sets the territory's area",
           "unit": "%",
-          "format": "percent"
+          "format": "percent",
+          "sign": "non-negative"
         }
       ],
       "needs": "One object (not a list of rows) with keys `year`, `sources`; its fields: `year`, `sources[].source`, `sources[].share` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
@@ -6906,6 +7365,94 @@
       "page": "/charts/chernoff-faces",
       "markdown": "/charts/chernoff-faces.md",
       "manifest": "/charts/chernoff-faces.json"
+    },
+    {
+      "id": "cluster-map",
+      "name": "Cluster map",
+      "family": "relationships",
+      "tier": "free",
+      "summary": "Use a cluster map to show points on a 2D map grouped into labelled clusters: what sits near what, how big each group is, and where groups overlap. Takes any { points: [{ x, y, cluster, label?, size? }] }: embeddings laid out with UMAP or t-SNE (topics of requests to an AI agent, documents, support tickets), customer segments, or two measures per item with a group.",
+      "useWhen": [
+        "you have points with two coordinates (an embedding, a projection, two measures) and a cluster or group for each",
+        "the story is which groups exist, how big they are and which sit near each other",
+        "topic clusters of prompts, conversations, documents or tickets; customer segments",
+        "between 30 and a few thousand points in up to six clusters"
+      ],
+      "avoidWhen": [
+        "the clusters nest several levels deep (use circle packing or a treemap)",
+        "the two axes are measures people read values from (use a scatter plot)",
+        "only the cluster sizes matter (use bars)"
+      ],
+      "fields": [
+        {
+          "name": "points[].x",
+          "type": "number",
+          "description": "the point's position across (an embedding coordinate, or a measure)",
+          "unit": "units",
+          "format": "decimal",
+          "sign": "any",
+          "fixed": true
+        },
+        {
+          "name": "points[].y",
+          "type": "number",
+          "description": "the point's position up",
+          "unit": "units",
+          "format": "decimal",
+          "sign": "any",
+          "fixed": true
+        },
+        {
+          "name": "points[].cluster",
+          "type": "category",
+          "description": "the cluster or group the point belongs to; past six, the smallest share one ink"
+        },
+        {
+          "name": "points[].label",
+          "type": "text",
+          "description": "what the point is, shown on hover (optional)",
+          "optional": true
+        },
+        {
+          "name": "points[].size",
+          "type": "number",
+          "description": "the dot's size (optional)",
+          "unit": "count",
+          "format": "count",
+          "sign": "non-negative",
+          "optional": true
+        }
+      ],
+      "needs": "One object (not a list of rows) with keys `sample`, `points`; its fields: `points[].x`, `points[].y`, `points[].cluster` required; `points[].label`, `points[].size` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "tags": [
+        "clusters",
+        "cluster map",
+        "topic clusters",
+        "topic map",
+        "embeddings",
+        "UMAP",
+        "t-SNE",
+        "semantic map",
+        "segmentation",
+        "groups",
+        "scatter",
+        "hulls",
+        "AI agents",
+        "LLM",
+        "prompts",
+        "conversations",
+        "Clio",
+        "usage analysis",
+        "nearest neighbours",
+        "animated"
+      ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [],
+      "bestRatio": "1:1",
+      "page": "/charts/cluster-map",
+      "markdown": "/charts/cluster-map.md",
+      "manifest": "/charts/cluster-map.json"
     },
     {
       "id": "connected-scatter",
@@ -11401,6 +11948,130 @@
       "manifest": "/charts/callout.json"
     },
     {
+      "id": "context-budget",
+      "name": "Context-window budget",
+      "family": "time",
+      "tier": "free",
+      "summary": "Use a context-window budget to show what fills a model's context on each call or turn, part by part, against its limit, and where the context starts again. Takes any { limit?, parts?, turns: [{ turn, phase?, <part>: tokens, ... }], events?: [{ turn, kind }] }: an AI agent's calls split into system prompt, tools, history, tool results, code and reply, or any budget filled step by step (memory, disk, a cache).",
+      "useWhen": [
+        "you have token counts (or any budget) per call or turn, split into parts",
+        "the story is what eats the budget: code, tool output, history, the system prompt",
+        "you want the limit, the peak and the resets (new chats, compactions, summaries) in one view",
+        "between 5 and about 300 calls"
+      ],
+      "avoidWhen": [
+        "only the total per call matters (use a line or bars)",
+        "the parts are not shares of one budget (use small multiples)",
+        "calls overlap in time and duration matters (use a trace waterfall)"
+      ],
+      "fields": [
+        {
+          "name": "turns[].turn",
+          "type": "id",
+          "description": "the call or turn number",
+          "optional": true
+        },
+        {
+          "name": "turns[].phase",
+          "type": "category",
+          "description": "the stage the call belongs to: shaded bands above the bars (optional)",
+          "optional": true
+        },
+        {
+          "name": "turns[].step",
+          "type": "text",
+          "description": "a finer name for the call, shown on hover (optional)",
+          "optional": true
+        },
+        {
+          "name": "turns[].Code",
+          "type": "number",
+          "series": true,
+          "description": "tokens of code carried in the prompt",
+          "unit": "tokens",
+          "format": "count",
+          "sign": "non-negative"
+        },
+        {
+          "name": "turns[].Instructions",
+          "type": "number",
+          "series": true,
+          "description": "tokens of system prompt and instructions",
+          "unit": "tokens",
+          "format": "count",
+          "sign": "non-negative"
+        },
+        {
+          "name": "turns[].Chat so far",
+          "type": "number",
+          "series": true,
+          "description": "tokens of earlier messages in the same chat",
+          "unit": "tokens",
+          "format": "count",
+          "sign": "non-negative"
+        },
+        {
+          "name": "turns[].Reply",
+          "type": "number",
+          "series": true,
+          "description": "tokens the model wrote back",
+          "unit": "tokens",
+          "format": "count",
+          "sign": "non-negative"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "description": "the context window, in the same unit: a dashed line (optional)",
+          "unit": "tokens",
+          "format": "count",
+          "sign": "non-negative",
+          "optional": true
+        },
+        {
+          "name": "events[].turn",
+          "type": "id",
+          "description": "the call where the context starts again (optional)",
+          "optional": true
+        },
+        {
+          "name": "events[].kind",
+          "type": "category",
+          "description": "what happened: new chat, compaction, summary (optional)",
+          "optional": true
+        }
+      ],
+      "needs": "One object (not a list of rows) with keys `run`, `limit`, `parts`, `turns`, `events`; its fields: `turns[].Code`, `turns[].Instructions`, `turns[].Chat so far`, `turns[].Reply` required; `turns[].turn`, `turns[].phase`, `turns[].step`, `limit`, `events[].turn`, `events[].kind` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "tags": [
+        "context window",
+        "context engineering",
+        "tokens",
+        "token usage",
+        "token budget",
+        "LLM",
+        "prompt",
+        "prompt size",
+        "AI agents",
+        "multi-agent",
+        "multi-agent system",
+        "agent trace",
+        "compaction",
+        "memory",
+        "cost",
+        "stacked bars",
+        "budget",
+        "limit",
+        "animated"
+      ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [],
+      "bestRatio": "16:9",
+      "page": "/charts/context-budget",
+      "markdown": "/charts/context-budget.md",
+      "manifest": "/charts/context-budget.json"
+    },
+    {
       "id": "contour-lines",
       "name": "Contour lines",
       "family": "time",
@@ -12392,6 +13063,132 @@
       "page": "/charts/small-multiple-lines",
       "markdown": "/charts/small-multiple-lines.md",
       "manifest": "/charts/small-multiple-lines.json"
+    },
+    {
+      "id": "span-waterfall",
+      "name": "Trace waterfall",
+      "family": "time",
+      "tier": "free",
+      "summary": "Use a trace waterfall to show how one run of an agent, request or build spent its time: every span on a time axis, indented under the span that started it, with failures marked. Takes a list of spans { id, parent, name, start, end } (OpenTelemetry's shape, agent and tokens optional).",
+      "useWhen": [
+        "you have a trace: spans with a start, an end and a parent (OpenTelemetry, Langfuse, LangSmith, Phoenix, a CI log)",
+        "where the time went in one run matters: the slow stage, the loop, the retries",
+        "spans nest, overlap or run in parallel",
+        "up to a few hundred spans (past about 40 rows the deepest level draws inside its parent's row)"
+      ],
+      "avoidWhen": [
+        "the items do not nest (use time ranges)",
+        "you are comparing many runs, not reading one (use a box plot of durations)",
+        "only the totals per agent or tool matter (use bars or a treemap)",
+        "spans have no times, only an order (use a message sequence)"
+      ],
+      "fields": [
+        {
+          "name": "spans[].id",
+          "type": "id",
+          "description": "the span's id, which children name as their parent"
+        },
+        {
+          "name": "spans[].parent",
+          "type": "id",
+          "description": "the id of the span that started this one; leave it out for the root",
+          "optional": true
+        },
+        {
+          "name": "spans[].name",
+          "type": "text",
+          "description": "what the span did, in words (a stage, a chat, a model call, a tool)"
+        },
+        {
+          "name": "spans[].start",
+          "type": "date",
+          "description": "when it started: an ISO date-time (read as UTC without a zone) or seconds from the start of the trace"
+        },
+        {
+          "name": "spans[].end",
+          "type": "date",
+          "description": "when it ended, in the same form; leave it out for an instant",
+          "optional": true
+        },
+        {
+          "name": "spans[].agent",
+          "type": "category",
+          "description": "the agent, service or person that ran it, shown on hover",
+          "optional": true
+        },
+        {
+          "name": "spans[].kind",
+          "type": "category",
+          "description": "what kind of span it is (agent, llm, tool or any word), shown on hover; spans too short to draw as a bar become diamonds",
+          "optional": true
+        },
+        {
+          "name": "spans[].status",
+          "type": "category",
+          "description": "error marks a failure (a red piece and a cross); anything else is fine",
+          "optional": true
+        },
+        {
+          "name": "spans[].error",
+          "type": "text",
+          "description": "the error message, shown on hover",
+          "optional": true
+        },
+        {
+          "name": "spans[].note",
+          "type": "text",
+          "description": "a note shown on hover",
+          "optional": true
+        },
+        {
+          "name": "spans[].inputTokens",
+          "type": "number",
+          "description": "tokens sent to the model in a call",
+          "unit": "tokens",
+          "format": "count",
+          "sign": "non-negative",
+          "optional": true
+        },
+        {
+          "name": "spans[].outputTokens",
+          "type": "number",
+          "description": "tokens the model wrote back",
+          "unit": "tokens",
+          "format": "count",
+          "sign": "non-negative",
+          "optional": true
+        },
+        {
+          "name": "trace",
+          "type": "text",
+          "description": "the trace's name",
+          "optional": true
+        }
+      ],
+      "needs": "One object (not a list of rows) with keys `trace`, `spans`; its fields: `spans[].id`, `spans[].name`, `spans[].start` required; `spans[].parent`, `spans[].end`, `spans[].agent`, `spans[].kind`, `spans[].status`, `spans[].error`, `spans[].note`, `spans[].inputTokens`, `spans[].outputTokens`, `trace` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "tags": [
+        "trace",
+        "waterfall",
+        "spans",
+        "agent trace",
+        "AI agents",
+        "multi-agent",
+        "subagents",
+        "LLM",
+        "observability",
+        "OpenTelemetry",
+        "latency",
+        "timeline",
+        "profiling",
+        "animated"
+      ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [],
+      "bestRatio": "9:16",
+      "page": "/charts/span-waterfall",
+      "markdown": "/charts/span-waterfall.md",
+      "manifest": "/charts/span-waterfall.json"
     },
     {
       "id": "sparkline-sentence",

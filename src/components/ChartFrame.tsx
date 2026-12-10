@@ -1,3 +1,4 @@
+import { install } from "../lib/launch";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { loadChart } from "../lib/registry";
@@ -27,7 +28,13 @@ function MobileLabel({ meta }: { meta: ChartMeta }) {
 }
 
 // One chart, live. `compact` is the card in a grid (rendered only once near the viewport); full is the chart's own page.
-export function ChartFrame({ meta, compact = false, eager = false }: { meta: ChartMeta; compact?: boolean; eager?: boolean }) {
+// `data` (optional) draws the chart with other rows than its example, e.g. the home page's data for today.
+// Copies the install command for this chart (cards only; the chart page has its own "Get the code").
+function InstallChip({ id }: { id: string }) {
+  const [done, setDone] = useState(false), cmd = install(id);
+  return <button type="button" className="cr-chip" title={`Copy: ${cmd}`} aria-label={`Copy the install command, ${cmd}`} onClick={() => navigator.clipboard?.writeText(cmd).then(() => { setDone(true); sound.chime(); setTimeout(() => setDone(false), 1400); }, () => {})}>{done ? "Copied" : "Install"}</button>;
+}
+export function ChartFrame({ meta, compact = false, eager = false, data: given }: { meta: ChartMeta; compact?: boolean; eager?: boolean; data?: unknown }) {
   const host = useRef<HTMLDivElement>(null), viz = useRef<HTMLDivElement>(null), ctl = useRef<HTMLDivElement>(null), credit = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<unknown>(undefined), [table, setTable] = useState(false);
   const tableMarkup = useMemo(() => (table && data !== undefined ? tableHtml(toTables(data, meta), `${meta.title}. ${citeText(meta.source)}`, fmt, { more: `/charts/${meta.id}.data.json` }) : ""), [table, data, meta]);
@@ -48,11 +55,11 @@ export function ChartFrame({ meta, compact = false, eager = false }: { meta: Cha
     if (!near || !viz.current || !ctl.current || !credit.current) return; let cleanup: void | (() => void), stop = () => {}; let dead = false;
     viz.current.innerHTML = ""; ctl.current.innerHTML = ""; setDetail(null); setPlay(null); setStep(0); setErr(null);
     const cr = cite(credit.current, meta.source); // the source line: blooms in once the chart's entry motion settles
-    loadChart(meta.id).then((m) => { if (dead || !m || !viz.current || !ctl.current) return; setData(m.data);
-      try { const ctx = makeCtx(viz.current, ctl.current, meta, m.data, { setDetail, setPlay }); const v = viz.current; stop = (ctx as unknown as { _stop: () => void })._stop; ctx.onEnter(() => cr.play(v)); cleanup = m.render(ctx); }
+    loadChart(meta.id).then((m) => { if (dead || !m || !viz.current || !ctl.current) return; const rows = given === undefined ? m.data : given; setData(rows);
+      try { const ctx = makeCtx(viz.current, ctl.current, meta, rows, { setDetail, setPlay }); const v = viz.current; stop = (ctx as unknown as { _stop: () => void })._stop; ctx.onEnter(() => cr.play(v)); cleanup = m.render(ctx); }
       catch (e) { console.error(meta.id, e); setErr(String((e as Error).message || e)); cr.play(); } });
     return () => { dead = true; stop(); cr.destroy(); if (typeof cleanup === "function") cleanup(); };
-  }, [near, meta, nonce]);
+  }, [near, meta, nonce, given]);
   useEffect(() => { if (!playing || !play) return; const t = setInterval(() => setStep((s) => { const n = s + 1; if (n >= play.steps) { setPlaying(false); return s; } play.onStep(n); sound.tick(); return n; }), 700 / speed); return () => clearInterval(t); }, [playing, play, speed]);
 
   const say = () => sound.speak(detail ? `${detail.label}: ${detail.value}. ${detail.note ?? ""}` : `${meta.title}. ${meta.howToRead}`);
@@ -84,6 +91,7 @@ export function ChartFrame({ meta, compact = false, eager = false }: { meta: Cha
         <MuteButton id={meta.id} name={meta.name} />
         <span className="cr-bar-end">
           <button type="button" className="cr-chip" onClick={png} disabled={saving || !!err} aria-label={`Save ${meta.name} as a PNG image`} title="Save as a PNG image">{saving ? "Saving…" : "PNG"}</button>
+          {compact && <InstallChip id={meta.id} />}
           {compact && <Link className="cr-chip" to={`/studio/${meta.id}`} title="Change the look, add your data, export video">Studio ↗</Link>}
         </span>
       </div>

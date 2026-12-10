@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor } from "../../../lib/kit";
+import { bind, dur, num, domainFor, clip, hint } from "../../../lib/kit";
 
 type Row = { country: string; share: number };
 
@@ -9,7 +9,12 @@ const render: ChartRender = (ctx) => {
   // compact (phones, and renders that give ctx.height; docs/mobile.md): each name above its bar so bars get the full width,
   // no value axis (every bar shows its value), rows that fill the height they are given, bars as thick as the row allows
   const narrow = ctx.width < 520, compact = narrow || ctx.height != null, W = narrow ? 340 : 600, NH = 17;
-  const top = compact ? 4 : 30, L = compact ? 2 : 118;
+  const top = compact ? 4 : 30;
+  // the label column is as wide as the longest name needs (12px text, about 6.4 units a letter), within 56..40% of the width;
+  // names longer than that are shortened with "…" and keep their full text as a tooltip
+  const need = d3.max(d, (r) => String(r.country).length * 6.4) ?? 0;
+  const L = compact ? 2 : Math.round(Math.max(56, Math.min(W * 0.4, need + 14)));
+  const room = compact ? Math.floor((W - 8) / 6.4) : Math.floor((L - 14) / 6.4);
   const fill = ctx.height ? (ctx.height * W) / ctx.width - top - 8 : d.length * 34;
   const RH = compact ? Math.max(26, Math.min(92, fill / d.length)) : 24;
   const H = top + d.length * RH + (compact ? 4 : 12), g = ctx.svg(W, H);
@@ -17,7 +22,9 @@ const render: ChartRender = (ctx) => {
   const f = num(ctx, "share"), dom = domainFor(ctx, d.map((r) => r.share), "share", { whole: true });
   const x = d3.scaleLinear().domain(dom).range([L, W - (compact ? 40 : 52)]);
   const ticks = f.format === "percent" && dom[0] === 0 && dom[1] === 100 ? [0, 25, 50, 75, 100] : x.ticks(4);
-  const isWorld = (r: Row) => r.country === "World";
+  // a reference row (the example's "World", named in meta.hints.reference) is drawn in its own ink; users' data has none
+  const refName = hint<string>(ctx, "reference"), refNote = hint<string>(ctx, "referenceNote") ?? "average";
+  const isWorld = (r: Row) => refName != null && r.country === refName;
   // quiet guides at nice steps of the data (25, 50, 75, 100 % for shares)
   const guide = g.append("g"), mid = ticks[Math.floor(ticks.length / 2)];
   if (!compact) ticks.forEach((t) => {
@@ -28,14 +35,15 @@ const render: ChartRender = (ctx) => {
   // a soft lane so the eye can follow each row across
   row.append("rect").attr("x", L).attr("width", x(dom[1]) - L).attr("y", compact ? by : 2).attr("height", compact ? bh : RH - 6).attr("rx", 5).style("fill", "var(--hl)").style("opacity", (_r, i) => (i % 2 ? 0 : 0.6));
   row.append("text").attr("class", "lab").attr("x", compact ? L : L - 10).attr("y", ty).attr("text-anchor", compact ? "start" : "end").style("font-size", "12px")
-    .style("font-weight", (r) => (isWorld(r) ? 700 : 400)).style("fill", (r) => (isWorld(r) ? "var(--fg)" : null)).text((r) => r.country);
+    .style("font-weight", (r) => (isWorld(r) ? 700 : 400)).style("fill", (r) => (isWorld(r) ? "var(--fg)" : null)).text((r) => clip(String(r.country), room))
+    .call((t) => t.filter((r) => String(r.country).length > room).append("title").text((r) => r.country));
   const bar = row.append("rect").attr("x", L).attr("y", by).attr("height", bh).attr("rx", 4).attr("width", (r) => x(r.share) - L)
     .style("fill", (r) => (isWorld(r) ? ctx.ink(1) : ctx.ink(0)));
   const val = row.append("text").attr("class", "v").attr("x", (r) => x(r.share) + 6).attr("y", vy).style("font-size", compact ? "12px" : "11px").text((r) => f.short(r.share));
   // the world bar gets a short note so the comparison reads without hovering
   const wi = d.findIndex(isWorld);
-  if (wi >= 0) row.filter(isWorld).append("text").attr("class", "lab").attr("x", (r) => x(r.share) + 40).attr("y", vy).style("font-size", "11px").style("fill", ctx.ink(1)).text("← world average");
-  const info = (r: Row) => ({ label: r.country, value: f(r.share), note: wi < 0 ? undefined : isWorld(r) ? "the world as a whole" : `${r.share >= d[wi].share ? "above" : "below"} the world's ${f.short(d[wi].share)}` });
+  if (wi >= 0) row.filter(isWorld).append("text").attr("class", "lab").attr("x", (r) => x(r.share) + 40).attr("y", vy).style("font-size", "11px").style("fill", ctx.ink(1)).text(`← ${refNote}`);
+  const info = (r: Row) => ({ label: r.country, value: f(r.share), note: wi < 0 ? undefined : isWorld(r) ? `the reference, ${refName}` : `${r.share >= d[wi].share ? "above" : "below"} ${refName}'s ${f.short(d[wi].share)}` });
   bind(ctx, row, info, (r) => d.indexOf(r));
   row.on("pointerenter.f", function () { row.style("opacity", 0.4); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));
   ctx.onEnter(() => {

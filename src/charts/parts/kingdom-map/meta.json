@@ -12,7 +12,7 @@
   "fields": [
     { "name": "year", "type": "year", "description": "the year of the shares" },
     { "name": "sources[].source", "type": "category", "description": "the electricity source; becomes a territory" },
-    { "name": "sources[].share", "type": "number", "description": "share of world electricity generation, %; sets the territory's area", "unit": "%", "format": "percent" }
+    { "name": "sources[].share", "type": "number", "description": "share of world electricity generation, %; sets the territory's area", "unit": "%", "format": "percent", "sign": "non-negative" }
   ],
   "interactions": ["hover or tap a territory to read its share"],
   "motion": "Each territory spreads out from its capital in turn, largest first, like a kingdom claiming land.",
