@@ -1,0 +1,84 @@
+{
+ "nodes": [
+  {
+   "id": "lead",
+   "name": "Lead agent",
+   "role": "Splits the swarm-chart research five ways",
+   "tools": [
+    "Agent",
+    "Bash",
+    "Write"
+   ],
+   "status": "reported"
+  },
+  {
+   "id": "catalog",
+   "name": "Catalog scout",
+   "parent": "lead",
+   "role": "How the llms.txt agents list and the agent guide pick charts",
+   "tools": [
+    "shell"
+   ],
+   "status": "reported",
+   "value": 4
+  },
+  {
+   "id": "search",
+   "name": "Search scout",
+   "parent": "lead",
+   "role": "How site search routes swarm and subagent queries",
+   "tools": [
+    "wc",
+    "cat",
+    "shell"
+   ],
+   "status": "reported",
+   "value": 6
+  },
+  {
+   "id": "gotchas",
+   "name": "Gotchas reader",
+   "parent": "lead",
+   "role": "Pitfalls for a card tree and a lanes chart",
+   "tools": [
+    "wc",
+    "sed",
+    "grep"
+   ],
+   "status": "no report",
+   "value": 4
+  },
+  {
+   "id": "lanes",
+   "name": "Lane-chart scout",
+   "parent": "lead",
+   "role": "How time charts draw bars on a time axis",
+   "tools": [
+    "ls",
+    "grep",
+    "sed"
+   ],
+   "status": "reported",
+   "value": 5
+  },
+  {
+   "id": "tree",
+   "name": "Tree-chart scout",
+   "parent": "lead",
+   "role": "How hierarchy charts draw trees of boxes",
+   "tools": [
+    "ls",
+    "shell",
+    "cat",
+    "grep",
+    "sed"
+   ],
+   "status": "no report",
+   "value": 8
+  }
+ ],
+ "result": {
+  "name": "Build plan",
+  "role": "The lead's plan for the two charts"
+ }
+}

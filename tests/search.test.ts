@@ -23,6 +23,13 @@ const CASES: [string, string[]][] = [
   ["neuron", ["message-network", "force-network", "edge-bundling"]],
   ["multiple agents talking to each other", ["message-network"]],
   ["one orchestrator agent controlling the others", ["message-network"]],
+  // swarms (2026-12-10): structure goes to the delegation tree, parallel time to activity lanes
+  ["agent swarm diagram", ["delegation-tree"]],
+  ["orchestrator workers diagram", ["delegation-tree"]],
+  ["parallel subagents timeline", ["activity-lanes"]],
+  ["how many agents ran at once", ["activity-lanes"]],
+  ["concurrency of my workers", ["activity-lanes"]],
+  ["swimlane chart", ["activity-lanes"]],
   ["a network of nodes and links", ["force-network", "message-network", "edge-bundling", "arc-diagram"]],
 ];
 for (const [q, want] of CASES) test(q, () => { const got = top(q); assert.ok(got.some((id) => want.includes(id)), `top 3 ${JSON.stringify(got)} has none of ${JSON.stringify(want)}`); });
