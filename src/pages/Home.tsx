@@ -22,9 +22,10 @@ const PRESETS = [
 const ROUND = `${Math.floor(CHARTS.length / 100) * 100}+`; // "200+"
 
 // ---------------------------------------------------------------- the bubbles
-// Ink bubbles that roam the whole window, bounce off its edges and off each other with a springy squash and stretch, shy away
-// from the cursor, jump when you type or scroll, and pop (with a sound) when you click one. Clicking empty paper blows new ones.
-type B = { x: number; y: number; vx: number; vy: number; r: number; c: number; sq: number; sv: number; ax: number; s: number; sgv: number; dead: number };
+// Ink bubbles that roam the whole window and bounce off its edges and off each other with a springy squash and stretch, and jump
+// when you type or scroll. The cursor passes through them, except, once in a while, one special bubble (a faint glint ring):
+// that one wobbles when you touch it and pops, with a sound, when you click it. Then it's a while before another turns up.
+type B = { x: number; y: number; vx: number; vy: number; r: number; c: number; sq: number; sv: number; ax: number; s: number; sgv: number; dead: number; rare?: boolean };
 type Drop = { x: number; y: number; vx: number; vy: number; r: number; c: number; life: number };
 const INTERACTIVE = "a, button, input, select, textarea, label, summary, details, .cr-card, .cr-frame, .cr-viz, .hm-how, .hm-today, pre, code, .cr-top, footer";
 
@@ -41,28 +42,33 @@ function Bubbles({ pulse }: { pulse: number }) {
     const n = Math.round(Math.min(34, Math.max(14, (W * H) / 42000)));
     const bs: B[] = Array.from({ length: n }, () => make(Math.random() * W, Math.random() * H));
     const drops: Drop[] = []; const mouse = { x: -1e4, y: -1e4 };
+    // the rare poppable one: the first turns up after a few seconds, the next 25 to 45 s after a pop
+    let nextRare = performance.now() + 6000;
     const ink = () => { const cs = getComputedStyle(document.documentElement); return [1, 2, 3, 4, 5, 6].map((i) => cs.getPropertyValue(`--c${i}`).trim() || "#888"); };
     let inks = ink(); const mo = new MutationObserver(() => { inks = ink(); }); mo.observe(document.documentElement, { attributes: true });
     const squash = (b: B, nx: number, ny: number, speed: number) => { b.ax = Math.atan2(ny, nx); b.sv += Math.min(0.9, speed / 260); };
     const pop = (b: B) => { b.dead = 1; sound.pop(b.c + 1);
       for (let k = 0; k < 9; k++) { const a = (k / 9) * 6.28 + Math.random() * .3, sp = 120 + Math.random() * 160; drops.push({ x: b.x, y: b.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 1.5 + Math.random() * b.r * .18, c: b.c, life: 1 }); }
+      nextRare = performance.now() + 25000 + Math.random() * 20000;
       setTimeout(() => { const i = bs.indexOf(b); if (i >= 0) bs[i] = make(Math.random() * W, H + 20, b.r); }, 900); };
-    const onMove = (e: PointerEvent) => { mouse.x = e.clientX; mouse.y = e.clientY; };
+    const onMove = (e: PointerEvent) => { mouse.x = e.clientX; mouse.y = e.clientY;
+      const over = !(e.target as Element).closest?.(INTERACTIVE) && bs.some((b) => b.rare && !b.dead && Math.hypot(b.x - mouse.x, b.y - mouse.y) < b.r + 10);
+      document.body.style.cursor = over ? "pointer" : ""; };
     const onLeave = () => { mouse.x = mouse.y = -1e4; };
     const onDown = (e: PointerEvent) => { if ((e.target as Element).closest?.(INTERACTIVE)) return; const x = e.clientX, y = e.clientY;
-      const hit = bs.find((b) => !b.dead && Math.hypot(b.x - x, b.y - y) < b.r + 8);
-      if (hit) { pop(hit); return; }
-      if (bs.length < 60) { for (let k = 0; k < 3; k++) bs.push(make(x, y, 5 + Math.random() * 10, 120)); sound.tick(); } };
+      const hit = bs.find((b) => b.rare && !b.dead && Math.hypot(b.x - x, b.y - y) < b.r + 10);
+      if (hit) pop(hit); };
     const onScroll = () => { const dy = scrollY - lastY; lastY = scrollY; for (const b of bs) { b.vy -= dy * 2.2; } };
     addEventListener("resize", size); addEventListener("pointermove", onMove, { passive: true }); document.addEventListener("pointerleave", onLeave);
     addEventListener("pointerdown", onDown); addEventListener("scroll", onScroll, { passive: true });
     const MAX = 420;
     const step = (dt: number) => {
       const k = kick.current; kick.current *= 0.9;
+      if (!bs.some((b) => b.rare && !b.dead) && performance.now() > nextRare) { const pool = bs.filter((b) => !b.dead && b.r > 10); const b = pool[Math.floor(Math.random() * pool.length)]; if (b) { b.rare = true; b.sv += 0.6; } }
       for (const b of bs) { if (b.dead) continue;
-        // a soft spring away from the cursor
-        const dx = b.x - mouse.x, dy = b.y - mouse.y, dist = Math.hypot(dx, dy), reach = b.r + 90;
-        if (dist < reach && dist > 0.1) { const f = (reach - dist) * 9; b.vx += (dx / dist) * f * dt; b.vy += (dy / dist) * f * dt; if (dist < b.r + 20) squash(b, dx / dist, dy / dist, 40); }
+        // only the rare one feels the cursor: touched, it wobbles and drifts away a little
+        if (b.rare) { const dx = b.x - mouse.x, dy = b.y - mouse.y, dist = Math.hypot(dx, dy);
+          if (dist < b.r + 6 && dist > 0.1) { b.vx += (dx / dist) * 60 * dt * 10; b.vy += (dy / dist) * 60 * dt * 10; squash(b, dx / dist, dy / dist, 70); } }
         if (k > 0.3) { b.vy -= 260 * k * dt * (0.5 + Math.random()); }
         // keep everyone gently moving: a floor on speed, a ceiling too
         const sp = Math.hypot(b.vx, b.vy); if (sp < 30) { b.vx *= 1.02; b.vy *= 1.02; if (sp < 1) { b.vx += (Math.random() - .5) * 20; } } if (sp > MAX) { b.vx *= MAX / sp; b.vy *= MAX / sp; }
@@ -91,12 +97,15 @@ function Bubbles({ pulse }: { pulse: number }) {
         g.globalAlpha = .5; g.fillStyle = inks[b.c]; g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.fill();
         // a cartoon shine, top left
         g.globalAlpha = .55; g.fillStyle = "#fff"; g.beginPath(); g.ellipse(-r * .38, -r * .4, r * .22, r * .13, -0.7, 0, 6.2832); g.fill();
+        if (b.rare) { const t = performance.now() / 1000; g.globalAlpha = .55 + .25 * Math.sin(t * 3); g.strokeStyle = inks[b.c]; g.lineWidth = 1.5; g.setLineDash([2, 4]); g.lineDashOffset = -t * 12;
+          g.beginPath(); g.arc(0, 0, r + 5 + Math.sin(t * 3) * 1.5, 0, 6.2832); g.stroke(); g.setLineDash([]);
+          g.globalAlpha = .9; g.fillStyle = "#fff"; g.beginPath(); g.arc(r * .3, -r * .55, Math.max(1.2, r * .07), 0, 6.2832); g.fill(); }
         g.restore(); }
       for (const d of drops) { g.globalAlpha = Math.max(0, d.life) * .7; g.fillStyle = inks[d.c]; g.beginPath(); g.arc(d.x, d.y, d.r, 0, 6.2832); g.fill(); }
       g.globalAlpha = 1; };
     const loop = (t: number) => { const dt = Math.min(0.033, (t - last) / 1000); last = t; step(dt); draw(); raf = requestAnimationFrame(loop); };
     if (reduced) draw(); else raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); mo.disconnect(); removeEventListener("resize", size); removeEventListener("pointermove", onMove); document.removeEventListener("pointerleave", onLeave); removeEventListener("pointerdown", onDown); removeEventListener("scroll", onScroll); };
+    return () => { cancelAnimationFrame(raf); mo.disconnect(); document.body.style.cursor = ""; removeEventListener("resize", size); removeEventListener("pointermove", onMove); document.removeEventListener("pointerleave", onLeave); removeEventListener("pointerdown", onDown); removeEventListener("scroll", onScroll); };
   }, []);
   return <canvas ref={ref} className="hm-bubbles" aria-hidden="true" />;
 }
