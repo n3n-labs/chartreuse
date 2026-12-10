@@ -32,6 +32,7 @@ A chart is one folder, `src/charts/<family>/<id>/`: `meta.json`, `data.json`, `i
 ## Pull requests
 
 - Keep a PR to one change, and fill in the template.
+- If users would notice the change (a new chart, a new option, a fix to output), add a line under **Unreleased** in `CHANGELOG.md`.
 - CI runs the type check, tests and build on every PR; it must be green before merge.
 - Commit only the files you meant to change. Generated files (`public/r/`, `qa/shots/`, `dist/`) are rebuilt by the build.
 - Using an AI agent is fine. `AGENTS.md` holds the rules agents follow here; you are responsible for what the PR contains, so read the diff before you open it.
