@@ -15,7 +15,7 @@
   ],
   "hints": { "period": "month", "baseline": "the 1951–1980 average", "above": "warmer than", "below": "cooler than" },
   "interactions": ["hover or tap a crossing to read that month", "Play walks through the decades"],
-  "motion": "The upright threads are laid on the loom one after another from 1950, as if being woven.",
+  "motion": "The upright threads are laid on the loom one after another from 1950, as if being woven.", "motionDir": "roll",
   "sound": "A pop on hover pitched by temperature; a paper unrolling when Play reaches the last decade. Quiet while it weaves and between steps; mute it from its card.",
   "soundPicks": {"done": "paper-roll"},
   "annotations": [{"type": "underline", "words": "No month since 1992", "in": "title"}],
