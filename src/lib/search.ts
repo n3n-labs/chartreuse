@@ -21,6 +21,10 @@ const STRONG: [RegExp, FamilyId, string, string[]][] = [
   [/\b(physics|playful|bounc\w*|marbles?|balls?|toy)\b/i, "compare", "you want it playful", ["physics-drop", "marble-race", "gravity-sort", "coin-stack", "galton-board"]],
   [/\b(guess|quiz|reveal|scrolly|walk (them|readers?) through)\b/i, "time", "you want readers to take part", ["guess-reveal", "quiz-card", "reveal-wipe", "scrolly-scene", "story-steps"]],
   [/\b(data art|generative|textile|quilt|abstract)\b/i, "time", "you want data art", ["warming-stripes", "data-quilt", "data-weave", "spirograph", "flow-field"]],
+  // swarms: many agents (or workers) at once. Who hands work to whom goes to the delegation tree; how parallel it ran, to
+  // activity lanes. Both sit above the network row so "parallel subagents" or "agent swarm" lands here first.
+  [/\b(parallel (sub)?agents?|parallel (workers?|jobs|tasks|threads|work)|concurren\w*|swim ?lanes?|(running|ran|busy) at (the same time|once)|how parallel|utili[sz]ation)\b/i, "time", "it's work running in parallel", ["activity-lanes", "span-waterfall", "gantt"]],
+  [/\b(swarms?|delegat\w*|fan[- ]?out|fan[- ]?in|orchestrator[- ](and[- ])?workers?|(multi-?agent|agent) (architecture|diagram)|subagent (tree|diagram|org chart))\b/i, "hierarchy", "it's who hands work to whom", ["delegation-tree", "activity-lanes", "message-network"]],
   // networks: "graph" alone is a stop word (it usually means "chart"), so the words people use for a node-and-link graph
   // (and for AI agents talking to each other) point here, and a query that is only "graph" or "graphs" counts as one
   [/^\s*graphs?\s*$|\b(networks?|nodes?|edges?|links between|neurons?|neural|synap\w*|(multi-?)?agents?|orchestrat\w*|hub and spoke|knowledge graph|graph of|who talks to whom|messages between|agent traces?|traces? of (an )?agents?|subagents?)\b/i, "flow", "it's a network of nodes and links", ["message-network", "agent-network", "message-sequence", "span-waterfall", "force-network", "edge-bundling", "arc-diagram"]],

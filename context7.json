@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Chartreuse",
-  "description": "Chart library for AI agents, with motion and sound: 212 chart types grouped by data type, installed as source with a CLI, shadcn registry or MCP server, mounted with mount(el, render, { meta, data }).",
+  "description": "Chart library for AI agents, with motion and sound: 214 chart types grouped by data type, installed as source with a CLI, shadcn registry or MCP server, mounted with mount(el, render, { meta, data }).",
   "folders": [
     "skill",
     "public/charts"

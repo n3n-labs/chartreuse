@@ -1,6 +1,6 @@
 # Chartreuse
 
-The agents-first chart library, for AI agents and the people they work for: 212 chart types with motion and sound, picked by the data you have, installed as source. Free and open source (MIT).
+The agents-first chart library, for AI agents and the people they work for: 214 chart types with motion and sound, picked by the data you have, installed as source. Free and open source (MIT).
 
 ![Chartreuse charts in motion](media/hero.gif)
 

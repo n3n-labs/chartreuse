@@ -157,6 +157,7 @@ ${PRELAUNCH ? `- **Not on npm yet:** the \`chartreuse\` npm package and the GitH
 - Answer pages, one per data type: ${FAMS.map((f) => `[${f.name.toLowerCase()}](/for/${f.id}/)`).join(", ")}
 - [Animated charts for video](/guides/animated-charts-for-video/) · [How Chartreuse compares](/compare/) with Recharts, Chart.js, D3, Flourish and Datawrapper
 - [Visualize multi-agent systems](/guides/visualize-multi-agent-systems/): charts for AI agents, orchestrators, subagents and agent traces
+- [Visualize agent swarms](/guides/visualize-agent-swarms/): parallel subagents over time (activity lanes) and who hands work to whom (delegation tree)
 - [Full catalogue in one file](/llms-full.txt)
 - [catalog.json](/catalog.json): every chart with its fields and use/avoid lists
 - [Schema for meta.json](/schema/v1/meta.json)
