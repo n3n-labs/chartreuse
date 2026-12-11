@@ -2,6 +2,14 @@
 
 Newest first. Backfilled on 2026-12-02 from the build sessions of 2026-11-30 to 2026-12-02, and on 2026-12-05 for 2–3 December from commits and dated quotes (skill: content-log). 4 December: no Chartreuse work.
 
+## 2026-12-11 · Motion design for sound: one sound per motion, chosen by how the chart moves
+What happened: a long evening of Neha listening chart by chart, which turned into a method. (1) Sound must be the motion's sound: one voice that lasts exactly as long as the chart draws and is loudest where most marks move. Every chart's entry is read straight from its d3 transitions (each mark's delay, duration and ease), so no chart had to be rewritten. (2) The sound depends on which way it moves. Rolling grit was her favourite until she heard it on lines and bars ("not sounding good"); it now plays only on flows and woven textures (Sankey, alluvial, data weave, data quilt, warming stripes). Things that grow upwards (callout, contour lines, streamgraph) climb a five-note scale in soft plucks. Things that pop in (chord, circle packing, scatter) get a few loose plucks from the same scale. Lines and bars drawn left to right walk up the scale (Chord A). Round charts get three soft strums. Several series drawn one after another get one two-note pluck as the last lands, not one whoosh each (the cumulative distribution whooshed three times). Physics charts keep their impacts as things land. 28 charts are silent on purpose: ones that move on their own all the time, ones you drive yourself, text and tables, and maps whose colours only fade in. (3) Four charts became the reference: callout, contour lines, chord and circle packing. Each chart got a row in a table (layout, sound before, sound after, why) and the choice lives in its meta.json (`motionDir`). The Studio now has a Motion sound picker, saved with the look.
+Mistakes worth telling: "quiet while drawing" (a gate meant to stop noise) silenced every chart's entry sound, so the site felt dead; she noticed ("all the charts used to have a sound"). A generic closing "done" chime on every chart got old fast ("Done is not good"). The Quiet set dropped soft impacts, which silently removed bubble pit's falling sound. A whoosh started loud and died early; she wanted it "almost inaudible initially, more towards the end". And every filled shape had been outlined in the page colour since day one, a black line in dark mode that nobody saw until she did.
+Bug: labels in narrow cards on a laptop shrank to about 6 px (only phones got the 11 px floor); now any card under 560 px keeps text at 11 px or more.
+Numbers: 214 charts in the table · 190 given an explicit sound · 28 silent · 105 charts lost their dark outlines · `npm test` 117/117 · 0 of 202 charts blank or erroring after the change.
+Angles: "My charts used to whoosh. Now they sound like how they move." / "Rolling is great for a river and terrible for a line chart." / "28 of my charts are silent on purpose."
+Media: the full sound table (`content/assets/2026-12-11/sound-for-every-chart.md`), stacked area before/after (`content/assets/2026-12-11/`).
+
 ## 2026-12-11 · Sound that moves with the chart
 What happened: Neha's sound notes, one evening. The Soft set went (she disliked every version, especially anything wooden), leaving Bold and Quiet, and Quiet became Bold an octave lower and gentler. She then noticed the real problem: "the sound is not correlated with motion". It played once at the start and was over while the chart kept drawing. Four charts now carry a sound that lasts exactly as long as their motion and follows it: Sankey's paper unrolls with the ribbons, loudest mid-sweep; sorted bars rustle while bars are still growing; the highlight line gets a pen scratch whose pitch follows the line; the calendar quilt rustles as the days fill in, brighter on busy days. The finishing swell across the marks, dropped on 2 December with the Toy box, came back with a closing sound. Chart cards stopped flickering: the readout under the source keeps one height.
 
@@ -214,15 +222,3 @@ Angles: "I wanted charts like Anthropic's for my posts. So I built 200 of them."
 ## Reference (not ours, never to publish)
 - 2026-12-01: Jay Yang's X Article cover "So Fast It Feels Illegal" (saved by Neha in Jot): clean tight sans headline, one hand-drawn underline, black "↑ 100,000+ FOLLOWERS" badge, line chart on cream graph paper. Stored privately in R2 (jot/assets/7839e852…/original.png). Influence only.
 - Anthropic Economic Index (anthropic.com/economic-index): warm paper, pastel series, dark line shades. Influence for Soft.
-
-## 2026-12-11 · No dark borders between filled shapes
-
-Filled marks (areas, bands, dots, slices) were outlined in the page colour since the first build (30 Nov), which reads as a black line in dark mode. They now use their own colour a shade darker (`edge` in src/lib/kit.ts) in 105 charts. Text halos and plain lines keep the page colour.
-
-## 2026-12-11 · Motion sound by direction, and no "done"
-
-Rolling plays only for charts that draw left to right. Charts that grow upwards get a few soft plucks climbing a five-note scale; charts whose marks pop in get a handful of loose plucks (at most 4 a second). Each chart is sorted from its own motion words and its transitions (`motionDir` in meta.json overrides). The closing "done" sound is gone everywhere, except where it is the chart's own motion sound.
-
-## 2026-12-11 · Plucks for lines and bars, one end sound for several series, labels in narrow cards
-
-Rolling now plays only for flow charts (sankey, alluvial and the like). Lines and bars drawn left to right climb in soft plucks, like callout and contour lines. Charts that draw several series one after another (cumulative distribution, small-multiple lines, bump chart, index to 100, slope chart) make one soft two-note pluck as the last series lands. Spread charts now follow their motion too. Bubble pit's falling sound is back: quiet no longer drops soft impacts, and physics charts may play up to 10 impacts on their own. Labels in narrow cards on a wide screen (a 380 px card on a laptop) are kept to 11 px or more, as on phones.

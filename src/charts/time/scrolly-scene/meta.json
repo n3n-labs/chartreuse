@@ -15,7 +15,7 @@
   ],
   "interactive": ["scroll"],
   "interactions": ["scroll the caption box, or use the arrows and dots under it, to move through the scenes", "hover or tap a bar to read its year"],
-  "motion": "Bars light up for each scene's years, and the vertical scale rescales smoothly when the numbers outgrow it.",
+  "motion": "Bars light up for each scene's years, and the vertical scale rescales smoothly when the numbers outgrow it.", "motionDir": "none",
   "sound": "A whoosh when the scale changes; a pop on hover. Quiet between steps; mute it from its card.",
   "tags": ["scrollytelling", "scroll", "scenes", "narrative", "space", "satellites", "launches"],
   "mobile": "desktop", "mobileNote": "12 labels are cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

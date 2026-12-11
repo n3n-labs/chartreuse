@@ -37,7 +37,7 @@
   ],
   "interactive": ["drag"],
   "interactions": ["drag to turn the globe", "hover or tap a country to read its anomaly", "hover a key row to show only that band"],
-  "motion": "The globe turns slowly on its own until dragged; colour spreads from the warmest countries outward.",
+  "motion": "The globe turns slowly on its own until dragged; colour spreads from the warmest countries outward.", "motionDir": "none",
   "sound": "A pop on hover, pitched by band. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "1 °C", "in": "title"}],
   "tags": [

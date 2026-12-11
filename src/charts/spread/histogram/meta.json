@@ -16,7 +16,7 @@
   ],
   "hints": { "threshold": 5 },
   "interactions": ["hover or tap a bar to read its count and share"],
-  "motion": "Bars rise from the baseline left to right, then the median line fades in.",
+  "motion": "Bars rise from the baseline left to right, then the median line fades in.", "motionDir": "up",
   "sound": "A soft pop on hover, pitched by magnitude. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "magnitude 3.9", "in": "title"}],
   "tags": ["distribution", "bins", "earthquakes", "median", "skew", "frequency"],

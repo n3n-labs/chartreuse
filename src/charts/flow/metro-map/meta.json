@@ -19,7 +19,7 @@
     { "name": "winner", "type": "category", "description": "the team that went through" }
   ],
   "interactions": ["hover or tap a line to read a team's whole journey", "hover or tap a station to read the match", "Play steps through the matches in date order"],
-  "motion": "The lines are laid like track from the first round to the final, and the stations appear round by round.",
+  "motion": "The lines are laid like track from the first round to the final, and the stations appear round by round.", "motionDir": "chord-c",
   "sound": "A soft pop on hover, pitched by team. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "longest line", "in": "title"}],
   "tags": ["metro map", "subway map", "transit", "bracket", "tournament", "stages", "football", "sport", "playful"],

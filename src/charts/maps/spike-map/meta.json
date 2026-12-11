@@ -52,7 +52,7 @@
   ],
   "hints": { "up": "grew", "down": "shrank", "from": "2020", "noun": "cities" },
   "interactions": ["hover or tap a spike to read the city, its population and its change"],
-  "motion": "Spikes rise from west to east across the country.",
+  "motion": "Spikes rise from west to east across the country.", "motionDir": "up",
   "sound": "A pop on hover, higher for growing cities. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "Seven in ten", "in": "title"}],
   "tags": [

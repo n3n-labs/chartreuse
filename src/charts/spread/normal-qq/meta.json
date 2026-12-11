@@ -35,7 +35,7 @@
   "interactions": [
     "hover or tap a dot to read its observation, measured value and normal quantile"
   ],
-  "motion": "Dots fade into their final positions once when the chart comes into view.",
+  "motion": "Dots fade into their final positions once when the chart comes into view.", "motionDir": "scatter",
   "sound": "One soft appearance sound on entry; hover or tap plays a note by order. Quiet between events; mute it from its card.",
   "tags": [
     "normal",

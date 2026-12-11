@@ -19,7 +19,7 @@
   ],
   "interactive": ["filter", "sort"],
   "interactions": ["click a word's row in the strip to list its uses", "the menu above the lines sorts them by book order, by the word before or by the word after", "hover a line or a tick to read it in context"],
-  "motion": "The ticks rise along the strip in reading order, as if the book were being read; lines fade in when the word changes.",
+  "motion": "The ticks rise along the strip in reading order, as if the book were being read; lines fade in when the word changes.", "motionDir": "none",
   "sound": "A chime when you pick a word; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "as often as", "in": "title"}],
   "tags": ["concordance", "KWIC", "text", "close reading", "literature", "Frankenstein", "words", "corpus"],

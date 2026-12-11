@@ -15,7 +15,7 @@
     { "name": "years[].shares", "type": "number", "description": "% of electricity from each source that year", "unit": "%", "format": "percent" }
   ],
   "interactions": ["hover or tap a dot to read that year's three biggest sources and how much the mix moved", "Play walks a ring along the curve year by year"],
-  "motion": "The curve draws itself through time, with each year's dot appearing as the line reaches it, then arrows show the direction.",
+  "motion": "The curve draws itself through time, with each year's dot appearing as the line reaches it, then arrows show the direction.", "motionDir": "scatter",
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "looped back", "in": "title"}],
   "tags": ["time curve", "trajectory", "state space", "MDS", "energy", "electricity", "Germany"],

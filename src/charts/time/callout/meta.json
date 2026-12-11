@@ -15,7 +15,7 @@
   ],
   "hints": { "baseline": "1951–1980 average", "high": "warmest" },
   "interactions": ["hover or tap any bar to read its year", "the Callout toggle hides or shows the note"],
-  "motion": "Bars rise left to right, then the arrow draws itself towards the record and the note fades in.",
+  "motion": "Bars rise left to right, then the arrow draws itself towards the record and the note fades in.", "motionDir": "up",
   "sound": "A pop on hover, pitched by temperature. Quiet between steps; mute it from its card.",
   "tags": ["annotation", "arrow", "highlight", "record", "climate", "temperature", "warming"],
   "annotations": [{"kind": "arrow", "on": "from the note to the record bar"}, {"kind": "underline", "on": "\"warmest\" in the note"}],

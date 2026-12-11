@@ -18,7 +18,7 @@
     { "name": "regions[].high", "type": "number", "description": "upper end of the confidence interval, %", "unit": "%", "format": "percent" }
   ],
   "interactions": ["hover or tap a row to read the change and its likely range", "Show uncertainty toggles the confidence bands"],
-  "motion": "Each spring stretches out from the wall, overshoots its value and bounces back to settle, one after another.",
+  "motion": "Each spring stretches out from the wall, overshoots its value and bounces back to settle, one after another.", "motionDir": "up",
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "73%", "in": "title", "style": "underline"}],
   "tags": ["bars", "springs", "change", "decline", "wildlife", "biodiversity", "animals", "nature"],

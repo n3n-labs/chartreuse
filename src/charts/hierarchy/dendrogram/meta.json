@@ -17,7 +17,7 @@
   ],
   "hints": { "pivot": 15, "noun": "cities", "period": "2024", "whole": "year" },
   "interactions": ["hover or tap a city to read its months and its closest twin", "hover a join to read who merges there and how far apart they are", "Play cuts the tree into 2 to 6 groups"],
-  "motion": "Branches grow from the cities back towards the root, in the order the clustering merged them.",
+  "motion": "Branches grow from the cities back towards the root, in the order the clustering merged them.", "motionDir": "chord-a",
   "sound": "A pop on hover, warmer cities higher. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "Climate twins", "in": "title"}],
   "tags": ["dendrogram", "cluster tree", "hierarchical clustering", "similarity", "climate", "cities", "weather"],

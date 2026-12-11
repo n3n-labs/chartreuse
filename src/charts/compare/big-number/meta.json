@@ -15,7 +15,7 @@
     { "name": "ppm", "type": "number", "description": "annual mean CO₂ mole fraction, parts per million", "unit": "ppm", "format": "decimal" }
   ],
   "interactions": ["hover or tap along the line to set the number to that year"],
-  "motion": "The number counts up from 1959's level to today's while the line draws itself, then the change badge appears.",
+  "motion": "The number counts up from 1959's level to today's while the line draws itself, then the change badge appears.", "motionDir": "none",
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "tags": ["big number", "KPI", "headline figure", "stat tile", "carbon dioxide", "climate", "Keeling curve"],
   "hints": { "caption": "carbon dioxide in the air at Mauna Loa, {year} average" },

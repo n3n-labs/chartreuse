@@ -15,7 +15,7 @@
   ],
   "hints": { "compareYear": 2010 },
   "interactions": ["move along the area to read any year and its growth on the year before"],
-  "motion": "The area rises from the baseline while the headline number counts up.",
+  "motion": "The area rises from the baseline while the headline number counts up.", "motionDir": "up",
   "sound": "A pop pitched by the value as the reader moves. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "sixty-fold", "in": "title"}],
   "tags": ["area", "growth", "single series", "energy", "solar", "climate"],

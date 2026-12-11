@@ -18,7 +18,7 @@
     { "name": "mean", "type": "number", "description": "mean of the daily mean temperatures in 2024, °C", "unit": "°C", "format": "decimal" }
   ],
   "interactions": ["hover or tap a city to read its extremes, their dates and its mean"],
-  "motion": "Each range stretches out from the city's mean to both extremes, widest first.",
+  "motion": "Each range stretches out from the city's mean to both extremes, widest first.", "motionDir": "chord-a",
   "sound": "Paper unrolls as it draws left to right. A pop pitched by row on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "82 °C", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},

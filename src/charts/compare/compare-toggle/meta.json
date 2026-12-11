@@ -17,7 +17,7 @@
     { "name": "countries[].perPerson", "type": "number", "sign": "non-negative", "description": "the second measure, the same thing per person or as a rate (CO2 emitted per person, tonnes); its button is hints.names.perPerson", "unit": "tonnes", "format": "decimal" }
   ],
   "interactions": ["the two measure buttons (Total and Per person) switch the comparison", "hover or tap a bar to read both measures"],
-  "motion": "On switching, bars resize to the new scale and slide to their new rank, so you can follow each country.",
+  "motion": "On switching, bars resize to the new scale and slide to their new rank, so you can follow each country.", "motionDir": "chord-a",
   "sound": "Paper unrolls as it draws left to right. A whoosh on the switch; a pop on hover pitched by rank. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "Saudi Arabia", "in": "title", "style": "underline"}],
   "soundPicks": {"appear": "paper-roll"},

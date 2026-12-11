@@ -18,7 +18,7 @@
   ],
   "hints": { "sides": ["men", "women"], "row": "ages" },
   "interactions": ["hover or tap a row to read both sides and its share of everyone", "the country chips switch the pyramid"],
-  "motion": "Bars grow out from the spine, youngest first; switching country reshapes the pyramid in place.",
+  "motion": "Bars grow out from the spine, youngest first; switching country reshapes the pyramid in place.", "motionDir": "chord-a",
   "sound": "Paper unrolls as it draws left to right. A whoosh when the country changes; a pop pitched by age on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "three times", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},

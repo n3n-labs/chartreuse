@@ -16,7 +16,7 @@
     { "name": "died", "type": "number", "description": "the other outcome's count (people who died in the example); its name is hints.outcomes[1]", "unit": "people", "format": "count" }
   ],
   "interactions": ["hover or tap a column to read the counts and the rate", "Everyone, Women and girls, and Men and boys rebuild the columns for that group"],
-  "motion": "The survivors' share rises from the bottom class by class; switching groups slides the columns to their new widths and heights.",
+  "motion": "The survivors' share rises from the bottom class by class; switching groups slides the columns to their new widths and heights.", "motionDir": "up",
   "sound": "A chime on the group buttons; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "Six in ten", "in": "title"}],
   "tags": ["spine plot", "mosaic", "two-way", "rates", "history", "titanic", "survival", "part to whole"],

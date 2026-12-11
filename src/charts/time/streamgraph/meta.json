@@ -18,7 +18,7 @@
     { "name": "other", "series": true, "type": "number", "sign": "non-negative", "description": "game, horse and camel meat, million tonnes", "unit": "million tonnes", "format": "decimal" }
   ],
   "interactions": ["hover a stream to read its tonnes and share in any year"],
-  "motion": "The streams swell outward from the centre line one after another; labels fade in once they settle.",
+  "motion": "The streams swell outward from the centre line one after another; labels fade in once they settle.", "motionDir": "up",
   "sound": "A pop when the hovered year changes, pitched by stream. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "in 2016", "in": "title"}],
   "tags": ["streamgraph", "stream", "parts over time", "food", "meat", "agriculture"],

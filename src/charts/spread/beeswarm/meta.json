@@ -17,7 +17,7 @@
   ],
   "hints": { "groups": ["Asia", "Europe", "Africa", "North America", "South America", "Oceania"], "item": "country", "callouts": ["Qatar", "United States", "China", "India", "Democratic Republic of Congo"], "calloutsPhone": ["Qatar", "United States", "India", "Democratic Republic of Congo"], "shortNames": { "Democratic Republic of Congo": "DR Congo" } },
   "interactions": ["hover or tap a dot to read the country"],
-  "motion": "The swarm bursts out from the median line and settles into place, low emitters first.",
+  "motion": "The swarm bursts out from the median line and settles into place, low emitters first.", "motionDir": "scatter",
   "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "Qatar", "text": "{label}: {value} a person"}, {"type": "underline", "words": "800 times", "in": "title"}],
   "tags": ["distribution", "swarm", "dots", "climate", "emissions", "carbon", "countries"],

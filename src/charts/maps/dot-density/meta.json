@@ -35,7 +35,7 @@
     }
   ],
   "interactions": ["hover or tap a country to read its emissions and light its dots"],
-  "motion": "Dots rain onto the map a few at a time.",
+  "motion": "Dots rain onto the map a few at a time.", "motionDir": "scatter",
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "a third", "in": "title"}],
   "tags": [

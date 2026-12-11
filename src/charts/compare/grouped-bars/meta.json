@@ -18,7 +18,7 @@
   "hints": { "short": { "United States": "US" } },
   "interactive": ["filter"],
   "interactions": ["hover or tap a bar to read its value and share", "a chip per series (Solar, Wind, Hydro) toggles it and rescales the axis"],
-  "motion": "Bars rise country by country; toggling a source slides the others to fill the gap and rescales smoothly.",
+  "motion": "Bars rise country by country; toggling a source slides the others to fill the gap and rescales smoothly.", "motionDir": "up",
   "sound": "A chime on each toggle; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "more solar power", "in": "title", "ink": 0}],
   "tags": ["grouped bars", "clustered bars", "energy", "solar", "wind", "hydro", "electricity"],

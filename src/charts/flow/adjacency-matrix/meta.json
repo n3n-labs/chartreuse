@@ -25,7 +25,7 @@
   "hints": { "layers": "Televote; Jury", "key": "1; 4; 8; 10; 12", "names": { "Rest of the World": "Rest of world" } },
   "interactive": ["sort"],
   "interactions": ["hover or tap a cell to read the points one country gave another", "switch between televote and jury", "reorder by neighbours, by points received, or alphabetically"],
-  "motion": "Cells fade in row by row; reordering slides every row and column to its new place.",
+  "motion": "Cells fade in row by row; reordering slides every row and column to its new place.", "motionDir": "none",
   "sound": "A whoosh on each reorder; a pop on hover pitched by points. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "gave each other 12", "in": "title"}],
   "tags": ["matrix", "network", "who links to whom", "reorderable", "Eurovision", "music", "voting blocs"],

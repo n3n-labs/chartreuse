@@ -19,7 +19,7 @@
   "hints": { "noun": "laureates", "flag": "an organisation", "short": { "Physiology or Medicine": "Medicine", "Economic Sciences": "Economics" } },
   "interactive": ["expand"],
   "interactions": ["click a prize or a decade to open or close it", "hover or tap any node to read it"],
-  "motion": "Branches slide out from the node you click and fold back into it when closed; the page grows to fit.",
+  "motion": "Branches slide out from the node you click and fold back into it when closed; the page grows to fit.", "motionDir": "scatter",
   "sound": "A pop on hover pitched by prize. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "the most", "in": "title"}],
   "tags": ["collapsible tree", "expandable", "drill down", "hierarchy", "nobel prize", "science", "history"],

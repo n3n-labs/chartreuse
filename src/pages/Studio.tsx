@@ -6,13 +6,15 @@ import { mount } from "../lib/mount";
 import { applyLook, decodeLook, defaultLook, encodeLook, fitToFrame, lookDiff, parseSize, resolveLook,
   DEFAULT_LOOK, FASTERS, FONTS, renderDpr, SIZES, SOUND_THEMES, WEIGHTS, type Look, type LookHandle } from "../lib/look";
 import { PHYSICS, type PhysicsKey, type PhysicsValues } from "../lib/look";
-import { SOUND_LEVELS } from "../lib/look";
+import { SOUND_LEVELS, MOTION_SOUNDS, lookSoundSet, type MotionSoundPick } from "../lib/look";
 import { FEEL, FEELS, setFeel, type FeelName } from "../lib/look";
 import { autoSpeed, effectiveSpeed, estimate, sizeWarning, videoSeconds } from "../../cli/estimate.mjs";
 import { parseRows, toCsv, type Parsed } from "../lib/rows";
 import { PRESETS, getLook as getSiteLook, setLook as setSiteLook } from "../lib/themeswitch";
 import { PAPERS } from "../lib/themegen";
 import * as soundLib from "../lib/sound";
+const MOTION_SOUND_LABEL: Record<string, string> = { auto: "Auto (by how it moves)", roll: "Rolling", "chord-a": "Chord A · walking plucks", "chord-b": "Chord B · plucked pairs", "chord-c": "Chord C · three soft strums", up: "Rising plucks", scatter: "Scattered plucks", end: "One end pluck", none: "None" };
+const MOTION_SOUND_HINT: Record<string, string> = { auto: "", roll: "Flows and textures", "chord-a": "Left to right", "chord-b": "Left to right", "chord-c": "Round charts", up: "Growing upwards", scatter: "Popping in", end: "Several series", none: "" };
 import { Select as Pick, type SelectOption } from "../components/Select";
 import { addonsOf, markFor, markLabels, type Addon } from "../lib/addons";
 import "./studio.css";
@@ -297,6 +299,8 @@ export function Studio() {
               <div className="st-row st-inline">
                 <button type="button" className="cr-chip" onClick={() => { const t = look.motion.soundTheme === "auto" ? (look.theme === "ink" ? "quiet" : look.tone) : look.motion.soundTheme; const p = (soundLib as any).previewSound; if (p) p("highlight", t, 3); }}>Hear the hover</button>
               </div>
+              <Select id="smotion" label="Motion sound" value={look.motion.motionSound ?? "auto"} options={MOTION_SOUNDS.map((v) => ({ value: v, label: MOTION_SOUND_LABEL[v], hint: MOTION_SOUND_HINT[v] }))} onChange={(v) => { edit((l) => { l.motion.motionSound = v as MotionSoundPick; }); if (v !== "auto" && v !== "none") { const t = lookSoundSet(look); (soundLib as any).previewMotion?.(v === "roll" ? "d" : v, t); } }} />
+              <p className="st-note">The sound the chart makes while it draws, timed to its motion. Auto picks one from how the chart moves; press ↻ on the chart to hear it with the motion. It goes into the look, so Get code and the video carry it.</p>
               <p className="st-note">The set itself is in Look. Steps play silent; a chart sounds only for single moments.</p>
             </Group>}
 

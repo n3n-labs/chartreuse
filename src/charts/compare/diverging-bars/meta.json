@@ -16,7 +16,7 @@
     { "name": "ha", "type": "number", "description": "net change in forest area, hectares a year (negative is loss)", "unit": "hectares", "format": "count" }
   ],
   "interactions": ["hover or tap a bar to read the change"],
-  "motion": "Bars grow out of the zero line, gains to the right and losses to the left, the largest changes first.",
+  "motion": "Bars grow out of the zero line, gains to the right and losses to the left, the largest changes first.", "motionDir": "chord-a",
   "sound": "Paper unrolls as it draws left to right. A pop pitched by row on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "twice as much", "in": "title", "style": "underline"}],
   "soundPicks": {"appear": "paper-roll"},

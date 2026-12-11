@@ -16,7 +16,7 @@
     { "name": "year", "type": "year", "description": "the year measured", "optional": true }
   ],
   "interactions": ["hover or tap a part to read its tonnes and share"],
-  "motion": "The parts fill the bar from left to right one after another, so the small recycled sliver arrives last.",
+  "motion": "The parts fill the bar from left to right one after another, so the small recycled sliver arrives last.", "motionDir": "chord-a",
   "sound": "The same soft pop on every part you hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "a tenth", "in": "title", "ink": 3}],
   "tags": ["part to whole", "share", "percentage", "plastic", "waste", "recycling", "environment"],

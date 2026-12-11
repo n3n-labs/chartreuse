@@ -17,7 +17,7 @@
   ],
   "interactive": ["roll"],
   "interactions": ["tap the dice or Roll 12 dice to throw them; they land on a label with how often fair dice give that count", "Roll 1,000 times adds many throws at once", "hover or tap a column to compare Weldon, fair dice and you"],
-  "motion": "Weldon's bars grow in from the left, then the fair-dice marks appear; each throw hops and spins the dice before they land square, a callout names the odds of that count, and your dots slide to their new shares.",
+  "motion": "Weldon's bars grow in from the left, then the fair-dice marks appear; each throw hops and spins the dice before they land square, a callout names the odds of that count, and your dots slide to their new shares.", "motionDir": "up",
   "sound": "Silent while the dice tumble, one landing sound, a whoosh for a thousand rolls, a pop on hover; mute it from its card.",
   "annotations": [{"type": "underline", "words": "a little more often", "in": "title"}],
   "tags": ["probability", "binomial", "chance", "experiment", "dice", "history of science", "interactive"],

@@ -55,7 +55,7 @@
     "switch between sizing by energy and by magnitude",
     "Play steps through the year by date"
   ],
-  "motion": "Small quakes pop in first; the giant lands last.",
+  "motion": "Small quakes pop in first; the giant lands last.", "motionDir": "scatter",
   "sound": "A pop on hover, pitched by magnitude; a whoosh when the sizing changes. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "85%", "in": "title"}],
   "tags": [

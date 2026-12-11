@@ -15,7 +15,7 @@
   ],
   "hints": { "wiggle": "seasonal wiggle" },
   "interactions": ["hover or tap a line to read the year's average, its seasonal swing and its rise on the year before"],
-  "motion": "The ridges rise into place one year at a time from 1959, like the record building up.",
+  "motion": "The ridges rise into place one year at a time from 1959, like the record building up.", "motionDir": "up",
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "starts higher", "in": "title"}],
   "tags": ["ridgeline", "joy plot", "data art", "CO2", "climate", "seasonal cycle", "Keeling curve"],

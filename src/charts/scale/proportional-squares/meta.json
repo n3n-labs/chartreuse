@@ -32,7 +32,7 @@
   ],
   "hints": { "groups": ["fossil", "nuclear", "renewable"], "groupOf": { "Oil": "fossil", "Coal": "fossil", "Gas": "fossil", "Nuclear": "nuclear" }, "otherGroup": "renewable" },
   "interactions": ["hover or tap a square or label to read the source's energy and share"],
-  "motion": "Squares unfold from the shared corner, smallest first.",
+  "motion": "Squares unfold from the shared corner, smallest first.", "motionDir": "up",
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "87%", "in": "title"}],
   "tags": [

@@ -20,7 +20,7 @@
     { "name": "continents[].Other", "series": true, "type": "number", "sign": "non-negative", "description": "oil, bioenergy and other renewables, TWh", "unit": "TWh", "format": "count" }
   ],
   "interactions": ["hover or tap a block to read its TWh and both shares", "hover a source in the key to light it in every continent"],
-  "motion": "Columns fill from the bottom one after another, Asia first, so the width difference registers before the mix.",
+  "motion": "Columns fill from the bottom one after another, Asia first, so the width difference registers before the mix.", "motionDir": "up",
   "sound": "A soft pop on hover, pitched by source. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "almost 60%", "in": "title", "style": "underline"}],
   "tags": ["marimekko", "mosaic", "mekko", "variable width", "part to whole", "energy", "electricity", "coal", "renewables"],

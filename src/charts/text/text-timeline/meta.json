@@ -17,7 +17,7 @@
   ],
   "hints": { "entry": "word of the year", "entries": "Words of the year" },
   "interactions": ["hover or tap a word to read it with its dictionary and year", "Play steps through the years and reads each year's words aloud"],
-  "motion": "Each year's words slide into place row by row, oldest first.",
+  "motion": "Each year's words slide into place row by row, oldest first.", "motionDir": "none",
   "sound": "Play reads the words aloud. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "then AI", "in": "title"}],
   "tags": ["text", "language", "words", "timeline", "culture", "AI", "internet"],

@@ -18,7 +18,7 @@
     { "name": "countries[].lat", "type": "number", "description": "latitude of the country's main landmass centroid", "unit": "°", "format": "decimal", "fixed": true }
   ],
   "interactions": ["hover or tap a dot to read a country's score", "hover an H or L to read the high or low"],
-  "motion": "The isobars trace themselves across the map like a forecast being drawn, then the highs and lows drop into place.",
+  "motion": "The isobars trace themselves across the map like a forecast being drawn, then the highs and lows drop into place.", "motionDir": "chord-a",
   "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "Finland", "in": "title"}],
   "tags": ["weather map", "isobars", "contours", "interpolation", "happiness", "wellbeing", "world", "playful"],

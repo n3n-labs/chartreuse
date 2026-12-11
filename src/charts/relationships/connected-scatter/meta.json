@@ -16,7 +16,7 @@
   ],
   "hints": { "yRef": 1.5, "yRefLabel": "the Paris Agreement's limit", "yRefUnit": "°C" },
   "interactions": ["hover or tap a year to read both measures", "Play walks the path year by year", "Hear the warming plays the temperature series as notes"],
-  "motion": "The path draws itself year by year from 1959, so the climb happens in time, not all at once.",
+  "motion": "The path draws itself year by year from 1959, so the climb happens in time, not all at once.", "motionDir": "chord-a",
   "sound": "A pop on hover, higher for later years; the button sonifies the warming. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "2024", "text": "{label}: {value}", "style": "ring"}, {"type": "underline", "words": "1.5°C", "in": "title"}],
   "tags": ["connected scatter", "path", "two measures over time", "climate", "co2", "temperature", "global warming"],

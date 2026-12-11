@@ -14,7 +14,7 @@
     { "name": "planets", "type": "number", "description": "confirmed planets found that way", "unit": "planets", "format": "count" }
   ],
   "interactions": ["hover or tap a tower to read its count and share"],
-  "motion": "Cubes drop onto the floor layer by layer, bouncing slightly, while the total counts up.",
+  "motion": "Cubes drop onto the floor layer by layer, bouncing slightly, while the total counts up.", "motionDir": "scatter",
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "Transit", "text": "{label}: {value}"}, {"type": "underline", "words": "Three in four", "in": "title"}],
   "tags": ["unit chart", "isotype", "cubes", "counting", "big numbers", "exoplanets", "space", "astronomy"],

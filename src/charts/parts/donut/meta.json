@@ -16,7 +16,7 @@
     { "name": "now", "type": "number", "description": "production in 2024, tonnes", "unit": "tonnes", "format": "count" }
   ],
   "interactions": ["hover or tap a slice to read its tonnes, share and growth", "the year buttons swap the ring between 1961 and 2024", "Play steps between the two years"],
-  "motion": "The ring sweeps round, then the poultry slice slides out; switching years morphs the slices in place.",
+  "motion": "The ring sweeps round, then the poultry slice slides out; switching years morphs the slices in place.", "motionDir": "chord-c",
   "sound": "A chime on the year buttons. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "the biggest share", "in": "title"}],
   "tags": ["donut", "pie", "highlight", "part to whole", "food", "meat", "chicken", "then and now"],

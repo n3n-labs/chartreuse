@@ -26,7 +26,7 @@
     "groupOf": { "Mercury": "Rocky planets", "Venus": "Rocky planets", "Earth": "Rocky planets", "Mars": "Rocky planets", "Jupiter": "Gas giants", "Saturn": "Gas giants", "Uranus": "Ice giants", "Neptune": "Ice giants", "Pluto": "Dwarf planet" }, "items": "bodies" },
   "interactive": ["filter"],
   "interactions": ["hover or tap a line or a name to read that world", "drag up or down on any axis to brush a range; brush several axes to combine filters"],
-  "motion": "Each world's line draws itself from left to right, one after another, nearest the Sun first.",
+  "motion": "Each world's line draws itself from left to right, one after another, nearest the Sun first.", "motionDir": "chord-a",
   "sound": "Paper unrolls as it draws left to right. A pop on hover pitched by group. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "Earth", "text": "Earth, the densest world"}, {"type": "underline", "words": "densest", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},

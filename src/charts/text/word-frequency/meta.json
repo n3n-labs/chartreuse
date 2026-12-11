@@ -18,7 +18,7 @@
   ],
   "hints": { "namesHead": "What Victor calls his creation", "namesNote": "a name for the creature", "pair": "father; monster", "leftOut": "very common ones like “the” and “upon” left out" },
   "interactions": ["hover or tap a bar for its count and rate per 10,000 words"],
-  "motion": "Bars grow from zero in rank order, then the creature's names follow.",
+  "motion": "Bars grow from zero in rank order, then the creature's names follow.", "motionDir": "chord-a",
   "sound": "A soft pop on hover; Play speaks each word. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "four times", "in": "title"}],
   "tags": ["text", "words", "frequency", "books", "literature", "Frankenstein", "sorted bars"],

@@ -20,7 +20,7 @@
   ],
   "hints": { "start": "1990-01", "covered": "in an episode", "El Niño": "warm", "La Niña": "cool" },
   "interactions": ["hover or tap a bar to read its dates, length and peak", "Play steps through the episodes in order"],
-  "motion": "Bars grow from their start month, one episode after another down the page.",
+  "motion": "Bars grow from their start month, one episode after another down the page.", "motionDir": "chord-a",
   "sound": "A pop on hover, higher for El Niño than La Niña. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "about half", "in": "title"}],
   "tags": ["gantt", "time ranges", "durations", "climate", "El Niño", "ocean"],

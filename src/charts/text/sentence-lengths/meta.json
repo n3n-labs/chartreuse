@@ -18,7 +18,7 @@
   ],
   "hints": { "part": "Chapter" },
   "interactions": ["hover or tap a sentence to read its length and opening"],
-  "motion": "The bars rise chapter by chapter in reading order; then the famous opening is called out.",
+  "motion": "The bars rise chapter by chapter in reading order; then the famous opening is called out.", "motionDir": "up",
   "sound": "A pop on hover, higher for longer sentences. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "118-word", "in": "title"}],
   "tags": ["text", "sentences", "rhythm", "style", "Dickens", "literature", "reading", "pacing"],

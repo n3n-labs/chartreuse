@@ -15,7 +15,7 @@
     { "name": "imports", "type": "id", "description": "[importer, imported] pairs of indices into classes" }
   ],
   "interactions": ["hover or tap a class to light what it imports and what imports it", "hover a package to light its links"],
-  "motion": "The bundles fade in package by package around the ring.",
+  "motion": "The bundles fade in package by package around the ring.", "motionDir": "chord-c",
   "sound": "A pop on hover pitched by package. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "39 classes", "in": "title"}],
   "tags": ["network", "hierarchy", "dependencies", "software", "imports", "circle", "bundling", "technology"],

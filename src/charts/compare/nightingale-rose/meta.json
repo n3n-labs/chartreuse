@@ -20,7 +20,7 @@
     { "name": "otherRate", "series": true, "type": "number", "sign": "non-negative", "description": "annual death rate from other causes, per 1,000", "unit": "per 1,000", "format": "decimal" }
   ],
   "interactions": ["hover or tap a wedge to read its values and, when the data has them, the counts behind them"],
-  "motion": "Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.",
+  "motion": "Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.", "motionDir": "up",
   "sound": "A pop pitched by month on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "Disease, not wounds", "in": "title"}],
   "tags": ["Nightingale rose", "coxcomb", "polar area chart", "history", "health", "Florence Nightingale", "seasonal"],

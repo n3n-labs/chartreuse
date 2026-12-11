@@ -56,7 +56,7 @@ export type ChartMeta = {
   interactions: string[];        // "hover a mark", "Play steps through years", "drag to zoom"
   interactive?: InteractiveKind[]; // the hands-on part, if any: "slider", "guess", "filter", "drag", "zoom", "regroup", "sort", "expand", "scroll", "roll"
   motion: string;                // what moves and why
-  motionDir?: "across" | "up" | "scatter" | "end" | "roll"; // how the entry moves, when the guess from its transitions is wrong (picks its sound)
+  motionDir?: "across" | "up" | "scatter" | "end" | "roll" | "chord-a" | "chord-b" | "chord-c" | "none"; // how the entry moves, when the guess from its transitions is wrong (picks its sound)
   sound: string;                 // what sounds and when (sound is off until the viewer turns it on)
   tags: string[];
   source: { title: string; publisher: string; url: string; license: string; retrieved: string };
@@ -114,7 +114,7 @@ export type ChartRender = (ctx: Ctx) => Cleanup;
 export type Sound = {
   on: boolean;
   // roles (src/lib/soundsynth.ts): use these in new charts; the names below map onto them
-  appear: (motion?: { dur?: number; at?: number; loud?: number[]; bright?: number[]; kind?: MotionKind; x?: number; vol?: number }) => void; // a chart or a group of marks comes in; with a motion (kit.motionSound) it lasts as long as the motion
+  appear: (motion?: { dur?: number; at?: number; loud?: number[]; bright?: number[]; kind?: MotionKind; chord?: "a" | "b" | "c"; x?: number; vol?: number }) => void; // a chart or a group of marks comes in; with a motion (kit.motionSound) it lasts as long as the motion
   highlight: (i?: number) => void; // a mark is picked or hovered (i picks the note)
   step: () => void;              // one step of Play, a slider, a count-in
   land: (intensity?: number, where?: { x?: number; fill?: number; settle?: boolean }) => void; // something lands or collides (0..1: impact speed); x 0..1 places it in stereo, settle = comes to rest, fill = how full that spot is
@@ -132,4 +132,4 @@ export type Sound = {
 };
 
 /** the motion sound's kind: pen (a line drawn), sweep/across (left to right: rolling), up (rising: plucks climbing), scatter (marks popping in: loose plucks) */
-export type MotionKind = "pen" | "sweep" | "across" | "up" | "scatter" | "end" | "roll" | "chord";
+export type MotionKind = "pen" | "sweep" | "across" | "up" | "scatter" | "end" | "roll" | "chord" | "chord-a" | "chord-b" | "chord-c";

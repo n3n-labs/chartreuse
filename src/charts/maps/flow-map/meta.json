@@ -74,7 +74,7 @@
     }
   },
   "interactions": ["hover or tap an arc to read the route and its seats"],
-  "motion": "Each route is flown once, drawn from one airport to the other, busiest first.",
+  "motion": "Each route is flown once, drawn from one airport to the other, busiest first.", "motionDir": "chord-a",
   "sound": "A pop on hover, higher for domestic routes. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "Jeju to Seoul", "in": "title"}],
   "tags": [

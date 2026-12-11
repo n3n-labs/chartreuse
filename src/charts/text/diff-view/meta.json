@@ -15,7 +15,7 @@
     { "name": "before.text, after.text", "type": "text", "description": "the full text of each version" }
   ],
   "interactions": ["hover or tap a change to read the before and after", "switch between the two versions or both with changes marked"],
-  "motion": "The kept words appear first; then each change fades in, in reading order.",
+  "motion": "The kept words appear first; then each change fades in, in reading order.", "motionDir": "none",
   "sound": "A pop on hover, higher for additions. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "200", "in": "title"}],
   "tags": ["text", "diff", "revision", "editing", "history", "speech", "Lincoln", "before and after"],

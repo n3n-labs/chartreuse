@@ -17,7 +17,7 @@
     { "name": "through", "type": "year", "description": "the last year counted (optional: else the last period)", "optional": true }
   ],
   "interactions": ["hover or tap a figure to read the share", "tap a decade's column to refill the 100 figures for it; All years returns", "Play steps through the decades"],
-  "motion": "All 100 figures appear grey, then the women's share fills in one figure at a time while the number counts up.",
+  "motion": "All 100 figures appear grey, then the women's share fills in one figure at a time while the number counts up.", "motionDir": "scatter",
   "sound": "A chime on All years. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "one in five", "in": "title"}],
   "tags": ["icon array", "pictogram", "out of 100", "risk", "nobel", "gender", "science", "share", "frequency"],

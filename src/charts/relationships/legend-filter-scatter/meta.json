@@ -18,7 +18,7 @@
     "references": [{ "name": "Earth", "x": 365.2, "y": 1 }, { "name": "Jupiter", "x": 4331, "y": 318 }] },
   "interactive": ["filter"],
   "interactions": ["click a chip to take that method in or out", "hover or tap a dot to read the planet", "Play shows one method at a time"],
-  "motion": "Methods arrive one after another, the crowded transit cloud first and the rare imaging finds last; filtered dots shrink away and grow back.",
+  "motion": "Methods arrive one after another, the crowded transit cloud first and the rare imaging finds last; filtered dots shrink away and grow back.", "motionDir": "scatter",
   "sound": "A pop on every chip; a pop on hover pitched by method. You can mute it from its card.",
   "tags": ["filter", "legend", "chips", "toggle", "groups", "space", "exoplanets", "astronomy"],
   "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",

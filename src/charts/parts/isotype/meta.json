@@ -17,7 +17,7 @@
   ],
   "hints": { "sides": ["women", "men"] },
   "interactions": ["hover or tap a figure or a row to read the counts and share"],
-  "motion": "Figures stamp in along each row, women first, like type set by hand.",
+  "motion": "Figures stamp in along each row, women first, like type set by hand.", "motionDir": "scatter",
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "2%", "in": "title"}],
   "tags": ["isotype", "pictogram", "neurath", "icons", "nobel", "science", "gender", "history", "count"],

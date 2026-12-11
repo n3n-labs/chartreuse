@@ -26,7 +26,7 @@
   ] }],
   "hints": { "heads": "Country; Source; Kind", "kinds": "Fossil fuels; Low-carbon" },
   "interactions": ["hover or tap a ribbon to read its terawatt-hours and share of the world", "hover a bar to light every ribbon through it"],
-  "motion": "The ribbons pour in from left to right when the chart comes into view; the bars of each stage appear as the flow reaches them.",
+  "motion": "The ribbons pour in from left to right when the chart comes into view; the bars of each stage appear as the flow reaches them.", "motionDir": "roll",
   "sound": "Paper unrolls as it draws left to right. A pop pitched by source on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "59%", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},

@@ -17,7 +17,7 @@
     { "name": "tonnes", "type": "number", "description": "green coffee production, tonnes", "unit": "tonnes", "format": "count" }
   ],
   "interactions": ["hover or tap a ring to read tonnes and share of the world"],
-  "motion": "Every bar sweeps round from twelve o'clock, outermost first, like a dial filling.",
+  "motion": "Every bar sweeps round from twelve o'clock, outermost first, like a dial filling.", "motionDir": "chord-c",
   "sound": "A pop pitched by rank on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "Brazil", "text": "{label}: {value}"}, {"type": "underline", "words": "almost half", "in": "title"}],
   "tags": ["radial bar", "circular bar", "ring chart", "ranking", "coffee", "food", "agriculture"],

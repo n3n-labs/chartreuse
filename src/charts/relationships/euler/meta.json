@@ -15,7 +15,7 @@
   ],
   "hints": { "noun": "countries" },
   "interactions": ["hover or tap a dot to read which sets a member belongs to", "hover a set's name to light its members", "Play steps through the regions, listing each one's members"],
-  "motion": "The three circles open one after another, then the countries drop into place.",
+  "motion": "The three circles open one after another, then the countries drop into place.", "motionDir": "scatter",
   "sound": "A pop on hover, higher for countries in more sets. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "all but four", "in": "title"}],
   "tags": ["euler", "venn", "set overlap", "membership", "europe", "eu", "nato", "geopolitics"],

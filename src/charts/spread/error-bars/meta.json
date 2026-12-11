@@ -19,7 +19,7 @@
   ],
   "hints": { "groups": ["Early universe", "Distance ladder", "Other methods"], "references": [{ "observer": "Planck Mission", "date": "2018", "label": "Planck 2018" }, { "observer": "SH0ES", "label": "SH0ES 2021" }] },
   "interactions": ["hover or tap a row for the team, value and range"],
-  "motion": "Each bar stretches out from its dot, oldest measurement first.",
+  "motion": "Each bar stretches out from its dot, oldest measurement first.", "motionDir": "chord-a",
   "sound": "A soft pop on hover, pitched by method. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "still disagree", "in": "title"}],
   "tags": ["uncertainty", "confidence interval", "estimates", "space", "cosmology", "Hubble tension", "science"],

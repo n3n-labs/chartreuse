@@ -16,7 +16,7 @@
   ],
   "interactive": ["drag"],
   "interactions": ["drag the curtain handle to wipe", "Reveal wipes it for you; Close pulls it back", "hover or tap a part of the bar to read its tonnes"],
-  "motion": "A striped curtain slides off the bar from left to right; each share counts up as it is uncovered.",
+  "motion": "A striped curtain slides off the bar from left to right; each share counts up as it is uncovered.", "motionDir": "chord-a",
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "9%", "in": "title", "ink": 0}],
   "tags": ["reveal", "wipe", "curtain", "suspense", "share", "plastic", "recycling", "waste"],

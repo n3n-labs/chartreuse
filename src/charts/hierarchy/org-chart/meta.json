@@ -17,7 +17,7 @@
   ],
   "hints": { "rootLabel": "Department of Commerce", "period": "2025" },
   "interactions": ["hover or tap a box to read its full name and count"],
-  "motion": "The connectors draw down from the department, then each agency's box drops out of it into place and its bar fills.",
+  "motion": "The connectors draw down from the department, then each agency's box drops out of it into place and its bar fills.", "motionDir": "chord-a",
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "four in five", "in": "title"}],
   "tags": ["org chart", "organisation", "tree", "boxes", "government", "hierarchy", "weather", "noaa"],

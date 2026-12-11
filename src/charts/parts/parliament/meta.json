@@ -17,7 +17,7 @@
     { "name": "votesCast", "type": "number", "description": "all votes cast, for vote shares", "unit": "votes", "format": "count" }
   ],
   "interactions": ["hover or tap a seat to read its party's seats and vote share", "the buttons switch between seats won and seats in proportion to votes"],
-  "motion": "Seats fill the chamber from left to right like members filing in; switching modes ripples the new colours across the benches.",
+  "motion": "Seats fill the chamber from left to right like members filing in; switching modes ripples the new colours across the benches.", "motionDir": "chord-a",
   "sound": "A whoosh on the switch. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "63%", "in": "title"}],
   "tags": ["parliament", "hemicycle", "election", "seats", "politics", "uk", "majority", "part to whole"],

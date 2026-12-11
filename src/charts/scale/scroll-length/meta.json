@@ -16,7 +16,7 @@
   ],
   "interactive": ["scroll"],
   "interactions": ["scroll the window to travel; the bar at the top reads your distance", "Next planet jumps to the next body", "hover or tap a body to read its distance and size"],
-  "motion": "Nothing moves on its own except a short nudge on the scroll hint; the reader's scroll is the motion. Jumps glide smoothly, unless reduced motion is on.",
+  "motion": "Nothing moves on its own except a short nudge on the scroll hint; the reader's scroll is the motion. Jumps glide smoothly, unless reduced motion is on.", "motionDir": "none",
   "sound": "A whoosh on a jump. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "23,600 pixels", "in": "title"}],
   "tags": ["scroll", "scrollytelling", "true scale", "distance", "solar system", "planets", "space", "emptiness"],

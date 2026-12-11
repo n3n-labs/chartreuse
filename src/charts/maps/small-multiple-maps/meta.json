@@ -40,7 +40,7 @@
     }
   ],
   "interactions": ["hover or tap a country to read every year; it is ringed on every map"],
-  "motion": "Each year inks in after the one before, like pages turning.",
+  "motion": "Each year inks in after the one before, like pages turning.", "motionDir": "chord-a",
   "sound": "A pop on hover, pitched by year. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "141", "in": "title"}],
   "tags": [

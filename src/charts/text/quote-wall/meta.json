@@ -20,7 +20,7 @@
   ],
   "hints": { "eras": [1800, 1850], "eraWord": "Author born", "topWord": "most downloaded" },
   "interactions": ["hover or tap a card for its source and value", "click a card to hear its line read aloud"],
-  "motion": "Cards rise and fade in one by one, most downloaded first.",
+  "motion": "Cards rise and fade in one by one, most downloaded first.", "motionDir": "none",
   "sound": "The lines are read aloud on click and while playing. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "most downloaded", "in": "title"}],
   "tags": ["text", "quotes", "books", "literature", "first lines", "reading", "masonry"],

@@ -17,7 +17,7 @@
   ],
   "hints": { "callouts": ["Mongolia", "Tonga", "United States", "Argentina", "India", "Bangladesh", "Sri Lanka", "Japan", "Nigeria"] },
   "interactions": ["hover or tap a dot to read its gap to the trend", "Show gaps to the trend draws every residual"],
-  "motion": "Dots fade in, then the trend line draws from left to right and the r value appears.",
+  "motion": "Dots fade in, then the trend line draws from left to right and the r value appears.", "motionDir": "chord-a",
   "sound": "Pops on hover, higher above the trend and lower below it. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "Mongolia", "text": "{label}: {value} a person", "style": "arrow"}, {"type": "underline", "words": "Mongolia far above", "in": "title"}],
   "tags": ["trend line", "regression", "correlation", "r value", "residuals", "food", "meat", "income"],

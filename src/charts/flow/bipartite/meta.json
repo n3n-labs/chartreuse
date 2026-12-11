@@ -27,7 +27,7 @@
   ] }],
   "hints": { "rest": "everyone else", "whole": "the world total", "names": { "Cote d'Ivoire": "Côte d'Ivoire" } },
   "interactions": ["hover or tap a ribbon to read a country's share", "hover a crop or a country to light its links"],
-  "motion": "The ribbons draw across from the crops to the growers one after another.",
+  "motion": "The ribbons draw across from the crops to the growers one after another.", "motionDir": "roll",
   "sound": "Paper unrolls as it draws left to right. A pop on hover pitched by crop. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "more than half", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},

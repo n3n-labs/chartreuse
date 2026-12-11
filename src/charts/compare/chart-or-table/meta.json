@@ -19,7 +19,7 @@
   "hints": { "item": "Team" },
   "interactive": ["sort"],
   "interactions": ["Chart and Table switch the view", "Sort by the first series or by total reorders both views", "hover or tap a segment or a row to read it"],
-  "motion": "Bars grow from the left; switching view slides one out and the other in, and a re-sort moves each row to its new place.",
+  "motion": "Bars grow from the left; switching view slides one out and the other in, and a re-sort moves each row to its new place.", "motionDir": "none",
   "sound": "Paper unrolls as it draws left to right. A chime on switching; a whoosh on re-sorting; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "35 more medals", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},

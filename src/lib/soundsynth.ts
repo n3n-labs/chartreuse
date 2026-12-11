@@ -24,7 +24,7 @@ export type Where = { x?: number; fill?: number; settle?: boolean; tock?: boolea
   // a sound that lasts as long as a motion (kit.motionSound): it starts `at` s from now and lasts `dur` s; `loud` (how fast
   // things move) and `bright` (how far the motion has got, or the value the pen is drawing) are 0..1 samples along it;
   // kind "pen" is a pen drawing a line (its pitch follows `bright`), else the set's sweep (paper where the chart picks it)
-  dur?: number; at?: number; loud?: number[]; bright?: number[]; kind?: "pen" | "sweep" | "across" | "up" | "scatter" | "end" | "roll" | "chord"; vol?: number }; // vol: 0..1, how loud (default 1)
+  dur?: number; at?: number; loud?: number[]; bright?: number[]; kind?: "pen" | "sweep" | "across" | "up" | "scatter" | "end" | "roll" | "chord" | "chord-a" | "chord-b" | "chord-c"; chord?: "a" | "b" | "c"; vol?: number }; // vol: 0..1, how loud (default 1)
 /** a motion sound's times at a playback speed (chart time runs `speed` times faster than real time) */
 export const atSpeed = (args: unknown[], speed: number): unknown[] => { const k = 1 / (speed || 1);
   return args.map((a) => a && typeof a === "object" && !Array.isArray(a) && ((a as Where).dur || (a as Where).at) ? { ...(a as Where), dur: (a as Where).dur && (a as Where).dur! * k, at: (a as Where).at && (a as Where).at! * k } : a); };
@@ -303,7 +303,7 @@ export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role,
     // Neha, 11 Dec: rolling only for paper- and flow-like sweeps ("roll"); lines and bars drawn left to right climb in plucks
     // like callout and contour lines; several series drawn one after another make one soft pluck as the last one lands
     if (wf.kind === "end") { const D = wf.dur ?? 0.6; pluck(c, o2, t + D, 392 * kq * note(4), 0.04 * (wf.vol ?? 1)); pluck(c, o2, t + D + 0.09, 392 * kq * note(7), 0.03 * (wf.vol ?? 1)); return D + 0.6; }
-    if (wf.kind === "chord") return CHORD_VOICES[chordPick](c, o2, t, rngFor(t, role, args), wf, wf.vol ?? 1, kq);
+    if (wf.kind === "chord") return CHORD_VOICES[wf.chord ?? chordPick](c, o2, t, rngFor(t, role, args), wf, wf.vol ?? 1, kq);
     if (wf.kind === "up" || wf.kind === "across") return risePlucks(c, o2, t, rngFor(t, role, args), wf, wf.vol ?? 1, kq);
     if (wf.kind === "scatter") return scatterPlucks(c, o2, t, rngFor(t, role, args), wf, wf.vol ?? 1, kq);
     return MOTION_VOICES[motionPick](c, o2, t, rngFor(t, role, args), wf, (wf.vol ?? 1)); // one motion sound for every chart (Neha, 11 Dec)

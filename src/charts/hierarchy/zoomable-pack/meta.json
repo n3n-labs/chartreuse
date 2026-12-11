@@ -17,7 +17,7 @@
   "hints": { "noun": "countries" },
   "interactive": ["zoom"],
   "interactions": ["click a continent to zoom in; click outside to zoom out", "hover or tap any circle to read its emissions and share"],
-  "motion": "Continents open first, then their countries pop in; zooming flies smoothly between views.",
+  "motion": "Continents open first, then their countries pop in; zooming flies smoothly between views.", "motionDir": "scatter",
   "sound": "A whoosh on every zoom; a pop on hover pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "more CO2", "in": "title"}],
   "tags": ["circle packing", "zoom", "hierarchy", "part to whole", "climate", "emissions", "co2"],
