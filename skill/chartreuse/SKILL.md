@@ -90,4 +90,5 @@ npx chartreuse render <id> --data rows.csv --format mp4 --size 1080x1920 --theme
 - Grey (`rest`) for marks that aren't the point; colour only what the reader should look at.
 - Text in text colours, never in a series colour; labels never overlap.
 - Readable at 375 px wide.
+- Colours: every theme's tokens (Iroshizuku is the default; Soft and Bold, dark and light) are in `tokens.md` beside this file and at https://chartreuse.dev/tokens.json. No black or dark borders on shapes: an edge is the shape's own colour a shade darker.
 - Motion is subtle and plays once; sound stays off until the viewer turns it on.
