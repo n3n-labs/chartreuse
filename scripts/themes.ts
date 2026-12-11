@@ -16,6 +16,8 @@ export const LENIENT: Record<string, string[]> = {};
 
 // Iroshizuku, hand-set (Neha): graphite dark, warm paper light. Soft light fills are her original pastels; their line
 // shades, and Bold's light inks, are the same hues deepened to 3:1. Dark inks are already well over 3:1 and serve both tones.
+// c1 sits on Kon-peki's hue (OKLCH H 256, her favourite ink, true colour #2c66af) at each variant's own L and C;
+// the light line shade is nudged L .660 -> .655 (#5a94e1 -> #5892df) to clear 3:1 on the surface.
 const IRO_BASE = {
   dark: { paper: "#1a1714", surface: "#211d19", raise: "#2a2520", fg: "#ede6da", "fg-2": "#cfc6b8", muted: "#a39a8c", grid: "#2c2823", line: "#39322b", rest: "#4d463d", hl: "#29241f",
     fail: "#f08a86", brand: "#b5d44a", "brand-ink": "#1a1714", "brand-2": "#3fbfa6", grain: ".07" },
@@ -23,9 +25,9 @@ const IRO_BASE = {
     fail: "#b32a28", brand: "#b5d44a", "brand-ink": "#1a1714", "brand-2": "#037261", grain: ".045" },
 };
 const IRO_INKS = {
-  dark: ["#708ce8", "#d27831", "#0eaa91", "#9c7edd", "#b98a07", "#d56a8e"],
-  softLight: ["#84a0f6", "#e38d4f", "#16bfa4", "#ad92ec", "#cb9d33", "#e680a1"],
-  boldLight: ["#728de2", "#d07c3d", "#23a28c", "#9d82db", "#b68a1c", "#d67192"],
+  dark: ["#5493e6", "#d27831", "#0eaa91", "#9c7edd", "#b98a07", "#d56a8e"],
+  softLight: ["#6ca7f5", "#e38d4f", "#16bfa4", "#ad92ec", "#cb9d33", "#e680a1"],
+  boldLight: ["#5892df", "#d07c3d", "#23a28c", "#9d82db", "#b68a1c", "#d67192"],
 };
 function iroSet(tone: "soft" | "bold", mode: "dark" | "light"): Tokens {
   const fills = mode === "dark" ? IRO_INKS.dark : tone === "soft" ? IRO_INKS.softLight : IRO_INKS.boldLight;

@@ -77,3 +77,16 @@ The rules every Chartreuse theme keeps, for people and for agents. A theme chang
 - Ready-made: iroshizuku (the default, Soft), ink (black and white), newsprint, mono, neon, nebula (glow and depth), sorbet, blueprint. `npx chartreuse theme --preset <name> [--tone bold] [--paper cream] [--pattern page-dots]` writes one.
 - Pro builds your own from 1 to 3 brand colours: `npx chartreuse theme --from "#hex,#hex" --name brand`. It makes both tones, moves the inks until every check above passes in dark and light on every paper, and prints the checks.
 - On the page: `data-tone="soft|bold"`, `data-paper="warm|cream|frost|steel"`, `data-pattern="none|page-dots|card-dots|graph"` and `data-theme="dark|light"` on `<html>`.
+
+## Where the Iroshizuku chart colours come from
+
+A best guess from analysis in OKLCH, not a record: nothing in the repo records the original process, and each chart colour is matched to the Iroshizuku ink nearest in hue. All six dark-mode chart colours sit at one lightness (L .66) and nearly one chroma band (C .12 to .14), while the real inks range L .45 to .80 and C .09 to .21. So the palette was re-lit to even out six series on graphite, not uniformly desaturated. Light mode uses the same hues one step lighter for Soft fills (L .72), with deeper line shades (3:1 on paper). True Kon-peki is `#2c66af` (L .51, C .131, H 256).
+
+| Chart colour | Nearest ink | Colourfulness | Lightness | Hue |
+|---|---|---|---|---|
+| c1 `#708ce8` | Ajisai / Kon-peki family `#1255a2` | x1.01 | +.21 | +14° (now retuned to Kon-peki's hue 256: `#5493e6`) |
+| c2 `#d27831` | Fuyu-gaki `#ea5a10` | x0.73 | +.01 | +14° |
+| c3 `#0eaa91` | Sui-gyoku `#037261` | x1.33 | +.17 | 0° |
+| c4 `#9c7edd` | Murasaki-shikibu `#765fa8` | x1.24 | +.12 | 0° |
+| c5 `#b98a07` | To-ro `#f0b018` | x0.84 | -.14 | +3° |
+| c6 `#d56a8e` | Hana-ikada `#ed7e93` | x1.01 | -.06 | -9° |

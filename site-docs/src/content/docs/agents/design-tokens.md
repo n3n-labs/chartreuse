@@ -22,7 +22,7 @@ The default: graphite dark, warm paper light, Iroshizuku inks.
 
 | Series | Dark | Light | Dark line | Light line |
 |---|---|---|---|---|
-| 1 | `#708ce8` | `#84a0f6` | `#708ce8` | `#728de2` |
+| 1 | `#5493e6` | `#6ca7f5` | `#5493e6` | `#5892df` |
 | 2 | `#d27831` | `#e38d4f` | `#d27831` | `#d07c3d` |
 | 3 | `#0eaa91` | `#16bfa4` | `#0eaa91` | `#23a28c` |
 | 4 | `#9c7edd` | `#ad92ec` | `#9c7edd` | `#9d82db` |
@@ -48,7 +48,7 @@ The default: graphite dark, warm paper light, Iroshizuku inks.
 
 | Series | Dark | Light | Dark line | Light line |
 |---|---|---|---|---|
-| 1 | `#708ce8` | `#728de2` | `#708ce8` | `#728de2` |
+| 1 | `#5493e6` | `#5892df` | `#5493e6` | `#5892df` |
 | 2 | `#d27831` | `#d07c3d` | `#d27831` | `#d07c3d` |
 | 3 | `#0eaa91` | `#23a28c` | `#0eaa91` | `#23a28c` |
 | 4 | `#9c7edd` | `#9d82db` | `#9c7edd` | `#9d82db` |

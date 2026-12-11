@@ -8,7 +8,7 @@ const root = new URL("..", import.meta.url).pathname;
 const read = (p: string) => readFileSync(root + p, "utf8");
 const hard = (r: ReturnType<typeof checkTheme>) => r.checks.filter((c) => c.level === "fail").map((c) => `${c.tone} ${c.mode} ${c.id} ${c.value}`);
 const SAMPLES = [["#b5d44a"], ["#ff0000", "#00ff00"], ["#1f6feb", "#f59e0b"], ["#333333"], ["#e91e63", "#ffc107", "#9c27b0"], ["#ffffff"], ["#000000", "#7a7a7a"], ["#ffff00", "#ffee00", "#fff100"]];
-const PASTELS = ["#84a0f6", "#e38d4f", "#16bfa4", "#ad92ec", "#cb9d33", "#e680a1"], DEEP = ["#728de2", "#d07c3d", "#23a28c", "#9d82db", "#b68a1c", "#d67192"];
+const PASTELS = ["#6ca7f5", "#e38d4f", "#16bfa4", "#ad92ec", "#cb9d33", "#e680a1"], DEEP = ["#5892df", "#d07c3d", "#23a28c", "#9d82db", "#b68a1c", "#d67192"];
 
 test("colour maths matches known values", () => {
   assert.equal(Math.round(contrast("#000000", "#ffffff") * 10) / 10, 21);

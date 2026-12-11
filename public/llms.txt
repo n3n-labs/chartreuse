@@ -28,8 +28,8 @@ All 214 charts are free and open source (MIT). Charts install as source into the
 - [Design tokens](/tokens.md) for every theme (iroshizuku, ink, newsprint, mono, neon, nebula, sorbet, blueprint), Soft and Bold, dark and light; JSON at [/tokens.json](/tokens.json)
 
 ## Design tokens: Iroshizuku (the default), Soft
-- Series (fills, in order), dark: #708ce8 #d27831 #0eaa91 #9c7edd #b98a07 #d56a8e · light: #84a0f6 #e38d4f #16bfa4 #ad92ec #cb9d33 #e680a1
-- Series lines and small dots, light: #728de2 #d07c3d #23a28c #9d82db #b68a1c #d67192
+- Series (fills, in order), dark: #5493e6 #d27831 #0eaa91 #9c7edd #b98a07 #d56a8e · light: #6ca7f5 #e38d4f #16bfa4 #ad92ec #cb9d33 #e680a1
+- Series lines and small dots, light: #5892df #d07c3d #23a28c #9d82db #b68a1c #d67192
 - Dark: paper #1a1714, card #211d19, text #ede6da, labels #a39a8c, grid #2c2823, muted marks #4d463d
 - Light: paper #f6f3ec, card #fbf9f4, text #1f1c18, labels #6f675c, grid #e3ddd0, muted marks #d6cebf
 - No black or dark borders on shapes: an edge is the shape's own colour a shade or two darker.
