@@ -1,7 +1,7 @@
 import * as d3 from "d3";
 import { createNoise2D } from "simplex-noise";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint, fillH } from "../../../lib/kit";
+import { bind, dur, num, hint, fillH , edge } from "../../../lib/kit";
 
 type Src = { source: string; share: number };
 type Data = { year: number; sources: Src[] };
@@ -13,6 +13,7 @@ const render: ChartRender = (ctx) => {
   const { year, sources } = ctx.data as Data;
   const d = sources.slice().sort((a, b) => b.share - a.share);
   const total = d3.sum(d, (s) => s.share), f = num(ctx, "share"), realm = hint<string>(ctx, "realm");
+  if (!(total > 0)) throw new Error("nothing to draw: every share is zero");
   const ofAll = (v: number) => `${d3.format(".3~g")((v / (total || 1)) * 100)}% of the total`;
   // phones (docs/mobile.md): a 340-wide, taller island that fills the height it is given; names only where they fit (tap the rest)
   const narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 500, 640) : 430, g = ctx.svg(W, H), noise = createNoise2D(rng(11)), rand = rng(5);
@@ -66,7 +67,7 @@ const render: ChartRender = (ctx) => {
   const T = map.selectAll("g.t").data(terr).join("g").attr("class", "t");
   const fill = T.append("path").attr("d", (t) => t.d).style("fill", col).style("opacity", 0.82);
   // borders: dashed, like an old atlas
-  T.append("path").attr("d", (t) => t.d).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 2.2);
+  T.append("path").attr("d", (t) => t.d).style("fill", "none").style("stroke", edge).attr("stroke-width", 2.2);
   T.append("path").attr("d", (t) => t.d).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 0.8).attr("stroke-dasharray", "1 3").style("opacity", 0.55);
   g.append("path").attr("d", coast).style("fill", "none").style("stroke", "var(--fg-2)").attr("stroke-width", 1.2);
   // capitals and names, typed by code
@@ -77,10 +78,6 @@ const render: ChartRender = (ctx) => {
   lab.filter((t) => t.i > 0).append("path").attr("d", "M-5,-14 L-5,-20 L-2.5,-17.5 L0,-21 L2.5,-17.5 L5,-20 L5,-14Z").style("fill", "var(--surface)").style("opacity", 0.9);
   lab.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", 0).style("font-weight", 700).style("fill", "var(--fg)").style("font-size", (t) => `${t.room > 30 ? 15 : 12}px`).style("letter-spacing", "0.06em").text((t) => name(t).toUpperCase());
   lab.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", (t) => (t.room > 30 ? 16 : 13)).style("font-size", "11px").text((t) => f.short(t.share));
-  // a compass rose
-  const rose = g.append("g").attr("transform", `translate(${W - 34},${36})`).style("opacity", 0.7);
-  rose.append("path").attr("d", "M0,-18 L4,0 L0,18 L-4,0Z M-18,0 L0,4 L18,0 L0,-4Z").style("fill", "none").style("stroke", "var(--muted)");
-  rose.append("text").attr("y", -22).attr("text-anchor", "middle").style("font-size", "10px").text("N");
   g.append("text").attr("class", "lab").attr("x", 12).attr("y", H - 12).style("font-style", "italic").text(`${realm ? `The Realm of ${realm}` : "The Realm"}, ${year}`);
 
   const info = (t: (typeof terr)[number]) => ({ label: t.source, value: f(t.share), note: `${f.format === "percent" ? "" : `${ofAll(t.share)} · `}rank ${t.i + 1} of ${terr.length} in ${year}` });

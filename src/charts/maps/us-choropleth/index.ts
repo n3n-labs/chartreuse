@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature, mesh } from "topojson-client";
 import us from "us-atlas/states-albers-10m.json";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, domainFor, fillRow } from "../../../lib/kit";
+import { bind, dur, num, domainFor, fillRow , edge } from "../../../lib/kit";
 
 type Row = { fips: string; state: string; p2020: number; p2024: number; pct: number };
 
@@ -33,7 +33,7 @@ const render: ChartRender = (ctx) => {
   const states = (feature(us as any, (us as any).objects.states) as any).features.filter((f: any) => by.has(f.id));
   const path = d3.geoPath(d3.geoTransform({ point(x, y) { this.stream.point(x * k, y * k); } }));
   const shapes = g.append("g").selectAll("path").data(states).join("path").attr("d", path as any).style("fill", (f: any) => tint(ctx, by.get(f.id)!.pct, lo, hi));
-  g.append("path").attr("d", path(mesh(us as any, (us as any).objects.states, (a: any, b: any) => a !== b) as any)!).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 0.8).style("pointer-events", "none");
+  g.append("path").attr("d", path(mesh(us as any, (us as any).objects.states, (a: any, b: any) => a !== b) as any)!).style("fill", "none").style("stroke", edge).attr("stroke-width", 0.8).style("pointer-events", "none");
   const info = (r: Row) => ({ label: r.state, value: sgn(r.pct), note: `${fn.short(r.p2020)} → ${fn(r.p2024)}` });
   const rank = d.slice().sort((a, b) => b.pct - a.pct);
   bind(ctx, shapes, (f: any) => info(by.get(f.id)!), (f: any) => Math.min(5, rank.indexOf(by.get(f.id)!) >> 3));
@@ -41,7 +41,7 @@ const render: ChartRender = (ctx) => {
   const named = [rank[0], rank[1], rank[rank.length - 1]];
   const lab = g.append("g").style("pointer-events", "none").selectAll("text").data(narrow ? [] : named).join("text").attr("class", "lab").attr("text-anchor", "middle")
     .attr("transform", (r) => { const [x, y] = path.centroid(states.find((f: any) => f.id === r.fips)); return `translate(${x + (r.state === "Florida" ? 14 : 0)},${y})`; })
-    .style("font-size", "11px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3)
+    .style("font-size", "11px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3)
     .text((r) => `${r.state} ${sgn(r.pct)}`);
   // a strip below: every state as a dot on one axis of the data's own range, linked to the map
   const y0 = MH + 40, x = d3.scaleLinear().domain(domainFor(ctx, d.map((r) => r.pct), "pct")).range([40, W - 24]);

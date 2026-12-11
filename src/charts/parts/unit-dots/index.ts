@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, clip, dur, num, hint, fillH } from "../../../lib/kit";
+import { bind, clip, dur, num, hint, fillH , edge } from "../../../lib/kit";
 
 // place = each dot's label, mag = its size; every other field can group the dots (hints.views)
 type Quake = { place: string; mag: number; [k: string]: unknown };
@@ -61,7 +61,7 @@ const render: ChartRender = (ctx) => {
 
   const head = g.append("g");
   const dot = g.append("g").selectAll("circle").data(nodes).join("circle").attr("cx", (n) => n.x).attr("cy", (n) => n.y).attr("r", (n) => n.r)
-    .style("fill", (n) => ink(VIEWS[view].of(n))).style("stroke", "var(--surface)").attr("stroke-width", 1);
+    .style("fill", (n) => ink(VIEWS[view].of(n))).style("stroke", edge).attr("stroke-width", 1);
   const strong = nodes.reduce((a, b) => (b.mag > a.mag ? b : a));
   const ring = g.append("circle").attr("r", strong.r + 5).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 1.2).attr("stroke-dasharray", "2 3");
   const ringLab = g.append("text").attr("class", "lab").attr("text-anchor", "middle").style("font-size", "11px").text(`${hint<string>(ctx, "ring") ?? "Largest"}: ${fm.short(strong.mag)}, ${tidy(strong.place)}`);

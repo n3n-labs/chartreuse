@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillRow, clip } from "../../../lib/kit";
+import { bind, dur, num, fillRow, clip , edge } from "../../../lib/kit";
 
 type Row = { region: string; y2013: number; y2023: number };
 type Step = { name: string[]; kind: "total" | "step"; from: number; to: number; row?: Row };
@@ -57,7 +57,7 @@ const render: ChartRender = (ctx) => {
     .attr("y", (s) => Math.min(lo(s), hi(s))).attr("height", (s) => Math.max(1.5, Math.abs(hi(s) - lo(s))));
   // axis-break marks on the totals
   col.filter((s) => broken && s.kind === "total").append("path").attr("d", `M-2,${base - 10} l${x.bandwidth() / 4},-5 l${x.bandwidth() / 4},5 l${x.bandwidth() / 4},-5 l${x.bandwidth() / 4 + 2},5`)
-    .style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 3);
+    .style("fill", "none").style("stroke", edge).attr("stroke-width", 3);
   const val = col.append("text").attr("class", "v").attr("x", x.bandwidth() / 2).attr("y", (s) => Math.min(lo(s), hi(s)) - 6).attr("text-anchor", "middle")
     .style("font-size", "11px").style("font-weight", (s) => (s.kind === "total" ? 700 : 500)).text((s) => (s.kind === "total" ? bn(s.to) : mn(s.to - s.from)));
   const lab = col.append("text").attr("class", "lab").attr("x", x.bandwidth() / 2).attr("y", base + 16).attr("text-anchor", "middle").style("font-size", "11px").style("font-weight", (s) => (s.kind === "total" ? 700 : 400));
@@ -98,7 +98,7 @@ function phone(ctx: Parameters<ChartRender>[0], steps: Step[], info: (s: Step) =
   row.append("text").attr("class", "lab").attr("x", L).attr("y", by - 5).style("font-size", "12px").style("font-weight", (s) => (s.kind === "total" ? 700 : 400)).text((s) => s.row?.region ?? s.name.join(" "));
   const bar = row.append("rect").attr("y", by).attr("height", bh).attr("rx", 2).style("fill", fill).style("opacity", (s) => (s.kind === "total" ? 0.85 : 1)).attr("x", a).attr("width", (s) => Math.max(1.5, b(s) - a(s)));
   // the axis starts above zero: a zig-zag on the totals says so
-  row.filter((s) => broken && s.kind === "total").append("path").attr("d", `M${L + 8},${by - 1} l-4,${bh / 4} l4,${bh / 4} l-4,${bh / 4} l4,${bh / 4 + 1}`).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 3);
+  row.filter((s) => broken && s.kind === "total").append("path").attr("d", `M${L + 8},${by - 1} l-4,${bh / 4} l4,${bh / 4} l-4,${bh / 4} l4,${bh / 4 + 1}`).style("fill", "none").style("stroke", edge).attr("stroke-width", 3);
   const val = row.append("text").attr("class", "v").attr("x", (s) => b(s) + 5).attr("y", by + bh / 2 + 4).style("font-size", "12px").style("font-weight", (s) => (s.kind === "total" ? 700 : 500)).text((s) => (s.kind === "total" ? bn(s.to) : mn(s.to - s.from)));
   bind(ctx, row, info, (s) => steps.indexOf(s));
   row.on("pointerenter.f", function () { row.style("opacity", 0.35); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));

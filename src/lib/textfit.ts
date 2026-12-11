@@ -13,8 +13,15 @@ const MIN = 11, NARROW = "(max-width: 640px)", GROW = 3, TINY = 0.15;
 
 /** One pass; true when some text was mid-entry and needs another look. */
 function pass(el: HTMLElement): boolean {
-  const narrow = typeof matchMedia !== "undefined" && matchMedia(NARROW).matches;
+  // narrow: a narrow screen, or a narrow card on a wide one (home grids, side-by-side cards; Neha, 11 Dec: "text is not
+  // showing up at all" in archipelago at ~370 px wide on a laptop)
+  const phone = typeof matchMedia !== "undefined" && matchMedia(NARROW).matches, cw = el.getBoundingClientRect().width;
+  const narrow = phone || (cw > 0 && cw <= 560);
+  // a narrow card on a wide screen: a gentler floor (9.5 px, at most 1.6×), since these layouts weren't made for phone-sized
+  // text and a full 11 px made labels collide (latitude strip's caption, radial tree, world tile grid; 11 Dec sweep)
+  const min = phone ? MIN : 9.5, grow = phone ? GROW : 1.6;
   if (el.closest("[data-look]")) return false;
+  if (typeof window !== "undefined" && (window as any).__crNoFit) return false; // QA: compare with and without
   let again = false;
   for (const t of el.querySelectorAll<SVGTextElement>("svg text")) {
     const d = t.dataset as DOMStringMap & { crTf?: string; crTfOwn?: string; crTfSet?: string };
@@ -25,7 +32,7 @@ function pass(el: HTMLElement): boolean {
     const k = Math.hypot(m.a, m.b); if (!(k > 0)) continue;
     if (k < TINY) { again = true; continue; }
     if (d.crTf == null) { d.crTfOwn = t.style.fontSize; d.crTf = String(parseFloat(getComputedStyle(t).fontSize) || MIN); }
-    const own = +d.crTf, want = own * k < MIN ? Math.min(MIN / k, own * GROW) : own, v = `${+want.toFixed(2)}px`;
+    const own = +d.crTf, want = own * k < min ? Math.min(min / k, own * grow) : own, v = `${+want.toFixed(2)}px`;
     if (t.style.fontSize !== v) t.style.fontSize = v;
     d.crTfSet = t.style.fontSize;
   }

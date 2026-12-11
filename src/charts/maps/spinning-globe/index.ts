@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-110m.json";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, hint, fillRow } from "../../../lib/kit";
+import { bind, dur, num, hint, fillRow , edge } from "../../../lib/kit";
 
 type Row = { id: string; name: string; v: number };
 // below zero in ink 1; above zero in shades of ink 3, banded by nice breaks up to the data's 95th percentile (0.5° steps for the example)
@@ -38,7 +38,7 @@ const render: ChartRender = (ctx) => {
   const bin = (x: number) => d3.bisectRight(cuts, x), fill = (f: any) => (by.has(f.id) ? tint(ctx, bin(by.get(f.id)!.v), neg, K) : "var(--hl)");
   const sea = g.append("circle").attr("cx", GX).attr("cy", GY).attr("r", R).style("fill", "var(--hl)").style("stroke", "var(--line)");
   const grat = g.append("path").datum(d3.geoGraticule10()).style("fill", "none").style("stroke", "var(--grid)").attr("stroke-width", 0.6);
-  const c = g.append("g").selectAll("path").data(land).join("path").style("fill", fill).style("stroke", "var(--surface)").attr("stroke-width", 0.5);
+  const c = g.append("g").selectAll("path").data(land).join("path").style("fill", fill).style("stroke", edge).attr("stroke-width", 0.5);
   const draw = () => { grat.attr("d", path as any); c.attr("d", path as any); };
   draw();
   const info = (f: any) => { const r = by.get(f.id); return r ? { label: r.name, value: `${sg(r.v)}${f(r.v)}`, note: hint<string>(ctx, "note") ?? "" } : { label: f.properties.name, value: "no data", note: "" }; };

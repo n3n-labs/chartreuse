@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint , edge } from "../../../lib/kit";
 
 type Dec = { decade: number | string; births: number; deaths: number; projectedYears?: number };
 type Data = { unit?: string; lastEstimate?: number; decades: Dec[] };
@@ -36,13 +36,13 @@ const render: ChartRender = (ctx) => {
   // net change: the line that crosses zero
   const net = d3.line<Dec>().x((d) => x(d.decade)! + x.bandwidth() / 2).y((d) => mid - y(Math.abs(d.births - d.deaths)) * Math.sign(d.births - d.deaths)).curve(d3.curveMonotoneX);
   const netPath = g.append("path").datum(Ds).attr("d", net).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 2).attr("stroke-dasharray", "1 4").attr("stroke-linecap", "round");
-  const netDot = col.append("circle").attr("cx", (d) => x(d.decade)! + x.bandwidth() / 2).attr("cy", (d) => mid - y(Math.abs(d.births - d.deaths)) * Math.sign(d.births - d.deaths)).attr("r", 3.5).style("fill", "var(--fg)").style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  const netDot = col.append("circle").attr("cx", (d) => x(d.decade)! + x.bandwidth() / 2).attr("cy", (d) => mid - y(Math.abs(d.births - d.deaths)) * Math.sign(d.births - d.deaths)).attr("r", 3.5).style("fill", "var(--fg)").style("stroke", edge).attr("stroke-width", 1.5);
   // two notes: the peak and the crossing
   const peak = Ds.reduce((a, b) => (b.births - b.deaths > a.births - a.deaths ? b : a)), cross = Ds.find((d) => d.deaths > d.births);
   const note = (d: Dec, text: string, dy: number) => { const cx = x(d.decade)! + x.bandwidth() / 2, cy = mid - y(Math.abs(d.births - d.deaths)) * Math.sign(d.births - d.deaths);
     const ty = dy < 0 ? 30 : cy + dy;
     g.append("line").attr("x1", cx).attr("x2", cx).attr("y1", dy < 0 ? cy - 6 : cy + 6).attr("y2", dy < 0 ? ty + 4 : ty - 12).style("stroke", "var(--fg-2)").style("opacity", 0.6);
-    g.append("text").attr("class", "lab").attr("x", cx).attr("y", ty).attr("text-anchor", "middle").style("font-size", "11px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 4).text(text); };
+    g.append("text").attr("class", "lab").attr("x", cx).attr("y", ty).attr("text-anchor", "middle").style("font-size", "11px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", edge).attr("stroke-width", 4).text(text); };
   note(peak, `+${bn(peak.births - peak.deaths)} in ${the}${lab(peak)}`, -72);
   if (cross) note(cross, `more ${outN} than ${inN}`, 64);
   g.append("text").attr("class", "lab").attr("x", Rr).attr("y", H - 26).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text("··· net change");

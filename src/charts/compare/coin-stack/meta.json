@@ -16,8 +16,8 @@
     { "name": "year", "type": "year", "description": "year" }
   ],
   "interactions": ["hover or tap a stack to read the amount and how many times Nigeria's it is"],
-  "motion": "Coins drop onto every stack at once, one by one with a small bounce, so the poorest stacks finish almost at once while Switzerland keeps climbing.",
-  "sound": "A clink for every other coin on the tallest stack; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motion": "Coins drop onto every stack at once, one by one with a small bounce, so the poorest stacks finish almost at once while Switzerland keeps climbing.", "motionDir": "up",
+  "sound": "A clink for every other coin on the tallest stack; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "94 times", "in": "title"}],
   "tags": ["money", "income", "inequality", "isotype", "unit chart", "economics"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",

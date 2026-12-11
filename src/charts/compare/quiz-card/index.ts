@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint , edge } from "../../../lib/kit";
 
 type F = { food: string; kgCO2e: number };
 
@@ -33,7 +33,7 @@ const render: ChartRender = (ctx) => {
   const tks = d3.range(Math.floor(Math.log10(lo)), Math.ceil(Math.log10(hi)) + 1).flatMap((e) => [1, 2, 5].map((m) => m * 10 ** e)).filter((v) => v >= lo && v <= hi);
   tks.forEach((v) => g.append("text").attr("class", "v").attr("x", x(v)).attr("y", SY + 22).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text(f.short(v)));
   g.append("text").attr("class", "lab").attr("x", 30).attr("y", SY + 40).style("font-size", "10px").style("fill", "var(--muted)").text(`${f.word ? f.word + ", " : ""}log scale; each dot is one of ${all.length}`);
-  const dots = g.append("g").selectAll("circle").data(all).join("circle").attr("cx", (f) => x(f.kgCO2e)).attr("cy", SY).attr("r", 5).style("fill", ctx.rest).style("stroke", "var(--surface)");
+  const dots = g.append("g").selectAll("circle").data(all).join("circle").attr("cx", (f) => x(f.kgCO2e)).attr("cy", SY).attr("r", 5).style("fill", ctx.rest).style("stroke", edge);
   bind(ctx, dots, (r) => ({ label: r.food, value: f(r.kgCO2e) }), (r) => all.indexOf(r) % 8);
   const tags = g.append("g").selectAll("text").data([0, 1]).join("text").attr("class", "lab").attr("text-anchor", "middle").style("font-size", "11px").style("font-weight", 700).style("fill", (i) => ctx.ink(i));
   const top = d3.max(all, (r) => r.kgCO2e) || 1, h = d3.scaleSqrt().domain([0, top]).range([0, CH]).clamp(true);

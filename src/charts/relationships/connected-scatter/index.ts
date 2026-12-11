@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint, fillH , edge } from "../../../lib/kit";
 
 type Row = { year: number; ppm: number; anomaly: number };
 
@@ -37,7 +37,7 @@ const render: ChartRender = (ctx) => {
   // decade labels, alternating sides of the path so they never sit on it
   const lab = d.filter((r) => r.year % 10 === 0 || r === d[0] || r === d[d.length - 1]);
   const yl = g.append("g").style("pointer-events", "none").selectAll("text").data(lab).join("text").attr("class", "v").attr("x", (r) => x(r.ppm) + (r === d[d.length - 1] ? -8 : 0)).attr("y", (r, i) => y(r.anomaly) + (r === d[d.length - 1] ? 20 : i % 2 ? 18 : -10))
-    .attr("text-anchor", (r) => (r === d[d.length - 1] ? "end" : "middle")).style("font-size", "11px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((r) => r.year);
+    .attr("text-anchor", (r) => (r === d[d.length - 1] ? "end" : "middle")).style("font-size", "11px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3).text((r) => r.year);
   // a cursor for Play
   const cur = g.append("circle").attr("r", 9).style("fill", "none").style("stroke", ctx.ink(1)).attr("stroke-width", 2).style("opacity", 0).style("pointer-events", "none");
   ctx.play(d.length, (i) => {

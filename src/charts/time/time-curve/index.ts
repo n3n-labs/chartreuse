@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillH } from "../../../lib/kit";
+import { bind, dur, num, fillH , edge } from "../../../lib/kit";
 
 type Data = { sources: string[]; years: { year: number; shares: number[] }[] };
 
@@ -34,7 +34,7 @@ const render: ChartRender = (ctx) => {
   const arrows = g.append("g").selectAll("path").data(pts.slice(1).filter((_p, i) => i % 3 === 1)).join("path")
     .attr("d", "M-5,-4 L3,0 L-5,4").attr("transform", (p) => { const a = pts[p.i - 1], ang = (Math.atan2(p.y - a.y, p.x - a.x) * 180) / Math.PI; return `translate(${(p.x + a.x) / 2},${(p.y + a.y) / 2}) rotate(${ang})`; }).style("fill", ctx.ink(0)).style("opacity", 0.8);
   const dots = g.selectAll("circle.y").data(pts).join("circle").attr("class", "y").attr("cx", (p) => p.x).attr("cy", (p) => p.y).attr("r", (p) => ([0, pts.length - 1].includes(p.i) ? 7 : 4.5))
-    .style("fill", ctx.ink(0)).style("fill-opacity", (p) => shade(p.i)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+    .style("fill", ctx.ink(0)).style("fill-opacity", (p) => shade(p.i)).style("stroke", edge).attr("stroke-width", 1.5);
   const top3 = (p: (typeof pts)[number]) => p.shares.map((v, j) => ({ v, n: sources[j] })).sort((a, b) => b.v - a.v).slice(0, 3).map((s) => `${s.n} ${f.short(s.v)}`).join(", ");
   bind(ctx, dots, (p) => ({ label: `${p.year}`, value: top3(p), note: p.i ? `moved ${f.short(d3.sum(p.shares, (v, j) => Math.abs(v - pts[p.i - 1].shares[j])) / 2)} of the mix since ${pts[p.i - 1].year}` : "the starting mix" }), (p) => p.i % 8);
   // a step back, found in the data: along the overall direction from the first mix to the last, the year that moved back the most

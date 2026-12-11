@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillRow } from "../../../lib/kit";
+import { bind, dur, num, fillRow , edge } from "../../../lib/kit";
 
 type Part = { animal: string; then: number; now: number };
 type Data = { thenYear: number; nowYear: number; parts: Part[] };
@@ -23,7 +23,7 @@ const render: ChartRender = (ctx) => {
   const root = g.append("g").attr("transform", `translate(${cx},${cy})`);
   let arcs = pie(parts);
   const slice = root.selectAll("path").data(arcs).join("path").attr("d", arc).attr("transform", shift)
-    .style("fill", (a) => (a.index === hi ? ctx.ink(0) : ctx.rest)).style("stroke", "var(--surface)").attr("stroke-width", 1.5)
+    .style("fill", (a) => (a.index === hi ? ctx.ink(0) : ctx.rest)).style("stroke", edge).attr("stroke-width", 1.5)
     .style("fill-opacity", (a) => (a.index === hi ? 1 : 1 - a.index * 0.13));
   const center = root.append("text").attr("class", "big").attr("text-anchor", "middle").attr("y", 8).style("font-size", "34px");
   const centerLab = root.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", 28);

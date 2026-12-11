@@ -19,5 +19,7 @@ test("a look's speed is automatic by default; Faster is 1, 1.5, 2 or 3", () => {
 test("the sound set is part of the look", () => {
   assert.equal(lookSoundSet(resolveLook({ tone: "bold" })), "bold");
   assert.equal(lookSoundSet(resolveLook({ theme: "ink" })), "quiet");
-  assert.equal(lookSoundSet(resolveLook({ tone: "bold", motion: { soundTheme: "soft" } })), "soft");
+  assert.equal(lookSoundSet(resolveLook({ tone: "bold", motion: { soundTheme: "quiet" } })), "quiet");
+  assert.equal(lookSoundSet(resolveLook({ tone: "bold", motion: { soundTheme: "soft" as never } })), "quiet"); // old looks
+  assert.equal(lookSoundSet(resolveLook({ tone: "soft" })), "quiet");
 });

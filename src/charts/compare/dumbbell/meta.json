@@ -15,8 +15,8 @@
     { "name": "y2023", "type": "number", "description": "the end value (the filled dot): life expectancy in 2023, years; its label is hints.to, else the year in this description, else \"end\"", "unit": "years", "format": "decimal" }
   ],
   "interactions": ["hover or tap a row to read both values and the gain"],
-  "motion": "The filled dot travels from the start to the end value when the chart comes into view, drawing the gain.",
-  "sound": "A soft pop on hover, pitched by row. Quiet while it draws and between steps; mute it from its card.",
+  "motion": "The filled dot travels from the start to the end value when the chart comes into view, drawing the gain.", "motionDir": "chord-a",
+  "sound": "A soft pop on hover, pitched by row. Quiet between steps; mute it from its card.",
   "hints": { "from": "1950", "to": "2023" },
   "tags": ["before and after", "change", "gap", "two values", "comparison"],
   "annotations": [{"kind": "highlight", "on": "the biggest gain's number"}, {"type": "underline", "words": "decades", "in": "title"}],

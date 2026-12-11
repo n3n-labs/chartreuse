@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-110m.json";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, domainFor, fillRow } from "../../../lib/kit";
+import { bind, dur, num, domainFor, fillRow , edge } from "../../../lib/kit";
 
 type Row = { id: string; name: string; v: (number | null)[] };
 type Data = { years: number[]; rows: Row[] };
@@ -47,7 +47,7 @@ const render: ChartRender = (ctx) => {
     .text((_y, i) => { const v = yearVals(i); return pct ? `${v.filter((x) => x > 50).length} of ${v.length} over half` : `median ${fv.short(d3.median(v) ?? 0)}`; });
   const maps = panels.append("g").attr("transform", `translate(0,${TOP})`);
   const cells = maps.selectAll("path").data((_y, i) => shapes.map((s: any) => ({ ...s, y: i }))).join("path").attr("d", (s: any) => s.d)
-    .style("fill", (s: any) => fill(s.f, s.y)).style("stroke", "var(--surface)").attr("stroke-width", 0.3);
+    .style("fill", (s: any) => fill(s.f, s.y)).style("stroke", edge).attr("stroke-width", 0.3);
   const info = (s: any) => { const r = by.get(s.f.id); return r ? { label: r.name, value: `${r.v[s.y] == null ? "–" : fv(r.v[s.y]!)} in ${D.years[s.y]}`, note: D.years.map((y, i) => `${y}: ${r.v[i] == null ? "–" : fv.short(r.v[i]!)}`).join(" · ") } : { label: s.f.properties.name, value: "no data", note: "" }; };
   bind(ctx, cells, info, (s: any) => s.y + 1);
   // hovering one country rings it in every map

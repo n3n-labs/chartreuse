@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-50m.json";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, fillRow, hint, num } from "../../../lib/kit";
+import { bind, dur, fillRow, hint, num , edge } from "../../../lib/kit";
 
 type Storm = { id: string; name: string; pts: [number, number, number, string][] }; // lon, lat, a value (the example: wind in knots), yyyymmdd
 const day = (s: string) => (/^\d{8}$/.test(String(s)) ? new Date(`${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : String(s ?? ""));
@@ -65,7 +65,7 @@ const render: ChartRender = (ctx) => {
     const box = (o: [number, number, string]) => [px + (o[2] === "end" ? o[0] - w : o[0]), py + o[1] - 10, px + (o[2] === "end" ? o[0] : o[0] + w), py + o[1] + 2];
     const ok = (o: [number, number, string]) => { const b = box(o); return b[0] >= 2 && b[2] <= W - 2 && b[1] >= 2 && b[3] <= H - 2 && !boxes.some((q) => hits(b, q)) && !rings.some(([rx, ry], j) => j !== i && hits(b, [rx - 6, ry - 6, rx + 6, ry + 6])); };
     const o = opts.find(ok) ?? opts[0]; boxes.push(box(o)); return [s, o] as const; }));
-  pk.append("text").attr("class", "lab").attr("x", (s) => spot.get(s)![0]).attr("y", (s) => spot.get(s)![1]).attr("text-anchor", (s) => spot.get(s)![2]).style("font-size", "11px").style("font-weight", 700).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3)
+  pk.append("text").attr("class", "lab").attr("x", (s) => spot.get(s)![0]).attr("y", (s) => spot.get(s)![1]).attr("text-anchor", (s) => spot.get(s)![2]).style("font-size", "11px").style("font-weight", 700).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3)
     .text(name);
   // key
   const keys = ([[`${CAT[top]} (${five.length})`, top], ...(top > 1 ? [[`${mid} (${storms.filter((s) => s.c >= 1 && s.c < top).length})`, 1]] : []), [`${CAT[0]} (${storms.filter((s) => !s.c).length})`, 0]] as [string, number][]);

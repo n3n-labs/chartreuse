@@ -18,8 +18,8 @@
     { "name": "total", "type": "number", "sign": "non-negative", "description": "sets the plant's height; optional, the sum of the parts when absent. Here: all medals", "unit": "medals", "format": "count" }
   ],
   "interactions": ["hover or tap a plant to read its medals"],
-  "motion": "Stems grow up out of the soil, leaves unfurl, then each nation's gold flowers pop open one by one; the plants sway gently in a breeze.",
-  "sound": "A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card.",
+  "motion": "Stems grow up out of the soil, leaves unfurl, then each nation's gold flowers pop open one by one; the plants sway gently in a breeze.", "motionDir": "up",
+  "sound": "A soft pop on hover, pitched by rank. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "United States", "text": "{label}: {value}"}, {"type": "underline", "words": "35 medals taller", "in": "title"}],
   "tags": ["garden", "plants", "flowers", "isotype", "counts", "olympics", "sport", "playful"],
   "mobile": "desktop", "mobileNote": "13 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, rollToEnd , edge } from "../../../lib/kit";
 
 type Row = { branch: string; sector: string; tonnes: number };
 type Data = { year: number; branches: Row[] };
@@ -44,7 +44,7 @@ const render: ChartRender = (ctx) => {
   const C = g.append("g").selectAll("g").data(ch).join("g");
   C.append("path").attr("d", (c) => c.d).style("fill", water).style("stroke", water).attr("stroke-width", 0.6);
   // the current: thin dashes drifting downstream
-  const cur = C.append("path").attr("d", (c) => c.mid).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", (c) => (c.t * k > 6 ? 1.1 : 0)).attr("stroke-dasharray", "3 11").style("opacity", 0.55).style("pointer-events", "none");
+  const cur = C.append("path").attr("d", (c) => c.mid).style("fill", "none").style("stroke", edge).attr("stroke-width", (c) => (c.t * k > 6 ? 1.1 : 0)).attr("stroke-dasharray", "3 11").style("opacity", 0.55).style("pointer-events", "none");
   // labels at the river mouths, and the source
   const lab = g.append("g").style("pointer-events", "none").selectAll("g").data(outs).join("g").attr("transform", (o) => `translate(${x4 + 36},${(o.y0 + o.y1) / 2 + 4})`);
   lab.append("text").attr("class", "lab").style("font-size", "11px").text((o) => SHORT[o.sector] || o.sector);
@@ -66,7 +66,7 @@ const render: ChartRender = (ctx) => {
     const id = `rd-${Math.round(Math.random() * 1e9)}`;
     const rect = g.append("clipPath").attr("id", id).append("rect").attr("x", 0).attr("y", 0).attr("height", H).attr("width", 0);
     C.attr("clip-path", `url(#${id})`); lab.style("opacity", 0);
-    rect.transition().duration(dur(ctx, 1600)).ease(d3.easeCubicInOut).attr("width", W).on("end", () => { C.attr("clip-path", null); ctx.sound.whoosh(); });
+    rect.transition().duration(dur(ctx, 1600)).ease(d3.easeCubicInOut).attr("width", W).tween("cr-roll", rollToEnd(ctx, dur(ctx, 1600))).on("end", () => { C.attr("clip-path", null); });
     lab.transition().delay((_o, i) => 1200 + i * 50).duration(300).style("opacity", 1);
     const t0 = performance.now(); const tick = (t: number) => { cur.attr("stroke-dashoffset", -((t - t0) / 90) % 14); raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick);
   });

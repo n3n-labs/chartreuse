@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { axisX, gridY, dur, num, hint, fillH, fillRow } from "../../../lib/kit";
+import { axisX, gridY, dur, num, hint, fillH, fillRow, edge as edgeOf } from "../../../lib/kit";
 
 type Row = { year: number; gw: number };
 
@@ -23,7 +23,7 @@ const render: ChartRender = (ctx) => {
   // hover: a reader that snaps to the nearest year
   const hov = g.append("g").style("pointer-events", "none").style("opacity", 0);
   hov.append("line").attr("y1", T).attr("y2", H - B).style("stroke", "var(--fg)").style("opacity", 0.3);
-  hov.append("circle").attr("r", 6).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 2);
+  hov.append("circle").attr("r", 6).style("fill", ctx.ink(0)).style("stroke", edgeOf).attr("stroke-width", 2);
   const ht = hov.append("text").attr("class", "v").style("font-size", "12px");
   let cur = -1;
   const show = (i: number, e?: Event) => {

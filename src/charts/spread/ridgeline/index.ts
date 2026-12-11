@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, domainFor, hint } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, hint , edge as edgeOf } from "../../../lib/kit";
 
 type Row = { year: number; month: number; anomaly: number } & Record<string, unknown>;
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -44,8 +44,8 @@ const render: ChartRender = (ctx) => {
   const line = (k: number) => (d: (typeof ds)[number]) => d3.line<[number, number]>().curve(d3.curveBasis).x((p) => x(p[0])).y((p) => base(d.i) - h(p[1]) * k)(d.dens)!;
   const col = d3.scaleLinear<number>().domain([0, ds.length - 1]).range([0.18, 0.95]);
   const G = g.selectAll("g.r").data(ds).join("g").attr("class", "r");
-  const fill = G.append("path").attr("d", area(1)).style("fill", (d) => (d.dec === lastDec ? ctx.ink(3) : ctx.ink(0))).style("fill-opacity", (d) => col(d.i)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
-  const edge = G.append("path").attr("d", line(1)).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 1.2).style("pointer-events", "none");
+  const fill = G.append("path").attr("d", area(1)).style("fill", (d) => (d.dec === lastDec ? ctx.ink(3) : ctx.ink(0))).style("fill-opacity", (d) => col(d.i)).style("stroke", edgeOf).attr("stroke-width", 1.5);
+  const edge = G.append("path").attr("d", line(1)).style("fill", "none").style("stroke", edgeOf).attr("stroke-width", 1.2).style("pointer-events", "none");
   G.append("text").attr("class", "v").attr("x", L - 8).attr("y", (d) => base(d.i) - 3).attr("text-anchor", "end").style("font-size", "10px").text((d) => gl(d.dec));
   const info = (d: (typeof ds)[number]) => ({ label: cycle || !isNum || !(bin > 1) || gb !== "year" ? gl(d.dec) : `The ${gl(d.dec)}`, value: `average ${sgn(d.mean)}`, note: `${d.n} ${d.n === 1 ? one : many}, from ${sg(d.min.anomaly)} to ${sgn(d.max.anomaly)}` });
   bind(ctx, fill, info, (d) => d.i);

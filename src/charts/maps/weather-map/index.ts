@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import land110 from "world-atlas/land-110m.json";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, fillRow } from "../../../lib/kit";
+import { bind, dur, num, fillRow , edge } from "../../../lib/kit";
 
 type Row = { country: string; iso3: string; score: number; lon: number; lat: number };
 type Data = { year: number; countries: Row[] };
@@ -56,7 +56,7 @@ const render: ChartRender = (ctx) => {
   const isoLab = wx.append("g").style("pointer-events", "none").selectAll("text").data(narrow ? [] : iso.filter((c) => major(c.value) && c.coordinates.length)).join("text")
     .each(function (c) { let best: number[] | null = null; for (const poly of c.coordinates) for (const ring of poly) for (const p of ring) if (p[0] > 8 && p[0] < gw - 8 && p[1] > 6 && p[1] < gh - 6 && near[Math.floor(p[1]) * gw + Math.floor(p[0])] < 40 && (!best || p[1] > best[1])) best = p;
       if (best) d3.select(this).attr("x", best[0] * S).attr("y", best[1] * S + 3); else d3.select(this).remove(); })
-    .attr("text-anchor", "middle").style("font-size", "9px").style("font-family", "var(--f-mono)").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3px").text((c) => f.short(c.value));
+    .attr("text-anchor", "middle").style("font-size", "9px").style("font-family", "var(--f-mono)").style("paint-order", "stroke").style("stroke", edge).style("stroke-width", "3px").text((c) => f.short(c.value));
   // highs and lows: the countries that top (or bottom) everything within ~900 km of map
   const R = 90 * W / 600;
   const peaks = (sign: 1 | -1) => pts.filter((p) => sign * (p.score - mid) > step && pts.every((q) => q === p || Math.hypot(q.x - p.x, q.y - p.y) > R || sign * (p.score - q.score) >= 0)).sort((a, b) => sign * (b.score - a.score)).slice(0, 5);
@@ -65,7 +65,7 @@ const render: ChartRender = (ctx) => {
   const M = g.append("g").selectAll("g").data(marks).join("g").attr("transform", (m) => `translate(${m.x},${m.y})`);
   M.append("circle").attr("r", narrow ? 10 : 12).style("fill", "var(--surface)").style("stroke", (m) => (m.kind === "H" ? ctx.ink(0) : ctx.ink(1))).attr("stroke-width", 2);
   M.append("text").attr("class", "big").attr("text-anchor", "middle").attr("y", narrow ? 5 : 5.5).style("font-size", narrow ? "13px" : "15px").style("fill", (m) => (m.kind === "H" ? ctx.ink(0) : ctx.ink(1))).text((m) => m.kind);
-  if (!narrow) M.append("text").attr("class", "lab").attr("y", (m) => (m.kind === "H" ? -17 : 25)).attr("text-anchor", "middle").style("font-size", "10px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3px").text((m) => `${m.country} ${f.short(m.score)}`);
+  if (!narrow) M.append("text").attr("class", "lab").attr("y", (m) => (m.kind === "H" ? -17 : 25)).attr("text-anchor", "middle").style("font-size", "10px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", "3px").text((m) => `${m.country} ${f.short(m.score)}`);
   // key
   const k = g.append("g").attr("transform", `translate(${narrow ? 2 : 12},${H + 24})`), ks = narrow ? "12px" : "10.5px";
   k.append("text").attr("class", "big").style("fill", ctx.ink(0)).style("font-size", "13px").text("H");

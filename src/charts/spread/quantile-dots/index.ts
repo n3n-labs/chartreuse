@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, domainFor, fillH } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, fillH , edge } from "../../../lib/kit";
 
 type Data = { from: string; to: string; quakes: number; gapsHours: number[] };
 
@@ -26,7 +26,7 @@ const render: ChartRender = (ctx) => {
   const tt = thr.append("text").attr("class", "big").attr("y", narrow ? 48 : 52).style("font-size", "22px");
   const ts = thr.append("text").attr("class", "lab").attr("y", narrow ? 70 : 68).style("font-size", "11px");
   const dot = g.append("g").selectAll("circle").data(dots).join("circle").attr("cx", (d) => d.cx).attr("cy", (d) => d.cy).attr("r", r - 1)
-    .style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+    .style("fill", ctx.ink(0)).style("stroke", edge).attr("stroke-width", 1.5);
   let last = -1;
   const setT = (v: number) => {
     const k = q.filter((d) => d.v <= v).length, X = x(v), right = X > W - 190;

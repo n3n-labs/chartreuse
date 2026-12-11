@@ -17,8 +17,8 @@
     { "name": "count", "type": "number", "description": "how many countries a folded tile holds", "unit": "countries", "format": "count", "fixed": true }
   ],
   "interactions": ["hover or tap a tile to read its emissions and share", "hover or tap a continent in the key to light its tiles"],
-  "motion": "Tiles grow out from their corners, biggest first, so the giants land before the long tail.",
-  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "motion": "Tiles grow out from their corners, biggest first, so the giants land before the long tail.", "motionDir": "chord-a",
+  "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "almost a third", "in": "title"}],
   "tags": ["part to whole", "treemap", "area", "carbon", "co2", "climate", "emissions", "countries"],
   "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",

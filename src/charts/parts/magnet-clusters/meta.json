@@ -20,7 +20,7 @@
   "interactive": ["regroup"],
   "interactions": ["switch between dot size by people and one dot per country", "hover or tap a dot to read the country", "hover a group's label for its totals"],
   "motion": "Dots start scattered like iron filings, then a force simulation pulls each to its magnet; switching the sizing makes the clusters swell or shrink and repack.",
-  "sound": "A whoosh as the magnets switch on; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A whoosh as the magnets switch on; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "three in four", "in": "title"}],
   "tags": ["force", "clusters", "groups", "beeswarm", "income", "population", "economics"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

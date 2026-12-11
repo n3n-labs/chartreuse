@@ -15,8 +15,8 @@
     { "name": "women", "type": "number", "description": "share of members of parliament (lower or single house) who are women, %", "unit": "%", "format": "percent" }
   ],
   "interactions": ["hover or tap a diver or boat to read the share and the gap to parity"],
-  "motion": "The divers sink from the surface to their depths one after another; the surface rolls gently.",
-  "sound": "A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card.",
+  "motion": "The divers sink from the surface to their depths one after another; the surface rolls gently.", "motionDir": "up",
+  "sound": "A soft pop on hover, pitched by rank. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "gender parity", "in": "title"}],
   "tags": ["depth", "target", "gap", "shortfall", "below target", "parity", "politics", "gender", "playful"],
   "hints": { "surface": 50, "surfaceLabel": "Parity" },

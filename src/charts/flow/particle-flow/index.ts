@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint , edge } from "../../../lib/kit";
 
 type Route = { id: string; label: string; share: number; path: string[]; absorbedIn: string | null };
 type Data = { unit: string; incomingWm2: number; routes: Route[] };
@@ -43,7 +43,7 @@ const render: ChartRender = (ctx) => {
     .style("fill", "none").style("stroke", (r) => ctx.ink(r.absorbedIn ? HEAT : SUN)).attr("stroke-width", 10).style("stroke-opacity", 0.08).attr("stroke-linecap", "round").attr("stroke-linejoin", "round");
   // where a particle is at time t (0..1) along its polyline, with even time per leg
   const at = (p: P, t: number): [number, number, number] => { const n = p.pts.length - 1, f = t * n, k = Math.min(n - 1, Math.floor(f)), u = d3.easeSinInOut(f - k), a = p.pts[k], b = p.pts[k + 1]; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, k]; };
-  const dot = g.append("g").selectAll("circle").data(ps).join("circle").attr("r", 3.2).style("stroke", "var(--surface)").attr("stroke-width", 0.8);
+  const dot = g.append("g").selectAll("circle").data(ps).join("circle").attr("r", 3.2).style("stroke", edge).attr("stroke-width", 0.8);
   const place = (t: number) => dot.each(function (p) { const [x, y, k] = at(p, (t + p.phase) % 1); p.x = x; p.y = y; d3.select(this).attr("cx", x).attr("cy", y).style("fill", ctx.ink(k >= p.heatFrom ? HEAT : SUN)); });
   place(0.37);
 

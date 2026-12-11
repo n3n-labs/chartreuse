@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint, fillH } from "../../../lib/kit";
+import { bind, dur, num, hint, fillH , edge } from "../../../lib/kit";
 
 type Row = { year: number; users: number };
 
@@ -35,7 +35,7 @@ const render: ChartRender = (ctx) => {
   const area = g.append("path").datum(d).attr("d", d3.area<Row>().x((r) => x(r.year)).y0(H - B).y1((r) => y(r.users)).curve(d3.curveMonotoneX)).style("fill", "var(--fg)").style("opacity", 0.05);
   const line = g.append("path").datum(d).attr("d", d3.line<Row>().x((r) => x(r.year)).y((r) => y(r.users)).curve(d3.curveMonotoneX)).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 2.2).attr("stroke-linecap", "round");
   const marks = d.filter((r) => (r.year - first.year) % 5 === 0 || r === last);
-  const dots = g.append("g").selectAll("circle").data(marks).join("circle").attr("cx", (r) => x(r.year)).attr("cy", (r) => y(r.users)).attr("r", 4.5).style("fill", "var(--fg)").style("stroke", "var(--surface)").attr("stroke-width", 2);
+  const dots = g.append("g").selectAll("circle").data(marks).join("circle").attr("cx", (r) => x(r.year)).attr("cy", (r) => y(r.users)).attr("r", 4.5).style("fill", "var(--fg)").style("stroke", edge).attr("stroke-width", 2);
   [first, last].forEach((r, i) => g.append("text").attr("class", "v").attr("x", x(r.year)).attr("y", H - 12).attr("text-anchor", i ? "end" : "start").style("font-size", "11px").style("fill", "var(--muted)").text(r.year));
   g.append("text").attr("class", "lab").attr("x", x(first.year) + 4).attr("y", y(first.users) + 22).style("font-size", "11px").text(`${f.short(first.users)} in ${first.year}`);
   const cur = g.append("circle").attr("r", 6).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 2).style("opacity", 0);

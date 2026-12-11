@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, hint, fillH , edge } from "../../../lib/kit";
 
 type Row = { year: number; country: string; years: number };
 type Data = { years: number[]; rows: Row[] };
@@ -29,7 +29,7 @@ const render: ChartRender = (ctx) => {
   const mk = g.append("g").style("cursor", "ew-resize");
   mk.append("line").attr("y1", narrow ? 70 : 22).attr("y2", H - B).style("stroke", "var(--fg)").attr("stroke-width", 1.5);
   mk.append("rect").attr("x", -9).attr("y", H - B - 9).attr("width", 18).attr("height", 18).attr("rx", 9).style("fill", "var(--fg)");
-  mk.append("path").attr("d", "M-4,-3 L-7,0 L-4,3 M4,-3 L7,0 L4,3").attr("transform", `translate(0,${H - B})`).style("stroke", "var(--surface)").style("fill", "none").attr("stroke-width", 1.5);
+  mk.append("path").attr("d", "M-4,-3 L-7,0 L-4,3 M4,-3 L7,0 L4,3").attr("transform", `translate(0,${H - B})`).style("stroke", edge).style("fill", "none").attr("stroke-width", 1.5);
   const mv = mk.append("text").attr("class", "big").attr("y", narrow ? 66 : 16).attr("text-anchor", "middle").style("font-size", "16px");
   const shares = g.append("g");
   const sh = shares.selectAll("text").data(S).join("text").attr("class", "lab").style("font-size", "11px").style("fill", (s) => ink(s.i)).style("font-weight", 600);

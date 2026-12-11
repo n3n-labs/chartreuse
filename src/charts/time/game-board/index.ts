@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint, fillRow } from "../../../lib/kit";
+import { bind, dur, num, hint, fillRow , edge } from "../../../lib/kit";
 
 type Row = { year: number; seconds: number; reason: string };
 
@@ -46,13 +46,13 @@ const render: ChartRender = (ctx) => {
   const jx = (m: (typeof moves)[number]) => (shift(at(m.from), m)[0] + shift(at(m.seconds), m)[0]) / 2 + 8, jy = (m: (typeof moves)[number]) => (shift(at(m.from), m)[1] + shift(at(m.seconds), m)[1]) / 2;
   const jPlaced: [number, number][] = [], jShow = (m: (typeof moves)[number]) => { if (!narrow) return true; const p: [number, number] = [jx(m), jy(m)]; if (p[0] > W - 34 || jPlaced.some((q) => Math.abs(q[0] - p[0]) < 36 && Math.abs(q[1] - p[1]) < 15)) return false; jPlaced.push(p); return true; };
   J.filter(jShow).append("text").attr("x", (m) => (shift(at(m.from), m)[0] + shift(at(m.seconds), m)[0]) / 2 + 8).attr("y", (m) => (shift(at(m.from), m)[1] + shift(at(m.seconds), m)[1]) / 2).style("font-size", "10px").style("font-family", "var(--f-mono)").style("font-weight", 600)
-    .style("fill", (m) => (m.up ? ctx.ink(0) : ctx.ink(1))).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3px").text((m) => m.year);
+    .style("fill", (m) => (m.up ? ctx.ink(0) : ctx.ink(1))).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", "3px").text((m) => m.year);
   // the token: today's setting
   const last = d[d.length - 1];
   const token = g.append("g").attr("transform", `translate(${at(last.seconds)})`).style("pointer-events", "none");
   token.append("ellipse").attr("rx", 11).attr("ry", 4).attr("cy", 12).style("fill", "var(--fg)").style("opacity", 0.2);
-  token.append("path").attr("d", "M-9,12 Q-8,0 -4,-3 A7,7 0 1 1 4,-3 Q8,0 9,12Z").style("fill", "var(--fg)").style("stroke", "var(--surface)").attr("stroke-width", 1.5);
-  const tlab = token.append("text").attr("class", "v").attr("y", -16).attr("text-anchor", "middle").style("font-size", "11px").style("font-weight", 700).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3px").text(last.year);
+  token.append("path").attr("d", "M-9,12 Q-8,0 -4,-3 A7,7 0 1 1 4,-3 Q8,0 9,12Z").style("fill", "var(--fg)").style("stroke", edge).attr("stroke-width", 1.5);
+  const tlab = token.append("text").attr("class", "v").attr("y", -16).attr("text-anchor", "middle").style("font-size", "11px").style("font-weight", 700).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", "3px").text(last.year);
   // key
   const k = g.append("g").attr("transform", `translate(${bx},${H - (narrow ? 40 : 30)})`);
   k.append("path").attr("d", ladder([0, 0], [34, 0])).style("stroke", ctx.ink(0)).attr("stroke-width", 2);

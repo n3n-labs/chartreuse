@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, gridY, dur, num, domainFor, hint } from "../../../lib/kit";
+import { bind, axisX, gridY, dur, num, domainFor, hint , edge } from "../../../lib/kit";
 
 type Data = { years: number[]; series: { name: string; values: (number | null)[] }[] };
 
@@ -46,7 +46,7 @@ const render: ChartRender = (ctx) => {
   // crosshair: a line, a dot per series and a readout card
   const ch = g.append("g").style("pointer-events", "none").style("opacity", 0);
   ch.append("line").attr("y1", T).attr("y2", H - B).style("stroke", "var(--fg)").style("opacity", 0.35);
-  const dots = ch.selectAll("circle").data(series).join("circle").attr("r", 4.5).style("fill", (_s, i) => ctx.ink(i)).style("stroke", "var(--surface)").attr("stroke-width", 2);
+  const dots = ch.selectAll("circle").data(series).join("circle").attr("r", 4.5).style("fill", (_s, i) => ctx.ink(i)).style("stroke", edge).attr("stroke-width", 2);
   const card = ch.append("g");
   const cardBg = card.append("rect").attr("rx", 8).style("fill", "var(--surface)").style("stroke", "var(--line)");
   const cardYear = card.append("text").attr("class", "v").attr("x", 10).attr("y", 18).style("font-size", "12px").style("font-weight", 700);

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, gridY, dur, num, fillH } from "../../../lib/kit";
+import { bind, gridY, dur, num, fillH , edge } from "../../../lib/kit";
 
 type Data = { dice: number; throws: number; counts: { fives: number; throws: number }[] };
 
@@ -41,7 +41,7 @@ const render: ChartRender = (ctx) => {
   // Weldon's bars, fair-dice marks, your marks
   const bars = g.append("g").selectAll("rect").data(d3.range(K + 1)).join("rect").attr("x", (k) => x(k)!).attr("width", x.bandwidth()).attr("y", (k) => y(obs[k])).attr("height", (k) => base - y(obs[k])).attr("rx", 3).style("fill", ctx.ink(0));
   const fairM = g.append("g").selectAll("line").data(d3.range(K + 1)).join("line").attr("x1", (k) => x(k)! - 4).attr("x2", (k) => x(k)! + x.bandwidth() + 4).attr("y1", (k) => y(fair[k])).attr("y2", (k) => y(fair[k])).style("stroke", "var(--fg)").attr("stroke-width", 2.4).attr("stroke-linecap", "round");
-  const mineM = g.append("g").selectAll("circle").data(d3.range(K + 1)).join("circle").attr("cx", (k) => x(k)! + x.bandwidth() / 2).attr("r", 5).style("fill", ctx.ink(1)).style("stroke", "var(--surface)").attr("stroke-width", 1.5).style("opacity", 0);
+  const mineM = g.append("g").selectAll("circle").data(d3.range(K + 1)).join("circle").attr("cx", (k) => x(k)! + x.bandwidth() / 2).attr("r", 5).style("fill", ctx.ink(1)).style("stroke", edge).attr("stroke-width", 1.5).style("opacity", 0);
   const key = g.append("g").attr("transform", `translate(${narrow ? 4 : W - 250},${top - 16})`);
   key.append("rect").attr("width", 12).attr("height", 10).attr("y", -9).attr("rx", 2).style("fill", ctx.ink(0)); key.append("text").attr("class", "lab").attr("x", 16).style("font-size", "11px").text("Weldon, 1894");
   key.append("line").attr("x1", 96).attr("x2", 112).attr("y1", -4).attr("y2", -4).style("stroke", "var(--fg)").attr("stroke-width", 2.4); key.append("text").attr("class", "lab").attr("x", 116).style("font-size", "11px").text("fair dice");
@@ -68,7 +68,7 @@ const render: ChartRender = (ctx) => {
     label = ctx.note.callout([`${lab(k)} of ${n} showed a 5 or 6`, `fair dice: ${pct} of throws${inN > 1 ? `, about 1 in ${d3.format(",")(inN)}` : ""}`],
       [right ? W - 6 : L + 4, top + 18], { anchor: right ? "end" : "start", ink: 1, to: [cx, ty], size: narrow ? 12 : 13 });
     // a halo in the card's colour keeps the label clear of the gridlines behind it
-    label.g.selectAll("text").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 4).style("stroke-linejoin", "round"); };
+    label.g.selectAll("text").style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 4).style("stroke-linejoin", "round"); };
   const clear = () => { label?.remove(); label = null; bars.interrupt().style("opacity", 1); };
   const one = () => { timer?.stop(); clear(); let last = -1; const T = dur(ctx, 760);
     // each die hops on its own arc and turns a whole number of quarter turns, so it lands square; faces flip silently on the way

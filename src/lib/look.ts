@@ -52,9 +52,12 @@ export const TONES = ["soft", "bold"] as const;
 export const MODES = ["dark", "light"] as const;
 export const PAPERS = ["warm", "cream", "frost", "steel", "own"] as const;
 export const PATTERNS = ["none", "page-dots", "card-dots", "graph"] as const;
-export const SOUND_THEMES = ["auto", "soft", "bold", "quiet"] as const;
+export const SOUND_THEMES = ["auto", "quiet", "bold"] as const; // no soft set since 11 Dec: an old "soft" reads as quiet
 // how loud the sound is (ambient: about -30 LUFS in a video, under a voice-over; soft -24; normal -18), and a volume on top
 export const SOUND_LEVELS = ["ambient", "soft", "normal"] as const;
+/** the chart's motion sound, chosen in the Studio (Neha, 11 Dec): auto is the chart's own (by how it moves) */
+export const MOTION_SOUNDS = ["auto", "roll", "chord-a", "chord-b", "chord-c", "up", "scatter", "end", "none"] as const;
+export type MotionSoundPick = (typeof MOTION_SOUNDS)[number];
 export type SoundLevel = (typeof SOUND_LEVELS)[number];
 export const WEIGHTS = [300, 400, 500, 600, 700, 800, 900] as const;
 
@@ -123,7 +126,7 @@ export type Look = {
     detail: boolean;           // the detail strip under a chart on a web page (videos never show it)
     watermark: boolean;        // Studio preview of the "Made with Chartreuse" mark (renders carry it unless this is off or --no-mark)
   };
-  motion: { speed: number | null; faster: Faster; sound: boolean; soundTheme: SoundTheme; soundLevel: SoundLevel; soundVolume: number };
+  motion: { speed: number | null; faster: Faster; sound: boolean; soundTheme: SoundTheme; soundLevel: SoundLevel; soundVolume: number; motionSound?: MotionSoundPick };
   annotations: boolean;        // underline, highlighter, badge, arrows, notes (the eyebrow has its own switch)
   physics: Physics;            // physics charts only (meta.physics lists the keys a chart reads); see PHYSICS below
   feel: Feel;                  // how marks move and react, on every chart; see FEEL below
@@ -134,7 +137,7 @@ export const DEFAULT_LOOK: Look = {
   v: 1, theme: "iroshizuku", tone: "soft", paper: "warm", pattern: "none", mode: "dark",
   text: { title: null, subtitle: null, labels: 1, values: 1, big: 1, weights: { title: null, labels: null, values: null }, fonts: { display: "", body: "", hand: "" }, eyebrowSpacing: null },
   frame: { size: "1080x1920", padding: null, radius: 0, title: true, howToRead: true, eyebrow: true, citation: true, legend: true, detail: true, watermark: true },
-  motion: { speed: null, faster: 1, sound: false, soundTheme: "auto", soundLevel: "ambient", soundVolume: 1 },
+  motion: { speed: null, faster: 1, sound: false, soundTheme: "auto", soundLevel: "ambient", soundVolume: 1, motionSound: "auto" },
   annotations: true,
   physics: { gravity: 1, restitution: null, friction: null, drag: null, size: 1, count: 1, seed: null },
   feel: { preset: "calm", springiness: 0, hover: true },
@@ -164,7 +167,7 @@ const SCHEMA: Record<string, unknown> = {
     eyebrowSpacing: R.num(0, 0.6, true),
   },
   frame: { size: { t: "size" }, padding: R.num(0, 400, true), radius: R.num(0, 200), title: R.bool, howToRead: R.bool, eyebrow: R.bool, citation: R.bool, legend: R.bool, detail: R.bool, watermark: R.bool },
-  motion: { speed: R.num(0.25, 3, true), faster: R.enum(FASTERS), sound: R.bool, soundTheme: R.enum(SOUND_THEMES), soundLevel: R.enum(SOUND_LEVELS), soundVolume: R.num(0, 1) },
+  motion: { speed: R.num(0.25, 3, true), faster: R.enum(FASTERS), sound: R.bool, soundTheme: R.enum(SOUND_THEMES), soundLevel: R.enum(SOUND_LEVELS), soundVolume: R.num(0, 1), motionSound: R.enum(MOTION_SOUNDS) },
   annotations: R.bool,
   physics: { gravity: R.num(0.2, 3), restitution: R.num(0, 1, true), friction: R.num(0, 1, true), drag: R.num(0, 1, true), size: R.num(0.5, 2), count: R.num(0.25, 2), seed: R.num(0, 2147483647, true, true), spin: { t: "gone" }, trails: { t: "gone" } }, // spin, trails: retired (Toy box), read and dropped
   feel: { preset: R.enum(["calm", "lively"]), springiness: R.num(0, 1), hover: R.bool, wobble: { t: "gone" }, squash: { t: "gone" } }, // wobble, squash: retired
@@ -213,6 +216,8 @@ export function validateLook(input: unknown): { look: Look; errors: string[] } {
   const toy = (input as { feel?: { preset?: unknown } } | null)?.feel?.preset === "toybox"; // the retired Toy box loads as Lively
   if (toy) { const i = input as { feel: Record<string, unknown>; physics?: Record<string, unknown> }; input = { ...i, feel: { preset: "lively", ...(typeof i.feel.hover === "boolean" ? { hover: i.feel.hover } : {}) } };
     if (i.physics) { const { restitution: _r, friction: _f, drag: _d, ...ph } = i.physics; (input as Record<string, unknown>).physics = ph; } }
+  const mo = (input as { motion?: Record<string, unknown> } | null)?.motion; // the retired soft sound set loads as quiet (11 Dec)
+  if (mo && mo.soundTheme === "soft") input = { ...(input as object), motion: { ...mo, soundTheme: "quiet" } };
   walk(SCHEMA, input, look as unknown as Record<string, unknown>, "", errors);
   // a look that names another theme but no paper keeps that theme's own background (the warm default is Iroshizuku's)
   const given = input && typeof input === "object" ? (input as Record<string, unknown>) : {};
@@ -409,8 +414,8 @@ export function scaleText(root: Element, t: Look["text"]) {
 
 /** The sound set is part of the look: the one picked, else the look's own tone (the ink theme: quiet). A chart's own
  *  default (meta.soundSet) never overrides a look, so one look sounds the same on every chart (2026-12-03). */
-export const lookSoundSet = (look: Look): "soft" | "bold" | "quiet" =>
-  look.motion.soundTheme !== "auto" ? look.motion.soundTheme : look.theme === "ink" ? "quiet" : look.tone;
+export const lookSoundSet = (look: Look): "bold" | "quiet" =>
+  look.motion.soundTheme === "bold" ? "bold" : look.motion.soundTheme !== "auto" ? "quiet" : look.theme === "ink" ? "quiet" : look.tone === "bold" ? "bold" : "quiet";
 
 let uid = 0;
 export type LookHandle = { update: (look: Look | object) => void; scan: () => void; stop: () => void; look: () => Look };
@@ -425,6 +430,7 @@ export function applyLook(frame: HTMLElement, input: Look | object, opts: ApplyO
   const put = () => {
     style.textContent = lookCss(look, sel, opts);
     root.style.setProperty("--sound-theme", lookSoundSet(look));
+    frame.dataset.motionSound = look.motion.motionSound ?? "auto"; // read by ctx.ts when the entry's motion sound plays
     loadLookFonts(look);
     scaleText(frame, look.text);
   };

@@ -22,7 +22,7 @@ export function ThemeStudio({ theme, tone, onTheme, onTone }: { theme: string; t
   // leaving this page, puts the chosen theme back
   useEffect(() => { if (!mine || !built) return; const t = setTimeout(() => applyCss(built.css), 120); return () => clearTimeout(t); }, [mine, built]);
   useEffect(() => () => { applyCss(presetCss(getLook().preset)); }, []);
-  const pick = (p: string) => { if (mine) { setMine(false); applyCss(presetCss(getLook().preset)); } onTheme(p); sound.chime(); };
+  const pick = (p: string) => { if (mine) { setMine(false); applyCss(presetCss(getLook().preset)); } onTheme(p); };
   const edit = (i: number, c: string) => { setColors(colors.map((x, j) => (j === i ? c : x))); setMine(true); };
   const cmd = `npx chartreuse theme --from "${colors.join(",")}"${font ? ` --font "${font}"` : ""}${tone === "bold" ? " --tone bold" : ""} --name ${built?.name ?? "brand"}`;
   return (
@@ -57,7 +57,7 @@ export function ThemeStudio({ theme, tone, onTheme, onTone }: { theme: string; t
           <div className="cr-color"><span id="tg-font">Font</span>
             <Select labelledBy="tg-font" value={font} onChange={(v) => { setFont(v); setMine(true); }} options={FONTS.map((f) => ({ value: f, label: f || "Keep Chartreuse's" }))} /></div>
           <label className="cr-color"><span>Name</span><input type="text" value={name} onChange={(e) => setName(e.target.value)} aria-label="Theme name" /></label>
-          <button type="button" className="cr-chip" aria-pressed={mine} onClick={() => { if (mine) applyCss(presetCss(getLook().preset)); setMine(!mine); sound.chime(); }}>{mine ? "Showing your theme" : "Show on the preview"}</button>
+          <button type="button" className="cr-chip" aria-pressed={mine} onClick={() => { if (mine) applyCss(presetCss(getLook().preset)); setMine(!mine); }}>{mine ? "Showing your theme" : "Show on the preview"}</button>
         </div>
         {!valid && <p className="cr-err">Use hex colours like #3366ff.</p>}
         {built && (

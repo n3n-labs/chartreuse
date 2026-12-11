@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, fillH, hint, keyLayout, seriesKey } from "../../../lib/kit";
+import { bind, dur, fillH, hint, keyLayout, seriesKey , edge } from "../../../lib/kit";
 import { esc } from "../../../lib/table";
 
 type Data = { methods: string[]; cols?: string[]; rows: [string, number, number, number, number?][] };
@@ -43,7 +43,7 @@ const render: ChartRender = (ctx) => {
   const ref = g.append("g").selectAll("g").data(REF).join("g").attr("transform", (p) => `translate(${x(p.x)},${y(p.y)})`).style("pointer-events", "none");
   ref.append("circle").attr("r", 7).style("fill", "var(--surface)").style("stroke", "var(--fg)").attr("stroke-width", 2);
   ref.append("circle").attr("r", 2).style("fill", "var(--fg)");
-  ref.append("text").attr("x", 11).attr("y", 4).style("font-size", "11.5px").style("font-weight", 700).style("fill", "var(--fg)").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((p) => p.name);
+  ref.append("text").attr("x", 11).attr("y", 4).style("font-size", "11.5px").style("font-weight", 700).style("fill", "var(--fg)").style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3).text((p) => p.name);
   // filter chips, one per method, with live counts
   const on = D.methods.map(() => true);
   const apply = () => {

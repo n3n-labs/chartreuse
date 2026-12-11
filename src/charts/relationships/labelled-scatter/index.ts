@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint, fillH , edge } from "../../../lib/kit";
 
 type Row = { country: string; men: number; women: number; year?: number };
 type Lab = { r: Row; px: number; py: number; x: number; y: number; w: number; h: number };
@@ -63,7 +63,7 @@ const render: ChartRender = (ctx) => {
     g.append("line").attr("x1", x(a)).attr("y1", y(a + gap)).attr("x2", x(b)).attr("y2", y(b + gap)).style("stroke", "var(--muted)").attr("stroke-dasharray", "2 5");
     g.append("text").attr("x", x(b) - 4).attr("y", y(b + gap) + (gi ? -6 : 14)).attr("text-anchor", "end").style("font-size", "10px").text(`${Y} ${fy(gap)} ${more}`); });
   const col = (r: Row) => (gapOf(r) >= high ? 0 : gapOf(r) <= low ? 2 : 1);
-  const rr = narrow ? 6 : 4.5, dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.women)).attr("cy", (r) => y(r.men)).attr("r", rr).style("fill", (r) => ctx.ink(col(r))).style("stroke", "var(--surface)").attr("stroke-width", 1);
+  const rr = narrow ? 6 : 4.5, dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.women)).attr("cy", (r) => y(r.men)).attr("r", rr).style("fill", (r) => ctx.ink(col(r))).style("stroke", edge).attr("stroke-width", 1);
   // labels
   // phones: name only the tallest, the shortest and the widest and narrowest gaps; tap any dot for the rest
   const tall = d.slice().sort((a, b) => b.men + b.women - (a.men + a.women)), byGap = d.slice().sort((a, b) => gapOf(b) - gapOf(a));

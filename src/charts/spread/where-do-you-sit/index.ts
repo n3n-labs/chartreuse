@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, domainFor, hint } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, hint , edge } from "../../../lib/kit";
 
 type C = { country: string; kg: number };
 
@@ -40,7 +40,7 @@ const render: ChartRender = (ctx) => {
   // you
   const you = g.append("g").style("pointer-events", "none");
   you.append("line").attr("y1", narrow ? 82 : 50).attr("y2", cy + 40).style("stroke", ctx.ink(1)).attr("stroke-width", 2);
-  you.append("circle").attr("cy", cy).attr("r", 9).style("fill", ctx.ink(1)).style("stroke", "var(--surface)").attr("stroke-width", 2.5);
+  you.append("circle").attr("cy", cy).attr("r", 9).style("fill", ctx.ink(1)).style("stroke", edge).attr("stroke-width", 2.5);
   const yt = you.append("text").attr("class", "lab").attr("y", narrow ? 72 : 40).attr("text-anchor", "middle").style("font-size", "13px").style("font-weight", 700).style("fill", ctx.ink(1));
   const headline = g.append("text").attr("class", "lab").attr("x", L).attr("y", 18).style("font-size", "14px").style("fill", "var(--fg)");
   // the slider, in the field's own unit across the axis; it starts at the example's hint when that fits the data, else at the median

@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import land110 from "world-atlas/land-110m.json";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, clip, hint } from "../../../lib/kit";
+import { bind, dur, clip, hint , edge } from "../../../lib/kit";
 
 type Data = { from: string; to: string; quakes: [number, number, number, number][]; biggest: { place: string; mag: number; time: string; lon: number; lat: number }[] };
 // time bins: the fourth number of each point counts bins (months in the example, hints.bin: day, week, month, year) from `from`
@@ -68,13 +68,13 @@ const render: ChartRender = (ctx) => {
     return { b, x: b.x + 12, y: b.y + 4, a: "start" as const }; });
   if (narrow) {
     g.append("g").style("pointer-events", "none").selectAll("text").data(big).join("text").attr("class", "lab").attr("x", (b) => b.x).attr("y", (b) => b.y - 12).attr("text-anchor", "middle")
-      .style("font-size", "11px").style("font-weight", 700).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((_b, i) => i + 1);
+      .style("font-size", "11px").style("font-weight", 700).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3).text((_b, i) => i + 1);
     const li = g.append("g").attr("transform", `translate(0,${H + 66})`).selectAll("g").data(big).join("g").attr("transform", (_b, i) => `translate(0,${i * 20})`);
     li.append("text").attr("class", "lab").style("font-size", "12px").style("font-weight", 700).text((_b, i) => `${i + 1}`);
     li.append("text").attr("class", "lab").attr("x", 16).style("font-size", "12px").text((b) => clip(`${pre}${b.mag} ${b.name}`, 46));
   }
   if (!narrow) g.append("g").style("pointer-events", "none").selectAll("text").data(labs).join("text").attr("class", "lab").attr("x", (l) => l.x).attr("y", (l) => l.y).attr("text-anchor", (l) => l.a)
-    .style("font-size", "10.5px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((l) => `${pre}${l.b.mag} ${l.b.name}`);
+    .style("font-size", "10.5px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3).text((l) => `${pre}${l.b.mag} ${l.b.name}`);
   bind(ctx, ring, (b) => ({ label: b.place, value: `${vw} ${b.mag}`, note: b.time }), () => 5);
   // footer: count and key
   const foot = g.append("g").attr("transform", `translate(0,${H + 18})`);

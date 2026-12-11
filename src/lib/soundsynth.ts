@@ -12,29 +12,37 @@
 //   tap        one small mark placed among many (waffle squares, dots); x is where
 //   roll       things are moving (call every frame or so; throttled): amount 0..1 of them moving, x where
 //   play       sonify a series as notes; speak reads aloud (live only, never in video)
-// Themes: soft "paper and wood" up close (tactile, ASMR: wooden beads, paper taps, rolling grit, a small room; no tunes),
-// bold "glass and click", quiet (the ink theme: fewer, lower, softer).
+// Two sets (Neha, 11 Dec: "just remove the soft sound, keep bold and quiet"): bold ("glass and click") and quiet (the
+// default: the same glass an octave lower and gentler). No wood or knocks anywhere. An old "soft" anywhere (a look, a token, --sound-theme) means quiet.
 
 export type Role = "appear" | "highlight" | "step" | "land" | "reveal" | "done" | "tap" | "roll" | "play" | "speak";
-export type SoundTheme = "soft" | "bold" | "quiet";
+export type SoundTheme = "bold" | "quiet";
 export type SoundEvent = { t: number; role: Role; theme: SoundTheme; args: unknown[]; pick?: string };
 // where and how: x is the mark's position across the chart (0 left .. 1 right: the sound sits there in stereo);
 // settle marks a landing that comes to rest (a ball in its bin); fill (0..1) is how full that place already is
-export type Where = { x?: number; fill?: number; settle?: boolean; tock?: boolean }; // tock: the second beat of a clock's tick-tock
+export type Where = { x?: number; fill?: number; settle?: boolean; tock?: boolean; // tock: the second beat of a clock's tick-tock
+  // a sound that lasts as long as a motion (kit.motionSound): it starts `at` s from now and lasts `dur` s; `loud` (how fast
+  // things move) and `bright` (how far the motion has got, or the value the pen is drawing) are 0..1 samples along it;
+  // kind "pen" is a pen drawing a line (its pitch follows `bright`), else the set's sweep (paper where the chart picks it)
+  dur?: number; at?: number; loud?: number[]; bright?: number[]; kind?: "pen" | "sweep" | "across" | "up" | "scatter" | "end" | "roll" | "chord" | "chord-a" | "chord-b" | "chord-c"; chord?: "a" | "b" | "c"; vol?: number }; // vol: 0..1, how loud (default 1)
+/** a motion sound's times at a playback speed (chart time runs `speed` times faster than real time) */
+export const atSpeed = (args: unknown[], speed: number): unknown[] => { const k = 1 / (speed || 1);
+  return args.map((a) => a && typeof a === "object" && !Array.isArray(a) && ((a as Where).dur || (a as Where).at) ? { ...(a as Where), dur: (a as Where).dur && (a as Where).dur! * k, at: (a as Where).at && (a as Where).at! * k } : a); };
 export const ROLES: Role[] = ["appear", "highlight", "step", "land", "reveal", "done", "tap", "roll", "play", "speak"];
-export const THEMES: SoundTheme[] = ["soft", "bold", "quiet"];
+export const THEMES: SoundTheme[] = ["quiet", "bold"];
+/** a set name from anywhere (old looks said "soft"): bold or quiet */
+export const asTheme = (v: unknown): SoundTheme | null => { const s = String(v ?? "").trim().replace(/^["']|["']$/g, "").toLowerCase(); return s === "bold" ? "bold" : s === "quiet" || s === "soft" ? "quiet" : null; };
 
 // the 189 charts' old names, mapped to roles (arguments carried over: plink's speed becomes land's intensity)
 export const LEGACY: Record<string, Role> = { whoosh: "appear", pop: "highlight", tick: "step", plink: "land", chime: "done" };
 export const clamp01 = (v: unknown, dflt = 0.6) => { const n = typeof v === "number" && Number.isFinite(v) ? v : dflt; return Math.max(0, Math.min(1, n)); };
 export const whereOf = (args: unknown[]): Where => (args.find((a) => a && typeof a === "object" && !Array.isArray(a)) as Where) ?? {};
 
-// Which set plays: a theme's own --sound-theme token wins; then the ink theme (data-theme-name="ink") is quiet;
-// then the page's tone (data-tone on <html>, else the theme file's --tone token); soft by default.
+// Which set plays: a theme's own --sound-theme token wins; then the chart's default; then the ink theme is quiet;
+// then the page's tone (bold tone: bold); quiet by default.
 export function resolveTheme(o: { chartDefault?: string | null; token?: string | null; themeName?: string | null; tone?: string | null; toneToken?: string | null }): SoundTheme {
-  const ok = (v?: string | null) => { const s = (v ?? "").trim().replace(/^["']|["']$/g, "").toLowerCase(); return (THEMES as string[]).includes(s) ? (s as SoundTheme) : null; };
-  return ok(o.token) ?? ok(o.chartDefault) ?? ((o.themeName ?? "").trim().toLowerCase() === "ink" ? "quiet" : null) ?? (ok(o.tone) === "bold" ? "bold" : ok(o.tone) === "soft" ? "soft" : null)
-    ?? (ok(o.toneToken) === "bold" ? "bold" : "soft");
+  return asTheme(o.token) ?? asTheme(o.chartDefault) ?? ((o.themeName ?? "").trim().toLowerCase() === "ink" ? "quiet" : null)
+    ?? ((o.tone ?? "").trim() === "bold" ? "bold" : (o.tone ?? "").trim() ? "quiet" : null) ?? (asTheme(o.toneToken) === "bold" ? "bold" : "quiet");
 }
 
 // Never roar: a minimum gap per role (quiet waits longer), and at most a few landings in any short window.
@@ -61,6 +69,7 @@ export class Rate {
   private last = -1e9;
   allow(role: Role, now: number, speed = 1): boolean {
     if (role === "play" || role === "speak") return true;
+    if (role === "land" || role === "roll") return true; // a ball's own impacts (galton board, bubble pit): Throttle's land budget keeps them from roaring (Neha, 11 Dec: "sound matching each ball falling ... very realistic")
     const gap = RATE_GAP * Math.max(0.25, Math.min(4, speed || 1));
     if (now - this.last < gap && now >= this.last) return false;
     this.last = now; return true;
@@ -70,8 +79,7 @@ export class Rate {
 // What a theme does with a role: quiet leaves out the big gestures, the textures and the faintest landings.
 export function audible(role: Role, theme: SoundTheme, args: unknown[] = []): boolean {
   if (role === "speak") return false; // speech is the browser's own voice, not synthesised here
-  if (theme === "quiet" && (role === "appear" || role === "reveal" || role === "tap" || role === "roll")) return false;
-  if (theme === "quiet" && role === "land" && clamp01(args[0]) < 0.25) return false;
+  if (theme === "quiet" && role === "land" && clamp01(args[0]) < 0.08) return false; // was 0.25: it hid bubble pit's falling sound
   if (role === "roll" && clamp01(args[0], 0) <= 0.02) return false;
   if (role === "play" && !(Array.isArray(args[0]) && args[0].length)) return false;
   return true;
@@ -117,85 +125,124 @@ export function rngFor(t: number, role: string, args: unknown[]) {
 }
 type R = () => number; const vary = (r: R, amt: number) => 1 + (r() * 2 - 1) * amt;
 
-// ---- paper and wood, close up (soft) ------------------------------------------------------------------------------
-// a modal hit: a soft noise excitation (no hard edge) ringing a few resonant modes, like a wooden bead on a peg
-function modal(c: C, out: Out, t: number, r: R, o: { f: number; peak: number; bright: number; ratios?: number[]; q?: number; dur?: number }) {
-  const s = c.createBufferSource(), g = env(c, t, 1, 0.002, o.dur ?? 0.006), lp = c.createBiquadFilter(), sum = c.createGain();
-  s.buffer = noiseBuf(c); lp.type = "lowpass"; lp.frequency.value = 3500 + 4000 * o.bright; lp.Q.value = 0.5; sum.gain.value = o.peak;
-  s.connect(g); const ratios = o.ratios ?? [1, 1.58, 2.31, 0.42];
-  ratios.forEach((k, i) => { const f = c.createBiquadFilter(), m = c.createGain(); f.type = "bandpass"; f.frequency.value = Math.min(16000, o.f * k * vary(r, i ? 0.03 : 0));
-    f.Q.value = (o.q ?? 22) * (i === 3 ? 0.35 : 1 - i * 0.18) * vary(r, 0.15); m.gain.value = [1, 0.55 * o.bright + 0.15, 0.35 * o.bright, 0.5][i] ?? 0.2; g.connect(f).connect(m).connect(sum); });
-  sum.connect(lp).connect(out); s.start(t, r() * 0.8); s.stop(t + 0.12);
-}
-// a ball coming to rest: a soft thud and a click, then two or three ever-smaller rebounds; duller as the place fills
-function settle(c: C, out: Out, t: number, r: R, peak: number, fill: number) {
-  const dull = 1 - 0.55 * fill, f = 1900 * dull * vary(r, 0.07), p = peak * (1 - 0.45 * fill);
-  noise(c, out, t, { dur: 0.03, peak: p * 0.5, type: "lowpass", f0: 700 * dull + 200, q: 0.6, attack: 0.003, offset: r() * 0.8 });
-  modal(c, out, t, r, { f, peak: p, bright: 0.6 * dull });
-  let dt = 0.034 * vary(r, 0.15), a = 0.42;
-  for (let k = 0; k < (fill > 0.6 ? 2 : 3); k++) { modal(c, out, t + dt, r, { f: f * vary(r, 0.04), peak: p * a, bright: 0.5 * dull }); dt += 0.034 * (0.7 ** (k + 1)) * vary(r, 0.15); a *= 0.42; }
-}
-// a clock's second hand: a dry, very short escapement tick (a few stiff metal modes) with a faint wooden tock body;
-// tick and tock differ only slightly (a little lower and rounder on the tock)
-function clockTick(c: C, out: Out, t: number, r: R, peak: number, tock: boolean) {
-  const f = (tock ? 2950 : 3400) * vary(r, 0.015);
-  modal(c, out, t, r, { f, peak, bright: 0.85, ratios: [1, 1.73, 2.61, 0.38], q: 26, dur: 0.0016 });
-  noise(c, out, t + 0.0008, { dur: 0.006, peak: peak * (tock ? 0.3 : 0.22), type: "bandpass", f0: tock ? 820 : 1000, q: 2.2, attack: 0.001, offset: r() * 0.8 });
-}
-// a fingertip tap on paper: a short low-passed rustle with a soft body under it
-function paperTap(c: C, out: Out, t: number, r: R, peak: number) {
-  noise(c, out, t, { dur: 0.014 * vary(r, 0.3), peak: peak * vary(r, 0.2), type: "lowpass", f0: 1700 * vary(r, 0.25), q: 0.8, attack: 0.002, offset: r() * 0.8 });
-  sine(c, out, t, 165 * vary(r, 0.12), peak * 0.6, 0.03, 0.003);
-}
-// rolling and brushing: a cloud of tiny grains (bead-on-wood grit) over a faint low rumble, about 200 ms long
-function grains(c: C, out: Out, t: number, r: R, amount: number, peak: number, hi = false) {
+// rolling and brushing: a cloud of tiny grains over a faint low rumble (bold only uses the bright grains), about 200 ms long
+function grains(c: C, out: Out, t: number, r: R, amount: number, peak: number, hi = false, k = 1) {
   const n = Math.round(3 + amount * 14);
-  for (let i = 0; i < n; i++) noise(c, out, t + r() * 0.2, { dur: 0.003 + r() * 0.005, peak: peak * (0.3 + 0.7 * r()), type: "bandpass", f0: (hi ? 3500 : 1300) + r() * (hi ? 4000 : 3200), q: 1.5 + r() * 1.5, attack: 0.0015, offset: r() * 0.9 });
+  for (let i = 0; i < n; i++) noise(c, out, t + r() * 0.2, { dur: 0.003 + r() * 0.005, peak: peak * (0.3 + 0.7 * r()), type: "bandpass", f0: ((hi ? 3500 : 1300) + r() * (hi ? 4000 : 3200)) * k, q: 1.5 + r() * 1.5, attack: 0.0015, offset: r() * 0.9 });
   if (!hi) noise(c, out, t, { dur: 0.16, peak: peak * 0.35 * amount, type: "lowpass", f0: 380, q: 0.7, attack: 0.06, offset: r() * 0.7 });
 }
-// a sheet sliding over paper: a slow swell of soft broadband rustle with a little grit
-function paperSlide(c: C, out: Out, t: number, r: R, peak: number) {
-  noise(c, out, t, { dur: 0.34, peak, type: "bandpass", f0: 1000 * vary(r, 0.1), f1: 2300 * vary(r, 0.1), q: 0.6, attack: 0.12, offset: r() * 0.5 });
-  grains(c, out, t + 0.06, r, 0.3, peak * 0.5);
-}
-// a soft pluck (the hover, 2026-12-03): a felted string, a rounded attack and a short warm decay; i picks the note
-function softPluck(c: C, out: Out, t: number, r: R, f: number, peak: number) {
-  sine(c, out, t, f, peak * 0.8, 0.34 * vary(r, 0.08), 0.006);
-  sine(c, out, t, f * 2, peak * 0.22, 0.14, 0.005);
-  sine(c, out, t, f * 3.01, peak * 0.06, 0.06, 0.004, "triangle");
-  noise(c, out, t, { dur: 0.012, peak: peak * 0.08, type: "lowpass", f0: 1800, q: 0.7, attack: 0.004, offset: r() * 0.8 });
-}
+function oSwish(c: C, out: Out, t: number, peak: number) { noise(c, out, t, { dur: 0.28, peak, type: "bandpass", f0: 600, f1: 2400, q: 1, attack: 0.02 }); }
 // single moments with their own character (picks below; a chart names them in meta.soundPicks):
-// a book's pages riffled under a thumb: a short run of paper flicks, quickening, brightening, then the cover's soft thump
+// a book's pages riffled under a thumb: a short run of paper flicks, quickening and brightening
 function pageFlip(c: C, out: Out, t: number, r: R, peak: number) {
   let dt = 0;
   for (let i = 0; i < 7; i++) { noise(c, out, t + dt, { dur: 0.022 * vary(r, 0.2), peak: peak * (0.55 + 0.06 * i) * vary(r, 0.15), type: "bandpass", f0: (1400 + i * 260) * vary(r, 0.12), q: 0.9, attack: 0.003, offset: r() * 0.8 }); dt += 0.034 * (1 - i * 0.06) * vary(r, 0.12); }
-  sine(c, out, t + dt, 150 * vary(r, 0.08), peak * 0.45, 0.06, 0.004);
-  return dt + 0.1;
+  return dt + 0.05; // no cover thump: nothing low or wooden (Neha, 11 Dec)
 }
-// a sheet of paper unrolling left to right: a soft rustle that opens up as it goes, a little grit, and it lies flat
+// a sheet of paper unrolling left to right: a soft rustle that opens up as it goes, with a little fine grit
 function paperRoll(c: C, out: Out, t: number, r: R, peak: number) {
   noise(c, out, t, { dur: 0.5, peak, type: "bandpass", f0: 600 * vary(r, 0.1), f1: 2600 * vary(r, 0.1), q: 0.7, attack: 0.18, offset: r() * 0.4 });
-  grains(c, out, t + 0.12, r, 0.25, peak * 0.45);
-  sine(c, out, t + 0.5, 120, peak * 0.4, 0.07, 0.006);
+  grains(c, out, t + 0.12, r, 0.25, peak * 0.35, true); // fine paper grit, no low thud at the end (Neha, 11 Dec: no knock)
   return 0.6;
 }
-// a knuckle on a wooden table: low, round, short (a grab or a pick-up)
-function woodKnock(c: C, out: Out, t: number, r: R, peak: number) {
-  modal(c, out, t, r, { f: 520 * vary(r, 0.05), peak, bright: 0.25, ratios: [1, 2.7, 4.1, 0.5], q: 14, dur: 0.008 });
-  noise(c, out, t, { dur: 0.02, peak: peak * 0.4, type: "lowpass", f0: 500, q: 0.6, attack: 0.002, offset: r() * 0.8 });
-  return 0.15;
+// ---- sounds that follow a motion (Neha, 11 Dec: "the sound should be in sync with the motion") ----------------------------
+const curve = (v: number[] | undefined, f: (x: number) => number, n = 64) => { const a = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const p = v && v.length ? v[Math.min(v.length - 1, Math.round((i / (n - 1)) * (v.length - 1)))] : i / (n - 1); a[i] = f(Math.max(0, Math.min(1, p))); } return a; };
+/** One continuous voice exactly as long as the motion: noise through a band-pass whose centre follows `bright` and whose
+ *  level follows `loud` (silent when nothing moves), fading in and out over the first and last few percent. */
+function follow(c: C, out: Out, t: number, w: Where, peak: number, o: { f0: number; f1: number; q: number; swell?: boolean }) {
+  const D = Math.max(0.08, w.dur ?? 0.5), s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = noiseBuf(c); s.loop = true; f.type = "bandpass"; f.Q.value = o.q;
+  const lo = curve(w.loud, (x) => x), n = lo.length, edge = Math.max(2, Math.round(n * 0.06));
+  // swell (Neha, 11 Dec: "almost inaudible initially, more towards the end"): the level also rises with how far the motion
+  // has got, from near silence to its (softer) peak in the last part, then a short fade as the motion ends
+  for (let i = 0; i < n; i++) { const p = i / (n - 1), sw = o.swell ? 0.03 + 0.97 * p ** 2.2 : 1, tail = o.swell ? Math.min(1, (n - 1 - i) / Math.max(2, Math.round(n * 0.1))) : 1;
+    lo[i] = peak * (o.swell ? 0.5 + 0.5 * lo[i] : Math.max(0.05, lo[i])) * sw * Math.min(1, i / edge, (n - 1 - i) / edge) * tail; }
+  g.gain.value = 0; g.gain.setValueCurveAtTime(lo, t, D);
+  const fr = curve(w.bright, (x) => o.f0 * (o.f1 / o.f0) ** x); f.frequency.value = fr[0]; f.frequency.setValueCurveAtTime(fr, t, D);
+  s.connect(f).connect(g).connect(out); s.start(t, 0); s.stop(t + D + 0.05); return D;
 }
-const MOMENTS: Record<string, (c: C, out: Out, t: number, r: R, peak: number) => number> = { "page-flip": pageFlip, "paper-roll": paperRoll, "wood-knock": woodKnock };
-const MOMENT_LV: Record<string, number> = { "page-flip": 0.2, "paper-roll": 0.17, "wood-knock": 0.3 };
-// a marimba bar (partials 1, 3.93, 9.2): only for play(values), where notes are the point
-function marimba(c: C, out: Out, t: number, f: number, peak: number) {
-  const d = Math.max(0.18, Math.min(0.6, 0.42 * Math.sqrt(440 / f)));
-  sine(c, out, t, f, peak * 0.78, d, 0.003);
-  sine(c, out, t, f * 3.93, peak * 0.16, d * 0.22, 0.002);
-  sine(c, out, t, f * 9.2, peak * 0.04, d * 0.08, 0.001);
-  noise(c, out, t, { dur: 0.012, peak: peak * 0.1, type: "lowpass", f0: 2200, q: 0.7, offset: 0.1 });
+// a pen drawing a line: a narrower scratch whose pitch follows the line's height under the pen, loudest where the pen is fastest
+function penFollow(c: C, out: Out, t: number, w: Where, peak: number, k = 1) { return follow(c, out, t, w, peak, { f0: 900 * k, f1: 3200 * k, q: 2.2 }); }
+
+// ---- the one motion sound (Neha, 11 Dec: "the whoosh is very jarring ... I want something more ASMR-friendly"; she liked
+// Sankey's earlier book-like paper sound). Three candidates on /sounds; the pick is remembered (localStorage cr.motion).
+//   a: the paper roll as Sankey had it at 05feebb / 198bfce: a half-second rustle with fine grit and a soft book-like pat,
+//      placed so it ends as the motion ends
+//   b: pages riffled (the page flip from 2 Dec, data-quilt): soft page flicks spread along the motion, closer together
+//      where it moves fastest, then the same soft pat
+//   c: a soft brush on paper: a low, steady rustle exactly as long as the motion, swelling gently, with a little grit
+export type MotionPick = "a" | "b" | "c" | "d";
+export const MOTION_PICKS: { id: MotionPick; label: string; from: string }[] = [
+  { id: "a", label: "A · Paper roll, as Sankey had it", from: "05feebb, 11 Dec" }, { id: "b", label: "B · Pages riffled", from: "page flip, 2 Dec" }, { id: "c", label: "C · Soft brush on paper", from: "new" },
+  { id: "d", label: "D · Rolling, like Bold's roll", from: "Bold's roll, 2 Dec" }];
+let motionPick: MotionPick = "d"; // Neha, 11 Dec: "pages riffled or something like roll"
+export const setMotionPick = (p: unknown) => { if (p === "a" || p === "b" || p === "c" || p === "d") motionPick = p; };
+export const getMotionPick = () => motionPick;
+const pat = (c: C, out: Out, t: number, r: R, peak: number) => sine(c, out, t, 120 * vary(r, 0.06), peak * 0.4, 0.07, 0.006); // the book-like pat
+const MOTION_VOICES: Record<MotionPick, (c: C, out: Out, t: number, r: R, w: Where, vol: number) => number> = {
+  a: (c, out, t, r, w, vol) => { const D = w.dur ?? 0.6, pk = 0.12 * vol, t0 = t + Math.max(0, D - 0.6);
+    noise(c, out, t0, { dur: 0.5, peak: pk, type: "bandpass", f0: 600 * vary(r, 0.1), f1: 2600 * vary(r, 0.1), q: 0.7, attack: 0.18, offset: r() * 0.4 });
+    grains(c, out, t0 + 0.12, r, 0.25, pk * 0.45); pat(c, out, t0 + 0.5, r, pk); return D + 0.1; },
+  b: (c, out, t, r, w, vol) => { const D = w.dur ?? 0.6, pk = 0.15 * vol, lo = w.loud?.length ? w.loud : [1], n = Math.round(Math.min(18, 4 + D * 7));
+    const cum: number[] = []; let s = 0; for (const x of lo) { s += 0.15 + x; cum.push(s); }
+    for (let i = 0; i < n; i++) { const u = ((i + 0.5) / n) * s, j = cum.findIndex((v) => v >= u), at = (Math.max(0, j) / Math.max(1, lo.length - 1)) * D * vary(r, 0.03);
+      noise(c, out, t + Math.min(D, at), { dur: 0.022 * vary(r, 0.2), peak: pk * (0.45 + 0.35 * (i / n)) * vary(r, 0.15), type: "bandpass", f0: (1300 + (i / n) * 900) * vary(r, 0.12), q: 0.9, attack: 0.003, offset: r() * 0.8 }); }
+    pat(c, out, t + D, r, pk); return D + 0.1; },
+  c: (c, out, t, r, w, vol) => { const D = follow(c, out, t, w, 0.09 * vol, { f0: 650, f1: 1100, q: 0.5, swell: true });
+    const n = Math.round(2 + D * 5); for (let i = 0; i < n; i++) { const at = (0.3 + 0.7 * r()) * D; noise(c, out, t + at, { dur: 0.004 + r() * 0.004, peak: 0.03 * vol * (at / D), type: "bandpass", f0: 2500 + r() * 2500, q: 1.4, attack: 0.0015, offset: r() * 0.9 }); }
+    return D; },
+  // d: Bold's rolling grit, spread over the motion: bursts of fine grains as dense as the movement, quiet at the start
+  d: (c, out, t, r, w, vol) => { const D = w.dur ?? 0.6, lo = w.loud?.length ? w.loud : [1], n = Math.max(3, Math.round(D / 0.12));
+    for (let i = 0; i < n; i++) { const p = i / (n - 1 || 1), k = lo[Math.min(lo.length - 1, Math.round(p * (lo.length - 1)))]; if (k < 0.08) continue;
+      grains(c, out, t + p * D, r, 0.25 + 0.5 * k, 0.06 * vol * (0.3 + 0.7 * p), true); }
+    return D + 0.2; },
+};
+
+// ---- motion sounds by direction (Neha, 11 Dec: rolling is only for charts that draw left to right; rising and scattered
+// motion need their own, "even pluck is fine"; no done) -----------------------------------------------------------------
+const note = (i: number) => 2 ** ((PENTA[((i % 5) + 5) % 5] + 12 * Math.floor(i / 5)) / 12);
+// a soft pluck: a sine with a quick attack and a short ring, a faint octave on top (no wood, no thump)
+function pluck(c: C, out: Out, t: number, f: number, peak: number) {
+  sine(c, out, t, f, peak, 0.42, 0.006); sine(c, out, t, f * 2, peak * 0.18, 0.16, 0.004); sine(c, out, t, f * 3, peak * 0.05, 0.07, 0.003); }
+// where the plucks fall: n moments spread by how much is moving (more where it moves most)
+function spread(w: Where, n: number, r: R, jitter = 0.02) {
+  const D = w.dur ?? 0.6, lo = w.loud?.length ? w.loud : [1], cum: number[] = []; let s = 0; for (const x of lo) { s += 0.12 + x; cum.push(s); }
+  return Array.from({ length: n }, (_v, i) => { const u = ((i + 0.5) / n) * s, j = Math.max(0, cum.findIndex((v) => v >= u)); return Math.min(D, Math.max(0, (j / Math.max(1, lo.length - 1)) * D + (r() * 2 - 1) * jitter * D)); });
 }
+/** rising (bars and areas growing up): a few soft plucks climbing a pentatonic scale as the marks rise */
+function risePlucks(c: C, out: Out, t: number, r: R, w: Where, vol: number, k: number) {
+  const D = w.dur ?? 0.6, n = Math.max(3, Math.min(7, Math.round(2 + D * 2))), at = spread(w, n, r, 0);
+  at.forEach((a, i) => pluck(c, out, t + a, 392 * k * note(i), 0.03 * vol * (0.7 + 0.3 * (i / (n - 1))))); return D + 0.45; }
+/** scattered (dots, bubbles, particles popping in): a handful of loose plucks on random notes of the scale, at most 4 a second */
+function scatterPlucks(c: C, out: Out, t: number, r: R, w: Where, vol: number, k: number) {
+  const D = w.dur ?? 0.6, n = Math.max(3, Math.min(8, Math.round(D * 4))), at = spread(w, n, r, 0.06).sort((a, b) => a - b);
+  at.forEach((a, i) => pluck(c, out, t + a, 523 * k * note(Math.floor(r() * 8)), 0.024 * vol * (0.6 + 0.4 * r()) * (i === n - 1 ? 0.8 : 1))); return D + 0.45; }
+
+// ---- chord-style sounds for left-to-right motion (Neha, 11 Dec: "this chord sound is good ... two or three different kinds
+// of chord sound ... for horizontals instead of rolling"). All are soft plucks from the same five-note scale as chord's.
+//   a: walking: notes step up the scale as the motion moves right, a little loose, like fingers walking along
+//   b: pairs: two notes a third apart, low and gentle, spread along the motion like chord's ribbons arriving
+//   c: strums: three soft strums of a chord (start, middle, end), each one note higher
+export type ChordPick = "a" | "b" | "c";
+export const CHORD_PICKS: { id: ChordPick; label: string; from: string }[] = [
+  { id: "a", label: "Chord A · Walking plucks", from: "steps up the scale as it moves right" },
+  { id: "b", label: "Chord B · Plucked pairs", from: "two notes together, low and gentle" },
+  { id: "c", label: "Chord C · Three soft strums", from: "start, middle and end of the draw" }];
+let chordPick: ChordPick = "a";
+export const setChordPick = (p: unknown) => { if (p === "a" || p === "b" || p === "c") chordPick = p; };
+export const getChordPick = () => chordPick;
+const CHORD_VOICES: Record<ChordPick, (c: C, out: Out, t: number, r: R, w: Where, vol: number, k: number) => number> = {
+  a: (c, out, t, r, w, vol, k) => { const D = w.dur ?? 0.6, n = Math.max(4, Math.min(9, Math.round(3 + D * 2.5))), at = spread(w, n, r, 0.015);
+    at.forEach((a, i) => pluck(c, out, t + a, 440 * k * note(i + (r() < 0.25 ? 1 : 0)), 0.026 * vol * (0.75 + 0.25 * r()))); return D + 0.45; },
+  b: (c, out, t, r, w, vol, k) => { const D = w.dur ?? 0.6, n = Math.max(3, Math.min(6, Math.round(2 + D * 1.6))), at = spread(w, n, r, 0.03);
+    at.forEach((a, i) => { const j = Math.floor(r() * 5); pluck(c, out, t + a, 330 * k * note(j), 0.022 * vol); pluck(c, out, t + a + 0.012, 330 * k * note(j + 2), 0.016 * vol); }); return D + 0.45; },
+  c: (c, out, t, r, w, vol, k) => { const D = w.dur ?? 0.6;
+    [0, 0.5, 1].forEach((p, i) => { for (let j = 0; j < 3; j++) pluck(c, out, t + p * Math.max(0, D - 0.05) + j * 0.028, 330 * k * note(i + j * 2), 0.02 * vol * (j === 0 ? 1 : 0.75)); }); return D + 0.5; },
+};
+
+const MOMENTS: Record<string, (c: C, out: Out, t: number, r: R, peak: number) => number> = { "page-flip": pageFlip, "paper-roll": paperRoll };
+const MOMENT_LV: Record<string, number> = { "page-flip": 0.2, "paper-roll": 0.17 };
 // ---- glass and click (bold) -----------------------------------------------------------------------------------------
 // an FM bell (inharmonic ratio, bright attack that mellows)
 function bell(c: C, out: Out, t: number, f: number, peak: number, dur: number, ratio = 3.5, index = 1.6) {
@@ -207,27 +254,26 @@ function bell(c: C, out: Out, t: number, f: number, peak: number, dur: number, r
   car.start(t); mod.start(t); car.stop(t + dur + 0.03); mod.stop(t + dur + 0.03);
   sine(c, out, t, f * 2.76, peak * 0.12, dur * 0.35, 0.001); // a glassy shimmer on top
 }
-// a soft glass tick: a short ringing glass tone (heard for about 70 ms) over a low-mid thump, with a tiny bright edge
-function click(c: C, out: Out, t: number, peak: number) {
-  sine(c, out, t, 1760, peak * 0.42, 0.3, 0.003);
-  sine(c, out, t, 1760 * 1.5, peak * 0.12, 0.18, 0.003); // a fifth above, so the ring reads as glass rather than a beep
-  sine(c, out, t, 1760 * 2.76, peak * 0.06, 0.05, 0.002);
-  sine(c, out, t, 240, peak * 0.36, 0.16, 0.006);
+// a soft glass tick: a short ringing glass tone (heard for about 70 ms) with a tiny bright edge
+function click(c: C, out: Out, t: number, peak: number, k = 1) {
+  sine(c, out, t, 1760 * k, peak * 0.42, 0.3, 0.003);
+  sine(c, out, t, 1760 * 1.5 * k, peak * 0.12, 0.18, 0.003); // a fifth above, so the ring reads as glass rather than a beep
+  sine(c, out, t, 1760 * 2.76 * k, peak * 0.06, 0.05, 0.002);
+  // no low thump under it (Neha, 11 Dec: nothing that sounds like a knock)
   noise(c, out, t, { dur: 0.005, peak: peak * 0.12, type: "highpass", f0: 6000, q: 0.7, attack: 0.001, offset: 0.5 });
 }
 
 // Peak levels (before the master limiter): the loudest role sits near 0.3 so many voices together stay clean.
 const LV = { appear: 0.16, highlight: 0.26, step: 0.13, land: 0.28, reveal: 0.18, done: 0.24, tap: 0.12, roll: 0.1, play: 0.22 };
-const QUIET = 0.55; // the quiet set, about 5 dB down
+const QUIET = 0.8; // the quiet set, about 2 dB down
 
 // Trims in dB, measured (offline peak per voice, scratch script) so each role sits at its target peak. Soft is close and
 // gentle: landings -17 dBFS, a settle -16, a mark -17, a step -21, a tap -23, rolling -18.5 (a bed under the hits), appear and reveal -19.
 // Bold: big moments -15, a mark -16, a step -17 (a click-only video must still reach -18 LUFS), a tap -25. Quiet: 5 dB under.
 // Measured at least 0.2 s into a render, several hits each (they vary): scratchpad voices3.mjs in the week2-sound2 notes.
 const TRIM: Record<SoundTheme, Partial<Record<Role | "settle", number>>> = {
-  soft: { appear: -0.3, highlight: 2.4, step: 13.5, land: 8.1, settle: 8.4, reveal: -4.2, done: 11.0, tap: 0.6, roll: 7.6, play: -1.5 },
   bold: { appear: 4.4, highlight: -2.1, step: 1.8, land: -1.6, settle: -0.1, reveal: -2.1, done: -3.6, tap: 3.2, roll: 1.5, play: -0.5 },
-  quiet: { highlight: -4.6, step: -2.9, land: -3.1, settle: -2.2, done: -2.0, play: -1.6 },
+  quiet: { appear: 4.4, highlight: -2.1, step: 1.8, land: -1.6, settle: -0.1, reveal: -2.1, done: -3.6, tap: 3.2, roll: 3.5, play: -0.5 }, // bold's voices, so bold's trims
 };
 
 // Sounds a Studio look can pick per role (look.motion.sounds), each borrowed from a set's own calibrated voice, so
@@ -235,71 +281,60 @@ const TRIM: Record<SoundTheme, Partial<Record<Role | "settle", number>>> = {
 export type Pick = { label: string; roles: Role[]; as: [SoundTheme, Role, ((a: unknown[]) => unknown[])?] | null; moment?: boolean }; // moment: its own voice (MOMENTS)
 export const PICK_ROLES = ["appear", "land", "reveal", "done"] as const; // step is silent
 export const PICKS: Record<string, Pick> = {
-  clock: { label: "Clock tick", roles: ["step", "land", "done"], as: ["soft", "step"] },
-  "paper-tap": { label: "Paper tap", roles: ["step", "land"], as: ["soft", "tap", (a) => [whereOf(a)]] },
-  bead: { label: "Wooden bead", roles: ["step", "land"], as: ["soft", "land", (a) => [typeof a[0] === "number" ? a[0] : 0.7, { x: whereOf(a).x }]] },
-  settle: { label: "Bead settling", roles: ["land", "done"], as: ["soft", "land", (a) => [0.6, { ...whereOf(a), settle: true }]] },
-  "paper-slide": { label: "Paper slide", roles: ["appear", "reveal"], as: ["soft", "appear"] },
-  "paper-flick": { label: "Paper flick", roles: ["reveal", "appear"], as: ["soft", "reveal"] },
+  "paper-slide": { label: "Paper slide", roles: ["appear", "reveal"], as: ["quiet", "appear"] },
+  "paper-flick": { label: "Paper flick", roles: ["reveal", "appear"], as: ["quiet", "reveal"] },
   "glass-tick": { label: "Glass tick", roles: ["step", "land"], as: ["bold", "step"] },
   bell: { label: "Glass bell", roles: ["land", "reveal", "done"], as: ["bold", "land", (a) => [typeof a[0] === "number" ? a[0] : 0.8, { x: whereOf(a).x }]] },
   "glass-swipe": { label: "Glass swipe", roles: ["appear", "reveal"], as: ["bold", "appear"] },
   chime: { label: "Bell chord", roles: ["done", "reveal"], as: ["bold", "done"] },
   "page-flip": { label: "Pages riffled", roles: ["appear", "reveal", "done"], as: null, moment: true },
   "paper-roll": { label: "Paper unrolling", roles: ["appear", "reveal", "done"], as: null, moment: true },
-  "wood-knock": { label: "Wooden knock", roles: ["land", "done"], as: null, moment: true },
   none: { label: "None", roles: ["appear", "step", "land", "reveal", "done"], as: null },
 };
 export const picksFor = (role: Role) => Object.entries(PICKS).filter(([, p]) => p.roles.includes(role)).map(([id, p]) => ({ id, label: p.label }));
 
 export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role, args: unknown[] = [], pick?: string): number {
+  if ((theme as string) === "soft") theme = "quiet"; // old looks
+  const wf = whereOf(args); if (wf.at) t += Math.max(0, wf.at);
+  if (wf.dur) { // a sound that lasts as long as its motion
+    const pn = c.createStereoPanner ? c.createStereoPanner() : null, o2 = c.createGain(); o2.gain.value = theme === "quiet" ? QUIET : 1;
+    if (pn && typeof wf.x === "number") { pn.pan.value = (Math.max(0, Math.min(1, wf.x)) * 2 - 1) * 0.75; o2.connect(pn).connect(dest); } else o2.connect(dest);
+    if (wf.kind === "pen") return penFollow(c, o2, t, wf, 0.14 * (wf.vol ?? 1), theme === "quiet" ? 0.7 : 1);
+    const kq = theme === "quiet" ? 0.5 : 1;
+    // Neha, 11 Dec: rolling only for paper- and flow-like sweeps ("roll"); lines and bars drawn left to right climb in plucks
+    // like callout and contour lines; several series drawn one after another make one soft pluck as the last one lands
+    if (wf.kind === "end") { const D = wf.dur ?? 0.6; pluck(c, o2, t + D, 392 * kq * note(4), 0.04 * (wf.vol ?? 1)); pluck(c, o2, t + D + 0.09, 392 * kq * note(7), 0.03 * (wf.vol ?? 1)); return D + 0.6; }
+    if (wf.kind === "chord") return CHORD_VOICES[wf.chord ?? chordPick](c, o2, t, rngFor(t, role, args), wf, wf.vol ?? 1, kq);
+    if (wf.kind === "up" || wf.kind === "across") return risePlucks(c, o2, t, rngFor(t, role, args), wf, wf.vol ?? 1, kq);
+    if (wf.kind === "scatter") return scatterPlucks(c, o2, t, rngFor(t, role, args), wf, wf.vol ?? 1, kq);
+    return MOTION_VOICES[motionPick](c, o2, t, rngFor(t, role, args), wf, (wf.vol ?? 1)); // one motion sound for every chart (Neha, 11 Dec)
+  }
   if (pick && pick !== "auto") { const p = PICKS[pick]; if (!p) return voice(c, dest, t, theme, role, args);
     if (p.moment) { const w = whereOf(args), out = c.createGain(); out.gain.value = theme === "quiet" ? QUIET : 1;
       if (typeof w.x === "number" && Number.isFinite(w.x) && c.createStereoPanner) { const pn = c.createStereoPanner(); pn.pan.value = (Math.max(0, Math.min(1, w.x)) * 2 - 1) * 0.75; out.connect(pn).connect(dest); } else out.connect(dest);
       return MOMENTS[pick](c, out, t, rngFor(t, role, args), MOMENT_LV[pick]); }
     if (!p.as) return 0; const [th, ro, f] = p.as; return voice(c, dest, t, th, ro, f ? f(args) : args); }
   if (!audible(role, theme, args)) return 0;
-  if (theme === "soft" && role === "step" && (dest as any).dry) dest = (dest as any).dry; // the clock tick stays dry, out of the room
   const a0 = args[0], w = whereOf(args), key = role === "land" && w.settle ? "settle" : role, r = rngFor(t, role, args);
   const out = c.createGain(); out.gain.value = 10 ** ((TRIM[theme][key] ?? 0) / 20);
   if (typeof w.x === "number" && Number.isFinite(w.x) && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = (Math.max(0, Math.min(1, w.x)) * 2 - 1) * 0.75; out.connect(p).connect(dest); }
   else out.connect(dest);
-  if (theme === "soft") switch (role) {
-    case "appear": paperSlide(c, out, t, r, LV.appear); return 0.45;
-    case "highlight": softPluck(c, out, t, r, penta(392, typeof a0 === "number" ? a0 : 0), LV.highlight * 0.55); return 0.36; // a soft pluck
-    case "step": clockTick(c, out, t, r, LV.step, !!w.tock); return 0.02; // a clock's second hand: each Play step, slider move or count-in
-    case "land": { const x = clamp01(a0), tt = t + r() * 0.008;
-      if (w.settle) settle(c, out, tt, r, LV.land, clamp01(w.fill, 0));
-      else modal(c, out, tt, r, { f: 2300 * 2 ** (x * 0.5) * vary(r, 0.08), peak: LV.land * (0.3 + 0.7 * x) * vary(r, 0.2), bright: 0.35 + 0.6 * x });
-      return 0.15; }
-    case "reveal": // a soft paper flick: a rustle sweeping down, with a low thump
-      noise(c, out, t, { dur: 0.11, peak: LV.reveal, type: "bandpass", f0: 3800, f1: 1100, q: 0.8, attack: 0.004, offset: r() * 0.6 });
-      sine(c, out, t, 140, LV.reveal * 0.5, 0.05, 0.004); return 0.14;
-    case "done": settle(c, out, t, r, LV.done, 0.35); return 0.2; // the last piece coming to rest, no tune
-    case "tap": paperTap(c, out, t + r() * 0.006, r, LV.tap); return 0.04;
-    case "roll": grains(c, out, t, r, clamp01(a0, 0), LV.roll); return 0.2;
-    case "play": return notes(c, out, t, a0 as number[], (tt, f) => marimba(c, out, tt, f, LV.play), 261.63);
-  }
-  if (theme === "bold") switch (role) {
+  // Quiet is Bold an octave lower and gentler (Neha, 11 Dec: "keep the same sound as bold, maybe at a lower frequency,
+  // which just sounds softer"); its taps and rolling grit stay out. The paper roll (a pick) plays in both.
+  const k = theme === "quiet" ? 0.5 : 1, q = theme === "quiet" ? QUIET : 1;
+  switch (role) {
     case "appear": // a quick glass swipe: bright noise rising, a faint high tink at the end
-      noise(c, out, t, { dur: 0.13, peak: LV.appear, type: "bandpass", f0: 1800, f1: 7500, q: 1.1, attack: 0.04, offset: 0.2 });
-      bell(c, out, t + 0.1, 2093, LV.appear * 0.35, 0.3, 3.5, 0.8); return 0.4;
-    case "highlight": bell(c, out, t, penta(1046.5, typeof a0 === "number" ? a0 : 0), LV.highlight * 0.85, 0.28); return 0.3;
-    case "step": click(c, out, t, LV.step * 1.15); return 0.02;
+      noise(c, out, t, { dur: 0.13, peak: LV.appear * q, type: "bandpass", f0: 1800 * k, f1: 7500 * k, q: 1.1, attack: 0.04, offset: 0.2 });
+      bell(c, out, t + 0.1, 2093 * k, LV.appear * 0.35 * q, 0.3, 3.5, 0.8); return 0.4;
+    case "highlight": bell(c, out, t, penta(1046.5 * k, typeof a0 === "number" ? a0 : 0), LV.highlight * 0.85 * q, 0.28); return 0.3;
+    case "step": click(c, out, t, LV.step * 1.15 * q, k); return 0.02;
     case "land": { const x = clamp01(a0), fill = w.settle ? clamp01(w.fill, 0) : 0;
-      bell(c, out, t, 660 * 2 ** (x * 1.1) * (1 - 0.3 * fill) * vary(r, 0.03), LV.land * (0.35 + 0.65 * x) * 0.85 * (1 - 0.4 * fill), 0.18 + 0.12 * x, 3.5, 1.2); return 0.3; }
-    case "reveal": bell(c, out, t, 1318.5, LV.reveal * 0.8, 0.22); bell(c, out, t + 0.06, 1975.5, LV.reveal * 0.7, 0.3); return 0.36;
-    case "done": [1046.5, 1318.5, 1568].forEach((f, k) => bell(c, out, t + k * 0.07, f, LV.done * [0.85, 0.7, 0.65][k], 0.75, 3.5, 1.2)); return 0.9;
-    case "tap": click(c, out, t, LV.tap * 0.6); return 0.02;
-    case "roll": grains(c, out, t, r, clamp01(a0, 0) * 0.6, LV.roll * 0.6, true); return 0.2;
-    case "play": return notes(c, out, t, a0 as number[], (tt, f) => bell(c, out, tt, f, LV.play * 0.85, 0.35), 523.25);
-  }
-  switch (role) { // quiet: low, soft sines with slow attacks
-    case "highlight": sine(c, out, t, penta(261.63, typeof a0 === "number" ? a0 : 0), LV.highlight * QUIET, 0.16, 0.012); return 0.18;
-    case "step": sine(c, out, t, 660, LV.step * QUIET, 0.03, 0.004); return 0.04;
-    case "land": { const x = clamp01(a0); sine(c, out, t, 180 + x * 140, LV.land * QUIET * (0.4 + 0.6 * x), 0.12, 0.006); return 0.14; }
-    case "done": sine(c, out, t, 392, LV.done * QUIET, 0.3, 0.015); sine(c, out, t + 0.12, 523.25, LV.done * QUIET * 0.8, 0.4, 0.015); return 0.55;
-    case "play": return notes(c, out, t, a0 as number[], (tt, f) => sine(c, out, tt, f, LV.play * QUIET, 0.2, 0.01, "triangle"), 130.81);
+      bell(c, out, t, 660 * k * 2 ** (x * 1.1) * (1 - 0.3 * fill) * vary(r, 0.03), LV.land * (0.35 + 0.65 * x) * 0.85 * (1 - 0.4 * fill) * q, 0.18 + 0.12 * x, 3.5, 1.2); return 0.3; }
+    case "reveal": bell(c, out, t, 1318.5 * k, LV.reveal * 0.8 * q, 0.22); bell(c, out, t + 0.06, 1975.5 * k, LV.reveal * 0.7 * q, 0.3); return 0.36;
+    case "done": [1046.5, 1318.5, 1568].forEach((f, i) => bell(c, out, t + i * 0.07, f * k, LV.done * [0.85, 0.7, 0.65][i] * q, 0.75, 3.5, 1.2)); return 0.9;
+    case "tap": click(c, out, t, LV.tap * 0.6 * q, k); return 0.02;
+    case "roll": grains(c, out, t, r, clamp01(a0, 0) * 0.6, LV.roll * 0.6 * q, true, k); return 0.2; // quiet: the same grit, an octave lower
+    case "play": return notes(c, out, t, a0 as number[], (tt, f) => bell(c, out, tt, f, LV.play * 0.85 * q, 0.35), 523.25 * k);
   }
   return 0;
 }
@@ -347,7 +382,7 @@ export function bus(c: C, dest: AudioNode = c.destination) {
 export async function renderTrack(events: SoundEvent[], seconds: number, { sampleRate = 48000, shift = 0, speed = 1 } = {}): Promise<AudioBuffer> {
   const len = Math.max(1, Math.ceil(seconds * sampleRate)); const c = new OfflineAudioContext(2, len, sampleRate), out = bus(c);
   // no room-tone bed under the track (it read as hiss under a voice-over): the room is only the bus's short reverb
-  for (const e of events) { const t = Math.max(0, (e.t / (speed || 1) + shift) / 1000); if (t < seconds) voice(c, out, t, e.theme, e.role, e.args, e.pick); }
+  for (const e of events) { const t = Math.max(0, (e.t / (speed || 1) + shift) / 1000); if (t < seconds) voice(c, out, t, e.theme, e.role, atSpeed(e.args, speed), e.pick); }
   return c.startRendering();
 }
 // 16-bit PCM WAV, stereo (mono buffers are written to both channels)

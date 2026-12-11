@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, hint, num as numFmt } from "../../../lib/kit";
+import { bind, dur, hint, num as numFmt , edge } from "../../../lib/kit";
 
 type Row = { fips: string; state: string; mig: number | null; per1000: number | null };
 
@@ -37,7 +37,7 @@ const render: ChartRender = (ctx) => {
   const max = () => (d3.max(d, (r) => (has(r) ? Math.abs(val(r)!) : 0)) || 1) * 0.8;
   const cells = GRID.map(([fips, ab, c, r]) => ({ r: by.get(fips), ab, x: ox + (c + (r & 1 ? 0.5 : 0)) * dx, y: oy + r * dy }));
   const tile = g.append("g").selectAll("g").data(cells).join("g").attr("transform", (c) => `translate(${c.x},${c.y})`);
-  const shape = tile.append("path").attr("d", hex(R - 1.2)).style("stroke", "var(--surface)").attr("stroke-width", 1);
+  const shape = tile.append("path").attr("d", hex(R - 1.2)).style("stroke", edge).attr("stroke-width", 1);
   const ab = tile.append("text").attr("text-anchor", "middle").attr("y", narrow ? 4 : -2).style("font-size", "11px").style("font-weight", 700).style("pointer-events", "none").text((c) => c.ab);
   const num = tile.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 11).style("font-size", "9.5px").style("pointer-events", "none").style("display", () => (narrow ? "none" : null));
   // short tile numbers: the rate in its own format, totals of 1,000 or more as 523k / 1.2m

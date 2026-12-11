@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint , edge } from "../../../lib/kit";
 
 type N = { id: string; name: string; group: string; population: number | null; borders: number; i: number; r: number; size: number; deg: number; x: number; y: number; vx?: number; vy?: number; fx?: number | null; fy?: number | null };
 type Data = { groups?: string[]; nodes: (Omit<N, "i" | "r" | "x" | "y" | "size" | "deg" | "borders" | "population"> & Record<string, unknown>)[]; links: ([number | string, number | string] | { source: number | string; target: number | string })[] };
@@ -52,7 +52,7 @@ const render: ChartRender = (ctx) => {
 
   const link = g.append("g").selectAll("line").data(links).join("line").style("stroke", "var(--muted)").style("stroke-opacity", 0.35).attr("stroke-width", 1.2);
   const node = g.append("g").selectAll("g").data(nodes).join("g");
-  const dot = node.append("circle").attr("r", (n) => n.r).style("fill", (n) => paint(n)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  const dot = node.append("circle").attr("r", (n) => n.r).style("fill", (n) => paint(n)).style("stroke", edge).attr("stroke-width", 1.5);
   // islands get a dashed ring: no links at all
   node.filter((n) => !n.deg).append("circle").attr("r", (n) => n.r + 4).style("fill", "none").style("stroke", (n) => paint(n)).attr("stroke-dasharray", "2 3").style("opacity", 0.8);
   // label the most populous ~fifth and the two best connected, whatever the units
@@ -61,7 +61,7 @@ const render: ChartRender = (ctx) => {
   const big = (n: N) => (n.size >= popCut && n.size > 0) || (n.deg >= bCut && n.deg > 0);
   const labG = g.append("g").style("pointer-events", "none");
   const lab = labG.selectAll("text").data(nodes.filter(big)).join("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", (n) => n.r + 12).style("font-weight", 600).style("font-size", "11px")
-    .style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 3).text((n) => n.name);
+    .style("paint-order", "stroke").style("stroke", edge).attr("stroke-width", 3).text((n) => n.name);
   const draw = () => { link.attr("x1", (l) => l.source.x).attr("y1", (l) => l.source.y).attr("x2", (l) => l.target.x).attr("y2", (l) => l.target.y); node.attr("transform", (n) => `translate(${n.x},${n.y})`); lab.attr("transform", (n) => `translate(${n.x},${n.y})`); };
   draw();
   sim.on("tick", () => { clamp(); draw(); });

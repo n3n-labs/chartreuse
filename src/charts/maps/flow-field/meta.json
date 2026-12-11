@@ -19,7 +19,7 @@
     { "name": "quakes[].date", "type": "date", "description": "date, UTC" }
   ],
   "interactions": ["hover or tap a dot to read the place, magnitude, date and depth"],
-  "motion": "The strokes grow along the field from their seeds over about two seconds, then the quakes appear, smallest first.",
+  "motion": "The strokes grow along the field from their seeds over about two seconds, then the quakes appear, smallest first.", "motionDir": "none",
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "rim of the Pacific", "in": "title"}],
   "tags": ["flow field", "generative art", "data art", "earthquakes", "geology", "map", "Ring of Fire"],

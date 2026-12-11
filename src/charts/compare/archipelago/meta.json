@@ -14,8 +14,8 @@
     { "name": "population", "type": "number", "description": "people; sets the island's area", "unit": "people", "format": "count" }
   ],
   "interactions": ["hover or tap an island to read its population"],
-  "motion": "Islands rise out of the sea one by one, biggest first; the coast breathes slowly.",
-  "sound": "A wave on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motion": "Islands rise out of the sea one by one, biggest first; the coast breathes slowly.", "motionDir": "up",
+  "sound": "A wave on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "most populous", "in": "title"}],
   "tags": ["fantasy map", "fantasy cartography", "imagined", "islands", "size", "playful", "population"],
   "mobile": "works", "mobileNote": "Reads on a 390px phone as drawn", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

@@ -23,7 +23,7 @@ const STRONG: [RegExp, FamilyId, string, string[]][] = [
 const CUES: [RegExp, FamilyId, string][] = [
   [/\b(over time|trend|weekly|daily|monthly|yearly|years?|history|growth|timeline|since|season|cycle|before and after|change)\b/i, "time", "it changes over time"],
   [/\b(share|percent|%|proportion|breakdown|split|makes? up|composition|out of|one in|parts?)\b/i, "parts", "it's parts of a whole"],
-  [/\b(compare|vs\.?|versus|bigger|ranking|rank|top|best|worst|which|difference|gap|before and after)\b/i, "compare", "it compares values"],
+  [/\b(compare|vs\.?|versus|bigger|ranking|rank|ranked|sort|sorted|order|ordered|largest|smallest|top|best|worst|which|difference|gap|before and after)\b/i, "compare", "it compares values"],
   [/\b(correlat\w*|relationship|against|overlap|together|scatter|depends|link between|two measures|bold\w* .* (outcome|turned out|result))/i, "relationships", "it relates two measures"],
   [/\b(distribution|spread|range|uncertain|odds|chance|risk|forecast|probability|variance|outlier)\b/i, "spread", "it's about spread or odds"],
   [/\b(flow|funnel|pipeline|from .* to|migrat|journey|network|connect|transfer|stages?)\b/i, "flow", "things flow between states"],

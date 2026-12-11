@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur , edge } from "../../../lib/kit";
 
 type Star = { hip: number; con: string; name: string | null; bayer: string | null; ra: number; dec: number; mag: number; bv: number };
 type Line = { con: string; stars: number[] };
@@ -36,13 +36,13 @@ const render: ChartRender = (ctx) => {
   // stars: size by brightness (lower magnitude = brighter), a soft glow for the brightest
   const S = g.append("g").selectAll("g").data(stars.slice().sort((a, b) => b.mag - a.mag)).join("g").attr("transform", (s) => `translate(${xy(s)})`);
   S.filter((s) => s.mag < 1.2).append("circle").attr("r", (s) => r(s.mag) * 2.6).style("fill", (s) => col(s.con)).style("opacity", 0.16);
-  const core = S.append("circle").attr("r", (s) => r(s.mag)).style("fill", (s) => col(s.con)).style("stroke", "var(--surface)").attr("stroke-width", 1);
+  const core = S.append("circle").attr("r", (s) => r(s.mag)).style("fill", (s) => col(s.con)).style("stroke", edge).attr("stroke-width", 1);
   S.filter((s) => s.mag < 1.2).append("path").attr("d", (s) => { const k = r(s.mag) * 2.2; return `M${-k},0H${k}M0,${-k}V${k}`; }).style("stroke", "var(--fg)").attr("stroke-width", 0.7).style("opacity", 0.5);
   S.append("circle").attr("r", 11).style("fill", "transparent");
   // names for the bright ones, and for each figure
   const bright = stars.filter((s) => s.mag < 1.2);
   g.append("g").style("pointer-events", "none").selectAll("text").data(bright).join("text").attr("class", "lab").attr("x", (s) => xy(s)[0] + r(s.mag) + 6).attr("y", (s) => xy(s)[1] + 4).style("font-weight", 600).style("font-size", "11.5px")
-    .style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3px").text((s) => s.name!);
+    .style("paint-order", "stroke").style("stroke", edge).style("stroke-width", "3px").text((s) => s.name!);
   const conLab = cons.map((c) => { const pts = stars.filter((s) => s.con === c).map(xy); return { c, x: d3.mean(pts, (p) => p[0])!, y: d3.min(pts, (p) => p[1])! - 14 }; });
   const CL = g.append("g").style("pointer-events", "none").selectAll("text").data(conLab).join("text").attr("x", (l) => l.x).attr("y", (l) => Math.max(14, l.y)).attr("text-anchor", "middle")
     .style("font-size", "10px").style("letter-spacing", "0.14em").style("fill", (l) => col(l.c)).text((l) => NAMES[l.c].toUpperCase());

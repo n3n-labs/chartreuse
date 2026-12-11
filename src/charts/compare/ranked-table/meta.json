@@ -18,9 +18,10 @@
     { "name": "url", "type": "text", "description": "optional: the USGS event page; not drawn", "optional": true }
   ],
   "interactions": ["hover or tap a row to read its energy against #1", "the Bars chips switch between energy and magnitude"],
-  "motion": "Rows deal in from the right like cards, then the bars fill; switching the bar mode rescales them smoothly.",
-  "sound": "A chime on toggle; a pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motion": "Rows deal in from the right like cards, then the bars fill; switching the bar mode rescales them smoothly.", "motionDir": "none",
+  "sound": "Paper unrolls as it draws left to right. A chime on toggle; a pop pitched by rank on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "put together", "in": "title"}],
+  "soundPicks": {"appear": "paper-roll"},
   "tags": ["ranked table", "table", "leaderboard", "inline bars", "earthquakes", "science", "logarithmic"],
   "hints": { "barsFrom": 6.5, "valueHead": "MAG", "labelHead": "Where", "columns": [{ "field": "date", "head": "Date" }, { "field": "depth", "head": "Depth" }], "trim": "^\\d{4}\\s+|\\s+Earthquake$", "short": { "Burma (Myanmar)": "Myanmar" }, "top": "the largest" },
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",

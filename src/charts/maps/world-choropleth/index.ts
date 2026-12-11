@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-110m.json";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, domainFor, fillRow } from "../../../lib/kit";
+import { bind, dur, num, domainFor, fillRow , edge } from "../../../lib/kit";
 
 type Row = { id: string; code: string; name: string; v: number };
 
@@ -43,9 +43,9 @@ const render: ChartRender = (ctx) => {
   const fill = (b: number) => shade(ctx, 0.16 + (K > 1 ? b / (K - 1) : 1) * 0.84);
   g.append("path").attr("d", path(d3.geoGraticule10())!).style("fill", "none").style("stroke", "var(--grid)").attr("stroke-width", 0.5);
   const known = land.filter((f: any) => by.has(f.id)), unknown = land.filter((f: any) => !by.has(f.id));
-  g.append("g").selectAll("path").data(unknown).join("path").attr("d", path as any).style("fill", "var(--hl)").style("stroke", "var(--surface)").attr("stroke-width", 0.4);
+  g.append("g").selectAll("path").data(unknown).join("path").attr("d", path as any).style("fill", "var(--hl)").style("stroke", edge).attr("stroke-width", 0.4);
   const c = g.append("g").selectAll("path").data(known).join("path").attr("d", path as any)
-    .style("fill", (f: any) => fill(bin(by.get(f.id)!.v))).style("stroke", "var(--surface)").attr("stroke-width", 0.5);
+    .style("fill", (f: any) => fill(bin(by.get(f.id)!.v))).style("stroke", edge).attr("stroke-width", 0.5);
   const info = (f: any) => { const r = by.get(f.id)!; return { label: r.name, value: fv(r.v), note: `${NAMES[bin(r.v)]} band` }; };
   bind(ctx, c, info, (f: any) => bin(by.get(f.id)!.v));
   // the key: five swatches, each also a filter

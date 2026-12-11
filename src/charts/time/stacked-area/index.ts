@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { axisX, gridY, dur, num } from "../../../lib/kit";
+import { axisX, gridY, dur, num , edge } from "../../../lib/kit";
 
 type Row = { year: number } & Record<string, number>;
 // the example's layers keep their plain names; a buyer's own number columns become layers under their own keys
@@ -32,7 +32,7 @@ const render: ChartRender = (ctx) => {
     grid.selectAll("*").remove(); gridY(grid, y, L, W - L - R, 4, (v) => f.short(v));
     const lay = layerG.selectAll<SVGPathElement, any>("path").data(S, (s: any) => s.key);
     lay.exit().transition().duration(t).style("opacity", 0).remove();
-    const all = lay.enter().append("path").style("fill", (s: any) => ctx.ink(KEYS.indexOf(s.key))).style("stroke", "var(--surface)").attr("stroke-width", 0.8).attr("d", (s: any) => flat(s)).merge(lay as any);
+    const all = lay.enter().append("path").style("fill", (s: any) => ctx.ink(KEYS.indexOf(s.key))).style("stroke", edge).attr("stroke-width", 0.8).attr("d", (s: any) => flat(s)).merge(lay as any);
     ((t ? all.transition().duration(t).ease(d3.easeCubicInOut) : all) as any).attr("d", (s: any) => area(s)).style("opacity", 0.9);
     // hover a layer: read its value in the year under the pointer
     all.style("cursor", "pointer")

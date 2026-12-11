@@ -20,8 +20,8 @@
     { "name": "planets[].periodDays", "type": "number", "sign": "non-negative", "description": "length of its year, days", "unit": "days", "format": "decimal", "fixed": true }
   ],
   "interactions": ["hover or tap a stage to read its count", "hover a planet to read its size, sunlight and year", "Play walks down the stages"],
-  "motion": "The stages pour in one under the other, each narrower than the last; the ten survivors pop out at the bottom.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motion": "The stages pour in one under the other, each narrower than the last; the ten survivors pop out at the bottom.", "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "ten are Earth-sized", "in": "title", "style": "underline"}],
   "tags": ["drop-off", "conversion", "pipeline", "stages", "space", "exoplanets", "Kepler"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",

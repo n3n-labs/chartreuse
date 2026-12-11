@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num , edge } from "../../../lib/kit";
 
 type Row = { country: string; code: string; total: number } & Record<string, number>;
 const OLD = ["gold", "silver", "bronze"]; // the example's series keep their order; a buyer's own number keys follow
@@ -39,7 +39,7 @@ const render: ChartRender = (ctx) => {
   // blossoms: one flower per unit of the first series (a gold medal in the example), a spike from the top of the stem
   const petals = (r: number) => d3.range(5).map((k) => { const a = (k / 5) * Math.PI * 2 - Math.PI / 2; return `M${Math.cos(a) * r * 0.9},${Math.sin(a) * r * 0.9} m-${r * 0.55},0 a${r * 0.55},${r * 0.55} 0 1,0 ${r * 1.1},0 a${r * 0.55},${r * 0.55} 0 1,0 -${r * 1.1},0`; }).join(" ");
   const bloom = sway.selectAll("g.f").data((r) => d3.range(flowers(r[K0])).map((k) => ({ k, r, x: (k % 2 ? 1 : -1) * (k === 0 ? 0 : 5.5), yy: -y(r.total) + Math.floor((k + 1) / 2) * 7.4 }))).join("g").attr("class", "f").attr("transform", (f) => `translate(${f.x},${f.yy})`);
-  bloom.append("path").attr("d", petals(4.3)).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 0.6);
+  bloom.append("path").attr("d", petals(4.3)).style("fill", ctx.ink(0)).style("stroke", edge).attr("stroke-width", 0.6);
   bloom.append("circle").attr("r", 1.6).style("fill", ctx.ink(4));
   // labels: total above the plant, the code in the soil
   P.append("text").attr("class", "v").attr("y", (r) => -y(r.total) - 10).attr("text-anchor", "middle").style("font-size", "11px").text((r) => ft.short(r.total));

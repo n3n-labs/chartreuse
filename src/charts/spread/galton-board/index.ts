@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, num } from "../../../lib/kit";
+import { bind, axisX, num, edge as edgeOf } from "../../../lib/kit";
 
 type Row = { country: string; value: number };
 type Data = { year: number; countries: Row[] };
@@ -51,7 +51,7 @@ const render: ChartRender = (ctx) => {
   const hit = g.append("g").selectAll("rect").data(binData).join("rect").attr("x", (d) => x0 + d.b * bw).attr("y", binTop).attr("width", bw).attr("height", floor - binTop).style("fill", "transparent");
   bind(ctx, hit, (d) => ({ label: `${binLab(d.b)}${f.word ? " " + f.word : ""}`, value: `${d.list.length} ${d.list.length === 1 ? "country" : "countries"}`, note: d.list.slice(0, 4).map((c) => c.country).join(", ") + (d.list.length > 4 ? "…" : "") }), (d) => d.b);
 
-  const dots = g.append("g").selectAll("circle").data(balls).join("circle").attr("cx", (b) => b.fx).attr("cy", (b) => b.fy).attr("r", r - 0.2).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 0.6);
+  const dots = g.append("g").selectAll("circle").data(balls).join("circle").attr("cx", (b) => b.fx).attr("cy", (b) => b.fy).attr("r", r - 0.2).style("fill", ctx.ink(0)).style("stroke", edgeOf).attr("stroke-width", 0.6);
   bind(ctx, dots, (b: Ball) => ({ label: b.country, value: f(b.value), note: `${D.year}` }), (b) => b.b);
   const nodes = dots.nodes() as SVGCircleElement[];
 

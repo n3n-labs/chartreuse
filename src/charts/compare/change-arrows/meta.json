@@ -15,8 +15,8 @@
     { "name": "y2023", "type": "number", "description": "the end value: children per woman in 2023 (the arrowhead is labelled hints.to, else the year in this description)", "unit": "births per woman", "format": "decimal" }
   ],
   "interactions": ["hover or tap a row to read both rates and the change"],
-  "motion": "The arrows shoot from their start values to their end values (1970 to 2023 in the example), one after another.",
-  "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motion": "The arrows shoot from their start values to their end values (1970 to 2023 in the example), one after another.", "motionDir": "chord-a",
+  "sound": "A pop pitched by row on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "0.7", "in": "title"}],
   "tags": ["arrow chart", "change", "before and after", "direction", "fertility", "population", "demography"],
   "hints": { "from": "1970", "to": "2023", "noun": "countries", "reference": { "unit": "births per woman", "value": 2.1, "name": "replacement level" } },

@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-110m.json";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, domainFor, hint, fillRow } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint, fillRow , edge } from "../../../lib/kit";
 
 type Row = { id: string; name: string; v: (number | null)[] };
 type Data = { years: number[]; rows: Row[] };
@@ -42,7 +42,7 @@ const render: ChartRender = (ctx) => {
   const t = (b: number) => (K > 1 ? b / (K - 1) : 1), mark = fv.format === "percent" ? hint(ctx, "mark") : undefined;
   let yi = last;
   const fill = (f: any) => { const v = by.get(f.id)?.v[yi]; return v == null ? "var(--hl)" : shade(ctx, t(bin(v))); };
-  const c = g.append("g").selectAll("path").data(land).join("path").attr("d", path as any).style("fill", fill).style("stroke", "var(--surface)").attr("stroke-width", 0.4);
+  const c = g.append("g").selectAll("path").data(land).join("path").attr("d", path as any).style("fill", fill).style("stroke", edge).attr("stroke-width", 0.4);
   const info = (f: any) => { const r = by.get(f.id); if (!r) return { label: f.properties.name, value: "no data", note: "" };
     return { label: r.name, value: `${r.v[yi] == null ? "–" : fv(r.v[yi]!)} in ${D.years[yi]}`, note: `${r.v[0] == null ? "–" : fv.short(r.v[0]!)} in ${D.years[0]}` }; };
   bind(ctx, c, info, (f: any) => bin(by.get(f.id)?.v[yi] ?? 0));

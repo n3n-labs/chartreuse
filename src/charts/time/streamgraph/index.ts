@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { axisX, dur, num, fillH } from "../../../lib/kit";
+import { axisX, dur, num, fillH , edge } from "../../../lib/kit";
 
 type Row = { year: number } & Record<string, number>;
 // the example's streams keep their plain names; a buyer's own number columns become streams under their own keys
@@ -22,7 +22,7 @@ const render: ChartRender = (ctx) => {
   g.append("g").selectAll("line").data(x.ticks(7).filter((v) => v % 10 === 0 && v > x.domain()[0] && v < x.domain()[1])).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", T).attr("y2", H - B).style("stroke", "var(--grid)");
   const area = (k: number) => d3.area<any>().x((p) => x(p.data.year)).y0((p) => mid + (y(p[0]) - mid) * k).y1((p) => mid + (y(p[1]) - mid) * k).curve(d3.curveBasis);
   const ink = (k: string) => ctx.ink(KEYS.indexOf(k as any));
-  const streams = g.append("g").selectAll("path").data(S).join("path").attr("d", area(1)).style("fill", (s) => ink(s.key)).style("opacity", 0.92).style("stroke", "var(--surface)").attr("stroke-width", 0.6);
+  const streams = g.append("g").selectAll("path").data(S).join("path").attr("d", area(1)).style("fill", (s) => ink(s.key)).style("opacity", 0.92).style("stroke", edge).attr("stroke-width", 0.6);
   // labels sit where each stream is thickest and fits them
   const labs = S.map((s) => { let best = 0; s.forEach((p, i) => { if (p[1] - p[0] > s[best][1] - s[best][0]) best = i; });
     const p = s[Math.min(Math.max(best, 8), s.length - 8)], th = y(p[0]) - y(p[1]); return { key: s.key, x: x(p.data.year), y: (y(p[0]) + y(p[1])) / 2, th }; });

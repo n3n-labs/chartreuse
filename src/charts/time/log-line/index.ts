@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, domainFor, fillH } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, fillH , edge } from "../../../lib/kit";
 
 type Row = { year: number; transistors: number };
 
@@ -41,7 +41,7 @@ const render: ChartRender = (ctx) => {
   const trend = g.append("path").style("fill", "none").style("stroke", ctx.ink(1)).attr("stroke-width", 1.5).attr("stroke-dasharray", "5 5");
   const trendData = d3.range(y0, y1 + 0.5, 0.5).map((yr) => ({ year: yr, transistors: fit(yr) }));
   const path = g.append("path").style("fill", "none").style("stroke", ctx.ink(0)).attr("stroke-width", 2.4).attr("stroke-linejoin", "round");
-  const dots = g.selectAll("circle").data(d).join("circle").attr("r", 4).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  const dots = g.selectAll("circle").data(d).join("circle").attr("r", 4).style("fill", ctx.ink(0)).style("stroke", edge).attr("stroke-width", 1.5);
   bind(ctx, dots, (r) => ({ label: `${r.year}`, value: f(r.transistors), note: `the trend line says ${f.short(fit(r.year))}` }), (r) => Math.round(Math.log10(r.transistors)));
   const note = g.append("text").attr("class", "lab").attr("x", L + 8).attr("y", T - 18).style("font-size", "13px").style("font-weight", 700);
   const sub = g.append("text").attr("x", L + 8).attr("y", T - 4).style("font-size", "10px");

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint , edge } from "../../../lib/kit";
 
 type Node = { name: string; value?: number; children?: Node[] };
 
@@ -19,8 +19,8 @@ const render: ChartRender = (ctx) => {
     .style("cursor", (nd) => (nd.depth === 1 ? "zoom-in" : "pointer"));
   const label = g.append("g").style("pointer-events", "none").attr("text-anchor", "middle").selectAll("g").data(nodes).join("g");
   const lname = label.append("text").attr("class", "lab").style("font-weight", (nd) => (nd.depth === 1 ? 800 : 600)).style("fill", "var(--fg)")
-    .style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((nd) => nd.data.name);
-  const lval = label.append("text").attr("class", "v").attr("dy", "1.2em").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3)
+    .style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3).text((nd) => nd.data.name);
+  const lval = label.append("text").attr("class", "v").attr("dy", "1.2em").style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3)
     .text((nd) => `${f.short(nd.value!)} · ${((nd.value! / total) * 100).toFixed(1)}%`);
   let focus = root as d3.HierarchyCircularNode<Node>, view: [number, number, number] = [root.x, root.y, root.r * 2];
   const zoomTo = (v: [number, number, number]) => {

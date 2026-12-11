@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, axisX, dur, num, domainFor, fillH, fillRow, hint } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, fillH, fillRow, hint , edge } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; share: number };
 type Data = { year: number; rows: Row[] };
@@ -34,7 +34,7 @@ const render: ChartRender = (ctx) => {
   G.append("text").attr("class", "v").attr("y", 18).style("font-size", "10px").style("fill", "var(--muted)").text((d) => `median ${f.short(d.med)}`);
   const pts = groups.flatMap((d) => d.v.map((r) => ({ r, d, j: (rnd() - 0.5) * (row - 18) })));
   const dot = G.selectAll("circle").data((d) => pts.filter((p) => p.d === d)).join("circle").attr("cx", (p) => x(p.r.share)).attr("cy", (p) => p.j).attr("r", 4)
-    .style("fill", (p) => inkOf(ctx, p.d.ci)).style("fill-opacity", 0.75).style("stroke", "var(--surface)").attr("stroke-width", 0.7);
+    .style("fill", (p) => inkOf(ctx, p.d.ci)).style("fill-opacity", 0.75).style("stroke", edge).attr("stroke-width", 0.7);
   const med = G.append("line").attr("x1", (d) => x(d.med)).attr("x2", (d) => x(d.med)).attr("y1", -row / 2 + 6).attr("y2", row / 2 - 6).style("stroke", "var(--fg)").attr("stroke-width", 3).attr("stroke-linecap", "round");
   bind(ctx, dot, (p) => ({ label: p.r.country, value: f(p.r.share), note: year != null ? `${p.d.c}, ${year}` : p.d.c }), (p) => p.d.ci);
   ctx.onEnter(() => {

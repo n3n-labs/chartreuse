@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillRow, hint } from "../../../lib/kit";
+import { bind, dur, num, fillRow, hint , edge } from "../../../lib/kit";
 
 // one creature per row: `body` names it; its measures play roles (hints.roles, else the first numbers in order); `group` colours it
 type Row = { body: string; group?: string; [k: string]: unknown };
@@ -72,7 +72,7 @@ const render: ChartRender = (ctx) => {
     const e = Math.max(2.6, r * 0.2), ex = r * 0.34;
     [-1, 1].forEach((k) => { s.append("circle").attr("cx", k * ex).attr("cy", -r * 0.18).attr("r", e).style("fill", "var(--surface)");
       s.append("circle").attr("class", "pupil").attr("cx", k * ex + e * 0.25).attr("cy", -r * 0.15).attr("r", e * 0.5).style("fill", "var(--fg)").style("transform-box", "fill-box").style("transform-origin", "center"); });
-    s.append("path").attr("d", `M${-r * 0.22},${r * 0.24} q${r * 0.22},${r * 0.2} ${r * 0.44},0`).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 1.6).attr("stroke-linecap", "round");
+    s.append("path").attr("d", `M${-r * 0.22},${r * 0.24} q${r * 0.22},${r * 0.2} ${r * 0.44},0`).style("fill", "none").style("stroke", edge).attr("stroke-width", 1.6).attr("stroke-linecap", "round");
   });
   cell.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", 74).style("font-weight", 700).style("font-size", "12.5px").text((d) => d.body);
   cell.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 89).style("font-size", "10px").style("fill", "var(--muted)")

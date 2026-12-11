@@ -6,6 +6,7 @@
 //   public/charts/<id>.json  the manifest; public/charts/<id>.data.json its example data
 //   public/schema/v1/meta.json  JSON Schema for meta.json
 // Exit 1 with every problem listed when a chart breaks the contract.
+import { writeTokens, tokensMd } from "./tokens.ts";
 import { readFileSync, writeFileSync as writeRaw, renameSync, mkdirSync, readdirSync, existsSync, statSync } from "node:fs";
 
 // Write to a temp name, then rename: a reader (a test, the dev server) running while the catalogue rebuilds sees the old
@@ -134,6 +135,7 @@ function main() {
 To visualize a multi-agent system, an orchestrator and its subagents, or an agent trace, start from the run's log (one row per message or call: from, to, when). These charts take that data; none is tied to AI, so services, people or any sender and receiver work too.
 ${agentCharts.map((m) => `- [${m.name}](/charts/${m.id}.md): ${m.summary}`).join("\n")}
 ` : "";
+  const TOK = writeTokens(ROOT, PUB), iro = TOK.find((t) => t.name === "iroshizuku")!;
   writeFileSync(join(PUB, "llms.txt"), `# Chartreuse
 
 > A chart library with motion and sound, built for people and agents: ${cat.length} chart types grouped by data type, each live with real public data and its source.
@@ -159,11 +161,19 @@ ${PRELAUNCH ? `- **Not on npm yet:** the \`chartreuse\` npm package and the GitH
 - [catalog.json](/catalog.json): every chart with its fields and use/avoid lists
 - [Schema for meta.json](/schema/v1/meta.json)
 - Colours: six Iroshizuku inks in a fixed order, never more than six; sound off until the viewer turns it on; motion subtle.
+- [Design tokens](/tokens.md) for every theme (${TOK.map((t) => t.name).join(", ")}), Soft and Bold, dark and light; JSON at [/tokens.json](/tokens.json)
+
+## Design tokens: Iroshizuku (the default), Soft
+- Series (fills, in order), dark: ${(iro.soft.dark.series as string[]).join(" ")} · light: ${(iro.soft.light.series as string[]).join(" ")}
+- Series lines and small dots, light: ${(iro.soft.light.seriesLine as string[]).join(" ")}
+- Dark: paper ${iro.soft.dark.paper}, card ${iro.soft.dark.surface}, text ${iro.soft.dark.fg}, labels ${iro.soft.dark.muted}, grid ${iro.soft.dark.grid}, muted marks ${iro.soft.dark.rest}
+- Light: paper ${iro.soft.light.paper}, card ${iro.soft.light.surface}, text ${iro.soft.light.fg}, labels ${iro.soft.light.muted}, grid ${iro.soft.light.grid}, muted marks ${iro.soft.light.rest}
+- No black or dark borders on shapes: an edge is the shape's own colour a shade or two darker.
 
 ${agentSection}
 ${byFam}
 `);
-  writeFileSync(join(PUB, "llms-full.txt"), ok.map(md).join("\n---\n\n"));
+  writeFileSync(join(PUB, "llms-full.txt"), ok.map(md).join("\n---\n\n") + "\n---\n\n" + tokensMd(TOK));
   writeFileSync(join(PUB, "schema/v1/meta.json"), JSON.stringify({ $schema: "https://json-schema.org/draft/2020-12/schema", title: "Chartreuse chart meta", type: "object",
     required: ["id", "name", "family", "tier", "summary", "title", "subtitle", "howToRead", "useWhen", "avoidWhen", "fields", "interactions", "motion", "sound", "tags", "source", "mobile", "mobileNote", "mobileChecked", "ratios", "bestRatio"],
     properties: { id: { type: "string", pattern: "^[a-z0-9-]+$" }, name: { type: "string" }, family: { enum: Object.keys(FAMILIES) }, tier: { const: "free" }, summary: { type: "string" }, needs: { type: "string", description: "the data it needs and what it can't do, in plain words" }, title: { type: "string" }, subtitle: { type: "string" }, howToRead: { type: "string" },

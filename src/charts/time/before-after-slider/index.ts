@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-110m.json";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, domainFor, hint } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint , edge } from "../../../lib/kit";
 
 type C = { id: string; name: string; before: number; after: number };
 // k: 0..1 along the legend's range
@@ -24,7 +24,7 @@ const render: ChartRender = (ctx) => {
   const clipA = defs.append("clipPath").attr("id", `ba-a-${uid}`).append("rect").attr("x", 0).attr("y", 0).attr("height", H);
   const clipB = defs.append("clipPath").attr("id", `ba-b-${uid}`).append("rect").attr("y", 0).attr("height", H);
   const layer = (key: "before" | "after", clip: string) => g.append("g").attr("clip-path", `url(#${clip})`).selectAll("path").data(geo.features).join("path").attr("d", path as any)
-    .style("fill", (f: any) => { const c = by.get(f.id); return c ? shade(ctx, K(c[key])) : ctx.rest; }).style("stroke", "var(--surface)").attr("stroke-width", 0.5);
+    .style("fill", (f: any) => { const c = by.get(f.id); return c ? shade(ctx, K(c[key])) : ctx.rest; }).style("stroke", edge).attr("stroke-width", 0.5);
   const A = layer("before", `ba-a-${uid}`), B = layer("after", `ba-b-${uid}`);
   const info = (f: any) => { const c = by.get(f.id); return c ? { label: c.name, value: `${f.short(c.before)} → ${f(c.after)}${sfx}`, note: `${D.before} → ${D.after}` } : { label: f.properties.name, value: "no data for both years" }; };
   bind(ctx, A as any, info, (f: any) => Math.round(K(by.get(f.id)?.before ?? lo) * 6));

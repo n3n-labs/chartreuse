@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, hint, clip } from "../../../lib/kit";
+import { bind, axisX, dur, num, hint, clip , edge } from "../../../lib/kit";
 
 type Row = { name: string; year: number; age: number };
 
@@ -35,7 +35,7 @@ const render: ChartRender = (ctx) => {
   const sorted = meds.slice().sort((a, b) => a.m - b.m), lift = (d: (typeof meds)[number]): number => { const k = sorted.indexOf(d); return k > 0 && x(d.m) - x(sorted[k - 1].m) < 26 && !(k > 1 && lift(sorted[k - 1]) > 0) ? 14 : 0; };
   mk.append("text").attr("class", "v").attr("y", (d) => T - 10 - lift(d)).attr("text-anchor", "middle").style("font-size", "11px").style("fill", (d) => ctx.ink(d.i)).style("font-weight", 700).text((d) => f.short(d.m));
   const dot = g.append("g").selectAll("circle").data(dots).join("circle").attr("cx", (d) => d.cx).attr("cy", (d) => d.cy).attr("r", r)
-    .style("fill", (d) => ctx.ink(d.e)).style("stroke", "var(--surface)").attr("stroke-width", 0.6);
+    .style("fill", (d) => ctx.ink(d.e)).style("stroke", edge).attr("stroke-width", 0.6);
   bind(ctx, dot, (d) => ({ label: d.name, value: f(d.age), note: topic ? `${topic}, ${d.year}` : String(d.year) }), (d) => d.e * 3);
   ctx.play(ERAS.length, (i) => {
     dot.style("opacity", (d) => (d.e === i ? 1 : 0.12)); mk.style("opacity", (d) => (d.i === i ? 1 : 0.2));

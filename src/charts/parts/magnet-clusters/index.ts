@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillH } from "../../../lib/kit";
+import { bind, dur, num, fillH , edge } from "../../../lib/kit";
 
 type Data = { groups: string[]; countries: [string, number, number][]; year: number };
 type N = { name: string; gi: number; pop: number; r: number; x: number; y: number; vx?: number; vy?: number };
@@ -29,7 +29,7 @@ const render: ChartRender = (ctx) => {
   mag.append("path").attr("d", "M-24,34 L-24,10 A24,24 0 0 1 24,10 L24,34").style("fill", "none").style("stroke", (_t, i) => ctx.ink(i)).attr("stroke-width", 13);
   mag.append("path").attr("d", "M-30.5,28 h13 v8 h-13Z M17.5,28 h13 v8 h-13Z").style("fill", "var(--muted)");
 
-  const dot = g.append("g").selectAll("circle").data(nodes).join("circle").attr("cx", (n) => n.x).attr("cy", (n) => n.y).attr("r", (n) => n.r).style("fill", (n) => ctx.ink(n.gi)).style("stroke", "var(--surface)").attr("stroke-width", 0.7);
+  const dot = g.append("g").selectAll("circle").data(nodes).join("circle").attr("cx", (n) => n.x).attr("cy", (n) => n.y).attr("r", (n) => n.r).style("fill", (n) => ctx.ink(n.gi)).style("stroke", edge).attr("stroke-width", 0.7);
   bind(ctx, dot, (n) => ({ label: n.name, value: people(n.pop), note: G[n.gi] }), (n) => n.gi);
 
   // labels under each cluster

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillRow, hint, clip } from "../../../lib/kit";
+import { bind, dur, num, fillRow, hint, clip , edge } from "../../../lib/kit";
 
 type Data = { total: number; sets: { name: string; size: number }[]; combos: { sets: string[]; count: number }[] };
 
@@ -68,7 +68,7 @@ const render: ChartRender = (ctx) => {
   const setRow = g.append("g").selectAll("g").data(setNames).join("g").attr("transform", (_s, k) => `translate(0,${my(k)})`);
   setRow.append("rect").attr("x", (_s, k) => 66 - sx(sizes[k])).attr("width", (_s, k) => sx(sizes[k])).attr("y", -6).attr("height", 12).attr("rx", 2).style("fill", ctx.ink(2)).style("opacity", 0.75);
   setRow.append("text").attr("class", "lab").attr("x", 74).attr("y", 4).style("font-size", "11.5px").text((s) => clip(s, 18));
-  setRow.append("text").attr("class", "v").attr("x", 62 - 0).attr("y", 4).attr("text-anchor", "end").style("font-size", "9.5px").style("fill", "var(--fg)").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3)
+  setRow.append("text").attr("class", "v").attr("x", 62 - 0).attr("y", 4).attr("text-anchor", "end").style("font-size", "9.5px").style("fill", "var(--fg)").style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3)
     .text((_s, k) => f.short(sizes[k]));
   g.append("text").attr("x", 66).attr("y", my(0) - R / 2 - 6).attr("text-anchor", "end").style("font-size", "10px").text("all in each set");
   // reading
