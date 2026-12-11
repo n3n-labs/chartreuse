@@ -18,7 +18,7 @@
   "hints": { "noun": "countries" },
   "interactions": ["hover or tap a country to read its population and shares", "hover or tap a continent's ring for its total"],
   "motion": "Continents open like bubbles one after another, then their countries pop in, biggest first.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "India", "text": "{label}: {value}"}, {"type": "underline", "words": "India and China", "in": "title"}],
   "tags": ["circle packing", "bubbles", "hierarchy", "population", "countries", "continents", "people"],
   "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",

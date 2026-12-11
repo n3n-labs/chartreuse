@@ -22,7 +22,7 @@
   "interactive": ["slider"],
   "interactions": ["drag the divider (or the handle) left and right", "the Before and After buttons jump to one side", "hover or tap a country to read both years"],
   "motion": "The divider sweeps once from 2005 to 2024 when the map comes into view, then rests in the middle.",
-  "sound": "A chime at either end. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A chime at either end. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "seven in ten", "in": "title"}],
   "tags": ["before and after", "swipe", "compare", "slider", "map", "internet", "technology"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

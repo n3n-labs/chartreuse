@@ -19,7 +19,7 @@
   ],
   "interactions": ["hover a stream to read its tonnes and share in any year"],
   "motion": "The streams swell outward from the centre line one after another; labels fade in once they settle.",
-  "sound": "A pop when the hovered year changes, pitched by stream. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop when the hovered year changes, pitched by stream. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "in 2016", "in": "title"}],
   "tags": ["streamgraph", "stream", "parts over time", "food", "meat", "agriculture"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

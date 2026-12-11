@@ -21,7 +21,7 @@
   "interactive": ["regroup"],
   "interactions": ["hover or tap a dot to read its country", "Map and Continents regroup the particles"],
   "motion": "The particles drift in from a loose cloud and settle into their countries; switching view sends them flying to their continent's pile and back.",
-  "sound": "A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "three dots in five", "in": "title"}],
   "tags": ["particles", "unit chart", "dot map", "data art", "population", "world", "generative"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",

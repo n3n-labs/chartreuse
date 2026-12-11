@@ -21,7 +21,7 @@
   "interactive": ["filter"],
   "interactions": ["hover a band to read its value and share in any year", "the legend buttons switch sources off and on; the rest re-stack"],
   "motion": "Bands rise from the baseline one after another, coal first; switching a source off re-stacks the rest smoothly.",
-  "sound": "A pop when the hovered year changes, pitched by source; a whoosh when the stack re-forms. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop when the hovered year changes, pitched by source; a whoosh when the stack re-forms. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "overtook hydropower", "in": "title"}],
   "tags": ["stacked area", "parts over time", "legend toggle", "energy", "electricity", "climate"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

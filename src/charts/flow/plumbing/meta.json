@@ -20,7 +20,7 @@
   "hints": { "names": { "recycled": "Recycled", "landfilled": "Landfilled", "incinerated": "Burned", "mismanaged": "Leaked" }, "verbs": { "recycled": "comes out of the end as recycled plastic", "landfilled": "drains into managed landfill", "incinerated": "goes up the chimney in incinerators", "mismanaged": "leaks out: littered, dumped or burned in the open" }, "what": "plastic waste", "rowNames": { "World": "the world" } },
   "interactions": ["hover or tap a pipe, a drip, the smoke or the spout to read its amount and share"],
   "motion": "The flow fills the pipe, the drain and chimney extend, and the puddle spreads; then the leak drips and the smoke rises slowly. The pipe reshapes for each region.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "9%", "in": "title"}],
   "tags": ["losses", "leaks", "waste", "plastic", "recycling", "environment", "flow"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

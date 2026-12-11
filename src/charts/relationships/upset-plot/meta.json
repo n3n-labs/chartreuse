@@ -17,7 +17,7 @@
   "hints": { "other": "Other methods" },
   "interactions": ["hover or tap a column or bar to read that combination", "hover a method to light every column that includes it"],
   "motion": "Bars grow up from the matrix one column after another, and the columns' dots fade in with them.",
-  "sound": "A pop on hover, higher for combinations of more methods. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover, higher for combinations of more methods. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "Three in ten", "in": "title"}],
   "tags": ["upset", "set overlaps", "intersections", "venn alternative", "space", "exoplanets", "astronomy"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",

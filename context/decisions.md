@@ -19,6 +19,7 @@ Newest first. Quotes are Neha's words. Fuller logs: `content/decisions.md` (prod
 | 2026-12-05 | Charts take any data in their shape, key names free; users' data never gets the example's hints. | 100 charts only worked with their example; wrong words are worse than neutral ones. |
 | 2026-12-05 | Studio previews in iPhone and MacBook frames; `/themes` retired into the Studio. | "Make phone screen in studio as well. Make it look like an iphone and macbook." |
 | 2026-12-03 | Sound: no step sounds, at most ~3 sounds/s, quiet while drawing, mute per chart. | "Step sounds: no, we don't need them." |
+| 2026-12-11 | Sound plays while charts draw again (entry swish, pops); still no step sounds, ~3/s cap, mute per chart. | "All the charts used to have a sound when they were rendering." |
 | 2026-12-03 | Annotations are data (`meta.annotations`), not code; themes style the chart frame, not the app UI. | Agents and the Studio can set them; a theme shouldn't restyle the product. |
 | 2026-12-03 | Find charts by pasting your data, in everyday words. | Labels should use "more day to day use words". |
 | 2026-12-02 | Every chart labelled for mobile (`works` / `adapts` / `desktop`) under a strict rule; every chart follows the data's units. | Most viewing happens on phones; users chart their own numbers. |

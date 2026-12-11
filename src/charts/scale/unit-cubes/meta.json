@@ -15,7 +15,7 @@
   ],
   "interactions": ["hover or tap a tower to read its count and share"],
   "motion": "Cubes drop onto the floor layer by layer, bouncing slightly, while the total counts up.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "Transit", "text": "{label}: {value}"}, {"type": "underline", "words": "Three in four", "in": "title"}],
   "tags": ["unit chart", "isotype", "cubes", "counting", "big numbers", "exoplanets", "space", "astronomy"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

@@ -42,7 +42,7 @@
   "hints": { "sides": { "gain": "gained", "loss": "lost" } },
   "interactions": ["hover or tap a hexagon to read the state's gain or loss", "switch between per 1,000 residents and number of people"],
   "motion": "Hexagons flip up one by one, the biggest movers first.",
-  "sound": "A pop on hover, higher for gains; a chime when the measure changes. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover, higher for gains; a chime when the measure changes. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "Florida", "text": "{label}: {value}, the most of any state", "style": "ring"}, {"type": "underline", "words": "gained the most", "in": "title"}],
   "tags": [
     "hex map",

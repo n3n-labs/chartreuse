@@ -17,7 +17,7 @@
   ],
   "interactions": ["hover or tap anywhere along the years to read the estimate and its range", "Play steps through the record every 25 years"],
   "motion": "The line draws itself from 1850 to 2025, then the uncertainty band breathes out around it.",
-  "sound": "A soft pop on hover, higher for warmer years. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A soft pop on hover, higher for warmer years. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "2024", "text": "{label}: {value}"}, {"type": "underline", "words": "four times", "in": "title"}],
   "tags": ["uncertainty", "confidence band", "climate", "temperature", "warming", "fading band"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

@@ -24,7 +24,7 @@
   "interactive": ["sort"],
   "interactions": ["sort the faces by happiness, life expectancy or income", "hover or tap a face for its three numbers"],
   "motion": "The faces start straight-faced and their smiles or frowns arrive one by one; sorting slides the faces to their new places.",
-  "sound": "A whoosh when re-sorting; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A whoosh when re-sorting; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "Costa Rica", "text": "{label}: {value}"}, {"type": "underline", "words": "half the income", "in": "title"}],
   "tags": ["Chernoff faces", "glyphs", "multivariate", "happiness", "wellbeing", "economics", "health"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",

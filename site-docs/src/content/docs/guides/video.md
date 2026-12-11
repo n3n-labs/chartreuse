@@ -50,7 +50,7 @@ See [Use your own data](/docs/guides/your-data/) for `--field`, `--hint`, `--lab
 
 ## Sound
 
-An MP4 carries the sounds the chart makes while it plays, and nothing else. Most charts (179 of 202) are quiet while they draw and only sound when someone hovers or taps, so their videos are silent or nearly so; charts that sound while they draw (races, counters, physics) have a real track. GIF and PNG are always silent, and so is a screen recording you make yourself. For a reel, treat Chartreuse as the motion and add voice-over or music in your editor.
+An MP4 carries the sounds the chart makes while it plays, and nothing else. Charts sound as they draw (a swish as a sankey flows in, pops as marks land), so the video carries that; hover sounds don't happen in a render. Races, counters and physics charts have the fullest tracks. GIF and PNG are always silent, and so is a screen recording you make yourself. For a reel, treat Chartreuse as the motion and add voice-over or music in your editor.
 
 - `--sound-level ambient|soft|normal`: about -30, -24 or -18 LUFS (default `ambient`).
 - `--sound-volume 0-1` on top of that, or `--silent` for no sound track.

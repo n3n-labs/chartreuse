@@ -17,7 +17,7 @@
   "hints": { "focus": "South Korea", "picks": "South Korea, Niger, India, Iran, United States, World", "reference": 2.1, "referenceUnit": "births per woman", "referenceLabel": "replacement level" },
   "interactions": ["hover a grey line to read it; tap it to put it in focus", "buttons switch the focus to a few telling countries"],
   "motion": "The grey crowd fades in, then the focused line draws on over it; switching focus slides the ink to the new line.",
-  "sound": "A pop on hover; a chime when the focus changes. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover; a chime when the focus changes. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "South Korea", "text": "{label}: {value}"}, {"type": "underline", "words": "0.72", "in": "title"}],
   "tags": ["highlight", "focus", "one line", "spaghetti", "population", "births", "demography"],
   "mobile": "desktop", "mobileNote": "3 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

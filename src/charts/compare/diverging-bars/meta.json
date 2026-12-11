@@ -17,7 +17,7 @@
   ],
   "interactions": ["hover or tap a bar to read the change"],
   "motion": "Bars grow out of the zero line, gains to the right and losses to the left, the largest changes first.",
-  "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop pitched by row on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "twice as much", "in": "title", "style": "underline"}],
   "tags": ["diverging bars", "gains and losses", "positive and negative", "forests", "deforestation", "nature", "climate"],
   "hints": { "sides": { "gain": "Forest gained", "loss": "Forest lost" } },

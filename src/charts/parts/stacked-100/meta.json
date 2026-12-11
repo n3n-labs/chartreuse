@@ -17,7 +17,7 @@
   ],
   "interactions": ["hover or tap a part to read its tonnes and share"],
   "motion": "The parts fill the bar from left to right one after another, so the small recycled sliver arrives last.",
-  "sound": "A soft pop on hover, pitched by part. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A soft pop on hover, pitched by part. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "a tenth", "in": "title", "ink": 3}],
   "tags": ["part to whole", "share", "percentage", "plastic", "waste", "recycling", "environment"],
   "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

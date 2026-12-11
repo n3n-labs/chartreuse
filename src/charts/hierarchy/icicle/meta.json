@@ -19,7 +19,7 @@
   "interactive": ["zoom"],
   "interactions": ["hover or tap a box to read its TWh and shares", "tap a box to zoom into it; tap it again to step back out"],
   "motion": "Columns slide in from the left one level at a time; zooming stretches the chosen box to the full height.",
-  "sound": "A whoosh on each zoom; a pop on hover pitched by source. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A whoosh on each zoom; a pop on hover pitched by source. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "China", "text": "{label}: {value}"}, {"type": "underline", "words": "a third", "in": "title"}],
   "tags": ["icicle", "partition", "hierarchy", "zoom", "drill down", "energy", "electricity", "coal", "countries"],
   "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",

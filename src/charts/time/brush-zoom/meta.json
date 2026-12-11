@@ -20,7 +20,7 @@
   "interactive": ["zoom"],
   "interactions": ["drag across the strip to zoom; drag the window to pan", "presets jump to all years, 2012, or the last 12 months", "hover the main chart to read any day"],
   "motion": "The view opens on the whole record, then the window glides in to the last ten years.",
-  "sound": "A whoosh when a zoom settles. Quiet while it draws and while you brush; mute it from its card.",
+  "sound": "A whoosh when a zoom settles. Quiet while you brush; mute it from its card.",
   "annotations": [{"type": "underline", "words": "September 2012", "in": "title"}],
   "tags": ["zoom", "brush", "focus and context", "climate", "Arctic", "sea ice", "daily"],
   "mobile": "desktop", "mobileNote": "6 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

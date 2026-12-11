@@ -17,7 +17,7 @@
   ],
   "interactions": ["hover or tap a line to isolate it and read both values"],
   "motion": "Every line starts flat at its start value and tilts to its end value; the focus line (India) follows a beat later.",
-  "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop pitched by row on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "nearly 2 in 3", "in": "title"}],
   "tags": ["slope chart", "slopegraph", "before and after", "internet", "technology", "two points"],
   "hints": { "focus": "India", "reference": "World", "from": "2010" },

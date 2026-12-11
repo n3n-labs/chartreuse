@@ -16,7 +16,7 @@
   "interactive": ["slider"],
   "interactions": ["drag the underlined speed in the sentence", "press a preset (walk, car, airliner, light)", "hover or tap a bar to read the distance and time"],
   "motion": "Bars stretch and shrink live as you drag; a preset glides the speed to its value.",
-  "sound": "A chime on presets. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A chime on presets. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "five centuries", "in": "title"}],
   "tags": ["explorable", "what if", "reactive document", "bret victor", "space", "planets", "distance", "speed"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

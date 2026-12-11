@@ -16,7 +16,7 @@
   "hints": { "baseline": "1951–1980 average", "high": "warmest", "low": "coldest", "event1Year": 1992, "event1": "Pinatubo's haze", "event1Note": "cools the planet {change} in a year", "event1At": 0.07, "event2Year": 1998, "event2": "a strong El Niño", "event2Note": "a new record, {v}", "event2At": 0.878, "event3Year": 2016, "event3": "El Niño again", "event3Note": "{v}, another record", "event3At": 0.786 },
   "interactions": ["move along the line to read any year and its rank", "Play tours the callouts one by one"],
   "motion": "The line draws on through 145 years at an even pace, with bars and callouts appearing as it reaches them.",
-  "sound": "A pop pitched by temperature on hover; a chime per callout on the tour. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop pitched by temperature on hover; a chime per callout on the tour. Quiet between steps; mute it from its card.",
   "tags": ["annotation", "callouts", "storytelling", "climate", "temperature", "warming"],
   "annotations": [{"kind": "underline", "on": "\"warmest\" in the record year's note"}],
   "mobile": "desktop", "mobileNote": "9 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

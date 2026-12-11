@@ -21,7 +21,7 @@
   "hints": { "shape": "tower", "sizeWord": "tall", "yearWord": "completed", "top": "the tallest", "measure": "height" },
   "interactions": ["hover or tap a tower to read its height, floors and year"],
   "motion": "The towers rise out of the ground one after another, tallest first.",
-  "sound": "A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A soft pop on hover, pitched by rank. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "149 metres", "in": "title"}],
   "tags": ["silhouettes", "to scale", "size comparison", "buildings", "skyscrapers", "cities", "architecture"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",

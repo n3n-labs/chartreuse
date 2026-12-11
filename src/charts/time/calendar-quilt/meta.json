@@ -18,7 +18,7 @@
   "hints": { "maxWord": "strongest" },
   "interactions": ["hover or tap a day to read its count and strongest quake"],
   "motion": "Days fill in one after another through the year, like stitching, then the three busiest days are ringed.",
-  "sound": "A pop pitched by count on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop pitched by count on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "3 April 2024", "in": "title"}],
   "tags": ["calendar", "heatmap", "daily", "quilt", "earthquakes", "science"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",

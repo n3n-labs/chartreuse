@@ -16,7 +16,7 @@
   ],
   "interactions": ["hover or tap a square or a key row to light that continent"],
   "motion": "The squares pop into the grid as a wave, one continent after another, while the counts beside them tick up.",
-  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "Asia", "text": "{label}: {value}"}, {"type": "underline", "words": "six in every ten", "in": "title"}],
   "tags": ["part to whole", "waffle", "square pie", "out of 100", "population", "continents", "share"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

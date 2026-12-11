@@ -20,7 +20,7 @@
   "interactive": ["filter"],
   "interactions": ["hover or tap a segment to read the medal count and its share of the nation's haul", "a button per part (Gold, Silver, Bronze) switches it on or off and restacks the bars", "the % button rescales every bar to 100%"],
   "motion": "Gold segments grow first, then silver, then bronze; toggles and the % switch restack the bars smoothly.",
-  "sound": "A chime on toggles; a whoosh on the % switch; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A chime on toggles; a whoosh on the % switch; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "35 more medals", "in": "title"}],
   "tags": ["stacked bar", "part to whole", "olympics", "sport", "medals", "legend toggle", "percent"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

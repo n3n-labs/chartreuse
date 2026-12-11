@@ -19,7 +19,7 @@
   "hints": { "star": "TRAPPIST-1" },
   "interactions": ["hover or tap a planet or its row to read its orbit, size, year and sunlight", "Pause orbits stops the motion"],
   "motion": "The orbits ring out from the star, then the planets circle it at their true relative speeds: b's 1.5-day year takes four seconds, h's 18.8-day year almost fifty.",
-  "sound": "A soft pop on hover, pitched by planet. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A soft pop on hover, pitched by planet. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "1.5 to 19 days", "in": "title"}],
   "tags": ["orbits", "planets", "solar system", "exoplanets", "radial", "two values", "space", "astronomy"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

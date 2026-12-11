@@ -19,7 +19,7 @@ Each chart's page says what it sounds like (the `sound` line in its `meta.json`)
 
 ## In a video
 
-`npx chartreuse render <id> --data rows.json` records the same sounds into the MP4's sound track. Only the sounds the chart makes while it plays are recorded: most charts are quiet while they draw and sound on hover, so their videos are silent or nearly so. GIF and PNG are silent. For reels, add voice-over or music in the edit.
+`npx chartreuse render <id> --data rows.json` records the same sounds into the MP4's sound track. Only the sounds the chart makes while it plays are recorded: its entry sound as it draws (a swish, pops as marks land), anything its Play steps mean, but not hover sounds, since nobody hovers in a render. GIF and PNG are silent. For reels, add voice-over or music in the edit.
 
 - `--sound-level ambient|soft|normal` (about -30, -24 or -18 LUFS; `ambient` by default, under a voice-over)
 - `--sound-volume 0-1`, or `--silent`

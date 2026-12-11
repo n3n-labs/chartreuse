@@ -23,7 +23,7 @@
   "hints": { "names": { "lifeExp": "Life expectancy", "infantMort": "Infant deaths", "fertility": "Fertility rate", "gdp": "GDP per person", "internet": "Internet users", "electricity": "Electricity access", "urban": "Living in cities", "forest": "Forest cover" }, "log": ["gdp"] },
   "interactions": ["hover or tap a square to read r and open that pair's scatter"],
   "motion": "Squares pop in from the corner outward along the diagonals.",
-  "sound": "A pop on hover, higher for stronger links. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover, higher for stronger links. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "forest cover", "in": "title"}],
   "tags": ["correlation matrix", "heatmap", "many measures", "spearman", "development", "world bank"],
   "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

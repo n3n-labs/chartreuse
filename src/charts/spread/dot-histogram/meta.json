@@ -17,7 +17,7 @@
   "hints": { "eras": [1950, 2000], "topic": "Physics", "items": "laureates" },
   "interactions": ["hover or tap a dot to meet the laureate", "Play lights one era at a time with its youngest winner"],
   "motion": "Dots drop and bounce into their stacks in award order, from 1901 to today; the median lines appear last.",
-  "sound": "A soft pop on hover, pitched by era. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A soft pop on hover, pitched by era. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "45 to 72", "in": "title"}],
   "tags": ["distribution", "dot plot", "Wilkinson", "Nobel", "physics", "age", "science"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",

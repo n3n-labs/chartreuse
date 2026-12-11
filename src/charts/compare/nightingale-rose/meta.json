@@ -21,7 +21,7 @@
   ],
   "interactions": ["hover or tap a wedge to read its values and, when the data has them, the counts behind them"],
   "motion": "Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.",
-  "sound": "A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop pitched by month on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "Disease, not wounds", "in": "title"}],
   "tags": ["Nightingale rose", "coxcomb", "polar area chart", "history", "health", "Florence Nightingale", "seasonal"],
   "hints": { "turn": "after the Sanitary Commission's\nclean-up began in March 1855 ↓", "names": { "diseaseRate": "Preventable disease", "woundsRate": "Wounds", "otherRate": "Other causes" } },

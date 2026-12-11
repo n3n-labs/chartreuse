@@ -19,7 +19,7 @@
   ],
   "interactions": ["hover or tap a dot to read a country's score", "hover an H or L to read the high or low"],
   "motion": "The isobars trace themselves across the map like a forecast being drawn, then the highs and lows drop into place.",
-  "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "Finland", "in": "title"}],
   "tags": ["weather map", "isobars", "contours", "interpolation", "happiness", "wellbeing", "world", "playful"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

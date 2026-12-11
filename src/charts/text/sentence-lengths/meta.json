@@ -19,7 +19,7 @@
   "hints": { "part": "Chapter" },
   "interactions": ["hover or tap a sentence to read its length and opening"],
   "motion": "The bars rise chapter by chapter in reading order; then the famous opening is called out.",
-  "sound": "A pop on hover, higher for longer sentences. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover, higher for longer sentences. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "118-word", "in": "title"}],
   "tags": ["text", "sentences", "rhythm", "style", "Dickens", "literature", "reading", "pacing"],
   "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",

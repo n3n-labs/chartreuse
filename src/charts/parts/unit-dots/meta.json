@@ -19,7 +19,7 @@
   "interactive": ["regroup"],
   "interactions": ["hover or tap a dot to read the place, magnitude, depth and date", "the Magnitude, Depth and Season buttons regroup the dots", "Play steps through the three groupings"],
   "motion": "Dots burst out of one tight cluster and settle into groups with a force layout; each regroup sends them flowing to their new cluster.",
-  "sound": "A whoosh on each regroup; a soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A whoosh on each regroup; a soft pop on hover. Quiet between steps; mute it from its card.",
   "tags": ["unit chart", "dot plot", "count", "force layout", "regroup", "earthquakes", "science", "part to whole"],
   "hints": { "views": [{ "name": "Magnitude", "field": "mag", "unit": "magnitude", "cuts": [6.5, 7], "labels": ["6.0 to 6.4", "6.5 to 6.9", "7.0 and up"] }, { "name": "Depth", "field": "depth", "unit": "km", "cuts": [70, 300], "labels": ["Shallow, under 70 km", "70 to 300 km", "Deep, over 300 km"] }, { "name": "Season", "field": "date" }],
     "ring": "Strongest", "trim": "^\\d{4} | Earthquake$", "flags": { "tsunami": "tsunami alert issued" }, "after": { "depth": "deep" } },

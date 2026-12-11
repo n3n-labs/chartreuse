@@ -19,7 +19,7 @@
   "hints": { "inWord": "born", "outWord": "died", "inNoun": "births", "outNoun": "deaths", "projection": "UN projection" },
   "interactions": ["hover or tap a period to read births, deaths and the net change"],
   "motion": "Births grow up from the line and deaths grow down, decade by decade; then the net line appears.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "from the 2080s", "in": "title"}],
   "tags": ["in and out", "inflow", "outflow", "population", "births", "deaths", "demography", "projection"],
   "mobile": "desktop", "mobileNote": "2 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

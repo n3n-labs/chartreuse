@@ -17,7 +17,7 @@
   "hints": { "turn": 132, "loop": 12, "cycleWord": "Cycle", "loopWord": "year" },
   "interactions": ["hover or tap along a flower to read a month", "Overlay stacks the six flowers on one centre"],
   "motion": "The pens trace all six flowers at once, month by month, like a spirograph turning.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "outshone", "in": "title"}],
   "tags": ["spirograph", "cycles", "data art", "petals", "sun", "sunspots", "space", "generative"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

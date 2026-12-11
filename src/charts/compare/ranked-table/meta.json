@@ -19,7 +19,7 @@
   ],
   "interactions": ["hover or tap a row to read its energy against #1", "the Bars chips switch between energy and magnitude"],
   "motion": "Rows deal in from the right like cards, then the bars fill; switching the bar mode rescales them smoothly.",
-  "sound": "A chime on toggle; a pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A chime on toggle; a pop pitched by rank on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "put together", "in": "title"}],
   "tags": ["ranked table", "table", "leaderboard", "inline bars", "earthquakes", "science", "logarithmic"],
   "hints": { "barsFrom": 6.5, "valueHead": "MAG", "labelHead": "Where", "columns": [{ "field": "date", "head": "Date" }, { "field": "depth", "head": "Depth" }], "trim": "^\\d{4}\\s+|\\s+Earthquake$", "short": { "Burma (Myanmar)": "Myanmar" }, "top": "the largest" },

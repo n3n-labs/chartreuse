@@ -33,7 +33,7 @@
   "hints": { "groups": ["fossil", "nuclear", "renewable"], "groupOf": { "Oil": "fossil", "Coal": "fossil", "Gas": "fossil", "Nuclear": "nuclear" }, "otherGroup": "renewable" },
   "interactions": ["hover or tap a square or label to read the source's energy and share"],
   "motion": "Squares unfold from the shared corner, smallest first.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "87%", "in": "title"}],
   "tags": [
     "proportional squares",

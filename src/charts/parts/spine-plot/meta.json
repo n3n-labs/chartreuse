@@ -17,7 +17,7 @@
   ],
   "interactions": ["hover or tap a column to read the counts and the rate", "Everyone, Women and girls, and Men and boys rebuild the columns for that group"],
   "motion": "The survivors' share rises from the bottom class by class; switching groups slides the columns to their new widths and heights.",
-  "sound": "A chime on the group buttons; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A chime on the group buttons; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "Six in ten", "in": "title"}],
   "tags": ["spine plot", "mosaic", "two-way", "rates", "history", "titanic", "survival", "part to whole"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",

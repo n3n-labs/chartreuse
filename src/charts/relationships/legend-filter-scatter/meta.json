@@ -19,7 +19,7 @@
   "interactive": ["filter"],
   "interactions": ["click a chip to take that method in or out", "hover or tap a dot to read the planet", "Play shows one method at a time"],
   "motion": "Methods arrive one after another, the crowded transit cloud first and the rare imaging finds last; filtered dots shrink away and grow back.",
-  "sound": "A pop on every chip; a pop on hover pitched by method. Quiet while it draws; mute it from its card.",
+  "sound": "A pop on every chip; a pop on hover pitched by method. Mute it from its card.",
   "tags": ["filter", "legend", "chips", "toggle", "groups", "space", "exoplanets", "astronomy"],
   "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
   "source": { "title": "Planetary Systems Composite Parameters (pl_orbper, pl_bmasse, discoverymethod)", "publisher": "NASA Exoplanet Archive, NASA Exoplanet Science Institute (Caltech/IPAC)", "url": "https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html", "license": "Public (NASA; acknowledgement requested)", "retrieved": "2026-12-01" },

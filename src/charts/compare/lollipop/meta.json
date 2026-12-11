@@ -17,7 +17,7 @@
   ],
   "interactions": ["hover or tap a lollipop to read its count"],
   "motion": "Stems grow and each dot drops in from above, bouncing once as it lands, left to right.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "combined", "in": "title"}],
   "tags": ["lollipop", "ranking", "Nobel prize", "science", "history", "count"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",

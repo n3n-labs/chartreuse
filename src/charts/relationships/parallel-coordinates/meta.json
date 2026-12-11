@@ -27,7 +27,7 @@
   "interactive": ["filter"],
   "interactions": ["hover or tap a line or a name to read that world", "drag up or down on any axis to brush a range; brush several axes to combine filters"],
   "motion": "Each world's line draws itself from left to right, one after another, nearest the Sun first.",
-  "sound": "A pop on hover pitched by group. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover pitched by group. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "Earth", "text": "Earth, the densest world"}, {"type": "underline", "words": "densest", "in": "title"}],
   "tags": ["parallel coordinates", "multivariate", "profiles", "brushing", "space", "planets", "solar system"],
   "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",

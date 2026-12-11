@@ -21,7 +21,7 @@
   "interactive": ["drag"],
   "interactions": ["drag a country and the network follows, then settles", "hover or tap a country to light its neighbours"],
   "motion": "The countries start bunched together and the forces open them out into a loose map of the continent once; dragging reheats it.",
-  "sound": "A pop when you pick a country up and a plink when you drop it. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop when you pick a country up and a plink when you drop it. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "DR Congo", "text": "{label}: {value}", "style": "arrow"}, {"type": "underline", "words": "nine neighbours", "in": "title"}],
   "tags": ["network", "graph", "borders", "Africa", "geography", "draggable", "physics"],
   "mobile": "desktop", "mobileNote": "5 labels are cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",

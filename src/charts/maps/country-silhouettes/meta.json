@@ -41,7 +41,7 @@
   ],
   "interactions": ["hover or tap a country to read its harvest and share", "switch between sizing by coffee and by land area"],
   "motion": "Shapes grow up from their shelves, biggest grower first, and morph in size when the measure changes.",
-  "sound": "A whoosh when the measure changes; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A whoosh when the measure changes; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "a third", "in": "title"}],
   "tags": [
     "silhouettes",

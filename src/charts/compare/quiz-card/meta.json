@@ -16,7 +16,7 @@
   "interactive": ["guess"],
   "interactions": ["tap a card to answer", "Next goes to the next pair", "hover or tap a dot on the strip to read any food"],
   "motion": "The cards fill up from the bottom to their values after you choose, and the two foods light up on the strip below.",
-  "sound": "A chime for a right answer; a low pop for a wrong one. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A chime for a right answer; a low pop for a wrong one. Quiet between steps; mute it from its card.",
   "tags": ["quiz", "game", "guess", "pairs", "which is bigger", "food", "climate", "carbon footprint"],
   "hints": { "question": "which has the bigger footprint per kilo?", "pairs": [["Dark Chocolate", "Poultry Meat"], ["Pig Meat", "Cheese"], ["Fish (farmed)", "Coffee"], ["Tofu", "Rice"], ["Milk", "Soy milk"], ["Bananas", "Tomatoes"], ["Rice", "Eggs"]] },
   "mobile": "desktop", "mobileNote": "8 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",

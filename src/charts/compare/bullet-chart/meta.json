@@ -17,7 +17,7 @@
   ],
   "interactions": ["hover or tap a row to read its value, how many times the guideline it is, and its band"],
   "motion": "The dark bars slide out across the bands, cleanest first, so you see each one cross the guideline.",
-  "sound": "A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop pitched by row on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "only Finland's", "in": "title"}],
   "tags": ["bullet chart", "target", "threshold", "air pollution", "health", "environment", "cities"],
   "hints": { "target": { "unit": "µg/m³", "value": 5, "name": "WHO guideline", "bands": [{ "from": 0, "to": 5, "name": "Meets the WHO guideline" }, { "from": 5, "to": 10, "name": "Interim target 4 (10)" }, { "from": 10, "to": 15, "name": "Interim target 3 (15)" }, { "from": 15, "to": 25, "name": "Interim target 2 (25)" }, { "from": 25, "to": 35, "name": "Interim target 1 (35)" }, { "from": 35, "to": 75, "name": "Above every WHO target" }] } },
