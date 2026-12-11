@@ -1,6 +1,6 @@
 ---
 name: chartreuse
-description: Make a chart with Chartreuse (210 chart types with motion and sound, installed as source). Use when asked to chart, graph, plot or visualise data, make an animated chart, a data video or an infographic, or pick the right chart for some data.
+description: Make a chart with Chartreuse (211 chart types with motion and sound, installed as source). Use when asked to chart, graph, plot or visualise data, make an animated chart, a data video or an infographic, or pick the right chart for some data.
 ---
 
 # Chartreuse
