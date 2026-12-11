@@ -56,7 +56,7 @@ export type ChartMeta = {
   interactions: string[];        // "hover a mark", "Play steps through years", "drag to zoom"
   interactive?: InteractiveKind[]; // the hands-on part, if any: "slider", "guess", "filter", "drag", "zoom", "regroup", "sort", "expand", "scroll", "roll"
   motion: string;                // what moves and why
-  motionDir?: "across" | "up" | "scatter"; // how the entry moves, when the guess from its transitions is wrong (picks its sound)
+  motionDir?: "across" | "up" | "scatter" | "end" | "roll"; // how the entry moves, when the guess from its transitions is wrong (picks its sound)
   sound: string;                 // what sounds and when (sound is off until the viewer turns it on)
   tags: string[];
   source: { title: string; publisher: string; url: string; license: string; retrieved: string };
@@ -132,4 +132,4 @@ export type Sound = {
 };
 
 /** the motion sound's kind: pen (a line drawn), sweep/across (left to right: rolling), up (rising: plucks climbing), scatter (marks popping in: loose plucks) */
-export type MotionKind = "pen" | "sweep" | "across" | "up" | "scatter";
+export type MotionKind = "pen" | "sweep" | "across" | "up" | "scatter" | "end" | "roll";

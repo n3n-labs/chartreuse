@@ -222,3 +222,7 @@ Filled marks (areas, bands, dots, slices) were outlined in the page colour since
 ## 2026-12-11 · Motion sound by direction, and no "done"
 
 Rolling plays only for charts that draw left to right. Charts that grow upwards get a few soft plucks climbing a five-note scale; charts whose marks pop in get a handful of loose plucks (at most 4 a second). Each chart is sorted from its own motion words and its transitions (`motionDir` in meta.json overrides). The closing "done" sound is gone everywhere, except where it is the chart's own motion sound.
+
+## 2026-12-11 · Plucks for lines and bars, one end sound for several series, labels in narrow cards
+
+Rolling now plays only for flow charts (sankey, alluvial and the like). Lines and bars drawn left to right climb in soft plucks, like callout and contour lines. Charts that draw several series one after another (cumulative distribution, small-multiple lines, bump chart, index to 100, slope chart) make one soft two-note pluck as the last series lands. Spread charts now follow their motion too. Bubble pit's falling sound is back: quiet no longer drops soft impacts, and physics charts may play up to 10 impacts on their own. Labels in narrow cards on a wide screen (a 380 px card on a laptop) are kept to 11 px or more, as on phones.

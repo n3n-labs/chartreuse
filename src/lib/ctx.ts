@@ -1,5 +1,5 @@
 import * as d3 from "d3";
-import type { ChartMeta, Ctx, Detail, Sound } from "./types";
+import type { ChartMeta, Ctx, Detail, MotionKind, Sound } from "./types";
 import { sound } from "./sound";
 import { watchLines } from "./lines";
 import { fitText } from "./textfit";
@@ -66,7 +66,7 @@ export function motionKind(root: Element): "across" | "up" | "scatter" | null {
   const best = (Object.keys(v) as (keyof typeof v)[]).sort((a, b) => v[b] - v[a])[0]; return v[best] ? best : null;
 }
 /** the chart families whose entry sound follows their motion so far (rolled out in batches, each one heard first) */
-export const FOLLOW_FAMILIES = new Set<string>(["compare", "parts", "hierarchy", "flow", "time"]);
+export const FOLLOW_FAMILIES = new Set<string>(["compare", "parts", "hierarchy", "flow", "time", "spread"]);
 export function entryMotion(root: Element): { at: number; ms: number; pos: (p: number) => number } | null {
   const all = root.getElementsByTagName("*"), ts: Sched[] = [];
   for (let i = 0; i < all.length && ts.length < 4000; i++) { const tr = (all[i] as unknown as { __transition?: Record<string, Sched> }).__transition; if (!tr) continue;
@@ -90,7 +90,7 @@ export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta,
   const held = (k: "appear" | "whoosh", a: unknown[]) => { if (hold && !a.length) { hold.calls.push(a); return; } if (!a.length && performance.now() < quietTill) return; if (hold && a.length) hold.own = true; (F.sound as any)[k](...a); };
   const follow = (h: { calls: unknown[][]; own: boolean } | null) => {
     if (!h || h.own || !FOLLOW_FAMILIES.has(meta.family)) { h?.calls.forEach((a) => F.sound.appear(...(a as []))); return; } const m = entryMotion(el);
-    if (m && m.ms >= 250) { const kind = meta.motionDir ?? motionKindOf(meta.motion) ?? motionKind(el) ?? motionKindOf(meta.motion, false) ?? "across"; el.dataset.crMotion = kind; motionSound(ctx, { ms: m.ms, at: m.at, pos: m.pos, kind }); quietTill = performance.now() + m.at + m.ms + 150; return; }
+    if (m && m.ms >= 250) { let kind: MotionKind = meta.motionDir ?? motionKindOf(meta.motion) ?? motionKind(el) ?? motionKindOf(meta.motion, false) ?? "across"; if (kind === "across" && meta.family === "flow") kind = "roll"; /* rolling: flows only */ el.dataset.crMotion = kind; motionSound(ctx, { ms: m.ms, at: m.at, pos: m.pos, kind }); quietTill = performance.now() + m.at + m.ms + 150; return; }
     h.calls.forEach((a) => F.sound.appear(...(a as []))); };
   // feel (src/lib/feel.ts): springs, reactive marks, the finishing beat; Calm under reduced motion
   // this chart's sound (src/lib/soundgate.ts): quiet while it draws itself, in a step, or while dragged on a dense chart; its own mute

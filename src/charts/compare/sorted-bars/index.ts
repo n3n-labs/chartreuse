@@ -51,7 +51,7 @@ const render: ChartRender = (ctx) => {
     val.style("opacity", 0).attr("x", L + 6).transition().duration(dur(ctx, 900)).delay((_r, i) => i * 45).ease(d3.easeCubicOut).style("opacity", 1).attr("x", (r) => x(r.share) + 6)
       .tween("text", function (r) { const n = d3.interpolateNumber(0, r.share), el = this as SVGTextElement; return (t) => { el.textContent = f.short(n(t)); }; });
     // one paper roll from the first bar to the last: as loud as how many bars are still growing, brightening as they reach out
-    motionSound(ctx, { ms: dur(ctx, 900) + 45 * (d.length - 1), pos: staggerPos(d.length, dur(ctx, 900), 45, d3.easeCubicOut) });
+    motionSound(ctx, { ms: dur(ctx, 900) + 45 * (d.length - 1), pos: staggerPos(d.length, dur(ctx, 900), 45, d3.easeCubicOut), kind: "up" });
   });
 };
 export default render;

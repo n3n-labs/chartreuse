@@ -13,7 +13,9 @@ const MIN = 11, NARROW = "(max-width: 640px)", GROW = 3, TINY = 0.15;
 
 /** One pass; true when some text was mid-entry and needs another look. */
 function pass(el: HTMLElement): boolean {
-  const narrow = typeof matchMedia !== "undefined" && matchMedia(NARROW).matches;
+  // narrow: a narrow screen, or a narrow card on a wide one (home grids, side-by-side cards; Neha, 11 Dec: "text is not
+  // showing up at all" in archipelago at ~370 px wide on a laptop)
+  const narrow = (typeof matchMedia !== "undefined" && matchMedia(NARROW).matches) || (el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().width <= 560);
   if (el.closest("[data-look]")) return false;
   let again = false;
   for (const t of el.querySelectorAll<SVGTextElement>("svg text")) {

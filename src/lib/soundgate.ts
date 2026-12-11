@@ -45,7 +45,7 @@ export function cardSound(base: Sound, viz: HTMLElement, meta: ChartMeta, reduce
     if (stepping) { // notes or a pluck per step are a step's sound too; a moment the step means plays, at most every 2.5 s
       if (!MOMENT.has(role) || performance.now() - lastMoment < 2500) return false; lastMoment = performance.now(); return true; }
     if (dragging && dense) return false;
-    if (performance.now() - lastTouch > INTERACT_MS && ++auto > AUTO_MAX) return false; // on its own: only a few sounds in all
+    if (performance.now() - lastTouch > INTERACT_MS && ++auto > (meta.physics?.length ? 10 : AUTO_MAX)) return false; // physics: impacts are its falling sound // on its own: only a few sounds in all
     return true;
   };
   const picks = meta.soundPicks;

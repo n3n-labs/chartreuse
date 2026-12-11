@@ -23,10 +23,10 @@ test("the sound set follows the page: token, then ink, then data-tone, then the 
   assert.equal(resolveTheme({ token: "loud", tone: "bold" }), "bold"); // unknown token: ignored
 });
 
-test("quiet keeps the paper whoosh but no rolling or faint landings; speak is never synthesised", () => {
+test("quiet keeps the paper whoosh but only the faintest landings dropped; speak is never synthesised", () => {
   assert.equal(audible("appear", "quiet"), true);
   assert.equal(audible("reveal", "quiet"), true);
-  assert.equal(audible("land", "quiet", [0.1]), false);
+  assert.equal(audible("land", "quiet", [0.05]), false);
   assert.equal(audible("land", "quiet", [0.8]), true);
   assert.equal(audible("appear", "bold"), true);
   assert.equal(audible("speak", "bold", ["hi"]), false);

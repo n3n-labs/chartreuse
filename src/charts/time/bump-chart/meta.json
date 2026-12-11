@@ -16,7 +16,7 @@
   ],
   "hints": { "watch": "China, India", "ink": ["United States", "China", "Japan", "Germany", "India", "United Kingdom"], "short": { "United States": "US", "United Kingdom": "UK" } },
   "interactions": ["hover a line to light it and read its start and end rank", "hover a dot for that year's rank and GDP", "Play steps through the years"],
-  "motion": "Lines draw on left to right and the dots pop in as each year is reached.",
+  "motion": "Lines draw on left to right and the dots pop in as each year is reached.", "motionDir": "end",
   "sound": "A pop pitched by rank on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "ninth to second", "in": "title"}],
   "tags": ["bump", "rank", "ranking over time", "economy", "GDP", "overtake"],
