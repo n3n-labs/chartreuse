@@ -6,6 +6,13 @@ While the version is `0.x`, a minor release may change a chart's options or outp
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-11
+
+### Fixed
+
+- `chartreuse render` now checks up front for what a chart needs (d3 and any other package it imports, esbuild, playwright-core, ffmpeg) for every format, and prints one line with the fix (`dumbbell needs d3: npm i d3`) instead of a raw `ERR_MODULE_NOT_FOUND` stack trace. A PNG from a CSV no longer needs d3 inside Chartreuse's own folder: it is found in your project.
+- `chartreuse render` finds charts that `add --dir src` installed: it looks in `--dir` (if given), then `./chartreuse`, then `./src/chartreuse`, says which folder it used, and lists the ones it searched when none has the chart.
+
 ## [0.1.0] - not yet released
 
 The first public release.
