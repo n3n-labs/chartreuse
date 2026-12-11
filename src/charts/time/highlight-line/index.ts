@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, gridY, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
+import { bind, axisX, gridY, dur, num, domainFor, hint, fillH, motionSound } from "../../../lib/kit";
 
 type Data = { years: number[]; series: { name: string; values: (number | null)[] }[] };
 
@@ -60,7 +60,12 @@ const render: ChartRender = (ctx) => {
     const p = fPath.node() as SVGPathElement, n = p.getTotalLength();
     fPath.attr("stroke-dasharray", `${n} ${n}`).attr("stroke-dashoffset", n).transition().delay(dur(ctx, 300)).duration(dur(ctx, 1600)).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0).on("end", () => fPath.attr("stroke-dasharray", null));
     paths.style("opacity", 0).transition().duration(dur(ctx, 500)).style("opacity", (o) => (o === focus ? 0 : 1));
-    fEnd.style("opacity", 0).transition().delay(dur(ctx, 1800)).duration(dur(ctx, 300)).style("opacity", 1);
+    fEnd.style("opacity", 0).transition().delay(dur(ctx, 1800)).duration(dur(ctx, 300)).style("opacity", 1).on("start", () => ctx.sound.land(0.7, { x: 1 })); // the end value lands
+    // a pen drawing the focused line: it starts with the stroke, its pitch follows the line's height under the pen, loudest
+    // where the pen moves fastest (cubic in-out), and it lifts as the stroke ends; it pans left to right with the pen
+    const vs = focus.values.filter((v): v is number => v != null), lo = d3.min(vs)!, hi = d3.max(vs)!;
+    motionSound(ctx, { ms: dur(ctx, 1600), at: dur(ctx, 300), pos: d3.easeCubicInOut, kind: "pen", x: 0.5,
+      value: (p) => (vs[Math.round(d3.easeCubicInOut(p) * (vs.length - 1))] - lo) / (hi - lo || 1) });
   });
 };
 export default render;

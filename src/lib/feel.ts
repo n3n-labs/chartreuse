@@ -39,7 +39,7 @@ export const springOf = (springiness: number): Spring => ({ stiffness: 170, mass
 // ---------- one frame's feel ----------
 export type FeelValues = { springiness: number; hover: boolean };
 type Live = FeelValues & { viz: HTMLElement; ease: ((t: number) => number) | null; spring: Spring;
-  marks: Element[]; entering: boolean; beaten: boolean; dead: boolean; raf: number; physical: boolean; phys: PhysicsValues; sound: Sound; playOn: boolean; stops: (() => void)[]; onSettled?: () => void; leaves: (() => void)[]; leaveT: number };
+  marks: Element[]; entering: boolean; beaten: boolean; dead: boolean; raf: number; physical: boolean; phys: PhysicsValues; sound: Sound; playOn: boolean; stops: (() => void)[]; onSettled?: () => void; leaves: (() => void)[]; leaveT: number; said?: boolean; reduced?: boolean };
 const LIVE = new WeakMap<Element, Live>();
 const liveAt = (n: unknown): Live | undefined => { const f = (n as Element | null)?.closest?.("[data-cr-feel]"); return f ? LIVE.get(f) : undefined; };
 
@@ -58,9 +58,10 @@ export function startFeel(viz: HTMLElement, o: { feel?: Partial<Feel>; reduced: 
   patchD3();
   const v = feelValues(o.feel, o.reduced), spring = springOf(v.springiness);
   const L: Live = { ...v, viz, spring, ease: v.springiness > 0 ? springEase(spring) : null, marks: [], entering: false, beaten: false, dead: false, raf: 0,
-    physical: o.physical, phys: o.phys, sound: o.sound, playOn: false, stops: [], onSettled: o.onSettled, leaves: [], leaveT: 0 };
+    physical: o.physical, phys: o.phys, sound: o.sound, playOn: false, stops: [], onSettled: o.onSettled, leaves: [], leaveT: 0, reduced: o.reduced };
   viz.dataset.crFeel = ""; LIVE.set(viz, L);
-  const sound = Object.create(o.sound, { done: { value: () => { o.sound.done(); beat(L); } } }) as Sound;
+  const end = (f: () => void) => ({ value: () => { L.said = true; f(); beat(L); } });
+  const sound = Object.create(o.sound, { done: end(() => o.sound.done()), chime: end(() => o.sound.chime()) }) as Sound;
   return {
     values: v as FeelValues, sound,
     entered() { L.entering = true; watch(L); },
@@ -178,7 +179,19 @@ function watch(L: Live) {
 }
 function beat(L: Live) {
   if (L.dead || L.beaten) return; L.beaten = true; L.entering = false; cancelAnimationFrame(L.raf); L.onSettled?.();
+  // the finish (back by Neha's ask, 11 Dec; it was dropped with the Toy box on 2 Dec, 49600e1): a soft swell runs across
+  // the marks left to right, and a chart that hasn't sounded its own ending gets the set's done sound
+  if (!L.reduced) { if (!L.said) { L.said = true; L.sound.done(); } finish(L); }
   if (L.physical && L.springiness > 0 && !L.playOn) { L.playOn = true; const svg = L.viz.querySelector("svg"); if (svg) L.stops.push(play(L, svg)); }
+}
+
+const FIN_T = 0.5, fin = (t: number) => Math.sin(Math.PI * Math.min(1, Math.max(0, t / FIN_T))) ** 2; // 0 → 1 → 0, no overshoot
+function finish(L: Live) {
+  let ms = L.marks.filter((m) => m.isConnected); if (!ms.length) return;
+  if (ms.length > 600) { const st = ms.length / 600; ms = d3.range(600).map((i) => ms[Math.floor(i * st)]); }
+  const xs = ms.map((m) => { try { const b = (m as SVGGraphicsElement).getBBox(); return b.x + b.width / 2; } catch { return 0; } }), order = d3.range(ms.length).sort((a, b) => xs[a] - xs[b]);
+  const gap = Math.min(16, 480 / ms.length);
+  order.forEach((i, r) => { const A = Math.min(0.06, 4 / sizeOf(ms[i])); fx(ms[i], (t) => { const k = fin(t); return { sx: 1 + A * k, sy: 1 + A * k }; }, FIN_T, r * gap); });
 }
 
 // ---------- physics play (Lively): grab, fling, bump, shake, and back into place ----------

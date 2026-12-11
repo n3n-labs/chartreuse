@@ -20,7 +20,14 @@ export type SoundTheme = "bold" | "quiet";
 export type SoundEvent = { t: number; role: Role; theme: SoundTheme; args: unknown[]; pick?: string };
 // where and how: x is the mark's position across the chart (0 left .. 1 right: the sound sits there in stereo);
 // settle marks a landing that comes to rest (a ball in its bin); fill (0..1) is how full that place already is
-export type Where = { x?: number; fill?: number; settle?: boolean; tock?: boolean }; // tock: the second beat of a clock's tick-tock
+export type Where = { x?: number; fill?: number; settle?: boolean; tock?: boolean; // tock: the second beat of a clock's tick-tock
+  // a sound that lasts as long as a motion (kit.motionSound): it starts `at` s from now and lasts `dur` s; `loud` (how fast
+  // things move) and `bright` (how far the motion has got, or the value the pen is drawing) are 0..1 samples along it;
+  // kind "pen" is a pen drawing a line (its pitch follows `bright`), else the set's sweep (paper where the chart picks it)
+  dur?: number; at?: number; loud?: number[]; bright?: number[]; kind?: "pen" | "sweep" };
+/** a motion sound's times at a playback speed (chart time runs `speed` times faster than real time) */
+export const atSpeed = (args: unknown[], speed: number): unknown[] => { const k = 1 / (speed || 1);
+  return args.map((a) => a && typeof a === "object" && !Array.isArray(a) && ((a as Where).dur || (a as Where).at) ? { ...(a as Where), dur: (a as Where).dur && (a as Where).dur! * k, at: (a as Where).at && (a as Where).at! * k } : a); };
 export const ROLES: Role[] = ["appear", "highlight", "step", "land", "reveal", "done", "tap", "roll", "play", "speak"];
 export const THEMES: SoundTheme[] = ["quiet", "bold"];
 /** a set name from anywhere (old looks said "soft"): bold or quiet */
@@ -138,6 +145,30 @@ function paperRoll(c: C, out: Out, t: number, r: R, peak: number) {
   grains(c, out, t + 0.12, r, 0.25, peak * 0.35, true); // fine paper grit, no low thud at the end (Neha, 11 Dec: no knock)
   return 0.6;
 }
+// ---- sounds that follow a motion (Neha, 11 Dec: "the sound should be in sync with the motion") ----------------------------
+const curve = (v: number[] | undefined, f: (x: number) => number, n = 64) => { const a = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const p = v && v.length ? v[Math.min(v.length - 1, Math.round((i / (n - 1)) * (v.length - 1)))] : i / (n - 1); a[i] = f(Math.max(0, Math.min(1, p))); } return a; };
+/** One continuous voice exactly as long as the motion: noise through a band-pass whose centre follows `bright` and whose
+ *  level follows `loud` (silent when nothing moves), fading in and out over the first and last few percent. */
+function follow(c: C, out: Out, t: number, w: Where, peak: number, o: { f0: number; f1: number; q: number }) {
+  const D = Math.max(0.08, w.dur ?? 0.5), s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = noiseBuf(c); s.loop = true; f.type = "bandpass"; f.Q.value = o.q;
+  const lo = curve(w.loud, (x) => x), n = lo.length, edge = Math.max(2, Math.round(n * 0.06));
+  for (let i = 0; i < n; i++) lo[i] = peak * Math.max(0.05, lo[i]) * Math.min(1, i / edge, (n - 1 - i) / edge);
+  g.gain.value = 0; g.gain.setValueCurveAtTime(lo, t, D);
+  const fr = curve(w.bright, (x) => o.f0 * (o.f1 / o.f0) ** x); f.frequency.value = fr[0]; f.frequency.setValueCurveAtTime(fr, t, D);
+  s.connect(f).connect(g).connect(out); s.start(t, 0); s.stop(t + D + 0.05); return D;
+}
+// a sheet of paper unrolling for as long as the chart draws: the rustle opens up as the reveal travels, loudest where it moves fastest
+function paperFollow(c: C, out: Out, t: number, r: R, w: Where, peak: number) {
+  const D = follow(c, out, t, w, peak * 1.1, { f0: 500, f1: 2800, q: 0.7 });
+  const n = Math.round(3 + D * 10); for (let i = 0; i < n; i++) { const at = r() * D, k = w.loud?.length ? w.loud[Math.floor((at / D) * (w.loud.length - 1))] : 1; // fine grit where it moves
+    if (k > 0.15) noise(c, out, t + at, { dur: 0.004 + r() * 0.004, peak: peak * 0.3 * k, type: "bandpass", f0: 3500 + r() * 4000, q: 1.6, attack: 0.0015, offset: r() * 0.9 }); }
+  return D;
+}
+// a pen drawing a line: a narrower scratch whose pitch follows the line's height under the pen, loudest where the pen is fastest
+function penFollow(c: C, out: Out, t: number, w: Where, peak: number, k = 1) { return follow(c, out, t, w, peak, { f0: 900 * k, f1: 3200 * k, q: 2.2 }); }
+
 const MOMENTS: Record<string, (c: C, out: Out, t: number, r: R, peak: number) => number> = { "page-flip": pageFlip, "paper-roll": paperRoll };
 const MOMENT_LV: Record<string, number> = { "page-flip": 0.2, "paper-roll": 0.17 };
 // ---- glass and click (bold) -----------------------------------------------------------------------------------------
@@ -192,6 +223,15 @@ export const picksFor = (role: Role) => Object.entries(PICKS).filter(([, p]) => 
 
 export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role, args: unknown[] = [], pick?: string): number {
   if ((theme as string) === "soft") theme = "quiet"; // old looks
+  const wf = whereOf(args); if (wf.at) t += Math.max(0, wf.at);
+  if (wf.dur) { // a sound that lasts as long as its motion
+    const pn = c.createStereoPanner ? c.createStereoPanner() : null, o2 = c.createGain(); o2.gain.value = theme === "quiet" ? QUIET : 1;
+    if (pn && typeof wf.x === "number") { pn.pan.value = (Math.max(0, Math.min(1, wf.x)) * 2 - 1) * 0.75; o2.connect(pn).connect(dest); } else o2.connect(dest);
+    if (wf.kind === "pen") return penFollow(c, o2, t, wf, 0.14, theme === "quiet" ? 0.7 : 1);
+    if (pick === "paper-roll" || pick === "paper-slide") return paperFollow(c, o2, t, rngFor(t, role, args), wf, MOMENT_LV["paper-roll"]);
+    const k = theme === "quiet" ? 0.5 : 1, D = follow(c, o2, t, wf, LV.appear * 0.9, { f0: 1500 * k, f1: 6500 * k, q: 1.1 }); // the set's glass swipe, drawn out
+    bell(c, o2, t + D - 0.02, 2093 * k, LV.appear * 0.3, 0.3, 3.5, 0.8); return D + 0.3;
+  }
   if (pick && pick !== "auto") { const p = PICKS[pick]; if (!p) return voice(c, dest, t, theme, role, args);
     if (p.moment) { const w = whereOf(args), out = c.createGain(); out.gain.value = theme === "quiet" ? QUIET : 1;
       if (typeof w.x === "number" && Number.isFinite(w.x) && c.createStereoPanner) { const pn = c.createStereoPanner(); pn.pan.value = (Math.max(0, Math.min(1, w.x)) * 2 - 1) * 0.75; out.connect(pn).connect(dest); } else out.connect(dest);
@@ -265,7 +305,7 @@ export function bus(c: C, dest: AudioNode = c.destination) {
 export async function renderTrack(events: SoundEvent[], seconds: number, { sampleRate = 48000, shift = 0, speed = 1 } = {}): Promise<AudioBuffer> {
   const len = Math.max(1, Math.ceil(seconds * sampleRate)); const c = new OfflineAudioContext(2, len, sampleRate), out = bus(c);
   // no room-tone bed under the track (it read as hiss under a voice-over): the room is only the bus's short reverb
-  for (const e of events) { const t = Math.max(0, (e.t / (speed || 1) + shift) / 1000); if (t < seconds) voice(c, out, t, e.theme, e.role, e.args, e.pick); }
+  for (const e of events) { const t = Math.max(0, (e.t / (speed || 1) + shift) / 1000); if (t < seconds) voice(c, out, t, e.theme, e.role, atSpeed(e.args, speed), e.pick); }
   return c.startRendering();
 }
 // 16-bit PCM WAV, stereo (mono buffers are written to both channels)

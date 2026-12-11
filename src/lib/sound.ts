@@ -1,5 +1,5 @@
 import type { Sound } from "./types";
-import { LEGACY, Rate, Throttle, bus, clamp01, levelGain, resolveTheme, voice, type Role, type SoundTheme, type Where } from "./soundsynth";
+import { LEGACY, Rate, atSpeed, Throttle, bus, clamp01, levelGain, resolveTheme, voice, type Role, type SoundTheme, type Where } from "./soundsynth";
 
 // Synthesised in the browser (Web Audio): no files. Off until the viewer turns it on (browsers block sound before a tap).
 // Charts call roles (appear, highlight, step, land, reveal, done, tap, roll) or the old names (whoosh, pop, tick, plink, chime), which
@@ -43,7 +43,7 @@ function emit(role: Role, args: unknown[] = []) {
   const log = w.__crSoundLog;
   if (Array.isArray(log)) log.push(pick ? { t: now, role, theme, args, pick } : { t: now, role, theme, args });
   if (!state.on || role === "speak") return; const c = ac(); if (!c || !out) return;
-  voice(c, out, c.currentTime + 0.005, theme, role, args, pick);
+  voice(c, out, c.currentTime + 0.005, theme, role, atSpeed(args, speed), pick);
 }
 // play one role in a given set, now, whether sound is on or not (the /design page's demo buttons: a press is a request)
 export function previewPick(pick: string, role: Role, theme: SoundTheme) {
@@ -56,7 +56,7 @@ export function previewSound(role: Role, theme: SoundTheme, ...args: unknown[]) 
 export const sound: Sound = {
   get on() { return state.on; },
   set on(v: boolean) { state.on = v; if (v) ac()?.resume(); try { localStorage.setItem("cr.sound", v ? "1" : "0"); } catch {} listeners.forEach((f) => f(v)); },
-  appear: () => emit("appear"),
+  appear: (motion?: Where) => emit("appear", motion ? [motion] : []), // with a motion (kit.motionSound): lasts as long as it
   highlight: (i = 0) => emit("highlight", [i]),
   step: () => emit("step"),
   land: (intensity = 0.6, where?: Where) => emit("land", where ? [clamp01(intensity), where] : [clamp01(intensity)]),

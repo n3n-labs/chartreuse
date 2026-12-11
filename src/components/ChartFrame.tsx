@@ -85,18 +85,22 @@ export function ChartFrame({ meta, compact = false, eager = false, data: given, 
       {err && <p className="cr-err">This chart couldn't draw: {err}</p>}
       <div ref={credit} className="cr-cite" />
       <div ref={ctl} className="cr-ctl" />
-      <div className="cr-detail" aria-live="polite">{detail ? <><b>{detail.label}</b><span>{detail.value}</span>{detail.note && <em>{detail.note}</em>}</> : <span className="cr-hint">Select a mark to read its value</span>}</div>
+      {/* the readout keeps one height whatever it says (Neha, 11 Dec: cards flickered as it went from one line to two):
+          a name and value on the first line, the note on the second, each cut with an ellipsis; the full text is its title */}
+      <div className="cr-detail" aria-live="polite" title={detail ? [detail.label, detail.value, detail.note].filter(Boolean).join(" · ") : undefined}>
+        {detail ? <><div className="cr-d1"><b>{detail.label}</b><span>{detail.value}</span></div><em className="cr-d2">{detail.note || "\u00a0"}</em></>
+          : <><div className="cr-d1"><span className="cr-hint">Select a mark to read its value</span></div><em className="cr-d2">{"\u00a0"}</em></>}</div>
       <div className="cr-bar">
-        {play && <><button type="button" className="cr-chip" onClick={() => { if (!playing && step >= play.steps - 1) { setStep(0); play.onStep(0); } setPlaying(!playing); }}>{playing ? "❚❚ Pause" : "▶ Play"}</button>
+        {play && <><button type="button" className="cr-chip cr-playb" onClick={() => { if (!playing && step >= play.steps - 1) { setStep(0); play.onStep(0); } setPlaying(!playing); }}>{playing ? "❚❚ Pause" : "▶ Play"}</button>
           <input type="range" min={0} max={play.steps - 1} value={step} aria-label="Step through the records" onChange={(e) => { const i = +e.target.value; setStep(i); play.onStep(i); }} />
-          {play.labels && <output className="cr-step">{play.labels[step]}</output>}</>}
+          {play.labels && <output className="cr-step" style={{ minWidth: `${Math.max(...play.labels.map((l) => String(l).length))}ch` }}>{play.labels[step]}</output>}</>}
         {play && <button type="button" className="cr-chip cr-speed" onClick={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])} aria-label={`Play speed ${speed}×, change`} title="Play speed">{speed}×</button>}
         {!compact && <><button type="button" className="cr-chip" aria-pressed={table} onClick={() => { setTable(!table); }}>Table</button>
           <button type="button" className="cr-chip" onClick={say}>Read aloud</button></>}
         <button type="button" className="cr-chip" onClick={() => setNonce(nonce + 1)} aria-label={`Replay ${meta.name}`} title="Replay">↻</button>
         <MuteButton id={meta.id} name={meta.name} />
         <span className="cr-bar-end">
-          <button type="button" className="cr-chip" onClick={png} disabled={saving || !!err} aria-label={`Save ${meta.name} as a PNG image`} title="Save as a PNG image">{saving ? "Saving…" : "PNG"}</button>
+          <button type="button" className="cr-chip" onClick={png} disabled={saving || !!err} aria-label={`Save ${meta.name} as a PNG image`} title="Save as a PNG image">PNG</button>
           {compact && <InstallChip id={meta.id} />}
           {compact && <Link className="cr-chip" to={`/studio/${meta.id}`} title="Change the look, add your data, export video">Studio ↗</Link>}
         </span>

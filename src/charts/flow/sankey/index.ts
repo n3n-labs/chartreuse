@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, hint, fillH, rollToEnd } from "../../../lib/kit";
+import { bind, dur, num, hint, fillH, motionSound } from "../../../lib/kit";
 
 type Country = { country: string } & Record<string, number | string>;
 type Data = { year: number; unit: string; sources: string[]; lowCarbon: string[]; countries: Country[] };
@@ -66,7 +66,8 @@ const render: ChartRender = (ctx) => {
 
   // Play: follow one country's electricity through to its kind
 
-  ctx.onEnter(() => { clipR.attr("width", 0).transition().duration(dur(ctx, 1600)).ease(d3.easeCubicInOut).attr("width", W).tween("cr-roll", rollToEnd(ctx, dur(ctx, 1600)));
+  ctx.onEnter(() => { clipR.attr("width", 0).transition().duration(dur(ctx, 1600)).ease(d3.easeCubicInOut).attr("width", W);
+    motionSound(ctx, { ms: dur(ctx, 1600), pos: d3.easeCubicInOut }); // the paper unrolls exactly as the ribbons reveal: loudest mid-sweep, silent as they settle
     node.style("opacity", 0).transition().duration(dur(ctx, 400)).delay((n) => n.col * 500).style("opacity", 1); });
 };
 
@@ -131,7 +132,8 @@ const flow = (ctx: Ctx) => {
   const light = (on: (l: FLink) => boolean) => link.style("fill-opacity", (l) => (on(l) ? 0.75 : 0.08)), rest = () => link.style("fill-opacity", 0.42);
   link.on("pointerenter.f", (_e, l) => light((m) => m === l)).on("pointerleave.f", rest);
   node.on("pointerenter.f", (_e, n) => light((l) => l.s === n || l.t === n)).on("pointerleave.f", rest);
-  ctx.onEnter(() => { clipR.attr("width", 0).transition().duration(dur(ctx, 1600)).ease(d3.easeCubicInOut).attr("width", W).tween("cr-roll", rollToEnd(ctx, dur(ctx, 1600)));
+  ctx.onEnter(() => { clipR.attr("width", 0).transition().duration(dur(ctx, 1600)).ease(d3.easeCubicInOut).attr("width", W);
+    motionSound(ctx, { ms: dur(ctx, 1600), pos: d3.easeCubicInOut }); // the paper unrolls exactly as the ribbons reveal: loudest mid-sweep, silent as they settle
     node.style("opacity", 0).transition().duration(dur(ctx, 400)).delay((n) => (n.c * 1600) / Math.max(1, nC)).style("opacity", 1); });
 };
 export default render;

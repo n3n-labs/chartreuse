@@ -16,6 +16,24 @@ export function bind<E extends d3.BaseType, D>(ctx: Ctx, sel: d3.Selection<E, D,
   return sel;
 }
 
+/** Sound that follows a motion (Neha, 11 Dec: "the sound should be in sync with the motion"). Call it when the motion
+ *  starts, with the same numbers the transitions use: `ms` how long it all moves (from now; pass dur(ctx, …) values),
+ *  `at` a delay before it starts, `pos(p)` how far the motion has got at time p (0..1 of ms; usually the transition's ease),
+ *  `value(p)` what the pen is drawing (0..1, for kind "pen"). Its loudness follows how fast things move (the change in pos),
+ *  its brightness follows pos (or value): one voice from the first movement to the last, at the chart's playback speed. */
+export function motionSound(ctx: Ctx, o: { ms: number; at?: number; pos?: (p: number) => number; value?: (p: number) => number; kind?: "pen" | "sweep"; x?: number }) {
+  if (!o.ms || ctx.reduced) return;
+  const N = 48, pos = o.pos ?? ((p: number) => p), P = d3.range(N + 1).map((i) => pos(i / N));
+  const v = d3.range(N).map((i) => Math.abs(P[i + 1] - P[i])), vmax = d3.max(v) || 1;
+  const loud = v.map((x) => +(x / vmax).toFixed(3)), bright = d3.range(N).map((i) => +Math.max(0, Math.min(1, o.value ? o.value(i / (N - 1)) : P[i + 1])).toFixed(3));
+  ctx.sound.appear({ dur: o.ms / 1000, at: (o.at ?? 0) / 1000, loud, bright, kind: o.kind, x: o.x });
+}
+/** How far a staggered entry has got at time p (0..1 of its whole length): n marks, each `each` ms with ease, `gap` ms apart. */
+export const staggerPos = (n: number, each: number, gap: number, ease: (t: number) => number = d3.easeCubicOut) => {
+  const total = each + gap * Math.max(0, n - 1);
+  return (p: number) => { const t = p * total; let s = 0; for (let i = 0; i < n; i++) s += ease(Math.max(0, Math.min(1, (t - i * gap) / each))); return s / n; };
+};
+
 /** A d3 tween that plays the entry sound (appear: the paper roll where a chart picks it) so it ends as a `ms`-long draw ends:
  *  it starts about `lead` ms before the end, from the middle of the draw on. Use as .tween("cr-roll", rollToEnd(ctx, ms)). */
 export function rollToEnd(ctx: Ctx, ms: number, lead = 600) {
