@@ -17,6 +17,7 @@ function pass(el: HTMLElement): boolean {
   // showing up at all" in archipelago at ~370 px wide on a laptop)
   const narrow = (typeof matchMedia !== "undefined" && matchMedia(NARROW).matches) || (el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().width <= 560);
   if (el.closest("[data-look]")) return false;
+  if (typeof window !== "undefined" && (window as any).__crNoFit) return false; // QA: compare with and without
   let again = false;
   for (const t of el.querySelectorAll<SVGTextElement>("svg text")) {
     const d = t.dataset as DOMStringMap & { crTf?: string; crTfOwn?: string; crTfSet?: string };

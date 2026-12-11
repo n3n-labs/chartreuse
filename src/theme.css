@@ -367,3 +367,8 @@ html:has(main.hm) { scroll-padding-top: 54px; }
 .hm-hero-chart p { font-size: 13px !important; max-width: none; }
 .cr-sound-table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 14px; } .cr-sound-table th, .cr-sound-table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .cr-sound-table th { font: 600 12px var(--ui-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; } .cr-sound-btns { display: flex; flex-wrap: wrap; gap: 6px; } .cr-sound-table details a { font-size: 13px; }
+
+/* buttons that belong in the drawing (guess-reveal's Show me): bottom right over the chart, bigger than the chips below */
+.cr-in-chart { position: absolute; right: 13.5%; bottom: 15%; display: flex; gap: 8px; align-items: center; }
+.cr-in-chart .cr-chip { font-size: 14px; padding: 7px 14px; background: var(--raise); }
+.cr-in-chart .cr-chip.cr-in-main { font-size: 16px; padding: 10px 20px; background: var(--brand); color: var(--brand-ink); border-color: transparent; font-weight: 600; }
