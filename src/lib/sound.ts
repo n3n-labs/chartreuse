@@ -1,5 +1,5 @@
 import type { Sound } from "./types";
-import { LEGACY, Rate, atSpeed, setMotionPick, getMotionPick, type MotionPick, Throttle, bus, clamp01, levelGain, resolveTheme, voice, type Role, type SoundTheme, type Where } from "./soundsynth";
+import { LEGACY, Rate, atSpeed, setMotionPick, getMotionPick, type MotionPick, setChordPick, getChordPick, type ChordPick, Throttle, bus, clamp01, levelGain, resolveTheme, voice, type Role, type SoundTheme, type Where } from "./soundsynth";
 
 // Synthesised in the browser (Web Audio): no files. Off until the viewer turns it on (browsers block sound before a tap).
 // Charts call roles (appear, highlight, step, land, reveal, done, tap, roll) or the old names (whoosh, pop, tick, plink, chime), which
@@ -52,10 +52,10 @@ export function previewPick(pick: string, role: Role, theme: SoundTheme) {
   const c = ac(); if (!c || !out) return; c.resume?.(); voice(c, out, c.currentTime + 0.01, theme, role, role === "land" ? [0.7, { x: 0.5 }] : [], pick);
 }
 /** hear a motion sound candidate over a sample 1.6 s motion (slow, fast, slow) */
-export function previewMotion(p: MotionPick | "up" | "scatter", theme: SoundTheme = "quiet") {
-  const c = ac(); if (!c || !out) return; c.resume?.(); const was = getMotionPick(); const kind = p === "up" || p === "scatter" ? p : undefined; if (!kind) setMotionPick(p);
+export function previewMotion(p: MotionPick | "up" | "scatter" | "end" | `chord-${ChordPick}`, theme: SoundTheme = "quiet") {
+  const c = ac(); if (!c || !out) return; c.resume?.(); const was = getMotionPick(); const cp = p.startsWith("chord-") ? (p.slice(6) as ChordPick) : null, wasC = getChordPick(); if (cp) setChordPick(cp); const kind = cp ? "chord" : p === "up" || p === "scatter" || p === "end" ? p : undefined; if (!kind) setMotionPick(p as MotionPick);
   const N = 48, loud = Array.from({ length: N }, (_, i) => Math.sin((Math.PI * i) / (N - 1))), bright = loud.map((_, i) => i / (N - 1));
-  voice(c, out, c.currentTime + 0.02, theme, "appear", [{ dur: 1.6, loud, bright, kind }]); setMotionPick(was);
+  voice(c, out, c.currentTime + 0.02, theme, "appear", [{ dur: 1.6, loud, bright, kind }]); setMotionPick(was); setChordPick(wasC);
 }
 export function previewSound(role: Role, theme: SoundTheme, ...args: unknown[]) {
   const c = ac(); if (!c || !out) return; c.resume?.(); voice(c, out, c.currentTime + 0.01, theme, role, args);

@@ -132,4 +132,4 @@ export type Sound = {
 };
 
 /** the motion sound's kind: pen (a line drawn), sweep/across (left to right: rolling), up (rising: plucks climbing), scatter (marks popping in: loose plucks) */
-export type MotionKind = "pen" | "sweep" | "across" | "up" | "scatter" | "end" | "roll";
+export type MotionKind = "pen" | "sweep" | "across" | "up" | "scatter" | "end" | "roll" | "chord";

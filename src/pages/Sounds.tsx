@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { previewSound, previewMotion, chooseMotionSound } from "../lib/sound";
-import { MOTION_PICKS, getMotionPick, type MotionPick } from "../lib/soundsynth";
+import { MOTION_PICKS, CHORD_PICKS, getMotionPick, type MotionPick } from "../lib/soundsynth";
 import type { Role, SoundTheme } from "../lib/soundsynth";
 import { CHARTS } from "../lib/registry";
 
@@ -40,7 +40,9 @@ export function Sounds() {
       <h2 className="sec">Motion sound by direction</h2>
       <p>The sound above plays for charts that draw left to right. Charts that rise and charts whose marks pop in have their own.</p>
       <table className="cr-sound-table"><tbody>
-        {([["up", "Rising plucks", "bars, areas and streams growing upwards: soft plucks climbing a five-note scale"], ["scatter", "Scattered plucks", "dots, bubbles and particles popping in: a handful of loose plucks, at most 4 a second"]] as const).map(([id, label, from]) =>
+        {CHORD_PICKS.map((m) => <tr key={m.id}><td><b>{m.label}</b></td><td>for charts drawn left to right: {m.from}</td>
+          <td><span className="cr-sound-btns"><button type="button" className="cr-chip" onClick={() => previewMotion(`chord-${m.id}`, "quiet")}>▶ Quiet</button><button type="button" className="cr-chip" onClick={() => previewMotion(`chord-${m.id}`, "bold")}>▶ Bold</button></span></td></tr>)}
+        {([["end", "One end pluck", "charts that draw several series one after another: one soft two-note pluck as the last lands"], ["up", "Rising plucks", "bars, areas and streams growing upwards: soft plucks climbing a five-note scale"], ["scatter", "Scattered plucks", "dots, bubbles and particles popping in: a handful of loose plucks, at most 4 a second"]] as const).map(([id, label, from]) =>
           <tr key={id}><td><b>{label}</b></td><td>{from}</td><td><span className="cr-sound-btns"><button type="button" className="cr-chip" onClick={() => previewMotion(id, "quiet")}>▶ Quiet</button><button type="button" className="cr-chip" onClick={() => previewMotion(id, "bold")}>▶ Bold</button></span></td></tr>)}
       </tbody></table>
       <h2 className="sec">Every other sound</h2>

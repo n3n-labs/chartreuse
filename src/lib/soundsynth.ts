@@ -24,7 +24,7 @@ export type Where = { x?: number; fill?: number; settle?: boolean; tock?: boolea
   // a sound that lasts as long as a motion (kit.motionSound): it starts `at` s from now and lasts `dur` s; `loud` (how fast
   // things move) and `bright` (how far the motion has got, or the value the pen is drawing) are 0..1 samples along it;
   // kind "pen" is a pen drawing a line (its pitch follows `bright`), else the set's sweep (paper where the chart picks it)
-  dur?: number; at?: number; loud?: number[]; bright?: number[]; kind?: "pen" | "sweep" | "across" | "up" | "scatter" | "end" | "roll"; vol?: number }; // vol: 0..1, how loud (default 1)
+  dur?: number; at?: number; loud?: number[]; bright?: number[]; kind?: "pen" | "sweep" | "across" | "up" | "scatter" | "end" | "roll" | "chord"; vol?: number }; // vol: 0..1, how loud (default 1)
 /** a motion sound's times at a playback speed (chart time runs `speed` times faster than real time) */
 export const atSpeed = (args: unknown[], speed: number): unknown[] => { const k = 1 / (speed || 1);
   return args.map((a) => a && typeof a === "object" && !Array.isArray(a) && ((a as Where).dur || (a as Where).at) ? { ...(a as Where), dur: (a as Where).dur && (a as Where).dur! * k, at: (a as Where).at && (a as Where).at! * k } : a); };
@@ -218,6 +218,28 @@ function scatterPlucks(c: C, out: Out, t: number, r: R, w: Where, vol: number, k
   const D = w.dur ?? 0.6, n = Math.max(3, Math.min(8, Math.round(D * 4))), at = spread(w, n, r, 0.06).sort((a, b) => a - b);
   at.forEach((a, i) => pluck(c, out, t + a, 523 * k * note(Math.floor(r() * 8)), 0.024 * vol * (0.6 + 0.4 * r()) * (i === n - 1 ? 0.8 : 1))); return D + 0.45; }
 
+// ---- chord-style sounds for left-to-right motion (Neha, 11 Dec: "this chord sound is good ... two or three different kinds
+// of chord sound ... for horizontals instead of rolling"). All are soft plucks from the same five-note scale as chord's.
+//   a: walking: notes step up the scale as the motion moves right, a little loose, like fingers walking along
+//   b: pairs: two notes a third apart, low and gentle, spread along the motion like chord's ribbons arriving
+//   c: strums: three soft strums of a chord (start, middle, end), each one note higher
+export type ChordPick = "a" | "b" | "c";
+export const CHORD_PICKS: { id: ChordPick; label: string; from: string }[] = [
+  { id: "a", label: "Chord A · Walking plucks", from: "steps up the scale as it moves right" },
+  { id: "b", label: "Chord B · Plucked pairs", from: "two notes together, low and gentle" },
+  { id: "c", label: "Chord C · Three soft strums", from: "start, middle and end of the draw" }];
+let chordPick: ChordPick = "a";
+export const setChordPick = (p: unknown) => { if (p === "a" || p === "b" || p === "c") chordPick = p; };
+export const getChordPick = () => chordPick;
+const CHORD_VOICES: Record<ChordPick, (c: C, out: Out, t: number, r: R, w: Where, vol: number, k: number) => number> = {
+  a: (c, out, t, r, w, vol, k) => { const D = w.dur ?? 0.6, n = Math.max(4, Math.min(9, Math.round(3 + D * 2.5))), at = spread(w, n, r, 0.015);
+    at.forEach((a, i) => pluck(c, out, t + a, 440 * k * note(i + (r() < 0.25 ? 1 : 0)), 0.026 * vol * (0.75 + 0.25 * r()))); return D + 0.45; },
+  b: (c, out, t, r, w, vol, k) => { const D = w.dur ?? 0.6, n = Math.max(3, Math.min(6, Math.round(2 + D * 1.6))), at = spread(w, n, r, 0.03);
+    at.forEach((a, i) => { const j = Math.floor(r() * 5); pluck(c, out, t + a, 330 * k * note(j), 0.022 * vol); pluck(c, out, t + a + 0.012, 330 * k * note(j + 2), 0.016 * vol); }); return D + 0.45; },
+  c: (c, out, t, r, w, vol, k) => { const D = w.dur ?? 0.6;
+    [0, 0.5, 1].forEach((p, i) => { for (let j = 0; j < 3; j++) pluck(c, out, t + p * Math.max(0, D - 0.05) + j * 0.028, 330 * k * note(i + j * 2), 0.02 * vol * (j === 0 ? 1 : 0.75)); }); return D + 0.5; },
+};
+
 const MOMENTS: Record<string, (c: C, out: Out, t: number, r: R, peak: number) => number> = { "page-flip": pageFlip, "paper-roll": paperRoll };
 const MOMENT_LV: Record<string, number> = { "page-flip": 0.2, "paper-roll": 0.17 };
 // ---- glass and click (bold) -----------------------------------------------------------------------------------------
@@ -281,6 +303,7 @@ export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role,
     // Neha, 11 Dec: rolling only for paper- and flow-like sweeps ("roll"); lines and bars drawn left to right climb in plucks
     // like callout and contour lines; several series drawn one after another make one soft pluck as the last one lands
     if (wf.kind === "end") { const D = wf.dur ?? 0.6; pluck(c, o2, t + D, 392 * kq * note(4), 0.04 * (wf.vol ?? 1)); pluck(c, o2, t + D + 0.09, 392 * kq * note(7), 0.03 * (wf.vol ?? 1)); return D + 0.6; }
+    if (wf.kind === "chord") return CHORD_VOICES[chordPick](c, o2, t, rngFor(t, role, args), wf, wf.vol ?? 1, kq);
     if (wf.kind === "up" || wf.kind === "across") return risePlucks(c, o2, t, rngFor(t, role, args), wf, wf.vol ?? 1, kq);
     if (wf.kind === "scatter") return scatterPlucks(c, o2, t, rngFor(t, role, args), wf, wf.vol ?? 1, kq);
     return MOTION_VOICES[motionPick](c, o2, t, rngFor(t, role, args), wf, (wf.vol ?? 1)); // one motion sound for every chart (Neha, 11 Dec)
