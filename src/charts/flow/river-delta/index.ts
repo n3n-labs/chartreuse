@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint, rollToEnd } from "../../../lib/kit";
 
 type Row = { branch: string; sector: string; tonnes: number };
 type Data = { year: number; branches: Row[] };
@@ -66,7 +66,7 @@ const render: ChartRender = (ctx) => {
     const id = `rd-${Math.round(Math.random() * 1e9)}`;
     const rect = g.append("clipPath").attr("id", id).append("rect").attr("x", 0).attr("y", 0).attr("height", H).attr("width", 0);
     C.attr("clip-path", `url(#${id})`); lab.style("opacity", 0);
-    rect.transition().duration(dur(ctx, 1600)).ease(d3.easeCubicInOut).attr("width", W).on("end", () => { C.attr("clip-path", null); ctx.sound.whoosh(); });
+    rect.transition().duration(dur(ctx, 1600)).ease(d3.easeCubicInOut).attr("width", W).tween("cr-roll", rollToEnd(ctx, dur(ctx, 1600))).on("end", () => { C.attr("clip-path", null); });
     lab.transition().delay((_o, i) => 1200 + i * 50).duration(300).style("opacity", 1);
     const t0 = performance.now(); const tick = (t: number) => { cur.attr("stroke-dashoffset", -((t - t0) / 90) % 14); raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick);
   });

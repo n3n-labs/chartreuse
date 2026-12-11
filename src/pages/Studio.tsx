@@ -234,7 +234,7 @@ export function Studio() {
               <Select id="pattern" label="Pattern" value={look.pattern === "page-dots" ? "card-dots" : look.pattern} options={PATTERN_OPTS} onChange={(v) => edit((l) => { l.pattern = v as Look["pattern"]; })} />
               <Seg label="Mode" value={look.mode} options={[["dark", "Dark"], ["light", "Light"]]} onChange={(v) => edit((l) => { l.mode = v as Look["mode"]; })} />
               <Select id="sset" label="Sound set" value={look.motion.soundTheme}
-                options={SOUND_THEMES.map((s) => ({ value: s, label: { auto: "Follows the tone", soft: "Soft: paper and wood", bold: "Bold: glass and click", quiet: "Quiet" }[s],
+                options={SOUND_THEMES.map((s) => ({ value: s, label: { auto: "Follows the tone", soft: "Soft: plucks", bold: "Bold: glass and click", quiet: "Quiet" }[s],
                   hint: { auto: `Now ${look.theme === "ink" ? "quiet" : look.tone}`, soft: "A soft pluck on hover", bold: "Glass bells", quiet: "Fewer, lower sounds" }[s] }))}
                 onChange={(v) => edit((l) => { l.motion.soundTheme = v as Look["motion"]["soundTheme"]; })} />
               <p className="st-note">The sound set is part of the look: every chart plays the same set with this look.</p>

@@ -12,7 +12,7 @@
 //   tap        one small mark placed among many (waffle squares, dots); x is where
 //   roll       things are moving (call every frame or so; throttled): amount 0..1 of them moving, x where
 //   play       sonify a series as notes; speak reads aloud (live only, never in video)
-// Themes: soft = the original Chartreuse sounds (pop, swish, chime, plink; since 11 Dec) with paper settles and rolling grit,
+// Themes: soft = plucks, the original Chartreuse sounds (pop, swish, chime, plink; since 11 Dec, no paper and wood),
 // bold "glass and click", quiet (the ink theme: fewer, lower, softer).
 
 export type Role = "appear" | "highlight" | "step" | "land" | "reveal" | "done" | "tap" | "roll" | "play" | "speak";
@@ -277,15 +277,12 @@ export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role,
     case "highlight": oTone(c, out, t, 520 + ((((typeof a0 === "number" ? a0 : 0) | 0) % 8 + 8) % 8) * 70, 0.07, "sine", LV.highlight * 0.7, 1.25); return 0.12; // the original pop
     case "step": oTone(c, out, t, 1400, 0.025, "square", LV.step * 0.3); return 0.03;
     case "land": { const x = clamp01(a0);
-      if (w.settle) settle(c, out, t, r, LV.land, clamp01(w.fill, 0));
-      else oTone(c, out, t, 700 + x * 900, 0.05, "sine", LV.land * (0.3 + 0.7 * x) * 0.8); // the original plink
+      oTone(c, out, t, (700 + x * 900) * (w.settle ? 1 - 0.3 * clamp01(w.fill, 0) : 1), 0.05, "sine", LV.land * (0.3 + 0.7 * x) * 0.8); // the original plink (a settle plinks lower as it fills)
       return 0.1; }
-    case "reveal": // a soft paper flick: a rustle sweeping down, with a low thump
-      noise(c, out, t, { dur: 0.11, peak: LV.reveal, type: "bandpass", f0: 3800, f1: 1100, q: 0.8, attack: 0.004, offset: r() * 0.6 });
-      sine(c, out, t, 140, LV.reveal * 0.5, 0.05, 0.004); return 0.14;
+    case "reveal": oTone(c, out, t, 660, 0.09, "sine", LV.reveal, 1.25); oTone(c, out, t + 0.06, 880, 0.09, "sine", LV.reveal * 0.8, 1.25); return 0.18; // two plucks rising
     case "done": oTone(c, out, t, 880, 0.18, "triangle", LV.done * 0.8); oTone(c, out, t + 0.07, 1320, 0.22, "triangle", LV.done * 0.6); return 0.32; // the original chime
     case "tap": oTone(c, out, t + r() * 0.006, 900 + r() * 200, 0.03, "sine", LV.tap * 0.8); return 0.04;
-    case "roll": grains(c, out, t, r, clamp01(a0, 0), LV.roll); return 0.2;
+    case "roll": return 0; // no rolling grit (Neha, 11 Dec: plucks only, no paper and wood)
     case "play": return notes(c, out, t, a0 as number[], (tt, f) => oTone(c, out, tt, f, 0.16, "triangle", LV.play * 0.8), 329.63);
   }
   if (theme === "bold") switch (role) {

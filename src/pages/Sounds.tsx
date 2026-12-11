@@ -28,7 +28,7 @@ export function Sounds() {
   return (
     <main className="wrap page-h cr-sounds">
       <h1>Sounds</h1>
-      <p>Every sound a chart can make, in the three sets: soft (the default: the original Chartreuse sounds), bold and quiet (the ink theme). Press to hear one; it plays even with sound off. Buttons on the site make no sound.</p>
+      <p>Every sound a chart can make, in the three sets: soft (the default: plucks, the original Chartreuse sounds), bold and quiet (the ink theme). Press to hear one; it plays even with sound off. Buttons on the site make no sound.</p>
       <table className="cr-sound-table"><thead><tr><th>Sound</th><th>When</th><th>Hear it</th><th>Charts</th></tr></thead><tbody>
         {ROWS.map(([name, role, args, when]) => { const ids = role === "highlight" ? [] : usedBy(role); return (
           <tr key={name}><td><b>{name}</b></td><td>{when}</td>

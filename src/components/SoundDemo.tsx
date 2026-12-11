@@ -2,7 +2,7 @@ import { previewSound } from "../lib/sound";
 import type { Role, SoundTheme } from "../lib/soundsynth";
 
 // /design: press a role to hear it in each set. A press is a request to hear it, so it plays even with sound off.
-const SETS: [SoundTheme, string][] = [["soft", "Soft · the original sounds"], ["bold", "Bold · glass and click"], ["quiet", "Quiet · ink"]];
+const SETS: [SoundTheme, string][] = [["soft", "Soft · plucks"], ["bold", "Bold · glass and click"], ["quiet", "Quiet · ink"]];
 const PADS: [string, Role, unknown[]][] = [["appear", "appear", []], ["highlight", "highlight", [2]], ["step", "step", []], ["land soft", "land", [0.2]],
   ["land hard", "land", [1]], ["settle", "land", [0.6, { settle: true, fill: 0.1, x: 0.5 }]], ["settle, full", "land", [0.6, { settle: true, fill: 0.9, x: 0.5 }]],
   ["tap left", "tap", [{ x: 0.1 }]], ["tap right", "tap", [{ x: 0.9 }]], ["roll", "roll", [0.8, { x: 0.5 }]], ["reveal", "reveal", []], ["done", "done", []], ["play", "play", [[3, 5, 4, 8, 6, 9]]]];

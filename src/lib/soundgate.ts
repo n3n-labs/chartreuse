@@ -8,12 +8,15 @@ import type { Role } from "./soundsynth";
 //   - silent inside a Play step or a slider step, except a reveal or done the step itself means (bar-race's crossing year);
 //     reaching the last step settles once
 //   - silent while a pointer drags, scrubs or brushes on a dense chart (many marks, or a canvas); the grab itself still sounds
+//   - on its own (nobody pointing at or pressing in the card) a chart makes at most AUTO_MAX sounds in all, so looping and
+//     continuously animated charts don't keep chiming; sounds within a moment of the reader's own hover, click or key always play
+//     (Neha, 11 Dec: "the sound should only play a few times, or when the user is interacting with it")
 //   - its own mute, remembered per chart (isMuted / setMuted below; the site's MuteButton, mount's cardSoundControl)
 //   - meta.soundPicks: the chart's own voice for a single moment (e.g. data-weave's done is "paper-roll")
 const ROLE_OF: Record<string, Role> = { appear: "appear", whoosh: "appear", highlight: "highlight", pop: "highlight", step: "step", tick: "step", land: "land", plink: "land",
   tap: "tap", roll: "roll", reveal: "reveal", done: "done", chime: "done", play: "play", speak: "speak" };
 const MOMENT = new Set<Role>(["reveal", "done"]);
-const DRAW_MAX = 2500, DENSE = 150;
+const DRAW_MAX = 2500, DENSE = 150, AUTO_MAX = 4, INTERACT_MS = 900;
 
 // ---- per-chart mute (by chart id, remembered in localStorage) ----
 const muteKey = (id: string) => `cr.mute.${id}`;
@@ -31,7 +34,7 @@ export const onMute = (f: (id: string, on: boolean) => void) => { muteListeners.
 export type CardSound = { sound: Sound; step: (steps: number, f: (i: number) => void) => (i: number) => void; entered(): void; settled(): void; stop(): void };
 
 export function cardSound(base: Sound, viz: HTMLElement, meta: ChartMeta, reduced: boolean): CardSound {
-  let lastMoment = -1e9, drawing = true, stepping = false, dragging = false, dense = false, dead = false, timer = 0;
+  let lastMoment = -1e9, lastTouch = -1e9, auto = 0, drawing = true, stepping = false, dragging = false, dense = false, dead = false, timer = 0;
   const endDraw = () => { drawing = false; clearTimeout(timer); };
   if (reduced) timer = window.setTimeout(endDraw, 300); // reduced motion: no entry motion to wait for
   const ok = (role: Role) => {
@@ -41,6 +44,7 @@ export function cardSound(base: Sound, viz: HTMLElement, meta: ChartMeta, reduce
     if (stepping) { // notes or a pluck per step are a step's sound too; a moment the step means plays, at most every 2.5 s
       if (!MOMENT.has(role) || performance.now() - lastMoment < 2500) return false; lastMoment = performance.now(); return true; }
     if (dragging && dense) return false;
+    if (performance.now() - lastTouch > INTERACT_MS && ++auto > AUTO_MAX) return false; // on its own: only a few sounds in all
     return true;
   };
   const picks = meta.soundPicks;
@@ -52,14 +56,16 @@ export function cardSound(base: Sound, viz: HTMLElement, meta: ChartMeta, reduce
   // pointer drags anywhere in the card (the drawing, its sliders): dense charts go quiet until the pointer lifts
   const root = (viz.closest(".cr-card, .cr-frame") as HTMLElement | null) ?? viz.parentElement ?? viz;
   let x0 = 0, y0 = 0, down = false;
-  const pd = (e: PointerEvent) => { down = true; x0 = e.clientX; y0 = e.clientY; };
+  const touch = () => { lastTouch = performance.now(); };
+  root.addEventListener("pointermove", touch, true); root.addEventListener("click", touch, true); root.addEventListener("keydown", touch, true);
+  const pd = (e: PointerEvent) => { touch(); down = true; x0 = e.clientX; y0 = e.clientY; };
   const token = {}; (viz as any).__crGate = token; // a newer chart in the same place (a replay) retires this one's listeners
   const pm = (e: PointerEvent) => { if ((viz as any).__crGate !== token || !viz.isConnected) return stop(); if (!down || dragging || Math.hypot(e.clientX - x0, e.clientY - y0) < 4) return; dragging = true;
     dense = !!viz.querySelector("canvas") || viz.querySelectorAll("circle, rect, path, line, polygon, ellipse").length > DENSE; };
   const pu = () => { down = false; dragging = false; };
   root.addEventListener("pointerdown", pd, true); addEventListener("pointermove", pm, true); addEventListener("pointerup", pu, true); addEventListener("pointercancel", pu, true);
   let last = -1;
-  function stop() { dead = true; clearTimeout(timer); root.removeEventListener("pointerdown", pd, true); removeEventListener("pointermove", pm, true); removeEventListener("pointerup", pu, true); removeEventListener("pointercancel", pu, true); }
+  function stop() { dead = true; clearTimeout(timer); root.removeEventListener("pointerdown", pd, true); root.removeEventListener("pointermove", touch, true); root.removeEventListener("click", touch, true); root.removeEventListener("keydown", touch, true); removeEventListener("pointermove", pm, true); removeEventListener("pointerup", pu, true); removeEventListener("pointercancel", pu, true); }
   return {
     sound,
     // a Play or slider step: what it sounds is dropped (steps are silent); the last step settles once

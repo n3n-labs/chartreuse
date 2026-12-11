@@ -16,6 +16,12 @@ export function bind<E extends d3.BaseType, D>(ctx: Ctx, sel: d3.Selection<E, D,
   return sel;
 }
 
+/** A d3 tween that plays the entry sound (appear: the paper roll where a chart picks it) so it ends as a `ms`-long draw ends:
+ *  it starts about `lead` ms before the end, from the middle of the draw on. Use as .tween("cr-roll", rollToEnd(ctx, ms)). */
+export function rollToEnd(ctx: Ctx, ms: number, lead = 600) {
+  return () => { let on = false; const at = Math.max(0.5, 1 - lead / Math.max(1, ms)); return (k: number) => { if (!on && k >= at) { on = true; ctx.sound.appear(); } }; };
+}
+
 /** Fill the height a host gives (ctx.height, set by portrait and video renders; docs/mobile.md): the viewBox height for a
  *  drawing W units wide, never below H0 and at most `max`. Without ctx.height it is H0. */
 export function fillH(ctx: Ctx, W: number, H0: number, max = H0 * 3) { return ctx.height ? Math.round(Math.max(H0, Math.min(max, (ctx.height * W) / ctx.width - 6))) : H0; }
