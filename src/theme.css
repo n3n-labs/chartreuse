@@ -297,14 +297,13 @@ footer.cr-foot { border-top: 1px solid var(--line); background: color-mix(in okl
 .hm .examples .cr-chip { backdrop-filter: blur(2px); }
 .hm-row-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .hm-row-h a { font-weight: 600; }
 
-/* Home sections: each block reads as its own section, and a scroll moves to the next one (snapping; free scrolling inside tall ones). */
-html:has(main.hm) { scroll-snap-type: y proximity; scroll-padding-top: 54px; }
+/* Home sections: each block reads as its own section (space and a divider); plain, smooth native scrolling. */
+html:has(main.hm) { scroll-padding-top: 54px; }
 @media (prefers-reduced-motion: no-preference) { html:has(main.hm) { scroll-behavior: smooth; } }
-.hm .hm-sec { scroll-snap-align: start; padding-block: 88px; }
+.hm .hm-sec { padding-block: 88px; }
 .hm .hm-sec + .hm-sec { border-top: 1px solid var(--line); }
 .hm .hero.hm-sec { min-height: calc(100svh - 54px); align-content: center; padding-block: 40px; }
 .hm .hm-try.hm-sec { padding-top: 72px; }
-html:has(main.hm) footer.cr-foot { scroll-snap-align: end; }
 @media (max-width: 860px) { .hm .hm-sec { padding-block: 56px; } }
 
 /* Install and GitHub calls to action */

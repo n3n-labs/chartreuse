@@ -182,42 +182,14 @@ function HowTo({ onTry }: { onTry: () => void }) {
 }
 
 
-// A wheel step moves to the next or previous section. Inside a section taller than the window it scrolls normally until
-// that section's end is in view. Keyboard and touch scroll as usual (with gentle CSS snapping); off with reduced motion.
-function useSectionWheel() {
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let lockUntil = 0;
-    const onWheel = (e: WheelEvent) => {
-      if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || innerWidth < 861) return;
-      const now = performance.now();
-      if (now < lockUntil) { e.preventDefault(); lockUntil = Math.max(lockUntil, now + 180); return; }
-      if (Math.abs(e.deltaY) < 4) return;
-      for (let el = e.target as Element | null; el && el !== document.body; el = el.parentElement) { const cs = getComputedStyle(el); if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 2) return; }
-      const top = (document.querySelector(".cr-top") as HTMLElement | null)?.offsetHeight ?? 54;
-      const secs = [...document.querySelectorAll<HTMLElement>("main.hm .hm-sec, footer.cr-foot")];
-      const y = scrollY, vh = innerHeight, at = (el: HTMLElement) => el.getBoundingClientRect().top + y - top;
-      const cur = secs.reduce((k, el, i) => (at(el) <= y + 4 ? i : k), 0), el = secs[cur], end = at(el) + el.offsetHeight + top - vh;
-      let to: number | null = null;
-      if (e.deltaY > 0) { if (y >= end - 4 && cur < secs.length - 1) to = Math.min(at(secs[cur + 1]), document.documentElement.scrollHeight - vh); }
-      else if (y <= at(el) + 4 && cur > 0) { const prev = secs[cur - 1]; to = Math.max(at(prev), at(prev) + prev.offsetHeight + top - vh); }
-      else if (y > at(el) + 4 && y - at(el) < vh * 0.6) to = at(el);
-      if (to == null) return;
-      e.preventDefault(); lockUntil = now + 750; scrollTo({ top: to, behavior: "smooth" });
-    };
-    addEventListener("wheel", onWheel, { passive: false });
-    return () => removeEventListener("wheel", onWheel);
-  }, []);
-}
 
 // ---------------------------------------------------------------- the page
 export function Home() {
   const [params, setParams] = useSearchParams(); const [q, setQ] = useState(params.get("q") || "");
-  useSectionWheel();
   const [ph, setPh] = useState(""); const input = useRef<HTMLInputElement>(null);
-  const found = useMemo(() => forgivingSearch(q, CHARTS, 6), [q]), hits = found.hits;
-  // six to try: different kinds of data each time
-  const featured = useMemo(() => { const seen = new Set<string>(); return [...CHARTS].sort(() => Math.random() - .5).filter((m) => !seen.has(m.family) && seen.add(m.family)).slice(0, 6); }, []);
+  const found = useMemo(() => forgivingSearch(q, CHARTS, 4), [q]), hits = found.hits;
+  // four to try: different kinds of data each time
+  const featured = useMemo(() => { const seen = new Set<string>(); return [...CHARTS].sort(() => Math.random() - .5).filter((m) => !seen.has(m.family) && seen.add(m.family)).slice(0, 4); }, []);
   useEffect(() => { const t = setTimeout(() => setParams(q ? { q } : {}, { replace: true }), 300); return () => clearTimeout(t); }, [q]);
   useEffect(() => { if (hits.length) sound.pop(hits.length); }, [hits.map((h) => h.meta.id).join()]);
   useEffect(() => trackSearch(q, hits), [q]); // search.performed once typing pauses

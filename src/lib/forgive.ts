@@ -34,5 +34,5 @@ export function forgivingSearch(q: string, all: ChartMeta[], n = 9): Forgiven {
   for (const h of [...read, ...direct]) if (!seen.has(h.meta.id)) { seen.add(h.meta.id); hits.push(h); }
   if (hits.length) return { hits: hits.slice(0, n), guessed: false };
   const by = new Map(all.map((m) => [m.id, m]));
-  return { hits: START.map((id) => by.get(id)).filter(Boolean).map((m) => ({ meta: m!, score: 0, why: "A good place to start" })), guessed: true };
+  return { hits: START.map((id) => by.get(id)).filter(Boolean).slice(0, n).map((m) => ({ meta: m!, score: 0, why: "A good place to start" })), guessed: true };
 }
