@@ -327,3 +327,30 @@ html:has(main.hm) { scroll-padding-top: 54px; }
 .hm-agent pre { white-space: pre-wrap; }
 .hm-grid .cr-viz > svg { max-height: 560px; } /* a tall chart scales down instead of stretching its row */
 .hm-agent pre { font-size: 12px !important; max-height: 240px; overflow-y: auto !important; }
+
+/* Hero: what it is, install, and a chart moving beside it */
+.hm .hm-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: center; text-align: left; justify-items: stretch; }
+.hm-hero-text { display: grid; gap: 14px; justify-items: start; min-width: 0; }
+.hm .hm-hero h1 { font-size: clamp(48px, 7vw, 96px); }
+.hm-tag { font: 700 clamp(22px, 2.4vw, 30px)/1.2 var(--ui-display) !important; color: var(--fg) !important; margin: 0; }
+.hm .hm-hero .hm-sub { font-size: 17px !important; max-width: 52ch; }
+.hm-hero .hm-install { max-width: 560px; }
+.hm-hero-btns { display: flex; flex-wrap: wrap; gap: 8px; } .hm-hero-btns a { text-decoration: none; padding: 10px 14px; }
+.hm-primary { background: var(--brand) !important; color: var(--brand-ink) !important; border-color: var(--brand) !important; font-weight: 700; }
+.hm-hero-chart { min-width: 0; } .hm-hero-chart .cr-card { cursor: auto; }
+@media (max-width: 1000px) { .hm .hm-hero { grid-template-columns: minmax(0, 1fr); } }
+.hm-find { display: grid; gap: 16px; justify-items: center; } .hm-find > .results { justify-self: stretch; } .hm-find .sec { text-align: center; }
+/* Use it from your agent */
+.hm-agent-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 18px 0 14px; }
+.hm-agent-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.hm-agent-card b { font: 700 17px var(--ui-display); } .hm-agent-card p { margin: 0; color: var(--fg-2); font-size: 14px; }
+@media (max-width: 860px) { .hm-agent-grid { grid-template-columns: minmax(0, 1fr); } }
+.hm-agents .hm-agent { margin-top: 12px; max-width: 760px; }
+/* Why not, FAQ */
+.hm-why-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 18px 0 10px; }
+.hm-why-list > div { border-top: 2px solid var(--brand); padding-top: 12px; } .hm-why-list dt { font: 700 17px var(--ui-display); margin-bottom: 6px; } .hm-why-list dd { margin: 0; color: var(--fg-2); font-size: 15px; line-height: 1.55; }
+@media (max-width: 860px) { .hm-why-list { grid-template-columns: minmax(0, 1fr); } }
+.hm-faq { display: grid; gap: 8px; margin-top: 16px; max-width: 820px; }
+.hm-faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 14px 18px; }
+.hm-faq summary { cursor: pointer; font-weight: 700; } .hm-faq p { margin: 10px 0 0; color: var(--fg-2); }
+.hm-hero-chart p { font-size: 13px !important; max-width: none; }

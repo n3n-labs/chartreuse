@@ -37,7 +37,7 @@ function InstallChip({ id }: { id: string }) {
   if (PRELAUNCH) return <Link className="cr-chip" to={`/charts/${id}`} title="Get the code for this chart">Get code</Link>;
   return <button type="button" className="cr-chip" title={`Copy: ${cmd}`} aria-label={`Copy the install command, ${cmd}`} onClick={() => { track("install.copied", { chart_id: id, where: "card" }); navigator.clipboard?.writeText(cmd).then(() => { setDone(true); sound.chime(); setTimeout(() => setDone(false), 1400); }, () => {}); }}>{done ? "Copied" : "Install"}</button>;
 }
-export function ChartFrame({ meta, compact = false, eager = false, data: given }: { meta: ChartMeta; compact?: boolean; eager?: boolean; data?: unknown }) {
+export function ChartFrame({ meta, compact = false, eager = false, data: given, autoplay = false }: { meta: ChartMeta; compact?: boolean; eager?: boolean; data?: unknown; autoplay?: boolean }) {
   const host = useRef<HTMLDivElement>(null), viz = useRef<HTMLDivElement>(null), ctl = useRef<HTMLDivElement>(null), credit = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<unknown>(undefined), [table, setTable] = useState(false);
   const tableMarkup = useMemo(() => (table && data !== undefined ? tableHtml(toTables(data, meta), `${meta.title}. ${citeText(meta.source)}`, fmt, { more: `/charts/${meta.id}.data.json` }) : ""), [table, data, meta]);
@@ -63,7 +63,9 @@ export function ChartFrame({ meta, compact = false, eager = false, data: given }
       catch (e) { console.error(meta.id, e); setErr(String((e as Error).message || e)); cr.play(); } });
     return () => { dead = true; stop(); cr.destroy(); if (typeof cleanup === "function") cleanup(); };
   }, [near, meta, nonce, given]);
-  useEffect(() => { if (!playing || !play) return; const t = setInterval(() => setStep((s) => { const n = s + 1; if (n >= play.steps) { setPlaying(false); return s; } play.onStep(n); sound.tick(); return n; }), 700 / speed); return () => clearInterval(t); }, [playing, play, speed]);
+  // autoplay (the home hero): plays and loops on its own, unless the reader prefers less motion
+  useEffect(() => { if (autoplay && play && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const t = setTimeout(() => setPlaying(true), 1200); return () => clearTimeout(t); } }, [autoplay, play]);
+  useEffect(() => { if (!playing || !play) return; const t = setInterval(() => setStep((s) => { const n = s + 1; if (n >= play.steps) { if (autoplay) { play.onStep(0); return 0; } setPlaying(false); return s; } play.onStep(n); sound.tick(); return n; }), 700 / speed); return () => clearInterval(t); }, [playing, play, speed]);
 
   const say = () => sound.speak(detail ? `${detail.label}: ${detail.value}. ${detail.note ?? ""}` : `${meta.title}. ${meta.howToRead}`);
   const open = (e: React.MouseEvent) => { if (!compact || e.defaultPrevented || (e.target as Element).closest(OWN_CLICK) || getSelection()?.toString()) return;

@@ -13,7 +13,8 @@ const TYPED = ["I have weekly counts for a year", "show before and after for eac
 // The small example buttons under the search, as on the first home page: each one fills the search.
 const EXAMPLES = TYPED.slice(0, 6);
 // "A few to try": three that cover time, flow and maps, plus one from another kind of data each visit.
-const FEATURED = ["bar-race", "sankey", "world-choropleth"];
+const FEATURED = ["sankey", "world-choropleth"];
+const HERO = CHARTS.find((m) => m.id === "bar-race")!; // the moving chart beside the hero line
 const ROUND = `${Math.floor(CHARTS.length / 100) * 100}+`; // "200+"
 
 // ---------------------------------------------------------------- the bubbles
@@ -147,10 +148,20 @@ function DataToday() {
 
 // ---------------------------------------------------------------- how to use
 const SETUPS = [
-  { id: "cli", label: "CLI", code: "npx chartreuse add bar-race" },
-  { id: "mcp", label: "MCP", code: '{ "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] } } }' },
-  { id: "skill", label: "Agent skill", code: "npx skills add n3n-labs/chartreuse" },
+  { id: "cli", label: "CLI", code: "npx chartreuse add bar-race", today: false },
+  { id: "shadcn", label: "shadcn", code: "npx shadcn add https://chartreuse.dev/r/bar-race.json", today: true },
+  { id: "mcp", label: "MCP", code: '{ "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] } } }', today: false },
+  { id: "skill", label: "Skill", code: "npx skills add n3n-labs/chartreuse", today: false },
 ];
+// Install tabs, one copy button each; before launch the routes that need npm say how to install today.
+function InstallTabs({ where }: { where: string }) {
+  const [tab, setTab] = useState(SETUPS[0].id); const s = SETUPS.find((x) => x.id === tab)!;
+  return (<div className="hm-install">
+    <div className="hm-tabs" role="tablist" aria-label="Install">{SETUPS.map((x) => <button key={x.id} type="button" role="tab" aria-selected={x.id === tab} className="cr-chip" aria-pressed={x.id === tab} onClick={() => setTab(x.id)}>{x.label}</button>)}</div>
+    <div className="hm-code" role="tabpanel"><pre><code>{s.code}</code></pre><Copy text={s.code} event={["install.copied", { method: s.id, where }]} /></div>
+    {PRELAUNCH && !s.today && <a className="hm-pre" href={TODAY_INSTALL}>Available on npm at launch. Install it today from the registry, or use the shadcn tab →</a>}
+  </div>);
+}
 function Copy({ text, label = "Copy", event }: { text: string; label?: string; event?: [string, Record<string, unknown>] }) {
   const [done, setDone] = useState(false);
   return <button type="button" className="cr-chip hm-copy" onClick={() => { if (event) track(...event); navigator.clipboard?.writeText(text).then(() => { setDone(true); sound.chime(); setTimeout(() => setDone(false), 1400); }, () => {}); }}>{done ? "Copied" : label}</button>;
@@ -169,16 +180,13 @@ export function Install({ id, note = true, agent = false }: { id: string; note?:
 const GH = <GitHubMark />;
 export const StarLink = ({ label = "Star on GitHub" }: { label?: string }) => !GH_LIVE ? null : <a className="cr-chip hm-gh" href={REPO} rel="noopener" onClick={() => track("github.star_clicked", { where: "home" })}>{GH}{label}</a>;
 function HowTo({ onTry }: { onTry: () => void }) {
-  const [tab, setTab] = useState(SETUPS[0].id); const s = SETUPS.find((x) => x.id === tab)!;
   return (
     <section className="wrap hm-how hm-sec" aria-labelledby="hm-how-h">
       <h2 className="sec" id="hm-how-h">How to use</h2>
       <p className="hm-lede">From install to a GIF in four steps.</p>
       <ol className="hm-steps">
         <li><b>Install</b><p>Add a chart to your project as source you own, or give your AI agent the MCP server or the skill so it picks and installs charts itself.</p>
-          <div className="hm-tabs" role="tablist" aria-label="Install">{SETUPS.map((x) => <button key={x.id} type="button" role="tab" aria-selected={x.id === tab} className="cr-chip" aria-pressed={x.id === tab} onClick={() => setTab(x.id)}>{x.label}</button>)}</div>
-          <div className="hm-code" role="tabpanel"><pre><code>{s.code}</code></pre><Copy text={s.code} /></div>
-          {PRELAUNCH && <a className="hm-pre" href={TODAY_INSTALL}>Available on npm at launch. Install it today from the registry →</a>}<AgentPrompt /></li>
+          <InstallTabs where="how-to" /></li>
         <li><b>Describe your data</b><p>Say what you have in your own words, or tap an example. You get the charts that fit it, each drawn with real public data.</p><button type="button" className="cr-chip" onClick={onTry}>Try the search ↑</button></li>
         <li><b>Make it yours</b><p>Open the chart in the Studio: paste your rows, then change the look, the type, the speed and the sound.</p><Link className="cr-chip" to="/studio">Open the Studio</Link></li>
         <li><b>Export the GIF</b><p>Download a GIF, MP4 or PNG from the Studio, or render one from the command line.</p><div className="hm-code"><pre><code>npx chartreuse render bar-race --format gif</code></pre><Copy text="npx chartreuse render bar-race --format gif" /></div><Link className="cr-chip" to="/studio/bar-race?format=gif">Export a GIF</Link></li>
@@ -190,6 +198,56 @@ function HowTo({ onTry }: { onTry: () => void }) {
 
 
 
+// ---------------------------------------------------------------- use it from your agent, why not, FAQ
+const AGENTS = [
+  { name: "Claude Code", how: "The plugin: the skill and the MCP server together.", code: "/plugin marketplace add n3n-labs/chartreuse\n/plugin install chartreuse@chartreuse" },
+  { name: "Cursor, Claude Desktop, VS Code, Windsurf", how: "Add the MCP server to your client's MCP config.", code: '{ "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] } } }' },
+  { name: "Codex, Gemini CLI", how: "Any agent that reads skills.", code: "npx skills add n3n-labs/chartreuse" },
+  { name: "Any agent with web access", how: "Point it at the catalogue written for agents.", code: "https://chartreuse.dev/llms.txt" },
+];
+function Agents() {
+  return (
+    <section className="wrap hm-sec hm-agents" aria-labelledby="hm-agents-h">
+      <h2 className="sec" id="hm-agents-h">Use it from your agent</h2>
+      <p className="hm-lede">Chartreuse is built for agents first. Your agent asks which chart fits the data, installs that chart's source and renders it, motion and sound included.</p>
+      <div className="hm-agent-grid">{AGENTS.map((a) => <div key={a.name} className="hm-agent-card"><b>{a.name}</b><p>{a.how}</p><div className="hm-code"><pre><code>{a.code}</code></pre><Copy text={a.code} event={["install.copied", { method: a.name, where: "agents" }]} /></div></div>)}</div>
+      {PRELAUNCH && <a className="hm-pre" href={TODAY_INSTALL}>The plugin, MCP server and skill go live with the npm package at launch. Until then agents can read llms.txt and install from the registry →</a>}
+      <AgentPrompt />
+      <p><a href="/docs/agents/">Agent docs →</a></p>
+    </section>
+  );
+}
+const WHY = [
+  ["D3", "D3 gives you the parts, and you build every chart yourself. Chartreuse charts are D3 underneath, already designed, animated and voiced, and the source lands in your project."],
+  ["ECharts, Recharts, Chart.js", "Those are packages you configure. Chartreuse copies each chart's code into your repo, so there's no chart package to pin, and every example comes with real public data and its source."],
+  ["For agents", "Other libraries leave the choice of chart to the agent. Chartreuse tells it which chart fits the data and when not to use one (suggest_charts in the MCP server, \"use it when / avoid it when\" on every chart)."],
+];
+function WhyNot() {
+  return (
+    <section className="wrap hm-sec" aria-labelledby="hm-why-h">
+      <h2 className="sec" id="hm-why-h">Why not D3 or ECharts?</h2>
+      <dl className="hm-why-list">{WHY.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <p><a href="/compare/">The full comparison →</a></p>
+    </section>
+  );
+}
+const FAQ = [
+  ["Is it free?", "Yes. Every chart is open source under MIT: no paid tier and no account."],
+  ["Which frameworks does it work with?", "Charts are plain TypeScript and D3 mounted into a DOM element, so they work in React, Vue, Svelte or a static page."],
+  ["Will my page start making noise?", "No. Motion plays once when a chart scrolls into view, and sound stays off until the viewer turns it on."],
+  ["Can I export a video or a GIF?", "Yes. Export a PNG, GIF or MP4 from the Studio, or run npx chartreuse render <chart> --format gif."],
+  ["Where does the example data come from?", "Real public sources such as Our World in Data, USGS and the World Bank. Each chart names its source and when it was fetched."],
+  ["How does an agent use it?", "Through the MCP server (it suggests charts for your data and returns their code), the agent skill, the CLI, or llms.txt for agents that only read the web."],
+];
+function Faq() {
+  return (
+    <section className="wrap hm-sec" aria-labelledby="hm-faq-h">
+      <h2 className="sec" id="hm-faq-h">Questions</h2>
+      <div className="hm-faq">{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </section>
+  );
+}
+
 // ---------------------------------------------------------------- the page
 export function Home() {
   const [params, setParams] = useSearchParams(); const [q, setQ] = useState(params.get("q") || "");
@@ -197,7 +255,7 @@ export function Home() {
   const found = useMemo(() => forgivingSearch(q, CHARTS, 4), [q]), hits = found.hits;
   // four to try: different kinds of data each time
   const featured = useMemo(() => { const pick = FEATURED.map((id) => CHARTS.find((m) => m.id === id)).filter(Boolean) as typeof CHARTS; const seen = new Set(pick.map((m) => m.family));
-    const more = [...CHARTS].sort(() => Math.random() - .5).find((m) => !seen.has(m.family) && !m.id.startsWith("run-")); return more ? [...pick, more] : pick; }, []);
+    const more = [...CHARTS].sort(() => Math.random() - .5).filter((m) => m.id !== "bar-race" && !m.id.startsWith("run-") && !seen.has(m.family) && seen.add(m.family)).slice(0, 4 - pick.length); return [...pick, ...more]; }, []);
   useEffect(() => { const t = setTimeout(() => setParams(q ? { q } : {}, { replace: true }), 300); return () => clearTimeout(t); }, [q]);
   useEffect(() => { if (hits.length) sound.pop(hits.length); }, [hits.map((h) => h.meta.id).join()]);
   useEffect(() => trackSearch(q, hits), [q]); // search.performed once typing pauses
@@ -205,32 +263,42 @@ export function Home() {
   useEffect(() => { let i = 0, j = 0, dir = 1, t: number; const step = () => { const s = TYPED[i]; j += dir; setPh(s.slice(0, j));
       if (j === s.length) { dir = -1; t = window.setTimeout(step, 1600); return; } if (j === 0) { dir = 1; i = (i + 1) % TYPED.length; } t = window.setTimeout(step, dir > 0 ? 55 : 22); };
     t = window.setTimeout(step, 600); return () => clearTimeout(t); }, []);
-    const toSearch = () => { input.current?.focus(); scrollTo({ top: 0, behavior: "smooth" }); };
+    const toSearch = () => { document.getElementById("hm-find-h")?.scrollIntoView({ behavior: "smooth" }); setTimeout(() => input.current?.focus({ preventScroll: true }), 400); };
   return (
     <main className="hm">
       <Bubbles pulse={hits.length + q.length} />
-      <section className="hero wrap hm-sec">
-        <h1>Chart<span>reuse</span></h1>
-        <p className="hm-sub">Open-source chart library for people and AI agents: <b className="hm-count">{ROUND} charts</b> with motion and sound, free and MIT. Tell us what data you have and get the chart that fits it.</p>
+      <section className="hero wrap hm-sec hm-hero">
+        <div className="hm-hero-text">
+          <h1>Chart<span>reuse</span></h1>
+          <p className="hm-tag">The agents-first chart library.</p>
+          <p className="hm-sub">Your AI agent picks the right chart for your data, installs its source and renders it with motion and sound. People get the same <b className="hm-count">{ROUND} charts</b>. Open source, MIT.</p>
+          <InstallTabs where="hero" />
+          <AgentPrompt />
+          <div className="hm-hero-btns"><Link className="cr-chip hm-primary" to="/charts">Browse all {CHARTS.length} charts</Link><a className="cr-chip" href="/docs/start/quickstart/">Quickstart</a></div>
+        </div>
+        <div className="hm-hero-chart"><ChartFrame meta={HERO} compact eager autoplay /></div>
+      </section>
+      <section className="wrap hm-sec hm-find" aria-labelledby="hm-find-h">
+        <h2 className="sec" id="hm-find-h">What data do you have?</h2>
         <div className="search">
           <svg className="glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          <input ref={input} autoFocus value={q} onChange={(e) => { setQ(e.target.value); sound.tick(); }} placeholder={ph || "Describe your data"} aria-label="Describe what you want to show, or the data you have" />
+          <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); sound.tick(); }} placeholder={ph || "Describe your data"} aria-label="Describe what you want to show, or the data you have" />
           {q && <span className="count">{found.guessed ? "closest ideas" : `${hits.length} ideas`}</span>}
         </div>
         <div className="examples">{EXAMPLES.map((e) => <button key={e} type="button" className="cr-chip" aria-pressed={q === e} onClick={() => { setQ(q === e ? "" : e); sound.chime(); input.current?.focus(); }}>{e}</button>)}</div>
-        <div className="hm-hero-cta"><Install id="bar-race" agent /><StarLink /></div>
-      </section>
-      <section className="wrap hm-sec hm-try">
-        {q ? (hits.length ? <>{found.guessed && <p className="hm-guess">No exact match for “{q}”, so here are the closest charts. Try words like “over time”, “share of a total” or “by country”.</p>}<div className="results hm-grid" key={hits.map((h) => h.meta.id).join()}>{hits.map((h, i) => (
+        {q && (hits.length ? <>{found.guessed && <p className="hm-guess">No exact match for “{q}”, so here are the closest charts. Try words like “over time”, “share of a total” or “by country”.</p>}<div className="results hm-grid" key={hits.map((h) => h.meta.id).join()}>{hits.map((h, i) => (
             <div key={h.meta.id} style={{ animationDelay: `${i * 60}ms` }}><span className="hm-why" title={h.why || undefined}>{h.why || "\u00a0"}</span><ChartFrame meta={h.meta} compact /></div>))}</div></>
-          : <p style={{ textAlign: "center", color: "var(--muted)", padding: "24px 0 48px" }}>Nothing yet for that. Try "over time", "share of a total", "a map", or <Link to="/charts">browse all {CHARTS.length}</Link>.</p>)
-        : <>
-            <div className="hm-row-h"><h2 className="sec">A few to try</h2><Link to="/charts">See all {CHARTS.length} →</Link></div>
-            <div className="results hm-grid">{featured.map((m, i) => <div key={m.id} style={{ animationDelay: `${i * 60}ms` }}><ChartFrame meta={m} compact /></div>)}</div>
-          </>}
+          : <p style={{ textAlign: "center", color: "var(--muted)", padding: "24px 0 48px" }}>Nothing yet for that. Try "over time", "share of a total", "a map", or <Link to="/charts">browse all {CHARTS.length}</Link>.</p>)}
       </section>
       <DataToday />
+      <section className="wrap hm-sec hm-try">
+        <div className="hm-row-h"><h2 className="sec">A few to try</h2><Link to="/charts">See all {CHARTS.length} →</Link></div>
+        <div className="results hm-grid">{featured.map((m, i) => <div key={m.id} style={{ animationDelay: `${i * 60}ms` }}><ChartFrame meta={m} compact /></div>)}</div>
+      </section>
+      <Agents />
       <HowTo onTry={toSearch} />
+      <WhyNot />
+      <Faq />
     </main>
   );
 }
