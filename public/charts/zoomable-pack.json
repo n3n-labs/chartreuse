@@ -1,0 +1,83 @@
+{
+  "id": "zoomable-pack",
+  "name": "Zoomable pack",
+  "family": "hierarchy",
+  "tier": "free",
+  "summary": "Use a zoomable circle pack to show a two- or three-level hierarchy of sizes, with click to zoom so the small members stay readable.",
+  "title": "China emits more CO2 than Europe and the Americas combined",
+  "subtitle": "CO2 emissions from fossil fuels and industry by country, grouped by continent, 2023; circle area is emissions in million tonnes",
+  "howToRead": "Each big circle is a continent and the circles inside are its countries, sized by emissions; click a continent to zoom in, click outside to zoom out.",
+  "useWhen": [
+    "a hierarchy of sizes with many small members",
+    "readers explore groups one at a time",
+    "the biggest members matter most and the rest give texture"
+  ],
+  "avoidWhen": [
+    "readers must compare sizes exactly (use a treemap or bars)",
+    "the hierarchy is deep (more than three levels)",
+    "a static image is needed (zooming is the point)"
+  ],
+  "fields": [
+    {
+      "name": "name",
+      "type": "category",
+      "description": "continent or country"
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "description": "a country's CO2 emissions, million tonnes",
+      "unit": "million tonnes",
+      "format": "decimal"
+    },
+    {
+      "name": "children",
+      "type": "id",
+      "description": "a continent's countries"
+    }
+  ],
+  "hints": {
+    "noun": "countries"
+  },
+  "interactive": [
+    "zoom"
+  ],
+  "interactions": [
+    "click a continent to zoom in; click outside to zoom out",
+    "hover or tap any circle to read its emissions and share"
+  ],
+  "motion": "Continents open first, then their countries pop in; zooming flies smoothly between views.",
+  "motionDir": "scatter",
+  "sound": "A whoosh on every zoom; a pop on hover pitched by continent. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "more CO2",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "circle packing",
+    "zoom",
+    "hierarchy",
+    "part to whole",
+    "climate",
+    "emissions",
+    "co2"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Annual CO2 emissions; continents according to Our World in Data",
+    "publisher": "Our World in Data (Global Carbon Budget 2026)",
+    "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Territorial emissions; international shipping and aviation are not assigned to any country. China 12,303 Mt against 12,110 Mt for Europe, North America and South America together. Russia is counted in Europe."
+}

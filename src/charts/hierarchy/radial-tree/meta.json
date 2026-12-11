@@ -1,0 +1,28 @@
+{
+  "id": "radial-tree",
+  "name": "Radial tree",
+  "family": "hierarchy",
+  "tier": "free",
+  "summary": "Use a radial tree to fit a wide hierarchy (dozens to a few hundred leaves) into a square, with the root in the centre and the leaves around the rim.",
+  "title": "The weasel family outnumbers the cats and the dogs: 70 species against 46 and 39",
+  "subtitle": "Living carnivores (order Carnivora): 16 families and their 128 genera; dot size is the number of species in each genus",
+  "howToRead": "Branches run from the order in the centre to each family, then out to its genera around the rim; blue is the dog-like half, orange the cat-like half.",
+  "useWhen": ["a tree with many leaves that would be too tall drawn top-down", "the shape of the whole tree matters more than reading every path", "two or three levels with names at the leaves"],
+  "avoidWhen": ["readers must compare depths or lengths exactly (use a dendrogram or indented tree)", "leaf names are long", "fewer than about 20 leaves (a plain tree reads better)"],
+  "fields": [
+    { "name": "name", "type": "category", "description": "the taxon: order, family or genus" },
+    { "name": "suborder", "type": "category", "description": "a family's suborder: Caniformia (dog-like) or Feliformia (cat-like)" },
+    { "name": "value", "type": "number", "description": "a genus's number of living species", "unit": "species", "format": "count" },
+    { "name": "example", "type": "text", "description": "a genus's example common name" },
+    { "name": "children", "type": "id", "description": "the taxa below" }
+  ],
+  "hints": { "leafNoun": "genera", "groupNames": "Caniformia=dog-like (Caniformia); Feliformia=cat-like (Feliformia)" },
+  "interactions": ["hover or tap a genus to read its species count and an example", "hover a family's dot or band to light its genera"],
+  "motion": "Branches unfurl from the centre outwards, sweeping clockwise, then the genus names fade in around the rim.", "motionDir": "chord-c",
+  "sound": "A pop on hover, pitched by suborder. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "70 species", "in": "title"}],
+  "tags": ["radial tree", "tree of life", "taxonomy", "hierarchy", "animals", "mammals", "carnivores", "biology"],
+  "mobile": "desktop", "mobileNote": "400 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "source": { "title": "Mammal Diversity Database (mdd.csv)", "publisher": "American Society of Mammalogists, Mammal Diversity Database", "url": "https://www.mammaldiversity.org/", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Living species only (extinct species excluded). Taxonomy follows the Mammal Diversity Database; other checklists split genera differently."
+}

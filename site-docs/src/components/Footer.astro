@@ -1,0 +1,7 @@
+---
+// Starlight's footer (edit link, previous/next), then the main site's footer line (src/main.tsx).
+import Default from "@astrojs/starlight/components/Footer.astro";
+import { REPO, ISSUE_BUG, GH_LIVE } from "../../../src/lib/launch";
+---
+<Default />
+<footer class="foot cr-docs-foot">Chartreuse · charts with motion and sound, for people and agents · colours: Iroshizuku inks · every example uses real public data with its source · <a href="/guides/animated-charts-for-video/">Animated charts for video</a> · <a href="/compare/">Compare</a> · <a href="/docs/">Docs</a> · <a href="/llms.txt">llms.txt</a> · <a href="/catalog.json">catalog.json</a>{GH_LIVE && <> · <a href={REPO}>GitHub</a> · <a href={ISSUE_BUG}>Report an issue</a></>} · <a href="/privacy">Privacy</a></footer>

@@ -1,0 +1,91 @@
+{
+  "id": "bivariate-map",
+  "name": "Bivariate map",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use a bivariate map to colour places by two measures at once with a 3×3 key, when the link between them is the story.",
+  "title": "No low-income country is a high emitter: income and CO2 per person rise together",
+  "subtitle": "GDP per person (PPP, 2021 dollars) and CO2 per person, by country, 2023, in thirds",
+  "howToRead": "One ink grows with income and the other with CO2 per person; grey countries are low on both, and the full blend of both inks is high on both.",
+  "useWhen": [
+    "two measures per place and their overlap matters",
+    "readers can learn a 3×3 key",
+    "finding places that break the pattern"
+  ],
+  "avoidWhen": [
+    "exact values matter (use a scatter)",
+    "more than two measures",
+    "an audience new to maps (use two maps side by side)"
+  ],
+  "hints": {
+    "names": [
+      "income",
+      "CO2"
+    ]
+  },
+  "fields": [
+    {
+      "name": "id",
+      "type": "id",
+      "description": "ISO 3166-1 numeric code"
+    },
+    {
+      "name": "name",
+      "type": "place",
+      "description": "the country"
+    },
+    {
+      "name": "gdp",
+      "type": "number",
+      "description": "GDP per person, PPP, constant 2021 international $",
+      "unit": "USD",
+      "format": "currency"
+    },
+    {
+      "name": "co2",
+      "type": "number",
+      "description": "CO2 per person, tonnes",
+      "unit": "tonnes",
+      "format": "count"
+    }
+  ],
+  "interactions": [
+    "hover or tap a country to read both values and its cell",
+    "hover a key square to show only that cell's countries"
+  ],
+  "motion": "The income ink lands first, then the carbon ink mixes in.",
+  "motionDir": "none",
+  "sound": "A pop on hover, pitched by cell. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "No low-income country",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "bivariate",
+    "choropleth",
+    "two variables",
+    "GDP",
+    "CO2",
+    "climate",
+    "inequality",
+    "3x3 key"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "1 label is cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "GDP per capita, PPP (World Bank) and CO2 emissions per capita (Global Carbon Budget)",
+    "publisher": "Our World in Data (World Bank; Global Carbon Budget 2025)",
+    "url": "https://ourworldindata.org/grapher/co-emissions-per-capita",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Thirds split the 193 countries with both values: income at $9,899 and $30,617, CO2 at 1.42 and 4.63 tonnes a person."
+}

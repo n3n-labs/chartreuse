@@ -1,0 +1,76 @@
+{
+ "year": 2025,
+ "world": 4510,
+ "groups": [
+  {
+   "name": "United States",
+   "objects": 3708
+  },
+  {
+   "name": "China",
+   "objects": 374
+  },
+  {
+   "name": "Russia",
+   "objects": 89
+  },
+  {
+   "name": "Italy",
+   "objects": 30
+  },
+  {
+   "name": "Japan",
+   "objects": 30
+  },
+  {
+   "name": "Everyone else",
+   "objects": 279
+  }
+ ],
+ "past": [
+  {
+   "year": 2015,
+   "world": 222
+  },
+  {
+   "year": 2016,
+   "world": 221
+  },
+  {
+   "year": 2017,
+   "world": 456
+  },
+  {
+   "year": 2018,
+   "world": 452
+  },
+  {
+   "year": 2019,
+   "world": 586
+  },
+  {
+   "year": 2020,
+   "world": 1274
+  },
+  {
+   "year": 2021,
+   "world": 1814
+  },
+  {
+   "year": 2022,
+   "world": 2479
+  },
+  {
+   "year": 2023,
+   "world": 2903
+  },
+  {
+   "year": 2024,
+   "world": 2849
+  },
+  {
+   "year": 2025,
+   "world": 4510
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+[
+ {
+  "region": "Kenya",
+  "y1950": 15,
+  "y2023": 76
+ },
+ {
+  "region": "India",
+  "y1950": 60,
+  "y2023": 99.6
+ },
+ {
+  "region": "Bangladesh",
+  "y1950": 32,
+  "y2023": 99
+ },
+ {
+  "region": "Ethiopia",
+  "y1950": 13,
+  "y2023": 55
+ },
+ {
+  "region": "Nigeria",
+  "y1950": 43,
+  "y2023": 61
+ },
+ {
+  "region": "Indonesia",
+  "y1950": 86,
+  "y2023": 99
+ },
+ {
+  "region": "Pakistan",
+  "y1950": 70,
+  "y2023": 95
+ },
+ {
+  "region": "Tanzania",
+  "y1950": 9,
+  "y2023": 46
+ },
+ {
+  "region": "Myanmar",
+  "y1950": 37,
+  "y2023": 73
+ }
+]

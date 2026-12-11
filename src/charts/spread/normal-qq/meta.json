@@ -1,0 +1,84 @@
+{
+  "id": "normal-qq",
+  "name": "Normal Q–Q plot",
+  "family": "spread",
+  "tier": "free",
+  "summary": "Use a normal Q–Q plot to compare ordered observations with normal quantiles and reveal skew or unusual tails.",
+  "title": "One deep earthquake bends the depth distribution",
+  "subtitle": "Depths of the 10 earthquakes of magnitude 7 or higher in 2024, km",
+  "howToRead": "Dots close to the quartile reference line suggest a normal distribution; bends and distant dots show departures.",
+  "useWhen": [
+    "checking the shape of one numeric sample against a normal distribution",
+    "looking for skew, heavy tails or unusual observations",
+    "you have at least two observations, ideally 10 to 200"
+  ],
+  "avoidWhen": [
+    "you need a formal normality test or a confidence band",
+    "comparing two empirical samples (use a two-sample Q–Q plot)",
+    "you need frequencies in bins (use a histogram)"
+  ],
+  "fields": [
+    {
+      "name": "label",
+      "type": "category",
+      "description": "the observation name, shown on hover or tap"
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "sign": "any",
+      "description": "the observed measurement; signed values are supported",
+      "unit": "km",
+      "format": "decimal"
+    }
+  ],
+  "interactions": [
+    "hover or tap a dot to read its observation, measured value and normal quantile"
+  ],
+  "motion": "Dots fade into their final positions once when the chart comes into view.", "motionDir": "scatter",
+  "sound": "One soft appearance sound on entry; hover or tap plays a note by order. Quiet between events; mute it from its card.",
+  "tags": [
+    "normal",
+    "Q–Q",
+    "quantile",
+    "probability plot",
+    "distribution",
+    "skew",
+    "tails"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-05",
+  "ratios": [
+    "16:9",
+    "1:1",
+    "4:5",
+    "9:16"
+  ],
+  "bestRatio": "4:5",
+  "source": {
+    "title": "2024 earthquakes of magnitude 7 or higher: event depths",
+    "publisher": "US Geological Survey (USGS), ANSS Comprehensive Earthquake Catalog",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2024-01-01&endtime=2025-01-01&minmagnitude=7&orderby=time-asc",
+    "license": "Public domain (USGS-produced data)",
+    "retrieved": "2026-12-05"
+  },
+  "reference": {
+    "title": "Normal probability plot",
+    "author": "NIST/SEMATECH e-Handbook of Statistical Methods",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/normprpl.htm"
+  },
+  "note": "All 10 matching events in the fetched USGS catalogue; this selected sample does not describe all earthquakes. Depths are copied without rounding. Normal positions use Filliben order statistic medians; the reference line joins the sample quartiles and is not a fitted physical model or a test of normality.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Sangay, Philippines",
+      "text": "{label}: {value} down"
+    },
+    {
+      "type": "underline",
+      "words": "One deep earthquake",
+      "in": "title"
+    }
+  ]
+}

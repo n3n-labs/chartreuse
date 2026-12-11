@@ -1,0 +1,141 @@
+{
+  "id": "particle-portrait",
+  "name": "Particle portrait",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use a particle portrait when one dot per unit can draw a recognisable shape: the data itself paints the picture, then regroups to show the totals.",
+  "title": "Draw the world with one dot per five million people and Asia takes three dots in five",
+  "subtitle": "World population by country, 2023; each particle is five million people, placed inside its country",
+  "howToRead": "Each dot is five million people inside their country, coloured by continent; press Continents and the dots regroup into one pile each.",
+  "useWhen": [
+    "a count can be shown as units that form a meaningful shape",
+    "an opening image for a story or a talk",
+    "you want to move from where to how many with one transition"
+  ],
+  "avoidWhen": [
+    "precision matters more than impression",
+    "small places would vanish and they are the story",
+    "the shape the dots form says nothing"
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "type": "id",
+      "description": "ISO 3166 numeric code, matches the map (else the country name is tried)"
+    },
+    {
+      "name": "country",
+      "type": "place",
+      "description": "the country"
+    },
+    {
+      "name": "continent",
+      "type": "category",
+      "description": "the group that colours its dots and makes its pile (any values; past six the smallest fold into Other)"
+    },
+    {
+      "name": "lat",
+      "type": "number",
+      "description": "optional: latitude, to place a row the map lacks (else its id or name finds the country)",
+      "unit": "degrees",
+      "format": "decimal",
+      "fixed": true,
+      "optional": true
+    },
+    {
+      "name": "lon",
+      "type": "number",
+      "description": "optional: longitude, with lat",
+      "unit": "degrees",
+      "format": "decimal",
+      "fixed": true,
+      "optional": true
+    },
+    {
+      "name": "population",
+      "type": "number",
+      "description": "people, 2023",
+      "unit": "people",
+      "format": "count"
+    }
+  ],
+  "hints": {
+    "groups": [
+      "Asia",
+      "Africa",
+      "Americas",
+      "Europe",
+      "Oceania"
+    ],
+    "pilesLabel": "Continents",
+    "whole": "The world",
+    "coords": {
+      "344": [
+        114.17,
+        22.32
+      ],
+      "446": [
+        113.54,
+        22.2
+      ],
+      "462": [
+        73.51,
+        4.18
+      ],
+      "470": [
+        14.51,
+        35.9
+      ],
+      "702": [
+        103.82,
+        1.35
+      ],
+      "048": [
+        50.56,
+        26.07
+      ]
+    }
+  },
+  "interactive": [
+    "regroup"
+  ],
+  "interactions": [
+    "hover or tap a dot to read its country",
+    "Map and Continents regroup the particles"
+  ],
+  "motion": "The particles drift in from a loose cloud and settle into their countries; switching view sends them flying to their continent's pile and back.",
+  "motionDir": "none",
+  "sound": "A pop on hover pitched by continent. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "three dots in five",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "particles",
+    "unit chart",
+    "dot map",
+    "data art",
+    "population",
+    "world",
+    "generative"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Population",
+    "publisher": "Our World in Data (UN World Population Prospects 2024)",
+    "url": "https://ourworldindata.org/grapher/population",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Dots are rounded per country, so countries under 2.5 million people get none; places too small for the 1:110m map (such as Singapore and Hong Kong) are drawn at their coordinates. Positions inside a country are random, not where people live."
+}

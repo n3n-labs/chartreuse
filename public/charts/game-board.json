@@ -1,0 +1,81 @@
+{
+  "id": "game-board",
+  "name": "Game board",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a game board to show a value that jumps up and down over time: the squares are the scale, ladders are big jumps up and snakes are big falls.",
+  "title": "The Doomsday Clock has slid down 19 snakes and climbed only 8 ladders, and now sits 85 seconds from midnight",
+  "subtitle": "Doomsday Clock settings by the Bulletin of the Atomic Scientists, 1947–2026, time to midnight",
+  "howToRead": "Each square is 30 seconds to midnight, counting up from midnight at the bottom left; the pawn is the latest setting.",
+  "useWhen": [
+    "one measure on a bounded scale that jumps both ways",
+    "the big jumps are the story",
+    "a playful board-game frame suits the audience"
+  ],
+  "avoidWhen": [
+    "the series changes smoothly (use a line)",
+    "many small moves matter as much as the big ones",
+    "you compare several series"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year the clock was set"
+    },
+    {
+      "name": "seconds",
+      "type": "number",
+      "description": "time to midnight, seconds; sets the square",
+      "unit": "seconds",
+      "format": "count"
+    },
+    {
+      "name": "reason",
+      "type": "text",
+      "description": "the Bulletin's stated reason, shortened"
+    }
+  ],
+  "hints": {
+    "zero": "midnight"
+  },
+  "interactions": [
+    "hover or tap a snake or ladder to read that move and its reason",
+    "hover or tap a square to read when the clock was set there",
+    "Play hops the pawn through every setting since 1947"
+  ],
+  "motion": "The snakes and ladders draw themselves onto the board, then the pawn bounces from its 1947 square to today's.",
+  "motionDir": "chord-a",
+  "sound": "A soft pop on hover and when the pawn lands. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "85 seconds",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "snakes and ladders",
+    "board game",
+    "jumps",
+    "time series",
+    "doomsday clock",
+    "history",
+    "playful"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Doomsday Clock: timeline",
+    "publisher": "Wikipedia (from the Bulletin of the Atomic Scientists)",
+    "url": "https://en.wikipedia.org/wiki/Doomsday_Clock",
+    "license": "CC BY-SA 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Only moves of four minutes or more are drawn as snakes and ladders; Play shows every move. Settings under two minutes fall between squares and sit at their exact place on the path."
+}

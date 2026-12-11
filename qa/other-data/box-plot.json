@@ -1,0 +1,430 @@
+{
+ "year": 2022,
+ "rows": [
+  {
+   "country": "Nigeria",
+   "continent": "Sub-Saharan Africa",
+   "share": 42.9
+  },
+  {
+   "country": "Kenya",
+   "continent": "Sub-Saharan Africa",
+   "share": 58.2
+  },
+  {
+   "country": "Ghana",
+   "continent": "Sub-Saharan Africa",
+   "share": 43.5
+  },
+  {
+   "country": "Ethiopia",
+   "continent": "Sub-Saharan Africa",
+   "share": 41.7
+  },
+  {
+   "country": "Tanzania",
+   "continent": "Sub-Saharan Africa",
+   "share": 29.4
+  },
+  {
+   "country": "Uganda",
+   "continent": "Sub-Saharan Africa",
+   "share": 43.7
+  },
+  {
+   "country": "Senegal",
+   "continent": "Sub-Saharan Africa",
+   "share": 70.2
+  },
+  {
+   "country": "Rwanda",
+   "continent": "Sub-Saharan Africa",
+   "share": 56.5
+  },
+  {
+   "country": "Zambia",
+   "continent": "Sub-Saharan Africa",
+   "share": 68.7
+  },
+  {
+   "country": "Mali",
+   "continent": "Sub-Saharan Africa",
+   "share": 53.0
+  },
+  {
+   "country": "Niger",
+   "continent": "Sub-Saharan Africa",
+   "share": 55.9
+  },
+  {
+   "country": "Malawi",
+   "continent": "Sub-Saharan Africa",
+   "share": 51.7
+  },
+  {
+   "country": "Cameroon",
+   "continent": "Sub-Saharan Africa",
+   "share": 14.7
+  },
+  {
+   "country": "Botswana",
+   "continent": "Sub-Saharan Africa",
+   "share": 65.1
+  },
+  {
+   "country": "Namibia",
+   "continent": "Sub-Saharan Africa",
+   "share": 58.1
+  },
+  {
+   "country": "Benin",
+   "continent": "Sub-Saharan Africa",
+   "share": 58.0
+  },
+  {
+   "country": "India",
+   "continent": "South Asia",
+   "share": 22.8
+  },
+  {
+   "country": "Pakistan",
+   "continent": "South Asia",
+   "share": 21.6
+  },
+  {
+   "country": "Bangladesh",
+   "continent": "South Asia",
+   "share": 40.4
+  },
+  {
+   "country": "Nepal",
+   "continent": "South Asia",
+   "share": 49.7
+  },
+  {
+   "country": "Sri Lanka",
+   "continent": "South Asia",
+   "share": 66.7
+  },
+  {
+   "country": "Bhutan",
+   "continent": "South Asia",
+   "share": 59.0
+  },
+  {
+   "country": "Afghanistan",
+   "continent": "South Asia",
+   "share": 71.5
+  },
+  {
+   "country": "Maldives",
+   "continent": "South Asia",
+   "share": 45.9
+  },
+  {
+   "country": "China",
+   "continent": "East Asia & Pacific",
+   "share": 77.6
+  },
+  {
+   "country": "Indonesia",
+   "continent": "East Asia & Pacific",
+   "share": 79.1
+  },
+  {
+   "country": "Vietnam",
+   "continent": "East Asia & Pacific",
+   "share": 60.1
+  },
+  {
+   "country": "Philippines",
+   "continent": "East Asia & Pacific",
+   "share": 100
+  },
+  {
+   "country": "Thailand",
+   "continent": "East Asia & Pacific",
+   "share": 82.0
+  },
+  {
+   "country": "Malaysia",
+   "continent": "East Asia & Pacific",
+   "share": 93.5
+  },
+  {
+   "country": "Cambodia",
+   "continent": "East Asia & Pacific",
+   "share": 60.8
+  },
+  {
+   "country": "Laos",
+   "continent": "East Asia & Pacific",
+   "share": 58.7
+  },
+  {
+   "country": "Mongolia",
+   "continent": "East Asia & Pacific",
+   "share": 65.8
+  },
+  {
+   "country": "Myanmar",
+   "continent": "East Asia & Pacific",
+   "share": 70.1
+  },
+  {
+   "country": "Japan",
+   "continent": "East Asia & Pacific",
+   "share": 83.4
+  },
+  {
+   "country": "South Korea",
+   "continent": "East Asia & Pacific",
+   "share": 76.5
+  },
+  {
+   "country": "Singapore",
+   "continent": "East Asia & Pacific",
+   "share": 63.9
+  },
+  {
+   "country": "Egypt",
+   "continent": "Middle East & North Africa",
+   "share": 33.9
+  },
+  {
+   "country": "Morocco",
+   "continent": "Middle East & North Africa",
+   "share": 43.5
+  },
+  {
+   "country": "Algeria",
+   "continent": "Middle East & North Africa",
+   "share": 81.9
+  },
+  {
+   "country": "Tunisia",
+   "continent": "Middle East & North Africa",
+   "share": 37.2
+  },
+  {
+   "country": "Jordan",
+   "continent": "Middle East & North Africa",
+   "share": 60.4
+  },
+  {
+   "country": "Lebanon",
+   "continent": "Middle East & North Africa",
+   "share": 64.4
+  },
+  {
+   "country": "Iraq",
+   "continent": "Middle East & North Africa",
+   "share": 22.2
+  },
+  {
+   "country": "Iran",
+   "continent": "Middle East & North Africa",
+   "share": 56.1
+  },
+  {
+   "country": "Saudi Arabia",
+   "continent": "Middle East & North Africa",
+   "share": 83.7
+  },
+  {
+   "country": "United Arab Emirates",
+   "continent": "Middle East & North Africa",
+   "share": 10.7
+  },
+  {
+   "country": "Kuwait",
+   "continent": "Middle East & North Africa",
+   "share": 47.9
+  },
+  {
+   "country": "Germany",
+   "continent": "Europe & Central Asia",
+   "share": 84.7
+  },
+  {
+   "country": "France",
+   "continent": "Europe & Central Asia",
+   "share": 76.2
+  },
+  {
+   "country": "Poland",
+   "continent": "Europe & Central Asia",
+   "share": 92.0
+  },
+  {
+   "country": "Romania",
+   "continent": "Europe & Central Asia",
+   "share": 85.3
+  },
+  {
+   "country": "Ukraine",
+   "continent": "Europe & Central Asia",
+   "share": 68.4
+  },
+  {
+   "country": "Kazakhstan",
+   "continent": "Europe & Central Asia",
+   "share": 95.9
+  },
+  {
+   "country": "Uzbekistan",
+   "continent": "Europe & Central Asia",
+   "share": 94.0
+  },
+  {
+   "country": "Turkey",
+   "continent": "Europe & Central Asia",
+   "share": 97.4
+  },
+  {
+   "country": "Spain",
+   "continent": "Europe & Central Asia",
+   "share": 100
+  },
+  {
+   "country": "Italy",
+   "continent": "Europe & Central Asia",
+   "share": 90.3
+  },
+  {
+   "country": "Sweden",
+   "continent": "Europe & Central Asia",
+   "share": 87.4
+  },
+  {
+   "country": "Greece",
+   "continent": "Europe & Central Asia",
+   "share": 70.4
+  },
+  {
+   "country": "Serbia",
+   "continent": "Europe & Central Asia",
+   "share": 93.4
+  },
+  {
+   "country": "Georgia",
+   "continent": "Europe & Central Asia",
+   "share": 78.7
+  },
+  {
+   "country": "Brazil",
+   "continent": "Latin America & Caribbean",
+   "share": 55.2
+  },
+  {
+   "country": "Mexico",
+   "continent": "Latin America & Caribbean",
+   "share": 43.0
+  },
+  {
+   "country": "Colombia",
+   "continent": "Latin America & Caribbean",
+   "share": 47.5
+  },
+  {
+   "country": "Peru",
+   "continent": "Latin America & Caribbean",
+   "share": 54.0
+  },
+  {
+   "country": "Chile",
+   "continent": "Latin America & Caribbean",
+   "share": 81.3
+  },
+  {
+   "country": "Argentina",
+   "continent": "Latin America & Caribbean",
+   "share": 31.5
+  },
+  {
+   "country": "Ecuador",
+   "continent": "Latin America & Caribbean",
+   "share": 40.1
+  },
+  {
+   "country": "Bolivia",
+   "continent": "Latin America & Caribbean",
+   "share": 65.6
+  },
+  {
+   "country": "Haiti",
+   "continent": "Latin America & Caribbean",
+   "share": 83.7
+  },
+  {
+   "country": "Dominican Republic",
+   "continent": "Latin America & Caribbean",
+   "share": 70.7
+  },
+  {
+   "country": "Jamaica",
+   "continent": "Latin America & Caribbean",
+   "share": 33.5
+  },
+  {
+   "country": "Guatemala",
+   "continent": "Latin America & Caribbean",
+   "share": 24.2
+  },
+  {
+   "country": "Honduras",
+   "continent": "Latin America & Caribbean",
+   "share": 67.4
+  },
+  {
+   "country": "United States",
+   "continent": "North America",
+   "share": 81.4
+  },
+  {
+   "country": "Canada",
+   "continent": "North America",
+   "share": 77.9
+  },
+  {
+   "country": "Bermuda",
+   "continent": "North America",
+   "share": 96.8
+  },
+  {
+   "country": "Bahamas",
+   "continent": "North America",
+   "share": 97.9
+  },
+  {
+   "country": "Barbados",
+   "continent": "North America",
+   "share": 89.4
+  },
+  {
+   "country": "Trinidad and Tobago",
+   "continent": "North America",
+   "share": 90.2
+  },
+  {
+   "country": "Belize",
+   "continent": "North America",
+   "share": 91.9
+  },
+  {
+   "country": "Costa Rica",
+   "continent": "North America",
+   "share": 100
+  },
+  {
+   "country": "Panama",
+   "continent": "North America",
+   "share": 93.6
+  },
+  {
+   "country": "Chad",
+   "continent": "Sub-Saharan Africa",
+   "share": 4.1
+  }
+ ]
+}

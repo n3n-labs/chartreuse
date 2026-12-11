@@ -1,0 +1,27 @@
+{
+  "id": "text-timeline",
+  "name": "Text timeline",
+  "family": "text",
+  "tier": "free",
+  "summary": "Use a text timeline to place words or phrases along time, so the language of each period can be read in order.",
+  "title": "A pandemic, then AI: what three dictionaries chose as words of the year",
+  "subtitle": "Words of the year from Oxford, Collins and Merriam-Webster, 2013 to 2026",
+  "howToRead": "Read down for time and across for the three dictionaries; each pill is one year's word, coloured by what it is about.",
+  "useWhen": ["the data is short text with a date (headlines, slogans, firsts, words of the year)", "1 to 5 parallel sources (columns) over 5 to 30 periods", "the shift in themes is the story"],
+  "avoidWhen": ["the texts are longer than a few words (use a list or quote wall)", "irregular, dense dates (use a timeline with a time axis)", "a number per period matters more than the words (use a line)", "more than 5 sources (only the first 5 columns are drawn)"],
+  "fields": [
+    { "name": "dictionary", "type": "category", "description": "the source, one column each in the data's order (the example: the dictionary that chose the word); up to 5" },
+    { "name": "year", "type": "year", "description": "the year it was chosen for" },
+    { "name": "phrase", "type": "text", "description": "the word or phrase; empty means none chosen that year" },
+    { "name": "theme", "type": "category", "description": "optional: what the phrase is about, which colours its pill (the legend lists these in the data's order; past six they share one 'other' colour); without it the example's own word-to-theme grouping is used" }
+  ],
+  "hints": { "entry": "word of the year", "entries": "Words of the year" },
+  "interactions": ["hover or tap a word to read it with its dictionary and year", "Play steps through the years and reads each year's words aloud"],
+  "motion": "Each year's words slide into place row by row, oldest first.", "motionDir": "none",
+  "sound": "Play reads the words aloud. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "then AI", "in": "title"}],
+  "tags": ["text", "language", "words", "timeline", "culture", "AI", "internet"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "Word of the year (Oxford, Collins English Dictionary and Merriam-Webster tables)", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Word_of_the_year", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
+  "note": "Oxford chose no single word for 2020; Merriam-Webster had not named a 2026 word when this was retrieved. The theme colours are our grouping, not the dictionaries'."
+}

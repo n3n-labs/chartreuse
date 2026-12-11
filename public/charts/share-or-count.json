@@ -1,0 +1,82 @@
+{
+  "id": "share-or-count",
+  "name": "Share or count",
+  "family": "parts",
+  "tier": "free",
+  "summary": "Use a share-or-count switch when the same parts tell two stories: raw counts show the scale, % of total shows who dominates.",
+  "title": "The US launched 82% of everything sent into space in 2025, up from 47% in 2015",
+  "subtitle": "Objects launched into space by country, 2015 and 2025; count, or % of that year's total",
+  "howToRead": "Each pair of bars is one country in 2015 and 2025; Count shows how many objects, % shows its share of that year's launches.",
+  "useWhen": [
+    "totals differ a lot between groups or years, so counts hide the mix",
+    "readers ask both 'how many' and 'what share'",
+    "2 to 10 parts"
+  ],
+  "avoidWhen": [
+    "only one of the two questions matters (show just that)",
+    "the parts don't add to a total",
+    "many parts or years (use small multiples)"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the launch year"
+    },
+    {
+      "name": "parts[].country",
+      "type": "category",
+      "description": "the launching country, or everyone else"
+    },
+    {
+      "name": "parts[].objects",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "objects launched into space (satellites, probes, crewed spacecraft)",
+      "unit": "objects",
+      "format": "count"
+    }
+  ],
+  "interactions": [
+    "hover or tap a bar to read the count and the share",
+    "the Count and % buttons rescale the same bars"
+  ],
+  "motion": "Bars grow on entry; switching views slides every bar and counts its label to the new value, so the eye tracks one bar across both views.",
+  "motionDir": "chord-a",
+  "sound": "Paper unrolls as it draws left to right. A whoosh on each switch; a pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "82%",
+      "in": "title"
+    }
+  ],
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
+  "tags": [
+    "share",
+    "count",
+    "percent of total",
+    "toggle",
+    "bars",
+    "space",
+    "satellites",
+    "technology"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Yearly number of objects launched into outer space",
+    "publisher": "Our World in Data (United Nations Office for Outer Space Affairs)",
+    "url": "https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "The top five countries are those of 2025."
+}

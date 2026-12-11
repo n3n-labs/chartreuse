@@ -1,0 +1,142 @@
+{
+  "id": "task-graph",
+  "name": "Task graph",
+  "family": "flow",
+  "tier": "free",
+  "summary": "Use a task graph to show which tasks wait for which, and the critical path: the one chain of tasks that decides when everything is done. Takes any dependency graph (a DAG): { tasks: [{ id, label?, group?, duration?, after?: [ids] }] }, or nodes plus edges. Fits an orchestrator agent's plan and its subagents, a build or CI pipeline, a project plan, or a recipe.",
+  "title": "Nine of the 15 tasks set the finish: the critical path took 57 of 100 minutes",
+  "subtitle": "Sample data: an orchestrator agent's plan for a research report, minutes per task",
+  "howToRead": "Each dot is a task and each thread joins it to the tasks waiting for it; the coloured path is the critical path, where any delay delays the end, and hovering a task shows its time and role.",
+  "useWhen": [
+    "you have tasks and the tasks each one waits for (a dependency graph or DAG), with or without durations",
+    "the story is what decides the finish time: the critical path and the slack everywhere else",
+    "an orchestrator plan, parallel subagents that fan out and merge, a CI pipeline, a build graph or a project plan",
+    "between 3 and about 40 tasks"
+  ],
+  "avoidWhen": [
+    "tasks have real start and end times and overlap matters more than order (use a Gantt chart or a trace waterfall)",
+    "the graph has loops (draw it as a network or a state diagram)",
+    "a strict tree with no merges (use a tree)",
+    "hundreds of tasks (use an adjacency matrix)"
+  ],
+  "fields": [
+    {
+      "name": "tasks[].id",
+      "type": "id",
+      "description": "the task's key, used in other tasks' after lists"
+    },
+    {
+      "name": "tasks[].label",
+      "type": "text",
+      "description": "the task's name (optional: else its id)",
+      "optional": true
+    },
+    {
+      "name": "tasks[].group",
+      "type": "category",
+      "description": "who or what runs it: an agent, a team, a machine (optional, shown under the name)",
+      "optional": true
+    },
+    {
+      "name": "tasks[].duration",
+      "type": "number",
+      "description": "how long the task takes (optional: without durations the longest chain of steps is the critical path)",
+      "unit": "minutes",
+      "format": "count",
+      "sign": "non-negative",
+      "optional": true
+    },
+    {
+      "name": "tasks[].after",
+      "type": "id",
+      "description": "the ids of the tasks this one waits for, as a list or comma-separated (optional: none for a starting task)",
+      "optional": true
+    }
+  ],
+  "shapes": [
+    {
+      "when": [
+        "edges"
+      ],
+      "fields": [
+        {
+          "name": "nodes[].id",
+          "type": "id",
+          "description": "a task"
+        },
+        {
+          "name": "nodes[].label",
+          "type": "text",
+          "description": "its name",
+          "optional": true
+        },
+        {
+          "name": "nodes[].duration",
+          "type": "number",
+          "description": "how long it takes",
+          "unit": "minutes",
+          "format": "count",
+          "sign": "non-negative",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "hints": {
+    "noun": "tasks"
+  },
+  "interactions": [
+    "hover or tap a task for when it starts and ends, how much it can slip, and what it waits for; everything upstream and downstream stays lit",
+    "the button replays the schedule"
+  ],
+  "motion": "The schedule replays in time: each task's dot fills while it runs, and when a task finishes a glowing orb runs down every thread leaving it, like an impulse along a nerve. Afterwards a quiet impulse keeps travelling the lit critical path every few seconds. Reduced motion shows the finished graph, still.",
+  "sound": "At most three soft taps as tasks finish and a chime when the last one does; the critical-path pulse after that is silent. A pop on hover; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "critical path",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "dependency graph",
+    "DAG",
+    "directed acyclic graph",
+    "critical path",
+    "task graph",
+    "workflow",
+    "pipeline",
+    "plan",
+    "project plan",
+    "orchestrator",
+    "orchestration",
+    "AI agents",
+    "multi-agent",
+    "multi-agent system",
+    "subagents",
+    "agent workflow",
+    "fan-out fan-in",
+    "CI pipeline",
+    "build graph",
+    "PERT",
+    "graph",
+    "nodes",
+    "edges",
+    "network",
+    "animated",
+    "glow"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-10",
+  "ratios": [],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Sample data: an orchestrator's research-report plan (pattern from 'How we built our multi-agent research system')",
+    "publisher": "Chartreuse (sample written for this example), after Anthropic Engineering",
+    "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+    "license": "CC0 1.0 (the sample); the article is linked, not copied",
+    "retrieved": "2026-12-10"
+  },
+  "note": "Sample data, not a real run: no public dataset yet publishes agent plans with task durations. The shape (a lead agent plans, four search subagents run in parallel, results merge, a critic reviews) follows the pattern Anthropic describes. Swap in your own plan, pipeline or project."
+}

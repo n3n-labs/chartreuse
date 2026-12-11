@@ -1,0 +1,83 @@
+{
+ "year": 2024,
+ "unit": "TWh",
+ "sources": [
+  "Coal",
+  "Gas and oil",
+  "Nuclear",
+  "Hydro",
+  "Wind and solar",
+  "Bioenergy and other"
+ ],
+ "lowCarbon": [
+  "Nuclear",
+  "Hydro",
+  "Wind and solar",
+  "Bioenergy and other"
+ ],
+ "countries": [
+  {
+   "country": "China",
+   "Coal": 5827.6,
+   "Gas and oil": 409.6,
+   "Nuclear": 450.9,
+   "Hydro": 1354.3,
+   "Wind and solar": 1836.1,
+   "Bioenergy and other": 208.5
+  },
+  {
+   "country": "United States",
+   "Coal": 652.2,
+   "Gas and oil": 1900.4,
+   "Nuclear": 781.9,
+   "Hydro": 237,
+   "Wind and solar": 755.6,
+   "Bioenergy and other": 63.9
+  },
+  {
+   "country": "India",
+   "Coal": 1517.9,
+   "Gas and oil": 60.5,
+   "Nuclear": 54.7,
+   "Hydro": 156.5,
+   "Wind and solar": 224.6,
+   "Bioenergy and other": 22.3
+  },
+  {
+   "country": "Russia",
+   "Coal": 215.2,
+   "Gas and oil": 559.6,
+   "Nuclear": 215.7,
+   "Hydro": 210.5,
+   "Wind and solar": 7.5,
+   "Bioenergy and other": 0.8
+  },
+  {
+   "country": "Japan",
+   "Coal": 327.1,
+   "Gas and oil": 371.2,
+   "Nuclear": 84.9,
+   "Hydro": 79.5,
+   "Wind and solar": 108.2,
+   "Bioenergy and other": 45.4
+  },
+  {
+   "country": "Brazil",
+   "Coal": 16.2,
+   "Gas and oil": 62.5,
+   "Nuclear": 15.8,
+   "Hydro": 413.2,
+   "Wind and solar": 179.8,
+   "Bioenergy and other": 58.2
+  },
+  {
+   "country": "Rest of world",
+   "Coal": 1982.7,
+   "Gas and oil": 4372.8,
+   "Nuclear": 1173.2,
+   "Hydro": 1982.6,
+   "Wind and solar": 1540.3,
+   "Bioenergy and other": 392.7
+  }
+ ]
+}

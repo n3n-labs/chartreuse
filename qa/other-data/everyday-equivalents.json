@@ -1,0 +1,7 @@
+[
+ { "thing": "Cups of coffee brewed", "unit": "cups", "tonnesEach": 0.00021, "perTonne": 4762 },
+ { "thing": "Miles driven in an average petrol car", "unit": "miles", "tonnesEach": 0.000393, "perTonne": 2545 },
+ { "thing": "Beef burgers eaten", "unit": "burgers", "tonnesEach": 0.0035, "perTonne": 285.7 },
+ { "thing": "Pairs of jeans made", "unit": "pairs", "tonnesEach": 0.0334, "perTonne": 29.94 },
+ { "thing": "Return flights London to New York, economy", "unit": "flights", "tonnesEach": 0.986, "perTonne": 1.014 }
+]

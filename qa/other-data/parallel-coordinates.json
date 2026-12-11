@@ -1,0 +1,12 @@
+[{"animal":"African elephant","group":"Ungulates","massKg":4800,"lifespanYears":65,"gestationDays":645,"sleepHours":3.3,"brainG":4900,"litterSize":1},
+{"animal":"Giraffe","group":"Ungulates","massKg":1100,"lifespanYears":25,"gestationDays":457,"sleepHours":1.9,"brainG":680,"litterSize":1},
+{"animal":"Horse","group":"Ungulates","massKg":520,"lifespanYears":30,"gestationDays":340,"sleepHours":2.9,"brainG":655,"litterSize":1},
+{"animal":"Lion","group":"Carnivores","massKg":190,"lifespanYears":14,"gestationDays":110,"sleepHours":13.5,"brainG":240,"litterSize":3},
+{"animal":"Grey wolf","group":"Carnivores","massKg":40,"lifespanYears":13,"gestationDays":63,"sleepHours":10.1,"brainG":120,"litterSize":5},
+{"animal":"Red fox","group":"Carnivores","massKg":6,"lifespanYears":4,"gestationDays":52,"sleepHours":9.8,"brainG":50,"litterSize":5},
+{"animal":"Chimpanzee","group":"Primates","massKg":52,"lifespanYears":40,"gestationDays":230,"sleepHours":9.7,"brainG":400,"litterSize":1},
+{"animal":"Human","group":"Primates","massKg":62,"lifespanYears":73,"gestationDays":270,"sleepHours":8,"brainG":1350,"litterSize":1},
+{"animal":"Ring-tailed lemur","group":"Primates","massKg":2.2,"lifespanYears":18,"gestationDays":135,"sleepHours":9.6,"brainG":25,"litterSize":1},
+{"animal":"Brown rat","group":"Rodents","massKg":0.35,"lifespanYears":2,"gestationDays":22,"sleepHours":13,"brainG":2,"litterSize":8},
+{"animal":"House mouse","group":"Rodents","massKg":0.02,"lifespanYears":1.5,"gestationDays":19,"sleepHours":12.5,"brainG":0.4,"litterSize":6},
+{"animal":"Bottlenose dolphin","group":"Marine mammals","massKg":300,"lifespanYears":40,"gestationDays":365,"sleepHours":10.4,"brainG":1600,"litterSize":1}]

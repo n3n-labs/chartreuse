@@ -1,0 +1,74 @@
+{
+  "id": "scrolly-scene",
+  "name": "Scrollytelling scene",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a scrollytelling scene when one chart should change step by step as the reader scrolls through short captions.",
+  "title": "More objects went into space in 2025 than in the first 36 years of spaceflight combined",
+  "subtitle": "Objects launched into space each year (satellites, probes, crewed spacecraft, landers), 1957 to 2025",
+  "howToRead": "Scroll the captions under the chart; each one lights a stretch of years and the scale stretches when it has to.",
+  "useWhen": [
+    "a story has four to eight beats that build on one chart",
+    "the scale or framing must change mid-story",
+    "readers read on phones and scroll anyway"
+  ],
+  "avoidWhen": [
+    "readers need to compare beats side by side (use small multiples)",
+    "the story fits one annotation",
+    "the page is printed or exported as a still"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year"
+    },
+    {
+      "name": "objects",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "objects launched into Earth orbit or beyond that year",
+      "unit": "objects",
+      "format": "count"
+    }
+  ],
+  "interactive": [
+    "scroll"
+  ],
+  "interactions": [
+    "scroll the caption box, or use the arrows and dots under it, to move through the scenes",
+    "hover or tap a bar to read its year"
+  ],
+  "motion": "Bars light up for each scene's years, and the vertical scale rescales smoothly when the numbers outgrow it.",
+  "motionDir": "none",
+  "sound": "A whoosh when the scale changes; a pop on hover. Quiet between steps; mute it from its card.",
+  "tags": [
+    "scrollytelling",
+    "scroll",
+    "scenes",
+    "narrative",
+    "space",
+    "satellites",
+    "launches"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "12 labels are cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Annual number of objects launched into outer space",
+    "publisher": "Our World in Data (United Nations Office for Outer Space Affairs)",
+    "url": "https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Counts come from the UN register of launched objects; registrations can lag, so the latest year may still rise.",
+  "reference": {
+    "title": "How to scroll",
+    "author": "Mike Bostock",
+    "url": "https://bost.ocks.org/mike/scroll/"
+  }
+}

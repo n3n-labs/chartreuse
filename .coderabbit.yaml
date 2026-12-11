@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit AI review (free for public repositories). Takes effect once the CodeRabbit GitHub App is installed on the repo.
+# Comment "@coderabbitai review" to ask for a review by hand, "@coderabbitai pause" to stop it on a PR.
+language: en-GB
+tone_instructions: "Be brief and specific. Flag bugs, security and data-correctness problems first; skip style nits a formatter would catch."
+reviews:
+  profile: chill
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: true
+  auto_review:
+    enabled: true
+    drafts: false
+    ignore_title_keywords: ["wip", "do not review"]
+  path_filters:
+    # Generated or bulky files: the build rewrites them, and reviewing them wastes the rate limit.
+    - "!package-lock.json"
+    - "!**/package-lock.json"
+    - "!public/r/**"
+    - "!public/catalog.json"
+    - "!qa/shots/**"
+    - "!qa/grades/**"
+    - "!qa/*-audit.json"
+    - "!src/charts/**/data.json"
+    - "!dist/**"
+    - "!dist-node/**"
+  path_instructions:
+    - path: "src/charts/**"
+      instructions: |
+        Follow .claude/skills/add-chart/SKILL.md. Check: colours only from ctx.ink()/ctx.rest (no hex), numbers printed with num() and scales from domainFor() (no hard-coded units, maxima or the example's topic),
+        the final state drawn before any motion and motion wrapped in ctx.onEnter with dur(), cleanup returned for timers and simulations, and meta.json source with publisher, https URL, licence and retrieved date.
+    - path: "{cli,mcp}/**"
+      instructions: "This runs on users' machines and inside AI agents. Check input validation, path handling (no writes outside the target directory), shell or command injection, and that telemetry respects CHARTREUSE_TELEMETRY=0."
+    - path: ".github/workflows/**"
+      instructions: "Keep Actions free: actions pinned to commit SHAs, least-privilege permissions, concurrency and timeouts, no scheduled heavy jobs."
+chat:
+  auto_reply: true

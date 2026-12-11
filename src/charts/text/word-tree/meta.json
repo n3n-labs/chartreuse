@@ -1,0 +1,27 @@
+{
+  "id": "word-tree",
+  "name": "Word tree",
+  "family": "text",
+  "tier": "free",
+  "summary": "Use a word tree to show what follows a word in a text: branches split wherever the next words differ, sized by how often each path appears.",
+  "title": "In Alice in Wonderland, “I” is most often followed by “don't”",
+  "subtitle": "The words that follow “I” in Lewis Carroll's Alice's Adventures in Wonderland (1865), within a clause",
+  "howToRead": "Read each branch left to right as a phrase; bigger words and thicker lines are more common, and only continuations used at least twice are shown.",
+  "useWhen": ["exploring how a word or phrase is used across a text", "repeated phrasings are the story (habits of speech, slogans, formulas)", "one root word and a few hundred uses"],
+  "avoidWhen": ["the root is rare (a tree of single uses says little)", "comparing two texts (use side-by-side frequency bars)", "readers need exact counts for many phrases (use a table)"],
+  "fields": [
+    { "name": "root", "type": "text", "description": "the root word" },
+    { "name": "total", "type": "number", "description": "how often the root appears", "unit": "times", "format": "count" },
+    { "name": "rows[].phrase", "type": "text", "description": "up to three words that followed the root, within a clause" },
+    { "name": "rows[].count", "type": "number", "description": "how often that exact continuation appears", "unit": "times", "format": "count" }
+  ],
+  "interactions": ["hover or tap a word to read the phrase so far and its count"],
+  "motion": "The branches grow out from the root word, one level at a time, and the words fade in at their tips.", "motionDir": "chord-a",
+  "sound": "Play speaks each branch's opening words. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "don't", "in": "title"}],
+  "tags": ["text", "language", "phrases", "concordance", "books", "literature", "Alice in Wonderland"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
+  "source": { "title": "Alice's Adventures in Wonderland by Lewis Carroll (eBook #11)", "publisher": "Project Gutenberg", "url": "https://www.gutenberg.org/ebooks/11", "license": "Public domain in the USA (Project Gutenberg License)", "retrieved": "2026-12-01" },
+  "note": "Counted from the plain-text edition; a continuation stops at punctuation, so “I think,” and “I think I” are separate branches.",
+  "reference": { "title": "The Word Tree, an interactive visual concordance", "author": "Martin Wattenberg and Fernanda Viégas", "url": "https://doi.org/10.1109/TVCG.2008.172" }
+}

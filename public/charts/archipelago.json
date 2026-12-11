@@ -1,0 +1,76 @@
+{
+  "id": "archipelago",
+  "name": "Archipelago",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use an archipelago to make sizes feel like places: each item is an island whose land area is its value.",
+  "title": "The twelve most populous countries, drawn as islands",
+  "subtitle": "Population, 2023; island area is proportional to people",
+  "howToRead": "Each island's area is one country's population; India and China are the two continents.",
+  "useWhen": [
+    "a playful, memorable view of 5 to 20 sizes",
+    "the gap between the biggest and the rest is the story",
+    "an explainer video needs a world to fly through"
+  ],
+  "avoidWhen": [
+    "readers must compare close values exactly (use sorted bars)",
+    "the items have no sense of size",
+    "more than about 20 items"
+  ],
+  "fields": [
+    {
+      "name": "country",
+      "type": "category",
+      "description": "the island's name"
+    },
+    {
+      "name": "population",
+      "type": "number",
+      "description": "people; sets the island's area",
+      "unit": "people",
+      "format": "count"
+    }
+  ],
+  "interactions": [
+    "hover or tap an island to read its population"
+  ],
+  "motion": "Islands rise out of the sea one by one, biggest first; the coast breathes slowly.",
+  "motionDir": "up",
+  "sound": "A wave on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "most populous",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "fantasy map",
+    "fantasy cartography",
+    "imagined",
+    "islands",
+    "size",
+    "playful",
+    "population"
+  ],
+  "mobile": "works",
+  "mobileNote": "Reads on a 390px phone as drawn",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Population",
+    "publisher": "Our World in Data (UN World Population Prospects)",
+    "url": "https://ourworldindata.org/grapher/population",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "The coastlines are drawn from noise; only the areas carry data.",
+  "reference": {
+    "title": "Fantasy cartography in data visualisation",
+    "author": "various",
+    "url": "https://xeno.graphics/"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "us-hex-map",
+  "name": "US hex map",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use a US hex map to give every state the same space, so Rhode Island counts as much as Texas, when each state is one equal unit of the story.",
+  "title": "Florida gained the most people from other states since 2020; California lost the most",
+  "subtitle": "Net domestic migration, April 2020 to July 2024, per 1,000 residents or in people",
+  "howToRead": "Each hexagon is one state, placed roughly where it is; one ink marks states that gained people from the rest of the US, the other those that lost them.",
+  "useWhen": [
+    "one value per US state where every state matters equally",
+    "small eastern states would vanish on a real map",
+    "a compact, label-friendly map"
+  ],
+  "avoidWhen": [
+    "real shape and size matter (use a choropleth)",
+    "readers do not know the US well enough to find states by position",
+    "you have counties or finer areas"
+  ],
+  "fields": [
+    {
+      "name": "fips",
+      "type": "id",
+      "description": "state FIPS code (two digits); states missing from the data show as grey no-data tiles"
+    },
+    {
+      "name": "state",
+      "type": "place",
+      "description": "the state or DC"
+    },
+    {
+      "name": "mig",
+      "type": "number",
+      "description": "net domestic migration, people, April 2020 to July 2024",
+      "unit": "people",
+      "format": "count"
+    },
+    {
+      "name": "per1000",
+      "type": "number",
+      "description": "the same per 1,000 residents of 2020",
+      "unit": "per 1,000",
+      "format": "decimal"
+    }
+  ],
+  "hints": {
+    "sides": {
+      "gain": "gained",
+      "loss": "lost"
+    }
+  },
+  "interactions": [
+    "hover or tap a hexagon to read the state's gain or loss",
+    "switch between per 1,000 residents and number of people"
+  ],
+  "motion": "Hexagons flip up one by one, the biggest movers first.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover, higher for gains; a chime when the measure changes. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Florida",
+      "text": "{label}: {value}, the most of any state",
+      "style": "ring"
+    },
+    {
+      "type": "underline",
+      "words": "gained the most",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "hex map",
+    "tile map",
+    "US states",
+    "migration",
+    "equal area",
+    "diverging colour",
+    "census"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "52 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Annual estimates of the resident population for the United States, regions, states, DC and Puerto Rico (Vintage 2024, NST-EST2024-ALLDATA)",
+    "publisher": "US Census Bureau, Population Estimates Program",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv",
+    "license": "Public domain (US federal government work)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Net domestic migration counts moves between states only; moves from abroad are not included. The hexagon layout is a design choice, not geography."
+}

@@ -1,0 +1,86 @@
+{
+  "id": "ridgeline",
+  "name": "Ridgeline",
+  "family": "spread",
+  "tier": "free",
+  "summary": "Use a ridgeline to show how a distribution shifts across many ordered groups: stacked densities that overlap like mountain ridges.",
+  "title": "Every month since 2020 was warmer than any month before 1980",
+  "subtitle": "Global surface temperature of each month against the 1951–1980 average, °C, grouped by decade, 1880 to October 2026",
+  "howToRead": "Each ridge is one decade's 120 months; ridges move right as months get warmer, and the 2020s sit wholly beyond the dashed line.",
+  "useWhen": [
+    "one measure across 6 to 30 ordered groups (decades, months, ages)",
+    "the shift of the whole shape is the story",
+    "exact values matter less than the drift"
+  ],
+  "avoidWhen": [
+    "groups are unordered categories (use a violin)",
+    "fewer than about 4 groups (use overlaid densities)",
+    "readers need to read exact values",
+    "more than about 30 groups (the chart grows tall)"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year; grouped into hints.bin-wide bins (decades by default) unless hints.groupBy names another ordered field"
+    },
+    {
+      "name": "month",
+      "type": "number",
+      "description": "the month, 1 to 12 (a group of its own with hints.groupBy = month)",
+      "unit": "month",
+      "format": "count",
+      "fixed": true
+    },
+    {
+      "name": "anomaly",
+      "type": "number",
+      "description": "difference from the 1951–1980 average for that month, °C",
+      "unit": "°C",
+      "format": "decimal"
+    }
+  ],
+  "hints": {
+    "zeroLabel": "1951–1980 average",
+    "before": 1980,
+    "item": "month",
+    "items": "months"
+  },
+  "interactions": [
+    "hover or tap a ridge for the group's average and range"
+  ],
+  "motion": "Ridges rise out of their baselines one decade after another, oldest first.",
+  "motionDir": "up",
+  "sound": "A soft pop on hover, pitched by decade. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "Every month since 2020",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "distribution",
+    "density",
+    "climate",
+    "temperature",
+    "warming",
+    "decades",
+    "joyplot"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "GISS Surface Temperature Analysis (GISTEMP v4), global land-ocean monthly means",
+    "publisher": "NASA Goddard Institute for Space Studies",
+    "url": "https://data.giss.nasa.gov/gistemp/",
+    "license": "Public domain (U.S. Government)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "The 2020s ridge holds the 82 months from January 2020 to October 2026."
+}

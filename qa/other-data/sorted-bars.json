@@ -1,0 +1,9 @@
+[
+  { "country": "Lisbon", "share": 61.2 },
+  { "country": "Porto", "share": 48.0 },
+  { "country": "Braga", "share": 39.5 },
+  { "country": "Coimbra", "share": 33.1 },
+  { "country": "Faro", "share": 27.8 },
+  { "country": "Aveiro", "share": 22.4 },
+  { "country": "Évora", "share": 15.9 }
+]

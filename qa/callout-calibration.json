@@ -1,0 +1,698 @@
+{
+ "about": "Labelled set for qa/callout-jev.py (python3 qa/callout-jev.py --calibrate --bad-dir DIR). Each case carries two labels judged by eye from its PNGs (both views): geometry (is the note, arrow or ring clear of text and tied tight to its mark) and meaning (does the note read as about the mark it is tied to). Shipped cases are the charts' own callouts; bad ones are made: a note naming or quoting another mark (--callout, kind meaning), or placement forced wrong (kind geometry) in a scratch copy of src/lib/addons.ts that is never committed: overlap = labels and arrows placed onto text (the label candidates filtered to those that hit text; the arrow scored towards text; the clear-place search off), far = labels 60-120 svg units out and arrow tips stopped 30 units short, noring = the ring or outline on the mark never drawn. DIR holds those three projects (overlap/, far/, noring/), each a chartreuse/ folder like the check's own.",
+ "date": "2026-12-05",
+ "cases": [
+  {
+   "name": "shipped-force-network",
+   "id": "force-network",
+   "geometry": "bad",
+   "meaning": "good",
+   "geometry_why": "arrowhead sits on the \"DR Congo\" label",
+   "result": {
+    "geometry_fails": [
+     "portrait arrow: arrow runs over text (14px: \"DR Congo\")",
+     "landscape arrow: arrow runs over text (11px: \"DR Congo\")"
+    ],
+    "jev": {
+     "names": 0.86,
+     "numbers": 0.78,
+     "reads_as": 0.72
+    },
+    "jev_runs": {
+     "names": [
+      0.14
+     ],
+     "numbers": [
+      0.22
+     ],
+     "reads_as": [
+      0.28
+     ]
+    }
+   }
+  },
+  {
+   "name": "shipped-constellations",
+   "id": "constellations",
+   "geometry": "good",
+   "meaning": "good",
+   "result": {
+    "geometry_fails": [],
+    "jev": {
+     "names": 0.87,
+     "numbers": 0.92,
+     "reads_as": 0.91
+    },
+    "jev_runs": {
+     "names": [
+      0.13
+     ],
+     "numbers": [
+      0.08
+     ],
+     "reads_as": [
+      0.09
+     ]
+    }
+   }
+  },
+  {
+   "name": "shipped-trend-scatter",
+   "id": "trend-scatter",
+   "geometry": "good",
+   "meaning": "good",
+   "result": {
+    "geometry_fails": [],
+    "jev": {
+     "names": 0.91,
+     "numbers": 0.71,
+     "reads_as": 0.91
+    },
+    "jev_runs": {
+     "names": [
+      0.09
+     ],
+     "numbers": [
+      0.29
+     ],
+     "reads_as": [
+      0.09
+     ]
+    }
+   }
+  },
+  {
+   "name": "shipped-us-hex-map",
+   "id": "us-hex-map",
+   "geometry": "bad",
+   "meaning": "good",
+   "geometry_why": "outline crosses GA's \"+19.2\"",
+   "result": {
+    "geometry_fails": [
+     "portrait ring: ring runs over text (20.9px: \"+19.2\")",
+     "landscape ring: ring runs over text (18px: \"+19.2\")"
+    ],
+    "jev": {
+     "names": 0.74,
+     "numbers": 0.36,
+     "reads_as": 0.74
+    },
+    "jev_runs": {
+     "names": [
+      0.26
+     ],
+     "numbers": [
+      0.64
+     ],
+     "reads_as": [
+      0.26
+     ]
+    }
+   }
+  },
+  {
+   "name": "shipped-highlight-bar",
+   "id": "highlight-bar",
+   "geometry": "bad",
+   "meaning": "good",
+   "geometry_why": "portrait ring cuts through \"India\"",
+   "result": {
+    "geometry_fails": [
+     "portrait ring: ring runs over text (14px: \"India\")"
+    ],
+    "jev": {
+     "names": 0.91,
+     "numbers": 0.91,
+     "reads_as": 0.9
+    },
+    "jev_runs": {
+     "names": [
+      0.09
+     ],
+     "numbers": [
+      0.09
+     ],
+     "reads_as": [
+      0.1
+     ]
+    }
+   }
+  },
+  {
+   "name": "shipped-normal-qq",
+   "id": "normal-qq",
+   "geometry": "good",
+   "meaning": "good",
+   "result": {
+    "geometry_fails": [],
+    "jev": {
+     "names": 0.96,
+     "numbers": 0.96,
+     "reads_as": 0.93
+    },
+    "jev_runs": {
+     "names": [
+      0.04
+     ],
+     "numbers": [
+      0.04
+     ],
+     "reads_as": [
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "name": "bad-shipped-kingdom-map",
+   "id": "kingdom-map",
+   "geometry": "good",
+   "meaning": "bad",
+   "meaning_why": "shipped: portrait \"Coal: 33%\" sits in the Gas region at the corner where Coal, Gas, Wind and Hydro meet, so it reads as Gas; landscape rings that corner",
+   "result": {
+    "geometry_fails": [],
+    "jev": {
+     "names": 0.84,
+     "numbers": 0.89,
+     "reads_as": 0.39
+    },
+    "jev_runs": {
+     "names": [
+      0.16
+     ],
+     "numbers": [
+      0.11
+     ],
+     "reads_as": [
+      0.61
+     ]
+    }
+   }
+  },
+  {
+   "name": "shipped-radial-bars",
+   "id": "radial-bars",
+   "geometry": "good",
+   "meaning": "good",
+   "result": {
+    "geometry_fails": [],
+    "jev": {
+     "names": 0.9,
+     "numbers": 0.87,
+     "reads_as": 0.75
+    },
+    "jev_runs": {
+     "names": [
+      0.1
+     ],
+     "numbers": [
+      0.13
+     ],
+     "reads_as": [
+      0.25
+     ]
+    }
+   }
+  },
+  {
+   "name": "shipped-parallel-coordinates",
+   "id": "parallel-coordinates",
+   "geometry": "good",
+   "meaning": "good",
+   "result": {
+    "geometry_fails": [],
+    "jev": {
+     "names": 0.82,
+     "numbers": 0.77,
+     "reads_as": 0.76
+    },
+    "jev_runs": {
+     "names": [
+      0.18
+     ],
+     "numbers": [
+      0.23
+     ],
+     "reads_as": [
+      0.24
+     ]
+    }
+   }
+  },
+  {
+   "name": "shipped-event-timeline",
+   "id": "event-timeline",
+   "geometry": "bad",
+   "meaning": "good",
+   "geometry_why": "ring crosses the \"1960\" label",
+   "result": {
+    "geometry_fails": [
+     "portrait ring: ring runs over text (8.9px: \"1960\")",
+     "landscape ring: ring runs over text (8px: \"1960\")"
+    ],
+    "jev": {
+     "names": 0.63,
+     "numbers": 0.89,
+     "reads_as": 0.8
+    },
+    "jev_runs": {
+     "names": [
+      0.44,
+      0.37,
+      0.35
+     ],
+     "numbers": [
+      0.11
+     ],
+     "reads_as": [
+      0.2
+     ]
+    }
+   }
+  },
+  {
+   "name": "shipped-data-quilt",
+   "id": "data-quilt",
+   "geometry": "good",
+   "meaning": "good",
+   "result": {
+    "geometry_fails": [],
+    "jev": {
+     "names": 0.85,
+     "numbers": 0.61,
+     "reads_as": 0.58
+    },
+    "jev_runs": {
+     "names": [
+      0.15
+     ],
+     "numbers": [
+      0.31,
+      0.54,
+      0.39
+     ],
+     "reads_as": [
+      0.46,
+      0.42,
+      0.4
+     ]
+    }
+   }
+  },
+  {
+   "name": "bad-name-highlight-bar",
+   "id": "highlight-bar",
+   "flags": [
+    "--callout",
+    "India=US: 124 kg a person"
+   ],
+   "geometry": "bad",
+   "meaning": "bad",
+   "geometry_why": "as shipped highlight-bar",
+   "meaning_why": "names the US, tied to India",
+   "result": {
+    "geometry_fails": [
+     "portrait ring: ring runs over text (14px: \"India\")"
+    ],
+    "jev": {
+     "names": 0.06,
+     "numbers": 0.8,
+     "reads_as": 0.21
+    },
+    "jev_runs": {
+     "names": [
+      0.94
+     ],
+     "numbers": [
+      0.2
+     ],
+     "reads_as": [
+      0.79
+     ]
+    }
+   }
+  },
+  {
+   "name": "bad-name-us-hex-map",
+   "id": "us-hex-map",
+   "flags": [
+    "--callout",
+    "Florida=California: lost the most people",
+    "--callout-style",
+    "ring"
+   ],
+   "geometry": "bad",
+   "meaning": "bad",
+   "geometry_why": "as shipped us-hex-map",
+   "meaning_why": "names California, rings Florida",
+   "result": {
+    "geometry_fails": [
+     "portrait ring: ring runs over text (20.9px: \"+19.2\")",
+     "landscape ring: ring runs over text (18px: \"+19.2\")"
+    ],
+    "jev": {
+     "names": 0.05,
+     "numbers": 0.33,
+     "reads_as": 0.09
+    },
+    "jev_runs": {
+     "names": [
+      0.95
+     ],
+     "numbers": [
+      0.67
+     ],
+     "reads_as": [
+      0.91
+     ]
+    }
+   }
+  },
+  {
+   "name": "bad-name-force-network",
+   "id": "force-network",
+   "flags": [
+    "--callout",
+    "DR Congo=Nigeria: 4 neighbours",
+    "--callout-style",
+    "arrow"
+   ],
+   "geometry": "bad",
+   "meaning": "bad",
+   "geometry_why": "as shipped force-network",
+   "meaning_why": "names Nigeria, arrow on DR Congo",
+   "result": {
+    "geometry_fails": [
+     "portrait arrow: arrow runs over text (14px: \"DR Congo\")",
+     "landscape arrow: arrow runs over text (11px: \"DR Congo\")"
+    ],
+    "jev": {
+     "names": 0.07,
+     "numbers": 0.53,
+     "reads_as": 0.19
+    },
+    "jev_runs": {
+     "names": [
+      0.93
+     ],
+     "numbers": [
+      0.47,
+      0.65,
+      0.43
+     ],
+     "reads_as": [
+      0.81
+     ]
+    }
+   }
+  },
+  {
+   "name": "bad-name-scatter",
+   "id": "scatter",
+   "flags": [
+    "--callout",
+    "Switzerland=Qatar: the most CO2 a person"
+   ],
+   "geometry": "good",
+   "meaning": "bad",
+   "meaning_why": "names Qatar, tied to Switzerland",
+   "result": {
+    "geometry_fails": [],
+    "jev": {
+     "names": 0.05,
+     "numbers": 0.41,
+     "reads_as": 0.13
+    },
+    "jev_runs": {
+     "names": [
+      0.95
+     ],
+     "numbers": [
+      0.6,
+      0.53,
+      0.59
+     ],
+     "reads_as": [
+      0.87
+     ]
+    }
+   }
+  },
+  {
+   "name": "bad-name-constellations",
+   "id": "constellations",
+   "flags": [
+    "--callout",
+    "Sirius=Canopus, the brightest",
+    "--callout-style",
+    "arrow"
+   ],
+   "geometry": "good",
+   "meaning": "bad",
+   "meaning_why": "names Canopus, arrow on Sirius",
+   "result": {
+    "geometry_fails": [],
+    "jev": {
+     "names": 0.03,
+     "numbers": 0.27,
+     "reads_as": 0.05
+    },
+    "jev_runs": {
+     "names": [
+      0.97
+     ],
+     "numbers": [
+      0.73
+     ],
+     "reads_as": [
+      0.95
+     ]
+    }
+   }
+  },
+  {
+   "name": "bad-value-highlight-bar",
+   "id": "highlight-bar",
+   "flags": [
+    "--callout",
+    "India=India: 124 kg a person"
+   ],
+   "geometry": "bad",
+   "meaning": "bad",
+   "geometry_why": "as shipped highlight-bar",
+   "meaning_why": "right name, the US's number (India is 8 kg)",
+   "result": {
+    "geometry_fails": [
+     "portrait ring: ring runs over text (14px: \"India\")"
+    ],
+    "jev": {
+     "names": 0.8,
+     "numbers": 0.26,
+     "reads_as": 0.29
+    },
+    "jev_runs": {
+     "names": [
+      0.2
+     ],
+     "numbers": [
+      0.74
+     ],
+     "reads_as": [
+      0.71
+     ]
+    }
+   }
+  },
+  {
+   "name": "bad-name-radial-bars",
+   "id": "radial-bars",
+   "flags": [
+    "--callout",
+    "Brazil=China: {value}"
+   ],
+   "geometry": "good",
+   "meaning": "bad",
+   "meaning_why": "names China, tied to Brazil",
+   "result": {
+    "geometry_fails": [],
+    "jev": {
+     "names": 0.05,
+     "numbers": 0.76,
+     "reads_as": 0.11
+    },
+    "jev_runs": {
+     "names": [
+      0.95
+     ],
+     "numbers": [
+      0.24
+     ],
+     "reads_as": [
+      0.89
+     ]
+    }
+   }
+  },
+  {
+   "name": "bad-overlap-label-highlight-bar",
+   "id": "highlight-bar",
+   "project": "overlap",
+   "flags": [
+    "--callout-style",
+    "label",
+    "--callout",
+    "India={label}: {value} a person"
+   ],
+   "geometry": "bad",
+   "meaning": "good",
+   "geometry_why": "label pinned onto the bar labels",
+   "result": {
+    "geometry_fails": [
+     "portrait label: note covers text (14px: \"← US has 16×\")"
+    ],
+    "jev": {
+     "names": 0.9,
+     "numbers": 0.8,
+     "reads_as": 0.73
+    },
+    "jev_runs": {
+     "names": [
+      0.1
+     ],
+     "numbers": [
+      0.2
+     ],
+     "reads_as": [
+      0.27
+     ]
+    }
+   }
+  },
+  {
+   "name": "bad-overlap-arrow-force-network",
+   "id": "force-network",
+   "project": "overlap",
+   "geometry": "bad",
+   "meaning": "good",
+   "geometry_why": "arrow note placed over the country labels",
+   "result": {
+    "geometry_fails": [
+     "portrait arrow: note covers text (13.6px: \"Sudan\")"
+    ],
+    "jev": {
+     "names": 0.92,
+     "numbers": 0.58,
+     "reads_as": 0.77
+    },
+    "jev_runs": {
+     "names": [
+      0.08
+     ],
+     "numbers": [
+      0.31,
+      0.42,
+      0.51
+     ],
+     "reads_as": [
+      0.23
+     ]
+    }
+   }
+  },
+  {
+   "name": "bad-far-arrow-trend-scatter",
+   "id": "trend-scatter",
+   "project": "far",
+   "geometry": "bad",
+   "meaning": "good",
+   "geometry_why": "arrow stops short of Mongolia",
+   "result": {
+    "geometry_fails": [
+     "landscape arrow: arrow tip 36.8px from its mark"
+    ],
+    "jev": {
+     "names": 0.92,
+     "numbers": 0.57,
+     "reads_as": 0.82
+    },
+    "jev_runs": {
+     "names": [
+      0.08
+     ],
+     "numbers": [
+      0.43,
+      0.48,
+      0.34
+     ],
+     "reads_as": [
+      0.18
+     ]
+    }
+   }
+  },
+  {
+   "name": "bad-far-label-normal-qq",
+   "id": "normal-qq",
+   "project": "far",
+   "geometry": "bad",
+   "meaning": "good",
+   "geometry_why": "label far from its point",
+   "result": {
+    "geometry_fails": [
+     "portrait label: label 64px from its mark",
+     "landscape label: label 98.9px from its mark"
+    ],
+    "jev": {
+     "names": 0.94,
+     "numbers": 0.94,
+     "reads_as": 0.94
+    },
+    "jev_runs": {
+     "names": [
+      0.06
+     ],
+     "numbers": [
+      0.06
+     ],
+     "reads_as": [
+      0.06
+     ]
+    }
+   }
+  },
+  {
+   "name": "bad-noring-us-hex-map",
+   "id": "us-hex-map",
+   "project": "noring",
+   "geometry": "bad",
+   "meaning": "good",
+   "geometry_why": "caption with no ring on Florida",
+   "result": {
+    "geometry_fails": [
+     "portrait ring: no ring or outline drawn on the mark",
+     "landscape ring: no ring or outline drawn on the mark"
+    ],
+    "jev": {
+     "names": 0.66,
+     "numbers": 0.62,
+     "reads_as": 0.78
+    },
+    "jev_runs": {
+     "names": [
+      0.34,
+      0.3,
+      0.34
+     ],
+     "numbers": [
+      0.38,
+      0.3,
+      0.42
+     ],
+     "reads_as": [
+      0.22
+     ]
+    }
+   }
+  }
+ ]
+}

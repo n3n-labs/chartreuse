@@ -1,0 +1,140 @@
+{
+  "id": "nightingale-rose",
+  "name": "Nightingale rose",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use a Nightingale rose to compare a value across the months of a cycle, with wedge size showing the value, so seasonal peaks jump out.",
+  "title": "Disease, not wounds, killed most British soldiers in the Crimean War",
+  "subtitle": "Deaths in the British army in the East, annual rate per 1,000 soldiers, by cause, April 1854 to March 1856",
+  "howToRead": "Each wedge is a month, clockwise from the top; its area shows the death rate, blue for preventable disease, orange for wounds and purple for other causes.",
+  "useWhen": [
+    "a cyclical measure (months, hours, compass directions) where the peaks are the story",
+    "a memorable, poster-like view of 12 to 24 values",
+    "a few overlaid categories that differ a lot in size"
+  ],
+  "avoidWhen": [
+    "readers must compare values precisely (use bars in a row)",
+    "the categories have no cycle",
+    "the categories are close in size and would hide one another",
+    "more than five overlaid categories (the tail folds into Other)",
+    "more than three years of months (only the last 36 are drawn)"
+  ],
+  "fields": [
+    {
+      "name": "month",
+      "type": "date",
+      "description": "the wedge's label, one row per wedge. Month names (\"Apr 1854\", \"2023-04\") make one 12-wedge rose per year, up to three; any other labels (hours, directions) make one rose with a wedge each, up to 36"
+    },
+    {
+      "name": "army",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "optional: what the counts are out of (the army's average size that month), shown on hover",
+      "unit": "soldiers",
+      "format": "count"
+    },
+    {
+      "name": "disease",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "optional: a count behind a rate (a key with a matching \"…Rate\" key is shown on hover, not drawn). Here: deaths from zymotic (preventable) disease",
+      "unit": "deaths",
+      "format": "count"
+    },
+    {
+      "name": "wounds",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "deaths from wounds",
+      "unit": "deaths",
+      "format": "count"
+    },
+    {
+      "name": "other",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "deaths from all other causes",
+      "unit": "deaths",
+      "format": "count"
+    },
+    {
+      "name": "diseaseRate",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "one overlaid layer per number key (bar army and counts), in the data's order; 1 to 5 causes (more fold into Other), any names. Here: annual death rate from disease, per 1,000",
+      "unit": "per 1,000",
+      "format": "decimal"
+    },
+    {
+      "name": "woundsRate",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "annual death rate from wounds, per 1,000",
+      "unit": "per 1,000",
+      "format": "decimal"
+    },
+    {
+      "name": "otherRate",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "annual death rate from other causes, per 1,000",
+      "unit": "per 1,000",
+      "format": "decimal"
+    }
+  ],
+  "interactions": [
+    "hover or tap a wedge to read its values and, when the data has them, the counts behind them"
+  ],
+  "motion": "Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.",
+  "motionDir": "up",
+  "sound": "A pop pitched by month on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "Disease, not wounds",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "Nightingale rose",
+    "coxcomb",
+    "polar area chart",
+    "history",
+    "health",
+    "Florence Nightingale",
+    "seasonal"
+  ],
+  "hints": {
+    "turn": "after the Sanitary Commission's\nclean-up began in March 1855 ↓",
+    "names": {
+      "diseaseRate": "Preventable disease",
+      "woundsRate": "Wounds",
+      "otherRate": "Other causes"
+    }
+  },
+  "mobile": "adapts",
+  "mobileNote": "Stacks the roses one under the other on phones and portrait frames",
+  "mobileChecked": "2026-12-11",
+  "ratios": [],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Nightingale: Florence Nightingale's data on deaths from various causes in the Crimean War (HistData R package)",
+    "publisher": "Rdatasets (Vincent Arel-Bundock), from HistData by Michael Friendly",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Nightingale.html",
+    "license": "Public domain (published by Florence Nightingale in 1858)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "As in Nightingale's diagram, each wedge's area, not its radius, is proportional to the rate; the layers overlap rather than stack.",
+  "reference": {
+    "title": "Diagram of the causes of mortality in the army in the East",
+    "author": "Florence Nightingale (1858)",
+    "url": "https://commons.wikimedia.org/wiki/File:Nightingale-mortality.jpg"
+  }
+}

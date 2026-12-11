@@ -1,0 +1,27 @@
+{
+  "id": "stacked-100",
+  "name": "100% stacked bar",
+  "family": "parts",
+  "tier": "free",
+  "summary": "Use a 100% stacked bar to split one total into a few shares, read left to right like a ruler.",
+  "title": "Less than a tenth of the world's plastic waste is recycled",
+  "subtitle": "Global plastic waste by what happened to it, 2019, share of tonnes",
+  "howToRead": "The bar is all plastic waste thrown away in 2019; each part is one fate, its width its share.",
+  "useWhen": ["one total splits into 2 to 6 parts", "the parts are read as shares of the whole", "you want a compact strip that fits a sentence"],
+  "avoidWhen": ["you compare shares across many groups (use stacked bars)", "more than six parts", "readers need the absolute amounts more than the shares"],
+  "needs": "2 to 6 rows, each a part of one total. The big number is the last row's share, so put the part your headline is about last. Its sentence reads \"of <total>: <last part>, <year>\" unless you give your own words (meta.hints `headlineVerb`, `restNote`); `year` is optional.",
+  "fields": [
+    { "name": "fate", "type": "category", "description": "what happened to the plastic" },
+    { "name": "tonnes", "type": "number", "description": "plastic waste, tonnes", "unit": "tonnes", "format": "count", "sign": "non-negative" },
+    { "name": "year", "type": "year", "description": "the year measured", "optional": true }
+  ],
+  "interactions": ["hover or tap a part to read its tonnes and share"],
+  "motion": "The parts fill the bar from left to right one after another, so the small recycled sliver arrives last.", "motionDir": "chord-a",
+  "sound": "The same soft pop on every part you hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "a tenth", "in": "title", "ink": 3}],
+  "tags": ["part to whole", "share", "percentage", "plastic", "waste", "recycling", "environment"],
+  "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "Global plastic waste by fate", "publisher": "Our World in Data (OECD Global Plastics Outlook)", "url": "https://ourworldindata.org/grapher/global-plastic-fate", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "hints": { "headlineVerb": "was recycled", "restNote": "the rest was buried, burned or lost to the environment" },
+  "note": "Mismanaged includes waste dumped, burned in the open or leaked into the environment."
+}

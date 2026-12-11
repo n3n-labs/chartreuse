@@ -1,0 +1,89 @@
+{
+  "id": "calendar-quilt",
+  "name": "Calendar quilt",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a calendar quilt to show one value per day laid out like a calendar, so weeks, months and unusual days stand out.",
+  "title": "The Hualien earthquake made 3 April 2024 the year's busiest day for strong quakes",
+  "subtitle": "Earthquakes of magnitude 4.5 or more worldwide, per day (UTC), 2024",
+  "howToRead": "Each square is one day; the darker it is, the more strong earthquakes struck worldwide.",
+  "useWhen": [
+    "one value per day for months or a year",
+    "weekdays, months or single days may stand out",
+    "readers think in calendar dates"
+  ],
+  "avoidWhen": [
+    "you need the trend more than the days (use a line)",
+    "fewer than a few weeks of data",
+    "more than three years of days (only the latest 36 months show)",
+    "exact values matter (shade is approximate)"
+  ],
+  "fields": [
+    {
+      "name": "date",
+      "type": "date",
+      "description": "the day (YYYY-MM-DD, UTC); any range of days, laid out month by month under each year (up to 36 months; longer data shows the latest 36). Missing days stay blank"
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "the day's value, which sets its shade (earthquakes of magnitude 4.5 or more in the example)",
+      "unit": "earthquakes",
+      "format": "count"
+    },
+    {
+      "name": "maxMag",
+      "optional": true,
+      "type": "number",
+      "description": "optional: the day's top value, shown in its tooltip after hints.maxWord (the strongest magnitude that day in the example)",
+      "unit": "magnitude",
+      "format": "decimal"
+    },
+    {
+      "name": "place",
+      "optional": true,
+      "type": "place",
+      "description": "optional: what or where the top value was, shown in the tooltip and under the busiest day (where the strongest quake struck in the example)"
+    }
+  ],
+  "hints": {
+    "maxWord": "strongest"
+  },
+  "interactions": [
+    "hover or tap a day to read its count and strongest quake"
+  ],
+  "motion": "Days fill in one after another through the year, like stitching, then the three busiest days are ringed.",
+  "sound": "Paper rustles while the days fill in, brighter on busy days; a chime as the busiest days are ringed. A pop pitched by count on hover. Quiet between steps; mute it from its card.",
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "3 April 2024",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "calendar",
+    "heatmap",
+    "daily",
+    "quilt",
+    "earthquakes",
+    "science"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Earthquake Catalog (ComCat), events M4.5+ in 2024",
+    "publisher": "US Geological Survey Earthquake Hazards Program",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "license": "Public domain (US government data)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Counts include aftershocks, which is why one big quake can fill a day."
+}

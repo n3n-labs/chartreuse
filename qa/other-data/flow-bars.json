@@ -1,0 +1,78 @@
+{
+ "unit": "shops",
+ "lastEstimate": 2023,
+ "decades": [
+  {
+   "decade": 2013,
+   "births": 412,
+   "deaths": 301,
+   "projectedYears": 0
+  },
+  {
+   "decade": 2014,
+   "births": 398,
+   "deaths": 310,
+   "projectedYears": 0
+  },
+  {
+   "decade": 2015,
+   "births": 405,
+   "deaths": 322,
+   "projectedYears": 0
+  },
+  {
+   "decade": 2016,
+   "births": 388,
+   "deaths": 345,
+   "projectedYears": 0
+  },
+  {
+   "decade": 2017,
+   "births": 371,
+   "deaths": 362,
+   "projectedYears": 0
+  },
+  {
+   "decade": 2018,
+   "births": 352,
+   "deaths": 380,
+   "projectedYears": 0
+  },
+  {
+   "decade": 2019,
+   "births": 330,
+   "deaths": 402,
+   "projectedYears": 0
+  },
+  {
+   "decade": 2020,
+   "births": 214,
+   "deaths": 455,
+   "projectedYears": 0
+  },
+  {
+   "decade": 2021,
+   "births": 301,
+   "deaths": 318,
+   "projectedYears": 0
+  },
+  {
+   "decade": 2022,
+   "births": 286,
+   "deaths": 310,
+   "projectedYears": 0
+  },
+  {
+   "decade": 2023,
+   "births": 262,
+   "deaths": 298,
+   "projectedYears": 0
+  },
+  {
+   "decade": 2024,
+   "births": 250,
+   "deaths": 307,
+   "projectedYears": 1
+  }
+ ]
+}

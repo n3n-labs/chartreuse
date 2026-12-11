@@ -1,0 +1,71 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Hanken+Grotesk:wght@400;500;700&family=Geist+Mono:wght@400;500;600&family=Geist:wght@400..800&family=Shantell+Sans:wght@400..700&display=swap");
+/* chartreuse theme: neon · Deep violet night with electric magenta, cyan and lime. */
+/* tone: soft by default; data-tone="bold" on <html> switches to bold. Lines and small dots use --cN-line. */
+:root {
+  --paper: #0c0a18; --surface: #110f1d; --raise: #181525; --fg: #e9e7f9; --fg-2: #c8c6dc; --muted: #9693ae; --grid: #1a1827; --line: #222030; --rest: #3b394b; --hl: #161423;
+  --c1: #ea8cd0; --c2: #59ebe5; --c3: #b3ba44; --c4: #a2a8ff; --c5: #fd8d7b; --c6: #59c2d9; --fail: #ff7e77;
+  --c1-line: #ff2bd6; --c2-line: #00e9e3; --c3-line: #eaf300; --c4-line: #8688ff; --c5-line: #fb5a46; --c6-line: #00aac6;
+  --brand: #ff2bd6; --brand-ink: #0c0a18; --brand-2: #00e5ff; --grain: .07; --tone: soft;
+  --c1-highlight: #ff2bd647; --c2-highlight: #00e9e347; --c3-highlight: #eaf30047; --c4-highlight: #8688ff47; --c5-highlight: #fb5a4647; --c6-highlight: #00aac647;
+  --f-display: "Inter", system-ui, sans-serif; --f-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "Geist Mono", ui-monospace, Menlo, monospace; --f-hand: "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif;
+  --r: 14px; color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --paper: #f3f2ff; --surface: #f9f8ff; --raise: #fdfcff; --fg: #1b1a26; --fg-2: #484658; --muted: #67647d; --grid: #dedcf2; --line: #d1cfe5; --rest: #cecce2; --hl: #e9e7fd;
+  --c1: #e386c9; --c2: #31918d; --c3: #a5ac4f; --c4: #9aa0ff; --c5: #f68675; --c6: #76afbd; --fail: #b33736;
+  --c1-line: #f415cc; --c2-line: #00938f; --c3-line: #888e00; --c4-line: #4a3cc2; --c5-line: #ba0d01; --c6-line: #005766;
+  --brand: #cb00a9; --brand-ink: #ffffff; --brand-2: #007886; --grain: .045; --tone: soft;
+  --c1-highlight: #f415cc4d; --c2-highlight: #00938f4d; --c3-highlight: #888e004d; --c4-highlight: #4a3cc24d; --c5-highlight: #ba0d014d; --c6-highlight: #0057664d;
+  color-scheme: light;
+} }
+:root[data-theme="light"] {
+  --paper: #f3f2ff; --surface: #f9f8ff; --raise: #fdfcff; --fg: #1b1a26; --fg-2: #484658; --muted: #67647d; --grid: #dedcf2; --line: #d1cfe5; --rest: #cecce2; --hl: #e9e7fd;
+  --c1: #e386c9; --c2: #31918d; --c3: #a5ac4f; --c4: #9aa0ff; --c5: #f68675; --c6: #76afbd; --fail: #b33736;
+  --c1-line: #f415cc; --c2-line: #00938f; --c3-line: #888e00; --c4-line: #4a3cc2; --c5-line: #ba0d01; --c6-line: #005766;
+  --brand: #cb00a9; --brand-ink: #ffffff; --brand-2: #007886; --grain: .045; --tone: soft;
+  --c1-highlight: #f415cc4d; --c2-highlight: #00938f4d; --c3-highlight: #888e004d; --c4-highlight: #4a3cc24d; --c5-highlight: #ba0d014d; --c6-highlight: #0057664d;
+  color-scheme: light;
+}
+:root[data-tone="bold"] {
+  --c1: #ff2bd6; --c2: #00e9e3; --c3: #eaf300; --c4: #8688ff; --c5: #fb5a46; --c6: #00aac6;
+  --c1-line: #ff2bd6; --c2-line: #00e9e3; --c3-line: #eaf300; --c4-line: #8688ff; --c5-line: #fb5a46; --c6-line: #00aac6;
+  --c1-highlight: #ff2bd647; --c2-highlight: #00e9e347; --c3-highlight: #eaf30047; --c4-highlight: #8688ff47; --c5-highlight: #fb5a4647; --c6-highlight: #00aac647;
+  --f-display: "Geist", system-ui, sans-serif; --f-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "Geist Mono", ui-monospace, Menlo, monospace; --f-hand: "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif; --tone: bold;
+}
+@media (prefers-color-scheme: light) { :root[data-tone="bold"]:not([data-theme="dark"]) {
+  --c1: #f415cc; --c2: #00938f; --c3: #888e00; --c4: #4a3cc2; --c5: #ba0d01; --c6: #005766;
+  --c1-line: #f415cc; --c2-line: #00938f; --c3-line: #888e00; --c4-line: #4a3cc2; --c5-line: #ba0d01; --c6-line: #005766;
+  --c1-highlight: #f415cc4d; --c2-highlight: #00938f4d; --c3-highlight: #888e004d; --c4-highlight: #4a3cc24d; --c5-highlight: #ba0d014d; --c6-highlight: #0057664d;
+  --f-display: "Geist", system-ui, sans-serif; --f-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "Geist Mono", ui-monospace, Menlo, monospace; --f-hand: "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif; --tone: bold;
+} }
+:root[data-tone="bold"][data-theme="light"] {
+  --c1: #f415cc; --c2: #00938f; --c3: #888e00; --c4: #4a3cc2; --c5: #ba0d01; --c6: #005766;
+  --c1-line: #f415cc; --c2-line: #00938f; --c3-line: #888e00; --c4-line: #4a3cc2; --c5-line: #ba0d01; --c6-line: #005766;
+  --c1-highlight: #f415cc4d; --c2-highlight: #00938f4d; --c3-highlight: #888e004d; --c4-highlight: #4a3cc24d; --c5-highlight: #ba0d014d; --c6-highlight: #0057664d;
+  --f-display: "Geist", system-ui, sans-serif; --f-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "Geist Mono", ui-monospace, Menlo, monospace; --f-hand: "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif; --tone: bold;
+}
+/* line shades (and fills where the tone needs it) kept readable on each paper */
+@media (prefers-color-scheme: light) { :root[data-paper="cream"]:not([data-theme="dark"]) {
+  --c1: #e386c9; --c1-line: #f415cc; --c2: #31918d; --c2-line: #00938f; --c3: #a5ac4f; --c3-line: #888e00; --c4: #9aa0ff; --c4-line: #4a3cc2; --c5: #f68675; --c5-line: #ba0d01; --c6: #76afbd; --c6-line: #005766; --brand: #c200a1; --brand-2: #007583;
+} }
+:root[data-paper="cream"][data-theme="light"] {
+  --c1: #e386c9; --c1-line: #f415cc; --c2: #31918d; --c2-line: #00938f; --c3: #a5ac4f; --c3-line: #888e00; --c4: #9aa0ff; --c4-line: #4a3cc2; --c5: #f68675; --c5-line: #ba0d01; --c6: #76afbd; --c6-line: #005766; --brand: #c200a1; --brand-2: #007583;
+}
+@media (prefers-color-scheme: light) { :root[data-paper="cream"][data-tone="bold"]:not([data-theme="dark"]) {
+  --c1: #f415cc; --c1-line: #f415cc; --c2: #00938f; --c2-line: #00938f; --c3: #888e00; --c3-line: #888e00; --c4: #4a3cc2; --c4-line: #4a3cc2; --c5: #ba0d01; --c5-line: #ba0d01; --c6: #005766; --c6-line: #005766; --brand: #c200a1; --brand-2: #007583;
+} }
+:root[data-paper="cream"][data-tone="bold"][data-theme="light"] {
+  --c1: #f415cc; --c1-line: #f415cc; --c2: #00938f; --c2-line: #00938f; --c3: #888e00; --c3-line: #888e00; --c4: #4a3cc2; --c4-line: #4a3cc2; --c5: #ba0d01; --c5-line: #ba0d01; --c6: #005766; --c6-line: #005766; --brand: #c200a1; --brand-2: #007583;
+}
+@media (prefers-color-scheme: light) { :root[data-paper="steel"]:not([data-theme="dark"]) {
+  --c1: #e386c9; --c1-line: #f415cc; --c2: #31918d; --c2-line: #00938f; --c3: #a5ac4f; --c3-line: #888e00; --c4: #9aa0ff; --c4-line: #4a3cc2; --c5: #f68675; --c5-line: #ba0d01; --c6: #76afbd; --c6-line: #005766; --brand: #c400a3; --brand-2: #007583;
+} }
+:root[data-paper="steel"][data-theme="light"] {
+  --c1: #e386c9; --c1-line: #f415cc; --c2: #31918d; --c2-line: #00938f; --c3: #a5ac4f; --c3-line: #888e00; --c4: #9aa0ff; --c4-line: #4a3cc2; --c5: #f68675; --c5-line: #ba0d01; --c6: #76afbd; --c6-line: #005766; --brand: #c400a3; --brand-2: #007583;
+}
+@media (prefers-color-scheme: light) { :root[data-paper="steel"][data-tone="bold"]:not([data-theme="dark"]) {
+  --c1: #f415cc; --c1-line: #f415cc; --c2: #00938f; --c2-line: #00938f; --c3: #888e00; --c3-line: #888e00; --c4: #4a3cc2; --c4-line: #4a3cc2; --c5: #ba0d01; --c5-line: #ba0d01; --c6: #005766; --c6-line: #005766; --brand: #c400a3; --brand-2: #007583;
+} }
+:root[data-paper="steel"][data-tone="bold"][data-theme="light"] {
+  --c1: #f415cc; --c1-line: #f415cc; --c2: #00938f; --c2-line: #00938f; --c3: #888e00; --c3-line: #888e00; --c4: #4a3cc2; --c4-line: #4a3cc2; --c5: #ba0d01; --c5-line: #ba0d01; --c6: #005766; --c6-line: #005766; --brand: #c400a3; --brand-2: #007583;
+}

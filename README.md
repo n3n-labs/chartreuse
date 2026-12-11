@@ -1,0 +1,107 @@
+# Chartreuse
+
+The agents-first chart library, for AI agents and the people they work for: 214 chart types with motion and sound, picked by the data you have, installed as source. Free and open source (MIT).
+
+![Chartreuse charts in motion](media/hero.gif)
+
+Every chart is live on [chartreuse.dev](https://chartreuse.dev) with real public data and its source. All 214 are free and open source (MIT): no paid tier, no account.
+
+## Install
+
+**CLI** (copies the chart and a small core into your project; no runtime package):
+
+```bash
+npx chartreuse add dumbbell            # --dir src to choose where
+```
+
+**shadcn**: every chart is a registry item: `npx shadcn add https://chartreuse.dev/r/dumbbell.json`.
+
+**MCP server** for Claude, Cursor and other agents (suggest a chart for your data, read its page, get its code):
+
+```json
+{ "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] } } }
+```
+
+**Agent skill**: [`skill/chartreuse/SKILL.md`](skill/chartreuse/SKILL.md) tells an agent how to pick, install and mount a chart with your real data.
+
+- Claude Code plugin (skill and MCP server together): `/plugin marketplace add n3n-labs/chartreuse`, then `/plugin install chartreuse@chartreuse`.
+- Any agent that reads skills: `npx skills add n3n-labs/chartreuse`.
+
+## Use it from your agent
+
+Your agent asks which chart fits the data, installs that chart's source and renders it, motion and sound included.
+
+- **Claude Code**: `/plugin marketplace add n3n-labs/chartreuse`, then `/plugin install chartreuse@chartreuse` (skill and MCP server).
+- **Cursor, Claude Desktop, VS Code, Windsurf**: add the MCP server (`npx -y chartreuse mcp`, config above).
+- **Codex, Gemini CLI**: `npx skills add n3n-labs/chartreuse`.
+- **Any agent with web access**: `https://chartreuse.dev/llms.txt`.
+
+Set-up details and an example prompt: [Chartreuse and AI agents](https://chartreuse.dev/docs/agents/).
+
+- `https://chartreuse.dev/llms.txt`: what Chartreuse is and how to choose; `/llms-full.txt`: every chart in one file.
+- `/charts/<id>.md`: one page per chart (use/avoid, fields, source); `/catalog.json`: everything as JSON.
+- `/for/<type>/`: one answer page per data type; `/compare/`: how Chartreuse compares with Recharts, Chart.js, D3, Flourish and Datawrapper.
+
+## Why not D3 or ECharts?
+
+- **D3** gives you the parts, and you build every chart yourself. Chartreuse charts are D3 underneath, already designed, animated and voiced, and the source lands in your project.
+- **ECharts, Recharts, Chart.js** are packages you configure. Chartreuse copies each chart's code into your repo, so there's no chart package to pin, and every example comes with real public data and its source.
+- **For agents**, other libraries leave the choice of chart to the agent. Chartreuse tells it which chart fits the data and when not to use one.
+
+The full comparison: [chartreuse.dev/compare](https://chartreuse.dev/compare/).
+
+## Which chart for which data
+
+Start from the data, not the chart. Every chart has "use it when / avoid it when" on its page.
+
+| Your data | Type | A few of its charts (ids) |
+|---|---|---|
+| A number for each item, to see which is bigger | `compare` | `sorted-bars`, `dumbbell`, `lollipop`, `bullet-chart`, `marble-race` |
+| Counts or percentages that add up to one whole | `parts` | `stacked-100`, `waffle`, `donut`, `treemap`, `parliament` |
+| Years, months or dates: the trend, cycle or change | `time` | `line-crosshair`, `area`, `bar-race`, `bump-chart`, `warming-stripes` |
+| Two or more numbers per item that move together | `relationships` | `scatter`, `bubble`, `quadrant`, `correlation-heatmap` |
+| Many readings of one measure: range, typical value, odds | `spread` | `histogram`, `box-plot`, `violin`, `galton-board` |
+| Things moving from one state, place or step to the next | `flow` | `sankey`, `funnel`, `chord`, `alluvial` |
+| Categories nested inside categories | `hierarchy` | `sunburst`, `icicle`, `circle-packing`, `zoomable-pack` |
+| Each value belongs to a country, region or point | `maps` | `world-choropleth`, `us-choropleth`, `bubble-map`, `dorling-cartogram` |
+| One very big or small number to make people feel | `scale` | `proportional-circles`, `nested-circles`, `log-bars`, `counter-ticker` |
+| Words, quotes or sentences | `text` | `word-frequency`, `word-tree`, `sentence-lengths` |
+
+See them all with `npx chartreuse list`, or by type: `npx chartreuse list --type time`.
+
+## Use it
+
+```ts
+import "./chartreuse/chartreuse.css";
+import { mount } from "./chartreuse/lib/mount";
+import render from "./chartreuse/charts/dumbbell/index";
+import meta from "./chartreuse/charts/dumbbell/meta.json";
+import rows from "./life-expectancy.json";   // your rows, with the fields meta.json lists
+
+mount(document.getElementById("chart")!, render, {
+  meta: { ...meta, title: "Life expectancy rose in every region", subtitle: "Years at birth, 1950 and 2023" },
+  data: rows,
+});
+```
+
+Motion plays once when the chart scrolls into view; sound stays off until the viewer turns it on. Plain DOM, so it works in React, Vue, Svelte or a static page.
+
+**Video and themes:** `npx chartreuse render dumbbell --data rows.csv --format mp4 --size 1080x1920` records the chart's motion to an MP4 (or a looping GIF with `--format gif`) on your machine; `npx chartreuse theme --from "#0f766e,#f59e0b"` turns brand colours into a checked dark and light theme.
+
+## Free, all of it
+
+Every chart, the core, the CLI, the MCP server, video export and the brand-theme builder are MIT. Renders carry a small "Made with Chartreuse" mark; `--no-mark` leaves it off.
+
+## Telemetry
+
+The CLI and the MCP server send anonymous usage counts so we can see which charts people use: the command or tool, chart ids, format, size, tone, paper and pattern, success or an error class, duration, the Chartreuse version, OS family, Node major version, whether an agent ran it, and a random id kept in `~/.config/chartreuse/id`. Never your data, file paths, usernames, tokens or host names. A notice prints on first run.
+
+Turn it off with `CHARTREUSE_TELEMETRY=0`; `DO_NOT_TRACK=1` and `CI=true` turn it off too. The site uses PostHog without cookies. Full list: [docs/metrics.md](docs/metrics.md) and `/privacy` on the site.
+
+## Develop
+
+`npm run dev` (site on http://127.0.0.1:5274; point the CLI at it with `CHARTREUSE_URL=http://127.0.0.1:5274`, which otherwise uses https://chartreuse.dev), `npm run catalog` (validates every chart, writes the agent files), `npm test`, `npm run build`. Adding a chart: [AGENTS.md](AGENTS.md).
+
+## Licence
+
+The core and every chart: MIT ([LICENSE](LICENSE)). Every example's data is public, with its source and licence on its chart.

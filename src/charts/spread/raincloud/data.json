@@ -1,0 +1,1185 @@
+{
+ "year": 2023,
+ "rows": [
+  {
+   "country": "Afghanistan",
+   "continent": "Asia",
+   "years": 66
+  },
+  {
+   "country": "Albania",
+   "continent": "Europe",
+   "years": 79.6
+  },
+  {
+   "country": "Algeria",
+   "continent": "Africa",
+   "years": 76.3
+  },
+  {
+   "country": "American Samoa",
+   "continent": "Oceania",
+   "years": 72.9
+  },
+  {
+   "country": "Andorra",
+   "continent": "Europe",
+   "years": 84
+  },
+  {
+   "country": "Angola",
+   "continent": "Africa",
+   "years": 64.6
+  },
+  {
+   "country": "Anguilla",
+   "continent": "North America",
+   "years": 79.3
+  },
+  {
+   "country": "Antigua and Barbuda",
+   "continent": "North America",
+   "years": 77.6
+  },
+  {
+   "country": "Argentina",
+   "continent": "South America",
+   "years": 77.4
+  },
+  {
+   "country": "Armenia",
+   "continent": "Asia",
+   "years": 75.7
+  },
+  {
+   "country": "Aruba",
+   "continent": "North America",
+   "years": 76.4
+  },
+  {
+   "country": "Australia",
+   "continent": "Oceania",
+   "years": 83.9
+  },
+  {
+   "country": "Austria",
+   "continent": "Europe",
+   "years": 82
+  },
+  {
+   "country": "Azerbaijan",
+   "continent": "Asia",
+   "years": 74.4
+  },
+  {
+   "country": "Bahamas",
+   "continent": "North America",
+   "years": 74.6
+  },
+  {
+   "country": "Bahrain",
+   "continent": "Asia",
+   "years": 81.3
+  },
+  {
+   "country": "Bangladesh",
+   "continent": "Asia",
+   "years": 74.7
+  },
+  {
+   "country": "Barbados",
+   "continent": "North America",
+   "years": 76.2
+  },
+  {
+   "country": "Belarus",
+   "continent": "Europe",
+   "years": 74.4
+  },
+  {
+   "country": "Belgium",
+   "continent": "Europe",
+   "years": 82.1
+  },
+  {
+   "country": "Belize",
+   "continent": "North America",
+   "years": 73.6
+  },
+  {
+   "country": "Benin",
+   "continent": "Africa",
+   "years": 60.8
+  },
+  {
+   "country": "Bermuda",
+   "continent": "North America",
+   "years": 82.3
+  },
+  {
+   "country": "Bhutan",
+   "continent": "Asia",
+   "years": 73
+  },
+  {
+   "country": "Bolivia",
+   "continent": "South America",
+   "years": 68.6
+  },
+  {
+   "country": "Bonaire Sint Eustatius and Saba",
+   "continent": "North America",
+   "years": 77.4
+  },
+  {
+   "country": "Bosnia and Herzegovina",
+   "continent": "Europe",
+   "years": 77.9
+  },
+  {
+   "country": "Botswana",
+   "continent": "Africa",
+   "years": 69.2
+  },
+  {
+   "country": "Brazil",
+   "continent": "South America",
+   "years": 75.8
+  },
+  {
+   "country": "British Virgin Islands",
+   "continent": "North America",
+   "years": 77.3
+  },
+  {
+   "country": "Brunei",
+   "continent": "Asia",
+   "years": 75.3
+  },
+  {
+   "country": "Bulgaria",
+   "continent": "Europe",
+   "years": 75.6
+  },
+  {
+   "country": "Burkina Faso",
+   "continent": "Africa",
+   "years": 61.1
+  },
+  {
+   "country": "Burundi",
+   "continent": "Africa",
+   "years": 63.7
+  },
+  {
+   "country": "Cambodia",
+   "continent": "Asia",
+   "years": 70.7
+  },
+  {
+   "country": "Cameroon",
+   "continent": "Africa",
+   "years": 63.7
+  },
+  {
+   "country": "Canada",
+   "continent": "North America",
+   "years": 82.6
+  },
+  {
+   "country": "Cape Verde",
+   "continent": "Africa",
+   "years": 76.1
+  },
+  {
+   "country": "Cayman Islands",
+   "continent": "North America",
+   "years": 80.4
+  },
+  {
+   "country": "Central African Republic",
+   "continent": "Africa",
+   "years": 57.4
+  },
+  {
+   "country": "Chad",
+   "continent": "Africa",
+   "years": 55.1
+  },
+  {
+   "country": "Chile",
+   "continent": "South America",
+   "years": 81.2
+  },
+  {
+   "country": "China",
+   "continent": "Asia",
+   "years": 78
+  },
+  {
+   "country": "Colombia",
+   "continent": "South America",
+   "years": 77.7
+  },
+  {
+   "country": "Comoros",
+   "continent": "Africa",
+   "years": 66.8
+  },
+  {
+   "country": "Congo",
+   "continent": "Africa",
+   "years": 65.8
+  },
+  {
+   "country": "Cook Islands",
+   "continent": "Oceania",
+   "years": 75.3
+  },
+  {
+   "country": "Costa Rica",
+   "continent": "North America",
+   "years": 80.8
+  },
+  {
+   "country": "Cote d'Ivoire",
+   "continent": "Africa",
+   "years": 61.9
+  },
+  {
+   "country": "Croatia",
+   "continent": "Europe",
+   "years": 78.6
+  },
+  {
+   "country": "Cuba",
+   "continent": "North America",
+   "years": 78.1
+  },
+  {
+   "country": "Curacao",
+   "continent": "North America",
+   "years": 76.8
+  },
+  {
+   "country": "Cyprus",
+   "continent": "Europe",
+   "years": 81.6
+  },
+  {
+   "country": "Czechia",
+   "continent": "Europe",
+   "years": 79.8
+  },
+  {
+   "country": "Democratic Republic of Congo",
+   "continent": "Africa",
+   "years": 61.9
+  },
+  {
+   "country": "Denmark",
+   "continent": "Europe",
+   "years": 81.9
+  },
+  {
+   "country": "Djibouti",
+   "continent": "Africa",
+   "years": 66
+  },
+  {
+   "country": "Dominica",
+   "continent": "North America",
+   "years": 71.1
+  },
+  {
+   "country": "Dominican Republic",
+   "continent": "North America",
+   "years": 73.7
+  },
+  {
+   "country": "East Timor",
+   "continent": "Asia",
+   "years": 67.7
+  },
+  {
+   "country": "Ecuador",
+   "continent": "South America",
+   "years": 77.4
+  },
+  {
+   "country": "Egypt",
+   "continent": "Africa",
+   "years": 71.6
+  },
+  {
+   "country": "El Salvador",
+   "continent": "North America",
+   "years": 72.1
+  },
+  {
+   "country": "Equatorial Guinea",
+   "continent": "Africa",
+   "years": 63.7
+  },
+  {
+   "country": "Eritrea",
+   "continent": "Africa",
+   "years": 68.6
+  },
+  {
+   "country": "Estonia",
+   "continent": "Europe",
+   "years": 79.2
+  },
+  {
+   "country": "Eswatini",
+   "continent": "Africa",
+   "years": 64.1
+  },
+  {
+   "country": "Ethiopia",
+   "continent": "Africa",
+   "years": 67.3
+  },
+  {
+   "country": "Falkland Islands",
+   "continent": "South America",
+   "years": 79.2
+  },
+  {
+   "country": "Faroe Islands",
+   "continent": "Europe",
+   "years": 80.2
+  },
+  {
+   "country": "Fiji",
+   "continent": "Oceania",
+   "years": 67.3
+  },
+  {
+   "country": "Finland",
+   "continent": "Europe",
+   "years": 81.9
+  },
+  {
+   "country": "France",
+   "continent": "Europe",
+   "years": 83.3
+  },
+  {
+   "country": "French Guiana",
+   "continent": "South America",
+   "years": 77
+  },
+  {
+   "country": "French Polynesia",
+   "continent": "Oceania",
+   "years": 84.1
+  },
+  {
+   "country": "Gabon",
+   "continent": "Africa",
+   "years": 68.3
+  },
+  {
+   "country": "Gambia",
+   "continent": "Africa",
+   "years": 65.9
+  },
+  {
+   "country": "Georgia",
+   "continent": "Asia",
+   "years": 74.5
+  },
+  {
+   "country": "Germany",
+   "continent": "Europe",
+   "years": 81.4
+  },
+  {
+   "country": "Ghana",
+   "continent": "Africa",
+   "years": 65.5
+  },
+  {
+   "country": "Gibraltar",
+   "continent": "Europe",
+   "years": 83.6
+  },
+  {
+   "country": "Greece",
+   "continent": "Europe",
+   "years": 81.9
+  },
+  {
+   "country": "Greenland",
+   "continent": "North America",
+   "years": 70.1
+  },
+  {
+   "country": "Grenada",
+   "continent": "North America",
+   "years": 75.2
+  },
+  {
+   "country": "Guadeloupe",
+   "continent": "North America",
+   "years": 82.1
+  },
+  {
+   "country": "Guam",
+   "continent": "Oceania",
+   "years": 77.2
+  },
+  {
+   "country": "Guatemala",
+   "continent": "North America",
+   "years": 72.6
+  },
+  {
+   "country": "Guernsey",
+   "continent": "Europe",
+   "years": 83.3
+  },
+  {
+   "country": "Guinea",
+   "continent": "Africa",
+   "years": 60.7
+  },
+  {
+   "country": "Guinea-Bissau",
+   "continent": "Africa",
+   "years": 64.1
+  },
+  {
+   "country": "Guyana",
+   "continent": "South America",
+   "years": 70.2
+  },
+  {
+   "country": "Haiti",
+   "continent": "North America",
+   "years": 64.9
+  },
+  {
+   "country": "Honduras",
+   "continent": "North America",
+   "years": 72.9
+  },
+  {
+   "country": "Hong Kong",
+   "continent": "Asia",
+   "years": 85.5
+  },
+  {
+   "country": "Hungary",
+   "continent": "Europe",
+   "years": 77
+  },
+  {
+   "country": "Iceland",
+   "continent": "Europe",
+   "years": 82.7
+  },
+  {
+   "country": "India",
+   "continent": "Asia",
+   "years": 72
+  },
+  {
+   "country": "Indonesia",
+   "continent": "Asia",
+   "years": 71.1
+  },
+  {
+   "country": "Iran",
+   "continent": "Asia",
+   "years": 77.7
+  },
+  {
+   "country": "Iraq",
+   "continent": "Asia",
+   "years": 72.3
+  },
+  {
+   "country": "Ireland",
+   "continent": "Europe",
+   "years": 82.4
+  },
+  {
+   "country": "Isle of Man",
+   "continent": "Europe",
+   "years": 81
+  },
+  {
+   "country": "Israel",
+   "continent": "Asia",
+   "years": 82.4
+  },
+  {
+   "country": "Italy",
+   "continent": "Europe",
+   "years": 83.7
+  },
+  {
+   "country": "Jamaica",
+   "continent": "North America",
+   "years": 71.5
+  },
+  {
+   "country": "Japan",
+   "continent": "Asia",
+   "years": 84.7
+  },
+  {
+   "country": "Jersey",
+   "continent": "Europe",
+   "years": 79.7
+  },
+  {
+   "country": "Jordan",
+   "continent": "Asia",
+   "years": 77.8
+  },
+  {
+   "country": "Kazakhstan",
+   "continent": "Asia",
+   "years": 74.4
+  },
+  {
+   "country": "Kenya",
+   "continent": "Africa",
+   "years": 63.6
+  },
+  {
+   "country": "Kiribati",
+   "continent": "Oceania",
+   "years": 66.5
+  },
+  {
+   "country": "Kuwait",
+   "continent": "Asia",
+   "years": 80.4
+  },
+  {
+   "country": "Kyrgyzstan",
+   "continent": "Asia",
+   "years": 71.7
+  },
+  {
+   "country": "Laos",
+   "continent": "Asia",
+   "years": 69
+  },
+  {
+   "country": "Latvia",
+   "continent": "Europe",
+   "years": 76.2
+  },
+  {
+   "country": "Lebanon",
+   "continent": "Asia",
+   "years": 77.8
+  },
+  {
+   "country": "Lesotho",
+   "continent": "Africa",
+   "years": 57.4
+  },
+  {
+   "country": "Liberia",
+   "continent": "Africa",
+   "years": 62.2
+  },
+  {
+   "country": "Libya",
+   "continent": "Africa",
+   "years": 69.3
+  },
+  {
+   "country": "Liechtenstein",
+   "continent": "Europe",
+   "years": 83.6
+  },
+  {
+   "country": "Lithuania",
+   "continent": "Europe",
+   "years": 76
+  },
+  {
+   "country": "Luxembourg",
+   "continent": "Europe",
+   "years": 82.2
+  },
+  {
+   "country": "Macao",
+   "continent": "Asia",
+   "years": 83.1
+  },
+  {
+   "country": "Madagascar",
+   "continent": "Africa",
+   "years": 63.6
+  },
+  {
+   "country": "Malawi",
+   "continent": "Africa",
+   "years": 67.4
+  },
+  {
+   "country": "Malaysia",
+   "continent": "Asia",
+   "years": 76.7
+  },
+  {
+   "country": "Maldives",
+   "continent": "Asia",
+   "years": 81
+  },
+  {
+   "country": "Mali",
+   "continent": "Africa",
+   "years": 60.4
+  },
+  {
+   "country": "Malta",
+   "continent": "Europe",
+   "years": 83.3
+  },
+  {
+   "country": "Marshall Islands",
+   "continent": "Oceania",
+   "years": 66.9
+  },
+  {
+   "country": "Martinique",
+   "continent": "North America",
+   "years": 82.6
+  },
+  {
+   "country": "Mauritania",
+   "continent": "Africa",
+   "years": 68.5
+  },
+  {
+   "country": "Mauritius",
+   "continent": "Africa",
+   "years": 74.9
+  },
+  {
+   "country": "Mayotte",
+   "continent": "Africa",
+   "years": 76.1
+  },
+  {
+   "country": "Mexico",
+   "continent": "North America",
+   "years": 75.1
+  },
+  {
+   "country": "Micronesia (country)",
+   "continent": "Oceania",
+   "years": 67.2
+  },
+  {
+   "country": "Moldova",
+   "continent": "Europe",
+   "years": 71.2
+  },
+  {
+   "country": "Monaco",
+   "continent": "Europe",
+   "years": 86.4
+  },
+  {
+   "country": "Mongolia",
+   "continent": "Asia",
+   "years": 71.7
+  },
+  {
+   "country": "Montenegro",
+   "continent": "Europe",
+   "years": 77.1
+  },
+  {
+   "country": "Montserrat",
+   "continent": "North America",
+   "years": 76.2
+  },
+  {
+   "country": "Morocco",
+   "continent": "Africa",
+   "years": 75.3
+  },
+  {
+   "country": "Mozambique",
+   "continent": "Africa",
+   "years": 63.6
+  },
+  {
+   "country": "Myanmar",
+   "continent": "Asia",
+   "years": 66.9
+  },
+  {
+   "country": "Namibia",
+   "continent": "Africa",
+   "years": 67.4
+  },
+  {
+   "country": "Nauru",
+   "continent": "Oceania",
+   "years": 62.1
+  },
+  {
+   "country": "Nepal",
+   "continent": "Asia",
+   "years": 70.4
+  },
+  {
+   "country": "Netherlands",
+   "continent": "Europe",
+   "years": 82.2
+  },
+  {
+   "country": "New Caledonia",
+   "continent": "Oceania",
+   "years": 78.8
+  },
+  {
+   "country": "New Zealand",
+   "continent": "Oceania",
+   "years": 82.1
+  },
+  {
+   "country": "Nicaragua",
+   "continent": "North America",
+   "years": 74.9
+  },
+  {
+   "country": "Niger",
+   "continent": "Africa",
+   "years": 61.2
+  },
+  {
+   "country": "Nigeria",
+   "continent": "Africa",
+   "years": 54.5
+  },
+  {
+   "country": "Niue",
+   "continent": "Oceania",
+   "years": 70
+  },
+  {
+   "country": "North Korea",
+   "continent": "Asia",
+   "years": 73.6
+  },
+  {
+   "country": "North Macedonia",
+   "continent": "Europe",
+   "years": 77.4
+  },
+  {
+   "country": "Northern Mariana Islands",
+   "continent": "Oceania",
+   "years": 78.8
+  },
+  {
+   "country": "Norway",
+   "continent": "Europe",
+   "years": 83.3
+  },
+  {
+   "country": "Oman",
+   "continent": "Asia",
+   "years": 80
+  },
+  {
+   "country": "Pakistan",
+   "continent": "Asia",
+   "years": 67.6
+  },
+  {
+   "country": "Palau",
+   "continent": "Oceania",
+   "years": 69.3
+  },
+  {
+   "country": "Palestine",
+   "continent": "Asia",
+   "years": 65.2
+  },
+  {
+   "country": "Panama",
+   "continent": "North America",
+   "years": 79.6
+  },
+  {
+   "country": "Papua New Guinea",
+   "continent": "Oceania",
+   "years": 66.1
+  },
+  {
+   "country": "Paraguay",
+   "continent": "South America",
+   "years": 73.8
+  },
+  {
+   "country": "Peru",
+   "continent": "South America",
+   "years": 77.7
+  },
+  {
+   "country": "Philippines",
+   "continent": "Asia",
+   "years": 69.8
+  },
+  {
+   "country": "Poland",
+   "continent": "Europe",
+   "years": 78.6
+  },
+  {
+   "country": "Portugal",
+   "continent": "Europe",
+   "years": 82.4
+  },
+  {
+   "country": "Puerto Rico",
+   "continent": "North America",
+   "years": 81.7
+  },
+  {
+   "country": "Qatar",
+   "continent": "Asia",
+   "years": 82.4
+  },
+  {
+   "country": "Reunion",
+   "continent": "Africa",
+   "years": 83.5
+  },
+  {
+   "country": "Romania",
+   "continent": "Europe",
+   "years": 75.9
+  },
+  {
+   "country": "Russia",
+   "continent": "Europe",
+   "years": 73.2
+  },
+  {
+   "country": "Rwanda",
+   "continent": "Africa",
+   "years": 67.8
+  },
+  {
+   "country": "Saint Barthelemy",
+   "continent": "North America",
+   "years": 84.3
+  },
+  {
+   "country": "Saint Helena",
+   "continent": "Africa",
+   "years": 76.8
+  },
+  {
+   "country": "Saint Kitts and Nevis",
+   "continent": "North America",
+   "years": 72.1
+  },
+  {
+   "country": "Saint Lucia",
+   "continent": "North America",
+   "years": 72.7
+  },
+  {
+   "country": "Saint Martin (French part)",
+   "continent": "North America",
+   "years": 80.2
+  },
+  {
+   "country": "Saint Pierre and Miquelon",
+   "continent": "North America",
+   "years": 76.8
+  },
+  {
+   "country": "Saint Vincent and the Grenadines",
+   "continent": "North America",
+   "years": 71.2
+  },
+  {
+   "country": "Samoa",
+   "continent": "Oceania",
+   "years": 71.7
+  },
+  {
+   "country": "San Marino",
+   "continent": "Europe",
+   "years": 85.7
+  },
+  {
+   "country": "Sao Tome and Principe",
+   "continent": "Africa",
+   "years": 69.7
+  },
+  {
+   "country": "Saudi Arabia",
+   "continent": "Asia",
+   "years": 78.7
+  },
+  {
+   "country": "Senegal",
+   "continent": "Africa",
+   "years": 68.7
+  },
+  {
+   "country": "Serbia",
+   "continent": "Europe",
+   "years": 76.8
+  },
+  {
+   "country": "Seychelles",
+   "continent": "Africa",
+   "years": 72.9
+  },
+  {
+   "country": "Sierra Leone",
+   "continent": "Africa",
+   "years": 61.8
+  },
+  {
+   "country": "Singapore",
+   "continent": "Asia",
+   "years": 83.7
+  },
+  {
+   "country": "Sint Maarten (Dutch part)",
+   "continent": "North America",
+   "years": 76.4
+  },
+  {
+   "country": "Slovakia",
+   "continent": "Europe",
+   "years": 78.3
+  },
+  {
+   "country": "Slovenia",
+   "continent": "Europe",
+   "years": 81.6
+  },
+  {
+   "country": "Solomon Islands",
+   "continent": "Oceania",
+   "years": 70.5
+  },
+  {
+   "country": "Somalia",
+   "continent": "Africa",
+   "years": 58.8
+  },
+  {
+   "country": "South Africa",
+   "continent": "Africa",
+   "years": 66.1
+  },
+  {
+   "country": "South Korea",
+   "continent": "Asia",
+   "years": 84.3
+  },
+  {
+   "country": "South Sudan",
+   "continent": "Africa",
+   "years": 57.6
+  },
+  {
+   "country": "Spain",
+   "continent": "Europe",
+   "years": 83.7
+  },
+  {
+   "country": "Sri Lanka",
+   "continent": "Asia",
+   "years": 77.5
+  },
+  {
+   "country": "Sudan",
+   "continent": "Africa",
+   "years": 66.3
+  },
+  {
+   "country": "Suriname",
+   "continent": "South America",
+   "years": 73.6
+  },
+  {
+   "country": "Sweden",
+   "continent": "Europe",
+   "years": 83.3
+  },
+  {
+   "country": "Switzerland",
+   "continent": "Europe",
+   "years": 84
+  },
+  {
+   "country": "Syria",
+   "continent": "Asia",
+   "years": 72.1
+  },
+  {
+   "country": "Taiwan",
+   "continent": "Asia",
+   "years": 80.6
+  },
+  {
+   "country": "Tajikistan",
+   "continent": "Asia",
+   "years": 71.8
+  },
+  {
+   "country": "Tanzania",
+   "continent": "Africa",
+   "years": 67
+  },
+  {
+   "country": "Thailand",
+   "continent": "Asia",
+   "years": 76.4
+  },
+  {
+   "country": "Togo",
+   "continent": "Africa",
+   "years": 62.7
+  },
+  {
+   "country": "Tokelau",
+   "continent": "Oceania",
+   "years": 77.1
+  },
+  {
+   "country": "Tonga",
+   "continent": "Oceania",
+   "years": 72.9
+  },
+  {
+   "country": "Trinidad and Tobago",
+   "continent": "North America",
+   "years": 73.5
+  },
+  {
+   "country": "Tunisia",
+   "continent": "Africa",
+   "years": 76.5
+  },
+  {
+   "country": "Turkey",
+   "continent": "Asia",
+   "years": 77.2
+  },
+  {
+   "country": "Turkmenistan",
+   "continent": "Asia",
+   "years": 70.1
+  },
+  {
+   "country": "Turks and Caicos Islands",
+   "continent": "North America",
+   "years": 78
+  },
+  {
+   "country": "Tuvalu",
+   "continent": "Oceania",
+   "years": 67.1
+  },
+  {
+   "country": "Uganda",
+   "continent": "Africa",
+   "years": 68.3
+  },
+  {
+   "country": "Ukraine",
+   "continent": "Europe",
+   "years": 73.4
+  },
+  {
+   "country": "United Arab Emirates",
+   "continent": "Asia",
+   "years": 82.9
+  },
+  {
+   "country": "United Kingdom",
+   "continent": "Europe",
+   "years": 81.3
+  },
+  {
+   "country": "United States",
+   "continent": "North America",
+   "years": 79.3
+  },
+  {
+   "country": "United States Virgin Islands",
+   "continent": "North America",
+   "years": 75.5
+  },
+  {
+   "country": "Uruguay",
+   "continent": "South America",
+   "years": 78.1
+  },
+  {
+   "country": "Uzbekistan",
+   "continent": "Asia",
+   "years": 72.4
+  },
+  {
+   "country": "Vanuatu",
+   "continent": "Oceania",
+   "years": 71.5
+  },
+  {
+   "country": "Vatican",
+   "continent": "Europe",
+   "years": 83
+  },
+  {
+   "country": "Venezuela",
+   "continent": "South America",
+   "years": 72.5
+  },
+  {
+   "country": "Vietnam",
+   "continent": "Asia",
+   "years": 74.6
+  },
+  {
+   "country": "Wallis and Futuna",
+   "continent": "Oceania",
+   "years": 78.6
+  },
+  {
+   "country": "Western Sahara",
+   "continent": "Africa",
+   "years": 71.4
+  },
+  {
+   "country": "Yemen",
+   "continent": "Asia",
+   "years": 69.3
+  },
+  {
+   "country": "Zambia",
+   "continent": "Africa",
+   "years": 66.3
+  },
+  {
+   "country": "Zimbabwe",
+   "continent": "Africa",
+   "years": 62.8
+  }
+ ]
+}

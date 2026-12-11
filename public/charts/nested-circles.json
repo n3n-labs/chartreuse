@@ -1,0 +1,83 @@
+{
+  "id": "nested-circles",
+  "name": "Nested circles",
+  "family": "scale",
+  "tier": "free",
+  "summary": "Use nested circles to compare sizes that differ hugely: draw each as a circle standing on the same floor, small inside big, so the eye reads the steps down.",
+  "title": "Gathered into a ball, all of Earth's water is 1,383 km wide, and all its rivers just 16 km",
+  "subtitle": "Volume of water in each of Earth's stores, km³, drawn as balls of water",
+  "howToRead": "Each circle is a store of water gathered into one ball, all standing on the same floor; the smallest three are magnified ten times on the right.",
+  "useWhen": [
+    "3 to 8 sizes that span a few orders of magnitude",
+    "each smaller thing is part of, or compared with, the bigger one",
+    "a single striking 'all of it vs this bit' picture"
+  ],
+  "avoidWhen": [
+    "the sizes are close (use bars)",
+    "readers must read exact values from the picture",
+    "the parts do not relate to the whole"
+  ],
+  "fields": [
+    {
+      "name": "level",
+      "type": "category",
+      "description": "the store of water"
+    },
+    {
+      "name": "km3",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "volume, cubic kilometres; sets the ball's size",
+      "unit": "km³",
+      "format": "count"
+    },
+    {
+      "name": "note",
+      "type": "text",
+      "description": "how a total was made, where it is a sum"
+    }
+  ],
+  "interactions": [
+    "hover or tap a circle to read its volume and ball width"
+  ],
+  "motion": "The balls grow up from the floor one after another, biggest first, then the magnifier focuses on the three smallest.",
+  "motionDir": "up",
+  "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "just 16 km",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "nested circles",
+    "proportional",
+    "size",
+    "water",
+    "earth",
+    "climate",
+    "nature",
+    "scale"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Where is Earth's water?",
+    "publisher": "USGS Water Science School (after Shiklomanov, in Gleick 1993)",
+    "url": "https://www.usgs.gov/water-science-school/science/where-earths-water",
+    "license": "US Government work, public domain",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Circles are drawn as balls: diameter grows with the cube root of volume, as in the USGS's own picture. The two totals are sums of the USGS table's stores.",
+  "reference": {
+    "title": "How much water is there on Earth?",
+    "author": "USGS Water Science School",
+    "url": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth"
+  }
+}

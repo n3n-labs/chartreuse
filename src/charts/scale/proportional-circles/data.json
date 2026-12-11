@@ -1,0 +1,52 @@
+[
+ {
+  "body": "Mercury",
+  "km": 4879,
+  "mass": 0.33
+ },
+ {
+  "body": "Venus",
+  "km": 12104,
+  "mass": 4.87
+ },
+ {
+  "body": "Earth",
+  "km": 12756,
+  "mass": 5.97
+ },
+ {
+  "body": "Moon",
+  "km": 3475,
+  "mass": 0.073
+ },
+ {
+  "body": "Mars",
+  "km": 6792,
+  "mass": 0.642
+ },
+ {
+  "body": "Jupiter",
+  "km": 142984,
+  "mass": 1898
+ },
+ {
+  "body": "Saturn",
+  "km": 120536,
+  "mass": 568
+ },
+ {
+  "body": "Uranus",
+  "km": 51118,
+  "mass": 86.8
+ },
+ {
+  "body": "Neptune",
+  "km": 49528,
+  "mass": 102
+ },
+ {
+  "body": "Pluto",
+  "km": 2376,
+  "mass": 0.013
+ }
+]

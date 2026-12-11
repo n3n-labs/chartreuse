@@ -1,0 +1,88 @@
+{
+ "world": {
+  "year": 2025,
+  "users": 6046552600
+ },
+ "countries": [
+  {
+   "country": "China",
+   "users": 1288431900,
+   "year": 2025
+  },
+  {
+   "country": "India",
+   "users": 1024705860,
+   "year": 2025
+  },
+  {
+   "country": "United States",
+   "users": 321962530,
+   "year": 2024
+  },
+  {
+   "country": "Indonesia",
+   "users": 206324660,
+   "year": 2024
+  },
+  {
+   "country": "Brazil",
+   "users": 179061360,
+   "year": 2024
+  },
+  {
+   "country": "Pakistan",
+   "users": 143859120,
+   "year": 2024
+  },
+  {
+   "country": "Russia",
+   "users": 135573800,
+   "year": 2024
+  },
+  {
+   "country": "Mexico",
+   "users": 108774730,
+   "year": 2024
+  },
+  {
+   "country": "Japan",
+   "users": 106050430,
+   "year": 2024
+  },
+  {
+   "country": "Nigeria",
+   "users": 95890470,
+   "year": 2024
+  },
+  {
+   "country": "Bangladesh",
+   "users": 92719980,
+   "year": 2024
+  },
+  {
+   "country": "Egypt",
+   "users": 86993944,
+   "year": 2024
+  },
+  {
+   "country": "Vietnam",
+   "users": 84981144,
+   "year": 2024
+  },
+  {
+   "country": "Iran",
+   "users": 78144270,
+   "year": 2024
+  },
+  {
+   "country": "Germany",
+   "users": 78088010,
+   "year": 2024
+  },
+  {
+   "country": "Philippines",
+   "users": 77919940,
+   "year": 2024
+  }
+ ]
+}

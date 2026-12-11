@@ -1,0 +1,133 @@
+{
+ "last": "2026-11-18T11:15:24Z",
+ "episodes": [
+  {
+   "type": "ingest",
+   "start": "2026-11-18T09:06:01Z",
+   "end": "2026-11-18T09:17:52Z",
+   "seasons": 7,
+   "peak": 5.8,
+   "ongoing": false
+  },
+  {
+   "type": "transform",
+   "start": "2026-11-18T09:16:11Z",
+   "end": "2026-11-18T09:22:58Z",
+   "seasons": 6,
+   "peak": 1.1,
+   "ongoing": false
+  },
+  {
+   "type": "export",
+   "start": "2026-11-18T09:25:02Z",
+   "end": "2026-11-18T09:45:17Z",
+   "seasons": 19,
+   "peak": 6.4,
+   "ongoing": false
+  },
+  {
+   "type": "ingest",
+   "start": "2026-11-18T09:28:02Z",
+   "end": "2026-11-18T09:37:06Z",
+   "seasons": 34,
+   "peak": 4.5,
+   "ongoing": false
+  },
+  {
+   "type": "transform",
+   "start": "2026-11-18T09:34:45Z",
+   "end": "2026-11-18T09:42:08Z",
+   "seasons": 7,
+   "peak": 2.5,
+   "ongoing": false
+  },
+  {
+   "type": "ingest",
+   "start": "2026-11-18T09:37:11Z",
+   "end": "2026-11-18T10:00:33Z",
+   "seasons": 17,
+   "peak": 6.4,
+   "ongoing": false
+  },
+  {
+   "type": "ingest",
+   "start": "2026-11-18T09:42:29Z",
+   "end": "2026-11-18T09:49:36Z",
+   "seasons": 20,
+   "peak": 2.7,
+   "ongoing": false
+  },
+  {
+   "type": "transform",
+   "start": "2026-11-18T09:50:50Z",
+   "end": "2026-11-18T09:55:17Z",
+   "seasons": 39,
+   "peak": 3.0,
+   "ongoing": false
+  },
+  {
+   "type": "export",
+   "start": "2026-11-18T09:59:27Z",
+   "end": "2026-11-18T10:18:13Z",
+   "seasons": 16,
+   "peak": 1.9,
+   "ongoing": false
+  },
+  {
+   "type": "ingest",
+   "start": "2026-11-18T10:09:31Z",
+   "end": "2026-11-18T10:20:34Z",
+   "seasons": 6,
+   "peak": 7.4,
+   "ongoing": false
+  },
+  {
+   "type": "ingest",
+   "start": "2026-11-18T10:20:51Z",
+   "end": "2026-11-18T10:32:35Z",
+   "seasons": 1,
+   "peak": 7.1,
+   "ongoing": false
+  },
+  {
+   "type": "export",
+   "start": "2026-11-18T10:28:10Z",
+   "end": "2026-11-18T10:47:01Z",
+   "seasons": 13,
+   "peak": 3.6,
+   "ongoing": false
+  },
+  {
+   "type": "ingest",
+   "start": "2026-11-18T10:35:05Z",
+   "end": "2026-11-18T10:51:17Z",
+   "seasons": 29,
+   "peak": 1.8,
+   "ongoing": false
+  },
+  {
+   "type": "transform",
+   "start": "2026-11-18T10:42:17Z",
+   "end": "2026-11-18T10:52:38Z",
+   "seasons": 3,
+   "peak": 1.2,
+   "ongoing": false
+  },
+  {
+   "type": "export",
+   "start": "2026-11-18T10:52:10Z",
+   "end": "2026-11-18T11:15:02Z",
+   "seasons": 18,
+   "peak": 4.3,
+   "ongoing": false
+  },
+  {
+   "type": "ingest",
+   "start": "2026-11-18T11:02:12Z",
+   "end": "2026-11-18T11:15:24Z",
+   "seasons": 10,
+   "peak": 7.8,
+   "ongoing": true
+  }
+ ]
+}

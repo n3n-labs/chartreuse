@@ -1,0 +1,26 @@
+{
+  "id": "line-crosshair",
+  "name": "Line with crosshair",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a line chart with a crosshair when readers need to read every series at the same moment, not just see the shapes.",
+  "title": "There are now more mobile phone subscriptions than people",
+  "subtitle": "Mobile phone subscriptions per 100 people, 1990 to 2023",
+  "howToRead": "Each line is one country or the world; move along the chart to read every line at that year.",
+  "useWhen": ["2 to 6 series share one unit and one time axis", "readers will compare exact values at a given year", "the crossing points matter"],
+  "avoidWhen": ["more than about 6 series (use small multiples or one line in focus)", "only the overall trend matters (a plain line is enough)", "the series are in different units"],
+  "fields": [
+    { "name": "years", "type": "year", "description": "the shared time axis" },
+    { "name": "series[].name", "type": "category", "description": "the country or region" },
+    { "name": "series[].values", "type": "number", "description": "subscriptions per 100 people, one per year (null where missing)", "unit": "per 100 people", "format": "decimal" }
+  ],
+  "hints": { "refLine": 100, "refLabel": "one per person", "refUnit": "per 100 people" },
+  "interactions": ["move or drag across the chart to move the crosshair and read every series", "hover a line to read its first and last values"],
+  "motion": "Lines draw on from 1990 one after another, then their names fade in at the right.", "motionDir": "chord-a",
+  "sound": "A soft pop on a line. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "more mobile phone subscriptions", "in": "title", "ink": 0}],
+  "tags": ["line", "crosshair", "tooltip", "multi-series", "technology", "phones"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
+  "source": { "title": "Mobile phone subscriptions per 100 people", "publisher": "Our World in Data (International Telecommunication Union via World Bank)", "url": "https://ourworldindata.org/grapher/mobile-cellular-subscriptions-per-100-people", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Subscriptions, not people: one person can hold several SIM cards, so values pass 100. The source has no world figure for 2000 to 2004; a dashed line bridges the gap."
+}

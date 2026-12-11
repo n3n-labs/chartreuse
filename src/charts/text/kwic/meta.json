@@ -1,0 +1,29 @@
+{
+  "id": "kwic",
+  "name": "Key word in context",
+  "family": "text",
+  "tier": "free",
+  "summary": "Use a key-word-in-context view (a concordance) to line up every use of a word with the words around it, so patterns in how it is used jump out.",
+  "title": "Frankenstein calls its creation a fiend as often as a monster",
+  "subtitle": "Every use of five words for Victor's creation in Mary Shelley's Frankenstein (first published 1818)",
+  "howToRead": "The strip shows where each word falls in the book, first page to last; below, every use of the chosen word is lined up in the middle with the words before and after it.",
+  "useWhen": ["you want to see how a word is used, not only how often", "comparing a few related words in one text", "close reading needs the evidence beside the count"],
+  "avoidWhen": ["the word appears thousands of times (sample it or use collocation counts)", "only frequency matters (use bars)", "the reader cannot see the text (provide counts and a summary instead)"],
+  "fields": [
+    { "name": "words", "type": "category", "description": "the key words, in ink order" },
+    { "name": "hits.<word>[].at", "type": "category", "description": "the letter or chapter it appears in" },
+    { "name": "hits.<word>[].pos", "type": "number", "description": "how far through the book, 0 to 1", "unit": "of the book", "format": "decimal", "fixed": true },
+    { "name": "hits.<word>[].left", "type": "text", "description": "the words before" },
+    { "name": "hits.<word>[].word", "type": "text", "description": "the word as written" },
+    { "name": "hits.<word>[].right", "type": "text", "description": "the words after" }
+  ],
+  "interactive": ["filter", "sort"],
+  "interactions": ["click a word's row in the strip to list its uses", "the menu above the lines sorts them by book order, by the word before or by the word after", "hover a line or a tick to read it in context"],
+  "motion": "The ticks rise along the strip in reading order, as if the book were being read; lines fade in when the word changes.", "motionDir": "none",
+  "sound": "A chime when you pick a word; a pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "as often as", "in": "title"}],
+  "tags": ["concordance", "KWIC", "text", "close reading", "literature", "Frankenstein", "words", "corpus"],
+  "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
+  "source": { "title": "Frankenstein; or, The Modern Prometheus by Mary Wollstonecraft Shelley (eBook #84)", "publisher": "Project Gutenberg", "url": "https://www.gutenberg.org/ebooks/84", "license": "Public domain", "retrieved": "2026-12-01" },
+  "note": "Counts include plurals (fiends, monsters) and every sense of the word: some uses of \"creature\" and \"wretch\" are about other people, Victor included."
+}

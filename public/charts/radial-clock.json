@@ -1,0 +1,94 @@
+{
+  "id": "radial-clock",
+  "name": "24-hour clock",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a 24-hour clock to show activity around the hours of a day, so the rhythm of night and day reads like a clock face.",
+  "title": "English Wikipedia is busiest at 19:00 UTC and quietest at 07:00",
+  "subtitle": "Average English Wikipedia page views per hour by people (not bots), UTC, 7 October to 3 November 2024",
+  "howToRead": "Each wedge is one hour of the day, midnight UTC at the top; longer wedges mean more page views, and the orange line is weekends.",
+  "useWhen": [
+    "activity across the 24 hours of a day (or 7 days of a week)",
+    "midnight should join up with the hour before it",
+    "the rhythm matters more than exact values"
+  ],
+  "avoidWhen": [
+    "readers need exact comparisons between hours (use bars)",
+    "the data has no daily cycle",
+    "many series to compare (it draws the first two number keys)",
+    "more than about 36 periods (wedges get thin)"
+  ],
+  "fields": [
+    {
+      "name": "hour",
+      "type": "number",
+      "description": "the period's place in the cycle; rows run round the clock in order, one wedge each. 24 rows numbered 0 to 23 read as hours (UTC in the example, hints.zone); other cycles are labelled from hints.periods or this value",
+      "unit": "hour (UTC)",
+      "format": "count",
+      "fixed": true
+    },
+    {
+      "name": "weekday",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "the first number key: the bars (average page views in that hour on Monday to Friday in the example); its name from hints.names, else the key",
+      "unit": "page views",
+      "format": "count"
+    },
+    {
+      "name": "weekend",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "optional second number key: the line (average page views on Saturday and Sunday in the example)",
+      "unit": "page views",
+      "format": "count"
+    }
+  ],
+  "hints": {
+    "names": {
+      "weekday": "weekdays",
+      "weekend": "weekends"
+    },
+    "on": "on",
+    "zone": "UTC"
+  },
+  "interactions": [
+    "hover or tap a wedge to read that hour's weekday and weekend views",
+    "Play sweeps a clock hand round the day"
+  ],
+  "motion": "Wedges grow out from the centre hour by hour, then the weekend line traces round the clock.",
+  "motionDir": "up",
+  "sound": "A pop pitched by time of day on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "19:00 UTC",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "radial",
+    "clock",
+    "24 hours",
+    "daily rhythm",
+    "internet",
+    "Wikipedia"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "2 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Wikimedia Pageviews API, aggregate hourly views of en.wikipedia (agent: user)",
+    "publisher": "Wikimedia Foundation",
+    "url": "https://wikimedia.org/api/rest_v1/#/Pageviews%20data",
+    "license": "CC0 1.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Four weeks of hourly views averaged by hour. Times are UTC, so the evening peak is afternoon in the Americas and late evening in Europe."
+}

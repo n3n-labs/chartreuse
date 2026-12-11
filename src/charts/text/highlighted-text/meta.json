@@ -1,0 +1,28 @@
+{
+  "id": "highlighted-text",
+  "name": "Highlighted text",
+  "family": "text",
+  "tier": "free",
+  "summary": "Use highlighted text to show a passage in full with words or phrases marked by category, so readers see both the pattern and the words themselves.",
+  "title": "Lincoln's Gettysburg Address says \"we\" ten times and \"here\" eight",
+  "subtitle": "The Bliss copy of the Gettysburg Address (1863), 272 words, five groups of words highlighted",
+  "howToRead": "Each highlighted word belongs to one group, shown in the bars above; click a group or play to see it alone.",
+  "useWhen": ["the passage is short enough to read whole (up to about 500 words)", "the categories are a lens on the text, such as themes, speakers or parts of speech", "readers should check the evidence in context"],
+  "avoidWhen": ["the text is long (use counts or a sentiment strip)", "categories overlap heavily", "more than six categories"],
+  "fields": [
+    { "name": "text", "type": "text", "description": "the passage" },
+    { "name": "categories[].name", "type": "category", "description": "a group, in ink order" },
+    { "name": "categories[].words", "type": "text", "description": "the words that belong to it" },
+    { "name": "categories[].note", "type": "text", "description": "what the group means" }
+  ],
+  "interactive": ["filter"],
+  "interactions": ["hover or tap a highlighted word to see its group alone and its count", "click a bar to pin one group"],
+  "motion": "The bars grow, then the highlighter passes over the text once in reading order.", "motionDir": "none",
+  "sound": "Paper unrolls as it draws left to right. A chime when a group is pinned; a pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "ten times", "in": "title"}],
+  "soundPicks": {"appear": "paper-roll"},
+  "tags": ["text", "highlight", "annotation", "speech", "rhetoric", "Lincoln", "history", "close reading"],
+  "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
+  "source": { "title": "Gettysburg Address (Bliss copy)", "publisher": "Wikisource", "url": "https://en.wikisource.org/wiki/Gettysburg_Address_(Bliss_copy)", "license": "Public domain", "retrieved": "2026-12-01" },
+  "note": "The five word groups are chosen for this example; every count is of the words as they appear. Hyphenated words count as two (battle-field)."
+}

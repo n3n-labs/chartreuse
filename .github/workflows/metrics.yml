@@ -1,0 +1,26 @@
+# Daily: npm downloads and the public repo's GitHub stars/traffic into PostHog (scripts/metrics-sync.mjs).
+# Secrets (Settings > Secrets and variables > Actions); any that is missing is skipped with a log line:
+#   POSTHOG_KEY       PostHog project API key (phc_...)
+#   METRICS_GH_TOKEN  fine-grained token on n3n-labs/chartreuse (Administration: read, for traffic)
+# Variables (optional): POSTHOG_HOST (default https://us.i.posthog.com)
+name: metrics
+on:
+  schedule:
+    - cron: "17 6 * * *"   # 06:17 UTC every day
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - run: node scripts/metrics-sync.mjs
+        env:
+          POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+          GITHUB_TOKEN: ${{ secrets.METRICS_GH_TOKEN }}

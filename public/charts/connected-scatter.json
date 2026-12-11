@@ -1,0 +1,92 @@
+{
+  "id": "connected-scatter",
+  "name": "Connected scatter",
+  "family": "relationships",
+  "tier": "free",
+  "summary": "Use a connected scatter to trace how two measures moved together over time, one point per year joined in order.",
+  "title": "CO2 has risen every year since 1959, and in 2024 the world ran 1.5°C above the late 1800s",
+  "subtitle": "Yearly mean CO2 at Mauna Loa (ppm) and global surface temperature anomaly vs 1861–1890 (°C), 1959–2025",
+  "howToRead": "Each dot is a year, joined in order from 1959 at bottom left to 2025 at top right; filled dots mark each decade.",
+  "useWhen": [
+    "two measures change over the same years and their joint path is the story",
+    "the path loops, stalls or turns back",
+    "10 to 80 time points"
+  ],
+  "avoidWhen": [
+    "readers are new to charts and need time on the x axis (use two lines)",
+    "the path crosses itself so often it tangles",
+    "only one measure changes over time"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the step; points are joined in this order"
+    },
+    {
+      "name": "ppm",
+      "type": "number",
+      "description": "annual mean CO2 at Mauna Loa, parts per million",
+      "unit": "ppm",
+      "format": "decimal"
+    },
+    {
+      "name": "anomaly",
+      "type": "number",
+      "description": "global mean near-surface temperature vs 1861–1890, °C",
+      "unit": "°C",
+      "format": "decimal"
+    }
+  ],
+  "hints": {
+    "yRef": 1.5,
+    "yRefLabel": "the Paris Agreement's limit",
+    "yRefUnit": "°C"
+  },
+  "interactions": [
+    "hover or tap a year to read both measures",
+    "Play walks the path year by year",
+    "Hear the warming plays the temperature series as notes"
+  ],
+  "motion": "The path draws itself year by year from 1959, so the climb happens in time, not all at once.",
+  "motionDir": "chord-a",
+  "sound": "A pop on hover, higher for later years; the button sonifies the warming. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "2024",
+      "text": "{label}: {value}",
+      "style": "ring"
+    },
+    {
+      "type": "underline",
+      "words": "1.5°C",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "connected scatter",
+    "path",
+    "two measures over time",
+    "climate",
+    "co2",
+    "temperature",
+    "global warming"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Mauna Loa CO2 annual mean data; global temperature anomaly (HadCRUT5)",
+    "publisher": "NOAA Global Monitoring Laboratory; Met Office Hadley Centre via Our World in Data",
+    "url": "https://gml.noaa.gov/ccgg/trends/data.html",
+    "license": "Public domain (NOAA); CC BY 4.0 (Our World in Data)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Temperature: https://ourworldindata.org/grapher/temperature-anomaly. A yearly anomaly above 1.5°C is not the same as breaching the Paris limit, which is a 20-year average."
+}

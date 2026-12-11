@@ -1,0 +1,278 @@
+[
+ {
+  "fips": "01",
+  "state": "Alabama",
+  "mig": 48000,
+  "per1000": 10.0
+ },
+ {
+  "fips": "04",
+  "state": "Arizona",
+  "mig": 480000,
+  "per1000": 75.1
+ },
+ {
+  "fips": "05",
+  "state": "Arkansas",
+  "mig": 10000,
+  "per1000": 3.4
+ },
+ {
+  "fips": "06",
+  "state": "California",
+  "mig": -1030000,
+  "per1000": -27.6
+ },
+ {
+  "fips": "08",
+  "state": "Colorado",
+  "mig": 375000,
+  "per1000": 74.6
+ },
+ {
+  "fips": "09",
+  "state": "Connecticut",
+  "mig": -165000,
+  "per1000": -46.2
+ },
+ {
+  "fips": "10",
+  "state": "Delaware",
+  "mig": 55000,
+  "per1000": 61.2
+ },
+ {
+  "fips": "13",
+  "state": "Georgia",
+  "mig": 330000,
+  "per1000": 34.1
+ },
+ {
+  "fips": "16",
+  "state": "Idaho",
+  "mig": 140000,
+  "per1000": 89.3
+ },
+ {
+  "fips": "17",
+  "state": "Illinois",
+  "mig": -830000,
+  "per1000": -64.7
+ },
+ {
+  "fips": "18",
+  "state": "Indiana",
+  "mig": -30000,
+  "per1000": -4.6
+ },
+ {
+  "fips": "19",
+  "state": "Iowa",
+  "mig": -30000,
+  "per1000": -9.8
+ },
+ {
+  "fips": "20",
+  "state": "Kansas",
+  "mig": -75000,
+  "per1000": -26.3
+ },
+ {
+  "fips": "21",
+  "state": "Kentucky",
+  "mig": 15000,
+  "per1000": 3.5
+ },
+ {
+  "fips": "22",
+  "state": "Louisiana",
+  "mig": -60000,
+  "per1000": -13.2
+ },
+ {
+  "fips": "23",
+  "state": "Maine",
+  "mig": 15000,
+  "per1000": 11.3
+ },
+ {
+  "fips": "24",
+  "state": "Maryland",
+  "mig": -150000,
+  "per1000": -26.0
+ },
+ {
+  "fips": "25",
+  "state": "Massachusetts",
+  "mig": -200000,
+  "per1000": -30.5
+ },
+ {
+  "fips": "26",
+  "state": "Michigan",
+  "mig": -245000,
+  "per1000": -24.8
+ },
+ {
+  "fips": "27",
+  "state": "Minnesota",
+  "mig": -30000,
+  "per1000": -5.7
+ },
+ {
+  "fips": "28",
+  "state": "Mississippi",
+  "mig": -55000,
+  "per1000": -18.5
+ },
+ {
+  "fips": "29",
+  "state": "Missouri",
+  "mig": 10000,
+  "per1000": 1.7
+ },
+ {
+  "fips": "30",
+  "state": "Montana",
+  "mig": 50000,
+  "per1000": 50.6
+ },
+ {
+  "fips": "31",
+  "state": "Nebraska",
+  "mig": -20000,
+  "per1000": -11.0
+ },
+ {
+  "fips": "32",
+  "state": "Nevada",
+  "mig": 240000,
+  "per1000": 88.9
+ },
+ {
+  "fips": "33",
+  "state": "New Hampshire",
+  "mig": 20000,
+  "per1000": 15.2
+ },
+ {
+  "fips": "34",
+  "state": "New Jersey",
+  "mig": -460000,
+  "per1000": -52.3
+ },
+ {
+  "fips": "35",
+  "state": "New Mexico",
+  "mig": -90000,
+  "per1000": -43.7
+ },
+ {
+  "fips": "36",
+  "state": "New York",
+  "mig": -1400000,
+  "per1000": -72.2
+ },
+ {
+  "fips": "37",
+  "state": "North Carolina",
+  "mig": 560000,
+  "per1000": 58.7
+ },
+ {
+  "fips": "38",
+  "state": "North Dakota",
+  "mig": 40000,
+  "per1000": 59.4
+ },
+ {
+  "fips": "39",
+  "state": "Ohio",
+  "mig": -200000,
+  "per1000": -17.3
+ },
+ {
+  "fips": "40",
+  "state": "Oklahoma",
+  "mig": 40000,
+  "per1000": 10.7
+ },
+ {
+  "fips": "41",
+  "state": "Oregon",
+  "mig": 250000,
+  "per1000": 65.3
+ },
+ {
+  "fips": "42",
+  "state": "Pennsylvania",
+  "mig": -210000,
+  "per1000": -16.5
+ },
+ {
+  "fips": "44",
+  "state": "Rhode Island",
+  "mig": -30000,
+  "per1000": -28.5
+ },
+ {
+  "fips": "45",
+  "state": "South Carolina",
+  "mig": 410000,
+  "per1000": 88.6
+ },
+ {
+  "fips": "46",
+  "state": "South Dakota",
+  "mig": 20000,
+  "per1000": 24.6
+ },
+ {
+  "fips": "47",
+  "state": "Tennessee",
+  "mig": 320000,
+  "per1000": 50.4
+ },
+ {
+  "fips": "48",
+  "state": "Texas",
+  "mig": 1230000,
+  "per1000": 48.9
+ },
+ {
+  "fips": "49",
+  "state": "Utah",
+  "mig": 90000,
+  "per1000": 32.6
+ },
+ {
+  "fips": "50",
+  "state": "Vermont",
+  "mig": -10000,
+  "per1000": -16.0
+ },
+ {
+  "fips": "51",
+  "state": "Virginia",
+  "mig": -60000,
+  "per1000": -7.5
+ },
+ {
+  "fips": "53",
+  "state": "Washington",
+  "mig": 370000,
+  "per1000": 55.0
+ },
+ {
+  "fips": "54",
+  "state": "West Virginia",
+  "mig": -55000,
+  "per1000": -29.7
+ },
+ {
+  "fips": "55",
+  "state": "Wisconsin",
+  "mig": -40000,
+  "per1000": -7.0
+ }
+]

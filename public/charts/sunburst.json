@@ -1,0 +1,91 @@
+{
+  "id": "sunburst",
+  "name": "Sunburst",
+  "family": "hierarchy",
+  "tier": "free",
+  "summary": "Use a sunburst to show nested shares as rings: the inner ring is the groups, the outer ring their members; click to zoom into one group.",
+  "title": "Five countries hold more than half of the world's forests",
+  "subtitle": "Forest area by continent and country, 2025, square kilometres",
+  "howToRead": "The inner ring splits the world's forest by continent and the outer ring by country, each angle its share; tap a continent to zoom in.",
+  "useWhen": [
+    "two or three levels of a hierarchy of shares",
+    "the top level is the story and the next level is detail on demand",
+    "a compact, round overview that zooms"
+  ],
+  "avoidWhen": [
+    "precise comparison (angles and arcs are hard to compare; use an icicle or bars)",
+    "deep hierarchies (outer rings become slivers)",
+    "values can be negative"
+  ],
+  "fields": [
+    {
+      "name": "continent",
+      "type": "category",
+      "description": "the inner ring"
+    },
+    {
+      "name": "country",
+      "type": "place",
+      "description": "the outer ring, or a continent's smaller forests folded together"
+    },
+    {
+      "name": "km2",
+      "type": "number",
+      "description": "forest area, square kilometres",
+      "unit": "km²",
+      "format": "count"
+    },
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year measured"
+    }
+  ],
+  "hints": {
+    "rootName": "World",
+    "hubTitle": "World forests"
+  },
+  "interactive": [
+    "zoom"
+  ],
+  "interactions": [
+    "hover or tap an arc to read its forest area and shares",
+    "tap a continent to zoom; tap the centre to zoom out"
+  ],
+  "motion": "The rings sweep open clockwise, continents first; zooming spreads the chosen continent around the full circle.",
+  "motionDir": "chord-c",
+  "sound": "A whoosh on each zoom; a pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "Five countries",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "sunburst",
+    "radial",
+    "hierarchy",
+    "zoom",
+    "forests",
+    "trees",
+    "nature",
+    "climate",
+    "land"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Forest area (sq. km), AG.LND.FRST.K2; continents from Our World in Data",
+    "publisher": "World Bank World Development Indicators (FAO)",
+    "url": "https://data.worldbank.org/indicator/AG.LND.FRST.K2",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Russia is counted in Europe, as Our World in Data's continents do. Each continent shows its eight biggest forests; the rest are folded together."
+}

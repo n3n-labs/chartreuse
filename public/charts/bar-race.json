@@ -1,0 +1,89 @@
+{
+  "id": "bar-race",
+  "name": "Bar race",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a bar race to show a ranking re-forming year by year, when the drama of overtaking is the point.",
+  "title": "China passed the United States as the largest CO₂ emitter in 2006",
+  "subtitle": "Annual carbon dioxide emissions from fossil fuels and industry, top ten countries, million tonnes, 1950 to 2025",
+  "howToRead": "Each bar is one country's emissions that year; press Play to watch the top ten re-rank.",
+  "useWhen": [
+    "a ranking changes over many time steps",
+    "an audience will watch it play, like a video",
+    "the leader changing is the story"
+  ],
+  "avoidWhen": [
+    "readers need to compare trends precisely (use lines)",
+    "the ranking barely changes",
+    "it will be read as a still image only"
+  ],
+  "fields": [
+    {
+      "name": "years",
+      "type": "year",
+      "description": "the time steps"
+    },
+    {
+      "name": "countries[].name",
+      "type": "category",
+      "description": "every item that was ever in the top ten (2 or more; the top ten of each year are drawn)"
+    },
+    {
+      "name": "countries[].mt",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "CO₂ emissions, million tonnes, one per year (the value each bar shows)",
+      "unit": "million tonnes",
+      "format": "count"
+    }
+  ],
+  "hints": {
+    "ink": [
+      "China",
+      "United States",
+      "India",
+      "Russia",
+      "Japan",
+      "Germany"
+    ],
+    "lead": "emits the most"
+  },
+  "interactions": [
+    "Play races through the years; the slider jumps to any year",
+    "hover or tap a bar to read its emissions and rank"
+  ],
+  "motion": "Bars grow at first view; while playing they slide to their new rank and stretch to their new length each year.",
+  "motionDir": "chord-a",
+  "soundSet": "bold",
+  "sound": "A chime in the year the last leader passes the first one; a pop on hover; a settle at the last year. Quiet between years; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "largest",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "bar race",
+    "racing bars",
+    "ranking over time",
+    "climate",
+    "emissions",
+    "CO2"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Annual CO₂ emissions",
+    "publisher": "Our World in Data (Global Carbon Budget, Global Carbon Project)",
+    "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Territorial emissions; countries' borders as today, with earlier years reconstructed by the source."
+}

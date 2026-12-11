@@ -1,0 +1,78 @@
+[
+ {
+  "country": "Argentina",
+  "kg": 115.1
+ },
+ {
+  "country": "Australia",
+  "kg": 120.4
+ },
+ {
+  "country": "Brazil",
+  "kg": 89.8
+ },
+ {
+  "country": "Canada",
+  "kg": 89.6
+ },
+ {
+  "country": "China",
+  "kg": 70.7
+ },
+ {
+  "country": "France",
+  "kg": 83.8
+ },
+ {
+  "country": "Germany",
+  "kg": 70.5
+ },
+ {
+  "country": "India",
+  "kg": 8
+ },
+ {
+  "country": "Indonesia",
+  "kg": 18.5
+ },
+ {
+  "country": "Italy",
+  "kg": 74.4
+ },
+ {
+  "country": "Japan",
+  "kg": 60.8
+ },
+ {
+  "country": "Mexico",
+  "kg": 82.7
+ },
+ {
+  "country": "Russia",
+  "kg": 81.4
+ },
+ {
+  "country": "Saudi Arabia",
+  "kg": 69.7
+ },
+ {
+  "country": "South Africa",
+  "kg": 61.2
+ },
+ {
+  "country": "South Korea",
+  "kg": 86.3
+ },
+ {
+  "country": "Turkey",
+  "kg": 49.7
+ },
+ {
+  "country": "United Kingdom",
+  "kg": 85.3
+ },
+ {
+  "country": "United States",
+  "kg": 124.4
+ }
+]

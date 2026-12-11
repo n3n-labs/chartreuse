@@ -1,0 +1,85 @@
+{
+  "id": "horizon",
+  "name": "Horizon chart",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a horizon chart to fit many time series into little height: each area is cut into bands and folded, so darker means further from zero.",
+  "title": "The Arctic has warmed faster than any other part of the planet",
+  "subtitle": "Annual surface temperature anomaly by latitude band, °C versus the 1951 to 1980 average, 1880 to 2025",
+  "howToRead": "Each row is one band of latitude; orange is warmer than 1951 to 1980 and blue cooler, and every darker shade adds 0.75 °C.",
+  "useWhen": [
+    "many series (6 to 50) share one unit and one time axis",
+    "vertical space is scarce",
+    "where and when values run high matters more than exact numbers"
+  ],
+  "avoidWhen": [
+    "the audience has never seen one and there is no time to explain",
+    "exact values matter (use lines)",
+    "only two or three series"
+  ],
+  "fields": [
+    {
+      "name": "years",
+      "type": "year",
+      "description": "the shared time axis"
+    },
+    {
+      "name": "bands[].key",
+      "type": "category",
+      "description": "the latitude band, as named by NASA"
+    },
+    {
+      "name": "bands[].name",
+      "type": "category",
+      "description": "a plain name for the band"
+    },
+    {
+      "name": "bands[].values",
+      "type": "number",
+      "description": "temperature anomaly, °C, one per year",
+      "unit": "°C",
+      "format": "decimal"
+    }
+  ],
+  "interactions": [
+    "move across any row to read every band's anomaly in that year"
+  ],
+  "motion": "The bands wipe in from 1880 while the shades stack up darker, one fold at a time.",
+  "motionDir": "chord-a",
+  "sound": "A pop pitched by band when the year under the pointer changes. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "faster",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "horizon",
+    "dense time series",
+    "temperature",
+    "climate",
+    "Arctic",
+    "warming"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "8 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "GISS Surface Temperature Analysis (GISTEMP v4), zonal annual means",
+    "publisher": "NASA Goddard Institute for Space Studies",
+    "url": "https://data.giss.nasa.gov/gistemp/",
+    "license": "Public domain (NASA data)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Polar bands have few stations before the 1950s, so their early years are uncertain.",
+  "reference": {
+    "title": "Sizing the horizon: the effects of chart size and layering on the graphical perception of time series visualizations",
+    "author": "Jeffrey Heer, Nicholas Kong, Maneesh Agrawala",
+    "url": "https://idl.cs.washington.edu/papers/horizon/"
+  }
+}

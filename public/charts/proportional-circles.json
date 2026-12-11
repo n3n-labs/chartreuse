@@ -1,0 +1,79 @@
+{
+  "id": "proportional-circles",
+  "name": "Proportional circles",
+  "family": "scale",
+  "tier": "free",
+  "summary": "Use proportional circles to compare sizes as nested discs standing on one point, so each smaller value sits inside the larger.",
+  "title": "Jupiter is eleven times as wide as Earth",
+  "subtitle": "Equatorial diameter of the planets, the Moon and Pluto, km; discs drawn to scale",
+  "howToRead": "Each disc is a world at true relative size, all standing on the same ground point; the labels list them from largest down.",
+  "useWhen": [
+    "sizes spanning one or two orders of magnitude",
+    "a 'how many fit inside' comparison",
+    "3 to 12 items"
+  ],
+  "avoidWhen": [
+    "values span many orders of magnitude (use log bars)",
+    "readers must compare close values (use bars)",
+    "negative values"
+  ],
+  "fields": [
+    {
+      "name": "body",
+      "type": "category",
+      "description": "planet, moon or dwarf planet"
+    },
+    {
+      "name": "km",
+      "sign": "non-negative",
+      "type": "number",
+      "description": "equatorial diameter, km",
+      "unit": "km",
+      "format": "count"
+    },
+    {
+      "name": "mass",
+      "sign": "non-negative",
+      "type": "number",
+      "description": "mass, 10^24 kg",
+      "unit": "× 10²⁴ kg",
+      "format": "decimal"
+    }
+  ],
+  "interactions": [
+    "hover or tap a disc or a label to read the diameter and size against Earth"
+  ],
+  "motion": "Worlds inflate one by one from the shared ground point, smallest first.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "eleven times",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "proportional circles",
+    "nested circles",
+    "planets",
+    "space",
+    "solar system",
+    "size",
+    "scale"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Planetary Fact Sheet - Metric",
+    "publisher": "NASA Goddard Space Flight Center, NSSDCA",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+    "license": "Public domain (US federal government work)",
+    "retrieved": "2026-12-01"
+  }
+}

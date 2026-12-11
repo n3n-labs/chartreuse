@@ -1,0 +1,74 @@
+{
+  "id": "annotated-steps",
+  "name": "Annotated steps",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use annotated steps when the captions lead: each caption slides a highlight to the stretch of data it talks about.",
+  "title": "Solar panels cost a thousandth of what they did in 1975",
+  "subtitle": "Price of solar photovoltaic modules, US dollars per watt, adjusted for inflation (2024 dollars), log scale, 1975 to 2025",
+  "howToRead": "Step through the captions with Next; the shaded band and the bright stretch of line move to the years each caption describes.",
+  "useWhen": [
+    "a single long series has several chapters",
+    "the captions carry the argument and the chart is the evidence",
+    "a slide or a thread walks through the same chart several times"
+  ],
+  "avoidWhen": [
+    "readers want to explore any year themselves (use a hover line chart)",
+    "there is one point to make (use a callout)",
+    "the chapters need different charts (use scrollytelling)"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year"
+    },
+    {
+      "name": "cost",
+      "type": "number",
+      "sign": "positive",
+      "description": "module price, US dollars per watt, 2024 prices",
+      "unit": "USD per watt",
+      "format": "decimal"
+    }
+  ],
+  "interactions": [
+    "Previous and Next move through the captions",
+    "Play runs through them",
+    "hover or tap a point to read its year"
+  ],
+  "motion": "The band glides and stretches to the next chapter's years, the line lights up inside it, and the caption slides in from the right.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "a thousandth",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "annotation",
+    "captions",
+    "steps",
+    "highlight",
+    "learning curve",
+    "solar",
+    "energy",
+    "prices"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "1 label overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Solar photovoltaic module price",
+    "publisher": "Our World in Data (IRENA; Nemet, 2009; Farmer and Lafond, 2016)",
+    "url": "https://ourworldindata.org/grapher/solar-pv-prices",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  }
+}

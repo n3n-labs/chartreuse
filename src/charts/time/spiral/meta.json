@@ -1,0 +1,63 @@
+{
+  "id": "spiral",
+  "name": "Spiral timeline",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a spiral timeline to wind a long monthly series into one ring per year, so the same month lines up on a spoke and a yearly cycle shows as a pattern.",
+  "title": "Every year the air's carbon dioxide peaks in May and bottoms out in October",
+  "subtitle": "Monthly mean carbon dioxide at Mauna Loa, Hawaii, against its own 12-month running average, ppm, 1959 to 2026",
+  "howToRead": "The spiral winds out one ring per year from 1959 at the centre; each month is coloured by how far it sits above (orange) or below (blue) the average of the year around it.",
+  "useWhen": [
+    "a long series with a strong yearly (or daily, weekly) cycle",
+    "both the cycle and the long trend matter",
+    "a striking, poster-like view suits the audience"
+  ],
+  "avoidWhen": [
+    "readers must compare exact values (use a line or a cycle plot)",
+    "there is no cycle to line up",
+    "the series is short"
+  ],
+  "fields": [
+    {
+      "name": "start",
+      "type": "year",
+      "description": "the first year"
+    },
+    {
+      "name": "months",
+      "type": "number",
+      "description": "one list per year (one ring) of values per period, in order, ppm (twelve monthly means in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N; null where not yet measured); the chart computes each period's distance from its centred one-cycle average", "unit": "ppm", "format": "decimal"
+    }
+  ],
+  "hints": { "period": "month" },
+  "interactions": [
+    "hover or tap any cell to read that month's level and its distance from the running average",
+    "Play lights the spiral one year at a time"
+  ],
+  "motion": "The spiral fills in month by month from the centre outward, like a record being cut.", "motionDir": "chord-c",
+  "sound": "A pop pitched by month on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "peaks in May", "in": "title"}],
+  "tags": [
+    "spiral",
+    "radial",
+    "seasonal",
+    "cycle",
+    "climate",
+    "CO2",
+    "Keeling curve"
+  ],
+  "mobile": "desktop", "mobileNote": "5 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": {
+    "title": "Trends in atmospheric carbon dioxide, Mauna Loa monthly means",
+    "publisher": "NOAA Global Monitoring Laboratory and Scripps Institution of Oceanography",
+    "url": "https://gml.noaa.gov/ccgg/trends/data.html",
+    "license": "Public domain (NOAA data); cite NOAA GML and Scripps",
+    "retrieved": "2026-12-01"
+  },
+  "note": "NOAA interpolates the few missing months; from December 2022 to early July 2023 the readings come from Maunakea, 21 miles away, after the Mauna Loa eruption. The running average and the high and low months are computed in the chart from these values.",
+  "reference": {
+    "title": "Climate spiral",
+    "author": "Ed Hawkins",
+    "url": "https://www.climate-lab-book.ac.uk/spirals/"
+  }
+}

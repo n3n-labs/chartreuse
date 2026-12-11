@@ -1,0 +1,115 @@
+{
+  "id": "beeswarm",
+  "name": "Beeswarm",
+  "family": "spread",
+  "tier": "free",
+  "summary": "Use a beeswarm to show every item of a distribution as its own dot along one value axis, packed so none overlap.",
+  "title": "A person in Qatar emits about 800 times the CO₂ of one in DR Congo",
+  "subtitle": "CO₂ from fossil fuels and industry per person, tonnes, 2023; one dot per country, log scale",
+  "howToRead": "Each dot is a country placed at its emissions per person; dots stack up where many countries share a level.",
+  "useWhen": [
+    "30 to 300 items on one measure, where each item matters",
+    "you want the shape of the distribution and the names behind it",
+    "a colour can carry one grouping of up to six groups"
+  ],
+  "avoidWhen": [
+    "thousands of items (use a histogram or density)",
+    "exact comparison of two items (use bars)",
+    "the items have no identity worth hovering",
+    "more than six colour groups (the rest share one grey \"other\")"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year shown"
+    },
+    {
+      "name": "rows[].country",
+      "type": "place",
+      "description": "the country"
+    },
+    {
+      "name": "rows[].continent",
+      "type": "category",
+      "description": "its group, sets the colour: any labels; up to six get their own colour, the rest share one grey \"other\""
+    },
+    {
+      "name": "rows[].tonnes",
+      "type": "number",
+      "sign": "positive",
+      "description": "CO₂ emissions per person, tonnes",
+      "unit": "tonnes",
+      "format": "count"
+    }
+  ],
+  "hints": {
+    "groups": [
+      "Asia",
+      "Europe",
+      "Africa",
+      "North America",
+      "South America",
+      "Oceania"
+    ],
+    "item": "country",
+    "callouts": [
+      "Qatar",
+      "United States",
+      "China",
+      "India",
+      "Democratic Republic of Congo"
+    ],
+    "calloutsPhone": [
+      "Qatar",
+      "United States",
+      "India",
+      "Democratic Republic of Congo"
+    ],
+    "shortNames": {
+      "Democratic Republic of Congo": "DR Congo"
+    }
+  },
+  "interactions": [
+    "hover or tap a dot to read the country"
+  ],
+  "motion": "The swarm bursts out from the median line and settles into place, low emitters first.",
+  "motionDir": "scatter",
+  "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Qatar",
+      "text": "{label}: {value} a person"
+    },
+    {
+      "type": "underline",
+      "words": "800 times",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "distribution",
+    "swarm",
+    "dots",
+    "climate",
+    "emissions",
+    "carbon",
+    "countries"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Per capita CO₂ emissions",
+    "publisher": "Our World in Data (Global Carbon Budget)",
+    "url": "https://ourworldindata.org/grapher/co-emissions-per-capita",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Territorial emissions from fossil fuels and cement; land use and imported goods are not counted. Continents follow Our World in Data's grouping."
+}

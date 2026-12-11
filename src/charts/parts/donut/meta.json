@@ -1,0 +1,26 @@
+{
+  "id": "donut",
+  "name": "Donut with one highlight",
+  "family": "parts",
+  "tier": "free",
+  "summary": "Use a donut with one highlight when a whole has at most five parts and one of them is the story: pull it out, grey the rest.",
+  "title": "Chicken went from an eighth of the world's meat in 1961 to the biggest share today",
+  "subtitle": "World meat production by animal, tonnes, 1961 and 2024",
+  "howToRead": "The ring is all meat produced in a year; the pulled-out slice is poultry, and the buttons swap 1961 and 2024.",
+  "useWhen": ["two to five parts of one whole", "one part is the point and the rest are context", "a then-and-now swap tells the change"],
+  "avoidWhen": ["more than five parts (use bars)", "parts are close in size and must be ranked (use bars)", "you compare several wholes (use stacked bars)"],
+  "needs": "Each row needs two values, `then` and `now` (the year buttons swap the ring between them). For a single snapshot of shares, use stacked-100, waffle or sorted-bars instead of padding `then` with made-up numbers.",
+  "fields": [
+    { "name": "animal", "type": "category", "description": "the kind of meat" },
+    { "name": "then", "type": "number", "description": "production in 1961, tonnes", "unit": "tonnes", "format": "count" },
+    { "name": "now", "type": "number", "description": "production in 2024, tonnes", "unit": "tonnes", "format": "count" }
+  ],
+  "interactions": ["hover or tap a slice to read its tonnes, share and growth", "the year buttons swap the ring between 1961 and 2024", "Play steps between the two years"],
+  "motion": "The ring sweeps round, then the poultry slice slides out; switching years morphs the slices in place.", "motionDir": "chord-c",
+  "sound": "A chime on the year buttons. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "the biggest share", "in": "title"}],
+  "tags": ["donut", "pie", "highlight", "part to whole", "food", "meat", "chicken", "then and now"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
+  "source": { "title": "Global meat production by livestock type", "publisher": "Our World in Data (UN Food and Agriculture Organization)", "url": "https://ourworldindata.org/grapher/global-meat-production-by-livestock-type", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Other is game, horse and camel meat."
+}

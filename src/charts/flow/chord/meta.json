@@ -1,0 +1,27 @@
+{
+  "id": "chord",
+  "name": "Chord",
+  "family": "flow",
+  "tier": "free",
+  "summary": "Use a chord diagram to show flows between a handful of groups in both directions, around a circle.",
+  "title": "A third of Nobel laureates working in the US were born abroad",
+  "subtitle": "Nobel laureates in the sciences and economics, by country of birth and of affiliation when awarded, 1901–2026",
+  "howToRead": "Each ribbon leaves the group where laureates were born and points at the group where they worked when they won; loops back to the same group mean they stayed.",
+  "useWhen": ["flows go both ways between 3 to 8 groups", "who gains and who loses matters more than exact amounts", "each group is both a source and a destination"],
+  "avoidWhen": ["the flow has stages (use a Sankey)", "readers must compare small ribbons precisely (use a matrix)", "there are more than about 8 groups"],
+  "fields": [
+    { "name": "groups", "type": "category", "description": "the six country groups, in ink order" },
+    { "name": "matrix", "type": "number", "description": "matrix[i][j]: laureates born in group i and affiliated with group j when awarded", "unit": "laureates", "format": "count" },
+    { "name": "laureates", "type": "number", "description": "laureates counted", "unit": "laureates", "format": "count" },
+    { "name": "years", "type": "year", "description": "first and last award year in the data" }
+  ],
+  "hints": { "outWord": "born", "inWord": "worked" },
+  "interactions": ["hover or tap a ribbon to read a flow and its reverse", "hover an arc to light that group's flows"],
+  "motion": "The arcs grow into the ring, then the ribbons fade in group by group.", "motionDir": "scatter",
+  "sound": "A pop pitched by birth group on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "A third", "in": "title"}],
+  "tags": ["migration", "flows", "network", "circle", "Nobel prize", "science", "brain drain"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
+  "source": { "title": "Nobel Prize laureates (API v2.1)", "publisher": "Nobel Prize Outreach", "url": "https://api.nobelprize.org/2.1/laureates", "license": "CC0 1.0", "retrieved": "2026-12-01" },
+  "note": "Countries use today's borders. Laureates with no affiliation (most Peace and Literature prizes) are left out; each laureate counts once, at their first affiliated prize."
+}

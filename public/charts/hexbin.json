@@ -1,0 +1,91 @@
+{
+  "id": "hexbin",
+  "name": "Hexbin",
+  "family": "relationships",
+  "tier": "free",
+  "summary": "Use a hexbin when thousands of points pile on top of each other: count them into hexagons and show each count as size and depth of colour.",
+  "title": "A year of strong earthquakes draws the outline of the Pacific",
+  "subtitle": "Earthquakes of magnitude 4.5 or more, 1 December 2025 to 29 November 2026, counted in equal-area hexagons roughly 750 km across",
+  "howToRead": "Each hexagon counts the quakes inside it: bigger and darker means more; rings mark the five strongest of the year.",
+  "useWhen": [
+    "thousands of points overlap so a plain scatter turns into a blob",
+    "where things cluster matters more than any single point",
+    "points on a map or on two numeric axes"
+  ],
+  "avoidWhen": [
+    "fewer than a few hundred points (show them all)",
+    "single points matter, such as the one record-breaker (annotate it as here, or use dots)",
+    "the bins would cut across a meaningful border"
+  ],
+  "fields": [
+    {
+      "name": "quakes",
+      "type": "text",
+      "description": "one row per point: [longitude, latitude, value, time bin], the bin counted from `from` in hints.bin units (months in the example: 0 = Dec 2025); Play steps through the bins. Words from hints: noun/nouns, valueWord, valuePrefix, maxWord"
+    },
+    {
+      "name": "biggest",
+      "type": "text",
+      "description": "up to five points to ring and name, with place, value (mag), date and position (the five strongest quakes in the example)"
+    },
+    {
+      "name": "from",
+      "type": "date",
+      "description": "start of the window (YYYY-MM-DD); time bin 0 starts here"
+    },
+    {
+      "name": "to",
+      "type": "date",
+      "description": "end of the window (YYYY-MM-DD); the bins run to here"
+    }
+  ],
+  "hints": {
+    "bin": "month",
+    "noun": "quake",
+    "nouns": "quakes",
+    "valueWord": "magnitude",
+    "valuePrefix": "M",
+    "maxWord": "strongest",
+    "trim": " Earthquake"
+  },
+  "interactions": [
+    "hover or tap a hexagon to read its count and strongest quake",
+    "hover a ring to read that quake",
+    "Play builds up the year month by month"
+  ],
+  "motion": "Hexagons grow in a sweep from west to east; the five rings then close in on the strongest quakes.",
+  "motionDir": "chord-c",
+  "sound": "A pop on hover, higher for busier hexagons. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "outline of the Pacific",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "hexbin",
+    "binning",
+    "density",
+    "many points",
+    "earthquakes",
+    "map",
+    "ring of fire",
+    "geology"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "ANSS Comprehensive Earthquake Catalog (FDSN event web service)",
+    "publisher": "US Geological Survey Earthquake Hazards Program",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "license": "Public domain (US government work)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Coordinates rounded to 0.1°. Land outline: Natural Earth 1:110m via world-atlas (public domain). Hexagons are drawn on the Equal Earth projection, so they cover equal areas."
+}

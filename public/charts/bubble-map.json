@@ -1,0 +1,113 @@
+{
+  "id": "bubble-map",
+  "name": "Bubble map",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use a bubble map to show amounts at places, with each circle's area set by the amount, when totals matter more than territory.",
+  "title": "One Kamchatka quake released 85% of the energy of 2025's big earthquakes",
+  "subtitle": "Earthquakes of magnitude 6.5 or more, 2025; circle area is energy released",
+  "howToRead": "Each circle is one earthquake; its area is the energy it released, so a magnitude 8.8 dwarfs a 7.",
+  "useWhen": [
+    "totals or counts at points or places",
+    "a few places hold most of the amount",
+    "location and size both matter"
+  ],
+  "avoidWhen": [
+    "values are rates or shares (use a choropleth)",
+    "hundreds of points overlap (use a hexbin or density)",
+    "readers need exact values (use sorted bars)"
+  ],
+  "hints": {
+    "callouts": [
+      {
+        "match": "Kamchatka Peninsula",
+        "label": "Kamchatka"
+      },
+      {
+        "match": "Mandalay",
+        "label": "Myanmar"
+      }
+    ]
+  },
+  "fields": [
+    {
+      "name": "place",
+      "type": "place",
+      "description": "USGS place description"
+    },
+    {
+      "name": "mag",
+      "type": "number",
+      "description": "moment magnitude",
+      "unit": "magnitude",
+      "format": "decimal"
+    },
+    {
+      "name": "date",
+      "type": "date",
+      "description": "date, UTC"
+    },
+    {
+      "name": "lon",
+      "type": "number",
+      "description": "longitude",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
+    },
+    {
+      "name": "lat",
+      "type": "number",
+      "description": "latitude",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "description": "depth, km",
+      "unit": "km",
+      "format": "count"
+    }
+  ],
+  "interactions": [
+    "hover or tap a circle to read the quake and its share of the energy",
+    "switch between sizing by energy and by magnitude",
+    "Play steps through the year by date"
+  ],
+  "motion": "Small quakes pop in first; the giant lands last.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover, pitched by magnitude; a whoosh when the sizing changes. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "85%",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "bubble map",
+    "proportional symbols",
+    "earthquakes",
+    "energy",
+    "magnitude",
+    "log scale",
+    "USGS"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Earthquake catalogue (ComCat), magnitude 6.5+, 1 January to 31 December 2025",
+    "publisher": "USGS Earthquake Hazards Program",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2025-01-01&endtime=2026-01-01&minmagnitude=6.5",
+    "license": "Public domain (US federal government work)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Energy uses the Gutenberg–Richter relation, log10 E = 1.5 M + 4.8 (joules); it is an estimate, not a measurement."
+}

@@ -1,0 +1,67 @@
+{
+  "id": "route-lines",
+  "name": "Route lines",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use route lines to draw paths across a map in the order they happened, when the journey itself is the data.",
+  "title": "Three storms of 2025's Atlantic hurricane season reached category 5",
+  "subtitle": "Tracks of all 13 named storms, 2025 Atlantic season, every six hours; thicker lines for stronger storms",
+  "howToRead": "Each line is one storm's path; the thickest lines reached category 5, and the ringed dots mark where each of those peaked.",
+  "useWhen": [
+    "paths or journeys with an order",
+    "where things went matters as much as how far",
+    "up to about 30 paths"
+  ],
+  "avoidWhen": [
+    "hundreds of overlapping tracks (use a density map)",
+    "only start and end matter (use a flow map)",
+    "timing matters more than place (use a timeline)"
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "type": "id",
+      "description": "a code for the path"
+    },
+    {
+      "name": "name",
+      "type": "category",
+      "description": "the path's name"
+    },
+    {
+      "name": "pts",
+      "type": "number",
+      "description": "points along the path in order: [longitude, latitude, a value such as wind speed (its levels: the hint breaks, else thirds), date yyyymmdd]", "unit": "° and knots", "format": "decimal", "fixed": true
+    }
+  ],
+  "hints": {
+    "breaks": [{ "min": 0, "name": "tropical storm" }, { "min": 64, "name": "category 1" }, { "min": 83, "name": "category 2" }, { "min": 96, "name": "category 3" }, { "min": 113, "name": "category 4" }, { "min": 137, "name": "category 5" }],
+    "midName": "hurricane", "prefixes": "Tropical Storm; Hurricane", "rankHead": "Strongest, by peak wind"
+  },
+  "interactions": [
+    "hover or tap a track to read the storm, its peak and its dates",
+    "Play draws the storms one at a time in the order they formed"
+  ],
+  "motion": "The season replays: each storm is drawn on in the order it formed, then the category 5 peaks appear.", "motionDir": "chord-a",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "category 5", "in": "title"}],
+  "tags": [
+    "route map",
+    "paths",
+    "hurricanes",
+    "storms",
+    "weather",
+    "climate",
+    "tracks",
+    "NOAA"
+  ],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
+  "source": {
+    "title": "Atlantic hurricane database (HURDAT2), 1851–2025",
+    "publisher": "NOAA National Hurricane Center",
+    "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+    "license": "Public domain (US federal government work)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Category 5 is a peak sustained wind of 137 knots (157 mph) or more on the Saffir–Simpson scale."
+}

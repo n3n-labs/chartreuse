@@ -1,0 +1,25 @@
+{
+  "id": "diff-view",
+  "name": "Diff view",
+  "family": "text",
+  "tier": "free",
+  "summary": "Use a diff view to show how a text changed between two versions: what was kept, cut and added, word by word.",
+  "title": "Lincoln's signed Gettysburg Address keeps 200 of his first draft's 237 words exactly",
+  "subtitle": "The Nicolay draft against the Bliss copy, compared word by word, punctuation included",
+  "howToRead": "Struck-through words were in the first draft only; highlighted words are new in the signed copy; the strip above maps every word in reading order.",
+  "useWhen": ["two versions of the same text are compared", "where the changes fall matters as much as how many", "the text is short enough to read in full (up to a few pages)"],
+  "avoidWhen": ["the texts are different works (use word frequencies)", "only the size of change matters (use a single number or bar)", "the text is very long (summarise changes by section)"],
+  "fields": [
+    { "name": "before.name, after.name", "type": "category", "description": "the two versions" },
+    { "name": "before.note, after.note", "type": "text", "description": "what each version is" },
+    { "name": "before.text, after.text", "type": "text", "description": "the full text of each version" }
+  ],
+  "interactions": ["hover or tap a change to read the before and after", "switch between the two versions or both with changes marked"],
+  "motion": "The kept words appear first; then each change fades in, in reading order.", "motionDir": "none",
+  "sound": "A pop on hover, higher for additions. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "200", "in": "title"}],
+  "tags": ["text", "diff", "revision", "editing", "history", "speech", "Lincoln", "before and after"],
+  "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
+  "source": { "title": "Gettysburg Address (Nicolay draft) and Gettysburg Address (Bliss copy)", "publisher": "Wikisource, transcribing the manuscripts held by the Library of Congress and the White House", "url": "https://en.wikisource.org/wiki/Gettysburg_Address_(Bliss_copy)", "license": "Public domain", "retrieved": "2026-12-01" },
+  "note": "Words are compared exactly, so a change of capital letter or punctuation counts as a change. The diff is a longest-common-subsequence match, one of several reasonable alignments."
+}

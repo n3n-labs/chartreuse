@@ -1,0 +1,66 @@
+[
+ {
+  "id": 98,
+  "title": "Little Women",
+  "author": "Alcott, Louisa May",
+  "authorBorn": 1832,
+  "downloads": 41200,
+  "line": "‘Christmas won't be Christmas without any presents,’ grumbled Jo, lying on the rug."
+ },
+ {
+  "id": 1260,
+  "title": "Emma",
+  "author": "Austen, Jane",
+  "authorBorn": 1775,
+  "downloads": 30100,
+  "line": "Emma Woodhouse, handsome, clever, and rich, with a comfortable home and happy disposition, seemed to unite some of the best blessings of existence."
+ },
+ {
+  "id": 76,
+  "title": "Adventures of Huckleberry Finn",
+  "author": "Twain, Mark",
+  "authorBorn": 1835,
+  "downloads": 38800,
+  "line": "You don't know about me without you have read a book by the name of The Adventures of Tom Sawyer; but that ain't no matter."
+ },
+ {
+  "id": 1400,
+  "title": "Great Expectations",
+  "author": "Dickens, Charles",
+  "authorBorn": 1812,
+  "downloads": 36500,
+  "line": "My father's family name being Pirrip, and my Christian name Philip, my infant tongue could make of both names nothing longer or more explicit than Pip."
+ },
+ {
+  "id": 1952,
+  "title": "The Yellow Wallpaper",
+  "author": "Gilman, Charlotte Perkins",
+  "authorBorn": 1860,
+  "downloads": 22400,
+  "line": "It is very seldom that mere ordinary people like John and myself secure ancestral halls for the summer."
+ },
+ {
+  "id": 45,
+  "title": "Anne of Green Gables",
+  "author": "Montgomery, L. M.",
+  "authorBorn": 1874,
+  "downloads": 27900,
+  "line": "Mrs. Rachel Lynde lived just where the Avonlea main road dipped down into a little hollow."
+ },
+ {
+  "id": 219,
+  "title": "Heart of Darkness",
+  "author": "Conrad, Joseph",
+  "authorBorn": 1857,
+  "downloads": 25300,
+  "line": "The Nellie, a cruising yawl, swung to her anchor without a flutter of the sails, and was at rest."
+ },
+ {
+  "id": 2600,
+  "title": "War and Peace",
+  "author": "Tolstoy, Leo",
+  "authorBorn": 1828,
+  "downloads": 33700,
+  "line": "‘Well, Prince, so Genoa and Lucca are now just family estates of the Buonapartes.’"
+ }
+]

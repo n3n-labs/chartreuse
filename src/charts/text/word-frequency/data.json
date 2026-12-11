@@ -1,0 +1,127 @@
+{
+ "totalWords": 75172,
+ "rows": [
+  {
+   "word": "man",
+   "count": 137
+  },
+  {
+   "word": "father",
+   "count": 134
+  },
+  {
+   "word": "life",
+   "count": 115
+  },
+  {
+   "word": "first",
+   "count": 108
+  },
+  {
+   "word": "eyes",
+   "count": 104
+  },
+  {
+   "word": "time",
+   "count": 98
+  },
+  {
+   "word": "saw",
+   "count": 94
+  },
+  {
+   "word": "night",
+   "count": 93
+  },
+  {
+   "word": "elizabeth",
+   "count": 92
+  },
+  {
+   "word": "found",
+   "count": 87
+  },
+  {
+   "word": "mind",
+   "count": 85
+  },
+  {
+   "word": "day",
+   "count": 82
+  },
+  {
+   "word": "heart",
+   "count": 81
+  },
+  {
+   "word": "felt",
+   "count": 80
+  },
+  {
+   "word": "death",
+   "count": 79
+  },
+  {
+   "word": "feelings",
+   "count": 76
+  },
+  {
+   "word": "thought",
+   "count": 74
+  },
+  {
+   "word": "dear",
+   "count": 72
+  },
+  {
+   "word": "friend",
+   "count": 71
+  },
+  {
+   "word": "made",
+   "count": 70
+  },
+  {
+   "word": "passed",
+   "count": 67
+  },
+  {
+   "word": "miserable",
+   "count": 65
+  },
+  {
+   "word": "place",
+   "count": 64
+  },
+  {
+   "word": "like",
+   "count": 63
+  },
+  {
+   "word": "heard",
+   "count": 62
+  }
+ ],
+ "names": [
+  {
+   "word": "monster",
+   "count": 31
+  },
+  {
+   "word": "creature",
+   "count": 44
+  },
+  {
+   "word": "fiend",
+   "count": 35
+  },
+  {
+   "word": "dæmon",
+   "count": 18
+  },
+  {
+   "word": "wretch",
+   "count": 25
+  }
+ ]
+}

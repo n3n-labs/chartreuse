@@ -1,0 +1,86 @@
+{
+  "id": "everyday-equivalents",
+  "name": "Everyday equivalents",
+  "family": "scale",
+  "tier": "free",
+  "summary": "Use everyday equivalents to restate one abstract number as familiar things, so a reader can feel how much it is.",
+  "title": "One tonne of CO₂ is about 80,000 phone charges, or 2,500 miles in an average petrol car",
+  "subtitle": "Everyday activities that each add up to the same amount of carbon dioxide (US averages)",
+  "howToRead": "Each row restates the same amount of CO₂ as a count of one everyday thing; switch the amount with the buttons.",
+  "useWhen": [
+    "one number in a unit people cannot picture (tonnes, joules, litres)",
+    "trusted conversion factors exist for familiar things",
+    "a reader needs several ways in to the same quantity"
+  ],
+  "avoidWhen": [
+    "the factors are not from one trusted source",
+    "you compare different quantities (use bars)",
+    "the equivalents would mislead (say so when they are averages for one country)"
+  ],
+  "fields": [
+    {
+      "name": "thing",
+      "type": "category",
+      "description": "the everyday activity"
+    },
+    {
+      "name": "unit",
+      "type": "category",
+      "description": "what is counted (plural); charges, miles, pounds, gallons, trees, barrels and home-years have their own pictogram, any other unit a plain counter (or map it with hints.icons)"
+    },
+    {
+      "name": "tonnesEach",
+      "type": "number",
+      "description": "tonnes of CO₂ (or CO₂-equivalent) per unit, from the EPA",
+      "unit": "tonnes CO₂",
+      "format": "decimal"
+    },
+    {
+      "name": "perTonne",
+      "type": "number",
+      "description": "units per tonne of CO₂ (1 ÷ tonnesEach)",
+      "unit": "per tonne",
+      "format": "decimal"
+    }
+  ],
+  "interactions": [
+    "choose 1 kilogram, 1 tonne or 1,000 tonnes",
+    "hover or tap a row to read the EPA factor behind it"
+  ],
+  "motion": "Rows slide in one by one and every number counts up from zero; switching the amount counts them again.",
+  "motionDir": "chord-a",
+  "sound": "A chime when you switch the amount; a soft pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "80,000 phone charges",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "equivalents",
+    "restating numbers",
+    "isotype",
+    "co2",
+    "carbon",
+    "climate",
+    "energy",
+    "explainer"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Greenhouse Gas Equivalencies Calculator: calculations and references",
+    "publisher": "US Environmental Protection Agency",
+    "url": "https://www.epa.gov/energy/greenhouse-gases-equivalencies-calculator-calculations-and-references",
+    "license": "US Government work, public domain",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Factors are US averages for 2022 (the US electricity mix for phone charging, the average US car and home). The tree row is the CO₂ one urban tree seedling takes up in a year, averaged over its first ten years."
+}

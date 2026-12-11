@@ -1,0 +1,51 @@
+[
+ {
+  "planet": "b",
+  "au": 0.01154,
+  "radius": 1.116,
+  "days": 1.510826,
+  "insolation": 4.153
+ },
+ {
+  "planet": "c",
+  "au": 0.0158,
+  "radius": 1.097,
+  "days": 2.421937,
+  "insolation": 2.214
+ },
+ {
+  "planet": "d",
+  "au": 0.02227,
+  "radius": 0.788,
+  "days": 4.049219,
+  "insolation": 1.115
+ },
+ {
+  "planet": "e",
+  "au": 0.02925,
+  "radius": 0.92,
+  "days": 6.101013,
+  "insolation": 0.646
+ },
+ {
+  "planet": "f",
+  "au": 0.03849,
+  "radius": 1.045,
+  "days": 9.20754,
+  "insolation": 0.373
+ },
+ {
+  "planet": "g",
+  "au": 0.04683,
+  "radius": 1.129,
+  "days": 12.352446,
+  "insolation": 0.252
+ },
+ {
+  "planet": "h",
+  "au": 0.06189,
+  "radius": 0.755,
+  "days": 18.772866,
+  "insolation": 0.144
+ }
+]

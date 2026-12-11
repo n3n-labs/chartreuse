@@ -1,0 +1,256 @@
+{
+ "name": "chartreuse",
+ "children": [
+  {
+   "name": "src",
+   "children": [
+    {
+     "name": "charts",
+     "children": [
+      {
+       "name": "time",
+       "children": [
+        {
+         "name": "area.ts",
+         "value": 281
+        },
+        {
+         "name": "line.ts",
+         "value": 350
+        },
+        {
+         "name": "gantt.ts",
+         "value": 145
+        },
+        {
+         "name": "spiral.ts",
+         "value": 778
+        }
+       ]
+      },
+      {
+       "name": "maps",
+       "children": [
+        {
+         "name": "route-lines.ts",
+         "value": 445
+        },
+        {
+         "name": "flow-map.ts",
+         "value": 530
+        },
+        {
+         "name": "spike-map.ts",
+         "value": 198
+        }
+       ]
+      },
+      {
+       "name": "text",
+       "children": [
+        {
+         "name": "word-frequency.ts",
+         "value": 132
+        },
+        {
+         "name": "quote-wall.ts",
+         "value": 108
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "lib",
+     "children": [
+      {
+       "name": "kit",
+       "children": [
+        {
+         "name": "kit.ts",
+         "value": 60
+        },
+        {
+         "name": "fmt.ts",
+         "value": 451
+        },
+        {
+         "name": "types.ts",
+         "value": 602
+        }
+       ]
+      },
+      {
+       "name": "audio",
+       "children": [
+        {
+         "name": "sound.ts",
+         "value": 336
+        },
+        {
+         "name": "voices.ts",
+         "value": 859
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cli",
+   "children": [
+    {
+     "name": "commands",
+     "children": [
+      {
+       "name": "render.mjs",
+       "value": 823
+      },
+      {
+       "name": "fields.mjs",
+       "value": 100
+      },
+      {
+       "name": "list.mjs",
+       "value": 267
+      },
+      {
+       "name": "studio.mjs",
+       "value": 572
+      }
+     ]
+    },
+    {
+     "name": "util",
+     "children": [
+      {
+       "name": "log.mjs",
+       "value": 589
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tests",
+   "children": [
+    {
+     "name": "unit",
+     "children": [
+      {
+       "name": "validate.test.ts",
+       "value": 408
+      },
+      {
+       "name": "fmt.test.ts",
+       "value": 323
+      }
+     ]
+    },
+    {
+     "name": "visual",
+     "children": [
+      {
+       "name": "snap.test.ts",
+       "value": 838
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "docs",
+   "children": [
+    {
+     "name": "guides",
+     "children": [
+      {
+       "name": "mobile.md",
+       "value": 216
+      },
+      {
+       "name": "themes.md",
+       "value": 886
+      },
+      {
+       "name": "agents.md",
+       "value": 148
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "scripts",
+   "children": [
+    {
+     "name": "build",
+     "children": [
+      {
+       "name": "bundle.mjs",
+       "value": 308
+      },
+      {
+       "name": "icons.mjs",
+       "value": 259
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "site",
+   "children": [
+    {
+     "name": "pages",
+     "children": [
+      {
+       "name": "index.astro",
+       "value": 66
+      },
+      {
+       "name": "pricing.astro",
+       "value": 888
+      },
+      {
+       "name": "gallery.astro",
+       "value": 696
+      }
+     ]
+    },
+    {
+     "name": "parts",
+     "children": [
+      {
+       "name": "Nav.astro",
+       "value": 866
+      },
+      {
+       "name": "Footer.astro",
+       "value": 306
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "qa",
+   "children": [
+    {
+     "name": "fixtures",
+     "children": [
+      {
+       "name": "euler.json",
+       "value": 859
+      },
+      {
+       "name": "sankey.json",
+       "value": 318
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

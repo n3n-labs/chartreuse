@@ -1,0 +1,107 @@
+{
+  "id": "violin",
+  "name": "Violin",
+  "family": "spread",
+  "tier": "free",
+  "summary": "Use a violin to compare the full shape of several distributions: each is a mirrored density, wide where values crowd.",
+  "title": "Physics Nobels go to the youngest winners; economics and literature wait until 67",
+  "subtitle": "Age of every Nobel laureate in the year of the award, by prize, 1901 to 2026",
+  "howToRead": "Each violin is wide at the ages where many laureates won; the white dot is the median and the dark bar the middle half.",
+  "useWhen": [
+    "comparing the shape of 2 to 8 groups with dozens of values or more",
+    "groups may have two peaks or long tails a box plot would hide",
+    "the audience can read a smoothed shape"
+  ],
+  "avoidWhen": [
+    "groups with fewer than about 20 values (use a strip plot)",
+    "readers need exact quartiles (use a box plot)",
+    "one group only (use a histogram or density)",
+    "more than 8 groups (the smallest fold into Other)"
+  ],
+  "fields": [
+    {
+      "name": "name",
+      "type": "text",
+      "description": "the laureate"
+    },
+    {
+      "name": "category",
+      "type": "category",
+      "description": "the group (here the prize): any labels, one violin each; 2 to 8 groups, the smallest fold into Other past 8"
+    },
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the award year"
+    },
+    {
+      "name": "age",
+      "type": "number",
+      "description": "award year minus birth year",
+      "unit": "years",
+      "format": "count"
+    }
+  ],
+  "hints": {
+    "noun": "laureates",
+    "groupWord": "prize",
+    "groups": [
+      "Physics",
+      "Chemistry",
+      "Physiology or Medicine",
+      "Peace",
+      "Literature",
+      "Economic Sciences"
+    ],
+    "groupNames": {
+      "Physiology or Medicine": "Medicine",
+      "Economic Sciences": "Economics"
+    },
+    "shortNames": {
+      "Physics": "Phys.",
+      "Chemistry": "Chem.",
+      "Physiology or Medicine": "Med.",
+      "Literature": "Lit.",
+      "Economic Sciences": "Econ."
+    }
+  },
+  "interactions": [
+    "hover or tap a violin for its median, middle half, youngest and oldest",
+    "hover the end dots to meet the youngest and oldest laureates"
+  ],
+  "motion": "Each violin swells open from a thin line, youngest prize first.",
+  "motionDir": "up",
+  "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "youngest",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "distribution",
+    "density",
+    "groups",
+    "Nobel",
+    "age",
+    "science",
+    "history"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Nobel Prize API v2.1: laureates",
+    "publisher": "Nobel Prize Outreach",
+    "url": "https://api.nobelprize.org/2.1/laureates",
+    "license": "CC0 1.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Age is the award year minus the birth year, so it can be one year off. Organisations and laureates without a birth date are left out; two-time winners count twice."
+}

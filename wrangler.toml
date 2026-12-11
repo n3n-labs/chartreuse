@@ -1,0 +1,8 @@
+# The site is static: Cloudflare serves dist/ with no Worker code.
+# Not deployed yet. Deploys go through Cloudflare Pages by hand: .github/workflows/deploy.yml. Launch steps: docs/launch.md.
+name = "chartreuse"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"

@@ -1,0 +1,32 @@
+{
+  "id": "radar",
+  "name": "Radar",
+  "family": "relationships",
+  "tier": "free",
+  "summary": "Use a radar chart to compare the shape of a few items' profiles across 5 to 8 measures on the same scale.",
+  "title": "Each country leans on one source: France on nuclear, Norway on water, Poland on coal, Denmark on wind",
+  "subtitle": "Share of electricity generated from each source, 2023; the dashed outline is the world",
+  "howToRead": "Each coloured shape is one country; the further a corner reaches along a spoke, the bigger that source's share (square-root scale).",
+  "useWhen": ["3 to 6 items, each with 5 to 8 measures in the same unit", "the overall shape (spiky, balanced, lopsided) is the point", "a familiar, playful look matters more than precision"],
+  "avoidWhen": ["readers must compare values exactly (use grouped bars)", "the measures have different units or scales", "more than six items (the shapes pile up; past six they share one grey)", "more than 8 measures (only the first 8 are drawn)"],
+  "fields": [
+    { "name": "country", "type": "category", "description": "the item; the row named in hints.reference, if present, is drawn dashed as a yardstick; every number column but year is a spoke (5 to 8, one unit)" },
+    { "name": "year", "type": "year", "description": "the year of the data" },
+    { "name": "coal", "series": true, "type": "number", "description": "share of electricity from coal, %", "unit": "%", "format": "percent" },
+    { "name": "gas", "series": true, "type": "number", "description": "share from gas, %", "unit": "%", "format": "percent" },
+    { "name": "oil", "series": true, "type": "number", "description": "share from oil, %", "unit": "%", "format": "percent" },
+    { "name": "nuclear", "series": true, "type": "number", "description": "share from nuclear, %", "unit": "%", "format": "percent" },
+    { "name": "hydro", "series": true, "type": "number", "description": "share from hydropower, %", "unit": "%", "format": "percent" },
+    { "name": "wind", "series": true, "type": "number", "description": "share from wind, %", "unit": "%", "format": "percent" },
+    { "name": "solar", "series": true, "type": "number", "description": "share from solar, %", "unit": "%", "format": "percent" }
+  ],
+  "hints": { "reference": "World" },
+  "interactions": ["hover a country in the list to bring its shape forward; click to pin it", "hover or tap a corner to read the share against the world"],
+  "motion": "Each country's shape unfolds from the centre in turn, with a small overshoot, like a flower opening.", "motionDir": "up",
+  "sound": "A chime when you pin one. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "one source", "in": "title"}],
+  "tags": ["radar", "spider", "star chart", "profile", "energy", "electricity mix", "renewables"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
+  "source": { "title": "Share of electricity production by source", "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)", "url": "https://ourworldindata.org/grapher/share-elec-by-source", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Bioenergy and other renewables are left out, so a country's seven shares can add up to less than 100%."
+}

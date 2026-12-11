@@ -1,0 +1,25 @@
+{
+ "year": 2023,
+ "countries": [
+  { "country": "Germany", "tonnes": 596000000, "group": "Western" },
+  { "country": "Italy", "tonnes": 305000000, "group": "Southern" },
+  { "country": "United Kingdom", "tonnes": 302000000, "group": "Western" },
+  { "country": "Poland", "tonnes": 284000000, "group": "Eastern" },
+  { "country": "France", "tonnes": 270000000, "group": "Western" },
+  { "country": "Spain", "tonnes": 216000000, "group": "Southern" },
+  { "country": "Ukraine", "tonnes": 140000000 },
+  { "country": "Netherlands", "tonnes": 132000000, "group": "Western" },
+  { "country": "Czechia", "tonnes": 87000000, "group": "Eastern" },
+  { "country": "Belgium", "tonnes": 85000000, "group": "Western" },
+  { "country": "Romania", "tonnes": 67000000, "group": "Eastern" },
+  { "country": "Austria", "tonnes": 57000000, "group": "Western" },
+  { "country": "Greece", "tonnes": 55000000, "group": "Southern" },
+  { "country": "Hungary", "tonnes": 41000000, "group": "Eastern" },
+  { "country": "Norway", "tonnes": 38000000, "group": "Nordic" },
+  { "country": "Sweden", "tonnes": 35000000, "group": "Nordic" },
+  { "country": "Portugal", "tonnes": 35000000, "group": "Southern" },
+  { "country": "Ireland", "tonnes": 34000000, "group": "Western" },
+  { "country": "Finland", "tonnes": 33000000, "group": "Nordic" },
+  { "country": "Denmark", "tonnes": 26000000, "group": "Nordic" }
+ ]
+}

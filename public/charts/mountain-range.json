@@ -1,0 +1,78 @@
+{
+  "id": "mountain-range",
+  "name": "Mountain range",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a mountain range to show a long series with repeating peaks: each peak becomes a summit, so the eye counts cycles and spots the tallest.",
+  "title": "The Sun's sunspots rise to a summit about every 11 years; the tallest came in 1957",
+  "subtitle": "Yearly mean sunspot number, 1749–2025",
+  "howToRead": "The skyline is the number of sunspots each year; every flag marks a solar maximum, and the summits capped in snow topped 200.",
+  "useWhen": [
+    "a long series that rises and falls in cycles",
+    "the peaks, and the tallest peak, are the story",
+    "a landscape metaphor suits an explainer"
+  ],
+  "avoidWhen": [
+    "the series has no peaks worth naming",
+    "several series must be compared (use lines)",
+    "values can be negative"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year"
+    },
+    {
+      "name": "sunspots",
+      "type": "number",
+      "description": "mean of that year's monthly sunspot numbers",
+      "unit": "sunspots",
+      "format": "decimal"
+    }
+  ],
+  "interactions": [
+    "hover or tap anywhere on the range to read a year",
+    "Hear the summits plays each peak as a note"
+  ],
+  "motion": "The range is revealed from west to east like dawn crossing it, flags popping up on each summit as the light reaches them, and the snow settles last.",
+  "motionDir": "chord-a",
+  "sound": "A soft pop on hover, pitched by height; the peaks as notes on request. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "1957",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "1957",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "mountains",
+    "skyline",
+    "peaks",
+    "cycles",
+    "area",
+    "sun",
+    "space",
+    "sunspots"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "1 label overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Observed solar cycle indices",
+    "publisher": "NOAA Space Weather Prediction Center (from SILSO, Royal Observatory of Belgium)",
+    "url": "https://services.swpc.noaa.gov/json/solar-cycle/observed-solar-cycle-indices.json",
+    "license": "US Government work, public domain",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Yearly means of the monthly sunspot number (SILSO version 2); 2026 is left out because it is not complete. A summit is a year higher than every year within five either side."
+}

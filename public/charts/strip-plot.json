@@ -1,0 +1,94 @@
+{
+  "id": "strip-plot",
+  "name": "Strip plot",
+  "family": "spread",
+  "tier": "free",
+  "summary": "Use a strip plot to show every value in a few groups as jittered dots, with each group's median marked.",
+  "title": "South America's typical country makes two-thirds of its electricity from renewables",
+  "subtitle": "Share of electricity from hydro, wind, solar, bioenergy and other renewables, by country, 2024",
+  "howToRead": "Each dot is a country; dots are spread up and down only so they don't hide each other, and the dark bar is the continent's median.",
+  "useWhen": [
+    "2 to 8 groups with 10 to 100 values each",
+    "you want every item visible, not a summary",
+    "a general audience (easier than a box plot)"
+  ],
+  "avoidWhen": [
+    "hundreds of values per group (use a violin or box plot)",
+    "the vertical jitter could be read as data",
+    "only the averages matter (use bars)",
+    "more than 8 groups (the smallest fold into Other)"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year shown"
+    },
+    {
+      "name": "rows[].country",
+      "type": "place",
+      "description": "the country"
+    },
+    {
+      "name": "rows[].continent",
+      "type": "category",
+      "description": "the group: any labels, one row each; 2 to 8 groups, the smallest fold into Other past 8"
+    },
+    {
+      "name": "rows[].share",
+      "type": "number",
+      "description": "share of electricity from renewables, %",
+      "unit": "%",
+      "format": "percent"
+    }
+  ],
+  "hints": {
+    "item": "country",
+    "groups": [
+      "Asia",
+      "Europe",
+      "Africa",
+      "North America",
+      "South America",
+      "Oceania"
+    ]
+  },
+  "interactions": [
+    "hover or tap a dot to read the country"
+  ],
+  "motion": "Dots slide in from zero to their share, then the median bars drop into place.",
+  "motionDir": "scatter",
+  "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "two-thirds",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "jitter",
+    "dots",
+    "groups",
+    "energy",
+    "renewables",
+    "electricity",
+    "median"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Share of electricity production from renewables",
+    "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)",
+    "url": "https://ourworldindata.org/grapher/share-electricity-renewables",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Countries are equal weight. North America's low median reflects many Caribbean islands that burn oil for power. Continents follow Our World in Data's grouping."
+}

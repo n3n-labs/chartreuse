@@ -1,0 +1,38 @@
+[
+ {
+  "name": "Mercury",
+  "fromSun": 57.9
+ },
+ {
+  "name": "Venus",
+  "fromSun": 108.2
+ },
+ {
+  "name": "Earth",
+  "fromSun": 149.6
+ },
+ {
+  "name": "Moon",
+  "fromSun": 0.384
+ },
+ {
+  "name": "Mars",
+  "fromSun": 228
+ },
+ {
+  "name": "Jupiter",
+  "fromSun": 778.5
+ },
+ {
+  "name": "Saturn",
+  "fromSun": 1432
+ },
+ {
+  "name": "Uranus",
+  "fromSun": 2867
+ },
+ {
+  "name": "Neptune",
+  "fromSun": 4515
+ }
+]

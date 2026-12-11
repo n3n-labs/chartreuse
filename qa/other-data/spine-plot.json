@@ -1,0 +1,7 @@
+[
+ { "class": "18–29", "survived": 412, "died": 688 },
+ { "class": "30–44", "survived": 905, "died": 795 },
+ { "class": "45–59", "survived": 1240, "died": 560 },
+ { "class": "60–74", "survived": 1318, "died": 282 },
+ { "class": "75+", "survived": 702, "died": 98 }
+]

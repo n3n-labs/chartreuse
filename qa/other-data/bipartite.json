@@ -1,0 +1,101 @@
+{
+ "left": [
+  {
+   "name": "Copper",
+   "total": 22000000
+  },
+  {
+   "name": "Lithium",
+   "total": 180000
+  },
+  {
+   "name": "Cobalt",
+   "total": 230000
+  },
+  {
+   "name": "Nickel",
+   "total": 3600000
+  },
+  {
+   "name": "Rare earths",
+   "total": 350000
+  }
+ ],
+ "links": [
+  {
+   "left": "Copper",
+   "right": "Chile",
+   "value": 5000000
+  },
+  {
+   "left": "Copper",
+   "right": "Peru",
+   "value": 2600000
+  },
+  {
+   "left": "Copper",
+   "right": "DR Congo",
+   "value": 2500000
+  },
+  {
+   "left": "Lithium",
+   "right": "Australia",
+   "value": 86000
+  },
+  {
+   "left": "Lithium",
+   "right": "Chile",
+   "value": 44000
+  },
+  {
+   "left": "Lithium",
+   "right": "China",
+   "value": 33000
+  },
+  {
+   "left": "Cobalt",
+   "right": "DR Congo",
+   "value": 170000
+  },
+  {
+   "left": "Cobalt",
+   "right": "Indonesia",
+   "value": 17000
+  },
+  {
+   "left": "Nickel",
+   "right": "Indonesia",
+   "value": 1800000
+  },
+  {
+   "left": "Nickel",
+   "right": "Philippines",
+   "value": 400000
+  },
+  {
+   "left": "Nickel",
+   "right": "Russia",
+   "value": 200000
+  },
+  {
+   "left": "Rare earths",
+   "right": "China",
+   "value": 240000
+  },
+  {
+   "left": "Rare earths",
+   "right": "United States",
+   "value": 43000
+  },
+  {
+   "left": "Rare earths",
+   "right": "Myanmar",
+   "value": 38000
+  },
+  {
+   "left": "Rare earths",
+   "right": "Australia",
+   "value": 18000
+  }
+ ]
+}

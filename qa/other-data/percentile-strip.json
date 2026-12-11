@@ -1,0 +1,455 @@
+{
+ "year": 2025,
+ "rows": [
+  {
+   "country": "New York",
+   "code": "JFK",
+   "gdp": 680000
+  },
+  {
+   "country": "Los Angeles",
+   "code": "LAX",
+   "gdp": 930000
+  },
+  {
+   "country": "Chicago",
+   "code": "ORD",
+   "gdp": 315652
+  },
+  {
+   "country": "Dallas",
+   "code": "DFW",
+   "gdp": 191650
+  },
+  {
+   "country": "Houston",
+   "code": "IAH",
+   "gdp": 321063
+  },
+  {
+   "country": "Atlanta",
+   "code": "ATL",
+   "gdp": 343332
+  },
+  {
+   "country": "Washington",
+   "code": "DCA",
+   "gdp": 354104
+  },
+  {
+   "country": "Miami",
+   "code": "MIA",
+   "gdp": 283323
+  },
+  {
+   "country": "Philadelphia",
+   "code": "PHL",
+   "gdp": 397761
+  },
+  {
+   "country": "Phoenix",
+   "code": "PHX",
+   "gdp": 185591
+  },
+  {
+   "country": "Boston",
+   "code": "BOS",
+   "gdp": 690000
+  },
+  {
+   "country": "Riverside",
+   "code": "ONT",
+   "gdp": 376169
+  },
+  {
+   "country": "San Francisco",
+   "code": "SFO",
+   "gdp": 1250000
+  },
+  {
+   "country": "Detroit",
+   "code": "DTW",
+   "gdp": 310899
+  },
+  {
+   "country": "Seattle",
+   "code": "SEA",
+   "gdp": 760000
+  },
+  {
+   "country": "Minneapolis",
+   "code": "MSP",
+   "gdp": 381532
+  },
+  {
+   "country": "San Diego",
+   "code": "SAN",
+   "gdp": 910000
+  },
+  {
+   "country": "Tampa",
+   "code": "TPA",
+   "gdp": 381227
+  },
+  {
+   "country": "Denver",
+   "code": "DEN",
+   "gdp": 600000
+  },
+  {
+   "country": "Baltimore",
+   "code": "BWI",
+   "gdp": 213216
+  },
+  {
+   "country": "St. Louis",
+   "code": "STL",
+   "gdp": 339454
+  },
+  {
+   "country": "Orlando",
+   "code": "MCO",
+   "gdp": 292106
+  },
+  {
+   "country": "Charlotte",
+   "code": "CLT",
+   "gdp": 317657
+  },
+  {
+   "country": "San Antonio",
+   "code": "SAT",
+   "gdp": 313547
+  },
+  {
+   "country": "Portland",
+   "code": "PDX",
+   "gdp": 289901
+  },
+  {
+   "country": "Sacramento",
+   "code": "SMF",
+   "gdp": 258087
+  },
+  {
+   "country": "Pittsburgh",
+   "code": "PIT",
+   "gdp": 388452
+  },
+  {
+   "country": "Austin",
+   "code": "AUS",
+   "gdp": 470000
+  },
+  {
+   "country": "Las Vegas",
+   "code": "LAS",
+   "gdp": 339305
+  },
+  {
+   "country": "Cincinnati",
+   "code": "CVG",
+   "gdp": 291480
+  },
+  {
+   "country": "Kansas City",
+   "code": "MCI",
+   "gdp": 374330
+  },
+  {
+   "country": "Columbus",
+   "code": "CMH",
+   "gdp": 310684
+  },
+  {
+   "country": "Indianapolis",
+   "code": "IND",
+   "gdp": 544176
+  },
+  {
+   "country": "Cleveland",
+   "code": "CLE",
+   "gdp": 401886
+  },
+  {
+   "country": "San Jose",
+   "code": "SJC",
+   "gdp": 1650000
+  },
+  {
+   "country": "Nashville",
+   "code": "BNA",
+   "gdp": 503282
+  },
+  {
+   "country": "Virginia Beach",
+   "code": "ORF",
+   "gdp": 272746
+  },
+  {
+   "country": "Providence",
+   "code": "PVD",
+   "gdp": 386357
+  },
+  {
+   "country": "Jacksonville",
+   "code": "JAX",
+   "gdp": 487432
+  },
+  {
+   "country": "Milwaukee",
+   "code": "MKE",
+   "gdp": 275712
+  },
+  {
+   "country": "Raleigh",
+   "code": "RDU",
+   "gdp": 382267
+  },
+  {
+   "country": "Oklahoma City",
+   "code": "OKC",
+   "gdp": 404853
+  },
+  {
+   "country": "Memphis",
+   "code": "MEM",
+   "gdp": 516976
+  },
+  {
+   "country": "Richmond",
+   "code": "RIC",
+   "gdp": 249315
+  },
+  {
+   "country": "Louisville",
+   "code": "SDF",
+   "gdp": 291592
+  },
+  {
+   "country": "New Orleans",
+   "code": "MSY",
+   "gdp": 523257
+  },
+  {
+   "country": "Salt Lake City",
+   "code": "SLC",
+   "gdp": 364595
+  },
+  {
+   "country": "Hartford",
+   "code": "BDL",
+   "gdp": 395140
+  },
+  {
+   "country": "Buffalo",
+   "code": "BUF",
+   "gdp": 430542
+  },
+  {
+   "country": "Birmingham",
+   "code": "BHM",
+   "gdp": 380829
+  },
+  {
+   "country": "Rochester",
+   "code": "ROC",
+   "gdp": 393141
+  },
+  {
+   "country": "Grand Rapids",
+   "code": "GRR",
+   "gdp": 478825
+  },
+  {
+   "country": "Tucson",
+   "code": "TUS",
+   "gdp": 372395
+  },
+  {
+   "country": "Honolulu",
+   "code": "HNL",
+   "gdp": 850000
+  },
+  {
+   "country": "Tulsa",
+   "code": "TUL",
+   "gdp": 311332
+  },
+  {
+   "country": "Fresno",
+   "code": "FAT",
+   "gdp": 380303
+  },
+  {
+   "country": "Worcester",
+   "code": "ORH",
+   "gdp": 264498
+  },
+  {
+   "country": "Omaha",
+   "code": "OMA",
+   "gdp": 311562
+  },
+  {
+   "country": "Bridgeport",
+   "code": "BDR",
+   "gdp": 217637
+  },
+  {
+   "country": "Greenville",
+   "code": "GSP",
+   "gdp": 345332
+  },
+  {
+   "country": "Albuquerque",
+   "code": "ABQ",
+   "gdp": 297611
+  },
+  {
+   "country": "Bakersfield",
+   "code": "BFL",
+   "gdp": 306367
+  },
+  {
+   "country": "Albany",
+   "code": "ALB",
+   "gdp": 308255
+  },
+  {
+   "country": "Knoxville",
+   "code": "TYS",
+   "gdp": 289300
+  },
+  {
+   "country": "El Paso",
+   "code": "ELP",
+   "gdp": 282502
+  },
+  {
+   "country": "Baton Rouge",
+   "code": "BTR",
+   "gdp": 380663
+  },
+  {
+   "country": "McAllen",
+   "code": "MFE",
+   "gdp": 355114
+  },
+  {
+   "country": "New Haven",
+   "code": "HVN",
+   "gdp": 385505
+  },
+  {
+   "country": "Allentown",
+   "code": "ABE",
+   "gdp": 204179
+  },
+  {
+   "country": "Oxnard",
+   "code": "OXR",
+   "gdp": 880000
+  },
+  {
+   "country": "Columbia",
+   "code": "CAE",
+   "gdp": 329003
+  },
+  {
+   "country": "Sarasota",
+   "code": "SRQ",
+   "gdp": 292711
+  },
+  {
+   "country": "Dayton",
+   "code": "DAY",
+   "gdp": 276203
+  },
+  {
+   "country": "Charleston",
+   "code": "CHS",
+   "gdp": 288975
+  },
+  {
+   "country": "Greensboro",
+   "code": "GSO",
+   "gdp": 201615
+  },
+  {
+   "country": "Stockton",
+   "code": "SCK",
+   "gdp": 343267
+  },
+  {
+   "country": "Cape Coral",
+   "code": "RSW",
+   "gdp": 331088
+  },
+  {
+   "country": "Boise",
+   "code": "BOI",
+   "gdp": 243935
+  },
+  {
+   "country": "Colorado Springs",
+   "code": "COS",
+   "gdp": 298747
+  },
+  {
+   "country": "Little Rock",
+   "code": "LIT",
+   "gdp": 255891
+  },
+  {
+   "country": "Lakeland",
+   "code": "LAL",
+   "gdp": 449684
+  },
+  {
+   "country": "Akron",
+   "code": "CAK",
+   "gdp": 182000
+  },
+  {
+   "country": "Des Moines",
+   "code": "DSM",
+   "gdp": 349398
+  },
+  {
+   "country": "Springfield",
+   "code": "SPI",
+   "gdp": 337856
+  },
+  {
+   "country": "Ogden",
+   "code": "OGD",
+   "gdp": 258443
+  },
+  {
+   "country": "Madison",
+   "code": "MSN",
+   "gdp": 430904
+  },
+  {
+   "country": "Winston-Salem",
+   "code": "INT",
+   "gdp": 463604
+  },
+  {
+   "country": "Deltona",
+   "code": "DAB",
+   "gdp": 258398
+  },
+  {
+   "country": "Syracuse",
+   "code": "SYR",
+   "gdp": 364364
+  },
+  {
+   "country": "Toledo",
+   "code": "TOL",
+   "gdp": 158000
+  }
+ ]
+}

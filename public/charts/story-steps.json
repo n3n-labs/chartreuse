@@ -1,0 +1,65 @@
+{
+  "id": "story-steps",
+  "name": "Story steps",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use story steps to walk a reader through one chart in numbered stops, lighting one part of it at a time.",
+  "title": "Chips doubled their transistors about every two years for half a century",
+  "subtitle": "Transistors on the largest microprocessor of each year, log scale, 1971 to 2021",
+  "howToRead": "Each numbered stop lights one stretch of the line; the scale is logarithmic, so every gridline is ten times the one below.",
+  "useWhen": [
+    "one chart carries a story with three to six beats",
+    "you present the chart live or in a video and want each beat to land",
+    "readers need help knowing where to look"
+  ],
+  "avoidWhen": [
+    "the chart has one message (use a callout)",
+    "readers want to explore freely rather than follow you",
+    "the steps would each need a different chart (use scrollytelling)"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year the chip came out"
+    },
+    {
+      "name": "transistors",
+      "type": "number",
+      "description": "transistors on the largest chip of that year",
+      "unit": "transistors",
+      "format": "compact"
+    }
+  ],
+  "interactions": [
+    "press a numbered stop or use Play to move through the steps",
+    "hover or tap a point to read its year and count"
+  ],
+  "motion": "The line draws on from 1971; each step slides its highlight along the line and the rest fades back.",
+  "motionDir": "none",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "tags": [
+    "steps",
+    "guided",
+    "story",
+    "annotation",
+    "moore's law",
+    "technology",
+    "log scale"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "1 label is cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Transistors per microprocessor",
+    "publisher": "Our World in Data (Karlsson; Wikipedia list of transistor counts)",
+    "url": "https://ourworldindata.org/grapher/transistors-per-microprocessor",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "The doubling time is fitted to the yearly maxima in the data; years with no new record chip repeat the previous value."
+}

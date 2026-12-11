@@ -1,0 +1,28 @@
+{
+  "id": "river-delta",
+  "name": "River delta",
+  "family": "flow",
+  "tier": "free",
+  "summary": "Use a river delta to show one total splitting into branches and sub-branches: each channel's width is its share of the flow.",
+  "title": "Three quarters of the world's greenhouse gases flow down the energy channel, and electricity is its widest arm",
+  "subtitle": "World greenhouse gas emissions by sector, 2023, billion tonnes of CO₂-equivalent",
+  "howToRead": "The river starts as the world's total on the left and splits by sector; each channel's width is that sector's emissions.",
+  "useWhen": ["one total that splits into 2 to 6 parts, some of which split again", "the biggest branch is the story", "a calm, natural metaphor for a flow of stuff"],
+  "avoidWhen": ["flows merge as well as split (use a Sankey)", "more than about 15 end channels", "the parts are negative or do not add up"],
+  "fields": [
+    { "name": "year", "type": "year", "description": "the year of the emissions" },
+    { "name": "branches[].branch", "type": "category", "description": "the first fork: Energy, Farming, Industry, Waste or Land" },
+    { "name": "branches[].sector", "type": "category", "description": "the channel at the river's mouth" },
+    { "name": "branches[].tonnes", "type": "number", "description": "emissions, tonnes of CO₂-equivalent; sets the channel's width", "unit": "tonnes", "format": "count" }
+  ],
+  "hints": { "what": "greenhouse gases", "widthIs": "emissions (CO₂e)", "short": "Electricity and heat=Electricity & heat; Manufacturing and construction=Manufacturing; Fugitive emissions=Fugitive leaks; Aviation and shipping=Aviation & shipping; Agriculture=Farming; Industrial processes=Industry; Land use and forestry=Land use" },
+  "interactions": ["hover or tap a channel to read its emissions and share"],
+  "motion": "The water arrives from upstream and fills the delta left to right; afterwards a faint current keeps drifting downstream.", "motionDir": "roll",
+  "sound": "Paper unrolls as it draws left to right. A whoosh when the water reaches the sea; a soft pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "widest arm", "in": "title"}],
+  "soundPicks": {"appear": "paper-roll"},
+  "tags": ["river", "delta", "flow", "split", "tree", "sankey", "climate", "emissions", "greenhouse gases"],
+  "mobile": "desktop", "mobileNote": "17 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "Greenhouse gas emissions by sector", "publisher": "Our World in Data (Climate Watch)", "url": "https://ourworldindata.org/grapher/ghg-emissions-by-sector", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Energy covers every channel from fuel burning and fuel leaks; Climate Watch counts aviation and shipping separately from transport. Land use is net, after forests' uptake."
+}

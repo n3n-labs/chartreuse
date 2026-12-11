@@ -1,0 +1,51 @@
+{
+ "place": "Seattle–Tacoma International Airport",
+ "years": [
+  2016,
+  2025
+ ],
+ "states": [
+  "Dry",
+  "Showery",
+  "Rainy",
+  "Snowy"
+ ],
+ "definitions": [
+  "no measurable rain or snow",
+  "0.1 to 4.9 mm of rain",
+  "5 mm of rain or more",
+  "any snowfall"
+ ],
+ "days": [
+  2095,
+  911,
+  598,
+  43
+ ],
+ "counts": [
+  [
+   1586,
+   346,
+   154,
+   7
+  ],
+  [
+   352,
+   330,
+   214,
+   13
+  ],
+  [
+   142,
+   226,
+   227,
+   3
+  ],
+  [
+   12,
+   8,
+   2,
+   19
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "collapsible-tree",
+  "name": "Collapsible tree",
+  "family": "hierarchy",
+  "tier": "free",
+  "summary": "Use a collapsible tree when a hierarchy is too big to show at once: start with the top levels and let readers open only the branches they care about.",
+  "title": "Medicine and physics have honoured the most Nobel laureates; economics, added in 1969, the fewest",
+  "subtitle": "Every Nobel Prize laureate, 1901 to 2026, by prize and decade; 1,036 awards to people and organisations",
+  "howToRead": "Each prize branches into decades and each decade into its laureates; click a prize or a decade to open or close it, and the number beside it counts its laureates.",
+  "useWhen": ["a hierarchy with hundreds or thousands of leaves", "readers explore one branch at a time", "3 or more levels where the top levels alone tell part of the story"],
+  "avoidWhen": ["the whole shape must be seen at once (use a radial tree or treemap)", "printed or static output", "the tree is shallow and small enough to draw open"],
+  "fields": [
+    { "name": "name", "type": "category", "description": "a node's name: the root (drawn as the tree's first label), a branch or a leaf" },
+    { "name": "children", "type": "id", "description": "the nodes below; any depth (2 to about 6 levels), leaves have none" },
+    { "name": "value", "type": "number", "unit": "items", "sign": "non-negative", "format": "count", "description": "optional: a leaf's size (1 when left out); a branch counts the sum of its leaves", "optional": true },
+    { "name": "year", "type": "year", "description": "optional: a leaf's year, shown after its name; the root's tooltip spans the years", "optional": true },
+    { "name": "org", "type": "category", "description": "optional: true marks a leaf whose tooltip says the hint flag", "optional": true }
+  ],
+  "hints": { "noun": "laureates", "flag": "an organisation", "short": { "Physiology or Medicine": "Medicine", "Economic Sciences": "Economics" } },
+  "interactive": ["expand"],
+  "interactions": ["click a prize or a decade to open or close it", "hover or tap any node to read it"],
+  "motion": "Branches slide out from the node you click and fold back into it when closed; the page grows to fit.", "motionDir": "scatter",
+  "sound": "A pop on hover pitched by prize. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "the most", "in": "title"}],
+  "tags": ["collapsible tree", "expandable", "drill down", "hierarchy", "nobel prize", "science", "history"],
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
+  "source": { "title": "Nobel Prize API v2.1, nobelPrizes endpoint", "publisher": "Nobel Prize Outreach", "url": "https://www.nobelprize.org/about/developer-zone-2/", "license": "CC0 1.0 (data)", "retrieved": "2026-12-01" },
+  "note": "Counts are awards, so people who won twice (such as Marie Curie) count twice; the Peace Prize includes organisations. Years with no award add nothing."
+}

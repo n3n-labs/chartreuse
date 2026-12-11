@@ -1,0 +1,11 @@
+{
+ "year": 2023,
+ "markets": [
+  { "region": "Greater China", "Apple": 46, "Huawei": 32, "Xiaomi": 38, "Oppo": 41, "Other": 114 },
+  { "region": "India", "Apple": 9, "Huawei": 0, "Xiaomi": 28, "Oppo": 15, "Other": 94 },
+  { "region": "North America", "Apple": 82, "Huawei": 0, "Xiaomi": 1, "Oppo": 1, "Other": 50 },
+  { "region": "Europe", "Apple": 48, "Huawei": 3, "Xiaomi": 30, "Oppo": 6, "Other": 46 },
+  { "region": "Latin America", "Apple": 9, "Huawei": 1, "Xiaomi": 25, "Oppo": 4, "Other": 87 },
+  { "region": "Middle East and Africa", "Apple": 12, "Huawei": 2, "Xiaomi": 30, "Oppo": 8, "Other": 98 }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "morph",
+  "name": "Bars to dots",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a bars-to-dots morph when a total hides real units: the bar shows how many, the dots show who and when.",
+  "title": "More than half of the 70 Nobel Prizes won by women came after 2000",
+  "subtitle": "Nobel Prizes awarded to women, by category, 1903 to 2026; one dot per prize",
+  "howToRead": "Bars count prizes per category; press Dots and each bar breaks into one dot per prize, placed at its year.",
+  "useWhen": ["the total is small enough to show every unit (under about 300)", "each unit is a person or an event worth naming", "you want to move from how many to when or who"],
+  "avoidWhen": ["units run into thousands (dots become texture)", "units are not countable things (tonnes, dollars)", "readers only need the totals"],
+  "fields": [
+    { "name": "name", "type": "text", "description": "the laureate" },
+    { "name": "category", "type": "category", "description": "the prize category" },
+    { "name": "year", "type": "year", "description": "the year of the award" }
+  ],
+  "interactive": ["regroup"],
+  "interactions": ["Bars and Dots morph between the two views", "hover or tap a dot to read the laureate and year", "Play walks through the decades in dot view"],
+  "motion": "Each bar splits into its units, which glide to their years and round into dots; going back, they slide home and square off into a bar.", "motionDir": "chord-c",
+  "sound": "A pop on hover pitched by category. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "after 2000", "in": "title"}],
+  "tags": ["morph", "unit chart", "transition", "bars", "dots", "nobel prize", "women", "history"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
+  "source": { "title": "Nobel Prize laureates, API v2.1", "publisher": "Nobel Prize Outreach", "url": "https://www.nobelprize.org/about/developer-zone-2/", "license": "CC0 1.0", "retrieved": "2026-12-01" },
+  "note": "Marie Curie won twice (Physics 1903, Chemistry 1911), so 70 prizes went to 69 women."
+}

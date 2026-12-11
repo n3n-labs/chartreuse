@@ -1,0 +1,82 @@
+{
+  "id": "waffle",
+  "name": "Waffle",
+  "family": "parts",
+  "tier": "free",
+  "summary": "Use a waffle to show shares as countable squares: 100 squares, each one per cent of the whole.",
+  "title": "Almost six in every ten people on Earth live in Asia",
+  "subtitle": "World population by continent, 2023, squares out of 100",
+  "howToRead": "The grid is everyone alive in 2023; each square is one in a hundred people, coloured by continent.",
+  "useWhen": [
+    "a few shares of one whole (2 to 6)",
+    "readers think in 'out of 100' more easily than in angles",
+    "a friendly, countable picture of a percentage"
+  ],
+  "avoidWhen": [
+    "shares below about half a per cent matter (they vanish or round up)",
+    "more than six parts",
+    "you compare several wholes (use stacked bars)"
+  ],
+  "fields": [
+    {
+      "name": "continent",
+      "type": "category",
+      "description": "the part"
+    },
+    {
+      "name": "people",
+      "type": "number",
+      "description": "population, people",
+      "unit": "people",
+      "format": "count",
+      "sign": "non-negative"
+    },
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year measured"
+    }
+  ],
+  "interactions": [
+    "hover or tap a square or a key row to light that continent"
+  ],
+  "motion": "The squares pop into the grid as a wave, one continent after another, while the counts beside them tick up.",
+  "motionDir": "scatter",
+  "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Asia",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "six in every ten",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "part to whole",
+    "waffle",
+    "square pie",
+    "out of 100",
+    "population",
+    "continents",
+    "share"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Population",
+    "publisher": "Our World in Data (HYDE, Gapminder, UN World Population Prospects)",
+    "url": "https://ourworldindata.org/grapher/population",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Squares are rounded so they add to 100; Oceania's 0.6% shows as one square."
+}

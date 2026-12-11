@@ -1,0 +1,27 @@
+{
+  "id": "upset-plot",
+  "name": "UpSet plot",
+  "family": "relationships",
+  "tier": "free",
+  "summary": "Use an UpSet plot to count every overlap between more than three sets, as bars over a dot matrix, where a Venn diagram would tangle.",
+  "title": "Three in ten known exoplanets have been confirmed by more than one method",
+  "subtitle": "6,473 confirmed exoplanets by the detection methods that have seen each one; the 12 largest combinations",
+  "howToRead": "Each column is one exact mix of methods: its dots show which, its bar how many planets; bars on the left count all planets each method has seen.",
+  "useWhen": ["4 to 10 sets whose overlaps you want to count", "the biggest and the rarest combinations both matter", "a Venn or Euler diagram would need more than three circles"],
+  "avoidWhen": ["two or three sets (an Euler diagram reads faster)", "the audience has never seen one and has no time to learn it", "you need the members, not the counts"],
+  "fields": [
+    { "name": "total", "type": "number", "sign": "non-negative", "description": "confirmed planets in the archive", "unit": "planets", "format": "count" },
+    { "name": "sets", "type": "text", "description": "each set with its size (name, size); the six largest get rows, the rest fold into one row named by hints.other" },
+    { "name": "combos", "type": "text", "description": "each exact combination of sets with its count (sets, count)" }
+  ],
+  "hints": { "other": "Other methods" },
+  "interactions": ["hover or tap a column or bar to read that combination", "hover a method to light every column that includes it"],
+  "motion": "Bars grow up from the matrix one column after another, and the columns' dots fade in with them.", "motionDir": "up",
+  "sound": "A pop on hover, higher for combinations of more methods. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "Three in ten", "in": "title"}],
+  "tags": ["upset", "set overlaps", "intersections", "venn alternative", "space", "exoplanets", "astronomy"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
+  "source": { "title": "Planetary Systems Composite Parameters (detection flags)", "publisher": "NASA Exoplanet Archive, NASA Exoplanet Science Institute (Caltech/IPAC)", "url": "https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html", "license": "Public (NASA; acknowledgement requested)", "retrieved": "2026-12-01" },
+  "note": "Flags mark every method with a published detection of the planet, not only the discovery method. Methods beyond the six largest (brightness modulation, eclipse timing, pulsar timing, disk kinematics) are folded into Other methods; 24 planets with no flag set are left out.",
+  "reference": { "title": "UpSet: Visualization of Intersecting Sets", "author": "Alexander Lex, Nils Gehlenborg, Hendrik Strobelt, Romain Vuillemot, Hanspeter Pfister", "url": "https://upset.app/" }
+}

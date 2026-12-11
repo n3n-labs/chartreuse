@@ -1,0 +1,26 @@
+{
+  "id": "explorable",
+  "name": "Explorable",
+  "family": "scale",
+  "tier": "free",
+  "summary": "Use an explorable when the reader should own one input: drag a number in a sentence and the chart recomputes from real data.",
+  "title": "At airliner speed, Neptune is more than five centuries away",
+  "subtitle": "Travel time from Earth's orbit to each planet's orbit at a speed you choose, using NASA's mean distances from the Sun",
+  "howToRead": "Drag the underlined speed left or right (or use the presets); every bar is the time to cover that gap at that speed.",
+  "useWhen": ["one assumption drives the result and readers want to test it", "the data is fixed but the question is 'what if'", "you want people to build intuition by playing"],
+  "avoidWhen": ["the input has no sensible range", "the model is too simple and the result would mislead", "readers need a single answer, not a tool"],
+  "fields": [
+    { "name": "name", "type": "category", "description": "the planet, or the Moon" },
+    { "name": "fromSun", "type": "number", "description": "mean distance from the Sun, million km (for the Moon: from Earth)", "unit": "million km", "format": "decimal" }
+  ],
+  "interactive": ["slider"],
+  "interactions": ["drag the underlined speed in the sentence", "press a preset (walk, car, airliner, light)", "hover or tap a bar to read the distance and time"],
+  "motion": "Bars stretch and shrink live as you drag; a preset glides the speed to its value.", "motionDir": "none",
+  "sound": "A chime on presets. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "five centuries", "in": "title"}],
+  "tags": ["explorable", "what if", "reactive document", "bret victor", "space", "planets", "distance", "speed"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "Planetary Fact Sheet", "publisher": "NASA Space Science Data Coordinated Archive", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
+  "note": "Gaps are the difference between mean orbital distances (orbits taken as circles, planets lined up), so they are the shortest possible straight-line trips; real missions curve and take longer.",
+  "reference": { "title": "Explorable Explanations", "author": "Bret Victor", "url": "https://worrydream.com/ExplorableExplanations/" }
+}

@@ -1,0 +1,5 @@
+# Cloudflare static assets: redirects before the app loads.
+# /m is the short link in the "Made with Chartreuse" mark on free renders (docs/metrics.md, referral).
+/m  /?utm_source=watermark&utm_medium=render&utm_campaign=made_with_chartreuse  302
+# Pro is gone (all open source, 2026-12-07): old pricing links go home.
+/pricing  /  301

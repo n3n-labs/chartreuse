@@ -1,0 +1,76 @@
+{
+  "id": "rain-gauge",
+  "name": "Rain gauge",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use rain gauges to show amounts that accumulate, like rainfall or savings: drops fall into a cylinder per item until the water reaches its value.",
+  "title": "Colombia gets about 180 times as much rain as Egypt",
+  "subtitle": "Average precipitation in depth, mm per year",
+  "howToRead": "Each cylinder is one country, filled to the depth of rain and snow it gets in an average year; the marks are every 500 mm.",
+  "useWhen": [
+    "amounts that build up, such as rain, water use or savings",
+    "4 to 10 items on one scale",
+    "the wettest and driest gap is the story"
+  ],
+  "avoidWhen": [
+    "values can be negative",
+    "many items (the gauges get thin)",
+    "the amounts don't accumulate"
+  ],
+  "fields": [
+    {
+      "name": "country",
+      "type": "place",
+      "description": "country"
+    },
+    {
+      "name": "mm",
+      "type": "number",
+      "description": "long-term average precipitation, mm per year",
+      "unit": "mm",
+      "format": "count"
+    },
+    {
+      "name": "year",
+      "type": "year",
+      "description": "year of the World Bank release"
+    }
+  ],
+  "interactions": [
+    "hover or tap a gauge to read its rainfall and how it compares with the driest"
+  ],
+  "motion": "A shower falls from the cloud bank for about three seconds, heavier over wet countries, while the water in each gauge rises to its level; then the rain stops.",
+  "motionDir": "up",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "180 times",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "fill",
+    "accumulation",
+    "rainfall",
+    "climate",
+    "weather",
+    "water",
+    "geography"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Average precipitation in depth (mm per year), AG.LND.PRCP.MM",
+    "publisher": "World Bank (Food and Agriculture Organization AQUASTAT)",
+    "url": "https://data.worldbank.org/indicator/AG.LND.PRCP.MM",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "These are long-term averages over each country's whole area, not one year's rainfall; the number of drops drawn is for show."
+}

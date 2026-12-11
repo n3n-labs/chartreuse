@@ -1,0 +1,18 @@
+{
+  "limit": 200000,
+  "parts": ["Tool results", "System prompt", "History", "Answer"],
+  "turns": [
+    {"turn": 1, "phase": "Explore", "Tool results": 0, "System prompt": 12000, "History": 300, "Answer": 400},
+    {"turn": 2, "phase": "Explore", "Tool results": 8000, "System prompt": 12000, "History": 900, "Answer": 350},
+    {"turn": 3, "phase": "Explore", "Tool results": 21000, "System prompt": 12000, "History": 1500, "Answer": 500},
+    {"turn": 4, "phase": "Explore", "Tool results": 39000, "System prompt": 12000, "History": 2200, "Answer": 600},
+    {"turn": 5, "phase": "Edit", "Tool results": 64000, "System prompt": 12000, "History": 3100, "Answer": 1800},
+    {"turn": 6, "phase": "Edit", "Tool results": 92000, "System prompt": 12000, "History": 4800, "Answer": 2100},
+    {"turn": 7, "phase": "Edit", "Tool results": 131000, "System prompt": 12000, "History": 6600, "Answer": 900},
+    {"turn": 8, "phase": "Edit", "Tool results": 168000, "System prompt": 12000, "History": 8400, "Answer": 700},
+    {"turn": 9, "phase": "Verify", "Tool results": 9000, "System prompt": 12000, "History": 4000, "Answer": 1200},
+    {"turn": 10, "phase": "Verify", "Tool results": 26000, "System prompt": 12000, "History": 5200, "Answer": 800},
+    {"turn": 11, "phase": "Verify", "Tool results": 44000, "System prompt": 12000, "History": 6100, "Answer": 1500}
+  ],
+  "events": [{"turn": 9, "kind": "compaction"}]
+}

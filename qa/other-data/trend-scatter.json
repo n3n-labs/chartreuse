@@ -1,0 +1,194 @@
+[
+ {
+  "country": "Barking and Dagenham",
+  "continent": "Outer",
+  "gdp": 34805,
+  "meat": 4.9
+ },
+ {
+  "country": "Barnet",
+  "continent": "Outer",
+  "gdp": 47228,
+  "meat": 6.3
+ },
+ {
+  "country": "Bexley",
+  "continent": "Outer",
+  "gdp": 32618,
+  "meat": 2.3
+ },
+ {
+  "country": "Brent",
+  "continent": "Outer",
+  "gdp": 28930,
+  "meat": 4.7
+ },
+ {
+  "country": "Bromley",
+  "continent": "Outer",
+  "gdp": 29779,
+  "meat": 3.9
+ },
+ {
+  "country": "Camden",
+  "continent": "Inner",
+  "gdp": 45060,
+  "meat": 10.7
+ },
+ {
+  "country": "Croydon",
+  "continent": "Outer",
+  "gdp": 32138,
+  "meat": 5
+ },
+ {
+  "country": "Ealing",
+  "continent": "Outer",
+  "gdp": 38224,
+  "meat": 4.2
+ },
+ {
+  "country": "Enfield",
+  "continent": "Outer",
+  "gdp": 34575,
+  "meat": 5.7
+ },
+ {
+  "country": "Greenwich",
+  "continent": "Outer",
+  "gdp": 39038,
+  "meat": 4.8
+ },
+ {
+  "country": "Hackney",
+  "continent": "Inner",
+  "gdp": 33911,
+  "meat": 15.4
+ },
+ {
+  "country": "Hammersmith and Fulham",
+  "continent": "Inner",
+  "gdp": 46104,
+  "meat": 12
+ },
+ {
+  "country": "Haringey",
+  "continent": "Inner",
+  "gdp": 44196,
+  "meat": 10.2
+ },
+ {
+  "country": "Harrow",
+  "continent": "Outer",
+  "gdp": 33042,
+  "meat": 4.6
+ },
+ {
+  "country": "Havering",
+  "continent": "Outer",
+  "gdp": 25272,
+  "meat": 3
+ },
+ {
+  "country": "Hillingdon",
+  "continent": "Outer",
+  "gdp": 36338,
+  "meat": 6.2
+ },
+ {
+  "country": "Hounslow",
+  "continent": "Outer",
+  "gdp": 26970,
+  "meat": 5.6
+ },
+ {
+  "country": "Islington",
+  "continent": "Inner",
+  "gdp": 48918,
+  "meat": 9.8
+ },
+ {
+  "country": "Kensington and Chelsea",
+  "continent": "Inner",
+  "gdp": 45230,
+  "meat": 3.1
+ },
+ {
+  "country": "Kingston upon Thames",
+  "continent": "Outer",
+  "gdp": 33319,
+  "meat": 3.7
+ },
+ {
+  "country": "Lambeth",
+  "continent": "Inner",
+  "gdp": 44449,
+  "meat": 10.3
+ },
+ {
+  "country": "Lewisham",
+  "continent": "Inner",
+  "gdp": 46833,
+  "meat": 7.2
+ },
+ {
+  "country": "Merton",
+  "continent": "Outer",
+  "gdp": 34093,
+  "meat": 6.1
+ },
+ {
+  "country": "Newham",
+  "continent": "Outer",
+  "gdp": 28436,
+  "meat": 1.9
+ },
+ {
+  "country": "Redbridge",
+  "continent": "Outer",
+  "gdp": 31074,
+  "meat": 3.7
+ },
+ {
+  "country": "Richmond upon Thames",
+  "continent": "Outer",
+  "gdp": 37256,
+  "meat": 4.3
+ },
+ {
+  "country": "Southwark",
+  "continent": "Inner",
+  "gdp": 42760,
+  "meat": 11.8
+ },
+ {
+  "country": "Sutton",
+  "continent": "Outer",
+  "gdp": 31310,
+  "meat": 4.3
+ },
+ {
+  "country": "Tower Hamlets",
+  "continent": "Inner",
+  "gdp": 37875,
+  "meat": 11.2
+ },
+ {
+  "country": "Waltham Forest",
+  "continent": "Outer",
+  "gdp": 37511,
+  "meat": 5.6
+ },
+ {
+  "country": "Wandsworth",
+  "continent": "Inner",
+  "gdp": 33308,
+  "meat": 8.7
+ },
+ {
+  "country": "Westminster",
+  "continent": "Inner",
+  "gdp": 39850,
+  "meat": 8.2
+ }
+]

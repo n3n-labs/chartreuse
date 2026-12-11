@@ -1,0 +1,88 @@
+{
+  "id": "highlight-line",
+  "name": "One line in focus",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use one line in focus to tell one series' story against the crowd: the hero in ink, every other series in grey.",
+  "title": "South Korea's fertility rate fell from six children per woman to 0.72",
+  "subtitle": "Births per woman, 1950 to 2023, South Korea against thirteen other countries and the world",
+  "howToRead": "The blue line is South Korea; grey lines are the others; the dashed line is the 2.1 that keeps a population steady.",
+  "useWhen": [
+    "one series is the story and the rest are context",
+    "many series would tangle if all were coloured",
+    "readers may want to switch the focus"
+  ],
+  "avoidWhen": [
+    "every series matters equally (use small multiples)",
+    "only two or three series (colour them all)",
+    "the grey context would hide the point"
+  ],
+  "fields": [
+    {
+      "name": "years",
+      "type": "year",
+      "description": "the shared time axis"
+    },
+    {
+      "name": "series[].name",
+      "type": "category",
+      "description": "the country or the world"
+    },
+    {
+      "name": "series[].values",
+      "type": "number",
+      "description": "births per woman, one per year",
+      "unit": "births per woman",
+      "format": "decimal"
+    }
+  ],
+  "hints": {
+    "focus": "South Korea",
+    "picks": "South Korea, Niger, India, Iran, United States, World",
+    "reference": 2.1,
+    "referenceUnit": "births per woman",
+    "referenceLabel": "replacement level"
+  },
+  "interactions": [
+    "hover a grey line to read it; tap it to put it in focus",
+    "buttons switch the focus to a few telling countries"
+  ],
+  "motion": "The grey crowd fades in, then the focused line draws on over it; switching focus slides the ink to the new line.",
+  "sound": "A pen scratch while the line draws, its pitch following the line; a note as the end value lands. A pop on hover; a chime when the focus changes. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "South Korea",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "0.72",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "highlight",
+    "focus",
+    "one line",
+    "spaghetti",
+    "population",
+    "births",
+    "demography"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "3 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Fertility rate: children per woman",
+    "publisher": "Our World in Data (UN World Population Prospects)",
+    "url": "https://ourworldindata.org/grapher/children-born-per-woman",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "In 2023 only Macao and Hong Kong, both territories, were lower than South Korea in this dataset."
+}

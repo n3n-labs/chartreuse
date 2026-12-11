@@ -1,0 +1,85 @@
+{
+  "id": "reveal-wipe",
+  "name": "Reveal wipe",
+  "family": "parts",
+  "tier": "free",
+  "summary": "Use a reveal wipe to hold back one answer behind a curtain, so readers pause and guess before the real value appears.",
+  "title": "Only 9% of the world's plastic waste is recycled",
+  "subtitle": "What happened to the world's plastic waste in 2019, % of 353 million tonnes",
+  "howToRead": "Drag the curtain to the right, or press Reveal, to uncover how the world's plastic waste ends up.",
+  "useWhen": [
+    "the answer is a single surprising share or number",
+    "you present live and want a beat of suspense",
+    "a social clip needs a reveal moment"
+  ],
+  "avoidWhen": [
+    "readers need the answer at a glance (reports, dashboards)",
+    "nothing about the value is surprising",
+    "the chart will be printed"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year of the estimate"
+    },
+    {
+      "name": "fates[].fate",
+      "type": "category",
+      "description": "what happened to the waste"
+    },
+    {
+      "name": "fates[].tonnes",
+      "type": "number",
+      "description": "tonnes of plastic waste",
+      "unit": "tonnes",
+      "format": "count",
+      "sign": "non-negative"
+    }
+  ],
+  "interactive": [
+    "drag"
+  ],
+  "interactions": [
+    "drag the curtain handle to wipe",
+    "Reveal wipes it for you; Close pulls it back",
+    "hover or tap a part of the bar to read its tonnes"
+  ],
+  "motion": "A striped curtain slides off the bar from left to right; each share counts up as it is uncovered.",
+  "motionDir": "chord-a",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "9%",
+      "in": "title",
+      "ink": 0
+    }
+  ],
+  "tags": [
+    "reveal",
+    "wipe",
+    "curtain",
+    "suspense",
+    "share",
+    "plastic",
+    "recycling",
+    "waste"
+  ],
+  "hints": {
+    "question": "How much of the world's plastic waste gets recycled?"
+  },
+  "mobile": "desktop",
+  "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Global plastic waste by fate",
+    "publisher": "Our World in Data (OECD Global Plastics Outlook)",
+    "url": "https://ourworldindata.org/grapher/plastic-fate",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Mismanaged waste includes plastic that is littered, dumped or burned in the open."
+}

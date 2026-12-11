@@ -1,0 +1,24 @@
+{
+ "nodes": [
+  { "id": "seeds", "label": "Seed URLs" },
+  { "id": "sitemaps", "label": "Sitemaps" },
+  { "id": "links", "label": "Discovered links" },
+  { "id": "frontier", "label": "Frontier" },
+  { "id": "fetched", "label": "Fetched" },
+  { "id": "parsed", "label": "Parsed" },
+  { "id": "indexed", "label": "Indexed" },
+  { "id": "failed", "label": "Failed" },
+  { "id": "duplicate", "label": "Duplicate" }
+ ],
+ "links": [
+  { "source": "seeds", "target": "frontier", "value": 120000 },
+  { "source": "sitemaps", "target": "frontier", "value": 340000 },
+  { "source": "links", "target": "frontier", "value": 540000 },
+  { "source": "frontier", "target": "fetched", "value": 810000 },
+  { "source": "frontier", "target": "failed", "value": 190000 },
+  { "source": "fetched", "target": "parsed", "value": 690000 },
+  { "source": "fetched", "target": "failed", "value": 120000 },
+  { "source": "parsed", "target": "indexed", "value": 520000 },
+  { "source": "parsed", "target": "duplicate", "value": 170000 }
+ ]
+}

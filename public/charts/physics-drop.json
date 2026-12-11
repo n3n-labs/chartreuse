@@ -1,0 +1,121 @@
+{
+  "id": "physics-drop",
+  "name": "Physics drop",
+  "family": "parts",
+  "tier": "free",
+  "physics": [
+    "gravity",
+    "restitution",
+    "friction",
+    "drag",
+    "size",
+    "seed"
+  ],
+  "summary": "Use a physics drop to count things into groups: one ball per item falls into its group's bin, so the piles are the totals and every ball can be read.",
+  "title": "Only 70 of 1,036 Nobel laureates have been women",
+  "subtitle": "Nobel Prize laureates by prize, 1901–2026; one ball per award to a person or organisation",
+  "howToRead": "Each ball is one laureate, dropped in award order into its prize's bin; the blue balls are women.",
+  "useWhen": [
+    "counting individual items into 2 to 8 groups",
+    "each item is worth reading on its own (a name, a date)",
+    "the size of the piles and one highlighted kind tell the story"
+  ],
+  "avoidWhen": [
+    "more than about 1,500 items (aggregate first)",
+    "you need exact comparisons of close totals (use bars)",
+    "the items have no natural groups",
+    "more than 8 groups (from the 8th on they share one Other bin)"
+  ],
+  "fields": [
+    {
+      "name": "categories",
+      "type": "category",
+      "description": "the groups, one bin each in this order (2 to 8; the example: the six Nobel Prize categories)"
+    },
+    {
+      "name": "laureates[0]",
+      "type": "text",
+      "description": "the item's name (the example: a laureate)"
+    },
+    {
+      "name": "laureates[1]",
+      "type": "year",
+      "description": "its year; balls drop and Play steps in year order"
+    },
+    {
+      "name": "laureates[2]",
+      "type": "id",
+      "description": "index into categories"
+    },
+    {
+      "name": "laureates[3]",
+      "type": "category",
+      "description": "its colour group code; names and colours from hints.groups (the example: w woman, m man, o organisation, men in the resting colour); without the hint the codes are the legend"
+    }
+  ],
+  "hints": {
+    "unit": {
+      "one": "laureate",
+      "many": "laureates"
+    },
+    "groups": [
+      {
+        "code": "w",
+        "name": "Women",
+        "one": "woman",
+        "many": "women",
+        "short": "♀"
+      },
+      {
+        "code": "m",
+        "name": "Men",
+        "rest": true
+      },
+      {
+        "code": "o",
+        "name": "Organisations",
+        "one": "orgs",
+        "many": "orgs",
+        "short": "org"
+      }
+    ]
+  },
+  "interactions": [
+    "hover or tap a ball to read the laureate, prize and year",
+    "hover a bin's label for its totals",
+    "Play fills the bins decade by decade",
+    "Drop again replays the simulation"
+  ],
+  "motion": "A Matter.js simulation drops the balls in award order, so the year counter runs from 1901 as the piles grow; the balls bounce a few times, settle and the engine stops.",
+  "sound": "A soft plink now and then as balls fall, a chime when the piles settle, a pop on hover pitched by prize. Quiet while it starts; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "70 of 1,036",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "physics",
+    "Matter.js",
+    "unit chart",
+    "counts",
+    "groups",
+    "Nobel Prize",
+    "gender",
+    "history"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Nobel Prize API v2.1: nobelPrizes and laureates",
+    "publisher": "Nobel Prize Outreach",
+    "url": "https://api.nobelprize.org/2.1/nobelPrizes",
+    "license": "CC0 1.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "A laureate who won twice (Marie Curie, Linus Pauling, John Bardeen, Frederick Sanger, the Red Cross, UNHCR) is one ball per award. Economics is the Sveriges Riksbank Prize, awarded since 1969."
+}

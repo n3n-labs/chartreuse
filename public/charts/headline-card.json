@@ -1,0 +1,83 @@
+{
+  "id": "headline-card",
+  "name": "Headline card",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use a headline card when one number and one claim make the point: an eyebrow, a headline with one underlined word, a stat badge and the trend behind it.",
+  "title": "Six billion people now use the internet, almost six times as many as in 2005",
+  "subtitle": "People who used the internet in the last three months, world, 2005 to 2025",
+  "howToRead": "The badge is the latest year's total; the line behind it is every year since 2005, with a dot every five years.",
+  "useWhen": [
+    "a cover image for an article, a post or a slide",
+    "one headline number with its trend for context",
+    "readers glance for a second and must get the claim"
+  ],
+  "avoidWhen": [
+    "several numbers matter equally (use bars or a ranked table)",
+    "the trend has turns that need explaining (use an annotated line)",
+    "the headline would claim more than the data shows"
+  ],
+  "needs": "It needs a series: at least two years with a value each (the line, and the badge's change). A single number with no history doesn't fit: never invent a series for it; set it as text in your own layout instead.",
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year"
+    },
+    {
+      "name": "users",
+      "type": "number",
+      "description": "people who used the internet in the last three months, world",
+      "unit": "people",
+      "format": "count"
+    }
+  ],
+  "interactions": [
+    "hover or tap along the line to set the badge to that year"
+  ],
+  "motion": "The headline's key word is underlined by hand, the line draws itself with its dots popping in, then the badge pops in with a small spring.",
+  "motionDir": "none",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "tags": [
+    "cover",
+    "headline",
+    "stat badge",
+    "annotation",
+    "underline",
+    "social card",
+    "internet"
+  ],
+  "annotations": [
+    {
+      "kind": "eyebrow",
+      "on": "the topic, in tracked caps above the headline"
+    },
+    {
+      "kind": "underline",
+      "on": "the one word that carries the claim"
+    },
+    {
+      "kind": "badge",
+      "on": "the latest total, with an up arrow"
+    }
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Number of people using the Internet",
+    "publisher": "Our World in Data (International Telecommunication Union, via the World Bank's World Development Indicators)",
+    "url": "https://ourworldindata.org/grapher/number-of-internet-users",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-02"
+  },
+  "eyebrow": "The world online",
+  "hints": {
+    "lead": "Internet use grew"
+  },
+  "note": "An internet user is anyone who used the internet from any device in the last three months. The 2025 world figure is the World Bank's estimate."
+}

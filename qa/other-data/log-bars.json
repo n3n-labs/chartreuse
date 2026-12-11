@@ -1,0 +1,74 @@
+[
+ {
+  "system": "Intel 4004",
+  "date": "1971-11-15",
+  "flop": 2300,
+  "group": "CPU"
+ },
+ {
+  "system": "Intel 8086",
+  "date": "1978-06-08",
+  "flop": 29000,
+  "group": "CPU"
+ },
+ {
+  "system": "Intel 80386",
+  "date": "1985-10-17",
+  "flop": 275000,
+  "group": "CPU"
+ },
+ {
+  "system": "Pentium",
+  "date": "1993-03-22",
+  "flop": 3100000,
+  "group": "CPU"
+ },
+ {
+  "system": "Pentium 4",
+  "date": "2000-11-20",
+  "flop": 42000000,
+  "group": "CPU"
+ },
+ {
+  "system": "GeForce 256",
+  "date": "1999-08-31",
+  "flop": 17000000,
+  "group": "GPU"
+ },
+ {
+  "system": "Core 2 Duo",
+  "date": "2006-07-27",
+  "flop": 291000000,
+  "group": "CPU"
+ },
+ {
+  "system": "Apple A7",
+  "date": "2013-09-20",
+  "flop": 1000000000,
+  "group": "Phone chip"
+ },
+ {
+  "system": "Apple M1",
+  "date": "2020-11-10",
+  "flop": 16000000000,
+  "group": "Phone chip"
+ },
+ {
+  "system": "Nvidia H100",
+  "date": "2022-03-22",
+  "flop": 80000000000,
+  "group": "GPU"
+ },
+ {
+  "system": "Apple M2 Ultra",
+  "date": "2023-06-05",
+  "flop": 134000000000,
+  "group": "Phone chip"
+ },
+ {
+  "system": "Nvidia B200",
+  "date": "2024-03-18",
+  "flop": 208000000000,
+  "group": "GPU"
+ }
+]

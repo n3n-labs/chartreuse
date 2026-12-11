@@ -1,0 +1,105 @@
+{
+  "id": "orbit-system",
+  "name": "Orbit system",
+  "family": "relationships",
+  "tier": "free",
+  "summary": "Use an orbit system to show items with two measures at once: distance from the centre is one value, the size of each planet is another, and speed can carry a third.",
+  "title": "TRAPPIST-1's seven Earth-sized worlds race round their star in years of 1.5 to 19 days",
+  "subtitle": "The planets of TRAPPIST-1: distance from the star (au), size (Earth radii) and year length (days)",
+  "howToRead": "Each ring is a planet's orbit, its distance from the star to scale; dot size is the planet's size, and they move at their real relative speeds.",
+  "useWhen": [
+    "a few items that share a centre, each with a distance and a size",
+    "the order outward from the centre is the story",
+    "motion can show a third measure, such as speed"
+  ],
+  "avoidWhen": [
+    "more than about 10 items",
+    "the distances span many orders of magnitude (use a log scale or a zoom ladder)",
+    "readers need exact comparisons of size"
+  ],
+  "fields": [
+    {
+      "name": "planet",
+      "type": "category",
+      "description": "the planet's letter, b to h"
+    },
+    {
+      "name": "au",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "orbit's semi-major axis, astronomical units; sets the ring",
+      "unit": "AU",
+      "format": "decimal",
+      "fixed": true
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "planet radius, Earth radii; sets the dot",
+      "unit": "Earth radii",
+      "format": "decimal",
+      "fixed": true
+    },
+    {
+      "name": "days",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "orbital period, Earth days; sets the speed",
+      "unit": "days",
+      "format": "decimal",
+      "fixed": true
+    },
+    {
+      "name": "insolation",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "starlight received, relative to Earth; sets the colour",
+      "unit": "× Earth",
+      "format": "decimal",
+      "fixed": true
+    }
+  ],
+  "hints": {
+    "star": "TRAPPIST-1"
+  },
+  "interactions": [
+    "hover or tap a planet or its row to read its orbit, size, year and sunlight",
+    "Pause orbits stops the motion"
+  ],
+  "motion": "The orbits ring out from the star, then the planets circle it at their true relative speeds: b's 1.5-day year takes four seconds, h's 18.8-day year almost fifty.",
+  "motionDir": "none",
+  "sound": "A soft pop on hover, pitched by planet. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "1.5 to 19 days",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "orbits",
+    "planets",
+    "solar system",
+    "exoplanets",
+    "radial",
+    "two values",
+    "space",
+    "astronomy"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Planetary Systems table (TRAPPIST-1, default parameter set)",
+    "publisher": "NASA Exoplanet Archive (NASA / Caltech-IPAC)",
+    "url": "https://exoplanetarchive.ipac.caltech.edu/",
+    "license": "Public (NASA Exoplanet Archive data are free to use with acknowledgement)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Orbits are drawn as circles at their semi-major axis; planet sizes are exaggerated against the orbits. The starting positions are spread for legibility; they are not the planets' real positions today. The Earth's-sunlight ring is interpolated between planets d and e."
+}

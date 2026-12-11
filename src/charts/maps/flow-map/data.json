@@ -1,0 +1,266 @@
+{
+ "airports": {
+  "Jeju": [
+   126.49,
+   33.51
+  ],
+  "Seoul–Gimpo": [
+   126.79,
+   37.56
+  ],
+  "Sapporo–Chitose": [
+   141.69,
+   42.78
+  ],
+  "Tokyo–Haneda": [
+   139.78,
+   35.55
+  ],
+  "Fukuoka": [
+   130.45,
+   33.59
+  ],
+  "Hanoi": [
+   105.81,
+   21.22
+  ],
+  "Ho Chi Minh City": [
+   106.66,
+   10.82
+  ],
+  "Jeddah": [
+   39.16,
+   21.68
+  ],
+  "Riyadh": [
+   46.7,
+   24.96
+  ],
+  "Sydney": [
+   151.18,
+   -33.95
+  ],
+  "Melbourne": [
+   144.84,
+   -37.67
+  ],
+  "Naha": [
+   127.65,
+   26.2
+  ],
+  "Mumbai": [
+   72.87,
+   19.09
+  ],
+  "Delhi": [
+   77.1,
+   28.56
+  ],
+  "Beijing–Capital": [
+   116.6,
+   40.08
+  ],
+  "Shanghai–Hongqiao": [
+   121.34,
+   31.2
+  ],
+  "Shenzhen": [
+   113.81,
+   22.64
+  ],
+  "Hong Kong": [
+   113.92,
+   22.31
+  ],
+  "Taipei-Taoyuan": [
+   121.23,
+   25.08
+  ],
+  "Cairo": [
+   31.41,
+   30.12
+  ],
+  "Kuala Lumpur": [
+   101.71,
+   2.75
+  ],
+  "Singapore": [
+   103.99,
+   1.36
+  ],
+  "Seoul-Incheon": [
+   126.44,
+   37.46
+  ],
+  "Tokyo-Narita": [
+   140.39,
+   35.77
+  ],
+  "Osaka-Kansai": [
+   135.24,
+   34.43
+  ],
+  "Jakarta": [
+   106.66,
+   -6.13
+  ],
+  "Dubai": [
+   55.36,
+   25.25
+  ],
+  "Bangkok-Suvarnabhumi": [
+   100.75,
+   13.69
+  ],
+  "London–Heathrow": [
+   -0.45,
+   51.47
+  ],
+  "New York–JFK": [
+   -73.78,
+   40.64
+  ]
+ },
+ "routes": [
+  {
+   "kind": "domestic",
+   "rank": 1,
+   "a": "Jeju",
+   "b": "Seoul–Gimpo",
+   "seats": 14384766
+  },
+  {
+   "kind": "domestic",
+   "rank": 2,
+   "a": "Sapporo–Chitose",
+   "b": "Tokyo–Haneda",
+   "seats": 12099499
+  },
+  {
+   "kind": "domestic",
+   "rank": 3,
+   "a": "Fukuoka",
+   "b": "Tokyo–Haneda",
+   "seats": 11496706
+  },
+  {
+   "kind": "domestic",
+   "rank": 4,
+   "a": "Hanoi",
+   "b": "Ho Chi Minh City",
+   "seats": 11078775
+  },
+  {
+   "kind": "domestic",
+   "rank": 5,
+   "a": "Jeddah",
+   "b": "Riyadh",
+   "seats": 9819558
+  },
+  {
+   "kind": "domestic",
+   "rank": 6,
+   "a": "Sydney",
+   "b": "Melbourne",
+   "seats": 8951497
+  },
+  {
+   "kind": "domestic",
+   "rank": 7,
+   "a": "Tokyo–Haneda",
+   "b": "Naha",
+   "seats": 8052864
+  },
+  {
+   "kind": "domestic",
+   "rank": 8,
+   "a": "Mumbai",
+   "b": "Delhi",
+   "seats": 7642016
+  },
+  {
+   "kind": "domestic",
+   "rank": 9,
+   "a": "Beijing–Capital",
+   "b": "Shanghai–Hongqiao",
+   "seats": 7454950
+  },
+  {
+   "kind": "domestic",
+   "rank": 10,
+   "a": "Shanghai–Hongqiao",
+   "b": "Shenzhen",
+   "seats": 7138673
+  },
+  {
+   "kind": "international",
+   "rank": 1,
+   "a": "Hong Kong",
+   "b": "Taipei-Taoyuan",
+   "seats": 6832683
+  },
+  {
+   "kind": "international",
+   "rank": 2,
+   "a": "Cairo",
+   "b": "Jeddah",
+   "seats": 5753491
+  },
+  {
+   "kind": "international",
+   "rank": 3,
+   "a": "Kuala Lumpur",
+   "b": "Singapore",
+   "seats": 5574409
+  },
+  {
+   "kind": "international",
+   "rank": 4,
+   "a": "Seoul-Incheon",
+   "b": "Tokyo-Narita",
+   "seats": 5069779
+  },
+  {
+   "kind": "international",
+   "rank": 5,
+   "a": "Seoul-Incheon",
+   "b": "Osaka-Kansai",
+   "seats": 4959596
+  },
+  {
+   "kind": "international",
+   "rank": 6,
+   "a": "Jakarta",
+   "b": "Singapore",
+   "seats": 4619323
+  },
+  {
+   "kind": "international",
+   "rank": 7,
+   "a": "Dubai",
+   "b": "Riyadh",
+   "seats": 4465632
+  },
+  {
+   "kind": "international",
+   "rank": 8,
+   "a": "Bangkok-Suvarnabhumi",
+   "b": "Hong Kong",
+   "seats": 4169125
+  },
+  {
+   "kind": "international",
+   "rank": 9,
+   "a": "Taipei-Taoyuan",
+   "b": "Tokyo-Narita",
+   "seats": 4021181
+  },
+  {
+   "kind": "international",
+   "rank": 10,
+   "a": "London–Heathrow",
+   "b": "New York–JFK",
+   "seats": 3971000
+  }
+ ]
+}

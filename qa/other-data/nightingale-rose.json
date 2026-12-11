@@ -1,0 +1,86 @@
+[
+ {
+  "period": "Jan 2023",
+  "heating": 410,
+  "potholes": 180,
+  "noise": 90,
+  "flooding": 120
+ },
+ {
+  "period": "Feb 2023",
+  "heating": 380,
+  "potholes": 260,
+  "noise": 85,
+  "flooding": 140
+ },
+ {
+  "period": "Mar 2023",
+  "heating": 250,
+  "potholes": 340,
+  "noise": 110,
+  "flooding": 95
+ },
+ {
+  "period": "Apr 2023",
+  "heating": 120,
+  "potholes": 290,
+  "noise": 150,
+  "flooding": 70
+ },
+ {
+  "period": "May 2023",
+  "heating": 40,
+  "potholes": 180,
+  "noise": 210,
+  "flooding": 60
+ },
+ {
+  "period": "Jun 2023",
+  "heating": 10,
+  "potholes": 110,
+  "noise": 280,
+  "flooding": 55
+ },
+ {
+  "period": "Jul 2023",
+  "heating": 8,
+  "potholes": 80,
+  "noise": 330,
+  "flooding": 90
+ },
+ {
+  "period": "Aug 2023",
+  "heating": 9,
+  "potholes": 75,
+  "noise": 320,
+  "flooding": 110
+ },
+ {
+  "period": "Sep 2023",
+  "heating": 30,
+  "potholes": 90,
+  "noise": 240,
+  "flooding": 85
+ },
+ {
+  "period": "Oct 2023",
+  "heating": 150,
+  "potholes": 120,
+  "noise": 160,
+  "flooding": 130
+ },
+ {
+  "period": "Nov 2023",
+  "heating": 320,
+  "potholes": 140,
+  "noise": 110,
+  "flooding": 170
+ },
+ {
+  "period": "Dec 2023",
+  "heating": 430,
+  "potholes": 160,
+  "noise": 100,
+  "flooding": 150
+ }
+]

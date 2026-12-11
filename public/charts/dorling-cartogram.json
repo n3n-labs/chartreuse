@@ -1,0 +1,76 @@
+{
+  "id": "dorling-cartogram",
+  "name": "Dorling cartogram",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use a Dorling cartogram to redraw countries as circles sized by a total, kept near their place on the map.",
+  "title": "China made more solar power than the next eight countries combined",
+  "subtitle": "Electricity generated from solar, 2024, terawatt-hours; countries making at least 0.5 TWh",
+  "howToRead": "Each circle is a country near its real position; its area is the solar electricity it generated in 2024.",
+  "useWhen": [
+    "a total per country, where land area would mislead",
+    "a world-scale picture of who has how much",
+    "10 to 150 places"
+  ],
+  "avoidWhen": [
+    "readers must find countries by exact shape (use a choropleth)",
+    "values are rates (use a choropleth)",
+    "exact comparisons matter (use sorted bars)"
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "type": "id",
+      "description": "ISO 3166-1 numeric code"
+    },
+    {
+      "name": "name",
+      "type": "place",
+      "description": "the country"
+    },
+    {
+      "name": "twh",
+      "type": "number",
+      "description": "solar generation, TWh",
+      "unit": "TWh",
+      "format": "count"
+    }
+  ],
+  "interactions": [
+    "hover or tap a circle to read the country's solar output and share"
+  ],
+  "motion": "The map fades as each country swells from its own centre into a circle and nudges its neighbours aside.",
+  "motionDir": "up",
+  "sound": "A pop on hover, pitched by rank. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "the next eight countries combined",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "cartogram",
+    "Dorling",
+    "solar",
+    "electricity",
+    "energy",
+    "renewables",
+    "circles"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Solar power generation",
+    "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)",
+    "url": "https://ourworldindata.org/grapher/solar-energy-consumption",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  }
+}

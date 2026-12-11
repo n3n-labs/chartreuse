@@ -1,0 +1,255 @@
+{
+ "year": 2021,
+ "rows": [
+  {
+   "country": "Maine",
+   "continent": "Northeast",
+   "years": 76.9
+  },
+  {
+   "country": "New Hampshire",
+   "continent": "Northeast",
+   "years": 78.4
+  },
+  {
+   "country": "Vermont",
+   "continent": "Northeast",
+   "years": 79.7
+  },
+  {
+   "country": "Massachusetts",
+   "continent": "Northeast",
+   "years": 79.9
+  },
+  {
+   "country": "Rhode Island",
+   "continent": "Northeast",
+   "years": 79.7
+  },
+  {
+   "country": "Connecticut",
+   "continent": "Northeast",
+   "years": 79.1
+  },
+  {
+   "country": "New York",
+   "continent": "Northeast",
+   "years": 80.2
+  },
+  {
+   "country": "New Jersey",
+   "continent": "Northeast",
+   "years": 79.8
+  },
+  {
+   "country": "Pennsylvania",
+   "continent": "Northeast",
+   "years": 79.0
+  },
+  {
+   "country": "Ohio",
+   "continent": "Midwest",
+   "years": 81.0
+  },
+  {
+   "country": "Indiana",
+   "continent": "Midwest",
+   "years": 78.3
+  },
+  {
+   "country": "Illinois",
+   "continent": "Midwest",
+   "years": 77.1
+  },
+  {
+   "country": "Michigan",
+   "continent": "Midwest",
+   "years": 77.7
+  },
+  {
+   "country": "Wisconsin",
+   "continent": "Midwest",
+   "years": 77.5
+  },
+  {
+   "country": "Minnesota",
+   "continent": "Midwest",
+   "years": 77.7
+  },
+  {
+   "country": "Iowa",
+   "continent": "Midwest",
+   "years": 74.3
+  },
+  {
+   "country": "Missouri",
+   "continent": "Midwest",
+   "years": 77.2
+  },
+  {
+   "country": "North Dakota",
+   "continent": "Midwest",
+   "years": 79.1
+  },
+  {
+   "country": "South Dakota",
+   "continent": "Midwest",
+   "years": 76.3
+  },
+  {
+   "country": "Nebraska",
+   "continent": "Midwest",
+   "years": 77.7
+  },
+  {
+   "country": "Kansas",
+   "continent": "Midwest",
+   "years": 79.0
+  },
+  {
+   "country": "Delaware",
+   "continent": "South",
+   "years": 77.6
+  },
+  {
+   "country": "Maryland",
+   "continent": "South",
+   "years": 78.6
+  },
+  {
+   "country": "Virginia",
+   "continent": "South",
+   "years": 73.5
+  },
+  {
+   "country": "West Virginia",
+   "continent": "South",
+   "years": 75.6
+  },
+  {
+   "country": "North Carolina",
+   "continent": "South",
+   "years": 75.7
+  },
+  {
+   "country": "South Carolina",
+   "continent": "South",
+   "years": 77.2
+  },
+  {
+   "country": "Georgia",
+   "continent": "South",
+   "years": 77.9
+  },
+  {
+   "country": "Florida",
+   "continent": "South",
+   "years": 71.9
+  },
+  {
+   "country": "Kentucky",
+   "continent": "South",
+   "years": 77.9
+  },
+  {
+   "country": "Tennessee",
+   "continent": "South",
+   "years": 73.9
+  },
+  {
+   "country": "Alabama",
+   "continent": "South",
+   "years": 77.3
+  },
+  {
+   "country": "Mississippi",
+   "continent": "South",
+   "years": 73.8
+  },
+  {
+   "country": "Arkansas",
+   "continent": "South",
+   "years": 76.5
+  },
+  {
+   "country": "Louisiana",
+   "continent": "South",
+   "years": 78.1
+  },
+  {
+   "country": "Oklahoma",
+   "continent": "South",
+   "years": 76.0
+  },
+  {
+   "country": "Texas",
+   "continent": "South",
+   "years": 76.5
+  },
+  {
+   "country": "Montana",
+   "continent": "West",
+   "years": 80.0
+  },
+  {
+   "country": "Idaho",
+   "continent": "West",
+   "years": 79.1
+  },
+  {
+   "country": "Wyoming",
+   "continent": "West",
+   "years": 78.8
+  },
+  {
+   "country": "Colorado",
+   "continent": "West",
+   "years": 81.0
+  },
+  {
+   "country": "New Mexico",
+   "continent": "West",
+   "years": 80.4
+  },
+  {
+   "country": "Arizona",
+   "continent": "West",
+   "years": 78.5
+  },
+  {
+   "country": "Utah",
+   "continent": "West",
+   "years": 82.7
+  },
+  {
+   "country": "Nevada",
+   "continent": "West",
+   "years": 77.3
+  },
+  {
+   "country": "Washington",
+   "continent": "West",
+   "years": 80.2
+  },
+  {
+   "country": "Oregon",
+   "continent": "West",
+   "years": 78.5
+  },
+  {
+   "country": "California",
+   "continent": "West",
+   "years": 79.1
+  },
+  {
+   "country": "Alaska",
+   "continent": "West",
+   "years": 79.9
+  },
+  {
+   "country": "Hawaii",
+   "continent": "West",
+   "years": 79.2
+  }
+ ]
+}

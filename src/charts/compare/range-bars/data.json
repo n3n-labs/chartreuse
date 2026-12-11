@@ -1,0 +1,98 @@
+[
+ {
+  "city": "Yakutsk",
+  "min": -50.4,
+  "minDate": "2024-12-31",
+  "max": 31.9,
+  "maxDate": "2024-07-14",
+  "mean": -6.7
+ },
+ {
+  "city": "Moscow",
+  "min": -31,
+  "minDate": "2024-01-13",
+  "max": 32.9,
+  "maxDate": "2024-07-03",
+  "mean": 6.9
+ },
+ {
+  "city": "New York",
+  "min": -14.9,
+  "minDate": "2024-12-23",
+  "max": 36.3,
+  "maxDate": "2024-06-23",
+  "mean": 13
+ },
+ {
+  "city": "Reykjavik",
+  "min": -15.6,
+  "minDate": "2024-12-29",
+  "max": 16.2,
+  "maxDate": "2024-08-03",
+  "mean": 3.9
+ },
+ {
+  "city": "London",
+  "min": -5.1,
+  "minDate": "2024-01-18",
+  "max": 31.3,
+  "maxDate": "2024-08-12",
+  "mean": 11.7
+ },
+ {
+  "city": "Tokyo",
+  "min": -4.9,
+  "minDate": "2024-01-26",
+  "max": 38.9,
+  "maxDate": "2024-07-30",
+  "mean": 16.7
+ },
+ {
+  "city": "Delhi",
+  "min": 3.8,
+  "minDate": "2024-01-16",
+  "max": 46,
+  "maxDate": "2024-05-26",
+  "mean": 24.8
+ },
+ {
+  "city": "Dubai",
+  "min": 12.2,
+  "minDate": "2024-03-03",
+  "max": 46.2,
+  "maxDate": "2024-07-09",
+  "mean": 28.2
+ },
+ {
+  "city": "Mexico City",
+  "min": 3.9,
+  "minDate": "2024-02-04",
+  "max": 34.2,
+  "maxDate": "2024-06-01",
+  "mean": 17.7
+ },
+ {
+  "city": "Lagos",
+  "min": 19.4,
+  "minDate": "2024-02-08",
+  "max": 34.5,
+  "maxDate": "2024-01-20",
+  "mean": 27.5
+ },
+ {
+  "city": "Singapore",
+  "min": 21.5,
+  "minDate": "2024-09-27",
+  "max": 34.2,
+  "maxDate": "2024-03-24",
+  "mean": 26.8
+ },
+ {
+  "city": "Sydney",
+  "min": 2.3,
+  "minDate": "2024-06-20",
+  "max": 37.1,
+  "maxDate": "2024-01-26",
+  "mean": 17.8
+ }
+]

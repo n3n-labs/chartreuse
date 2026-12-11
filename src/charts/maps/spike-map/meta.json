@@ -1,0 +1,75 @@
+{
+  "id": "spike-map",
+  "name": "Spike map",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use a spike map to show amounts at many places with height instead of area, so crowded points stay readable.",
+  "title": "Seven in ten big US cities grew between 2020 and 2025",
+  "subtitle": "Population of the 348 US cities with 100,000+ people, 2025 estimate; colour shows change since 2020",
+  "howToRead": "Each spike rises from a city; its height is the city's population, and its ink shows whether it grew or shrank since the 2020 census.",
+  "useWhen": [
+    "many places, many close together",
+    "values span a wide range",
+    "you want a striking skyline of where amounts pile up",
+    "points anywhere: a US map when every point is in the US, else a world or regional map fitted to them"
+  ],
+  "avoidWhen": [
+    "readers must compare exact heights (use bars)",
+    "a few points only (use bubbles)",
+    "the values are rates (use a choropleth)"
+  ],
+  "fields": [
+    {
+      "name": "city",
+      "type": "place",
+      "description": "each spike's label (municipality)"
+    },
+    {
+      "name": "st",
+      "type": "category",
+      "description": "optional: a short note after the label (state abbreviation)", "optional": true
+    },
+    {
+      "name": "p2025", "sign": "non-negative",
+      "type": "number",
+      "description": "the spike's height (1 July 2025 estimate, people)", "unit": "people", "format": "count"
+    },
+    {
+      "name": "p2020", "sign": "non-negative",
+      "type": "number",
+      "description": "optional: a baseline that colours each spike by rise or fall (2020 census, people); the key's words come from the hints up, down, from and noun", "unit": "people", "format": "count", "optional": true
+    },
+    {
+      "name": "lat",
+      "type": "number",
+      "description": "latitude; the US map when every point is in the US, else a world or regional map fitted to the points", "unit": "°", "format": "decimal", "fixed": true
+    },
+    {
+      "name": "lon",
+      "type": "number",
+      "description": "longitude", "unit": "°", "format": "decimal", "fixed": true
+    }
+  ],
+  "hints": { "up": "grew", "down": "shrank", "from": "2020", "noun": "cities" },
+  "interactions": ["hover or tap a spike to read the city, its population and its change"],
+  "motion": "Spikes rise from west to east across the country.", "motionDir": "up",
+  "sound": "A pop on hover, higher for growing cities. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "Seven in ten", "in": "title"}],
+  "tags": [
+    "spike map",
+    "US cities",
+    "population",
+    "growth",
+    "proportional symbols",
+    "census"
+  ],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
+  "source": {
+    "title": "List of United States cities by population (2025 estimates, 2020 census, coordinates)",
+    "publisher": "Wikipedia, from US Census Bureau estimates",
+    "url": "https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population",
+    "license": "CC BY-SA 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "City populations are within city limits, not metro areas. Alaska and Hawaii are drawn in insets, as on the census map."
+}

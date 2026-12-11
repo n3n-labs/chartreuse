@@ -1,0 +1,22 @@
+[
+ {
+  "continent": "Search",
+  "people": 5400,
+  "year": 2025
+ },
+ {
+  "continent": "Social",
+  "people": 2100,
+  "year": 2025
+ },
+ {
+  "continent": "Newsletter",
+  "people": 1300,
+  "year": 2025
+ },
+ {
+  "continent": "Direct",
+  "people": 900,
+  "year": 2025
+ }
+]

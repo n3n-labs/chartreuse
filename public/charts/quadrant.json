@@ -1,0 +1,116 @@
+{
+  "id": "quadrant",
+  "name": "Quadrant",
+  "family": "relationships",
+  "tier": "free",
+  "summary": "Use a quadrant chart to sort items into four named groups by two measures, each split at a meaningful line.",
+  "title": "Only 17 of 94 large countries have both plenty of electricity and mostly clean power",
+  "subtitle": "Countries over 10 million people, 2023: electricity generated per person (kWh) and the share from nuclear and renewables",
+  "howToRead": "Each dot is a country; the dashed lines split at the median country's electricity use and at half of power from low-carbon sources.",
+  "useWhen": [
+    "two measures each have a natural threshold (a target, a median, 50%)",
+    "readers need a verdict per item, such as which corner it sits in",
+    "10 to 200 items"
+  ],
+  "avoidWhen": [
+    "the thresholds are arbitrary and would mislead",
+    "the gradient matters more than the groups (use a plain scatter)",
+    "items sit on the lines, so the corner is a coin toss"
+  ],
+  "fields": [
+    {
+      "name": "country",
+      "type": "category",
+      "description": "the item"
+    },
+    {
+      "name": "kwh",
+      "type": "number",
+      "description": "electricity generated per person, kWh a year",
+      "unit": "kWh",
+      "format": "count"
+    },
+    {
+      "name": "lowCarbon",
+      "type": "number",
+      "description": "share of electricity from nuclear and renewables, %",
+      "unit": "%",
+      "format": "percent"
+    }
+  ],
+  "hints": {
+    "callouts": [
+      "Sweden",
+      "France",
+      "Brazil",
+      "Canada",
+      "Saudi Arabia",
+      "United States",
+      "China",
+      "India",
+      "Ethiopia",
+      "Kenya",
+      "Bangladesh",
+      "Nigeria",
+      "South Africa",
+      "Germany"
+    ],
+    "calloutsPhone": [
+      "Sweden",
+      "France",
+      "Saudi Arabia",
+      "United States",
+      "India",
+      "Ethiopia"
+    ],
+    "ySplit": 50,
+    "ySplitUnit": "%",
+    "q1Name": "Plenty and clean",
+    "q1Note": "high use, mostly low-carbon",
+    "q2Name": "Plenty, mostly fossil",
+    "q2Note": "high use, mostly coal, gas, oil",
+    "q3Name": "Scarce and fossil",
+    "q3Note": "low use, mostly fossil",
+    "q4Name": "Scarce but clean",
+    "q4Note": "low use, mostly hydro and other low-carbon"
+  },
+  "interactions": [
+    "hover or tap a dot to read the country",
+    "hover a corner's name to light its countries"
+  ],
+  "motion": "All dots start on the crosshair and spring out to their corners, so the split is the first thing you see.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover pitched by corner. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "17 of 94",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "quadrant",
+    "2x2",
+    "four groups",
+    "threshold",
+    "energy",
+    "electricity",
+    "clean power"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Share of electricity from low-carbon sources; per capita electricity generation; population",
+    "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy; UN WPP)",
+    "url": "https://ourworldindata.org/grapher/share-electricity-low-carbon",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Generation, not consumption: countries that import or export a lot of electricity sit slightly off their true use."
+}

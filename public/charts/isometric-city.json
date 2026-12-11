@@ -1,0 +1,82 @@
+{
+  "id": "isometric-city",
+  "name": "Isometric city",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use an isometric city to make a set of totals feel like a skyline: each item is a tower whose height is its value.",
+  "title": "China's tower of CO₂ stands taller than the next three emitters' put together",
+  "subtitle": "Annual carbon dioxide emissions from fossil fuels and industry, the 16 largest emitters, 2025, tonnes",
+  "howToRead": "Each tower is a country; its height is the CO₂ it emitted in 2025, with a floor line for every 250 million tonnes.",
+  "useWhen": [
+    "8 to 20 totals where the tallest few dominate",
+    "a skyline or 'city of data' look for an explainer",
+    "colour can carry one grouping (up to six)"
+  ],
+  "avoidWhen": [
+    "readers must compare similar heights exactly (towers at different depths are hard to compare)",
+    "values near zero matter",
+    "more than about 20 items (past 25 only the largest 25 are drawn)"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year of the emissions"
+    },
+    {
+      "name": "countries[].country",
+      "type": "category",
+      "description": "the country; one tower each. An optional `group` on each row (e.g. its continent) colours the towers, up to six groups; without it, meta.hints.groups maps names to groups, and unmapped ones are Other"
+    },
+    {
+      "name": "countries[].tonnes",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "CO₂ emitted that year, tonnes; sets the tower's height",
+      "unit": "tonnes",
+      "format": "count"
+    }
+  ],
+  "interactions": [
+    "hover or tap a tower to read its emissions"
+  ],
+  "motion": "The towers rise out of the street grid one after another, back row first, and the tallest roofs get their numbers last.",
+  "motionDir": "up",
+  "sound": "Soft pops on hover, pitched by rank. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "taller",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "isometric",
+    "city",
+    "skyline",
+    "3d",
+    "buildings",
+    "climate",
+    "co2",
+    "emissions"
+  ],
+  "hints": {
+    "floor": 250000000,
+    "groups": "China=Asia; India=Asia; Japan=Asia; Iran=Asia; Indonesia=Asia; Saudi Arabia=Asia; South Korea=Asia; Turkey=Asia; United States=North America; Canada=North America; Mexico=North America; Russia=Europe; Germany=Europe; Brazil=South America; South Africa=Africa; Australia=Oceania"
+  },
+  "mobile": "desktop",
+  "mobileNote": "3 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Annual CO₂ emissions",
+    "publisher": "Our World in Data (Global Carbon Budget)",
+    "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Fossil fuel and industry emissions only; land-use change is excluded. Continents colour the towers and are not part of the source data. Towers further back sit higher on the page, so compare heights, not roof positions."
+}

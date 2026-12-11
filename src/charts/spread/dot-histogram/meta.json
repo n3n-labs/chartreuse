@@ -1,0 +1,26 @@
+{
+  "id": "dot-histogram",
+  "name": "Dot histogram",
+  "family": "spread",
+  "tier": "free",
+  "summary": "Use a dot histogram (Wilkinson dot plot) to show a distribution where every item is a countable dot stacked into its bin.",
+  "title": "Physics Nobel winners are getting older: the median age rose from 45 to 72",
+  "subtitle": "Age of every Physics laureate in the year of the award, 1901 to 2026, stacked in two-year bins",
+  "howToRead": "Each dot is one laureate, coloured by when they won; the dashed lines mark each era's median age.",
+  "useWhen": ["50 to 300 items, where each one is a person or thing worth hovering", "the shape of the distribution and the count both matter", "a colour can split the items into up to six groups"],
+  "avoidWhen": ["thousands of items (use a histogram)", "values need precise positions (dots snap to bins)", "groups should be compared side by side (use a strip plot)", "more than six eras (later ones join the sixth)"],
+  "fields": [
+    { "name": "name", "type": "text", "description": "the item (a person or thing)" },
+    { "name": "year", "type": "year", "description": "the year, which sets the era colour (hints.eras when all fall inside the data, else about three even steps)" },
+    { "name": "age", "type": "number", "description": "award year minus birth year", "unit": "years", "format": "count" }
+  ],
+  "hints": { "eras": [1950, 2000], "topic": "Physics", "items": "laureates" },
+  "interactions": ["hover or tap a dot to meet the laureate", "Play lights one era at a time with its youngest winner"],
+  "motion": "Dots drop and bounce into their stacks in award order, from 1901 to today; the median lines appear last.", "motionDir": "chord-a",
+  "sound": "A soft pop on hover, pitched by era. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "45 to 72", "in": "title"}],
+  "tags": ["distribution", "dot plot", "Wilkinson", "Nobel", "physics", "age", "science"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "source": { "title": "Nobel Prize API v2.1: laureates in Physics", "publisher": "Nobel Prize Outreach", "url": "https://api.nobelprize.org/2.1/laureates?nobelPrizeCategory=phy", "license": "CC0 1.0", "retrieved": "2026-12-01" },
+  "note": "Age is the award year minus the birth year, so it can be one year off. John Bardeen, who won twice, appears twice."
+}

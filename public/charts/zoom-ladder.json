@@ -1,0 +1,92 @@
+{
+  "id": "zoom-ladder",
+  "name": "Zoom ladder",
+  "family": "scale",
+  "tier": "free",
+  "summary": "Use a zoom ladder, after Powers of Ten, to walk a reader across many orders of magnitude one familiar thing at a time, each about ten times bigger than the last.",
+  "title": "From a water molecule to the visible universe is a climb of more than 36 powers of ten",
+  "subtitle": "Lengths of 30 things, from 280 picometres to 870 yottametres, in metres",
+  "howToRead": "The window zooms so each thing fills it; the ladder on the right lists every rung, smallest at the bottom, with its power of ten.",
+  "useWhen": [
+    "sizes or distances that span many orders of magnitude",
+    "readers need familiar stepping stones to feel the jumps",
+    "an explainer that zooms in or out"
+  ],
+  "avoidWhen": [
+    "the values sit within one or two orders of magnitude (use bars)",
+    "readers must compare many values at once (use a log axis)",
+    "there are no familiar things to anchor each step"
+  ],
+  "fields": [
+    {
+      "name": "thing",
+      "type": "category",
+      "description": "what is measured"
+    },
+    {
+      "name": "metres",
+      "type": "number",
+      "description": "its length, height, width or distance, metres",
+      "unit": "m",
+      "format": "count"
+    },
+    {
+      "name": "asListed",
+      "type": "text",
+      "description": "the value as the source lists it, with its SI prefix"
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "description": "the source's description, shortened"
+    }
+  ],
+  "interactive": [
+    "zoom"
+  ],
+  "interactions": [
+    "click or tap a rung to zoom to it",
+    "hover a rung or a circle to read its size",
+    "Play climbs the whole ladder, zooming at each step"
+  ],
+  "motion": "On arrival the view zooms out smoothly from a water molecule to the tallest-known human; every step after that is a continuous logarithmic zoom.",
+  "motionDir": "none",
+  "sound": "A whoosh when you jump to a rung; a soft pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "36 powers of ten",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "powers of ten",
+    "orders of magnitude",
+    "zoom",
+    "log scale",
+    "size",
+    "distance",
+    "space",
+    "science"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Orders of magnitude (length)",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(length)",
+    "license": "CC BY-SA 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Each thing is drawn as a circle as wide as its length, standing on a shared floor. Distances (Earth to the Sun, to Andromeda) are drawn the same way, as widths.",
+  "reference": {
+    "title": "Powers of Ten",
+    "author": "Charles and Ray Eames",
+    "url": "https://www.eamesoffice.com/the-work/powers-of-ten/"
+  }
+}

@@ -1,0 +1,52 @@
+[
+ {
+  "body": "Sun",
+  "millionKm": 0,
+  "diameterKm": 1391400
+ },
+ {
+  "body": "Mercury",
+  "millionKm": 57.9,
+  "diameterKm": 4879
+ },
+ {
+  "body": "Venus",
+  "millionKm": 108.2,
+  "diameterKm": 12104
+ },
+ {
+  "body": "Earth",
+  "millionKm": 149.6,
+  "diameterKm": 12756
+ },
+ {
+  "body": "Mars",
+  "millionKm": 228,
+  "diameterKm": 6792
+ },
+ {
+  "body": "Jupiter",
+  "millionKm": 778.5,
+  "diameterKm": 142984
+ },
+ {
+  "body": "Saturn",
+  "millionKm": 1432,
+  "diameterKm": 120536
+ },
+ {
+  "body": "Uranus",
+  "millionKm": 2867,
+  "diameterKm": 51118
+ },
+ {
+  "body": "Neptune",
+  "millionKm": 4515,
+  "diameterKm": 49528
+ },
+ {
+  "body": "Pluto",
+  "millionKm": 5906.4,
+  "diameterKm": 2376
+ }
+]

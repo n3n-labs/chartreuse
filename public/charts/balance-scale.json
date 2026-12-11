@@ -1,0 +1,101 @@
+{
+  "id": "balance-scale",
+  "name": "Balance scale",
+  "family": "parts",
+  "tier": "free",
+  "summary": "Use a balance scale to compare two totals that add up to one whole: the beam tips towards the heavier side, and stepping through years shows when it tips the other way.",
+  "title": "Fossil fuels still outweigh clean sources in the world's electricity",
+  "subtitle": "Share of electricity from fossil fuels and from low-carbon sources (renewables and nuclear), %, 1990–2025",
+  "howToRead": "Each pan holds one side's share of the electricity made that year; the beam tips towards the heavier side, and the lines below trace both shares over time.",
+  "useWhen": [
+    "exactly two sides that make up one whole",
+    "the moment one side overtakes the other is the story",
+    "comparing that moment across a few places"
+  ],
+  "avoidWhen": [
+    "more than two parts (use a stacked bar)",
+    "the two values are not comparable or don't share a unit",
+    "small gaps matter (the tilt is approximate; read the numbers)"
+  ],
+  "fields": [
+    {
+      "name": "place",
+      "type": "place",
+      "description": "the place (a country, the EU or the world); a trailing \"(…)\" is left off its button"
+    },
+    {
+      "name": "years[].year",
+      "type": "year",
+      "description": "year"
+    },
+    {
+      "name": "years[].fossil",
+      "series": true,
+      "type": "number",
+      "description": "the left pan, any key name: share of electricity from coal, gas and oil, % (labelled hints.names, notes in hints.notes, order in hints.sides)",
+      "unit": "%",
+      "format": "percent"
+    },
+    {
+      "name": "years[].lowCarbon",
+      "series": true,
+      "type": "number",
+      "description": "the right pan, any key name: share of electricity from renewables and nuclear, %; the verdict says when it outweighs the left",
+      "unit": "%",
+      "format": "percent"
+    }
+  ],
+  "interactions": [
+    "choose a place with the buttons",
+    "tap a year on the lines to weigh it",
+    "Play steps through the years",
+    "hover a pan for its share"
+  ],
+  "motion": "The beam swings to its tilt with a springy overshoot whenever the year or place changes, the way a real scale settles.",
+  "sound": "A chime on a new place. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "outweigh",
+      "in": "title"
+    }
+  ],
+  "hints": {
+    "sides": [
+      "fossil",
+      "lowCarbon"
+    ],
+    "names": {
+      "fossil": "Fossil fuels",
+      "lowCarbon": "Low-carbon"
+    },
+    "notes": {
+      "fossil": "coal, gas and oil",
+      "lowCarbon": "renewables and nuclear"
+    }
+  },
+  "tags": [
+    "two parts",
+    "balance",
+    "tipping point",
+    "energy",
+    "electricity",
+    "climate",
+    "renewables"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Share of electricity production from fossil fuels; Share of electricity production from low-carbon sources",
+    "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)",
+    "url": "https://ourworldindata.org/grapher/share-electricity-low-carbon",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "The two shares can add to slightly under 100% where a little electricity comes from other sources. The tilt is capped at 20 degrees."
+}

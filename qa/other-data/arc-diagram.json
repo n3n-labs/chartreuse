@@ -1,0 +1,155 @@
+[
+ {
+  "year": 1960,
+  "winner": "Soviet Union",
+  "runnerUp": "Yugoslavia",
+  "score": "2\u20131",
+  "extraTime": true,
+  "penalties": null,
+  "decisiveMatch": false
+ },
+ {
+  "year": 1964,
+  "winner": "Spain",
+  "runnerUp": "Soviet Union",
+  "score": "2\u20131",
+  "extraTime": false,
+  "penalties": null,
+  "decisiveMatch": false
+ },
+ {
+  "year": 1968,
+  "winner": "Italy",
+  "runnerUp": "Yugoslavia",
+  "score": "2\u20130",
+  "extraTime": false,
+  "penalties": null,
+  "decisiveMatch": false
+ },
+ {
+  "year": 1972,
+  "winner": "West Germany",
+  "runnerUp": "Soviet Union",
+  "score": "3\u20130",
+  "extraTime": false,
+  "penalties": null,
+  "decisiveMatch": false
+ },
+ {
+  "year": 1976,
+  "winner": "Czechoslovakia",
+  "runnerUp": "West Germany",
+  "score": "2\u20132",
+  "extraTime": true,
+  "penalties": "5\u20133",
+  "decisiveMatch": false
+ },
+ {
+  "year": 1980,
+  "winner": "West Germany",
+  "runnerUp": "Belgium",
+  "score": "2\u20131",
+  "extraTime": false,
+  "penalties": null,
+  "decisiveMatch": false
+ },
+ {
+  "year": 1984,
+  "winner": "France",
+  "runnerUp": "Spain",
+  "score": "2\u20130",
+  "extraTime": false,
+  "penalties": null,
+  "decisiveMatch": false
+ },
+ {
+  "year": 1988,
+  "winner": "Netherlands",
+  "runnerUp": "Soviet Union",
+  "score": "2\u20130",
+  "extraTime": false,
+  "penalties": null,
+  "decisiveMatch": false
+ },
+ {
+  "year": 1992,
+  "winner": "Denmark",
+  "runnerUp": "Germany",
+  "score": "2\u20130",
+  "extraTime": false,
+  "penalties": null,
+  "decisiveMatch": false
+ },
+ {
+  "year": 1996,
+  "winner": "Germany",
+  "runnerUp": "Czech Republic",
+  "score": "2\u20131",
+  "extraTime": true,
+  "penalties": null,
+  "decisiveMatch": false
+ },
+ {
+  "year": 2000,
+  "winner": "France",
+  "runnerUp": "Italy",
+  "score": "2\u20131",
+  "extraTime": true,
+  "penalties": null,
+  "decisiveMatch": false
+ },
+ {
+  "year": 2004,
+  "winner": "Greece",
+  "runnerUp": "Portugal",
+  "score": "1\u20130",
+  "extraTime": false,
+  "penalties": null,
+  "decisiveMatch": false
+ },
+ {
+  "year": 2008,
+  "winner": "Spain",
+  "runnerUp": "Germany",
+  "score": "1\u20130",
+  "extraTime": false,
+  "penalties": null,
+  "decisiveMatch": false
+ },
+ {
+  "year": 2012,
+  "winner": "Spain",
+  "runnerUp": "Italy",
+  "score": "4\u20130",
+  "extraTime": false,
+  "penalties": null,
+  "decisiveMatch": false
+ },
+ {
+  "year": 2016,
+  "winner": "Portugal",
+  "runnerUp": "France",
+  "score": "1\u20130",
+  "extraTime": true,
+  "penalties": null,
+  "decisiveMatch": false
+ },
+ {
+  "year": 2020,
+  "winner": "Italy",
+  "runnerUp": "England",
+  "score": "1\u20131",
+  "extraTime": true,
+  "penalties": "3\u20132",
+  "decisiveMatch": false
+ },
+ {
+  "year": 2024,
+  "winner": "Spain",
+  "runnerUp": "England",
+  "score": "2\u20131",
+  "extraTime": false,
+  "penalties": null,
+  "decisiveMatch": false
+ }
+]

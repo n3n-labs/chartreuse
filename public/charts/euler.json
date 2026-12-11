@@ -1,0 +1,76 @@
+{
+  "id": "euler",
+  "name": "Proportional Euler",
+  "family": "relationships",
+  "tier": "free",
+  "summary": "Use a proportional Euler diagram to show two or three sets whose circles are sized to their members and overlap only where members are shared.",
+  "title": "Every EU country is in the Council of Europe, and all but four are in NATO",
+  "subtitle": "Current members of the European Union (27), NATO (32) and the Council of Europe (46); circle area is proportional to members",
+  "howToRead": "Each dot is a country sitting in exactly the circles it belongs to; the EU circle sits wholly inside the Council of Europe, and NATO reaches outside it to North America.",
+  "useWhen": [
+    "two or three sets, where containment and overlap are the story",
+    "the sizes of the sets and overlaps should be felt, not read",
+    "members can be shown as dots or listed on hover"
+  ],
+  "avoidWhen": [
+    "four or more sets (use an UpSet plot)",
+    "exact overlap counts matter more than the picture (use a table or bars)",
+    "the overlaps cannot be drawn with circles without distortion"
+  ],
+  "fields": [
+    {
+      "name": "sets",
+      "type": "category",
+      "description": "the 2 or 3 sets, in colour order (4 or more: use upset-plot)"
+    },
+    {
+      "name": "countries",
+      "type": "text",
+      "description": "one row per member with the sets it belongs to (country: its name, in: its sets); whether a set sits inside, overlaps or stays apart from another comes from these"
+    }
+  ],
+  "hints": {
+    "noun": "countries"
+  },
+  "interactions": [
+    "hover or tap a dot to read which sets a member belongs to",
+    "hover a set's name to light its members",
+    "Play steps through the regions, listing each one's members"
+  ],
+  "motion": "The three circles open one after another, then the countries drop into place.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover, higher for countries in more sets. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "all but four",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "euler",
+    "venn",
+    "set overlap",
+    "membership",
+    "europe",
+    "eu",
+    "nato",
+    "geopolitics"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Member of (P463) statements for the European Union, NATO and the Council of Europe, without an end date",
+    "publisher": "Wikidata (Wikimedia Foundation)",
+    "url": "https://query.wikidata.org/",
+    "license": "CC0 1.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Wikidata lacked Slovakia's Council of Europe membership (since 1993, listed among the 46 at coe.int), so the fetch script adds it. Circle areas match the three set sizes and the pairwise overlaps closely; small differences are unavoidable with circles."
+}

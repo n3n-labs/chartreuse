@@ -1,0 +1,24 @@
+{
+  "id": "callout",
+  "name": "Callout",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a callout to point straight at the one value that matters, with an arrow and a sentence, so nobody misses it.",
+  "title": "2024 was the warmest year since records began in 1880",
+  "subtitle": "Global surface temperature, difference from the 1951 to 1980 average, °C, 1880 to 2025",
+  "howToRead": "Each bar is one year, above or below the 1951 to 1980 average; the arrow points at the record.",
+  "useWhen": ["one value is the story: a record, a peak, a break", "readers will glance for a second (social posts, slides)", "the chart is dense and the eye needs a place to land"],
+  "avoidWhen": ["several points matter equally (use story steps)", "the striking point is obvious without help", "the note would cover data"],
+  "fields": [
+    { "name": "year", "type": "year", "description": "the year" },
+    { "name": "anomaly", "type": "number", "description": "global mean temperature minus the 1951 to 1980 mean, °C", "unit": "°C", "format": "decimal" }
+  ],
+  "hints": { "baseline": "1951–1980 average", "high": "warmest" },
+  "interactions": ["hover or tap any bar to read its year", "the Callout toggle hides or shows the note"],
+  "motion": "Bars rise left to right, then the arrow draws itself towards the record and the note fades in.", "motionDir": "up",
+  "sound": "A pop on hover, pitched by temperature. Quiet between steps; mute it from its card.",
+  "tags": ["annotation", "arrow", "highlight", "record", "climate", "temperature", "warming"],
+  "annotations": [{"kind": "arrow", "on": "from the note to the record bar"}, {"kind": "underline", "on": "\"warmest\" in the note"}],
+  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "GISS Surface Temperature Analysis (GISTEMP v4), global land-ocean annual means", "publisher": "NASA Goddard Institute for Space Studies", "url": "https://data.giss.nasa.gov/gistemp/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "change-arrows",
+  "name": "Change arrows",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use change arrows to show each item moving from an old value to a new one, so direction and distance read at once.",
+  "title": "South Korea's fertility fell from 4.5 children per woman in 1970 to 0.7",
+  "subtitle": "Total fertility rate, children per woman, 1970 and 2023, twelve countries",
+  "howToRead": "Each arrow runs from a country's 1970 rate to its 2023 rate; blue arrows end below the 2.1 replacement level, orange ones above it.",
+  "useWhen": ["each item has an old and a new value and the direction matters", "some items rise and others fall", "a threshold (a target, a replacement level) gives the values meaning"],
+  "avoidWhen": ["the path between the two dates matters (use a line chart)", "the changes are tiny compared with the values (plot the change itself)", "more than about 20 items"],
+  "fields": [
+    { "name": "country", "type": "place", "description": "the item (a country in the example)" },
+    { "name": "y1970", "type": "number", "description": "the start value: children per woman in 1970 (the arrow's tail is labelled hints.from, else the year in this description)", "unit": "births per woman", "format": "decimal" },
+    { "name": "y2023", "type": "number", "description": "the end value: children per woman in 2023 (the arrowhead is labelled hints.to, else the year in this description)", "unit": "births per woman", "format": "decimal" }
+  ],
+  "interactions": ["hover or tap a row to read both rates and the change"],
+  "motion": "The arrows shoot from their start values to their end values (1970 to 2023 in the example), one after another.", "motionDir": "chord-a",
+  "sound": "A pop pitched by row on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "0.7", "in": "title"}],
+  "tags": ["arrow chart", "change", "before and after", "direction", "fertility", "population", "demography"],
+  "hints": { "from": "1970", "to": "2023", "noun": "countries", "reference": { "unit": "births per woman", "value": 2.1, "name": "replacement level" } },
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "Fertility rate: children per woman (UN World Population Prospects 2024)", "publisher": "Our World in Data", "url": "https://ourworldindata.org/grapher/children-per-woman-un", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Replacement level is about 2.1 in countries with low child mortality; it is higher where more children die young."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "galton-board",
+  "name": "Galton board",
+  "family": "spread",
+  "tier": "free",
+  "physics": ["gravity", "restitution", "size", "seed"],
+  "summary": "Use a Galton board to build a histogram one item at a time: each ball bounces down the pegs into its bin, so the shape of the distribution grows in front of the reader.",
+  "title": "In half the world's countries, a newborn can expect to live past 75",
+  "subtitle": "Life expectancy at birth, 2023; 236 countries and territories in two-year bins",
+  "howToRead": "Each ball is one country, landing in the bin for its life expectancy; the dashed line is the median.",
+  "useWhen": ["showing how one measure is spread across 50 to 500 items", "explaining what a distribution is to a general audience", "each item is worth naming on hover"],
+  "avoidWhen": ["you need the exact shape of a smooth distribution (use a density or histogram)", "more than about 500 items", "readers might take the bouncing for real chance: the balls are steered to their true bins"],
+  "fields": [
+    { "name": "year", "type": "year", "description": "the year of the estimates" },
+    { "name": "countries[].country", "type": "place", "description": "country or territory" },
+    { "name": "countries[].value", "type": "number", "description": "life expectancy at birth, years", "unit": "years", "format": "decimal" }
+  ],
+  "interactions": ["hover or tap a ball to read the country", "hover a bin for its range and count", "Drop again replays the board"],
+  "motion": "Balls are released in a random order and bounce peg by peg down a path that makes exactly the right number of right turns to reach their bin, then drop onto the pile and bounce two or three times before they settle.",
+  "sound": "A soft plink as balls land, pitched by bin, at most a few a second once the first rush is over; a chime when the last ball lands. Quiet while it starts; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "past 75", "in": "title"}],
+  "tags": ["Galton board", "bean machine", "histogram", "distribution", "life expectancy", "health"],
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
+  "source": { "title": "Life expectancy at birth", "publisher": "Our World in Data (UN World Population Prospects 2024)", "url": "https://ourworldindata.org/grapher/life-expectancy", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "The bounces are drawn, not random: each ball's left and right turns are shuffled but always add up to its country's real bin.",
+  "reference": { "title": "Galton board", "author": "Francis Galton (1889)", "url": "https://en.wikipedia.org/wiki/Galton_board" }
+}

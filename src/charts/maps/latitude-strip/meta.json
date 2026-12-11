@@ -1,0 +1,58 @@
+{
+  "id": "latitude-strip",
+  "name": "Latitude strip",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use a latitude strip to total a map's values in bands of latitude, drawn beside the map at the same heights.",
+  "title": "Nearly one in four of 2025's strong earthquakes struck at 50–55°N, after the Kamchatka giant",
+  "subtitle": "Earthquakes of magnitude 5 or more, 2025, counted in 5° bands of latitude",
+  "howToRead": "Each dot is a quake; the bars on the right count the quakes in each 5° band, level with that band on the map.",
+  "useWhen": [
+    "many points or values where north–south position matters",
+    "a map and a total should be read together",
+    "bands of latitude mean something (climate, daylight, aftershock zones)"
+  ],
+  "avoidWhen": [
+    "east–west position is the story (use a longitude strip or a plain map)",
+    "few points (the bars say little)",
+    "areas, not points (use a choropleth)"
+  ],
+  "fields": [
+    {
+      "name": "[0]",
+      "type": "number",
+      "description": "longitude", "unit": "°", "format": "decimal", "fixed": true
+    },
+    {
+      "name": "[1]",
+      "type": "number",
+      "description": "latitude", "unit": "°", "format": "decimal", "fixed": true
+    },
+    {
+      "name": "[2]",
+      "type": "number",
+      "description": "magnitude", "unit": "magnitude", "format": "decimal"
+    }
+  ],
+  "interactions": ["hover or tap a band to read its count and light its quakes on the map"],
+  "motion": "Quakes land on the map, then the strip's bars grow out from the map edge.", "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "50–55°N", "in": "title"}],
+  "tags": [
+    "latitude",
+    "marginal histogram",
+    "map",
+    "earthquakes",
+    "aftershocks",
+    "USGS",
+    "strip"
+  ],
+  "mobile": "desktop", "mobileNote": "2 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": {
+    "title": "Earthquake catalogue (ComCat), magnitude 5+, 1 January to 31 December 2025",
+    "publisher": "USGS Earthquake Hazards Program",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2025-01-01&endtime=2026-01-01&minmagnitude=5",
+    "license": "Public domain (US federal government work)",
+    "retrieved": "2026-12-01"
+  }
+}

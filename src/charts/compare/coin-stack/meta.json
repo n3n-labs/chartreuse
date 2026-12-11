@@ -1,0 +1,26 @@
+{
+  "id": "coin-stack",
+  "name": "Coin stack",
+  "family": "compare",
+  "tier": "free",
+  "physics": ["gravity"],
+  "summary": "Use coin stacks to show money per item as piles of coins, so the gap between rich and poor reads as a tower beside a sliver.",
+  "title": "Output per person in Switzerland is about 94 times Nigeria's",
+  "subtitle": "GDP per person, current US dollars, 2025; each coin is $5,000",
+  "howToRead": "Each stack is one country's GDP per person in $5,000 coins; the top coin is cut to the remainder.",
+  "useWhen": ["amounts of money per person, per item or per year", "5 to 10 items with big gaps between them", "a friendly opener for an economics explainer"],
+  "avoidWhen": ["values can be negative", "close values need comparing (use bars)", "amounts aren't money (coins would mislead)"],
+  "fields": [
+    { "name": "country", "type": "place", "description": "country" },
+    { "name": "usd", "type": "number", "sign": "non-negative", "description": "GDP per person, current US$", "unit": "USD", "format": "currency" },
+    { "name": "year", "type": "year", "description": "year" }
+  ],
+  "interactions": ["hover or tap a stack to read the amount and how many times Nigeria's it is"],
+  "motion": "Coins drop onto every stack at once, one by one with a small bounce, so the poorest stacks finish almost at once while Switzerland keeps climbing.", "motionDir": "up",
+  "sound": "A clink for every other coin on the tallest stack; a pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "94 times", "in": "title"}],
+  "tags": ["money", "income", "inequality", "isotype", "unit chart", "economics"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
+  "source": { "title": "GDP per capita (current US$), NY.GDP.PCAP.CD", "publisher": "World Bank (World Development Indicators API)", "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "GDP per person at market exchange rates; it is output, not income in people's pockets, and it ignores differences in prices between countries."
+}

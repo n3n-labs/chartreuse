@@ -1,0 +1,82 @@
+{
+  "id": "magnitude-dots",
+  "name": "Magnitude dots",
+  "family": "scale",
+  "tier": "free",
+  "summary": "Use magnitude dots to show totals as dots that each stand for a fixed amount, so millions become countable.",
+  "title": "China has more electric cars on the road than the rest of the world combined",
+  "subtitle": "Battery and plug-in hybrid cars on the road, 2015–2025; one dot is one million cars",
+  "howToRead": "Each dot is a million electric cars; the four piles show where the world's 76 million were in 2025.",
+  "useWhen": [
+    "big totals that are hard to imagine",
+    "a few groups to compare",
+    "growth over a few years, added dot by dot"
+  ],
+  "avoidWhen": [
+    "values below one unit (they round to nothing)",
+    "many groups",
+    "exact values matter (use bars)"
+  ],
+  "fields": [
+    {
+      "name": "years",
+      "type": "year",
+      "description": "years available"
+    },
+    {
+      "name": "rows.year",
+      "type": "year",
+      "description": "the year"
+    },
+    {
+      "name": "rows.China", "series": true,
+      "type": "number",
+      "description": "electric cars on the road in China", "unit": "cars", "format": "count"
+    },
+    {
+      "name": "rows.Europe", "series": true,
+      "type": "number",
+      "description": "in Europe", "unit": "cars", "format": "count"
+    },
+    {
+      "name": "rows.United States", "series": true,
+      "type": "number",
+      "description": "in the United States", "unit": "cars", "format": "count"
+    },
+    {
+      "name": "rows.Rest of the world", "series": true,
+      "type": "number",
+      "description": "the world total minus the three", "unit": "cars", "format": "count"
+    },
+    {
+      "name": "rows.world",
+      "type": "number",
+      "description": "world total", "unit": "cars", "format": "count"
+    }
+  ],
+  "interactions": [
+    "hover or tap a pile to read its total and share",
+    "Play steps from 2015 to 2025, adding and removing dots"
+  ],
+  "motion": "On arrival the fleet fills year by year from 2015, dots bouncing into place.", "motionDir": "chord-a",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "the rest of the world combined", "in": "title"}],
+  "tags": [
+    "unit dots",
+    "magnitude",
+    "electric cars",
+    "EV",
+    "transport",
+    "climate",
+    "countable"
+  ],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": {
+    "title": "Electric car stocks",
+    "publisher": "Our World in Data (International Energy Agency, Global EV Outlook (2026))",
+    "url": "https://ourworldindata.org/grapher/electric-car-stocks",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Each group is rounded to the nearest million cars; Rest of the world is the IEA world total minus China, Europe and the United States."
+}

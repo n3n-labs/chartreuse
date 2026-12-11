@@ -1,0 +1,98 @@
+{
+  "id": "event-timeline",
+  "name": "Event timeline",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use an event timeline to place dated events on one line, so clusters, gaps and order are clear and every event keeps its label.",
+  "title": "Only 17 earthquakes since 1900 reached magnitude 8.5, and Chile's in 1960 is still the strongest",
+  "subtitle": "Earthquakes of magnitude 8.5 or more worldwide, 1900 to 2026",
+  "howToRead": "Each dot is one earthquake on a line running down through time; bigger dots are stronger quakes.",
+  "useWhen": [
+    "a handful to a few dozen dated events",
+    "clusters and quiet gaps are part of the story",
+    "each event needs its own label"
+  ],
+  "avoidWhen": [
+    "events have durations (use time ranges)",
+    "hundreds of events (use a histogram or a calendar)",
+    "the values matter more than the dates"
+  ],
+  "fields": [
+    {
+      "name": "date",
+      "type": "date",
+      "description": "when the event happened: a year, month, day (the day of the earthquake in the example) or an ISO date-time, UTC unless it says otherwise; the axis and the longest-gap note pick years, days or hours from the span"
+    },
+    {
+      "name": "mag",
+      "type": "number",
+      "description": "the value that sizes each dot (moment magnitude in the example)",
+      "unit": "magnitude",
+      "format": "decimal"
+    },
+    {
+      "name": "place",
+      "type": "place",
+      "description": "the label next to each event (the USGS name for the location in the example)"
+    },
+    {
+      "name": "lat",
+      "type": "number",
+      "description": "latitude of the epicentre",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
+    },
+    {
+      "name": "lon",
+      "type": "number",
+      "description": "longitude of the epicentre",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
+    }
+  ],
+  "hints": {
+    "energyFrom": 8.5
+  },
+  "interactions": [
+    "hover or tap an event to read its date, magnitude and energy",
+    "Play walks through the quakes in order, each with a ripple"
+  ],
+  "motion": "Dots drop onto the line in order with a little bounce; the very largest send out a ripple.",
+  "motionDir": "scatter",
+  "sound": "A plink pitched by magnitude with each ripple; a pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "22 May 1960",
+      "text": "{label}: {value}, the strongest"
+    },
+    {
+      "type": "underline",
+      "words": "Chile's in 1960",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "timeline",
+    "events",
+    "dates",
+    "history",
+    "earthquakes",
+    "science"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "1 label overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Earthquake Catalog (ComCat), events M8.5+ since 1900",
+    "publisher": "US Geological Survey Earthquake Hazards Program",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "license": "Public domain (US government data)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Magnitudes before the 1970s are later estimates; each step of one magnitude releases about 32 times the energy."
+}

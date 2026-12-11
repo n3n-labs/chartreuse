@@ -1,0 +1,45 @@
+{
+ "year": 2023,
+ "countries": [
+  {
+   "country": "United States",
+   "total": 4178,
+   "perPerson": 12.3
+  },
+  {
+   "country": "India",
+   "total": 1958,
+   "perPerson": 1.36
+  },
+  {
+   "country": "Russia",
+   "total": 1178,
+   "perPerson": 8.1
+  },
+  {
+   "country": "Japan",
+   "total": 1013,
+   "perPerson": 8.2
+  },
+  {
+   "country": "Brazil",
+   "total": 709,
+   "perPerson": 3.3
+  },
+  {
+   "country": "Canada",
+   "total": 633,
+   "perPerson": 15.9
+  },
+  {
+   "country": "Germany",
+   "total": 514,
+   "perPerson": 6.1
+  },
+  {
+   "country": "Norway",
+   "total": 154,
+   "perPerson": 28.1
+  }
+ ]
+}

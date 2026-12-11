@@ -1,0 +1,59 @@
+{
+ "year": 2024,
+ "continents": [
+  {
+   "continent": "Asia",
+   "Coal": 8868.03,
+   "Gas": 2879.37,
+   "Hydro": 2073.31,
+   "Nuclear": 864.88,
+   "Wind and solar": 2448.3900000000003,
+   "Other": 880.9300000000001
+  },
+  {
+   "continent": "North America",
+   "Coal": 703.15,
+   "Gas": 2231.35,
+   "Hydro": 634.44,
+   "Nuclear": 879.64,
+   "Wind and solar": 870.36,
+   "Other": 215.01
+  },
+  {
+   "continent": "Europe",
+   "Coal": 530.36,
+   "Gas": 1101.32,
+   "Hydro": 811.55,
+   "Nuclear": 945.56,
+   "Wind and solar": 929.8699999999999,
+   "Other": 332.06
+  },
+  {
+   "continent": "South America",
+   "Coal": 42.29,
+   "Gas": 199.71,
+   "Hydro": 696.63,
+   "Nuclear": 26.23,
+   "Wind and solar": 244.12,
+   "Other": 111.52
+  },
+  {
+   "continent": "Africa",
+   "Coal": 245.23,
+   "Gas": 408.56,
+   "Hydro": 164.99,
+   "Nuclear": 7.8,
+   "Wind and solar": 63.959999999999994,
+   "Other": 71.23
+  },
+  {
+   "continent": "Oceania",
+   "Coal": 129.67,
+   "Gas": 54.32,
+   "Hydro": 38.66,
+   "Nuclear": 0,
+   "Wind and solar": 88.27000000000001,
+   "Other": 26.96
+  }
+ ]
+}

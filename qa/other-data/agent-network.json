@@ -1,0 +1,193 @@
+{
+ "messages": [
+  {
+   "at": "2026-03-02T09:00:05",
+   "from": "Lead researcher",
+   "to": "Web searcher",
+   "stage": "Research",
+   "tokens": null
+  },
+  {
+   "at": "2026-03-02T09:00:15",
+   "from": "Web searcher",
+   "to": "Lead researcher",
+   "stage": "Research",
+   "tokens": 806
+  },
+  {
+   "at": "2026-03-02T09:00:19",
+   "from": "Lead researcher",
+   "to": "Paper reader",
+   "stage": "Research",
+   "tokens": null
+  },
+  {
+   "at": "2026-03-02T09:00:30",
+   "from": "Paper reader",
+   "to": "Lead researcher",
+   "stage": "Research",
+   "tokens": 578
+  },
+  {
+   "at": "2026-03-02T09:00:39",
+   "from": "Lead researcher",
+   "to": "Web searcher",
+   "stage": "Research",
+   "tokens": null
+  },
+  {
+   "at": "2026-03-02T09:00:50",
+   "from": "Web searcher",
+   "to": "Lead researcher",
+   "stage": "Research",
+   "tokens": 840
+  },
+  {
+   "at": "2026-03-02T09:00:53",
+   "from": "Lead researcher",
+   "to": "Paper reader",
+   "stage": "Research",
+   "tokens": null
+  },
+  {
+   "at": "2026-03-02T09:00:55",
+   "from": "Paper reader",
+   "to": "Lead researcher",
+   "stage": "Research",
+   "tokens": 820
+  },
+  {
+   "at": "2026-03-02T09:01:04",
+   "from": "Lead researcher",
+   "to": "Web searcher",
+   "stage": "Research",
+   "tokens": null
+  },
+  {
+   "at": "2026-03-02T09:01:14",
+   "from": "Web searcher",
+   "to": "Lead researcher",
+   "stage": "Research",
+   "tokens": 465
+  },
+  {
+   "at": "2026-03-02T09:01:19",
+   "from": "Lead researcher",
+   "to": "Writer",
+   "stage": "Draft",
+   "tokens": null
+  },
+  {
+   "at": "2026-03-02T09:01:32",
+   "from": "Writer",
+   "to": "Lead researcher",
+   "stage": "Draft",
+   "tokens": 596
+  },
+  {
+   "at": "2026-03-02T09:01:42",
+   "from": "Lead researcher",
+   "to": "Writer",
+   "stage": "Draft",
+   "tokens": 170
+  },
+  {
+   "at": "2026-03-02T09:01:51",
+   "from": "Writer",
+   "to": "Lead researcher",
+   "stage": "Draft",
+   "tokens": 962
+  },
+  {
+   "at": "2026-03-02T09:02:03",
+   "from": "Lead researcher",
+   "to": "Writer",
+   "stage": "Draft",
+   "tokens": 151
+  },
+  {
+   "at": "2026-03-02T09:02:08",
+   "from": "Writer",
+   "to": "Lead researcher",
+   "stage": "Draft",
+   "tokens": 554
+  },
+  {
+   "at": "2026-03-02T09:02:18",
+   "from": "Lead researcher",
+   "to": "Writer",
+   "stage": "Draft",
+   "tokens": 88
+  },
+  {
+   "at": "2026-03-02T09:02:26",
+   "from": "Lead researcher",
+   "to": "Fact checker",
+   "stage": "Check",
+   "tokens": null
+  },
+  {
+   "at": "2026-03-02T09:02:28",
+   "from": "Fact checker",
+   "to": "Lead researcher",
+   "stage": "Check",
+   "tokens": 269
+  },
+  {
+   "at": "2026-03-02T09:02:40",
+   "from": "Lead researcher",
+   "to": "Fact checker",
+   "stage": "Check",
+   "tokens": null
+  },
+  {
+   "at": "2026-03-02T09:02:43",
+   "from": "Fact checker",
+   "to": "Lead researcher",
+   "stage": "Check",
+   "tokens": 278
+  },
+  {
+   "at": "2026-03-02T09:02:47",
+   "from": "Lead researcher",
+   "to": "Fact checker",
+   "stage": "Check",
+   "tokens": null
+  },
+  {
+   "at": "2026-03-02T09:02:58",
+   "from": "Fact checker",
+   "to": "Lead researcher",
+   "stage": "Check",
+   "tokens": 274
+  },
+  {
+   "at": "2026-03-02T09:03:00",
+   "from": "Lead researcher",
+   "to": "Fact checker",
+   "stage": "Check",
+   "tokens": null
+  },
+  {
+   "at": "2026-03-02T09:03:14",
+   "from": "Fact checker",
+   "to": "Lead researcher",
+   "stage": "Check",
+   "tokens": 157
+  },
+  {
+   "at": "2026-03-02T09:03:20",
+   "from": "Fact checker",
+   "to": "Writer",
+   "stage": "Check",
+   "tokens": 83
+  },
+  {
+   "at": "2026-03-02T09:03:31",
+   "from": "Writer",
+   "to": "Lead researcher",
+   "stage": "Check",
+   "tokens": 542
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "bump-chart",
+  "name": "Bump chart",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a bump chart to show how ranks change over time, when who overtakes whom matters more than by how much.",
+  "title": "China rose from ninth to second among today's ten largest economies",
+  "subtitle": "Rank by GDP in current US dollars among the ten largest economies of 2023, 1980 to 2023",
+  "howToRead": "Each line is one country; higher is a bigger economy, and every crossing is an overtaking.",
+  "useWhen": ["the order matters more than the gaps", "5 to 12 items over several time points", "overtakings are the story"],
+  "avoidWhen": ["the size of the gaps matters (use lines on a value axis)", "many ties", "items enter and leave the set often"],
+  "fields": [
+    { "name": "years", "type": "year", "description": "the time points" },
+    { "name": "countries[].name", "type": "category", "description": "the item being ranked (5 to 12)" },
+    { "name": "countries[].gdp", "type": "number", "description": "GDP in current US dollars, billions, one per year; the rank is computed from it", "unit": "billion USD", "format": "count" }
+  ],
+  "hints": { "watch": "China, India", "ink": ["United States", "China", "Japan", "Germany", "India", "United Kingdom"], "short": { "United States": "US", "United Kingdom": "UK" } },
+  "interactions": ["hover a line to light it and read its start and end rank", "hover a dot for that year's rank and GDP", "Play steps through the years"],
+  "motion": "Lines draw on left to right and the dots pop in as each year is reached.", "motionDir": "end",
+  "sound": "A pop pitched by rank on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "ninth to second", "in": "title"}],
+  "tags": ["bump", "rank", "ranking over time", "economy", "GDP", "overtake"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "GDP (current US$), NY.GDP.MKTP.CD", "publisher": "World Bank, World Development Indicators", "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Ranks are among these ten only, not the whole world; current dollars move with exchange rates."
+}

@@ -1,0 +1,60 @@
+# Merge a PR into main once CI is green, without a human click, when either:
+#   - it carries the label "automerge" (agents add it to their own tested, reversible PRs), or
+#   - it is Dependabot's grouped npm minor/patch update (majors are ignored in dependabot.yml).
+# Never merges: drafts, PRs from forks, PRs that change .github/ (workflows and repo rules stay a human merge),
+# or anything whose checks are not all green. Merging publishes nothing: deploys, npm and the public repo are separate.
+# Note: a merge made with GITHUB_TOKEN does not start other workflows (e.g. ci on push to main).
+name: automerge
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+  pull_request_target:
+    types: [labeled, ready_for_review]
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+concurrency:
+  group: automerge
+  cancel-in-progress: false
+jobs:
+  merge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    if: >-
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success')
+      || github.event_name == 'pull_request_target'
+    steps:
+      # No checkout: this job never runs code from the PR.
+      - name: Merge if eligible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          prs=$(gh api "repos/$REPO/commits/$SHA/pulls" --jq '.[] | select(.state=="open") | .number')
+          [ -n "$prs" ] || { echo "no open PR for $SHA"; exit 0; }
+          for n in $prs; do
+            pr=$(gh api "repos/$REPO/pulls/$n")
+            [ "$(jq -r .head.sha <<<"$pr")" = "$SHA" ] || { echo "#$n: head moved on"; continue; }
+            [ "$(jq -r .draft <<<"$pr")" = "false" ] || { echo "#$n: draft"; continue; }
+            [ "$(jq -r .base.ref <<<"$pr")" = "main" ] || { echo "#$n: not into main"; continue; }
+            [ "$(jq -r .head.repo.full_name <<<"$pr")" = "$REPO" ] || { echo "#$n: from a fork"; continue; }
+            author=$(jq -r .user.login <<<"$pr")
+            labelled=$(jq -r '[.labels[].name] | index("automerge") != null' <<<"$pr")
+            dep=false
+            if [ "$author" = "dependabot[bot]" ] && jq -r .head.ref <<<"$pr" | grep -q 'npm-minor-and-patch'; then dep=true; fi
+            [ "$labelled" = "true" ] || [ "$dep" = "true" ] || { echo "#$n: not opted in"; continue; }
+            if gh api "repos/$REPO/pulls/$n/files?per_page=100" --jq '.[].filename' | grep -q '^\.github/'; then
+              echo "#$n: changes .github/, needs a human merge"; continue
+            fi
+            # Every check run on the head commit must be finished and green (skipped/neutral are fine).
+            bad=$(gh api "repos/$REPO/commits/$SHA/check-runs?per_page=100" \
+              --jq '[.check_runs[] | select(.name != "merge") | select(.status != "completed" or (.conclusion | IN("success","skipped","neutral") | not))] | length')
+            total=$(gh api "repos/$REPO/commits/$SHA/check-runs?per_page=100" --jq '[.check_runs[] | select(.name=="test")] | length')
+            [ "$total" -ge 1 ] || { echo "#$n: CI has not run yet"; continue; }
+            [ "$bad" = "0" ] || { echo "#$n: $bad check(s) not green"; continue; }
+            gh api -X PUT "repos/$REPO/pulls/$n/merge" -f merge_method=squash -f sha="$SHA" && echo "#$n merged"
+          done

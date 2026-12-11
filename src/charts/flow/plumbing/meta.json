@@ -1,0 +1,29 @@
+{
+  "id": "plumbing",
+  "name": "Plumbing",
+  "family": "flow",
+  "tier": "free",
+  "summary": "Use a plumbing diagram to show one flow that loses volume along the way, with each leak drawn where and how the value escapes.",
+  "title": "Only 9% of the world's plastic waste comes out the other end recycled",
+  "subtitle": "Plastic waste by fate, million tonnes, 2019",
+  "howToRead": "All plastic waste enters the pipe on the left; it leaks out, drains to landfill and goes up the chimney, and what is left at the right was recycled.",
+  "useWhen": ["one total loses parts in a sequence of steps", "the leaks are the story, not the destinations", "there are 2 to 5 places where value escapes"],
+  "avoidWhen": ["flows split and rejoin (use a Sankey)", "the order of the losses means nothing (use stacked bars)", "readers need exact comparisons across many groups", "more than five ways out (the middle ones fold into Other)"],
+  "fields": [
+    { "name": "year", "type": "year", "description": "the year of the figures" },
+    { "name": "regions[].region", "type": "place", "description": "the row's name (the world or an OECD region); the first row is drawn" },
+    { "name": "regions[].mismanaged", "series": true, "type": "number", "sign": "non-negative", "description": "the ways out, one number key each, in order along the pipe: the first leaks, then a drain, a chimney and a spout; the last comes out of the end. 2 to 5 (past five the middle ones fold into the spout as Other), any names. Here: littered or mismanaged, million tonnes", "unit": "million tonnes", "format": "decimal" },
+    { "name": "regions[].landfilled", "series": true, "type": "number", "sign": "non-negative", "description": "sent to landfill (the drain), million tonnes", "unit": "million tonnes", "format": "decimal" },
+    { "name": "regions[].incinerated", "series": true, "type": "number", "sign": "non-negative", "description": "incinerated (the chimney), million tonnes", "unit": "million tonnes", "format": "decimal" },
+    { "name": "regions[].recycled", "series": true, "type": "number", "sign": "non-negative", "description": "recycled (out of the end), million tonnes", "unit": "million tonnes", "format": "decimal" }
+  ],
+  "hints": { "names": { "recycled": "Recycled", "landfilled": "Landfilled", "incinerated": "Burned", "mismanaged": "Leaked" }, "verbs": { "recycled": "comes out of the end as recycled plastic", "landfilled": "drains into managed landfill", "incinerated": "goes up the chimney in incinerators", "mismanaged": "leaks out: littered, dumped or burned in the open" }, "what": "plastic waste", "rowNames": { "World": "the world" } },
+  "interactions": ["hover or tap a pipe, a drip, the smoke or the spout to read its amount and share"],
+  "motion": "The flow fills the pipe, the drain and chimney extend, and the puddle spreads; then the leak drips and the smoke rises slowly. The pipe reshapes for each region.", "motionDir": "up",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "9%", "in": "title"}],
+  "tags": ["losses", "leaks", "waste", "plastic", "recycling", "environment", "flow"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "Plastic waste by disposal method (plastic-fate)", "publisher": "Our World in Data, from OECD Global Plastics Outlook", "url": "https://ourworldindata.org/grapher/plastic-fate", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Widths show shares of each region's own total, so regions of different size fill the same pipe; the total is printed at the inlet. \"Leaked\" is OECD's littered and mismanaged waste, including open burning and dumping."
+}

@@ -1,0 +1,185 @@
+{
+  "id": "flow-map",
+  "name": "Flow map",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use a flow map to show volumes moving between places, with curved lines whose width is the volume.",
+  "title": "All ten of the world's busiest flight routes are domestic; Jeju to Seoul tops them",
+  "subtitle": "Scheduled seats both ways, 2025: the ten busiest domestic and ten busiest international routes",
+  "howToRead": "Each arc joins two airports and thicker arcs carry more seats a year; the inset enlarges crowded East Asia.",
+  "useWhen": [
+    "volumes between pairs of places",
+    "geography explains the flows",
+    "up to about 30 flows"
+  ],
+  "avoidWhen": [
+    "hundreds of flows (they tangle; use a matrix or chord)",
+    "the places' positions do not matter (use a Sankey)",
+    "flows have no direction or size"
+  ],
+  "fields": [
+    {
+      "name": "airports",
+      "type": "place",
+      "description": "airport name to [longitude, latitude]"
+    },
+    {
+      "name": "routes.kind",
+      "type": "category",
+      "description": "the kind of route (any values; colours, key and tooltip follow them)"
+    },
+    {
+      "name": "routes.rank",
+      "type": "number",
+      "description": "rank within its list",
+      "unit": "rank",
+      "format": "count",
+      "fixed": true
+    },
+    {
+      "name": "routes.a",
+      "type": "place",
+      "description": "first airport"
+    },
+    {
+      "name": "routes.b",
+      "type": "place",
+      "description": "second airport"
+    },
+    {
+      "name": "routes.seats",
+      "type": "number",
+      "description": "scheduled seats both ways, 2025",
+      "unit": "seats",
+      "format": "count"
+    }
+  ],
+  "hints": {
+    "groups": [
+      "domestic",
+      "international"
+    ],
+    "names": {
+      "domestic": "ten busiest domestic routes",
+      "international": "ten busiest international routes"
+    },
+    "notes": {
+      "domestic": "busiest domestic",
+      "international": "busiest international"
+    },
+    "listHead": "The busiest routes",
+    "centre": 40,
+    "shortName": "[-–](Gimpo|Haneda|Chitose|Capital|Hongqiao|Taoyuan|Incheon|Narita|Kansai|Suvarnabhumi|Heathrow|JFK)$",
+    "labels": [
+      {
+        "at": "London–Heathrow",
+        "text": "London–New York",
+        "mid": "New York–JFK",
+        "dy": 4,
+        "anchor": "middle"
+      },
+      {
+        "at": "Cairo",
+        "text": "Cairo–Jeddah",
+        "dx": -6,
+        "dy": -8,
+        "anchor": "end"
+      },
+      {
+        "at": "Mumbai",
+        "text": "Mumbai–Delhi",
+        "dx": -8,
+        "dy": 12,
+        "anchor": "end"
+      },
+      {
+        "at": "Sydney",
+        "text": "Sydney–Melbourne",
+        "dx": -6,
+        "dy": 22,
+        "anchor": "end"
+      },
+      {
+        "at": "Jakarta",
+        "text": "Jakarta–Singapore",
+        "dx": 8,
+        "dy": 12,
+        "anchor": "start"
+      }
+    ],
+    "inset": {
+      "box": [
+        [
+          99,
+          -8
+        ],
+        [
+          146,
+          44
+        ]
+      ],
+      "label": "East Asia, enlarged",
+      "labels": [
+        {
+          "at": "Jeju",
+          "text": "Jeju–Seoul, #1",
+          "dx": -8,
+          "dy": 6,
+          "anchor": "end"
+        },
+        {
+          "at": "Sapporo–Chitose",
+          "text": "Sapporo–Tokyo",
+          "dx": -6,
+          "dy": -6,
+          "anchor": "end"
+        },
+        {
+          "at": "Hong Kong",
+          "text": "Hong Kong–Taipei",
+          "dx": -8,
+          "dy": 14,
+          "anchor": "end"
+        }
+      ]
+    }
+  },
+  "interactions": [
+    "hover or tap an arc to read the route and its seats"
+  ],
+  "motion": "Each route is flown once, drawn from one airport to the other, busiest first.",
+  "motionDir": "chord-a",
+  "sound": "A pop on hover, higher for domestic routes. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "Jeju to Seoul",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "flow map",
+    "routes",
+    "flights",
+    "aviation",
+    "travel",
+    "arcs",
+    "origin destination"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "List of busiest passenger flight routes (OAG seat counts, 2025)",
+    "publisher": "Wikipedia, from OAG",
+    "url": "https://en.wikipedia.org/wiki/List_of_busiest_passenger_flight_routes",
+    "license": "CC BY-SA 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Seats scheduled, not passengers flown. Airport positions are the airports' published coordinates, rounded."
+}

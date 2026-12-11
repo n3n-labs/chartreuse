@@ -1,0 +1,104 @@
+{
+  "id": "flow-field",
+  "name": "Flow field",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use a flow field to turn point data into a texture: thousands of strokes follow a current that swirls around each data point, so clusters become storms you can see from across a room.",
+  "title": "Most of 2025's 145 strongest earthquakes struck around the rim of the Pacific",
+  "subtitle": "Earthquakes of magnitude 6 or more, 2025; strokes swirl around each quake, wider and brighter for bigger ones",
+  "howToRead": "Each orange dot is one earthquake; the strokes around it bend into a whirl whose size grows with its magnitude, and quiet areas keep a calm drift.",
+  "useWhen": [
+    "dozens to hundreds of located events",
+    "an atmospheric cover image that still marks every real point",
+    "where things cluster matters more than exact values"
+  ],
+  "avoidWhen": [
+    "readers need to compare magnitudes precisely (use a dot map or a table)",
+    "the strokes could be mistaken for a real flow such as wind",
+    "very dense points (the swirls merge into noise)"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "calendar year"
+    },
+    {
+      "name": "quakes[].place",
+      "type": "place",
+      "description": "USGS place description"
+    },
+    {
+      "name": "quakes[].mag",
+      "type": "number",
+      "description": "magnitude",
+      "unit": "magnitude",
+      "format": "decimal"
+    },
+    {
+      "name": "quakes[].lon",
+      "type": "number",
+      "description": "longitude, degrees",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
+    },
+    {
+      "name": "quakes[].lat",
+      "type": "number",
+      "description": "latitude, degrees",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
+    },
+    {
+      "name": "quakes[].depth",
+      "type": "number",
+      "description": "depth, km",
+      "unit": "km",
+      "format": "count"
+    },
+    {
+      "name": "quakes[].date",
+      "type": "date",
+      "description": "date, UTC"
+    }
+  ],
+  "interactions": [
+    "hover or tap a dot to read the place, magnitude, date and depth"
+  ],
+  "motion": "The strokes grow along the field from their seeds over about two seconds, then the quakes appear, smallest first.",
+  "motionDir": "none",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "rim of the Pacific",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "flow field",
+    "generative art",
+    "data art",
+    "earthquakes",
+    "geology",
+    "map",
+    "Ring of Fire"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "1 label is cut off at the drawing's edge",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "USGS Earthquake Catalog (FDSN event web service), M6+ for 2025",
+    "publisher": "U.S. Geological Survey",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "license": "Public domain (US government work)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "The current is invented: noise plus a swirl around each quake. Only the dots and the size of each swirl carry data. Land outlines from Natural Earth via world-atlas."
+}

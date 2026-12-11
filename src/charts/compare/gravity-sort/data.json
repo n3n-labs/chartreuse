@@ -1,0 +1,42 @@
+[
+ {
+  "body": "Mercury",
+  "gravity": 3.7
+ },
+ {
+  "body": "Venus",
+  "gravity": 8.9
+ },
+ {
+  "body": "Earth",
+  "gravity": 9.8
+ },
+ {
+  "body": "Moon",
+  "gravity": 1.6
+ },
+ {
+  "body": "Mars",
+  "gravity": 3.7
+ },
+ {
+  "body": "Jupiter",
+  "gravity": 23.1
+ },
+ {
+  "body": "Saturn",
+  "gravity": 9
+ },
+ {
+  "body": "Uranus",
+  "gravity": 8.7
+ },
+ {
+  "body": "Neptune",
+  "gravity": 11
+ },
+ {
+  "body": "Pluto",
+  "gravity": 0.6
+ }
+]

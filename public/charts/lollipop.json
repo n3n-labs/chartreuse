@@ -1,0 +1,82 @@
+{
+  "id": "lollipop",
+  "name": "Lollipop",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use a lollipop to rank items like a bar chart with less ink, so the values (the dots) stand out.",
+  "title": "People born in the US have won more Nobel prizes than those born in the UK, Germany and France combined",
+  "subtitle": "Nobel prizes won by people, by country of birth (today's borders), 1901–2026, top 12",
+  "howToRead": "Each stem is one country; the dot's height is the number of prizes won by people born there, and the dashed line is the UK, Germany and France added together.",
+  "useWhen": [
+    "ranking 6 to 20 items by one count or amount",
+    "many bars would look heavy, or values are close",
+    "you want the exact value to be the focus"
+  ],
+  "avoidWhen": [
+    "small differences between similar values must be judged exactly (use bars with a common baseline)",
+    "values can be negative (use diverging bars)",
+    "only two or three items (use a face-off or a big number)"
+  ],
+  "fields": [
+    {
+      "name": "people",
+      "type": "number",
+      "description": "laureates in the source with a known birth (people, not organisations)",
+      "unit": "laureates",
+      "format": "count"
+    },
+    {
+      "name": "rows",
+      "type": "id",
+      "description": "list of { country, prizes }"
+    },
+    {
+      "name": "country",
+      "type": "place",
+      "description": "country of birth, by today's borders"
+    },
+    {
+      "name": "prizes",
+      "type": "number",
+      "description": "Nobel prizes won by people born there (a laureate with two prizes counts twice)",
+      "unit": "prizes",
+      "format": "count"
+    }
+  ],
+  "interactions": [
+    "hover or tap a lollipop to read its count"
+  ],
+  "motion": "Stems grow and each dot drops in from above, bouncing once as it lands, left to right.",
+  "motionDir": "chord-a",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "combined",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "lollipop",
+    "ranking",
+    "Nobel prize",
+    "science",
+    "history",
+    "count"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Nobel Prize laureates (API v2.1, birth place: countryNow)",
+    "publisher": "Nobel Prize Outreach",
+    "url": "https://api.nobelprize.org/2.1/laureates",
+    "license": "CC0 1.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Country of birth uses today's borders, so a laureate born in a city that has since changed country counts for its country today; organisations are left out."
+}

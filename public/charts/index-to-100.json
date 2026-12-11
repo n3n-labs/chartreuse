@@ -1,0 +1,79 @@
+{
+  "id": "index-to-100",
+  "name": "Index to 100",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use an index to 100 to compare growth between series of very different sizes: each is divided by its own value in a start year.",
+  "title": "China's economy grew seventeen-fold since 1990; Japan's grew by a third",
+  "subtitle": "Real GDP (constant 2015 US dollars), indexed to 100 in the start year, 1990 to 2023, log scale",
+  "howToRead": "Every line starts at 100 in the base year; 200 means the economy doubled since then, whatever its size.",
+  "useWhen": [
+    "series differ hugely in size but growth is the question",
+    "the start point is a fair, meaningful moment",
+    "readers will ask 'which grew fastest?'"
+  ],
+  "avoidWhen": [
+    "the absolute sizes matter (use plain lines)",
+    "the base year is unusual and would distort growth",
+    "values can be zero or negative"
+  ],
+  "fields": [
+    {
+      "name": "years",
+      "type": "year",
+      "description": "the shared time axis"
+    },
+    {
+      "name": "countries[].name",
+      "type": "category",
+      "description": "the country"
+    },
+    {
+      "name": "countries[].gdp",
+      "type": "number",
+      "description": "GDP in constant 2015 US dollars, billions, one per year; the chart rebases it",
+      "unit": "billion USD",
+      "format": "count"
+    }
+  ],
+  "interactions": [
+    "buttons rebase to 1990, 2000 or 2010; click the chart to rebase at any year",
+    "hover a line to read its index and growth"
+  ],
+  "motion": "Lines draw on from the base year; rebasing swings every line to meet at 100 in the new year.",
+  "motionDir": "end",
+  "sound": "Paper unrolls as it draws left to right. A whoosh when the base year changes; a pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "seventeen-fold",
+      "in": "title"
+    }
+  ],
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
+  "tags": [
+    "index",
+    "rebased",
+    "growth",
+    "economy",
+    "GDP",
+    "log scale"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "GDP (constant 2015 US$), NY.GDP.MKTP.KD",
+    "publisher": "World Bank, World Development Indicators",
+    "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Real GDP, so inflation is removed; it measures the size of the economy, not living standards per person."
+}

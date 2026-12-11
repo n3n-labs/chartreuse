@@ -1,0 +1,114 @@
+{
+  "id": "spring-bars",
+  "name": "Spring bars",
+  "family": "compare",
+  "tier": "free",
+  "physics": [
+    "restitution"
+  ],
+  "summary": "Use spring bars for a bar chart with bounce: each bar is a spring pulled from a wall to its value, overshooting and settling as it arrives.",
+  "title": "Monitored wildlife populations shrank by 73% on average since 1970",
+  "subtitle": "Living Planet Index, average change in population size since 1970, %, 2022",
+  "howToRead": "Each spring is pulled from the 1970 wall to the average change in one region's or habitat's monitored populations; longer springs are steeper declines.",
+  "useWhen": [
+    "one value per item, all on one side of zero",
+    "changes or gaps from a fixed starting point",
+    "a lively bar chart for 4 to 12 items"
+  ],
+  "avoidWhen": [
+    "exact, close comparisons matter more than feel",
+    "values cross zero",
+    "readers might take the coils for extra data"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the latest year of the index"
+    },
+    {
+      "name": "regions[].region",
+      "type": "category",
+      "description": "the item (4 to 12); the row named in hints.anchor is pinned on top; an optional regions[].group key (or hints.groups) splits the rows into headed sections"
+    },
+    {
+      "name": "regions[].change",
+      "type": "number",
+      "description": "average change since 1970, %",
+      "unit": "%",
+      "format": "percent"
+    },
+    {
+      "name": "regions[].low",
+      "type": "number",
+      "description": "lower end of the confidence interval, %",
+      "unit": "%",
+      "format": "percent"
+    },
+    {
+      "name": "regions[].high",
+      "type": "number",
+      "description": "upper end of the confidence interval, %",
+      "unit": "%",
+      "format": "percent"
+    }
+  ],
+  "interactions": [
+    "hover or tap a row to read the change and its likely range",
+    "Show uncertainty toggles the confidence bands"
+  ],
+  "motion": "Each spring stretches out from the wall, overshoots its value and bounces back to settle, one after another.",
+  "motionDir": "up",
+  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "73%",
+      "in": "title",
+      "style": "underline"
+    }
+  ],
+  "tags": [
+    "bars",
+    "springs",
+    "change",
+    "decline",
+    "wildlife",
+    "biodiversity",
+    "animals",
+    "nature"
+  ],
+  "hints": {
+    "from": 1970,
+    "caption": "average change in monitored wildlife populations, 1970 to {year}",
+    "anchor": "World",
+    "group": "By region",
+    "groups": {
+      "By habitat": [
+        "Freshwater",
+        "Terrestrial",
+        "Marine"
+      ]
+    },
+    "names": {
+      "Latin America and the Caribbean": "Latin America & Caribbean",
+      "Europe and Central Asia": "Europe & Central Asia",
+      "Asia and Pacific": "Asia & Pacific"
+    }
+  },
+  "mobile": "works",
+  "mobileNote": "Reads on a 390px phone as drawn",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Living Planet Index",
+    "publisher": "Our World in Data (WWF and Zoological Society of London, Living Planet Report 2024)",
+    "url": "https://ourworldindata.org/grapher/global-living-planet-index",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "The index is the average relative change across monitored populations of mammals, birds, fish, reptiles and amphibians, not the share of animals lost; a few steep declines can pull the average down."
+}

@@ -1,0 +1,101 @@
+{
+  "id": "particle-flow",
+  "name": "Particle flow",
+  "family": "flow",
+  "tier": "free",
+  "summary": "Use a particle flow to show units moving between states, so readers see both the routes and how many take each one.",
+  "title": "Of every 100 units of sunlight reaching Earth, 29 bounce straight back to space",
+  "subtitle": "Earth's energy budget, global average, percent of incoming sunlight",
+  "howToRead": "Each dot is 1% of the sunlight arriving at the top of the atmosphere; it turns from sunlight to heat where it is absorbed, then rises back to space.",
+  "useWhen": [
+    "things move through a small set of states and you want the motion felt",
+    "counts can be shown as units (dots) of equal size",
+    "there are 3 to 8 routes"
+  ],
+  "avoidWhen": [
+    "readers need exact values at a glance (use a Sankey or bars)",
+    "the page must work without motion (the still frame is only a snapshot)",
+    "there are many states or routes"
+  ],
+  "fields": [
+    {
+      "name": "incomingWm2",
+      "type": "number",
+      "description": "average sunlight at the top of the atmosphere, watts per square metre",
+      "unit": "W/m²",
+      "format": "decimal"
+    },
+    {
+      "name": "routes[].label",
+      "type": "category",
+      "description": "the route a share of sunlight takes"
+    },
+    {
+      "name": "routes[].share",
+      "type": "number",
+      "description": "percent of incoming sunlight taking it; one dot each",
+      "unit": "%",
+      "format": "percent"
+    },
+    {
+      "name": "routes[].path",
+      "type": "category",
+      "description": "the states it passes through"
+    },
+    {
+      "name": "routes[].absorbedIn",
+      "type": "category",
+      "description": "where sunlight turns to heat, or null if reflected"
+    }
+  ],
+  "hints": {
+    "bands": "Space; Atmosphere; Surface: land and ocean",
+    "kinds": "Sunlight; Heat (infrared)",
+    "dotOf": "of the sunlight reaching Earth",
+    "absorbed": "is absorbed, and the same amount leaves again as heat"
+  },
+  "interactions": [
+    "hover or tap a dot, a route or a legend entry to light that route",
+    "the button pauses or restarts the flow"
+  ],
+  "motion": "The dots pop in, then drift slowly and steadily along their routes, changing colour where sunlight becomes heat. Reduced motion shows one still moment.",
+  "motionDir": "none",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Reflected by clouds, haze and ice",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "29",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "particles",
+    "states",
+    "energy",
+    "climate",
+    "Earth",
+    "sunlight",
+    "physics",
+    "flow"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Climate and Earth's Energy Budget",
+    "publisher": "NASA Earth Observatory",
+    "url": "https://earthobservatory.nasa.gov/features/EnergyBalance",
+    "license": "Public domain (NASA)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "NASA gives the surface heat caught by greenhouse gases as \"a net 5-6 percent\"; 6 is used so the atmosphere's 59% of outgoing heat balances (23 + 25 + 5 + 6). Particle positions and timing are illustrative; only the counts carry data."
+}

@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.log
+qa/shots/
+public/r/
+.wrangler/
+dist-node/
+qa/grades/

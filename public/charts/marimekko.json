@@ -1,0 +1,129 @@
+{
+  "id": "marimekko",
+  "name": "Marimekko",
+  "family": "parts",
+  "tier": "free",
+  "summary": "Use a marimekko to show two shares at once: each column's width is its share of the total, and its stack is its own mix.",
+  "title": "Asia makes almost 60% of the world's electricity, half of it from coal",
+  "subtitle": "Electricity generation by continent and source, 2024; width is TWh generated, height is the mix",
+  "howToRead": "Each column is a continent, as wide as its share of the world's electricity; its blocks show where that electricity came from.",
+  "useWhen": [
+    "parts split two ways (who and what)",
+    "the groups differ a lot in size and the mix inside them matters",
+    "2 to 8 columns and up to six parts"
+  ],
+  "avoidWhen": [
+    "many tiny columns (they become slivers)",
+    "readers need exact values (area is hard to compare)",
+    "the groups are about the same size (use a 100% stacked bar)",
+    "more than six parts (the tail folds into Other)"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year of the figures, named in each block's note"
+    },
+    {
+      "name": "continents[].continent",
+      "type": "category",
+      "description": "the column's name (a continent); 2 to 8 columns"
+    },
+    {
+      "name": "continents[].Coal",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "one block per number key in every column, in the data's order; up to 6 parts (more fold into Other), any names. Here: electricity from coal, TWh",
+      "unit": "TWh",
+      "format": "count"
+    },
+    {
+      "name": "continents[].Gas",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "electricity from gas, TWh",
+      "unit": "TWh",
+      "format": "count"
+    },
+    {
+      "name": "continents[].Hydro",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "electricity from hydropower, TWh",
+      "unit": "TWh",
+      "format": "count"
+    },
+    {
+      "name": "continents[].Nuclear",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "electricity from nuclear, TWh",
+      "unit": "TWh",
+      "format": "count"
+    },
+    {
+      "name": "continents[].Wind and solar",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "electricity from wind and solar, TWh",
+      "unit": "TWh",
+      "format": "count"
+    },
+    {
+      "name": "continents[].Other",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "oil, bioenergy and other renewables, TWh",
+      "unit": "TWh",
+      "format": "count"
+    }
+  ],
+  "interactions": [
+    "hover or tap a block to read its TWh and both shares",
+    "hover a source in the key to light it in every continent"
+  ],
+  "motion": "Columns fill from the bottom one after another, Asia first, so the width difference registers before the mix.",
+  "motionDir": "up",
+  "sound": "A soft pop on hover, pitched by source. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "almost 60%",
+      "in": "title",
+      "style": "underline"
+    }
+  ],
+  "tags": [
+    "marimekko",
+    "mosaic",
+    "mekko",
+    "variable width",
+    "part to whole",
+    "energy",
+    "electricity",
+    "coal",
+    "renewables"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Energy dataset (electricity generation by source)",
+    "publisher": "Our World in Data (Ember, Energy Institute Statistical Review of World Energy)",
+    "url": "https://github.com/owid/energy-data",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Continents are Our World in Data's aggregates; Other is oil, bioenergy and other renewables."
+}

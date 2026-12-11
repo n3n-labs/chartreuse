@@ -1,0 +1,104 @@
+{
+  "id": "trend-scatter",
+  "name": "Scatter with a trend",
+  "family": "relationships",
+  "tier": "free",
+  "summary": "Use a scatter with a fitted line when you want to state how strongly two measures move together, and show who sits far from the trend.",
+  "title": "Meat eating rises with income, but South Asia eats far below the line and Mongolia far above",
+  "subtitle": "Meat supplied for eating per person (kg a year) and GDP per person (international $, PPP), 2022, 180 countries",
+  "howToRead": "Each dot is a country; the line is the least-squares fit of meat on log income, and r says how tightly the dots follow it.",
+  "useWhen": [
+    "you want to state the strength of a relationship with a number",
+    "the gaps to the trend (residuals) are interesting",
+    "30 to a few thousand items"
+  ],
+  "avoidWhen": [
+    "the relationship is clearly curved or in clusters (a straight line misleads)",
+    "a few extreme points drive the fit",
+    "readers may read the line as cause and effect"
+  ],
+  "fields": [
+    {
+      "name": "country",
+      "type": "category",
+      "description": "the item"
+    },
+    {
+      "name": "continent",
+      "type": "category",
+      "description": "a group (kept with the data; not drawn)"
+    },
+    {
+      "name": "gdp",
+      "type": "number",
+      "description": "GDP per person, international $ at 2021 prices (PPP)",
+      "unit": "USD",
+      "format": "currency"
+    },
+    {
+      "name": "meat",
+      "type": "number",
+      "description": "meat available for eating per person, kg a year",
+      "unit": "kg",
+      "format": "decimal"
+    }
+  ],
+  "hints": {
+    "callouts": [
+      "Mongolia",
+      "Tonga",
+      "United States",
+      "Argentina",
+      "India",
+      "Bangladesh",
+      "Sri Lanka",
+      "Japan",
+      "Nigeria"
+    ]
+  },
+  "interactions": [
+    "hover or tap a dot to read its gap to the trend",
+    "Show gaps to the trend draws every residual"
+  ],
+  "motion": "Dots fade in, then the trend line draws from left to right and the r value appears.",
+  "motionDir": "chord-a",
+  "sound": "Pops on hover, higher above the trend and lower below it. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Mongolia",
+      "text": "{label}: {value} a person",
+      "style": "arrow"
+    },
+    {
+      "type": "underline",
+      "words": "Mongolia far above",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "trend line",
+    "regression",
+    "correlation",
+    "r value",
+    "residuals",
+    "food",
+    "meat",
+    "income"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Meat supply per person; GDP per capita, PPP",
+    "publisher": "Our World in Data (FAO Food Balances; World Bank)",
+    "url": "https://ourworldindata.org/grapher/meat-supply-per-person",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Supply is meat available for eating, not what is actually eaten; it includes waste at home. The fit uses log10 of GDP; r is Pearson's."
+}

@@ -1,0 +1,21 @@
+name: Chart request or idea
+description: A chart type that is missing, or a change to an existing chart, CLI or MCP tool.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: data
+    attributes:
+      label: Your data and what you want to show
+      description: Charts are picked by data type. Describe the shape of the data (a few columns or rows) and the finding a reader should see.
+    validations:
+      required: true
+  - type: textarea
+    id: closest
+    attributes:
+      label: Closest existing chart
+      description: Which chart in `npx chartreuse list` comes nearest, and what it can't do for you.
+  - type: input
+    id: example
+    attributes:
+      label: Example or reference
+      description: A link to a chart like it, if you have one.

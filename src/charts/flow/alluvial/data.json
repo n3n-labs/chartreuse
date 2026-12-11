@@ -1,0 +1,598 @@
+{
+ "years": [
+  2000,
+  2012,
+  2024
+ ],
+ "sources": [
+  "Coal",
+  "Gas",
+  "Oil",
+  "Nuclear",
+  "Hydro",
+  "Wind, solar and other"
+ ],
+ "countries": [
+  {
+   "country": "Algeria",
+   "twh2024": 96.4,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Argentina",
+   "twh2024": 152.5,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Australia",
+   "twh2024": 281.6,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Coal"
+  },
+  {
+   "country": "Austria",
+   "twh2024": 78.5,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Azerbaijan",
+   "twh2024": 27.8,
+   "y2000": "Oil",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Bahrain",
+   "twh2024": 38,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Bangladesh",
+   "twh2024": 101.7,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Belarus",
+   "twh2024": 45.8,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Belgium",
+   "twh2024": 76,
+   "y2000": "Nuclear",
+   "y2012": "Nuclear",
+   "y2024": "Nuclear"
+  },
+  {
+   "country": "Brazil",
+   "twh2024": 745.7,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Bulgaria",
+   "twh2024": 38.3,
+   "y2000": "Nuclear",
+   "y2012": "Coal",
+   "y2024": "Nuclear"
+  },
+  {
+   "country": "Canada",
+   "twh2024": 636.8,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Chile",
+   "twh2024": 88.6,
+   "y2000": "Hydro",
+   "y2012": "Coal",
+   "y2024": "Wind, solar and other"
+  },
+  {
+   "country": "China",
+   "twh2024": 10086.9,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Coal"
+  },
+  {
+   "country": "Colombia",
+   "twh2024": 89.1,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Czechia",
+   "twh2024": 72.8,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Nuclear"
+  },
+  {
+   "country": "Denmark",
+   "twh2024": 35.1,
+   "y2000": "Coal",
+   "y2012": "Wind, solar and other",
+   "y2024": "Wind, solar and other"
+  },
+  {
+   "country": "Dominican Republic",
+   "twh2024": 24,
+   "y2000": "Oil",
+   "y2012": "Oil",
+   "y2024": "Coal"
+  },
+  {
+   "country": "Ecuador",
+   "twh2024": 32.7,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Egypt",
+   "twh2024": 237.4,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Ethiopia",
+   "twh2024": 25.2,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Finland",
+   "twh2024": 82.5,
+   "y2000": "Nuclear",
+   "y2012": "Nuclear",
+   "y2024": "Nuclear"
+  },
+  {
+   "country": "France",
+   "twh2024": 561.8,
+   "y2000": "Nuclear",
+   "y2012": "Nuclear",
+   "y2024": "Nuclear"
+  },
+  {
+   "country": "Germany",
+   "twh2024": 496,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Wind, solar and other"
+  },
+  {
+   "country": "Ghana",
+   "twh2024": 24.3,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Greece",
+   "twh2024": 57.1,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Wind, solar and other"
+  },
+  {
+   "country": "Hong Kong",
+   "twh2024": 37.4,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Hungary",
+   "twh2024": 38,
+   "y2000": "Nuclear",
+   "y2012": "Nuclear",
+   "y2024": "Nuclear"
+  },
+  {
+   "country": "India",
+   "twh2024": 2036.5,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Coal"
+  },
+  {
+   "country": "Indonesia",
+   "twh2024": 371.5,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Coal"
+  },
+  {
+   "country": "Iran",
+   "twh2024": 395.8,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Iraq",
+   "twh2024": 149.7,
+   "y2000": "Oil",
+   "y2012": "Oil",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Ireland",
+   "twh2024": 31.1,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Israel",
+   "twh2024": 80.4,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Italy",
+   "twh2024": 267.6,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Japan",
+   "twh2024": 1016.4,
+   "y2000": "Nuclear",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Jordan",
+   "twh2024": 23.7,
+   "y2000": "Oil",
+   "y2012": "Oil",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Kazakhstan",
+   "twh2024": 118.5,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Coal"
+  },
+  {
+   "country": "Kuwait",
+   "twh2024": 92.5,
+   "y2000": "Oil",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Laos",
+   "twh2024": 52.3,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Libya",
+   "twh2024": 34.6,
+   "y2000": "Oil",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Malaysia",
+   "twh2024": 198.1,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Coal"
+  },
+  {
+   "country": "Mexico",
+   "twh2024": 355.2,
+   "y2000": "Oil",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Morocco",
+   "twh2024": 42.4,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Coal"
+  },
+  {
+   "country": "Myanmar",
+   "twh2024": 21.7,
+   "y2000": "Gas",
+   "y2012": "Hydro",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Netherlands",
+   "twh2024": 122.3,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Wind, solar and other"
+  },
+  {
+   "country": "New Zealand",
+   "twh2024": 44,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Nigeria",
+   "twh2024": 37.6,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "North Korea",
+   "twh2024": 27.1,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Norway",
+   "twh2024": 157.1,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Oman",
+   "twh2024": 49.1,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Pakistan",
+   "twh2024": 175,
+   "y2000": "Oil",
+   "y2012": "Oil",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Paraguay",
+   "twh2024": 42.4,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Peru",
+   "twh2024": 59.3,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Philippines",
+   "twh2024": 124.2,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Coal"
+  },
+  {
+   "country": "Poland",
+   "twh2024": 172.1,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Coal"
+  },
+  {
+   "country": "Portugal",
+   "twh2024": 47.3,
+   "y2000": "Coal",
+   "y2012": "Wind, solar and other",
+   "y2024": "Wind, solar and other"
+  },
+  {
+   "country": "Puerto Rico",
+   "twh2024": 20,
+   "y2000": "Oil",
+   "y2012": "Oil",
+   "y2024": "Oil"
+  },
+  {
+   "country": "Qatar",
+   "twh2024": 56.7,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Romania",
+   "twh2024": 52.7,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Russia",
+   "twh2024": 1209.3,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Saudi Arabia",
+   "twh2024": 454.6,
+   "y2000": "Oil",
+   "y2012": "Oil",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Serbia",
+   "twh2024": 37,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Coal"
+  },
+  {
+   "country": "Singapore",
+   "twh2024": 59.6,
+   "y2000": "Oil",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Slovakia",
+   "twh2024": 29.5,
+   "y2000": "Nuclear",
+   "y2012": "Nuclear",
+   "y2024": "Nuclear"
+  },
+  {
+   "country": "South Africa",
+   "twh2024": 247.5,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Coal"
+  },
+  {
+   "country": "South Korea",
+   "twh2024": 625.4,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Coal"
+  },
+  {
+   "country": "Spain",
+   "twh2024": 280.9,
+   "y2000": "Coal",
+   "y2012": "Gas",
+   "y2024": "Wind, solar and other"
+  },
+  {
+   "country": "Sweden",
+   "twh2024": 172.2,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Switzerland",
+   "twh2024": 78.4,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Syria",
+   "twh2024": 24.9,
+   "y2000": "Oil",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Taiwan",
+   "twh2024": 288.6,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Tajikistan",
+   "twh2024": 22.2,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Thailand",
+   "twh2024": 199.5,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Tunisia",
+   "twh2024": 21.4,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Turkey",
+   "twh2024": 341.2,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Coal"
+  },
+  {
+   "country": "Turkmenistan",
+   "twh2024": 33,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "United Arab Emirates",
+   "twh2024": 177.3,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "United Kingdom",
+   "twh2024": 284.2,
+   "y2000": "Gas",
+   "y2012": "Coal",
+   "y2024": "Wind, solar and other"
+  },
+  {
+   "country": "United States",
+   "twh2024": 4391,
+   "y2000": "Coal",
+   "y2012": "Coal",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Uzbekistan",
+   "twh2024": 81.5,
+   "y2000": "Gas",
+   "y2012": "Gas",
+   "y2024": "Gas"
+  },
+  {
+   "country": "Venezuela",
+   "twh2024": 80.1,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Hydro"
+  },
+  {
+   "country": "Vietnam",
+   "twh2024": 303.6,
+   "y2000": "Hydro",
+   "y2012": "Hydro",
+   "y2024": "Coal"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "weather-map",
+  "name": "Weather map",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use a weather map to show a value that varies over places as a pressure field: isobars join equal values, and H and L mark the regional highs and lows.",
+  "title": "A high of happiness sits over Finland, and the deepest low over Afghanistan",
+  "subtitle": "Life satisfaction, average answer on a 0–10 ladder, 2025",
+  "howToRead": "Lines join places of equal life satisfaction, half a point apart; H marks a country happier than all its neighbours, L one less happy.",
+  "useWhen": ["a value measured at many places, where regional patterns matter more than borders", "a playful forecast look for an explainer", "you want to point out local peaks and dips"],
+  "avoidWhen": ["the value really changes at borders (use a choropleth)", "readers need each country's exact value", "the places are few or far apart (the field between them is invented)"],
+  "fields": [
+    { "name": "year", "type": "year", "description": "the survey year" },
+    { "name": "countries[].country", "type": "place", "description": "the country" },
+    { "name": "countries[].iso3", "type": "id", "description": "ISO 3166 alpha-3 code" },
+    { "name": "countries[].score", "type": "number", "description": "life satisfaction, 0–10 (Cantril ladder)", "unit": "points (0–10)", "format": "decimal" },
+    { "name": "countries[].lon", "type": "number", "description": "longitude of the country's main landmass centroid", "unit": "°", "format": "decimal", "fixed": true },
+    { "name": "countries[].lat", "type": "number", "description": "latitude of the country's main landmass centroid", "unit": "°", "format": "decimal", "fixed": true }
+  ],
+  "interactions": ["hover or tap a dot to read a country's score", "hover an H or L to read the high or low"],
+  "motion": "The isobars trace themselves across the map like a forecast being drawn, then the highs and lows drop into place.", "motionDir": "chord-a",
+  "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "Finland", "in": "title"}],
+  "tags": ["weather map", "isobars", "contours", "interpolation", "happiness", "wellbeing", "world", "playful"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "Self-reported life satisfaction", "publisher": "Our World in Data (World Happiness Report, Gallup World Poll)", "url": "https://ourworldindata.org/grapher/happiness-cantril-ladder", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Each country is a point at its main landmass's centroid (from Natural Earth via world-atlas); the lines between points are interpolated by inverse-distance weighting and are not measured. Six small countries not on the 1:110m map are left out."
+}

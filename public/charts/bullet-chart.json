@@ -1,0 +1,125 @@
+{
+  "id": "bullet-chart",
+  "name": "Bullet chart",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use a bullet chart to show a value against a target, with shaded bands that say how good or bad it is.",
+  "title": "Of these countries, only Finland's air meets the WHO guideline for fine particles",
+  "subtitle": "Mean annual exposure to PM2.5 air pollution, micrograms per cubic metre, 2023, with the WHO 2021 guideline and interim targets",
+  "howToRead": "Each dark bar is a country's average PM2.5; the green tick is the WHO guideline, and each darker band is a weaker WHO interim target.",
+  "useWhen": [
+    "each value has a target or threshold to meet",
+    "there are meaningful qualitative ranges (poor, fair, good)",
+    "space is tight and many rows must stack"
+  ],
+  "avoidWhen": [
+    "there is no target or band that means something",
+    "the reader needs the change over time (use a line)",
+    "values in different units share one axis"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "year of the estimate"
+    },
+    {
+      "name": "rows",
+      "type": "id",
+      "description": "list of { country, pm25 }"
+    },
+    {
+      "name": "country",
+      "type": "place",
+      "description": "a country, or World"
+    },
+    {
+      "name": "pm25",
+      "type": "number",
+      "description": "population-weighted mean annual PM2.5 exposure, µg/m³",
+      "unit": "µg/m³",
+      "format": "decimal"
+    }
+  ],
+  "interactions": [
+    "hover or tap a row to read its value, how many times the guideline it is, and its band"
+  ],
+  "motion": "The dark bars slide out across the bands, cleanest first, so you see each one cross the guideline.",
+  "motionDir": "chord-a",
+  "sound": "A pop pitched by row on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "only Finland's",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "bullet chart",
+    "target",
+    "threshold",
+    "air pollution",
+    "health",
+    "environment",
+    "cities"
+  ],
+  "hints": {
+    "target": {
+      "unit": "µg/m³",
+      "value": 5,
+      "name": "WHO guideline",
+      "bands": [
+        {
+          "from": 0,
+          "to": 5,
+          "name": "Meets the WHO guideline"
+        },
+        {
+          "from": 5,
+          "to": 10,
+          "name": "Interim target 4 (10)"
+        },
+        {
+          "from": 10,
+          "to": 15,
+          "name": "Interim target 3 (15)"
+        },
+        {
+          "from": 15,
+          "to": 25,
+          "name": "Interim target 2 (25)"
+        },
+        {
+          "from": 25,
+          "to": 35,
+          "name": "Interim target 1 (35)"
+        },
+        {
+          "from": 35,
+          "to": 75,
+          "name": "Above every WHO target"
+        }
+      ]
+    }
+  },
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "World Development Indicators: PM2.5 air pollution, mean annual exposure (EN.ATM.PM25.MC.M3)",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/EN.ATM.PM25.MC.M3",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Bands are the WHO 2021 Global Air Quality Guidelines for annual PM2.5: guideline 5, interim targets 10, 15, 25 and 35 µg/m³.",
+  "reference": {
+    "title": "Bullet Graph Design Specification",
+    "author": "Stephen Few",
+    "url": "https://www.perceptualedge.com/articles/misc/Bullet_Graph_Design_Spec.pdf"
+  }
+}

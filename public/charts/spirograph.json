@@ -1,0 +1,90 @@
+{
+  "id": "spirograph",
+  "name": "Spirograph",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a spirograph to draw a cyclical series as looping petals, one loop per period, so strong and weak cycles look like different flowers.",
+  "title": "The Sun's current cycle has already outshone the last one, the weakest of six since 1964",
+  "subtitle": "Monthly mean total sunspot number, solar cycles 20 to 25 (October 1964 to today); one petal per year of the cycle",
+  "howToRead": "The pen circles once per solar cycle and makes one loop a year; the more sunspots that month, the wider the loop.",
+  "useWhen": [
+    "a series repeats in cycles and the shape of each cycle matters",
+    "you want a memorable, decorative view with real data in it",
+    "comparing a handful of cycles at a glance"
+  ],
+  "avoidWhen": [
+    "readers need exact values or dates",
+    "the series has no natural period",
+    "more than about six cycles (the flowers blur together)"
+  ],
+  "fields": [
+    {
+      "name": "cycle",
+      "type": "id",
+      "description": "the cycle's name or number, after hints.cycleWord (the solar cycle number in the example: \"Cycle 20\")"
+    },
+    {
+      "name": "start",
+      "type": "date",
+      "description": "when the cycle began, at any grain: a year, month (YYYY-MM, the sunspot minimum in the example), day or ISO date-time; its grain is the step between values unless hints.step names one (year, month, day, hour, minute)"
+    },
+    {
+      "name": "months",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "one value per step of the cycle, in order (the monthly mean total sunspot number in the example); the pen turns once per hints.turn steps (132 months) and loops once per hints.loop steps (12, a year)",
+      "unit": "sunspots",
+      "format": "decimal"
+    }
+  ],
+  "hints": {
+    "turn": 132,
+    "loop": 12,
+    "cycleWord": "Cycle",
+    "loopWord": "year"
+  },
+  "interactions": [
+    "hover or tap along a flower to read a month",
+    "Overlay stacks the six flowers on one centre"
+  ],
+  "motion": "The pens trace all six flowers at once, month by month, like a spirograph turning.",
+  "motionDir": "chord-c",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "outshone",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "spirograph",
+    "cycles",
+    "data art",
+    "petals",
+    "sun",
+    "sunspots",
+    "space",
+    "generative"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Monthly mean total sunspot number (SN v2.0)",
+    "publisher": "WDC-SILSO, Royal Observatory of Belgium, Brussels",
+    "url": "https://www.sidc.be/SILSO/datafiles",
+    "license": "CC BY-NC 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Cycle start months are SILSO's smoothed minima; cycle 25 is still running, so its flower is not closed yet.",
+  "reference": {
+    "title": "Spirograph (the drawing toy)",
+    "author": "Denys Fisher",
+    "url": "https://en.wikipedia.org/wiki/Spirograph"
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "categories": [
+  { "category": "Riverside Academy", "women": 212, "men": 38 },
+  { "category": "Hillcrest High", "women": 154, "men": 61 },
+  { "category": "St Anne's", "women": 98, "men": 12 },
+  { "category": "Northgate College", "women": 301, "men": 139 },
+  { "category": "Elm Park School", "women": 77, "men": 54 }
+ ]
+}

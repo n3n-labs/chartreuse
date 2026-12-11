@@ -1,0 +1,78 @@
+{
+  "id": "edge-bundling",
+  "name": "Edge bundling",
+  "family": "flow",
+  "tier": "free",
+  "summary": "Use hierarchical edge bundling to show many links between items that sit in a hierarchy: items go round a circle by group, and links bend along the tree so they gather into bundles.",
+  "title": "In the Flare toolkit, 39 classes import Transitioner, more than any other",
+  "subtitle": "Imports between the 220 classes of Flare, an ActionScript visualisation library, grouped by package",
+  "howToRead": "Each dot on the ring is a class, grouped by package; each curve is one import, bent towards the package tree so related imports bundle together.",
+  "useWhen": [
+    "items belong to a hierarchy (packages, departments, regions) and also link across it",
+    "there are hundreds of links and a plain network would be a hairball",
+    "the overall pattern between groups matters more than any single link"
+  ],
+  "avoidWhen": [
+    "readers must trace one link exactly (use a matrix)",
+    "the items have no hierarchy",
+    "there are only a few links (use an arc or chord diagram)"
+  ],
+  "fields": [
+    {
+      "name": "root",
+      "type": "category",
+      "description": "the top of the hierarchy"
+    },
+    {
+      "name": "classes",
+      "type": "id",
+      "description": "each class's dotted path, package first"
+    },
+    {
+      "name": "imports",
+      "type": "id",
+      "description": "[importer, imported] pairs of indices into classes"
+    }
+  ],
+  "interactions": [
+    "hover or tap a class to light what it imports and what imports it",
+    "hover a package to light its links"
+  ],
+  "motion": "The bundles fade in package by package around the ring.",
+  "motionDir": "chord-c",
+  "sound": "A pop on hover pitched by package. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "39 classes",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "network",
+    "hierarchy",
+    "dependencies",
+    "software",
+    "imports",
+    "circle",
+    "bundling",
+    "technology"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "2 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Flare class hierarchy and dependencies (flare.json, flare-dependencies.json)",
+    "publisher": "vega-datasets (from the Flare toolkit by the UC Berkeley Visualization Lab)",
+    "url": "https://github.com/vega/vega-datasets",
+    "license": "BSD-3-Clause",
+    "retrieved": "2026-12-01"
+  },
+  "reference": {
+    "title": "Hierarchical Edge Bundles: Visualization of Adjacency Relations in Hierarchical Data",
+    "author": "Danny Holten",
+    "url": "https://ieeexplore.ieee.org/document/4015425"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "sea-depths",
+  "name": "Sea depths",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use sea depths to show how far each item sits below a target: the target is the water's surface, and each item hangs at its gap below it.",
+  "title": "Only Rwanda and Mexico have surfaced at gender parity in parliament; Nigeria is 46 points down",
+  "subtitle": "Share of members of parliament who are women, 14 countries, 2025, %; the surface is parity (50%)",
+  "howToRead": "The surface is 50% women; each diver hangs as many points below it as that parliament falls short, and boats sit above it.",
+  "useWhen": ["every item is measured against one shared target", "the shortfall, not the value, is the story", "a few items beat the target and should stand out"],
+  "avoidWhen": ["there is no meaningful target", "most items are above the target (flip it, or use a bullet chart)", "more than about 20 items"],
+  "fields": [
+    { "name": "country", "type": "category", "description": "the country" },
+    { "name": "year", "type": "year", "description": "the year of the estimate" },
+    { "name": "women", "type": "number", "description": "share of members of parliament (lower or single house) who are women, %", "unit": "%", "format": "percent" }
+  ],
+  "interactions": ["hover or tap a diver or boat to read the share and the gap to parity"],
+  "motion": "The divers sink from the surface to their depths one after another; the surface rolls gently.", "motionDir": "up",
+  "sound": "A soft pop on hover, pitched by rank. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "gender parity", "in": "title"}],
+  "tags": ["depth", "target", "gap", "shortfall", "below target", "parity", "politics", "gender", "playful"],
+  "hints": { "surface": 50, "surfaceLabel": "Parity" },
+  "mobile": "desktop", "mobileNote": "13 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
+  "source": { "title": "Share of women in parliament", "publisher": "Our World in Data (V-Dem)", "url": "https://ourworldindata.org/grapher/share-of-women-in-parliament", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "V-Dem's best estimate for the lower or single chamber. The 14 countries are a spread of large and notable democracies and are not a ranking."
+}

@@ -1,0 +1,75 @@
+{
+  "id": "step-line",
+  "name": "Step line",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a step line for values that hold flat and then jump, such as rates, prices and rules set by decision.",
+  "title": "The US federal minimum wage has been $7.25 since July 2009",
+  "subtitle": "Federal minimum hourly wage for non-farm workers, US dollars (not adjusted for inflation), 1938 to 2026",
+  "howToRead": "Each flat run is one legal rate; each rise is the day a new rate took effect.",
+  "useWhen": [
+    "the value is set by decision and holds until changed",
+    "the length of each flat stretch matters",
+    "a sloped line would invent values between changes"
+  ],
+  "avoidWhen": [
+    "the value changes continuously (use a plain line)",
+    "there are hundreds of tiny changes",
+    "you want to compare many series"
+  ],
+  "fields": [
+    {
+      "name": "steps[].date",
+      "type": "date",
+      "description": "the day a new rate took effect"
+    },
+    {
+      "name": "steps[].wage",
+      "type": "number",
+      "description": "the rate, US dollars per hour",
+      "unit": "USD per hour",
+      "format": "decimal"
+    },
+    {
+      "name": "last",
+      "type": "date",
+      "description": "the last month in the source, where the line ends"
+    }
+  ],
+  "interactions": [
+    "hover or tap a stretch to read the rate, the rise and how long it held",
+    "Play steps through every change"
+  ],
+  "motion": "The line draws on from 1938 at an even pace, and each step's dot appears as the line reaches it.",
+  "motionDir": "chord-a",
+  "sound": "A soft pop on each stretch. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "$7.25",
+      "in": "title",
+      "ink": 0
+    }
+  ],
+  "tags": [
+    "step",
+    "rates",
+    "prices",
+    "policy",
+    "wages",
+    "history"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Federal Minimum Hourly Wage for Nonfarm Workers for the United States (FEDMINNFRWG)",
+    "publisher": "Federal Reserve Bank of St. Louis, FRED (US Department of Labor)",
+    "url": "https://fred.stlouisfed.org/series/FEDMINNFRWG",
+    "license": "Public domain (US government data)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Nominal dollars; many states and cities set higher minimums."
+}

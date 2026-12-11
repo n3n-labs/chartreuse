@@ -1,0 +1,54 @@
+{
+ "world": 11284877,
+ "year": 2024,
+ "countries": [
+  {
+   "country": "Brazil",
+   "tonnes": 3387724
+  },
+  {
+   "country": "Vietnam",
+   "tonnes": 2015289
+  },
+  {
+   "country": "Colombia",
+   "tonnes": 839847
+  },
+  {
+   "country": "Indonesia",
+   "tonnes": 807578
+  },
+  {
+   "country": "Ethiopia",
+   "tonnes": 575696
+  },
+  {
+   "country": "Uganda",
+   "tonnes": 402000
+  },
+  {
+   "country": "India",
+   "tonnes": 363000
+  },
+  {
+   "country": "Peru",
+   "tonnes": 358994
+  },
+  {
+   "country": "Central African Republic",
+   "tonnes": 324923
+  },
+  {
+   "country": "Honduras",
+   "tonnes": 324015
+  },
+  {
+   "country": "Guatemala",
+   "tonnes": 224860
+  },
+  {
+   "country": "Mexico",
+   "tonnes": 194470
+  }
+ ]
+}

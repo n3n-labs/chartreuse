@@ -1,0 +1,26 @@
+{
+  "id": "data-quilt",
+  "name": "Data quilt",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a data quilt to lay out a long monthly or daily record as a patterned cloth, one patch per period, so cycles show up as a rhythm in the weave.",
+  "title": "Sunspots swell and fade every 11 years, and 1957 was the busiest year since 1950",
+  "subtitle": "Monthly mean total sunspot number, 1950–2025; one patch per year, one stitch per month",
+  "howToRead": "Each patch is a year, set in rows by decade; its twelve stitches are the months, darker when the Sun had more spots.",
+  "useWhen": ["a long regular record (months, days) with a cycle in it", "a decorative but honest view for a cover or a poster", "decades line up naturally into rows"],
+  "avoidWhen": ["readers need to compare exact values", "the series has no rhythm or pattern to find", "fewer than about 10 periods"],
+  "fields": [
+    { "name": "years[].year", "type": "year", "description": "calendar year" },
+    { "name": "years[].months", "type": "number", "sign": "non-negative", "description": "one value per period of the year, in order, one stitch each (twelve monthly mean total sunspot numbers, January to December, in the example; any count works, named by hints.periods, else month names for twelve, else 1 to N)", "unit": "sunspots", "format": "decimal" }
+  ],
+  "hints": { "period": "month" },
+  "interactions": ["hover or tap a patch to read the year's average and busiest month", "Listen to the cycle plays every year as a note"],
+  "motion": "Patches are stitched in one by one from 1950, popping into place with a small overshoot.", "motionDir": "roll",
+  "sound": "A pop on hover, pitched by sunspots; a chime when Play reaches the last year; Listen plays the whole record. Quiet while the quilt is sewn and between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "1957", "text": "{label}: {value}, the busiest"}, {"type": "underline", "words": "1957", "in": "title"}],
+  "tags": ["textile", "quilt", "calendar", "heatmap", "data art", "space", "Sun", "cycles"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
+  "source": { "title": "Monthly mean total sunspot number (SN v2.0)", "publisher": "SILSO, World Data Center, Royal Observatory of Belgium, Brussels", "url": "https://www.sidc.be/SILSO/datafiles", "license": "CC BY-NC 4.0", "retrieved": "2026-12-01" },
+  "note": "Thread depth follows the sunspot number on a gently bent scale (power 0.75), so quiet months stay just visible. The most recent months are provisional.",
+  "reference": { "title": "Data-driven textiles and quilts", "author": "various", "url": "https://en.wikipedia.org/wiki/Data_physicalization" }
+}

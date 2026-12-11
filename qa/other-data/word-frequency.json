@@ -1,0 +1,12 @@
+{
+ "totalWords": 212468,
+ "rows": [
+  { "word": "whale", "count": 1226 }, { "word": "ship", "count": 518 }, { "word": "ahab", "count": 511 }, { "word": "sea", "count": 455 },
+  { "word": "head", "count": 344 }, { "word": "time", "count": 334 }, { "word": "boat", "count": 330 }, { "word": "captain", "count": 329 },
+  { "word": "long", "count": 315 }, { "word": "white", "count": 281 }, { "word": "stubb", "count": 256 }, { "word": "queequeg", "count": 252 },
+  { "word": "great", "count": 242 }, { "word": "water", "count": 240 }, { "word": "starbuck", "count": 196 }
+ ],
+ "names": [
+  { "word": "leviathan", "count": 97 }, { "word": "monster", "count": 35 }, { "word": "moby dick", "count": 84 }, { "word": "white whale", "count": 104 }
+ ]
+}

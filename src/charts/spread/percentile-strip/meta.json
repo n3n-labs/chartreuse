@@ -1,0 +1,27 @@
+{
+  "id": "percentile-strip",
+  "name": "Percentile strip",
+  "family": "spread",
+  "tier": "free",
+  "summary": "Use a percentile strip to show where particular items fall within a whole distribution: one tick per item over shaded percentile bands.",
+  "title": "Half the world's countries have an average income below $20,600 a year",
+  "subtitle": "GDP per person by country, adjusted for prices (PPP), 2024; percentile bands from the poorest tenth to the richest",
+  "howToRead": "Each thin tick is a country; the shaded bands mark the 10th, 25th, 50th, 75th and 90th percentiles, and labelled countries show their percentile.",
+  "useWhen": ["placing a few named items within a large group ('where do we rank?')", "the scale is skewed and percentiles are clearer than values", "one measure, 50 to 500 items"],
+  "avoidWhen": ["comparing distributions of several groups (use box plots)", "the gaps between items matter more than their rank", "readers would mistake a country's average for every person's"],
+  "fields": [
+    { "name": "year", "type": "year", "description": "the year shown" },
+    { "name": "rows[].country", "type": "place", "description": "the country" },
+    { "name": "rows[].code", "type": "id", "description": "a short code for the item (ISO 3166 alpha-3 for countries); callouts and short names may use it" },
+    { "name": "rows[].gdp", "type": "number", "sign": "positive", "description": "GDP per person, PPP, current international $", "unit": "USD", "format": "currency" }
+  ],
+  "hints": { "noun": "countries", "callouts": ["NGA", "IND", "BRA", "CHN", "JPN", "GBR", "DEU", "USA"], "calloutsPhone": ["NGA", "BRA", "JPN", "USA"], "shortNames": { "USA": "US", "GBR": "UK" } },
+  "interactions": ["hover or tap any tick to read the country and its percentile"],
+  "motion": "Ticks grow out of the strip's centre line, then the named countries drop their pins one by one.", "motionDir": "up",
+  "sound": "A soft pop on hover, higher for richer countries. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "$20,600", "in": "title"}],
+  "tags": ["percentiles", "rank", "income", "GDP", "inequality", "economy", "distribution"],
+  "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "GDP per capita, PPP (current international $), NY.GDP.PCAP.PP.CD", "publisher": "World Bank, World Development Indicators", "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Percentiles are of countries, each counted once, not of people; a country's average hides the spread inside it."
+}

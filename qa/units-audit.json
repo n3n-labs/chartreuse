@@ -1,0 +1,1117 @@
+{
+ "date": "2026-12-03",
+ "charts": 201,
+ "pass": 201,
+ "fail": 0,
+ "variants": {
+  "x37": "every amount ×37, unit \"orders\", format count",
+  "tiny": "every amount ÷1000, unit \"orders\", format decimal"
+ },
+ "before": {
+  "date": "2026-12-02",
+  "note": "the same audit on the charts as they were (meta units added, index.ts unchanged)",
+  "pass": 42,
+  "fail": 159,
+  "failed": [
+   "annotated-line",
+   "annotated-steps",
+   "area",
+   "balance-scale",
+   "bar-race",
+   "beeswarm",
+   "before-after-slider",
+   "big-number",
+   "bipartite",
+   "block-tower",
+   "box-plot",
+   "brush-zoom",
+   "bubble",
+   "bubble-map",
+   "bubble-pit",
+   "bullet-chart",
+   "callout",
+   "change-arrows",
+   "chernoff-faces",
+   "chord",
+   "coin-stack",
+   "compare-toggle",
+   "connected-scatter",
+   "contour-lines",
+   "correlation-heatmap",
+   "country-silhouettes",
+   "cycle-plot",
+   "data-quilt",
+   "data-weave",
+   "dendrogram",
+   "density",
+   "deviation-dots",
+   "dice-odds",
+   "diverging-bars",
+   "donut",
+   "dorling-cartogram",
+   "dot-density",
+   "dot-histogram",
+   "dot-plot",
+   "dumbbell",
+   "ecdf",
+   "error-bars",
+   "event-timeline",
+   "explorable",
+   "face-off",
+   "fan-chart",
+   "flow-bars",
+   "flow-field",
+   "flow-map",
+   "force-network",
+   "funnel",
+   "galton-board",
+   "game-board",
+   "gantt",
+   "garden",
+   "glyph-creatures",
+   "gradient-interval",
+   "gravity-sort",
+   "guess-reveal",
+   "headline-card",
+   "highlight-bar",
+   "highlight-line",
+   "histogram",
+   "horizon",
+   "how-many-fit",
+   "hypothetical-outcomes",
+   "icon-array",
+   "indented-tree",
+   "index-to-100",
+   "isometric-city",
+   "isotype",
+   "kingdom-map",
+   "labelled-scatter",
+   "latitude-strip",
+   "letter-frequency",
+   "line-crosshair",
+   "log-line",
+   "magnet-clusters",
+   "magnitude-dots",
+   "map-year-slider",
+   "marble-race",
+   "marimekko",
+   "morph",
+   "mountain-range",
+   "nested-squares",
+   "nested-treemap",
+   "nightingale-rose",
+   "org-chart",
+   "parallel-coordinates",
+   "parliament",
+   "particle-flow",
+   "particle-portrait",
+   "percentile-strip",
+   "pile-up",
+   "plumbing",
+   "progress-ring",
+   "proportional-circles",
+   "proportional-squares",
+   "quadrant",
+   "quantile-dots",
+   "quiz-card",
+   "quote-wall",
+   "radar",
+   "radial-bars",
+   "radial-clock",
+   "radial-tree",
+   "rain-gauge",
+   "raincloud",
+   "range-bars",
+   "ranked-table",
+   "receipt",
+   "ridgeline",
+   "river-delta",
+   "sand-jar",
+   "sankey",
+   "scale-journey",
+   "scatter",
+   "scatter-matrix",
+   "scroll-length",
+   "scrolly-scene",
+   "sea-depths",
+   "self-portrait",
+   "sentence-lengths",
+   "sentiment-strip",
+   "share-or-count",
+   "size-silhouettes",
+   "slope-chart",
+   "small-multiple-bars",
+   "small-multiple-lines",
+   "small-multiple-maps",
+   "sorted-bars",
+   "sparkline-sentence",
+   "spine-plot",
+   "spiral",
+   "spring-bars",
+   "stacked-100",
+   "stacked-area",
+   "state-transitions",
+   "step-line",
+   "story-steps",
+   "strip-plot",
+   "sunburst",
+   "treemap",
+   "trend-scatter",
+   "unit-cubes",
+   "unit-dots",
+   "upset-plot",
+   "us-choropleth",
+   "us-hex-map",
+   "violin",
+   "voronoi-treemap",
+   "waffle",
+   "warming-stripes",
+   "waterfall",
+   "where-do-you-sit",
+   "word-frequency",
+   "word-tree",
+   "world-choropleth",
+   "zoomable-pack"
+  ]
+ },
+ "results": {
+  "adjacency-matrix": {
+   "pass": true,
+   "problems": []
+  },
+  "alluvial": {
+   "pass": true,
+   "problems": []
+  },
+  "annotated-line": {
+   "pass": true,
+   "problems": []
+  },
+  "annotated-steps": {
+   "pass": true,
+   "problems": []
+  },
+  "arc-diagram": {
+   "pass": true,
+   "problems": []
+  },
+  "archipelago": {
+   "pass": true,
+   "problems": []
+  },
+  "area": {
+   "pass": true,
+   "problems": []
+  },
+  "back-to-back-bars": {
+   "pass": true,
+   "problems": []
+  },
+  "balance-scale": {
+   "pass": true,
+   "problems": []
+  },
+  "bar-race": {
+   "pass": true,
+   "problems": []
+  },
+  "beeswarm": {
+   "pass": true,
+   "problems": []
+  },
+  "before-after-slider": {
+   "pass": true,
+   "problems": []
+  },
+  "big-number": {
+   "pass": true,
+   "problems": []
+  },
+  "bipartite": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     "top three: "
+    ],
+    "why": "each item's top three's share of its own total"
+   }
+  },
+  "bivariate-map": {
+   "pass": true,
+   "problems": []
+  },
+  "block-tower": {
+   "pass": true,
+   "problems": []
+  },
+  "box-plot": {
+   "pass": true,
+   "problems": []
+  },
+  "brush-zoom": {
+   "pass": true,
+   "problems": []
+  },
+  "bubble": {
+   "pass": true,
+   "problems": []
+  },
+  "bubble-map": {
+   "pass": true,
+   "problems": []
+  },
+  "bubble-pit": {
+   "pass": true,
+   "problems": []
+  },
+  "bullet-chart": {
+   "pass": true,
+   "problems": []
+  },
+  "bump-chart": {
+   "pass": true,
+   "problems": []
+  },
+  "calendar-quilt": {
+   "pass": true,
+   "problems": []
+  },
+  "callout": {
+   "pass": true,
+   "problems": []
+  },
+  "change-arrows": {
+   "pass": true,
+   "problems": []
+  },
+  "chart-or-table": {
+   "pass": true,
+   "problems": []
+  },
+  "chernoff-faces": {
+   "pass": true,
+   "problems": []
+  },
+  "chord": {
+   "pass": true,
+   "problems": []
+  },
+  "circle-packing": {
+   "pass": true,
+   "problems": []
+  },
+  "coin-stack": {
+   "pass": true,
+   "problems": []
+  },
+  "collapsible-tree": {
+   "pass": true,
+   "problems": []
+  },
+  "compare-toggle": {
+   "pass": true,
+   "problems": []
+  },
+  "connected-scatter": {
+   "pass": true,
+   "problems": []
+  },
+  "constellations": {
+   "pass": true,
+   "problems": []
+  },
+  "contour-lines": {
+   "pass": true,
+   "problems": []
+  },
+  "correlation-heatmap": {
+   "pass": true,
+   "problems": []
+  },
+  "counter-ticker": {
+   "pass": true,
+   "problems": []
+  },
+  "country-silhouettes": {
+   "pass": true,
+   "problems": []
+  },
+  "cycle-plot": {
+   "pass": true,
+   "problems": []
+  },
+  "data-quilt": {
+   "pass": true,
+   "problems": []
+  },
+  "data-weave": {
+   "pass": true,
+   "problems": []
+  },
+  "dendrogram": {
+   "pass": true,
+   "problems": []
+  },
+  "density": {
+   "pass": true,
+   "problems": []
+  },
+  "deviation-dots": {
+   "pass": true,
+   "problems": []
+  },
+  "dice-odds": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     "%"
+    ],
+    "axes": true,
+    "why": "the y axis is probability, computed from the counts"
+   }
+  },
+  "diff-view": {
+   "pass": true,
+   "problems": []
+  },
+  "diverging-bars": {
+   "pass": true,
+   "problems": []
+  },
+  "donut": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     "%"
+    ],
+    "why": "slice labels and the centre are each slice's share of the ring's own total"
+   }
+  },
+  "dorling-cartogram": {
+   "pass": true,
+   "problems": []
+  },
+  "dot-density": {
+   "pass": true,
+   "problems": []
+  },
+  "dot-histogram": {
+   "pass": true,
+   "problems": []
+  },
+  "dot-plot": {
+   "pass": true,
+   "problems": []
+  },
+  "dumbbell": {
+   "pass": true,
+   "problems": []
+  },
+  "ecdf": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     "%"
+    ],
+    "axes": true,
+    "why": "the y axis is the share of rows at or below a value (0-100% by definition); x follows the data"
+   }
+  },
+  "edge-bundling": {
+   "pass": true,
+   "problems": []
+  },
+  "error-bars": {
+   "pass": true,
+   "problems": []
+  },
+  "euler": {
+   "pass": true,
+   "problems": []
+  },
+  "event-timeline": {
+   "pass": true,
+   "problems": []
+  },
+  "everyday-equivalents": {
+   "pass": true,
+   "problems": []
+  },
+  "explorable": {
+   "pass": true,
+   "problems": []
+  },
+  "face-off": {
+   "pass": true,
+   "problems": []
+  },
+  "fan-chart": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     "95%",
+     "80%"
+    ],
+    "why": "the prediction-interval levels, not the data's unit"
+   }
+  },
+  "flow-bars": {
+   "pass": true,
+   "problems": []
+  },
+  "flow-field": {
+   "pass": true,
+   "problems": []
+  },
+  "flow-map": {
+   "pass": true,
+   "problems": []
+  },
+  "force-network": {
+   "pass": true,
+   "problems": []
+  },
+  "funnel": {
+   "pass": true,
+   "problems": []
+  },
+  "galton-board": {
+   "pass": true,
+   "problems": []
+  },
+  "game-board": {
+   "pass": true,
+   "problems": []
+  },
+  "gantt": {
+   "pass": true,
+   "problems": []
+  },
+  "garden": {
+   "pass": true,
+   "problems": []
+  },
+  "glyph-creatures": {
+   "pass": true,
+   "problems": []
+  },
+  "gradient-interval": {
+   "pass": true,
+   "problems": []
+  },
+  "gravity-sort": {
+   "pass": true,
+   "problems": []
+  },
+  "grouped-bars": {
+   "pass": true,
+   "problems": []
+  },
+  "guess-reveal": {
+   "pass": true,
+   "problems": []
+  },
+  "headline-card": {
+   "pass": true,
+   "problems": []
+  },
+  "hexbin": {
+   "pass": true,
+   "problems": []
+  },
+  "highlight-bar": {
+   "pass": true,
+   "problems": []
+  },
+  "highlight-line": {
+   "pass": true,
+   "problems": []
+  },
+  "highlighted-text": {
+   "pass": true,
+   "problems": []
+  },
+  "histogram": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "axes": true,
+    "why": "the y axis counts rows per bin, which doesn't change with the values' unit (x does)"
+   }
+  },
+  "hive-plot": {
+   "pass": true,
+   "problems": []
+  },
+  "horizon": {
+   "pass": true,
+   "problems": []
+  },
+  "how-many-fit": {
+   "pass": true,
+   "problems": []
+  },
+  "hypothetical-outcomes": {
+   "pass": true,
+   "problems": []
+  },
+  "icicle": {
+   "pass": true,
+   "problems": []
+  },
+  "icon-array": {
+   "pass": true,
+   "problems": []
+  },
+  "indented-tree": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     " · "
+    ],
+    "why": "each branch's share of the root's total"
+   }
+  },
+  "index-to-100": {
+   "pass": true,
+   "problems": []
+  },
+  "isometric-city": {
+   "pass": true,
+   "problems": []
+  },
+  "isotype": {
+   "pass": true,
+   "problems": []
+  },
+  "kingdom-map": {
+   "pass": true,
+   "problems": []
+  },
+  "kwic": {
+   "pass": true,
+   "problems": []
+  },
+  "labelled-scatter": {
+   "pass": true,
+   "problems": []
+  },
+  "latitude-strip": {
+   "pass": true,
+   "problems": []
+  },
+  "legend-filter-scatter": {
+   "pass": true,
+   "problems": []
+  },
+  "letter-frequency": {
+   "pass": true,
+   "problems": []
+  },
+  "line-crosshair": {
+   "pass": true,
+   "problems": []
+  },
+  "log-bars": {
+   "pass": true,
+   "problems": []
+  },
+  "log-line": {
+   "pass": true,
+   "problems": []
+  },
+  "lollipop": {
+   "pass": true,
+   "problems": []
+  },
+  "magnet-clusters": {
+   "pass": true,
+   "problems": []
+  },
+  "magnitude-dots": {
+   "pass": true,
+   "problems": []
+  },
+  "map-year-slider": {
+   "pass": true,
+   "problems": []
+  },
+  "marble-race": {
+   "pass": true,
+   "problems": []
+  },
+  "marimekko": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     "%"
+    ],
+    "why": "a 100% chart: axis and cells are each column's own mix"
+   }
+  },
+  "metro-map": {
+   "pass": true,
+   "problems": []
+  },
+  "morph": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "axes": true,
+    "why": "no number field: its axis counts rows"
+   }
+  },
+  "mountain-range": {
+   "pass": true,
+   "problems": []
+  },
+  "nested-circles": {
+   "pass": true,
+   "problems": []
+  },
+  "nested-squares": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     "of the one above"
+    ],
+    "why": "each level as a share of the one above"
+   }
+  },
+  "nested-treemap": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     " · "
+    ],
+    "why": "each group's share of the total"
+   }
+  },
+  "nightingale-rose": {
+   "pass": true,
+   "problems": []
+  },
+  "orbit-system": {
+   "pass": true,
+   "problems": []
+  },
+  "org-chart": {
+   "pass": true,
+   "problems": []
+  },
+  "parallel-coordinates": {
+   "pass": true,
+   "problems": []
+  },
+  "parliament": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     "%"
+    ],
+    "why": "seat and vote shares, computed from seats and votesCast"
+   }
+  },
+  "particle-flow": {
+   "pass": true,
+   "problems": []
+  },
+  "particle-portrait": {
+   "pass": true,
+   "problems": []
+  },
+  "percentile-strip": {
+   "pass": true,
+   "problems": []
+  },
+  "physics-drop": {
+   "pass": true,
+   "problems": []
+  },
+  "pile-up": {
+   "pass": true,
+   "problems": []
+  },
+  "plumbing": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     " · "
+    ],
+    "why": "each route's share of the total"
+   }
+  },
+  "progress-ring": {
+   "pass": true,
+   "problems": []
+  },
+  "proportional-circles": {
+   "pass": true,
+   "problems": []
+  },
+  "proportional-squares": {
+   "pass": true,
+   "problems": []
+  },
+  "quadrant": {
+   "pass": true,
+   "problems": []
+  },
+  "quantile-dots": {
+   "pass": true,
+   "problems": []
+  },
+  "quiz-card": {
+   "pass": true,
+   "problems": []
+  },
+  "quote-wall": {
+   "pass": true,
+   "problems": []
+  },
+  "radar": {
+   "pass": true,
+   "problems": []
+  },
+  "radial-bars": {
+   "pass": true,
+   "problems": []
+  },
+  "radial-clock": {
+   "pass": true,
+   "problems": []
+  },
+  "radial-tree": {
+   "pass": true,
+   "problems": []
+  },
+  "rain-gauge": {
+   "pass": true,
+   "problems": []
+  },
+  "raincloud": {
+   "pass": true,
+   "problems": []
+  },
+  "range-bars": {
+   "pass": true,
+   "problems": []
+  },
+  "ranked-table": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "unitText": [
+     " km E of",
+     " km SSW of",
+     " km SSE of",
+     " km "
+    ],
+    "why": "USGS place names in the data (\"140 km E of Petropavlovsk\")"
+   }
+  },
+  "receipt": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     "% of the bill is"
+    ],
+    "why": "the top line as a share of the summed bill"
+   }
+  },
+  "reveal-wipe": {
+   "pass": true,
+   "problems": []
+  },
+  "ridgeline": {
+   "pass": true,
+   "problems": []
+  },
+  "river-delta": {
+   "pass": true,
+   "problems": []
+  },
+  "route-lines": {
+   "pass": true,
+   "problems": []
+  },
+  "sand-jar": {
+   "pass": true,
+   "problems": []
+  },
+  "sankey": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     "%"
+    ],
+    "why": "node labels show each node's share of the flow"
+   }
+  },
+  "scale-journey": {
+   "pass": true,
+   "problems": []
+  },
+  "scatter": {
+   "pass": true,
+   "problems": []
+  },
+  "scatter-matrix": {
+   "pass": true,
+   "problems": []
+  },
+  "scroll-length": {
+   "pass": true,
+   "problems": []
+  },
+  "scrolly-scene": {
+   "pass": true,
+   "problems": []
+  },
+  "sea-depths": {
+   "pass": true,
+   "problems": []
+  },
+  "self-portrait": {
+   "pass": true,
+   "problems": []
+  },
+  "sentence-lengths": {
+   "pass": true,
+   "problems": []
+  },
+  "sentiment-strip": {
+   "pass": true,
+   "problems": []
+  },
+  "share-or-count": {
+   "pass": true,
+   "problems": []
+  },
+  "size-silhouettes": {
+   "pass": true,
+   "problems": []
+  },
+  "slope-chart": {
+   "pass": true,
+   "problems": []
+  },
+  "small-multiple-bars": {
+   "pass": true,
+   "problems": []
+  },
+  "small-multiple-lines": {
+   "pass": true,
+   "problems": []
+  },
+  "small-multiple-maps": {
+   "pass": true,
+   "problems": []
+  },
+  "sorted-bars": {
+   "pass": true,
+   "problems": []
+  },
+  "sparkline-sentence": {
+   "pass": true,
+   "problems": []
+  },
+  "spike-map": {
+   "pass": true,
+   "problems": []
+  },
+  "spine-plot": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     "%"
+    ],
+    "why": "a 100% chart: survived / (survived + died) per column"
+   }
+  },
+  "spinning-globe": {
+   "pass": true,
+   "problems": []
+  },
+  "spiral": {
+   "pass": true,
+   "problems": []
+  },
+  "spirograph": {
+   "pass": true,
+   "problems": []
+  },
+  "spring-bars": {
+   "pass": true,
+   "problems": []
+  },
+  "stacked-100": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     "%"
+    ],
+    "why": "a 100% chart: each part of its bar's total"
+   }
+  },
+  "stacked-area": {
+   "pass": true,
+   "problems": []
+  },
+  "stacked-bars": {
+   "pass": true,
+   "problems": []
+  },
+  "state-transitions": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     "%"
+    ],
+    "why": "edge labels are transition probabilities computed from counts"
+   }
+  },
+  "step-line": {
+   "pass": true,
+   "problems": []
+  },
+  "story-steps": {
+   "pass": true,
+   "problems": []
+  },
+  "streamgraph": {
+   "pass": true,
+   "problems": []
+  },
+  "strip-plot": {
+   "pass": true,
+   "problems": []
+  },
+  "sunburst": {
+   "pass": true,
+   "problems": []
+  },
+  "text-timeline": {
+   "pass": true,
+   "problems": []
+  },
+  "time-curve": {
+   "pass": true,
+   "problems": []
+  },
+  "treemap": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     "%"
+    ],
+    "why": "tile labels are each tile's share of the total"
+   }
+  },
+  "trend-scatter": {
+   "pass": true,
+   "problems": []
+  },
+  "unit-cubes": {
+   "pass": true,
+   "problems": []
+  },
+  "unit-dots": {
+   "pass": true,
+   "problems": []
+  },
+  "upset-plot": {
+   "pass": true,
+   "problems": []
+  },
+  "us-choropleth": {
+   "pass": true,
+   "problems": []
+  },
+  "us-hex-map": {
+   "pass": true,
+   "problems": []
+  },
+  "violin": {
+   "pass": true,
+   "problems": []
+  },
+  "voronoi-treemap": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     "%"
+    ],
+    "why": "key shares are each group's share of the total"
+   }
+  },
+  "waffle": {
+   "pass": true,
+   "problems": []
+  },
+  "warming-stripes": {
+   "pass": true,
+   "problems": []
+  },
+  "waterfall": {
+   "pass": true,
+   "problems": []
+  },
+  "weather-map": {
+   "pass": true,
+   "problems": []
+  },
+  "where-do-you-sit": {
+   "pass": true,
+   "problems": []
+  },
+  "word-frequency": {
+   "pass": true,
+   "problems": []
+  },
+  "word-tree": {
+   "pass": true,
+   "problems": []
+  },
+  "world-choropleth": {
+   "pass": true,
+   "problems": []
+  },
+  "world-tile-grid": {
+   "pass": true,
+   "problems": []
+  },
+  "zoom-ladder": {
+   "pass": true,
+   "problems": []
+  },
+  "zoomable-pack": {
+   "pass": true,
+   "problems": [],
+   "allowed": {
+    "percentText": [
+     " · "
+    ],
+    "why": "each node's share of the total"
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "scroll-length",
+  "name": "Scroll-length scale",
+  "family": "scale",
+  "tier": "free",
+  "summary": "Use a scroll-length scale when the distance itself is the story: the page is drawn to scale and the reader has to scroll the whole way.",
+  "title": "At 250,000 km a pixel, Earth is a speck 600 pixels from the Sun and Pluto is 23,600 pixels away",
+  "subtitle": "Average distance of each planet (and Pluto) from the Sun, million km; one screen pixel = 250,000 km",
+  "howToRead": "Scroll down the window: every pixel you pass is 250,000 km, and each planet sits at its true average distance from the Sun.",
+  "useWhen": ["one long distance or quantity that dwarfs its parts", "emptiness or gaps are the point", "the reader should feel the size through effort"],
+  "avoidWhen": ["readers need to compare values at a glance", "the page will be printed or seen as a still", "the range is small enough for one screen"],
+  "fields": [
+    { "name": "body", "type": "category", "description": "the Sun, a planet, or Pluto" },
+    { "name": "millionKm", "type": "number", "description": "mean distance from the Sun, million km; sets how far down it sits", "unit": "million km", "format": "decimal" },
+    { "name": "diameterKm", "type": "number", "description": "diameter, km; sets its true size in pixels", "unit": "km", "format": "count" }
+  ],
+  "interactive": ["scroll"],
+  "interactions": ["scroll the window to travel; the bar at the top reads your distance", "Next planet jumps to the next body", "hover or tap a body to read its distance and size"],
+  "motion": "Nothing moves on its own except a short nudge on the scroll hint; the reader's scroll is the motion. Jumps glide smoothly, unless reduced motion is on.", "motionDir": "none",
+  "sound": "A whoosh on a jump. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "23,600 pixels", "in": "title"}],
+  "tags": ["scroll", "scrollytelling", "true scale", "distance", "solar system", "planets", "space", "emptiness"],
+  "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
+  "source": { "title": "Planetary Fact Sheet and Sun Fact Sheet", "publisher": "NASA Space Science Data Coordinated Archive (NSSDCA)", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "license": "US Government work, public domain", "retrieved": "2026-12-01" },
+  "note": "Bodies smaller than 2 px are drawn at 2 px so they can be found; their true pixel width is printed beside them. Distances are averages; real orbits are ellipses.",
+  "reference": { "title": "If the Moon Were Only 1 Pixel", "author": "Josh Worth", "url": "https://joshworth.com/dev/pixelspace/pixelspace_solarsystem.html" }
+}

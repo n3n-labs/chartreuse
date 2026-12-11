@@ -1,0 +1,108 @@
+{
+  "id": "streamgraph",
+  "name": "Streamgraph",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a streamgraph to show the rise and fall of several parts over a long time, when the overall shape matters more than exact values.",
+  "title": "Chicken overtook pork in 2016 as the world's most produced meat",
+  "subtitle": "Global meat production by animal, million tonnes, 1961 to 2024",
+  "howToRead": "Each stream is one kind of meat; its thickness in a year is how much the world produced.",
+  "useWhen": [
+    "3 to 6 parts over many time points",
+    "the eye should follow each part's swell and shrink",
+    "a lively, organic view suits the audience"
+  ],
+  "avoidWhen": [
+    "readers need exact totals (the baseline moves)",
+    "values can be negative",
+    "only two or three time points"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year"
+    },
+    {
+      "name": "poultry",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "poultry meat, million tonnes",
+      "unit": "million tonnes",
+      "format": "decimal"
+    },
+    {
+      "name": "pig",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "pig meat, million tonnes",
+      "unit": "million tonnes",
+      "format": "decimal"
+    },
+    {
+      "name": "beef",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "beef and buffalo meat, million tonnes",
+      "unit": "million tonnes",
+      "format": "decimal"
+    },
+    {
+      "name": "sheepGoat",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "sheep and goat meat, million tonnes",
+      "unit": "million tonnes",
+      "format": "decimal"
+    },
+    {
+      "name": "other",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "game, horse and camel meat, million tonnes",
+      "unit": "million tonnes",
+      "format": "decimal"
+    }
+  ],
+  "interactions": [
+    "hover a stream to read its tonnes and share in any year"
+  ],
+  "motion": "The streams swell outward from the centre line one after another; labels fade in once they settle.",
+  "motionDir": "up",
+  "sound": "A pop when the hovered year changes, pitched by stream. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "in 2016",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "streamgraph",
+    "stream",
+    "parts over time",
+    "food",
+    "meat",
+    "agriculture"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Global meat production by livestock type",
+    "publisher": "Our World in Data (Food and Agriculture Organization of the United Nations)",
+    "url": "https://ourworldindata.org/grapher/global-meat-production-by-livestock-type",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "The centre of the streams moves to keep them smooth; read thickness, not height."
+}

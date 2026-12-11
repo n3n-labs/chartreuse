@@ -1,0 +1,24 @@
+{
+  "id": "unit-cubes",
+  "name": "Unit cubes",
+  "family": "scale",
+  "tier": "free",
+  "summary": "Use unit cubes to make a large count tangible: stack one small cube per fixed number of things, so the total becomes a pile you can see.",
+  "title": "Three in four of the 6,473 known exoplanets were found by the dip in starlight as they crossed their star",
+  "subtitle": "Confirmed exoplanets by discovery method; one cube = 10 planets",
+  "howToRead": "Each cube is ten planets, stacked 25 to a layer; the tallest tower, transits, holds three quarters of all known planets.",
+  "useWhen": ["a large count (hundreds to tens of thousands) split into up to six groups", "the size of the pile matters more than exact values", "an explainer that builds a total up piece by piece"],
+  "avoidWhen": ["exact values must be read (use bars with labels)", "the groups are nearly equal", "the unit would be fractional for most groups"],
+  "fields": [
+    { "name": "method", "type": "category", "description": "how the planets were discovered (small methods folded into Other)" },
+    { "name": "planets", "type": "number", "description": "confirmed planets found that way", "unit": "planets", "format": "count" }
+  ],
+  "interactions": ["hover or tap a tower to read its count and share"],
+  "motion": "Cubes drop onto the floor layer by layer, bouncing slightly, while the total counts up.", "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "Transit", "text": "{label}: {value}"}, {"type": "underline", "words": "Three in four", "in": "title"}],
+  "tags": ["unit chart", "isotype", "cubes", "counting", "big numbers", "exoplanets", "space", "astronomy"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "Planetary Systems Composite Parameters (count by discovery method)", "publisher": "NASA Exoplanet Archive (NASA / Caltech-IPAC)", "url": "https://exoplanetarchive.ipac.caltech.edu/", "license": "Public (NASA Exoplanet Archive data are free to use with acknowledgement)", "retrieved": "2026-12-01" },
+  "note": "Each tower rounds its count to the nearest ten planets. Other methods: transit timing, eclipse timing, pulsar timing, astrometry, brightness modulation and disk kinematics."
+}

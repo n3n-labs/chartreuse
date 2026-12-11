@@ -1,0 +1,27 @@
+{
+  "id": "marble-race",
+  "name": "Marble race",
+  "family": "compare",
+  "tier": "free",
+  "physics": ["gravity", "size"],
+  "summary": "Use a marble race to compare speeds or rates: every marble starts together and rolls at its value, and the frame freezes when the fastest crosses the line, so distance covered reads as a bar.",
+  "title": "A cheetah outruns every other land animal, by about 24 km/h",
+  "subtitle": "Top recorded running speeds of fast land animals, km/h",
+  "howToRead": "Each marble rolls at one animal's top speed; when the cheetah finishes, the others are as far along as their speed allows.",
+  "useWhen": ["the values are speeds, rates or paces", "a race is a natural way to tell who wins and by how much", "4 to 10 items"],
+  "avoidWhen": ["values can be negative", "speeds are uncertain and the ranking hinges on small differences (show the ranges)", "more than about 10 lanes"],
+  "fields": [
+    { "name": "animal", "type": "category", "description": "the runner" },
+    { "name": "group", "type": "category", "description": "Mammals, Birds or Reptiles" },
+    { "name": "low", "type": "number", "sign": "non-negative", "description": "low end of the reported top speed, km/h", "unit": "km/h", "format": "count" },
+    { "name": "high", "type": "number", "sign": "non-negative", "description": "high end of the reported top speed, km/h", "unit": "km/h", "format": "count" }
+  ],
+  "interactions": ["hover or tap a lane to read the speed range", "Race again restarts the countdown"],
+  "motion": "A three-second countdown, then the marbles accelerate together and roll, spinning, at their relative speeds; the race freezes as the cheetah reaches the finish.",
+  "sound": "A whoosh at the start; a chime at the finish; a pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "24 km/h", "in": "title"}],
+  "tags": ["race", "speed", "rank", "bar alternative", "animals", "nature", "playful"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
+  "source": { "title": "Fastest animals", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Fastest_animals", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
+  "note": "Top speeds of animals are hard to measure and sources disagree; marbles use the high end of each reported range, and the faint bar shows the range. Bears are the grizzly and American black bear, listed together."
+}

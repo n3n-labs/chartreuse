@@ -1,0 +1,24 @@
+{
+  "id": "progress-ring",
+  "name": "Progress ring",
+  "family": "parts",
+  "tier": "free",
+  "summary": "Use a progress ring to show one share of one whole, big and at a glance, with the number in the centre.",
+  "title": "Almost three in four people now use the internet, up from one in six in 2005",
+  "subtitle": "Share of the world's population using the internet, %, 2005 to 2025",
+  "howToRead": "The ring fills to the share of people online; the bars beside it are every year, and clicking one turns the ring back to it.",
+  "useWhen": ["one share is the whole story (a KPI, a goal, a completion)", "you have room for one big number", "readers will compare it with a past value or a target"],
+  "avoidWhen": ["several parts (use a donut or a bar)", "comparing many rings side by side (use bars)", "the share can exceed 100%"],
+  "fields": [
+    { "name": "year", "type": "year", "description": "the year" },
+    { "name": "share", "type": "number", "description": "people using the internet, % of population", "unit": "%", "format": "percent", "percentOnly": true }
+  ],
+  "interactions": ["hover or tap a year's bar to read it; tap to turn the ring to that year"],
+  "motion": "The ring sweeps from empty to the latest share while the number counts up; year bars rise in a row beside it.", "motionDir": "up",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "three in four", "in": "title"}],
+  "tags": ["progress", "ring", "radial", "kpi", "single share", "internet", "technology", "gauge"],
+  "hints": { "headline": ["Almost three in four people", "now use the internet"], "caption": "of people online" },
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
+  "source": { "title": "Individuals using the Internet (% of population), World (IT.NET.USER.ZS)", "publisher": "World Bank World Development Indicators (International Telecommunication Union)", "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS", "license": "CC BY 4.0", "retrieved": "2026-12-01" }
+}

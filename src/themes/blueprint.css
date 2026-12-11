@@ -1,0 +1,46 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=DM+Mono:wght@400;500&family=Shantell+Sans:wght@400..700&display=swap");
+/* chartreuse theme: blueprint · Drafting-table blue paper, cyan lines, technical type. */
+/* tone: soft by default; data-tone="bold" on <html> switches to bold. Lines and small dots use --cN-line. */
+:root {
+  --paper: #091d30; --surface: #0f2236; --raise: #162a3e; --fg: #daecff; --fg-2: #b3cce6; --muted: #86a5c5; --grid: #192c40; --line: #22364a; --rest: #3c5166; --hl: #15283c;
+  --c1: #6bbbee; --c2: #ed997b; --c3: #a3e5a4; --c4: #d599d8; --c5: #e1a262; --c6: #6abde3; --fail: #ff7e77;
+  --c1-line: #5ec0fd; --c2-line: #b95c3a; --c3-line: #6dba70; --c4-line: #c07bc4; --c5-line: #feb263; --c6-line: #0086b1;
+  --brand: #4fc3f7; --brand-ink: #091d30; --brand-2: #fc9392; --grain: .07; --tone: soft;
+  --c1-highlight: #5ec0fd47; --c2-highlight: #b95c3a47; --c3-highlight: #6dba7047; --c4-highlight: #c07bc447; --c5-highlight: #feb26347; --c6-highlight: #0086b147;
+  --f-display: "Archivo", system-ui, sans-serif; --f-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "DM Mono", ui-monospace, Menlo, monospace; --f-hand: "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif;
+  --r: 6px; color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --paper: #e5f2ff; --surface: #eff7ff; --raise: #f5faff; --fg: #0e1d2c; --fg-2: #364b61; --muted: #4b6785; --grid: #c6def9; --line: #b9d1eb; --rest: #b7cfe9; --hl: #d4e9ff;
+  --c1: #5faee1; --c2: #dc9880; --c3: #539155; --c4: #ce92d1; --c5: #db9c5c; --c6: #75adc9; --fail: #b33736;
+  --c1-line: #268fca; --c2-line: #842b02; --c3-line: #3b8841; --c4-line: #945198; --c5-line: #ae6700; --c6-line: #005572;
+  --brand: #00739b; --brand-ink: #ffffff; --brand-2: #ad4d4f; --grain: .045; --tone: soft;
+  --c1-highlight: #268fca4d; --c2-highlight: #842b024d; --c3-highlight: #3b88414d; --c4-highlight: #9451984d; --c5-highlight: #ae67004d; --c6-highlight: #0055724d;
+  color-scheme: light;
+} }
+:root[data-theme="light"] {
+  --paper: #e5f2ff; --surface: #eff7ff; --raise: #f5faff; --fg: #0e1d2c; --fg-2: #364b61; --muted: #4b6785; --grid: #c6def9; --line: #b9d1eb; --rest: #b7cfe9; --hl: #d4e9ff;
+  --c1: #5faee1; --c2: #dc9880; --c3: #539155; --c4: #ce92d1; --c5: #db9c5c; --c6: #75adc9; --fail: #b33736;
+  --c1-line: #268fca; --c2-line: #842b02; --c3-line: #3b8841; --c4-line: #945198; --c5-line: #ae6700; --c6-line: #005572;
+  --brand: #00739b; --brand-ink: #ffffff; --brand-2: #ad4d4f; --grain: .045; --tone: soft;
+  --c1-highlight: #268fca4d; --c2-highlight: #842b024d; --c3-highlight: #3b88414d; --c4-highlight: #9451984d; --c5-highlight: #ae67004d; --c6-highlight: #0055724d;
+  color-scheme: light;
+}
+:root[data-tone="bold"] {
+  --c1: #5ec0fd; --c2: #b95c3a; --c3: #6dba70; --c4: #c07bc4; --c5: #feb263; --c6: #0086b1;
+  --c1-line: #5ec0fd; --c2-line: #b95c3a; --c3-line: #6dba70; --c4-line: #c07bc4; --c5-line: #feb263; --c6-line: #0086b1;
+  --c1-highlight: #5ec0fd47; --c2-highlight: #b95c3a47; --c3-highlight: #6dba7047; --c4-highlight: #c07bc447; --c5-highlight: #feb26347; --c6-highlight: #0086b147;
+  --f-display: "Archivo", system-ui, sans-serif; --f-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "DM Mono", ui-monospace, Menlo, monospace; --f-hand: "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif; --tone: bold;
+}
+@media (prefers-color-scheme: light) { :root[data-tone="bold"]:not([data-theme="dark"]) {
+  --c1: #268fca; --c2: #842b02; --c3: #3b8841; --c4: #945198; --c5: #ae6700; --c6: #005572;
+  --c1-line: #268fca; --c2-line: #842b02; --c3-line: #3b8841; --c4-line: #945198; --c5-line: #ae6700; --c6-line: #005572;
+  --c1-highlight: #268fca4d; --c2-highlight: #842b024d; --c3-highlight: #3b88414d; --c4-highlight: #9451984d; --c5-highlight: #ae67004d; --c6-highlight: #0055724d;
+  --f-display: "Archivo", system-ui, sans-serif; --f-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "DM Mono", ui-monospace, Menlo, monospace; --f-hand: "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif; --tone: bold;
+} }
+:root[data-tone="bold"][data-theme="light"] {
+  --c1: #268fca; --c2: #842b02; --c3: #3b8841; --c4: #945198; --c5: #ae6700; --c6: #005572;
+  --c1-line: #268fca; --c2-line: #842b02; --c3-line: #3b8841; --c4-line: #945198; --c5-line: #ae6700; --c6-line: #005572;
+  --c1-highlight: #268fca4d; --c2-highlight: #842b024d; --c3-highlight: #3b88414d; --c4-highlight: #9451984d; --c5-highlight: #ae67004d; --c6-highlight: #0055724d;
+  --f-display: "Archivo", system-ui, sans-serif; --f-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "DM Mono", ui-monospace, Menlo, monospace; --f-hand: "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif; --tone: bold;
+}

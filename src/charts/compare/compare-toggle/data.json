@@ -1,0 +1,59 @@
+{
+ "year": 2025,
+ "world": {
+  "total": 38995104000,
+  "perPerson": 4.74
+ },
+ "countries": [
+  {
+   "country": "China",
+   "total": 12417493000,
+   "perPerson": 8.77
+  },
+  {
+   "country": "United States",
+   "total": 5035561500,
+   "perPerson": 14.5
+  },
+  {
+   "country": "India",
+   "total": 3203406600,
+   "perPerson": 2.19
+  },
+  {
+   "country": "Russia",
+   "total": 1766670800,
+   "perPerson": 12.27
+  },
+  {
+   "country": "Japan",
+   "total": 960244800,
+   "perPerson": 7.8
+  },
+  {
+   "country": "Iran",
+   "total": 855278340,
+   "perPerson": 9.25
+  },
+  {
+   "country": "Indonesia",
+   "total": 821803400,
+   "perPerson": 2.88
+  },
+  {
+   "country": "Saudi Arabia",
+   "total": 638247000,
+   "perPerson": 18.46
+  },
+  {
+   "country": "South Korea",
+   "total": 580635100,
+   "perPerson": 11.24
+  },
+  {
+   "country": "Germany",
+   "total": 573465700,
+   "perPerson": 6.82
+  }
+ ]
+}

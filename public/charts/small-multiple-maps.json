@@ -1,0 +1,79 @@
+{
+  "id": "small-multiple-maps",
+  "name": "Small-multiple maps",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use small-multiple maps to show the same map for several years or measures side by side, so change reads at a glance.",
+  "title": "In 2000 two countries had most people online; by 2023, 141 did",
+  "subtitle": "Share of people using the internet, by country, 2000, 2008, 2016 and 2023, %",
+  "howToRead": "Each map is one year in the same colours; darker countries have more people online.",
+  "useWhen": [
+    "the same measure at 2 to 6 moments",
+    "the spread of something across the map over time",
+    "readers should compare whole patterns, not single values"
+  ],
+  "avoidWhen": [
+    "many time steps (use a map with a year slider)",
+    "exact values matter (use a line chart)",
+    "the maps would be too small to read on a phone (use one map and Play)"
+  ],
+  "fields": [
+    {
+      "name": "years",
+      "type": "year",
+      "description": "the years shown, one map each, 2 to 9 (more are laid out but get small)"
+    },
+    {
+      "name": "rows.id",
+      "type": "id",
+      "description": "ISO 3166-1 numeric code"
+    },
+    {
+      "name": "rows.name",
+      "type": "place",
+      "description": "the country"
+    },
+    {
+      "name": "rows.v",
+      "type": "number",
+      "description": "share online in each year, % (null when missing)",
+      "unit": "%",
+      "format": "percent"
+    }
+  ],
+  "interactions": [
+    "hover or tap a country to read every year; it is ringed on every map"
+  ],
+  "motion": "Each year inks in after the one before, like pages turning.",
+  "motionDir": "chord-a",
+  "sound": "A pop on hover, pitched by year. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "141",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "small multiples",
+    "maps",
+    "internet",
+    "technology",
+    "change over time",
+    "choropleth"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Share of the population using the internet",
+    "publisher": "Our World in Data (International Telecommunication Union via World Bank)",
+    "url": "https://ourworldindata.org/grapher/share-of-individuals-using-the-internet",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "block-tower",
+  "name": "Block tower",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use a block tower to show heights or totals as stacks of equal blocks, so readers can count units as well as compare heights.",
+  "title": "Half of the world's ten tallest buildings are in China",
+  "subtitle": "Height of the ten tallest completed buildings, metres; each block is 50 m",
+  "howToRead": "Each tower is one building built from 50-metre blocks, coloured by country; the number on top is its height in metres.",
+  "useWhen": [
+    "values that are heights, counts or totals people can picture as stacks",
+    "5 to 12 items, in up to six colour groups (more share an \"other\" colour)",
+    "a unit (a block, a storey) helps people feel the size"
+  ],
+  "avoidWhen": [
+    "values differ by orders of magnitude (the small stacks vanish)",
+    "values can be negative",
+    "a precise comparison of close values is the point"
+  ],
+  "fields": [
+    {
+      "name": "building",
+      "type": "category",
+      "description": "each tower's label (the building name)"
+    },
+    {
+      "name": "city",
+      "type": "place",
+      "description": "optional: a short note under the label (the city)",
+      "optional": true
+    },
+    {
+      "name": "country",
+      "type": "place",
+      "description": "optional: the colour group (the country); short names for the key in the hint short",
+      "optional": true
+    },
+    {
+      "name": "heightM",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "architectural height, metres",
+      "unit": "m",
+      "format": "count"
+    },
+    {
+      "name": "floors",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "optional: floors above ground, for the tooltip",
+      "unit": "floors",
+      "format": "count",
+      "optional": true
+    },
+    {
+      "name": "built",
+      "type": "year",
+      "description": "optional: year completed, for the tooltip (after the hint builtWord)",
+      "optional": true
+    }
+  ],
+  "hints": {
+    "short": {
+      "United Arab Emirates": "UAE",
+      "United States": "US"
+    },
+    "builtWord": "completed"
+  },
+  "interactions": [
+    "hover or tap a tower to read its height, floors and year; it lifts slightly"
+  ],
+  "motion": "Blocks drop in layer by layer across all ten towers and wobble briefly as they land, so the city rises and the tallest keeps building after the rest stop.",
+  "motionDir": "up",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "in China",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "stacked units",
+    "height",
+    "isotype",
+    "cities",
+    "architecture",
+    "skyscrapers"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "List of tallest buildings",
+    "publisher": "Wikipedia (from the Council on Tall Buildings and Urban Habitat)",
+    "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+    "license": "CC BY-SA 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Heights are architectural heights, including spires but not antennas. The top block of each tower is the part left over after whole 50 m blocks."
+}

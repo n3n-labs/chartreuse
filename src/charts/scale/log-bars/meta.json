@@ -1,0 +1,67 @@
+{
+  "id": "log-bars",
+  "name": "Log bars",
+  "family": "scale",
+  "tier": "free",
+  "summary": "Use log bars to compare values that span many orders of magnitude, where each step on the axis multiplies by ten.",
+  "title": "The compute used to train AI grew 25 orders of magnitude in 76 years",
+  "subtitle": "Training compute of fifteen landmark AI systems, 1950–2026, floating-point operations (log scale)",
+  "howToRead": "Each bar is one system; every tick to the right is a thousand times more compute, so equal steps mean equal multiples.",
+  "useWhen": [
+    "values from tiny to huge (more than 100× apart)",
+    "growth by multiples, not amounts",
+    "readers can learn that each tick is ×10 or ×1,000"
+  ],
+  "avoidWhen": [
+    "values within one order of magnitude (use ordinary bars)",
+    "zero or negative values",
+    "an audience unfamiliar with log scales and no time to explain"
+  ],
+  "fields": [
+    {
+      "name": "system",
+      "type": "category",
+      "description": "the item on each bar"
+    },
+    {
+      "name": "date",
+      "type": "date",
+      "description": "the date or year; sets the colour era (hints.eras when all fall inside the data, else about three even steps) when there is no group"
+    },
+    {
+      "name": "flop",
+      "type": "number",
+      "description": "training compute, FLOP", "unit": "FLOP", "format": "compact"
+    },
+    {
+      "name": "group",
+      "type": "category",
+      "description": "optional colour group, in the data's order (up to six; the rest are 'other')",
+      "optional": true
+    }
+  ],
+  "hints": { "eras": [2000, 2020] },
+  "interactions": ["hover or tap a row to read the value and how many times the first row it is", "switch between log and linear axes"],
+  "motion": "Bars grow from the left, oldest first; switching to linear squashes all but the newest to nothing.", "motionDir": "chord-a",
+  "sound": "Paper unrolls as it draws left to right. No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "25 orders of magnitude", "in": "title"}],
+  "soundPicks": {"appear": "paper-roll"},
+  "tags": [
+    "log scale",
+    "orders of magnitude",
+    "AI",
+    "machine learning",
+    "compute",
+    "technology",
+    "bars"
+  ],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": {
+    "title": "Computation used to train notable artificial intelligence systems",
+    "publisher": "Our World in Data (Epoch AI)",
+    "url": "https://ourworldindata.org/grapher/artificial-intelligence-training-computation",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Most values are Epoch AI estimates, not reported figures."
+}

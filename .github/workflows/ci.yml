@@ -1,0 +1,41 @@
+# Every PR and every push to main: install, type check, test, build (Node 22), then check the public export.
+# Skipped when a change only touches docs/ or content/ (private notes, not exported, not read by tests or the build).
+name: ci
+on:
+  pull_request:
+    paths-ignore: ["docs/**", "content/**"]
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "content/**"]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+        env:
+          CHARTREUSE_TELEMETRY: "0"
+      - run: npm run check
+      - run: npm test
+        env:
+          CHARTREUSE_TELEMETRY: "0"
+      - run: npm run build
+      - name: The build points at the public site, never a dev server
+        run: "! grep -rl '127\\.0\\.0\\.1:5274' dist dist-node"
+      - name: The public export installs, builds its catalogue and passes its tests
+        run: |
+          node scripts/export-oss.mjs "$RUNNER_TEMP/oss"
+          cd "$RUNNER_TEMP/oss" && git init -q && git add -A   # the public repo is a git repo; tests read git ls-files
+          npm ci && npm run catalog && npm test
+        env:
+          CHARTREUSE_TELEMETRY: "0"

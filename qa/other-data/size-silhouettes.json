@@ -1,0 +1,8 @@
+[
+  { "building": "Jeddah Light", "metres": 133, "city": "Jeddah", "country": "Saudi Arabia", "year": 1990 },
+  { "building": "Yokohama Marine Tower", "metres": 106, "city": "Yokohama", "country": "Japan", "year": 1961 },
+  { "building": "Phare de l'Île Vierge", "metres": 82.5, "city": "Plouguerneau", "country": "France", "year": 1902 },
+  { "building": "Lanterna di Genova", "metres": 76, "city": "Genoa", "country": "Italy", "year": 1543 },
+  { "building": "Phare de Gatteville", "metres": 75, "city": "Gatteville", "country": "France", "year": 1835 },
+  { "building": "Lighthouse of Livorno", "metres": 52, "city": "Livorno", "country": "Italy", "year": 1304 }
+]

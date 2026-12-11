@@ -1,0 +1,59 @@
+{
+ "decades": [
+  {
+   "decade": 2015,
+   "women": 31,
+   "prizes": 120
+  },
+  {
+   "decade": 2016,
+   "women": 36,
+   "prizes": 122
+  },
+  {
+   "decade": 2017,
+   "women": 40,
+   "prizes": 119
+  },
+  {
+   "decade": 2018,
+   "women": 47,
+   "prizes": 125
+  },
+  {
+   "decade": 2019,
+   "women": 52,
+   "prizes": 124
+  },
+  {
+   "decade": 2020,
+   "women": 63,
+   "prizes": 128
+  },
+  {
+   "decade": 2021,
+   "women": 70,
+   "prizes": 126
+  },
+  {
+   "decade": 2022,
+   "women": 74,
+   "prizes": 130
+  },
+  {
+   "decade": 2023,
+   "women": 79,
+   "prizes": 129
+  },
+  {
+   "decade": 2024,
+   "women": 85,
+   "prizes": 131
+  },
+  {
+   "decade": 2025,
+   "women": 88,
+   "prizes": 132
+  }
+ ]
+}

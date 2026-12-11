@@ -1,0 +1,300 @@
+{
+ "year": 2023,
+ "rows": [
+  {
+   "country": "China",
+   "continent": "Eastern Asia",
+   "share": 38.4
+  },
+  {
+   "country": "Japan",
+   "continent": "Eastern Asia",
+   "share": 39.0
+  },
+  {
+   "country": "South Korea",
+   "continent": "Eastern Asia",
+   "share": 0
+  },
+  {
+   "country": "Mongolia",
+   "continent": "Eastern Asia",
+   "share": 53.6
+  },
+  {
+   "country": "Taiwan",
+   "continent": "Eastern Asia",
+   "share": 47.1
+  },
+  {
+   "country": "North Korea",
+   "continent": "Eastern Asia",
+   "share": 38.6
+  },
+  {
+   "country": "Hong Kong",
+   "continent": "Eastern Asia",
+   "share": 0
+  },
+  {
+   "country": "Macao",
+   "continent": "Eastern Asia",
+   "share": 15.3
+  },
+  {
+   "country": "Indonesia",
+   "continent": "South-eastern Asia",
+   "share": 56.1
+  },
+  {
+   "country": "Vietnam",
+   "continent": "South-eastern Asia",
+   "share": 0
+  },
+  {
+   "country": "Thailand",
+   "continent": "South-eastern Asia",
+   "share": 30.4
+  },
+  {
+   "country": "Philippines",
+   "continent": "South-eastern Asia",
+   "share": 60.5
+  },
+  {
+   "country": "Malaysia",
+   "continent": "South-eastern Asia",
+   "share": 2.2
+  },
+  {
+   "country": "Myanmar",
+   "continent": "South-eastern Asia",
+   "share": 75.3
+  },
+  {
+   "country": "Cambodia",
+   "continent": "South-eastern Asia",
+   "share": 48.8
+  },
+  {
+   "country": "Laos",
+   "continent": "South-eastern Asia",
+   "share": 31.2
+  },
+  {
+   "country": "Singapore",
+   "continent": "South-eastern Asia",
+   "share": 43.1
+  },
+  {
+   "country": "Brunei",
+   "continent": "South-eastern Asia",
+   "share": 51.2
+  },
+  {
+   "country": "Timor-Leste",
+   "continent": "South-eastern Asia",
+   "share": 38.0
+  },
+  {
+   "country": "India",
+   "continent": "Southern Asia",
+   "share": 74.4
+  },
+  {
+   "country": "Pakistan",
+   "continent": "Southern Asia",
+   "share": 20.2
+  },
+  {
+   "country": "Bangladesh",
+   "continent": "Southern Asia",
+   "share": 27.6
+  },
+  {
+   "country": "Nepal",
+   "continent": "Southern Asia",
+   "share": 71.3
+  },
+  {
+   "country": "Sri Lanka",
+   "continent": "Southern Asia",
+   "share": 40.8
+  },
+  {
+   "country": "Bhutan",
+   "continent": "Southern Asia",
+   "share": 13.6
+  },
+  {
+   "country": "Iran",
+   "continent": "Southern Asia",
+   "share": 68.4
+  },
+  {
+   "country": "Afghanistan",
+   "continent": "Southern Asia",
+   "share": 84.0
+  },
+  {
+   "country": "Maldives",
+   "continent": "Southern Asia",
+   "share": 26.7
+  },
+  {
+   "country": "Turkey",
+   "continent": "Western Asia",
+   "share": 0
+  },
+  {
+   "country": "Saudi Arabia",
+   "continent": "Western Asia",
+   "share": 10.1
+  },
+  {
+   "country": "Iraq",
+   "continent": "Western Asia",
+   "share": 9.9
+  },
+  {
+   "country": "Israel",
+   "continent": "Western Asia",
+   "share": 7.8
+  },
+  {
+   "country": "Jordan",
+   "continent": "Western Asia",
+   "share": 31.7
+  },
+  {
+   "country": "Syria",
+   "continent": "Western Asia",
+   "share": 0
+  },
+  {
+   "country": "Lebanon",
+   "continent": "Western Asia",
+   "share": 29.6
+  },
+  {
+   "country": "Oman",
+   "continent": "Western Asia",
+   "share": 0
+  },
+  {
+   "country": "Qatar",
+   "continent": "Western Asia",
+   "share": 1.0
+  },
+  {
+   "country": "Kuwait",
+   "continent": "Western Asia",
+   "share": 20.8
+  },
+  {
+   "country": "Georgia",
+   "continent": "Western Asia",
+   "share": 27.8
+  },
+  {
+   "country": "Armenia",
+   "continent": "Western Asia",
+   "share": 24.0
+  },
+  {
+   "country": "Azerbaijan",
+   "continent": "Western Asia",
+   "share": 16.8
+  },
+  {
+   "country": "Yemen",
+   "continent": "Western Asia",
+   "share": 14.0
+  },
+  {
+   "country": "Kazakhstan",
+   "continent": "Central Asia",
+   "share": 45.3
+  },
+  {
+   "country": "Uzbekistan",
+   "continent": "Central Asia",
+   "share": 60.1
+  },
+  {
+   "country": "Kyrgyzstan",
+   "continent": "Central Asia",
+   "share": 33.8
+  },
+  {
+   "country": "Tajikistan",
+   "continent": "Central Asia",
+   "share": 49.7
+  },
+  {
+   "country": "Turkmenistan",
+   "continent": "Central Asia",
+   "share": 60.0
+  },
+  {
+   "country": "Nigeria",
+   "continent": "Africa",
+   "share": 50.0
+  },
+  {
+   "country": "Kenya",
+   "continent": "Africa",
+   "share": 72.9
+  },
+  {
+   "country": "Ethiopia",
+   "continent": "Africa",
+   "share": 67.0
+  },
+  {
+   "country": "Egypt",
+   "continent": "Africa",
+   "share": 100
+  },
+  {
+   "country": "Morocco",
+   "continent": "Africa",
+   "share": 59.7
+  },
+  {
+   "country": "Ghana",
+   "continent": "Africa",
+   "share": 37.2
+  },
+  {
+   "country": "Zambia",
+   "continent": "Africa",
+   "share": 38.8
+  },
+  {
+   "country": "Mozambique",
+   "continent": "Africa",
+   "share": 49.6
+  },
+  {
+   "country": "Angola",
+   "continent": "Africa",
+   "share": 77.7
+  },
+  {
+   "country": "South Africa",
+   "continent": "Africa",
+   "share": 39.9
+  },
+  {
+   "country": "Namibia",
+   "continent": "Africa",
+   "share": 61.6
+  },
+  {
+   "country": "Algeria",
+   "continent": "Africa",
+   "share": 100
+  }
+ ]
+}

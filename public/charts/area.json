@@ -1,0 +1,74 @@
+{
+  "id": "area",
+  "name": "Area",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use an area chart to show how one total grows or shrinks over time, when the amount under the line matters.",
+  "title": "The world's solar power capacity grew almost sixty-fold since 2010",
+  "subtitle": "Installed solar photovoltaic capacity worldwide, gigawatts, 2000 to 2025",
+  "howToRead": "The height of the filled area is the solar capacity installed worldwide in that year.",
+  "useWhen": [
+    "one series measured as an amount (not a rate)",
+    "the size and the acceleration both matter",
+    "the axis can start at zero"
+  ],
+  "avoidWhen": [
+    "several series overlap (use lines, or a stacked area if they add up)",
+    "values go below zero",
+    "the baseline can't be zero"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year"
+    },
+    {
+      "name": "gw",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "cumulative installed solar capacity, gigawatts",
+      "unit": "GW",
+      "format": "count"
+    }
+  ],
+  "hints": {
+    "compareYear": 2010
+  },
+  "interactions": [
+    "move along the area to read any year and its growth on the year before"
+  ],
+  "motion": "The area rises from the baseline while the headline number counts up.",
+  "motionDir": "up",
+  "sound": "A pop pitched by the value as the reader moves. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "sixty-fold",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "area",
+    "growth",
+    "single series",
+    "energy",
+    "solar",
+    "climate"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Installed solar capacity",
+    "publisher": "Our World in Data (IRENA Renewable Capacity Statistics)",
+    "url": "https://ourworldindata.org/grapher/installed-solar-pv-capacity",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  }
+}

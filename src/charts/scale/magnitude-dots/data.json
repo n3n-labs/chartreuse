@@ -1,0 +1,105 @@
+{
+ "years": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "rows": [
+  {
+   "year": 2015,
+   "China": 297000,
+   "Europe": 410000,
+   "United States": 400000,
+   "Rest of the world": 163000,
+   "world": 1270000
+  },
+  {
+   "year": 2016,
+   "China": 640000,
+   "Europe": 600000,
+   "United States": 570000,
+   "Rest of the world": 220000,
+   "world": 2030000
+  },
+  {
+   "year": 2017,
+   "China": 1220000,
+   "Europe": 870000,
+   "United States": 760000,
+   "Rest of the world": 250000,
+   "world": 3100000
+  },
+  {
+   "year": 2018,
+   "China": 2240000,
+   "Europe": 1240000,
+   "United States": 1120000,
+   "Rest of the world": 500000,
+   "world": 5100000
+  },
+  {
+   "year": 2019,
+   "China": 3360000,
+   "Europe": 1750000,
+   "United States": 1450000,
+   "Rest of the world": 540000,
+   "world": 7100000
+  },
+  {
+   "year": 2020,
+   "China": 4470000,
+   "Europe": 3100000,
+   "United States": 1740000,
+   "Rest of the world": 890000,
+   "world": 10200000
+  },
+  {
+   "year": 2021,
+   "China": 7700000,
+   "Europe": 5400000,
+   "United States": 2220000,
+   "Rest of the world": 880000,
+   "world": 16200000
+  },
+  {
+   "year": 2022,
+   "China": 13000000,
+   "Europe": 7800000,
+   "United States": 3010000,
+   "Rest of the world": 1990000,
+   "world": 25800000
+  },
+  {
+   "year": 2023,
+   "China": 21500000,
+   "Europe": 11200000,
+   "United States": 4800000,
+   "Rest of the world": 2500000,
+   "world": 40000000
+  },
+  {
+   "year": 2024,
+   "China": 32000000,
+   "Europe": 13500000,
+   "United States": 6300000,
+   "Rest of the world": 4200000,
+   "world": 56000000
+  },
+  {
+   "year": 2025,
+   "China": 44000000,
+   "Europe": 17100000,
+   "United States": 7800000,
+   "Rest of the world": 7100000,
+   "world": 76000000
+  }
+ ]
+}

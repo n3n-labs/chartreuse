@@ -1,0 +1,27 @@
+{
+  "id": "dot-plot",
+  "name": "Dot plot",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use a dot plot to compare two or three values per item on one shared scale, with less ink than bars.",
+  "title": "Women outlive men everywhere, and by more than a decade in Ukraine and Russia",
+  "subtitle": "Life expectancy at birth, years, 2023",
+  "howToRead": "Each row is a country: the blue dot is women, the orange dot is men, and the number on the right is the gap.",
+  "useWhen": ["two or three values per item on the same scale", "the axis need not start at zero", "10 to 30 rows that should stay quiet and precise"],
+  "avoidWhen": ["the values are amounts that should start at zero (use bars)", "more than three values per row", "the change over time matters more than the gap (use a dumbbell)"],
+  "fields": [
+    { "name": "country", "type": "category", "description": "the row (a country in the example)" },
+    { "name": "women", "type": "number", "description": "the first value, drawn in the first ink; the gap is it minus the second (women's life expectancy at birth in the example, years); its name is hints.sides[0]", "unit": "years", "format": "decimal" },
+    { "name": "men", "type": "number", "description": "the second value (men's life expectancy at birth in the example, years); its name is hints.sides[1]", "unit": "years", "format": "decimal" }
+  ],
+  "hints": { "sides": ["women", "men"] },
+  "interactive": ["sort"],
+  "interactions": ["hover or tap a row to read both values and the gap", "the sort buttons reorder the rows"],
+  "motion": "The two dots in each row start together and part to their values, so the gap opens up as you watch.", "motionDir": "chord-a",
+  "sound": "A pop pitched by row on hover; a whoosh when the rows re-sort. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "more than a decade", "in": "title"}],
+  "tags": ["dot plot", "Cleveland dot plot", "gender gap", "life expectancy", "health", "two values"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "World Development Indicators: Life expectancy at birth, female and male (SP.DYN.LE00.FE.IN, SP.DYN.LE00.MA.IN)", "publisher": "World Bank (from UN World Population Prospects)", "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.FE.IN", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Estimates for Ukraine and Russia since 2022 are modelled by the UN and are less certain than usual."
+}

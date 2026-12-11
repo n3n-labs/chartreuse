@@ -1,0 +1,15 @@
+# Sections for GitHub's "Generate release notes" button, by PR label.
+changelog:
+  exclude:
+    labels: [skip-changelog]
+  categories:
+    - title: New charts
+      labels: [new-chart]
+    - title: Fixes
+      labels: [bug]
+    - title: Improvements
+      labels: [enhancement, chart]
+    - title: Dependencies
+      labels: [dependencies]
+    - title: Other changes
+      labels: ["*"]

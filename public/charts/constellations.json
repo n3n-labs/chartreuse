@@ -1,0 +1,128 @@
+{
+  "id": "constellations",
+  "name": "Constellations",
+  "family": "relationships",
+  "tier": "free",
+  "summary": "Use constellations to show items as stars joined by their relationships: dot size carries a value, the lines carry who connects to whom.",
+  "title": "Six of the sky's brightest stars ring Orion as the Winter Hexagon, and Sirius outshines them all",
+  "subtitle": "Stars of Orion, Canis Major, Canis Minor, Taurus, Gemini and Auriga, apparent magnitude (lower is brighter)",
+  "howToRead": "Each dot is a star sized by its brightness, joined into its constellation's traditional figure; the dashed ring is the Winter Hexagon.",
+  "useWhen": [
+    "a small network where each node also has a value",
+    "the groups (figures) matter as much as the links",
+    "a night-sky metaphor suits the story"
+  ],
+  "avoidWhen": [
+    "the positions carry no meaning and many links cross",
+    "more than about 100 nodes",
+    "the link weights matter (use a force network or chord)"
+  ],
+  "fields": [
+    {
+      "name": "stars[].hip",
+      "type": "id",
+      "description": "Hipparcos catalogue number"
+    },
+    {
+      "name": "stars[].con",
+      "type": "category",
+      "description": "the constellation"
+    },
+    {
+      "name": "stars[].name",
+      "type": "text",
+      "description": "the star's proper name, if it has one"
+    },
+    {
+      "name": "stars[].bayer",
+      "type": "text",
+      "description": "the Bayer letter (α, β, …)"
+    },
+    {
+      "name": "stars[].ra",
+      "type": "number",
+      "description": "right ascension, degrees",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
+    },
+    {
+      "name": "stars[].dec",
+      "type": "number",
+      "description": "declination, degrees",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
+    },
+    {
+      "name": "stars[].mag",
+      "type": "number",
+      "description": "apparent visual magnitude; lower is brighter; sets the dot's size",
+      "unit": "magnitude",
+      "format": "decimal",
+      "fixed": true
+    },
+    {
+      "name": "stars[].bv",
+      "type": "number",
+      "description": "B−V colour index",
+      "unit": "B−V index",
+      "format": "decimal",
+      "fixed": true
+    },
+    {
+      "name": "lines[].con",
+      "type": "category",
+      "description": "the constellation a line belongs to"
+    },
+    {
+      "name": "lines[].stars",
+      "type": "id",
+      "description": "the Hipparcos numbers the line joins, in order"
+    }
+  ],
+  "interactions": [
+    "hover or tap a star to read its name and magnitude",
+    "hover a figure's line to read the constellation"
+  ],
+  "motion": "Stars come out brightest first, as at dusk; then the figures are drawn and the hexagon appears; the brightest stars twinkle quietly.",
+  "motionDir": "chord-a",
+  "sound": "A soft pop on hover, pitched by brightness. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "Sirius",
+      "text": "{label}: {value}, the brightest",
+      "style": "arrow"
+    },
+    {
+      "type": "underline",
+      "words": "Sirius",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "stars",
+    "constellations",
+    "night sky",
+    "network",
+    "astronomy",
+    "space",
+    "playful"
+  ],
+  "mobile": "works",
+  "mobileNote": "Reads on a 390px phone as drawn",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "d3-celestial star and constellation data",
+    "publisher": "Olaf Frohn, d3-celestial (from the Hipparcos and Yale Bright Star catalogues)",
+    "url": "https://github.com/ofrohn/d3-celestial",
+    "license": "BSD-3-Clause",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Stereographic projection centred near Orion, east to the left as seen from the ground. Stars outside the six stick figures are not shown."
+}

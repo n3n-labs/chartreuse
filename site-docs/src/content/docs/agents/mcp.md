@@ -1,0 +1,86 @@
+---
+title: MCP server
+description: Connect the Chartreuse MCP server to Claude, Cursor or any MCP client, and what each of its seven tools does.
+---
+
+:::caution[Not on npm yet]
+<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
+The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse …` and `npx -y chartreuse mcp` (the MCP server ships in the package) don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
+:::
+
+The MCP server lets an agent choose a chart for real data, read its page, and fetch its code. It runs locally over stdio and reads the public catalogue; its MCP registry name is `io.github.n3n-labs/chartreuse`.
+
+## Connect it
+
+Most clients take the same JSON:
+
+```json
+{
+  "mcpServers": {
+    "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] }
+  }
+}
+```
+
+| Client | Where it goes |
+|---|---|
+| Claude Code | `claude mcp add chartreuse -- npx -y chartreuse mcp`, or the [plugin](/docs/agents/overview/#recommended-setups) |
+| Claude Desktop | Settings › Developer › Edit config (`claude_desktop_config.json`) |
+| Cursor | `.cursor/mcp.json` in the project, or `~/.cursor/mcp.json` |
+| VS Code | `.vscode/mcp.json`, with the key `servers` instead of `mcpServers` |
+| Windsurf | `~/.codeium/windsurf/mcp_config.json` |
+
+Needs Node 18.17 or later.
+
+## Tools
+
+### `suggest_charts`
+
+Ranks charts for what you want to show, in plain words, optionally with a sample of your data.
+
+| Argument | Type | |
+|---|---|---|
+| `need` | string | What the reader should see or take away, e.g. *how each region's life expectancy changed between two years* |
+| `data_sample` | string, optional | A few rows as CSV or a JSON array |
+| `limit` | 1–20, optional | Default 6 |
+| `verbose` | boolean, optional | Include use/avoid lists and fields |
+| `mobile_only` | boolean, optional | Only charts that read on a phone |
+| `ratio` | `16:9`, `1:1`, `4:5`, `9:16`, optional | Only charts that pass at this format |
+
+Returns each chart's id, name, why it fits, summary, mobile fit, video formats and field shape, plus the data profile.
+
+### `get_chart`
+
+One chart's full page as Markdown: use it when and avoid it when, fields, interactions, motion, sound, physics settings, default callout and underline, an example spec and the source, plus its manifest. Argument: `id`.
+
+### `get_code`
+
+A chart's source to drop into a project, as a shadcn registry item: files with target paths, npm dependencies and the core it needs. Argument: `id`.
+
+### `profile_data`
+
+Describes a data sample: each field's type (number, category, year, date, place, text), how many distinct values, whether numbers look like shares of a whole, and which data types fit. Argument: `data_sample`.
+
+### `get_example_data`
+
+The real public data a chart's example uses, to see the exact shape its fields expect. Argument: `id`.
+
+### `data_spec`
+
+For when someone has no data but wants to see a chart: the exact shape it expects, each number field's unit and format and whether it can change, a short real example, and the label made-up data must carry. Arguments: `id`, and optionally `need` (what the data should be about). See [Made-up example data](/docs/guides/illustrative-data/).
+
+### `list_families`
+
+The ten data types, with how many charts each has.
+
+## A typical call sequence
+
+```text
+suggest_charts { need: "which countries emit the most CO2 per person", data_sample: "country,co2\nQatar,35.6\n..." }
+get_chart { id: "sorted-bars" }
+get_code { id: "sorted-bars" }       # or run: npx chartreuse add sorted-bars
+```
+
+## Privacy
+
+The server sends anonymous usage counts: the tool name, chart id, success and duration. Never your `need` text or data. Turn it off with `CHARTREUSE_TELEMETRY=0`. See [Telemetry](/docs/reference/telemetry/).

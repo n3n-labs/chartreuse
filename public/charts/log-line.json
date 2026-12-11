@@ -1,0 +1,74 @@
+{
+  "id": "log-line",
+  "name": "Linear or log",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a linear-or-log toggle for exponential growth: the log scale shows the steady rate, the linear scale shows the size.",
+  "title": "Transistors on a chip doubled about every two years for fifty years",
+  "subtitle": "Transistors per microprocessor, largest chips of each year, 1971 to 2021",
+  "howToRead": "On the log scale each gridline is 100 times the one below, so steady doubling is a straight line; switch to linear to feel the size.",
+  "useWhen": [
+    "values grow by a steady percentage (doubling, compounding, epidemics)",
+    "values span several orders of magnitude",
+    "readers may misread a log axis without the comparison"
+  ],
+  "avoidWhen": [
+    "values include zero or negatives (no log)",
+    "the range is narrow",
+    "the audience needs only the absolute size (use linear alone)"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year the chip was released"
+    },
+    {
+      "name": "transistors",
+      "type": "number",
+      "description": "transistors on the largest microprocessor of that year",
+      "unit": "transistors",
+      "format": "compact"
+    }
+  ],
+  "interactions": [
+    "buttons switch between log and linear scale",
+    "hover or tap a dot to read the count and the trend's value"
+  ],
+  "motion": "The line draws on through fifty years, then the doubling trend fades in; switching scale bends the line between straight and hockey stick.",
+  "motionDir": "chord-a",
+  "sound": "Paper unrolls as it draws left to right. A whoosh when the scale changes; a pop pitched by order of magnitude on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "every two years",
+      "in": "title"
+    }
+  ],
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
+  "tags": [
+    "log scale",
+    "exponential",
+    "Moore's law",
+    "technology",
+    "chips",
+    "growth"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Transistors per microprocessor",
+    "publisher": "Our World in Data (Karl Rupp, Microprocessor Trend Data)",
+    "url": "https://ourworldindata.org/grapher/transistors-per-microprocessor",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "The doubling time is a least-squares fit to these points, computed in the chart: about 2.0 years."
+}

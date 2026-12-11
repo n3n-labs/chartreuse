@@ -1,0 +1,27 @@
+{
+  "id": "radial-bars",
+  "name": "Radial bars",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use radial bars for an eye-catching ranking: bars bent into rings, the longest on the outside.",
+  "title": "Brazil and Vietnam grow almost half the world's coffee",
+  "subtitle": "Green coffee production, million tonnes, 2024, the twelve largest growers",
+  "howToRead": "Each ring is a country, biggest on the outside; how far its bar sweeps round shows how much coffee it grew.",
+  "useWhen": ["a striking ranking of 5 to 15 items for a poster, a slide or a video", "one or two items dominate and the rest trail off", "the round shape suits the subject (clocks, cycles, a cup)"],
+  "avoidWhen": ["values must be compared precisely (outer rings look longer than inner rings for the same value; use sorted bars)", "many items, which makes rings too thin", "the order of items is not by size"],
+  "fields": [
+    { "name": "world", "type": "number", "sign": "non-negative", "description": "world production, tonnes", "unit": "tonnes", "format": "count" },
+    { "name": "year", "type": "year", "description": "the harvest year" },
+    { "name": "countries", "type": "id", "description": "list of { country, tonnes }" },
+    { "name": "country", "type": "place", "description": "the grower" },
+    { "name": "tonnes", "type": "number", "description": "green coffee production, tonnes", "unit": "tonnes", "format": "count" }
+  ],
+  "interactions": ["hover or tap a ring to read tonnes and share of the world"],
+  "motion": "Every bar sweeps round from twelve o'clock, outermost first, like a dial filling.", "motionDir": "chord-c",
+  "sound": "A pop pitched by rank on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "Brazil", "text": "{label}: {value}"}, {"type": "underline", "words": "almost half", "in": "title"}],
+  "tags": ["radial bar", "circular bar", "ring chart", "ranking", "coffee", "food", "agriculture"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
+  "source": { "title": "Coffee bean production (FAO, FAOSTAT Production)", "publisher": "Our World in Data", "url": "https://ourworldindata.org/grapher/coffee-bean-production", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Bar sweep is proportional to tonnes on every ring, but outer rings are longer in absolute length; read the angle, not the length."
+}

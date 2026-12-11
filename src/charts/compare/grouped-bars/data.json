@@ -1,0 +1,38 @@
+[
+ {
+  "country": "China",
+  "solar": 839.04,
+  "wind": 997.04,
+  "hydro": 1354.25
+ },
+ {
+  "country": "United States",
+  "solar": 303.75,
+  "wind": 451.9,
+  "hydro": 237.04
+ },
+ {
+  "country": "Brazil",
+  "solar": 71.32,
+  "wind": 108.49,
+  "hydro": 413.21
+ },
+ {
+  "country": "India",
+  "solar": 143.07,
+  "wind": 81.54,
+  "hydro": 156.53
+ },
+ {
+  "country": "Germany",
+  "solar": 74.13,
+  "wind": 141.6,
+  "hydro": 23.83
+ },
+ {
+  "country": "Japan",
+  "solar": 96.7,
+  "wind": 11.54,
+  "hydro": 79.45
+ }
+]

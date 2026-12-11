@@ -1,0 +1,59 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Source+Serif+4:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Shantell+Sans:wght@400..700&display=swap");
+/* chartreuse theme: newsprint · Warm newsprint, serif type, inky blue and oxide red. */
+/* tone: soft by default; data-tone="bold" on <html> switches to bold. Lines and small dots use --cN-line. */
+:root {
+  --paper: #1a1710; --surface: #1f1c15; --raise: #27231c; --fg: #ede9e1; --fg-2: #cdc8bf; --muted: #a49e92; --grid: #29261e; --line: #322f27; --rest: #4c4941; --hl: #25221b;
+  --c1: #8db2ee; --c2: #fb8e7c; --c3: #60c2cd; --c4: #8b9b57; --c5: #c89fdb; --c6: #beb36b; --fail: #ff7e77;
+  --c1-line: #517abc; --c2-line: #c74d3c; --c3-line: #5ed9e6; --c4-line: #7e903e; --c5-line: #c595db; --c6-line: #cec068;
+  --brand: #5688c7; --brand-ink: #1a1710; --brand-2: #da5f4c; --grain: .07; --tone: soft;
+  --c1-highlight: #517abc47; --c2-highlight: #c74d3c47; --c3-highlight: #5ed9e647; --c4-highlight: #7e903e47; --c5-highlight: #c595db47; --c6-highlight: #cec06847;
+  --f-display: "Playfair Display", system-ui, sans-serif; --f-body: "Source Serif 4", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --f-hand: "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif;
+  --r: 4px; color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --paper: #f8f3e9; --surface: #fdf9ef; --raise: #fffcf7; --fg: #1e1b16; --fg-2: #4c4941; --muted: #6c675c; --grid: #e3ded4; --line: #d6d1c8; --rest: #d3cfc5; --hl: #eee9df;
+  --c1: #87ace7; --c2: #f48876; --c3: #57b5bf; --c4: #79884c; --c5: #c199d4; --c6: #b9ac65; --fail: #b33736;
+  --c1-line: #254c8a; --c2-line: #b23a2a; --c3-line: #0098a4; --c4-line: #465400; --c5-line: #9365a7; --c6-line: #8a7b1d;
+  --brand: #1d4e89; --brand-ink: #ffffff; --brand-2: #b23a2a; --grain: .045; --tone: soft;
+  --c1-highlight: #254c8a4d; --c2-highlight: #b23a2a4d; --c3-highlight: #0098a44d; --c4-highlight: #4654004d; --c5-highlight: #9365a74d; --c6-highlight: #8a7b1d4d;
+  color-scheme: light;
+} }
+:root[data-theme="light"] {
+  --paper: #f8f3e9; --surface: #fdf9ef; --raise: #fffcf7; --fg: #1e1b16; --fg-2: #4c4941; --muted: #6c675c; --grid: #e3ded4; --line: #d6d1c8; --rest: #d3cfc5; --hl: #eee9df;
+  --c1: #87ace7; --c2: #f48876; --c3: #57b5bf; --c4: #79884c; --c5: #c199d4; --c6: #b9ac65; --fail: #b33736;
+  --c1-line: #254c8a; --c2-line: #b23a2a; --c3-line: #0098a4; --c4-line: #465400; --c5-line: #9365a7; --c6-line: #8a7b1d;
+  --brand: #1d4e89; --brand-ink: #ffffff; --brand-2: #b23a2a; --grain: .045; --tone: soft;
+  --c1-highlight: #254c8a4d; --c2-highlight: #b23a2a4d; --c3-highlight: #0098a44d; --c4-highlight: #4654004d; --c5-highlight: #9365a74d; --c6-highlight: #8a7b1d4d;
+  color-scheme: light;
+}
+:root[data-tone="bold"] {
+  --c1: #517abc; --c2: #c74d3c; --c3: #5ed9e6; --c4: #7e903e; --c5: #c595db; --c6: #cec068;
+  --c1-line: #517abc; --c2-line: #c74d3c; --c3-line: #5ed9e6; --c4-line: #7e903e; --c5-line: #c595db; --c6-line: #cec068;
+  --c1-highlight: #517abc47; --c2-highlight: #c74d3c47; --c3-highlight: #5ed9e647; --c4-highlight: #7e903e47; --c5-highlight: #c595db47; --c6-highlight: #cec06847;
+  --f-display: "Playfair Display", system-ui, sans-serif; --f-body: "Source Serif 4", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --f-hand: "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif; --tone: bold;
+}
+@media (prefers-color-scheme: light) { :root[data-tone="bold"]:not([data-theme="dark"]) {
+  --c1: #254c8a; --c2: #b23a2a; --c3: #0098a4; --c4: #465400; --c5: #9365a7; --c6: #8a7b1d;
+  --c1-line: #254c8a; --c2-line: #b23a2a; --c3-line: #0098a4; --c4-line: #465400; --c5-line: #9365a7; --c6-line: #8a7b1d;
+  --c1-highlight: #254c8a4d; --c2-highlight: #b23a2a4d; --c3-highlight: #0098a44d; --c4-highlight: #4654004d; --c5-highlight: #9365a74d; --c6-highlight: #8a7b1d4d;
+  --f-display: "Playfair Display", system-ui, sans-serif; --f-body: "Source Serif 4", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --f-hand: "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif; --tone: bold;
+} }
+:root[data-tone="bold"][data-theme="light"] {
+  --c1: #254c8a; --c2: #b23a2a; --c3: #0098a4; --c4: #465400; --c5: #9365a7; --c6: #8a7b1d;
+  --c1-line: #254c8a; --c2-line: #b23a2a; --c3-line: #0098a4; --c4-line: #465400; --c5-line: #9365a7; --c6-line: #8a7b1d;
+  --c1-highlight: #254c8a4d; --c2-highlight: #b23a2a4d; --c3-highlight: #0098a44d; --c4-highlight: #4654004d; --c5-highlight: #9365a74d; --c6-highlight: #8a7b1d4d;
+  --f-display: "Playfair Display", system-ui, sans-serif; --f-body: "Source Serif 4", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --f-hand: "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif; --tone: bold;
+}
+/* line shades (and fills where the tone needs it) kept readable on each paper */
+@media (prefers-color-scheme: dark) { :root[data-paper="steel"]:not([data-theme="light"]) {
+  --c1: #8db2ee; --c1-line: #517abc; --c2: #fb8e7c; --c2-line: #c74d3c; --c3: #60c2cd; --c3-line: #5ed9e6; --c4: #8b9b57; --c4-line: #7e903e; --c5: #c89fdb; --c5-line: #c595db; --c6: #beb36b; --c6-line: #cec068; --brand: #598bca; --brand-2: #df6450;
+} }
+:root[data-paper="steel"][data-theme="dark"] {
+  --c1: #8db2ee; --c1-line: #517abc; --c2: #fb8e7c; --c2-line: #c74d3c; --c3: #60c2cd; --c3-line: #5ed9e6; --c4: #8b9b57; --c4-line: #7e903e; --c5: #c89fdb; --c5-line: #c595db; --c6: #beb36b; --c6-line: #cec068; --brand: #598bca; --brand-2: #df6450;
+}
+@media (prefers-color-scheme: dark) { :root[data-paper="steel"][data-tone="bold"]:not([data-theme="light"]) {
+  --c1: #517abc; --c1-line: #517abc; --c2: #c74d3c; --c2-line: #c74d3c; --c3: #5ed9e6; --c3-line: #5ed9e6; --c4: #7e903e; --c4-line: #7e903e; --c5: #c595db; --c5-line: #c595db; --c6: #cec068; --c6-line: #cec068; --brand: #598bca; --brand-2: #df6450;
+} }
+:root[data-paper="steel"][data-tone="bold"][data-theme="dark"] {
+  --c1: #517abc; --c1-line: #517abc; --c2: #c74d3c; --c2-line: #c74d3c; --c3: #5ed9e6; --c3-line: #5ed9e6; --c4: #7e903e; --c4-line: #7e903e; --c5: #c595db; --c5-line: #c595db; --c6: #cec068; --c6-line: #cec068; --brand: #598bca; --brand-2: #df6450;
+}

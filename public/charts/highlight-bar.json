@@ -1,0 +1,80 @@
+{
+  "id": "highlight-bar",
+  "name": "One bar in colour",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use one bar in colour when the title is about a single item: grey out the rest so the eye goes straight to it.",
+  "title": "India eats less meat per person than any other G20 country",
+  "subtitle": "Meat available for consumption, kilograms per person per year, G20 countries, 2024",
+  "howToRead": "Each bar is a country; only India is in colour, and the note says what its 8 kilograms a year means.",
+  "useWhen": [
+    "the message is about one item among many",
+    "a slide or a post where the point must land in a second",
+    "the rest are context, not competitors"
+  ],
+  "avoidWhen": [
+    "several items matter equally (colour them by group)",
+    "the reader will want to compare the grey bars closely (use sorted bars)",
+    "the highlighted item is not visibly different"
+  ],
+  "fields": [
+    {
+      "name": "country",
+      "type": "place",
+      "description": "a G20 country"
+    },
+    {
+      "name": "kg",
+      "type": "number",
+      "description": "meat available for consumption, kg per person per year",
+      "unit": "kg",
+      "format": "decimal"
+    }
+  ],
+  "interactions": [
+    "hover or tap a bar to read it against India"
+  ],
+  "motion": "The grey bars rise together; a beat later India's rises and takes its colour, then the arrow draws on.",
+  "motionDir": "up",
+  "sound": "A pop pitched by rank on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "India",
+      "text": "{label}: {value} a person"
+    },
+    {
+      "type": "underline",
+      "words": "less meat",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "highlight",
+    "one bar",
+    "annotation",
+    "bar chart",
+    "food",
+    "meat",
+    "diet"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Meat supply per person (FAO Food Balances)",
+    "publisher": "Our World in Data",
+    "url": "https://ourworldindata.org/grapher/meat-supply-per-person",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "hints": {
+    "focus": "India"
+  },
+  "note": "This is meat available to eat (supply), not what people actually ate; waste in shops and homes is not subtracted."
+}

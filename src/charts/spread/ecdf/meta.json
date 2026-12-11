@@ -1,0 +1,28 @@
+{
+  "id": "ecdf",
+  "name": "Cumulative distribution",
+  "family": "spread",
+  "tier": "free",
+  "summary": "Use a cumulative distribution (ECDF) to show the share of items at or below every value, and to compare whole distributions without choosing bins.",
+  "title": "In 2005, 86% of countries had fewer than half their people online; by 2023, 22%",
+  "subtitle": "Share of countries (y) whose share of people using the internet is at or below each value (x), 2005, 2015 and 2023",
+  "howToRead": "Each staircase climbs one step per country; a curve further right means more countries online, and the dashed line reads off the share of countries below any level.",
+  "useWhen": ["comparing two to four whole distributions", "readers ask 'what share is below X?'", "you want every item in, with no binning choices"],
+  "avoidWhen": ["the audience expects a histogram's bumps (an ECDF hides peaks in its slope)", "more than about four distributions", "only the median matters (use a dot plot)"],
+  "fields": [
+    { "name": "years", "type": "year", "description": "the years compared" },
+    { "name": "rows[].year", "type": "year", "description": "the year of the value" },
+    { "name": "rows[].country", "type": "place", "description": "the country" },
+    { "name": "rows[].share", "type": "number", "description": "share of people using the internet, %", "unit": "%", "format": "percent" }
+  ],
+  "hints": { "cut": 50 },
+  "interactions": ["move across the chart to slide the dashed line and read the share of countries below it in each year", "hover a staircase for that year's median"],
+  "motion": "The three staircases draw on one after another, then the reading line appears at 50%.", "motionDir": "end",
+  "sound": "Paper unrolls as it draws left to right. No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "86%", "in": "title"}],
+  "soundPicks": {"appear": "paper-roll"},
+  "tags": ["cumulative", "ECDF", "percentiles", "internet", "technology", "distribution", "change"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "Share of the population using the internet", "publisher": "Our World in Data (International Telecommunication Union via World Bank)", "url": "https://ourworldindata.org/grapher/share-of-individuals-using-the-internet", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Countries with data that year: 199 in 2005, 201 in 2015 and 181 in 2023. Each country counts once, whatever its size."
+}

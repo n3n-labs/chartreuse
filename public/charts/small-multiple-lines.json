@@ -1,0 +1,79 @@
+{
+  "id": "small-multiple-lines",
+  "name": "Small-multiple lines",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use small-multiple lines to compare the shape of many series, one small chart each on a shared scale.",
+  "title": "Internet use climbed everywhere, but some countries got there twenty years later",
+  "subtitle": "Share of people using the internet, %, 1990 to 2023, twelve countries",
+  "howToRead": "Each panel is one country in blue, over the other eleven in grey; the dashed line is half the population.",
+  "useWhen": [
+    "more than about 5 series would tangle on one chart",
+    "the shapes and timing matter more than exact crossings",
+    "all series share one unit"
+  ],
+  "avoidWhen": [
+    "readers must compare values at one year precisely (use a crosshair line)",
+    "only two or three series",
+    "series have very different scales"
+  ],
+  "fields": [
+    {
+      "name": "years",
+      "type": "year",
+      "description": "the shared time axis"
+    },
+    {
+      "name": "countries[].name",
+      "type": "category",
+      "description": "the country"
+    },
+    {
+      "name": "countries[].values",
+      "type": "number",
+      "description": "% of people using the internet, one per year (null where missing)",
+      "unit": "%",
+      "format": "percent"
+    }
+  ],
+  "hints": {
+    "refLine": 50,
+    "refLabel": "half the population online"
+  },
+  "interactions": [
+    "move across any panel to move a marker in every panel at that year",
+    "hover a panel to read that country's value and when it passed half"
+  ],
+  "motion": "Each country's line draws on in turn, from the most connected to the least.",
+  "motionDir": "end",
+  "sound": "A soft pop on a panel. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "twenty years later",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "small multiples",
+    "trellis",
+    "facets",
+    "technology",
+    "internet",
+    "comparison"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Individuals using the Internet (% of population), IT.NET.USER.ZS",
+    "publisher": "World Bank, World Development Indicators (International Telecommunication Union)",
+    "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  }
+}

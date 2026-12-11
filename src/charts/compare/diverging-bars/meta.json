@@ -1,0 +1,28 @@
+{
+  "id": "diverging-bars",
+  "name": "Diverging bars",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use diverging bars when values can be positive or negative, so gains and losses push away from zero in opposite directions.",
+  "title": "Brazil loses twice as much forest each year as China gains",
+  "subtitle": "Net change in forest area, hectares a year, FAO's 2025 estimate; the eight biggest gains and the eight biggest losses",
+  "howToRead": "Bars to the right are countries whose forests grew; bars to the left are countries whose forests shrank, net of any regrowth.",
+  "useWhen": ["values have a meaningful zero and can go either way: gains and losses, above and below a target, for and against", "you want to see which side dominates", "up to about 20 items"],
+  "avoidWhen": ["all values are positive (use sorted bars)", "the zero point is arbitrary", "you need the parts of each change, not just the net (use a waterfall)"],
+  "fields": [
+    { "name": "year", "type": "year", "description": "the FAO estimate's year" },
+    { "name": "rows", "type": "id", "description": "list of { country, ha }" },
+    { "name": "country", "type": "place", "description": "the country" },
+    { "name": "ha", "type": "number", "description": "net change in forest area, hectares a year (negative is loss)", "unit": "hectares", "format": "count" }
+  ],
+  "interactions": ["hover or tap a bar to read the change"],
+  "motion": "Bars grow out of the zero line, gains to the right and losses to the left, the largest changes first.", "motionDir": "chord-a",
+  "sound": "Paper unrolls as it draws left to right. A pop pitched by row on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "twice as much", "in": "title", "style": "underline"}],
+  "soundPicks": {"appear": "paper-roll"},
+  "tags": ["diverging bars", "gains and losses", "positive and negative", "forests", "deforestation", "nature", "climate"],
+  "hints": { "sides": { "gain": "Forest gained", "loss": "Forest lost" } },
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
+  "source": { "title": "Annual change in forest area (FAO Global Forest Resources Assessment)", "publisher": "Our World in Data", "url": "https://ourworldindata.org/grapher/annual-change-forest-area", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Net change is new forest minus forest lost, so a country can clear old forest and still show a gain from plantations."
+}

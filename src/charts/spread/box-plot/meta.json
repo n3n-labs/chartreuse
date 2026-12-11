@@ -1,0 +1,27 @@
+{
+  "id": "box-plot",
+  "name": "Box plot",
+  "family": "spread",
+  "tier": "free",
+  "summary": "Use a box plot to compare the middle, the spread and the outliers of several groups at once.",
+  "title": "In the typical European country 92% of people are online; in the typical African one, 38%",
+  "subtitle": "Share of people who used the internet in the last three months, by country, 2023",
+  "howToRead": "Each box holds the middle half of a continent's countries, the thick line is the median, whiskers reach the rest and hollow dots are outliers.",
+  "useWhen": ["comparing 3 to 12 groups of numbers", "the middle and the spread matter more than the exact shape", "outliers should stand out"],
+  "avoidWhen": ["a general audience new to quartiles (use a strip plot)", "the distribution has two peaks (a box hides them; use a violin)", "a group has fewer than about 8 values", "more than 12 groups (the smallest fold into Other)"],
+  "fields": [
+    { "name": "year", "type": "year", "description": "the year shown" },
+    { "name": "rows[].country", "type": "place", "description": "the country" },
+    { "name": "rows[].continent", "type": "category", "description": "the group: any labels, one box each; 3 to 12 groups, the smallest fold into Other past 12" },
+    { "name": "rows[].share", "type": "number", "description": "share of people online, %", "unit": "%", "format": "percent" }
+  ],
+  "hints": { "refLine": 50, "refLabel": "half the people online", "noun": "countries", "groups": ["Asia", "Europe", "Africa", "North America", "South America", "Oceania"] },
+  "interactions": ["hover or tap a box for its quartiles", "hover an outlier to see which country it is"],
+  "motion": "Each box opens out from its median, one continent after another; outliers appear last.", "motionDir": "chord-a",
+  "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "38%", "in": "title", "ink": 2}],
+  "tags": ["quartiles", "outliers", "groups", "internet", "technology", "comparison", "spread"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "Share of the population using the internet", "publisher": "Our World in Data (International Telecommunication Union via World Bank)", "url": "https://ourworldindata.org/grapher/share-of-individuals-using-the-internet", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Countries are equal weight: a small island counts as much as India. Continents follow Our World in Data's grouping."
+}

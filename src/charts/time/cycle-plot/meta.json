@@ -1,0 +1,26 @@
+{
+  "id": "cycle-plot",
+  "name": "Cycle plot",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a cycle plot to separate a seasonal pattern from the long trend: one small line per month (or weekday) across the years, side by side.",
+  "title": "September's Arctic sea ice has shrunk the most, by about a third since 1979",
+  "subtitle": "Arctic sea ice extent by month, million km², 1979 to 2025",
+  "howToRead": "Each panel is one month, running 1979 to 2025 left to right; the panel's height shows the season and its slope the long-term change.",
+  "useWhen": ["data has a seasonal cycle and a trend", "readers ask which part of the year changed most", "several years of monthly (or weekday) data"],
+  "avoidWhen": ["only one or two years of data (use a line)", "there is no seasonal pattern", "the audience needs a single headline trend"],
+  "fields": [
+    { "name": "[month][].year", "type": "year", "description": "one list per period of the cycle, in order (twelve months, January first, in the example), or an object keyed by period name; the year. Periods are named by their keys, else hints.periods, else month names for twelve, else 1 to N" },
+    { "name": "[month][].extent", "type": "number", "description": "the value for that period and year (monthly mean Arctic sea ice extent, million km², in the example)", "unit": "million km²", "format": "decimal" }
+  ],
+  "hints": { "period": "month" },
+  "interactions": ["hover a panel to see that year's value in every month"],
+  "motion": "The month lines draw on one after another from January, then the monthly averages appear.", "motionDir": "chord-a",
+  "sound": "A pop pitched by month on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "about a third", "in": "title"}],
+  "tags": ["cycle plot", "seasonal", "month plot", "climate", "Arctic", "sea ice"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "16:9",
+  "source": { "title": "Sea Ice Index, version 4 (G02135), monthly Northern Hemisphere extent", "publisher": "National Snow and Ice Data Center (NSIDC), with NOAA", "url": "https://nsidc.org/data/g02135/versions/4", "license": "Free to use with citation (NSIDC data policy)", "retrieved": "2026-12-01" },
+  "note": "December 1987 and January 1988 are missing in the source after a satellite failure.",
+  "reference": { "title": "Introduction to cycle plots", "author": "Naomi Robbins", "url": "https://www.perceptualedge.com/articles/guests/intro_to_cycle_plots.pdf" }
+}

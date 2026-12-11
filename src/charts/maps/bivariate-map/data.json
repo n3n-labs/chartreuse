@@ -1,0 +1,1160 @@
+[
+ {
+  "id": "004",
+  "name": "Afghanistan",
+  "gdp": 1984,
+  "co2": 0.25
+ },
+ {
+  "id": "008",
+  "name": "Albania",
+  "gdp": 20502,
+  "co2": 1.62
+ },
+ {
+  "id": "012",
+  "name": "Algeria",
+  "gdp": 15159,
+  "co2": 4.24
+ },
+ {
+  "id": "020",
+  "name": "Andorra",
+  "gdp": 64631,
+  "co2": 5.44
+ },
+ {
+  "id": "024",
+  "name": "Angola",
+  "gdp": 8598,
+  "co2": 0.62
+ },
+ {
+  "id": "028",
+  "name": "Antigua and Barbuda",
+  "gdp": 28712,
+  "co2": 6.79
+ },
+ {
+  "id": "032",
+  "name": "Argentina",
+  "gdp": 27230,
+  "co2": 4.15
+ },
+ {
+  "id": "051",
+  "name": "Armenia",
+  "gdp": 19403,
+  "co2": 2.52
+ },
+ {
+  "id": "533",
+  "name": "Aruba",
+  "gdp": 42783,
+  "co2": 8.08
+ },
+ {
+  "id": "036",
+  "name": "Australia",
+  "gdp": 60685,
+  "co2": 14.59
+ },
+ {
+  "id": "040",
+  "name": "Austria",
+  "gdp": 64536,
+  "co2": 6.2
+ },
+ {
+  "id": "031",
+  "name": "Azerbaijan",
+  "gdp": 21311,
+  "co2": 4.1
+ },
+ {
+  "id": "044",
+  "name": "Bahamas",
+  "gdp": 35221,
+  "co2": 6.19
+ },
+ {
+  "id": "048",
+  "name": "Bahrain",
+  "gdp": 57820,
+  "co2": 24.95
+ },
+ {
+  "id": "050",
+  "name": "Bangladesh",
+  "gdp": 8242,
+  "co2": 0.63
+ },
+ {
+  "id": "052",
+  "name": "Barbados",
+  "gdp": 20865,
+  "co2": 4.63
+ },
+ {
+  "id": "112",
+  "name": "Belarus",
+  "gdp": 27782,
+  "co2": 6.11
+ },
+ {
+  "id": "056",
+  "name": "Belgium",
+  "gdp": 63042,
+  "co2": 7.22
+ },
+ {
+  "id": "084",
+  "name": "Belize",
+  "gdp": 12371,
+  "co2": 1.94
+ },
+ {
+  "id": "204",
+  "name": "Benin",
+  "gdp": 3721,
+  "co2": 0.53
+ },
+ {
+  "id": "060",
+  "name": "Bermuda",
+  "gdp": 102269,
+  "co2": 7.87
+ },
+ {
+  "id": "064",
+  "name": "Bhutan",
+  "gdp": 14610,
+  "co2": 2.22
+ },
+ {
+  "id": "068",
+  "name": "Bolivia",
+  "gdp": 11616,
+  "co2": 2.08
+ },
+ {
+  "id": "070",
+  "name": "Bosnia and Herzegovina",
+  "gdp": 19805,
+  "co2": 6.08
+ },
+ {
+  "id": "072",
+  "name": "Botswana",
+  "gdp": 18932,
+  "co2": 3.17
+ },
+ {
+  "id": "076",
+  "name": "Brazil",
+  "gdp": 19080,
+  "co2": 2.3
+ },
+ {
+  "id": "096",
+  "name": "Brunei",
+  "gdp": 76617,
+  "co2": 23.94
+ },
+ {
+  "id": "100",
+  "name": "Bulgaria",
+  "gdp": 33074,
+  "co2": 5.08
+ },
+ {
+  "id": "854",
+  "name": "Burkina Faso",
+  "gdp": 2486,
+  "co2": 0.3
+ },
+ {
+  "id": "108",
+  "name": "Burundi",
+  "gdp": 1033,
+  "co2": 0.06
+ },
+ {
+  "id": "116",
+  "name": "Cambodia",
+  "gdp": 6695,
+  "co2": 1.51
+ },
+ {
+  "id": "120",
+  "name": "Cameroon",
+  "gdp": 4875,
+  "co2": 0.3
+ },
+ {
+  "id": "124",
+  "name": "Canada",
+  "gdp": 58088,
+  "co2": 13.77
+ },
+ {
+  "id": "132",
+  "name": "Cape Verde",
+  "gdp": 9228,
+  "co2": 1.16
+ },
+ {
+  "id": "140",
+  "name": "Central African Republic",
+  "gdp": 1133,
+  "co2": 0.08
+ },
+ {
+  "id": "148",
+  "name": "Chad",
+  "gdp": 2434,
+  "co2": 0.13
+ },
+ {
+  "id": "152",
+  "name": "Chile",
+  "gdp": 29600,
+  "co2": 3.82
+ },
+ {
+  "id": "156",
+  "name": "China",
+  "gdp": 22687,
+  "co2": 8.65
+ },
+ {
+  "id": "170",
+  "name": "Colombia",
+  "gdp": 18407,
+  "co2": 2.01
+ },
+ {
+  "id": "174",
+  "name": "Comoros",
+  "gdp": 3508,
+  "co2": 0.67
+ },
+ {
+  "id": "178",
+  "name": "Congo",
+  "gdp": 6172,
+  "co2": 1.26
+ },
+ {
+  "id": "188",
+  "name": "Costa Rica",
+  "gdp": 26379,
+  "co2": 1.75
+ },
+ {
+  "id": "384",
+  "name": "Cote d'Ivoire",
+  "gdp": 6521,
+  "co2": 0.52
+ },
+ {
+  "id": "191",
+  "name": "Croatia",
+  "gdp": 41320,
+  "co2": 4.74
+ },
+ {
+  "id": "531",
+  "name": "Curacao",
+  "gdp": 27618,
+  "co2": 8.16
+ },
+ {
+  "id": "196",
+  "name": "Cyprus",
+  "gdp": 51675,
+  "co2": 5.28
+ },
+ {
+  "id": "203",
+  "name": "Czechia",
+  "gdp": 47558,
+  "co2": 7.7
+ },
+ {
+  "id": "180",
+  "name": "Democratic Republic of Congo",
+  "gdp": 1559,
+  "co2": 0.04
+ },
+ {
+  "id": "208",
+  "name": "Denmark",
+  "gdp": 68994,
+  "co2": 4.61
+ },
+ {
+  "id": "262",
+  "name": "Djibouti",
+  "gdp": 6511,
+  "co2": 0.54
+ },
+ {
+  "id": "212",
+  "name": "Dominica",
+  "gdp": 18278,
+  "co2": 2.59
+ },
+ {
+  "id": "214",
+  "name": "Dominican Republic",
+  "gdp": 23282,
+  "co2": 2.89
+ },
+ {
+  "id": "626",
+  "name": "East Timor",
+  "gdp": 4331,
+  "co2": 0.46
+ },
+ {
+  "id": "218",
+  "name": "Ecuador",
+  "gdp": 14321,
+  "co2": 2.49
+ },
+ {
+  "id": "818",
+  "name": "Egypt",
+  "gdp": 16691,
+  "co2": 2.02
+ },
+ {
+  "id": "222",
+  "name": "El Salvador",
+  "gdp": 11404,
+  "co2": 1.41
+ },
+ {
+  "id": "226",
+  "name": "Equatorial Guinea",
+  "gdp": 15302,
+  "co2": 3.49
+ },
+ {
+  "id": "233",
+  "name": "Estonia",
+  "gdp": 41285,
+  "co2": 6.4
+ },
+ {
+  "id": "748",
+  "name": "Eswatini",
+  "gdp": 10182,
+  "co2": 0.93
+ },
+ {
+  "id": "231",
+  "name": "Ethiopia",
+  "gdp": 2758,
+  "co2": 0.14
+ },
+ {
+  "id": "234",
+  "name": "Faroe Islands",
+  "gdp": 71828,
+  "co2": 13.59
+ },
+ {
+  "id": "242",
+  "name": "Fiji",
+  "gdp": 13195,
+  "co2": 1.79
+ },
+ {
+  "id": "246",
+  "name": "Finland",
+  "gdp": 56052,
+  "co2": 5.69
+ },
+ {
+  "id": "250",
+  "name": "France",
+  "gdp": 54297,
+  "co2": 4.06
+ },
+ {
+  "id": "266",
+  "name": "Gabon",
+  "gdp": 18701,
+  "co2": 1.75
+ },
+ {
+  "id": "270",
+  "name": "Gambia",
+  "gdp": 2964,
+  "co2": 0.3
+ },
+ {
+  "id": "268",
+  "name": "Georgia",
+  "gdp": 22591,
+  "co2": 3.2
+ },
+ {
+  "id": "276",
+  "name": "Germany",
+  "gdp": 63140,
+  "co2": 6.99
+ },
+ {
+  "id": "288",
+  "name": "Ghana",
+  "gdp": 6809,
+  "co2": 0.68
+ },
+ {
+  "id": "300",
+  "name": "Greece",
+  "gdp": 36701,
+  "co2": 5.07
+ },
+ {
+  "id": "304",
+  "name": "Greenland",
+  "gdp": 71038,
+  "co2": 10.88
+ },
+ {
+  "id": "308",
+  "name": "Grenada",
+  "gdp": 17093,
+  "co2": 3
+ },
+ {
+  "id": "320",
+  "name": "Guatemala",
+  "gdp": 12380,
+  "co2": 1.15
+ },
+ {
+  "id": "324",
+  "name": "Guinea",
+  "gdp": 3905,
+  "co2": 0.3
+ },
+ {
+  "id": "624",
+  "name": "Guinea-Bissau",
+  "gdp": 2661,
+  "co2": 0.17
+ },
+ {
+  "id": "328",
+  "name": "Guyana",
+  "gdp": 49312,
+  "co2": 4.79
+ },
+ {
+  "id": "332",
+  "name": "Haiti",
+  "gdp": 2939,
+  "co2": 0.12
+ },
+ {
+  "id": "340",
+  "name": "Honduras",
+  "gdp": 6468,
+  "co2": 1.2
+ },
+ {
+  "id": "344",
+  "name": "Hong Kong",
+  "gdp": 64388,
+  "co2": 4.3
+ },
+ {
+  "id": "348",
+  "name": "Hungary",
+  "gdp": 40333,
+  "co2": 4.16
+ },
+ {
+  "id": "352",
+  "name": "Iceland",
+  "gdp": 69268,
+  "co2": 9.05
+ },
+ {
+  "id": "356",
+  "name": "India",
+  "gdp": 8871,
+  "co2": 2.12
+ },
+ {
+  "id": "360",
+  "name": "Indonesia",
+  "gdp": 13890,
+  "co2": 2.64
+ },
+ {
+  "id": "364",
+  "name": "Iran",
+  "gdp": 17045,
+  "co2": 9.06
+ },
+ {
+  "id": "368",
+  "name": "Iraq",
+  "gdp": 13202,
+  "co2": 5.49
+ },
+ {
+  "id": "372",
+  "name": "Ireland",
+  "gdp": 117660,
+  "co2": 6.42
+ },
+ {
+  "id": "376",
+  "name": "Israel",
+  "gdp": 47671,
+  "co2": 6.81
+ },
+ {
+  "id": "380",
+  "name": "Italy",
+  "gdp": 52843,
+  "co2": 5.2
+ },
+ {
+  "id": "388",
+  "name": "Jamaica",
+  "gdp": 11399,
+  "co2": 2.78
+ },
+ {
+  "id": "392",
+  "name": "Japan",
+  "gdp": 47387,
+  "co2": 7.93
+ },
+ {
+  "id": "400",
+  "name": "Jordan",
+  "gdp": 10309,
+  "co2": 2.19
+ },
+ {
+  "id": "398",
+  "name": "Kazakhstan",
+  "gdp": 34703,
+  "co2": 14.07
+ },
+ {
+  "id": "404",
+  "name": "Kenya",
+  "gdp": 5692,
+  "co2": 0.39
+ },
+ {
+  "id": "296",
+  "name": "Kiribati",
+  "gdp": 3175,
+  "co2": 0.55
+ },
+ {
+  "id": "414",
+  "name": "Kuwait",
+  "gdp": 47790,
+  "co2": 22.09
+ },
+ {
+  "id": "417",
+  "name": "Kyrgyzstan",
+  "gdp": 6576,
+  "co2": 1.49
+ },
+ {
+  "id": "418",
+  "name": "Laos",
+  "gdp": 8372,
+  "co2": 3.03
+ },
+ {
+  "id": "428",
+  "name": "Latvia",
+  "gdp": 37278,
+  "co2": 3.5
+ },
+ {
+  "id": "422",
+  "name": "Lebanon",
+  "gdp": 11330,
+  "co2": 2.91
+ },
+ {
+  "id": "426",
+  "name": "Lesotho",
+  "gdp": 2592,
+  "co2": 0.33
+ },
+ {
+  "id": "430",
+  "name": "Liberia",
+  "gdp": 1617,
+  "co2": 0.14
+ },
+ {
+  "id": "434",
+  "name": "Libya",
+  "gdp": 12477,
+  "co2": 9.44
+ },
+ {
+  "id": "440",
+  "name": "Lithuania",
+  "gdp": 46334,
+  "co2": 4.38
+ },
+ {
+  "id": "442",
+  "name": "Luxembourg",
+  "gdp": 130049,
+  "co2": 10.26
+ },
+ {
+  "id": "446",
+  "name": "Macao",
+  "gdp": 104815,
+  "co2": 1.31
+ },
+ {
+  "id": "450",
+  "name": "Madagascar",
+  "gdp": 1630,
+  "co2": 0.14
+ },
+ {
+  "id": "454",
+  "name": "Malawi",
+  "gdp": 1649,
+  "co2": 0.09
+ },
+ {
+  "id": "458",
+  "name": "Malaysia",
+  "gdp": 32858,
+  "co2": 8.2
+ },
+ {
+  "id": "462",
+  "name": "Maldives",
+  "gdp": 22333,
+  "co2": 4.42
+ },
+ {
+  "id": "466",
+  "name": "Mali",
+  "gdp": 2861,
+  "co2": 0.3
+ },
+ {
+  "id": "470",
+  "name": "Malta",
+  "gdp": 60460,
+  "co2": 3.26
+ },
+ {
+  "id": "584",
+  "name": "Marshall Islands",
+  "gdp": 6775,
+  "co2": 3.87
+ },
+ {
+  "id": "478",
+  "name": "Mauritania",
+  "gdp": 6276,
+  "co2": 1
+ },
+ {
+  "id": "480",
+  "name": "Mauritius",
+  "gdp": 26471,
+  "co2": 3.55
+ },
+ {
+  "id": "484",
+  "name": "Mexico",
+  "gdp": 21865,
+  "co2": 3.69
+ },
+ {
+  "id": "583",
+  "name": "Micronesia (country)",
+  "gdp": 3841,
+  "co2": 1.3
+ },
+ {
+  "id": "498",
+  "name": "Moldova",
+  "gdp": 15981,
+  "co2": 1.67
+ },
+ {
+  "id": "496",
+  "name": "Mongolia",
+  "gdp": 16223,
+  "co2": 11.58
+ },
+ {
+  "id": "499",
+  "name": "Montenegro",
+  "gdp": 27243,
+  "co2": 4.17
+ },
+ {
+  "id": "504",
+  "name": "Morocco",
+  "gdp": 8915,
+  "co2": 1.81
+ },
+ {
+  "id": "508",
+  "name": "Mozambique",
+  "gdp": 1513,
+  "co2": 0.29
+ },
+ {
+  "id": "104",
+  "name": "Myanmar",
+  "gdp": 5364,
+  "co2": 0.63
+ },
+ {
+  "id": "516",
+  "name": "Namibia",
+  "gdp": 10126,
+  "co2": 1.18
+ },
+ {
+  "id": "520",
+  "name": "Nauru",
+  "gdp": 11859,
+  "co2": 4.93
+ },
+ {
+  "id": "524",
+  "name": "Nepal",
+  "gdp": 4861,
+  "co2": 0.52
+ },
+ {
+  "id": "528",
+  "name": "Netherlands",
+  "gdp": 70199,
+  "co2": 6.45
+ },
+ {
+  "id": "554",
+  "name": "New Zealand",
+  "gdp": 49593,
+  "co2": 6.06
+ },
+ {
+  "id": "558",
+  "name": "Nicaragua",
+  "gdp": 7497,
+  "co2": 0.88
+ },
+ {
+  "id": "562",
+  "name": "Niger",
+  "gdp": 1713,
+  "co2": 0.12
+ },
+ {
+  "id": "566",
+  "name": "Nigeria",
+  "gdp": 7843,
+  "co2": 0.55
+ },
+ {
+  "id": "807",
+  "name": "North Macedonia",
+  "gdp": 23455,
+  "co2": 3.92
+ },
+ {
+  "id": "578",
+  "name": "Norway",
+  "gdp": 94365,
+  "co2": 7.04
+ },
+ {
+  "id": "512",
+  "name": "Oman",
+  "gdp": 37794,
+  "co2": 16.06
+ },
+ {
+  "id": "586",
+  "name": "Pakistan",
+  "gdp": 5419,
+  "co2": 0.86
+ },
+ {
+  "id": "585",
+  "name": "Palau",
+  "gdp": 16487,
+  "co2": 12.59
+ },
+ {
+  "id": "275",
+  "name": "Palestine",
+  "gdp": 5562,
+  "co2": 0.78
+ },
+ {
+  "id": "591",
+  "name": "Panama",
+  "gdp": 35873,
+  "co2": 2.76
+ },
+ {
+  "id": "598",
+  "name": "Papua New Guinea",
+  "gdp": 4206,
+  "co2": 0.8
+ },
+ {
+  "id": "600",
+  "name": "Paraguay",
+  "gdp": 15832,
+  "co2": 1.18
+ },
+ {
+  "id": "604",
+  "name": "Peru",
+  "gdp": 15342,
+  "co2": 1.91
+ },
+ {
+  "id": "608",
+  "name": "Philippines",
+  "gdp": 9899,
+  "co2": 1.42
+ },
+ {
+  "id": "616",
+  "name": "Poland",
+  "gdp": 43673,
+  "co2": 7.32
+ },
+ {
+  "id": "620",
+  "name": "Portugal",
+  "gdp": 41768,
+  "co2": 3.6
+ },
+ {
+  "id": "634",
+  "name": "Qatar",
+  "gdp": 116159,
+  "co2": 32.84
+ },
+ {
+  "id": "642",
+  "name": "Romania",
+  "gdp": 40117,
+  "co2": 3.37
+ },
+ {
+  "id": "643",
+  "name": "Russia",
+  "gdp": 39881,
+  "co2": 11.93
+ },
+ {
+  "id": "646",
+  "name": "Rwanda",
+  "gdp": 3168,
+  "co2": 0.15
+ },
+ {
+  "id": "659",
+  "name": "Saint Kitts and Nevis",
+  "gdp": 30617,
+  "co2": 5.48
+ },
+ {
+  "id": "662",
+  "name": "Saint Lucia",
+  "gdp": 23636,
+  "co2": 2.96
+ },
+ {
+  "id": "670",
+  "name": "Saint Vincent and the Grenadines",
+  "gdp": 17858,
+  "co2": 2.46
+ },
+ {
+  "id": "882",
+  "name": "Samoa",
+  "gdp": 7385,
+  "co2": 1.22
+ },
+ {
+  "id": "678",
+  "name": "Sao Tome and Principe",
+  "gdp": 5541,
+  "co2": 0.63
+ },
+ {
+  "id": "682",
+  "name": "Saudi Arabia",
+  "gdp": 64482,
+  "co2": 18.43
+ },
+ {
+  "id": "686",
+  "name": "Senegal",
+  "gdp": 4305,
+  "co2": 0.73
+ },
+ {
+  "id": "688",
+  "name": "Serbia",
+  "gdp": 25735,
+  "co2": 6.45
+ },
+ {
+  "id": "690",
+  "name": "Seychelles",
+  "gdp": 28714,
+  "co2": 4.98
+ },
+ {
+  "id": "694",
+  "name": "Sierra Leone",
+  "gdp": 3035,
+  "co2": 0.18
+ },
+ {
+  "id": "702",
+  "name": "Singapore",
+  "gdp": 130297,
+  "co2": 8.8
+ },
+ {
+  "id": "534",
+  "name": "Sint Maarten (Dutch part)",
+  "gdp": 46571,
+  "co2": 17.65
+ },
+ {
+  "id": "703",
+  "name": "Slovakia",
+  "gdp": 39502,
+  "co2": 5.57
+ },
+ {
+  "id": "705",
+  "name": "Slovenia",
+  "gdp": 47986,
+  "co2": 5.66
+ },
+ {
+  "id": "090",
+  "name": "Solomon Islands",
+  "gdp": 2340,
+  "co2": 0.68
+ },
+ {
+  "id": "706",
+  "name": "Somalia",
+  "gdp": 1402,
+  "co2": 0.07
+ },
+ {
+  "id": "710",
+  "name": "South Africa",
+  "gdp": 13695,
+  "co2": 7
+ },
+ {
+  "id": "410",
+  "name": "South Korea",
+  "gdp": 54029,
+  "co2": 11.38
+ },
+ {
+  "id": "724",
+  "name": "Spain",
+  "gdp": 47323,
+  "co2": 4.42
+ },
+ {
+  "id": "144",
+  "name": "Sri Lanka",
+  "gdp": 13065,
+  "co2": 0.76
+ },
+ {
+  "id": "729",
+  "name": "Sudan",
+  "gdp": 2181,
+  "co2": 0.25
+ },
+ {
+  "id": "740",
+  "name": "Suriname",
+  "gdp": 19021,
+  "co2": 4.08
+ },
+ {
+  "id": "752",
+  "name": "Sweden",
+  "gdp": 62123,
+  "co2": 3.47
+ },
+ {
+  "id": "756",
+  "name": "Switzerland",
+  "gdp": 85383,
+  "co2": 3.61
+ },
+ {
+  "id": "762",
+  "name": "Tajikistan",
+  "gdp": 4472,
+  "co2": 0.97
+ },
+ {
+  "id": "834",
+  "name": "Tanzania",
+  "gdp": 3621,
+  "co2": 0.3
+ },
+ {
+  "id": "764",
+  "name": "Thailand",
+  "gdp": 21245,
+  "co2": 3.64
+ },
+ {
+  "id": "768",
+  "name": "Togo",
+  "gdp": 3216,
+  "co2": 0.34
+ },
+ {
+  "id": "776",
+  "name": "Tonga",
+  "gdp": 7031,
+  "co2": 1.44
+ },
+ {
+  "id": "780",
+  "name": "Trinidad and Tobago",
+  "gdp": 31197,
+  "co2": 21.36
+ },
+ {
+  "id": "788",
+  "name": "Tunisia",
+  "gdp": 12651,
+  "co2": 2.38
+ },
+ {
+  "id": "792",
+  "name": "Turkey",
+  "gdp": 35069,
+  "co2": 5.1
+ },
+ {
+  "id": "795",
+  "name": "Turkmenistan",
+  "gdp": 17686,
+  "co2": 11.64
+ },
+ {
+  "id": "796",
+  "name": "Turks and Caicos Islands",
+  "gdp": 31839,
+  "co2": 8.01
+ },
+ {
+  "id": "798",
+  "name": "Tuvalu",
+  "gdp": 5315,
+  "co2": 1.12
+ },
+ {
+  "id": "800",
+  "name": "Uganda",
+  "gdp": 2791,
+  "co2": 0.14
+ },
+ {
+  "id": "804",
+  "name": "Ukraine",
+  "gdp": 15917,
+  "co2": 3.71
+ },
+ {
+  "id": "784",
+  "name": "United Arab Emirates",
+  "gdp": 70240,
+  "co2": 21.11
+ },
+ {
+  "id": "826",
+  "name": "United Kingdom",
+  "gdp": 53423,
+  "co2": 4.48
+ },
+ {
+  "id": "840",
+  "name": "United States",
+  "gdp": 74352,
+  "co2": 14.34
+ },
+ {
+  "id": "858",
+  "name": "Uruguay",
+  "gdp": 31101,
+  "co2": 2.19
+ },
+ {
+  "id": "860",
+  "name": "Uzbekistan",
+  "gdp": 10514,
+  "co2": 3.48
+ },
+ {
+  "id": "548",
+  "name": "Vanuatu",
+  "gdp": 3783,
+  "co2": 0.83
+ },
+ {
+  "id": "704",
+  "name": "Vietnam",
+  "gdp": 13535,
+  "co2": 3.29
+ },
+ {
+  "id": "894",
+  "name": "Zambia",
+  "gdp": 3673,
+  "co2": 0.51
+ },
+ {
+  "id": "716",
+  "name": "Zimbabwe",
+  "gdp": 5218,
+  "co2": 0.92
+ }
+]

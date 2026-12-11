@@ -1,0 +1,98 @@
+{
+  "id": "gradient-interval",
+  "name": "Gradient interval",
+  "family": "spread",
+  "tier": "free",
+  "summary": "Use a gradient interval to show uncertainty as a band that fades towards its edges, dark where the true value most likely lies.",
+  "title": "We know 2024's temperature four times more precisely than 1850's, and it was the hottest year",
+  "subtitle": "Global surface temperature against the 1861–1890 average, °C, 1850–2025, with its 95% uncertainty",
+  "howToRead": "The line is the best estimate for each year; the shaded band fades from likely to unlikely, and it narrows as thermometers spread around the world.",
+  "useWhen": [
+    "an estimate with an uncertainty range that changes over time or across items",
+    "you want readers to see that values near the middle are likelier than the edges",
+    "a single interval would look like a hard boundary"
+  ],
+  "avoidWhen": [
+    "the range has no probability behind it (min and max only)",
+    "several overlapping series (bands blur together)",
+    "readers must read the exact bounds (use error bars)"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year"
+    },
+    {
+      "name": "anomaly",
+      "type": "number",
+      "description": "best estimate, °C above the 1861–1890 average",
+      "unit": "°C",
+      "format": "decimal"
+    },
+    {
+      "name": "lower",
+      "type": "number",
+      "description": "lower bound of the 95% range, °C",
+      "unit": "°C",
+      "format": "decimal"
+    },
+    {
+      "name": "upper",
+      "type": "number",
+      "description": "upper bound of the 95% range, °C",
+      "unit": "°C",
+      "format": "decimal"
+    }
+  ],
+  "interactions": [
+    "hover or tap anywhere along the years to read the estimate and its range",
+    "Play steps through the record every 25 years"
+  ],
+  "motion": "The line draws itself from 1850 to 2025, then the uncertainty band breathes out around it.",
+  "motionDir": "chord-a",
+  "sound": "Paper unrolls as it draws left to right. A soft pop on hover, higher for warmer years. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "callout",
+      "at": "2024",
+      "text": "{label}: {value}"
+    },
+    {
+      "type": "underline",
+      "words": "four times",
+      "in": "title"
+    }
+  ],
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
+  "tags": [
+    "uncertainty",
+    "confidence band",
+    "climate",
+    "temperature",
+    "warming",
+    "fading band"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Average temperature anomaly (HadCRUT5)",
+    "publisher": "Our World in Data (Met Office Hadley Centre)",
+    "url": "https://ourworldindata.org/grapher/temperature-anomaly",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "The fading is drawn by treating the 95% range as a normal error and nesting bands at 30% to 95% confidence; the data gives only the 95% range.",
+  "reference": {
+    "title": "Uncertainty visualization (gradient plots)",
+    "author": "Padilla, Kay and Hullman",
+    "url": "https://doi.org/10.1002/9781118445112.stat08296"
+  }
+}

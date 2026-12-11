@@ -1,0 +1,28 @@
+{
+  "id": "bubble",
+  "name": "Bubble",
+  "family": "relationships",
+  "tier": "free",
+  "summary": "Use a bubble chart when a scatter needs a third measure, shown as each dot's area, usually how big or how many.",
+  "title": "Where families are small, lives are long",
+  "subtitle": "Children per woman and life expectancy at birth, 2023; bubble area is population; 160 countries over 1 million people",
+  "howToRead": "Each bubble is a country: left means fewer children, higher means longer lives, and bigger bubbles hold more people.",
+  "useWhen": ["each item has two measures plus a size worth seeing", "the big items should dominate the eye on purpose", "20 to 200 items"],
+  "avoidWhen": ["readers must compare the sizes exactly (use bars)", "the third measure is not a size (use colour or small multiples)", "thousands of items would bury each other", "more than six colour groups (the rest share one grey \"other\")"],
+  "fields": [
+    { "name": "country", "type": "category", "description": "the item" },
+    { "name": "continent", "type": "category", "description": "colour group: any labels; up to six get their own colour, the rest share one grey \"other\"" },
+    { "name": "fertility", "type": "number", "description": "children per woman (total fertility rate)", "unit": "births per woman", "format": "decimal" },
+    { "name": "lifeExp", "type": "number", "description": "life expectancy at birth, years", "unit": "years", "format": "decimal" },
+    { "name": "population", "type": "number", "sign": "non-negative", "description": "people; sets the bubble's area", "unit": "people", "format": "count" }
+  ],
+  "hints": { "groups": ["Asia", "Africa", "Europe", "North America", "South America", "Oceania"], "xRef": 2.1, "xRefLabel": "replacement level", "xRefUnit": "births per woman" },
+  "interactions": ["hover or tap a bubble to read all three measures", "hover a continent in the key to light its countries"],
+  "motion": "Bubbles pop up from nothing, biggest first, with a small overshoot; the biggest names fade in after.", "motionDir": "scatter",
+  "sound": "A pop on hover pitched by continent. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "lives are long", "in": "title"}],
+  "tags": ["bubble", "gapminder", "three measures", "population", "health", "fertility", "life expectancy"],
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "Fertility rate; life expectancy; population", "publisher": "Our World in Data (UN World Population Prospects 2024)", "url": "https://ourworldindata.org/grapher/children-per-woman-un", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "reference": { "title": "Gapminder Trendalyzer bubble chart", "author": "Hans Rosling, Gapminder", "url": "https://www.gapminder.org/tools/" }
+}

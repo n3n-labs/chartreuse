@@ -1,0 +1,32 @@
+[
+ {
+  "level": "All water on Earth",
+  "km3": 1385984510,
+  "note": "sum of every store in the table"
+ },
+ {
+  "level": "All fresh water",
+  "km3": 35029110,
+  "note": "sum of the freshwater stores in the table"
+ },
+ {
+  "level": "Ice caps, glaciers and permanent snow",
+  "km3": 24064000
+ },
+ {
+  "level": "Fresh groundwater",
+  "km3": 10530000
+ },
+ {
+  "level": "Fresh lakes",
+  "km3": 91000
+ },
+ {
+  "level": "Atmosphere",
+  "km3": 12900
+ },
+ {
+  "level": "Rivers",
+  "km3": 2120
+ }
+]

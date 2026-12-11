@@ -1,0 +1,69 @@
+{
+  "id": "map-year-slider",
+  "name": "Map with a year slider",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use a map with a year slider to play a choropleth through time, so the spread of a change across countries can be watched.",
+  "title": "Countries where one adult in five is obese rose from 17 to 122 since 1990",
+  "subtitle": "Share of adults (18+) with obesity, BMI 30 or more, by country, 1990–2022, %",
+  "howToRead": "Darker countries have more adults with obesity; press Play to watch the shades deepen from 1990 to 2022.",
+  "useWhen": [
+    "one rate per country over many years",
+    "how a change spreads across places matters",
+    "readers can watch a short animation"
+  ],
+  "avoidWhen": [
+    "only two or three years (use small-multiple maps)",
+    "exact trends per country (use a line chart)",
+    "still images or print"
+  ],
+  "hints": { "mark": 20 },
+  "fields": [
+    {
+      "name": "years",
+      "type": "year",
+      "description": "the years on the slider"
+    },
+    {
+      "name": "rows.id",
+      "type": "id",
+      "description": "ISO 3166-1 numeric code"
+    },
+    {
+      "name": "rows.name",
+      "type": "place",
+      "description": "the country"
+    },
+    {
+      "name": "rows.v",
+      "type": "number",
+      "description": "share of adults obese per year, %", "unit": "%", "format": "percent"
+    }
+  ],
+  "interactive": ["slider"],
+  "interactions": [
+    "Play or drag the scrubber to move through the years",
+    "hover or tap a country to read the share this year and in 1990"
+  ],
+  "motion": "On arrival the map runs once from 1990 to 2022; the key's bars grow and shrink with each band's count.", "motionDir": "chord-a",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "17 to 122", "in": "title"}],
+  "tags": [
+    "animated map",
+    "time slider",
+    "choropleth",
+    "obesity",
+    "health",
+    "food",
+    "change over time"
+  ],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
+  "source": {
+    "title": "Share of adults who are obese",
+    "publisher": "Our World in Data (NCD Risk Factor Collaboration (NCD-RisC) via WHO Global Health Observatory)",
+    "url": "https://ourworldindata.org/grapher/share-of-adults-defined-as-obese",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Crude estimates for adults 18 and over, modelled from surveys; the shown years are every fourth year from 1990."
+}

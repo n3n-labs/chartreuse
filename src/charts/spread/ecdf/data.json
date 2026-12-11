@@ -1,0 +1,2914 @@
+{
+ "years": [
+  2005,
+  2015,
+  2023
+ ],
+ "rows": [
+  {
+   "year": 2005,
+   "country": "Afghanistan",
+   "share": 1.2
+  },
+  {
+   "year": 2005,
+   "country": "Albania",
+   "share": 6
+  },
+  {
+   "year": 2005,
+   "country": "Algeria",
+   "share": 5.8
+  },
+  {
+   "year": 2005,
+   "country": "Andorra",
+   "share": 37.6
+  },
+  {
+   "year": 2005,
+   "country": "Angola",
+   "share": 1.1
+  },
+  {
+   "year": 2005,
+   "country": "Antigua and Barbuda",
+   "share": 27
+  },
+  {
+   "year": 2005,
+   "country": "Argentina",
+   "share": 17.7
+  },
+  {
+   "year": 2005,
+   "country": "Armenia",
+   "share": 5.3
+  },
+  {
+   "year": 2005,
+   "country": "Aruba",
+   "share": 25.4
+  },
+  {
+   "year": 2005,
+   "country": "Australia",
+   "share": 63
+  },
+  {
+   "year": 2005,
+   "country": "Austria",
+   "share": 58
+  },
+  {
+   "year": 2005,
+   "country": "Azerbaijan",
+   "share": 8
+  },
+  {
+   "year": 2005,
+   "country": "Bahamas",
+   "share": 25
+  },
+  {
+   "year": 2005,
+   "country": "Bahrain",
+   "share": 21.3
+  },
+  {
+   "year": 2005,
+   "country": "Bangladesh",
+   "share": 0.2
+  },
+  {
+   "year": 2005,
+   "country": "Barbados",
+   "share": 52.5
+  },
+  {
+   "year": 2005,
+   "country": "Belgium",
+   "share": 55.8
+  },
+  {
+   "year": 2005,
+   "country": "Belize",
+   "share": 17
+  },
+  {
+   "year": 2005,
+   "country": "Benin",
+   "share": 1.3
+  },
+  {
+   "year": 2005,
+   "country": "Bermuda",
+   "share": 65.4
+  },
+  {
+   "year": 2005,
+   "country": "Bhutan",
+   "share": 3.8
+  },
+  {
+   "year": 2005,
+   "country": "Bolivia",
+   "share": 5.2
+  },
+  {
+   "year": 2005,
+   "country": "Bosnia and Herzegovina",
+   "share": 21.3
+  },
+  {
+   "year": 2005,
+   "country": "Botswana",
+   "share": 3.3
+  },
+  {
+   "year": 2005,
+   "country": "Brazil",
+   "share": 21
+  },
+  {
+   "year": 2005,
+   "country": "Brunei",
+   "share": 36.5
+  },
+  {
+   "year": 2005,
+   "country": "Bulgaria",
+   "share": 20
+  },
+  {
+   "year": 2005,
+   "country": "Burkina Faso",
+   "share": 0.5
+  },
+  {
+   "year": 2005,
+   "country": "Burundi",
+   "share": 0.5
+  },
+  {
+   "year": 2005,
+   "country": "Cambodia",
+   "share": 0.3
+  },
+  {
+   "year": 2005,
+   "country": "Cameroon",
+   "share": 1.4
+  },
+  {
+   "year": 2005,
+   "country": "Canada",
+   "share": 71.7
+  },
+  {
+   "year": 2005,
+   "country": "Cape Verde",
+   "share": 6.1
+  },
+  {
+   "year": 2005,
+   "country": "Cayman Islands",
+   "share": 38
+  },
+  {
+   "year": 2005,
+   "country": "Central African Republic",
+   "share": 0.3
+  },
+  {
+   "year": 2005,
+   "country": "Chad",
+   "share": 0.4
+  },
+  {
+   "year": 2005,
+   "country": "Chile",
+   "share": 31.2
+  },
+  {
+   "year": 2005,
+   "country": "China",
+   "share": 8.5
+  },
+  {
+   "year": 2005,
+   "country": "Colombia",
+   "share": 11
+  },
+  {
+   "year": 2005,
+   "country": "Comoros",
+   "share": 2
+  },
+  {
+   "year": 2005,
+   "country": "Congo",
+   "share": 1.5
+  },
+  {
+   "year": 2005,
+   "country": "Costa Rica",
+   "share": 22.1
+  },
+  {
+   "year": 2005,
+   "country": "Cote d'Ivoire",
+   "share": 1
+  },
+  {
+   "year": 2005,
+   "country": "Croatia",
+   "share": 33.1
+  },
+  {
+   "year": 2005,
+   "country": "Cuba",
+   "share": 9.7
+  },
+  {
+   "year": 2005,
+   "country": "Cyprus",
+   "share": 32.8
+  },
+  {
+   "year": 2005,
+   "country": "Czechia",
+   "share": 35.3
+  },
+  {
+   "year": 2005,
+   "country": "Democratic Republic of Congo",
+   "share": 0.2
+  },
+  {
+   "year": 2005,
+   "country": "Denmark",
+   "share": 82.7
+  },
+  {
+   "year": 2005,
+   "country": "Djibouti",
+   "share": 1
+  },
+  {
+   "year": 2005,
+   "country": "Dominica",
+   "share": 38.5
+  },
+  {
+   "year": 2005,
+   "country": "Dominican Republic",
+   "share": 11.5
+  },
+  {
+   "year": 2005,
+   "country": "East Timor",
+   "share": 0.1
+  },
+  {
+   "year": 2005,
+   "country": "Ecuador",
+   "share": 6
+  },
+  {
+   "year": 2005,
+   "country": "Egypt",
+   "share": 12.8
+  },
+  {
+   "year": 2005,
+   "country": "El Salvador",
+   "share": 4.2
+  },
+  {
+   "year": 2005,
+   "country": "Equatorial Guinea",
+   "share": 1.1
+  },
+  {
+   "year": 2005,
+   "country": "Estonia",
+   "share": 61.5
+  },
+  {
+   "year": 2005,
+   "country": "Eswatini",
+   "share": 3.7
+  },
+  {
+   "year": 2005,
+   "country": "Ethiopia",
+   "share": 0.2
+  },
+  {
+   "year": 2005,
+   "country": "Faroe Islands",
+   "share": 67.9
+  },
+  {
+   "year": 2005,
+   "country": "Fiji",
+   "share": 8.5
+  },
+  {
+   "year": 2005,
+   "country": "Finland",
+   "share": 74.5
+  },
+  {
+   "year": 2005,
+   "country": "France",
+   "share": 42.9
+  },
+  {
+   "year": 2005,
+   "country": "French Polynesia",
+   "share": 21.5
+  },
+  {
+   "year": 2005,
+   "country": "Gabon",
+   "share": 4.9
+  },
+  {
+   "year": 2005,
+   "country": "Gambia",
+   "share": 3.8
+  },
+  {
+   "year": 2005,
+   "country": "Georgia",
+   "share": 6.1
+  },
+  {
+   "year": 2005,
+   "country": "Germany",
+   "share": 68.7
+  },
+  {
+   "year": 2005,
+   "country": "Ghana",
+   "share": 1.8
+  },
+  {
+   "year": 2005,
+   "country": "Gibraltar",
+   "share": 39.1
+  },
+  {
+   "year": 2005,
+   "country": "Greece",
+   "share": 24
+  },
+  {
+   "year": 2005,
+   "country": "Greenland",
+   "share": 57.7
+  },
+  {
+   "year": 2005,
+   "country": "Grenada",
+   "share": 20.5
+  },
+  {
+   "year": 2005,
+   "country": "Guam",
+   "share": 38.6
+  },
+  {
+   "year": 2005,
+   "country": "Guatemala",
+   "share": 5.7
+  },
+  {
+   "year": 2005,
+   "country": "Guinea",
+   "share": 0.5
+  },
+  {
+   "year": 2005,
+   "country": "Guinea-Bissau",
+   "share": 1.9
+  },
+  {
+   "year": 2005,
+   "country": "Guyana",
+   "share": 5.7
+  },
+  {
+   "year": 2005,
+   "country": "Haiti",
+   "share": 6.4
+  },
+  {
+   "year": 2005,
+   "country": "Honduras",
+   "share": 6.5
+  },
+  {
+   "year": 2005,
+   "country": "Hong Kong",
+   "share": 56.9
+  },
+  {
+   "year": 2005,
+   "country": "Hungary",
+   "share": 39
+  },
+  {
+   "year": 2005,
+   "country": "Iceland",
+   "share": 87
+  },
+  {
+   "year": 2005,
+   "country": "India",
+   "share": 2.4
+  },
+  {
+   "year": 2005,
+   "country": "Indonesia",
+   "share": 3.6
+  },
+  {
+   "year": 2005,
+   "country": "Iran",
+   "share": 8.1
+  },
+  {
+   "year": 2005,
+   "country": "Iraq",
+   "share": 0.9
+  },
+  {
+   "year": 2005,
+   "country": "Ireland",
+   "share": 41.6
+  },
+  {
+   "year": 2005,
+   "country": "Israel",
+   "share": 25.2
+  },
+  {
+   "year": 2005,
+   "country": "Italy",
+   "share": 35
+  },
+  {
+   "year": 2005,
+   "country": "Jamaica",
+   "share": 12.8
+  },
+  {
+   "year": 2005,
+   "country": "Japan",
+   "share": 66.9
+  },
+  {
+   "year": 2005,
+   "country": "Jordan",
+   "share": 12.9
+  },
+  {
+   "year": 2005,
+   "country": "Kazakhstan",
+   "share": 3
+  },
+  {
+   "year": 2005,
+   "country": "Kenya",
+   "share": 3.1
+  },
+  {
+   "year": 2005,
+   "country": "Kiribati",
+   "share": 4
+  },
+  {
+   "year": 2005,
+   "country": "Kuwait",
+   "share": 25.9
+  },
+  {
+   "year": 2005,
+   "country": "Kyrgyzstan",
+   "share": 10.5
+  },
+  {
+   "year": 2005,
+   "country": "Laos",
+   "share": 0.9
+  },
+  {
+   "year": 2005,
+   "country": "Latvia",
+   "share": 46
+  },
+  {
+   "year": 2005,
+   "country": "Lebanon",
+   "share": 10.1
+  },
+  {
+   "year": 2005,
+   "country": "Lesotho",
+   "share": 2.6
+  },
+  {
+   "year": 2005,
+   "country": "Liberia",
+   "share": 0.6
+  },
+  {
+   "year": 2005,
+   "country": "Libya",
+   "share": 3.9
+  },
+  {
+   "year": 2005,
+   "country": "Liechtenstein",
+   "share": 63.4
+  },
+  {
+   "year": 2005,
+   "country": "Lithuania",
+   "share": 36.2
+  },
+  {
+   "year": 2005,
+   "country": "Luxembourg",
+   "share": 70
+  },
+  {
+   "year": 2005,
+   "country": "Macao",
+   "share": 34.9
+  },
+  {
+   "year": 2005,
+   "country": "Madagascar",
+   "share": 0.6
+  },
+  {
+   "year": 2005,
+   "country": "Malawi",
+   "share": 0.4
+  },
+  {
+   "year": 2005,
+   "country": "Malaysia",
+   "share": 48.6
+  },
+  {
+   "year": 2005,
+   "country": "Maldives",
+   "share": 6.9
+  },
+  {
+   "year": 2005,
+   "country": "Mali",
+   "share": 0.5
+  },
+  {
+   "year": 2005,
+   "country": "Malta",
+   "share": 41.2
+  },
+  {
+   "year": 2005,
+   "country": "Marshall Islands",
+   "share": 3.9
+  },
+  {
+   "year": 2005,
+   "country": "Mauritania",
+   "share": 0.7
+  },
+  {
+   "year": 2005,
+   "country": "Mauritius",
+   "share": 15.2
+  },
+  {
+   "year": 2005,
+   "country": "Mexico",
+   "share": 17.2
+  },
+  {
+   "year": 2005,
+   "country": "Micronesia (country)",
+   "share": 11.9
+  },
+  {
+   "year": 2005,
+   "country": "Moldova",
+   "share": 14.6
+  },
+  {
+   "year": 2005,
+   "country": "Monaco",
+   "share": 55.5
+  },
+  {
+   "year": 2005,
+   "country": "Mongolia",
+   "share": 9
+  },
+  {
+   "year": 2005,
+   "country": "Montenegro",
+   "share": 27.1
+  },
+  {
+   "year": 2005,
+   "country": "Morocco",
+   "share": 15.1
+  },
+  {
+   "year": 2005,
+   "country": "Mozambique",
+   "share": 0.9
+  },
+  {
+   "year": 2005,
+   "country": "Myanmar",
+   "share": 0.1
+  },
+  {
+   "year": 2005,
+   "country": "Namibia",
+   "share": 4
+  },
+  {
+   "year": 2005,
+   "country": "Nepal",
+   "share": 0.8
+  },
+  {
+   "year": 2005,
+   "country": "Netherlands",
+   "share": 81
+  },
+  {
+   "year": 2005,
+   "country": "New Caledonia",
+   "share": 32.4
+  },
+  {
+   "year": 2005,
+   "country": "New Zealand",
+   "share": 62.7
+  },
+  {
+   "year": 2005,
+   "country": "Nicaragua",
+   "share": 2.6
+  },
+  {
+   "year": 2005,
+   "country": "Niger",
+   "share": 0.2
+  },
+  {
+   "year": 2005,
+   "country": "Nigeria",
+   "share": 3.5
+  },
+  {
+   "year": 2005,
+   "country": "North Macedonia",
+   "share": 26.4
+  },
+  {
+   "year": 2005,
+   "country": "Norway",
+   "share": 82
+  },
+  {
+   "year": 2005,
+   "country": "Oman",
+   "share": 6.7
+  },
+  {
+   "year": 2005,
+   "country": "Pakistan",
+   "share": 6.3
+  },
+  {
+   "year": 2005,
+   "country": "Palestine",
+   "share": 16
+  },
+  {
+   "year": 2005,
+   "country": "Panama",
+   "share": 11.5
+  },
+  {
+   "year": 2005,
+   "country": "Papua New Guinea",
+   "share": 1.7
+  },
+  {
+   "year": 2005,
+   "country": "Paraguay",
+   "share": 7.9
+  },
+  {
+   "year": 2005,
+   "country": "Peru",
+   "share": 17.1
+  },
+  {
+   "year": 2005,
+   "country": "Philippines",
+   "share": 5.4
+  },
+  {
+   "year": 2005,
+   "country": "Poland",
+   "share": 38.8
+  },
+  {
+   "year": 2005,
+   "country": "Portugal",
+   "share": 35
+  },
+  {
+   "year": 2005,
+   "country": "Puerto Rico",
+   "share": 23.4
+  },
+  {
+   "year": 2005,
+   "country": "Qatar",
+   "share": 24.7
+  },
+  {
+   "year": 2005,
+   "country": "Romania",
+   "share": 21.5
+  },
+  {
+   "year": 2005,
+   "country": "Russia",
+   "share": 15.2
+  },
+  {
+   "year": 2005,
+   "country": "Rwanda",
+   "share": 0.6
+  },
+  {
+   "year": 2005,
+   "country": "Saint Kitts and Nevis",
+   "share": 34
+  },
+  {
+   "year": 2005,
+   "country": "Saint Lucia",
+   "share": 21.6
+  },
+  {
+   "year": 2005,
+   "country": "Saint Vincent and the Grenadines",
+   "share": 9.2
+  },
+  {
+   "year": 2005,
+   "country": "Samoa",
+   "share": 3.4
+  },
+  {
+   "year": 2005,
+   "country": "Sao Tome and Principe",
+   "share": 13.8
+  },
+  {
+   "year": 2005,
+   "country": "Saudi Arabia",
+   "share": 12.7
+  },
+  {
+   "year": 2005,
+   "country": "Senegal",
+   "share": 4.8
+  },
+  {
+   "year": 2005,
+   "country": "Serbia",
+   "share": 26.3
+  },
+  {
+   "year": 2005,
+   "country": "Seychelles",
+   "share": 25.4
+  },
+  {
+   "year": 2005,
+   "country": "Sierra Leone",
+   "share": 0.2
+  },
+  {
+   "year": 2005,
+   "country": "Singapore",
+   "share": 61
+  },
+  {
+   "year": 2005,
+   "country": "Slovakia",
+   "share": 55.2
+  },
+  {
+   "year": 2005,
+   "country": "Slovenia",
+   "share": 46.8
+  },
+  {
+   "year": 2005,
+   "country": "Solomon Islands",
+   "share": 0.8
+  },
+  {
+   "year": 2005,
+   "country": "Somalia",
+   "share": 1.1
+  },
+  {
+   "year": 2005,
+   "country": "South Africa",
+   "share": 7.5
+  },
+  {
+   "year": 2005,
+   "country": "South Korea",
+   "share": 73.5
+  },
+  {
+   "year": 2005,
+   "country": "Spain",
+   "share": 47.9
+  },
+  {
+   "year": 2005,
+   "country": "Sri Lanka",
+   "share": 1.8
+  },
+  {
+   "year": 2005,
+   "country": "Suriname",
+   "share": 6.4
+  },
+  {
+   "year": 2005,
+   "country": "Sweden",
+   "share": 84.8
+  },
+  {
+   "year": 2005,
+   "country": "Switzerland",
+   "share": 70.1
+  },
+  {
+   "year": 2005,
+   "country": "Syria",
+   "share": 5.6
+  },
+  {
+   "year": 2005,
+   "country": "Tajikistan",
+   "share": 0.3
+  },
+  {
+   "year": 2005,
+   "country": "Tanzania",
+   "share": 1.1
+  },
+  {
+   "year": 2005,
+   "country": "Thailand",
+   "share": 15
+  },
+  {
+   "year": 2005,
+   "country": "Togo",
+   "share": 1.8
+  },
+  {
+   "year": 2005,
+   "country": "Tonga",
+   "share": 4.9
+  },
+  {
+   "year": 2005,
+   "country": "Trinidad and Tobago",
+   "share": 29
+  },
+  {
+   "year": 2005,
+   "country": "Tunisia",
+   "share": 9.7
+  },
+  {
+   "year": 2005,
+   "country": "Turkey",
+   "share": 15.5
+  },
+  {
+   "year": 2005,
+   "country": "Turkmenistan",
+   "share": 1
+  },
+  {
+   "year": 2005,
+   "country": "Tuvalu",
+   "share": 8.3
+  },
+  {
+   "year": 2005,
+   "country": "Uganda",
+   "share": 1.7
+  },
+  {
+   "year": 2005,
+   "country": "Ukraine",
+   "share": 3.7
+  },
+  {
+   "year": 2005,
+   "country": "United Arab Emirates",
+   "share": 40
+  },
+  {
+   "year": 2005,
+   "country": "United Kingdom",
+   "share": 70
+  },
+  {
+   "year": 2005,
+   "country": "United States",
+   "share": 68
+  },
+  {
+   "year": 2005,
+   "country": "United States Virgin Islands",
+   "share": 27.3
+  },
+  {
+   "year": 2005,
+   "country": "Uruguay",
+   "share": 20.1
+  },
+  {
+   "year": 2005,
+   "country": "Uzbekistan",
+   "share": 3.3
+  },
+  {
+   "year": 2005,
+   "country": "Vanuatu",
+   "share": 5.1
+  },
+  {
+   "year": 2005,
+   "country": "Venezuela",
+   "share": 12.6
+  },
+  {
+   "year": 2005,
+   "country": "Vietnam",
+   "share": 12.7
+  },
+  {
+   "year": 2005,
+   "country": "Yemen",
+   "share": 1
+  },
+  {
+   "year": 2005,
+   "country": "Zambia",
+   "share": 1.3
+  },
+  {
+   "year": 2005,
+   "country": "Zimbabwe",
+   "share": 2.4
+  },
+  {
+   "year": 2015,
+   "country": "Afghanistan",
+   "share": 8.3
+  },
+  {
+   "year": 2015,
+   "country": "Albania",
+   "share": 56.9
+  },
+  {
+   "year": 2015,
+   "country": "Algeria",
+   "share": 38.2
+  },
+  {
+   "year": 2015,
+   "country": "Andorra",
+   "share": 87.9
+  },
+  {
+   "year": 2015,
+   "country": "Angola",
+   "share": 22
+  },
+  {
+   "year": 2015,
+   "country": "Antigua and Barbuda",
+   "share": 70
+  },
+  {
+   "year": 2015,
+   "country": "Argentina",
+   "share": 68
+  },
+  {
+   "year": 2015,
+   "country": "Armenia",
+   "share": 59.1
+  },
+  {
+   "year": 2015,
+   "country": "Aruba",
+   "share": 88.7
+  },
+  {
+   "year": 2015,
+   "country": "Australia",
+   "share": 84.6
+  },
+  {
+   "year": 2015,
+   "country": "Austria",
+   "share": 83.9
+  },
+  {
+   "year": 2015,
+   "country": "Azerbaijan",
+   "share": 77
+  },
+  {
+   "year": 2015,
+   "country": "Bahamas",
+   "share": 78
+  },
+  {
+   "year": 2015,
+   "country": "Bahrain",
+   "share": 93.5
+  },
+  {
+   "year": 2015,
+   "country": "Bangladesh",
+   "share": 12.4
+  },
+  {
+   "year": 2015,
+   "country": "Barbados",
+   "share": 72
+  },
+  {
+   "year": 2015,
+   "country": "Belarus",
+   "share": 62.2
+  },
+  {
+   "year": 2015,
+   "country": "Belgium",
+   "share": 85.1
+  },
+  {
+   "year": 2015,
+   "country": "Belize",
+   "share": 41.6
+  },
+  {
+   "year": 2015,
+   "country": "Benin",
+   "share": 11.3
+  },
+  {
+   "year": 2015,
+   "country": "Bermuda",
+   "share": 98.3
+  },
+  {
+   "year": 2015,
+   "country": "Bhutan",
+   "share": 39.8
+  },
+  {
+   "year": 2015,
+   "country": "Bolivia",
+   "share": 37.5
+  },
+  {
+   "year": 2015,
+   "country": "Bosnia and Herzegovina",
+   "share": 52.6
+  },
+  {
+   "year": 2015,
+   "country": "Botswana",
+   "share": 38.9
+  },
+  {
+   "year": 2015,
+   "country": "Brazil",
+   "share": 58.3
+  },
+  {
+   "year": 2015,
+   "country": "Brunei",
+   "share": 71.2
+  },
+  {
+   "year": 2015,
+   "country": "Bulgaria",
+   "share": 56.7
+  },
+  {
+   "year": 2015,
+   "country": "Burkina Faso",
+   "share": 6.5
+  },
+  {
+   "year": 2015,
+   "country": "Burundi",
+   "share": 2
+  },
+  {
+   "year": 2015,
+   "country": "Cambodia",
+   "share": 6.4
+  },
+  {
+   "year": 2015,
+   "country": "Cameroon",
+   "share": 18.3
+  },
+  {
+   "year": 2015,
+   "country": "Canada",
+   "share": 90
+  },
+  {
+   "year": 2015,
+   "country": "Cape Verde",
+   "share": 42.7
+  },
+  {
+   "year": 2015,
+   "country": "Cayman Islands",
+   "share": 77
+  },
+  {
+   "year": 2015,
+   "country": "Central African Republic",
+   "share": 2.9
+  },
+  {
+   "year": 2015,
+   "country": "Chad",
+   "share": 3.5
+  },
+  {
+   "year": 2015,
+   "country": "Chile",
+   "share": 76.6
+  },
+  {
+   "year": 2015,
+   "country": "China",
+   "share": 50.3
+  },
+  {
+   "year": 2015,
+   "country": "Colombia",
+   "share": 55.9
+  },
+  {
+   "year": 2015,
+   "country": "Comoros",
+   "share": 7.5
+  },
+  {
+   "year": 2015,
+   "country": "Congo",
+   "share": 7.6
+  },
+  {
+   "year": 2015,
+   "country": "Costa Rica",
+   "share": 59.8
+  },
+  {
+   "year": 2015,
+   "country": "Cote d'Ivoire",
+   "share": 38.4
+  },
+  {
+   "year": 2015,
+   "country": "Croatia",
+   "share": 69.8
+  },
+  {
+   "year": 2015,
+   "country": "Cuba",
+   "share": 37.3
+  },
+  {
+   "year": 2015,
+   "country": "Cyprus",
+   "share": 71.7
+  },
+  {
+   "year": 2015,
+   "country": "Czechia",
+   "share": 75.7
+  },
+  {
+   "year": 2015,
+   "country": "Democratic Republic of Congo",
+   "share": 3.8
+  },
+  {
+   "year": 2015,
+   "country": "Denmark",
+   "share": 96.3
+  },
+  {
+   "year": 2015,
+   "country": "Djibouti",
+   "share": 22.9
+  },
+  {
+   "year": 2015,
+   "country": "Dominica",
+   "share": 65
+  },
+  {
+   "year": 2015,
+   "country": "Dominican Republic",
+   "share": 54.2
+  },
+  {
+   "year": 2015,
+   "country": "East Timor",
+   "share": 18.6
+  },
+  {
+   "year": 2015,
+   "country": "Ecuador",
+   "share": 48.9
+  },
+  {
+   "year": 2015,
+   "country": "Egypt",
+   "share": 37.8
+  },
+  {
+   "year": 2015,
+   "country": "El Salvador",
+   "share": 26.8
+  },
+  {
+   "year": 2015,
+   "country": "Equatorial Guinea",
+   "share": 21.3
+  },
+  {
+   "year": 2015,
+   "country": "Eritrea",
+   "share": 1.1
+  },
+  {
+   "year": 2015,
+   "country": "Estonia",
+   "share": 88.4
+  },
+  {
+   "year": 2015,
+   "country": "Eswatini",
+   "share": 25.6
+  },
+  {
+   "year": 2015,
+   "country": "Ethiopia",
+   "share": 13.9
+  },
+  {
+   "year": 2015,
+   "country": "Faroe Islands",
+   "share": 94.2
+  },
+  {
+   "year": 2015,
+   "country": "Fiji",
+   "share": 42.5
+  },
+  {
+   "year": 2015,
+   "country": "Finland",
+   "share": 86.4
+  },
+  {
+   "year": 2015,
+   "country": "France",
+   "share": 78
+  },
+  {
+   "year": 2015,
+   "country": "French Polynesia",
+   "share": 64.6
+  },
+  {
+   "year": 2015,
+   "country": "Gabon",
+   "share": 45.8
+  },
+  {
+   "year": 2015,
+   "country": "Gambia",
+   "share": 17.6
+  },
+  {
+   "year": 2015,
+   "country": "Georgia",
+   "share": 47.6
+  },
+  {
+   "year": 2015,
+   "country": "Germany",
+   "share": 87.6
+  },
+  {
+   "year": 2015,
+   "country": "Ghana",
+   "share": 23
+  },
+  {
+   "year": 2015,
+   "country": "Greece",
+   "share": 66.8
+  },
+  {
+   "year": 2015,
+   "country": "Greenland",
+   "share": 67.6
+  },
+  {
+   "year": 2015,
+   "country": "Grenada",
+   "share": 52.5
+  },
+  {
+   "year": 2015,
+   "country": "Guam",
+   "share": 73.1
+  },
+  {
+   "year": 2015,
+   "country": "Guatemala",
+   "share": 28.8
+  },
+  {
+   "year": 2015,
+   "country": "Guinea",
+   "share": 9.2
+  },
+  {
+   "year": 2015,
+   "country": "Guinea-Bissau",
+   "share": 6.1
+  },
+  {
+   "year": 2015,
+   "country": "Guyana",
+   "share": 34
+  },
+  {
+   "year": 2015,
+   "country": "Haiti",
+   "share": 14.2
+  },
+  {
+   "year": 2015,
+   "country": "Honduras",
+   "share": 27.1
+  },
+  {
+   "year": 2015,
+   "country": "Hong Kong",
+   "share": 84.9
+  },
+  {
+   "year": 2015,
+   "country": "Hungary",
+   "share": 72.8
+  },
+  {
+   "year": 2015,
+   "country": "Iceland",
+   "share": 98.2
+  },
+  {
+   "year": 2015,
+   "country": "India",
+   "share": 14.9
+  },
+  {
+   "year": 2015,
+   "country": "Indonesia",
+   "share": 22.1
+  },
+  {
+   "year": 2015,
+   "country": "Iran",
+   "share": 45.3
+  },
+  {
+   "year": 2015,
+   "country": "Iraq",
+   "share": 15.2
+  },
+  {
+   "year": 2015,
+   "country": "Ireland",
+   "share": 83.5
+  },
+  {
+   "year": 2015,
+   "country": "Israel",
+   "share": 77.4
+  },
+  {
+   "year": 2015,
+   "country": "Italy",
+   "share": 58.1
+  },
+  {
+   "year": 2015,
+   "country": "Jamaica",
+   "share": 42.2
+  },
+  {
+   "year": 2015,
+   "country": "Japan",
+   "share": 91.1
+  },
+  {
+   "year": 2015,
+   "country": "Jordan",
+   "share": 54.2
+  },
+  {
+   "year": 2015,
+   "country": "Kazakhstan",
+   "share": 70.8
+  },
+  {
+   "year": 2015,
+   "country": "Kenya",
+   "share": 16.6
+  },
+  {
+   "year": 2015,
+   "country": "Kiribati",
+   "share": 14.9
+  },
+  {
+   "year": 2015,
+   "country": "Kuwait",
+   "share": 82
+  },
+  {
+   "year": 2015,
+   "country": "Kyrgyzstan",
+   "share": 30.2
+  },
+  {
+   "year": 2015,
+   "country": "Laos",
+   "share": 18.2
+  },
+  {
+   "year": 2015,
+   "country": "Latvia",
+   "share": 79.2
+  },
+  {
+   "year": 2015,
+   "country": "Lebanon",
+   "share": 74
+  },
+  {
+   "year": 2015,
+   "country": "Lesotho",
+   "share": 25
+  },
+  {
+   "year": 2015,
+   "country": "Liberia",
+   "share": 10
+  },
+  {
+   "year": 2015,
+   "country": "Libya",
+   "share": 25
+  },
+  {
+   "year": 2015,
+   "country": "Liechtenstein",
+   "share": 96.6
+  },
+  {
+   "year": 2015,
+   "country": "Lithuania",
+   "share": 71.4
+  },
+  {
+   "year": 2015,
+   "country": "Luxembourg",
+   "share": 96.4
+  },
+  {
+   "year": 2015,
+   "country": "Macao",
+   "share": 77.6
+  },
+  {
+   "year": 2015,
+   "country": "Madagascar",
+   "share": 4.2
+  },
+  {
+   "year": 2015,
+   "country": "Malawi",
+   "share": 6
+  },
+  {
+   "year": 2015,
+   "country": "Malaysia",
+   "share": 71.1
+  },
+  {
+   "year": 2015,
+   "country": "Maldives",
+   "share": 54.5
+  },
+  {
+   "year": 2015,
+   "country": "Mali",
+   "share": 10.3
+  },
+  {
+   "year": 2015,
+   "country": "Malta",
+   "share": 76
+  },
+  {
+   "year": 2015,
+   "country": "Marshall Islands",
+   "share": 19.3
+  },
+  {
+   "year": 2015,
+   "country": "Mauritania",
+   "share": 17.6
+  },
+  {
+   "year": 2015,
+   "country": "Mauritius",
+   "share": 50.1
+  },
+  {
+   "year": 2015,
+   "country": "Mexico",
+   "share": 57.4
+  },
+  {
+   "year": 2015,
+   "country": "Micronesia (country)",
+   "share": 31.5
+  },
+  {
+   "year": 2015,
+   "country": "Moldova",
+   "share": 69
+  },
+  {
+   "year": 2015,
+   "country": "Monaco",
+   "share": 93.4
+  },
+  {
+   "year": 2015,
+   "country": "Mongolia",
+   "share": 22.5
+  },
+  {
+   "year": 2015,
+   "country": "Montenegro",
+   "share": 68.1
+  },
+  {
+   "year": 2015,
+   "country": "Morocco",
+   "share": 57.1
+  },
+  {
+   "year": 2015,
+   "country": "Mozambique",
+   "share": 6.5
+  },
+  {
+   "year": 2015,
+   "country": "Myanmar",
+   "share": 10.9
+  },
+  {
+   "year": 2015,
+   "country": "Namibia",
+   "share": 25.7
+  },
+  {
+   "year": 2015,
+   "country": "Nepal",
+   "share": 17.6
+  },
+  {
+   "year": 2015,
+   "country": "Netherlands",
+   "share": 91.7
+  },
+  {
+   "year": 2015,
+   "country": "New Caledonia",
+   "share": 74
+  },
+  {
+   "year": 2015,
+   "country": "New Zealand",
+   "share": 85.2
+  },
+  {
+   "year": 2015,
+   "country": "Nicaragua",
+   "share": 19.7
+  },
+  {
+   "year": 2015,
+   "country": "Niger",
+   "share": 2.5
+  },
+  {
+   "year": 2015,
+   "country": "Nigeria",
+   "share": 22.5
+  },
+  {
+   "year": 2015,
+   "country": "North Macedonia",
+   "share": 70.4
+  },
+  {
+   "year": 2015,
+   "country": "Norway",
+   "share": 96.8
+  },
+  {
+   "year": 2015,
+   "country": "Oman",
+   "share": 73.5
+  },
+  {
+   "year": 2015,
+   "country": "Pakistan",
+   "share": 11
+  },
+  {
+   "year": 2015,
+   "country": "Palestine",
+   "share": 56.7
+  },
+  {
+   "year": 2015,
+   "country": "Panama",
+   "share": 51.2
+  },
+  {
+   "year": 2015,
+   "country": "Papua New Guinea",
+   "share": 7.9
+  },
+  {
+   "year": 2015,
+   "country": "Paraguay",
+   "share": 49.7
+  },
+  {
+   "year": 2015,
+   "country": "Peru",
+   "share": 40.9
+  },
+  {
+   "year": 2015,
+   "country": "Philippines",
+   "share": 36.9
+  },
+  {
+   "year": 2015,
+   "country": "Poland",
+   "share": 68
+  },
+  {
+   "year": 2015,
+   "country": "Portugal",
+   "share": 68.6
+  },
+  {
+   "year": 2015,
+   "country": "Puerto Rico",
+   "share": 63.5
+  },
+  {
+   "year": 2015,
+   "country": "Qatar",
+   "share": 92.9
+  },
+  {
+   "year": 2015,
+   "country": "Romania",
+   "share": 55.8
+  },
+  {
+   "year": 2015,
+   "country": "Russia",
+   "share": 70.1
+  },
+  {
+   "year": 2015,
+   "country": "Rwanda",
+   "share": 12.5
+  },
+  {
+   "year": 2015,
+   "country": "Saint Kitts and Nevis",
+   "share": 66.2
+  },
+  {
+   "year": 2015,
+   "country": "Saint Lucia",
+   "share": 57.3
+  },
+  {
+   "year": 2015,
+   "country": "Saint Vincent and the Grenadines",
+   "share": 49.4
+  },
+  {
+   "year": 2015,
+   "country": "Sao Tome and Principe",
+   "share": 25.8
+  },
+  {
+   "year": 2015,
+   "country": "Saudi Arabia",
+   "share": 69.6
+  },
+  {
+   "year": 2015,
+   "country": "Senegal",
+   "share": 21.7
+  },
+  {
+   "year": 2015,
+   "country": "Serbia",
+   "share": 65.3
+  },
+  {
+   "year": 2015,
+   "country": "Seychelles",
+   "share": 54.3
+  },
+  {
+   "year": 2015,
+   "country": "Sierra Leone",
+   "share": 6.3
+  },
+  {
+   "year": 2015,
+   "country": "Singapore",
+   "share": 79
+  },
+  {
+   "year": 2015,
+   "country": "Slovakia",
+   "share": 77.6
+  },
+  {
+   "year": 2015,
+   "country": "Slovenia",
+   "share": 73.1
+  },
+  {
+   "year": 2015,
+   "country": "Solomon Islands",
+   "share": 10
+  },
+  {
+   "year": 2015,
+   "country": "Somalia",
+   "share": 1.8
+  },
+  {
+   "year": 2015,
+   "country": "South Africa",
+   "share": 51.9
+  },
+  {
+   "year": 2015,
+   "country": "South Korea",
+   "share": 89.9
+  },
+  {
+   "year": 2015,
+   "country": "South Sudan",
+   "share": 3
+  },
+  {
+   "year": 2015,
+   "country": "Spain",
+   "share": 78.7
+  },
+  {
+   "year": 2015,
+   "country": "Sri Lanka",
+   "share": 15.3
+  },
+  {
+   "year": 2015,
+   "country": "Sudan",
+   "share": 12
+  },
+  {
+   "year": 2015,
+   "country": "Suriname",
+   "share": 42.8
+  },
+  {
+   "year": 2015,
+   "country": "Sweden",
+   "share": 90.6
+  },
+  {
+   "year": 2015,
+   "country": "Switzerland",
+   "share": 87.5
+  },
+  {
+   "year": 2015,
+   "country": "Syria",
+   "share": 30
+  },
+  {
+   "year": 2015,
+   "country": "Tajikistan",
+   "share": 19
+  },
+  {
+   "year": 2015,
+   "country": "Tanzania",
+   "share": 10
+  },
+  {
+   "year": 2015,
+   "country": "Thailand",
+   "share": 39.3
+  },
+  {
+   "year": 2015,
+   "country": "Togo",
+   "share": 7.1
+  },
+  {
+   "year": 2015,
+   "country": "Tonga",
+   "share": 38.7
+  },
+  {
+   "year": 2015,
+   "country": "Trinidad and Tobago",
+   "share": 65.1
+  },
+  {
+   "year": 2015,
+   "country": "Tunisia",
+   "share": 46.5
+  },
+  {
+   "year": 2015,
+   "country": "Turkey",
+   "share": 53.7
+  },
+  {
+   "year": 2015,
+   "country": "Turkmenistan",
+   "share": 15
+  },
+  {
+   "year": 2015,
+   "country": "Tuvalu",
+   "share": 27.3
+  },
+  {
+   "year": 2015,
+   "country": "Uganda",
+   "share": 5.7
+  },
+  {
+   "year": 2015,
+   "country": "Ukraine",
+   "share": 48.9
+  },
+  {
+   "year": 2015,
+   "country": "United Arab Emirates",
+   "share": 90.5
+  },
+  {
+   "year": 2015,
+   "country": "United Kingdom",
+   "share": 92
+  },
+  {
+   "year": 2015,
+   "country": "United States",
+   "share": 74.6
+  },
+  {
+   "year": 2015,
+   "country": "United States Virgin Islands",
+   "share": 54.8
+  },
+  {
+   "year": 2015,
+   "country": "Uruguay",
+   "share": 64.6
+  },
+  {
+   "year": 2015,
+   "country": "Uzbekistan",
+   "share": 42.8
+  },
+  {
+   "year": 2015,
+   "country": "Vanuatu",
+   "share": 22.4
+  },
+  {
+   "year": 2015,
+   "country": "Venezuela",
+   "share": 58
+  },
+  {
+   "year": 2015,
+   "country": "Vietnam",
+   "share": 45
+  },
+  {
+   "year": 2015,
+   "country": "Yemen",
+   "share": 24.1
+  },
+  {
+   "year": 2015,
+   "country": "Zambia",
+   "share": 8.8
+  },
+  {
+   "year": 2015,
+   "country": "Zimbabwe",
+   "share": 22.7
+  },
+  {
+   "year": 2023,
+   "country": "Afghanistan",
+   "share": 15.9
+  },
+  {
+   "year": 2023,
+   "country": "Albania",
+   "share": 83.1
+  },
+  {
+   "year": 2023,
+   "country": "Algeria",
+   "share": 76.2
+  },
+  {
+   "year": 2023,
+   "country": "Andorra",
+   "share": 94.2
+  },
+  {
+   "year": 2023,
+   "country": "Angola",
+   "share": 37.9
+  },
+  {
+   "year": 2023,
+   "country": "Antigua and Barbuda",
+   "share": 72.1
+  },
+  {
+   "year": 2023,
+   "country": "Argentina",
+   "share": 89.2
+  },
+  {
+   "year": 2023,
+   "country": "Armenia",
+   "share": 80
+  },
+  {
+   "year": 2023,
+   "country": "Australia",
+   "share": 96.1
+  },
+  {
+   "year": 2023,
+   "country": "Austria",
+   "share": 95.3
+  },
+  {
+   "year": 2023,
+   "country": "Azerbaijan",
+   "share": 89
+  },
+  {
+   "year": 2023,
+   "country": "Bahamas",
+   "share": 92.4
+  },
+  {
+   "year": 2023,
+   "country": "Bahrain",
+   "share": 100
+  },
+  {
+   "year": 2023,
+   "country": "Bangladesh",
+   "share": 44.5
+  },
+  {
+   "year": 2023,
+   "country": "Barbados",
+   "share": 69.7
+  },
+  {
+   "year": 2023,
+   "country": "Belarus",
+   "share": 91.5
+  },
+  {
+   "year": 2023,
+   "country": "Belgium",
+   "share": 94.6
+  },
+  {
+   "year": 2023,
+   "country": "Belize",
+   "share": 70.2
+  },
+  {
+   "year": 2023,
+   "country": "Benin",
+   "share": 32.4
+  },
+  {
+   "year": 2023,
+   "country": "Bhutan",
+   "share": 90
+  },
+  {
+   "year": 2023,
+   "country": "Bolivia",
+   "share": 77.3
+  },
+  {
+   "year": 2023,
+   "country": "Bosnia and Herzegovina",
+   "share": 83.4
+  },
+  {
+   "year": 2023,
+   "country": "Brazil",
+   "share": 84.2
+  },
+  {
+   "year": 2023,
+   "country": "Brunei",
+   "share": 99
+  },
+  {
+   "year": 2023,
+   "country": "Bulgaria",
+   "share": 80.4
+  },
+  {
+   "year": 2023,
+   "country": "Burkina Faso",
+   "share": 25.4
+  },
+  {
+   "year": 2023,
+   "country": "Burundi",
+   "share": 7.2
+  },
+  {
+   "year": 2023,
+   "country": "Cambodia",
+   "share": 68.9
+  },
+  {
+   "year": 2023,
+   "country": "Cameroon",
+   "share": 42.2
+  },
+  {
+   "year": 2023,
+   "country": "Canada",
+   "share": 94.1
+  },
+  {
+   "year": 2023,
+   "country": "Cape Verde",
+   "share": 74.6
+  },
+  {
+   "year": 2023,
+   "country": "Central African Republic",
+   "share": 13.8
+  },
+  {
+   "year": 2023,
+   "country": "Chad",
+   "share": 12
+  },
+  {
+   "year": 2023,
+   "country": "Chile",
+   "share": 94.5
+  },
+  {
+   "year": 2023,
+   "country": "China",
+   "share": 90.6
+  },
+  {
+   "year": 2023,
+   "country": "Colombia",
+   "share": 77.3
+  },
+  {
+   "year": 2023,
+   "country": "Comoros",
+   "share": 31.9
+  },
+  {
+   "year": 2023,
+   "country": "Congo",
+   "share": 43.2
+  },
+  {
+   "year": 2023,
+   "country": "Costa Rica",
+   "share": 85.4
+  },
+  {
+   "year": 2023,
+   "country": "Cote d'Ivoire",
+   "share": 40.7
+  },
+  {
+   "year": 2023,
+   "country": "Croatia",
+   "share": 83.2
+  },
+  {
+   "year": 2023,
+   "country": "Cuba",
+   "share": 69.6
+  },
+  {
+   "year": 2023,
+   "country": "Cyprus",
+   "share": 91.2
+  },
+  {
+   "year": 2023,
+   "country": "Czechia",
+   "share": 86
+  },
+  {
+   "year": 2023,
+   "country": "Democratic Republic of Congo",
+   "share": 19
+  },
+  {
+   "year": 2023,
+   "country": "Denmark",
+   "share": 98.8
+  },
+  {
+   "year": 2023,
+   "country": "Djibouti",
+   "share": 64.8
+  },
+  {
+   "year": 2023,
+   "country": "Dominica",
+   "share": 81.3
+  },
+  {
+   "year": 2023,
+   "country": "Dominican Republic",
+   "share": 86.1
+  },
+  {
+   "year": 2023,
+   "country": "Ecuador",
+   "share": 72.7
+  },
+  {
+   "year": 2023,
+   "country": "Egypt",
+   "share": 74
+  },
+  {
+   "year": 2023,
+   "country": "El Salvador",
+   "share": 62.6
+  },
+  {
+   "year": 2023,
+   "country": "Equatorial Guinea",
+   "share": 63.5
+  },
+  {
+   "year": 2023,
+   "country": "Estonia",
+   "share": 93.2
+  },
+  {
+   "year": 2023,
+   "country": "Eswatini",
+   "share": 61.3
+  },
+  {
+   "year": 2023,
+   "country": "Ethiopia",
+   "share": 20.3
+  },
+  {
+   "year": 2023,
+   "country": "Fiji",
+   "share": 74.1
+  },
+  {
+   "year": 2023,
+   "country": "Finland",
+   "share": 93.5
+  },
+  {
+   "year": 2023,
+   "country": "France",
+   "share": 86.8
+  },
+  {
+   "year": 2023,
+   "country": "Gabon",
+   "share": 68.2
+  },
+  {
+   "year": 2023,
+   "country": "Gambia",
+   "share": 48.7
+  },
+  {
+   "year": 2023,
+   "country": "Georgia",
+   "share": 81.9
+  },
+  {
+   "year": 2023,
+   "country": "Germany",
+   "share": 92.5
+  },
+  {
+   "year": 2023,
+   "country": "Ghana",
+   "share": 70.7
+  },
+  {
+   "year": 2023,
+   "country": "Greece",
+   "share": 85
+  },
+  {
+   "year": 2023,
+   "country": "Grenada",
+   "share": 69.4
+  },
+  {
+   "year": 2023,
+   "country": "Guatemala",
+   "share": 56.7
+  },
+  {
+   "year": 2023,
+   "country": "Guinea",
+   "share": 32.3
+  },
+  {
+   "year": 2023,
+   "country": "Guinea-Bissau",
+   "share": 28.7
+  },
+  {
+   "year": 2023,
+   "country": "Guyana",
+   "share": 79.4
+  },
+  {
+   "year": 2023,
+   "country": "Haiti",
+   "share": 48
+  },
+  {
+   "year": 2023,
+   "country": "Honduras",
+   "share": 58.1
+  },
+  {
+   "year": 2023,
+   "country": "Hong Kong",
+   "share": 96
+  },
+  {
+   "year": 2023,
+   "country": "Hungary",
+   "share": 91.5
+  },
+  {
+   "year": 2023,
+   "country": "Iceland",
+   "share": 97.9
+  },
+  {
+   "year": 2023,
+   "country": "India",
+   "share": 60.3
+  },
+  {
+   "year": 2023,
+   "country": "Indonesia",
+   "share": 69.2
+  },
+  {
+   "year": 2023,
+   "country": "Iran",
+   "share": 83.7
+  },
+  {
+   "year": 2023,
+   "country": "Iraq",
+   "share": 81.8
+  },
+  {
+   "year": 2023,
+   "country": "Ireland",
+   "share": 96.9
+  },
+  {
+   "year": 2023,
+   "country": "Israel",
+   "share": 87
+  },
+  {
+   "year": 2023,
+   "country": "Italy",
+   "share": 87
+  },
+  {
+   "year": 2023,
+   "country": "Jamaica",
+   "share": 89.5
+  },
+  {
+   "year": 2023,
+   "country": "Japan",
+   "share": 85
+  },
+  {
+   "year": 2023,
+   "country": "Jordan",
+   "share": 92.5
+  },
+  {
+   "year": 2023,
+   "country": "Kazakhstan",
+   "share": 92.9
+  },
+  {
+   "year": 2023,
+   "country": "Kenya",
+   "share": 32.1
+  },
+  {
+   "year": 2023,
+   "country": "Kiribati",
+   "share": 88
+  },
+  {
+   "year": 2023,
+   "country": "Kuwait",
+   "share": 99.7
+  },
+  {
+   "year": 2023,
+   "country": "Kyrgyzstan",
+   "share": 91
+  },
+  {
+   "year": 2023,
+   "country": "Laos",
+   "share": 64.4
+  },
+  {
+   "year": 2023,
+   "country": "Latvia",
+   "share": 92.2
+  },
+  {
+   "year": 2023,
+   "country": "Lebanon",
+   "share": 81.7
+  },
+  {
+   "year": 2023,
+   "country": "Lesotho",
+   "share": 49
+  },
+  {
+   "year": 2023,
+   "country": "Liberia",
+   "share": 31.2
+  },
+  {
+   "year": 2023,
+   "country": "Libya",
+   "share": 82.1
+  },
+  {
+   "year": 2023,
+   "country": "Liechtenstein",
+   "share": 98.1
+  },
+  {
+   "year": 2023,
+   "country": "Lithuania",
+   "share": 88.5
+  },
+  {
+   "year": 2023,
+   "country": "Luxembourg",
+   "share": 99.3
+  },
+  {
+   "year": 2023,
+   "country": "Macao",
+   "share": 89.8
+  },
+  {
+   "year": 2023,
+   "country": "Madagascar",
+   "share": 18.2
+  },
+  {
+   "year": 2023,
+   "country": "Malawi",
+   "share": 18
+  },
+  {
+   "year": 2023,
+   "country": "Malaysia",
+   "share": 97.7
+  },
+  {
+   "year": 2023,
+   "country": "Maldives",
+   "share": 84.6
+  },
+  {
+   "year": 2023,
+   "country": "Mali",
+   "share": 36
+  },
+  {
+   "year": 2023,
+   "country": "Malta",
+   "share": 92.1
+  },
+  {
+   "year": 2023,
+   "country": "Marshall Islands",
+   "share": 64.1
+  },
+  {
+   "year": 2023,
+   "country": "Mauritania",
+   "share": 45
+  },
+  {
+   "year": 2023,
+   "country": "Mauritius",
+   "share": 79.5
+  },
+  {
+   "year": 2023,
+   "country": "Mexico",
+   "share": 81.2
+  },
+  {
+   "year": 2023,
+   "country": "Micronesia (country)",
+   "share": 39.4
+  },
+  {
+   "year": 2023,
+   "country": "Moldova",
+   "share": 76.5
+  },
+  {
+   "year": 2023,
+   "country": "Monaco",
+   "share": 98.9
+  },
+  {
+   "year": 2023,
+   "country": "Mongolia",
+   "share": 83.7
+  },
+  {
+   "year": 2023,
+   "country": "Montenegro",
+   "share": 88.6
+  },
+  {
+   "year": 2023,
+   "country": "Morocco",
+   "share": 91
+  },
+  {
+   "year": 2023,
+   "country": "Mozambique",
+   "share": 19.9
+  },
+  {
+   "year": 2023,
+   "country": "Namibia",
+   "share": 63.7
+  },
+  {
+   "year": 2023,
+   "country": "Nauru",
+   "share": 83
+  },
+  {
+   "year": 2023,
+   "country": "Nepal",
+   "share": 45.8
+  },
+  {
+   "year": 2023,
+   "country": "Netherlands",
+   "share": 97
+  },
+  {
+   "year": 2023,
+   "country": "New Zealand",
+   "share": 93.3
+  },
+  {
+   "year": 2023,
+   "country": "Nicaragua",
+   "share": 60.3
+  },
+  {
+   "year": 2023,
+   "country": "Niger",
+   "share": 13
+  },
+  {
+   "year": 2023,
+   "country": "Nigeria",
+   "share": 40.1
+  },
+  {
+   "year": 2023,
+   "country": "North Macedonia",
+   "share": 88.5
+  },
+  {
+   "year": 2023,
+   "country": "Norway",
+   "share": 99
+  },
+  {
+   "year": 2023,
+   "country": "Oman",
+   "share": 95.3
+  },
+  {
+   "year": 2023,
+   "country": "Palau",
+   "share": 82.9
+  },
+  {
+   "year": 2023,
+   "country": "Palestine",
+   "share": 86.6
+  },
+  {
+   "year": 2023,
+   "country": "Panama",
+   "share": 68.5
+  },
+  {
+   "year": 2023,
+   "country": "Papua New Guinea",
+   "share": 18.6
+  },
+  {
+   "year": 2023,
+   "country": "Paraguay",
+   "share": 78.1
+  },
+  {
+   "year": 2023,
+   "country": "Peru",
+   "share": 79.5
+  },
+  {
+   "year": 2023,
+   "country": "Philippines",
+   "share": 77.9
+  },
+  {
+   "year": 2023,
+   "country": "Poland",
+   "share": 86.4
+  },
+  {
+   "year": 2023,
+   "country": "Portugal",
+   "share": 85.8
+  },
+  {
+   "year": 2023,
+   "country": "Qatar",
+   "share": 98.2
+  },
+  {
+   "year": 2023,
+   "country": "Romania",
+   "share": 89.2
+  },
+  {
+   "year": 2023,
+   "country": "Russia",
+   "share": 92.2
+  },
+  {
+   "year": 2023,
+   "country": "Rwanda",
+   "share": 28.8
+  },
+  {
+   "year": 2023,
+   "country": "Saint Kitts and Nevis",
+   "share": 76.6
+  },
+  {
+   "year": 2023,
+   "country": "Saint Lucia",
+   "share": 67.4
+  },
+  {
+   "year": 2023,
+   "country": "Saint Vincent and the Grenadines",
+   "share": 75.5
+  },
+  {
+   "year": 2023,
+   "country": "San Marino",
+   "share": 97.3
+  },
+  {
+   "year": 2023,
+   "country": "Sao Tome and Principe",
+   "share": 58.7
+  },
+  {
+   "year": 2023,
+   "country": "Saudi Arabia",
+   "share": 100
+  },
+  {
+   "year": 2023,
+   "country": "Senegal",
+   "share": 59.2
+  },
+  {
+   "year": 2023,
+   "country": "Serbia",
+   "share": 85.4
+  },
+  {
+   "year": 2023,
+   "country": "Seychelles",
+   "share": 86
+  },
+  {
+   "year": 2023,
+   "country": "Sierra Leone",
+   "share": 23.7
+  },
+  {
+   "year": 2023,
+   "country": "Singapore",
+   "share": 94.3
+  },
+  {
+   "year": 2023,
+   "country": "Slovakia",
+   "share": 87.2
+  },
+  {
+   "year": 2023,
+   "country": "Slovenia",
+   "share": 90.4
+  },
+  {
+   "year": 2023,
+   "country": "Solomon Islands",
+   "share": 28.7
+  },
+  {
+   "year": 2023,
+   "country": "Somalia",
+   "share": 26.1
+  },
+  {
+   "year": 2023,
+   "country": "South Africa",
+   "share": 78.3
+  },
+  {
+   "year": 2023,
+   "country": "South Korea",
+   "share": 97.4
+  },
+  {
+   "year": 2023,
+   "country": "Spain",
+   "share": 95.4
+  },
+  {
+   "year": 2023,
+   "country": "Sri Lanka",
+   "share": 51.2
+  },
+  {
+   "year": 2023,
+   "country": "Suriname",
+   "share": 87.4
+  },
+  {
+   "year": 2023,
+   "country": "Sweden",
+   "share": 95.7
+  },
+  {
+   "year": 2023,
+   "country": "Switzerland",
+   "share": 97.3
+  },
+  {
+   "year": 2023,
+   "country": "Tajikistan",
+   "share": 54.4
+  },
+  {
+   "year": 2023,
+   "country": "Tanzania",
+   "share": 28.4
+  },
+  {
+   "year": 2023,
+   "country": "Thailand",
+   "share": 89.5
+  },
+  {
+   "year": 2023,
+   "country": "Togo",
+   "share": 37.6
+  },
+  {
+   "year": 2023,
+   "country": "Tonga",
+   "share": 64.1
+  },
+  {
+   "year": 2023,
+   "country": "Trinidad and Tobago",
+   "share": 82
+  },
+  {
+   "year": 2023,
+   "country": "Turkey",
+   "share": 86
+  },
+  {
+   "year": 2023,
+   "country": "Uganda",
+   "share": 9.3
+  },
+  {
+   "year": 2023,
+   "country": "Ukraine",
+   "share": 81.6
+  },
+  {
+   "year": 2023,
+   "country": "United Arab Emirates",
+   "share": 100
+  },
+  {
+   "year": 2023,
+   "country": "United Kingdom",
+   "share": 95.4
+  },
+  {
+   "year": 2023,
+   "country": "United States",
+   "share": 93.5
+  },
+  {
+   "year": 2023,
+   "country": "Uruguay",
+   "share": 90.9
+  },
+  {
+   "year": 2023,
+   "country": "Uzbekistan",
+   "share": 89
+  },
+  {
+   "year": 2023,
+   "country": "Venezuela",
+   "share": 76.3
+  },
+  {
+   "year": 2023,
+   "country": "Vietnam",
+   "share": 78.1
+  },
+  {
+   "year": 2023,
+   "country": "Zambia",
+   "share": 16.5
+  },
+  {
+   "year": 2023,
+   "country": "Zimbabwe",
+   "share": 38.7
+  }
+ ]
+}

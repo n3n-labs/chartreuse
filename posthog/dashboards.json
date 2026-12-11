@@ -1,0 +1,2217 @@
+{
+ "$comment": "Chartreuse PostHog dashboards as code. Create them with scripts/posthog-dashboards.mjs (docs/metrics.md). Each insight is a PostHog query (InsightVizNode).",
+ "version": 1,
+ "dashboards": [
+  {
+   "name": "Overview",
+   "description": "North star and the headline numbers, weekly. Own use (CHARTREUSE_VIA=n3n) excluded.",
+   "insights": [
+    {
+     "name": "North star: charts made per week",
+     "description": "chart.installed + render.completed + successful get_code, by people and agents (own use excluded).",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "chart.installed",
+         "name": "chart.installed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        },
+        {
+         "kind": "EventsNode",
+         "event": "render.completed",
+         "name": "render.completed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        },
+        {
+         "kind": "EventsNode",
+         "event": "mcp.tool_called",
+         "name": "mcp.tool_called",
+         "math": "total",
+         "properties": [
+          {
+           "key": "tool",
+           "value": [
+            "get_code"
+           ],
+           "operator": "exact",
+           "type": "event"
+          },
+          {
+           "key": "success",
+           "value": [
+            "true"
+           ],
+           "operator": "exact",
+           "type": "event"
+          },
+          {
+           "key": "pro_without_access",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          },
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph",
+        "formula": "A + B + C"
+       }
+      }
+     }
+    },
+    {
+     "name": "Charts made this week",
+     "description": "The north star as one number.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "chart.installed",
+         "name": "chart.installed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        },
+        {
+         "kind": "EventsNode",
+         "event": "render.completed",
+         "name": "render.completed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        },
+        {
+         "kind": "EventsNode",
+         "event": "mcp.tool_called",
+         "name": "mcp.tool_called",
+         "math": "total",
+         "properties": [
+          {
+           "key": "tool",
+           "value": [
+            "get_code"
+           ],
+           "operator": "exact",
+           "type": "event"
+          },
+          {
+           "key": "success",
+           "value": [
+            "true"
+           ],
+           "operator": "exact",
+           "type": "event"
+          },
+          {
+           "key": "pro_without_access",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          },
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-7d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "BoldNumber",
+        "formula": "A + B + C"
+       }
+      }
+     }
+    },
+    {
+     "name": "Unique visitors per week",
+     "description": "Cookieless: unique daily visitor hashes, summed by week.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "$pageview",
+         "name": "$pageview",
+         "math": "dau"
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "Installs and renders",
+     "description": "Charts installed by the CLI and videos/images rendered.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "chart.installed",
+         "name": "chart.installed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        },
+        {
+         "kind": "EventsNode",
+         "event": "render.completed",
+         "name": "render.completed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "GitHub stars",
+     "description": "From the daily sync.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "snapshot.daily",
+         "name": "snapshot.daily",
+         "math": "max",
+         "properties": [
+          {
+           "key": "source",
+           "value": [
+            "github"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ],
+         "math_property": "stars"
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "npm downloads per week",
+     "description": "From the daily sync.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "snapshot.daily",
+         "name": "snapshot.daily",
+         "math": "sum",
+         "properties": [
+          {
+           "key": "source",
+           "value": [
+            "npm"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ],
+         "math_property": "downloads_day"
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Acquisition",
+   "description": "Where visitors come from: referrers, AI assistants, campaigns, GitHub and npm.",
+   "insights": [
+    {
+     "name": "Visitors by referrer kind",
+     "description": "ai_assistant, search, social, github, npm, watermark, campaign, direct, other.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "$pageview",
+         "name": "$pageview",
+         "math": "dau"
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "referrer_kind",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "Visitors from AI assistants",
+     "description": "chatgpt, claude, perplexity, gemini, copilot... (referrer or utm_source).",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "$pageview",
+         "name": "$pageview",
+         "math": "dau",
+         "properties": [
+          {
+           "key": "referrer_kind",
+           "value": [
+            "ai_assistant"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "ai_assistant",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "Top referring domains",
+     "description": "Last 30 days.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "$pageview",
+         "name": "$pageview",
+         "math": "dau"
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "referrer_domain",
+        "breakdown_type": "event",
+        "breakdown_limit": 25
+       },
+       "trendsFilter": {
+        "display": "ActionsTable"
+       }
+      }
+     }
+    },
+    {
+     "name": "Campaigns (utm_source)",
+     "description": "Last 30 days.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "$pageview",
+         "name": "$pageview",
+         "math": "dau"
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "utm_source",
+        "breakdown_type": "event",
+        "breakdown_limit": 25
+       },
+       "trendsFilter": {
+        "display": "ActionsTable"
+       }
+      }
+     }
+    },
+    {
+     "name": "Landing pages",
+     "description": "First page of each visit.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "$pageview",
+         "name": "$pageview",
+         "math": "dau"
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "landing_path",
+        "breakdown_type": "event",
+        "breakdown_limit": 25
+       },
+       "trendsFilter": {
+        "display": "ActionsTable"
+       }
+      }
+     }
+    },
+    {
+     "name": "Watermark visits (/m)",
+     "description": "Viewers of a free render who typed the short link.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "$pageview",
+         "name": "$pageview",
+         "math": "dau",
+         "properties": [
+          {
+           "key": "utm_source",
+           "value": [
+            "watermark"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "GitHub repo views per day",
+     "description": "Traffic API, from the daily sync (needs METRICS_GH_TOKEN).",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "snapshot.daily",
+         "name": "snapshot.daily",
+         "math": "sum",
+         "properties": [
+          {
+           "key": "source",
+           "value": [
+            "github"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ],
+         "math_property": "views_day"
+        },
+        {
+         "kind": "EventsNode",
+         "event": "snapshot.daily",
+         "name": "snapshot.daily",
+         "math": "sum",
+         "properties": [
+          {
+           "key": "source",
+           "value": [
+            "github"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ],
+         "math_property": "view_uniques_day"
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "GitHub referrers (14 days)",
+     "description": "Traffic API top referrers, latest sync.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "snapshot.daily",
+         "name": "snapshot.daily",
+         "math": "max",
+         "properties": [
+          {
+           "key": "source",
+           "value": [
+            "github_referrer"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ],
+         "math_property": "uniques_14d"
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-3d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "referrer",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsTable"
+       }
+      }
+     }
+    },
+    {
+     "name": "npm downloads per day",
+     "description": "From the daily sync.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "snapshot.daily",
+         "name": "snapshot.daily",
+         "math": "sum",
+         "properties": [
+          {
+           "key": "source",
+           "value": [
+            "npm"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ],
+         "math_property": "downloads_day"
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "GitHub stars and forks",
+     "description": "From the daily sync.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "snapshot.daily",
+         "name": "snapshot.daily",
+         "math": "max",
+         "properties": [
+          {
+           "key": "source",
+           "value": [
+            "github"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ],
+         "math_property": "stars"
+        },
+        {
+         "kind": "EventsNode",
+         "event": "snapshot.daily",
+         "name": "snapshot.daily",
+         "math": "max",
+         "properties": [
+          {
+           "key": "source",
+           "value": [
+            "github"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ],
+         "math_property": "forks"
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Activation funnel",
+   "description": "From first visit to a chart in someone's project.",
+   "insights": [
+    {
+     "name": "Visit to code copied",
+     "description": "Same visit (cookieless hashes reset daily, so the window is one day).",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "FunnelsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "$pageview",
+         "name": "$pageview",
+         "math": "total"
+        },
+        {
+         "kind": "EventsNode",
+         "event": "search.performed",
+         "name": "search.performed",
+         "math": "total"
+        },
+        {
+         "kind": "EventsNode",
+         "event": "chart.viewed",
+         "name": "chart.viewed",
+         "math": "total"
+        },
+        {
+         "kind": "EventsNode",
+         "event": "code.copied",
+         "name": "code.copied",
+         "math": "total"
+        }
+       ],
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "funnelsFilter": {
+        "funnelWindowInterval": 1,
+        "funnelWindowIntervalUnit": "day",
+        "funnelVizType": "steps"
+       }
+      }
+     }
+    },
+    {
+     "name": "Searches and results",
+     "description": "Searches per day, with how many found nothing.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "search.performed",
+         "name": "search.performed",
+         "math": "total"
+        },
+        {
+         "kind": "EventsNode",
+         "event": "search.performed",
+         "name": "search.performed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "zero_result",
+           "value": [
+            "true"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "Searches by matched data type",
+     "description": "The data type of the top result.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "search.performed",
+         "name": "search.performed",
+         "math": "total"
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "matched_family",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsPie"
+       }
+      }
+     }
+    },
+    {
+     "name": "Chart engagement",
+     "description": "Views, plays and interactions.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "chart.viewed",
+         "name": "chart.viewed",
+         "math": "total"
+        },
+        {
+         "kind": "EventsNode",
+         "event": "chart.played",
+         "name": "chart.played",
+         "math": "total"
+        },
+        {
+         "kind": "EventsNode",
+         "event": "chart.interacted",
+         "name": "chart.interacted",
+         "math": "total"
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "Interactions by kind",
+     "description": "select_mark, scrub, read_aloud, replay, details_opened.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "chart.interacted",
+         "name": "chart.interacted",
+         "math": "total"
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "action",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsBarValue"
+       }
+      }
+     }
+    },
+    {
+     "name": "First CLI run per machine",
+     "description": "Machines running Chartreuse for the first time.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "cli.command_run",
+         "name": "cli.command_run",
+         "math": "total",
+         "properties": [
+          {
+           "key": "is_first_run",
+           "value": [
+            "true"
+           ],
+           "operator": "exact",
+           "type": "event"
+          },
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "First install or render per machine",
+     "description": "New machines that made a chart.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "chart.installed",
+         "name": "chart.installed",
+         "math": "first_time_for_user",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        },
+        {
+         "kind": "EventsNode",
+         "event": "render.completed",
+         "name": "render.completed",
+         "math": "first_time_for_user",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Usage",
+   "description": "What people make: charts, formats, themes, commands.",
+   "insights": [
+    {
+     "name": "Top charts installed",
+     "description": "",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "chart.installed",
+         "name": "chart.installed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "chart_id",
+        "breakdown_type": "event",
+        "breakdown_limit": 30
+       },
+       "trendsFilter": {
+        "display": "ActionsTable"
+       }
+      }
+     }
+    },
+    {
+     "name": "Top charts rendered",
+     "description": "",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "render.completed",
+         "name": "render.completed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "chart_id",
+        "breakdown_type": "event",
+        "breakdown_limit": 30
+       },
+       "trendsFilter": {
+        "display": "ActionsTable"
+       }
+      }
+     }
+    },
+    {
+     "name": "Render formats and sizes",
+     "description": "",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "render.completed",
+         "name": "render.completed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "size",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsPie"
+       }
+      }
+     }
+    },
+    {
+     "name": "Themes used in renders",
+     "description": "",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "render.completed",
+         "name": "render.completed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "theme",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsPie"
+       }
+      }
+     }
+    },
+    {
+     "name": "Themes built",
+     "description": "Presets and brand themes from the CLI.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "theme.built",
+         "name": "theme.built",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "theme_kind",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "Site look changes",
+     "description": "theme.changed on the site, by theme.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "theme.changed",
+         "name": "theme.changed",
+         "math": "total"
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "theme",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsBarValue"
+       }
+      }
+     }
+    },
+    {
+     "name": "CLI commands",
+     "description": "",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "cli.command_run",
+         "name": "cli.command_run",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "command",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "MCP tools",
+     "description": "",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "mcp.tool_called",
+         "name": "mcp.tool_called",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "tool",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "Own use (n3n)",
+     "description": "Neha's own posts and videos: CHARTREUSE_VIA=n3n.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "cli.command_run",
+         "name": "cli.command_run",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ]
+        },
+        {
+         "kind": "EventsNode",
+         "event": "render.completed",
+         "name": "render.completed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Agents share",
+   "description": "How much of Chartreuse is used by agents (MCP, skill, Claude Code, Codex...).",
+   "insights": [
+    {
+     "name": "Charts made: agents vs people",
+     "description": "chart.installed + render.completed by invoked_by_agent.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "chart.installed",
+         "name": "chart.installed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        },
+        {
+         "kind": "EventsNode",
+         "event": "render.completed",
+         "name": "render.completed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "invoked_by_agent",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "CLI runs by via",
+     "description": "direct, skill, mcp, n3n or another tag.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "cli.command_run",
+         "name": "cli.command_run",
+         "math": "total"
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "via",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "CLI runs by detected agent",
+     "description": "From the agent's environment (CLAUDECODE, Codex, Gemini CLI, Cursor).",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "cli.command_run",
+         "name": "cli.command_run",
+         "math": "total",
+         "properties": [
+          {
+           "key": "invoked_by_agent",
+           "value": [
+            "true"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "agent",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "MCP clients",
+     "description": "Client name the MCP host reports.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "mcp.tool_called",
+         "name": "mcp.tool_called",
+         "math": "total"
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "mcp_client",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsTable"
+       }
+      }
+     }
+    },
+    {
+     "name": "Machines using MCP per week",
+     "description": "",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "mcp.tool_called",
+         "name": "mcp.tool_called",
+         "math": "dau"
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Retention",
+   "description": "Machines that come back. Site visitors can't be followed across days in cookieless mode.",
+   "insights": [
+    {
+     "name": "CLI machines returning weekly",
+     "description": "First cli.command_run, then any later week.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "RetentionQuery",
+       "dateRange": {
+        "date_from": "-56d"
+       },
+       "filterTestAccounts": false,
+       "retentionFilter": {
+        "targetEntity": {
+         "id": "cli.command_run",
+         "name": "cli.command_run",
+         "type": "events"
+        },
+        "returningEntity": {
+         "id": "cli.command_run",
+         "name": "cli.command_run",
+         "type": "events"
+        },
+        "period": "Week",
+        "totalIntervals": 8,
+        "retentionType": "retention_first_time"
+       }
+      }
+     }
+    },
+    {
+     "name": "MCP machines returning weekly",
+     "description": "",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "RetentionQuery",
+       "dateRange": {
+        "date_from": "-56d"
+       },
+       "filterTestAccounts": false,
+       "retentionFilter": {
+        "targetEntity": {
+         "id": "mcp.tool_called",
+         "name": "mcp.tool_called",
+         "type": "events"
+        },
+        "returningEntity": {
+         "id": "mcp.tool_called",
+         "name": "mcp.tool_called",
+         "type": "events"
+        },
+        "period": "Week",
+        "totalIntervals": 8,
+        "retentionType": "retention_first_time"
+       }
+      }
+     }
+    },
+    {
+     "name": "Weekly active machines",
+     "description": "CLI + MCP, unique machine ids per week.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "cli.command_run",
+         "name": "cli.command_run",
+         "math": "dau",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        },
+        {
+         "kind": "EventsNode",
+         "event": "mcp.tool_called",
+         "name": "mcp.tool_called",
+         "math": "dau",
+         "properties": [
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "Returning vs new machines",
+     "description": "Runs on machines past their first run.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "cli.command_run",
+         "name": "cli.command_run",
+         "math": "dau",
+         "properties": [
+          {
+           "key": "is_first_run",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          },
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        },
+        {
+         "kind": "EventsNode",
+         "event": "cli.command_run",
+         "name": "cli.command_run",
+         "math": "dau",
+         "properties": [
+          {
+           "key": "is_first_run",
+           "value": [
+            "true"
+           ],
+           "operator": "exact",
+           "type": "event"
+          },
+          {
+           "key": "own_use",
+           "value": [
+            "true"
+           ],
+           "operator": "is_not",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Health",
+   "description": "Failures and speed.",
+   "insights": [
+    {
+     "name": "Render failure rate",
+     "description": "render.failed / (completed + failed).",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "render.failed",
+         "name": "render.failed",
+         "math": "total"
+        },
+        {
+         "kind": "EventsNode",
+         "event": "render.completed",
+         "name": "render.completed",
+         "math": "total"
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph",
+        "formula": "A / (A + B)"
+       }
+      }
+     }
+    },
+    {
+     "name": "Render failures by class",
+     "description": "",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "render.failed",
+         "name": "render.failed",
+         "math": "total"
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "error_class",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsTable"
+       }
+      }
+     }
+    },
+    {
+     "name": "CLI errors by command and class",
+     "description": "",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "cli.command_run",
+         "name": "cli.command_run",
+         "math": "total",
+         "properties": [
+          {
+           "key": "success",
+           "value": [
+            "false"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "error_class",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "MCP tool errors",
+     "description": "",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "mcp.tool_called",
+         "name": "mcp.tool_called",
+         "math": "total",
+         "properties": [
+          {
+           "key": "success",
+           "value": [
+            "false"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "tool",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "Site JS errors",
+     "description": "PostHog exception autocapture.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "$exception",
+         "name": "$exception",
+         "math": "total"
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "Web vitals (p90)",
+     "description": "LCP and INP in ms.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "$web_vitals",
+         "name": "$web_vitals",
+         "math": "p90",
+         "math_property": "$web_vitals_LCP_value"
+        },
+        {
+         "kind": "EventsNode",
+         "event": "$web_vitals",
+         "name": "$web_vitals",
+         "math": "p90",
+         "math_property": "$web_vitals_INP_value"
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "Render duration (median ms)",
+     "description": "",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "render.completed",
+         "name": "render.completed",
+         "math": "median",
+         "math_property": "duration_ms"
+        }
+       ],
+       "interval": "day",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    },
+    {
+     "name": "Charts that failed to load",
+     "description": "chart.not_found: a link to a chart id that doesn't exist.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "chart.not_found",
+         "name": "chart.not_found",
+         "math": "total"
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "chart_id",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsTable"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Content gaps",
+   "description": "What people look for and don't find.",
+   "insights": [
+    {
+     "name": "Zero-result searches",
+     "description": "The queries, last 30 days.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "search.performed",
+         "name": "search.performed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "zero_result",
+           "value": [
+            "true"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "query",
+        "breakdown_type": "event",
+        "breakdown_limit": 50
+       },
+       "trendsFilter": {
+        "display": "ActionsTable"
+       }
+      }
+     }
+    },
+    {
+     "name": "Zero-result share",
+     "description": "Share of searches that found nothing.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "search.performed",
+         "name": "search.performed",
+         "math": "total",
+         "properties": [
+          {
+           "key": "zero_result",
+           "value": [
+            "true"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ]
+        },
+        {
+         "kind": "EventsNode",
+         "event": "search.performed",
+         "name": "search.performed",
+         "math": "total"
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-90d"
+       },
+       "filterTestAccounts": false,
+       "trendsFilter": {
+        "display": "ActionsLineGraph",
+        "formula": "A / B"
+       }
+      }
+     }
+    },
+    {
+     "name": "Top searches",
+     "description": "",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "search.performed",
+         "name": "search.performed",
+         "math": "total"
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "query",
+        "breakdown_type": "event",
+        "breakdown_limit": 50
+       },
+       "trendsFilter": {
+        "display": "ActionsTable"
+       }
+      }
+     }
+    },
+    {
+     "name": "Unknown chart ids asked by agents",
+     "description": "mcp.tool_called with error_class unknown_chart.",
+     "query": {
+      "kind": "InsightVizNode",
+      "source": {
+       "kind": "TrendsQuery",
+       "series": [
+        {
+         "kind": "EventsNode",
+         "event": "mcp.tool_called",
+         "name": "mcp.tool_called",
+         "math": "total",
+         "properties": [
+          {
+           "key": "error_class",
+           "value": [
+            "unknown_chart"
+           ],
+           "operator": "exact",
+           "type": "event"
+          }
+         ]
+        }
+       ],
+       "interval": "week",
+       "dateRange": {
+        "date_from": "-30d"
+       },
+       "filterTestAccounts": false,
+       "breakdownFilter": {
+        "breakdown": "tool",
+        "breakdown_type": "event",
+        "breakdown_limit": 15
+       },
+       "trendsFilter": {
+        "display": "ActionsLineGraph"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

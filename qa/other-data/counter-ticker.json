@@ -1,0 +1,27 @@
+{
+ "year": 2023,
+ "births": 727288,
+ "deaths": 1575936,
+ "history": [
+  {
+   "year": 1990,
+   "births": 1221585,
+   "deaths": 820305
+  },
+  {
+   "year": 2000,
+   "births": 1190547,
+   "deaths": 961653
+  },
+  {
+   "year": 2010,
+   "births": 1071304,
+   "deaths": 1197014
+  },
+  {
+   "year": 2020,
+   "births": 840835,
+   "deaths": 1372755
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+[
+ { "film": "Oppenheimer", "code": "OPP", "wins": 7, "losses": 6, "total": 13 },
+ { "film": "Poor Things", "code": "POO", "wins": 4, "losses": 7, "total": 11 },
+ { "film": "Killers of the Flower Moon", "code": "KFM", "wins": 0, "losses": 10, "total": 10 },
+ { "film": "Barbie", "code": "BAR", "wins": 1, "losses": 7, "total": 8 },
+ { "film": "Maestro", "code": "MAE", "wins": 0, "losses": 7, "total": 7 },
+ { "film": "The Zone of Interest", "code": "ZOI", "wins": 2, "losses": 3, "total": 5 },
+ { "film": "American Fiction", "code": "AMF", "wins": 1, "losses": 4, "total": 5 },
+ { "film": "Anatomy of a Fall", "code": "AOF", "wins": 1, "losses": 4, "total": 5 },
+ { "film": "The Holdovers", "code": "HOL", "wins": 1, "losses": 4, "total": 5 }
+]

@@ -1,0 +1,18 @@
+# Smithery config for a local (stdio) server started from the npm package. Not submitted; see docs/listings.md.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      chartreuseUrl:
+        type: string
+        description: The Chartreuse site the catalogue is read from (leave empty for the public site).
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "chartreuse", "mcp"],
+      env: {
+        ...(config.chartreuseUrl ? { CHARTREUSE_URL: config.chartreuseUrl } : {})
+      }
+    })
+  exampleConfig: {}

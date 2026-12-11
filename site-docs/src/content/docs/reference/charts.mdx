@@ -1,0 +1,55 @@
+---
+title: Chart catalogue
+description: All Chartreuse charts by data type, each with its summary, phone fit and video formats, linking to its live page.
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import catalog from "../../../../../public/catalog.json";
+
+import Family from "../../../components/Family.astro";
+
+Every chart is live with real public data at its page. Agents can read the same list as [`/catalog.json`](https://chartreuse.dev/catalog.json) or [`/llms-full.txt`](https://chartreuse.dev/llms-full.txt).
+
+<p>{catalog.count} charts in {Object.keys(catalog.families).length} data types.</p>
+
+## Values per item
+
+<Family id="compare" />
+
+## Shares of a total
+
+<Family id="parts" />
+
+## Values over time
+
+<Family id="time" />
+
+## Several measures per item
+
+<Family id="relationships" />
+
+## Many values of one measure
+
+<Family id="spread" />
+
+## Movement between stages
+
+<Family id="flow" />
+
+## Groups within groups
+
+<Family id="hierarchy" />
+
+## Values by place
+
+<Family id="maps" />
+
+## One very big or small number
+
+<Family id="scale" />
+
+## Words and text
+
+<Family id="text" />
+

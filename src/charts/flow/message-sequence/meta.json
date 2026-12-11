@@ -1,0 +1,32 @@
+{
+  "id": "message-sequence",
+  "name": "Message sequence",
+  "family": "flow",
+  "tier": "free",
+  "summary": "Use a message sequence (a sequence diagram) to show who sent what to whom, in order: one lifeline per agent, service or person, one arrow per message, so hand-offs and back-and-forth loops read top to bottom. Takes any { messages: [{ from, to, at?, stage?, tokens? }] }, the same data as the message network.",
+  "title": "41 of the 53 messages that built an app went back and forth in two loops",
+  "subtitle": "Messages between ChatDev's AI agents while they built a music player app, 24 August 2023, in the order they were sent",
+  "howToRead": "Each column is an agent and each arrow one message from sender to receiver, in order down the page; dashed arrows are instructions, thicker arrows longer replies, and brackets mark runs back and forth between the same two agents.",
+  "useWhen": ["you have a log of messages, calls or hand-offs with a sender and a receiver", "the order matters: who handed off to whom, where it looped, where it waited", "2 to 10 agents or services and up to about 150 messages"],
+  "avoidWhen": ["only the totals between agents matter (use a message network or a chord)", "the spans' lengths matter more than who talks to whom (use a trace waterfall)", "more than ten agents (the quietest share one lane)", "thousands of messages (aggregate them)"],
+  "fields": [
+    { "name": "stages", "type": "category", "description": "the stages of the run, in ink order (optional: else stages come in order of first use; past six share one ink)", "optional": true },
+    { "name": "agents[].name", "type": "category", "description": "an agent, in lane order from left to right (optional: else agents come in order of first message)", "optional": true },
+    { "name": "messages[].from", "type": "category", "description": "the agent that sent the message" },
+    { "name": "messages[].to", "type": "category", "description": "the agent it was sent to" },
+    { "name": "messages[].at", "type": "date", "description": "when it was sent (optional: else the rows' order); an ISO date-time or seconds from the start", "optional": true },
+    { "name": "messages[].stage", "type": "category", "description": "the stage it belongs to: its colour and its band (optional)", "optional": true },
+    { "name": "messages[].step", "type": "text", "description": "the finer phase inside the stage, shown on hover (optional)", "optional": true },
+    { "name": "messages[].tokens", "type": "number", "description": "length of the model's reply, null for a templated instruction (a dashed arrow): the arrow's weight (optional)", "unit": "tokens", "format": "count", "sign": "non-negative", "optional": true },
+    { "name": "run", "type": "text", "description": "the run's name", "optional": true }
+  ],
+  "hints": {},
+  "interactions": ["hover or tap a message for who sent it, when and how long it was; the other messages between the same two agents stay lit", "Play steps through the stages"],
+  "motion": "The run replays once: each message flies from its sender's lifeline to its receiver's in the order it was sent, and each loop's bracket appears when its last message lands. Reduced motion shows the finished diagram.",
+  "sound": "A soft entrance and a soft close, then quiet while the messages play; a pop on hover; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "two loops", "in": "title"}],
+  "tags": ["sequence diagram", "swimlanes", "lifelines", "messages", "hand-offs", "multi-agent", "AI agents", "agent trace", "orchestrator", "LLM", "protocol", "conversation", "animated", "replay"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-10", "ratios": [], "bestRatio": "9:16",
+  "source": { "title": "ChatDev run log: a music player app (WareHouse)", "publisher": "OpenBMB (Tsinghua University NLP group), ChatDev", "url": "https://github.com/OpenBMB/ChatDev/tree/chatdev1.0/WareHouse/musicplayer_THUNLP_20230824113404", "license": "Apache License 2.0", "retrieved": "2026-12-10" },
+  "note": "One run of ChatDev 1.0 with GPT-3.5, as its authors published it; the same data as the message network, and the same run the trace waterfall draws. A message is one instruction or one model reply; ChatDev logs a closing reply under both agents' names, so each is counted once. A loop is a run of at least six messages in a row between the same two agents."
+}

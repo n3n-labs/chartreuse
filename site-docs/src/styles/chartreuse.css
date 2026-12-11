@@ -1,0 +1,92 @@
+/* Starlight dressed as chartreuse.dev: every colour, font and radius comes from the site's own tokens (src/theme.css),
+   so a change to the site's theme changes the docs too. */
+:root, :root[data-theme="light"] {
+  --sl-font: var(--ui-font); --sl-font-mono: var(--ui-mono);
+  --sl-color-bg: var(--paper); --sl-color-bg-nav: color-mix(in oklab, var(--paper) 86%, transparent); --sl-color-bg-sidebar: var(--paper);
+  --sl-color-bg-inline-code: var(--hl); --sl-color-bg-accent: var(--brand);
+  --sl-color-text: var(--fg-2); --sl-color-text-accent: var(--brand-text); --sl-color-text-invert: var(--brand-ink);
+  --sl-color-white: var(--fg); --sl-color-gray-1: var(--fg); --sl-color-gray-2: var(--fg-2); --sl-color-gray-3: var(--muted);
+  --sl-color-gray-4: var(--rest); --sl-color-gray-5: var(--line); --sl-color-gray-6: var(--surface); --sl-color-gray-7: var(--raise);
+  --sl-color-black: var(--paper);
+  --sl-color-accent-low: color-mix(in oklab, var(--brand) 18%, var(--paper)); --sl-color-accent: var(--brand); --sl-color-accent-high: var(--brand-text);
+  --sl-color-hairline: var(--line); --sl-color-hairline-light: var(--line); --sl-color-hairline-shade: var(--line);
+  --sl-content-width: 46rem;
+}
+body { font-size: 15px; }
+
+/* top bar: exactly the site's .cr-top (same .wrap width, height, type and translucent paper), in Starlight's header slot */
+:root, :root[data-theme] { --sl-nav-height: 55.5px; } /* the site's bar: 10px + 35.5px chip + 10px */
+header.header { padding: 0; border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--paper) 86%, transparent); backdrop-filter: blur(10px); }
+.cr-docs-top { position: static; border: 0; background: none; backdrop-filter: none; height: 100%; font: 15px/1.5 var(--ui-font); }
+.cr-docs-top .wrap { height: 100%; flex-wrap: nowrap; padding-block: 0; max-width: 1280px; margin-inline: auto; } /* Starlight's reset zeroes .wrap's auto margins */
+.cr-docs-top .cr-logo { color: var(--fg); }
+.cr-docs-top .cr-chip { font: 500 13px/1 var(--ui-font); padding: 8px 12px; } /* Starlight's reset sets buttons to inherit the 15px body */
+/* the docs search, as one more of the site's chips */
+.cr-docs-search site-search > button { width: auto; height: auto; max-width: none; gap: 6px; font: 500 13px/1 var(--ui-font); color: var(--fg-2); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; box-shadow: none; }
+.cr-docs-search site-search > button:hover { color: var(--fg); border-color: var(--muted); }
+.cr-docs-search site-search > button kbd { display: none; }
+.cr-docs-search site-search > button svg { width: 14px; height: 14px; }
+@media (max-width: 50rem) {
+  .cr-docs-top .cr-nav, .cr-docs-top .cr-spacer { display: none; }
+  .cr-docs-top .wrap { padding-inline-end: 4rem; } /* room for the docs menu button */
+  .cr-docs-search { margin-inline-start: auto; }
+}
+@media (max-width: 640px) { .cr-docs-top .cr-long, .cr-docs-search site-search > button > span { display: none; } }
+
+/* type: the site's display face for headings, its body face and sizes for text */
+.sl-markdown-content :is(h1, h2, h3, h4), h1#_top { font-family: var(--ui-display); color: var(--fg); letter-spacing: -.015em; }
+h1#_top { font-weight: 800; letter-spacing: -.03em; font-size: clamp(2.25rem, 4vw, 3rem); line-height: 1.05; }
+.sl-markdown-content h2 { font-weight: 700; font-size: 1.6rem; }
+.sl-markdown-content h3 { font-weight: 700; font-size: 1.2rem; }
+.sl-markdown-content { color: var(--fg-2); }
+.sl-markdown-content a:not(.cr-btn, .fam) { color: var(--brand-text); text-underline-offset: 3px; }
+.sl-markdown-content code:not(pre code) { background: var(--hl); border: 1px solid var(--line); border-radius: var(--ui-r-xs); padding: .1em .35em; font-size: .88em; color: var(--fg); }
+
+/* sidebar and contents: the nav's pill links */
+.sidebar-content a { border-radius: 999px; padding-inline: .75rem; color: var(--fg-2); }
+.sidebar-content a:hover { background: var(--hl); color: var(--fg); }
+.sidebar-content a[aria-current="page"], .sidebar-content a[aria-current="page"]:hover { background: var(--hl); color: var(--fg); font-weight: 600; box-shadow: inset 3px 0 0 var(--brand); }
+.sidebar-content .large { font-family: var(--ui-display); font-weight: 700; color: var(--fg); font-size: 1rem; }
+starlight-toc a[aria-current="true"] { color: var(--brand-text); }
+
+/* tables, asides and cards in the site's surfaces */
+.sl-markdown-content table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: var(--ui-r); overflow: hidden; background: var(--surface); }
+.sl-markdown-content :is(th, td) { border: 0; border-bottom: 1px solid var(--line); padding: .55rem .8rem; }
+.sl-markdown-content tr:last-child td { border-bottom: 0; }
+.sl-markdown-content th { background: var(--raise); color: var(--fg); font-weight: 600; }
+.starlight-aside { border-radius: var(--ui-r); border: 1px solid var(--line); background: var(--surface); }
+
+/* page actions (Copy Markdown, Open) as the site's chips */
+.sl-markdown-content ~ * button, [class*="page-actions"] :is(button, a) { border-radius: 999px !important; }
+
+/* footer: Starlight's previous/next as site cards, then the site's own footer line */
+.pagination-links a { border-radius: var(--ui-r); border-color: var(--line); background: var(--surface); box-shadow: none; }
+.pagination-links a:hover { border-color: var(--brand); }
+.cr-docs-foot { margin-top: 2rem; }
+
+/* docs home: the site's hero, buttons and data-type cards */
+.cr-docs-hero { padding-block: 3rem 1.5rem; }
+.cr-docs-hero h1 { font: 800 clamp(48px, 9vw, 104px)/.92 var(--ui-display); letter-spacing: -.035em; margin: 0; color: var(--fg); }
+.cr-docs-kicker { font: 600 13px var(--ui-mono); color: var(--brand-text); margin: 0; }
+.cr-docs-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.cr-btn { font: 600 15px/1 var(--ui-font); text-decoration: none; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--fg); transition: border-color .15s, transform .15s; }
+.cr-btn:hover { border-color: var(--muted); } .cr-btn:active { transform: scale(.96); }
+.cr-btn-main { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.cr-btn-main:hover { border-color: var(--fg); }
+.cr-btn-plain { border-color: transparent; color: var(--fg-2); }
+.sl-markdown-content .families { padding-block: 4px 24px; }
+.sl-markdown-content .fam { color: var(--fg); text-decoration: none; }
+.sl-markdown-content .fam b { font-size: 16px; }
+.sl-markdown-content .fam span { font-size: 13.5px; line-height: 1.45; }
+.sl-markdown-content .fam :is(b, span, em) { margin: 0; }
+
+/* the chart catalogue */
+.cr-cat { width: 100%; font-size: var(--sl-text-sm); }
+.cr-cat td:first-child { white-space: nowrap; }
+.cr-pill { font: 500 0.75rem/1 var(--ui-mono); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.15rem 0.45rem; white-space: nowrap; }
+
+/* Starlight's reset sits above the site's layer: give back the pieces of the site's chrome it zeroes */
+.cr-docs-top .cr-logo i { margin-right: 14px; }
+.cr-docs-top .cr-nav a { padding: 6px 10px; }
+.sl-markdown-content table { display: table; width: 100%; }
+@media (max-width: 50rem) { .sl-markdown-content table { display: block; overflow-x: auto; } }

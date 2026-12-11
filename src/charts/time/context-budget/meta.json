@@ -1,0 +1,149 @@
+{
+  "id": "context-budget",
+  "name": "Context-window budget",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use a context-window budget to show what fills a model's context on each call or turn, part by part, against its limit, and where the context starts again. Takes any { limit?, parts?, turns: [{ turn, phase?, <part>: tokens, ... }], events?: [{ turn, kind }] }: an AI agent's calls split into system prompt, tools, history, tool results, code and reply, or any budget filled step by step (memory, disk, a cache).",
+  "title": "Two in five of the run's 148,000 tokens were the app's code, sent again with every call",
+  "subtitle": "Tokens per GPT-4 call while ChatDev's agents built a music player app, 24 August 2023",
+  "howToRead": "Each bar is one model call, split into the code it carried, its instructions, the chat so far and the reply, against GPT-4's 8,192-token window; a triangle marks a fresh chat.",
+  "useWhen": [
+    "you have token counts (or any budget) per call or turn, split into parts",
+    "the story is what eats the budget: code, tool output, history, the system prompt",
+    "you want the limit, the peak and the resets (new chats, compactions, summaries) in one view",
+    "between 5 and about 300 calls"
+  ],
+  "avoidWhen": [
+    "only the total per call matters (use a line or bars)",
+    "the parts are not shares of one budget (use small multiples)",
+    "calls overlap in time and duration matters (use a trace waterfall)"
+  ],
+  "fields": [
+    {
+      "name": "turns[].turn",
+      "type": "id",
+      "description": "the call or turn number",
+      "optional": true
+    },
+    {
+      "name": "turns[].phase",
+      "type": "category",
+      "description": "the stage the call belongs to: shaded bands above the bars (optional)",
+      "optional": true
+    },
+    {
+      "name": "turns[].step",
+      "type": "text",
+      "description": "a finer name for the call, shown on hover (optional)",
+      "optional": true
+    },
+    {
+      "name": "turns[].Code",
+      "type": "number",
+      "series": true,
+      "description": "tokens of code carried in the prompt",
+      "unit": "tokens",
+      "format": "count",
+      "sign": "non-negative"
+    },
+    {
+      "name": "turns[].Instructions",
+      "type": "number",
+      "series": true,
+      "description": "tokens of system prompt and instructions",
+      "unit": "tokens",
+      "format": "count",
+      "sign": "non-negative"
+    },
+    {
+      "name": "turns[].Chat so far",
+      "type": "number",
+      "series": true,
+      "description": "tokens of earlier messages in the same chat",
+      "unit": "tokens",
+      "format": "count",
+      "sign": "non-negative"
+    },
+    {
+      "name": "turns[].Reply",
+      "type": "number",
+      "series": true,
+      "description": "tokens the model wrote back",
+      "unit": "tokens",
+      "format": "count",
+      "sign": "non-negative"
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "description": "the context window, in the same unit: a dashed line (optional)",
+      "unit": "tokens",
+      "format": "count",
+      "sign": "non-negative",
+      "optional": true
+    },
+    {
+      "name": "events[].turn",
+      "type": "id",
+      "description": "the call where the context starts again (optional)",
+      "optional": true
+    },
+    {
+      "name": "events[].kind",
+      "type": "category",
+      "description": "what happened: new chat, compaction, summary (optional)",
+      "optional": true
+    }
+  ],
+  "hints": {
+    "lead": "Code",
+    "noun": "calls"
+  },
+  "interactions": [
+    "hover or tap a call for its total, its share of the limit and every part",
+    "the button replays the run"
+  ],
+  "motion": "The calls fill in from left to right, each bar rising part by part, while the headline share counts up as the leading part arrives. Reduced motion shows the finished bars.",
+  "sound": "At most three soft taps at fresh chats and a chime at the end; a pop on hover; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "the app's code",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "context window",
+    "context engineering",
+    "tokens",
+    "token usage",
+    "token budget",
+    "LLM",
+    "prompt",
+    "prompt size",
+    "AI agents",
+    "multi-agent",
+    "multi-agent system",
+    "agent trace",
+    "compaction",
+    "memory",
+    "cost",
+    "stacked bars",
+    "budget",
+    "limit",
+    "animated"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-10",
+  "ratios": [],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "ChatDev run log: a music player app (WareHouse)",
+    "publisher": "OpenBMB (Tsinghua University NLP group), ChatDev",
+    "url": "https://github.com/OpenBMB/ChatDev/tree/chatdev1.0/WareHouse/musicplayer_THUNLP_20230824113404",
+    "license": "Apache License 2.0",
+    "retrieved": "2026-12-10"
+  },
+  "note": "Prompt and reply totals per call are ChatDev's own logged counts. The split of each prompt into code and instructions is by character share of the chat's opening prompt (lines inside its code blocks are code), scaled to the logged count; 'Chat so far' is a later call's prompt minus the chat's first. The same run as the message network."
+}

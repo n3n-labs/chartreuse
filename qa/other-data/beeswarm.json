@@ -1,0 +1,355 @@
+{
+ "year": 2025,
+ "rows": [
+  {
+   "country": "Aster S10",
+   "continent": "Small car",
+   "tonnes": 1.91
+  },
+  {
+   "country": "Brio GT11",
+   "continent": "Small car",
+   "tonnes": 1.67
+  },
+  {
+   "country": "Corsa X12",
+   "continent": "Small car",
+   "tonnes": 1.8
+  },
+  {
+   "country": "Delta E13",
+   "continent": "Small car",
+   "tonnes": 2.07
+  },
+  {
+   "country": "Ember L14",
+   "continent": "Small car",
+   "tonnes": 1.34
+  },
+  {
+   "country": "Fiora R15",
+   "continent": "Small car",
+   "tonnes": 1.85
+  },
+  {
+   "country": "Garnet S16",
+   "continent": "Small car",
+   "tonnes": 1.62
+  },
+  {
+   "country": "Halo GT17",
+   "continent": "Small car",
+   "tonnes": 1.59
+  },
+  {
+   "country": "Iris X18",
+   "continent": "Small car",
+   "tonnes": 1.72
+  },
+  {
+   "country": "Jade E19",
+   "continent": "Small car",
+   "tonnes": 1.73
+  },
+  {
+   "country": "Kestrel L20",
+   "continent": "Family car",
+   "tonnes": 2.04
+  },
+  {
+   "country": "Lumen R21",
+   "continent": "Family car",
+   "tonnes": 1.75
+  },
+  {
+   "country": "Mira S22",
+   "continent": "Family car",
+   "tonnes": 2.55
+  },
+  {
+   "country": "Nova GT23",
+   "continent": "Family car",
+   "tonnes": 2.15
+  },
+  {
+   "country": "Orca X24",
+   "continent": "Family car",
+   "tonnes": 2.68
+  },
+  {
+   "country": "Pico E25",
+   "continent": "Family car",
+   "tonnes": 2.06
+  },
+  {
+   "country": "Quill L26",
+   "continent": "Family car",
+   "tonnes": 2.61
+  },
+  {
+   "country": "Rook R27",
+   "continent": "Family car",
+   "tonnes": 2.43
+  },
+  {
+   "country": "Sable S28",
+   "continent": "Family car",
+   "tonnes": 2.53
+  },
+  {
+   "country": "Tern GT29",
+   "continent": "Family car",
+   "tonnes": 1.49
+  },
+  {
+   "country": "Aster X30",
+   "continent": "Family car",
+   "tonnes": 2.01
+  },
+  {
+   "country": "Brio E31",
+   "continent": "Family car",
+   "tonnes": 1.92
+  },
+  {
+   "country": "Corsa L32",
+   "continent": "SUV",
+   "tonnes": 3.44
+  },
+  {
+   "country": "Delta R33",
+   "continent": "SUV",
+   "tonnes": 3.23
+  },
+  {
+   "country": "Ember S34",
+   "continent": "SUV",
+   "tonnes": 2.6
+  },
+  {
+   "country": "Fiora GT35",
+   "continent": "SUV",
+   "tonnes": 3.73
+  },
+  {
+   "country": "Garnet X36",
+   "continent": "SUV",
+   "tonnes": 3.14
+  },
+  {
+   "country": "Halo E37",
+   "continent": "SUV",
+   "tonnes": 3.05
+  },
+  {
+   "country": "Iris L38",
+   "continent": "SUV",
+   "tonnes": 3.44
+  },
+  {
+   "country": "Jade R39",
+   "continent": "SUV",
+   "tonnes": 2.71
+  },
+  {
+   "country": "Kestrel S40",
+   "continent": "SUV",
+   "tonnes": 2.93
+  },
+  {
+   "country": "Lumen GT41",
+   "continent": "SUV",
+   "tonnes": 2.27
+  },
+  {
+   "country": "Mira X42",
+   "continent": "SUV",
+   "tonnes": 2.69
+  },
+  {
+   "country": "Nova E43",
+   "continent": "SUV",
+   "tonnes": 3.15
+  },
+  {
+   "country": "Orca L44",
+   "continent": "SUV",
+   "tonnes": 3.18
+  },
+  {
+   "country": "Pico R45",
+   "continent": "SUV",
+   "tonnes": 3
+  },
+  {
+   "country": "Quill S46",
+   "continent": "Pickup",
+   "tonnes": 3.32
+  },
+  {
+   "country": "Rook GT47",
+   "continent": "Pickup",
+   "tonnes": 3.64
+  },
+  {
+   "country": "Sable X48",
+   "continent": "Pickup",
+   "tonnes": 3.56
+  },
+  {
+   "country": "Tern E49",
+   "continent": "Pickup",
+   "tonnes": 3.34
+  },
+  {
+   "country": "Aster L50",
+   "continent": "Pickup",
+   "tonnes": 3.3
+  },
+  {
+   "country": "Brio R51",
+   "continent": "Pickup",
+   "tonnes": 3.13
+  },
+  {
+   "country": "Corsa S52",
+   "continent": "Pickup",
+   "tonnes": 4.03
+  },
+  {
+   "country": "Delta GT53",
+   "continent": "Pickup",
+   "tonnes": 4.3
+  },
+  {
+   "country": "Ember X54",
+   "continent": "Van",
+   "tonnes": 3.22
+  },
+  {
+   "country": "Fiora E55",
+   "continent": "Van",
+   "tonnes": 4.14
+  },
+  {
+   "country": "Garnet L56",
+   "continent": "Van",
+   "tonnes": 2.75
+  },
+  {
+   "country": "Halo R57",
+   "continent": "Van",
+   "tonnes": 4.02
+  },
+  {
+   "country": "Iris S58",
+   "continent": "Van",
+   "tonnes": 3.29
+  },
+  {
+   "country": "Jade GT59",
+   "continent": "Van",
+   "tonnes": 3.67
+  },
+  {
+   "country": "Kestrel X60",
+   "continent": "Van",
+   "tonnes": 2.33
+  },
+  {
+   "country": "Lumen E61",
+   "continent": "Sports car",
+   "tonnes": 3.13
+  },
+  {
+   "country": "Mira L62",
+   "continent": "Sports car",
+   "tonnes": 2.69
+  },
+  {
+   "country": "Nova R63",
+   "continent": "Sports car",
+   "tonnes": 3.36
+  },
+  {
+   "country": "Orca S64",
+   "continent": "Sports car",
+   "tonnes": 2.56
+  },
+  {
+   "country": "Pico GT65",
+   "continent": "Sports car",
+   "tonnes": 2.81
+  },
+  {
+   "country": "Quill X66",
+   "continent": "Sports car",
+   "tonnes": 4.09
+  },
+  {
+   "country": "Rook E67",
+   "continent": "Plug-in hybrid",
+   "tonnes": 0.72
+  },
+  {
+   "country": "Sable L68",
+   "continent": "Plug-in hybrid",
+   "tonnes": 0.86
+  },
+  {
+   "country": "Tern R69",
+   "continent": "Plug-in hybrid",
+   "tonnes": 0.78
+  },
+  {
+   "country": "Aster S70",
+   "continent": "Plug-in hybrid",
+   "tonnes": 0.74
+  },
+  {
+   "country": "Brio GT71",
+   "continent": "Plug-in hybrid",
+   "tonnes": 1.28
+  },
+  {
+   "country": "Corsa X72",
+   "continent": "Plug-in hybrid",
+   "tonnes": 1.16
+  },
+  {
+   "country": "Delta E73",
+   "continent": "Plug-in hybrid",
+   "tonnes": 0.8
+  },
+  {
+   "country": "Ember L74",
+   "continent": "Plug-in hybrid",
+   "tonnes": 0.68
+  },
+  {
+   "country": "Fiora R75",
+   "continent": "Electric",
+   "tonnes": 0.09
+  },
+  {
+   "country": "Garnet S76",
+   "continent": "Electric",
+   "tonnes": 0.07
+  },
+  {
+   "country": "Halo GT77",
+   "continent": "Electric",
+   "tonnes": 0.07
+  },
+  {
+   "country": "Iris X78",
+   "continent": "Electric",
+   "tonnes": 0.08
+  },
+  {
+   "country": "Jade E79",
+   "continent": "Electric",
+   "tonnes": 0.08
+  }
+ ]
+}

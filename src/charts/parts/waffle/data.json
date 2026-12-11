@@ -1,0 +1,32 @@
+[
+ {
+  "continent": "Asia",
+  "people": 4776659631,
+  "year": 2023
+ },
+ {
+  "continent": "Africa",
+  "people": 1479690254,
+  "year": 2023
+ },
+ {
+  "continent": "Europe",
+  "people": 746966209,
+  "year": 2023
+ },
+ {
+  "continent": "North America",
+  "people": 608770547,
+  "year": 2023
+ },
+ {
+  "continent": "South America",
+  "people": 433024223,
+  "year": 2023
+ },
+ {
+  "continent": "Oceania",
+  "people": 45563135,
+  "year": 2023
+ }
+]

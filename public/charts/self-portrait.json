@@ -1,0 +1,121 @@
+{
+  "id": "self-portrait",
+  "name": "Dear Data card",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use a Dear Data card to draw one week of small events by hand, one mark per event, with the key on the back like a postcard.",
+  "title": "One week, 495 earthquakes: a magnitude 7.4 off Alaska set off a swarm of over a hundred",
+  "subtitle": "Every earthquake of magnitude 2.5 or more worldwide, seven days to 1 December 2026; one hand-drawn ring per quake",
+  "howToRead": "Each column is one day and runs from midnight at the top to midnight at the bottom; ring size is magnitude, colour is depth. Turn the card over for the key.",
+  "useWhen": [
+    "a personal or small dataset of events over days or weeks",
+    "the texture of the data matters more than exact values",
+    "a warm, handmade tone suits the story (newsletters, posts, talks)"
+  ],
+  "avoidWhen": [
+    "readers must compare values precisely",
+    "more than about a thousand marks",
+    "a formal report needs a conventional chart",
+    "a span of many years (columns become years)"
+  ],
+  "hints": {
+    "filled": 5,
+    "depthBands": [
+      70,
+      300
+    ],
+    "activity": "shaking",
+    "verb": "struck",
+    "noun": "quakes"
+  },
+  "fields": [
+    {
+      "name": "generated",
+      "type": "date",
+      "description": "when the data ends (optional; else the last event); columns are hours, days, weeks, months or years, whichever fits the span in about ten",
+      "optional": true
+    },
+    {
+      "name": "quakes[].time",
+      "type": "date",
+      "description": "the event's time, UTC"
+    },
+    {
+      "name": "quakes[].mag",
+      "type": "number",
+      "description": "magnitude",
+      "unit": "magnitude",
+      "format": "decimal"
+    },
+    {
+      "name": "quakes[].depth",
+      "type": "number",
+      "description": "depth, km",
+      "unit": "km",
+      "format": "count"
+    },
+    {
+      "name": "quakes[].place",
+      "type": "place",
+      "description": "where it happened (\"… of Town, Region\" reads best)"
+    },
+    {
+      "name": "quakes[].lat",
+      "type": "number",
+      "description": "latitude",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
+    },
+    {
+      "name": "quakes[].lon",
+      "type": "number",
+      "description": "longitude",
+      "unit": "°",
+      "format": "decimal",
+      "fixed": true
+    }
+  ],
+  "interactions": [
+    "hover or tap a ring to read the quake",
+    "Turn over flips the card to its key"
+  ],
+  "motion": "Rings are drawn on day by day like ink on a card; Turn over flips the postcard on its vertical axis.",
+  "motionDir": "chord-c",
+  "sound": "A pop on hover pitched by magnitude; a whoosh when the card turns. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "magnitude 7.4",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "dear data",
+    "hand-drawn",
+    "postcard",
+    "personal data",
+    "sketchy",
+    "earthquakes",
+    "week",
+    "generative"
+  ],
+  "mobile": "desktop",
+  "mobileNote": "3 labels overlap on a phone",
+  "mobileChecked": "2026-12-02",
+  "ratios": [],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Earthquakes, magnitude 2.5+, past 7 days (GeoJSON feed)",
+    "publisher": "US Geological Survey, Earthquake Hazards Program",
+    "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+    "license": "Public domain (US government work)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Days are rolling 24-hour blocks counted back from when the feed was produced, in UTC. Outside the US the feed is complete only from about magnitude 4.5.",
+  "reference": {
+    "title": "Dear Data",
+    "author": "Giorgia Lupi and Stefanie Posavec",
+    "url": "https://www.dear-data.com/"
+  }
+}

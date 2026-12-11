@@ -1,0 +1,68 @@
+{
+  "id": "us-choropleth",
+  "name": "US choropleth",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use a US choropleth to show one rate per state, with a strip of dots underneath so the small north-eastern states can be read too.",
+  "title": "Idaho and Florida grew fastest since 2020; New York shrank most",
+  "subtitle": "Change in resident population, April 2020 to July 2024, %",
+  "howToRead": "States in the first ink gained people and those in the second lost them; darker means a bigger change, and the dots below put every state on one scale.",
+  "useWhen": [
+    "one rate or change per US state",
+    "regional patterns matter (the South, the Mountain West)",
+    "readers want to find their own state"
+  ],
+  "avoidWhen": [
+    "the value is a count (big states dominate; use a hex map or bubbles)",
+    "the tiny states carry the story (use a hex map)",
+    "there is no geographic pattern to show"
+  ],
+  "fields": [
+    {
+      "name": "fips",
+      "type": "id",
+      "description": "state FIPS code, matching us-atlas"
+    },
+    {
+      "name": "state",
+      "type": "place",
+      "description": "the state or DC"
+    },
+    {
+      "name": "p2020",
+      "type": "number",
+      "description": "April 2020 estimates base, people", "unit": "people", "format": "count"
+    },
+    {
+      "name": "p2024",
+      "type": "number",
+      "description": "1 July 2024 estimate, people", "unit": "people", "format": "count"
+    },
+    {
+      "name": "pct",
+      "type": "number",
+      "description": "change, %", "unit": "%", "format": "percent"
+    }
+  ],
+  "interactions": ["hover or tap a state or its dot to read the change; the two light together"],
+  "motion": "States fill from fastest growth to steepest decline while the dots slide out from zero to their places.", "motionDir": "none",
+  "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "fastest", "in": "title"}],
+  "tags": [
+    "choropleth",
+    "US map",
+    "states",
+    "population",
+    "growth",
+    "diverging colour",
+    "census"
+  ],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
+  "source": {
+    "title": "Annual estimates of the resident population for the United States, regions, states, DC and Puerto Rico (Vintage 2024, NST-EST2024-ALLDATA)",
+    "publisher": "US Census Bureau, Population Estimates Program",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv",
+    "license": "Public domain (US federal government work)",
+    "retrieved": "2026-12-01"
+  }
+}

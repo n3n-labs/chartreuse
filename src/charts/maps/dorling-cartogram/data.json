@@ -1,0 +1,412 @@
+[
+ {
+  "id": "156",
+  "name": "China",
+  "twh": 839
+ },
+ {
+  "id": "840",
+  "name": "United States",
+  "twh": 303.8
+ },
+ {
+  "id": "356",
+  "name": "India",
+  "twh": 143.1
+ },
+ {
+  "id": "392",
+  "name": "Japan",
+  "twh": 96.7
+ },
+ {
+  "id": "276",
+  "name": "Germany",
+  "twh": 74.1
+ },
+ {
+  "id": "076",
+  "name": "Brazil",
+  "twh": 71.3
+ },
+ {
+  "id": "724",
+  "name": "Spain",
+  "twh": 58.3
+ },
+ {
+  "id": "036",
+  "name": "Australia",
+  "twh": 50.2
+ },
+ {
+  "id": "380",
+  "name": "Italy",
+  "twh": 36
+ },
+ {
+  "id": "410",
+  "name": "South Korea",
+  "twh": 32.7
+ },
+ {
+  "id": "704",
+  "name": "Vietnam",
+  "twh": 25.9
+ },
+ {
+  "id": "484",
+  "name": "Mexico",
+  "twh": 25.7
+ },
+ {
+  "id": "792",
+  "name": "Turkey",
+  "twh": 25.7
+ },
+ {
+  "id": "250",
+  "name": "France",
+  "twh": 24.9
+ },
+ {
+  "id": "528",
+  "name": "Netherlands",
+  "twh": 21.8
+ },
+ {
+  "id": "152",
+  "name": "Chile",
+  "twh": 20.2
+ },
+ {
+  "id": "586",
+  "name": "Pakistan",
+  "twh": 19.8
+ },
+ {
+  "id": "710",
+  "name": "South Africa",
+  "twh": 18.3
+ },
+ {
+  "id": "616",
+  "name": "Poland",
+  "twh": 17.7
+ },
+ {
+  "id": "784",
+  "name": "United Arab Emirates",
+  "twh": 15.2
+ },
+ {
+  "id": "158",
+  "name": "Taiwan",
+  "twh": 14.9
+ },
+ {
+  "id": "826",
+  "name": "United Kingdom",
+  "twh": 14.8
+ },
+ {
+  "id": "300",
+  "name": "Greece",
+  "twh": 11.3
+ },
+ {
+  "id": "376",
+  "name": "Israel",
+  "twh": 10.5
+ },
+ {
+  "id": "124",
+  "name": "Canada",
+  "twh": 9.4
+ },
+ {
+  "id": "348",
+  "name": "Hungary",
+  "twh": 9.2
+ },
+ {
+  "id": "056",
+  "name": "Belgium",
+  "twh": 8.6
+ },
+ {
+  "id": "682",
+  "name": "Saudi Arabia",
+  "twh": 8.2
+ },
+ {
+  "id": "040",
+  "name": "Austria",
+  "twh": 8.1
+ },
+ {
+  "id": "620",
+  "name": "Portugal",
+  "twh": 7.1
+ },
+ {
+  "id": "818",
+  "name": "Egypt",
+  "twh": 6.1
+ },
+ {
+  "id": "756",
+  "name": "Switzerland",
+  "twh": 5.7
+ },
+ {
+  "id": "100",
+  "name": "Bulgaria",
+  "twh": 5.5
+ },
+ {
+  "id": "764",
+  "name": "Thailand",
+  "twh": 5.4
+ },
+ {
+  "id": "752",
+  "name": "Sweden",
+  "twh": 4.2
+ },
+ {
+  "id": "458",
+  "name": "Malaysia",
+  "twh": 4.1
+ },
+ {
+  "id": "032",
+  "name": "Argentina",
+  "twh": 4
+ },
+ {
+  "id": "400",
+  "name": "Jordan",
+  "twh": 3.9
+ },
+ {
+  "id": "208",
+  "name": "Denmark",
+  "twh": 3.8
+ },
+ {
+  "id": "203",
+  "name": "Czechia",
+  "twh": 3.6
+ },
+ {
+  "id": "170",
+  "name": "Colombia",
+  "twh": 3.4
+ },
+ {
+  "id": "642",
+  "name": "Romania",
+  "twh": 3.4
+ },
+ {
+  "id": "643",
+  "name": "Russia",
+  "twh": 2.9
+ },
+ {
+  "id": "860",
+  "name": "Uzbekistan",
+  "twh": 2.9
+ },
+ {
+  "id": "180",
+  "name": "Democratic Republic of Congo",
+  "twh": 2.5
+ },
+ {
+  "id": "504",
+  "name": "Morocco",
+  "twh": 2.4
+ },
+ {
+  "id": "512",
+  "name": "Oman",
+  "twh": 2.3
+ },
+ {
+  "id": "608",
+  "name": "Philippines",
+  "twh": 2.1
+ },
+ {
+  "id": "634",
+  "name": "Qatar",
+  "twh": 2.1
+ },
+ {
+  "id": "398",
+  "name": "Kazakhstan",
+  "twh": 1.9
+ },
+ {
+  "id": "214",
+  "name": "Dominican Republic",
+  "twh": 1.6
+ },
+ {
+  "id": "422",
+  "name": "Lebanon",
+  "twh": 1.6
+ },
+ {
+  "id": "360",
+  "name": "Indonesia",
+  "twh": 1.4
+ },
+ {
+  "id": "440",
+  "name": "Lithuania",
+  "twh": 1.4
+ },
+ {
+  "id": "222",
+  "name": "El Salvador",
+  "twh": 1.3
+ },
+ {
+  "id": "702",
+  "name": "Singapore",
+  "twh": 1.3
+ },
+ {
+  "id": "705",
+  "name": "Slovenia",
+  "twh": 1.3
+ },
+ {
+  "id": "144",
+  "name": "Sri Lanka",
+  "twh": 1.3
+ },
+ {
+  "id": "050",
+  "name": "Bangladesh",
+  "twh": 1.2
+ },
+ {
+  "id": "340",
+  "name": "Honduras",
+  "twh": 1.2
+ },
+ {
+  "id": "116",
+  "name": "Cambodia",
+  "twh": 1.1
+ },
+ {
+  "id": "196",
+  "name": "Cyprus",
+  "twh": 1.1
+ },
+ {
+  "id": "233",
+  "name": "Estonia",
+  "twh": 1.1
+ },
+ {
+  "id": "372",
+  "name": "Ireland",
+  "twh": 1.1
+ },
+ {
+  "id": "012",
+  "name": "Algeria",
+  "twh": 1
+ },
+ {
+  "id": "591",
+  "name": "Panama",
+  "twh": 1
+ },
+ {
+  "id": "630",
+  "name": "Puerto Rico",
+  "twh": 1
+ },
+ {
+  "id": "051",
+  "name": "Armenia",
+  "twh": 0.9
+ },
+ {
+  "id": "246",
+  "name": "Finland",
+  "twh": 0.9
+ },
+ {
+  "id": "364",
+  "name": "Iran",
+  "twh": 0.9
+ },
+ {
+  "id": "807",
+  "name": "North Macedonia",
+  "twh": 0.9
+ },
+ {
+  "id": "604",
+  "name": "Peru",
+  "twh": 0.9
+ },
+ {
+  "id": "191",
+  "name": "Croatia",
+  "twh": 0.8
+ },
+ {
+  "id": "404",
+  "name": "Kenya",
+  "twh": 0.7
+ },
+ {
+  "id": "686",
+  "name": "Senegal",
+  "twh": 0.7
+ },
+ {
+  "id": "703",
+  "name": "Slovakia",
+  "twh": 0.7
+ },
+ {
+  "id": "516",
+  "name": "Namibia",
+  "twh": 0.6
+ },
+ {
+  "id": "788",
+  "name": "Tunisia",
+  "twh": 0.6
+ },
+ {
+  "id": "858",
+  "name": "Uruguay",
+  "twh": 0.6
+ },
+ {
+  "id": "887",
+  "name": "Yemen",
+  "twh": 0.6
+ },
+ {
+  "id": "428",
+  "name": "Latvia",
+  "twh": 0.5
+ },
+ {
+  "id": "578",
+  "name": "Norway",
+  "twh": 0.5
+ }
+]

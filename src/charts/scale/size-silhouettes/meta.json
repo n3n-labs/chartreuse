@@ -1,0 +1,30 @@
+{
+  "id": "size-silhouettes",
+  "name": "Size silhouettes",
+  "family": "scale",
+  "tier": "free",
+  "summary": "Use size silhouettes to compare physical sizes directly: draw each object to the same scale, side by side on one ground line.",
+  "title": "Finished in 2010, the Burj Khalifa still stands 149 metres above the next-tallest building",
+  "subtitle": "The world's eight tallest completed buildings, architectural height in metres",
+  "howToRead": "Each tower is drawn to the same scale on the same ground, its height to the tip; the faint lines inside mark every fifth floor.",
+  "useWhen": ["physical objects whose size people can picture", "2 to 10 items where the shape helps recognition; the outline is the hint shape: tower (setbacks, a spire, floor lines), box or column", "the gap between the biggest and the rest is the story"],
+  "avoidWhen": ["the quantities are not physical sizes", "exact differences of a few per cent matter (use a dot plot)", "the real shapes matter more than the heights (use photos or real outlines)"],
+  "fields": [
+    { "name": "rank", "type": "number", "description": "optional: rank by height (the rows' order is used)", "unit": "rank", "format": "count", "fixed": true, "optional": true },
+    { "name": "building", "type": "category", "description": "each object's label (the building)" },
+    { "name": "metres", "type": "number", "sign": "non-negative", "description": "architectural height, metres; sets the outline's height", "unit": "m", "format": "count" },
+    { "name": "floors", "type": "number", "description": "optional: floors above ground; draws a faint line every fifth floor", "unit": "floors", "format": "count", "optional": true },
+    { "name": "city", "type": "place", "description": "optional: a note under the label (the city)", "optional": true },
+    { "name": "country", "type": "place", "description": "optional: shown in the tooltip (the country)", "optional": true },
+    { "name": "year", "type": "year", "description": "optional: a year under the label (the year completed; the hint yearWord goes before it in the tooltip)", "optional": true }
+  ],
+  "hints": { "shape": "tower", "sizeWord": "tall", "yearWord": "completed", "top": "the tallest", "measure": "height" },
+  "interactions": ["hover or tap a tower to read its height, floors and year"],
+  "motion": "The towers rise out of the ground one after another, tallest first.", "motionDir": "up",
+  "sound": "A soft pop on hover, pitched by rank. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "149 metres", "in": "title"}],
+  "tags": ["silhouettes", "to scale", "size comparison", "buildings", "skyscrapers", "cities", "architecture"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
+  "source": { "title": "List of tallest buildings", "publisher": "Wikipedia (from the Council on Tall Buildings and Urban Habitat)", "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
+  "note": "The outlines are generic setback towers drawn by code; only the height and floor count carry data."
+}

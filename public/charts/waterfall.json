@@ -1,0 +1,85 @@
+{
+  "id": "waterfall",
+  "name": "Waterfall",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use a waterfall to show how a starting total becomes an ending total through a series of gains and losses.",
+  "title": "Asia and Africa added nearly nine in ten of the world's 800 million new people since 2013",
+  "subtitle": "World population, 2013 to 2023, and the change in each UN continent, people",
+  "howToRead": "Start at the 2013 total on the left; each green block is one continent's growth, stacked until they reach the 2023 total on the right.",
+  "useWhen": [
+    "a total changes because of several parts that add or subtract",
+    "you want to show which parts drove the change",
+    "3 to 12 steps between a start and an end"
+  ],
+  "avoidWhen": [
+    "the parts do not add up to the change",
+    "the order of steps implies a sequence that did not happen",
+    "the shares of a total matter more than its change (use a treemap or stacked bar)",
+    "more than 12 parts (the smallest changes fold into one Other step)"
+  ],
+  "fields": [
+    {
+      "name": "region",
+      "type": "category",
+      "description": "one part (a UN continent in the example); an optional row named as hints.total (World) gives the start and end totals, else the parts are summed"
+    },
+    {
+      "name": "y2013",
+      "type": "number",
+      "description": "population in 2013, people",
+      "unit": "people",
+      "format": "count"
+    },
+    {
+      "name": "y2023",
+      "type": "number",
+      "description": "population in 2023, people",
+      "unit": "people",
+      "format": "count"
+    }
+  ],
+  "interactions": [
+    "hover or tap a block to read its change and share of the world's growth",
+    "Play builds the waterfall one step at a time"
+  ],
+  "motion": "The blocks drop in one after another and settle, like bricks stacking from the 2013 total to the 2023 total.",
+  "motionDir": "up",
+  "sound": "A chime for the final total; a pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "nine in ten",
+      "in": "title"
+    }
+  ],
+  "hints": {
+    "total": "World",
+    "from": "2013",
+    "to": "2023",
+    "whole": "the world's change"
+  },
+  "tags": [
+    "waterfall",
+    "bridge chart",
+    "build-up",
+    "contribution",
+    "population",
+    "continents"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Population (UN World Population Prospects 2024)",
+    "publisher": "Our World in Data",
+    "url": "https://ourworldindata.org/grapher/population",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "The vertical axis starts at 7 billion so the steps are visible; the zig-zag on the two totals marks the cut."
+}

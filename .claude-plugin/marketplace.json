@@ -1,0 +1,13 @@
+{
+  "name": "chartreuse",
+  "owner": { "name": "Neha Nupoor", "url": "https://github.com/neha-nupoor" },
+  "metadata": { "description": "Chartreuse: charts with motion and sound, for people and agents." },
+  "plugins": [
+    {
+      "name": "chartreuse",
+      "source": "./",
+      "description": "Pick, install and render charts with motion and sound: an MCP server and a skill for 214 chart types by data type.",
+      "category": "development"
+    }
+  ]
+}

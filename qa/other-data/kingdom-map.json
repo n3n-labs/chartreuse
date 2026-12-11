@@ -1,0 +1,10 @@
+{
+  "year": 2024,
+  "sources": [
+    { "source": "Search", "share": 41.5 },
+    { "source": "Social", "share": 22.0 },
+    { "source": "Newsletter", "share": 14.5 },
+    { "source": "Direct", "share": 12.0 },
+    { "source": "Referral", "share": 10.0 }
+  ]
+}

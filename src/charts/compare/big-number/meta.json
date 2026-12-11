@@ -1,0 +1,25 @@
+{
+  "id": "big-number",
+  "name": "Big number",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use a big number when one value is the story: state it large, show its change, and keep a small trend for context.",
+  "title": "Carbon dioxide in the air reached a record 427 parts per million in 2025",
+  "subtitle": "Annual mean CO₂ at Mauna Loa Observatory, Hawaii, parts per million (ppm), 1959–2025",
+  "howToRead": "The large figure is the latest yearly average; the badge is the rise on the year before, and the line underneath is every year since 1959.",
+  "useWhen": ["one number matters more than any chart of it", "the change since last time is the second message", "a dashboard tile, a slide or the opening of a video"],
+  "avoidWhen": ["several numbers compete for attention (use a ranked table or bars)", "the trend is the story (lead with a line chart)", "the number means little without its comparison"],
+  "needs": "It needs a series: at least two years with a value each (the big figure is the latest, the badge the change on the year before, the line every year). One number with no history doesn't fit: never invent a series for it; set the number as text in your own layout instead.",
+  "fields": [
+    { "name": "year", "type": "year", "description": "the year" },
+    { "name": "ppm", "type": "number", "description": "annual mean CO₂ mole fraction, parts per million", "unit": "ppm", "format": "decimal" }
+  ],
+  "interactions": ["hover or tap along the line to set the number to that year"],
+  "motion": "The number counts up from 1959's level to today's while the line draws itself, then the change badge appears.", "motionDir": "none",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "tags": ["big number", "KPI", "headline figure", "stat tile", "carbon dioxide", "climate", "Keeling curve"],
+  "hints": { "caption": "carbon dioxide in the air at Mauna Loa, {year} average" },
+  "annotations": [{"kind": "badge", "on": "the change on the year before, with an up or down arrow"}, {"type": "underline", "words": "427", "in": "title"}],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "source": { "title": "Mauna Loa CO₂ annual mean data (co2_annmean_mlo)", "publisher": "NOAA Global Monitoring Laboratory (Lan, Tans and Thoning); Scripps Institution of Oceanography (Keeling)", "url": "https://gml.noaa.gov/ccgg/trends/data.html", "license": "Public domain (US government work); please cite NOAA GML", "retrieved": "2026-12-01" }
+}

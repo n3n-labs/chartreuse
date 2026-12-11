@@ -1,0 +1,30 @@
+{
+  "id": "metro-map",
+  "name": "Metro map",
+  "family": "flow",
+  "tier": "free",
+  "summary": "Use a metro map to show journeys through stages: each item is a coloured line, each stage a station, and where two lines meet is an interchange.",
+  "title": "Argentina rode the longest line of the 2022 World Cup, through two penalty shoot-outs",
+  "subtitle": "2022 FIFA World Cup knockout stage, every match from the last 16 to the final",
+  "howToRead": "Each line is a team; every station is a match where two lines meet, and a line ends with a bar where its team went out.",
+  "useWhen": ["items pass through the same ordered stages", "some items meet or merge at a stage", "a playful view of a bracket, a pipeline or a career path"],
+  "avoidWhen": ["the stages have no order", "the values at each stage matter more than the path (use a Sankey)", "more than about 20 lines"],
+  "fields": [
+    { "name": "round", "type": "category", "description": "the stage: Round of 16, Quarter-finals, Semi-finals, Final or Match for third place" },
+    { "name": "date", "type": "date", "description": "the match date" },
+    { "name": "team1", "type": "category", "description": "the first team" },
+    { "name": "team2", "type": "category", "description": "the second team" },
+    { "name": "score", "type": "text", "description": "the score after extra time" },
+    { "name": "pens", "type": "text", "description": "the penalty shoot-out score, or null" },
+    { "name": "winner", "type": "category", "description": "the team that went through" }
+  ],
+  "interactions": ["hover or tap a line to read a team's whole journey", "hover or tap a station to read the match", "Play steps through the matches in date order"],
+  "motion": "The lines are laid like track from the first round to the final, and the stations appear round by round.", "motionDir": "chord-c",
+  "sound": "A soft pop on hover, pitched by team. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "longest line", "in": "title"}],
+  "tags": ["metro map", "subway map", "transit", "bracket", "tournament", "stages", "football", "sport", "playful"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
+  "source": { "title": "World Cup 2022 (worldcup.json)", "publisher": "openfootball (football.db)", "url": "https://github.com/openfootball/worldcup.json", "license": "CC0 1.0 (public domain)", "retrieved": "2026-12-01" },
+  "note": "Scores include extra time; penalty shoot-outs are shown separately.",
+  "reference": { "title": "Tube map", "author": "Harry Beck", "url": "https://en.wikipedia.org/wiki/Tube_map" }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "dot-density",
+  "name": "Dot density",
+  "family": "maps",
+  "tier": "free",
+  "summary": "Use a dot density map to show a total as countable dots scattered inside each area, so amounts feel physical.",
+  "title": "China emits a third of the world's carbon dioxide",
+  "subtitle": "Annual CO2 from fossil fuels and industry, 2024; one dot is 20 million tonnes",
+  "howToRead": "Each dot is 20 million tonnes of CO2, dropped at random inside the country that emitted it; dense areas emit more.",
+  "useWhen": [
+    "a total (people, tonnes, votes) across areas",
+    "you want amounts to feel countable",
+    "the pattern inside regions matters more than exact values"
+  ],
+  "avoidWhen": [
+    "small areas with big totals (dots pile up; use bubbles)",
+    "rates or shares (use a choropleth)",
+    "readers will read the dot positions as real locations"
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "type": "id",
+      "description": "ISO 3166-1 numeric code"
+    },
+    {
+      "name": "name",
+      "type": "place",
+      "description": "the country"
+    },
+    {
+      "name": "t",
+      "type": "number",
+      "description": "CO2 emitted in 2024, tonnes",
+      "unit": "tonnes",
+      "format": "count"
+    }
+  ],
+  "interactions": [
+    "hover or tap a country to read its emissions and light its dots"
+  ],
+  "motion": "Dots rain onto the map a few at a time.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "a third",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "dot density",
+    "dot map",
+    "CO2",
+    "emissions",
+    "climate",
+    "unit dots",
+    "countable"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Annual CO2 emissions",
+    "publisher": "Our World in Data (Global Carbon Budget (2025))",
+    "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Dots are placed at random within each country, not at real sources. Countries emitting under 10 million tonnes get no dot."
+}

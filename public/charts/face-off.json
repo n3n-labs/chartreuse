@@ -1,0 +1,76 @@
+{
+  "id": "face-off",
+  "name": "Face-off",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use a face-off when the whole story is two numbers: two sized circles side by side, the winner marked with its margin.",
+  "title": "India has overtaken China as the world's most populous country",
+  "subtitle": "Population, billions, 1960 to 2025; press Play to watch the lead change",
+  "howToRead": "Each circle's area is one country's population in the year shown; the ribbon sits on the bigger one with its lead.",
+  "useWhen": [
+    "exactly two items, and which is bigger is the point",
+    "a headline comparison for a talk, a video or a social post",
+    "the lead changes over time and you want to show the moment it flips"
+  ],
+  "avoidWhen": [
+    "more than two items (use sorted bars)",
+    "the values are close and the exact gap matters (state the numbers)",
+    "readers must judge small differences in area"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year"
+    },
+    {
+      "name": "india",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "India's population, people",
+      "unit": "people",
+      "format": "count"
+    },
+    {
+      "name": "china",
+      "series": true,
+      "type": "number",
+      "sign": "non-negative",
+      "description": "China's population, people",
+      "unit": "people",
+      "format": "count"
+    }
+  ],
+  "interactions": [
+    "hover or tap a circle to read its population and the gap",
+    "Play steps through every year from 1960, with a chime the year India takes the lead"
+  ],
+  "motion": "Both circles swell from dots to their size while the numbers count up, then the winner's ribbon appears; Play grows and shrinks them year by year.",
+  "motionDir": "up",
+  "sound": "A chime when the winner is revealed and the year the lead changes. Quiet between steps; mute it from its card.",
+  "tags": [
+    "face-off",
+    "versus",
+    "head to head",
+    "two numbers",
+    "population",
+    "India",
+    "China"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "World Development Indicators: Population, total (SP.POP.TOTL)",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-01"
+  },
+  "note": "The World Bank's series shows India ahead from 2021; the UN's World Population Prospects dates the crossing to 2023."
+}

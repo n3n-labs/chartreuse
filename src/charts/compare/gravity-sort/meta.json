@@ -1,0 +1,26 @@
+{
+  "id": "gravity-sort",
+  "name": "Gravity sort",
+  "family": "compare",
+  "tier": "free",
+  "physics": ["gravity", "size"],
+  "summary": "Use a gravity sort to rank items by letting them race: each item falls at a speed set by its value, so they land in order and settle along a number line.",
+  "title": "A ball dropped on Jupiter lands first: it pulls 2.4 times harder than Earth",
+  "subtitle": "Surface gravity of the planets, the Moon and Pluto, m/s²",
+  "howToRead": "Each ball is dropped from the same height under its own world's gravity, then rests at its value on the number line; balls with nearly equal values stack.",
+  "useWhen": ["ranking 5 to 15 items where the order of arrival is the story", "the value is itself a speed, a rate or a force", "a short, memorable reveal in an explainer"],
+  "avoidWhen": ["many items share nearly the same value", "values can be negative", "readers need to compare values precisely (use a dot plot)"],
+  "fields": [
+    { "name": "body", "type": "category", "description": "planet, moon or dwarf planet" },
+    { "name": "gravity", "type": "number", "description": "surface gravity, m/s²", "unit": "m/s²", "format": "decimal" }
+  ],
+  "interactions": ["hover or tap a ball to read its gravity and how long a 10 m drop takes", "Play steps through the landing order", "Drop again releases them all"],
+  "motion": "All ten balls are released together and accelerate at their world's real gravity (scaled to the screen), so Jupiter lands in half a second and Pluto takes about three.",
+  "sound": "A plink now and then as balls land, higher for stronger gravity; a chime when the last one lands. Quiet while it starts; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "Jupiter, lands 1st", "text": "{label}: {value}"}, {"type": "underline", "words": "2.4 times", "in": "title"}],
+  "tags": ["sort", "rank", "physics", "space", "planets", "gravity", "dot plot"],
+  "hints": { "groups": ["Rocky planets", "Gas giants", "Ice giants", "Moon and Pluto"], "groupOf": { "Mercury": 0, "Venus": 0, "Earth": 0, "Mars": 0, "Jupiter": 1, "Saturn": 1, "Uranus": 2, "Neptune": 2, "Moon": 3, "Pluto": 3 }, "physics": { "unit": "m/s²", "earth": 9.8, "drop": 10 } },
+  "mobile": "desktop", "mobileNote": "4 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "source": { "title": "Planetary Fact Sheet (metric)", "publisher": "NASA Space Science Data Coordinated Archive", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
+  "note": "Gravity at the giant planets is given at the level where pressure is one bar; they have no solid surface. The 10 m fall times are worked out from the gravity and ignore air."
+}

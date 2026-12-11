@@ -1,0 +1,27 @@
+{
+  "id": "where-do-you-sit",
+  "name": "Where do you sit?",
+  "family": "spread",
+  "tier": "free",
+  "summary": "Use a where-do-you-sit chart to let readers place themselves among real values with a slider, so a distribution becomes personal.",
+  "title": "Tonga has almost fifty times more meat per person than DR Congo",
+  "subtitle": "Meat supplied for food per person per year, kg, 181 countries, 2024",
+  "howToRead": "Each dot is a country; move the slider to your weekly meat and your dot lands among them.",
+  "useWhen": ["readers can estimate their own value in the same unit", "the spread is wide and surprising", "you want a distribution to feel personal"],
+  "avoidWhen": ["readers cannot know their own value", "the measure is sensitive (income, health) and placing people could shame them", "fewer than about 20 values"],
+  "fields": [
+    { "name": "year", "type": "year", "description": "the year of the supply figures" },
+    { "name": "countries[].country", "type": "place", "description": "the country" },
+    { "name": "countries[].kg", "type": "number", "description": "meat supplied for food per person per year, kg", "unit": "kg", "format": "decimal" }
+  ],
+  "hints": { "noun": "countries", "callouts": ["Democratic Republic of Congo", "India", "Japan", "China", "United Kingdom", "Brazil", "United States", "Tonga"], "calloutsPhone": ["Democratic Republic of Congo", "India", "China", "Brazil", "United States", "Tonga"], "shortNames": { "Democratic Republic of Congo": "DR Congo", "United Kingdom": "UK", "United States": "US" }, "you": 47, "youLabel": "Your meat a year" },
+  "interactive": ["slider"],
+  "interactions": ["drag the slider to set your grams of meat a week", "hover or tap a dot to read a country"],
+  "motion": "Countries drop into the swarm from the left; your dot glides to its place as you slide.", "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "fifty times", "in": "title"}],
+  "tags": ["you are here", "personal", "slider", "distribution", "beeswarm", "food", "meat"],
+  "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "Meat supply per person", "publisher": "Our World in Data (FAO Food Balances)", "url": "https://ourworldindata.org/grapher/meat-supply-per-person", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Supply is meat available for food at retail, including what is wasted at home, so it is higher than what people eat."
+}

@@ -1,0 +1,92 @@
+{
+  "id": "how-many-fit",
+  "name": "How many fit",
+  "family": "scale",
+  "tier": "free",
+  "summary": "Use a how-many-fit chart to make a ratio of sizes countable: pour the smaller thing into the bigger one and count them as they land.",
+  "title": "About 1,400 Earths would fit inside Jupiter, and 1.3 million inside the Sun",
+  "subtitle": "How many of a smaller body fit inside a bigger one, by volume",
+  "howToRead": "The big circle is the larger body; each dot is one of the smaller body (or a thousand, for the Sun), poured in from the bottom.",
+  "useWhen": [
+    "a ratio between two sizes that is hard to feel as a number",
+    "the count is between about 10 and a few thousand (or can be grouped)",
+    "a step-by-step story from small to huge"
+  ],
+  "avoidWhen": [
+    "the shapes would not really pack (say so in a note)",
+    "the ratio is under about 5 (side-by-side silhouettes are clearer)",
+    "you compare many items at once"
+  ],
+  "fields": [
+    {
+      "name": "small",
+      "type": "category",
+      "description": "the smaller body"
+    },
+    {
+      "name": "big",
+      "type": "category",
+      "description": "the larger body"
+    },
+    {
+      "name": "smallKm",
+      "type": "number",
+      "description": "the smaller body's diameter, km",
+      "unit": "km",
+      "format": "count"
+    },
+    {
+      "name": "bigKm",
+      "type": "number",
+      "description": "the larger body's diameter, km (null for the Sun, which uses the volume ratio)",
+      "unit": "km",
+      "format": "count"
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "description": "how many of the smaller fit in the larger, by volume",
+      "unit": "fit",
+      "format": "count"
+    }
+  ],
+  "interactions": [
+    "click or tap a comparison in the list to pour it",
+    "hover the big circle to read its size"
+  ],
+  "motion": "Dots pour in from the bottom while the counter climbs, so the number is felt before it is read.",
+  "motionDir": "up",
+  "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "1,400 Earths",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "how many fit",
+    "ratio",
+    "counting",
+    "volume",
+    "planets",
+    "space",
+    "scale",
+    "unit chart"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Planetary Fact Sheet and Sun Fact Sheet",
+    "publisher": "NASA Space Science Data Coordinated Archive (NSSDCA)",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+    "license": "US Government work, public domain",
+    "retrieved": "2026-12-01"
+  },
+  "note": "Counts are volume ratios, (big diameter ÷ small diameter)³, treating planets as spheres and ignoring the gaps between packed balls; the Sun uses NASA's Sun/Earth volume ratio. The dots are packed for counting and are not to scale."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "contour-lines",
+  "name": "Contour lines",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use contour lines (stacked ridgelines) to show the same yearly shape repeated many times, like a record sleeve, so both the cycle and its drift show at once.",
+  "title": "Each year Earth breathes CO₂ in and out, and each breath starts higher",
+  "subtitle": "Monthly mean CO₂ at Mauna Loa, Hawaii, parts per million, 1959–2025; one line per year",
+  "howToRead": "Each line is one year of monthly CO₂, placed at its average height (the wiggle drawn 3× taller); the wiggle is plants drawing CO₂ down each northern summer, and the widening gaps show the rise speeding up.",
+  "useWhen": ["one repeating cycle (a day, a year) measured over many periods", "both the shape of the cycle and its long drift matter", "an arresting cover image that still carries true values"],
+  "avoidWhen": ["you have only a few periods (use small multiples)", "readers need exact values month by month", "periods overlap so much the lines become a solid mass"],
+  "fields": [
+    { "name": "year", "type": "year", "description": "calendar year (complete years only)" },
+    { "name": "ppm", "type": "number", "description": "one value per period of the cycle, in order, ppm (twelve monthly means, January to December, in the example; any count works, named by hints.periods, else month initials for twelve, else 1 to N)", "unit": "ppm", "format": "decimal" }
+  ],
+  "hints": { "wiggle": "seasonal wiggle" },
+  "interactions": ["hover or tap a line to read the year's average, its seasonal swing and its rise on the year before"],
+  "motion": "The ridges rise into place one year at a time from 1959, like the record building up.", "motionDir": "up",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "starts higher", "in": "title"}],
+  "tags": ["ridgeline", "joy plot", "data art", "CO2", "climate", "seasonal cycle", "Keeling curve"],
+  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "source": { "title": "Mauna Loa CO₂ monthly mean data", "publisher": "NOAA Global Monitoring Laboratory (Scripps Institution of Oceanography before 1974)", "url": "https://gml.noaa.gov/ccgg/trends/data.html", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
+  "note": "Each line sits at its year's average CO₂ on the ppm scale; the seasonal wiggle around it is drawn three times taller so the ridges read, and the flat ends are drawn only to make the ridge. Hover gives the true values. A few early months were interpolated by NOAA.",
+  "reference": { "title": "Unknown Pleasures cover (after the pulsar CP 1919 plots)", "author": "Peter Saville; Harold D. Craft Jr.", "url": "https://en.wikipedia.org/wiki/Unknown_Pleasures#Artwork_and_packaging" }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "icon-array",
+  "name": "Icon array",
+  "family": "parts",
+  "tier": "free",
+  "summary": "Use an icon array to turn a percentage into people: 100 figures with the share filled, read as 'so many in 100'.",
+  "title": "Seven in 100 Nobel Prizes have gone to women; in the 2020s it is one in five",
+  "subtitle": "Nobel Prizes awarded to people that went to women, per 100 prizes, 1901 to 2026",
+  "howToRead": "Each figure is one prize in 100; filled figures went to women. Pick a decade to refill the block for that decade.",
+  "useWhen": ["one share that readers should feel as people (risks, odds, rates)", "audiences who find percentages abstract", "a share that changes over time or between groups"],
+  "avoidWhen": ["shares below about 1 in 100 (use 1 in 1,000)", "several parts (use a waffle)", "precise comparison of close shares"],
+  "fields": [
+    { "name": "decade", "type": "year", "description": "the period's first year, evenly spaced (decades in the example, named 1900s…; other periods by their value)" },
+    { "name": "women", "type": "number", "description": "the part's count that period (prizes to women in the example); its name is hints.part", "unit": "prizes", "format": "count" },
+    { "name": "prizes", "type": "number", "description": "the whole count that period (all prizes to people in the example)", "unit": "prizes", "format": "count" },
+    { "name": "all", "type": "number", "description": "the same two counts over every period (optional: else the periods are summed)", "unit": "prizes", "format": "count", "optional": true },
+    { "name": "through", "type": "year", "description": "the last year counted (optional: else the last period)", "optional": true }
+  ],
+  "interactions": ["hover or tap a figure to read the share", "tap a decade's column to refill the 100 figures for it; All years returns", "Play steps through the decades"],
+  "motion": "All 100 figures appear grey, then the women's share fills in one figure at a time while the number counts up.", "motionDir": "scatter",
+  "sound": "A chime on All years. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "underline", "words": "one in five", "in": "title"}],
+  "tags": ["icon array", "pictogram", "out of 100", "risk", "nobel", "gender", "science", "share", "frequency"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "Nobel Prize laureates (API v2.1)", "publisher": "Nobel Prize Outreach", "url": "https://www.nobelprize.org/about/developer-zone-2/", "license": "CC0 1.0", "retrieved": "2026-12-01" },
+  "hints": { "from": 1901, "part": "women", "rest": "men", "verb": "went to" },
+  "note": "Counts prizes to people (organisations left out); shares are rounded to whole figures. The 2020s run to 2026."
+}

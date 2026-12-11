@@ -1,0 +1,25 @@
+{
+  "id": "annotated-line",
+  "name": "Annotated line",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use an annotated line to tell a story along a trend: a few callouts mark the moments that explain its shape.",
+  "title": "2024 was the warmest year on record, 1.28 °C above the 1951 to 1980 average",
+  "subtitle": "Global mean surface temperature, land and ocean, difference from the 1951 to 1980 average, °C, 1880 to 2025",
+  "howToRead": "The line is each year's global temperature against the 1951 to 1980 average; orange bars are warmer years, blue cooler, and callouts mark turning points.",
+  "useWhen": ["one series with a few moments that explain it", "a general audience needs the story, not just the shape", "the callouts are facts the reader can check"],
+  "avoidWhen": ["many series (callouts get lost)", "more than about six callouts", "the explanations are guesses"],
+  "fields": [
+    { "name": "year", "type": "year", "description": "the year" },
+    { "name": "anomaly", "type": "number", "description": "global mean temperature difference from 1951 to 1980, °C", "unit": "°C", "format": "decimal" }
+  ],
+  "hints": { "baseline": "1951–1980 average", "high": "warmest", "low": "coldest", "event1Year": 1992, "event1": "Pinatubo's haze", "event1Note": "cools the planet {change} in a year", "event1At": 0.07, "event2Year": 1998, "event2": "a strong El Niño", "event2Note": "a new record, {v}", "event2At": 0.878, "event3Year": 2016, "event3": "El Niño again", "event3Note": "{v}, another record", "event3At": 0.786 },
+  "interactions": ["move along the line to read any year and its rank", "Play tours the callouts one by one"],
+  "motion": "The line draws on through 145 years at an even pace, with bars and callouts appearing as it reaches them.", "motionDir": "chord-a",
+  "sound": "A pop pitched by temperature on hover; a chime per callout on the tour. Quiet between steps; mute it from its card.",
+  "tags": ["annotation", "callouts", "storytelling", "climate", "temperature", "warming"],
+  "annotations": [{"kind": "underline", "on": "\"warmest\" in the record year's note"}],
+  "mobile": "desktop", "mobileNote": "9 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "GISS Surface Temperature Analysis (GISTEMP v4), global annual means", "publisher": "NASA Goddard Institute for Space Studies", "url": "https://data.giss.nasa.gov/gistemp/", "license": "Public domain (NASA data)", "retrieved": "2026-12-01" },
+  "note": "The coldest and warmest years and each callout's value are computed from the data; the eruption and El Niño labels are the widely documented causes of those years' swings."
+}

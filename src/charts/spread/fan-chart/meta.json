@@ -1,0 +1,28 @@
+{
+  "id": "fan-chart",
+  "name": "Fan chart",
+  "family": "spread",
+  "tier": "free",
+  "summary": "Use a fan chart to show a forecast whose uncertainty widens with time: a central line inside nested bands.",
+  "title": "By 2100 the world will most likely hold between 9 and 11.4 billion people",
+  "subtitle": "World population, billions: UN estimates 1950–2023 and the probabilistic projection to 2100",
+  "howToRead": "The solid line is what happened; the dashed line is the UN's central projection, the darker band holds 80% of likely futures and the lighter one 95%.",
+  "useWhen": ["a forecast or projection with ranges", "uncertainty grows with time and that is part of the message", "one series, perhaps with history before it"],
+  "avoidWhen": ["several forecasts at once (the bands pile up)", "the range has no stated probability", "readers need one exact number (give the median and say so)"],
+  "fields": [
+    { "name": "year", "type": "year", "description": "the year" },
+    { "name": "median", "type": "number", "description": "the estimate, then the medium-variant projection, billions", "unit": "billion people", "format": "decimal" },
+    { "name": "lo80", "type": "number", "description": "lower bound of the 80% prediction interval, billions (projections only)", "unit": "billion people", "format": "decimal" },
+    { "name": "hi80", "type": "number", "description": "upper bound of the 80% prediction interval, billions", "unit": "billion people", "format": "decimal" },
+    { "name": "lo95", "type": "number", "description": "lower bound of the 95% prediction interval, billions", "unit": "billion people", "format": "decimal" },
+    { "name": "hi95", "type": "number", "description": "upper bound of the 95% prediction interval, billions", "unit": "billion people", "format": "decimal" }
+  ],
+  "interactions": ["move along the chart to read any year and its ranges", "Play steps through each decade to 2100"],
+  "motion": "The fan unfurls from 2023 towards 2100, the inner band first.", "motionDir": "chord-a",
+  "sound": "Paper unrolls as it draws left to right. No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "soundPicks": {"appear": "paper-roll"},
+  "tags": ["forecast", "projection", "uncertainty", "bands", "population", "prediction interval"],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "World Population Prospects 2024: total population by sex (probabilistic projections)", "publisher": "United Nations, Department of Economic and Social Affairs, Population Division", "url": "https://population.un.org/wpp/downloads", "license": "CC BY 3.0 IGO", "retrieved": "2026-12-01" },
+  "note": "The central line is the UN medium variant; the bands are the UN's 80% and 95% prediction intervals. The median projection peaks at 10.3 billion in the 2080s."
+}

@@ -1,0 +1,25 @@
+{
+  "id": "dumbbell",
+  "name": "Dumbbell",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use a dumbbell to show one change per item: where each started, where it ended, and the gap between.",
+  "title": "Every region gained decades of life since 1950",
+  "subtitle": "Life expectancy at birth, years, 1950 and 2023",
+  "howToRead": "Each line joins 1950 (hollow) to 2023 (filled) for one region; longer lines are bigger gains.",
+  "useWhen": ["each item has exactly two values (before and after, with and without)", "the size of the change matters more than the path", "there are 3 to 15 items"],
+  "avoidWhen": ["you have many time points (use a line or a slope)", "the two values are in different units", "only one item changes (use a big number)"],
+  "fields": [
+    { "name": "region", "type": "category", "description": "the item" },
+    { "name": "y1950", "type": "number", "description": "the start value (the hollow dot): life expectancy in 1950, years; its label is hints.from, else the year in this description, else \"start\"", "unit": "years", "format": "decimal" },
+    { "name": "y2023", "type": "number", "description": "the end value (the filled dot): life expectancy in 2023, years; its label is hints.to, else the year in this description, else \"end\"", "unit": "years", "format": "decimal" }
+  ],
+  "interactions": ["hover or tap a row to read both values and the gain"],
+  "motion": "The filled dot travels from the start to the end value when the chart comes into view, drawing the gain.", "motionDir": "chord-a",
+  "sound": "A soft pop on hover, pitched by row. Quiet between steps; mute it from its card.",
+  "hints": { "from": "1950", "to": "2023" },
+  "tags": ["before and after", "change", "gap", "two values", "comparison"],
+  "annotations": [{"kind": "highlight", "on": "the biggest gain's number"}, {"type": "underline", "words": "decades", "in": "title"}],
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "16:9",
+  "source": { "title": "Life expectancy", "publisher": "Our World in Data (UN World Population Prospects, HMD, Zijdeman et al.)", "url": "https://ourworldindata.org/grapher/life-expectancy", "license": "CC BY 4.0", "retrieved": "2026-12-01" }
+}

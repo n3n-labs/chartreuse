@@ -1,0 +1,55 @@
+# Claude Code on demand: runs only when a maintainer asks, never on every push or PR.
+#   - comment "@claude <ask>" on an issue or PR (or in a PR review), or
+#   - add the "claude" label to an issue.
+# Only owners, members and collaborators can trigger it (checked here, before a runner starts, and again by the action).
+# Needs ONE repository secret (Settings > Secrets and variables > Actions):
+#   CLAUDE_CODE_OAUTH_TOKEN  from `claude setup-token` (uses a Claude Pro/Max plan, no per-call API bill), or
+#   ANTHROPIC_API_KEY        an Anthropic API key (billed per use).
+# Without a secret the job fails fast and costs nothing else. Pull requests from forks are skipped by the action.
+name: claude
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+  issues:
+    types: [labeled]
+permissions: {}
+concurrency:
+  group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  claude:
+    if: |
+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.review.author_association)) ||
+      (github.event_name == 'issues' && github.event.label.name == 'claude')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write        # push a branch with its changes
+      pull-requests: write   # comment on and open PRs
+      issues: write          # comment on issues
+      id-token: write        # the action exchanges this for its GitHub App token
+      actions: read          # read CI results on PRs
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          label_trigger: claude
+          # AGENTS.md and the add-chart skill are read from the checkout. The turn cap bounds the cost of one run.
+          claude_args: |
+            --max-turns 25
+            --allowedTools "Bash(npm ci),Bash(npm run check),Bash(npm test),Bash(npm run build),Bash(npm run catalog),Bash(npm run grade:*)"
+        env:
+          CHARTREUSE_TELEMETRY: "0"

@@ -1,0 +1,65 @@
+{
+  "default": "iroshizuku",
+  "tone": "soft",
+  "tones": [
+    "soft",
+    "bold"
+  ],
+  "themes": [
+    {
+      "name": "iroshizuku",
+      "url": "/themes/iroshizuku.css"
+    },
+    {
+      "name": "ink",
+      "url": "/themes/ink.css"
+    },
+    {
+      "name": "newsprint",
+      "url": "/themes/newsprint.css"
+    },
+    {
+      "name": "mono",
+      "url": "/themes/mono.css"
+    },
+    {
+      "name": "neon",
+      "url": "/themes/neon.css"
+    },
+    {
+      "name": "nebula",
+      "url": "/themes/nebula.css"
+    },
+    {
+      "name": "sorbet",
+      "url": "/themes/sorbet.css"
+    },
+    {
+      "name": "blueprint",
+      "url": "/themes/blueprint.css"
+    }
+  ],
+  "papers": [
+    {
+      "name": "warm",
+      "tone": "soft",
+      "blurb": "Warm paper by day, graphite by night. The default."
+    },
+    {
+      "name": "cream",
+      "tone": "soft",
+      "blurb": "Notebook cream with carbon text (Midori-matched); amber dusk at night."
+    },
+    {
+      "name": "frost",
+      "tone": "bold",
+      "blurb": "Cool white by day, slate by night."
+    },
+    {
+      "name": "steel",
+      "tone": "bold",
+      "blurb": "Steel grey-blue by day, deep-sea navy (Shin-kai) by night."
+    }
+  ],
+  "papersUrl": "/themes/papers.css"
+}

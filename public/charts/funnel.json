@@ -1,0 +1,118 @@
+{
+  "id": "funnel",
+  "name": "Funnel",
+  "family": "flow",
+  "tier": "free",
+  "summary": "Use a funnel to show how many survive each step of a process, and where most of them drop out.",
+  "title": "Of 9,564 signals Kepler flagged, ten are Earth-sized planets in temperate orbits",
+  "subtitle": "Kepler Objects of Interest by stage, NASA Exoplanet Archive cumulative table",
+  "howToRead": "Each bar's width is how many signals reached that stage; the pipes between them show what was lost and why.",
+  "useWhen": [
+    "every item passes through the same ordered stages",
+    "the drop between stages is the story",
+    "there are 3 to 7 stages"
+  ],
+  "avoidWhen": [
+    "items can skip or return to stages (use a Sankey or state transitions)",
+    "stages are not nested subsets of each other",
+    "you want to compare several funnels (use grouped bars)"
+  ],
+  "fields": [
+    {
+      "name": "stages[].stage",
+      "type": "category",
+      "description": "the stage, in order"
+    },
+    {
+      "name": "stages[].count",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "signals that reached it",
+      "unit": "signals",
+      "format": "count"
+    },
+    {
+      "name": "stages[].detail",
+      "type": "text",
+      "description": "what the stage means"
+    },
+    {
+      "name": "stages[].lost",
+      "type": "text",
+      "description": "why the others dropped out before it"
+    },
+    {
+      "name": "planets[].name",
+      "type": "id",
+      "description": "each planet that reached the last stage"
+    },
+    {
+      "name": "planets[].radius",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "radius, Earth = 1",
+      "unit": "× Earth",
+      "format": "decimal",
+      "fixed": true
+    },
+    {
+      "name": "planets[].insolation",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "sunlight received, Earth = 1",
+      "unit": "× Earth",
+      "format": "decimal",
+      "fixed": true
+    },
+    {
+      "name": "planets[].periodDays",
+      "type": "number",
+      "sign": "non-negative",
+      "description": "length of its year, days",
+      "unit": "days",
+      "format": "decimal",
+      "fixed": true
+    }
+  ],
+  "interactions": [
+    "hover or tap a stage to read its count",
+    "hover a planet to read its size, sunlight and year",
+    "Play walks down the stages"
+  ],
+  "motion": "The stages pour in one under the other, each narrower than the last; the ten survivors pop out at the bottom.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "ten are Earth-sized",
+      "in": "title",
+      "style": "underline"
+    }
+  ],
+  "tags": [
+    "drop-off",
+    "conversion",
+    "pipeline",
+    "stages",
+    "space",
+    "exoplanets",
+    "Kepler"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Kepler Objects of Interest, cumulative table",
+    "publisher": "NASA Exoplanet Archive (NASA Exoplanet Science Institute, Caltech/IPAC)",
+    "url": "https://exoplanetarchive.ipac.caltech.edu/docs/data.html",
+    "license": "Public domain (NASA); acknowledgement requested",
+    "retrieved": "2026-12-01"
+  },
+  "note": "\"Earth-sized\" means under 1.5 Earth radii and \"temperate\" means 0.25 to 2 times Earth's sunlight: simple cut-offs, not a full habitable-zone model. Sizes and sunlight are Kepler's catalogue values."
+}

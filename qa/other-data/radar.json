@@ -1,0 +1,5 @@
+[{"country":"Japan","year":2022,"food":25.8,"housing":24.1,"transport":12.4,"health":4.9,"education":2.3,"leisure":10.6},
+{"country":"Mexico","year":2022,"food":36.4,"housing":17.9,"transport":18.2,"health":3.4,"education":4.8,"leisure":5.2},
+{"country":"Kenya","year":2022,"food":44.6,"housing":14.3,"transport":9.5,"health":2.7,"education":7.9,"leisure":2.4},
+{"country":"Germany","year":2022,"food":14.2,"housing":31.6,"transport":13.5,"health":5.2,"education":0.9,"leisure":10.1},
+{"country":"India","year":2022,"food":39.1,"housing":13.8,"transport":11.2,"health":6.1,"education":5.4,"leisure":3.3}]

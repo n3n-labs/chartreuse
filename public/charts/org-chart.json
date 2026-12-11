@@ -1,0 +1,86 @@
+{
+  "id": "org-chart",
+  "name": "Org chart",
+  "family": "hierarchy",
+  "tier": "free",
+  "summary": "Use an org chart to show who sits under whom as boxes joined top-down, with one small measure per box when it helps.",
+  "title": "Weather and trade write four in five of the US Commerce Department's official notices",
+  "subtitle": "The Department of Commerce and its agencies, with the documents each published in the Federal Register in 2025",
+  "howToRead": "The department sits at the top and its agencies hang beneath it, busiest first; each bar is that agency's share of the department's documents.",
+  "useWhen": [
+    "reporting lines or containment, with 3 to 30 boxes",
+    "each box needs a short name, a long name and maybe one number",
+    "readers know the organisation and look for a part of it"
+  ],
+  "avoidWhen": [
+    "the boxes' sizes are the story (use a treemap)",
+    "hundreds of units (use a collapsible or indented tree)",
+    "people, not units, unless they agreed to be shown"
+  ],
+  "fields": [
+    {
+      "name": "name",
+      "type": "category",
+      "description": "the unit's full name"
+    },
+    {
+      "name": "short",
+      "type": "category",
+      "description": "its short name or acronym"
+    },
+    {
+      "name": "docs",
+      "type": "number",
+      "description": "Federal Register documents in 2025 that list this unit",
+      "unit": "documents",
+      "format": "count"
+    },
+    {
+      "name": "children",
+      "type": "id",
+      "description": "the units beneath it"
+    }
+  ],
+  "hints": {
+    "rootLabel": "Department of Commerce",
+    "period": "2025"
+  },
+  "interactions": [
+    "hover or tap a box to read its full name and count"
+  ],
+  "motion": "The connectors draw down from the department, then each agency's box drops out of it into place and its bar fills.",
+  "motionDir": "chord-a",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "four in five",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "org chart",
+    "organisation",
+    "tree",
+    "boxes",
+    "government",
+    "hierarchy",
+    "weather",
+    "noaa"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-02",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "Federal Register API: agencies and documents search (publication year 2025)",
+    "publisher": "Office of the Federal Register, US National Archives",
+    "url": "https://www.federalregister.gov/developers/documentation/api/v1",
+    "license": "Public domain (US government work)",
+    "retrieved": "2026-12-01"
+  },
+  "note": "A document can list several agencies, so the department's 2,221 includes its agencies' documents. NOAA (900) and the International Trade Administration (869) together list 1,769, 80% of the total. Agencies with no 2025 documents are left out."
+}

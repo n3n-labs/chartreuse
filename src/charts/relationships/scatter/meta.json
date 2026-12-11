@@ -1,0 +1,27 @@
+{
+  "id": "scatter",
+  "name": "Scatter",
+  "family": "relationships",
+  "tier": "free",
+  "summary": "Use a scatter to show how two measures relate across many items, and to spot the ones that break the pattern.",
+  "title": "Switzerland is richer per person than the US, yet emits a quarter of the CO2",
+  "subtitle": "GDP per person (international $, PPP) and CO2 emissions per person (tonnes), 2022, 194 countries",
+  "howToRead": "Each dot is a country: further right is richer, higher emits more CO2 per person; both axes are logarithmic.",
+  "useWhen": ["two numeric measures per item and you want to see if they move together", "there are 20 to a few thousand items", "the outliers matter as much as the trend"],
+  "avoidWhen": ["one of the measures is a category (use bars or a strip)", "only a handful of items (use a labelled scatter or a dot plot)", "the items are points in time (use a connected scatter or a line)", "more than six colour groups (the rest share one grey \"other\")"],
+  "fields": [
+    { "name": "country", "type": "category", "description": "the item" },
+    { "name": "continent", "type": "category", "description": "colour group: any labels; up to six get their own colour, the rest share one grey \"other\"" },
+    { "name": "gdp", "type": "number", "sign": "positive", "description": "GDP per person, international $ at 2021 prices (PPP)", "unit": "USD", "format": "currency" },
+    { "name": "co2", "type": "number", "sign": "positive", "description": "fossil and industry CO2 emissions per person, tonnes", "unit": "tonnes", "format": "count" }
+  ],
+  "hints": { "groups": ["Asia", "Africa", "Europe", "North America", "South America", "Oceania"], "callouts": ["Qatar", "United States", "Switzerland", "China", "India", "Saudi Arabia", "Sweden", "Ethiopia"], "calloutsPhone": ["Qatar", "United States", "Switzerland", "India", "Ethiopia"] },
+  "interactions": ["hover or tap a dot to read the country, its CO2 and its GDP", "hover a continent in the key to light only its countries"],
+  "motion": "Dots rise from the floor to their places, poorest first, so the upward slope draws itself; the callout labels fade in last.", "motionDir": "up",
+  "sound": "A pop on hover pitched by continent. Quiet between steps; mute it from its card.",
+  "annotations": [{"type": "callout", "at": "Switzerland", "text": "{label}: {value} of CO2 a person"}, {"type": "underline", "words": "a quarter", "in": "title"}],
+  "tags": ["scatter", "correlation", "two measures", "outliers", "log scale", "climate", "emissions"],
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "source": { "title": "CO2 emissions per capita; GDP per capita, PPP (constant 2021 international $)", "publisher": "Our World in Data (Global Carbon Budget 2026; World Bank)", "url": "https://ourworldindata.org/grapher/co-emissions-per-capita", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Territorial emissions from fossil fuels and industry; they exclude land use and emissions embedded in imports."
+}

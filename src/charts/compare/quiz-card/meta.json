@@ -1,0 +1,25 @@
+{
+  "id": "quiz-card",
+  "name": "Which is bigger?",
+  "family": "compare",
+  "tier": "free",
+  "summary": "Use a which-is-bigger quiz to make readers commit to a guess between two items before showing the real values and where both sit among the rest.",
+  "title": "A kilo of dark chocolate has a bigger footprint than a kilo of chicken",
+  "subtitle": "Greenhouse gas emissions per kilogram of food, kg CO2-equivalents, global median across the supply chain",
+  "howToRead": "Tap the food you think has the bigger footprint; both values appear, and the strip below shows where they sit among 38 foods.",
+  "useWhen": ["readers hold confident but wrong intuitions about pairs", "you have a set of comparable items to draw pairs from", "a playful, social, repeatable format fits"],
+  "avoidWhen": ["the comparison needs nuance a single number hides", "readers need the whole ranking (use sorted bars)", "the pairs would trick rather than teach"],
+  "fields": [
+    { "name": "food", "type": "category", "description": "the item (at least 2); the pairs asked come from hints.pairs when both items are in the data, else are picked from the data" },
+    { "name": "kgCO2e", "type": "number", "description": "greenhouse gases per kilogram of food, kg CO2-equivalents", "unit": "kg CO₂e", "format": "decimal" }
+  ],
+  "interactive": ["guess"],
+  "interactions": ["tap a card to answer", "Next goes to the next pair", "hover or tap a dot on the strip to read any food"],
+  "motion": "The cards fill up from the bottom to their values after you choose, and the two foods light up on the strip below.", "motionDir": "up",
+  "sound": "A chime for a right answer; a low pop for a wrong one. Quiet between steps; mute it from its card.",
+  "tags": ["quiz", "game", "guess", "pairs", "which is bigger", "food", "climate", "carbon footprint"],
+  "hints": { "question": "which has the bigger footprint per kilo?", "pairs": [["Dark Chocolate", "Poultry Meat"], ["Pig Meat", "Cheese"], ["Fish (farmed)", "Coffee"], ["Tofu", "Rice"], ["Milk", "Soy milk"], ["Bananas", "Tomatoes"], ["Rice", "Eggs"]] },
+  "mobile": "desktop", "mobileNote": "8 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "source": { "title": "Greenhouse gas emissions per kilogram of food product", "publisher": "Our World in Data (Poore and Nemecek, 2018, Science)", "url": "https://ourworldindata.org/grapher/ghg-per-kg-poore", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
+  "note": "Values are global medians across farms; the same food can vary a lot by how and where it is produced."
+}
