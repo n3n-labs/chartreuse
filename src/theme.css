@@ -322,8 +322,12 @@ html:has(main.hm) { scroll-padding-top: 54px; }
 .cr-top .cr-docs-btn, .cr-top .cr-gh-icon, .cr-top .cr-gh-star { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
 .cr-top .cr-gh-icon { padding-inline: 9px; }
 .hm-agent { text-align: left; font-size: 13px; color: var(--fg-2); }
-.hm-agent summary { cursor: pointer; color: var(--fg-2); padding: 4px 0; } .hm-agent summary:hover { color: var(--fg); }
-.hm-agent[open] summary { margin-bottom: 6px; }
+.hm-agent summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; font: 600 14px var(--ui-font);
+  color: var(--fg); background: color-mix(in oklab, var(--brand) 14%, var(--surface)); border: 1.5px solid color-mix(in oklab, var(--brand) 70%, var(--line)); transition: background .2s, transform .15s; }
+.hm-agent summary::-webkit-details-marker { display: none; }
+.hm-agent summary > span { color: var(--brand); } .hm-agent summary:hover { background: color-mix(in oklab, var(--brand) 24%, var(--surface)); } .hm-agent summary:active { transform: scale(.97); }
+.hm-chev { font-style: normal; transition: transform .2s; } .hm-agent[open] .hm-chev { transform: rotate(180deg); }
+.hm-agent[open] summary { margin-bottom: 10px; }
 .hm-agent pre { white-space: pre-wrap; }
 .hm-grid .cr-viz > svg { max-height: 560px; } /* a tall chart scales down instead of stretching its row */
 .hm-agent pre { font-size: 12px !important; max-height: 240px; overflow-y: auto !important; }

@@ -168,7 +168,7 @@ function Copy({ text, label = "Copy", event }: { text: string; label?: string; e
 }
 // The install command with a copy button; before launch it also points to the way that works today.
 export function AgentPrompt() {
-  return <details className="hm-agent"><summary>Else, pass this to your agent, and it will do the job.</summary><div className="hm-code"><pre><code>{AGENT_PROMPT}</code></pre><Copy text={AGENT_PROMPT} event={["agent_prompt.copied", {}]} /></div></details>;
+  return <details className="hm-agent"><summary><span aria-hidden="true">✦</span>Else, pass this to your agent, and it will do the job.<i className="hm-chev" aria-hidden="true">▾</i></summary><div className="hm-code"><pre><code>{AGENT_PROMPT}</code></pre><Copy text={AGENT_PROMPT} event={["agent_prompt.copied", {}]} /></div></details>;
 }
 export function Install({ id, note = true, agent = false }: { id: string; note?: boolean; agent?: boolean }) {
   return (<div className="hm-install">
