@@ -24,6 +24,14 @@ import { useScrollKeeper } from "./lib/scroll";
 import { NoIndex } from "./lib/seo"; // scroll position on route changes, Back/Forward and reload
 
 // /themes moved into the Studio (Style › Theme): old links land there
+// How to say it, like Wikipedia's listen icon (Neha, 11 Dec): only on a click, in the browser's own voice, spelled the way
+// it sounds (shar-TROOZ, /ʃɑːrˈtruːz/) so every voice gets it right
+function Say() {
+  const say = () => { const s = typeof speechSynthesis !== "undefined" ? speechSynthesis : null; if (!s) return; s.cancel();
+    const u = new SpeechSynthesisUtterance("shar-trooz"); u.lang = "en-US"; u.rate = 0.85; const v = s.getVoices().find((x) => /^en(-|_)(US|GB)/i.test(x.lang)); if (v) u.voice = v; s.speak(u); };
+  return <button type="button" className="cr-say" onClick={say} title="How to say it: shar-TROOZ (/ʃɑːrˈtruːz/)" aria-label="Hear how to say Chartreuse: shar-TROOZ">
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor" /><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg></button>;
+}
 function ThemesMoved() { try { localStorage.setItem("cr.studio.tab", "theme"); } catch {} return <Navigate to="/studio" replace />; }
 
 function Top() {
@@ -39,7 +47,7 @@ function Top() {
   useTrackChange("sound.toggled", { on });
   return (
     <div className={`cr-top${menu ? " open" : ""}`}><div className="wrap">
-      <Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link>
+      <Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link><Say />
       <nav className="cr-nav cr-fold-nav" id="cr-nav" onClick={(e) => { if ((e.target as Element).closest("a")) setMenu(false); }}><NavLink to="/" end className={() => (home ? "active" : "")} aria-current={home ? "page" : undefined}>Home</NavLink><NavLink to="/studio">Studio</NavLink><a href="/docs/agents/">For agents</a></nav>
       <span className="cr-spacer" />
       <a className="cr-chip cr-docs-btn" href="/docs/">Docs</a><GitHubButtons />

@@ -372,3 +372,7 @@ html:has(main.hm) { scroll-padding-top: 54px; }
 .cr-in-chart { position: absolute; right: 13.5%; bottom: 15%; display: flex; gap: 8px; align-items: center; }
 .cr-in-chart .cr-chip { font-size: 14px; padding: 7px 14px; background: var(--raise); }
 .cr-in-chart .cr-chip.cr-in-main { font-size: 16px; padding: 10px 20px; background: var(--brand); color: var(--brand-ink); border-color: transparent; font-weight: 600; }
+
+/* the listen icon beside the name: how to say Chartreuse */
+.cr-say { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-left: -6px; margin-right: 6px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; vertical-align: middle; }
+.cr-say:hover, .cr-say:focus-visible { color: var(--fg); background: var(--hl); }
