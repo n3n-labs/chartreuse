@@ -359,3 +359,5 @@ html:has(main.hm) { scroll-padding-top: 54px; }
 .hm-faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 14px 18px; }
 .hm-faq summary { cursor: pointer; font-weight: 700; } .hm-faq p { margin: 10px 0 0; color: var(--fg-2); }
 .hm-hero-chart p { font-size: 13px !important; max-width: none; }
+.cr-sound-table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 14px; } .cr-sound-table th, .cr-sound-table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cr-sound-table th { font: 600 12px var(--ui-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; } .cr-sound-btns { display: flex; flex-wrap: wrap; gap: 6px; } .cr-sound-table details a { font-size: 13px; }

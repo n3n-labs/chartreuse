@@ -13,6 +13,7 @@ import { useTrackChange } from "./lib/track"; // analytics: no-op without VITE_P
 import { useLook } from "./lib/themeswitch";
 // rarely-first pages load on demand, so the home and chart pages download less (Core Web Vitals)
 const QA = lazy(() => import("./pages/QA").then((m) => ({ default: m.QA })));
+const Sounds = lazy(() => import("./pages/Sounds").then((m) => ({ default: m.Sounds })));
 const Design = lazy(() => import("./pages/Design").then((m) => ({ default: m.Design })));
 const Studio = lazy(() => import("./pages/Studio").then((m) => ({ default: m.Studio })));
 import { Embed } from "./pages/Embed";
@@ -41,8 +42,8 @@ function Top() {
       <nav className="cr-nav cr-fold-nav" id="cr-nav" onClick={(e) => { if ((e.target as Element).closest("a")) setMenu(false); }}><NavLink to="/" end className={() => (home ? "active" : "")} aria-current={home ? "page" : undefined}>Home</NavLink><NavLink to="/studio">Studio</NavLink><a href="/docs/agents/">For agents</a></nav>
       <span className="cr-spacer" />
       <a className="cr-chip cr-docs-btn" href="/docs/">Docs</a><GitHubButtons />
-      <button type="button" className="cr-chip" aria-pressed={on} onClick={() => { sound.on = !on; if (!on) sound.chime(); }} aria-label="Sound">♪<span className="cr-long">{on ? " Sound on" : " Sound off"}</span></button>
-      <button type="button" className="cr-chip" onClick={() => { setTheme(dark ? "light" : "dark"); sound.tick(); }} aria-label={dark ? "Switch to light" : "Switch to dark"}>{dark ? "☀" : "☾"}<span className="cr-long">{dark ? " Light" : " Dark"}</span></button>
+      <button type="button" className="cr-chip" aria-pressed={on} onClick={() => { sound.on = !on; }} aria-label="Sound">♪<span className="cr-long">{on ? " Sound on" : " Sound off"}</span></button>
+      <button type="button" className="cr-chip" onClick={() => { setTheme(dark ? "light" : "dark"); }} aria-label={dark ? "Switch to light" : "Switch to dark"}>{dark ? "☀" : "☾"}<span className="cr-long">{dark ? " Light" : " Dark"}</span></button>
       <button type="button" className="cr-chip cr-menu" aria-expanded={menu} aria-controls="cr-nav" onClick={() => setMenu(!menu)}>{menu ? "Close" : "Menu"}</button>
     </div></div>
   );
@@ -77,6 +78,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/compare" element={<Static />} />
         <Route path="/themes" element={<ThemesMoved />} />
         <Route path="/design" element={<><NoIndex /><Design /></>} />
+        <Route path="/sounds" element={<><NoIndex /><Sounds /></>} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/m" element={<Watermark />} />
         <Route path="/studio/:id?" element={<Studio />} />

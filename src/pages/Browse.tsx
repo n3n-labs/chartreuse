@@ -18,8 +18,8 @@ export function Browse() {
   const [p, setP] = useSearchParams();
   const q = p.get("q") || "", type = p.get("type") || p.get("family") || "", ratio = p.get("ratio") || "";
   const on = { mobile: p.get("mobile") === "1", interactive: p.get("interactive") === "1" };
-  const set = (k: string, v: string) => { const n = new URLSearchParams(p); if (k === "type") n.delete("family"); if (v) n.set(k, v); else n.delete(k); setP(n, { replace: true }); sound.tick(); };
-  const clear = () => { const n = new URLSearchParams(p); ["type", "family", "ratio", "mobile", "interactive", "free"].forEach((k) => n.delete(k)); setP(n, { replace: true }); sound.tick(); };
+  const set = (k: string, v: string) => { const n = new URLSearchParams(p); if (k === "type") n.delete("family"); if (v) n.set(k, v); else n.delete(k); setP(n, { replace: true }); };
+  const clear = () => { const n = new URLSearchParams(p); ["type", "family", "ratio", "mobile", "interactive", "free"].forEach((k) => n.delete(k)); setP(n, { replace: true }); };
   const isData = looksLikeData(q);
 
   const { list, note } = useMemo(() => {

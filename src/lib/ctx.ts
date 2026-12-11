@@ -69,7 +69,7 @@ export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta,
     play: (steps, onStep, labels) => hooks.setPlay({ steps, onStep: G.step(steps, onStep), labels }),
     controls,
     button: (label, onClick, pressed) => { const b = document.createElement("button"); b.type = "button"; b.className = "cr-chip"; b.textContent = label;
-      if (pressed != null) b.setAttribute("aria-pressed", String(pressed)); b.addEventListener("click", () => { G.sound.chime(); F.button(); onClick(b); }); controls.appendChild(b); return b; },
+      if (pressed != null) b.setAttribute("aria-pressed", String(pressed)); b.addEventListener("click", () => { F.button(); onClick(b); }); controls.appendChild(b); return b; },
     onEnter: (fn) => { if (!seen) enter.push(fn); else if (!RM.matches) fn(); }, // late callers (add-ons) still get their entry
     anchor: (fn) => setAnchor(el, fn),
     note: null as unknown as Ctx["note"],

@@ -11,7 +11,7 @@ const PATTERN_LABEL: Record<string, string> = { none: "None", "page-dots": "Dots
 export function ThemePicker({ themes = true }: { themes?: boolean }) {
   const [look, setLook] = useLook(); const dark = useDark();
   const chip = (on: boolean, label: React.ReactNode, onClick: () => void, key: string) => (
-    <button key={key} type="button" className="cr-chip" aria-pressed={on} onClick={() => { onClick(); sound.chime(); }}>{label}</button>);
+    <button key={key} type="button" className="cr-chip" aria-pressed={on} onClick={() => { onClick(); }}>{label}</button>);
   return (
     <div className="cr-look">
       {themes && <div className="cr-picker" role="group" aria-label="Theme"><span className="cr-picker-l">Theme</span>
@@ -40,7 +40,7 @@ export function Drop({ label, value, options, onPick }: { label: string; value: 
     setRight(box.current.getBoundingClientRect().left + list.current.offsetWidth > innerWidth - 12); list.current.focus(); }, [open]);
   const btn = () => box.current?.querySelector("button")?.focus();
   const show = () => { setAt(Math.max(0, options.indexOf(cur))); setOpen(true); };
-  const pick = (o: Opt) => { setOpen(false); btn(); if (o.value !== value) { onPick(o.value); sound.chime(); } };
+  const pick = (o: Opt) => { setOpen(false); btn(); if (o.value !== value) { onPick(o.value); } };
   const key = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") { e.preventDefault(); setAt((a) => Math.min(options.length - 1, a + 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setAt((a) => Math.max(0, a - 1)); }
@@ -75,7 +75,7 @@ export function LookBar({ lead }: { lead?: React.ReactNode } = {}) {
       {lead}
       <Drop label="Theme" value={look.preset} onPick={(v) => setLook({ preset: v })} options={PRESETS.map((p) => ({ value: p, label: p[0].toUpperCase() + p.slice(1), swatch: sw(p) }))} />
       <div className="cr-seg" role="group" aria-label="Tone">
-        {(["soft", "bold"] as Tone[]).map((t) => <button key={t} type="button" aria-pressed={look.tone === t} onClick={() => { if (look.tone !== t) { setLook({ tone: t }); sound.chime(); } }}>{t === "soft" ? "Soft" : "Bold"}</button>)}
+        {(["soft", "bold"] as Tone[]).map((t) => <button key={t} type="button" aria-pressed={look.tone === t} onClick={() => { if (look.tone !== t) { setLook({ tone: t }); } }}>{t === "soft" ? "Soft" : "Bold"}</button>)}
       </div>
       <Drop label="Paper" value={look.paper} onPick={(v) => setLook({ paper: v })}
         options={[...PAPERS.map((p) => ({ value: p.name, label: p.label, swatch: paper(p[mode].surface) })), { value: "", label: "Theme's own", swatch: paper("var(--surface)") }]} />

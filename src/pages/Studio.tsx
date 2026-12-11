@@ -195,8 +195,8 @@ export function Studio() {
             </span>
           </div>
           <div className="st-screens" role="radiogroup" aria-label="Preview on">
-            {SCREENS.map((s) => <button key={s.id} type="button" role="radio" className="cr-chip" aria-checked={device === s.id} onClick={() => { setDevice(s.id); soundLib.sound.tick(); }}>{s.label}</button>)}
-            {device === "iphone" && <button type="button" className="cr-chip" aria-pressed={turned} onClick={() => { setTurned(!turned); soundLib.sound.tick(); }}>{turned ? "Turn upright" : "Turn sideways"}</button>}
+            {SCREENS.map((s) => <button key={s.id} type="button" role="radio" className="cr-chip" aria-checked={device === s.id} onClick={() => { setDevice(s.id); }}>{s.label}</button>)}
+            {device === "iphone" && <button type="button" className="cr-chip" aria-pressed={turned} onClick={() => { setTurned(!turned); }}>{turned ? "Turn upright" : "Turn sideways"}</button>}
             {device !== "video" && <span className="st-note st-screen-note">The chart as a web page at this screen's size. Theme, data and add-ons apply; type sizes and the frame are for video.</span>}
           </div>
           <section className="st-preview" aria-label="Preview">
@@ -491,7 +491,7 @@ function AddonsGroup({ meta, look, edit }: { meta: ChartMeta; look: Look; edit: 
   // pick a point: the next click on a mark in the preview chooses it (or choose from the list)
   useEffect(() => { if (!picking) return; const v = viz(); setPoints(v ? markLabels(v) : []);
     const on = (e: MouseEvent) => { const v2 = viz(); if (!v2 || !v2.contains(e.target as Node)) return; const m = markFor(v2, e.target as Element); if (!m) return;
-      e.preventDefault(); e.stopPropagation(); setDraft({ at: m.at, text: "{label}: {value}" }); setPicking(false); sound.chime(); };
+      e.preventDefault(); e.stopPropagation(); setDraft({ at: m.at, text: "{label}: {value}" }); setPicking(false); };
     document.addEventListener("click", on, true); return () => document.removeEventListener("click", on, true); }, [picking]);
   const pickWords = () => { const sel = getSelection(), t = document.querySelector(".st-canvas .cr-title");
     const w = sel && t && sel.anchorNode && t.contains(sel.anchorNode) ? sel.toString().trim() : ""; setWords(w || under?.words || ""); };
@@ -511,7 +511,7 @@ function AddonsGroup({ meta, look, edit }: { meta: ChartMeta; look: Look; edit: 
       {draft && <div className="st-addon">
         <label className="st-l" htmlFor="ad-text">Note at {draft.at}</label>
         <input id="ad-text" type="text" maxLength={120} value={draft.text} onChange={(e) => setDraft({ ...draft, text: e.target.value })} />
-        <button type="button" className="cr-chip" disabled={!draft.text.trim()} onClick={() => { put("callout", { type: "callout", at: draft.at, text: draft.text.trim() }); setDraft(null); sound.chime(); }}>Save</button>
+        <button type="button" className="cr-chip" disabled={!draft.text.trim()} onClick={() => { put("callout", { type: "callout", at: draft.at, text: draft.text.trim() }); setDraft(null); }}>Save</button>
       </div>}
       <div className="st-addon">
         <span className="st-l">Underline</span>
@@ -530,7 +530,7 @@ function AddonsGroup({ meta, look, edit }: { meta: ChartMeta; look: Look; edit: 
         <span className="st-l">Colour</span>
         {[0, 1, 2, 3, 4, 5].map((i) => <button key={i} type="button" className="cr-chip" aria-label={`Theme colour ${i + 1}`} aria-pressed={(under?.ink ?? 0) === i && words == null}
           style={{ width: 28, height: 28, padding: 0, borderRadius: 999, background: `var(--c${i + 1})` }}
-          onClick={() => { const w = (words ?? under?.words ?? "").trim(); if (!w || !meta.title.toLowerCase().includes(w.toLowerCase())) return; put("underline", { type: "underline", words: w, in: "title", ink: i }); setWords(null); sound.chime(); }} />)}
+          onClick={() => { const w = (words ?? under?.words ?? "").trim(); if (!w || !meta.title.toLowerCase().includes(w.toLowerCase())) return; put("underline", { type: "underline", words: w, in: "title", ink: i }); setWords(null); }} />)}
       </div>}
     </Group>
   );

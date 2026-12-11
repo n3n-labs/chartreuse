@@ -35,7 +35,7 @@ function MobileLabel({ meta }: { meta: ChartMeta }) {
 function InstallChip({ id }: { id: string }) {
   const [done, setDone] = useState(false), cmd = install(id);
   if (PRELAUNCH) return <Link className="cr-chip" to={`/charts/${id}`} title="Get the code for this chart">Get code</Link>;
-  return <button type="button" className="cr-chip" title={`Copy: ${cmd}`} aria-label={`Copy the install command, ${cmd}`} onClick={() => { track("install.copied", { chart_id: id, where: "card" }); navigator.clipboard?.writeText(cmd).then(() => { setDone(true); sound.chime(); setTimeout(() => setDone(false), 1400); }, () => {}); }}>{done ? "Copied" : "Install"}</button>;
+  return <button type="button" className="cr-chip" title={`Copy: ${cmd}`} aria-label={`Copy the install command, ${cmd}`} onClick={() => { track("install.copied", { chart_id: id, where: "card" }); navigator.clipboard?.writeText(cmd).then(() => { setDone(true); setTimeout(() => setDone(false), 1400); }, () => {}); }}>{done ? "Copied" : "Install"}</button>;
 }
 export function ChartFrame({ meta, compact = false, eager = false, data: given, autoplay = false }: { meta: ChartMeta; compact?: boolean; eager?: boolean; data?: unknown; autoplay?: boolean }) {
   const host = useRef<HTMLDivElement>(null), viz = useRef<HTMLDivElement>(null), ctl = useRef<HTMLDivElement>(null), credit = useRef<HTMLDivElement>(null);
@@ -65,12 +65,12 @@ export function ChartFrame({ meta, compact = false, eager = false, data: given, 
   }, [near, meta, nonce, given]);
   // autoplay (the home hero): plays and loops on its own, unless the reader prefers less motion
   useEffect(() => { if (autoplay && play && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const t = setTimeout(() => setPlaying(true), 1200); return () => clearTimeout(t); } }, [autoplay, play]);
-  useEffect(() => { if (!playing || !play) return; const t = setInterval(() => setStep((s) => { const n = s + 1; if (n >= play.steps) { if (autoplay) { play.onStep(0); return 0; } setPlaying(false); return s; } play.onStep(n); sound.tick(); return n; }), 700 / speed); return () => clearInterval(t); }, [playing, play, speed]);
+  useEffect(() => { if (!playing || !play) return; const t = setInterval(() => setStep((s) => { const n = s + 1; if (n >= play.steps) { if (autoplay) { play.onStep(0); return 0; } setPlaying(false); return s; } play.onStep(n); return n; }), 700 / speed); return () => clearInterval(t); }, [playing, play, speed]);
 
   const say = () => sound.speak(detail ? `${detail.label}: ${detail.value}. ${detail.note ?? ""}` : `${meta.title}. ${meta.howToRead}`);
   const open = (e: React.MouseEvent) => { if (!compact || e.defaultPrevented || (e.target as Element).closest(OWN_CLICK) || getSelection()?.toString()) return;
     if (e.metaKey || e.ctrlKey) window.open(`/charts/${meta.id}`, "_blank"); else nav(`/charts/${meta.id}`); };
-  const png = async () => { if (!viz.current || saving) return; setSaving(true); try { await savePng(viz.current, meta.id); sound.chime(); } catch (e) { console.error(meta.id, e); } finally { setSaving(false); } };
+  const png = async () => { if (!viz.current || saving) return; setSaving(true); try { await savePng(viz.current, meta.id); } catch (e) { console.error(meta.id, e); } finally { setSaving(false); } };
   return (
     <article ref={host} className={compact ? "cr-card" : "cr-frame"} data-family={meta.family} data-id={compact ? meta.id : undefined} style={{ "--card-ink": famInk(meta.family) } as React.CSSProperties} onClick={open}>
       <header className="cr-head">
@@ -86,11 +86,11 @@ export function ChartFrame({ meta, compact = false, eager = false, data: given, 
       <div ref={ctl} className="cr-ctl" />
       <div className="cr-detail" aria-live="polite">{detail ? <><b>{detail.label}</b><span>{detail.value}</span>{detail.note && <em>{detail.note}</em>}</> : <span className="cr-hint">Select a mark to read its value</span>}</div>
       <div className="cr-bar">
-        {play && <><button type="button" className="cr-chip" onClick={() => { if (!playing && step >= play.steps - 1) { setStep(0); play.onStep(0); } setPlaying(!playing); sound.chime(); }}>{playing ? "❚❚ Pause" : "▶ Play"}</button>
-          <input type="range" min={0} max={play.steps - 1} value={step} aria-label="Step through the records" onChange={(e) => { const i = +e.target.value; setStep(i); play.onStep(i); sound.tick(); }} />
+        {play && <><button type="button" className="cr-chip" onClick={() => { if (!playing && step >= play.steps - 1) { setStep(0); play.onStep(0); } setPlaying(!playing); }}>{playing ? "❚❚ Pause" : "▶ Play"}</button>
+          <input type="range" min={0} max={play.steps - 1} value={step} aria-label="Step through the records" onChange={(e) => { const i = +e.target.value; setStep(i); play.onStep(i); }} />
           {play.labels && <output className="cr-step">{play.labels[step]}</output>}</>}
         {play && <button type="button" className="cr-chip cr-speed" onClick={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])} aria-label={`Play speed ${speed}×, change`} title="Play speed">{speed}×</button>}
-        {!compact && <><button type="button" className="cr-chip" aria-pressed={table} onClick={() => { setTable(!table); sound.chime(); }}>Table</button>
+        {!compact && <><button type="button" className="cr-chip" aria-pressed={table} onClick={() => { setTable(!table); }}>Table</button>
           <button type="button" className="cr-chip" onClick={say}>Read aloud</button></>}
         <button type="button" className="cr-chip" onClick={() => setNonce(nonce + 1)} aria-label={`Replay ${meta.name}`} title="Replay">↻</button>
         <MuteButton id={meta.id} name={meta.name} />

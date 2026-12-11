@@ -164,14 +164,14 @@ function InstallTabs({ where }: { where: string }) {
 }
 function Copy({ text, label = "Copy", event }: { text: string; label?: string; event?: [string, Record<string, unknown>] }) {
   const [done, setDone] = useState(false);
-  return <button type="button" className="cr-chip hm-copy" onClick={() => { if (event) track(...event); navigator.clipboard?.writeText(text).then(() => { setDone(true); sound.chime(); setTimeout(() => setDone(false), 1400); }, () => {}); }}>{done ? "Copied" : label}</button>;
+  return <button type="button" className="cr-chip hm-copy" onClick={() => { if (event) track(...event); navigator.clipboard?.writeText(text).then(() => { setDone(true); setTimeout(() => setDone(false), 1400); }, () => {}); }}>{done ? "Copied" : label}</button>;
 }
 // The install command with a copy button; before launch it also points to the way that works today.
 // The agent prompt: the pill opens it, and "Copy prompt" sits beside it at the top, so it can be copied without opening it.
 export function AgentPrompt() {
   const [open, setOpen] = useState(false);
   return (<div className="hm-agent">
-    <div className="hm-agent-row"><button type="button" className="hm-agent-pill" aria-expanded={open} onClick={() => { setOpen(!open); sound.tick(); }}><span aria-hidden="true">✦</span>Else, pass this to your agent, and it will do the job.</button>
+    <div className="hm-agent-row"><button type="button" className="hm-agent-pill" aria-expanded={open} onClick={() => { setOpen(!open); }}><span aria-hidden="true">✦</span>Else, pass this to your agent, and it will do the job.</button>
       <Copy text={AGENT_PROMPT} label="Copy prompt" event={["agent_prompt.copied", {}]} /></div>
     {open && <div className="hm-code"><pre><code>{AGENT_PROMPT}</code></pre></div>}
   </div>);
@@ -288,10 +288,10 @@ export function Home() {
         <h2 className="sec" id="hm-find-h">What data do you have?</h2>
         <div className="search">
           <svg className="glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); sound.tick(); }} placeholder={ph || "Describe your data"} aria-label="Describe what you want to show, or the data you have" />
+          <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); }} placeholder={ph || "Describe your data"} aria-label="Describe what you want to show, or the data you have" />
           {q && <span className="count">{found.guessed ? "closest ideas" : `${hits.length} ideas`}</span>}
         </div>
-        <div className="examples">{EXAMPLES.map((e) => <button key={e} type="button" className="cr-chip" aria-pressed={q === e} onClick={() => { setQ(q === e ? "" : e); sound.chime(); input.current?.focus(); }}>{e}</button>)}</div>
+        <div className="examples">{EXAMPLES.map((e) => <button key={e} type="button" className="cr-chip" aria-pressed={q === e} onClick={() => { setQ(q === e ? "" : e); input.current?.focus(); }}>{e}</button>)}</div>
         {q && (hits.length ? <>{found.guessed && <p className="hm-guess">No exact match for “{q}”, so here are the closest charts. Try words like “over time”, “share of a total” or “by country”.</p>}<div className="results hm-grid" key={hits.map((h) => h.meta.id).join()}>{hits.map((h, i) => (
             <div key={h.meta.id} style={{ animationDelay: `${i * 60}ms` }}><span className="hm-why" title={h.why || undefined}>{h.why || "\u00a0"}</span><ChartFrame meta={h.meta} compact /></div>))}</div></>
           : <p style={{ textAlign: "center", color: "var(--muted)", padding: "24px 0 48px" }}>Nothing yet for that. Try "over time", "share of a total", "a map", or <Link to="/charts">browse all {CHARTS.length}</Link>.</p>)}

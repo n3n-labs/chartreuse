@@ -12,7 +12,7 @@
 //   tap        one small mark placed among many (waffle squares, dots); x is where
 //   roll       things are moving (call every frame or so; throttled): amount 0..1 of them moving, x where
 //   play       sonify a series as notes; speak reads aloud (live only, never in video)
-// Themes: soft "paper and wood" up close (tactile, ASMR: wooden beads, paper taps, rolling grit, a small room; no tunes),
+// Themes: soft = the original Chartreuse sounds (pop, swish, chime, plink; since 11 Dec) with paper settles and rolling grit,
 // bold "glass and click", quiet (the ink theme: fewer, lower, softer).
 
 export type Role = "appear" | "highlight" | "step" | "land" | "reveal" | "done" | "tap" | "roll" | "play" | "speak";
@@ -165,6 +165,14 @@ function softPluck(c: C, out: Out, t: number, r: R, f: number, peak: number) {
   sine(c, out, t, f * 3.01, peak * 0.06, 0.06, 0.004, "triangle");
   noise(c, out, t, { dur: 0.012, peak: peak * 0.08, type: "lowpass", f0: 1800, q: 0.7, attack: 0.004, offset: r() * 0.8 });
 }
+// The first Chartreuse sounds (f58544d9, 30 Nov), which the Soft set plays again (Neha, 11 Dec: "the sound tone has changed"):
+// a sine pop that glides up, a filtered-noise swish, a two-note triangle chime, a short sine plink.
+function oTone(c: C, out: Out, t: number, f: number, d: number, type: OscillatorType, peak: number, glide = 0) {
+  const o = c.createOscillator(), g = env(c, t, peak, 0.008, d); o.type = type; o.frequency.value = f; o.frequency.setValueAtTime(f, t);
+  if (glide) o.frequency.exponentialRampToValueAtTime(f * glide, t + d);
+  o.connect(g).connect(out); o.start(t); o.stop(t + d + 0.04);
+}
+function oSwish(c: C, out: Out, t: number, peak: number) { noise(c, out, t, { dur: 0.28, peak, type: "bandpass", f0: 600, f1: 2400, q: 1, attack: 0.02 }); }
 // single moments with their own character (picks below; a chart names them in meta.soundPicks):
 // a book's pages riffled under a thumb: a short run of paper flicks, quickening, brightening, then the cover's soft thump
 function pageFlip(c: C, out: Out, t: number, r: R, peak: number) {
@@ -265,20 +273,20 @@ export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role,
   if (typeof w.x === "number" && Number.isFinite(w.x) && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = (Math.max(0, Math.min(1, w.x)) * 2 - 1) * 0.75; out.connect(p).connect(dest); }
   else out.connect(dest);
   if (theme === "soft") switch (role) {
-    case "appear": paperSlide(c, out, t, r, LV.appear); return 0.45;
-    case "highlight": softPluck(c, out, t, r, penta(392, typeof a0 === "number" ? a0 : 0), LV.highlight * 0.55); return 0.36; // a soft pluck
-    case "step": clockTick(c, out, t, r, LV.step, !!w.tock); return 0.02; // a clock's second hand: each Play step, slider move or count-in
-    case "land": { const x = clamp01(a0), tt = t + r() * 0.008;
-      if (w.settle) settle(c, out, tt, r, LV.land, clamp01(w.fill, 0));
-      else modal(c, out, tt, r, { f: 2300 * 2 ** (x * 0.5) * vary(r, 0.08), peak: LV.land * (0.3 + 0.7 * x) * vary(r, 0.2), bright: 0.35 + 0.6 * x });
-      return 0.15; }
+    case "appear": oSwish(c, out, t, LV.appear * 1.2); return 0.32; // the original swish
+    case "highlight": oTone(c, out, t, 520 + ((((typeof a0 === "number" ? a0 : 0) | 0) % 8 + 8) % 8) * 70, 0.07, "sine", LV.highlight * 0.7, 1.25); return 0.12; // the original pop
+    case "step": oTone(c, out, t, 1400, 0.025, "square", LV.step * 0.3); return 0.03;
+    case "land": { const x = clamp01(a0);
+      if (w.settle) settle(c, out, t, r, LV.land, clamp01(w.fill, 0));
+      else oTone(c, out, t, 700 + x * 900, 0.05, "sine", LV.land * (0.3 + 0.7 * x) * 0.8); // the original plink
+      return 0.1; }
     case "reveal": // a soft paper flick: a rustle sweeping down, with a low thump
       noise(c, out, t, { dur: 0.11, peak: LV.reveal, type: "bandpass", f0: 3800, f1: 1100, q: 0.8, attack: 0.004, offset: r() * 0.6 });
       sine(c, out, t, 140, LV.reveal * 0.5, 0.05, 0.004); return 0.14;
-    case "done": settle(c, out, t, r, LV.done, 0.35); return 0.2; // the last piece coming to rest, no tune
-    case "tap": paperTap(c, out, t + r() * 0.006, r, LV.tap); return 0.04;
+    case "done": oTone(c, out, t, 880, 0.18, "triangle", LV.done * 0.8); oTone(c, out, t + 0.07, 1320, 0.22, "triangle", LV.done * 0.6); return 0.32; // the original chime
+    case "tap": oTone(c, out, t + r() * 0.006, 900 + r() * 200, 0.03, "sine", LV.tap * 0.8); return 0.04;
     case "roll": grains(c, out, t, r, clamp01(a0, 0), LV.roll); return 0.2;
-    case "play": return notes(c, out, t, a0 as number[], (tt, f) => marimba(c, out, tt, f, LV.play), 261.63);
+    case "play": return notes(c, out, t, a0 as number[], (tt, f) => oTone(c, out, tt, f, 0.16, "triangle", LV.play * 0.8), 329.63);
   }
   if (theme === "bold") switch (role) {
     case "appear": // a quick glass swipe: bright noise rising, a faint high tink at the end
