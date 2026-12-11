@@ -18,7 +18,7 @@ const Design = lazy(() => import("./pages/Design").then((m) => ({ default: m.Des
 const Studio = lazy(() => import("./pages/Studio").then((m) => ({ default: m.Studio })));
 import { Embed } from "./pages/Embed";
 import "./lib/themeswitch"; // applies the remembered theme, tone, paper and pattern
-import { sound, onSound, onUnlock, soundLocked } from "./lib/sound";
+import { sound, onSound, onUnlock, soundLocked, soundStuck, wakeSound } from "./lib/sound";
 import { CHARTS } from "./lib/registry";
 import { useScrollKeeper } from "./lib/scroll";
 import { NoIndex } from "./lib/seo"; // scroll position on route changes, Back/Forward and reload
@@ -32,6 +32,12 @@ function Say() {
   return <button type="button" className="cr-say" onClick={say} title="How to say it: shar-TROOZ (/ʃɑːrˈtruːz/)" aria-label="Hear how to say Chartreuse: shar-TROOZ">
     <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor" /><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg></button>;
 }
+// Sound is on and a tap already tried to start it, but the phone still keeps the page silent: one small button says so
+function SoundNudge() {
+  const [, setTick] = useState(0); useEffect(() => { const re = () => setTick((n) => n + 1); const b = onSound(re); return () => { b(); }; }, []);
+  if (!soundStuck()) return null;
+  return <button type="button" className="cr-chip cr-sound-nudge" onClick={() => wakeSound()}>♪ Tap to turn sound on</button>;
+}
 function ThemesMoved() { try { localStorage.setItem("cr.studio.tab", "theme"); } catch {} return <Navigate to="/studio" replace />; }
 
 function Top() {
@@ -39,7 +45,7 @@ function Top() {
   const path = useLocation().pathname, home = path === "/" || path === "/charts"; // Home covers the search and the full list of charts
   const [on, setOn] = useState(sound.on), [menu, setMenu] = useState(false); // menu: the nav on phones
   useEffect(() => onSound(setOn) as unknown as () => void, []);
-  const [, setLocked] = useState(soundLocked()); useEffect(() => onUnlock(() => setLocked(false)), []); // "Click to hear" until the first press
+  const [, setTick] = useState(0); useEffect(() => { const re = () => setTick((n) => n + 1); const a = onUnlock(re), b = onSound(re); return () => { a(); b(); }; }, []); // "Click to hear" until the audio runs
   const [theme, setTheme] = useState(() => { try { return localStorage.getItem("cr.theme") || ""; } catch { return ""; } });
   useEffect(() => { if (theme) document.documentElement.dataset.theme = theme; else delete document.documentElement.dataset.theme; try { localStorage.setItem("cr.theme", theme); } catch {} }, [theme]);
   const dark = theme ? theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
@@ -48,10 +54,10 @@ function Top() {
   return (
     <div className={`cr-top${menu ? " open" : ""}`}><div className="wrap">
       <Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link><Say />
-      <nav className="cr-nav cr-fold-nav" id="cr-nav" onClick={(e) => { if ((e.target as Element).closest("a")) setMenu(false); }}><NavLink to="/" end className={() => (home ? "active" : "")} aria-current={home ? "page" : undefined}>Home</NavLink><NavLink to="/studio">Studio</NavLink><a href="/docs/agents/">For agents</a></nav>
+      <nav className="cr-nav cr-fold-nav" id="cr-nav" onClick={(e) => { if ((e.target as Element).closest("a")) setMenu(false); }}><NavLink to="/" end className={() => (home ? "active" : "")} aria-current={home ? "page" : undefined}>Home</NavLink><NavLink to="/studio">Studio</NavLink><a href="/docs/agents/">For agents</a><a className="cr-sm-docs" href="/docs/">Docs</a>{GH_LIVE && <a className="cr-sm-docs" href={REPO} rel="noopener">GitHub</a>}</nav>
       <span className="cr-spacer" />
       <a className="cr-chip cr-docs-btn" href="/docs/">Docs</a><GitHubButtons />
-      <button type="button" className="cr-chip" aria-pressed={on} onClick={() => { sound.on = !on; }} aria-label="Sound">♪<span className="cr-long">{on ? (soundLocked() ? " Click to hear" : " Sound on") : " Sound off"}</span></button>
+      <button type="button" className="cr-chip cr-sound" aria-pressed={on} data-locked={on && soundLocked() ? "" : undefined} onClick={() => { sound.on = !on; }} aria-label={on ? (soundLocked() ? "Sound on, tap to hear" : "Sound on") : "Sound off"}>♪<span className="cr-long">{on ? (soundLocked() ? " Click to hear" : " Sound on") : " Sound off"}</span></button>
       <button type="button" className="cr-chip" onClick={() => { setTheme(dark ? "light" : "dark"); }} aria-label={dark ? "Switch to light" : "Switch to dark"}>{dark ? "☀" : "☾"}<span className="cr-long">{dark ? " Light" : " Dark"}</span></button>
       <button type="button" className="cr-chip cr-menu" aria-expanded={menu} aria-controls="cr-nav" onClick={() => setMenu(!menu)}>{menu ? "Close" : "Menu"}</button>
     </div></div>
@@ -75,6 +81,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       {!location.pathname.startsWith("/embed/") && <Top />}
+      {!location.pathname.startsWith("/embed/") && <SoundNudge />}
       <Suspense fallback={<main className="wrap page-h" aria-busy="true" />}>
       <Routes>
         <Route path="/" element={<Home />} />

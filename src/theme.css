@@ -255,7 +255,8 @@ footer.foot { color: var(--muted); font-size: 13px; padding-block: 24px 48px; bo
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* home (Dec 10 rework): bubbles, presets, three to try, data for today, how to use */
-.hm-bubbles { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: .62; }
+/* 100% x 100lvh: the box doesn't change when a phone's URL bar hides or shows, and the script sizes its pixels from this box, so bubbles stay round */
+.hm-bubbles { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; opacity: .62; }
 .hm .hero { padding-block: 72px 20px; }
 .hm-sub { font-size: 19px !important; }
 .hm-count { display: inline-block; color: var(--brand-text); font-weight: 800; background: color-mix(in oklab, var(--brand) 13%, transparent); border-radius: 999px; padding: 0 10px; animation: hm-boing 2.8s cubic-bezier(.3, 1.6, .5, 1) infinite; }
@@ -381,3 +382,34 @@ html:has(main.hm) { scroll-padding-top: 54px; }
 /* the listen icon beside the name: how to say Chartreuse */
 .cr-say { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-left: -6px; margin-right: 6px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; vertical-align: middle; }
 .cr-say:hover, .cr-say:focus-visible { color: var(--fg); background: var(--hl); }
+
+/* phones (Neha, 11 Dec: "a lot of text", one thing per screen): short copy swaps in, secondary text folds behind one tap (<More> in Home.tsx),
+   fewer example chips and cards, a one-row opaque top bar with Docs inside the Menu, and 36px+ touch targets */
+.sm-only { display: none; }
+.hm-more > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; } .hm-more > summary::-webkit-details-marker { display: none; }
+.hm-more > summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); }
+.hm-more[open] > summary { margin-bottom: 14px; } .hm-more[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.cr-nav .cr-sm-docs { display: none; }
+/* the smallest phones (320): the logo drops its dots and the say-it button so the bar stays one row */
+@media (max-width: 360px) { .cr-top .cr-logo i, .cr-top .cr-say { display: none; } .cr-top .cr-logo { flex: none; } }
+@media (max-width: 640px) {
+  .sm-hide { display: none !important; } .sm-only { display: revert; }
+  .cr-top, body:has(.hm-bubbles) .cr-top { background: var(--paper); backdrop-filter: none; }
+  .cr-top .wrap { flex-wrap: nowrap; min-width: 0; } .cr-top .wrap > a.cr-docs-btn, .cr-top .wrap > .cr-gh-star, .cr-top .wrap > .cr-gh-icon { display: none; } .cr-nav .cr-sm-docs { display: block; }
+  .cr-say { position: relative; } .cr-say::after { content: ""; position: absolute; inset: -6px; } /* a 36px tap target without widening the bar */
+  .hm-pre { display: inline-block; padding-block: 9px; }
+  .cr-top.open .wrap { flex-wrap: wrap; }
+  .cr-top .cr-chip { min-height: 36px; min-width: 36px; justify-content: center; display: inline-flex; align-items: center; }
+  .hm .examples .cr-chip:nth-child(n+4) { display: none; }
+  .hm .examples .cr-chip { min-height: 40px; }
+  .hm-try .hm-grid > div:nth-child(n+3) { display: none; }
+  .hm .hm-hero .hm-sub { font-size: 17px !important; }
+  .hm .hm-sec { padding-block: 44px; }
+  .hm .hero.hm-sec { min-height: 0; padding-block: 28px 32px; }
+  .hm-today-grid > .hm-more { order: 2; }
+}
+
+/* sound that is on but not yet playing (a phone waits for a tap): a dot on the note, and one small button if a tap didn't start it */
+.cr-sound[data-locked] { position: relative; } .cr-sound[data-locked]::after { content: ""; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
+.cr-sound-nudge { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; min-height: 40px; background: var(--surface); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / .18); }
+.cr-sound-nudge:active { transform: translateX(-50%) scale(.96); }

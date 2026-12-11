@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CHARTS } from "../lib/registry";
 import { forgivingSearch } from "../lib/forgive";
@@ -15,12 +15,24 @@ const EXAMPLES = TYPED.slice(0, 6);
 // "A few to try": three that cover time, flow and maps, plus one from another kind of data each visit.
 const FEATURED = ["sankey", "world-choropleth"];
 const HERO = CHARTS.find((m) => m.id === "bar-race")!; // the moving chart beside the hero line
-const ROUND = `${Math.floor(CHARTS.length / 100) * 100}+`; // "200+"
+// Phones (Neha, 11 Dec: "a lot of text"): one thing per screen. Secondary text folds behind one tap below 640px; desktop shows it all.
+const NARROW = "(max-width: 640px)";
+function useNarrow() {
+  const [n, setN] = useState(() => typeof matchMedia === "function" && matchMedia(NARROW).matches);
+  useEffect(() => { const m = matchMedia(NARROW), on = () => setN(m.matches); m.addEventListener("change", on); return () => m.removeEventListener("change", on); }, []);
+  return n;
+}
+function More({ label, children }: { label: string; children: React.ReactNode }) {
+  return useNarrow() ? <details className="hm-more"><summary className="cr-chip">{label}</summary>{children}</details> : <>{children}</>;
+}
 
 // ---------------------------------------------------------------- the bubbles
 // Ink bubbles that roam the whole window, bounce off its edges and off each other with a springy squash and stretch, shy away
-// a little from the cursor and jump when you type or scroll. Click one and it boings away; click empty paper and it blows new ones. Once in a
-// while one bubble wears a faint glint ring: only that one can be popped (with a sound): it slows to a stop under the cursor so you can click it. Then it's a while before another turns up.
+// a little from the cursor and jump when you type. Click or tap one and it boings away; click empty paper and it blows new ones. Once in a
+// while one bubble wears a faint glint ring: only that one can be popped (with a sound): it slows to a stop under the cursor (on a phone it drifts
+// slowly) so you can click or tap it. Then it's a while before another turns up.
+// Phones (Neha, 11 Dec): page scroll no longer moves them, a touch only counts as a tap when the finger didn't scroll, and the canvas is sized
+// from its own box so every bubble stays round (it was stretched from innerHeight to 100vh when the URL bar hid).
 type B = { x: number; y: number; vx: number; vy: number; r: number; c: number; sq: number; sv: number; ax: number; s: number; sgv: number; dead: number; rare?: boolean; hover?: number };
 type Drop = { x: number; y: number; vx: number; vy: number; r: number; c: number; life: number };
 const INTERACTIVE = "a, button, input, select, textarea, label, summary, details, .cr-card, .cr-frame, .cr-viz, .hm-how, .hm-today, pre, code, .cr-top, footer";
@@ -29,17 +41,22 @@ function Bubbles({ pulse }: { pulse: number }) {
   const ref = useRef<HTMLCanvasElement>(null), top = useRef<HTMLCanvasElement>(null); const kick = useRef(0);
   useEffect(() => { kick.current = 1; }, [pulse]);
   useEffect(() => {
-    const cv = ref.current!, g = cv.getContext("2d")!, cf = top.current!, gf = cf.getContext("2d")!; let raf = 0, W = 0, H = 0, last = performance.now(), lastY = scrollY;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cv = ref.current!, g = cv.getContext("2d")!, cf = top.current!, gf = cf.getContext("2d")!; let raf = 0, W = 0, H = 0, last = performance.now();
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches, coarse = matchMedia("(pointer: coarse)").matches;
     const make = (x: number, y: number, r = 5 + Math.random() * 16, burst = 0): B => { const a = Math.random() * 6.28, sp = 40 + Math.random() * 70 + burst;
       return { x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r, c: Math.floor(Math.random() * 6), sq: 0, sv: 0, ax: 0, s: reduced ? 1 : 0, sgv: 0, dead: 0 }; };
     // performance (Neha, 11 Dec: the hero bar race stuttered): the back canvas draws at 1x (soft blobs at 62% opacity look
     // the same) and the rare bubble's canvas is a small square moved with a transform, not a second full-screen layer
-    const FS = 96, df = Math.min(2, devicePixelRatio || 1);
-    const size = () => { W = innerWidth; H = innerHeight; cv.width = W; cv.height = H; g.setTransform(1, 0, 0, 1, 0, 0);
+    // the drawing size comes from the canvas's own CSS box (100% x 100lvh, which doesn't change when a phone's URL bar hides), and the
+    // backing store keeps the same aspect at any pixel ratio, so a circle is drawn as a circle
+    // phones draw the back canvas at up to 1.5x (roundness comes from the matching aspect, not the pixel ratio); the pixel ratio is read
+    // on every resize so moving to another screen re-sizes it
+    const FS = 96; let df = 1;
+    const size = () => { df = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; const bd = W < 700 ? Math.min(1.5, df) : 1;
+      cv.width = Math.round(W * bd); cv.height = Math.round(H * bd); g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
       cf.width = cf.height = FS * df; cf.style.width = cf.style.height = `${FS}px`; gf.setTransform(df, 0, 0, df, 0, 0); };
     size();
-    const n = Math.round(Math.min(34, Math.max(14, (W * H) / 42000)));
+    const n = W < 640 ? 8 : Math.round(Math.min(34, Math.max(14, (W * H) / 42000))); // calmer on phones
     const bs: B[] = Array.from({ length: n }, () => make(Math.random() * W, Math.random() * H));
     if (import.meta.env.DEV) (window as unknown as { __bubbles: B[] }).__bubbles = bs; // for the bubble check in dev
     const drops: Drop[] = []; const mouse = { x: -1e4, y: -1e4 };
@@ -52,23 +69,33 @@ function Bubbles({ pulse }: { pulse: number }) {
       for (let k = 0; k < 9; k++) { const a = (k / 9) * 6.28 + Math.random() * .3, sp = 120 + Math.random() * 160; drops.push({ x: b.x, y: b.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 1.5 + Math.random() * b.r * .18, c: b.c, life: 1 }); }
       nextRare = performance.now() + 12000 + Math.random() * 8000;
       setTimeout(() => { const i = bs.indexOf(b); if (i >= 0) bs[i] = make(Math.random() * W, H + 20, b.r); }, 900); };
-    const onMove = (e: PointerEvent) => { mouse.x = e.clientX; mouse.y = e.clientY;
+    // a finger has no hover: touch moves are scrolls, so they never steer the bubbles (a finger left a phantom cursor that kept them squashed)
+    const onMove = (e: PointerEvent) => { if (e.pointerType === "touch") return; mouse.x = e.clientX; mouse.y = e.clientY;
       const over = bs.some((b) => b.rare && !b.dead && Math.hypot(b.x - mouse.x, b.y - mouse.y) < b.r + 22);
       document.body.style.cursor = over ? "pointer" : ""; };
     const onLeave = () => { mouse.x = mouse.y = -1e4; };
     let swallow = false; const onClick = (e: MouseEvent) => { if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); } };
-    const onDown = (e: PointerEvent) => { const x = e.clientX, y = e.clientY;
-      // the rare one floats above the page, so a click on it pops it wherever it is (and the click stops there)
-      const rareHit = bs.find((b) => b.rare && !b.dead && Math.hypot(b.x - x, b.y - y) < b.r + 22);
+    const act = (e: PointerEvent, touch: boolean) => { if (reduced) return; const x = e.clientX, y = e.clientY;
+      // the rare one floats above the page, so a click on it pops it wherever it is (and the click stops there); fingers get a bigger target
+      const rareHit = bs.find((b) => b.rare && !b.dead && Math.hypot(b.x - x, b.y - y) < b.r + (touch ? 30 : 22));
       if (rareHit) { e.preventDefault(); e.stopPropagation(); swallow = true; setTimeout(() => { swallow = false; }, 600); pop(rareHit); return; }
       if ((e.target as Element).closest?.(INTERACTIVE)) return;
-      const hit = bs.find((b) => !b.dead && Math.hypot(b.x - x, b.y - y) < b.r + 8);
+      const hit = bs.find((b) => !b.dead && Math.hypot(b.x - x, b.y - y) < (touch ? Math.max(b.r, 10) + 18 : b.r + 8));
       // any other bubble you click just boings away; empty paper blows a few new ones
-      if (hit) { const dx = hit.x - x || 0.1, dy = hit.y - y || -1, d = Math.hypot(dx, dy); hit.vx += (dx / d) * 260; hit.vy += (dy / d) * 260; squash(hit, dx / d, dy / d, 220); sound.tick(); return; }
-      if (bs.length < 60) { for (let k = 0; k < 3; k++) bs.push(make(x, y, 5 + Math.random() * 10, 120)); sound.tick(); } };
-    const onScroll = () => { const dy = Math.max(-60, Math.min(60, scrollY - lastY)); lastY = scrollY; for (const b of bs) { b.vy -= dy * 1.2; b.vx += (Math.random() - .5) * Math.abs(dy) * 1.2; } };
-    addEventListener("resize", size); addEventListener("pointermove", onMove, { passive: true }); document.addEventListener("pointerleave", onLeave);
-    addEventListener("pointerdown", onDown, true); addEventListener("click", onClick, true); addEventListener("scroll", onScroll, { passive: true });
+      if (hit) { const dx = hit.x - x || 0.1, dy = hit.y - y || -1, d = Math.hypot(dx, dy); hit.vx += (dx / d) * 260; hit.vy += (dy / d) * 260; squash(hit, dx / d, dy / d, 220); sound.tap(x / W); return; } // tap, not tick: tick is a step, and steps are silent
+      // empty paper blows new ones for a mouse only: a stray tap or a tap that stops a fling would spawn them on a phone
+      if (!touch && bs.length < (W < 640 ? 10 : 60)) { for (let k = 0; k < 3; k++) bs.push(make(x, y, 5 + Math.random() * 10, 120)); sound.tap(x / W); } };
+    // a mouse acts on press; a finger acts on lift, and only if it was a tap (no scroll in between), so scrolling never pokes a bubble
+    let tap: { x: number; y: number; t: number } | null = null;
+    const onDown = (e: PointerEvent) => { if (!e.isPrimary) return; if (e.pointerType === "touch") { tap = { x: e.clientX, y: e.clientY, t: performance.now() }; return; } act(e, false); };
+    const onUp = (e: PointerEvent) => { if (!e.isPrimary) return; if (e.pointerType !== "touch" || !tap) return; const ok = Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 10 && performance.now() - tap.t < 400; tap = null; if (ok) act(e, true); };
+    const onCancel = () => { tap = null; };
+    // pause while the tab is hidden, and restart the clock so the first frame back doesn't jump
+    const onVis = () => { cancelAnimationFrame(raf); if (!document.hidden && !reduced) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+    const ro = new ResizeObserver(() => { size(); if (reduced) draw(); }); ro.observe(cv);
+    addEventListener("pointermove", onMove, { passive: true }); document.addEventListener("pointerleave", onLeave);
+    addEventListener("pointerdown", onDown, true); addEventListener("pointerup", onUp, true); addEventListener("pointercancel", onCancel, true); addEventListener("click", onClick, true);
+    document.addEventListener("visibilitychange", onVis);
     const MAX = 420;
     const step = (dt: number) => {
       const k = kick.current; kick.current *= 0.9;
@@ -78,6 +105,8 @@ function Bubbles({ pulse }: { pulse: number }) {
           if (b.rare) {
             // the rare one waits for you: near the cursor it slows almost to a stop and wobbles, so it can be clicked
             if (dist < b.r + 60) { const keep = Math.pow(0.02, dt); b.vx *= keep; b.vy *= keep; b.hover = 1; if (Math.random() < dt * 3) b.sv += 0.08; } else b.hover = 0;
+            // no hover on a phone, so the rare one just drifts slowly enough to tap
+            if (coarse) { const v = Math.hypot(b.vx, b.vy); if (v > 40) { b.vx *= 40 / v; b.vy *= 40 / v; } }
           } else {
             // the others shy away a little
             const reach = b.r + 50; if (dist < reach && dist > 0.1) { const f = (reach - dist) * 5; b.vx += (dx / dist) * f * dt; b.vy += (dy / dist) * f * dt; if (dist < b.r + 16) squash(b, dx / dist, dy / dist, 30); } } }
@@ -105,10 +134,14 @@ function Bubbles({ pulse }: { pulse: number }) {
       for (let i = drops.length - 1; i >= 0; i--) if (drops[i].life <= 0) drops.splice(i, 1);
     };
     const g0 = g;
-    let shown = false;
+    let shown = false, faint = false; const heroText = document.querySelector(".hm-hero-text");
+    // on a phone the rare one fades while it floats over the wordmark and tagline, so they stay readable
+    const fade = (b: B) => { if (W >= 640 || !heroText) return; const r = heroText.getBoundingClientRect();
+      const over = b.x + b.r > r.left && b.x - b.r < r.right && b.y + b.r > r.top && b.y - b.r < Math.min(r.bottom, r.top + 140);
+      if (over !== faint) { faint = over; cf.style.opacity = over ? ".3" : ""; } };
     const draw = () => { g.clearRect(0, 0, W, H); let rare = false;
       for (const b of bs) { if (b.dead) continue; const r = b.r * Math.max(0, b.s); const g = b.rare ? gf : g0;
-        if (b.rare) { rare = true; gf.clearRect(0, 0, FS, FS); cf.style.transform = `translate(${(b.x - FS / 2).toFixed(1)}px, ${(b.y - FS / 2).toFixed(1)}px)`; }
+        if (b.rare) { rare = true; fade(b); gf.clearRect(0, 0, FS, FS); cf.style.transform = `translate(${(b.x - FS / 2).toFixed(1)}px, ${(b.y - FS / 2).toFixed(1)}px)`; }
         g.save(); if (b.rare) g.translate(FS / 2, FS / 2); else g.translate(b.x, b.y); g.rotate(b.ax); g.scale(1 - b.sq, 1 + b.sq * .8); g.rotate(-b.ax);
         g.globalAlpha = .5; g.fillStyle = inks[b.c]; g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.fill();
         // a cartoon shine, top left
@@ -119,9 +152,9 @@ function Bubbles({ pulse }: { pulse: number }) {
         g.restore(); }
       for (const d of drops) { g.globalAlpha = Math.max(0, d.life) * .7; g.fillStyle = inks[d.c]; g.beginPath(); g.arc(d.x, d.y, d.r, 0, 6.2832); g.fill(); }
       g.globalAlpha = 1; if (rare !== shown) { shown = rare; cf.style.display = rare ? "" : "none"; } };
-    const loop = (t: number) => { const dt = Math.min(0.033, (t - last) / 1000); last = t; step(dt); draw(); raf = requestAnimationFrame(loop); };
+    function loop(t: number) { const dt = Math.min(0.033, (t - last) / 1000); last = t; step(dt); draw(); raf = requestAnimationFrame(loop); }
     if (reduced) draw(); else raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); mo.disconnect(); document.body.style.cursor = ""; removeEventListener("resize", size); removeEventListener("pointermove", onMove); document.removeEventListener("pointerleave", onLeave); removeEventListener("pointerdown", onDown, true); removeEventListener("click", onClick, true); removeEventListener("scroll", onScroll); };
+    return () => { cancelAnimationFrame(raf); mo.disconnect(); ro.disconnect(); document.body.style.cursor = ""; removeEventListener("pointermove", onMove); document.removeEventListener("pointerleave", onLeave); removeEventListener("pointerdown", onDown, true); removeEventListener("pointerup", onUp, true); removeEventListener("pointercancel", onCancel, true); removeEventListener("click", onClick, true); document.removeEventListener("visibilitychange", onVis); };
   }, []);
   return <><canvas ref={ref} className="hm-bubbles" aria-hidden="true" /><canvas ref={top} className="hm-bubbles hm-bubbles-top" aria-hidden="true" /></>;
 }
@@ -134,11 +167,11 @@ function DataToday() {
     <section className="wrap hm-today hm-sec" aria-labelledby="hm-today-h">
       <div className="hm-today-head">
         <h2 className="sec" id="hm-today-h">Real world data for today</h2>
-        <p>Every day this page fetches fresh public data, works out what shape it has, and picks the chart that fits it best.</p>
+        <p><span className="sm-hide">Every day this page fetches fresh public data, works out what shape it has, and picks the chart that fits it best.</span><span className="sm-only">Fresh public data, charted for you each day.</span></p>
       </div>
       {t ? <div className="hm-today-grid">
         <ChartFrame meta={t.meta} data={t.data} eager />
-        <ol className="hm-pipe" aria-label="How today's chart was picked">
+        <More label="How it was picked"><ol className="hm-pipe" aria-label="How today's chart was picked">
           <li><span className="hm-live" data-live={t.live}>{t.live ? `Today · ${t.date}` : "Saved copy"}</span></li>
           <li><b>Fetched</b><span>{t.meta.source.publisher}{t.rows ? `, ${t.rows} ${t.rows === 1 ? "row" : "rows"}` : ""}</span></li>
           <li><b>Saw its shape</b><span>{t.why.split(":")[0]}</span></li>
@@ -146,7 +179,7 @@ function DataToday() {
           {t.note && <li className="hm-pipe-note">{t.note}</li>}
           <li><Link className="cr-chip" to={`/charts/${t.meta.id}`}>About the {t.meta.name.toLowerCase()} →</Link></li>
           <li><span>Use it</span><Install id={t.meta.id} /></li>
-        </ol>
+        </ol></More>
       </div> : <div className="hm-today-wait" aria-busy="true">Fetching today's data…</div>}
     </section>
   );
@@ -197,11 +230,11 @@ function HowTo({ onTry }: { onTry: () => void }) {
       <h2 className="sec" id="hm-how-h">How to use</h2>
       <p className="hm-lede">From install to a GIF in four steps.</p>
       <ol className="hm-steps">
-        <li><b>Install</b><p>Add a chart to your project as source you own, or give your AI agent the MCP server or the skill so it picks and installs charts itself.</p>
+        <li><b>Install</b><p className="sm-hide">Add a chart to your project as source you own, or give your AI agent the MCP server or the skill so it picks and installs charts itself.</p>
           <InstallTabs where="how-to" /></li>
-        <li><b>Describe your data</b><p>Say what you have in your own words, or tap an example. You get the charts that fit it, each drawn with real public data.</p><button type="button" className="cr-chip" onClick={onTry}>Try the search ↑</button></li>
-        <li><b>Make it yours</b><p>Open the chart in the Studio: paste your rows, then change the look, the type, the speed and the sound.</p><Link className="cr-chip" to="/studio">Open the Studio</Link></li>
-        <li><b>Render the GIF</b><p>Render a GIF, MP4 or PNG on your machine with one command{PRELAUNCH ? " (on npm at launch)" : ""}. The Studio gives you the command and your look. A PNG downloads from any chart.</p><div className="hm-code"><pre><code>npx chartreuse render bar-race --format gif</code></pre><Copy text="npx chartreuse render bar-race --format gif" /></div><Link className="cr-chip" to="/studio/bar-race?format=gif">Get the command</Link></li>
+        <li><b>Describe your data</b><p className="sm-hide">Say what you have in your own words, or tap an example. You get the charts that fit it, each drawn with real public data.</p><button type="button" className="cr-chip" onClick={onTry}>Try the search ↑</button></li>
+        <li><b>Make it yours</b><p className="sm-hide">Open the chart in the Studio: paste your rows, then change the look, the type, the speed and the sound.</p><Link className="cr-chip" to="/studio">Open the Studio</Link></li>
+        <li><b>Render the GIF</b><p className="sm-hide">Render a GIF, MP4 or PNG on your machine with one command{PRELAUNCH ? " (on npm at launch)" : ""}. The Studio gives you the command and your look. A PNG downloads from any chart.</p><div className="hm-code"><pre><code>npx chartreuse render bar-race --format gif</code></pre><Copy text="npx chartreuse render bar-race --format gif" /></div>{PRELAUNCH && <a className="hm-pre sm-only" href={TODAY_INSTALL}>On npm at launch →</a>}<Link className="cr-chip" to="/studio/bar-race?format=gif">Get the command</Link></li>
       </ol>
       <div className="hm-cta"><StarLink />{GH_LIVE && <><a className="cr-chip" href={ISSUE_CHART} rel="noopener">Request a chart</a><a className="cr-chip" href={ISSUE_BUG} rel="noopener">Report an issue</a></>}<a className="cr-chip" href="/docs/">Read the docs</a></div>
     </section>
@@ -221,10 +254,11 @@ function Agents() {
   return (
     <section className="wrap hm-sec hm-agents" aria-labelledby="hm-agents-h">
       <h2 className="sec" id="hm-agents-h">Use it from your agent</h2>
-      <p className="hm-lede">Chartreuse is built for agents first. Your agent asks which chart fits the data, installs that chart's source and renders it, motion and sound included.</p>
-      <div className="hm-agent-grid">{AGENTS.map((a) => <div key={a.name} className="hm-agent-card"><b>{a.name}</b><p>{a.how}</p><div className="hm-code"><pre><code>{a.code}</code></pre><Copy text={a.code} event={["install.copied", { method: a.name, where: "agents" }]} /></div></div>)}</div>
-      {PRELAUNCH && <a className="hm-pre" href={TODAY_INSTALL}>The plugin, MCP server and skill go live with the npm package at launch. Until then agents can read llms.txt and install from the registry →</a>}
-      <AgentPrompt />
+      <p className="hm-lede"><span className="sm-hide">Chartreuse is built for agents first. Your agent asks which chart fits the data, installs that chart's source and renders it, motion and sound included.</span><span className="sm-only">Your agent picks the chart, installs it and renders it.</span></p>
+      <More label="Setup for each agent"><div className="hm-agent-grid">{AGENTS.map((a) => <div key={a.name} className="hm-agent-card"><b>{a.name}</b><p>{a.how}</p><div className="hm-code"><pre><code>{a.code}</code></pre><Copy text={a.code} event={["install.copied", { method: a.name, where: "agents" }]} /></div></div>)}</div>
+        {/* phones keep one prelaunch note, the hero's */}
+        {PRELAUNCH && <a className="hm-pre sm-hide" href={TODAY_INSTALL}>The plugin, MCP server and skill go live with the npm package at launch. Until then agents can read llms.txt and install from the registry →</a>}
+        <AgentPrompt /></More>
       <p><a href="/docs/agents/">Agent docs →</a></p>
     </section>
   );
@@ -238,7 +272,7 @@ function WhyNot() {
   return (
     <section className="wrap hm-sec" aria-labelledby="hm-why-h">
       <h2 className="sec" id="hm-why-h">Why not D3 or ECharts?</h2>
-      <dl className="hm-why-list">{WHY.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <More label="Show the short answer"><dl className="hm-why-list">{WHY.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></More>
       <p><a href="/compare/">The full comparison →</a></p>
     </section>
   );
@@ -282,9 +316,9 @@ export function Home() {
         <div className="hm-hero-text">
           <h1>Chart<span>reuse</span></h1>
           <p className="hm-tag">The agents-first chart library.</p>
-          <p className="hm-sub">Your AI agent picks the right chart for your data, installs its source and renders it with motion and sound. People get the same <b className="hm-count">{ROUND} charts</b>. Open source, MIT.</p>
+          <p className="hm-sub"><span className="sm-hide">Your AI agent picks the right chart for your data, installs its source and renders it with motion and sound. People get the same <b className="hm-count">{CHARTS.length} charts</b>. Open source, MIT.</span><span className="sm-only">{CHARTS.length} charts with motion and sound, for you and your AI agent. Open source, MIT.</span></p>
           <InstallTabs where="hero" />
-          <AgentPrompt />
+          <div className="sm-hide"><AgentPrompt /></div>
           <div className="hm-hero-btns"><Link className="cr-chip hm-primary" to="/charts">Browse all {CHARTS.length} charts</Link><a className="cr-chip" href="/docs/start/quickstart/">Quickstart</a></div>
         </div>
         <div className="hm-hero-chart"><ChartFrame meta={HERO} compact eager autoplay /></div>
