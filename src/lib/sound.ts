@@ -82,7 +82,7 @@ const unlockers = new Set<() => void>();
 let unlocked = typeof navigator === "undefined" || !!(navigator as any).userActivation?.hasBeenActive;
 export const soundLocked = () => state.on && !unlocked;
 export const onUnlock = (f: () => void) => { unlockers.add(f); return () => { unlockers.delete(f); }; };
-if (typeof window !== "undefined" && !unlocked) {
+if (typeof window !== "undefined" && typeof addEventListener === "function" && !unlocked) {
   const go = () => { if (unlocked) return; unlocked = true; if (state.on) ac()?.resume();
     ["pointerdown", "keydown", "touchend"].forEach((e) => removeEventListener(e, go, true)); unlockers.forEach((f) => f()); unlockers.clear(); listeners.forEach((f) => f(state.on)); };
   ["pointerdown", "keydown", "touchend"].forEach((e) => addEventListener(e, go, true));
