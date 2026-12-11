@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap anywhere along the years to read the estimate and its range
 - Play steps through the record every 25 years
 - Motion: The line draws itself from 1850 to 2025, then the uncertainty band breathes out around it.
-- Sound: A soft pop on hover, higher for warmer years. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A soft pop on hover, higher for warmer years. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -47,7 +47,8 @@
     "hover or tap a lollipop to read its count"
   ],
   "motion": "Stems grow and each dot drops in from above, bouncing once as it lands, left to right.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - move across any row to read every band's anomaly in that year
 - Motion: The bands wipe in from 1880 while the shades stack up darker, one fold at a time.
-- Sound: A pop pitched by band when the year under the pointer changes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by band when the year under the pointer changes. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

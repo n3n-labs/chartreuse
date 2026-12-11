@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap an island to read its population
 - Motion: Islands rise out of the sea one by one, biggest first; the coast breathes slowly.
-- Sound: A wave on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A wave on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -89,7 +89,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a row to read both sides and its share of everyone
 - the country chips switch the pyramid
 - Motion: Bars grow out from the spine, youngest first; switching country reshapes the pyramid in place.
-- Sound: A whoosh when the country changes; a pop pitched by age on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A whoosh when the country changes; a pop pitched by age on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -142,7 +142,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap along the line to set the number to that year
 - Motion: The number counts up from 1959's level to today's while the line draws itself, then the change badge appears.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -197,7 +197,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a tower to read its height, floors and year; it lifts slightly
 - Motion: Blocks drop in layer by layer across all ten towers and wobble briefly as they land, so the city rises and the tallest keeps building after the rest stop.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -312,7 +312,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a row to read its value, how many times the guideline it is, and its band
 - Motion: The dark bars slide out across the bands, cleanest first, so you see each one cross the guideline.
-- Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by row on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -368,7 +368,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a row to read both rates and the change
 - Motion: The arrows shoot from their start values to their end values (1970 to 2023 in the example), one after another.
-- Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by row on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -428,7 +428,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Sort by the first series or by total reorders both views
 - hover or tap a segment or a row to read it
 - Motion: Bars grow from the left; switching view slides one out and the other in, and a re-sort moves each row to its new place.
-- Sound: A chime on switching; a whoosh on re-sorting; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A chime on switching; a whoosh on re-sorting; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -480,7 +480,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a stack to read the amount and how many times Nigeria's it is
 - Motion: Coins drop onto every stack at once, one by one with a small bounce, so the poorest stacks finish almost at once while Switzerland keeps climbing.
-- Sound: A clink for every other coin on the tallest stack; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A clink for every other coin on the tallest stack; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
@@ -538,7 +538,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the two measure buttons (Total and Per person) switch the comparison
 - hover or tap a bar to read both measures
 - Motion: On switching, bars resize to the new scale and slide to their new rank, so you can follow each country.
-- Sound: A whoosh on the switch; a pop on hover pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A whoosh on the switch; a pop on hover pitched by rank. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -646,7 +646,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a bar to read the change
 - Motion: Bars grow out of the zero line, gains to the right and losses to the left, the largest changes first.
-- Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A pop pitched by row on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -702,7 +702,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a row to read both values and the gap
 - the sort buttons reorder the rows
 - Motion: The two dots in each row start together and part to their values, so the gap opens up as you watch.
-- Sound: A pop pitched by row on hover; a whoosh when the rows re-sort. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by row on hover; a whoosh when the rows re-sort. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -756,7 +756,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a row to read both values and the gain
 - Motion: The filled dot travels from the start to the end value when the chart comes into view, drawing the gain.
-- Sound: A soft pop on hover, pitched by row. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by row. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -809,7 +809,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a circle to read its population and the gap
 - Play steps through every year from 1960, with a chime the year India takes the lead
 - Motion: Both circles swell from dots to their size while the numbers count up, then the winner's ribbon appears; Play grows and shrinks them year by year.
-- Sound: A chime when the winner is revealed and the year the lead changes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime when the winner is revealed and the year the lead changes. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -867,7 +867,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a plant to read its medals
 - Motion: Stems grow up out of the soil, leaves unfurl, then each nation's gold flowers pop open one by one; the plants sway gently in a breeze.
-- Sound: A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by rank. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -980,7 +980,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a bar to read its value and share
 - a chip per series (Solar, Wind, Hydro) toggles it and rescales the axis
 - Motion: Bars rise country by country; toggling a source slides the others to fill the gap and rescales smoothly.
-- Sound: A chime on each toggle; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime on each toggle; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1031,7 +1031,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap along the line to set the badge to that year
 - Motion: The headline's key word is underlined by hand, the line draws itself with its dots popping in, then the badge pops in with a small spring.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1084,7 +1084,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a bar to read it against India
 - Motion: The grey bars rise together; a beat later India's rises and takes its colour, then the arrow draws on.
-- Sound: A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by rank on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1138,7 +1138,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a tower to read its emissions
 - Motion: The towers rise out of the street grid one after another, back row first, and the tallest roofs get their numbers last.
-- Sound: Soft pops on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Soft pops on hover, pitched by rank. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1193,7 +1193,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a lollipop to read its count
 - Motion: Stems grow and each dot drops in from above, bouncing once as it lands, left to right.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1249,7 +1249,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a lane to read the speed range
 - Race again restarts the countdown
 - Motion: A three-second countdown, then the marbles accelerate together and roll, spinning, at their relative speeds; the race freezes as the cheetah reaches the finish.
-- Sound: A whoosh at the start; a chime at the finish; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh at the start; a chime at the finish; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, size (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
@@ -1279,7 +1279,7 @@ Live: /charts/marble-race · Manifest: /charts/marble-race.json · Tags: race, s
 - Free (MIT): install with `npx chartreuse add nightingale-rose`, or registry item `/r/nightingale-rose.json` (until the npm package is out, only the registry item works)
 - Example: **Disease, not wounds, killed most British soldiers in the Crimean War** (Deaths in the British army in the East, annual rate per 1,000 soldiers, by cause, April 1854 to March 1856)
 - How to read it: Each wedge is a month, clockwise from the top; its area shows the death rate, blue for preventable disease, orange for wounds and purple for other causes.
-- Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: none passed; closest 16:9
+- Phone: Adapts to mobile (Stacks the roses one under the other on phones and portrait frames) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - a cyclical measure (months, hours, compass directions) where the peaks are the story
@@ -1311,7 +1311,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a wedge to read its values and, when the data has them, the counts behind them
 - Motion: Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.
-- Sound: A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by month on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1369,7 +1369,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Next goes to the next pair
 - hover or tap a dot on the strip to read any food
 - Motion: The cards fill up from the bottom to their values after you choose, and the two foods light up on the strip below.
-- Sound: A chime for a right answer; a low pop for a wrong one. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime for a right answer; a low pop for a wrong one. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1425,7 +1425,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a ring to read tonnes and share of the world
 - Motion: Every bar sweeps round from twelve o'clock, outermost first, like a dial filling.
-- Sound: A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by rank on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1536,7 +1536,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a city to read its extremes, their dates and its mean
 - Motion: Each range stretches out from the city's mean to both extremes, widest first.
-- Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A pop pitched by row on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1594,7 +1594,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a row to read its energy against #1
 - the Bars chips switch between energy and magnitude
 - Motion: Rows deal in from the right like cards, then the bars fill; switching the bar mode rescales them smoothly.
-- Sound: A chime on toggle; a pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A chime on toggle; a pop pitched by rank on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1648,7 +1648,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a diver or boat to read the share and the gap to parity
 - Motion: The divers sink from the surface to their depths one after another; the surface rolls gently.
-- Sound: A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by rank. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1703,7 +1703,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a line to isolate it and read both values
 - Motion: Every line starts flat at its start value and tilts to its end value; the focus line (India) follows a beat later.
-- Sound: A pop pitched by row on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by row on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1755,7 +1755,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a bar to read that month and its share of the year
 - the scale chips switch between one shared scale and a scale per panel
 - Motion: The panels fill one after another, each month's bar rising left to right; switching scale stretches the bars in place.
-- Sound: A chime on toggle; a pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime on toggle; a pop pitched by month on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1808,7 +1808,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a bar to read its share against the world average
 - Motion: Bars grow from the axis one after another, top first, while their labels count up, so the ranking builds in order.
-- Sound: A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A pop pitched by rank on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1922,7 +1922,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a block to read its change and share of the world's growth
 - Play builds the waterfall one step at a time
 - Motion: The blocks drop in one after another and settle, like bricks stacking from the 2013 total to the 2023 total.
-- Sound: A chime for the final total; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime for the final total; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -1981,7 +1981,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - switch between televote and jury
 - reorder by neighbours, by points received, or alphabetically
 - Motion: Cells fade in row by row; reordering slides every row and column to its new place.
-- Sound: A whoosh on each reorder; a pop on hover pitched by points. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each reorder; a pop on hover pitched by points. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2001,6 +2001,69 @@ Note: Dashed cells are a country's own column: no country can vote for itself. "
 Inspired by: [Les Misérables co-occurrence](https://bost.ocks.org/mike/miserables/), Mike Bostock (linked, not copied).
 
 Live: /charts/adjacency-matrix · Manifest: /charts/adjacency-matrix.json · Tags: matrix, network, who links to whom, reorderable, Eurovision, music, voting blocs
+
+---
+
+# Agent network
+
+> Use an agent network to replay who messaged whom in a multi-agent run, so readers see which agent the work flows through. Takes any { messages: [{ from, to, at?, stage?, tokens? }] }: the busiest agent sits in the middle, the rest on a ring, and each message flies from sender to receiver in the order it was sent.
+
+- Data type: Movement between stages (`flow`)
+- Free (MIT): install with `npx chartreuse add agent-network`, or registry item `/r/agent-network.json` (until the npm package is out, only the registry item works)
+- Example: **The programmer was in 45 of the 53 messages that built an app; the four managers were in 12** (Messages between ChatDev's AI agents while they built a music player app, 24 August 2023)
+- How to read it: Each circle is an agent, sized by the messages it sent or received and ringed by the stages it worked in; a curve's width is the messages sent that way, and the strip below puts every message in time.
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 1:1
+
+## Use it when
+- you have a log of messages or calls between agents, services or people, with a sender and a receiver
+- one orchestrator or hub and its helpers is the story
+- there are 3 to 12 agents (past twelve only the busiest are named) and up to a few hundred messages
+- the order of the conversation matters (stages, loops, hand-offs)
+
+## Avoid it when
+- there are dozens of agents (use a force network)
+- only the totals matter, not the order (use a chord or an adjacency matrix)
+- the flow has no senders and receivers, only stages (use a Sankey or a funnel)
+
+## Data it needs
+One object (not a list of rows) with keys `run`, `stages`, `agents`, `messages`; its fields: `messages[].from`, `messages[].to` required; `stages`, `agents[].name`, `messages[].at`, `messages[].stage`, `messages[].step`, `messages[].tokens` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
+
+## Fields (data.json)
+- `stages` (category): the stages of the run, in ink order (optional: else stages come in order of first use; past six share one ink)
+- `agents[].name` (category): an agent, in ring order (optional: else agents come in order of first message)
+- `messages[].from` (category): the agent that sent the message
+- `messages[].to` (category): the agent it was sent to
+- `messages[].at` (date): when it was sent (optional: else the rows' order)
+- `messages[].stage` (category): the stage it belongs to: its colour (optional)
+- `messages[].step` (text): the finer phase inside the stage, shown on hover (optional)
+- `messages[].tokens` (number, unit "tokens", format count): length of the model's reply, null for a templated instruction: the dot's size (optional)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
+
+## Interactions, motion, sound
+- hover or tap an agent to light its conversations
+- hover or tap a curve for the messages each way and the stages they came in
+- hover a tick on the strip for one message
+- the button replays the run
+- Motion: The run replays once: each message flies from sender to receiver as a comet coloured by its stage, the curves thicken as messages arrive, the receiver pulses and the strip fills in behind a playhead. Play steps through the stages. Reduced motion shows the finished network.
+- Sound: A soft tap as each message lands and a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "agent-network",
+  "title": "The programmer was in 45 of the 53 messages that built an app; the four managers were in 12",
+  "subtitle": "Messages between ChatDev's AI agents while they built a music player app, 24 August 2023",
+  "data": "/charts/agent-network.data.json"
+}
+```
+
+## Source
+ChatDev run log: a music player app (WareHouse), OpenBMB (Tsinghua University NLP group), ChatDev (Apache License 2.0), retrieved 2026-12-10: https://github.com/OpenBMB/ChatDev/tree/chatdev1.0/WareHouse/musicplayer_THUNLP_20230824113404
+
+Note: One run of ChatDev 1.0 with GPT-3.5, as its authors published it. A message is one instruction or one model reply; ChatDev logs a closing reply under both agents' names, so each is counted once. Stages fold ChatDev's phases: Plan (demand analysis, language), Code, Review, Test and Wrap up (environment doc, reflection, manual).
+
+Live: /charts/agent-network · Manifest: /charts/agent-network.json · Tags: agents, multi-agent, AI, LLM, orchestrator, orchestration, network, graph, nodes, messages, hub and spoke, animated, replay, neural
 
 ---
 
@@ -2042,7 +2105,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a block to count its countries
 - the button recolours strands by where they ended
 - Motion: The strands flow from 2000 to 2024 once, left to right, when the chart comes into view.
-- Sound: A pop on hover pitched by source; a chime on recolour. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A pop on hover pitched by source; a chime on recolour. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2101,7 +2164,7 @@ A list of rows, one object per row (the example has 23): `year`, `winner`, `runn
 - hover a team to light every final it played
 - Play replays the finals from 1930
 - Motion: The arcs draw themselves in the order the finals were played; the team circles pop up along the line.
-- Sound: A pop per arc on hover, pitched by the winner's colour group. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop per arc on hover, pitched by the winner's colour group. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2160,7 +2223,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a ribbon to read a country's share
 - hover a crop or a country to light its links
 - Motion: The ribbons draw across from the crops to the growers one after another.
-- Sound: A pop on hover pitched by crop. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A pop on hover pitched by crop. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2216,7 +2279,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a ribbon to read a flow and its reverse
 - hover an arc to light that group's flows
 - Motion: The arcs grow into the ring, then the ribbons fade in group by group.
-- Sound: A pop pitched by birth group on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by birth group on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2269,7 +2332,7 @@ One object (not a list of rows) with keys `root`, `classes`, `imports`; its fiel
 - hover or tap a class to light what it imports and what imports it
 - hover a package to light its links
 - Motion: The bundles fade in package by package around the ring.
-- Sound: A pop on hover pitched by package. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by package. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2326,7 +2389,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a period to read births, deaths and the net change
 - Motion: Births grow up from the line and deaths grow down, decade by decade; then the net line appears.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2386,7 +2449,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - drag a country and the network follows, then settles
 - hover or tap a country to light its neighbours
 - Motion: The countries start bunched together and the forces open them out into a loose map of the continent once; dragging reheats it.
-- Sound: A pop when you pick a country up and a plink when you drop it. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop when you pick a country up and a plink when you drop it. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2447,7 +2510,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a planet to read its size, sunlight and year
 - Play walks down the stages
 - Motion: The stages pour in one under the other, each narrower than the last; the ten survivors pop out at the bottom.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2500,7 +2563,7 @@ One object (not a list of rows) with keys `package`, `version`, `modules`, `link
 - hover or tap a module to read what it uses and what uses it
 - hover a curve to read one dependency
 - Motion: The modules pop onto their axes from the centre out, then each dependency draws itself across.
-- Sound: A pop on hover pitched by axis. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by axis. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2560,7 +2623,7 @@ A list of rows, one object per row (the example has 16): `round`, `date`, `team1
 - hover or tap a station to read the match
 - Play steps through the matches in date order
 - Motion: The lines are laid like track from the first round to the final, and the stations appear round by round.
-- Sound: A soft pop on hover, pitched by team. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by team. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2619,7 +2682,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot, a route or a legend entry to light that route
 - the button pauses or restarts the flow
 - Motion: The dots pop in, then drift slowly and steadily along their routes, changing colour where sunlight becomes heat. Reduced motion shows one still moment.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2677,7 +2740,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a pipe, a drip, the smoke or the spout to read its amount and share
 - Motion: The flow fills the pipe, the drain and chimney extend, and the puddle spreads; then the leak drips and the smoke rises slowly. The pipe reshapes for each region.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2732,7 +2795,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a channel to read its emissions and share
 - Motion: The water arrives from upstream and fills the delta left to right; afterwards a faint current keeps drifting downstream.
-- Sound: A whoosh when the water reaches the sea; a soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A whoosh when the water reaches the sea; a soft pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2790,7 +2853,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a ribbon to read its terawatt-hours and share of the world
 - hover a bar to light every ribbon through it
 - Motion: The ribbons pour in from left to right when the chart comes into view; the bars of each stage appear as the flow reaches them.
-- Sound: A pop pitched by source on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A pop pitched by source on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2847,7 +2910,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap an arrow to read the chance and the count
 - hover a state to light where it leads
 - Motion: The states pop up, then each arrow draws itself from today to tomorrow.
-- Sound: A pop on hover pitched by the next state. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by the next state. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2903,7 +2966,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a country to read its population and shares
 - hover or tap a continent's ring for its total
 - Motion: Continents open like bubbles one after another, then their countries pop in, biggest first.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2961,7 +3024,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - click a prize or a decade to open or close it
 - hover or tap any node to read it
 - Motion: Branches slide out from the node you click and fold back into it when closed; the page grows to fit.
-- Sound: A pop on hover pitched by prize. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by prize. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3018,7 +3081,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a join to read who merges there and how far apart they are
 - Play cuts the tree into 2 to 6 groups
 - Motion: Branches grow from the cities back towards the root, in the order the clustering merged them.
-- Sound: A pop on hover, warmer cities higher. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, warmer cities higher. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3075,7 +3138,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a box to read its TWh and shares
 - tap a box to zoom into it; tap it again to step back out
 - Motion: Columns slide in from the left one level at a time; zooming stretches the chosen box to the full height.
-- Sound: A whoosh on each zoom; a pop on hover pitched by source. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A whoosh on each zoom; a pop on hover pitched by source. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3131,7 +3194,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - click an order to open or close its families
 - hover or tap a row to read its count and share
 - Motion: Bars grow from the left on arrival; opening an order slides its families out from under it.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3186,7 +3249,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a tile to read its GDP and its share of the world and of its continent
 - Motion: Continent boxes appear one by one, then their countries pour into them from the top, biggest first.
-- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3241,7 +3304,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a box to read its full name and count
 - Motion: The connectors draw down from the department, then each agency's box drops out of it into place and its bar fills.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3298,7 +3361,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a genus to read its species count and an example
 - hover a family's dot or band to light its genera
 - Motion: Branches unfurl from the centre outwards, sweeping clockwise, then the genus names fade in around the rim.
-- Sound: A pop on hover, pitched by suborder. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by suborder. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3355,7 +3418,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap an arc to read its forest area and shares
 - tap a continent to zoom; tap the centre to zoom out
 - Motion: The rings sweep open clockwise, continents first; zooming spreads the chosen continent around the full circle.
-- Sound: A whoosh on each zoom; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each zoom; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3411,7 +3474,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - click a continent to zoom in; click outside to zoom out
 - hover or tap any circle to read its emissions and share
 - Motion: Continents open first, then their countries pop in; zooming flies smoothly between views.
-- Sound: A whoosh on every zoom; a pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh on every zoom; a pop on hover pitched by continent. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3467,7 +3530,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a country to read both values and its cell
 - hover a key square to show only that cell's countries
 - Motion: The income ink lands first, then the carbon ink mixes in.
-- Sound: A pop on hover, pitched by cell. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by cell. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3526,7 +3589,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - switch between sizing by energy and by magnitude
 - Play steps through the year by date
 - Motion: Small quakes pop in first; the giant lands last.
-- Sound: A pop on hover, pitched by magnitude; a whoosh when the sizing changes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by magnitude; a whoosh when the sizing changes. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3582,7 +3645,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a country to read its harvest and share
 - switch between sizing by coffee and by land area
 - Motion: Shapes grow up from their shelves, biggest grower first, and morph in size when the measure changes.
-- Sound: A whoosh when the measure changes; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh when the measure changes; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3636,7 +3699,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a circle to read the country's solar output and share
 - Motion: The map fades as each country swells from its own centre into a circle and nudges its neighbours aside.
-- Sound: A pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by rank. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3688,7 +3751,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a country to read its emissions and light its dots
 - Motion: Dots rain onto the map a few at a time.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3803,7 +3866,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap an arc to read the route and its seats
 - Motion: Each route is flown once, drawn from one airport to the other, busiest first.
-- Sound: A pop on hover, higher for domestic routes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for domestic routes. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3857,7 +3920,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a band to read its count and light its quakes on the map
 - Motion: Quakes land on the map, then the strip's bars grow out from the map edge.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3912,7 +3975,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play or drag the scrubber to move through the years
 - hover or tap a country to read the share this year and in 1990
 - Motion: On arrival the map runs once from 1990 to 2022; the key's bars grow and shrink with each band's count.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3971,7 +4034,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to read its country
 - Map and Continents regroup the particles
 - Motion: The particles drift in from a loose cloud and settle into their countries; switching view sends them flying to their continent's pile and back.
-- Sound: A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by continent. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4084,7 +4147,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a ring to read the quake
 - Turn over flips the card to its key
 - Motion: Rings are drawn on day by day like ink on a card; Turn over flips the postcard on its vertical axis.
-- Sound: A pop on hover pitched by magnitude; a whoosh when the card turns. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by magnitude; a whoosh when the card turns. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4141,7 +4204,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a country to read every year; it is ringed on every map
 - Motion: Each year inks in after the one before, like pages turning.
-- Sound: A pop on hover, pitched by year. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by year. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4197,7 +4260,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a spike to read the city, its population and its change
 - Motion: Spikes rise from west to east across the country.
-- Sound: A pop on hover, higher for growing cities. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for growing cities. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4254,7 +4317,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a country to read its anomaly
 - hover a key row to show only that band
 - Motion: The globe turns slowly on its own until dragged; colour spreads from the warmest countries outward.
-- Sound: A pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by band. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4308,7 +4371,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a state or its dot to read the change; the two light together
 - Motion: States fill from fastest growth to steepest decline while the dots slide out from zero to their places.
-- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4362,7 +4425,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a hexagon to read the state's gain or loss
 - switch between per 1,000 residents and number of people
 - Motion: Hexagons flip up one by one, the biggest movers first.
-- Sound: A pop on hover, higher for gains; a chime when the measure changes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for gains; a chime when the measure changes. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4420,7 +4483,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to read a country's score
 - hover an H or L to read the high or low
 - Motion: The isobars trace themselves across the map like a forecast being drawn, then the highs and lows drop into place.
-- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4476,7 +4539,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a country to read its share
 - hover a key swatch to show only that band
 - Motion: Ink soaks into the map greenest grids first, as if poured from the top band down.
-- Sound: A soft pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by band. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4534,7 +4597,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a square to read the country's median age
 - hover a key swatch to show only that band
 - Motion: Each square flies from its country's real position to its seat on the grid.
-- Sound: A pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by band. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4592,7 +4655,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play steps through the years
 - hover a pan for its share
 - Motion: The beam swings to its tilt with a springy overshoot whenever the year or place changes, the way a real scale settles.
-- Sound: A chime on a new place. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime on a new place. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4648,7 +4711,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the year buttons swap the ring between 1961 and 2024
 - Play steps between the two years
 - Motion: The ring sweeps round, then the poultry slice slides out; switching years morphs the slices in place.
-- Sound: A chime on the year buttons. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime on the year buttons. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4706,7 +4769,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - tap a decade's column to refill the 100 figures for it; All years returns
 - Play steps through the decades
 - Motion: All 100 figures appear grey, then the women's share fills in one figure at a time while the number counts up.
-- Sound: A chime on All years. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime on All years. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4761,7 +4824,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a figure or a row to read the counts and share
 - Motion: Figures stamp in along each row, women first, like type set by hand.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4817,7 +4880,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a territory to read its share
 - Motion: Each territory spreads out from its capital in turn, largest first, like a kingdom claiming land.
-- Sound: A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by rank. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4878,7 +4941,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to read the country
 - hover a group's label for its totals
 - Motion: Dots start scattered like iron filings, then a force simulation pulls each to its magnet; switching the sizing makes the clusters swell or shrink and repack.
-- Sound: A whoosh as the magnets switch on; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh as the magnets switch on; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, drag, size, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
@@ -4940,7 +5003,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a block to read its TWh and both shares
 - hover a source in the key to light it in every continent
 - Motion: Columns fill from the bottom one after another, Asia first, so the width difference registers before the mix.
-- Sound: A soft pop on hover, pitched by source. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by source. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -4998,7 +5061,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - tap a step on the ladder, or a square, to zoom to it
 - Play zooms down the chain from all water to rivers
 - Motion: Squares unfold from the corner largest first; each step zooms smoothly so the next square grows to fill the frame.
-- Sound: A whoosh for each zoom. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh for each zoom. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5055,7 +5118,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a seat to read its party's seats and vote share
 - the buttons switch between seats won and seats in proportion to votes
 - Motion: Seats fill the chamber from left to right like members filing in; switching modes ripples the new colours across the benches.
-- Sound: A whoosh on the switch. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh on the switch. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5225,7 +5288,7 @@ A list of rows, one object per row (the example has 21): `year`, `share` require
 ## Interactions, motion, sound
 - hover or tap a year's bar to read it; tap to turn the ring to that year
 - Motion: The ring sweeps from empty to the latest share while the number counts up; year bars rise in a row beside it.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5277,7 +5340,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a line to read its amount and share
 - Motion: The receipt prints like a till: each line appears in turn with its bar, then the total counts up.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5389,7 +5452,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a jar to read its share and its first-year starting point
 - Play pours the jars year by year from the first year
 - Motion: When the chart comes into view grains rain into every jar, bottom rows first, while the level and the number count up; each Play step pours in new grains or sifts the top ones away.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 - Physics settings: gravity, size, seed (the Studio's Physics section, a look's `physics`, or `render --physics key=value`; docs/look-format.md)
 
 ## Example spec
@@ -5445,7 +5508,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a bar to read the count and the share
 - the Count and % buttons rescale the same bars
 - Motion: Bars grow on entry; switching views slides every bar and counts its label to the new value, so the eye tracks one bar across both views.
-- Sound: A whoosh on each switch; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A whoosh on each switch; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5501,7 +5564,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a column to read the counts and the rate
 - Everyone, Women and girls, and Men and boys rebuild the columns for that group
 - Motion: The survivors' share rises from the bottom class by class; switching groups slides the columns to their new widths and heights.
-- Sound: A chime on the group buttons; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime on the group buttons; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5555,7 +5618,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a part to read its tonnes and share
 - Motion: The parts fill the bar from left to right one after another, so the small recycled sliver arrives last.
-- Sound: A soft pop on hover, pitched by part. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: The same soft pop on every part you hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5615,7 +5678,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - a button per part (Gold, Silver, Bronze) switches it on or off and restacks the bars
 - the % button rescales every bar to 100%
 - Motion: Gold segments grow first, then silver, then bronze; toggles and the % switch restack the bars smoothly.
-- Sound: A chime on toggles; a whoosh on the % switch; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A chime on toggles; a whoosh on the % switch; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5672,7 +5735,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a tile to read its emissions and share
 - hover or tap a continent in the key to light its tiles
 - Motion: Tiles grow out from their corners, biggest first, so the giants land before the long tail.
-- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5731,7 +5794,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the Magnitude, Depth and Season buttons regroup the dots
 - Play steps through the three groupings
 - Motion: Dots burst out of one tight cluster and settle into groups with a force layout; each regroup sends them flowing to their new cluster.
-- Sound: A whoosh on each regroup; a soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each regroup; a soft pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5787,7 +5850,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a cell to read its calories and share
 - hover a group in the key to light it
 - Motion: Cells bloom out of their own centres one food group at a time, then the labels settle in.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5843,7 +5906,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a square or a key row to light that continent
 - Motion: The squares pop into the grid as a wave, one continent after another, while the counts beside them tick up.
-- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5901,7 +5964,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a bubble to read all three measures
 - hover a continent in the key to light its countries
 - Motion: Bubbles pop up from nothing, biggest first, with a small overshoot; the biggest names fade in after.
-- Sound: A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by continent. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -5962,7 +6025,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - sort the faces by happiness, life expectancy or income
 - hover or tap a face for its three numbers
 - Motion: The faces start straight-faced and their smiles or frowns arrive one by one; sorting slides the faces to their new places.
-- Sound: A whoosh when re-sorting; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh when re-sorting; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6020,7 +6083,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play walks the path year by year
 - Hear the warming plays the temperature series as notes
 - Motion: The path draws itself year by year from 1959, so the climb happens in time, not all at once.
-- Sound: A pop on hover, higher for later years; the button sonifies the warming. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for later years; the button sonifies the warming. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6080,7 +6143,7 @@ One object (not a list of rows) with keys `lines`, `stars`; its fields: `stars[]
 - hover or tap a star to read its name and magnitude
 - hover a figure's line to read the constellation
 - Motion: Stars come out brightest first, as at dusk; then the figures are drawn and the hexagon appears; the brightest stars twinkle quietly.
-- Sound: A soft pop on hover, pitched by brightness. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by brightness. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6141,7 +6204,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a square to read r and open that pair's scatter
 - Motion: Squares pop in from the corner outward along the diagonals.
-- Sound: A pop on hover, higher for stronger links. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for stronger links. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6194,7 +6257,7 @@ One object (not a list of rows) with keys `sets`, `countries`; its fields: `sets
 - hover a set's name to light its members
 - Play steps through the regions, listing each one's members
 - Motion: The three circles open one after another, then the countries drop into place.
-- Sound: A pop on hover, higher for countries in more sets. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for countries in more sets. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6253,7 +6316,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a creature to read its numbers; it wiggles
 - Motion: The creatures hop in one by one from Mercury outwards and their fur fluffs up; now and then one quietly blinks.
-- Sound: A pop on hover, pitched by its order from the Sun. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by its order from the Sun. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6310,7 +6373,7 @@ One object (not a list of rows) with keys `from`, `to`, `quakes`, `biggest`; its
 - hover a ring to read that quake
 - Play builds up the year month by month
 - Motion: Hexagons grow in a sweep from west to east; the five rings then close in on the strongest quakes.
-- Sound: A pop on hover, higher for busier hexagons. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for busier hexagons. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6365,7 +6428,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a dot or a name to read both heights and the gap
 - Motion: Dots pop in one by one and their names fade in after; leader lines appear last, only where a name had to move away from its dot.
-- Sound: A pop on hover pitched by the size of the gap. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by the size of the gap. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6420,7 +6483,7 @@ One object (not a list of rows) with keys `methods`, `cols`, `rows`; its fields:
 - hover or tap a dot to read the planet
 - Play shows one method at a time
 - Motion: Methods arrive one after another, the crowded transit cloud first and the rare imaging finds last; filtered dots shrink away and grow back.
-- Sound: A pop on every chip; a pop on hover pitched by method. Quiet while it draws; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on every chip; a pop on hover pitched by method. You can mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6475,7 +6538,7 @@ A list of rows, one object per row (the example has 7): `planet`, `au`, `radius`
 - hover or tap a planet or its row to read its orbit, size, year and sunlight
 - Pause orbits stops the motion
 - Motion: The orbits ring out from the star, then the planets circle it at their true relative speeds: b's 1.5-day year takes four seconds, h's 18.8-day year almost fifty.
-- Sound: A soft pop on hover, pitched by planet. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by planet. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6540,7 +6603,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a line or a name to read that world
 - drag up or down on any axis to brush a range; brush several axes to combine filters
 - Motion: Each world's line draws itself from left to right, one after another, nearest the Sun first.
-- Sound: A pop on hover pitched by group. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A pop on hover pitched by group. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6595,7 +6658,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to read the country
 - hover a corner's name to light its countries
 - Motion: All dots start on the crosshair and spring out to their corners, so the split is the first thing you see.
-- Sound: A pop on hover pitched by corner. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by corner. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6657,7 +6720,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a country in the list to bring its shape forward; click to pin it
 - hover or tap a corner to read the share against the world
 - Motion: Each country's shape unfolds from the centre in turn, with a small overshoot, like a flower opening.
-- Sound: A chime when you pin one. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime when you pin one. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6714,7 +6777,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to read the country, its CO2 and its GDP
 - hover a continent in the key to light only its countries
 - Motion: Dots rise from the floor to their places, poorest first, so the upward slope draws itself; the callout labels fade in last.
-- Sound: A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by continent. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6771,7 +6834,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a dot to read it and ring the same country in every panel
 - Motion: The panels fade in one after another, top left to bottom right.
-- Sound: A pop on hover pitched by row. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by row. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6827,7 +6890,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to read its gap to the trend
 - Show gaps to the trend draws every residual
 - Motion: Dots fade in, then the trend line draws from left to right and the r value appears.
-- Sound: Pops on hover, higher above the trend and lower below it. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Pops on hover, higher above the trend and lower below it. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6882,7 +6945,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a column or bar to read that combination
 - hover a method to light every column that includes it
 - Motion: Bars grow up from the matrix one column after another, and the columns' dots fade in with them.
-- Sound: A pop on hover, higher for combinations of more methods. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for combinations of more methods. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6997,7 +7060,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - choose 1 kilogram, 1 tonne or 1,000 tonnes
 - hover or tap a row to read the EPA factor behind it
 - Motion: Rows slide in one by one and every number counts up from zero; switching the amount counts them again.
-- Sound: A chime when you switch the amount; a soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime when you switch the amount; a soft pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7053,7 +7116,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - press a preset (walk, car, airliner, light)
 - hover or tap a bar to read the distance and time
 - Motion: Bars stretch and shrink live as you drag; a preset glides the speed to its value.
-- Sound: A chime on presets. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime on presets. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7112,7 +7175,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - click or tap a comparison in the list to pour it
 - hover the big circle to read its size
 - Motion: Dots pour in from the bottom while the counter climbs, so the number is felt before it is read.
-- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7168,7 +7231,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a row to read the value and how many times the first row it is
 - switch between log and linear axes
 - Motion: Bars grow from the left, oldest first; switching to linear squashes all but the newest to nothing.
-- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7227,7 +7290,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a pile to read its total and share
 - Play steps from 2015 to 2025, adding and removing dots
 - Motion: On arrival the fleet fills year by year from 2015, dots bouncing into place.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7281,7 +7344,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a circle to read its volume and ball width
 - Motion: The balls grow up from the floor one after another, biggest first, then the magnifier focuses on the three smallest.
-- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7337,7 +7400,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a disc or a label to read the diameter and size against Earth
 - Motion: Worlds inflate one by one from the shared ground point, smallest first.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7389,7 +7452,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a square or label to read the source's energy and share
 - Motion: Squares unfold from the shared corner, smallest first.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7448,7 +7511,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover any stop to read its population
 - Play stops at each place in turn
 - Motion: On arrival the view starts zoomed in on Tuvalu and pulls back, smoothly in log space, until the whole world fills it.
-- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7505,7 +7568,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Next planet jumps to the next body
 - hover or tap a body to read its distance and size
 - Motion: Nothing moves on its own except a short nudge on the scroll hint; the reader's scroll is the motion. Jumps glide smoothly, unless reduced motion is on.
-- Sound: A whoosh on a jump. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh on a jump. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7565,7 +7628,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a tower to read its height, floors and year
 - Motion: The towers rise out of the ground one after another, tallest first.
-- Sound: A soft pop on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by rank. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7618,7 +7681,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a tower to read its count and share
 - Motion: Cubes drop onto the floor layer by layer, bouncing slightly, while the total counts up.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7676,7 +7739,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a rung or a circle to read its size
 - Play climbs the whole ladder, zooming at each step
 - Motion: On arrival the view zooms out smoothly from a water molecule to the tallest-known human; every step after that is a continuous logarithmic zoom.
-- Sound: A whoosh when you jump to a rung; a soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh when you jump to a rung; a soft pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7734,7 +7797,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a dot to read the country
 - Motion: The swarm bursts out from the median line and settles into place, low emitters first.
-- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7791,7 +7854,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a box for its quartiles
 - hover an outlier to see which country it is
 - Motion: Each box opens out from its median, one continent after another; outliers appear last.
-- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7848,7 +7911,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - drag the marker, or click the chart, to read the share of countries below any age
 - hover a curve for its median and range
 - Motion: The 2023 curve slides out of the 1950 shape to its own place, carrying the marker with it.
-- Sound: A settle when the marker reaches the last year. Quiet while it draws, between steps and while you drag the slider; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A settle when the marker reaches the last year. Quiet between steps and while you drag the slider; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -7964,7 +8027,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to meet the laureate
 - Play lights one era at a time with its youngest winner
 - Motion: Dots drop and bounce into their stacks in award order, from 1901 to today; the median lines appear last.
-- Sound: A soft pop on hover, pitched by era. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by era. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8020,7 +8083,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - move across the chart to slide the dashed line and read the share of countries below it in each year
 - hover a staircase for that year's median
 - Motion: The three staircases draw on one after another, then the reading line appears at 50%.
-- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8077,7 +8140,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a row for the team, value and range
 - Motion: Each bar stretches out from its dot, oldest measurement first.
-- Sound: A soft pop on hover, pitched by method. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by method. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8135,7 +8198,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - move along the chart to read any year and its ranges
 - Play steps through each decade to 2100
 - Motion: The fan unfurls from 2023 towards 2100, the inner band first.
-- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8250,7 +8313,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap anywhere along the years to read the estimate and its range
 - Play steps through the record every 25 years
 - Motion: The line draws itself from 1850 to 2025, then the uncertainty band breathes out around it.
-- Sound: A soft pop on hover, higher for warmer years. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A soft pop on hover, higher for warmer years. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8306,7 +8369,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a bar to read its count and share
 - Motion: Bars rise from the baseline left to right, then the median line fades in.
-- Sound: A soft pop on hover, pitched by magnitude. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by magnitude. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8362,7 +8425,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play scrubs through the same 40 days one at a time
 - hover or tap a city's dot for that day's value
 - Motion: Three dots jump to a new day's temperatures every 0.65 seconds for 40 draws, then stop; ghost ticks build up the distribution.
-- Sound: A chime when London is hotter than Paris. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime when London is hotter than Paris. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8474,7 +8537,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap any tick to read the country and its percentile
 - Motion: Ticks grow out of the strip's centre line, then the named countries drop their pins one by one.
-- Sound: A soft pop on hover, higher for richer countries. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, higher for richer countries. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8587,7 +8650,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a cloud for its median and range
 - hover a raindrop to read the country
 - Motion: Clouds swell up from their baselines, then the countries fall as rain into place.
-- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8644,7 +8707,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a ridge for the group's average and range
 - Motion: Ridges rise out of their baselines one decade after another, oldest first.
-- Sound: A soft pop on hover, pitched by decade. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by decade. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8700,7 +8763,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a dot to read the country
 - Motion: Dots slide in from zero to their share, then the median bars drop into place.
-- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8757,7 +8820,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a violin for its median, middle half, youngest and oldest
 - hover the end dots to meet the youngest and oldest laureates
 - Motion: Each violin swells open from a thin line, youngest prize first.
-- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8813,7 +8876,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - drag the slider to set your grams of meat a week
 - hover or tap a dot to read a country
 - Motion: Countries drop into the swarm from the left; your dot glides to its place as you slide.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8866,7 +8929,7 @@ One object (not a list of rows) with keys `before`, `after`; its fields: `before
 - hover or tap a change to read the before and after
 - switch between the two versions or both with changes marked
 - Motion: The kept words appear first; then each change fades in, in reading order.
-- Sound: A pop on hover, higher for additions. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for additions. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8921,7 +8984,7 @@ One object (not a list of rows) with keys `title`, `author`, `year`, `text`, `ca
 - hover or tap a highlighted word to see its group alone and its count
 - click a bar to pin one group
 - Motion: The bars grow, then the highlighter passes over the text once in reading order.
-- Sound: A chime when a group is pinned; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A chime when a group is pinned; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -8979,7 +9042,7 @@ One object (not a list of rows) with keys `title`, `author`, `year`, `words`, `h
 - the menu above the lines sorts them by book order, by the word before or by the word after
 - hover a line or a tick to read it in context
 - Motion: The ticks rise along the strip in reading order, as if the book were being read; lines fade in when the word changes.
-- Sound: A chime when you pick a word; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime when you pick a word; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9038,7 +9101,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a bar to read the share and count
 - sort in alphabet order or by how common each letter is in the reference text
 - Motion: The bars grow letter by letter; then one letter is called out (hints.letter if set, else the one that differs most from the reference: e in the example).
-- Sound: A whoosh on re-sort. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A whoosh on re-sort. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9097,7 +9160,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a card for its source and value
 - click a card to hear its line read aloud
 - Motion: Cards rise and fade in one by one, most downloaded first.
-- Sound: The lines are read aloud on click and while playing. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: The lines are read aloud on click and while playing. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9153,7 +9216,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a sentence to read its length and opening
 - Motion: The bars rise chapter by chapter in reading order; then the famous opening is called out.
-- Sound: A pop on hover, higher for longer sentences. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for longer sentences. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9210,7 +9273,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a bar to read the sentence and its score
 - Motion: The sentences fill in left to right, stave by stave, as if the book were being read; then the mood line draws on.
-- Sound: A pop on hover, higher for warmer sentences; a sheet of paper unrolling as Play reaches the last stave. Quiet while the book fills in and between staves; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A pop on hover, higher for warmer sentences; a sheet of paper unrolling as Play reaches the last stave. Quiet while the book fills in and between staves; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9265,7 +9328,7 @@ A list of rows, one object per row (the example has 41): `dictionary`, `year`, `
 - hover or tap a word to read it with its dictionary and year
 - Play steps through the years and reads each year's words aloud
 - Motion: Each year's words slide into place row by row, oldest first.
-- Sound: Play reads the words aloud. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Play reads the words aloud. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9321,7 +9384,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a bar for its count and rate per 10,000 words
 - Motion: Bars grow from zero in rank order, then the creature's names follow.
-- Sound: A soft pop on hover; Play speaks each word. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover; Play speaks each word. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9376,7 +9439,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a word to read the phrase so far and its count
 - Motion: The branches grow out from the root word, one level at a time, and the words fade in at their tips.
-- Sound: Play speaks each branch's opening words. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Play speaks each branch's opening words. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9432,7 +9495,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - move along the line to read any year and its rank
 - Play tours the callouts one by one
 - Motion: The line draws on through 145 years at an even pace, with bars and callouts appearing as it reaches them.
-- Sound: A pop pitched by temperature on hover; a chime per callout on the tour. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by temperature on hover; a chime per callout on the tour. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9487,7 +9550,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play runs through them
 - hover or tap a point to read its year
 - Motion: The band glides and stretches to the next chapter's years, the line lights up inside it, and the caption slides in from the right.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9538,7 +9601,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - move along the area to read any year and its growth on the year before
 - Motion: The area rises from the baseline while the headline number counts up.
-- Sound: A pop pitched by the value as the reader moves. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by the value as the reader moves. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9591,7 +9654,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play races through the years; the slider jumps to any year
 - hover or tap a bar to read its emissions and rank
 - Motion: Bars grow at first view; while playing they slide to their new rank and stretch to their new length each year.
-- Sound: A chime in the year the last leader passes the first one; a pop on hover; a settle at the last year. Quiet while it draws and between years; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime in the year the last leader passes the first one; a pop on hover; a settle at the last year. Quiet between years; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9652,7 +9715,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the Before and After buttons jump to one side
 - hover or tap a country to read both years
 - Motion: The divider sweeps once from 2005 to 2024 when the map comes into view, then rests in the middle.
-- Sound: A chime at either end. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime at either end. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9711,7 +9774,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - presets jump to all years, 2012, or the last 12 months
 - hover the main chart to read any day
 - Motion: The view opens on the whole record, then the window glides in to the last ten years.
-- Sound: A whoosh when a zoom settles. Quiet while it draws and while you brush; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh when a zoom settles. Quiet while you brush; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9767,7 +9830,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a dot for that year's rank and GDP
 - Play steps through the years
 - Motion: Lines draw on left to right and the dots pop in as each year is reached.
-- Sound: A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by rank on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9823,7 +9886,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a day to read its count and strongest quake
 - Motion: Days fill in one after another through the year, like stitching, then the three busiest days are ringed.
-- Sound: A pop pitched by count on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper rustles while the days fill in, brighter on busy days; a chime as the busiest days are ringed. A pop pitched by count on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9877,7 +9940,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap any bar to read its year
 - the Callout toggle hides or shows the note
 - Motion: Bars rise left to right, then the arrow draws itself towards the record and the note fades in.
-- Sound: A pop on hover, pitched by temperature. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by temperature. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9928,7 +9991,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a line to read the year's average, its seasonal swing and its rise on the year before
 - Motion: The ridges rise into place one year at a time from 1959, like the record building up.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -9983,7 +10046,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover a panel to see that year's value in every month
 - Motion: The month lines draw on one after another from January, then the monthly averages appear.
-- Sound: A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by month on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10039,7 +10102,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a patch to read the year's average and busiest month
 - Listen to the cycle plays every year as a note
 - Motion: Patches are stitched in one by one from 1950, popping into place with a small overshoot.
-- Sound: A pop on hover, pitched by sunspots; a page riffle when Play reaches the last year; Listen plays the whole record. Quiet while the quilt is sewn and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by sunspots; a chime when Play reaches the last year; Listen plays the whole record. Quiet while the quilt is sewn and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10152,7 +10215,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap an event to read its date, magnitude and energy
 - Play walks through the quakes in order, each with a ripple
 - Motion: Dots drop onto the line in order with a little bounce; the very largest send out a ripple.
-- Sound: A plink pitched by magnitude with each ripple; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A plink pitched by magnitude with each ripple; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10208,7 +10271,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a square to read when the clock was set there
 - Play hops the pawn through every setting since 1947
 - Motion: The snakes and ladders draw themselves onto the board, then the pawn bounces from its 1947 square to today's.
-- Sound: A soft pop on hover and when the pawn lands. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover and when the pawn lands. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10268,7 +10331,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a bar to read its dates, length and peak
 - Play steps through the episodes in order
 - Motion: Bars grow from their start month, one episode after another down the page.
-- Sound: A pop on hover, higher for El Niño than La Niña. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for El Niño than La Niña. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10325,7 +10388,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Try again clears your guess
 - hover or tap a revealed point to read it
 - Motion: The known part draws on; after the reveal the real line grows from 2012 to today and the gap between your line and the real one fills in.
-- Sound: A chime on the reveal and a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime on the reveal and a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10380,7 +10443,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a grey line to read it; tap it to put it in focus
 - buttons switch the focus to a few telling countries
 - Motion: The grey crowd fades in, then the focused line draws on over it; switching focus slides the ink to the new line.
-- Sound: A pop on hover; a chime when the focus changes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pen scratch while the line draws, its pitch following the line; a note as the end value lands. A pop on hover; a chime when the focus changes. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10435,7 +10498,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - move across any row to read every band's anomaly in that year
 - Motion: The bands wipe in from 1880 while the shades stack up darker, one fold at a time.
-- Sound: A pop pitched by band when the year under the pointer changes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by band when the year under the pointer changes. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10492,7 +10555,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - buttons rebase to 1990, 2000 or 2010; click the chart to rebase at any year
 - hover a line to read its index and growth
 - Motion: Lines draw on from the base year; rebasing swings every line to meet at 100 in the new year.
-- Sound: A whoosh when the base year changes; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A whoosh when the base year changes; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10547,7 +10610,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - move or drag across the chart to move the crosshair and read every series
 - hover a line to read its first and last values
 - Motion: Lines draw on from 1990 one after another, then their names fade in at the right.
-- Sound: A soft pop on a line. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on a line. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10601,7 +10664,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - buttons switch between log and linear scale
 - hover or tap a dot to read the count and the trend's value
 - Motion: The line draws on through fifty years, then the doubling trend fades in; switching scale bends the line between straight and hockey stick.
-- Sound: A whoosh when the scale changes; a pop pitched by order of magnitude on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A whoosh when the scale changes; a pop pitched by order of magnitude on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10656,7 +10719,7 @@ A list of rows, one object per row (the example has 70): `name`, `category`, `ye
 - hover or tap a dot to read the laureate and year
 - Play walks through the decades in dot view
 - Motion: Each bar splits into its units, which glide to their years and round into dots; going back, they slide home and square off into a bar.
-- Sound: A pop on hover pitched by category. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by category. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10710,7 +10773,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap anywhere on the range to read a year
 - Hear the summits plays each peak as a note
 - Motion: The range is revealed from west to east like dawn crossing it, flags popping up on each summit as the light reaches them, and the snow settles last.
-- Sound: A soft pop on hover, pitched by height; the peaks as notes on request. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by height; the peaks as notes on request. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10766,7 +10829,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a wedge to read that hour's weekday and weekend views
 - Play sweeps a clock hand round the day
 - Motion: Wedges grow out from the centre hour by hour, then the weekend line traces round the clock.
-- Sound: A pop pitched by time of day on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by time of day on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10821,7 +10884,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - scroll the caption box, or use the arrows and dots under it, to move through the scenes
 - hover or tap a bar to read its year
 - Motion: Bars light up for each scene's years, and the vertical scale rescales smoothly when the numbers outgrow it.
-- Sound: A whoosh when the scale changes; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh when the scale changes; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10878,7 +10941,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - move across any panel to move a marker in every panel at that year
 - hover a panel to read that country's value and when it passed half
 - Motion: Each country's line draws on in turn, from the most connected to the least.
-- Sound: A soft pop on a panel. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on a panel. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10984,7 +11047,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap any cell to read that month's level and its distance from the running average
 - Play lights the spiral one year at a time
 - Motion: The spiral fills in month by month from the centre outward, like a record being cut.
-- Sound: A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by month on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -11041,7 +11104,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap along a flower to read a month
 - Overlay stacks the six flowers on one centre
 - Motion: The pens trace all six flowers at once, month by month, like a spirograph turning.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -11103,7 +11166,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a band to read its value and share in any year
 - the legend buttons switch sources off and on; the rest re-stack
 - Motion: Bands rise from the baseline one after another, coal first; switching a source off re-stacks the rest smoothly.
-- Sound: A pop when the hovered year changes, pitched by source; a whoosh when the stack re-forms. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop when the hovered year changes, pitched by source; a whoosh when the stack re-forms. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -11158,7 +11221,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a stretch to read the rate, the rise and how long it held
 - Play steps through every change
 - Motion: The line draws on from 1938 at an even pace, and each step's dot appears as the line reaches it.
-- Sound: A soft pop on each stretch. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on each stretch. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -11269,7 +11332,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover a stream to read its tonnes and share in any year
 - Motion: The streams swell outward from the centre line one after another; labels fade in once they settle.
-- Sound: A pop when the hovered year changes, pitched by stream. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop when the hovered year changes, pitched by stream. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -11324,7 +11387,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to read that year's three biggest sources and how much the mix moved
 - Play walks a ring along the curve year by year
 - Motion: The curve draws itself through time, with each year's dot appearing as the line reaches it, then arrows show the direction.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -11381,7 +11444,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Show the numbers overlays the bars
 - Listen plays the series as notes
 - Motion: The stripes fade in from 1880 to today in a single sweep when the chart comes into view.
-- Sound: Listen plays every year as a note, rising as it warms. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Listen plays every year as a note, rising as it warms. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -11401,3 +11464,457 @@ Note: Colour depth follows the square root of the difference, so small differenc
 Inspired by: [Show Your Stripes](https://showyourstripes.info/), Ed Hawkins, University of Reading (linked, not copied).
 
 Live: /charts/warming-stripes · Manifest: /charts/warming-stripes.json · Tags: climate stripes, data art, temperature, climate, global warming, time series
+
+---
+
+# Chartreuse design tokens
+
+Every colour of every Chartreuse theme, read from the theme files, so an agent can use them without opening the site. As JSON: [/tokens.json](/tokens.json). In a page, each is a CSS variable: `--paper`, `--surface`, `--fg`, … and series `--c1`…`--c6` (fills) and `--c1-line`…`--c6-line` (lines). Theme files: `/themes/<name>.css`.
+
+## Rules
+- Series colours go in this fixed order (series 1 is the first group), never more than six; past six, fold the rest into "Other" in `rest`.
+- One accent per chart: the mark that carries the message gets a series colour, everything else `rest`.
+- Fills use `series`; lines and small dots use `seriesLine` (the same hue, deep enough for 3:1 contrast).
+- No black or dark borders on shapes. If a filled shape needs an edge, use its own colour a shade or two darker (Chartreuse does `color-mix(in oklab, <fill> 80%, black)`), never the background colour or black.
+- Flat: no 3D, no gradients on static marks; glow only on moving things that need attention.
+- Soft is the default tone; Bold is the stronger set. Dark and light come from the reader's system unless the page sets data-theme.
+
+## iroshizuku (the default)
+The default: graphite dark, warm paper light, Iroshizuku inks.
+
+### iroshizuku · soft
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#708ce8` | `#84a0f6` | `#708ce8` | `#728de2` |
+| 2 | `#d27831` | `#e38d4f` | `#d27831` | `#d07c3d` |
+| 3 | `#0eaa91` | `#16bfa4` | `#0eaa91` | `#23a28c` |
+| 4 | `#9c7edd` | `#ad92ec` | `#9c7edd` | `#9d82db` |
+| 5 | `#b98a07` | `#cb9d33` | `#b98a07` | `#b68a1c` |
+| 6 | `#d56a8e` | `#e680a1` | `#d56a8e` | `#d67192` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#1a1714` | `#f6f3ec` |
+| surface | card background | `#211d19` | `#fbf9f4` |
+| raise | raised card | `#2a2520` | `#fffdf8` |
+| fg | text | `#ede6da` | `#1f1c18` |
+| fg-2 | secondary text | `#cfc6b8` | `#4a443c` |
+| muted | labels and axes | `#a39a8c` | `#6f675c` |
+| grid | grid lines | `#2c2823` | `#e3ddd0` |
+| line | rules and borders | `#39322b` | `#d8d0c0` |
+| rest | muted marks (everything but the accent) | `#4d463d` | `#d6cebf` |
+| hl | highlight band | `#29241f` | `#efe9dc` |
+| brand | brand accent | `#b5d44a` | `#b5d44a` |
+| fail | error | `#f08a86` | `#b32a28` |
+
+### iroshizuku · bold
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#708ce8` | `#728de2` | `#708ce8` | `#728de2` |
+| 2 | `#d27831` | `#d07c3d` | `#d27831` | `#d07c3d` |
+| 3 | `#0eaa91` | `#23a28c` | `#0eaa91` | `#23a28c` |
+| 4 | `#9c7edd` | `#9d82db` | `#9c7edd` | `#9d82db` |
+| 5 | `#b98a07` | `#b68a1c` | `#b98a07` | `#b68a1c` |
+| 6 | `#d56a8e` | `#d67192` | `#d56a8e` | `#d67192` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#1a1714` | `#f6f3ec` |
+| surface | card background | `#211d19` | `#fbf9f4` |
+| raise | raised card | `#2a2520` | `#fffdf8` |
+| fg | text | `#ede6da` | `#1f1c18` |
+| fg-2 | secondary text | `#cfc6b8` | `#4a443c` |
+| muted | labels and axes | `#a39a8c` | `#6f675c` |
+| grid | grid lines | `#2c2823` | `#e3ddd0` |
+| line | rules and borders | `#39322b` | `#d8d0c0` |
+| rest | muted marks (everything but the accent) | `#4d463d` | `#d6cebf` |
+| hl | highlight band | `#29241f` | `#efe9dc` |
+| brand | brand accent | `#b5d44a` | `#b5d44a` |
+| fail | error | `#f08a86` | `#b32a28` |
+
+## ink
+Black and white: true ink on paper, greys in measured steps, patterns where grey runs out.
+
+### ink · soft
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#d4d4d4` | `#343434` | `#f0f0f0` | `#161616` |
+| 2 | `#848484` | `#797979` | `#a0a0a0` | `#585858` |
+| 3 | `#545454` | `#acacac` | `#6f6f6f` | `#8a8a8a` |
+| 4 | `#b9b9b9` | `#4a4a4a` | `#d5d5d5` | `#2a2a2a` |
+| 5 | `#6c6c6c` | `#929292` | `#878787` | `#707070` |
+| 6 | `#9e9e9e` | `#616161` | `#bababa` | `#404040` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#111111` | `#f2f2f2` |
+| surface | card background | `#181818` | `#fafafa` |
+| raise | raised card | `#1f1f1f` | `#fdfdfd` |
+| fg | text | `#ededed` | `#161616` |
+| fg-2 | secondary text | `#c4c4c4` | `#3d3d3d` |
+| muted | labels and axes | `#9a9a9a` | `#636363` |
+| grid | grid lines | `#242424` | `#e2e2e2` |
+| line | rules and borders | `#2e2e2e` | `#d4d4d4` |
+| rest | muted marks (everything but the accent) | `#454545` | `#cdcdcd` |
+| hl | highlight band | `#222222` | `#eaeaea` |
+| brand | brand accent | `#ededed` | `#161616` |
+| fail | error | `#f5f5f5` | `#161616` |
+
+### ink · bold
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#f0f0f0` | `#161616` | `#f0f0f0` | `#161616` |
+| 2 | `#a0a0a0` | `#585858` | `#a0a0a0` | `#585858` |
+| 3 | `#6f6f6f` | `#8a8a8a` | `#6f6f6f` | `#8a8a8a` |
+| 4 | `#d5d5d5` | `#2a2a2a` | `#d5d5d5` | `#2a2a2a` |
+| 5 | `#878787` | `#707070` | `#878787` | `#707070` |
+| 6 | `#bababa` | `#404040` | `#bababa` | `#404040` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#111111` | `#f2f2f2` |
+| surface | card background | `#181818` | `#fafafa` |
+| raise | raised card | `#1f1f1f` | `#fdfdfd` |
+| fg | text | `#ededed` | `#161616` |
+| fg-2 | secondary text | `#c4c4c4` | `#3d3d3d` |
+| muted | labels and axes | `#9a9a9a` | `#636363` |
+| grid | grid lines | `#242424` | `#e2e2e2` |
+| line | rules and borders | `#2e2e2e` | `#d4d4d4` |
+| rest | muted marks (everything but the accent) | `#454545` | `#cdcdcd` |
+| hl | highlight band | `#222222` | `#eaeaea` |
+| brand | brand accent | `#ededed` | `#161616` |
+| fail | error | `#f5f5f5` | `#161616` |
+
+## newsprint
+Warm newsprint, serif type, inky blue and oxide red.
+
+### newsprint · soft
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#8db2ee` | `#87ace7` | `#517abc` | `#254c8a` |
+| 2 | `#fb8e7c` | `#f48876` | `#c74d3c` | `#b23a2a` |
+| 3 | `#60c2cd` | `#57b5bf` | `#5ed9e6` | `#0098a4` |
+| 4 | `#8b9b57` | `#79884c` | `#7e903e` | `#465400` |
+| 5 | `#c89fdb` | `#c199d4` | `#c595db` | `#9365a7` |
+| 6 | `#beb36b` | `#b9ac65` | `#cec068` | `#8a7b1d` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#1a1710` | `#f8f3e9` |
+| surface | card background | `#1f1c15` | `#fdf9ef` |
+| raise | raised card | `#27231c` | `#fffcf7` |
+| fg | text | `#ede9e1` | `#1e1b16` |
+| fg-2 | secondary text | `#cdc8bf` | `#4c4941` |
+| muted | labels and axes | `#a49e92` | `#6c675c` |
+| grid | grid lines | `#29261e` | `#e3ded4` |
+| line | rules and borders | `#322f27` | `#d6d1c8` |
+| rest | muted marks (everything but the accent) | `#4c4941` | `#d3cfc5` |
+| hl | highlight band | `#25221b` | `#eee9df` |
+| brand | brand accent | `#5688c7` | `#1d4e89` |
+| fail | error | `#ff7e77` | `#b33736` |
+
+### newsprint · bold
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#517abc` | `#254c8a` | `#517abc` | `#254c8a` |
+| 2 | `#c74d3c` | `#b23a2a` | `#c74d3c` | `#b23a2a` |
+| 3 | `#5ed9e6` | `#0098a4` | `#5ed9e6` | `#0098a4` |
+| 4 | `#7e903e` | `#465400` | `#7e903e` | `#465400` |
+| 5 | `#c595db` | `#9365a7` | `#c595db` | `#9365a7` |
+| 6 | `#cec068` | `#8a7b1d` | `#cec068` | `#8a7b1d` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#1a1710` | `#f8f3e9` |
+| surface | card background | `#1f1c15` | `#fdf9ef` |
+| raise | raised card | `#27231c` | `#fffcf7` |
+| fg | text | `#ede9e1` | `#1e1b16` |
+| fg-2 | secondary text | `#cdc8bf` | `#4c4941` |
+| muted | labels and axes | `#a49e92` | `#6c675c` |
+| grid | grid lines | `#29261e` | `#e3ded4` |
+| line | rules and borders | `#322f27` | `#d6d1c8` |
+| rest | muted marks (everything but the accent) | `#4c4941` | `#d3cfc5` |
+| hl | highlight band | `#25221b` | `#eee9df` |
+| brand | brand accent | `#5688c7` | `#1d4e89` |
+| fail | error | `#ff7e77` | `#b33736` |
+
+## mono
+Pure greys, monospaced headings, one signal orange.
+
+### mono · soft
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#fc8f6e` | `#f58968` | `#ff5a1f` | `#f04b00` |
+| 2 | `#5dbeea` | `#63afd3` | `#1ca6d9` | `#0079a1` |
+| 3 | `#d2ab59` | `#c7a660` | `#ebbd57` | `#936e00` |
+| 4 | `#d599d8` | `#ce92d1` | `#c07bc4` | `#945198` |
+| 5 | `#83c485` | `#77b779` | `#60ad64` | `#045e17` |
+| 6 | `#a7ace2` | `#9da3ef` | `#b8beff` | `#424091` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#171717` | `#f3f3f3` |
+| surface | card background | `#1c1c1c` | `#f9f9f9` |
+| raise | raised card | `#232323` | `#fdfdfd` |
+| fg | text | `#e9e9e9` | `#1c1c1c` |
+| fg-2 | secondary text | `#c9c9c9` | `#494949` |
+| muted | labels and axes | `#9e9e9e` | `#676767` |
+| grid | grid lines | `#262626` | `#dedede` |
+| line | rules and borders | `#2f2f2f` | `#d1d1d1` |
+| rest | muted marks (everything but the accent) | `#494949` | `#cfcfcf` |
+| hl | highlight band | `#222222` | `#e9e9e9` |
+| brand | brand accent | `#ff5a1f` | `#c73d00` |
+| fail | error | `#ff7e77` | `#b33736` |
+
+### mono · bold
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#ff5a1f` | `#f04b00` | `#ff5a1f` | `#f04b00` |
+| 2 | `#1ca6d9` | `#0079a1` | `#1ca6d9` | `#0079a1` |
+| 3 | `#ebbd57` | `#936e00` | `#ebbd57` | `#936e00` |
+| 4 | `#c07bc4` | `#945198` | `#c07bc4` | `#945198` |
+| 5 | `#60ad64` | `#045e17` | `#60ad64` | `#045e17` |
+| 6 | `#b8beff` | `#424091` | `#b8beff` | `#424091` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#171717` | `#f3f3f3` |
+| surface | card background | `#1c1c1c` | `#f9f9f9` |
+| raise | raised card | `#232323` | `#fdfdfd` |
+| fg | text | `#e9e9e9` | `#1c1c1c` |
+| fg-2 | secondary text | `#c9c9c9` | `#494949` |
+| muted | labels and axes | `#9e9e9e` | `#676767` |
+| grid | grid lines | `#262626` | `#dedede` |
+| line | rules and borders | `#2f2f2f` | `#d1d1d1` |
+| rest | muted marks (everything but the accent) | `#494949` | `#cfcfcf` |
+| hl | highlight band | `#222222` | `#e9e9e9` |
+| brand | brand accent | `#ff5a1f` | `#c73d00` |
+| fail | error | `#ff7e77` | `#b33736` |
+
+## neon
+Deep violet night with electric magenta, cyan and lime.
+
+### neon · soft
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#ea8cd0` | `#e386c9` | `#ff2bd6` | `#f415cc` |
+| 2 | `#59ebe5` | `#31918d` | `#00e9e3` | `#00938f` |
+| 3 | `#b3ba44` | `#a5ac4f` | `#eaf300` | `#888e00` |
+| 4 | `#a2a8ff` | `#9aa0ff` | `#8688ff` | `#4a3cc2` |
+| 5 | `#fd8d7b` | `#f68675` | `#fb5a46` | `#ba0d01` |
+| 6 | `#59c2d9` | `#76afbd` | `#00aac6` | `#005766` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#0c0a18` | `#f3f2ff` |
+| surface | card background | `#110f1d` | `#f9f8ff` |
+| raise | raised card | `#181525` | `#fdfcff` |
+| fg | text | `#e9e7f9` | `#1b1a26` |
+| fg-2 | secondary text | `#c8c6dc` | `#484658` |
+| muted | labels and axes | `#9693ae` | `#67647d` |
+| grid | grid lines | `#1a1827` | `#dedcf2` |
+| line | rules and borders | `#222030` | `#d1cfe5` |
+| rest | muted marks (everything but the accent) | `#3b394b` | `#cecce2` |
+| hl | highlight band | `#161423` | `#e9e7fd` |
+| brand | brand accent | `#ff2bd6` | `#cb00a9` |
+| fail | error | `#ff7e77` | `#b33736` |
+
+### neon · bold
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#ff2bd6` | `#f415cc` | `#ff2bd6` | `#f415cc` |
+| 2 | `#00e9e3` | `#00938f` | `#00e9e3` | `#00938f` |
+| 3 | `#eaf300` | `#888e00` | `#eaf300` | `#888e00` |
+| 4 | `#8688ff` | `#4a3cc2` | `#8688ff` | `#4a3cc2` |
+| 5 | `#fb5a46` | `#ba0d01` | `#fb5a46` | `#ba0d01` |
+| 6 | `#00aac6` | `#005766` | `#00aac6` | `#005766` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#0c0a18` | `#f3f2ff` |
+| surface | card background | `#110f1d` | `#f9f8ff` |
+| raise | raised card | `#181525` | `#fdfcff` |
+| fg | text | `#e9e7f9` | `#1b1a26` |
+| fg-2 | secondary text | `#c8c6dc` | `#484658` |
+| muted | labels and axes | `#9693ae` | `#67647d` |
+| grid | grid lines | `#1a1827` | `#dedcf2` |
+| line | rules and borders | `#222030` | `#d1cfe5` |
+| rest | muted marks (everything but the accent) | `#3b394b` | `#cecce2` |
+| hl | highlight band | `#161423` | `#e9e7fd` |
+| brand | brand accent | `#ff2bd6` | `#cb00a9` |
+| fail | error | `#ff7e77` | `#b33736` |
+
+## nebula
+Indigo night HUD: violet, magenta and pink inks lit with a soft glow, gradient fills and gentle shadows.
+
+### nebula · soft
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#b4a0ff` | `#ae99fb` | `#8b5cf6` | `#8b5cf6` |
+| 2 | `#c267a7` | `#b55b9b` | `#ed05c1` | `#ed05c1` |
+| 3 | `#ff939c` | `#f6838e` | `#ff5972` | `#f5375e` |
+| 4 | `#3ac4e0` | `#56b3c9` | `#00d4f6` | `#0096af` |
+| 5 | `#e3a341` | `#c7a475` | `#ffb334` | `#694500` |
+| 6 | `#98e188` | `#4e943e` | `#2b9300` | `#309909` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#0d0a1d` | `#f2f2ff` |
+| surface | card background | `#120f23` | `#f9f8ff` |
+| raise | raised card | `#18162a` | `#fcfcff` |
+| fg | text | `#e8e7fe` | `#1b192a` |
+| fg-2 | secondary text | `#c7c5e2` | `#48465e` |
+| muted | labels and axes | `#9593b6` | `#666384` |
+| grid | grid lines | `#1a182d` | `#dddbf8` |
+| line | rules and borders | `#232136` | `#d0ceeb` |
+| rest | muted marks (everything but the accent) | `#3c3a51` | `#cdcce9` |
+| hl | highlight band | `#171429` | `#e8e7ff` |
+| brand | brand accent | `#8e5ffa` | `#7e4de6` |
+| fail | error | `#ff7e77` | `#b33736` |
+
+### nebula · bold
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#8b5cf6` | `#8b5cf6` | `#8b5cf6` | `#8b5cf6` |
+| 2 | `#ed05c1` | `#ed05c1` | `#ed05c1` | `#ed05c1` |
+| 3 | `#ff5972` | `#f5375e` | `#ff5972` | `#f5375e` |
+| 4 | `#00d4f6` | `#0096af` | `#00d4f6` | `#0096af` |
+| 5 | `#ffb334` | `#694500` | `#ffb334` | `#694500` |
+| 6 | `#2b9300` | `#309909` | `#2b9300` | `#309909` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#0d0a1d` | `#f2f2ff` |
+| surface | card background | `#120f23` | `#f9f8ff` |
+| raise | raised card | `#18162a` | `#fcfcff` |
+| fg | text | `#e8e7fe` | `#1b192a` |
+| fg-2 | secondary text | `#c7c5e2` | `#48465e` |
+| muted | labels and axes | `#9593b6` | `#666384` |
+| grid | grid lines | `#1a182d` | `#dddbf8` |
+| line | rules and borders | `#232136` | `#d0ceeb` |
+| rest | muted marks (everything but the accent) | `#3c3a51` | `#cdcce9` |
+| hl | highlight band | `#171429` | `#e8e7ff` |
+| brand | brand accent | `#8e5ffa` | `#7e4de6` |
+| fail | error | `#ff7e77` | `#b33736` |
+
+## sorbet
+Peach, lemon and mint on a warm cream, round and friendly.
+
+### sorbet · soft
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#ffad93` | `#ef8c6d` | `#ff8a65` | `#d76642` |
+| 2 | `#b7933e` | `#987c3f` | `#b08500` | `#7e5e00` |
+| 3 | `#6bc79d` | `#5eba91` | `#4cbf8f` | `#12976a` |
+| 4 | `#c79de6` | `#c197df` | `#b180d4` | `#8656a6` |
+| 5 | `#51a9a8` | `#529393` | `#008c8c` | `#006566` |
+| 6 | `#9dc9f7` | `#61b0fe` | `#95c9ff` | `#418ad1` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#1c1611` | `#fbf1ea` |
+| surface | card background | `#211b16` | `#fff8f2` |
+| raise | raised card | `#29221d` | `#fffcfa` |
+| fg | text | `#efe8e2` | `#201b17` |
+| fg-2 | secondary text | `#d0c7c0` | `#4f4742` |
+| muted | labels and axes | `#a79c93` | `#70655d` |
+| grid | grid lines | `#2b241f` | `#e6ddd6` |
+| line | rules and borders | `#352e28` | `#d9d0c9` |
+| rest | muted marks (everything but the accent) | `#4f4742` | `#d7cdc6` |
+| hl | highlight band | `#27211b` | `#f1e8e0` |
+| brand | brand accent | `#ff8a65` | `#b84a25` |
+| fail | error | `#ff7e77` | `#b33736` |
+
+### sorbet · bold
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#ff8a65` | `#d76642` | `#ff8a65` | `#d76642` |
+| 2 | `#b08500` | `#7e5e00` | `#b08500` | `#7e5e00` |
+| 3 | `#4cbf8f` | `#12976a` | `#4cbf8f` | `#12976a` |
+| 4 | `#b180d4` | `#8656a6` | `#b180d4` | `#8656a6` |
+| 5 | `#008c8c` | `#006566` | `#008c8c` | `#006566` |
+| 6 | `#95c9ff` | `#418ad1` | `#95c9ff` | `#418ad1` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#1c1611` | `#fbf1ea` |
+| surface | card background | `#211b16` | `#fff8f2` |
+| raise | raised card | `#29221d` | `#fffcfa` |
+| fg | text | `#efe8e2` | `#201b17` |
+| fg-2 | secondary text | `#d0c7c0` | `#4f4742` |
+| muted | labels and axes | `#a79c93` | `#70655d` |
+| grid | grid lines | `#2b241f` | `#e6ddd6` |
+| line | rules and borders | `#352e28` | `#d9d0c9` |
+| rest | muted marks (everything but the accent) | `#4f4742` | `#d7cdc6` |
+| hl | highlight band | `#27211b` | `#f1e8e0` |
+| brand | brand accent | `#ff8a65` | `#b84a25` |
+| fail | error | `#ff7e77` | `#b33736` |
+
+## blueprint
+Drafting-table blue paper, cyan lines, technical type.
+
+### blueprint · soft
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#6bbbee` | `#5faee1` | `#5ec0fd` | `#268fca` |
+| 2 | `#ed997b` | `#dc9880` | `#b95c3a` | `#842b02` |
+| 3 | `#a3e5a4` | `#539155` | `#6dba70` | `#3b8841` |
+| 4 | `#d599d8` | `#ce92d1` | `#c07bc4` | `#945198` |
+| 5 | `#e1a262` | `#db9c5c` | `#feb263` | `#ae6700` |
+| 6 | `#6abde3` | `#75adc9` | `#0086b1` | `#005572` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#091d30` | `#e5f2ff` |
+| surface | card background | `#0f2236` | `#eff7ff` |
+| raise | raised card | `#162a3e` | `#f5faff` |
+| fg | text | `#daecff` | `#0e1d2c` |
+| fg-2 | secondary text | `#b3cce6` | `#364b61` |
+| muted | labels and axes | `#86a5c5` | `#4b6785` |
+| grid | grid lines | `#192c40` | `#c6def9` |
+| line | rules and borders | `#22364a` | `#b9d1eb` |
+| rest | muted marks (everything but the accent) | `#3c5166` | `#b7cfe9` |
+| hl | highlight band | `#15283c` | `#d4e9ff` |
+| brand | brand accent | `#4fc3f7` | `#00739b` |
+| fail | error | `#ff7e77` | `#b33736` |
+
+### blueprint · bold
+
+| Series | Dark | Light | Dark line | Light line |
+|---|---|---|---|---|
+| 1 | `#5ec0fd` | `#268fca` | `#5ec0fd` | `#268fca` |
+| 2 | `#b95c3a` | `#842b02` | `#b95c3a` | `#842b02` |
+| 3 | `#6dba70` | `#3b8841` | `#6dba70` | `#3b8841` |
+| 4 | `#c07bc4` | `#945198` | `#c07bc4` | `#945198` |
+| 5 | `#feb263` | `#ae6700` | `#feb263` | `#ae6700` |
+| 6 | `#0086b1` | `#005572` | `#0086b1` | `#005572` |
+
+| Token | Use | Dark | Light |
+|---|---|---|---|
+| paper | page background | `#091d30` | `#e5f2ff` |
+| surface | card background | `#0f2236` | `#eff7ff` |
+| raise | raised card | `#162a3e` | `#f5faff` |
+| fg | text | `#daecff` | `#0e1d2c` |
+| fg-2 | secondary text | `#b3cce6` | `#364b61` |
+| muted | labels and axes | `#86a5c5` | `#4b6785` |
+| grid | grid lines | `#192c40` | `#c6def9` |
+| line | rules and borders | `#22364a` | `#b9d1eb` |
+| rest | muted marks (everything but the accent) | `#3c5166` | `#b7cfe9` |
+| hl | highlight band | `#15283c` | `#d4e9ff` |
+| brand | brand accent | `#4fc3f7` | `#00739b` |
+| fail | error | `#ff7e77` | `#b33736` |

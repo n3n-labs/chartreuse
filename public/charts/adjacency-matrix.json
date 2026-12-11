@@ -96,7 +96,8 @@
     "reorder by neighbours, by points received, or alphabetically"
   ],
   "motion": "Cells fade in row by row; reordering slides every row and column to its new place.",
-  "sound": "A whoosh on each reorder; a pop on hover pitched by points. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "none",
+  "sound": "A whoosh on each reorder; a pop on hover pitched by points. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

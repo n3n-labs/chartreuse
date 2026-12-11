@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a dot for that year's rank and GDP
 - Play steps through the years
 - Motion: Lines draw on left to right and the dots pop in as each year is reached.
-- Sound: A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by rank on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

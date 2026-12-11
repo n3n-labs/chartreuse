@@ -35,7 +35,8 @@
     "hover or tap a tower to read its count and share"
   ],
   "motion": "Cubes drop onto the floor layer by layer, bouncing slightly, while the total counts up.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "callout",

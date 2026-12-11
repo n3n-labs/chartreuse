@@ -52,7 +52,8 @@
     "hover a curve for its median and range"
   ],
   "motion": "The 2023 curve slides out of the 1950 shape to its own place, carrying the marker with it.",
-  "sound": "A settle when the marker reaches the last year. Quiet while it draws, between steps and while you drag the slider; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A settle when the marker reaches the last year. Quiet between steps and while you drag the slider; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

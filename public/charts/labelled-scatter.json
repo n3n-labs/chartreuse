@@ -62,7 +62,8 @@
     "hover or tap a dot or a name to read both heights and the gap"
   ],
   "motion": "Dots pop in one by one and their names fade in after; leader lines appear last, only where a name had to move away from its dot.",
-  "sound": "A pop on hover pitched by the size of the gap. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover pitched by the size of the gap. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

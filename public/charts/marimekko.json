@@ -89,7 +89,8 @@
     "hover a source in the key to light it in every continent"
   ],
   "motion": "Columns fill from the bottom one after another, Asia first, so the width difference registers before the mix.",
-  "sound": "A soft pop on hover, pitched by source. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A soft pop on hover, pitched by source. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

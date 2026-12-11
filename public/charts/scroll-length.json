@@ -47,7 +47,8 @@
     "hover or tap a body to read its distance and size"
   ],
   "motion": "Nothing moves on its own except a short nudge on the scroll hint; the reader's scroll is the motion. Jumps glide smoothly, unless reduced motion is on.",
-  "sound": "A whoosh on a jump. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "none",
+  "sound": "A whoosh on a jump. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

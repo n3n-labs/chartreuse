@@ -94,7 +94,8 @@
     "the button recolours strands by where they ended"
   ],
   "motion": "The strands flow from 2000 to 2024 once, left to right, when the chart comes into view.",
-  "sound": "A pop on hover pitched by source; a chime on recolour. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "roll",
+  "sound": "Paper unrolls as it draws left to right. A pop on hover pitched by source; a chime on recolour. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",
@@ -102,6 +103,9 @@
       "in": "title"
     }
   ],
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
   "tags": [
     "switching",
     "categories over time",

@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap any cell to read that month's level and its distance from the running average
 - Play lights the spiral one year at a time
 - Motion: The spiral fills in month by month from the centre outward, like a record being cut.
-- Sound: A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by month on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

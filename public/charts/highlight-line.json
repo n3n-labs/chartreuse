@@ -48,7 +48,7 @@
     "buttons switch the focus to a few telling countries"
   ],
   "motion": "The grey crowd fades in, then the focused line draws on over it; switching focus slides the ink to the new line.",
-  "sound": "A pop on hover; a chime when the focus changes. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pen scratch while the line draws, its pitch following the line; a note as the end value lands. A pop on hover; a chime when the focus changes. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "callout",

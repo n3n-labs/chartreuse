@@ -49,7 +49,7 @@
     "Play pours the jars year by year from the first year"
   ],
   "motion": "When the chart comes into view grains rain into every jar, bottom rows first, while the level and the number count up; each Play step pours in new grains or sifts the top ones away.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

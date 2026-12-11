@@ -6,7 +6,7 @@
 - Free (MIT): install with `npx chartreuse add nightingale-rose`, or registry item `/r/nightingale-rose.json` (until the npm package is out, only the registry item works)
 - Example: **Disease, not wounds, killed most British soldiers in the Crimean War** (Deaths in the British army in the East, annual rate per 1,000 soldiers, by cause, April 1854 to March 1856)
 - How to read it: Each wedge is a month, clockwise from the top; its area shows the death rate, blue for preventable disease, orange for wounds and purple for other causes.
-- Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: none passed; closest 16:9
+- Phone: Adapts to mobile (Stacks the roses one under the other on phones and portrait frames) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - a cyclical measure (months, hours, compass directions) where the peaks are the story
@@ -38,7 +38,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a wedge to read its values and, when the data has them, the counts behind them
 - Motion: Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.
-- Sound: A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by month on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

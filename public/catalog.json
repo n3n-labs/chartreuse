@@ -1,7 +1,7 @@
 {
   "name": "Chartreuse",
   "version": "0.1.0",
-  "count": 202,
+  "count": 203,
   "families": {
     "compare": "Values per item",
     "parts": "Shares of a total",
@@ -1515,8 +1515,8 @@
         "Florence Nightingale",
         "seasonal"
       ],
-      "mobile": "desktop",
-      "mobileNote": "1 label overlap on a phone",
+      "mobile": "adapts",
+      "mobileNote": "Stacks the roses one under the other on phones and portrait frames",
       "ratios": [],
       "bestRatio": "16:9",
       "page": "/charts/nightingale-rose",
@@ -2253,6 +2253,99 @@
       "page": "/charts/adjacency-matrix",
       "markdown": "/charts/adjacency-matrix.md",
       "manifest": "/charts/adjacency-matrix.json"
+    },
+    {
+      "id": "agent-network",
+      "name": "Agent network",
+      "family": "flow",
+      "tier": "free",
+      "summary": "Use an agent network to replay who messaged whom in a multi-agent run, so readers see which agent the work flows through. Takes any { messages: [{ from, to, at?, stage?, tokens? }] }: the busiest agent sits in the middle, the rest on a ring, and each message flies from sender to receiver in the order it was sent.",
+      "useWhen": [
+        "you have a log of messages or calls between agents, services or people, with a sender and a receiver",
+        "one orchestrator or hub and its helpers is the story",
+        "there are 3 to 12 agents (past twelve only the busiest are named) and up to a few hundred messages",
+        "the order of the conversation matters (stages, loops, hand-offs)"
+      ],
+      "avoidWhen": [
+        "there are dozens of agents (use a force network)",
+        "only the totals matter, not the order (use a chord or an adjacency matrix)",
+        "the flow has no senders and receivers, only stages (use a Sankey or a funnel)"
+      ],
+      "fields": [
+        {
+          "name": "stages",
+          "type": "category",
+          "description": "the stages of the run, in ink order (optional: else stages come in order of first use; past six share one ink)",
+          "optional": true
+        },
+        {
+          "name": "agents[].name",
+          "type": "category",
+          "description": "an agent, in ring order (optional: else agents come in order of first message)",
+          "optional": true
+        },
+        {
+          "name": "messages[].from",
+          "type": "category",
+          "description": "the agent that sent the message"
+        },
+        {
+          "name": "messages[].to",
+          "type": "category",
+          "description": "the agent it was sent to"
+        },
+        {
+          "name": "messages[].at",
+          "type": "date",
+          "description": "when it was sent (optional: else the rows' order)",
+          "optional": true
+        },
+        {
+          "name": "messages[].stage",
+          "type": "category",
+          "description": "the stage it belongs to: its colour (optional)",
+          "optional": true
+        },
+        {
+          "name": "messages[].step",
+          "type": "text",
+          "description": "the finer phase inside the stage, shown on hover (optional)",
+          "optional": true
+        },
+        {
+          "name": "messages[].tokens",
+          "type": "number",
+          "description": "length of the model's reply, null for a templated instruction: the dot's size (optional)",
+          "unit": "tokens",
+          "format": "count",
+          "sign": "non-negative",
+          "optional": true
+        }
+      ],
+      "needs": "One object (not a list of rows) with keys `run`, `stages`, `agents`, `messages`; its fields: `messages[].from`, `messages[].to` required; `stages`, `agents[].name`, `messages[].at`, `messages[].stage`, `messages[].step`, `messages[].tokens` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "tags": [
+        "agents",
+        "multi-agent",
+        "AI",
+        "LLM",
+        "orchestrator",
+        "orchestration",
+        "network",
+        "graph",
+        "nodes",
+        "messages",
+        "hub and spoke",
+        "animated",
+        "replay",
+        "neural"
+      ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [],
+      "bestRatio": "1:1",
+      "page": "/charts/agent-network",
+      "markdown": "/charts/agent-network.md",
+      "manifest": "/charts/agent-network.json"
     },
     {
       "id": "alluvial",
@@ -5548,7 +5641,8 @@
           "type": "number",
           "description": "share of world electricity generation, %; sets the territory's area",
           "unit": "%",
-          "format": "percent"
+          "format": "percent",
+          "sign": "non-negative"
         }
       ],
       "needs": "One object (not a list of rows) with keys `year`, `sources`; its fields: `year`, `sources[].source`, `sources[].share` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",

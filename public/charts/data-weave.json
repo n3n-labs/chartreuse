@@ -42,6 +42,7 @@
     "Play walks through the decades"
   ],
   "motion": "The upright threads are laid on the loom one after another from 1950, as if being woven.",
+  "motionDir": "roll",
   "sound": "A pop on hover pitched by temperature; a paper unrolling when Play reaches the last decade. Quiet while it weaves and between steps; mute it from its card.",
   "soundPicks": {
     "done": "paper-roll"

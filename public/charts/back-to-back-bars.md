@@ -34,7 +34,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a row to read both sides and its share of everyone
 - the country chips switch the pyramid
 - Motion: Bars grow out from the spine, youngest first; switching country reshapes the pyramid in place.
-- Sound: A whoosh when the country changes; a pop pitched by age on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A whoosh when the country changes; a pop pitched by age on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

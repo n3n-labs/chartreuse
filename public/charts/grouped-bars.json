@@ -64,7 +64,8 @@
     "a chip per series (Solar, Wind, Hydro) toggles it and rescales the axis"
   ],
   "motion": "Bars rise country by country; toggling a source slides the others to fill the gap and rescales smoothly.",
-  "sound": "A chime on each toggle; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A chime on each toggle; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

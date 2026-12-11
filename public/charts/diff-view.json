@@ -39,7 +39,8 @@
     "switch between the two versions or both with changes marked"
   ],
   "motion": "The kept words appear first; then each change fades in, in reading order.",
-  "sound": "A pop on hover, higher for additions. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "none",
+  "sound": "A pop on hover, higher for additions. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

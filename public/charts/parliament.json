@@ -55,7 +55,8 @@
     "the buttons switch between seats won and seats in proportion to votes"
   ],
   "motion": "Seats fill the chamber from left to right like members filing in; switching modes ripples the new colours across the benches.",
-  "sound": "A whoosh on the switch. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "A whoosh on the switch. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

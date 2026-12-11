@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - buttons rebase to 1990, 2000 or 2010; click the chart to rebase at any year
 - hover a line to read its index and growth
 - Motion: Lines draw on from the base year; rebasing swings every line to meet at 100 in the new year.
-- Sound: A whoosh when the base year changes; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A whoosh when the base year changes; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

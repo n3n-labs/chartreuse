@@ -61,7 +61,7 @@
     "hover a group's label for its totals"
   ],
   "motion": "Dots start scattered like iron filings, then a force simulation pulls each to its magnet; switching the sizing makes the clusters swell or shrink and repack.",
-  "sound": "A whoosh as the magnets switch on; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A whoosh as the magnets switch on; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

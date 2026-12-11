@@ -60,7 +60,8 @@
     "Play walks through the quakes in order, each with a ripple"
   ],
   "motion": "Dots drop onto the line in order with a little bounce; the very largest send out a ripple.",
-  "sound": "A plink pitched by magnitude with each ripple; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A plink pitched by magnitude with each ripple; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "callout",

@@ -40,7 +40,8 @@
     "hover or tap a line to read its amount and share"
   ],
   "motion": "The receipt prints like a till: each line appears in turn with its bar, then the total counts up.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

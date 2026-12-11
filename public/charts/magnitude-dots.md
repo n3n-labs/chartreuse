@@ -36,7 +36,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a pile to read its total and share
 - Play steps from 2015 to 2025, adding and removing dots
 - Motion: On arrival the fleet fills year by year from 2015, dots bouncing into place.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

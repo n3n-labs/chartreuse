@@ -80,7 +80,8 @@
     "Play walks down the stages"
   ],
   "motion": "The stages pour in one under the other, each narrower than the last; the ten survivors pop out at the bottom.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

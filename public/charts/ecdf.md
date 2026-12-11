@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - move across the chart to slide the dashed line and read the share of countries below it in each year
 - hover a staircase for that year's median
 - Motion: The three staircases draw on one after another, then the reading line appears at 50%.
-- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

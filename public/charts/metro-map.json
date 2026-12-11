@@ -60,7 +60,8 @@
     "Play steps through the matches in date order"
   ],
   "motion": "The lines are laid like track from the first round to the final, and the stations appear round by round.",
-  "sound": "A soft pop on hover, pitched by team. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-c",
+  "sound": "A soft pop on hover, pitched by team. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

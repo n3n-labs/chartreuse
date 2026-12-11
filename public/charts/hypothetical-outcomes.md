@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play scrubs through the same 40 days one at a time
 - hover or tap a city's dot for that day's value
 - Motion: Three dots jump to a new day's temperatures every 0.65 seconds for 40 draws, then stop; ghost ticks build up the distribution.
-- Sound: A chime when London is hotter than Paris. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime when London is hotter than Paris. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

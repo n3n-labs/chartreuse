@@ -36,7 +36,8 @@
     "hover or tap a year's bar to read it; tap to turn the ring to that year"
   ],
   "motion": "The ring sweeps from empty to the latest share while the number counts up; year bars rise in a row beside it.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

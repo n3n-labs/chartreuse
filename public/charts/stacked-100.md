@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a part to read its tonnes and share
 - Motion: The parts fill the bar from left to right one after another, so the small recycled sliver arrives last.
-- Sound: A soft pop on hover, pitched by part. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: The same soft pop on every part you hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

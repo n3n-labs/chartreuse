@@ -55,7 +55,8 @@
     "hover the big circle to read its size"
   ],
   "motion": "Dots pour in from the bottom while the counter climbs, so the number is felt before it is read.",
-  "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

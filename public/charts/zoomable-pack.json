@@ -47,7 +47,8 @@
     "hover or tap any circle to read its emissions and share"
   ],
   "motion": "Continents open first, then their countries pop in; zooming flies smoothly between views.",
-  "sound": "A whoosh on every zoom; a pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A whoosh on every zoom; a pop on hover pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

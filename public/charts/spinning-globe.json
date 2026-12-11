@@ -49,7 +49,8 @@
     "hover a key row to show only that band"
   ],
   "motion": "The globe turns slowly on its own until dragged; colour spreads from the warmest countries outward.",
-  "sound": "A pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "none",
+  "sound": "A pop on hover, pitched by band. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

@@ -47,7 +47,8 @@
     "hover or tap a word to read the phrase so far and its count"
   ],
   "motion": "The branches grow out from the root word, one level at a time, and the words fade in at their tips.",
-  "sound": "Play speaks each branch's opening words. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "Play speaks each branch's opening words. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

@@ -42,7 +42,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a line or a name to read that world
 - drag up or down on any axis to brush a range; brush several axes to combine filters
 - Motion: Each world's line draws itself from left to right, one after another, nearest the Sun first.
-- Sound: A pop on hover pitched by group. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A pop on hover pitched by group. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

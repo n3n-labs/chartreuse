@@ -53,7 +53,8 @@
     "hover or tap a sentence to read its length and opening"
   ],
   "motion": "The bars rise chapter by chapter in reading order; then the famous opening is called out.",
-  "sound": "A pop on hover, higher for longer sentences. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A pop on hover, higher for longer sentences. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

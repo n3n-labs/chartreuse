@@ -73,7 +73,8 @@
     "Play steps from 2015 to 2025, adding and removing dots"
   ],
   "motion": "On arrival the fleet fills year by year from 2015, dots bouncing into place.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

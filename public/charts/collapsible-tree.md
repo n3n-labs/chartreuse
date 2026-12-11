@@ -35,7 +35,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - click a prize or a decade to open or close it
 - hover or tap any node to read it
 - Motion: Branches slide out from the node you click and fold back into it when closed; the page grows to fit.
-- Sound: A pop on hover pitched by prize. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by prize. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

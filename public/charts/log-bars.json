@@ -53,7 +53,8 @@
     "switch between log and linear axes"
   ],
   "motion": "Bars grow from the left, oldest first; switching to linear squashes all but the newest to nothing.",
-  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "Paper unrolls as it draws left to right. No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",
@@ -61,6 +62,9 @@
       "in": "title"
     }
   ],
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
   "tags": [
     "log scale",
     "orders of magnitude",

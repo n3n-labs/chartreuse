@@ -54,7 +54,8 @@
     "hover or tap a state or its dot to read the change; the two light together"
   ],
   "motion": "States fill from fastest growth to steepest decline while the dots slide out from zero to their places.",
-  "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "none",
+  "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

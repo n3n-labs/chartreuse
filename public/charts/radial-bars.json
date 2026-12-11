@@ -53,7 +53,8 @@
     "hover or tap a ring to read tonnes and share of the world"
   ],
   "motion": "Every bar sweeps round from twelve o'clock, outermost first, like a dial filling.",
-  "sound": "A pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-c",
+  "sound": "A pop pitched by rank on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "callout",

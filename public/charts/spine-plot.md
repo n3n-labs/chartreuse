@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a column to read the counts and the rate
 - Everyone, Women and girls, and Men and boys rebuild the columns for that group
 - Motion: The survivors' share rises from the bottom class by class; switching groups slides the columns to their new widths and heights.
-- Sound: A chime on the group buttons; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime on the group buttons; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

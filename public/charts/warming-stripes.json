@@ -42,7 +42,8 @@
     "Listen plays the series as notes"
   ],
   "motion": "The stripes fade in from 1880 to today in a single sweep when the chart comes into view.",
-  "sound": "Listen plays every year as a note, rising as it warms. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "roll",
+  "sound": "Listen plays every year as a note, rising as it warms. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - choose 1 kilogram, 1 tonne or 1,000 tonnes
 - hover or tap a row to read the EPA factor behind it
 - Motion: Rows slide in one by one and every number counts up from zero; switching the amount counts them again.
-- Sound: A chime when you switch the amount; a soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime when you switch the amount; a soft pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

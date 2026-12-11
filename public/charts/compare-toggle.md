@@ -34,7 +34,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the two measure buttons (Total and Per person) switch the comparison
 - hover or tap a bar to read both measures
 - Motion: On switching, bars resize to the new scale and slide to their new rank, so you can follow each country.
-- Sound: A whoosh on the switch; a pop on hover pitched by rank. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A whoosh on the switch; a pop on hover pitched by rank. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -1,11 +1,11 @@
 # Chartreuse
 
-> A chart library with motion and sound, built for people and agents: 202 chart types grouped by data type, each live with real public data and its source.
+> A chart library with motion and sound, built for people and agents: 203 chart types grouped by data type, each live with real public data and its source.
 
 How to choose a chart: decide what data you have first (values per item (`compare`), shares of a total (`parts`), values over time (`time`), several measures per item (`relationships`), many values of one measure (`spread`), movement between stages (`flow`), groups within groups (`hierarchy`), values by place (`maps`), one very big or small number (`scale`), words and text (`text`)), then read the "use it when / avoid it when" of each chart in that type. Every chart has a Markdown page, a manifest (JSON) and example data.
 
 ## Use the code
-All 202 charts are free and open source (MIT). Charts install as source into the project, with no runtime package:
+All 203 charts are free and open source (MIT). Charts install as source into the project, with no runtime package:
 - CLI: `npx chartreuse add <id>`
 - Registry (shadcn format): [/r/index.json](/r/index.json) lists every item; each at `/r/<id>.json`
 - MCP server: `npx -y chartreuse mcp` (stdio), tools list_families, suggest_charts, profile_data, get_chart, get_code, data_spec, get_example_data; listed as `io.github.n3n-labs/chartreuse`
@@ -23,6 +23,14 @@ All 202 charts are free and open source (MIT). Charts install as source into the
 - [catalog.json](/catalog.json): every chart with its fields and use/avoid lists
 - [Schema for meta.json](/schema/v1/meta.json)
 - Colours: six Iroshizuku inks in a fixed order, never more than six; sound off until the viewer turns it on; motion subtle.
+- [Design tokens](/tokens.md) for every theme (iroshizuku, ink, newsprint, mono, neon, nebula, sorbet, blueprint), Soft and Bold, dark and light; JSON at [/tokens.json](/tokens.json)
+
+## Design tokens: Iroshizuku (the default), Soft
+- Series (fills, in order), dark: #708ce8 #d27831 #0eaa91 #9c7edd #b98a07 #d56a8e · light: #84a0f6 #e38d4f #16bfa4 #ad92ec #cb9d33 #e680a1
+- Series lines and small dots, light: #728de2 #d07c3d #23a28c #9d82db #b68a1c #d67192
+- Dark: paper #1a1714, card #211d19, text #ede6da, labels #a39a8c, grid #2c2823, muted marks #4d463d
+- Light: paper #f6f3ec, card #fbf9f4, text #1f1c18, labels #6f675c, grid #e3ddd0, muted marks #d6cebf
+- No black or dark borders on shapes: an edge is the shape's own colour a shade or two darker.
 
 ## Values per item (`compare`)
 - [Archipelago](/charts/archipelago.md): Use an archipelago to make sizes feel like places: each item is an island whose land area is its value. Works on mobile; formats 16:9.
@@ -48,7 +56,7 @@ All 202 charts are free and open source (MIT). Charts install as source into the
 - [Isometric city](/charts/isometric-city.md): Use an isometric city to make a set of totals feel like a skyline: each item is a tower whose height is its value. Not recommended for mobile; formats 16:9.
 - [Lollipop](/charts/lollipop.md): Use a lollipop to rank items like a bar chart with less ink, so the values (the dots) stand out. Adapts to mobile; formats 16:9.
 - [Marble race](/charts/marble-race.md): Use a marble race to compare speeds or rates: every marble starts together and rolls at its value, and the frame freezes when the fastest crosses the line, so distance covered reads as a bar. Adapts to mobile; formats 16:9, 9:16.
-- [Nightingale rose](/charts/nightingale-rose.md): Use a Nightingale rose to compare a value across the months of a cycle, with wedge size showing the value, so seasonal peaks jump out. Not recommended for mobile; formats none.
+- [Nightingale rose](/charts/nightingale-rose.md): Use a Nightingale rose to compare a value across the months of a cycle, with wedge size showing the value, so seasonal peaks jump out. Adapts to mobile; formats none.
 - [Which is bigger?](/charts/quiz-card.md): Use a which-is-bigger quiz to make readers commit to a guess between two items before showing the real values and where both sit among the rest. Not recommended for mobile; formats none.
 - [Radial bars](/charts/radial-bars.md): Use radial bars for an eye-catching ranking: bars bent into rings, the longest on the outside. Adapts to mobile; formats 16:9.
 - [Rain gauge](/charts/rain-gauge.md): Use rain gauges to show amounts that accumulate, like rainfall or savings: drops fall into a cylinder per item until the water reaches its value. Adapts to mobile; formats 16:9.
@@ -168,6 +176,7 @@ All 202 charts are free and open source (MIT). Charts install as source into the
 
 ## Movement between stages (`flow`)
 - [Adjacency matrix](/charts/adjacency-matrix.md): Use an adjacency matrix to show who links to whom in a dense network: one row and one column per node, a filled cell for each link, and reordering to reveal clusters. Takes the example's Eurovision votes or any { rows, cols, layers: [{ name, matrix }] }, with a button per layer. Not recommended for mobile; formats none.
+- [Agent network](/charts/agent-network.md): Use an agent network to replay who messaged whom in a multi-agent run, so readers see which agent the work flows through. Takes any { messages: [{ from, to, at?, stage?, tokens? }] }: the busiest agent sits in the middle, the rest on a ring, and each message flies from sender to receiver in the order it was sent. Adapts to mobile; formats none.
 - [Alluvial](/charts/alluvial.md): Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to. Takes the example's three-year table or any tracked items as { steps: [...], items: [{ name, value?, path: [category per step] }] }, with 2 to 5 steps. Not recommended for mobile; formats 16:9.
 - [Arc diagram](/charts/arc-diagram.md): Use an arc diagram to show links between items laid out on one line, when the order of the items carries meaning. Adapts to mobile; formats 16:9.
 - [Two-column links](/charts/bipartite.md): Use a two-column link chart (a bipartite graph) to show which items on the left connect to which items on the right, and how strongly. Takes the example's crops-and-producers table or any two-sided links as { left: [{ name, total? }], links: [{ left, right, value }] }. Adapts to mobile; formats 16:9.

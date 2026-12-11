@@ -32,7 +32,7 @@ One object (not a list of rows) with keys `title`, `author`, `year`, `text`, `ca
 - hover or tap a highlighted word to see its group alone and its count
 - click a bar to pin one group
 - Motion: The bars grow, then the highlighter passes over the text once in reading order.
-- Sound: A chime when a group is pinned; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A chime when a group is pinned; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -70,7 +70,8 @@
     "hover the end dots to meet the youngest and oldest laureates"
   ],
   "motion": "Each violin swells open from a thin line, youngest prize first.",
-  "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",
