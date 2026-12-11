@@ -150,20 +150,23 @@ const curve = (v: number[] | undefined, f: (x: number) => number, n = 64) => { c
   for (let i = 0; i < n; i++) { const p = v && v.length ? v[Math.min(v.length - 1, Math.round((i / (n - 1)) * (v.length - 1)))] : i / (n - 1); a[i] = f(Math.max(0, Math.min(1, p))); } return a; };
 /** One continuous voice exactly as long as the motion: noise through a band-pass whose centre follows `bright` and whose
  *  level follows `loud` (silent when nothing moves), fading in and out over the first and last few percent. */
-function follow(c: C, out: Out, t: number, w: Where, peak: number, o: { f0: number; f1: number; q: number }) {
+function follow(c: C, out: Out, t: number, w: Where, peak: number, o: { f0: number; f1: number; q: number; swell?: boolean }) {
   const D = Math.max(0.08, w.dur ?? 0.5), s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
   s.buffer = noiseBuf(c); s.loop = true; f.type = "bandpass"; f.Q.value = o.q;
   const lo = curve(w.loud, (x) => x), n = lo.length, edge = Math.max(2, Math.round(n * 0.06));
-  for (let i = 0; i < n; i++) lo[i] = peak * Math.max(0.05, lo[i]) * Math.min(1, i / edge, (n - 1 - i) / edge);
+  // swell (Neha, 11 Dec: "almost inaudible initially, more towards the end"): the level also rises with how far the motion
+  // has got, from near silence to its (softer) peak in the last part, then a short fade as the motion ends
+  for (let i = 0; i < n; i++) { const p = i / (n - 1), sw = o.swell ? 0.03 + 0.97 * p ** 2.2 : 1, tail = o.swell ? Math.min(1, (n - 1 - i) / Math.max(2, Math.round(n * 0.1))) : 1;
+    lo[i] = peak * (o.swell ? 0.5 + 0.5 * lo[i] : Math.max(0.05, lo[i])) * sw * Math.min(1, i / edge, (n - 1 - i) / edge) * tail; }
   g.gain.value = 0; g.gain.setValueCurveAtTime(lo, t, D);
   const fr = curve(w.bright, (x) => o.f0 * (o.f1 / o.f0) ** x); f.frequency.value = fr[0]; f.frequency.setValueCurveAtTime(fr, t, D);
   s.connect(f).connect(g).connect(out); s.start(t, 0); s.stop(t + D + 0.05); return D;
 }
 // a sheet of paper unrolling for as long as the chart draws: the rustle opens up as the reveal travels, loudest where it moves fastest
 function paperFollow(c: C, out: Out, t: number, r: R, w: Where, peak: number) {
-  const v = w.vol ?? 1, D = follow(c, out, t, w, peak * 1.1 * v, { f0: 500, f1: 2800, q: 0.7 });
+  const v = (w.vol ?? 1) * 0.6, D = follow(c, out, t, w, peak * 1.1 * v, { f0: 500, f1: 2800, q: 0.7, swell: true }); // softer (11 Dec)
   const n = Math.round((3 + D * 10) * v); for (let i = 0; i < n; i++) { const at = r() * D, k = w.loud?.length ? w.loud[Math.floor((at / D) * (w.loud.length - 1))] : 1; // fine grit where it moves
-    if (k > 0.15) noise(c, out, t + at, { dur: 0.004 + r() * 0.004, peak: peak * 0.3 * k, type: "bandpass", f0: 3500 + r() * 4000, q: 1.6, attack: 0.0015, offset: r() * 0.9 }); }
+    if (k > 0.15) noise(c, out, t + at, { dur: 0.004 + r() * 0.004, peak: peak * 0.3 * k * v * (at / D) ** 2, type: "bandpass", f0: 3500 + r() * 4000, q: 1.6, attack: 0.0015, offset: r() * 0.9 }); }
   return D;
 }
 // a pen drawing a line: a narrower scratch whose pitch follows the line's height under the pen, loudest where the pen is fastest
@@ -229,8 +232,8 @@ export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role,
     if (pn && typeof wf.x === "number") { pn.pan.value = (Math.max(0, Math.min(1, wf.x)) * 2 - 1) * 0.75; o2.connect(pn).connect(dest); } else o2.connect(dest);
     if (wf.kind === "pen") return penFollow(c, o2, t, wf, 0.14 * (wf.vol ?? 1), theme === "quiet" ? 0.7 : 1);
     if (pick === "paper-roll" || pick === "paper-slide") return paperFollow(c, o2, t, rngFor(t, role, args), wf, MOMENT_LV["paper-roll"]);
-    const k = theme === "quiet" ? 0.5 : 1, D = follow(c, o2, t, wf, LV.appear * 0.9 * (wf.vol ?? 1), { f0: 1500 * k, f1: 6500 * k, q: 1.1 }); // the set's glass swipe, drawn out
-    bell(c, o2, t + D - 0.02, 2093 * k, LV.appear * 0.3, 0.3, 3.5, 0.8); return D + 0.3;
+    const k = theme === "quiet" ? 0.5 : 1, D = follow(c, o2, t, wf, LV.appear * 0.55 * (wf.vol ?? 1), { f0: 1500 * k, f1: 6500 * k, q: 1.1, swell: true }); // the set's glass swipe, drawn out
+    bell(c, o2, t + D - 0.02, 2093 * k, LV.appear * 0.18, 0.3, 3.5, 0.8); return D + 0.3;
   }
   if (pick && pick !== "auto") { const p = PICKS[pick]; if (!p) return voice(c, dest, t, theme, role, args);
     if (p.moment) { const w = whereOf(args), out = c.createGain(); out.gain.value = theme === "quiet" ? QUIET : 1;
