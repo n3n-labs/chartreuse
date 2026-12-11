@@ -45,7 +45,8 @@
     "hover a method to light every column that includes it"
   ],
   "motion": "Bars grow up from the matrix one column after another, and the columns' dots fade in with them.",
-  "sound": "A pop on hover, higher for combinations of more methods. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A pop on hover, higher for combinations of more methods. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

@@ -36,7 +36,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a card for its source and value
 - click a card to hear its line read aloud
 - Motion: Cards rise and fade in one by one, most downloaded first.
-- Sound: The lines are read aloud on click and while playing. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: The lines are read aloud on click and while playing. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

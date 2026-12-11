@@ -35,7 +35,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a bubble to read all three measures
 - hover a continent in the key to light its countries
 - Motion: Bubbles pop up from nothing, biggest first, with a small overshoot; the biggest names fade in after.
-- Sound: A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by continent. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

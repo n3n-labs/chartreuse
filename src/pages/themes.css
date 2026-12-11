@@ -52,7 +52,7 @@
 .cr-drop-m[data-right="true"] { left: auto; right: 0; }
 .cr-drop-m li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 9px; font: 500 13px var(--ui-font); color: var(--fg-2); cursor: pointer; white-space: nowrap; }
 .cr-drop-m li[data-at="true"] { background: var(--hl); color: var(--fg); }
-.cr-drop-m li[aria-selected="true"] { color: var(--fg); font-weight: 650; } .cr-drop-m li[aria-selected="true"]::after { content: "✓"; margin-left: auto; padding-left: 12px; color: var(--brand); }
+.cr-drop-m li[aria-selected="true"] { color: var(--fg); font-weight: 650; } .cr-drop-m li[aria-selected="true"]::after { content: "✓"; margin-left: auto; padding-left: 12px; color: var(--brand-text); }
 .cr-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
 .cr-seg button { font: 500 13px/1 var(--ui-font); color: var(--fg-2); background: transparent; border: 0; border-radius: 999px; padding: 7px 12px; cursor: pointer; transition: background .15s, color .15s; }
 .cr-seg { align-items: center; } .cr-seg-l { padding: 0 6px 0 10px; }

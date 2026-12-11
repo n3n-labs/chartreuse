@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a day to read its count and strongest quake
 - Motion: Days fill in one after another through the year, like stitching, then the three busiest days are ringed.
-- Sound: A pop pitched by count on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper rustles while the days fill in, brighter on busy days; a chime as the busiest days are ringed. A pop pitched by count on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

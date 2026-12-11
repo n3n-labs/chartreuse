@@ -43,7 +43,8 @@
     "Play walks through the decades in dot view"
   ],
   "motion": "Each bar splits into its units, which glide to their years and round into dots; going back, they slide home and square off into a bar.",
-  "sound": "A pop on hover pitched by category. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-c",
+  "sound": "A pop on hover pitched by category. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

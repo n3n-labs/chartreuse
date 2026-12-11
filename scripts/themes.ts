@@ -3,8 +3,8 @@
 //   public/themes/<name>.css the same files, served by the site (and fetched by the CLI when it runs outside the repo)
 //   src/theme.css            its token region (between the tokens:start/end comments) is rewritten from iroshizuku
 //   cli/themegen.mjs         src/lib/themegen.ts with its types stripped, so the plain-JS CLI can import it
-// Fails (exit 1) if any preset fails a check. Iroshizuku light uses a slightly deeper brand green (#4f7311) so brand-coloured
-// button text passes 4.5:1.
+// Fails (exit 1) if any preset fails a check. Iroshizuku light uses the same chartreuse as dark (#b5d44a, Neha 12-11) with dark ink on it;
+// small brand text uses --brand-text (theme.css), a darker mix that stays readable on paper.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import * as nodeModule from "node:module";
@@ -20,7 +20,7 @@ const IRO_BASE = {
   dark: { paper: "#1a1714", surface: "#211d19", raise: "#2a2520", fg: "#ede6da", "fg-2": "#cfc6b8", muted: "#a39a8c", grid: "#2c2823", line: "#39322b", rest: "#4d463d", hl: "#29241f",
     fail: "#f08a86", brand: "#b5d44a", "brand-ink": "#1a1714", "brand-2": "#3fbfa6", grain: ".07" },
   light: { paper: "#f6f3ec", surface: "#fbf9f4", raise: "#fffdf8", fg: "#1f1c18", "fg-2": "#4a443c", muted: "#6f675c", grid: "#e3ddd0", line: "#d8d0c0", rest: "#d6cebf", hl: "#efe9dc",
-    fail: "#b32a28", brand: "#4f7311", "brand-ink": "#fbf9f4", "brand-2": "#037261", grain: ".045" },
+    fail: "#b32a28", brand: "#b5d44a", "brand-ink": "#1a1714", "brand-2": "#037261", grain: ".045" },
 };
 const IRO_INKS = {
   dark: ["#708ce8", "#d27831", "#0eaa91", "#9c7edd", "#b98a07", "#d56a8e"],

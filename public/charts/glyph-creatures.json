@@ -100,7 +100,8 @@
     "hover or tap a creature to read its numbers; it wiggles"
   ],
   "motion": "The creatures hop in one by one from Mercury outwards and their fur fluffs up; now and then one quietly blinks.",
-  "sound": "A pop on hover, pitched by its order from the Sun. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover, pitched by its order from the Sun. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "callout",

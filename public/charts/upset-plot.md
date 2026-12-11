@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a column or bar to read that combination
 - hover a method to light every column that includes it
 - Motion: Bars grow up from the matrix one column after another, and the columns' dots fade in with them.
-- Sound: A pop on hover, higher for combinations of more methods. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for combinations of more methods. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -56,7 +56,8 @@
     "hover a state to light where it leads"
   ],
   "motion": "The states pop up, then each arrow draws itself from today to tomorrow.",
-  "sound": "A pop on hover pitched by the next state. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "A pop on hover pitched by the next state. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

@@ -42,7 +42,8 @@
     "hover or tap a row to read both values and the gain"
   ],
   "motion": "The filled dot travels from the start to the end value when the chart comes into view, drawing the gain.",
-  "sound": "A soft pop on hover, pitched by row. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "A soft pop on hover, pitched by row. Quiet between steps; mute it from its card.",
   "hints": {
     "from": "1950",
     "to": "2023"

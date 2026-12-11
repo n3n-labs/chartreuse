@@ -35,7 +35,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - move along the chart to read any year and its ranges
 - Play steps through each decade to 2100
 - Motion: The fan unfurls from 2023 towards 2100, the inner band first.
-- Sound: No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. No sound of its own: quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

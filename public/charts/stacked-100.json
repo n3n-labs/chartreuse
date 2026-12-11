@@ -43,7 +43,8 @@
     "hover or tap a part to read its tonnes and share"
   ],
   "motion": "The parts fill the bar from left to right one after another, so the small recycled sliver arrives last.",
-  "sound": "A soft pop on hover, pitched by part. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "The same soft pop on every part you hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

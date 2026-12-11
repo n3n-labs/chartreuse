@@ -30,7 +30,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap along the line to set the badge to that year
 - Motion: The headline's key word is underlined by hand, the line draws itself with its dots popping in, then the badge pops in with a small spring.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

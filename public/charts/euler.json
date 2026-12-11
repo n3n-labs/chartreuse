@@ -38,7 +38,8 @@
     "Play steps through the regions, listing each one's members"
   ],
   "motion": "The three circles open one after another, then the countries drop into place.",
-  "sound": "A pop on hover, higher for countries in more sets. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover, higher for countries in more sets. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

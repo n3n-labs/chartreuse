@@ -36,7 +36,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover any stop to read its population
 - Play stops at each place in turn
 - Motion: On arrival the view starts zoomed in on Tuvalu and pulls back, smoothly in log space, until the whole world fills it.
-- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

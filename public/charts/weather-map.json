@@ -62,7 +62,8 @@
     "hover an H or L to read the high or low"
   ],
   "motion": "The isobars trace themselves across the map like a forecast being drawn, then the highs and lows drop into place.",
-  "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

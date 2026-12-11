@@ -34,7 +34,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a seat to read its party's seats and vote share
 - the buttons switch between seats won and seats in proportion to votes
 - Motion: Seats fill the chamber from left to right like members filing in; switching modes ripples the new colours across the benches.
-- Sound: A whoosh on the switch. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh on the switch. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

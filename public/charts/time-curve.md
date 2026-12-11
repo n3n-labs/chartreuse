@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to read that year's three biggest sources and how much the mix moved
 - Play walks a ring along the curve year by year
 - Motion: The curve draws itself through time, with each year's dot appearing as the line reaches it, then arrows show the direction.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

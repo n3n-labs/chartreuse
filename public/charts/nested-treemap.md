@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a tile to read its GDP and its share of the world and of its continent
 - Motion: Continent boxes appear one by one, then their countries pour into them from the top, biggest first.
-- Sound: A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

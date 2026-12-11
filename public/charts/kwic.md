@@ -35,7 +35,7 @@ One object (not a list of rows) with keys `title`, `author`, `year`, `words`, `h
 - the menu above the lines sorts them by book order, by the word before or by the word after
 - hover a line or a tick to read it in context
 - Motion: The ticks rise along the strip in reading order, as if the book were being read; lines fade in when the word changes.
-- Sound: A chime when you pick a word; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime when you pick a word; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

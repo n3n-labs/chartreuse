@@ -52,7 +52,8 @@
     "Play zooms down the chain from all water to rivers"
   ],
   "motion": "Squares unfold from the corner largest first; each step zooms smoothly so the next square grows to fill the frame.",
-  "sound": "A whoosh for each zoom. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A whoosh for each zoom. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

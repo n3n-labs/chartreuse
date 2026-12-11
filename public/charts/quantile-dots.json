@@ -48,6 +48,7 @@
     "hover or tap a dot for its wait"
   ],
   "motion": "The 20 dots drop and bounce into their stacks one after another.",
+  "motionDir": "scatter",
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {

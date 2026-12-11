@@ -93,7 +93,8 @@
     "hover or tap a wedge to read its values and, when the data has them, the counts behind them"
   ],
   "motion": "Wedges open clockwise month by month, the first year then the second, like a clock hand sweeping.",
-  "sound": "A pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A pop pitched by month on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",
@@ -118,9 +119,9 @@
       "otherRate": "Other causes"
     }
   },
-  "mobile": "desktop",
-  "mobileNote": "1 label overlap on a phone",
-  "mobileChecked": "2026-12-02",
+  "mobile": "adapts",
+  "mobileNote": "Stacks the roses one under the other on phones and portrait frames",
+  "mobileChecked": "2026-12-11",
   "ratios": [],
   "bestRatio": "16:9",
   "source": {

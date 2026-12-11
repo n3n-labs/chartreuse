@@ -49,7 +49,8 @@
     "hover or tap a continent's ring for its total"
   ],
   "motion": "Continents open like bubbles one after another, then their countries pop in, biggest first.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "callout",

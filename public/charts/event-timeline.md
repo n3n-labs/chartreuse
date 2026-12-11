@@ -34,7 +34,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap an event to read its date, magnitude and energy
 - Play walks through the quakes in order, each with a ripple
 - Motion: Dots drop onto the line in order with a little bounce; the very largest send out a ripple.
-- Sound: A plink pitched by magnitude with each ripple; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A plink pitched by magnitude with each ripple; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

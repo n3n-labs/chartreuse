@@ -35,7 +35,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a spike to read the city, its population and its change
 - Motion: Spikes rise from west to east across the country.
-- Sound: A pop on hover, higher for growing cities. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for growing cities. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -58,7 +58,8 @@
     "sort in alphabet order or by how common each letter is in the reference text"
   ],
   "motion": "The bars grow letter by letter; then one letter is called out (hints.letter if set, else the one that differs most from the reference: e in the example).",
-  "sound": "A whoosh on re-sort. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "Paper unrolls as it draws left to right. A whoosh on re-sort. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",
@@ -66,6 +67,9 @@
       "in": "title"
     }
   ],
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
   "tags": [
     "letters",
     "alphabet",

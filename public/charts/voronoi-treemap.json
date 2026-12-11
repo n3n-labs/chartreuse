@@ -46,7 +46,8 @@
     "hover a group in the key to light it"
   ],
   "motion": "Cells bloom out of their own centres one food group at a time, then the labels settle in.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

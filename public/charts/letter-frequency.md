@@ -36,7 +36,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a bar to read the share and count
 - sort in alphabet order or by how common each letter is in the reference text
 - Motion: The bars grow letter by letter; then one letter is called out (hints.letter if set, else the one that differs most from the reference: e in the example).
-- Sound: A whoosh on re-sort. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A whoosh on re-sort. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

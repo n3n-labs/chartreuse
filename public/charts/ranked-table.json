@@ -65,7 +65,8 @@
     "the Bars chips switch between energy and magnitude"
   ],
   "motion": "Rows deal in from the right like cards, then the bars fill; switching the bar mode rescales them smoothly.",
-  "sound": "A chime on toggle; a pop pitched by rank on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "none",
+  "sound": "Paper unrolls as it draws left to right. A chime on toggle; a pop pitched by rank on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",
@@ -73,6 +74,9 @@
       "in": "title"
     }
   ],
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
   "tags": [
     "ranked table",
     "table",

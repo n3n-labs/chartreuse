@@ -52,7 +52,8 @@
     "Play stops at each place in turn"
   ],
   "motion": "On arrival the view starts zoomed in on Tuvalu and pulls back, smoothly in log space, until the whole world fills it.",
-  "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

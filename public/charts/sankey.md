@@ -35,7 +35,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a ribbon to read its terawatt-hours and share of the world
 - hover a bar to light every ribbon through it
 - Motion: The ribbons pour in from left to right when the chart comes into view; the bars of each stage appear as the flow reaches them.
-- Sound: A pop pitched by source on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A pop pitched by source on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

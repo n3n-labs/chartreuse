@@ -53,7 +53,8 @@
     "tap a continent to zoom; tap the centre to zoom out"
   ],
   "motion": "The rings sweep open clockwise, continents first; zooming spreads the chosen continent around the full circle.",
-  "sound": "A whoosh on each zoom; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-c",
+  "sound": "A whoosh on each zoom; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

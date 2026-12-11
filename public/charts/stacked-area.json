@@ -86,7 +86,8 @@
     "the legend buttons switch sources off and on; the rest re-stack"
   ],
   "motion": "Bands rise from the baseline one after another, coal first; switching a source off re-stacks the rest smoothly.",
-  "sound": "A pop when the hovered year changes, pitched by source; a whoosh when the stack re-forms. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A pop when the hovered year changes, pitched by source; a whoosh when the stack re-forms. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

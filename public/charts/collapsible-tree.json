@@ -66,7 +66,8 @@
     "hover or tap any node to read it"
   ],
   "motion": "Branches slide out from the node you click and fold back into it when closed; the page grows to fit.",
-  "sound": "A pop on hover pitched by prize. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover pitched by prize. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

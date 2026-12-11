@@ -47,7 +47,8 @@
     "hover or tap a tile to read its GDP and its share of the world and of its continent"
   ],
   "motion": "Continent boxes appear one by one, then their countries pour into them from the top, biggest first.",
-  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

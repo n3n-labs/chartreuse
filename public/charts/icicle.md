@@ -34,7 +34,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a box to read its TWh and shares
 - tap a box to zoom into it; tap it again to step back out
 - Motion: Columns slide in from the left one level at a time; zooming stretches the chosen box to the full height.
-- Sound: A whoosh on each zoom; a pop on hover pitched by source. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A whoosh on each zoom; a pop on hover pitched by source. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

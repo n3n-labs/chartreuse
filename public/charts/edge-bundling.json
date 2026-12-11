@@ -39,7 +39,8 @@
     "hover a package to light its links"
   ],
   "motion": "The bundles fade in package by package around the ring.",
-  "sound": "A pop on hover pitched by package. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-c",
+  "sound": "A pop on hover pitched by package. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

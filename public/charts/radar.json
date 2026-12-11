@@ -94,7 +94,8 @@
     "hover or tap a corner to read the share against the world"
   ],
   "motion": "Each country's shape unfolds from the centre in turn, with a small overshoot, like a flower opening.",
-  "sound": "A chime when you pin one. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A chime when you pin one. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

@@ -71,7 +71,8 @@
     "hover or tap a country to light its neighbours"
   ],
   "motion": "The countries start bunched together and the forces open them out into a loose map of the continent once; dragging reheats it.",
-  "sound": "A pop when you pick a country up and a plink when you drop it. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A pop when you pick a country up and a plink when you drop it. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "callout",

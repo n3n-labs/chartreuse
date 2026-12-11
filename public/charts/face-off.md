@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a circle to read its population and the gap
 - Play steps through every year from 1960, with a chime the year India takes the lead
 - Motion: Both circles swell from dots to their size while the numbers count up, then the winner's ribbon appears; Play grows and shrinks them year by year.
-- Sound: A chime when the winner is revealed and the year the lead changes. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime when the winner is revealed and the year the lead changes. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

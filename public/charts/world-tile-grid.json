@@ -62,7 +62,8 @@
     "hover a key swatch to show only that band"
   ],
   "motion": "Each square flies from its country's real position to its seat on the grid.",
-  "sound": "A pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover, pitched by band. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

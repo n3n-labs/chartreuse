@@ -54,7 +54,8 @@
     "hover or tap a figure or a row to read the counts and share"
   ],
   "motion": "Figures stamp in along each row, women first, like type set by hand.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

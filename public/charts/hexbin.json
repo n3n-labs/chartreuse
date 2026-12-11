@@ -54,7 +54,8 @@
     "Play builds up the year month by month"
   ],
   "motion": "Hexagons grow in a sweep from west to east; the five rings then close in on the strongest quakes.",
-  "sound": "A pop on hover, higher for busier hexagons. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-c",
+  "sound": "A pop on hover, higher for busier hexagons. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

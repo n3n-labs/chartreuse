@@ -41,7 +41,8 @@
     "hover or tap a square or a key row to light that continent"
   ],
   "motion": "The squares pop into the grid as a wave, one continent after another, while the counts beside them tick up.",
-  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "callout",

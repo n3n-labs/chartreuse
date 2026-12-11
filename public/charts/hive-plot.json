@@ -39,7 +39,8 @@
     "hover a curve to read one dependency"
   ],
   "motion": "The modules pop onto their axes from the centre out, then each dependency draws itself across.",
-  "sound": "A pop on hover pitched by axis. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "A pop on hover pitched by axis. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

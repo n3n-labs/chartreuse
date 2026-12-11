@@ -28,7 +28,7 @@ A list of rows, one object per row (the example has 21): `year`, `share` require
 ## Interactions, motion, sound
 - hover or tap a year's bar to read it; tap to turn the ring to that year
 - Motion: The ring sweeps from empty to the latest share while the number counts up; year bars rise in a row beside it.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

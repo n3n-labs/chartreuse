@@ -37,7 +37,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - a button per part (Gold, Silver, Bronze) switches it on or off and restacks the bars
 - the % button rescales every bar to 100%
 - Motion: Gold segments grow first, then silver, then bronze; toggles and the % switch restack the bars smoothly.
-- Sound: A chime on toggles; a whoosh on the % switch; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A chime on toggles; a whoosh on the % switch; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -69,7 +69,8 @@
     "the % button rescales every bar to 100%"
   ],
   "motion": "Gold segments grow first, then silver, then bronze; toggles and the % switch restack the bars smoothly.",
-  "sound": "A chime on toggles; a whoosh on the % switch; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "Paper unrolls as it draws left to right. A chime on toggles; a whoosh on the % switch; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",
@@ -77,6 +78,9 @@
       "in": "title"
     }
   ],
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
   "tags": [
     "stacked bar",
     "part to whole",

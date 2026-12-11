@@ -34,7 +34,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot to read the country, its CO2 and its GDP
 - hover a continent in the key to light only its countries
 - Motion: Dots rise from the floor to their places, poorest first, so the upward slope draws itself; the callout labels fade in last.
-- Sound: A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by continent. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

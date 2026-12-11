@@ -36,7 +36,8 @@
     "hover or tap along the line to set the number to that year"
   ],
   "motion": "The number counts up from 1959's level to today's while the line draws itself, then the change badge appears.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "none",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "tags": [
     "big number",
     "KPI",

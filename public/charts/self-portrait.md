@@ -37,7 +37,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a ring to read the quake
 - Turn over flips the card to its key
 - Motion: Rings are drawn on day by day like ink on a card; Turn over flips the postcard on its vertical axis.
-- Sound: A pop on hover pitched by magnitude; a whoosh when the card turns. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by magnitude; a whoosh when the card turns. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

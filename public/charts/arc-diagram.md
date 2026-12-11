@@ -36,7 +36,7 @@ A list of rows, one object per row (the example has 23): `year`, `winner`, `runn
 - hover a team to light every final it played
 - Play replays the finals from 1930
 - Motion: The arcs draw themselves in the order the finals were played; the team circles pop up along the line.
-- Sound: A pop per arc on hover, pitched by the winner's colour group. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop per arc on hover, pitched by the winner's colour group. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

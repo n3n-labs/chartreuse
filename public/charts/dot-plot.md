@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a row to read both values and the gap
 - the sort buttons reorder the rows
 - Motion: The two dots in each row start together and part to their values, so the gap opens up as you watch.
-- Sound: A pop pitched by row on hover; a whoosh when the rows re-sort. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by row on hover; a whoosh when the rows re-sort. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

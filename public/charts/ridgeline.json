@@ -50,7 +50,8 @@
     "hover or tap a ridge for the group's average and range"
   ],
   "motion": "Ridges rise out of their baselines one decade after another, oldest first.",
-  "sound": "A soft pop on hover, pitched by decade. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A soft pop on hover, pitched by decade. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

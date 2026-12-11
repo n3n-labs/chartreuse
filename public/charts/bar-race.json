@@ -53,8 +53,9 @@
     "hover or tap a bar to read its emissions and rank"
   ],
   "motion": "Bars grow at first view; while playing they slide to their new rank and stretch to their new length each year.",
+  "motionDir": "chord-a",
   "soundSet": "bold",
-  "sound": "A chime in the year the last leader passes the first one; a pop on hover; a settle at the last year. Quiet while it draws and between years; mute it from its card.",
+  "sound": "A chime in the year the last leader passes the first one; a pop on hover; a settle at the last year. Quiet between years; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

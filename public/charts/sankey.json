@@ -99,7 +99,8 @@
     "hover a bar to light every ribbon through it"
   ],
   "motion": "The ribbons pour in from left to right when the chart comes into view; the bars of each stage appear as the flow reaches them.",
-  "sound": "A pop pitched by source on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "roll",
+  "sound": "Paper unrolls as it draws left to right. A pop pitched by source on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",
@@ -107,6 +108,9 @@
       "in": "title"
     }
   ],
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
   "tags": [
     "flow",
     "energy",

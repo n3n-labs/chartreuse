@@ -18,5 +18,5 @@
 .cr-sel-opt[aria-disabled="true"] { opacity: .5; cursor: default; }
 .cr-sel-t { flex: 1; min-width: 0; display: grid; gap: 1px; }
 .cr-sel-t small { font: 12px/1.3 var(--ui-font); color: var(--fg-2); }
-.cr-sel-tick { width: 12px; height: 12px; flex: none; color: var(--brand); }
+.cr-sel-tick { width: 12px; height: 12px; flex: none; color: var(--brand-text); }
 .cr-sel-pv { flex: none; display: inline-flex; }

@@ -36,7 +36,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the Magnitude, Depth and Season buttons regroup the dots
 - Play steps through the three groupings
 - Motion: Dots burst out of one tight cluster and settle into groups with a force layout; each regroup sends them flowing to their new cluster.
-- Sound: A whoosh on each regroup; a soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each regroup; a soft pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -58,6 +58,7 @@
     "Show uncertainty toggles the confidence bands"
   ],
   "motion": "Each spring stretches out from the wall, overshoots its value and bounces back to settle, one after another.",
+  "motionDir": "up",
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {

@@ -62,7 +62,8 @@
     "the country chips switch the pyramid"
   ],
   "motion": "Bars grow out from the spine, youngest first; switching country reshapes the pyramid in place.",
-  "sound": "A whoosh when the country changes; a pop pitched by age on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "Paper unrolls as it draws left to right. A whoosh when the country changes; a pop pitched by age on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",
@@ -70,6 +71,9 @@
       "in": "title"
     }
   ],
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
   "tags": [
     "population pyramid",
     "back to back",

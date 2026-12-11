@@ -57,7 +57,8 @@
     "hover or tap a dot to read the country"
   ],
   "motion": "Dots slide in from zero to their share, then the median bars drop into place.",
-  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

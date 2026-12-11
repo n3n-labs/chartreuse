@@ -73,7 +73,8 @@
     "hover a stream to read its tonnes and share in any year"
   ],
   "motion": "The streams swell outward from the centre line one after another; labels fade in once they settle.",
-  "sound": "A pop when the hovered year changes, pitched by stream. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A pop when the hovered year changes, pitched by stream. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

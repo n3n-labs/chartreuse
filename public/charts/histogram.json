@@ -43,7 +43,8 @@
     "hover or tap a bar to read its count and share"
   ],
   "motion": "Bars rise from the baseline left to right, then the median line fades in.",
-  "sound": "A soft pop on hover, pitched by magnitude. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A soft pop on hover, pitched by magnitude. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",
