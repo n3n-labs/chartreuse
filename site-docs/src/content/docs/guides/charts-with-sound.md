@@ -6,14 +6,14 @@ head:
     content: "Charts with sound: data sonification in JavaScript | Chartreuse docs"
 ---
 
-All 202 Chartreuse charts make sound. A bar lands with a soft tap, a zoom has a whoosh, and on many charts hovering a mark plays a note whose pitch follows the data (a continent, a category, a value).
+All 202 Chartreuse charts make sound. Bars unroll with a paper whoosh, a zoom has a whoosh, and on many charts hovering a mark plays a note whose pitch follows the data (a continent, a category, a value).
 
 ## How it works
 
 - **Made in the browser.** Sounds are synthesised with the Web Audio API. There are no audio files to load.
 - **Off until the viewer says so.** Sound starts only when the viewer turns it on, and the choice is remembered.
 - **Never noisy.** Sound marks single moments: a page plays at most about three sounds a second, and each chart can be muted.
-- **Matches the look.** Three sound sets, `soft`, `bold` and `quiet`, follow the chart's theme and tone.
+- **Matches the look.** Two sound sets follow the chart's tone: `quiet` (the default: paper whooshes and soft notes) and `bold` (glass and click).
 
 Each chart's page says what it sounds like (the `sound` line in its `meta.json`).
 
@@ -23,7 +23,7 @@ Each chart's page says what it sounds like (the `sound` line in its `meta.json`)
 
 - `--sound-level ambient|soft|normal` (about -30, -24 or -18 LUFS; `ambient` by default, under a voice-over)
 - `--sound-volume 0-1`, or `--silent`
-- `--sound-theme soft|bold|quiet`
+- `--sound-theme quiet|bold`
 
 See [Chart to MP4 from data](/docs/guides/chart-to-mp4/).
 

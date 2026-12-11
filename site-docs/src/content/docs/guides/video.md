@@ -54,7 +54,7 @@ An MP4 carries the sounds the chart makes while it plays, and nothing else. Char
 
 - `--sound-level ambient|soft|normal`: about -30, -24 or -18 LUFS (default `ambient`).
 - `--sound-volume 0-1` on top of that, or `--silent` for no sound track.
-- `--sound-theme soft|bold|quiet` picks the sound set. By default it follows the theme's tone.
+- `--sound-theme quiet|bold` picks the sound set. By default it follows the tone: bold for the bold tone, else quiet.
 
 ## Carousels and 4:5 slides
 

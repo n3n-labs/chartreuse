@@ -69,7 +69,7 @@ Records a chart you've added to an MP4, GIF or PNG on your machine. Guide: [Reco
 | `--silent` | No sound track |
 | `--sound-level ambient\|soft\|normal` | About -30, -24 or -18 LUFS (default `ambient`) |
 | `--sound-volume 0-1` | On top of the level |
-| `--sound-theme soft\|bold\|quiet` | The sound set; default follows the tone |
+| `--sound-theme quiet\|bold` | The sound set; default follows the tone (bold tone: bold, else quiet) |
 | `--speed N` | 0.25–3, chart time against video time. Default: automatic, 8–15 s |
 | `--faster 1\|1.5\|2\|3` | On top of the speed |
 | `--no-play` | Don't step through the chart's Play steps |

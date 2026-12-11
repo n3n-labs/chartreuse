@@ -81,7 +81,7 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
   --speed N                  0.25-3: chart time against video time (2 = twice as fast, half as long; sounds follow); default: automatic,
                              from the chart's Play steps, so a video lands around 8-15 s (a short chart stays at 1×), or the look's
   --faster 1|1.5|2|3         on top of the speed (the Studio's Faster control); default 1 or the look's
-  --sound-theme soft|bold|quiet   the sound set (default: follows the tone and theme: soft = plucks, bold = glass and click, ink = quiet)
+  --sound-theme quiet|bold   the sound set (default: follows the tone: quiet = paper and soft notes, bold tone = bold glass and click)
   --size WxH                 output pixels, both even, 200-4096: 1080x1920 (default, 9:16), 1080x1350, 1080x1080, 1920x1080, 1500x600
   --look look.json           a Studio look (docs/look-format.md): type sizes and weights, fonts, frame, speed, and the theme,
                              tone, paper, pattern, mode, size and sound; flags you give override it. Make one: chartreuse studio <id>
@@ -546,8 +546,9 @@ export async function render(argv) {
   if (!(soundVolume >= 0 && soundVolume <= 1)) die("--sound-volume is a number from 0 to 1");
   if (soundVolume === 0) o.silent = true;
   if (o.sound === false) o.silent = true; // a look file (or caller) can turn sound off
-  const soundSet = o["sound-theme"] && o["sound-theme"] !== "auto" ? o["sound-theme"] : null;
-  if (soundSet && !["soft", "bold", "quiet"].includes(soundSet)) die("--sound-theme is one of soft, bold, quiet");
+  let soundSet = o["sound-theme"] && o["sound-theme"] !== "auto" ? o["sound-theme"] : null;
+  if (soundSet === "soft") soundSet = "quiet"; // old name
+  if (soundSet && !["bold", "quiet"].includes(soundSet)) die("--sound-theme is quiet or bold");
   const audio = format === "mp4" && !o.silent && hasSynth(lib);
   if (format === "mp4" && !o.silent && !audio) console.error("note: your chartreuse/lib predates sound in videos, so this MP4 is silent. Update it: npx chartreuse add " + id + " --overwrite");
   if (autoplay && !readFileSync(join(lib, "mount.ts"), "utf8").includes("autoplay")) console.error("note: your chartreuse/lib/mount.ts predates autoplay, so Play steps won't run in the video. Update it: npx chartreuse add " + id + " --overwrite");

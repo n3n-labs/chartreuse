@@ -3,7 +3,7 @@ import { LEGACY, Rate, Throttle, bus, clamp01, levelGain, resolveTheme, voice, t
 
 // Synthesised in the browser (Web Audio): no files. Off until the viewer turns it on (browsers block sound before a tap).
 // Charts call roles (appear, highlight, step, land, reveal, done, tap, roll) or the old names (whoosh, pop, tick, plink, chime), which
-// map onto them. The set that plays follows the page's look at play time (src/lib/soundsynth.ts: soft, bold, quiet).
+// map onto them. The set that plays follows the page's look at play time (src/lib/soundsynth.ts: quiet, the default, and bold).
 // `chartreuse render` puts an array at window.__crSoundLog: every sound that would play is recorded there with its
 // clock time, even with sound off, and synthesised into the video's sound track afterwards.
 let ctx: AudioContext | null = null, out: AudioNode | null = null, master: GainNode | null = null;
@@ -19,7 +19,7 @@ function ac() {
 }
 let cached: { at: number; theme: SoundTheme } | null = null;
 export function soundTheme(): SoundTheme {
-  if (typeof document === "undefined") return "soft";
+  if (typeof document === "undefined") return "quiet";
   const now = performance.now(); if (cached && now - cached.at < 400 && now >= cached.at) return cached.theme;
   const h = document.documentElement, cs = getComputedStyle(h);
   const theme = resolveTheme({ chartDefault: h.dataset.soundDefault, token: cs.getPropertyValue("--sound-theme"), themeName: h.dataset.themeName, tone: h.dataset.tone, toneToken: cs.getPropertyValue("--tone") });

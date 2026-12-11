@@ -52,7 +52,7 @@ export const TONES = ["soft", "bold"] as const;
 export const MODES = ["dark", "light"] as const;
 export const PAPERS = ["warm", "cream", "frost", "steel", "own"] as const;
 export const PATTERNS = ["none", "page-dots", "card-dots", "graph"] as const;
-export const SOUND_THEMES = ["auto", "soft", "bold", "quiet"] as const;
+export const SOUND_THEMES = ["auto", "quiet", "bold"] as const; // no soft set since 11 Dec: an old "soft" reads as quiet
 // how loud the sound is (ambient: about -30 LUFS in a video, under a voice-over; soft -24; normal -18), and a volume on top
 export const SOUND_LEVELS = ["ambient", "soft", "normal"] as const;
 export type SoundLevel = (typeof SOUND_LEVELS)[number];
@@ -213,6 +213,8 @@ export function validateLook(input: unknown): { look: Look; errors: string[] } {
   const toy = (input as { feel?: { preset?: unknown } } | null)?.feel?.preset === "toybox"; // the retired Toy box loads as Lively
   if (toy) { const i = input as { feel: Record<string, unknown>; physics?: Record<string, unknown> }; input = { ...i, feel: { preset: "lively", ...(typeof i.feel.hover === "boolean" ? { hover: i.feel.hover } : {}) } };
     if (i.physics) { const { restitution: _r, friction: _f, drag: _d, ...ph } = i.physics; (input as Record<string, unknown>).physics = ph; } }
+  const mo = (input as { motion?: Record<string, unknown> } | null)?.motion; // the retired soft sound set loads as quiet (11 Dec)
+  if (mo && mo.soundTheme === "soft") input = { ...(input as object), motion: { ...mo, soundTheme: "quiet" } };
   walk(SCHEMA, input, look as unknown as Record<string, unknown>, "", errors);
   // a look that names another theme but no paper keeps that theme's own background (the warm default is Iroshizuku's)
   const given = input && typeof input === "object" ? (input as Record<string, unknown>) : {};
@@ -409,8 +411,8 @@ export function scaleText(root: Element, t: Look["text"]) {
 
 /** The sound set is part of the look: the one picked, else the look's own tone (the ink theme: quiet). A chart's own
  *  default (meta.soundSet) never overrides a look, so one look sounds the same on every chart (2026-12-03). */
-export const lookSoundSet = (look: Look): "soft" | "bold" | "quiet" =>
-  look.motion.soundTheme !== "auto" ? look.motion.soundTheme : look.theme === "ink" ? "quiet" : look.tone;
+export const lookSoundSet = (look: Look): "bold" | "quiet" =>
+  look.motion.soundTheme === "bold" ? "bold" : look.motion.soundTheme !== "auto" ? "quiet" : look.theme === "ink" ? "quiet" : look.tone === "bold" ? "bold" : "quiet";
 
 let uid = 0;
 export type LookHandle = { update: (look: Look | object) => void; scan: () => void; stop: () => void; look: () => Look };
