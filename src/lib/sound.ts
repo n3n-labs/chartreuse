@@ -1,5 +1,5 @@
 import type { Sound } from "./types";
-import { LEGACY, Rate, atSpeed, Throttle, bus, clamp01, levelGain, resolveTheme, voice, type Role, type SoundTheme, type Where } from "./soundsynth";
+import { LEGACY, Rate, atSpeed, setMotionPick, getMotionPick, Throttle, bus, clamp01, levelGain, resolveTheme, voice, type Role, type SoundTheme, type Where } from "./soundsynth";
 
 // Synthesised in the browser (Web Audio): no files. Off until the viewer turns it on (browsers block sound before a tap).
 // Charts call roles (appear, highlight, step, land, reveal, done, tap, roll) or the old names (whoosh, pop, tick, plink, chime), which
@@ -9,7 +9,9 @@ import { LEGACY, Rate, atSpeed, Throttle, bus, clamp01, levelGain, resolveTheme,
 let ctx: AudioContext | null = null, out: AudioNode | null = null, master: GainNode | null = null;
 const listeners = new Set<(on: boolean) => void>();
 const state = { on: false };
-try { state.on = localStorage.getItem("cr.sound") === "1"; } catch { /* private window */ }
+try { state.on = localStorage.getItem("cr.sound") === "1"; setMotionPick(localStorage.getItem("cr.motion")); } catch { /* private window */ }
+/** the one motion sound (a, b or c; /sounds), remembered */
+export function chooseMotionSound(p: "a" | "b" | "c") { setMotionPick(p); try { localStorage.setItem("cr.motion", p); } catch {} }
 
 function ac() {
   if (!ctx) { try { ctx = new (window.AudioContext || (window as any).webkitAudioContext)(); master = ctx.createGain(); master.connect(ctx.destination); out = bus(ctx, master); } catch { return null; } }
@@ -48,6 +50,12 @@ function emit(role: Role, args: unknown[] = []) {
 // play one role in a given set, now, whether sound is on or not (the /design page's demo buttons: a press is a request)
 export function previewPick(pick: string, role: Role, theme: SoundTheme) {
   const c = ac(); if (!c || !out) return; c.resume?.(); voice(c, out, c.currentTime + 0.01, theme, role, role === "land" ? [0.7, { x: 0.5 }] : [], pick);
+}
+/** hear a motion sound candidate over a sample 1.6 s motion (slow, fast, slow) */
+export function previewMotion(p: "a" | "b" | "c", theme: SoundTheme = "quiet") {
+  const c = ac(); if (!c || !out) return; c.resume?.(); const was = getMotionPick(); setMotionPick(p);
+  const N = 48, loud = Array.from({ length: N }, (_, i) => Math.sin((Math.PI * i) / (N - 1))), bright = loud.map((_, i) => i / (N - 1));
+  voice(c, out, c.currentTime + 0.02, theme, "appear", [{ dur: 1.6, loud, bright }]); setMotionPick(was);
 }
 export function previewSound(role: Role, theme: SoundTheme, ...args: unknown[]) {
   const c = ac(); if (!c || !out) return; c.resume?.(); voice(c, out, c.currentTime + 0.01, theme, role, args);

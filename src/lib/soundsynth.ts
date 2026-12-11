@@ -162,15 +162,36 @@ function follow(c: C, out: Out, t: number, w: Where, peak: number, o: { f0: numb
   const fr = curve(w.bright, (x) => o.f0 * (o.f1 / o.f0) ** x); f.frequency.value = fr[0]; f.frequency.setValueCurveAtTime(fr, t, D);
   s.connect(f).connect(g).connect(out); s.start(t, 0); s.stop(t + D + 0.05); return D;
 }
-// a sheet of paper unrolling for as long as the chart draws: the rustle opens up as the reveal travels, loudest where it moves fastest
-function paperFollow(c: C, out: Out, t: number, r: R, w: Where, peak: number) {
-  const v = (w.vol ?? 1) * 0.6, D = follow(c, out, t, w, peak * 1.1 * v, { f0: 500, f1: 2800, q: 0.7, swell: true }); // softer (11 Dec)
-  const n = Math.round((3 + D * 10) * v); for (let i = 0; i < n; i++) { const at = r() * D, k = w.loud?.length ? w.loud[Math.floor((at / D) * (w.loud.length - 1))] : 1; // fine grit where it moves
-    if (k > 0.15) noise(c, out, t + at, { dur: 0.004 + r() * 0.004, peak: peak * 0.3 * k * v * (at / D) ** 2, type: "bandpass", f0: 3500 + r() * 4000, q: 1.6, attack: 0.0015, offset: r() * 0.9 }); }
-  return D;
-}
 // a pen drawing a line: a narrower scratch whose pitch follows the line's height under the pen, loudest where the pen is fastest
 function penFollow(c: C, out: Out, t: number, w: Where, peak: number, k = 1) { return follow(c, out, t, w, peak, { f0: 900 * k, f1: 3200 * k, q: 2.2 }); }
+
+// ---- the one motion sound (Neha, 11 Dec: "the whoosh is very jarring ... I want something more ASMR-friendly"; she liked
+// Sankey's earlier book-like paper sound). Three candidates on /sounds; the pick is remembered (localStorage cr.motion).
+//   a: the paper roll as Sankey had it at 05feebb / 198bfce: a half-second rustle with fine grit and a soft book-like pat,
+//      placed so it ends as the motion ends
+//   b: pages riffled (the page flip from 2 Dec, data-quilt): soft page flicks spread along the motion, closer together
+//      where it moves fastest, then the same soft pat
+//   c: a soft brush on paper: a low, steady rustle exactly as long as the motion, swelling gently, with a little grit
+export type MotionPick = "a" | "b" | "c";
+export const MOTION_PICKS: { id: MotionPick; label: string; from: string }[] = [
+  { id: "a", label: "A · Paper roll, as Sankey had it", from: "05feebb, 11 Dec" }, { id: "b", label: "B · Pages riffled", from: "page flip, 2 Dec" }, { id: "c", label: "C · Soft brush on paper", from: "new" }];
+let motionPick: MotionPick = "a";
+export const setMotionPick = (p: unknown) => { if (p === "a" || p === "b" || p === "c") motionPick = p; };
+export const getMotionPick = () => motionPick;
+const pat = (c: C, out: Out, t: number, r: R, peak: number) => sine(c, out, t, 120 * vary(r, 0.06), peak * 0.4, 0.07, 0.006); // the book-like pat
+const MOTION_VOICES: Record<MotionPick, (c: C, out: Out, t: number, r: R, w: Where, vol: number) => number> = {
+  a: (c, out, t, r, w, vol) => { const D = w.dur ?? 0.6, pk = 0.12 * vol, t0 = t + Math.max(0, D - 0.6);
+    noise(c, out, t0, { dur: 0.5, peak: pk, type: "bandpass", f0: 600 * vary(r, 0.1), f1: 2600 * vary(r, 0.1), q: 0.7, attack: 0.18, offset: r() * 0.4 });
+    grains(c, out, t0 + 0.12, r, 0.25, pk * 0.45); pat(c, out, t0 + 0.5, r, pk); return D + 0.1; },
+  b: (c, out, t, r, w, vol) => { const D = w.dur ?? 0.6, pk = 0.15 * vol, lo = w.loud?.length ? w.loud : [1], n = Math.round(Math.min(18, 4 + D * 7));
+    const cum: number[] = []; let s = 0; for (const x of lo) { s += 0.15 + x; cum.push(s); }
+    for (let i = 0; i < n; i++) { const u = ((i + 0.5) / n) * s, j = cum.findIndex((v) => v >= u), at = (Math.max(0, j) / Math.max(1, lo.length - 1)) * D * vary(r, 0.03);
+      noise(c, out, t + Math.min(D, at), { dur: 0.022 * vary(r, 0.2), peak: pk * (0.45 + 0.35 * (i / n)) * vary(r, 0.15), type: "bandpass", f0: (1300 + (i / n) * 900) * vary(r, 0.12), q: 0.9, attack: 0.003, offset: r() * 0.8 }); }
+    pat(c, out, t + D, r, pk); return D + 0.1; },
+  c: (c, out, t, r, w, vol) => { const D = follow(c, out, t, w, 0.09 * vol, { f0: 650, f1: 1100, q: 0.5, swell: true });
+    const n = Math.round(2 + D * 5); for (let i = 0; i < n; i++) { const at = (0.3 + 0.7 * r()) * D; noise(c, out, t + at, { dur: 0.004 + r() * 0.004, peak: 0.03 * vol * (at / D), type: "bandpass", f0: 2500 + r() * 2500, q: 1.4, attack: 0.0015, offset: r() * 0.9 }); }
+    return D; },
+};
 
 const MOMENTS: Record<string, (c: C, out: Out, t: number, r: R, peak: number) => number> = { "page-flip": pageFlip, "paper-roll": paperRoll };
 const MOMENT_LV: Record<string, number> = { "page-flip": 0.2, "paper-roll": 0.17 };
@@ -231,9 +252,7 @@ export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role,
     const pn = c.createStereoPanner ? c.createStereoPanner() : null, o2 = c.createGain(); o2.gain.value = theme === "quiet" ? QUIET : 1;
     if (pn && typeof wf.x === "number") { pn.pan.value = (Math.max(0, Math.min(1, wf.x)) * 2 - 1) * 0.75; o2.connect(pn).connect(dest); } else o2.connect(dest);
     if (wf.kind === "pen") return penFollow(c, o2, t, wf, 0.14 * (wf.vol ?? 1), theme === "quiet" ? 0.7 : 1);
-    if (pick === "paper-roll" || pick === "paper-slide") return paperFollow(c, o2, t, rngFor(t, role, args), wf, MOMENT_LV["paper-roll"]);
-    const k = theme === "quiet" ? 0.5 : 1, D = follow(c, o2, t, wf, LV.appear * 0.55 * (wf.vol ?? 1), { f0: 1500 * k, f1: 6500 * k, q: 1.1, swell: true }); // the set's glass swipe, drawn out
-    bell(c, o2, t + D - 0.02, 2093 * k, LV.appear * 0.18, 0.3, 3.5, 0.8); return D + 0.3;
+    return MOTION_VOICES[motionPick](c, o2, t, rngFor(t, role, args), wf, (wf.vol ?? 1)); // one motion sound for every chart (Neha, 11 Dec)
   }
   if (pick && pick !== "auto") { const p = PICKS[pick]; if (!p) return voice(c, dest, t, theme, role, args);
     if (p.moment) { const w = whereOf(args), out = c.createGain(); out.gain.value = theme === "quiet" ? QUIET : 1;

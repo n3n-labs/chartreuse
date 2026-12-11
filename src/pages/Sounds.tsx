@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
-import { previewSound, previewPick } from "../lib/sound";
+import { useState } from "react";
+import { previewSound, previewMotion, chooseMotionSound } from "../lib/sound";
+import { MOTION_PICKS, getMotionPick, type MotionPick } from "../lib/soundsynth";
 import type { Role, SoundTheme } from "../lib/soundsynth";
 import { CHARTS } from "../lib/registry";
 
@@ -21,22 +23,27 @@ const ROWS: [string, Role, unknown[], string][] = [
   ["Play", "play", [[3, 5, 4, 8, 6, 9]], "A series played as notes."],
   ["Step", "step", [], "One step of Play or a slider. Off on every chart (decided 3 Dec)."],
 ];
-const ROLLS = CHARTS.filter((m) => Object.values(m.soundPicks ?? {}).includes("paper-roll"));
 const SETS: [SoundTheme, string][] = [["quiet", "Quiet"], ["bold", "Bold"]];
 
 export function Sounds() {
+  const [mp, setMp] = useState<MotionPick>(getMotionPick());
   return (
     <main className="wrap page-h cr-sounds">
       <h1>Sounds</h1>
+      <h2 className="sec">Motion sound: pick one</h2>
+      <p>The one sound a chart makes while it moves, timed to its motion. Press ▶ to hear it over a sample 1.6 s draw; press Use to put it on every chart (remembered in this browser), then open a chart and press ↻.</p>
+      <table className="cr-sound-table"><tbody>
+        {MOTION_PICKS.map((m) => <tr key={m.id}><td><b>{m.label}</b></td><td>{m.from}</td>
+          <td><span className="cr-sound-btns"><button type="button" className="cr-chip" onClick={() => previewMotion(m.id, "quiet")}>▶ Quiet</button><button type="button" className="cr-chip" onClick={() => previewMotion(m.id, "bold")}>▶ Bold</button>
+            <button type="button" className="cr-chip" aria-pressed={mp === m.id} onClick={() => { chooseMotionSound(m.id); setMp(m.id); }}>{mp === m.id ? "In use" : "Use"}</button></span></td></tr>)}
+      </tbody></table>
+      <h2 className="sec">Every other sound</h2>
       <p>Every sound a chart can make, in the two sets: Bold (glass and click) and Quiet (the default: the same sounds, an octave lower and gentler). Charts that unroll play the paper roll in both. Press to hear one; it plays even with sound off. Buttons on the site make no sound.</p>
       <table className="cr-sound-table"><thead><tr><th>Sound</th><th>When</th><th>Hear it</th><th>Charts</th></tr></thead><tbody>
         {ROWS.map(([name, role, args, when]) => { const ids = role === "highlight" ? [] : usedBy(role); return (
           <tr key={name}><td><b>{name}</b></td><td>{when}</td>
             <td><span className="cr-sound-btns">{SETS.map(([set, label]) => <button key={set} type="button" className="cr-chip" onClick={() => previewSound(role, set, ...args)} aria-label={`Play ${name}, ${label}`}>▶ {label}</button>)}</span></td>
             <td>{role === "highlight" ? `${hover} charts (hover)` : role === "step" ? "none (off)" : ids.length ? <details><summary>{ids.length} charts</summary>{ids.map((id, k) => <span key={id}>{k ? ", " : ""}<Link to={`/charts/${id}`}>{id}</Link></span>)}</details> : "none"}</td></tr>); })}
-        <tr><td><b>Paper roll</b></td><td>Paper unrolling: charts that reveal left to right (flows, bars, lines) as they come in.</td>
-          <td><span className="cr-sound-btns"><button type="button" className="cr-chip" onClick={() => previewPick("paper-roll", "appear", "quiet")} aria-label="Play Paper roll">▶ Play</button></span></td>
-          <td><details><summary>{ROLLS.length} charts</summary>{ROLLS.map((m, k) => <span key={m.id}>{k ? ", " : ""}<Link to={`/charts/${m.id}`}>{m.id}</Link></span>)}</details></td></tr>
       </tbody></table>
     </main>
   );
