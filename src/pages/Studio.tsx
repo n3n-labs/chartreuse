@@ -227,15 +227,15 @@ export function Studio() {
                 onChange={(v) => edit((l) => { if (v !== "custom") l.frame.size = v; else if (SIZES.some((s) => s.size === l.frame.size)) l.frame.size = "1200x1200"; })} />
               {!SIZES.some((s) => s.size === look.frame.size) && <SizeFields w={W} h={H} onChange={(w, h) => edit((l) => { l.frame.size = `${w}x${h}`; }, "size")} />}
               <Select id="theme" label="Theme" value={look.theme} options={PRESETS.map((p) => ({ value: p, label: p[0].toUpperCase() + p.slice(1) }))} onChange={(v) => edit((l) => { l.theme = v; })} />
-              <Seg label="Tone" value={look.tone} options={[["soft", "Soft"], ["bold", "Bold"]]} onChange={(v) => edit((l) => { l.tone = v as Look["tone"]; if (l.paper !== "own") l.paper = v === "bold" ? "frost" : "warm"; })} />
+              <Seg label="Colours" value={look.tone} options={[["soft", "Soft"], ["bold", "Bold"]]} onChange={(v) => edit((l) => { l.tone = v as Look["tone"]; if (l.paper !== "own") l.paper = v === "bold" ? "frost" : "warm"; })} />
               <Select id="paper" label="Paper" value={look.paper}
                 options={[...PAPERS.map((p) => ({ value: p.name, label: p.label, preview: <i className="st-sw" style={{ background: (p[look.mode] as Record<string, string>).paper }} /> })), { value: "own", label: "Theme's own" }]}
                 onChange={(v) => edit((l) => { l.paper = v as Look["paper"]; })} />
               <Select id="pattern" label="Pattern" value={look.pattern === "page-dots" ? "card-dots" : look.pattern} options={PATTERN_OPTS} onChange={(v) => edit((l) => { l.pattern = v as Look["pattern"]; })} />
               <Seg label="Mode" value={look.mode} options={[["dark", "Dark"], ["light", "Light"]]} onChange={(v) => edit((l) => { l.mode = v as Look["mode"]; })} />
               <Select id="sset" label="Sound set" value={look.motion.soundTheme}
-                options={SOUND_THEMES.map((s) => ({ value: s, label: { auto: "Follows the tone", quiet: "Quiet: paper and soft notes", bold: "Bold: glass and click" }[s],
-                  hint: { auto: `Now ${look.theme !== "ink" && look.tone === "bold" ? "bold" : "quiet"}`, bold: "Glass bells", quiet: "Paper whooshes, soft notes" }[s] }))}
+                options={SOUND_THEMES.map((s) => ({ value: s, label: { auto: "Follows the tone", quiet: "Quiet: Bold, lower and softer", bold: "Bold: glass and click" }[s],
+                  hint: { auto: `Now ${look.theme !== "ink" && look.tone === "bold" ? "bold" : "quiet"}`, bold: "Glass bells", quiet: "The same glass, an octave down" }[s] }))}
                 onChange={(v) => edit((l) => { l.motion.soundTheme = v as Look["motion"]["soundTheme"]; })} />
               <p className="st-note">The sound set is part of the look: every chart plays the same set with this look.</p>
             </Group>}

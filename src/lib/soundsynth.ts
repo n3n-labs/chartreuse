@@ -12,8 +12,8 @@
 //   tap        one small mark placed among many (waffle squares, dots); x is where
 //   roll       things are moving (call every frame or so; throttled): amount 0..1 of them moving, x where
 //   play       sonify a series as notes; speak reads aloud (live only, never in video)
-// Two sets (Neha, 11 Dec: "just remove the soft sound, keep bold and quiet"): quiet (the default: paper whooshes and soft,
-// clear sines, no wood or knocks) and bold ("glass and click"). An old "soft" anywhere (a look, a token, --sound-theme) means quiet.
+// Two sets (Neha, 11 Dec: "just remove the soft sound, keep bold and quiet"): bold ("glass and click") and quiet (the
+// default: the same glass an octave lower and gentler). No wood or knocks anywhere. An old "soft" anywhere (a look, a token, --sound-theme) means quiet.
 
 export type Role = "appear" | "highlight" | "step" | "land" | "reveal" | "done" | "tap" | "roll" | "play" | "speak";
 export type SoundTheme = "bold" | "quiet";
@@ -152,10 +152,10 @@ function bell(c: C, out: Out, t: number, f: number, peak: number, dur: number, r
   sine(c, out, t, f * 2.76, peak * 0.12, dur * 0.35, 0.001); // a glassy shimmer on top
 }
 // a soft glass tick: a short ringing glass tone (heard for about 70 ms) with a tiny bright edge
-function click(c: C, out: Out, t: number, peak: number) {
-  sine(c, out, t, 1760, peak * 0.42, 0.3, 0.003);
-  sine(c, out, t, 1760 * 1.5, peak * 0.12, 0.18, 0.003); // a fifth above, so the ring reads as glass rather than a beep
-  sine(c, out, t, 1760 * 2.76, peak * 0.06, 0.05, 0.002);
+function click(c: C, out: Out, t: number, peak: number, k = 1) {
+  sine(c, out, t, 1760 * k, peak * 0.42, 0.3, 0.003);
+  sine(c, out, t, 1760 * 1.5 * k, peak * 0.12, 0.18, 0.003); // a fifth above, so the ring reads as glass rather than a beep
+  sine(c, out, t, 1760 * 2.76 * k, peak * 0.06, 0.05, 0.002);
   // no low thump under it (Neha, 11 Dec: nothing that sounds like a knock)
   noise(c, out, t, { dur: 0.005, peak: peak * 0.12, type: "highpass", f0: 6000, q: 0.7, attack: 0.001, offset: 0.5 });
 }
@@ -170,7 +170,7 @@ const QUIET = 0.8; // the quiet set, about 2 dB down
 // Measured at least 0.2 s into a render, several hits each (they vary): scratchpad voices3.mjs in the week2-sound2 notes.
 const TRIM: Record<SoundTheme, Partial<Record<Role | "settle", number>>> = {
   bold: { appear: 4.4, highlight: -2.1, step: 1.8, land: -1.6, settle: -0.1, reveal: -2.1, done: -3.6, tap: 3.2, roll: 1.5, play: -0.5 },
-  quiet: { highlight: -4.6, step: -2.9, land: -3.1, settle: -2.2, done: -2.0, play: -1.6 },
+  quiet: { appear: 4.4, highlight: -2.1, step: 1.8, land: -1.6, settle: -0.1, reveal: -2.1, done: -3.6, tap: 3.2, roll: 1.5, play: -0.5 }, // bold's voices, so bold's trims
 };
 
 // Sounds a Studio look can pick per role (look.motion.sounds), each borrowed from a set's own calibrated voice, so
@@ -202,31 +202,22 @@ export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role,
   const out = c.createGain(); out.gain.value = 10 ** ((TRIM[theme][key] ?? 0) / 20);
   if (typeof w.x === "number" && Number.isFinite(w.x) && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = (Math.max(0, Math.min(1, w.x)) * 2 - 1) * 0.75; out.connect(p).connect(dest); }
   else out.connect(dest);
-  if (theme === "bold") switch (role) {
+  // Quiet is Bold an octave lower and gentler (Neha, 11 Dec: "keep the same sound as bold, maybe at a lower frequency,
+  // which just sounds softer"); its taps and rolling grit stay out. The paper roll (a pick) plays in both.
+  const k = theme === "quiet" ? 0.5 : 1, q = theme === "quiet" ? QUIET : 1;
+  switch (role) {
     case "appear": // a quick glass swipe: bright noise rising, a faint high tink at the end
-      noise(c, out, t, { dur: 0.13, peak: LV.appear, type: "bandpass", f0: 1800, f1: 7500, q: 1.1, attack: 0.04, offset: 0.2 });
-      bell(c, out, t + 0.1, 2093, LV.appear * 0.35, 0.3, 3.5, 0.8); return 0.4;
-    case "highlight": bell(c, out, t, penta(1046.5, typeof a0 === "number" ? a0 : 0), LV.highlight * 0.85, 0.28); return 0.3;
-    case "step": click(c, out, t, LV.step * 1.15); return 0.02;
+      noise(c, out, t, { dur: 0.13, peak: LV.appear * q, type: "bandpass", f0: 1800 * k, f1: 7500 * k, q: 1.1, attack: 0.04, offset: 0.2 });
+      bell(c, out, t + 0.1, 2093 * k, LV.appear * 0.35 * q, 0.3, 3.5, 0.8); return 0.4;
+    case "highlight": bell(c, out, t, penta(1046.5 * k, typeof a0 === "number" ? a0 : 0), LV.highlight * 0.85 * q, 0.28); return 0.3;
+    case "step": click(c, out, t, LV.step * 1.15 * q, k); return 0.02;
     case "land": { const x = clamp01(a0), fill = w.settle ? clamp01(w.fill, 0) : 0;
-      bell(c, out, t, 660 * 2 ** (x * 1.1) * (1 - 0.3 * fill) * vary(r, 0.03), LV.land * (0.35 + 0.65 * x) * 0.85 * (1 - 0.4 * fill), 0.18 + 0.12 * x, 3.5, 1.2); return 0.3; }
-    case "reveal": bell(c, out, t, 1318.5, LV.reveal * 0.8, 0.22); bell(c, out, t + 0.06, 1975.5, LV.reveal * 0.7, 0.3); return 0.36;
-    case "done": [1046.5, 1318.5, 1568].forEach((f, k) => bell(c, out, t + k * 0.07, f, LV.done * [0.85, 0.7, 0.65][k], 0.75, 3.5, 1.2)); return 0.9;
-    case "tap": click(c, out, t, LV.tap * 0.6); return 0.02;
+      bell(c, out, t, 660 * k * 2 ** (x * 1.1) * (1 - 0.3 * fill) * vary(r, 0.03), LV.land * (0.35 + 0.65 * x) * 0.85 * (1 - 0.4 * fill) * q, 0.18 + 0.12 * x, 3.5, 1.2); return 0.3; }
+    case "reveal": bell(c, out, t, 1318.5 * k, LV.reveal * 0.8 * q, 0.22); bell(c, out, t + 0.06, 1975.5 * k, LV.reveal * 0.7 * q, 0.3); return 0.36;
+    case "done": [1046.5, 1318.5, 1568].forEach((f, i) => bell(c, out, t + i * 0.07, f * k, LV.done * [0.85, 0.7, 0.65][i] * q, 0.75, 3.5, 1.2)); return 0.9;
+    case "tap": click(c, out, t, LV.tap * 0.6 * q, k); return 0.02;
     case "roll": grains(c, out, t, r, clamp01(a0, 0) * 0.6, LV.roll * 0.6, true); return 0.2;
-    case "play": return notes(c, out, t, a0 as number[], (tt, f) => bell(c, out, tt, f, LV.play * 0.85, 0.35), 523.25);
-  }
-  switch (role) { // quiet (the default): paper whooshes and soft, clear sines; nothing low or wooden (Neha, 11 Dec)
-    case "appear": oSwish(c, out, t, LV.appear * 1.1); return 0.32; // a paper whoosh
-    case "highlight": sine(c, out, t, penta(392, typeof a0 === "number" ? a0 : 0), LV.highlight * QUIET * 0.8, 0.14, 0.008); return 0.16;
-    case "step": sine(c, out, t, 880, LV.step * QUIET * 0.6, 0.03, 0.004); return 0.04;
-    case "land": { const x = clamp01(a0), fill = w.settle ? clamp01(w.fill, 0) : 0;
-      sine(c, out, t, 440 * 2 ** (x * 0.8) * (1 - 0.2 * fill), LV.land * QUIET * (0.4 + 0.6 * x) * 0.8, 0.12, 0.006); return 0.14; }
-    case "reveal": noise(c, out, t, { dur: 0.18, peak: LV.reveal * 0.9, type: "bandpass", f0: 1200, f1: 3200, q: 1, attack: 0.015 }); // a paper flick
-      sine(c, out, t + 0.08, 784, LV.reveal * QUIET * 0.7, 0.2, 0.01); return 0.3;
-    case "done": sine(c, out, t, 523.25, LV.done * QUIET, 0.3, 0.012); sine(c, out, t + 0.1, 784, LV.done * QUIET * 0.8, 0.4, 0.012); return 0.5;
-    case "tap": sine(c, out, t + r() * 0.006, 1100 + r() * 200, LV.tap * QUIET * 0.7, 0.03, 0.003); return 0.04;
-    case "play": return notes(c, out, t, a0 as number[], (tt, f) => sine(c, out, tt, f, LV.play * QUIET, 0.2, 0.01, "triangle"), 261.63);
+    case "play": return notes(c, out, t, a0 as number[], (tt, f) => bell(c, out, tt, f, LV.play * 0.85 * q, 0.35), 523.25 * k);
   }
   return 0;
 }

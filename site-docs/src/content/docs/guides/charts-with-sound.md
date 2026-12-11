@@ -13,7 +13,7 @@ All 202 Chartreuse charts make sound. Bars unroll with a paper whoosh, a zoom ha
 - **Made in the browser.** Sounds are synthesised with the Web Audio API. There are no audio files to load.
 - **Off until the viewer says so.** Sound starts only when the viewer turns it on, and the choice is remembered.
 - **Never noisy.** Sound marks single moments: a page plays at most about three sounds a second, and each chart can be muted.
-- **Matches the look.** Two sound sets follow the chart's tone: `quiet` (the default: paper whooshes and soft notes) and `bold` (glass and click).
+- **Matches the look.** Two sound sets follow the chart's tone: `bold` (glass and click) and `quiet` (the default: the same sounds an octave lower and gentler). Charts that unroll left to right play a paper roll in both.
 
 Each chart's page says what it sounds like (the `sound` line in its `meta.json`).
 

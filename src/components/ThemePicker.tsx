@@ -16,7 +16,7 @@ export function ThemePicker({ themes = true }: { themes?: boolean }) {
     <div className="cr-look">
       {themes && <div className="cr-picker" role="group" aria-label="Theme"><span className="cr-picker-l">Theme</span>
         {PRESETS.map((p) => chip(look.preset === p, <><span className="cr-sw" aria-hidden="true">{inksOf(p, look.tone, dark ? "dark" : "light").map((c, i) => <i key={i} style={swatchBg(c, patternsOf(p)[i])} />)}</span>{p}</>, () => setLook({ preset: p }), p))}</div>}
-      <div className="cr-picker" role="group" aria-label="Tone"><span className="cr-picker-l">Tone</span>
+      <div className="cr-picker" role="group" aria-label="Tone"><span className="cr-picker-l">Colours</span>
         {(["soft", "bold"] as Tone[]).map((t) => chip(look.tone === t, t === "soft" ? "Soft" : "Bold", () => setLook({ tone: t }), t))}</div>
       <div className="cr-picker" role="group" aria-label="Paper"><span className="cr-picker-l">Paper</span>
         {PAPERS.map((p) => chip(look.paper === p.name, <><span className="cr-paper" aria-hidden="true" style={{ background: p[dark ? "dark" : "light"].surface }} />{p.label}</>, () => setLook({ paper: p.name }), p.name))}
@@ -74,7 +74,8 @@ export function LookBar({ lead }: { lead?: React.ReactNode } = {}) {
     <div className="cr-lookbar" role="group" aria-label={lead ? "Filters and look" : "Look of every chart"}>
       {lead}
       <Drop label="Theme" value={look.preset} onPick={(v) => setLook({ preset: v })} options={PRESETS.map((p) => ({ value: p, label: p[0].toUpperCase() + p.slice(1), swatch: sw(p) }))} />
-      <div className="cr-seg" role="group" aria-label="Tone">
+      <div className="cr-seg" role="group" aria-label="Colour tone (not the sound)" title="How strong the chart colours are. Sound has its own sets, Quiet and Bold.">
+        <span className="cr-drop-l cr-seg-l">Colours</span>
         {(["soft", "bold"] as Tone[]).map((t) => <button key={t} type="button" aria-pressed={look.tone === t} onClick={() => { if (look.tone !== t) { setLook({ tone: t }); } }}>{t === "soft" ? "Soft" : "Bold"}</button>)}
       </div>
       <Drop label="Paper" value={look.paper} onPick={(v) => setLook({ paper: v })}
