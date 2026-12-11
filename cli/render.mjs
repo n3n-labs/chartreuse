@@ -81,7 +81,7 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
   --speed N                  0.25-3: chart time against video time (2 = twice as fast, half as long; sounds follow); default: automatic,
                              from the chart's Play steps, so a video lands around 8-15 s (a short chart stays at 1×), or the look's
   --faster 1|1.5|2|3         on top of the speed (the Studio's Faster control); default 1 or the look's
-  --sound-theme soft|bold|quiet   the sound set (default: follows the tone and theme: soft = paper and wood, bold = glass and click, ink = quiet)
+  --sound-theme soft|bold|quiet   the sound set (default: follows the tone and theme: soft = plucks, bold = glass and click, ink = quiet)
   --size WxH                 output pixels, both even, 200-4096: 1080x1920 (default, 9:16), 1080x1350, 1080x1080, 1920x1080, 1500x600
   --look look.json           a Studio look (docs/look-format.md): type sizes and weights, fonts, frame, speed, and the theme,
                              tone, paper, pattern, mode, size and sound; flags you give override it. Make one: chartreuse studio <id>
