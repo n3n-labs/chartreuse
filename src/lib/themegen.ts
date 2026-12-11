@@ -136,6 +136,14 @@ const cvdMin = (a: Swatch, b: Swatch) => Math.min(d3v(a.sim.protan, b.sim.protan
 // ---------- checks ----------
 const r2 = (v: number) => Math.round(v * 100) / 100;
 /** Every check for one token set (its tone is t.tone). Separation is checked on the fills and on the line shades. */
+// --brand-text in src/theme.css: small brand text (links, counts). Light mode mixes the brand toward ink in oklab
+// (color-mix(in oklab, brand 52%, #1a1714)) so a bright brand such as chartreuse stays readable; dark mode uses the brand.
+export function brandText(brand: string, mode: Mode): string {
+  if (mode !== "light") return brand;
+  const a = oklab(brand), b = oklab("#1a1714");
+  return linToHex(oklabToLin([0, 1, 2].map((i) => a[i] * 0.52 + b[i] * 0.48) as V3));
+}
+
 export function checkSet(t: Tokens, mode: Mode): Check[] {
   const out: Check[] = [], tone: Tone = t.tone === "bold" ? "bold" : "soft";
   const add = (id: string, label: string, value: number, need: number, detail: string) => out.push({ tone, mode, id, label, value: r2(value), need, level: value >= need ? "pass" : "fail", detail });
@@ -173,7 +181,8 @@ export function checkSet(t: Tokens, mode: Mode): Check[] {
     HIGHLIGHT_TOKENS.forEach((k, i) => { const h = t[k]; if (!h) return; for (const bg of ["surface", "paper"] as const) { const v = contrast(t.fg, over(h, t[bg])); if (v < hw) { hw = v; hp = `fg on c${i + 1}-highlight over ${bg}`; } } });
     add("highlight", "Text on highlighters", hw, LIMITS.text, `lowest ${hp}`);
   }
-  add("brand-contrast", "Brand links against the page", Math.min(contrast(t.brand, t.paper), contrast(t.brand, t.surface)), LIMITS.text, "brand on paper and surface");
+  const bt = brandText(t.brand, mode);
+  add("brand-contrast", "Brand links against the page", Math.min(contrast(bt, t.paper), contrast(bt, t.surface)), LIMITS.text, mode === "light" ? "brand-text on paper and surface" : "brand on paper and surface");
   add("brand-ink", "Text on brand buttons", contrast(t["brand-ink"], t.brand), LIMITS.text, "brand-ink on brand");
   add("fail-contrast", "Error text against the surface", contrast(t.fail, t.surface), LIMITS.text, "fail on surface");
   return out;
