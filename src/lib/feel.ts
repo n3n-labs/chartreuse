@@ -181,7 +181,7 @@ function beat(L: Live) {
   if (L.dead || L.beaten) return; L.beaten = true; L.entering = false; cancelAnimationFrame(L.raf); L.onSettled?.();
   // the finish (back by Neha's ask, 11 Dec; it was dropped with the Toy box on 2 Dec, 49600e1): a soft swell runs across
   // the marks left to right, and a chart that hasn't sounded its own ending gets the set's done sound
-  if (!L.reduced) { if (!L.said) { L.said = true; L.sound.done(); } finish(L); }
+  if (!L.reduced) finish(L); // the swell only: a closing sound only where the chart's own ending means something (Neha, 11 Dec)
   if (L.physical && L.springiness > 0 && !L.playOn) { L.playOn = true; const svg = L.viz.querySelector("svg"); if (svg) L.stops.push(play(L, svg)); }
 }
 

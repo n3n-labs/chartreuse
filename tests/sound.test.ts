@@ -79,7 +79,7 @@ test("settling landings have their own budget, so a patter of peg hits never swa
 test("where: x and settle ride along; textures stay out of quiet; hits vary but repeat exactly", () => {
   assert.deepEqual(whereOf([0.6, { x: 0.2, settle: true, fill: 0.5 }]), { x: 0.2, settle: true, fill: 0.5 });
   assert.deepEqual(whereOf([0.6]), {});
-  assert.equal(audible("roll", "quiet", [1]), false);
+  assert.equal(audible("roll", "quiet", [1]), true); // quiet rolls too, an octave lower (11 Dec)
   assert.equal(audible("roll", "bold", [0]), false); assert.equal(audible("roll", "bold", [0.5]), true); assert.equal(audible("tap", "bold", []), true);
   const a = rngFor(1.234, "land", [0.5]), b = rngFor(1.234, "land", [0.5]), c = rngFor(1.235, "land", [0.5]);
   const xs = [a(), a(), a()]; assert.deepEqual(xs, [b(), b(), b()]); assert.notEqual(xs[0], c());

@@ -78,7 +78,6 @@ export class Rate {
 // What a theme does with a role: quiet leaves out the big gestures, the textures and the faintest landings.
 export function audible(role: Role, theme: SoundTheme, args: unknown[] = []): boolean {
   if (role === "speak") return false; // speech is the browser's own voice, not synthesised here
-  if (theme === "quiet" && role === "roll") return false;
   if (theme === "quiet" && role === "land" && clamp01(args[0]) < 0.25) return false;
   if (role === "roll" && clamp01(args[0], 0) <= 0.02) return false;
   if (role === "play" && !(Array.isArray(args[0]) && args[0].length)) return false;
@@ -126,9 +125,9 @@ export function rngFor(t: number, role: string, args: unknown[]) {
 type R = () => number; const vary = (r: R, amt: number) => 1 + (r() * 2 - 1) * amt;
 
 // rolling and brushing: a cloud of tiny grains over a faint low rumble (bold only uses the bright grains), about 200 ms long
-function grains(c: C, out: Out, t: number, r: R, amount: number, peak: number, hi = false) {
+function grains(c: C, out: Out, t: number, r: R, amount: number, peak: number, hi = false, k = 1) {
   const n = Math.round(3 + amount * 14);
-  for (let i = 0; i < n; i++) noise(c, out, t + r() * 0.2, { dur: 0.003 + r() * 0.005, peak: peak * (0.3 + 0.7 * r()), type: "bandpass", f0: (hi ? 3500 : 1300) + r() * (hi ? 4000 : 3200), q: 1.5 + r() * 1.5, attack: 0.0015, offset: r() * 0.9 });
+  for (let i = 0; i < n; i++) noise(c, out, t + r() * 0.2, { dur: 0.003 + r() * 0.005, peak: peak * (0.3 + 0.7 * r()), type: "bandpass", f0: ((hi ? 3500 : 1300) + r() * (hi ? 4000 : 3200)) * k, q: 1.5 + r() * 1.5, attack: 0.0015, offset: r() * 0.9 });
   if (!hi) noise(c, out, t, { dur: 0.16, peak: peak * 0.35 * amount, type: "lowpass", f0: 380, q: 0.7, attack: 0.06, offset: r() * 0.7 });
 }
 function oSwish(c: C, out: Out, t: number, peak: number) { noise(c, out, t, { dur: 0.28, peak, type: "bandpass", f0: 600, f1: 2400, q: 1, attack: 0.02 }); }
@@ -172,11 +171,12 @@ function penFollow(c: C, out: Out, t: number, w: Where, peak: number, k = 1) { r
 //   b: pages riffled (the page flip from 2 Dec, data-quilt): soft page flicks spread along the motion, closer together
 //      where it moves fastest, then the same soft pat
 //   c: a soft brush on paper: a low, steady rustle exactly as long as the motion, swelling gently, with a little grit
-export type MotionPick = "a" | "b" | "c";
+export type MotionPick = "a" | "b" | "c" | "d";
 export const MOTION_PICKS: { id: MotionPick; label: string; from: string }[] = [
-  { id: "a", label: "A · Paper roll, as Sankey had it", from: "05feebb, 11 Dec" }, { id: "b", label: "B · Pages riffled", from: "page flip, 2 Dec" }, { id: "c", label: "C · Soft brush on paper", from: "new" }];
-let motionPick: MotionPick = "a";
-export const setMotionPick = (p: unknown) => { if (p === "a" || p === "b" || p === "c") motionPick = p; };
+  { id: "a", label: "A · Paper roll, as Sankey had it", from: "05feebb, 11 Dec" }, { id: "b", label: "B · Pages riffled", from: "page flip, 2 Dec" }, { id: "c", label: "C · Soft brush on paper", from: "new" },
+  { id: "d", label: "D · Rolling, like Bold's roll", from: "Bold's roll, 2 Dec" }];
+let motionPick: MotionPick = "b"; // Neha, 11 Dec: "pages riffled or something like roll"
+export const setMotionPick = (p: unknown) => { if (p === "a" || p === "b" || p === "c" || p === "d") motionPick = p; };
 export const getMotionPick = () => motionPick;
 const pat = (c: C, out: Out, t: number, r: R, peak: number) => sine(c, out, t, 120 * vary(r, 0.06), peak * 0.4, 0.07, 0.006); // the book-like pat
 const MOTION_VOICES: Record<MotionPick, (c: C, out: Out, t: number, r: R, w: Where, vol: number) => number> = {
@@ -191,6 +191,11 @@ const MOTION_VOICES: Record<MotionPick, (c: C, out: Out, t: number, r: R, w: Whe
   c: (c, out, t, r, w, vol) => { const D = follow(c, out, t, w, 0.09 * vol, { f0: 650, f1: 1100, q: 0.5, swell: true });
     const n = Math.round(2 + D * 5); for (let i = 0; i < n; i++) { const at = (0.3 + 0.7 * r()) * D; noise(c, out, t + at, { dur: 0.004 + r() * 0.004, peak: 0.03 * vol * (at / D), type: "bandpass", f0: 2500 + r() * 2500, q: 1.4, attack: 0.0015, offset: r() * 0.9 }); }
     return D; },
+  // d: Bold's rolling grit, spread over the motion: bursts of fine grains as dense as the movement, quiet at the start
+  d: (c, out, t, r, w, vol) => { const D = w.dur ?? 0.6, lo = w.loud?.length ? w.loud : [1], n = Math.max(3, Math.round(D / 0.12));
+    for (let i = 0; i < n; i++) { const p = i / (n - 1 || 1), k = lo[Math.min(lo.length - 1, Math.round(p * (lo.length - 1)))]; if (k < 0.08) continue;
+      grains(c, out, t + p * D, r, 0.25 + 0.5 * k, 0.06 * vol * (0.3 + 0.7 * p), true); }
+    return D + 0.2; },
 };
 
 const MOMENTS: Record<string, (c: C, out: Out, t: number, r: R, peak: number) => number> = { "page-flip": pageFlip, "paper-roll": paperRoll };
@@ -278,7 +283,7 @@ export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role,
     case "reveal": bell(c, out, t, 1318.5 * k, LV.reveal * 0.8 * q, 0.22); bell(c, out, t + 0.06, 1975.5 * k, LV.reveal * 0.7 * q, 0.3); return 0.36;
     case "done": [1046.5, 1318.5, 1568].forEach((f, i) => bell(c, out, t + i * 0.07, f * k, LV.done * [0.85, 0.7, 0.65][i] * q, 0.75, 3.5, 1.2)); return 0.9;
     case "tap": click(c, out, t, LV.tap * 0.6 * q, k); return 0.02;
-    case "roll": grains(c, out, t, r, clamp01(a0, 0) * 0.6, LV.roll * 0.6, true); return 0.2;
+    case "roll": grains(c, out, t, r, clamp01(a0, 0) * 0.6, LV.roll * 0.6 * q, true, k); return 0.2; // quiet: the same grit, an octave lower
     case "play": return notes(c, out, t, a0 as number[], (tt, f) => bell(c, out, tt, f, LV.play * 0.85 * q, 0.35), 523.25 * k);
   }
   return 0;
