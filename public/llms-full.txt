@@ -2523,6 +2523,133 @@ Live: /charts/hive-plot · Manifest: /charts/hive-plot.json · Tags: network, de
 
 ---
 
+# Message network
+
+> Use a message network to replay who sent what to whom, in order, and to see which node everything runs through or who directs whom. Takes any { messages: [{ from, to, at?, stage?, tokens? }], agents?: [{ name, parent? }] }: a log of directed messages or calls between senders and receivers, such as AI agents and their orchestrator, subagents, microservices calling each other, or a team's email. The busiest node, or the top of the control tree when nodes have a parent, sits in the middle; each message flies from sender to receiver.
+
+- Data type: Movement between stages (`flow`)
+- Free (MIT): install with `npx chartreuse add message-network`, or registry item `/r/message-network.json` (until the npm package is out, only the registry item works)
+- Example: **The programmer was in 45 of the 53 messages that built an app; the four managers were in 12** (Messages between ChatDev's AI agents while they built a music player app, 24 August 2023)
+- How to read it: Each circle is a node (here an agent), sized by the messages it sent or received and ringed by the stages it worked in; a curve's width is the messages sent that way, dashed arrows show who directs whom when there is a control tree, and the strip below puts every message in time.
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 1:1
+
+## Use it when
+- you have a log of directed messages, calls or hand-offs between senders and receivers (AI agents, subagents, services, people)
+- one hub, orchestrator or manager and the nodes it drives is the story
+- a control hierarchy (orchestrator, sub-orchestrators, workers) and the traffic over it: give each node a parent and it draws as a radial tree, up to about 60 nodes
+- the order of the conversation matters (stages, review loops, hand-offs)
+
+## Avoid it when
+- there are hundreds of nodes (use a force network or edge bundling)
+- only the totals matter, not the order (use a chord or an adjacency matrix)
+- the flow has no senders and receivers, only stages (use a Sankey or a funnel)
+- you need each call's duration (use a trace waterfall)
+
+## Data it needs
+One object (not a list of rows) with keys `run`, `stages`, `agents`, `messages`; its fields: `messages[].from`, `messages[].to` required; `stages`, `agents[].name`, `agents[].parent`, `messages[].at`, `messages[].stage`, `messages[].step`, `messages[].tokens` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
+
+## Fields (data.json)
+- `stages` (category): the stages of the run, in ink order (optional: else stages come in order of first use; past six share one ink)
+- `agents[].name` (category): a node (an agent, a service, a person), in ring order (optional: else nodes come in order of first message)
+- `agents[].parent` (category): the node that directs this one (an orchestrator, a manager, a calling service); with parents the chart draws the control tree (optional)
+- `messages[].from` (category): the node that sent the message or made the call
+- `messages[].to` (category): the node it was sent to
+- `messages[].at` (date): when it was sent (optional: else the rows' order)
+- `messages[].stage` (category): the stage it belongs to: its colour (optional)
+- `messages[].step` (text): the finer phase inside the stage, shown on hover (optional)
+- `messages[].tokens` (number, unit "tokens", format count): length of the model's reply, null for a templated instruction: the dot's size (optional)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
+
+## Interactions, motion, sound
+- hover or tap a node to light its conversations and see who directs it
+- hover or tap a curve for the messages each way and the stages they came in
+- hover a tick on the strip for one message
+- the button replays the run
+- Motion: The run replays once: each message flies from sender to receiver as a glowing orb with a fading trail, in its stage's colour, along thin threads that thicken as messages arrive, the receiver pulses and the strip fills in behind a playhead. Play steps through the stages. Reduced motion shows the finished network.
+- Sound: Silent while it replays on its own; a pop only when you hover or tap a node or a message; mute it from its card. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "message-network",
+  "title": "The programmer was in 45 of the 53 messages that built an app; the four managers were in 12",
+  "subtitle": "Messages between ChatDev's AI agents while they built a music player app, 24 August 2023",
+  "data": "/charts/message-network.data.json"
+}
+```
+
+## Source
+ChatDev run log: a music player app (WareHouse), OpenBMB (Tsinghua University NLP group), ChatDev (Apache License 2.0), retrieved 2026-12-10: https://github.com/OpenBMB/ChatDev/tree/chatdev1.0/WareHouse/musicplayer_THUNLP_20230824113404
+
+Note: One run of ChatDev 1.0 with GPT-3.5, as its authors published it. A message is one instruction or one model reply; ChatDev logs a closing reply under both agents' names, so each is counted once. Stages fold ChatDev's phases: Plan (demand analysis, language), Code, Review, Test and Wrap up (environment doc, reflection, manual).
+
+Live: /charts/message-network · Manifest: /charts/message-network.json · Tags: network, graph, nodes, edges, directed graph, messages, message log, event log, who talks to whom, hub and spoke, control hierarchy, orchestrator, orchestration, AI agents, multi-agent, multi-agent system, subagents, agent trace, LLM, microservices, service calls, org chart, animated, replay, neural
+
+---
+
+# Message sequence
+
+> Use a message sequence (a sequence diagram) to show who sent what to whom, in order: one lifeline per agent, service or person, one arrow per message, so hand-offs and back-and-forth loops read top to bottom. Takes any { messages: [{ from, to, at?, stage?, tokens? }] }, the same data as the message network.
+
+- Data type: Movement between stages (`flow`)
+- Free (MIT): install with `npx chartreuse add message-sequence`, or registry item `/r/message-sequence.json` (until the npm package is out, only the registry item works)
+- Example: **41 of the 53 messages that built an app went back and forth in two loops** (Messages between ChatDev's AI agents while they built a music player app, 24 August 2023, in the order they were sent)
+- How to read it: Each column is an agent and each arrow one message from sender to receiver, in order down the page; dashed arrows are instructions, thicker arrows longer replies, and brackets mark runs back and forth between the same two agents.
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
+
+## Use it when
+- you have a log of messages, calls or hand-offs with a sender and a receiver
+- the order matters: who handed off to whom, where it looped, where it waited
+- 2 to 10 agents or services and up to about 150 messages
+
+## Avoid it when
+- only the totals between agents matter (use a message network or a chord)
+- the spans' lengths matter more than who talks to whom (use a trace waterfall)
+- more than ten agents (the quietest share one lane)
+- thousands of messages (aggregate them)
+
+## Data it needs
+One object (not a list of rows) with keys `run`, `stages`, `agents`, `messages`; its fields: `messages[].from`, `messages[].to` required; `stages`, `agents[].name`, `messages[].at`, `messages[].stage`, `messages[].step`, `messages[].tokens`, `run` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
+
+## Fields (data.json)
+- `stages` (category): the stages of the run, in ink order (optional: else stages come in order of first use; past six share one ink)
+- `agents[].name` (category): an agent, in lane order from left to right (optional: else agents come in order of first message)
+- `messages[].from` (category): the agent that sent the message
+- `messages[].to` (category): the agent it was sent to
+- `messages[].at` (date): when it was sent (optional: else the rows' order); an ISO date-time or seconds from the start
+- `messages[].stage` (category): the stage it belongs to: its colour and its band (optional)
+- `messages[].step` (text): the finer phase inside the stage, shown on hover (optional)
+- `messages[].tokens` (number, unit "tokens", format count): length of the model's reply, null for a templated instruction (a dashed arrow): the arrow's weight (optional)
+- `run` (text): the run's name
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
+
+## Interactions, motion, sound
+- hover or tap a message for who sent it, when and how long it was; the other messages between the same two agents stay lit
+- Play steps through the stages
+- Motion: The run replays once: each message flies from its sender's lifeline to its receiver's in the order it was sent, and each loop's bracket appears when its last message lands. Reduced motion shows the finished diagram.
+- Sound: A soft entrance, at most three quiet taps as the loop's messages land, and a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "message-sequence",
+  "title": "41 of the 53 messages that built an app went back and forth in two loops",
+  "subtitle": "Messages between ChatDev's AI agents while they built a music player app, 24 August 2023, in the order they were sent",
+  "data": "/charts/message-sequence.data.json"
+}
+```
+
+## Source
+ChatDev run log: a music player app (WareHouse), OpenBMB (Tsinghua University NLP group), ChatDev (Apache License 2.0), retrieved 2026-12-10: https://github.com/OpenBMB/ChatDev/tree/chatdev1.0/WareHouse/musicplayer_THUNLP_20230824113404
+
+Note: One run of ChatDev 1.0 with GPT-3.5, as its authors published it; the same data as the message network, and the same run the trace waterfall draws. A message is one instruction or one model reply; ChatDev logs a closing reply under both agents' names, so each is counted once. A loop is a run of at least six messages in a row between the same two agents.
+
+Live: /charts/message-sequence · Manifest: /charts/message-sequence.json · Tags: sequence diagram, swimlanes, lifelines, messages, hand-offs, multi-agent, AI agents, agent trace, orchestrator, LLM, protocol, conversation, animated, replay
+
+---
+
 # Metro map
 
 > Use a metro map to show journeys through stages: each item is a coloured line, each stage a station, and where two lines meet is an interchange.
@@ -2753,6 +2880,62 @@ Live: /charts/river-delta · Manifest: /charts/river-delta.json · Tags: river, 
 
 ---
 
+# Run strips
+
+> Use run strips to compare many sequences of steps side by side: one thin row per run, one cell per step coloured by its type, rows grouped by outcome and sorted by length, so loops, dead ends and long tails show at a glance. Takes any { runs: [{ id, outcome?, steps: [type] }] }: AI agent trajectories (think, search, edit, test), user sessions, support tickets, patient pathways or build logs.
+
+- Data type: Movement between stages (`flow`)
+- Free (MIT): install with `npx chartreuse add run-strips`, or registry item `/r/run-strips.json` (until the npm package is out, only the registry item works)
+- Example: **Runs that never passed their tests took 25 steps on average, against 16 for runs that passed** (57 published ChatDev runs: every model reply, by stage, 2023 to 2024)
+- How to read it: Each row is one run of ChatDev's AI agents building an app, each cell one model reply coloured by its stage, and the dashed line marks each group's average length.
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
+
+## Use it when
+- you have many runs, sessions or cases, each an ordered list of typed steps
+- the story is how sequences differ: loops, retries, dead ends, which runs go long
+- comparing groups of runs by outcome (passed and failed, converted and dropped)
+- between 5 and about 200 runs of up to a few hundred steps
+
+## Avoid it when
+- steps have real durations and overlap (use a Gantt chart or a trace waterfall)
+- only the counts per step type matter (use stacked bars)
+- you want the most common paths, not each run (use a Sankey or a process map)
+
+## Data it needs
+One object (not a list of rows) with keys `stages`, `outcomes`, `runs`; its fields: `runs[].id`, `runs[].steps` required; `runs[].outcome`, `stages`, `outcomes` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
+
+## Fields (data.json)
+- `runs[].id` (text): the run's name
+- `runs[].outcome` (category): how the run ended: rows group by it (optional)
+- `runs[].steps` (category): the run's steps in order, each a step type (a list, or text split by commas); past six types the rarest share one ink
+- `stages` (category): the step types in ink order (optional)
+- `outcomes` (category): the outcomes in group order (optional)
+
+## Interactions, motion, sound
+- hover or tap a row for its length, outcome and steps by type
+- the button replays the runs
+- Motion: Every row grows one step at a time from the left, led by a small glowing orb in the colour of the step it is on, so short runs stop early and long ones keep going; the average lines appear when the last run ends. Reduced motion shows the finished strips.
+- Sound: At most three soft taps as the steps fill in and a chime when the last run ends; a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "run-strips",
+  "title": "Runs that never passed their tests took 25 steps on average, against 16 for runs that passed",
+  "subtitle": "57 published ChatDev runs: every model reply, by stage, 2023 to 2024",
+  "data": "/charts/run-strips.data.json"
+}
+```
+
+## Source
+ChatDev WareHouse run logs (every published run), OpenBMB (Tsinghua University NLP group), ChatDev (Apache License 2.0), retrieved 2026-12-10: https://github.com/OpenBMB/ChatDev/tree/chatdev1.0/WareHouse
+
+Note: Every run in ChatDev 1.0's WareHouse folder whose log records its agents' replies (57 of 61; two early logs use another format). A step is one model reply; ChatDev logs a closing reply under both agents' names, so repeats in the same second are counted once. Stages fold ChatDev's phases: Plan (demand analysis, language), Code, Review, Test and Wrap up (environment doc, reflection, manual). Passed means the log records ChatDev's own 'Test Pass!'.
+
+Live: /charts/run-strips · Manifest: /charts/run-strips.json · Tags: sequences, sequence index plot, trajectories, agent trajectories, agent runs, agent trace, event sequences, sessions, AI agents, multi-agent, multi-agent system, LLM, evals, retries, loops, process mining, user journeys, clickstream, patient pathways, categorical sequences, animated
+
+---
+
 # Sankey
 
 > Use a Sankey to show how a total splits and merges across two or more stages, with each ribbon's width as its volume. Takes either the example's countries-by-source table or any process flow as { nodes?, links: [{ source, target, value }] }, with 2 to 5 stages found from the links.
@@ -2811,6 +2994,61 @@ Live: /charts/sankey · Manifest: /charts/sankey.json · Tags: flow, energy, ele
 
 ---
 
+# Signal flow
+
+> Use a signal flow to show how work moves between steps and where it loops: a process map drawn as thin threads with glowing orbs that keep flowing along each hand-off, as often as it happened. Takes runs of ordered steps { runs: [{ id, steps: [step] }] } (it counts which step follows which) or { links: [{ source, target, value }] }. Fits AI agent and orchestrator traces, review and retry loops, support tickets, user journeys and any event log.
+
+- Data type: Movement between stages (`flow`)
+- Free (MIT): install with `npx chartreuse add signal-flow`, or registry item `/r/signal-flow.json` (until the npm package is out, only the registry item works)
+- Example: **Review and fix passed work back and forth 451 times: 45% of all hand-offs in 57 agent runs** (Every step ChatDev's AI agents took to build 57 apps, and which step came next, 2023 to 2024)
+- How to read it: Each dot is a step in the order runs reach it, coloured by its stage; a thread joins a step to the step that came next, swinging out when it goes back, with orbs flowing as often as that hand-off happened.
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
+
+## Use it when
+- you have event logs or runs of steps and want the paths between steps (a directly-follows graph, a process map)
+- the story is a loop: review and fix, test and retry, a ticket bouncing between teams
+- you want the flow to feel alive: a looping animation for a page, a talk or a video
+- between 3 and about 25 steps
+
+## Avoid it when
+- you need each run on its own (use run strips)
+- the flow only goes forward, with amounts that split and merge (use a Sankey)
+- who talks to whom matters more than the order of steps (use a message network)
+
+## Data it needs
+One object (not a list of rows) with keys `runs`, `stages`; its fields: `runs[].steps` required; `runs[].id`, `stages[].step`, `stages[].group` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
+
+## Fields (data.json)
+- `runs[].id` (text): the run's name (optional)
+- `runs[].steps` (category): the run's steps in order (a list, or text split by commas or >); a start and an end are added
+- `stages[].step` (category): a step's name, to give it a stage (optional)
+- `stages[].group` (category): the stage it belongs to: steps are coloured by stage, up to six (optional)
+
+## Interactions, motion, sound
+- hover or tap a thread for how often that hand-off happened and its share
+- hover or tap a step for its visits and its usual neighbours; the other threads fade
+- Motion: The threads draw in along the spine, then glowing orbs keep running along every thread, each sent as often as its hand-off happened, so the busy loop pulses and rare paths flicker now and then. A quiet ambient loop; reduced motion shows still orbs on the threads.
+- Sound: A soft entrance and a chime once the threads are drawn; the looping orbs stay silent. A pop on hover; mute it from its card. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "signal-flow",
+  "title": "Review and fix passed work back and forth 451 times: 45% of all hand-offs in 57 agent runs",
+  "subtitle": "Every step ChatDev's AI agents took to build 57 apps, and which step came next, 2023 to 2024",
+  "data": "/charts/signal-flow.data.json"
+}
+```
+
+## Source
+ChatDev WareHouse run logs (every published run), OpenBMB (Tsinghua University NLP group), ChatDev (Apache License 2.0), retrieved 2026-12-10: https://github.com/OpenBMB/ChatDev/tree/chatdev1.0/WareHouse
+
+Note: The same 57 runs as the run strips, at the level of ChatDev's phases, renamed in plain words (Review is ChatDev's CodeReviewComment, Fix after review its CodeReviewModification). Several replies in a row in one phase count as one visit, so a hand-off is a move from one phase to the next.
+
+Live: /charts/signal-flow · Manifest: /charts/signal-flow.json · Tags: process map, process mining, directly-follows graph, event log, flow, loops, retries, workflow, state machine, AI agents, multi-agent, multi-agent system, orchestrator, agent trace, agent trajectories, signal, impulse, thread, glow, neural, network, graph, nodes, edges, user journeys, animated, ambient
+
+---
+
 # State transitions
 
 > Use a state-transition diagram to show a transition matrix as arrows: how likely each state is to lead to each other state next.
@@ -2865,6 +3103,65 @@ Global Historical Climatology Network daily, station USW00024233 (Seattle–Taco
 Note: A day is Snowy if any snow fell; otherwise Dry (no measurable rain; a trace counts as dry), Showery (0.1–4.9 mm) or Rainy (5 mm or more). Six days with no precipitation record are skipped.
 
 Live: /charts/state-transitions · Manifest: /charts/state-transitions.json · Tags: Markov chain, transition matrix, states, weather, rain, probability, climate
+
+---
+
+# Task graph
+
+> Use a task graph to show which tasks wait for which, and the critical path: the one chain of tasks that decides when everything is done. Takes any dependency graph (a DAG): { tasks: [{ id, label?, group?, duration?, after?: [ids] }] }, or nodes plus edges. Fits an orchestrator agent's plan and its subagents, a build or CI pipeline, a project plan, or a recipe.
+
+- Data type: Movement between stages (`flow`)
+- Free (MIT): install with `npx chartreuse add task-graph`, or registry item `/r/task-graph.json` (until the npm package is out, only the registry item works)
+- Example: **Nine of the 15 tasks set the finish: the critical path took 57 of 100 minutes** (Sample data: an orchestrator agent's plan for a research report, minutes per task)
+- How to read it: Each dot is a task and each thread joins it to the tasks waiting for it; the coloured path is the critical path, where any delay delays the end, and hovering a task shows its time and role.
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
+
+## Use it when
+- you have tasks and the tasks each one waits for (a dependency graph or DAG), with or without durations
+- the story is what decides the finish time: the critical path and the slack everywhere else
+- an orchestrator plan, parallel subagents that fan out and merge, a CI pipeline, a build graph or a project plan
+- between 3 and about 40 tasks
+
+## Avoid it when
+- tasks have real start and end times and overlap matters more than order (use a Gantt chart or a trace waterfall)
+- the graph has loops (draw it as a network or a state diagram)
+- a strict tree with no merges (use a tree)
+- hundreds of tasks (use an adjacency matrix)
+
+## Data it needs
+One object (not a list of rows) with keys `sample`, `tasks`; its fields: `tasks[].id` required; `tasks[].label`, `tasks[].group`, `tasks[].duration`, `tasks[].after` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
+
+## Fields (data.json)
+- `tasks[].id` (id): the task's key, used in other tasks' after lists
+- `tasks[].label` (text): the task's name (optional: else its id)
+- `tasks[].group` (category): who or what runs it: an agent, a team, a machine (optional, shown under the name)
+- `tasks[].duration` (number, unit "minutes", format count): how long the task takes (optional: without durations the longest chain of steps is the critical path)
+- `tasks[].after` (id): the ids of the tasks this one waits for, as a list or comma-separated (optional: none for a starting task)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
+
+## Interactions, motion, sound
+- hover or tap a task for when it starts and ends, how much it can slip, and what it waits for; everything upstream and downstream stays lit
+- the button replays the schedule
+- Motion: The schedule replays in time: each task's dot fills while it runs, and when a task finishes a glowing orb runs down every thread leaving it, like an impulse along a nerve. Afterwards a quiet impulse keeps travelling the lit critical path every few seconds. Reduced motion shows the finished graph, still.
+- Sound: At most three soft taps as tasks finish and a chime when the last one does; the critical-path pulse after that is silent. A pop on hover; mute it from its card. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "task-graph",
+  "title": "Nine of the 15 tasks set the finish: the critical path took 57 of 100 minutes",
+  "subtitle": "Sample data: an orchestrator agent's plan for a research report, minutes per task",
+  "data": "/charts/task-graph.data.json"
+}
+```
+
+## Source
+Sample data: an orchestrator's research-report plan (pattern from 'How we built our multi-agent research system'), Chartreuse (sample written for this example), after Anthropic Engineering (CC0 1.0 (the sample); the article is linked, not copied), retrieved 2026-12-10: https://www.anthropic.com/engineering/multi-agent-research-system
+
+Note: Sample data, not a real run: no public dataset yet publishes agent plans with task durations. The shape (a lead agent plans, four search subagents run in parallel, results merge, a critic reviews) follows the pattern Anthropic describes. Swap in your own plan, pipeline or project.
+
+Live: /charts/task-graph · Manifest: /charts/task-graph.json · Tags: dependency graph, DAG, directed acyclic graph, critical path, task graph, workflow, pipeline, plan, project plan, orchestrator, orchestration, AI agents, multi-agent, multi-agent system, subagents, agent workflow, fan-out fan-in, CI pipeline, build graph, PERT, graph, nodes, edges, network, animated, glow
 
 ---
 
@@ -5982,6 +6279,64 @@ Note: Happiness and GDP per person are the latest year available (2025); life ex
 Inspired by: [The use of faces to represent points in k-dimensional space graphically](https://en.wikipedia.org/wiki/Chernoff_face), Herman Chernoff (1973) (linked, not copied).
 
 Live: /charts/chernoff-faces · Manifest: /charts/chernoff-faces.json · Tags: Chernoff faces, glyphs, multivariate, happiness, wellbeing, economics, health
+
+---
+
+# Cluster map
+
+> Use a cluster map to show points on a 2D map grouped into labelled clusters: what sits near what, how big each group is, and where groups overlap. Takes any { points: [{ x, y, cluster, label?, size? }] }: embeddings laid out with UMAP or t-SNE (topics of requests to an AI agent, documents, support tickets), customer segments, or two measures per item with a group.
+
+- Data type: Several measures per item (`relationships`)
+- Free (MIT): install with `npx chartreuse add cluster-map`, or registry item `/r/cluster-map.json` (until the npm package is out, only the registry item works)
+- Example: **Building web and mobile apps was the biggest cluster: one in four requests** (Sample data: 456 requests to an AI coding agent, embedded and grouped by topic)
+- How to read it: Each dot is one request, placed so that similar requests sit close together, threaded to its nearest neighbours; each tag names a topic cluster and its share, and every cluster links to the hub of all requests.
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 1:1
+
+## Use it when
+- you have points with two coordinates (an embedding, a projection, two measures) and a cluster or group for each
+- the story is which groups exist, how big they are and which sit near each other
+- topic clusters of prompts, conversations, documents or tickets; customer segments
+- between 30 and a few thousand points in up to six clusters
+
+## Avoid it when
+- the clusters nest several levels deep (use circle packing or a treemap)
+- the two axes are measures people read values from (use a scatter plot)
+- only the cluster sizes matter (use bars)
+
+## Data it needs
+One object (not a list of rows) with keys `sample`, `points`; its fields: `points[].x`, `points[].y`, `points[].cluster` required; `points[].label`, `points[].size` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
+
+## Fields (data.json)
+- `points[].x` (number, unit "units", format decimal): the point's position across (an embedding coordinate, or a measure)
+- `points[].y` (number, unit "units", format decimal): the point's position up
+- `points[].cluster` (category): the cluster or group the point belongs to; past six, the smallest share one ink
+- `points[].label` (text): what the point is, shown on hover (optional)
+- `points[].size` (number, unit "count", format count): the dot's size (optional)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
+
+## Interactions, motion, sound
+- hover or tap a dot for what it is
+- hover or tap a cluster for its size, share and examples; the rest fade
+- Motion: The points drift in from the middle and settle into their places, then the threads between neighbours light up and each cluster's link to the hub draws in, largest first, with its tag. Reduced motion shows the finished map.
+- Sound: One soft note as the biggest cluster links up and a chime at the end; a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "cluster-map",
+  "title": "Building web and mobile apps was the biggest cluster: one in four requests",
+  "subtitle": "Sample data: 456 requests to an AI coding agent, embedded and grouped by topic",
+  "data": "/charts/cluster-map.data.json"
+}
+```
+
+## Source
+Sample data: requests to an AI coding agent by topic (topics after Anthropic's Clio write-up), Chartreuse (sample written for this example), after Anthropic (CC0 1.0 (the sample); the write-up is linked, not copied), retrieved 2026-12-10: https://www.anthropic.com/research/clio
+
+Note: Sample data, not real requests: positions come from a seeded generator, not a real embedding. The topics and their rough order follow Anthropic's Clio write-up, where web and mobile app development was the largest category. Swap in your own embedding and cluster labels.
+
+Live: /charts/cluster-map · Manifest: /charts/cluster-map.json · Tags: clusters, cluster map, topic clusters, topic map, embeddings, UMAP, t-SNE, semantic map, segmentation, groups, scatter, hulls, AI agents, LLM, prompts, conversations, Clio, usage analysis, nearest neighbours, animated
 
 ---
 
@@ -9896,6 +10251,69 @@ Live: /charts/callout · Manifest: /charts/callout.json · Tags: annotation, arr
 
 ---
 
+# Context-window budget
+
+> Use a context-window budget to show what fills a model's context on each call or turn, part by part, against its limit, and where the context starts again. Takes any { limit?, parts?, turns: [{ turn, phase?, <part>: tokens, ... }], events?: [{ turn, kind }] }: an AI agent's calls split into system prompt, tools, history, tool results, code and reply, or any budget filled step by step (memory, disk, a cache).
+
+- Data type: Values over time (`time`)
+- Free (MIT): install with `npx chartreuse add context-budget`, or registry item `/r/context-budget.json` (until the npm package is out, only the registry item works)
+- Example: **Two in five of the run's 148,000 tokens were the app's code, sent again with every call** (Tokens per GPT-4 call while ChatDev's agents built a music player app, 24 August 2023)
+- How to read it: Each bar is one model call, split into the code it carried, its instructions, the chat so far and the reply, against GPT-4's 8,192-token window; a triangle marks a fresh chat.
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 16:9
+
+## Use it when
+- you have token counts (or any budget) per call or turn, split into parts
+- the story is what eats the budget: code, tool output, history, the system prompt
+- you want the limit, the peak and the resets (new chats, compactions, summaries) in one view
+- between 5 and about 300 calls
+
+## Avoid it when
+- only the total per call matters (use a line or bars)
+- the parts are not shares of one budget (use small multiples)
+- calls overlap in time and duration matters (use a trace waterfall)
+
+## Data it needs
+One object (not a list of rows) with keys `run`, `limit`, `parts`, `turns`, `events`; its fields: `turns[].Code`, `turns[].Instructions`, `turns[].Chat so far`, `turns[].Reply` required; `turns[].turn`, `turns[].phase`, `turns[].step`, `limit`, `events[].turn`, `events[].kind` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
+
+## Fields (data.json)
+- `turns[].turn` (id): the call or turn number
+- `turns[].phase` (category): the stage the call belongs to: shaded bands above the bars (optional)
+- `turns[].step` (text): a finer name for the call, shown on hover (optional)
+- `turns[].Code` (number, unit "tokens", format count): tokens of code carried in the prompt
+- `turns[].Instructions` (number, unit "tokens", format count): tokens of system prompt and instructions
+- `turns[].Chat so far` (number, unit "tokens", format count): tokens of earlier messages in the same chat
+- `turns[].Reply` (number, unit "tokens", format count): tokens the model wrote back
+- `limit` (number, unit "tokens", format count): the context window, in the same unit: a dashed line (optional)
+- `events[].turn` (id): the call where the context starts again (optional)
+- `events[].kind` (category): what happened: new chat, compaction, summary (optional)
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
+
+## Interactions, motion, sound
+- hover or tap a call for its total, its share of the limit and every part
+- the button replays the run
+- Motion: The calls fill in from left to right, each bar rising part by part, while the headline share counts up as the leading part arrives. Reduced motion shows the finished bars.
+- Sound: At most three soft taps at fresh chats and a chime at the end; a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "context-budget",
+  "title": "Two in five of the run's 148,000 tokens were the app's code, sent again with every call",
+  "subtitle": "Tokens per GPT-4 call while ChatDev's agents built a music player app, 24 August 2023",
+  "data": "/charts/context-budget.data.json"
+}
+```
+
+## Source
+ChatDev run log: a music player app (WareHouse), OpenBMB (Tsinghua University NLP group), ChatDev (Apache License 2.0), retrieved 2026-12-10: https://github.com/OpenBMB/ChatDev/tree/chatdev1.0/WareHouse/musicplayer_THUNLP_20230824113404
+
+Note: Prompt and reply totals per call are ChatDev's own logged counts. The split of each prompt into code and instructions is by character share of the chat's opening prompt (lines inside its code blocks are code), scaled to the logged count; 'Chat so far' is a later call's prompt minus the chat's first. The same run as the message network.
+
+Live: /charts/context-budget · Manifest: /charts/context-budget.json · Tags: context window, context engineering, tokens, token usage, token budget, LLM, prompt, prompt size, AI agents, multi-agent, multi-agent system, agent trace, compaction, memory, cost, stacked bars, budget, limit, animated
+
+---
+
 # Contour lines
 
 > Use contour lines (stacked ridgelines) to show the same yearly shape repeated many times, like a record sleeve, so both the cycle and its drift show at once.
@@ -10894,6 +11312,73 @@ Units are the example's: with your own data, set each number field's `unit` and 
 Individuals using the Internet (% of population), IT.NET.USER.ZS, World Bank, World Development Indicators (International Telecommunication Union) (CC BY 4.0), retrieved 2026-12-01: https://data.worldbank.org/indicator/IT.NET.USER.ZS
 
 Live: /charts/small-multiple-lines · Manifest: /charts/small-multiple-lines.json · Tags: small multiples, trellis, facets, technology, internet, comparison
+
+---
+
+# Trace waterfall
+
+> Use a trace waterfall to show how one run of an agent, request or build spent its time: every span on a time axis, indented under the span that started it, with failures marked. Takes a list of spans { id, parent, name, start, end } (OpenTelemetry's shape, agent and tokens optional).
+
+- Data type: Values over time (`time`)
+- Free (MIT): install with `npx chartreuse add span-waterfall`, or registry item `/r/span-waterfall.json` (until the npm package is out, only the registry item works)
+- Example: **Half of a 37-minute agent run went to a test loop that hit the same error five times** (ChatDev's AI agents building a music player app, 24 August 2023: the run, its stages, each two-agent chat and the model calls and test runs inside)
+- How to read it: Each bar is one span from its start to its end, indented under the span that started it; model calls are the solid pieces inside each chat, diamonds are test runs and crosses mark failures.
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
+
+## Use it when
+- you have a trace: spans with a start, an end and a parent (OpenTelemetry, Langfuse, LangSmith, Phoenix, a CI log)
+- where the time went in one run matters: the slow stage, the loop, the retries
+- spans nest, overlap or run in parallel
+- up to a few hundred spans (past about 40 rows the deepest level draws inside its parent's row)
+
+## Avoid it when
+- the items do not nest (use time ranges)
+- you are comparing many runs, not reading one (use a box plot of durations)
+- only the totals per agent or tool matter (use bars or a treemap)
+- spans have no times, only an order (use a message sequence)
+
+## Data it needs
+One object (not a list of rows) with keys `trace`, `spans`; its fields: `spans[].id`, `spans[].name`, `spans[].start` required; `spans[].parent`, `spans[].end`, `spans[].agent`, `spans[].kind`, `spans[].status`, `spans[].error`, `spans[].note`, `spans[].inputTokens`, `spans[].outputTokens`, `trace` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
+
+## Fields (data.json)
+- `spans[].id` (id): the span's id, which children name as their parent
+- `spans[].parent` (id): the id of the span that started this one; leave it out for the root
+- `spans[].name` (text): what the span did, in words (a stage, a chat, a model call, a tool)
+- `spans[].start` (date): when it started: an ISO date-time (read as UTC without a zone) or seconds from the start of the trace
+- `spans[].end` (date): when it ended, in the same form; leave it out for an instant
+- `spans[].agent` (category): the agent, service or person that ran it, shown on hover
+- `spans[].kind` (category): what kind of span it is (agent, llm, tool or any word), shown on hover; spans too short to draw as a bar become diamonds
+- `spans[].status` (category): error marks a failure (a red piece and a cross); anything else is fine
+- `spans[].error` (text): the error message, shown on hover
+- `spans[].note` (text): a note shown on hover
+- `spans[].inputTokens` (number, unit "tokens", format count): tokens sent to the model in a call
+- `spans[].outputTokens` (number, unit "tokens", format count): tokens the model wrote back
+- `trace` (text): the trace's name
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
+
+## Interactions, motion, sound
+- hover or tap a row for its length, when it started, its agent, tokens and failures
+- Play steps through the run's stages
+- Motion: A playhead sweeps the run from start to end once; each span grows behind it and every failure lands with a cross as the playhead passes. Reduced motion shows the finished trace.
+- Sound: A soft entrance, a low knock as each failure lands and a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "span-waterfall",
+  "title": "Half of a 37-minute agent run went to a test loop that hit the same error five times",
+  "subtitle": "ChatDev's AI agents building a music player app, 24 August 2023: the run, its stages, each two-agent chat and the model calls and test runs inside",
+  "data": "/charts/span-waterfall.data.json"
+}
+```
+
+## Source
+ChatDev run log: a music player app (WareHouse), OpenBMB (Tsinghua University NLP group), ChatDev (Apache License 2.0), retrieved 2026-12-10: https://github.com/OpenBMB/ChatDev/tree/chatdev1.0/WareHouse/musicplayer_THUNLP_20230824113404
+
+Note: One run of ChatDev 1.0 with GPT-3.5, as its authors published it; the same run the message network and message sequence charts draw. A model call runs from the previous event in its chat to the logged reply. Each test run ran the generated app and failed with "module 'os' has no attribute 'setsid'" (a Unix-only call on Windows). Two calls in the last chat timed out and were retried.
+
+Live: /charts/span-waterfall · Manifest: /charts/span-waterfall.json · Tags: trace, waterfall, spans, agent trace, AI agents, multi-agent, subagents, LLM, observability, OpenTelemetry, latency, timeline, profiling, animated
 
 ---
 

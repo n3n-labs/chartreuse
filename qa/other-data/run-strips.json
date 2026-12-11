@@ -1,0 +1,12 @@
+{
+  "runs": [
+    {"id": "Session A", "outcome": "Bought", "steps": ["Browse", "Search", "Browse", "Basket", "Pay"]},
+    {"id": "Session B", "outcome": "Bought", "steps": ["Search", "Browse", "Browse", "Basket", "Basket", "Pay"]},
+    {"id": "Session C", "outcome": "Left", "steps": ["Browse", "Browse", "Search", "Search", "Browse", "Help", "Browse"]},
+    {"id": "Session D", "outcome": "Left", "steps": ["Search", "Help", "Help", "Search", "Browse", "Basket", "Help", "Search", "Browse"]},
+    {"id": "Session E", "outcome": "Bought", "steps": ["Browse", "Basket", "Pay"]},
+    {"id": "Session F", "outcome": "Left", "steps": ["Browse", "Search", "Browse"]},
+    {"id": "Session G", "outcome": "Bought", "steps": ["Search", "Search", "Browse", "Help", "Basket", "Pay"]},
+    {"id": "Session H", "outcome": "Left", "steps": ["Help", "Search", "Help", "Browse", "Search", "Help", "Search", "Browse", "Browse", "Help", "Search"]}
+  ]
+}

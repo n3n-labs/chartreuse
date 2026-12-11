@@ -33,7 +33,8 @@
       "type": "number",
       "description": "share of world electricity generation, %; sets the territory's area",
       "unit": "%",
-      "format": "percent"
+      "format": "percent",
+      "sign": "non-negative"
     }
   ],
   "interactions": [

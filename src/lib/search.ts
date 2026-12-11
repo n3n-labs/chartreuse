@@ -8,6 +8,12 @@ import { profile, type Profile } from "./profile.ts";
 const STRONG: [RegExp, FamilyId, string, string[]][] = [
   [/\b(predicted|expected|planned|forecast|promised|said)\b.{0,60}\b(actual|happened|came|arrived|real|delivered)\b|\bbefore and after\b|\b(two|both) (years|values|points)\b/i, "compare", "each item has two values to compare", ["dumbbell", "slope-chart", "change-arrows"]],
   [/\bagainst (his|her|their|a|the|its)? ?[\w-]* ?(claim|target|goal|benchmark|promise|threshold|line)\b/i, "compare", "values sit against a reference line", ["bullet-chart", "deviation-dots", "highlight-bar"]],
+  // agent runs and the graphs and budgets they leave behind (any task graph, event log, token budget or embedding fits)
+  [/\b(critical path|dependency graph|dependencies|dag|depends on|waits? for|task graph|build graph|ci pipeline|workflow graph|pert)\b/i, "flow", "tasks wait for other tasks", ["task-graph", "gantt", "sankey"]],
+  [/\b(context window|context length|token budget|prompt size|compaction|tokens? (per|in|by) (call|turn|prompt|step))\b/i, "time", "a budget fills up call by call", ["context-budget", "stacked-area"]],
+  [/\b(process (map|mining)|event logs?|hand-?offs?|back and forth|review loops?|directly.follows|signal flow|impulses?)\b/i, "flow", "steps hand over to steps, with loops", ["signal-flow", "run-strips", "state-transitions"]],
+  [/\b(trajector\w*|agent runs?|many runs|sequences of steps|retries|retry loops?)\b/i, "flow", "you have many runs of steps", ["run-strips", "signal-flow"]],
+  [/\b(clusters?|embeddings?|umap|t-?sne|topic (map|clusters?)|segments?)\b/i, "relationships", "points group into clusters", ["cluster-map", "scatter"]],
   [/\b\d[\d,]*\b[^.]{0,40}\b(right|yes|won|passed|true)\b[^.]{0,60}\b\d[\d,]*\b[^.]{0,40}\b(wrong|no|lost|failed|false|late)\b|\bof (his|her|their|the|all)?\s?\d[\d,]* \w+,? \d/i, "parts", "the counts add up to one whole", ["stacked-100", "waffle", "unit-dots", "physics-drop"]],
   [/\b(19|20)\d\d\b.{0,30}\b(19|20)\d\d\b|\bfrom (19|20)\d\d\b/i, "time", "it runs across years", ["line-crosshair", "area", "log-line", "annotated-line"]],
   // styles, not data types: they point at the playful forms directly, whatever data type those belong to

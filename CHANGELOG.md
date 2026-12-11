@@ -12,7 +12,8 @@ The first public release.
 
 ### Added
 
-- 202 chart types with motion and sound, grouped by the data you have (values per item, shares of a total, values over time, relationships, spread, flow, hierarchy, maps, scale, text). Every chart is live on chartreuse.dev with real public data and its source.
+- 210 chart types with motion and sound, grouped by the data you have (values per item, shares of a total, values over time, relationships, spread, flow, hierarchy, maps, scale, text). Every chart is live on chartreuse.dev with real public data and its source; the task graph and cluster map use labelled sample data, since no public dataset publishes agent plans or request embeddings yet.
+- Charts for AI agents and multi-agent systems, defined by data type so they fit any data of that shape: task graph (dependency graph with the critical path lit), run strips (many runs of steps side by side), context-window budget (what fills the context call by call), cluster map (labelled clusters from an embedding) and signal flow (a process map as threads with glowing orbs).
 - `npx chartreuse add <id>`: copies a chart and a small core into your project as source; `list`, `render` to PNG, GIF or MP4 with a colour key for multi-series charts.
 - A shadcn registry item for every chart (`https://chartreuse.dev/r/<id>.json`).
 - An MCP server (`npx -y chartreuse mcp`) that suggests a chart for your data, reads its page and returns its code.

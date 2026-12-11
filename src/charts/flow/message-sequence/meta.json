@@ -23,7 +23,7 @@
   "hints": {},
   "interactions": ["hover or tap a message for who sent it, when and how long it was; the other messages between the same two agents stay lit", "Play steps through the stages"],
   "motion": "The run replays once: each message flies from its sender's lifeline to its receiver's in the order it was sent, and each loop's bracket appears when its last message lands. Reduced motion shows the finished diagram.",
-  "sound": "A soft entrance, a quiet tap as each message in a loop lands, placed left to right by its receiver, and a pop on hover. Quiet between steps; mute it from its card.",
+  "sound": "A soft entrance, at most three quiet taps as the loop's messages land, and a pop on hover; mute it from its card.",
   "annotations": [{"type": "underline", "words": "two loops", "in": "title"}],
   "tags": ["sequence diagram", "swimlanes", "lifelines", "messages", "hand-offs", "multi-agent", "AI agents", "agent trace", "orchestrator", "LLM", "protocol", "conversation", "animated", "replay"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-10", "ratios": [], "bestRatio": "9:16",
