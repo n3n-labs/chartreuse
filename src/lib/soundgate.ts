@@ -41,6 +41,7 @@ export function cardSound(base: Sound, viz: HTMLElement, meta: ChartMeta, reduce
     if (dead || isMuted(meta.id)) return false;
     if (role === "speak") return true; // reading aloud is not a sound effect
     if (role === "step") return false;
+    if (role === "done" && !meta.soundPicks?.done) return false; // no closing "done" (Neha, 11 Dec: "Done is not good"), unless it is the chart's own motion sound
     if (stepping) { // notes or a pluck per step are a step's sound too; a moment the step means plays, at most every 2.5 s
       if (!MOMENT.has(role) || performance.now() - lastMoment < 2500) return false; lastMoment = performance.now(); return true; }
     if (dragging && dense) return false;

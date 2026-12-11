@@ -24,7 +24,7 @@ export type Where = { x?: number; fill?: number; settle?: boolean; tock?: boolea
   // a sound that lasts as long as a motion (kit.motionSound): it starts `at` s from now and lasts `dur` s; `loud` (how fast
   // things move) and `bright` (how far the motion has got, or the value the pen is drawing) are 0..1 samples along it;
   // kind "pen" is a pen drawing a line (its pitch follows `bright`), else the set's sweep (paper where the chart picks it)
-  dur?: number; at?: number; loud?: number[]; bright?: number[]; kind?: "pen" | "sweep"; vol?: number }; // vol: 0..1, how loud (default 1)
+  dur?: number; at?: number; loud?: number[]; bright?: number[]; kind?: "pen" | "sweep" | "across" | "up" | "scatter"; vol?: number }; // vol: 0..1, how loud (default 1)
 /** a motion sound's times at a playback speed (chart time runs `speed` times faster than real time) */
 export const atSpeed = (args: unknown[], speed: number): unknown[] => { const k = 1 / (speed || 1);
   return args.map((a) => a && typeof a === "object" && !Array.isArray(a) && ((a as Where).dur || (a as Where).at) ? { ...(a as Where), dur: (a as Where).dur && (a as Where).dur! * k, at: (a as Where).at && (a as Where).at! * k } : a); };
@@ -198,6 +198,26 @@ const MOTION_VOICES: Record<MotionPick, (c: C, out: Out, t: number, r: R, w: Whe
     return D + 0.2; },
 };
 
+// ---- motion sounds by direction (Neha, 11 Dec: rolling is only for charts that draw left to right; rising and scattered
+// motion need their own, "even pluck is fine"; no done) -----------------------------------------------------------------
+const note = (i: number) => 2 ** ((PENTA[((i % 5) + 5) % 5] + 12 * Math.floor(i / 5)) / 12);
+// a soft pluck: a sine with a quick attack and a short ring, a faint octave on top (no wood, no thump)
+function pluck(c: C, out: Out, t: number, f: number, peak: number) {
+  sine(c, out, t, f, peak, 0.42, 0.006); sine(c, out, t, f * 2, peak * 0.18, 0.16, 0.004); sine(c, out, t, f * 3, peak * 0.05, 0.07, 0.003); }
+// where the plucks fall: n moments spread by how much is moving (more where it moves most)
+function spread(w: Where, n: number, r: R, jitter = 0.02) {
+  const D = w.dur ?? 0.6, lo = w.loud?.length ? w.loud : [1], cum: number[] = []; let s = 0; for (const x of lo) { s += 0.12 + x; cum.push(s); }
+  return Array.from({ length: n }, (_v, i) => { const u = ((i + 0.5) / n) * s, j = Math.max(0, cum.findIndex((v) => v >= u)); return Math.min(D, Math.max(0, (j / Math.max(1, lo.length - 1)) * D + (r() * 2 - 1) * jitter * D)); });
+}
+/** rising (bars and areas growing up): a few soft plucks climbing a pentatonic scale as the marks rise */
+function risePlucks(c: C, out: Out, t: number, r: R, w: Where, vol: number, k: number) {
+  const D = w.dur ?? 0.6, n = Math.max(3, Math.min(7, Math.round(2 + D * 2))), at = spread(w, n, r, 0);
+  at.forEach((a, i) => pluck(c, out, t + a, 392 * k * note(i), 0.03 * vol * (0.7 + 0.3 * (i / (n - 1))))); return D + 0.45; }
+/** scattered (dots, bubbles, particles popping in): a handful of loose plucks on random notes of the scale, at most 4 a second */
+function scatterPlucks(c: C, out: Out, t: number, r: R, w: Where, vol: number, k: number) {
+  const D = w.dur ?? 0.6, n = Math.max(3, Math.min(8, Math.round(D * 4))), at = spread(w, n, r, 0.06).sort((a, b) => a - b);
+  at.forEach((a, i) => pluck(c, out, t + a, 523 * k * note(Math.floor(r() * 8)), 0.024 * vol * (0.6 + 0.4 * r()) * (i === n - 1 ? 0.8 : 1))); return D + 0.45; }
+
 const MOMENTS: Record<string, (c: C, out: Out, t: number, r: R, peak: number) => number> = { "page-flip": pageFlip, "paper-roll": paperRoll };
 const MOMENT_LV: Record<string, number> = { "page-flip": 0.2, "paper-roll": 0.17 };
 // ---- glass and click (bold) -----------------------------------------------------------------------------------------
@@ -229,7 +249,7 @@ const QUIET = 0.8; // the quiet set, about 2 dB down
 // Bold: big moments -15, a mark -16, a step -17 (a click-only video must still reach -18 LUFS), a tap -25. Quiet: 5 dB under.
 // Measured at least 0.2 s into a render, several hits each (they vary): scratchpad voices3.mjs in the week2-sound2 notes.
 const TRIM: Record<SoundTheme, Partial<Record<Role | "settle", number>>> = {
-  bold: { appear: 4.4, highlight: -2.1, step: 1.8, land: -1.6, settle: -0.1, reveal: -2.1, done: -3.6, tap: 3.2, roll: 3.5, play: -0.5 },
+  bold: { appear: 4.4, highlight: -2.1, step: 1.8, land: -1.6, settle: -0.1, reveal: -2.1, done: -3.6, tap: 3.2, roll: 1.5, play: -0.5 },
   quiet: { appear: 4.4, highlight: -2.1, step: 1.8, land: -1.6, settle: -0.1, reveal: -2.1, done: -3.6, tap: 3.2, roll: 3.5, play: -0.5 }, // bold's voices, so bold's trims
 };
 
@@ -257,6 +277,9 @@ export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role,
     const pn = c.createStereoPanner ? c.createStereoPanner() : null, o2 = c.createGain(); o2.gain.value = theme === "quiet" ? QUIET : 1;
     if (pn && typeof wf.x === "number") { pn.pan.value = (Math.max(0, Math.min(1, wf.x)) * 2 - 1) * 0.75; o2.connect(pn).connect(dest); } else o2.connect(dest);
     if (wf.kind === "pen") return penFollow(c, o2, t, wf, 0.14 * (wf.vol ?? 1), theme === "quiet" ? 0.7 : 1);
+    const kq = theme === "quiet" ? 0.5 : 1;
+    if (wf.kind === "up") return risePlucks(c, o2, t, rngFor(t, role, args), wf, wf.vol ?? 1, kq);
+    if (wf.kind === "scatter") return scatterPlucks(c, o2, t, rngFor(t, role, args), wf, wf.vol ?? 1, kq);
     return MOTION_VOICES[motionPick](c, o2, t, rngFor(t, role, args), wf, (wf.vol ?? 1)); // one motion sound for every chart (Neha, 11 Dec)
   }
   if (pick && pick !== "auto") { const p = PICKS[pick]; if (!p) return voice(c, dest, t, theme, role, args);

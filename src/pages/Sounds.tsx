@@ -37,6 +37,12 @@ export function Sounds() {
           <td><span className="cr-sound-btns"><button type="button" className="cr-chip" onClick={() => previewMotion(m.id, "quiet")}>▶ Quiet</button><button type="button" className="cr-chip" onClick={() => previewMotion(m.id, "bold")}>▶ Bold</button>
             <button type="button" className="cr-chip" aria-pressed={mp === m.id} onClick={() => { chooseMotionSound(m.id); setMp(m.id); }}>{mp === m.id ? "In use" : "Use"}</button></span></td></tr>)}
       </tbody></table>
+      <h2 className="sec">Motion sound by direction</h2>
+      <p>The sound above plays for charts that draw left to right. Charts that rise and charts whose marks pop in have their own.</p>
+      <table className="cr-sound-table"><tbody>
+        {([["up", "Rising plucks", "bars, areas and streams growing upwards: soft plucks climbing a five-note scale"], ["scatter", "Scattered plucks", "dots, bubbles and particles popping in: a handful of loose plucks, at most 4 a second"]] as const).map(([id, label, from]) =>
+          <tr key={id}><td><b>{label}</b></td><td>{from}</td><td><span className="cr-sound-btns"><button type="button" className="cr-chip" onClick={() => previewMotion(id, "quiet")}>▶ Quiet</button><button type="button" className="cr-chip" onClick={() => previewMotion(id, "bold")}>▶ Bold</button></span></td></tr>)}
+      </tbody></table>
       <h2 className="sec">Every other sound</h2>
       <p>Every sound a chart can make, in the two sets: Bold (glass and click) and Quiet (the default: the same sounds, an octave lower and gentler). Charts that unroll play the paper roll in both. Press to hear one; it plays even with sound off. Buttons on the site make no sound.</p>
       <table className="cr-sound-table"><thead><tr><th>Sound</th><th>When</th><th>Hear it</th><th>Charts</th></tr></thead><tbody>

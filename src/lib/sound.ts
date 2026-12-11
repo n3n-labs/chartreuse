@@ -52,10 +52,10 @@ export function previewPick(pick: string, role: Role, theme: SoundTheme) {
   const c = ac(); if (!c || !out) return; c.resume?.(); voice(c, out, c.currentTime + 0.01, theme, role, role === "land" ? [0.7, { x: 0.5 }] : [], pick);
 }
 /** hear a motion sound candidate over a sample 1.6 s motion (slow, fast, slow) */
-export function previewMotion(p: MotionPick, theme: SoundTheme = "quiet") {
-  const c = ac(); if (!c || !out) return; c.resume?.(); const was = getMotionPick(); setMotionPick(p);
+export function previewMotion(p: MotionPick | "up" | "scatter", theme: SoundTheme = "quiet") {
+  const c = ac(); if (!c || !out) return; c.resume?.(); const was = getMotionPick(); const kind = p === "up" || p === "scatter" ? p : undefined; if (!kind) setMotionPick(p);
   const N = 48, loud = Array.from({ length: N }, (_, i) => Math.sin((Math.PI * i) / (N - 1))), bright = loud.map((_, i) => i / (N - 1));
-  voice(c, out, c.currentTime + 0.02, theme, "appear", [{ dur: 1.6, loud, bright }]); setMotionPick(was);
+  voice(c, out, c.currentTime + 0.02, theme, "appear", [{ dur: 1.6, loud, bright, kind }]); setMotionPick(was);
 }
 export function previewSound(role: Role, theme: SoundTheme, ...args: unknown[]) {
   const c = ac(); if (!c || !out) return; c.resume?.(); voice(c, out, c.currentTime + 0.01, theme, role, args);

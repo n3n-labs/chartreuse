@@ -37,7 +37,34 @@ export type FrameHooks = { setDetail: (d: Detail) => void; setPlay: (p: { steps:
 
 // the entry's d3 transitions, read straight after the chart's onEnter ran: when the motion starts and ends, and how far it has
 // got at each moment (the mean of every scheduled transition's ease). Null when nothing moves through d3.
-type Sched = { delay: number; duration: number; ease: (t: number) => number; state: number };
+type Sched = { delay: number; duration: number; ease: (t: number) => number; state: number; tween?: { name: string }[] };
+/** How the entry moves, from what its transitions change: "across" (widths, x, a clip opening, a line drawn), "up" (heights,
+ *  y, area paths rising) or "scatter" (radius, opacity, transforms: marks popping in). Each kind has its own motion sound. */
+/** The same from the chart's own words for its motion (meta.motion), which knows better than its transitions. */
+export function motionKindOf(text: string | undefined, strong = true): "across" | "up" | "scatter" | null {
+  const t = (text ?? "").toLowerCase();
+  if (strong) { // only the plain words: things rising, or a line drawn left to right
+    if (/\brises?\b|\brising\b|from the (baseline|floor|bottom)|grows? up|\bswell/.test(t)) return "up";
+    if (/draws? (itself |themselves )?on\b|left to right|west to east|from \d{4}|\bsweeps?\b|unroll|\bwipes?\b/.test(t)) return "across";
+    return null; }
+  if (/\bpops?\b|bubbles?|scatter|burst|springs?|one by one|appear|float|gather/.test(t)) return "scatter";
+  if (/climb|fills? up|stack|pours?|drops?|falls?|tower|upward/.test(t)) return "up";
+  return null;
+}
+export function motionKind(root: Element): "across" | "up" | "scatter" | null {
+  const all = root.getElementsByTagName("*"), v = { across: 0, up: 0, scatter: 0 };
+  for (let i = 0; i < all.length && i < 6000; i++) { const el = all[i], tr = (el as unknown as { __transition?: Record<string, Sched> }).__transition; if (!tr) continue;
+    const tag = el.tagName.toLowerCase(); if (tag === "text" || tag === "tspan") continue; // labels fading in say nothing about the marks
+    const clip = !!el.closest("clipPath"), w = tag === "g" ? 0.5 : 1;
+    for (const k in tr) for (const tw of tr[k].tween ?? []) { const n = tw.name.replace(/^(attr|style)\./, "");
+      if (clip && /^(width|x)$/.test(n)) v.across += 50; else if (clip && /^(height|y)$/.test(n)) v.up += 50;
+      else if (/^(stroke-dashoffset|stroke-dasharray)$/.test(n)) v.across += 5 * w; // a line being drawn
+      else if (/^(width|x|x1|x2)$/.test(n)) v.across += w;
+      else if (/^(height|y|y1|y2|d)$/.test(n)) v.up += w;
+      else if (/^(r|transform|cx|cy)$/.test(n)) v.scatter += w;
+      else if (/^(opacity|fill-opacity)$/.test(n)) v.scatter += 0.25 * w; } } // fades come with every kind of entry
+  const best = (Object.keys(v) as (keyof typeof v)[]).sort((a, b) => v[b] - v[a])[0]; return v[best] ? best : null;
+}
 /** the chart families whose entry sound follows their motion so far (rolled out in batches, each one heard first) */
 export const FOLLOW_FAMILIES = new Set<string>(["compare", "parts", "hierarchy", "flow", "time"]);
 export function entryMotion(root: Element): { at: number; ms: number; pos: (p: number) => number } | null {
@@ -63,7 +90,7 @@ export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta,
   const held = (k: "appear" | "whoosh", a: unknown[]) => { if (hold && !a.length) { hold.calls.push(a); return; } if (!a.length && performance.now() < quietTill) return; if (hold && a.length) hold.own = true; (F.sound as any)[k](...a); };
   const follow = (h: { calls: unknown[][]; own: boolean } | null) => {
     if (!h || h.own || !FOLLOW_FAMILIES.has(meta.family)) { h?.calls.forEach((a) => F.sound.appear(...(a as []))); return; } const m = entryMotion(el);
-    if (m && m.ms >= 250) { motionSound(ctx, { ms: m.ms, at: m.at, pos: m.pos }); quietTill = performance.now() + m.at + m.ms + 150; return; }
+    if (m && m.ms >= 250) { const kind = meta.motionDir ?? motionKindOf(meta.motion) ?? motionKind(el) ?? motionKindOf(meta.motion, false) ?? "across"; el.dataset.crMotion = kind; motionSound(ctx, { ms: m.ms, at: m.at, pos: m.pos, kind }); quietTill = performance.now() + m.at + m.ms + 150; return; }
     h.calls.forEach((a) => F.sound.appear(...(a as []))); };
   // feel (src/lib/feel.ts): springs, reactive marks, the finishing beat; Calm under reduced motion
   // this chart's sound (src/lib/soundgate.ts): quiet while it draws itself, in a step, or while dragged on a dense chart; its own mute

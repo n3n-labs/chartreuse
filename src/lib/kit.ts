@@ -1,5 +1,5 @@
 import * as d3 from "d3";
-import type { Ctx } from "./types";
+import type { Ctx, MotionKind } from "./types";
 import { fieldFmt, niceDomain, fieldOf, type NumFmt, type NumberFormat } from "./fmt";
 import { react } from "./feel";
 import { recordMarks } from "./addons";
@@ -21,7 +21,7 @@ export function bind<E extends d3.BaseType, D>(ctx: Ctx, sel: d3.Selection<E, D,
  *  `at` a delay before it starts, `pos(p)` how far the motion has got at time p (0..1 of ms; usually the transition's ease),
  *  `value(p)` what the pen is drawing (0..1, for kind "pen"). Its loudness follows how fast things move (the change in pos),
  *  its brightness follows pos (or value): one voice from the first movement to the last, at the chart's playback speed. */
-export function motionSound(ctx: Ctx, o: { ms: number; at?: number; pos?: (p: number) => number; value?: (p: number) => number; kind?: "pen" | "sweep"; x?: number; vol?: number }) {
+export function motionSound(ctx: Ctx, o: { ms: number; at?: number; pos?: (p: number) => number; value?: (p: number) => number; kind?: MotionKind; x?: number; vol?: number }) {
   if (!o.ms || ctx.reduced) return;
   const N = 48, pos = o.pos ?? ((p: number) => p), P = d3.range(N + 1).map((i) => pos(i / N));
   const v = d3.range(N).map((i) => Math.abs(P[i + 1] - P[i])), vmax = d3.max(v) || 1;

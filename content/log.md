@@ -218,3 +218,7 @@ Angles: "I wanted charts like Anthropic's for my posts. So I built 200 of them."
 ## 2026-12-11 · No dark borders between filled shapes
 
 Filled marks (areas, bands, dots, slices) were outlined in the page colour since the first build (30 Nov), which reads as a black line in dark mode. They now use their own colour a shade darker (`edge` in src/lib/kit.ts) in 105 charts. Text halos and plain lines keep the page colour.
+
+## 2026-12-11 · Motion sound by direction, and no "done"
+
+Rolling plays only for charts that draw left to right. Charts that grow upwards get a few soft plucks climbing a five-note scale; charts whose marks pop in get a handful of loose plucks (at most 4 a second). Each chart is sorted from its own motion words and its transitions (`motionDir` in meta.json overrides). The closing "done" sound is gone everywhere, except where it is the chart's own motion sound.
