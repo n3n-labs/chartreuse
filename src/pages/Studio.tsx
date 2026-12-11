@@ -19,6 +19,7 @@ import { Select as Pick, type SelectOption } from "../components/Select";
 import { addonsOf, markFor, markLabels, type Addon } from "../lib/addons";
 import "./studio.css";
 import { ThemeStudio } from "../components/ThemeStudio";
+import { PRELAUNCH } from "../lib/launch";
 import type { EmbedState } from "./Embed";
 
 const { sound } = soundLib;
@@ -193,7 +194,6 @@ export function Studio() {
               <span className="st-tag">{fam}</span>
               {meta.mobile && <span className="st-tag" title={meta.mobileNote}>{MOB[meta.mobile]}</span>}
               {!!interactive?.length && <span className="st-tag" title={`Interactive: ${interactive.join(", ")}`}>Interactive</span>}
-              <span className="st-tag">Free</span>
             </span>
           </div>
           <div className="st-screens" role="radiogroup" aria-label="Preview on">
@@ -333,6 +333,7 @@ export function Studio() {
               {format !== "png" && <div className="st-row"><span className="st-lab">Faster</span><FasterControl look={look} seconds={seconds} edit={edit} /></div>}
               {sizeWarn && <p className="st-warn" role="status">{sizeWarn}</p>}
               <p className="st-note">In your project, save the look as <code>look.json</code>{own ? <> and your rows as <code>{Array.isArray(mine) ? "rows.csv" : "rows.json"}</code></> : null}, then run:</p>
+              {PRELAUNCH && <p className="st-note">The <code>chartreuse</code> command is on npm at launch. Until then, keep the look: download look.json, or use the PNG button on any chart.</p>}
               <pre className="st-cmd" tabIndex={0} aria-label="Render command">{cmd}</pre>
               <div className="st-actions">
                 <button type="button" className="cr-chip st-main" onClick={() => copy(cmd, "Command")}>Copy command</button>

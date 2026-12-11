@@ -3,6 +3,11 @@ title: Made-up example data
 description: When and how to generate illustrative data for a chart, and the label it must always carry.
 ---
 
+:::caution[Not on npm yet]
+<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
+The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse …` and `npx chartreuse render` don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
+:::
+
 Use real data whenever you can. When someone has none, there are three options, in this order:
 
 1. **Ask for it.** Even a few rows are better than invented ones.

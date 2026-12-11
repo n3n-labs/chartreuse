@@ -109,13 +109,13 @@ function patchD3() {
   T.ease = function (this: any, f?: unknown) { if (arguments.length && SPRINGY.has(f)) { const L = live(this); if (L) f = L.ease; } return arguments.length ? ease0.call(this, f) : ease0.call(this); };
   T.delay = function (this: any, v?: unknown) { if (!arguments.length) return delay0.call(this); const st = this._crSt;
     return delay0.call(this, st && typeof v !== "function" ? (_d: unknown, i: number) => +(v as number) + i * st : v); };
-  T.attr = function (this: any, name: string, value?: unknown) {
+  T.attr = function (this: any, name: string, _value?: unknown) {
     const r = attr0.apply(this, arguments as any); if (arguments.length < 2) return r; const L = live(this); if (!L) return r;
     if (name === "stroke-dashoffset") wrap(this, attrTween0, attrTween0, name, "clamp");
     else if (NONNEG.test(name)) wrap(this, attrTween0, attrTween0, name, "nonneg");
     return r;
   };
-  T.style = function (this: any, name: string, value?: unknown) {
+  T.style = function (this: any, name: string, _value?: unknown) {
     const r = style0.apply(this, arguments as any); if (arguments.length < 2) return r; const L = live(this);
     if (L && name === "stroke-dashoffset") wrap(this, styleTween0, styleTween0, name, "clamp");
     return r;

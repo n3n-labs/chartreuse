@@ -201,7 +201,7 @@ function HowTo({ onTry }: { onTry: () => void }) {
           <InstallTabs where="how-to" /></li>
         <li><b>Describe your data</b><p>Say what you have in your own words, or tap an example. You get the charts that fit it, each drawn with real public data.</p><button type="button" className="cr-chip" onClick={onTry}>Try the search ↑</button></li>
         <li><b>Make it yours</b><p>Open the chart in the Studio: paste your rows, then change the look, the type, the speed and the sound.</p><Link className="cr-chip" to="/studio">Open the Studio</Link></li>
-        <li><b>Export the GIF</b><p>Download a GIF, MP4 or PNG from the Studio, or render one from the command line.</p><div className="hm-code"><pre><code>npx chartreuse render bar-race --format gif</code></pre><Copy text="npx chartreuse render bar-race --format gif" /></div><Link className="cr-chip" to="/studio/bar-race?format=gif">Export a GIF</Link></li>
+        <li><b>Render the GIF</b><p>Render a GIF, MP4 or PNG on your machine with one command{PRELAUNCH ? " (on npm at launch)" : ""}. The Studio gives you the command and your look. A PNG downloads from any chart.</p><div className="hm-code"><pre><code>npx chartreuse render bar-race --format gif</code></pre><Copy text="npx chartreuse render bar-race --format gif" /></div><Link className="cr-chip" to="/studio/bar-race?format=gif">Get the command</Link></li>
       </ol>
       <div className="hm-cta"><StarLink />{GH_LIVE && <><a className="cr-chip" href={ISSUE_CHART} rel="noopener">Request a chart</a><a className="cr-chip" href={ISSUE_BUG} rel="noopener">Report an issue</a></>}<a className="cr-chip" href="/docs/">Read the docs</a></div>
     </section>
@@ -247,7 +247,7 @@ const FAQ = [
   ["Is it free?", "Yes. Every chart is open source under MIT: no paid tier and no account."],
   ["Which frameworks does it work with?", "Charts are plain TypeScript and D3 mounted into a DOM element, so they work in React, Vue, Svelte or a static page."],
   ["Will my page start making noise?", "No. Motion plays once when a chart scrolls into view, and sound stays off until the viewer turns it on."],
-  ["Can I export a video or a GIF?", "Yes. Export a PNG, GIF or MP4 from the Studio, or run npx chartreuse render <chart> --format gif."],
+  ["Can I export a video or a GIF?", `Yes. Run npx chartreuse render <chart> --format gif (or mp4, png) on your machine${PRELAUNCH ? " once the package is on npm at launch" : ""}. The Studio gives you that command with your look, and a PNG downloads from any chart in the browser.`],
   ["Where does the example data come from?", "Real public sources such as Our World in Data, USGS and the World Bank. Each chart names its source and when it was fetched."],
   ["How does an agent use it?", "Through the MCP server (it suggests charts for your data and returns their code), the agent skill, the CLI, or llms.txt for agents that only read the web."],
 ];

@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.n3n-labs/chartreuse",
   "title": "Chartreuse",
-  "description": "Pick the right chart for your data from 202 animated chart types, and get its source.",
+  "description": "Pick the right chart for your data from 214 animated chart types, and get its source.",
   "repository": {
     "url": "https://github.com/n3n-labs/chartreuse",
     "source": "github"

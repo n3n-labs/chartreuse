@@ -18,8 +18,12 @@ test("the public .mcp.json runs the published package, not the dev server", asyn
 
 test("listing files state the real chart count", () => {
   const n = tracked.filter((f) => /^src\/charts\/[^/]+\/[^/]+\/meta\.json$/.test(f)).length;
-  const wrong = ["package.json", "context7.json", ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "server.json", "skill/chartreuse/SKILL.md", "README.md"]
-    .filter((f) => tracked.includes(f)).flatMap((f) => [...readFileSync(join(ROOT, f), "utf8").matchAll(/(\d+) chart types/g)].filter((m) => +m[1] !== n).map((m) => `${f}: "${m[0]}"`));
+  // Listing files plus every docs page: "214 chart types", "202 animated chart types", "the 202 charts", "all 202", "out of 202".
+  const files = ["package.json", "context7.json", ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "server.json", "skill/chartreuse/SKILL.md", "README.md", "public/llms.txt", "site-docs/astro.config.mjs"]
+    .concat(tracked.filter((f) => /^site-docs\/src\/.*\.mdx?$/.test(f)));
+  const COUNT = /\b(\d{3}) (?:\w+ )?(?:chart types|charts)\b|\b(?:all|out of) (\d{3})\b/gi;
+  const wrong = files.filter((f) => tracked.includes(f))
+    .flatMap((f) => [...readFileSync(join(ROOT, f), "utf8").matchAll(COUNT)].filter((m) => +(m[1] ?? m[2]) !== n).map((m) => `${f}: "${m[0]}"`));
   assert.deepEqual(wrong, [], `there are ${n} charts`);
 });
 

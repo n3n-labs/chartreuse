@@ -13,7 +13,15 @@ export const NAV_GH_ICON = true, NAV_STAR = true;
 
 
 // A prompt any coding agent can follow to install Chartreuse and draw three charts, from the project's own data when it has some.
-export const AGENT_PROMPT = [
+// Before launch the npm, MCP and skill routes 404, so the prompt sends agents straight to the route that works today.
+export const AGENT_PROMPT = PRELAUNCH ? [
+  "Install Chartreuse (an MIT chart library with motion and sound) in this project and show me 3 charts.",
+  "Its npm package, MCP server and skill are not live yet, so use the registry route.",
+  "1. Read https://chartreuse.dev/llms.txt: it lists every chart by the data it fits.",
+  "2. If this project has data (CSV, JSON, a database table), pick the 3 charts that fit it best. Otherwise use bar-race, sankey and world-choropleth with their sample data.",
+  `3. Install each with the registry script at https://chartreuse.dev${TODAY_INSTALL}, then run npm i d3 && npm i -D @types/d3.`,
+  "4. Mount them on one page with motion on and a sound toggle, start the dev server, and give me the URL.",
+].join("\n") : [
   "Install Chartreuse (an MIT chart library with motion and sound) in this project and show me 3 charts.",
   "0. First read https://chartreuse.dev/llms.txt and https://chartreuse.dev/docs/agents/: they list every chart and the install route that works today.",
   `1. Add the MCP server: {"mcpServers":{"chartreuse":{"command":"npx","args":["-y","chartreuse","mcp"]}}} or run npx skills add n3n-labs/chartreuse.${PRELAUNCH ? " If the npm package isn't published yet, install charts from the registry as llms.txt describes." : ""}`,

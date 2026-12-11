@@ -131,7 +131,6 @@ function grains(c: C, out: Out, t: number, r: R, amount: number, peak: number, h
   for (let i = 0; i < n; i++) noise(c, out, t + r() * 0.2, { dur: 0.003 + r() * 0.005, peak: peak * (0.3 + 0.7 * r()), type: "bandpass", f0: ((hi ? 3500 : 1300) + r() * (hi ? 4000 : 3200)) * k, q: 1.5 + r() * 1.5, attack: 0.0015, offset: r() * 0.9 });
   if (!hi) noise(c, out, t, { dur: 0.16, peak: peak * 0.35 * amount, type: "lowpass", f0: 380, q: 0.7, attack: 0.06, offset: r() * 0.7 });
 }
-function oSwish(c: C, out: Out, t: number, peak: number) { noise(c, out, t, { dur: 0.28, peak, type: "bandpass", f0: 600, f1: 2400, q: 1, attack: 0.02 }); }
 // single moments with their own character (picks below; a chart names them in meta.soundPicks):
 // a book's pages riffled under a thumb: a short run of paper flicks, quickening and brightening
 function pageFlip(c: C, out: Out, t: number, r: R, peak: number) {
@@ -236,8 +235,8 @@ const CHORD_VOICES: Record<ChordPick, (c: C, out: Out, t: number, r: R, w: Where
   a: (c, out, t, r, w, vol, k) => { const D = w.dur ?? 0.6, n = Math.max(4, Math.min(9, Math.round(3 + D * 2.5))), at = spread(w, n, r, 0.015);
     at.forEach((a, i) => pluck(c, out, t + a, 440 * k * note(i + (r() < 0.25 ? 1 : 0)), 0.026 * vol * (0.75 + 0.25 * r()))); return D + 0.45; },
   b: (c, out, t, r, w, vol, k) => { const D = w.dur ?? 0.6, n = Math.max(3, Math.min(6, Math.round(2 + D * 1.6))), at = spread(w, n, r, 0.03);
-    at.forEach((a, i) => { const j = Math.floor(r() * 5); pluck(c, out, t + a, 330 * k * note(j), 0.022 * vol); pluck(c, out, t + a + 0.012, 330 * k * note(j + 2), 0.016 * vol); }); return D + 0.45; },
-  c: (c, out, t, r, w, vol, k) => { const D = w.dur ?? 0.6;
+    at.forEach((a) => { const j = Math.floor(r() * 5); pluck(c, out, t + a, 330 * k * note(j), 0.022 * vol); pluck(c, out, t + a + 0.012, 330 * k * note(j + 2), 0.016 * vol); }); return D + 0.45; },
+  c: (c, out, t, _r, w, vol, k) => { const D = w.dur ?? 0.6;
     [0, 0.5, 1].forEach((p, i) => { for (let j = 0; j < 3; j++) pluck(c, out, t + p * Math.max(0, D - 0.05) + j * 0.028, 330 * k * note(i + j * 2), 0.02 * vol * (j === 0 ? 1 : 0.75)); }); return D + 0.5; },
 };
 
@@ -340,7 +339,7 @@ export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role,
 }
 // a series as notes: each value snapped to a pentatonic step over two octaves, 140 ms apart
 export const PLAY_GAP = 0.14;
-function notes(c: C, out: Out, t: number, values: number[], hit: (t: number, f: number) => void, base: number) {
+function notes(_c: C, _out: Out, t: number, values: number[], hit: (t: number, f: number) => void, base: number) {
   const v = values.filter((x) => Number.isFinite(x)); if (!v.length) return 0;
   const lo = Math.min(...v), hi = Math.max(...v);
   v.forEach((x, i) => hit(t + i * PLAY_GAP, penta(base, Math.round(((x - lo) / (hi - lo || 1)) * 9))));

@@ -61,8 +61,6 @@ const render: ChartRender = (ctx) => {
       info: (b) => ({ label: NAMES[b], value: `${d.filter((r) => bin(r.v) === b).length} countries`, note: d.filter((r) => bin(r.v) === b).sort((a, z) => z.v - a.v).slice(0, 3).map((r) => r.name).join(", ") }) });
     row.on("pointerenter.f", (_e, b) => light(b)).on("pointerleave.f", () => light(null)); }
   if (!narrow) g.append("text").attr("x", kx - 8).attr("y", H + 31).attr("text-anchor", "end").style("font-size", "10px").text("countries");
-  // Play walks down from the greenest band
-  const order = d3.range(K).reverse();
   ctx.onEnter(() => {
     // ink soaks in, greenest grids first
     c.style("fill", "var(--hl)").transition().delay((f: any) => ((B.hi - by.get(f.id)!.v) / (B.hi - B.lo || 1)) * dur(ctx, 1400)).duration(dur(ctx, 500)).style("fill", (f: any) => fill(bin(by.get(f.id)!.v)));
