@@ -1,0 +1,127 @@
+{
+  "id": "activity-lanes",
+  "name": "Activity lanes",
+  "family": "time",
+  "tier": "free",
+  "summary": "Use activity lanes to show how parallel some work really was: one lane per worker (an agent, a thread, a machine, a person) over time, with what it was doing on its lane, and a curve on top of how many were busy at once. Takes a span list { spans: [{ agent, kind, start, end, name?, status? }] }, the shape a trace waterfall reads, with an optional agents tree for the lane order.",
+  "title": "Five subagents ran side by side for 40 seconds, and their shell commands took a third of a second of it",
+  "subtitle": "A real run: one Claude Code lead agent and five parallel research subagents on the chartreuse repo, 10 December 2026, seconds from the spawn",
+  "howToRead": "Each lane is one agent: bars are its own model time, dots are the shell commands it ran and the dashed thread is the lead waiting; the curve on top counts how many were busy at each moment.",
+  "useWhen": [
+    "you have spans with a start, an end and who ran them (a trace, a job log, a CI run, a timesheet)",
+    "the question is how parallel the work was: how many ran at once, who waited, who straggled",
+    "parallel subagents, an agent swarm, worker threads or build machines",
+    "2 to about 25 lanes (past that the last lanes fold into one, and the curve still counts them all)"
+  ],
+  "avoidWhen": [
+    "spans nest and the call tree matters (use a trace waterfall)",
+    "one worker only (use a trace waterfall or a Gantt chart)",
+    "only the totals per worker matter (use bars)",
+    "hundreds of workers (use a heatmap of states)"
+  ],
+  "fields": [
+    {
+      "name": "spans[].agent",
+      "type": "category",
+      "description": "the lane: the agent, worker, thread or person that ran the span"
+    },
+    {
+      "name": "spans[].kind",
+      "type": "category",
+      "description": "what it was doing (thinking, tool, waiting or any word); waiting and idle draw as a dashed thread and do not count as busy",
+      "optional": true
+    },
+    {
+      "name": "spans[].start",
+      "type": "number",
+      "description": "when it started, in seconds from the start of the run (ISO date-times also work)",
+      "unit": "seconds",
+      "format": "decimal",
+      "sign": "non-negative"
+    },
+    {
+      "name": "spans[].end",
+      "type": "number",
+      "description": "when it ended, in the same form; leave it out for an instant",
+      "unit": "seconds",
+      "format": "decimal",
+      "sign": "non-negative",
+      "optional": true
+    },
+    {
+      "name": "spans[].name",
+      "type": "text",
+      "description": "what exactly it did (a tool name, a task), shown on hover",
+      "optional": true
+    },
+    {
+      "name": "spans[].status",
+      "type": "category",
+      "description": "ok, or error / failed / timeout to mark it with a cross",
+      "optional": true
+    }
+  ],
+  "hints": {
+    "noun": "agents",
+    "kinds": [
+      "thinking",
+      "shell"
+    ],
+    "idle": [
+      "waiting"
+    ]
+  },
+  "interactions": [
+    "hover or tap a bar or a dot for what ran, for how long and when",
+    "hover a lane's name for its busy time",
+    "hover the curve for how many were busy then",
+    "the button replays the run"
+  ],
+  "motion": "A glowing playhead sweeps the run once from left to right, riding the busy curve and drawing the lanes as it passes, with a soft tap for each short span; at rest everything is flat. Reduced motion shows the finished run, still.",
+  "sound": "A soft tap as the playhead passes each short span and a chime at the end; a pop on hover. Quiet between replays; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "a third of a second",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "activity lanes",
+    "swimlane",
+    "swimlanes",
+    "concurrency",
+    "parallelism",
+    "parallel agents",
+    "agent swarm",
+    "swarm",
+    "subagents",
+    "AI agents",
+    "multi-agent",
+    "multi-agent system",
+    "orchestrator",
+    "agent trace",
+    "trace",
+    "timeline",
+    "Gantt",
+    "workers",
+    "threads",
+    "utilisation"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px, with each lane's name above it",
+  "mobileChecked": "2026-12-10",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "16:9",
+  "source": {
+    "title": "A recorded Claude Code subagent run on the Chartreuse repo (the chart's fetch.mjs holds the 27 logged commands)",
+    "publisher": "Chartreuse",
+    "url": "https://chartreuse.dev/charts/activity-lanes",
+    "license": "MIT",
+    "retrieved": "2026-12-10"
+  },
+  "note": "Recorded by the agent that built this chart: it spawned five research subagents at once and logged the start and end of every shell command they ran. Model time between commands counts as thinking; what each subagent did after its last command (writing its report) was not logged, so its lane ends there. The 27 commands took 0.33 seconds in all, 0.2% of the 167 agent-seconds."
+}

@@ -2630,7 +2630,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a tick on the strip for one message
 - the button replays the run
 - Motion: The run replays once: each message flies from sender to receiver as a glowing orb with a fading trail, in its stage's colour, along thin threads that thicken as messages arrive, the receiver pulses and the strip fills in behind a playhead. Play steps through the stages. Reduced motion shows the finished network.
-- Sound: Silent while it replays on its own; a pop only when you hover or tap a node or a message; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Silent while it replays; a pop only when you hover or tap a node or a curve; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2692,7 +2692,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a message for who sent it, when and how long it was; the other messages between the same two agents stay lit
 - Play steps through the stages
 - Motion: The run replays once: each message flies from its sender's lifeline to its receiver's in the order it was sent, and each loop's bracket appears when its last message lands. Reduced motion shows the finished diagram.
-- Sound: A soft entrance, at most three quiet taps as the loop's messages land, and a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft entrance and a soft close, then quiet while the messages play; a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -3339,6 +3339,68 @@ Nobel Prize API v2.1, nobelPrizes endpoint, Nobel Prize Outreach (CC0 1.0 (data)
 Note: Counts are awards, so people who won twice (such as Marie Curie) count twice; the Peace Prize includes organisations. Years with no award add nothing.
 
 Live: /charts/collapsible-tree · Manifest: /charts/collapsible-tree.json · Tags: collapsible tree, expandable, drill down, hierarchy, nobel prize, science, history
+
+---
+
+# Delegation tree
+
+> Use a delegation tree to show who hands work to whom and what came back: the top node largest, the nodes it delegates to beneath it on thin threads with a status each, and a result node gathering the branches that finished; role, tools and a number per node show on hover. Takes { nodes: [{ id, name, parent?, role?, tools?, status?, value? }], result?: { name, role? } } or a nested { name, children } tree. Fits an orchestrator and its subagents, an agent swarm, a manager and a team, or a job and its workers.
+
+- Data type: Groups within groups (`hierarchy`)
+- Free (MIT): install with `npx chartreuse add delegation-tree`, or registry item `/r/delegation-tree.json` (until the npm package is out, only the registry item works)
+- Example: **Two of five research subagents never reported back to the lead** (A real run: one Claude Code lead agent fanning out five parallel research subagents on the chartreuse repo, 10 December 2026, with the shell commands each ran)
+- How to read it: The lead sits on top and hands work to the subagents beneath it; a thread that reaches the build plan carried a report, and a crossed node whose thread stops short never did, and hovering a node shows its question and the commands it ran.
+- Phone: Adapts to mobile (Draws an indented list below 520px) · Video formats: 16:9, 9:16 (best 16:9)
+
+## Use it when
+- a parent hands work to children and you want the fan-out and the fan-in in one picture
+- each node has a role, tools or skills, a status and maybe one number
+- an orchestrator and its subagents, an agent swarm, a multi-agent architecture, a team and its owners
+- 2 to about 30 nodes over 1 to 4 levels (phones and wide teams get an indented list)
+
+## Avoid it when
+- the boxes' sizes are the story (use a treemap)
+- hundreds of nodes (use a collapsible tree or an icicle)
+- the timing matters more than the structure (use activity lanes or a trace waterfall)
+- nodes report to more than one parent (use a task graph)
+
+## Data it needs
+One object (not a list of rows) with keys `nodes`, `result`; its fields: `nodes[].id`, `nodes[].name` required; `nodes[].parent`, `nodes[].role`, `nodes[].tools`, `nodes[].status`, `nodes[].value`, `result.name` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
+
+## Fields (data.json)
+- `nodes[].id` (id): the node's key, which children name as their parent
+- `nodes[].name` (category): the name by the node
+- `nodes[].parent` (id): the id of the node that hands it work; leave it out for the top node
+- `nodes[].role` (text): what it does or was asked, in a few words, under the name
+- `nodes[].tools` (text): the tools, skills or permissions it has, as a list (or comma-separated), shown as chips on hover
+- `nodes[].status` (category): ok / done / reported, running, or error / failed / no report: lights the status dot; a failed leaf's thread stops short of the result
+- `nodes[].value` (number, unit "commands", format count): one number per node, shown on hover, such as shell commands run, tokens or minutes
+- `result.name` (text): the node every leaf reports into (the final output); leave out the result for no fan-in
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
+
+## Interactions, motion, sound
+- hover or tap a node: its role, tools, status and number fill the panel under the tree, and its chain up and down stays lit
+- the button replays the hand-off
+- Motion: Nodes come in level by level, then a glowing orb runs from the lead down each thread (the hand-off) and from each finished subagent into the result (the report); a failed branch's orb fades out at its cross. Reduced motion shows the finished tree, still.
+- Sound: A pop as each level arrives and a soft landing when the reports reach the result; a pop on hover. Quiet between replays; mute it from its card. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "delegation-tree",
+  "title": "Two of five research subagents never reported back to the lead",
+  "subtitle": "A real run: one Claude Code lead agent fanning out five parallel research subagents on the chartreuse repo, 10 December 2026, with the shell commands each ran",
+  "data": "/charts/delegation-tree.data.json"
+}
+```
+
+## Source
+A recorded Claude Code subagent run on the Chartreuse repo (the chart's fetch.mjs holds the 27 logged commands), Chartreuse (MIT), retrieved 2026-12-10: https://chartreuse.dev/charts/delegation-tree
+
+Note: Recorded by the agent that built this chart: it spawned five research subagents at once, each with one question, and logged every shell command they ran. Three handed a report back; two ended without one. The same run is the example for activity lanes.
+
+Live: /charts/delegation-tree · Manifest: /charts/delegation-tree.json · Tags: delegation tree, org chart, orchestrator, orchestrator workers, subagents, agent swarm, swarm, parallel agents, AI agents, multi-agent, multi-agent system, multi-agent architecture, agent architecture diagram, fan-out fan-in, hierarchy, tree, team
 
 ---
 
@@ -4630,6 +4692,64 @@ Units are the example's: with your own data, set each number field's `unit` and 
 Annual temperature anomalies, Our World in Data (Copernicus Climate Change Service, ERA5) (CC BY 4.0), retrieved 2026-12-01: https://ourworldindata.org/grapher/annual-temperature-anomalies
 
 Live: /charts/spinning-globe · Manifest: /charts/spinning-globe.json · Tags: globe, orthographic, 3D, temperature, climate, warming, drag, interactive
+
+---
+
+# Spread atlas
+
+> Use a spread atlas to show a change sweeping across the world over time: an illustrated world map where each country lights up the year its value crosses a line.
+
+- Data type: Values by place (`maps`)
+- Free (MIT): install with `npx chartreuse add spread-atlas`, or registry item `/r/spread-atlas.json` (until the npm package is out, only the registry item works)
+- Example: **No country got 5% of its electricity from the sun in 2010; by 2024, 79 did** (Solar power's share of each country's electricity generation, 2000–2024, %)
+- How to read it: Countries turn orange the year solar passes 5% of their electricity, deeper at 10% and 20%; each new one sends out a ring, and the bars count them by year.
+- Interactive: slider
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 16:9)
+
+## Use it when
+- one value per country per year, and the story is how many places have crossed a line
+- a change that spreads: an adoption, a law, a milestone, an outbreak
+- an illustrated, memorable world map for an explainer, a talk or a video
+
+## Avoid it when
+- the exact value per country matters more than crossing the line (use a map with a year slider)
+- only one year (use a world choropleth)
+- small island states carry the story (use a tile grid)
+
+## Data it needs
+One object (not a list of rows) with keys `years`, `rows`; its fields: `years`, `rows.id`, `rows.name`, `rows.v` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
+
+## Fields (data.json)
+- `years` (year): the years, in order; one step of Play each
+- `rows.id` (id): ISO 3166-1 numeric code, matching world-atlas
+- `rows.name` (place): the country
+- `rows.v` (number, unit "%", format percent): solar's share of the country's electricity in each year, %; null where there is no data
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
+
+## Interactions, motion, sound
+- Play or drag the scrubber to move through the years
+- hover or tap a country to read its value that year and the year it first crossed the line
+- hover a year's bar to count the places at the line and name the new ones; click it to jump there
+- Motion: On arrival the map runs once through the years: each country fills in as it crosses the line and sends out a single glowing ring, and the year's bar lights up. At rest the map is flat and still.
+- Sound: A soft tap for each year with new places, a pop on hover, and a closing chime. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "spread-atlas",
+  "title": "No country got 5% of its electricity from the sun in 2010; by 2024, 79 did",
+  "subtitle": "Solar power's share of each country's electricity generation, 2000–2024, %",
+  "data": "/charts/spread-atlas.data.json"
+}
+```
+
+## Source
+Energy dataset: solar share of electricity (solar_share_elec), Our World in Data (Ember; Energy Institute Statistical Review of World Energy) (CC BY 4.0), retrieved 2026-12-10: https://github.com/owid/energy-data
+
+Note: 213 countries and territories have data; the map's 110m outlines leave out the smallest islands, which are still counted. The land and sea colours are an illustration (forest by latitude, sand for mostly-desert countries, ice at the poles); only the orange carries data.
+
+Live: /charts/spread-atlas · Manifest: /charts/spread-atlas.json · Tags: world map, animated map, spread map, illustrated map, fantasy map style, atlas, values by country over time, milestone, threshold, adoption, diffusion, solar, electricity, energy, change over time
 
 ---
 
@@ -9817,6 +9937,68 @@ Live: /charts/word-tree · Manifest: /charts/word-tree.json · Tags: text, langu
 
 ---
 
+# Activity lanes
+
+> Use activity lanes to show how parallel some work really was: one lane per worker (an agent, a thread, a machine, a person) over time, with what it was doing on its lane, and a curve on top of how many were busy at once. Takes a span list { spans: [{ agent, kind, start, end, name?, status? }] }, the shape a trace waterfall reads, with an optional agents tree for the lane order.
+
+- Data type: Values over time (`time`)
+- Free (MIT): install with `npx chartreuse add activity-lanes`, or registry item `/r/activity-lanes.json` (until the npm package is out, only the registry item works)
+- Example: **Five subagents ran side by side for 40 seconds, and their shell commands took a third of a second of it** (A real run: one Claude Code lead agent and five parallel research subagents on the chartreuse repo, 10 December 2026, seconds from the spawn)
+- How to read it: Each lane is one agent: bars are its own model time, dots are the shell commands it ran and the dashed thread is the lead waiting; the curve on top counts how many were busy at each moment.
+- Phone: Adapts to mobile (Draws its own phone layout below 520px, with each lane's name above it) · Video formats: 16:9, 9:16 (best 16:9)
+
+## Use it when
+- you have spans with a start, an end and who ran them (a trace, a job log, a CI run, a timesheet)
+- the question is how parallel the work was: how many ran at once, who waited, who straggled
+- parallel subagents, an agent swarm, worker threads or build machines
+- 2 to about 25 lanes (past that the last lanes fold into one, and the curve still counts them all)
+
+## Avoid it when
+- spans nest and the call tree matters (use a trace waterfall)
+- one worker only (use a trace waterfall or a Gantt chart)
+- only the totals per worker matter (use bars)
+- hundreds of workers (use a heatmap of states)
+
+## Data it needs
+One object (not a list of rows) with keys `spans`; its fields: `spans[].agent`, `spans[].start` required; `spans[].kind`, `spans[].end`, `spans[].name`, `spans[].status` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
+
+## Fields (data.json)
+- `spans[].agent` (category): the lane: the agent, worker, thread or person that ran the span
+- `spans[].kind` (category): what it was doing (thinking, tool, waiting or any word); waiting and idle draw as a dashed thread and do not count as busy
+- `spans[].start` (number, unit "seconds", format decimal): when it started, in seconds from the start of the run (ISO date-times also work)
+- `spans[].end` (number, unit "seconds", format decimal): when it ended, in the same form; leave it out for an instant
+- `spans[].name` (text): what exactly it did (a tool name, a task), shown on hover
+- `spans[].status` (category): ok, or error / failed / timeout to mark it with a cross
+
+Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
+
+## Interactions, motion, sound
+- hover or tap a bar or a dot for what ran, for how long and when
+- hover a lane's name for its busy time
+- hover the curve for how many were busy then
+- the button replays the run
+- Motion: A glowing playhead sweeps the run once from left to right, riding the busy curve and drawing the lanes as it passes, with a soft tap for each short span; at rest everything is flat. Reduced motion shows the finished run, still.
+- Sound: A soft tap as the playhead passes each short span and a chime at the end; a pop on hover. Quiet between replays; mute it from its card. (sound is off until the viewer turns it on)
+
+## Example spec
+```json
+{
+  "chart": "activity-lanes",
+  "title": "Five subagents ran side by side for 40 seconds, and their shell commands took a third of a second of it",
+  "subtitle": "A real run: one Claude Code lead agent and five parallel research subagents on the chartreuse repo, 10 December 2026, seconds from the spawn",
+  "data": "/charts/activity-lanes.data.json"
+}
+```
+
+## Source
+A recorded Claude Code subagent run on the Chartreuse repo (the chart's fetch.mjs holds the 27 logged commands), Chartreuse (MIT), retrieved 2026-12-10: https://chartreuse.dev/charts/activity-lanes
+
+Note: Recorded by the agent that built this chart: it spawned five research subagents at once and logged the start and end of every shell command they ran. Model time between commands counts as thinking; what each subagent did after its last command (writing its report) was not logged, so its lane ends there. The 27 commands took 0.33 seconds in all, 0.2% of the 167 agent-seconds.
+
+Live: /charts/activity-lanes · Manifest: /charts/activity-lanes.json · Tags: activity lanes, swimlane, swimlanes, concurrency, parallelism, parallel agents, agent swarm, swarm, subagents, AI agents, multi-agent, multi-agent system, orchestrator, agent trace, trace, timeline, Gantt, workers, threads, utilisation
+
+---
+
 # Annotated line
 
 > Use an annotated line to tell a story along a trend: a few callouts mark the moments that explain its shape.
@@ -11424,7 +11606,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a row for its length, when it started, its agent, tokens and failures
 - Play steps through the run's stages
 - Motion: A playhead sweeps the run from start to end once; each span grows behind it and every failure lands with a cross as the playhead passes. Reduced motion shows the finished trace.
-- Sound: A soft entrance, a low knock as each failure lands and a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft entrance and a soft close, then quiet while the run plays; a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

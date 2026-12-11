@@ -42,7 +42,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a tick on the strip for one message
 - the button replays the run
 - Motion: The run replays once: each message flies from sender to receiver as a glowing orb with a fading trail, in its stage's colour, along thin threads that thicken as messages arrive, the receiver pulses and the strip fills in behind a playhead. Play steps through the stages. Reduced motion shows the finished network.
-- Sound: Silent while it replays on its own; a pop only when you hover or tap a node or a message; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Silent while it replays; a pop only when you hover or tap a node or a curve; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

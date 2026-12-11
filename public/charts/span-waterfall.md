@@ -44,7 +44,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a row for its length, when it started, its agent, tokens and failures
 - Play steps through the run's stages
 - Motion: A playhead sweeps the run from start to end once; each span grows behind it and every failure lands with a cross as the playhead passes. Reduced motion shows the finished trace.
-- Sound: A soft entrance, a low knock as each failure lands and a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft entrance and a soft close, then quiet while the run plays; a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
