@@ -167,8 +167,14 @@ function Copy({ text, label = "Copy", event }: { text: string; label?: string; e
   return <button type="button" className="cr-chip hm-copy" onClick={() => { if (event) track(...event); navigator.clipboard?.writeText(text).then(() => { setDone(true); sound.chime(); setTimeout(() => setDone(false), 1400); }, () => {}); }}>{done ? "Copied" : label}</button>;
 }
 // The install command with a copy button; before launch it also points to the way that works today.
+// The agent prompt: the pill opens it, and "Copy prompt" sits beside it at the top, so it can be copied without opening it.
 export function AgentPrompt() {
-  return <details className="hm-agent"><summary><span aria-hidden="true">✦</span>Else, pass this to your agent, and it will do the job.<i className="hm-chev" aria-hidden="true">▾</i></summary><div className="hm-code"><pre><code>{AGENT_PROMPT}</code></pre><Copy text={AGENT_PROMPT} event={["agent_prompt.copied", {}]} /></div></details>;
+  const [open, setOpen] = useState(false);
+  return (<div className="hm-agent">
+    <div className="hm-agent-row"><button type="button" className="hm-agent-pill" aria-expanded={open} onClick={() => { setOpen(!open); sound.tick(); }}><span aria-hidden="true">✦</span>Else, pass this to your agent, and it will do the job.</button>
+      <Copy text={AGENT_PROMPT} label="Copy prompt" event={["agent_prompt.copied", {}]} /></div>
+    {open && <div className="hm-code"><pre><code>{AGENT_PROMPT}</code></pre></div>}
+  </div>);
 }
 export function Install({ id, note = true, agent = false }: { id: string; note?: boolean; agent?: boolean }) {
   return (<div className="hm-install">
