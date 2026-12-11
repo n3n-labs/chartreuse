@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, fillRow } from "../../../lib/kit";
+import { bind, dur, num, fillRow , edge } from "../../../lib/kit";
 
 const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t.fg).l < d3.lab(t.paper).l; const dark = fgDark ? "var(--fg)" : "var(--paper)", light = fgDark ? "var(--paper)" : "var(--fg)"; return d3.lab(t[`ink${i}`] || t.fg).l > 60 ? dark : light; };
 type Level = { level: string; km3: number; otherKm3?: number; otherNote?: string };
@@ -18,7 +18,7 @@ const render: ChartRender = (ctx) => {
   const frame = g.append("g").attr("clip-path", `url(#ns-${uid})`);
   const zoomG = frame.append("g");
   const sq = zoomG.selectAll("rect").data(d).join("rect").attr("x", x0).attr("y", (_l, i) => base - side[i]).attr("width", (_l, i) => side[i]).attr("height", (_l, i) => side[i])
-    .style("fill", (_l, i) => ctx.ink(i)).style("stroke", "var(--surface)").attr("stroke-width", 1.5).attr("vector-effect", "non-scaling-stroke");
+    .style("fill", (_l, i) => ctx.ink(i)).style("stroke", edge).attr("stroke-width", 1.5).attr("vector-effect", "non-scaling-stroke");
   // the label for the square inside the current one, in screen space so it stays readable at any zoom
   const inner = g.append("g").style("pointer-events", "none");
   const innerName = inner.append("text").attr("class", "lab").style("font-weight", 700);

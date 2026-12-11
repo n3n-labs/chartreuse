@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, gridY, dur, num, domainFor, hint, fillH, motionSound } from "../../../lib/kit";
+import { bind, axisX, gridY, dur, num, domainFor, hint, fillH, motionSound , edge } from "../../../lib/kit";
 
 type Data = { years: number[]; series: { name: string; values: (number | null)[] }[] };
 
@@ -32,7 +32,7 @@ const render: ChartRender = (ctx) => {
   const fStart = fg.append("text").attr("class", "v").style("font-size", "12px").style("font-weight", 700);
   const fEnd = fg.append("text").attr("class", "v").style("font-size", "12px").style("font-weight", 700);
   const fName = fg.append("text").attr("class", "lab").style("font-size", "13px").style("font-weight", 800).style("fill", ctx.ink(0));
-  const fDot = fg.append("circle").attr("r", 5).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 2).style("opacity", 0);
+  const fDot = fg.append("circle").attr("r", 5).style("fill", ctx.ink(0)).style("stroke", edge).attr("stroke-width", 2).style("opacity", 0);
   // the focus and the buttons come from hints (South Korea and five others in the example), else the first series
   let focus = series.find((s) => s.name === hint<string>(ctx, "focus")) ?? series[0];
   const setFocus = (s: Data["series"][number], t = 0) => {

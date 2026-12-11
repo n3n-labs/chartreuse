@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor, fillH, hint } from "../../../lib/kit";
+import { bind, dur, num, domainFor, fillH, hint , edge } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; gdp: number; meat: number };
 
@@ -38,7 +38,7 @@ const render: ChartRender = (ctx) => {
   const sticks = g.append("g").selectAll("line").data(d).join("line").attr("x1", (r) => x(r.gdp)).attr("x2", (r) => x(r.gdp)).attr("y1", yf).attr("y2", yf)
     .style("stroke", (r) => (r.meat > f.at(r.gdp) ? ctx.ink(0) : ctx.ink(2))).style("stroke-opacity", 0.55).attr("stroke-width", 1.2);
   const dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.gdp)).attr("cy", yv).attr("r", narrow ? 5.2 : 4.2)
-    .style("fill", ctx.ink(0)).style("fill-opacity", 0.55).style("stroke", "var(--surface)").attr("stroke-width", 0.8);
+    .style("fill", ctx.ink(0)).style("fill-opacity", 0.55).style("stroke", edge).attr("stroke-width", 0.8);
   // the fitted line, and a big r
   const x1 = x.domain()[1], x0 = Math.max(x.domain()[0], 10 ** (-f.a / f.b)); // start where the fit crosses zero
   const line = g.append("line").attr("x1", x(x0)).attr("x2", x(x1)).attr("y1", y(f.at(x0))).attr("y2", y(f.at(x1))).style("stroke", ctx.ink(1)).attr("stroke-width", 3).attr("stroke-linecap", "round");
@@ -62,7 +62,7 @@ const render: ChartRender = (ctx) => {
     }
   }
   const lab = g.append("g").style("pointer-events", "none").selectAll("text").data(labs).join("text").attr("class", "lab").attr("x", (l) => l.x).attr("y", (l) => l.y)
-    .attr("text-anchor", (l) => l.a).style("font-size", "10.5px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((l) => l.r.country);
+    .attr("text-anchor", (l) => l.a).style("font-size", "10.5px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3).text((l) => l.r.country);
   let shown = false;
   ctx.button("Show gaps to the trend", (bt) => { shown = !shown; bt.setAttribute("aria-pressed", String(shown)); sticks.transition().duration(dur(ctx, 500)).attr("y2", shown ? yv : yf); }, false);
   const order = d.slice().sort((a, b) => res(b) - res(a)), steps = [...order.slice(0, 4), ...order.slice(-4).reverse()];

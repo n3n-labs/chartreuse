@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, fillRow } from "../../../lib/kit";
+import { bind, axisX, dur, fillRow , edge } from "../../../lib/kit";
 
 type P = { name: string; category: string; year: number };
 
@@ -27,7 +27,7 @@ const render: ChartRender = (ctx) => {
   const counts = g.selectAll("text.n").data(cats).join("text").attr("class", "v").attr("y", (c) => row(c) + (RH + off) / 2 + 4).style("font-size", "12px").style("font-weight", 700).text((c) => d.filter((p) => p.category === c).length);
   const axC = axisX(g, xc, H - 18, 5, (v) => `${v}`), axT = axisX(g, xt, H - 18, 7, (v) => `${v}`);
   const head = g.append("text").attr("class", "lab").attr("x", L).attr("y", 16).style("font-size", "12px").style("fill", "var(--muted)");
-  const u = g.append("g").selectAll("rect").data(units).join("rect").style("fill", (p) => ctx.ink(p.ci)).style("stroke", "var(--surface)");
+  const u = g.append("g").selectAll("rect").data(units).join("rect").style("fill", (p) => ctx.ink(p.ci)).style("stroke", edge);
   bind(ctx, u, (p) => ({ label: p.name, value: `${p.category}, ${p.year}`, note: `${d.indexOf(p) + 1} of ${d.length}, in order of year` }), (p) => p.ci);
   let mode: "bars" | "dots" = "bars";
   const lay = (m: typeof mode, t: number) => {

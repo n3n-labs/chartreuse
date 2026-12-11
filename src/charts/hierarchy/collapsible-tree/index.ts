@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, clip, dur, hint, num } from "../../../lib/kit";
+import { bind, clip, dur, hint, num , edge } from "../../../lib/kit";
 
 // any depth: a node is { name, value?, children? }; a leaf may carry a year (shown after its name) and a flag (org, noted by hints.flag)
 type Leaf = { name: string; value?: number; year?: number | string; org?: boolean };
@@ -49,10 +49,10 @@ const render: ChartRender = (ctx) => {
     const t = svg.transition().duration(quiet ? 0 : dur(ctx, 420)).ease(d3.easeCubicOut) as any;
     const node = gn.selectAll<SVGGElement, HN>("g").data(nodes, (nd) => String(nd.uid));
     const enter = node.enter().append("g").attr("transform", () => `translate(${source.y0 ?? 0},${source.x0 ?? 0})`).style("opacity", 0);
-    enter.append("circle").attr("r", r).style("fill", (nd) => (nd.depth === 0 ? "var(--fg)" : inkOf(nd))).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+    enter.append("circle").attr("r", r).style("fill", (nd) => (nd.depth === 0 ? "var(--fg)" : inkOf(nd))).style("stroke", edge).attr("stroke-width", 1.5);
     enter.append("text").attr("class", (nd) => (isLeaf(nd) && nd.depth ? "" : "lab")).attr("dy", "0.32em").attr("x", (nd) => r(nd) + 5)
       .style("font-size", (nd) => (isLeaf(nd) && nd.depth ? "10.5px" : nd.depth === 1 ? "12.5px" : "11px")).style("font-weight", (nd) => (nd.depth <= 1 ? 700 : 400))
-      .style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text(label);
+      .style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3).text(label);
     enter.append("text").attr("class", "v").attr("dy", "0.32em").style("font-size", "10px");
     const merged = enter.merge(node);
     merged.select("text.v").attr("x", (nd) => r(nd) + 5 + label(nd).length * cw(nd) + 6).text(countText);

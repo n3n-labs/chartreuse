@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, fillH, hint } from "../../../lib/kit";
+import { bind, dur, num, fillH, hint , edge } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; gdp: number; co2: number };
 
@@ -61,7 +61,7 @@ const render: ChartRender = (ctx) => {
   leg.append("circle").attr("r", 5).attr("cx", 5).attr("cy", -4).style("fill", (_c, i) => inkOf(ctx, i));
   leg.append("text").attr("class", "lab").attr("x", 14).style("font-size", "11px").text((c) => fit(c, 18));
   const dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.gdp)).attr("cy", yv).attr("r", narrow ? 5.4 : 4.6)
-    .style("fill", (r) => inkOf(ctx, ci(r.continent))).style("fill-opacity", 0.8).style("stroke", "var(--surface)").attr("stroke-width", 0.8);
+    .style("fill", (r) => inkOf(ctx, ci(r.continent))).style("fill-opacity", 0.8).style("stroke", edge).attr("stroke-width", 0.8);
   // "other" lights every group past the sixth
   const light = (c: string | null) => dots.style("opacity", (r) => (!c || (c === "other" && keys.length > 6 ? ci(r.continent) >= 6 : String(r.continent) === c) ? 1 : 0.12));
   leg.on("pointerenter", (_e, c) => { light(c); ctx.sound.tick(); }).on("pointerleave", () => light(null));
@@ -80,7 +80,7 @@ const render: ChartRender = (ctx) => {
   const lab = place(picks.map((r) => ({ px: x(r.gdp), py: yv(r), text: r.country })), taken, W, H - M.b);
   const rings = g.append("g").style("pointer-events", "none").selectAll("circle").data(lab).join("circle").attr("cx", (l) => l.px).attr("cy", (l) => l.py).attr("r", 7).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 1);
   const cl = g.append("g").style("pointer-events", "none").selectAll("text").data(lab).join("text").attr("class", "lab").attr("x", (l) => l.x).attr("y", (l) => l.y).attr("text-anchor", (l) => l.anchor).style("font-size", "11px").style("font-weight", 600)
-    .style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((l) => l.text);
+    .style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3).text((l) => l.text);
   ctx.onEnter(() => {
     dots.attr("cy", H - M.b).style("fill-opacity", 0).transition().duration(dur(ctx, 900)).delay((_r, i) => i * 5).ease(d3.easeCubicOut).attr("cy", yv).style("fill-opacity", 0.8);
     cl.style("opacity", 0).transition().delay(dur(ctx, 1500)).duration(dur(ctx, 400)).style("opacity", 1);

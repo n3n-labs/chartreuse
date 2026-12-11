@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint , edge } from "../../../lib/kit";
 
 type Row = { country: string; year: number; women: number };
 
@@ -28,7 +28,7 @@ const render: ChartRender = (ctx) => {
   g.append("text").attr("class", "lab").attr("x", 6).attr("y", sea + 16).style("font-weight", 700).style("font-size", "11px").text(`${refName}: ${f.short(TARGET)}`);
   // depth gauge
   d3.ticks(0, TARGET - lo, 4).filter((v) => v > 0).forEach((v) => { const y = sea + v * k;
-    g.append("line").attr("x1", 0).attr("x2", W).attr("y1", y).attr("y2", y).style("stroke", "var(--surface)").style("opacity", 0.35).attr("stroke-dasharray", "2 6");
+    g.append("line").attr("x1", 0).attr("x2", W).attr("y1", y).attr("y2", y).style("stroke", edge).style("opacity", 0.35).attr("stroke-dasharray", "2 6");
     g.append("text").attr("x", 6).attr("y", y + 3).style("font-size", "9.5px").style("font-family", "var(--f-mono)").style("fill", "var(--fg-2)").text(pct ? `−${v} pts` : `−${f.short(v)}`); });
   const I = g.append("g").selectAll("g").data(d).join("g").attr("transform", (r) => `translate(${x(r.country)! + x.bandwidth() / 2},0)`);
   I.append("rect").attr("x", -x.bandwidth() / 2).attr("y", 10).attr("width", x.bandwidth()).attr("height", H - 10).style("fill", "transparent");
@@ -37,14 +37,14 @@ const render: ChartRender = (ctx) => {
   const rope = I.append("line").attr("y1", sea).attr("y2", (r) => yv(r)).style("stroke", "var(--fg-2)").attr("stroke-dasharray", "1 3").style("opacity", 0.7);
   // divers below, buoys above
   const body = I.append("g").attr("class", "m").attr("transform", (r) => `translate(0,${yv(r)})`);
-  body.filter((r) => !above(r)).call((s) => { s.append("ellipse").attr("rx", 11).attr("ry", 8).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  body.filter((r) => !above(r)).call((s) => { s.append("ellipse").attr("rx", 11).attr("ry", 8).style("fill", ctx.ink(0)).style("stroke", edge).attr("stroke-width", 1.5);
     s.append("circle").attr("r", 3.5).attr("cx", 2).style("fill", "var(--surface)"); s.append("path").attr("d", "M-11,0 l-5,-4 v8z").style("fill", ctx.ink(0)); });
   body.filter(above).call((s) => { s.append("path").attr("d", "M0,0 V-22 L14,-12 L0,-8").style("fill", ctx.ink(1)).style("stroke", ctx.ink(1)).attr("stroke-width", 1.5).attr("stroke-linejoin", "round");
     s.append("path").attr("d", "M-10,0 h20 l-4,7 h-12z").style("fill", ctx.ink(1)); });
   I.filter(above).select("line").attr("y1", (r) => yv(r)).attr("y2", sea);
   // values beside each marker, names above the water
   I.append("text").attr("class", "v").attr("x", (r) => (above(r) ? 17 : 0)).attr("y", (r) => (above(r) ? yv(r) - 10 : yv(r) + 22)).attr("text-anchor", (r) => (above(r) ? "start" : "middle")).style("font-size", "10px")
-    .style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "2.5px").text((r) => f.short(pct ? Math.round(r.women) : r.women));
+    .style("paint-order", "stroke").style("stroke", edge).style("stroke-width", "2.5px").text((r) => f.short(pct ? Math.round(r.women) : r.women));
   I.append("text").attr("class", "lab").attr("transform", (r) => `translate(3,${above(r) ? Math.min(sea - 10, yv(r) - 28) : sea - 10}) rotate(-50)`).style("font-size", "11px").text((r) => r.country);
 
   const ref = refName.toLowerCase();

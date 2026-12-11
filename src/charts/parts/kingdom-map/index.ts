@@ -1,7 +1,7 @@
 import * as d3 from "d3";
 import { createNoise2D } from "simplex-noise";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint, fillH } from "../../../lib/kit";
+import { bind, dur, num, hint, fillH , edge } from "../../../lib/kit";
 
 type Src = { source: string; share: number };
 type Data = { year: number; sources: Src[] };
@@ -67,7 +67,7 @@ const render: ChartRender = (ctx) => {
   const T = map.selectAll("g.t").data(terr).join("g").attr("class", "t");
   const fill = T.append("path").attr("d", (t) => t.d).style("fill", col).style("opacity", 0.82);
   // borders: dashed, like an old atlas
-  T.append("path").attr("d", (t) => t.d).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 2.2);
+  T.append("path").attr("d", (t) => t.d).style("fill", "none").style("stroke", edge).attr("stroke-width", 2.2);
   T.append("path").attr("d", (t) => t.d).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 0.8).attr("stroke-dasharray", "1 3").style("opacity", 0.55);
   g.append("path").attr("d", coast).style("fill", "none").style("stroke", "var(--fg-2)").attr("stroke-width", 1.2);
   // capitals and names, typed by code

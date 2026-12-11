@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { dur, num, hint, fillH } from "../../../lib/kit";
+import { dur, num, hint, fillH , edge } from "../../../lib/kit";
 
 type Data = { start: number; months: (number | null)[][] };
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -44,7 +44,7 @@ const render: ChartRender = (ctx) => {
   const hi = byM.indexOf(d3.max(byM)!), lo = byM.indexOf(d3.min(byM)!);
   // decade marks up the first spoke
   g.append("g").selectAll("text").data(months.map((_v, y) => start + y).filter((yr) => yr % 10 === 0)).join("text").attr("class", "v").attr("x", cx + 4).attr("y", (yr) => cy - rad(yr - start, 0) - 1)
-    .style("font-size", "9px").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3px").style("pointer-events", "none").text((yr) => `${yr}`);
+    .style("font-size", "9px").style("paint-order", "stroke").style("stroke", edge).style("stroke-width", "3px").style("pointer-events", "none").text((yr) => `${yr}`);
   const first = cells[0], last = cells[cells.length - 1];
   g.append("text").attr("class", "big").attr("x", cx).attr("y", cy + 2).attr("text-anchor", "middle").style("font-size", narrow ? "14px" : "17px").text(`${f.short(first.v)}→${f.short(last.v)}`);
   if (f.word && !narrow) g.append("text").attr("x", cx).attr("y", cy + 15).attr("text-anchor", "middle").style("font-size", "9px").text(f.word);

@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import land50 from "world-atlas/land-50m.json";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, fillRow, hint } from "../../../lib/kit";
+import { bind, dur, num, fillRow, hint , edge } from "../../../lib/kit";
 
 type Route = { kind: string; rank: number; a: string; b: string; seats: number };
 type Data = { airports: Record<string, [number, number]>; routes: Route[] };
@@ -71,7 +71,7 @@ const render: ChartRender = (ctx) => {
   // names beside a few routes (hints.labels), and the inset (hints.inset: a crowded corner drawn again, larger, bottom left)
   const tag = (layer: d3.Selection<any, any, any, any>, p: d3.GeoProjection, rows: Tag[]) => layer.append("g").style("pointer-events", "none").selectAll("text").data(rows.filter((n) => D.airports[n.at] && (!n.mid || D.airports[n.mid]))).join("text").attr("class", "lab")
     .attr("transform", (n) => { const [x, y] = p(D.airports[n.at])!, dx = n.mid ? (p(D.airports[n.mid])![0] - x) / 2 : n.dx ?? 6; return `translate(${x + dx},${y + (n.dy ?? 0)})`; }).attr("text-anchor", (n) => n.anchor ?? "start")
-    .style("font-size", "10.5px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((n) => n.text);
+    .style("font-size", "10.5px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3).text((n) => n.text);
   const IN = hint<Inset>(ctx, "inset");
   const inBox = (p: [number, number]) => p[0] >= IN!.box[0][0] && p[0] <= IN!.box[1][0] && p[1] >= IN!.box[0][1] && p[1] <= IN!.box[1][1];
   if (!narrow && IN?.box && ports.filter((p) => inBox(D.airports[p])).length >= 3) { // only when the corner holds a few of the data's places

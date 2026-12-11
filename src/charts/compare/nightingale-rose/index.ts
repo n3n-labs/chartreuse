@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, legend, num, hint } from "../../../lib/kit";
+import { bind, dur, legend, num, hint , edge } from "../../../lib/kit";
 
 type Row = { month: string; army?: number } & Record<string, any>;
 // the example's causes keep their colours (inks 0, 1, 3); a buyer's own number keys take the free inks, in the data's order
@@ -46,7 +46,7 @@ const render: ChartRender = (ctx) => {
   const wedge = rose.selectAll("g.w").data((ys, k) => ys.map((r, i) => ({ r, i, k }))).join("g").attr("class", "w");
   // the causes' layers overlaid per wedge, the biggest at the back so each stays visible
   const layer = wedge.selectAll("path").data((w) => CAUSES.map((c, j) => ({ i: w.i, k: w.k, v: v(w.r, c.key), c, j })).sort((a, b) => b.v - a.v)).join("path")
-    .attr("d", arc as any).style("fill", (q) => ink(q.c.ink)).style("fill-opacity", (q) => (q.j === 0 ? 0.78 : 0.92)).style("stroke", "var(--surface)").attr("stroke-width", 0.8);
+    .attr("d", arc as any).style("fill", (q) => ink(q.c.ink)).style("fill-opacity", (q) => (q.j === 0 ? 0.78 : 0.92)).style("stroke", edge).attr("stroke-width", 0.8);
   // period labels just outside each wedge (every other one when they crowd)
   const every = Math.ceil(per / (n === 3 ? 8 : 24));
   wedge.filter((w) => w.i % every === 0).append("text").attr("class", "v").attr("text-anchor", "middle").attr("dy", "0.35em").style("font-size", "9px").style("fill", "var(--muted)")

@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import land110 from "world-atlas/land-110m.json";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, hint, fillRow } from "../../../lib/kit";
+import { bind, dur, num, hint, fillRow , edge } from "../../../lib/kit";
 
 type Q = { place: string; mag: number; date: string; lon: number; lat: number; depth: number };
 // Energy released, joules (Gutenberg–Richter: log10 E = 1.5 M + 4.8)
@@ -50,7 +50,7 @@ const render: ChartRender = (ctx) => {
   const named = [pts[0], ...calls.map((c) => pts.find((p) => p !== pts[0] && p.place.includes(c.match))).filter((p): p is (typeof pts)[number] => !!p).slice(0, narrow ? 0 : 1)];
   const lab = g.append("g").style("pointer-events", "none").selectAll("text").data(named).join("text").attr("class", "lab")
     .attr("x", (d, i) => (i ? d.x - 12 : d.x + rE(maxE) + 6)).attr("y", (d, i) => (i ? d.y + 22 : d.y + 4)).attr("text-anchor", (_d, i) => (i ? "end" : "start")).style("font-size", "11px").style("font-weight", 600)
-    .style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((d) => `${short(d)} ${mag(d.mag)}`);
+    .style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3).text((d) => `${short(d)} ${mag(d.mag)}`);
   const share = g.append("text").attr("class", "v").attr("x", 8).attr("y", H + 26).style("font-size", "11px");
   const foot = () => share.text(!isMag ? (by === "energy" ? `Circle area is the value. ${short(pts[0])} alone: ${f.short(q[0].mag)} of ${f(total)} across all ${q.length}` : "Circle radius by value: the biggest look smaller than they are")
     : by === "energy" ? `Circle area is energy released. ${short(pts[0])} alone: ${(maxE / total * 100).toFixed(0)}% of all ${q.length} quakes of M${m0}+` : "Circle size by magnitude: the log scale hides how much bigger the giant was");

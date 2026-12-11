@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, gridY, dur, num, domainFor, fillH } from "../../../lib/kit";
+import { bind, axisX, gridY, dur, num, domainFor, fillH , edge } from "../../../lib/kit";
 
 type Row = { label: string; value: number };
 
@@ -52,7 +52,7 @@ const render: ChartRender = (ctx) => {
   bind(ctx, reference, () => ({ label: "Quartile reference", value: `${f(q1)} → ${f(q3)}`, note: "Joins the sample quartiles at the normal quartiles; no confidence band" }));
   const marks = g.selectAll("g.observation").data(points).join("g").attr("class", "observation")
     .attr("transform", (p) => `translate(${x(p.z)},${y(p.value)})`);
-  marks.append("circle").attr("r", 6).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  marks.append("circle").attr("r", 6).style("fill", ctx.ink(0)).style("stroke", edge).attr("stroke-width", 1.5);
   // Transparent hit areas keep every dot tappable without inflating its encoded position.
   marks.append("circle").attr("r", 13).style("fill", "transparent");
   bind(ctx, marks, (p) => ({ label: p.label, value: f(p.value), note: `Order ${p.order} of ${n}; normal quantile ${p.z.toFixed(3)} σ` }), (p) => p.order - 1);

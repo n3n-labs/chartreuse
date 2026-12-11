@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint , edge } from "../../../lib/kit";
 
 type Row = { country: string; code: string; gdp: number };
 type Data = { year: number; rows: Row[] };
@@ -41,7 +41,7 @@ const render: ChartRender = (ctx) => {
   const lab = g.append("g").selectAll("g").data(picks).join("g").attr("transform", (r) => `translate(${x(r.gdp)},0)`);
   const row = (i: number) => (narrow ? [16, 50][i % 2] : [18, 46, 74][i % 3]);
   lab.append("line").attr("y1", (_r, i) => row(i) + 20).attr("y2", y0 + sh - 2).style("stroke", ctx.ink(3)).attr("stroke-width", 2);
-  lab.append("circle").attr("cy", y0 + sh / 2).attr("r", 4).style("fill", ctx.ink(3)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  lab.append("circle").attr("cy", y0 + sh / 2).attr("r", 4).style("fill", ctx.ink(3)).style("stroke", edge).attr("stroke-width", 1.5);
   lab.append("text").attr("class", "lab").attr("y", (_r, i) => row(i)).attr("text-anchor", (r) => (narrow && x(r.gdp) < 44 ? "start" : narrow && x(r.gdp) > W - 44 ? "end" : "middle")).style("font-size", "11px").style("font-weight", 600).text((r) => short[r.code] ?? short[r.country] ?? r.country);
   lab.append("text").attr("class", "v").attr("y", (_r, i) => row(i) + 13).attr("text-anchor", (r) => (narrow && x(r.gdp) < 44 ? "start" : narrow && x(r.gdp) > W - 44 ? "end" : "middle")).style("font-size", "10px").text((r) => `P${Math.round(pct(r.gdp))}`);
   bind(ctx, lab, (r) => ({ label: r.country, value: usd(r.gdp), note: above(r.gdp) }), (_r) => 6);

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, clip, dur, num, hint } from "../../../lib/kit";
+import { bind, clip, dur, num, hint , edge } from "../../../lib/kit";
 
 type Food = { food: string; group: string; kcal: number };
 type Data = { year: number; foods: Food[] };
@@ -58,10 +58,10 @@ const render: ChartRender = (ctx) => {
 
   const root = g.append("g");
   const cell = root.selectAll("path.cell").data(cells).join("path").attr("class", "cell").attr("d", (c) => line(c.poly)).style("fill", (c) => ctx.ink(c.gi))
-    .style("fill-opacity", (c) => 0.62 + 0.38 * (c.f.kcal / d3.max(cells.filter((q) => q.gi === c.gi), (q) => q.f.kcal)!)).style("stroke", "var(--surface)").attr("stroke-width", 1.5).attr("stroke-linejoin", "round");
+    .style("fill-opacity", (c) => 0.62 + 0.38 * (c.f.kcal / d3.max(cells.filter((q) => q.gi === c.gi), (q) => q.f.kcal)!)).style("stroke", edge).attr("stroke-width", 1.5).attr("stroke-linejoin", "round");
   // group borders on top, thicker
-  root.selectAll("path.grp").data(gPolys).join("path").attr("class", "grp").attr("d", (p) => line(p)).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 4).attr("stroke-linejoin", "round").style("pointer-events", "none");
-  root.append("circle").attr("cx", cx).attr("cy", cy).attr("r", R + 1).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 4).style("pointer-events", "none");
+  root.selectAll("path.grp").data(gPolys).join("path").attr("class", "grp").attr("d", (p) => line(p)).style("fill", "none").style("stroke", edge).attr("stroke-width", 4).attr("stroke-linejoin", "round").style("pointer-events", "none");
+  root.append("circle").attr("cx", cx).attr("cy", cy).attr("r", R + 1).style("fill", "none").style("stroke", edge).attr("stroke-width", 4).style("pointer-events", "none");
   // labels where the cell has room
   const lab = root.selectAll("g.lab").data(cells.filter((c) => (narrow ? c.a > 2000 && c.f.food.length <= Math.max(4, Math.floor(Math.sqrt(c.a) / 6)) : c.a > 1500))).join("g").attr("class", "lab").attr("transform", (c) => `translate(${c.c[0]},${c.c[1]})`).style("pointer-events", "none");
   lab.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", -2).style("font-weight", 600).style("font-size", (c) => (c.a > 6000 ? "13px" : "10px")).style("fill", (c) => onInk(ctx, c.gi))

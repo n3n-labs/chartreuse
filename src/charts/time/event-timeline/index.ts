@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint, fillH } from "../../../lib/kit";
+import { bind, dur, num, hint, fillH , edge } from "../../../lib/kit";
 
 type Ev = { date: string; mag: number; place: string; lat: number; lon: number };
 
@@ -52,7 +52,7 @@ const render: ChartRender = (ctx) => {
   const G = g.append("g").selectAll("g").data(ev).join("g");
   G.append("path").attr("d", (e) => `M${ax + r(e.mag) + 2},${y(e.t)} C${ax + 30},${y(e.t)} ${lx - 22},${pos[e.i]} ${lx - 6},${pos[e.i]}`).style("fill", "none").style("stroke", "var(--line)");
   const ripples = G.append("circle").attr("cx", ax).attr("cy", (e) => y(e.t)).attr("r", (e) => r(e.mag)).style("fill", "none").style("stroke", ctx.ink(1)).style("opacity", 0).style("pointer-events", "none");
-  const dots = G.append("circle").attr("cx", ax).attr("cy", (e) => y(e.t)).attr("r", (e) => r(e.mag)).style("fill", (e) => (e === top ? ctx.ink(1) : ctx.ink(0))).style("fill-opacity", 0.85).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  const dots = G.append("circle").attr("cx", ax).attr("cy", (e) => y(e.t)).attr("r", (e) => r(e.mag)).style("fill", (e) => (e === top ? ctx.ink(1) : ctx.ink(0))).style("fill-opacity", 0.85).style("stroke", edge).attr("stroke-width", 1.5);
   const lab = G.append("text").attr("x", lx).attr("y", (e) => pos[e.i] + 4).style("font-size", "12px");
   lab.append("tspan").attr("class", "v").style("font-weight", 700).text((e) => `${when(e.t)}  ${f.short(e.mag)}  `);
   lab.append("tspan").attr("class", "lab").style("fill", "var(--fg-2)").attr("x", narrow ? lx : null).attr("dy", narrow ? 15 : null).text((e) => (narrow && e.name.length > 38 ? e.name.slice(0, 37) + "…" : e.name));

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, hint, fillH, motionSound } from "../../../lib/kit";
+import { bind, dur, num, hint, fillH, motionSound , edge } from "../../../lib/kit";
 
 type Country = { country: string } & Record<string, number | string>;
 type Data = { year: number; unit: string; sources: string[]; lowCarbon: string[]; countries: Country[] };
@@ -46,7 +46,7 @@ const render: ChartRender = (ctx) => {
   // labels: countries left, sources right of the bar with a halo, kinds right
   const lab = g.selectAll("g.l").data(narrow ? nodes.filter((n) => n.col < 2) : nodes).join("g").attr("class", "l").attr("transform", (n) => `translate(${n.col === 0 ? n.x - 8 : n.x + NW + 8},${n.y + n.h / 2})`).style("pointer-events", "none");
   lab.append("text").attr("class", "lab").attr("text-anchor", (n) => (n.col === 0 ? "end" : "start")).attr("y", (n) => (n.col === 2 ? -4 : 4)).style("font-weight", 600)
-    .style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 4).attr("stroke-linejoin", "round").text((n) => (narrow ? n.id.replace(/ and other$/, " +").replace(/^Rest of world$/, "Rest") : n.id));
+    .style("paint-order", "stroke").style("stroke", edge).attr("stroke-width", 4).attr("stroke-linejoin", "round").text((n) => (narrow ? n.id.replace(/ and other$/, " +").replace(/^Rest of world$/, "Rest") : n.id));
   lab.filter((n) => n.col === 2).append("text").attr("class", "v").attr("y", 12).style("font-size", "11px").text((n) => `${Math.round((n.value / total) * 100)}%`);
   lab.filter((n) => n.col === 1).select("text").append("tspan").attr("class", "v").attr("dx", 6).style("font-size", narrow ? "12px" : "10px").style("font-weight", 500).text((n) => `${Math.round((n.value / total) * 100)}%`);
 
@@ -125,7 +125,7 @@ const flow = (ctx: Ctx) => {
   lab.each(function (n) { const lines = [...wrap(n.name, room(n.c)), `${Math.round((n.value / total) * 100)}%`], lh = fs * 1.15;
     d3.select(this).selectAll("text").data(lines).join("text").attr("class", (_d, i) => (i === lines.length - 1 ? "v" : "lab")).attr("text-anchor", left(n) ? "end" : "start")
       .attr("y", (_d, i) => (i - (lines.length - 1) / 2) * lh + fs * 0.35).style("font-size", `${fs}px`).style("font-weight", (_d, i) => (i === lines.length - 1 ? 500 : 600))
-      .style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 4).attr("stroke-linejoin", "round").text((d) => d); });
+      .style("paint-order", "stroke").style("stroke", edge).attr("stroke-width", 4).attr("stroke-linejoin", "round").text((d) => d); });
   const pct = (v: number) => `${((v / total) * 100).toFixed(1)}% of the total`;
   bind(ctx, link, (l) => ({ label: `${l.s.name} → ${l.t.name}`, value: f(l.value), note: pct(l.value) }), (l) => Math.min(5, l.t.ink ?? 0));
   bind(ctx, node, (n) => ({ label: n.name, value: f(n.value), note: pct(n.value) }), (n) => Math.min(5, n.ink ?? 0));

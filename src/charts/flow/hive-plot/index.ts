@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur } from "../../../lib/kit";
+import { bind, dur , edge } from "../../../lib/kit";
 
 type Data = { package: string; version: string; modules: { id: string; version: string }[]; links: [string, string][] };
 type N = { id: string; version: string; ins: string[]; outs: string[]; axis: number; rank: number; x: number; y: number };
@@ -35,9 +35,9 @@ const render: ChartRender = (ctx) => {
 
   const link = g.append("g").selectAll("path").data(links).join("path").attr("d", linkPath).style("fill", "none").style("stroke", (l) => ctx.ink(l.s.axis)).attr("stroke-width", 1.4).style("stroke-opacity", 0.5);
   const node = g.append("g").selectAll("g").data(placed).join("g").attr("transform", (n) => `translate(${n.x},${n.y})`);
-  const dot = node.append("circle").attr("r", (n) => 3.5 + Math.sqrt(n.ins.length + n.outs.length) * 1.6).style("fill", (n) => ctx.ink(n.axis)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  const dot = node.append("circle").attr("r", (n) => 3.5 + Math.sqrt(n.ins.length + n.outs.length) * 1.6).style("fill", (n) => ctx.ink(n.axis)).style("stroke", edge).attr("stroke-width", 1.5);
   node.append("text").attr("class", "lab").attr("transform", (n) => `rotate(${AXES[n.axis].labRot})`).attr("x", (n) => (n.axis === 0 ? -10 : 10)).attr("y", 4)
-    .attr("text-anchor", (n) => (n.axis === 0 ? "end" : "start")).style("font-size", "11px").style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 3).text((n) => short(n.id));
+    .attr("text-anchor", (n) => (n.axis === 0 ? "end" : "start")).style("font-size", "11px").style("paint-order", "stroke").style("stroke", edge).attr("stroke-width", 3).text((n) => short(n.id));
   // the modules that stand alone, as a quiet row
   g.append("text").attr("class", "lab").attr("x", cx).attr("y", H - 10).attr("text-anchor", "middle").style("font-size", "11px").style("fill", "var(--muted)")
     .text(`Stand alone (no links): ${alone.map((n) => short(n.id)).join(", ")}`);

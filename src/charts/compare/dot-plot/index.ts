@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, legend, num, domainFor, fillH, fillRow, clip } from "../../../lib/kit";
+import { bind, dur, legend, num, domainFor, fillH, fillRow, clip , edge } from "../../../lib/kit";
 
 type Row = { country: string; women: number; men: number };
 
@@ -28,8 +28,8 @@ const render: ChartRender = (ctx) => {
   row.append("line").attr("x1", L).attr("x2", W - R).style("stroke", "var(--grid)").attr("stroke-width", 1);
   row.append("text").attr("class", "lab").attr("x", L - 10).attr("y", 4).attr("text-anchor", "end").style("font-size", "12px").text((r) => clip(r.country, Math.floor((L - 14) / 6.4))).call((t) => t.filter(function () { return (this as SVGTextElement).textContent!.endsWith("…"); }).append("title").text((r) => r.country));
   const link = row.append("line").attr("x1", (r) => x(r.men)).attr("x2", (r) => x(r.women)).style("stroke", ctx.rest).attr("stroke-width", 3);
-  const men = row.append("circle").attr("cx", (r) => x(r.men)).attr("r", 6).style("fill", ctx.ink(1)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
-  const women = row.append("circle").attr("cx", (r) => x(r.women)).attr("r", 6).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  const men = row.append("circle").attr("cx", (r) => x(r.men)).attr("r", 6).style("fill", ctx.ink(1)).style("stroke", edge).attr("stroke-width", 1.5);
+  const women = row.append("circle").attr("cx", (r) => x(r.women)).attr("r", 6).style("fill", ctx.ink(0)).style("stroke", edge).attr("stroke-width", 1.5);
   row.append("text").attr("class", "v").attr("x", W - 4).attr("y", 4).attr("text-anchor", "end").style("font-size", "11px").text((r) => sg(gap(r)));
   const info = (r: Row) => ({ label: r.country, value: `${cap(S[0])} ${f.short(r.women)} · ${cap(S[1])} ${f(r.men)}`, note: `${S[0]} ${gap(r) >= 0 ? "ahead" : "behind"} by ${f(Math.abs(gap(r)))}` });
   bind(ctx, row, info, (r) => sorted.indexOf(r));

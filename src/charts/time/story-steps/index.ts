@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num } from "../../../lib/kit";
+import { bind, axisX, dur, num , edge } from "../../../lib/kit";
 
 type Row = { year: number; transistors: number };
 
@@ -44,7 +44,7 @@ const render: ChartRender = (ctx) => {
   bind(ctx, dots, (r) => ({ label: `${r.year}`, value: f(r.transistors) }), (r) => d.indexOf(r) % 8);
   // numbered stops on the line
   const stop = g.append("g").selectAll("g").data(steps).join("g").attr("transform", (s) => `translate(${x(s.at.year)},${y(s.at.transistors)})`).style("cursor", "pointer");
-  stop.append("circle").attr("r", 11).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 2);
+  stop.append("circle").attr("r", 11).style("fill", ctx.ink(0)).style("stroke", edge).attr("stroke-width", 2);
   stop.append("text").attr("text-anchor", "middle").attr("y", 4).style("font-size", "11px").style("font-weight", 700).style("fill", "var(--surface)").text((s) => s.n);
   // caption box at the top
   const cap = g.append("g").attr("transform", `translate(${L},18)`);

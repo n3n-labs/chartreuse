@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num , edge } from "../../../lib/kit";
 
 type Row = { method: string; planets: number };
 
@@ -29,7 +29,7 @@ const render: ChartRender = (ctx) => {
   C.append("path").attr("d", (c) => face(c).left).style("fill", (c) => ctx.ink(c.ti)).style("fill-opacity", 0.6);
   C.append("path").attr("d", (c) => face(c).right).style("fill", (c) => ctx.ink(c.ti)).style("fill-opacity", 0.82);
   C.append("path").attr("d", (c) => face(c).top).style("fill", (c) => ctx.ink(c.ti));
-  C.selectAll("path").style("stroke", "var(--surface)").attr("stroke-width", 0.5);
+  C.selectAll("path").style("stroke", edge).attr("stroke-width", 0.5);
   // labels under each tower; counts on top
   const two = (m: string) => (narrow && m.includes(" ") ? [m.slice(0, m.indexOf(" ")), m.slice(m.indexOf(" ") + 1)] : [m]);
   T.append("text").attr("class", "lab").attr("y", base + 36).attr("text-anchor", "middle").style("font-weight", 600).style("font-size", "11.5px")

@@ -214,3 +214,7 @@ Angles: "I wanted charts like Anthropic's for my posts. So I built 200 of them."
 ## Reference (not ours, never to publish)
 - 2026-12-01: Jay Yang's X Article cover "So Fast It Feels Illegal" (saved by Neha in Jot): clean tight sans headline, one hand-drawn underline, black "↑ 100,000+ FOLLOWERS" badge, line chart on cream graph paper. Stored privately in R2 (jot/assets/7839e852…/original.png). Influence only.
 - Anthropic Economic Index (anthropic.com/economic-index): warm paper, pastel series, dark line shades. Influence for Soft.
+
+## 2026-12-11 · No dark borders between filled shapes
+
+Filled marks (areas, bands, dots, slices) were outlined in the page colour since the first build (30 Nov), which reads as a black line in dark mode. They now use their own colour a shade darker (`edge` in src/lib/kit.ts) in 105 charts. Text halos and plain lines keep the page colour.

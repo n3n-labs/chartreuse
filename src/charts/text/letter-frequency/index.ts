@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillH, hint } from "../../../lib/kit";
+import { bind, dur, num, fillH, hint , edge } from "../../../lib/kit";
 
 type Book = { title: string; author: string; year: number; ebook: number; counts: Record<string, number>; letters: number; words: number };
 type Data = { books: Book[] };
@@ -71,7 +71,7 @@ const render: ChartRender = (ctx) => {
     const tx = Math.max(L, Math.min(L + (Rr - L) * 0.36, W - 4 - Math.max(tw(l1, "12px", true), tw(l3 ? `${l2} ${l3}` : l2, "12px")))), ty = top + 8;
     call.append("path").attr("d", `M${cx},${bot - 8} C${cx},${ty + 40} ${tx - 40},${ty - 4} ${tx - 6},${ty - 4}`).style("fill", "none").style("stroke", ctx.ink(S0)).attr("stroke-dasharray", "2 3");
     call.append("circle").attr("cx", cx).attr("cy", bot - 3).attr("r", 4).style("fill", "none").style("stroke", ctx.ink(S0)).attr("stroke-width", 1.5);
-    const t = call.append("text").attr("class", "lab").attr("x", tx).attr("y", ty).style("font-size", "12px").style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 4);
+    const t = call.append("text").attr("class", "lab").attr("x", tx).attr("y", ty).style("font-size", "12px").style("paint-order", "stroke").style("stroke", edge).attr("stroke-width", 4);
     t.append("tspan").style("font-weight", 700).text(l1);
     t.append("tspan").attr("x", tx).attr("dy", 15).style("fill", "var(--muted)").text(l3 ? `${l2} ${l3}` : l2);
     if (ms) call.style("opacity", 0).transition().duration(ms).style("opacity", 1); };

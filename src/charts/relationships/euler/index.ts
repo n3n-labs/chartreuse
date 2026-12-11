@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, fillH, hint } from "../../../lib/kit";
+import { bind, dur, fillH, hint, edge as edgeOf } from "../../../lib/kit";
 
 type Data = { sets: string[]; countries: { country: string; in: string[] }[] };
 type C = { x: number; y: number; r: number };
@@ -97,7 +97,7 @@ const render: ChartRender = (ctx) => {
   // a member takes the colour of the smallest set it belongs to (the innermost circle)
   const tone = (m: { in: string[] }) => d3.range(S.length).filter((i) => has(m, S[i])).sort((p, q) => cnt[p] - cnt[q] || p - q)[0];
   const dots = g.append("g").selectAll("circle").data(placed).join("circle").attr("cx", (p) => p.x).attr("cy", (p) => p.y).attr("r", dr)
-    .style("fill", (p) => ctx.ink(tone(p.c))).style("stroke", "var(--surface)").attr("stroke-width", 1.2);
+    .style("fill", (p) => ctx.ink(tone(p.c))).style("stroke", edgeOf).attr("stroke-width", 1.2);
   const memb = (m: { in: string[] }) => S.filter((s) => has(m, s));
   const every = S.length === 3 ? "all three" : "both";
   bind(ctx, dots, (p) => ({ label: p.c.country, value: memb(p.c).join(" · "), note: `not in ${S.filter((s) => !has(p.c, s)).join(" or ") || `none: ${every}`}` }), (p) => memb(p.c).length);

@@ -111,3 +111,12 @@ export function afterText(big: SVGTextElement | null, place: (x: number) => void
   run();
   if (typeof document !== "undefined" && document.fonts?.status === "loading") document.fonts.ready.then(() => { if (big.isConnected) run(); });
 }
+
+/** Edge for a filled mark: its own fill, a shade or two darker (Neha, 11 Dec: no black borders).
+ *  Use as `.style("stroke", edge)` after the fill is set. Text halos, lines and gradients keep the page colour. */
+export const edge: any = function (this: any): string {
+  const tag = this.tagName?.toLowerCase();
+  const f = (this as SVGElement).style?.fill || this.getAttribute?.("fill") || "";
+  if (!f || f === "none" || f.startsWith("url") || tag === "text" || tag === "tspan" || tag === "line" || tag === "polyline") return "var(--surface)";
+  return `color-mix(in oklab, ${f} 80%, black)`;
+}

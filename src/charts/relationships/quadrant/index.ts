@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint, fillH , edge } from "../../../lib/kit";
 
 type Row = { country: string; lowCarbon: number; kwh: number };
 // The four corners, clockwise from top right. Ink order follows this list.
@@ -55,7 +55,7 @@ const render: ChartRender = (ctx) => {
   const taken: Box[] = Q.map((q, i) => { const w = q.name.length * 7.4; return { x: corner[i][2] === "end" ? corner[i][0] - w : corner[i][0], y: corner[i][1] - 13, w, h: 32 }; });
   // dots
   const dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.kwh)).attr("cy", (r) => y(r.lowCarbon)).attr("r", narrow ? 6 : 5)
-    .style("fill", (r) => ctx.ink(qOf(r))).style("stroke", "var(--surface)").attr("stroke-width", 1);
+    .style("fill", (r) => ctx.ink(qOf(r))).style("stroke", edge).attr("stroke-width", 1);
   bind(ctx, dots, (r) => ({ label: r.country, value: `${fy(r.lowCarbon)} · ${fx(r.kwh)}`, note: Q[qOf(r)].name }), qOf);
   // callouts without collisions
   const labs: { r: Row; x: number; y: number; a: string }[] = [];
@@ -73,7 +73,7 @@ const render: ChartRender = (ctx) => {
     }
   }
   const lab = g.append("g").style("pointer-events", "none").selectAll("text").data(labs).join("text").attr("class", "lab").attr("x", (l) => l.x).attr("y", (l) => l.y).attr("text-anchor", (l) => l.a)
-    .style("font-size", "10.5px").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((l) => l.r.country);
+    .style("font-size", "10.5px").style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3).text((l) => l.r.country);
   const show = (i: number | null) => { dots.style("opacity", (r) => (i == null || qOf(r) === i ? 1 : 0.12)); pan.style("opacity", (_p, j) => (i === j ? 0.16 : 0.06)); lab.style("opacity", (l) => (i == null || qOf(l.r) === i ? 1 : 0.15)); };
   cl.on("pointerenter", (_e, q) => { const i = Q.indexOf(q); show(i); ctx.sound.pop(i); ctx.detail({ label: q.name, value: `${n[i]} of ${d.length}`, note: q.hint || undefined }); }).on("pointerleave", () => show(null));
   // motion: every dot starts on the crosshair and springs out to its corner

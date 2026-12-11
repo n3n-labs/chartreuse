@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint , edge } from "../../../lib/kit";
 
 type Node = { name: string; suborder?: string; value?: number; example?: string; children?: Node[] };
 
@@ -36,7 +36,7 @@ const render: ChartRender = (ctx) => {
     .style("font-size", "8px").style("font-style", "italic").text((l) => l.data.name);
   // family nodes and curved names (only where the arc is long enough to hold the name)
   const famDot = g.append("g").selectAll("circle").data(fams).join("circle").attr("cx", (f) => P(f)[0]).attr("cy", (f) => P(f)[1]).attr("r", (fm) => 3 + 4.6 * Math.sqrt(fm.value! / (d3.max(fams, (x) => x.value!) || 1)))
-    .style("fill", (f) => ctx.ink(subOf(f))).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+    .style("fill", (f) => ctx.ink(subOf(f))).style("stroke", edge).attr("stroke-width", 1.5);
   const ringR = RL - 22, defs = g.append("defs");
   fams.forEach((f, i) => {
     const [a0, a1] = span(f), len = (a1 - a0) * ringR, name = f.data.name;
@@ -47,13 +47,13 @@ const render: ChartRender = (ctx) => {
     const large = a1 - a0 > Math.PI ? 1 : 0, arcD = flip ? `M${pt(a1)}A${ringR},${ringR} 0 ${large} 0 ${pt(a0)}` : `M${pt(a0)}A${ringR},${ringR} 0 ${large} 1 ${pt(a1)}`;
     const id = `crt-fam-${i}-${Math.random().toString(36).slice(2, 7)}`;
     defs.append("path").attr("id", id).attr("d", arcD);
-    g.append("text").attr("dy", flip ? "0.9em" : "-0.25em").style("font-size", "9.5px").style("font-weight", 700).style("fill", ctx.ink(subOf(f))).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).style("pointer-events", "none")
+    g.append("text").attr("dy", flip ? "0.9em" : "-0.25em").style("font-size", "9.5px").style("font-weight", 700).style("fill", ctx.ink(subOf(f))).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3).style("pointer-events", "none")
       .append("textPath").attr("href", `#${id}`).attr("startOffset", "50%").attr("text-anchor", "middle").text(name);
   });
   // centre: the order's name, and a key for the two halves
   g.append("circle").attr("r", 4).style("fill", "var(--fg)");
-  g.append("text").attr("class", "big").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 4).attr("y", -14).attr("text-anchor", "middle").style("font-size", "15px").text(root.data.name);
-  g.append("text").attr("y", 18).attr("text-anchor", "middle").style("font-size", "10px").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text(f(root.value!));
+  g.append("text").attr("class", "big").style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 4).attr("y", -14).attr("text-anchor", "middle").style("font-size", "15px").text(root.data.name);
+  g.append("text").attr("y", 18).attr("text-anchor", "middle").style("font-size", "10px").style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3).text(f(root.value!));
   const keyG = svg.append("g").attr("transform", "translate(8,18)");
   SUBNAME.filter(Boolean).forEach((s, i) => { keyG.append("circle").attr("cx", 5).attr("cy", i * 16 - 4).attr("r", 5).style("fill", ctx.ink(i)); keyG.append("text").attr("class", "lab").attr("x", 14).attr("y", i * 16).style("font-size", "11px").text(s); });
   const genusInfo = (l: d3.HierarchyPointNode<Node>) => ({ label: `${l.data.name} (${l.parent!.data.name})`, value: f(l.data.value!), note: l.data.example ? `e.g. ${l.data.example}` : undefined });

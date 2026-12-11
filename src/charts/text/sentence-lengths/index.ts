@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillRow, hint } from "../../../lib/kit";
+import { bind, dur, num, fillRow, hint , edge } from "../../../lib/kit";
 
 type Data = { title: string; part: string; author: string; year: number; chapters: string[]; columns: string[]; sentences: [number, number, string][] };
 type S = { ch: number; words: number; text: string; k: number; i: number };
@@ -41,7 +41,7 @@ const render: ChartRender = (ctx) => {
   const note = g.append("g").style("pointer-events", "none");
   const tx = W - (narrow ? 176 : 196), ty = top + 34;
   note.append("path").attr("d", `M${fx},${fy - 3} C${fx + 20},${top + 12} ${tx - 60},${top + 12} ${tx - 6},${ty - 4}`).style("fill", "none").style("stroke", ctx.ink(1)).attr("stroke-dasharray", "2 3");
-  const nt = note.append("text").attr("class", "lab").attr("x", tx).attr("y", ty).style("font-size", "11.5px").style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 4);
+  const nt = note.append("text").attr("class", "lab").attr("x", tx).attr("y", ty).style("font-size", "11.5px").style("paint-order", "stroke").style("stroke", edge).attr("stroke-width", 4);
   // its first words, up to six and about 26 characters so the quote stays in frame
   const qw: string[] = []; for (const w of first.text.split(/\s+/).slice(0, 6)) { if (qw.length && [...qw, w].join(" ").length > 26) break; qw.push(w); }
   nt.append("tspan").style("font-weight", 700).text(`“${qw.join(" ").replace(/[,;:.…]+$/, "")}…”`);

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, num, fillRow } from "../../../lib/kit";
+import { bind, num, fillRow , edge } from "../../../lib/kit";
 
 type Row = { animal: string; group: string; low: number; high: number };
 const render: ChartRender = (ctx) => {
@@ -33,7 +33,7 @@ const render: ChartRender = (ctx) => {
   const trail = row.append("rect").attr("x", x0).attr("y", -1).attr("height", 2).attr("width", (d) => x(d.high) - x0).style("fill", col).style("opacity", 0.5);
   const marble = row.append("g").attr("transform", (d) => `translate(${x(d.high)},0)`);
   marble.append("circle").attr("r", mr).style("fill", col);
-  const swirl = marble.append("path").attr("d", `M${-mr + 2},0 C${-mr / 2},${-mr} ${mr / 2},${mr} ${mr - 2},0`).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 2).style("opacity", 0.75).attr("transform", (d) => `rotate(${((x(d.high) - x0) / mr) * 57.3})`);
+  const swirl = marble.append("path").attr("d", `M${-mr + 2},0 C${-mr / 2},${-mr} ${mr / 2},${mr} ${mr - 2},0`).style("fill", "none").style("stroke", edge).attr("stroke-width", 2).style("opacity", 0.75).attr("transform", (d) => `rotate(${((x(d.high) - x0) / mr) * 57.3})`);
   marble.append("circle").attr("r", 2.4).attr("cx", -3).attr("cy", -3).style("fill", "var(--surface)").style("opacity", 0.5);
   const val = row.append("text").attr("class", "v").attr("x", (d) => x(d.high) + mr + 5).attr("y", 4).style("font-size", "11px").text((d) => f.short(d.high))
     .attr("text-anchor", (d) => (x(d.high) + mr + 50 > x1 ? "end" : "start")).attr("dx", (d) => (x(d.high) + mr + 50 > x1 ? -2 * mr - 10 : 0));

@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-110m.json";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, fillRow } from "../../../lib/kit";
+import { bind, dur, num, fillRow , edge } from "../../../lib/kit";
 
 type Row = { id: string; name: string; twh: number };
 // the largest "round" number (1, 2, 2.5, 4, 5 × 10ⁿ) not above v, for the key's reference circles
@@ -35,7 +35,7 @@ const render: ChartRender = (ctx) => {
   for (let k = 0; k < 300; k++) sim.tick();
   nodes.forEach((n) => { n.x = Math.max(n.r, Math.min(W - n.r, n.x)); n.y = Math.max(n.r, Math.min(H - n.r, n.y)); });
   const node = g.append("g").selectAll("g").data(nodes).join("g").attr("transform", (n) => `translate(${n.x},${n.y})`);
-  const circ = node.append("circle").attr("r", (n) => n.r).style("fill", (n) => (n.i === 0 ? ctx.ink(4) : ctx.ink(2))).style("fill-opacity", (n) => (n.i === 0 ? 0.95 : 0.75)).style("stroke", "var(--surface)").attr("stroke-width", 1);
+  const circ = node.append("circle").attr("r", (n) => n.r).style("fill", (n) => (n.i === 0 ? ctx.ink(4) : ctx.ink(2))).style("fill-opacity", (n) => (n.i === 0 ? 0.95 : 0.75)).style("stroke", edge).attr("stroke-width", 1);
   node.filter((n) => n.r >= (narrow ? 15 : 13)).append("text").attr("text-anchor", "middle").attr("y", (n) => (n.r > 22 ? -1 : 3)).style("fill", "var(--surface)").style("font-weight", 700).style("pointer-events", "none")
     .style("font-size", (n) => `${narrow ? 11 : Math.min(14, Math.max(8.5, n.r / 3))}px`).text((n) => { const nm = n.name === "United States" ? "USA" : n.name === "United Kingdom" ? "UK" : n.name; return nm.length <= n.r / (narrow ? 3.9 : 3.4) ? nm : nm.slice(0, 3).toUpperCase(); });
   node.filter((n) => n.r > (narrow ? 1e9 : 22)).append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 13).style("fill", "var(--surface)").style("pointer-events", "none").style("font-size", "10px").text((n) => f(n.twh));

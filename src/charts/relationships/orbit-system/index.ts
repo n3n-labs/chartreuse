@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint , edge } from "../../../lib/kit";
 
 type Row = { planet: string; au: number; radius: number; days: number; insolation: number };
 
@@ -23,13 +23,13 @@ const render: ChartRender = (ctx) => {
   const orbit = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", cx).attr("cy", cy).attr("r", (p) => rO(p.au)).style("fill", "none").style("stroke", "var(--line)").attr("stroke-width", 1);
   if (earthAu) {
     g.append("circle").attr("cx", cx).attr("cy", cy).attr("r", rO(earthAu)).style("fill", "none").style("stroke", ctx.ink(2)).attr("stroke-width", 1.5).attr("stroke-dasharray", "4 4");
-    g.append("text").attr("x", cx).attr("y", cy - rO(earthAu) - 6).attr("text-anchor", "middle").style("font-size", "10px").style("fill", ctx.ink(2)).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3px").text("Earth's sunlight");
+    g.append("text").attr("x", cx).attr("y", cy - rO(earthAu) - 6).attr("text-anchor", "middle").style("font-size", "10px").style("fill", ctx.ink(2)).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", "3px").text("Earth's sunlight");
   }
   // planets start spread round their orbits (their real phases are not in the data)
   const P = g.append("g").selectAll("g").data(d).join("g");
   P.append("circle").attr("r", 13).style("fill", "transparent");
-  P.append("circle").attr("r", (p) => rP(p.radius)).style("fill", (p) => (warm(p) ? ctx.ink(1) : ctx.ink(0))).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
-  P.append("text").attr("class", "lab").attr("y", (p) => -rP(p.radius) - 4).attr("text-anchor", "middle").style("font-weight", 700).style("font-size", "11px").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3px").text((p) => p.planet);
+  P.append("circle").attr("r", (p) => rP(p.radius)).style("fill", (p) => (warm(p) ? ctx.ink(1) : ctx.ink(0))).style("stroke", edge).attr("stroke-width", 1.5);
+  P.append("text").attr("class", "lab").attr("y", (p) => -rP(p.radius) - 4).attr("text-anchor", "middle").style("font-weight", 700).style("font-size", "11px").style("paint-order", "stroke").style("stroke", edge).style("stroke-width", "3px").text((p) => p.planet);
   const place = (t: number) => P.attr("transform", (p, i) => { const ang = -Math.PI / 2 + i * 0.9 + (t / p.days) * Math.PI * 2; return `translate(${cx + Math.cos(ang) * rO(p.au)},${cy + Math.sin(ang) * rO(p.au)})`; });
   place(0);
   // a side table: the year length of each planet, in Earth days

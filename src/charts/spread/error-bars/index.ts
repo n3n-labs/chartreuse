@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, clip, dur, num, domainFor, fillRow, hint } from "../../../lib/kit";
+import { bind, axisX, clip, dur, num, domainFor, fillRow, hint , edge } from "../../../lib/kit";
 
 type Row = { date: string; value: number; lo: number; hi: number; observer: string; group?: string };
 
@@ -37,7 +37,7 @@ const render: ChartRender = (ctx) => {
   if (narrow) R0.append("text").attr("class", "v").attr("x", 0).attr("y", 4).style("font-size", "11px").style("fill", "var(--muted)").text((r) => r.date.slice(0, 4));
   else R0.append("text").attr("class", "lab").attr("x", 0).attr("y", 3.5).style("font-size", "9.5px").text((r) => `${r.date.slice(0, 4)} ${clip(r.observer, 26)}`);
   const bar = R0.append("line").attr("x1", (r) => x(r.lo)).attr("x2", (r) => x(r.hi)).style("stroke", (r) => inkOf(gi(r))).attr("stroke-width", 2).attr("stroke-linecap", "round");
-  R0.append("circle").attr("cx", (r) => x(r.value)).attr("r", 3.4).style("fill", (r) => inkOf(gi(r))).style("stroke", "var(--surface)").attr("stroke-width", 1);
+  R0.append("circle").attr("cx", (r) => x(r.value)).attr("r", 3.4).style("fill", (r) => inkOf(gi(r))).style("stroke", edge).attr("stroke-width", 1);
   const info = (r: Row) => ({ label: `${r.observer} (${r.date})`, value: f(r.value), note: `${r.group}; range ${f.short(r.lo)} to ${f.short(r.hi)}` });
   const since = d3.min(rows, (r) => r.date.slice(0, 4));
   bind(ctx, R0, info, gi);

@@ -1,7 +1,7 @@
 import * as d3 from "d3";
 import { createNoise2D } from "simplex-noise";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num , edge } from "../../../lib/kit";
 
 type Row = { country: string; population: number };
 
@@ -28,7 +28,7 @@ const render: ChartRender = (ctx) => {
     return d3.line().curve(d3.curveCatmullRomClosed)(pts)!; };
   const isle = g.selectAll("g.i").data(nodes).join("g").attr("class", "i");
   const shore = isle.append("path").attr("d", (n: any) => coast(n)).style("fill", "none").style("stroke", (n: any) => ctx.ink(n.i % 6)).attr("stroke-width", 6).style("opacity", 0.25);
-  const land = isle.append("path").attr("d", (n: any) => coast(n)).style("fill", (n: any) => ctx.ink(n.i % 6)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  const land = isle.append("path").attr("d", (n: any) => coast(n)).style("fill", (n: any) => ctx.ink(n.i % 6)).style("stroke", edge).attr("stroke-width", 1.5);
   // a peak marker and the name, typed by code
   isle.append("path").attr("d", (n: any) => `M${n.x - 5},${n.y + 3} L${n.x},${n.y - 6} L${n.x + 5},${n.y + 3}Z`).style("fill", "var(--surface)").style("opacity", 0.7);
   isle.append("text").attr("class", "lab").attr("x", (n: any) => n.x).attr("y", (n: any) => n.y + (n.r - 10) + 16).attr("text-anchor", "middle").style("font-weight", 600).text((n: any) => n.country);

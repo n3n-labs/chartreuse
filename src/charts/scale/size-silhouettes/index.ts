@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, domainFor, fillH, hint } from "../../../lib/kit";
+import { bind, dur, num, domainFor, fillH, hint , edge } from "../../../lib/kit";
 import { fieldOf } from "../../../lib/fmt";
 
 // building = each object's label, metres = its height; rank, floors, city, country and year are optional extras for the labels
@@ -38,7 +38,7 @@ const render: ChartRender = (ctx) => {
   // floor lines (when the rows have floors): one every five floors, spaced by the real floor count
   B.filter((r) => has(r.floors) && +r.floors! > 0).append("path").attr("d", (r) => { const n = +r.floors!, h = (base - y(r.metres)) * (kind === "tower" ? 0.86 : 0.97), w = x.bandwidth(), st = Math.max(5, Math.ceil(n / 200) * 5); let p = "";
     for (let f = st; f < n; f += st) { const fy = -(f / n) * h; const fw = kind === "box" ? w * 0.42 : kind === "column" ? Math.min(w * 0.22, h / 2) - 1 : fy > -h * 0.5 ? w * 0.42 : fy > -h * 0.74 ? w * 0.3 : w * 0.18; p += `M${w / 2 - fw},${fy}H${w / 2 + fw}`; } return p; })
-    .style("stroke", "var(--surface)").attr("stroke-width", 0.6).style("opacity", 0.5).style("pointer-events", "none");
+    .style("stroke", edge).attr("stroke-width", 0.6).style("opacity", 0.5).style("pointer-events", "none");
   B.append("text").attr("class", "v").attr("x", x.bandwidth() / 2).attr("y", (r) => y(r.metres) - base - 6).attr("text-anchor", "middle").style("font-size", "10.5px").style("font-weight", 600).text((r) => fm.short(r.metres >= 100 ? Math.round(r.metres) : r.metres));
   const lab = B.append("text").attr("class", "lab").attr("y", 16).attr("text-anchor", "middle").style("font-size", "10px").style("font-weight", 600);
   lab.each(function (r) { const t = d3.select(this); wrap(r.building, narrow ? 8 : 12).slice(0, 3).forEach((l, i) => t.append("tspan").attr("x", x.bandwidth() / 2).attr("dy", i ? 12 : 0).text(l)); });

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, legend, num, hint, clip } from "../../../lib/kit";
+import { bind, dur, legend, num, hint, clip , edge } from "../../../lib/kit";
 
 type Row = { country: string; tonnes: number; group?: string };
 type Data = { year: number; countries: Row[] };
@@ -30,8 +30,8 @@ const render: ChartRender = (ctx) => {
   // the ground: a diamond of streets
   const gp = (i: number, j: number) => [cx + (i - j) * (tw / 2), base + (i + j) * (th / 2)] as [number, number];
   g.append("path").attr("d", `M${gp(0, 0)}L${gp(N, 0)}L${gp(N, N)}L${gp(0, N)}Z`).style("fill", "var(--rest)").style("opacity", 0.25);
-  for (let k = 0; k <= N; k++) { g.append("line").attr("x1", gp(k, 0)[0]).attr("y1", gp(k, 0)[1]).attr("x2", gp(k, N)[0]).attr("y2", gp(k, N)[1]).style("stroke", "var(--surface)").attr("stroke-width", 3);
-    g.append("line").attr("x1", gp(0, k)[0]).attr("y1", gp(0, k)[1]).attr("x2", gp(N, k)[0]).attr("y2", gp(N, k)[1]).style("stroke", "var(--surface)").attr("stroke-width", 3); }
+  for (let k = 0; k <= N; k++) { g.append("line").attr("x1", gp(k, 0)[0]).attr("y1", gp(k, 0)[1]).attr("x2", gp(k, N)[0]).attr("y2", gp(k, N)[1]).style("stroke", edge).attr("stroke-width", 3);
+    g.append("line").attr("x1", gp(0, k)[0]).attr("y1", gp(0, k)[1]).attr("x2", gp(N, k)[0]).attr("y2", gp(N, k)[1]).style("stroke", edge).attr("stroke-width", 3); }
   const faces = (b: (typeof B)[number], hh: number) => { const { ox, oy } = b, T = [ox, oy], R = [ox + fw / 2, oy + fh / 2], Bt = [ox, oy + fh], L = [ox - fw / 2, oy + fh / 2];
     const up = (p: number[]) => [p[0], p[1] - hh];
     const poly = (ps: number[][]) => "M" + ps.map((p) => p.join(",")).join("L") + "Z";
@@ -46,12 +46,12 @@ const render: ChartRender = (ctx) => {
   bld.append("path").attr("class", "l").style("fill", col).style("fill-opacity", 0.62);
   bld.append("path").attr("class", "r").style("fill", col).style("fill-opacity", 0.84);
   bld.append("path").attr("class", "t").style("fill", col);
-  bld.append("path").attr("class", "fl").style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 0.6).style("opacity", 0.55);
-  bld.selectAll("path.l, path.r, path.t").style("stroke", "var(--surface)").attr("stroke-width", 0.8);
+  bld.append("path").attr("class", "fl").style("fill", "none").style("stroke", edge).attr("stroke-width", 0.6).style("opacity", 0.55);
+  bld.selectAll("path.l, path.r, path.t").style("stroke", edge).attr("stroke-width", 0.8);
   draw(bld as any, 1);
   // name tags on the pavement in front of each tower, and the value on its roof
   const tag = g.append("g").style("pointer-events", "none").selectAll("g").data(B).join("g").attr("transform", (b) => `translate(${b.ox},${b.oy + fh + 13})`);
-  tag.append("text").attr("class", "lab").attr("text-anchor", "middle").style("font-size", `${Math.max(8.5, 10.5 * k4)}px`).style("font-weight", 600).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3px").text((b) => SHORT[b.country] || clip(b.country, Math.round(13 * k4 - (N > 4 ? 1 : 0))));
+  tag.append("text").attr("class", "lab").attr("text-anchor", "middle").style("font-size", `${Math.max(8.5, 10.5 * k4)}px`).style("font-weight", 600).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", "3px").text((b) => SHORT[b.country] || clip(b.country, Math.round(13 * k4 - (N > 4 ? 1 : 0))));
   const roof = g.append("g").style("pointer-events", "none").selectAll("text").data(B.filter((b) => b.k < 4)).join("text").attr("class", "v").attr("x", (b) => b.ox).attr("y", (b) => b.oy - b.hh - 6).attr("text-anchor", "middle").style("font-size", "11px").text((b) => nf.short(b.tonnes));
   // a roof value that would sit on one already placed (two similar towers side by side) is dropped; boxes are measured
   // 1.6× their drawn size, since the look's text pass can enlarge values after drawing

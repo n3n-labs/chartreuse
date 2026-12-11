@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, domainFor, fillH } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, fillH , edge } from "../../../lib/kit";
 
 type Row = { year: number; sunspots: number };
 
@@ -30,7 +30,7 @@ const render: ChartRender = (ctx) => {
   // snow on every summit above the top guide
   defs.append("clipPath").attr("id", `${id}-snow`).append("rect").attr("x", 0).attr("y", 0).attr("width", W).attr("height", y(snowAt));
   const snow = g.append("path").attr("d", areaFn(d)!).attr("clip-path", `url(#${id}-snow)`).style("fill", "var(--fg)").style("opacity", 0.85);
-  g.append("path").attr("d", d3.line<Row>().x((r) => x(r.year)).y((r) => y(r.sunspots)).curve(d3.curveMonotoneX)(d)!).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 1);
+  g.append("path").attr("d", d3.line<Row>().x((r) => x(r.year)).y((r) => y(r.sunspots)).curve(d3.curveMonotoneX)(d)!).style("fill", "none").style("stroke", edge).attr("stroke-width", 1);
   g.append("rect").attr("x", 0).attr("y", base).attr("width", W).attr("height", 2).style("fill", "var(--line)");
   axisX(g, x, base + 2, 6, (v) => `${v}`);
   // summit flags; names only where there is room
