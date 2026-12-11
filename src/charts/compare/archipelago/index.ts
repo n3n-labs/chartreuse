@@ -27,8 +27,8 @@ const render: ChartRender = (ctx) => {
     for (let a = 0; a < Math.PI * 2; a += Math.PI / 36) { const k = 1 + 0.22 * noise(Math.cos(a) * 1.3 + n.i * 9, Math.sin(a) * 1.3 + t); pts.push([n.x + Math.cos(a) * R * k, n.y + Math.sin(a) * R * k]); }
     return d3.line().curve(d3.curveCatmullRomClosed)(pts)!; };
   const isle = g.selectAll("g.i").data(nodes).join("g").attr("class", "i");
-  const shore = isle.append("path").attr("d", (n: any) => coast(n)).style("fill", "none").style("stroke", (n: any) => ctx.ink(n.i % 6)).attr("stroke-width", 6).style("opacity", 0.25);
-  const land = isle.append("path").attr("d", (n: any) => coast(n)).style("fill", (n: any) => ctx.ink(n.i % 6)).style("stroke", edge).attr("stroke-width", 1.5);
+  const shore = isle.append("path").attr("d", (n: any) => coast(n)).style("fill", "none").style("stroke", (n: any) => ctx.ink(n.i)).attr("stroke-width", 6).style("opacity", 0.25);
+  const land = isle.append("path").attr("d", (n: any) => coast(n)).style("fill", (n: any) => ctx.ink(n.i)).style("stroke", edge).attr("stroke-width", 1.5);
   // a peak marker and the name, typed by code
   isle.append("path").attr("d", (n: any) => `M${n.x - 5},${n.y + 3} L${n.x},${n.y - 6} L${n.x + 5},${n.y + 3}Z`).style("fill", "var(--surface)").style("opacity", 0.7);
   isle.append("text").attr("class", "lab").attr("x", (n: any) => n.x).attr("y", (n: any) => n.y + (n.r - 10) + 16).attr("text-anchor", "middle").style("font-weight", 600).text((n: any) => n.country);

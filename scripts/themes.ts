@@ -18,6 +18,13 @@ export const LENIENT: Record<string, string[]> = {};
 // shades, and Bold's light inks, are the same hues deepened to 3:1. Dark inks are already well over 3:1 and serve both tones.
 // c1 sits on Kon-peki's hue (OKLCH H 256, her favourite ink, true colour #2c66af) at each variant's own L and C;
 // the light line shade is nudged L .660 -> .655 (#5a94e1 -> #5892df) to clear 3:1 on the surface.
+// c7 is the old c1, the Ajisai-close periwinkle (dark #708ce8, Soft light #84a0f6, light line #728de2, OKLCH H 269), kept
+// beside Kon-peki c1 because Neha liked it (2026-12-11), a little darker than c1 (values she approved): OKLCH H ~271,
+// C .14 dark / .13 light. Dark #576dc6 (L .56, both tones); Soft light fill #6a80d4 (L .62). The light line shade and Bold
+// light fill #586cbf take the same hue and chroma at L .555: at the fill's L .62 the line sat too close to c1's line for
+// colour-blind readers (c1's line deepens on cream), and .555 is the first step that clears ΔE 8 there. Papers, highlights
+// follow from the generator. Colour-blind readers get ΔE >= 8 from c1 (checked); under normal vision c7-c1 is ΔE 8.7-10.6,
+// short of 15, so the "seventh" check reports it as a warning (series 7 sits next to c6, which it clears in full).
 const IRO_BASE = {
   dark: { paper: "#1a1714", surface: "#211d19", raise: "#2a2520", fg: "#ede6da", "fg-2": "#cfc6b8", muted: "#a39a8c", grid: "#2c2823", line: "#39322b", rest: "#4d463d", hl: "#29241f",
     fail: "#f08a86", brand: "#b5d44a", "brand-ink": "#1a1714", "brand-2": "#3fbfa6", grain: ".07" },
@@ -25,9 +32,9 @@ const IRO_BASE = {
     fail: "#b32a28", brand: "#b5d44a", "brand-ink": "#1a1714", "brand-2": "#037261", grain: ".045" },
 };
 const IRO_INKS = {
-  dark: ["#5493e6", "#d27831", "#0eaa91", "#9c7edd", "#b98a07", "#d56a8e"],
-  softLight: ["#6ca7f5", "#e38d4f", "#16bfa4", "#ad92ec", "#cb9d33", "#e680a1"],
-  boldLight: ["#5892df", "#d07c3d", "#23a28c", "#9d82db", "#b68a1c", "#d67192"],
+  dark: ["#5493e6", "#d27831", "#0eaa91", "#9c7edd", "#b98a07", "#d56a8e", "#576dc6"],
+  softLight: ["#6ca7f5", "#e38d4f", "#16bfa4", "#ad92ec", "#cb9d33", "#e680a1", "#6a80d4"],
+  boldLight: ["#5892df", "#d07c3d", "#23a28c", "#9d82db", "#b68a1c", "#d67192", "#586cbf"],
 };
 function iroSet(tone: "soft" | "bold", mode: "dark" | "light"): Tokens {
   const fills = mode === "dark" ? IRO_INKS.dark : tone === "soft" ? IRO_INKS.softLight : IRO_INKS.boldLight;

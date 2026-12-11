@@ -1,7 +1,7 @@
 import * as d3 from "d3";
 import type { ChartMeta, Ctx, Detail, MotionKind, Sound } from "./types";
 import { sound } from "./sound";
-import { watchLines } from "./lines";
+import { watchLines, inkSlot, ink as inkCss, line as lineCss } from "./lines";
 import { fitText } from "./textfit";
 import { fmt } from "./fmt";
 import { makeNote } from "./annotate";
@@ -120,10 +120,12 @@ export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta,
   // fallback for views that never deliver observer callbacks: check the position after drawing and on scroll
   const check = () => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.85 && r.bottom > innerHeight * 0.15) fire(); };
   io.observe(el); addEventListener("scroll", check, { passive: true }); setTimeout(check, 60);
-  const tokens = () => Object.fromEntries([0, 1, 2, 3, 4, 5].flatMap((i) => [[`ink${i}`, css(`--c${i + 1}`)], [`line${i}`, css(`--c${i + 1}-line`) || css(`--c${i + 1}`)]]).concat([["fg", css("--fg")], ["muted", css("--muted")], ["grid", css("--grid")], ["rest", css("--rest")], ["surface", css("--surface")], ["paper", css("--paper")], ["fail", css("--fail")]]));
+  // ink6/line6: the seventh ink where the theme has one, else c1 (as series 7 has always been)
+  const tokens = () => Object.fromEntries([0, 1, 2, 3, 4, 5].flatMap((i) => [[`ink${i}`, css(`--c${i + 1}`)], [`line${i}`, css(`--c${i + 1}-line`) || css(`--c${i + 1}`)]])
+    .concat([["ink6", css("--c7") || css("--c1")], ["line6", css("--c7-line") || css("--c7") || css("--c1-line") || css("--c1")]]).concat([["fg", css("--fg")], ["muted", css("--muted")], ["grid", css("--grid")], ["rest", css("--rest")], ["surface", css("--surface")], ["paper", css("--paper")], ["fail", css("--fail")]]));
   const ctx: Ctx = {
     el, data, meta, width: el.clientWidth || 600, height: hooks.height, reduced: RM.matches,
-    ink: (i: number) => `var(--c${((((i | 0) % 6) + 6) % 6) + 1})`, line: (i: number) => `var(--c${((((i | 0) % 6) + 6) % 6) + 1}-line, var(--c${((((i | 0) % 6) + 6) % 6) + 1}))`, rest: "var(--rest)",
+    ink: (i: number) => inkCss(inkSlot(i)), line: (i: number) => lineCss(inkSlot(i)), rest: "var(--rest)", // series 7 is c7 (c1 without one)
     get tokens() { return tokens(); },
     fmt,
     svg: (w, h) => d3.select(el).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("width", "100%").attr("role", "img").attr("aria-label", meta.title).style("overflow", "visible") as any,

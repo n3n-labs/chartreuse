@@ -4,7 +4,7 @@ The rules every Chartreuse theme keeps, for people and for agents. A theme chang
 
 ## Colour
 
-- **At most six inks, always in the same order.** Series take `--c1`, `--c2` … `--c6` in turn (`ctx.ink(0..5)` in a chart). Never more than six: fold the rest into "Other", or use one ink in shades. The order is part of the theme's safety: neighbouring inks are checked against each other.
+- **Six inks, always in the same order (seven in Iroshizuku).** Series take `--c1`, `--c2` … `--c6` in turn (`ctx.ink(0..5)` in a chart). Plan for six: fold the rest into "Other", or use one ink in shades. A theme may add an optional seventh, `--c7` (Iroshizuku does): series 7 (`ctx.ink(6)`) takes it, and in a six-ink theme it repeats `--c1` as before; past seven the six inks repeat. The order is part of the theme's safety: neighbouring inks are checked against each other, and a seventh counts as a neighbour of c6 (and, for colour-blind readers, of c1).
 - **Grey for what isn't highlighted.** Marks that are not the point of the chart use `--rest`, so the highlighted ones stand out without a seventh colour.
 - **Text is never a series colour.** Labels, values and titles use the text tokens (`--fg`, `--fg-2`, `--muted`). Name a series in text next to its mark instead of colouring the words.
 - **No hex colours in charts.** Charts read only the tokens, which is why one theme file restyles all 200 charts.
@@ -90,3 +90,6 @@ A best guess from analysis in OKLCH, not a record: nothing in the repo records t
 | c4 `#9c7edd` | Murasaki-shikibu `#765fa8` | x1.24 | +.12 | 0° |
 | c5 `#b98a07` | To-ro `#f0b018` | x0.84 | -.14 | +3° |
 | c6 `#d56a8e` | Hana-ikada `#ed7e93` | x1.01 | -.06 | -9° |
+| c7 `#576dc6` | Ajisai, the old c1 kept (`#708ce8`, H 269) | x1.00 | +.11 | +15° (H 271) |
+
+**c7, the seventh ink (2026-12-11).** When c1 moved to Kon-peki's hue, Neha still liked the old periwinkle, so Iroshizuku keeps both: Kon-peki stays c1 and the old Ajisai-close periwinkle comes back as c7, a little darker than c1. At its old lightness it sat only ΔE 3 from the new c1 (under 1.5 for protan and deutan readers): two names for one colour. So c7 keeps its violet-leaning hue (OKLCH H about 271) and chroma (.14 dark, .13 light) and goes darker, at the values Neha approved: dark `#708ce8` to `#576dc6` (L .66 to .56, 3.75:1 on the graphite paper), Soft light fill `#84a0f6` to `#6a80d4` (L .72 to .62). The light line shade and Bold light fill (`#728de2` before) take the same hue and chroma at L .555, `#586cbf`: at the fill's L .62 the line sat too close to c1's line for colour-blind readers (c1's line deepens on the cream paper), and .555 is the first step that clears ΔE 8 there. No paper needs its own c7. Against c1 that is ΔE 10.4 (dark) and 8.7 to 10.6 (light, the low end on cream) under normal vision, and 8.0 to 11.3 under protan and deutan. Colour-blind readers get the full ΔE 8 in every tone, mode and paper (checked); under normal vision c7 and c1 stay short of 15, so the theme check reports that pair as a warning, not a failure. Series 7 sits next to c6, which it clears in full (ΔE 20 or more).

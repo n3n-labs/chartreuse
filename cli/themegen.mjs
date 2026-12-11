@@ -22,6 +22,11 @@
 // Geist / Geist / Geist Mono; --f-hand = Shantell Sans (annotations only). A theme's own fonts override both tones.
 // Highlighters: --cN-highlight is each line shade as a translucent #rrggbbaa wash; text (--fg) on it over the surface and
 // the paper keeps >= 4.5:1.
+// A seventh ink is optional (Neha, 2026-12-11: Iroshizuku keeps its old Ajisai periwinkle as c7 beside Kon-peki c1). A
+// theme that sets --c7 gets every check on it too: c7 is c6's neighbour, and for colour-blind readers c1's too; c7 against
+// c1 under normal vision is reported on its own ("seventh": a warning below ΔE 15, a failure below 8).
+// A theme without it behaves as before: its file unsets --c7 (SEVENTH_RESET), so the core's var(--c7, var(--c1)) repeats
+// c1 for a 7th series even when the page also loads Iroshizuku's tokens (chartreuse.css, the site's theme.css).
 
                                     
                                    
@@ -35,7 +40,11 @@ export const TONE_TOKENS = ["c1", "c2", "c3", "c4", "c5", "c6", "c1-line", "c2-l
 /** Optional secondary encoding per ink: a pattern paint for fills and a dash for lines (both tones, both modes). */
 export const ENCODING_TOKENS = ["c1-pattern", "c2-pattern", "c3-pattern", "c4-pattern", "c5-pattern", "c6-pattern", "c1-dash", "c2-dash", "c3-dash", "c4-dash", "c5-dash", "c6-dash"]         ;
 /** Translucent highlighter per ink (#rrggbbaa), for annotations. */
-export const HIGHLIGHT_TOKENS = ["c1-highlight", "c2-highlight", "c3-highlight", "c4-highlight", "c5-highlight", "c6-highlight"]         ;
+export const HIGHLIGHT_TOKENS = ["c1-highlight", "c2-highlight", "c3-highlight", "c4-highlight", "c5-highlight", "c6-highlight", "c7-highlight"]         ;
+/** The optional seventh ink: fill, line shade, highlighter. Only themes that set --c7 have them (iroshizuku does). */
+export const SEVENTH = ["c7", "c7-line", "c7-highlight"]         ;
+/** What a six-ink theme file ends with: --c7 unset above any theme or paper selector, so a 7th series repeats c1. */
+export const SEVENTH_RESET = `:root:root:root:root:root { ${SEVENTH.map((k) => `--${k}: initial;`).join(" ")} }`;
 /** Optional depth effects (docs/theme-format.md), per mode, honoured by the core (src/lib/lines.ts) only while set:
  *  --fx-glow "<blur px> <opacity>" on lines and small dots; --fx-gradient "<top lift> <base depth> <highlight opacity>"
  *  on big fills (vertical gradient from the ink, 1px top highlight on bars); --fx-shadow "<dy> <blur> <opacity>" under bars;
@@ -44,7 +53,7 @@ export const FX_TOKENS = ["fx-glow", "fx-gradient", "fx-shadow", "fx-panel"]    
                                                                      
 export const FONT_TOKENS = ["f-display", "f-body", "f-mono", "f-hand"]         ;
                                                                                                                                                                       
-                                                                                                                               
+                                                                                                                                                          
                                                           
                                                                        
                             
@@ -65,6 +74,10 @@ export const FONT_TOKENS = ["f-display", "f-body", "f-mono", "f-hand"]         ;
 export const LIMITS = { cvd: 8, normal: 15, bold: 3, soft: 2, line: 3, text: 4.5, encoded: 8 }         ;
 const INKS = ["c1", "c2", "c3", "c4", "c5", "c6"]         ;
 const LINES = ["c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line"]         ;
+                                        
+/** The inks a token set has: c1-c6, and c7 when the theme sets it. */
+export const inksOf = (t                                  )        => (t.c7 ? [...INKS, "c7"] : [...INKS]);
+const lineOf = (k     ) => `${k}-line`                 ;
 
 // ---------- colour conversions ----------
                                    
@@ -148,13 +161,21 @@ export function brandText(brand        , mode      )         {
 export function checkSet(t        , mode      )          {
   const out          = [], tone       = t.tone === "bold" ? "bold" : "soft";
   const add = (id        , label        , value        , need        , detail        ) => out.push({ tone, mode, id, label, value: r2(value), need, level: value >= need ? "pass" : "fail", detail });
-  const sets                       = [["fills", INKS.map((k) => t[k])], ["lines", LINES.map((k, i) => t[k] || t[INKS[i]])]];
+  const keys = inksOf(t), n = keys.length;
+  const sets                       = [["fills", keys.map((k) => t[k] )], ["lines", keys.map((k) => t[lineOf(k)] || t[k] )]];
+  // neighbours: c1-c2 … c5-c6, and with a seventh ink c6-c7; for colour-blind readers also c7-c1 (both blues: c7 must
+  // differ from c1 in lightness). c7-c1 under normal vision is reported on its own ("seventh"), a warning below ΔE 15.
+  const nb                     = [...Array(n - 1).keys()].map((i) => [i, i + 1]);
   const sep = (k      ) => { let worst = Infinity, at = "";
-    for (const [name, inks] of sets) for (let i = 0; i < 5; i++) { const d = deltaE(inks[i], inks[i + 1], k); if (d < worst) { worst = d; at = `c${i + 1}-c${i + 2} ${name}`; } }
+    for (const [name, inks] of sets) for (const [i, j] of k && n === 7 ? [...nb, [6, 0]                    ] : nb) { const d = deltaE(inks[i], inks[j], k); if (d < worst) { worst = d; at = `c${i + 1}-c${j + 1} ${name}`; } }
     return [worst, at]         ; };
   for (const k of CVDS) { const [w, at] = sep(k); add(`cvd-${k}`, `Neighbouring inks apart (${k})`, w, LIMITS.cvd, `closest ${at}`); }
   const [nw, np] = sep();
   add("normal", "Neighbouring inks apart (normal vision)", nw, LIMITS.normal, `closest ${np}`);
+  if (n === 7) { // the seventh ink against c1 (normal vision): below ΔE 15 is a warning, below the colour-blind floor (8) a failure
+    const [f, l] = sets.map(([, inks]) => deltaE(inks[6], inks[0])), v = Math.min(f, l);
+    out.push({ tone, mode, id: "seventh", label: "c7 apart from c1 (normal vision)", value: r2(v), need: LIMITS.normal, level: v >= LIMITS.normal ? "pass" : v >= LIMITS.cvd ? "warn" : "fail", detail: `c7-c1 ${f <= l ? "fills" : "lines"}; told apart by lightness` });
+  }
   const low = (cs          , suffix        ) => { let w = Infinity, at = ""; cs.forEach((c, i) => { const v = contrast(c, t.surface); if (v < w) { w = v; at = `c${i + 1}${suffix}`; } }); return [w, at]         ; };
   const [fw, fp] = low(sets[0][1], "");
   add("fill-contrast", "Fills against the surface", fw, LIMITS[tone], `lowest ${fp}` + (tone === "soft" && fw < LIMITS.bold ? " (soft fills rely on filled shapes and dark labels)" : ""));
@@ -166,9 +187,9 @@ export function checkSet(t        , mode      )          {
   add("text-contrast", "Text against backgrounds", tw, LIMITS.text, `lowest ${tp}`);
   // secondary encoding: every pair, not just neighbours; a different pattern (fills) or dash (lines) relaxes the floor
   const enc = (i        , kind                    ) => { const v = (t                                      )[`c${i + 1}-${kind}`]; return v && v !== "none" ? v : ""; };
-  if (INKS.some((_, i) => enc(i, "pattern") || enc(i, "dash"))) {
+  if (keys.some((_, i) => enc(i, "pattern") || enc(i, "dash"))) {
     let worst = Infinity, at = "", val = 0, need = 0;
-    for (const [name, inks] of sets) for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) {
+    for (const [name, inks] of sets) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
       const kind = name === "fills" ? "pattern" : "dash", same = enc(i, kind) === enc(j, kind);
       for (const k of [undefined, ...CVDS]) {
         const d = deltaE(inks[i], inks[j], k), n = same ? (k ? LIMITS.cvd : LIMITS.normal) : LIMITS.encoded;
@@ -228,8 +249,8 @@ function snapContrast(L        , C        , H        , bgs          , need      
  *  --fg on it, over the surface and the paper, keeps >= 4.5:1. */
 export function highlights(t        , mode      )                         {
   const o                         = {};
-  INKS.forEach((k, i) => {
-    const c = t[LINES[i]] || t[k];
+  inksOf(t).forEach((k) => {
+    const c = t[lineOf(k)] || t[k] ;
     let a = mode === "light" ? 0.3 : 0.28, h = "";
     for (; a >= 0.08; a -= 0.02) { h = c + hx(a); if (Math.min(contrast(t.fg, over(h, t.surface)), contrast(t.fg, over(h, t.paper))) >= LIMITS.text + 0.1) break; }
     o[`${k}-highlight`] = h;
@@ -399,8 +420,8 @@ export function makeTheme(o              )        {
 export const slug = (s        ) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "brand";
 
 // ---------- the theme file (docs/theme-format.md) ----------
-const BASE_ORDER = [["paper", "surface", "raise", "fg", "fg-2", "muted", "grid", "line", "rest", "hl"], ["c1", "c2", "c3", "c4", "c5", "c6", "fail"],
-  ["c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line"], ["brand", "brand-ink", "brand-2", "grain", "tone"]];
+const BASE_ORDER = [["paper", "surface", "raise", "fg", "fg-2", "muted", "grid", "line", "rest", "hl"], ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "fail"],
+  ["c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line", "c7-line"], ["brand", "brand-ink", "brand-2", "grain", "tone"]];
 const decl = (t        , ks                   ) => ks.filter((k) => (t                          )[k] != null).map((k) => `--${k}: ${(t                          )[k]};`).join(" ");
 const has = (t        , ks                   ) => ks.some((k) => (t                          )[k] != null);
 const block = (sel        , lines          , media = false) => media
@@ -412,7 +433,8 @@ export function themeCss(th                                                     
   const hl = (t        ) => (has(t, HIGHLIGHT_TOKENS) ? [decl(t, HIGHLIGHT_TOKENS)] : []);
   const fx = (t        ) => (has(t, FX_TOKENS) ? [decl(t, FX_TOKENS)] : []);
   const light = [...BASE_ORDER.map((ks) => decl(l, ks)), ...hl(l), ...fx(l), "color-scheme: light;"];
-  const tl = (t        ) => [decl(t, ["c1", "c2", "c3", "c4", "c5", "c6"]), decl(t, ["c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line"]), ...hl(t), decl(t, [...FONT_TOKENS, "tone"])];
+  const tl = (t        ) => [decl(t, ["c1", "c2", "c3", "c4", "c5", "c6", "c7"]), decl(t, ["c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line", "c7-line"]), ...hl(t), decl(t, [...FONT_TOKENS, "tone"])];
+  const seven = TONES.some((tn) => MODES.some((m) => th[tn][m].c7));
   const encoded = has(d, ENCODING_TOKENS);
   return [...(th.imports || []), `/* ${th.comment || `chartreuse theme: ${th.name}`} */`, `/* tone: ${tone} by default; data-tone="${other}" on <html> switches to ${other}. Lines and small dots use --cN-line.${encoded ? " Fills with --cN-pattern and lines with --cN-dash get them from the core (src/lib/lines.ts)." : ""}${has(d, FX_TOKENS) ? " Depth effects (--fx-*) come from the core (src/lib/lines.ts) and src/theme.css." : ""} */`,
     ...block(":root", [...BASE_ORDER.map((ks) => decl(d, ks)), ...hl(d), ...(encoded ? [decl(d, ENCODING_TOKENS)] : []), ...fx(d), decl(d, FONT_TOKENS), `--r: ${d.r}; color-scheme: dark;`]),
@@ -420,12 +442,13 @@ export function themeCss(th                                                     
     ...block(':root[data-theme="light"]', light),
     ...block(`:root[data-tone="${other}"]`, tl(od)),
     ...block(`:root[data-tone="${other}"]:not([data-theme="dark"])`, tl(ol), true),
-    ...block(`:root[data-tone="${other}"][data-theme="light"]`, tl(ol)), ""].join("\n");
+    ...block(`:root[data-tone="${other}"][data-theme="light"]`, tl(ol)),
+    ...(seven ? [] : ["/* six inks: --c7 unset, so a 7th series repeats c1 even over Iroshizuku's seven (chartreuse.css) */", SEVENTH_RESET]), ""].join("\n");
 }
 /** Read a theme file back into its four token sets. Files without line shades fall back to the inks; files without a
  *  second tone use the same inks for both. */
 export function parseThemeCss(css        )                                                             {
-  const vars = (s                    ) => Object.fromEntries([...(s || "").matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+  const vars = (s                    ) => Object.fromEntries([...(s || "").matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]).filter(([, v]) => v !== "initial"));
   const find = (re        ) => css.match(re)?.[1];
   const darkRaw = find(/(?:^|\n)\s*:root\s*\{([^}]*)\}/);
   if (!darkRaw) throw new Error("Theme file is missing its :root { … } block");
@@ -436,7 +459,7 @@ export function parseThemeCss(css        )                                      
   const name = (css.match(/chartreuse theme: ([\w-]+)/) || [, "theme"])[1]          ;
   const fix = (t                        , tn      ) => {
     for (const k of [...COLOR_TOKENS.filter((k) => k !== "brand-2" && !k.endsWith("-line")), "f-display", "f-body", "f-mono", "r"]) if (!(k in t)) throw new Error(`Theme ${name} is missing --${k}`);
-    INKS.forEach((k) => { if (!t[`${k}-line`]) t[`${k}-line`] = t[k]; });
+    inksOf(t).forEach((k) => { if (!t[`${k}-line`]) t[`${k}-line`] = t[k]; });
     t.tone = tn; return t                     ;
   };
   const sets = { [tone]: { dark: fix(dark, tone), light: fix(light, tone) }, [other]: { dark: fix(od, other), light: fix(ol, other) } }            ;
@@ -517,12 +540,12 @@ export function papersCss()         {
 export function onPaper(t        , paper       , mode      )                                                                     {
   const surf = paper[mode].surface, dir = mode === "dark" ? 1 : -1, floor = t.tone === "bold" ? LIMITS.bold : LIMITS.soft;
   const inks                         = {}; let changed = false;
-  INKS.forEach((k, i) => {
-    let fill = t[k], line = t[LINES[i]] || fill;
+  inksOf(t).forEach((k) => {
+    let fill = t[k] , line = t[lineOf(k)] || fill;
     if (contrast(fill, surf) < floor) { const [L, C, H] = oklch(fill); fill = snapContrast(L, C, H, [surf], floor + 0.05, dir); }
     if (contrast(line, surf) < LIMITS.line) { const [L, C, H] = oklch(line); line = snapContrast(L, C, H, [surf], LIMITS.line + 0.05, dir); }
-    if (fill !== t[k] || line !== (t[LINES[i]] || t[k])) changed = true;
-    inks[k] = fill; inks[LINES[i]] = line;
+    if (fill !== t[k] || line !== (t[lineOf(k)] || t[k])) changed = true;
+    inks[k] = fill; inks[lineOf(k)] = line;
   });
   // brand and error colours: re-snapped only where they passed on the theme's own page and fail on this paper
   const pg = [paper[mode].paper, paper[mode].surface], was = (c        ) => Math.min(contrast(c, t.paper), contrast(c, t.surface)) >= LIMITS.text;

@@ -30,7 +30,7 @@ test("Iroshizuku: Soft light fills are the pastels, lines and Bold light are the
 
 test("src/theme.css carries Iroshizuku's tokens", () => {
   const site = parseThemeCss(read("src/theme.css")), iro = parseThemeCss(read("src/themes/iroshizuku.css"));
-  for (const tone of TONES) for (const m of MODES) for (const k of COLOR_TOKENS) assert.equal(site[tone][m][k], iro[tone][m][k], `${tone} ${m} --${k}`);
+  for (const tone of TONES) for (const m of MODES) for (const k of [...COLOR_TOKENS, "c7", "c7-line", "c7-highlight"] as const) assert.equal(site[tone][m][k], iro[tone][m][k], `${tone} ${m} --${k}`);
 });
 
 test("every other preset passes every check, in both tones and modes", () => {
@@ -149,7 +149,7 @@ test("every preset: highlighters keep text >= 4.5:1, fonts follow the tone unles
     const t = parseThemeCss(read("src/themes/" + f));
     for (const tone of TONES) for (const m of MODES) {
       const s = t[tone][m];
-      for (const k of HIGHLIGHT_TOKENS) { assert.match(s[k]!, /^#[0-9a-f]{8}$/, `${f} ${tone} ${m} ${k}`); assert.ok(contrast(s.fg, over(s[k]!, s.surface)) >= LIMITS.text, `${f} ${tone} ${m} ${k}`); }
+      for (const k of HIGHLIGHT_TOKENS) { if (k === "c7-highlight" && !s.c7) continue; assert.match(s[k]!, /^#[0-9a-f]{8}$/, `${f} ${tone} ${m} ${k}`); assert.ok(contrast(s.fg, over(s[k]!, s.surface)) >= LIMITS.text, `${f} ${tone} ${m} ${k}`); }
       assert.match(s["f-hand"]!, /^"Shantell Sans"/, f);
       if (!["newsprint.css", "mono.css", "blueprint.css"].includes(f)) {
         assert.ok(s["f-display"].startsWith(`"${TONE_FONTS[tone].display}"`) && s["f-body"].startsWith(`"${TONE_FONTS[tone].body}"`) && s["f-mono"].startsWith(`"${TONE_FONTS[tone].mono}"`), `${f} ${tone} fonts`);
@@ -186,4 +186,49 @@ test("depth effects: only nebula sets --fx-*, it passes every check, and the cor
   const defs = fxDefs(fx);
   for (const id of ["cr-grad-1", "cr-grad-6", "cr-lift", "cr-glow"]) assert.ok(defs.includes(`id="${id}"`), id);
   assert.equal(fxDefs(undefined), "");
+});
+
+// ---------- the seventh ink (Iroshizuku's Ajisai periwinkle beside Kon-peki c1, Neha 2026-12-11) ----------
+import { SEVENTH_RESET, inksOf } from "../src/lib/themegen.ts";
+import { inkSlot, ink as inkCss, line as lineCss } from "../src/lib/lines.ts";
+
+test("c7: Iroshizuku has a seventh ink, darker than c1, apart from c6 in full and from c1 for colour-blind readers", () => {
+  const t = parseThemeCss(read("src/themes/iroshizuku.css"));
+  const want = { "soft dark": ["#576dc6", "#576dc6"], "bold dark": ["#576dc6", "#576dc6"], "soft light": ["#6a80d4", "#586cbf"], "bold light": ["#586cbf", "#586cbf"] } as Record<string, [string, string]>;
+  for (const tone of TONES) for (const m of MODES) {
+    const s = t[tone][m];
+    assert.deepEqual([s.c7, s["c7-line"]], want[`${tone} ${m}`], `${tone} ${m}`);
+    assert.equal(inksOf(s).length, 7);
+    assert.ok(oklch(s.c7!)[0] < oklch(s.c1)[0] - 0.09 && oklch(s["c7-line"]!)[0] < oklch(s["c1-line"])[0] - 0.09, `${tone} ${m}: c7 darker than c1`);
+    for (const [a, b] of [["c7", "c6"], ["c7-line", "c6-line"]] as const) assert.ok(deltaE(s[a]!, s[b]) >= LIMITS.normal, `${tone} ${m} ${a}-${b}`);
+    for (const [a, b] of [["c7", "c1"], ["c7", "c6"], ["c7-line", "c1-line"], ["c7-line", "c6-line"]] as const)
+      for (const k of ["protan", "deutan"] as const) assert.ok(deltaE(s[a]!, s[b], k) >= LIMITS.cvd, `${tone} ${m} ${a}-${b} ${k}`);
+  }
+  const r = checkTheme(t), sev = r.checks.filter((c) => c.id === "seventh");
+  assert.equal(sev.length, 4);
+  for (const c of sev) assert.ok(c.level !== "fail" && c.value >= LIMITS.cvd, `${c.tone} ${c.mode} seventh ${c.value}`); // under ΔE 15: a warning
+  // the colour-blind neighbour checks cover c7-c1: a c7 equal to c1 must fail them
+  const same = { ...t.soft.dark, c7: t.soft.dark.c1, "c7-line": t.soft.dark.c1 };
+  assert.equal(checkTheme({ soft: { dark: same, light: t.soft.light }, bold: t.bold }).checks.find((c) => c.tone === "soft" && c.mode === "dark" && c.id === "cvd-deutan")!.level, "fail");
+  for (const row of paperOverrides(t).rows) assert.ok(row.normal >= LIMITS.normal && row.cvd >= LIMITS.cvd && row.line >= LIMITS.line, `${row.paper} ${row.tone} ${row.mode}`);
+});
+
+test("c7 is optional: six-ink presets have none, unset it, and read back without it", () => {
+  for (const f of readdirSync(root + "src/themes").filter((f) => f.endsWith(".css") && !["iroshizuku.css", "papers.css"].includes(f))) {
+    const css = read("src/themes/" + f), t = parseThemeCss(css);
+    assert.ok(css.includes(SEVENTH_RESET), f);
+    for (const tone of TONES) for (const m of MODES) { assert.equal(t[tone][m].c7, undefined, f); assert.equal(inksOf(t[tone][m]).length, 6, f); }
+  }
+  assert.ok(!read("src/themes/iroshizuku.css").includes(SEVENTH_RESET));
+  assert.ok(makeTheme({ brand: ["#1f6feb"], name: "x" }).css.includes(SEVENTH_RESET)); // generated themes have six inks
+});
+
+test("series 7 takes c7 (c1 where a theme has six); the six-ink cycle is otherwise unchanged", () => {
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7, 11, 12, 13, -1].map(inkSlot), ["1", "2", "3", "4", "5", "6", "7", "2", "6", "1", "2", "6"]);
+  assert.equal(inkCss("7"), "var(--c7, var(--c1))");
+  assert.equal(lineCss("7"), "var(--c7-line, var(--c7, var(--c1-line, var(--c1))))");
+  const off = { pattern: new Set<string>(), dash: new Set<string>() };
+  assert.equal(want("fill", false, "7", off), "var(--c7, var(--c1))");
+  assert.equal(want("stroke", false, "7", off), lineCss("7"));
+  assert.ok(patternDefs().includes('id="cr-hatch-7"'));
 });

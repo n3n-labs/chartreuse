@@ -44,6 +44,8 @@
   --c1-highlight: #254c8a4d; --c2-highlight: #b23a2a4d; --c3-highlight: #0098a44d; --c4-highlight: #4654004d; --c5-highlight: #9365a74d; --c6-highlight: #8a7b1d4d;
   --f-display: "Playfair Display", system-ui, sans-serif; --f-body: "Source Serif 4", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --f-hand: "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif; --tone: bold;
 }
+/* six inks: --c7 unset, so a 7th series repeats c1 even over Iroshizuku's seven (chartreuse.css) */
+:root:root:root:root:root { --c7: initial; --c7-line: initial; --c7-highlight: initial; }
 /* line shades (and fills where the tone needs it) kept readable on each paper */
 @media (prefers-color-scheme: dark) { :root[data-paper="steel"]:not([data-theme="light"]) {
   --c1: #8db2ee; --c1-line: #517abc; --c2: #fb8e7c; --c2-line: #c74d3c; --c3: #60c2cd; --c3-line: #5ed9e6; --c4: #8b9b57; --c4-line: #7e903e; --c5: #c89fdb; --c5-line: #c595db; --c6: #beb36b; --c6-line: #cec068; --brand: #598bca; --brand-2: #df6450;

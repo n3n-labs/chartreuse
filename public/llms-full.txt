@@ -12136,10 +12136,10 @@ Live: /charts/warming-stripes · Manifest: /charts/warming-stripes.json · Tags:
 
 # Chartreuse design tokens
 
-Every colour of every Chartreuse theme, read from the theme files, so an agent can use them without opening the site. As JSON: [/tokens.json](/tokens.json). In a page, each is a CSS variable: `--paper`, `--surface`, `--fg`, … and series `--c1`…`--c6` (fills) and `--c1-line`…`--c6-line` (lines). Theme files: `/themes/<name>.css`.
+Every colour of every Chartreuse theme, read from the theme files, so an agent can use them without opening the site. As JSON: [/tokens.json](/tokens.json). In a page, each is a CSS variable: `--paper`, `--surface`, `--fg`, … and series `--c1`…`--c6` (fills) and `--c1-line`…`--c6-line` (lines), plus `--c7` and `--c7-line` in themes with a seventh. Theme files: `/themes/<name>.css`.
 
 ## Rules
-- Series colours go in this fixed order (series 1 is the first group), never more than six; past six, fold the rest into "Other" in `rest`.
+- Series colours go in this fixed order (series 1 is the first group). Plan for six (every theme has six); past six, fold the rest into "Other" in `rest`. A theme may add a seventh (iroshizuku does): series 7 then takes it, and in a six-colour theme it repeats series 1.
 - One accent per chart: the mark that carries the message gets a series colour, everything else `rest`.
 - Fills use `series`; lines and small dots use `seriesLine` (the same hue, deep enough for 3:1 contrast).
 - No black or dark borders on shapes. If a filled shape needs an edge, use its own colour a shade or two darker (Chartreuse does `color-mix(in oklab, <fill> 80%, black)`), never the background colour or black.
@@ -12159,6 +12159,7 @@ The default: graphite dark, warm paper light, Iroshizuku inks.
 | 4 | `#9c7edd` | `#ad92ec` | `#9c7edd` | `#9d82db` |
 | 5 | `#b98a07` | `#cb9d33` | `#b98a07` | `#b68a1c` |
 | 6 | `#d56a8e` | `#e680a1` | `#d56a8e` | `#d67192` |
+| 7 | `#576dc6` | `#6a80d4` | `#576dc6` | `#586cbf` |
 
 | Token | Use | Dark | Light |
 |---|---|---|---|
@@ -12185,6 +12186,7 @@ The default: graphite dark, warm paper light, Iroshizuku inks.
 | 4 | `#9c7edd` | `#9d82db` | `#9c7edd` | `#9d82db` |
 | 5 | `#b98a07` | `#b68a1c` | `#b98a07` | `#b68a1c` |
 | 6 | `#d56a8e` | `#d67192` | `#d56a8e` | `#d67192` |
+| 7 | `#576dc6` | `#586cbf` | `#576dc6` | `#586cbf` |
 
 | Token | Use | Dark | Light |
 |---|---|---|---|
