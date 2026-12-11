@@ -66,7 +66,7 @@
     "hover or tap a cluster for its size, share and examples; the rest fade"
   ],
   "motion": "The points drift in from the middle and settle into their places, then the threads between neighbours light up and each cluster's link to the hub draws in, largest first, with its tag. Reduced motion shows the finished map.",
-  "sound": "A soft note as each cluster closes and a chime at the end; a pop on hover. Quiet otherwise; mute it from its card.",
+  "sound": "One soft note as the biggest cluster links up and a chime at the end; a pop on hover. Mute it from its card.",
   "annotations": [
     {
       "type": "underline",

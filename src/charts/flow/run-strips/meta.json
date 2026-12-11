@@ -28,7 +28,7 @@
   "hints": { "noun": "steps", "runNoun": "runs" },
   "interactions": ["hover or tap a row for its length, outcome and steps by type", "the button replays the runs"],
   "motion": "Every row grows one step at a time from the left, led by a small glowing orb in the colour of the step it is on, so short runs stop early and long ones keep going; the average lines appear when the last run ends. Reduced motion shows the finished strips.",
-  "sound": "Soft taps as the steps fill in and a chime when the last run ends; a pop on hover. Quiet between replays; mute it from its card.",
+  "sound": "At most three soft taps as the steps fill in and a chime when the last run ends; a pop on hover. Mute it from its card.",
   "annotations": [{ "type": "underline", "words": "never passed", "in": "title" }],
   "tags": [
     "sequences", "sequence index plot", "trajectories", "agent trajectories", "agent runs", "agent trace", "event sequences", "sessions",

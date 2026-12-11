@@ -32,7 +32,7 @@ One object (not a list of rows) with keys `runs`, `stages`; its fields: `runs[].
 - hover or tap a thread for how often that hand-off happened and its share
 - hover or tap a step for its visits and its usual neighbours; the other threads fade
 - Motion: The threads draw in along the spine, then glowing orbs keep running along every thread, each sent as often as its hand-off happened, so the busy loop pulses and rare paths flicker now and then. A quiet ambient loop; reduced motion shows still orbs on the threads.
-- Sound: A soft tap now and then as an orb lands on the lit loop; a pop on hover. Quiet otherwise; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft entrance and a chime once the threads are drawn; the looping orbs stay silent. A pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

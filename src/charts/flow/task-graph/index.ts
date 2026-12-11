@@ -148,7 +148,8 @@ const render: ChartRender = (ctx) => {
 
   // the replay: the schedule runs in time, each pill fills while its task runs, and when a task finishes an orb runs down
   // every thread leaving it; then a quiet impulse keeps travelling the critical path
-  const replay = () => {
+  let taps = 0; // a few taps per replay, never a running patter
+  const replay = () => { taps = 0;
     if (ctx.reduced) return; stopAll();
     const T = Math.max(5000, Math.min(9000, tasks.length * 450)), k = end > 0 ? T / end : 0, fly = 650;
     fill.attr("r", 0); thread.style("stroke-opacity", (e) => (e.crit ? 0.35 : 0.2));
@@ -158,7 +159,7 @@ const render: ChartRender = (ctx) => {
       fill.attr("r", (t) => R(t) * (t.d ? Math.max(0, Math.min(1, (now - t.es) / t.d)) : now >= t.es ? 1 : 0));
       tasks.forEach((t) => { if ((t as any)._done || now < t.ef) return; (t as any)._done = true;
         t.next.forEach((n) => { const e = edges.find((x) => x.a === t && x.b.id === n)!; orb(e, fly); setTimeout(() => thread.filter((x) => x === e).style("stroke-opacity", e.crit ? 0.95 : 0.45), ctx.reduced ? 0 : fly); });
-        if (el - last > 120) { last = el; ctx.sound.tap(t.x / W); } });
+        if (el - last > 120 && taps < 3) { last = el; taps++; ctx.sound.tap(t.x / W); } });
       if (now >= end + (fly / (k || 1))) { run.stop(); tasks.forEach((t) => delete (t as any)._done); fill.attr("r", R); thread.style("stroke-opacity", (e) => (e.crit ? 0.95 : 0.45)); ctx.sound.done(); pulse(); }
     });
     timers.push(run);

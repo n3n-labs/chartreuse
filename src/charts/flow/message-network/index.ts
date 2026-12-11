@@ -203,7 +203,7 @@ const render: ChartRender = (ctx) => {
   // the replay: each message flies from sender to receiver in the order it was sent, spaced half by real time and half
   // evenly (so a burst still reads one by one); edges grow as messages arrive, ticks fill in, the receiver pulses
   const FLY = 900, TAIL = 6, dotR = d3.scaleSqrt().domain([0, d3.max(msgs, (m) => m.tokens ?? 0) || 1]).range([3.2, narrow ? 6.5 : 7.5]);
-  let timer: d3.Timer | null = null, lastSound = -1e9;
+  let timer: d3.Timer | null = null;
   const sentSoFar = new Map<string, number>();
   const setEdges = (count: (e: { from: string; to: string; n: number }) => number, anim = 0) => edge.transition().duration(anim).attr("stroke-width", (e) => wEdge(count(e)));
   const stop = () => { timer?.stop(); timer = null; fly.selectAll("*").remove(); };
@@ -227,13 +227,13 @@ const render: ChartRender = (ctx) => {
         const B = pos.get(m.to)!, r0 = rad(m.to);
         pulse.append("circle").attr("cx", B.x).attr("cy", B.y).attr("r", r0).style("fill", "none").style("stroke", ink(m.stage)).attr("stroke-width", 2)
           .transition().duration(dur(ctx, 700)).ease(d3.easeCubicOut).attr("r", r0 + 14).style("opacity", 0).remove();
-        if (e - lastSound > 110) { lastSound = e; ctx.sound.tap(B.x / W); } });
+        });
       const cur = list.filter((m) => e >= m.launch).pop(); if (cur) head.attr("x1", xT(cur.t)).attr("x2", xT(cur.t)).style("opacity", 0.8);
       if (done.size === list.length) { timer?.stop(); timer = null; fly.selectAll("*").remove(); after(); }
     });
   };
   const replay = () => { if (ctx.reduced) return; sentSoFar.clear(); setEdges(() => 0); tick.style("opacity", 0.18); pill.style("opacity", 0);
-    run(msgs, Math.max(6000, Math.min(16000, n * 280)), () => { rest(); ctx.sound.done(); }); };
+    run(msgs, Math.max(6000, Math.min(16000, n * 280)), () => rest()); };
 
   // Play: one step per stage; that stage's messages fly, the edges show the conversation so far
   if (stages.length > 1) ctx.play(stages.length, (s) => {
@@ -250,7 +250,8 @@ const render: ChartRender = (ctx) => {
   ctx.onEnter(() => {
     // the hub's share counts up as the replay starts
     share.transition().duration(dur(ctx, 900)).tween("text", () => { const i = d3.interpolateRound(0, hubN); return (u) => share.text(shareTxt(i(u))); });
-    ctx.sound.appear(); replay();
+    // silent on its own: the replay runs for many seconds, so sound comes only from hover
+    replay();
   });
   return () => stop();
 };

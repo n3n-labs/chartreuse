@@ -98,10 +98,10 @@ const render: ChartRender = (ctx) => {
 
   // the entry: every row grows one step at a time from the left, a glowing orb at its head; the longest finish last
   const orbG = g.append("g").style("pointer-events", "none");
-  let timer: d3.Timer | null = null;
+  let timer: d3.Timer | null = null, taps = 0; // at most three taps as the strips grow
   const stop = () => { timer?.stop(); timer = null; orbG.selectAll("*").remove(); };
   const settle = () => { stop(); cells.style("opacity", 1); lenT.style("opacity", 1); meanG.style("opacity", 1); };
-  const grow = () => {
+  const grow = () => { taps = 0;
     if (ctx.reduced) return; stop();
     const T = Math.max(3500, Math.min(8000, maxLen * 120)), per = T / maxLen;
     cells.style("opacity", 0); lenT.style("opacity", 0); meanG.style("opacity", 0);
@@ -111,7 +111,7 @@ const render: ChartRender = (ctx) => {
     let shown = 0, lastSound = -1e9;
     timer = d3.timer((e) => {
       const k = Math.min(maxLen, e / per);
-      if (Math.floor(k) > shown) { shown = Math.floor(k); cells.filter((c) => c.k < shown).style("opacity", 1); if (e - lastSound > 160) { lastSound = e; ctx.sound.tap(shown / maxLen); } }
+      if (Math.floor(k) > shown) { shown = Math.floor(k); cells.filter((c) => c.k < shown).style("opacity", 1); if (e - lastSound > 600 && taps < 3) { lastSound = e; taps++; ctx.sound.tap(shown / maxLen); } }
       heads.attr("transform", (p) => `translate(${x0 + Math.min(k, p.r.steps.length) * cw},${p.y + rowH / 2})`).style("opacity", (p) => (k >= p.r.steps.length + 0.6 ? 0 : 1))
         .each(function (p) { d3.select(this).select("circle").style("fill", ink(p.r.steps[Math.min(p.r.steps.length - 1, Math.floor(k))])); });
       if (k >= maxLen) { settle(); meanG.style("opacity", 0).transition().duration(dur(ctx, 500)).style("opacity", 1); ctx.sound.done(); }

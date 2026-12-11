@@ -35,7 +35,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot for what it is
 - hover or tap a cluster for its size, share and examples; the rest fade
 - Motion: The points drift in from the middle and settle into their places, then the threads between neighbours light up and each cluster's link to the hub draws in, largest first, with its tag. Reduced motion shows the finished map.
-- Sound: A soft note as each cluster closes and a chime at the end; a pop on hover. Quiet otherwise; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: One soft note as the biggest cluster links up and a chime at the end; a pop on hover. Mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -145,12 +145,12 @@ const render: ChartRender = (ctx) => {
     const halo = OG.append("circle").attr("r", e.lit ? 6.5 : 4).style("fill", e.lit ? lit : gInk(e.a) ?? "var(--muted)").attr("filter", `url(#${id}-glow)`).style("opacity", 0) as any;
     const core = OG.append("circle").attr("r", e.lit ? 2.4 : 1.6).style("fill", e.lit ? lit : gInk(e.a) ?? "var(--fg)").style("opacity", 0) as any;
     live.push({ e, t0: now, ms: Math.max(700, Math.min(2600, len * 6)), halo, core }); };
-  const run = () => { if (ctx.reduced || gone) return; timer?.stop(); still.style("display", "none"); let lastSound = -1e9;
+  const run = () => { if (ctx.reduced || gone) return; timer?.stop(); still.style("display", "none");
     edges.forEach((e) => next.set(e, Math.random() * gapOf(e)));
     timer = d3.timer((now) => {
       edges.forEach((e) => { if (now >= next.get(e)!) { spawn(e, now); next.set(e, now + gapOf(e) * (0.7 + Math.random() * 0.6)); } });
       for (let i = live.length - 1; i >= 0; i--) { const o = live[i], u = (now - o.t0) / o.ms;
-        if (u >= 1) { o.halo.remove(); o.core.remove(); live.splice(i, 1); if (o.e.lit && now - lastSound > 1400) { lastSound = now; ctx.sound.tap(o.e.b.x / W); } continue; }
+        if (u >= 1) { o.halo.remove(); o.core.remove(); live.splice(i, 1);  continue; }
         const p = o.e.el!.getPointAtLength(d3.easeSinInOut(u) * o.e.el!.getTotalLength()), a = Math.min(1, u * 5, (1 - u) * 5);
         o.halo.attr("cx", p.x).attr("cy", p.y).style("opacity", 0.8 * a); o.core.attr("cx", p.x).attr("cy", p.y).style("opacity", a); } }); };
   // at rest (and in a still image) a few orbs sit on each thread, more on the busy ones

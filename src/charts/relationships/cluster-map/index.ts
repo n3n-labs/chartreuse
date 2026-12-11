@@ -117,7 +117,7 @@ const render: ChartRender = (ctx) => {
     glow.style("opacity", 0).transition().delay(T).duration(dur(ctx, 600)).style("opacity", (p) => (p.c === lead ? 0.55 : 0.35));
     link.style("opacity", 0).transition().delay((l) => T + 200 + l.a.c * 220).duration(dur(ctx, 500)).style("opacity", 1);
     spoke.each(function () { const L = (this as SVGPathElement).getTotalLength?.() ?? 0; d3.select(this).attr("stroke-dasharray", `${L} ${L}`).attr("stroke-dashoffset", L); })
-      .transition().delay((k) => T + 200 + k * 220).duration(dur(ctx, 600)).attr("stroke-dashoffset", 0).on("start", (k) => ctx.sound.highlight(k)).on("end", function () { d3.select(this).attr("stroke-dasharray", null); });
+      .transition().delay((k) => T + 200 + k * 220).duration(dur(ctx, 600)).attr("stroke-dashoffset", 0).on("start", (k) => { if (k === lead) ctx.sound.highlight(k); }).on("end", function () { d3.select(this).attr("stroke-dasharray", null); });
     lab.style("opacity", 0).transition().delay((l) => T + 300 + l.k * 220).duration(dur(ctx, 400)).style("opacity", 1);
     setTimeout(() => ctx.sound.done(), T + 400 + groups.length * 220);
   });

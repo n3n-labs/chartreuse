@@ -36,7 +36,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a task for when it starts and ends, how much it can slip, and what it waits for; everything upstream and downstream stays lit
 - the button replays the schedule
 - Motion: The schedule replays in time: each task's dot fills while it runs, and when a task finishes a glowing orb runs down every thread leaving it, like an impulse along a nerve. Afterwards a quiet impulse keeps travelling the lit critical path every few seconds. Reduced motion shows the finished graph, still.
-- Sound: A soft tap as each task finishes and a chime when the last one does; a pop on hover. Quiet between replays; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: At most three soft taps as tasks finish and a chime when the last one does; the critical-path pulse after that is silent. A pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

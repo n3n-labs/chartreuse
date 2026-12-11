@@ -86,8 +86,8 @@ const render: ChartRender = (ctx) => {
   hit.on("pointerenter.l", (_e, r) => seg.style("opacity", (s) => (s.r === r ? 1 : s.k === lead ? 0.35 : 0.2))).on("pointerleave.l", () => seg.style("opacity", (s) => (s.k === lead ? 1 : 0.55)));
 
   // the entry: the calls fill in left to right, each bar rising part by part; the share counts up as the lead part arrives
-  let timer: d3.Timer | null = null;
-  const grow = () => {
+  let timer: d3.Timer | null = null, taps = 0; // at most three taps, however many resets
+  const grow = () => { taps = 0;
     if (ctx.reduced) return; timer?.stop();
     const T = Math.max(3000, Math.min(7000, rows.length * 110)), per = T / rows.length;
     seg.attr("y", axisB).attr("height", 0);
@@ -96,7 +96,7 @@ const render: ChartRender = (ctx) => {
       const k = Math.min(rows.length - 1, Math.floor(e / per));
       while (shown < k) { shown++; const r = rows[shown]; seenLead += r.vs[lead];
         seg.filter((s) => s.r === r).transition().duration(dur(ctx, 380)).ease(d3.easeCubicOut).attr("y", (s) => y(s.y1)).attr("height", (s) => Math.max(0, y(s.y0) - y(s.y1)));
-        if (ev.some((x2) => x2.r === r)) ctx.sound.tap(r.i / rows.length);
+        if (ev.some((x2) => x2.r === r) && taps < 3) { taps++; ctx.sound.tap(r.i / rows.length); }
         big.text(d3.format(".0%")(all ? seenLead / all : 0)); }
       if (shown >= rows.length - 1) { timer?.stop(); timer = null; big.text(d3.format(".0%")(share)); ctx.sound.done(); }
     });

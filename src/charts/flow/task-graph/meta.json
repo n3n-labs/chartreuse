@@ -39,7 +39,7 @@
     "the button replays the schedule"
   ],
   "motion": "The schedule replays in time: each task's dot fills while it runs, and when a task finishes a glowing orb runs down every thread leaving it, like an impulse along a nerve. Afterwards a quiet impulse keeps travelling the lit critical path every few seconds. Reduced motion shows the finished graph, still.",
-  "sound": "A soft tap as each task finishes and a chime when the last one does; a pop on hover. Quiet between replays; mute it from its card.",
+  "sound": "At most three soft taps as tasks finish and a chime when the last one does; the critical-path pulse after that is silent. A pop on hover; mute it from its card.",
   "annotations": [{ "type": "underline", "words": "critical path", "in": "title" }],
   "tags": [
     "dependency graph", "DAG", "directed acyclic graph", "critical path", "task graph", "workflow", "pipeline", "plan", "project plan",
