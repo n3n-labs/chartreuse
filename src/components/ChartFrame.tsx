@@ -72,7 +72,8 @@ export function ChartFrame({ meta, compact = false, eager = false, data: given, 
     if (e.metaKey || e.ctrlKey) window.open(`/charts/${meta.id}`, "_blank"); else nav(`/charts/${meta.id}`); };
   const png = async () => { if (!viz.current || saving) return; setSaving(true); try { await savePng(viz.current, meta.id); } catch (e) { console.error(meta.id, e); } finally { setSaving(false); } };
   return (
-    <article ref={host} className={compact ? "cr-card" : "cr-frame"} data-family={meta.family} data-id={compact ? meta.id : undefined} style={{ "--card-ink": famInk(meta.family) } as React.CSSProperties} onClick={open}>
+    <article ref={host} className={compact ? "cr-card" : "cr-frame"} data-family={meta.family} data-id={compact ? meta.id : undefined} style={{ "--card-ink": famInk(meta.family) } as React.CSSProperties} onClick={open}
+      onPointerEnter={autoplay ? () => setPlaying(false) : undefined} onPointerLeave={autoplay && play ? () => setPlaying(true) : undefined}>
       <header className="cr-head">
         <div className="cr-eyebrow"><span className="cr-dot" data-f={meta.family} />{compact ? <Link to={`/charts/${meta.id}`} className="cr-name">{meta.name}</Link> : <span className="cr-name">{meta.name}</span>}<span className="cr-fam">{famName(meta.family)}</span>{meta.mobile && <MobileLabel meta={meta} />}{!!meta.interactive?.length && <span className="cr-int" title={`Interactive: ${meta.interactive.join(", ")}`}>Interactive</span>}</div>
         <h3 className="cr-title">{meta.title}</h3>
