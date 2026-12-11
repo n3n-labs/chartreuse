@@ -263,7 +263,6 @@ export function Home() {
   const featured = useMemo(() => { const pick = FEATURED.map((id) => CHARTS.find((m) => m.id === id)).filter(Boolean) as typeof CHARTS; const seen = new Set(pick.map((m) => m.family));
     const more = [...CHARTS].sort(() => Math.random() - .5).filter((m) => m.id !== "bar-race" && !m.id.startsWith("run-") && !seen.has(m.family) && seen.add(m.family)).slice(0, 4 - pick.length); return [...pick, ...more]; }, []);
   useEffect(() => { const t = setTimeout(() => setParams(q ? { q } : {}, { replace: true }), 300); return () => clearTimeout(t); }, [q]);
-  useEffect(() => { if (hits.length) sound.pop(hits.length); }, [hits.map((h) => h.meta.id).join()]);
   useEffect(() => trackSearch(q, hits), [q]); // search.performed once typing pauses
   // typewriter placeholder, cycling the examples
   useEffect(() => { let i = 0, j = 0, dir = 1, t: number; const step = () => { const s = TYPED[i]; j += dir; setPh(s.slice(0, j));
