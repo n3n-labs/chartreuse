@@ -39,7 +39,7 @@ export type FrameHooks = { setDetail: (d: Detail) => void; setPlay: (p: { steps:
 // got at each moment (the mean of every scheduled transition's ease). Null when nothing moves through d3.
 type Sched = { delay: number; duration: number; ease: (t: number) => number; state: number };
 /** the chart families whose entry sound follows their motion so far (rolled out in batches, each one heard first) */
-export const FOLLOW_FAMILIES = new Set<string>(["compare", "parts", "hierarchy"]);
+export const FOLLOW_FAMILIES = new Set<string>(["compare", "parts", "hierarchy", "flow", "time"]);
 export function entryMotion(root: Element): { at: number; ms: number; pos: (p: number) => number } | null {
   const all = root.getElementsByTagName("*"), ts: Sched[] = [];
   for (let i = 0; i < all.length && ts.length < 4000; i++) { const tr = (all[i] as unknown as { __transition?: Record<string, Sched> }).__transition; if (!tr) continue;

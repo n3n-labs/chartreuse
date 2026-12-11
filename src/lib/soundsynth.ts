@@ -175,7 +175,7 @@ export type MotionPick = "a" | "b" | "c" | "d";
 export const MOTION_PICKS: { id: MotionPick; label: string; from: string }[] = [
   { id: "a", label: "A · Paper roll, as Sankey had it", from: "05feebb, 11 Dec" }, { id: "b", label: "B · Pages riffled", from: "page flip, 2 Dec" }, { id: "c", label: "C · Soft brush on paper", from: "new" },
   { id: "d", label: "D · Rolling, like Bold's roll", from: "Bold's roll, 2 Dec" }];
-let motionPick: MotionPick = "b"; // Neha, 11 Dec: "pages riffled or something like roll"
+let motionPick: MotionPick = "d"; // Neha, 11 Dec: "pages riffled or something like roll"
 export const setMotionPick = (p: unknown) => { if (p === "a" || p === "b" || p === "c" || p === "d") motionPick = p; };
 export const getMotionPick = () => motionPick;
 const pat = (c: C, out: Out, t: number, r: R, peak: number) => sine(c, out, t, 120 * vary(r, 0.06), peak * 0.4, 0.07, 0.006); // the book-like pat
@@ -229,8 +229,8 @@ const QUIET = 0.8; // the quiet set, about 2 dB down
 // Bold: big moments -15, a mark -16, a step -17 (a click-only video must still reach -18 LUFS), a tap -25. Quiet: 5 dB under.
 // Measured at least 0.2 s into a render, several hits each (they vary): scratchpad voices3.mjs in the week2-sound2 notes.
 const TRIM: Record<SoundTheme, Partial<Record<Role | "settle", number>>> = {
-  bold: { appear: 4.4, highlight: -2.1, step: 1.8, land: -1.6, settle: -0.1, reveal: -2.1, done: -3.6, tap: 3.2, roll: 1.5, play: -0.5 },
-  quiet: { appear: 4.4, highlight: -2.1, step: 1.8, land: -1.6, settle: -0.1, reveal: -2.1, done: -3.6, tap: 3.2, roll: 1.5, play: -0.5 }, // bold's voices, so bold's trims
+  bold: { appear: 4.4, highlight: -2.1, step: 1.8, land: -1.6, settle: -0.1, reveal: -2.1, done: -3.6, tap: 3.2, roll: 3.5, play: -0.5 },
+  quiet: { appear: 4.4, highlight: -2.1, step: 1.8, land: -1.6, settle: -0.1, reveal: -2.1, done: -3.6, tap: 3.2, roll: 3.5, play: -0.5 }, // bold's voices, so bold's trims
 };
 
 // Sounds a Studio look can pick per role (look.motion.sounds), each borrowed from a set's own calibrated voice, so
