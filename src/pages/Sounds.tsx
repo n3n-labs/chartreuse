@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { previewSound } from "../lib/sound";
+import { previewSound, previewPick } from "../lib/sound";
 import type { Role, SoundTheme } from "../lib/soundsynth";
 import { CHARTS } from "../lib/registry";
 
@@ -21,6 +21,7 @@ const ROWS: [string, Role, unknown[], string][] = [
   ["Play", "play", [[3, 5, 4, 8, 6, 9]], "A series played as notes."],
   ["Step", "step", [], "One step of Play or a slider. Off on every chart (decided 3 Dec)."],
 ];
+const ROLLS = CHARTS.filter((m) => Object.values(m.soundPicks ?? {}).includes("paper-roll"));
 const SETS: [SoundTheme, string][] = [["soft", "Soft"], ["bold", "Bold"], ["quiet", "Quiet"]];
 
 export function Sounds() {
@@ -33,6 +34,9 @@ export function Sounds() {
           <tr key={name}><td><b>{name}</b></td><td>{when}</td>
             <td><span className="cr-sound-btns">{SETS.map(([set, label]) => <button key={set} type="button" className="cr-chip" onClick={() => previewSound(role, set, ...args)} aria-label={`Play ${name}, ${label}`}>▶ {label}</button>)}</span></td>
             <td>{role === "highlight" ? `${hover} charts (hover)` : role === "step" ? "none (off)" : ids.length ? <details><summary>{ids.length} charts</summary>{ids.map((id, k) => <span key={id}>{k ? ", " : ""}<Link to={`/charts/${id}`}>{id}</Link></span>)}</details> : "none"}</td></tr>); })}
+        <tr><td><b>Paper roll</b></td><td>Paper unrolling: charts that reveal left to right (flows, bars, lines) as they come in.</td>
+          <td><span className="cr-sound-btns"><button type="button" className="cr-chip" onClick={() => previewPick("paper-roll", "appear", "soft")} aria-label="Play Paper roll">▶ Play</button></span></td>
+          <td><details><summary>{ROLLS.length} charts</summary>{ROLLS.map((m, k) => <span key={m.id}>{k ? ", " : ""}<Link to={`/charts/${m.id}`}>{m.id}</Link></span>)}</details></td></tr>
       </tbody></table>
     </main>
   );
