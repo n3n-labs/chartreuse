@@ -176,6 +176,8 @@ h2.sec { font: 700 26px var(--ui-display); letter-spacing: -.01em; margin: 24px 
 .cr-d1 { display: flex; align-items: baseline; gap: 10px; min-width: 0; white-space: nowrap; overflow: hidden; }
 .cr-d1 > *, .cr-detail .cr-d2 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cr-d1 > b { flex: 0 1 auto; } .cr-d1 > span { flex: 0 1 auto; }
 .cr-detail .cr-d2 { display: block; line-height: 16px; }
+/* numbers that change while a chart plays keep their width (Neha, 11 Dec: the readout slid left and right with the year) */
+.cr-detail, .cr-viz text, .cr-step, .cr-bar output { font-variant-numeric: tabular-nums; }
 .cr-detail b { font: 700 16px var(--ui-display); } .cr-detail span { font: 600 15px var(--ui-mono); color: var(--brand); } .cr-detail em { font-size: 12px; color: var(--muted); font-style: normal; } .cr-detail .cr-hint { font: 400 12px var(--ui-font); color: var(--muted); }
 .cr-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .cr-bar input[type=range] { flex: 1; min-width: 120px; accent-color: var(--brand); } .cr-step { font: 600 12px var(--ui-mono); color: var(--fg); }
 .cr-bar .cr-chip { padding: 6px 10px; font-size: 12px; }
