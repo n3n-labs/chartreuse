@@ -69,6 +69,7 @@ export class Rate {
   private last = -1e9;
   allow(role: Role, now: number, speed = 1): boolean {
     if (role === "play" || role === "speak") return true;
+    if (role === "land" || role === "roll") return true; // a ball's own impacts (galton board, bubble pit): Throttle's land budget keeps them from roaring (Neha, 11 Dec: "sound matching each ball falling ... very realistic")
     const gap = RATE_GAP * Math.max(0.25, Math.min(4, speed || 1));
     if (now - this.last < gap && now >= this.last) return false;
     this.last = now; return true;
