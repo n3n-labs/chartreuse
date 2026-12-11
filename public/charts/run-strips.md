@@ -33,7 +33,7 @@ One object (not a list of rows) with keys `stages`, `outcomes`, `runs`; its fiel
 - hover or tap a row for its length, outcome and steps by type
 - the button replays the runs
 - Motion: Every row grows one step at a time from the left, led by a small glowing orb in the colour of the step it is on, so short runs stop early and long ones keep going; the average lines appear when the last run ends. Reduced motion shows the finished strips.
-- Sound: At most three soft taps as the steps fill in and a chime when the last run ends; a pop on hover. Mute it from its card. (sound is off until the viewer turns it on)
+- Sound: At most three soft taps as the steps fill in and a chime when the last run ends; a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -39,7 +39,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a message for who sent it, when and how long it was; the other messages between the same two agents stay lit
 - Play steps through the stages
 - Motion: The run replays once: each message flies from its sender's lifeline to its receiver's in the order it was sent, and each loop's bracket appears when its last message lands. Reduced motion shows the finished diagram.
-- Sound: A soft entrance, at most three quiet taps as the loop's messages land, and a pop on hover. Mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft entrance, at most three quiet taps as the loop's messages land, and a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

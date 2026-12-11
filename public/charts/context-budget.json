@@ -104,7 +104,7 @@
     "the button replays the run"
   ],
   "motion": "The calls fill in from left to right, each bar rising part by part, while the headline share counts up as the leading part arrives. Reduced motion shows the finished bars.",
-  "sound": "At most three soft taps at fresh chats and a chime at the end; a pop on hover. Mute it from its card.",
+  "sound": "At most three soft taps at fresh chats and a chime at the end; a pop on hover; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

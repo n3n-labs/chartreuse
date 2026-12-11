@@ -40,7 +40,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a call for its total, its share of the limit and every part
 - the button replays the run
 - Motion: The calls fill in from left to right, each bar rising part by part, while the headline share counts up as the leading part arrives. Reduced motion shows the finished bars.
-- Sound: At most three soft taps at fresh chats and a chime at the end; a pop on hover. Mute it from its card. (sound is off until the viewer turns it on)
+- Sound: At most three soft taps at fresh chats and a chime at the end; a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

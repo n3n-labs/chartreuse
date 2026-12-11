@@ -2567,7 +2567,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a tick on the strip for one message
 - the button replays the run
 - Motion: The run replays once: each message flies from sender to receiver as a glowing orb with a fading trail, in its stage's colour, along thin threads that thicken as messages arrive, the receiver pulses and the strip fills in behind a playhead. Play steps through the stages. Reduced motion shows the finished network.
-- Sound: Silent while it replays on its own; a pop only when you hover or tap a node or a message. (sound is off until the viewer turns it on)
+- Sound: Silent while it replays on its own; a pop only when you hover or tap a node or a message; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2629,7 +2629,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a message for who sent it, when and how long it was; the other messages between the same two agents stay lit
 - Play steps through the stages
 - Motion: The run replays once: each message flies from its sender's lifeline to its receiver's in the order it was sent, and each loop's bracket appears when its last message lands. Reduced motion shows the finished diagram.
-- Sound: A soft entrance, at most three quiet taps as the loop's messages land, and a pop on hover. Mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft entrance, at most three quiet taps as the loop's messages land, and a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -2915,7 +2915,7 @@ One object (not a list of rows) with keys `stages`, `outcomes`, `runs`; its fiel
 - hover or tap a row for its length, outcome and steps by type
 - the button replays the runs
 - Motion: Every row grows one step at a time from the left, led by a small glowing orb in the colour of the step it is on, so short runs stop early and long ones keep going; the average lines appear when the last run ends. Reduced motion shows the finished strips.
-- Sound: At most three soft taps as the steps fill in and a chime when the last run ends; a pop on hover. Mute it from its card. (sound is off until the viewer turns it on)
+- Sound: At most three soft taps as the steps fill in and a chime when the last run ends; a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -6319,7 +6319,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a dot for what it is
 - hover or tap a cluster for its size, share and examples; the rest fade
 - Motion: The points drift in from the middle and settle into their places, then the threads between neighbours light up and each cluster's link to the hub draws in, largest first, with its tag. Reduced motion shows the finished map.
-- Sound: One soft note as the biggest cluster links up and a chime at the end; a pop on hover. Mute it from its card. (sound is off until the viewer turns it on)
+- Sound: One soft note as the biggest cluster links up and a chime at the end; a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json
@@ -10293,7 +10293,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a call for its total, its share of the limit and every part
 - the button replays the run
 - Motion: The calls fill in from left to right, each bar rising part by part, while the headline share counts up as the leading part arrives. Reduced motion shows the finished bars.
-- Sound: At most three soft taps at fresh chats and a chime at the end; a pop on hover. Mute it from its card. (sound is off until the viewer turns it on)
+- Sound: At most three soft taps at fresh chats and a chime at the end; a pop on hover; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

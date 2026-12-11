@@ -57,7 +57,7 @@
     "the button replays the runs"
   ],
   "motion": "Every row grows one step at a time from the left, led by a small glowing orb in the colour of the step it is on, so short runs stop early and long ones keep going; the average lines appear when the last run ends. Reduced motion shows the finished strips.",
-  "sound": "At most three soft taps as the steps fill in and a chime when the last run ends; a pop on hover. Mute it from its card.",
+  "sound": "At most three soft taps as the steps fill in and a chime when the last run ends; a pop on hover; mute it from its card.",
   "annotations": [
     {
       "type": "underline",
