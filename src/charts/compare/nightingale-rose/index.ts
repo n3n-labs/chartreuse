@@ -26,8 +26,11 @@ const render: ChartRender = (ctx) => {
   const monthly = all.every((r) => MONTH.test(String(r.month).trim())), MAXR = 3;
   const per = monthly ? 12 : Math.min(all.length, 36), keep = monthly ? Math.min(all.length, per * MAXR) : per, d = all.slice(all.length - keep);
   const years = d3.range(0, d.length, per).map((i) => d.slice(i, i + per));
-  const W = 600, H = 420, g = ctx.svg(W, H), n = years.length;
-  const centres = n === 1 ? [[300, 196]] : n === 2 ? [[168, 206], [470, 206]] : [[104, 206], [300, 206], [496, 206]], RMAX = n === 1 ? 162 : n === 2 ? 158 : 86;
+  // phones and portrait frames: the roses one under the other, each nearly the full width (Neha, 11 Dec: "one under other
+  // not parallel for phone screens or vertical screens"); wider: side by side
+  const n = years.length, stack = n > 1 && (ctx.width < 520 || (!!ctx.height && ctx.height > ctx.width * 1.1));
+  const W = stack ? 340 : 600, H = stack ? 60 + n * 300 : 420, g = ctx.svg(W, H);
+  const centres = stack ? years.map((_y, k) => [W / 2, 150 + k * 300 + (k ? 20 : 0)]) : n === 1 ? [[300, 196]] : n === 2 ? [[168, 206], [470, 206]] : [[104, 206], [300, 206], [496, 206]], RMAX = stack ? 108 : n === 1 ? 162 : n === 2 ? 158 : 86;
   const big = (r: Row) => d3.max(CAUSES, (c) => v(r, c.key)) ?? 0;
   const peak = d3.max(d, big) || 1;
   // Nightingale drew area, not radius, in proportion to deaths: radius ∝ √rate
@@ -54,7 +57,7 @@ const render: ChartRender = (ctx) => {
     .text((w) => lab(w.r));
   // the turning point over the last rose (in the example: the Sanitary Commission's clean-up), from the meta's hint
   if (n > 1) String(hint<string>(ctx, "turn") ?? "").split("\n").filter(Boolean).slice(0, 2).forEach((s, j) =>
-    g.append("text").attr("class", "lab").attr("x", centres[n - 1][0]).attr("y", 62 + j * 14).attr("text-anchor", "middle").style("font-size", "11px").style("fill", "var(--fg)").text(s));
+    g.append("text").attr("class", "lab").attr("x", centres[n - 1][0]).attr("y", stack ? centres[n - 1][1] - RMAX - 34 + j * 14 : 62 + j * 14).attr("text-anchor", "middle").style("font-size", "11px").style("fill", "var(--fg)").text(s));
   if (keep < all.length) g.append("text").attr("x", W - 10).attr("y", 14).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text(`the last ${keep} of ${all.length} rows`);
   const fr = num(ctx, "diseaseRate"), fd = num(ctx, "disease"), fa = num(ctx, "army");
   const hasCounts = CAUSES.some((c) => c.count), deaths = (r: Row) => d3.sum(CAUSES, (c) => (c.count ? +r[c.count] || 0 : 0));

@@ -25,7 +25,7 @@
   "annotations": [{"type": "underline", "words": "Disease, not wounds", "in": "title"}],
   "tags": ["Nightingale rose", "coxcomb", "polar area chart", "history", "health", "Florence Nightingale", "seasonal"],
   "hints": { "turn": "after the Sanitary Commission's\nclean-up began in March 1855 ↓", "names": { "diseaseRate": "Preventable disease", "woundsRate": "Wounds", "otherRate": "Other causes" } },
-  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Stacks the roses one under the other on phones and portrait frames", "mobileChecked": "2026-12-11", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Nightingale: Florence Nightingale's data on deaths from various causes in the Crimean War (HistData R package)", "publisher": "Rdatasets (Vincent Arel-Bundock), from HistData by Michael Friendly", "url": "https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Nightingale.html", "license": "Public domain (published by Florence Nightingale in 1858)", "retrieved": "2026-12-01" },
   "note": "As in Nightingale's diagram, each wedge's area, not its radius, is proportional to the rate; the layers overlap rather than stack.",
   "reference": { "title": "Diagram of the causes of mortality in the army in the East", "author": "Florence Nightingale (1858)", "url": "https://commons.wikimedia.org/wiki/File:Nightingale-mortality.jpg" }
