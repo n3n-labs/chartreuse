@@ -1,4 +1,5 @@
-import { install } from "../lib/launch";
+import { install, PRELAUNCH } from "../lib/launch";
+import { track } from "../lib/track";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { loadChart } from "../lib/registry";
@@ -30,9 +31,11 @@ function MobileLabel({ meta }: { meta: ChartMeta }) {
 // One chart, live. `compact` is the card in a grid (rendered only once near the viewport); full is the chart's own page.
 // `data` (optional) draws the chart with other rows than its example, e.g. the home page's data for today.
 // Copies the install command for this chart (cards only; the chart page has its own "Get the code").
+// Before launch the command doesn't work yet, so the card links to the chart's own "Get the code" instead.
 function InstallChip({ id }: { id: string }) {
   const [done, setDone] = useState(false), cmd = install(id);
-  return <button type="button" className="cr-chip" title={`Copy: ${cmd}`} aria-label={`Copy the install command, ${cmd}`} onClick={() => navigator.clipboard?.writeText(cmd).then(() => { setDone(true); sound.chime(); setTimeout(() => setDone(false), 1400); }, () => {})}>{done ? "Copied" : "Install"}</button>;
+  if (PRELAUNCH) return <Link className="cr-chip" to={`/charts/${id}`} title="Get the code for this chart">Get code</Link>;
+  return <button type="button" className="cr-chip" title={`Copy: ${cmd}`} aria-label={`Copy the install command, ${cmd}`} onClick={() => { track("install.copied", { chart_id: id, where: "card" }); navigator.clipboard?.writeText(cmd).then(() => { setDone(true); sound.chime(); setTimeout(() => setDone(false), 1400); }, () => {}); }}>{done ? "Copied" : "Install"}</button>;
 }
 export function ChartFrame({ meta, compact = false, eager = false, data: given }: { meta: ChartMeta; compact?: boolean; eager?: boolean; data?: unknown }) {
   const host = useRef<HTMLDivElement>(null), viz = useRef<HTMLDivElement>(null), ctl = useRef<HTMLDivElement>(null), credit = useRef<HTMLDivElement>(null);

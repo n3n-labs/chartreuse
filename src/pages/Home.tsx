@@ -4,13 +4,16 @@ import { CHARTS } from "../lib/registry";
 import { forgivingSearch } from "../lib/forgive";
 import { sound } from "../lib/sound";
 import { ChartFrame } from "../components/ChartFrame";
-import { trackSearch } from "../lib/track";
+import { trackSearch, track } from "../lib/track";
 import { today, type Today } from "../lib/today";
-import { PRELAUNCH, REPO, ISSUE_BUG, ISSUE_CHART, TODAY_INSTALL, install } from "../lib/launch";
+import { PRELAUNCH, GH_LIVE, REPO, ISSUE_BUG, ISSUE_CHART, TODAY_INSTALL, AGENT_PROMPT, install } from "../lib/launch";
+import { GitHubMark } from "../components/GitHub";
 
 const TYPED = ["I have weekly counts for a year", "show before and after for each country", "what share each group makes up", "something playful with physics", "a fantasy map of my data", "how big is a trillion", "how people flow through a funnel", "words people use most"];
 // The small example buttons under the search, as on the first home page: each one fills the search.
 const EXAMPLES = TYPED.slice(0, 6);
+// "A few to try": three that cover time, flow and maps, plus one from another kind of data each visit.
+const FEATURED = ["bar-race", "sankey", "world-choropleth"];
 const ROUND = `${Math.floor(CHARTS.length / 100) * 100}+`; // "200+"
 
 // ---------------------------------------------------------------- the bubbles
@@ -148,19 +151,23 @@ const SETUPS = [
   { id: "mcp", label: "MCP", code: '{ "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] } } }' },
   { id: "skill", label: "Agent skill", code: "npx skills add n3n-labs/chartreuse" },
 ];
-function Copy({ text, label = "Copy" }: { text: string; label?: string }) {
+function Copy({ text, label = "Copy", event }: { text: string; label?: string; event?: [string, Record<string, unknown>] }) {
   const [done, setDone] = useState(false);
-  return <button type="button" className="cr-chip hm-copy" onClick={() => { navigator.clipboard?.writeText(text).then(() => { setDone(true); sound.chime(); setTimeout(() => setDone(false), 1400); }, () => {}); }}>{done ? "Copied" : label}</button>;
+  return <button type="button" className="cr-chip hm-copy" onClick={() => { if (event) track(...event); navigator.clipboard?.writeText(text).then(() => { setDone(true); sound.chime(); setTimeout(() => setDone(false), 1400); }, () => {}); }}>{done ? "Copied" : label}</button>;
 }
 // The install command with a copy button; before launch it also points to the way that works today.
-export function Install({ id, note = true }: { id: string; note?: boolean }) {
+export function AgentPrompt() {
+  return <details className="hm-agent"><summary>Else, pass this to your agent, and it will do the job.</summary><div className="hm-code"><pre><code>{AGENT_PROMPT}</code></pre><Copy text={AGENT_PROMPT} event={["agent_prompt.copied", {}]} /></div></details>;
+}
+export function Install({ id, note = true, agent = false }: { id: string; note?: boolean; agent?: boolean }) {
   return (<div className="hm-install">
-    <div className="hm-code"><pre><code><span aria-hidden="true">$ </span>{install(id)}</code></pre><Copy text={install(id)} /></div>
-    {note && PRELAUNCH && <a className="hm-pre" href={TODAY_INSTALL}>On npm at launch. Install it today from the registry →</a>}
+    <div className="hm-code"><pre><code><span aria-hidden="true">$ </span>{install(id)}</code></pre><Copy text={install(id)} event={["install.copied", { chart_id: id, where: "home" }]} /></div>
+    {note && PRELAUNCH && <a className="hm-pre" href={TODAY_INSTALL}>Available on npm at launch. Install it today from the registry →</a>}
+    {agent && <AgentPrompt />}
   </div>);
 }
-const GH = <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg>;
-export const StarLink = ({ label = "Star on GitHub" }: { label?: string }) => <a className="cr-chip hm-gh" href={REPO} rel="noopener">{GH}{label}</a>;
+const GH = <GitHubMark />;
+export const StarLink = ({ label = "Star on GitHub" }: { label?: string }) => !GH_LIVE ? null : <a className="cr-chip hm-gh" href={REPO} rel="noopener" onClick={() => track("github.star_clicked", { where: "home" })}>{GH}{label}</a>;
 function HowTo({ onTry }: { onTry: () => void }) {
   const [tab, setTab] = useState(SETUPS[0].id); const s = SETUPS.find((x) => x.id === tab)!;
   return (
@@ -171,12 +178,12 @@ function HowTo({ onTry }: { onTry: () => void }) {
         <li><b>Install</b><p>Add a chart to your project as source you own, or give your AI agent the MCP server or the skill so it picks and installs charts itself.</p>
           <div className="hm-tabs" role="tablist" aria-label="Install">{SETUPS.map((x) => <button key={x.id} type="button" role="tab" aria-selected={x.id === tab} className="cr-chip" aria-pressed={x.id === tab} onClick={() => setTab(x.id)}>{x.label}</button>)}</div>
           <div className="hm-code" role="tabpanel"><pre><code>{s.code}</code></pre><Copy text={s.code} /></div>
-          {PRELAUNCH && <a className="hm-pre" href={TODAY_INSTALL}>On npm at launch. Install from the registry today →</a>}</li>
+          {PRELAUNCH && <a className="hm-pre" href={TODAY_INSTALL}>Available on npm at launch. Install it today from the registry →</a>}<AgentPrompt /></li>
         <li><b>Describe your data</b><p>Say what you have in your own words, or tap an example. You get the charts that fit it, each drawn with real public data.</p><button type="button" className="cr-chip" onClick={onTry}>Try the search ↑</button></li>
         <li><b>Make it yours</b><p>Open the chart in the Studio: paste your rows, then change the look, the type, the speed and the sound.</p><Link className="cr-chip" to="/studio">Open the Studio</Link></li>
         <li><b>Export the GIF</b><p>Download a GIF, MP4 or PNG from the Studio, or render one from the command line.</p><div className="hm-code"><pre><code>npx chartreuse render bar-race --format gif</code></pre><Copy text="npx chartreuse render bar-race --format gif" /></div><Link className="cr-chip" to="/studio/bar-race?format=gif">Export a GIF</Link></li>
       </ol>
-      <div className="hm-cta"><StarLink /><a className="cr-chip" href={ISSUE_CHART} rel="noopener">Request a chart</a><a className="cr-chip" href={ISSUE_BUG} rel="noopener">Report an issue</a><a className="cr-chip" href="/docs/">Read the docs</a></div>
+      <div className="hm-cta"><StarLink />{GH_LIVE && <><a className="cr-chip" href={ISSUE_CHART} rel="noopener">Request a chart</a><a className="cr-chip" href={ISSUE_BUG} rel="noopener">Report an issue</a></>}<a className="cr-chip" href="/docs/">Read the docs</a></div>
     </section>
   );
 }
@@ -189,7 +196,8 @@ export function Home() {
   const [ph, setPh] = useState(""); const input = useRef<HTMLInputElement>(null);
   const found = useMemo(() => forgivingSearch(q, CHARTS, 4), [q]), hits = found.hits;
   // four to try: different kinds of data each time
-  const featured = useMemo(() => { const seen = new Set<string>(); return [...CHARTS].sort(() => Math.random() - .5).filter((m) => !seen.has(m.family) && seen.add(m.family)).slice(0, 4); }, []);
+  const featured = useMemo(() => { const pick = FEATURED.map((id) => CHARTS.find((m) => m.id === id)).filter(Boolean) as typeof CHARTS; const seen = new Set(pick.map((m) => m.family));
+    const more = [...CHARTS].sort(() => Math.random() - .5).find((m) => !seen.has(m.family) && !m.id.startsWith("run-")); return more ? [...pick, more] : pick; }, []);
   useEffect(() => { const t = setTimeout(() => setParams(q ? { q } : {}, { replace: true }), 300); return () => clearTimeout(t); }, [q]);
   useEffect(() => { if (hits.length) sound.pop(hits.length); }, [hits.map((h) => h.meta.id).join()]);
   useEffect(() => trackSearch(q, hits), [q]); // search.performed once typing pauses
@@ -203,14 +211,14 @@ export function Home() {
       <Bubbles pulse={hits.length + q.length} />
       <section className="hero wrap hm-sec">
         <h1>Chart<span>reuse</span></h1>
-        <p className="hm-sub"><b className="hm-count">{ROUND} charts</b> with motion and sound, from bar charts to fantasy maps. Tell us what data you have and get the chart that fits it.</p>
+        <p className="hm-sub">Open-source chart library for people and AI agents: <b className="hm-count">{ROUND} charts</b> with motion and sound, free and MIT. Tell us what data you have and get the chart that fits it.</p>
         <div className="search">
           <svg className="glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input ref={input} autoFocus value={q} onChange={(e) => { setQ(e.target.value); sound.tick(); }} placeholder={ph || "Describe your data"} aria-label="Describe what you want to show, or the data you have" />
           {q && <span className="count">{found.guessed ? "closest ideas" : `${hits.length} ideas`}</span>}
         </div>
         <div className="examples">{EXAMPLES.map((e) => <button key={e} type="button" className="cr-chip" aria-pressed={q === e} onClick={() => { setQ(q === e ? "" : e); sound.chime(); input.current?.focus(); }}>{e}</button>)}</div>
-        <div className="hm-hero-cta"><Install id="bar-race" /><StarLink /></div>
+        <div className="hm-hero-cta"><Install id="bar-race" agent /><StarLink /></div>
       </section>
       <section className="wrap hm-sec hm-try">
         {q ? (hits.length ? <>{found.guessed && <p className="hm-guess">No exact match for “{q}”, so here are the closest charts. Try words like “over time”, “share of a total” or “by country”.</p>}<div className="results hm-grid" key={hits.map((h) => h.meta.id).join()}>{hits.map((h, i) => (

@@ -318,3 +318,12 @@ html:has(main.hm) { scroll-padding-top: 54px; }
 .hm-lede { color: var(--fg-2); margin: 4px 0 0; }
 .hm-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; } .hm-cta a { text-decoration: none; }
 .cr-foot-cta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; } .cr-foot-cta code { font: 500 12px var(--ui-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; } .cr-foot-cta a { text-decoration: none; }
+
+.cr-top .cr-docs-btn, .cr-top .cr-gh-icon, .cr-top .cr-gh-star { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.cr-top .cr-gh-icon { padding-inline: 9px; }
+.hm-agent { text-align: left; font-size: 13px; color: var(--fg-2); }
+.hm-agent summary { cursor: pointer; color: var(--fg-2); padding: 4px 0; } .hm-agent summary:hover { color: var(--fg); }
+.hm-agent[open] summary { margin-bottom: 6px; }
+.hm-agent pre { white-space: pre-wrap; }
+.hm-grid .cr-viz > svg { max-height: 560px; } /* a tall chart scales down instead of stretching its row */
+.hm-agent pre { font-size: 12px !important; max-height: 240px; overflow-y: auto !important; }
