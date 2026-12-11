@@ -110,7 +110,7 @@
     "Play steps through the run's stages"
   ],
   "motion": "A playhead sweeps the run from start to end once; each span grows behind it and every failure lands with a cross as the playhead passes. Reduced motion shows the finished trace.",
-  "sound": "A soft entrance, a low knock as each failure lands and a pop on hover. Quiet between steps; mute it from its card.",
+  "sound": "A soft entrance and a soft close, then quiet while the run plays; a pop on hover; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

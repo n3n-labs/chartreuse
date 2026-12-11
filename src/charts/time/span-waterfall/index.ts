@@ -149,13 +149,11 @@ const render: ChartRender = (ctx) => {
   let timer: d3.Timer | null = null;
   ctx.onEnter(() => {
     const ms = dur(ctx, 3200); if (!ms) return;
-    const failAt = [...new Set(order.filter((n) => n.err).map((n) => n.a))].sort((p, q) => p - q); let fi = 0;
     clipR.attr("width", L); head2.style("opacity", 0.55); fails.style("opacity", 0); ctx.sound.appear();
     timer = d3.timer((el) => {
       const p = Math.min(1, el / ms), e = d3.easeSinInOut(p), tNow = t0 + e * span, px = x(tNow);
       clipR.attr("width", px + 1); head2.attr("x1", px).attr("x2", px);
       fails.style("opacity", (n) => (n.b <= tNow ? 1 : 0));
-      while (fi < failAt.length && failAt[fi] <= tNow) { ctx.sound.land(0.5, { x: (x(failAt[fi]) - L) / (W - R - L) }); fi++; }
       if (p >= 1) { timer?.stop(); timer = null; clipR.attr("width", W); head2.transition().duration(300).style("opacity", 0); fails.style("opacity", 1); ctx.sound.done(); }
     });
   });

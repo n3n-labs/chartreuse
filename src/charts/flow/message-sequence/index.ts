@@ -132,16 +132,16 @@ const render: ChartRender = (ctx) => {
   }, segs.map((s) => s.s));
 
   // ---------- entry: the run replays, each message flying from sender to receiver in order ----------
-  let timer: d3.Timer | null = null, taps = 0; // at most three taps in the loop
+  let timer: d3.Timer | null = null;
   ctx.onEnter(() => {
     const total = dur(ctx, 4200); if (!total) return;
     const per = total / msgs.length, fly = Math.min(380, per * 3);
     setP(rows, () => 0); rows.selectAll("circle").style("opacity", 0); br.style("opacity", 0);
-    let landed = -1; taps = 0; ctx.sound.appear();
+    let landed = -1; ctx.sound.appear();
     timer = d3.timer((el) => {
       setP(rows, (m) => Math.max(0, Math.min(1, d3.easeCubicOut((el - m.k * per) / fly))));
       rows.selectAll<SVGCircleElement, (typeof msgs)[number]>("circle").style("opacity", (m) => (el >= m.k * per ? 1 : 0));
-      while (landed + 1 < msgs.length && el >= (landed + 1) * per + fly) { landed++; const m = msgs[landed]; if (inLoop(m.k) && loops.length && taps++ < 3) ctx.sound.tap((lx(m.to) - Lm) / (W - Lm - Rm)); }
+      while (landed + 1 < msgs.length && el >= (landed + 1) * per + fly) { landed++; const m = msgs[landed]; }
       br.style("opacity", (r) => (landed >= r.b ? 1 : 0));
       if (el > total + fly) { timer?.stop(); timer = null; setP(rows, () => 1); br.style("opacity", 1); ctx.sound.done(); }
     });
