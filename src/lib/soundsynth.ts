@@ -24,7 +24,7 @@ export type Where = { x?: number; fill?: number; settle?: boolean; tock?: boolea
   // a sound that lasts as long as a motion (kit.motionSound): it starts `at` s from now and lasts `dur` s; `loud` (how fast
   // things move) and `bright` (how far the motion has got, or the value the pen is drawing) are 0..1 samples along it;
   // kind "pen" is a pen drawing a line (its pitch follows `bright`), else the set's sweep (paper where the chart picks it)
-  dur?: number; at?: number; loud?: number[]; bright?: number[]; kind?: "pen" | "sweep" };
+  dur?: number; at?: number; loud?: number[]; bright?: number[]; kind?: "pen" | "sweep"; vol?: number }; // vol: 0..1, how loud (default 1)
 /** a motion sound's times at a playback speed (chart time runs `speed` times faster than real time) */
 export const atSpeed = (args: unknown[], speed: number): unknown[] => { const k = 1 / (speed || 1);
   return args.map((a) => a && typeof a === "object" && !Array.isArray(a) && ((a as Where).dur || (a as Where).at) ? { ...(a as Where), dur: (a as Where).dur && (a as Where).dur! * k, at: (a as Where).at && (a as Where).at! * k } : a); };
@@ -161,8 +161,8 @@ function follow(c: C, out: Out, t: number, w: Where, peak: number, o: { f0: numb
 }
 // a sheet of paper unrolling for as long as the chart draws: the rustle opens up as the reveal travels, loudest where it moves fastest
 function paperFollow(c: C, out: Out, t: number, r: R, w: Where, peak: number) {
-  const D = follow(c, out, t, w, peak * 1.1, { f0: 500, f1: 2800, q: 0.7 });
-  const n = Math.round(3 + D * 10); for (let i = 0; i < n; i++) { const at = r() * D, k = w.loud?.length ? w.loud[Math.floor((at / D) * (w.loud.length - 1))] : 1; // fine grit where it moves
+  const v = w.vol ?? 1, D = follow(c, out, t, w, peak * 1.1 * v, { f0: 500, f1: 2800, q: 0.7 });
+  const n = Math.round((3 + D * 10) * v); for (let i = 0; i < n; i++) { const at = r() * D, k = w.loud?.length ? w.loud[Math.floor((at / D) * (w.loud.length - 1))] : 1; // fine grit where it moves
     if (k > 0.15) noise(c, out, t + at, { dur: 0.004 + r() * 0.004, peak: peak * 0.3 * k, type: "bandpass", f0: 3500 + r() * 4000, q: 1.6, attack: 0.0015, offset: r() * 0.9 }); }
   return D;
 }
@@ -227,9 +227,9 @@ export function voice(c: C, dest: Out, t: number, theme: SoundTheme, role: Role,
   if (wf.dur) { // a sound that lasts as long as its motion
     const pn = c.createStereoPanner ? c.createStereoPanner() : null, o2 = c.createGain(); o2.gain.value = theme === "quiet" ? QUIET : 1;
     if (pn && typeof wf.x === "number") { pn.pan.value = (Math.max(0, Math.min(1, wf.x)) * 2 - 1) * 0.75; o2.connect(pn).connect(dest); } else o2.connect(dest);
-    if (wf.kind === "pen") return penFollow(c, o2, t, wf, 0.14, theme === "quiet" ? 0.7 : 1);
+    if (wf.kind === "pen") return penFollow(c, o2, t, wf, 0.14 * (wf.vol ?? 1), theme === "quiet" ? 0.7 : 1);
     if (pick === "paper-roll" || pick === "paper-slide") return paperFollow(c, o2, t, rngFor(t, role, args), wf, MOMENT_LV["paper-roll"]);
-    const k = theme === "quiet" ? 0.5 : 1, D = follow(c, o2, t, wf, LV.appear * 0.9, { f0: 1500 * k, f1: 6500 * k, q: 1.1 }); // the set's glass swipe, drawn out
+    const k = theme === "quiet" ? 0.5 : 1, D = follow(c, o2, t, wf, LV.appear * 0.9 * (wf.vol ?? 1), { f0: 1500 * k, f1: 6500 * k, q: 1.1 }); // the set's glass swipe, drawn out
     bell(c, o2, t + D - 0.02, 2093 * k, LV.appear * 0.3, 0.3, 3.5, 0.8); return D + 0.3;
   }
   if (pick && pick !== "auto") { const p = PICKS[pick]; if (!p) return voice(c, dest, t, theme, role, args);

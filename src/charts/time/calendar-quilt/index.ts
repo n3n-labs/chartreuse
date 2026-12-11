@@ -59,9 +59,10 @@ const render: ChartRender = (ctx) => {
   if (!narrow && top1.place) g.append("text").attr("x", W - 8).attr("y", 28).attr("text-anchor", "end").style("font-size", "10px").text(top1.place.replace(/^.* of /, "near "));
   ctx.onEnter(() => {
     cells.style("opacity", 0).transition().delay((r) => r.i * dur(ctx, 4)).duration(dur(ctx, 300)).style("opacity", (r) => op(r.count));
-    // paper filling in day by day: it runs exactly while the days appear, and brightens on the busy days as they come in
-    motionSound(ctx, { ms: dur(ctx, 300) + dur(ctx, 4) * (d.length - 1), pos: staggerPos(d.length, dur(ctx, 300), dur(ctx, 4), d3.easeCubicInOut),
-      value: (p) => { const i = Math.min(d.length - 1, Math.round(p * (d.length - 1))); return 0.35 + 0.65 * Math.sqrt(d[i].count / max); } });
+    // paper filling in day by day, quiet and low (Neha, 11 Dec: "a little bit too noisy"): it runs exactly while the days
+    // appear and lifts a little on the busy days as they come in
+    motionSound(ctx, { ms: dur(ctx, 300) + dur(ctx, 4) * (d.length - 1), pos: staggerPos(d.length, dur(ctx, 300), dur(ctx, 4), d3.easeCubicInOut), vol: 0.4,
+      value: (p) => { const i = Math.min(d.length - 1, Math.round(p * (d.length - 1))); return 0.05 + 0.3 * Math.sqrt(d[i].count / max); } });
     ring.style("opacity", 0).transition().delay(dur(ctx, 1700)).duration(dur(ctx, 400)).style("opacity", 1).on("start", (_r, i) => { if (i === 0) ctx.sound.chime(); });
   });
 };

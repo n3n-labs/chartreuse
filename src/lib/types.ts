@@ -113,7 +113,7 @@ export type ChartRender = (ctx: Ctx) => Cleanup;
 export type Sound = {
   on: boolean;
   // roles (src/lib/soundsynth.ts): use these in new charts; the names below map onto them
-  appear: (motion?: { dur?: number; at?: number; loud?: number[]; bright?: number[]; kind?: "pen" | "sweep"; x?: number }) => void; // a chart or a group of marks comes in; with a motion (kit.motionSound) it lasts as long as the motion
+  appear: (motion?: { dur?: number; at?: number; loud?: number[]; bright?: number[]; kind?: "pen" | "sweep"; x?: number; vol?: number }) => void; // a chart or a group of marks comes in; with a motion (kit.motionSound) it lasts as long as the motion
   highlight: (i?: number) => void; // a mark is picked or hovered (i picks the note)
   step: () => void;              // one step of Play, a slider, a count-in
   land: (intensity?: number, where?: { x?: number; fill?: number; settle?: boolean }) => void; // something lands or collides (0..1: impact speed); x 0..1 places it in stereo, settle = comes to rest, fill = how full that spot is

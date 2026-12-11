@@ -33,7 +33,11 @@ function Bubbles({ pulse }: { pulse: number }) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const make = (x: number, y: number, r = 5 + Math.random() * 16, burst = 0): B => { const a = Math.random() * 6.28, sp = 40 + Math.random() * 70 + burst;
       return { x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r, c: Math.floor(Math.random() * 6), sq: 0, sv: 0, ax: 0, s: reduced ? 1 : 0, sgv: 0, dead: 0 }; };
-    const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = cf.width = W * d; cv.height = cf.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); gf.setTransform(d, 0, 0, d, 0, 0); };
+    // performance (Neha, 11 Dec: the hero bar race stuttered): the back canvas draws at 1x (soft blobs at 62% opacity look
+    // the same) and the rare bubble's canvas is a small square moved with a transform, not a second full-screen layer
+    const FS = 96, df = Math.min(2, devicePixelRatio || 1);
+    const size = () => { W = innerWidth; H = innerHeight; cv.width = W; cv.height = H; g.setTransform(1, 0, 0, 1, 0, 0);
+      cf.width = cf.height = FS * df; cf.style.width = cf.style.height = `${FS}px`; gf.setTransform(df, 0, 0, df, 0, 0); };
     size();
     const n = Math.round(Math.min(34, Math.max(14, (W * H) / 42000)));
     const bs: B[] = Array.from({ length: n }, () => make(Math.random() * W, Math.random() * H));
@@ -101,9 +105,11 @@ function Bubbles({ pulse }: { pulse: number }) {
       for (let i = drops.length - 1; i >= 0; i--) if (drops[i].life <= 0) drops.splice(i, 1);
     };
     const g0 = g;
-    const draw = () => { g.clearRect(0, 0, W, H); gf.clearRect(0, 0, W, H);
+    let shown = false;
+    const draw = () => { g.clearRect(0, 0, W, H); let rare = false;
       for (const b of bs) { if (b.dead) continue; const r = b.r * Math.max(0, b.s); const g = b.rare ? gf : g0;
-        g.save(); g.translate(b.x, b.y); g.rotate(b.ax); g.scale(1 - b.sq, 1 + b.sq * .8); g.rotate(-b.ax);
+        if (b.rare) { rare = true; gf.clearRect(0, 0, FS, FS); cf.style.transform = `translate(${(b.x - FS / 2).toFixed(1)}px, ${(b.y - FS / 2).toFixed(1)}px)`; }
+        g.save(); if (b.rare) g.translate(FS / 2, FS / 2); else g.translate(b.x, b.y); g.rotate(b.ax); g.scale(1 - b.sq, 1 + b.sq * .8); g.rotate(-b.ax);
         g.globalAlpha = .5; g.fillStyle = inks[b.c]; g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.fill();
         // a cartoon shine, top left
         g.globalAlpha = .55; g.fillStyle = "#fff"; g.beginPath(); g.ellipse(-r * .38, -r * .4, r * .22, r * .13, -0.7, 0, 6.2832); g.fill();
@@ -112,7 +118,7 @@ function Bubbles({ pulse }: { pulse: number }) {
           g.globalAlpha = .9; g.fillStyle = "#fff"; g.beginPath(); g.arc(r * .3, -r * .55, Math.max(1.2, r * .07), 0, 6.2832); g.fill(); }
         g.restore(); }
       for (const d of drops) { g.globalAlpha = Math.max(0, d.life) * .7; g.fillStyle = inks[d.c]; g.beginPath(); g.arc(d.x, d.y, d.r, 0, 6.2832); g.fill(); }
-      g.globalAlpha = 1; };
+      g.globalAlpha = 1; if (rare !== shown) { shown = rare; cf.style.display = rare ? "" : "none"; } };
     const loop = (t: number) => { const dt = Math.min(0.033, (t - last) / 1000); last = t; step(dt); draw(); raf = requestAnimationFrame(loop); };
     if (reduced) draw(); else raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); mo.disconnect(); document.body.style.cursor = ""; removeEventListener("resize", size); removeEventListener("pointermove", onMove); document.removeEventListener("pointerleave", onLeave); removeEventListener("pointerdown", onDown, true); removeEventListener("click", onClick, true); removeEventListener("scroll", onScroll); };
