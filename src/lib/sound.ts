@@ -74,3 +74,16 @@ export const sound: Sound = {
   speak: (text: string) => { emit("speak", [text]); try { const u = new SpeechSynthesisUtterance(text); u.rate = 1.02; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} },
 };
 export const onSound = (f: (on: boolean) => void) => { listeners.add(f); return () => listeners.delete(f); };
+
+// Browsers keep a page silent until its first click, tap or key press, even with Sound on from a past visit (Neha, 11 Dec:
+// "whenever I open the browser, the sound doesn't play"). soundLocked() says so; the first press anywhere unlocks the audio
+// and tells onUnlock listeners (the cards in view replay their entry, so its sound plays with its motion).
+const unlockers = new Set<() => void>();
+let unlocked = typeof navigator === "undefined" || !!(navigator as any).userActivation?.hasBeenActive;
+export const soundLocked = () => state.on && !unlocked;
+export const onUnlock = (f: () => void) => { unlockers.add(f); return () => { unlockers.delete(f); }; };
+if (typeof window !== "undefined" && !unlocked) {
+  const go = () => { if (unlocked) return; unlocked = true; if (state.on) ac()?.resume();
+    ["pointerdown", "keydown", "touchend"].forEach((e) => removeEventListener(e, go, true)); unlockers.forEach((f) => f()); unlockers.clear(); listeners.forEach((f) => f(state.on)); };
+  ["pointerdown", "keydown", "touchend"].forEach((e) => addEventListener(e, go, true));
+}

@@ -18,7 +18,7 @@ const Design = lazy(() => import("./pages/Design").then((m) => ({ default: m.Des
 const Studio = lazy(() => import("./pages/Studio").then((m) => ({ default: m.Studio })));
 import { Embed } from "./pages/Embed";
 import "./lib/themeswitch"; // applies the remembered theme, tone, paper and pattern
-import { sound, onSound } from "./lib/sound";
+import { sound, onSound, onUnlock, soundLocked } from "./lib/sound";
 import { CHARTS } from "./lib/registry";
 import { useScrollKeeper } from "./lib/scroll";
 import { NoIndex } from "./lib/seo"; // scroll position on route changes, Back/Forward and reload
@@ -31,6 +31,7 @@ function Top() {
   const path = useLocation().pathname, home = path === "/" || path === "/charts"; // Home covers the search and the full list of charts
   const [on, setOn] = useState(sound.on), [menu, setMenu] = useState(false); // menu: the nav on phones
   useEffect(() => onSound(setOn) as unknown as () => void, []);
+  const [, setLocked] = useState(soundLocked()); useEffect(() => onUnlock(() => setLocked(false)), []); // "Click to hear" until the first press
   const [theme, setTheme] = useState(() => { try { return localStorage.getItem("cr.theme") || ""; } catch { return ""; } });
   useEffect(() => { if (theme) document.documentElement.dataset.theme = theme; else delete document.documentElement.dataset.theme; try { localStorage.setItem("cr.theme", theme); } catch {} }, [theme]);
   const dark = theme ? theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
@@ -42,7 +43,7 @@ function Top() {
       <nav className="cr-nav cr-fold-nav" id="cr-nav" onClick={(e) => { if ((e.target as Element).closest("a")) setMenu(false); }}><NavLink to="/" end className={() => (home ? "active" : "")} aria-current={home ? "page" : undefined}>Home</NavLink><NavLink to="/studio">Studio</NavLink><a href="/docs/agents/">For agents</a></nav>
       <span className="cr-spacer" />
       <a className="cr-chip cr-docs-btn" href="/docs/">Docs</a><GitHubButtons />
-      <button type="button" className="cr-chip" aria-pressed={on} onClick={() => { sound.on = !on; }} aria-label="Sound">♪<span className="cr-long">{on ? " Sound on" : " Sound off"}</span></button>
+      <button type="button" className="cr-chip" aria-pressed={on} onClick={() => { sound.on = !on; }} aria-label="Sound">♪<span className="cr-long">{on ? (soundLocked() ? " Click to hear" : " Sound on") : " Sound off"}</span></button>
       <button type="button" className="cr-chip" onClick={() => { setTheme(dark ? "light" : "dark"); }} aria-label={dark ? "Switch to light" : "Switch to dark"}>{dark ? "☀" : "☾"}<span className="cr-long">{dark ? " Light" : " Dark"}</span></button>
       <button type="button" className="cr-chip cr-menu" aria-expanded={menu} aria-controls="cr-nav" onClick={() => setMenu(!menu)}>{menu ? "Close" : "Menu"}</button>
     </div></div>

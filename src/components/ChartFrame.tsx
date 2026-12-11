@@ -6,7 +6,7 @@ import { loadChart } from "../lib/registry";
 import { makeCtx, fmt } from "../lib/ctx";
 import { cite, citeText } from "../lib/cite";
 import { toTables, tableHtml } from "../lib/table";
-import { sound } from "../lib/sound";
+import { sound, soundLocked, onUnlock } from "../lib/sound";
 import { MuteButton } from "./MuteButton";
 import { savePng } from "../lib/snapshot";
 import { FAMILIES, type ChartMeta, type Detail } from "../lib/types";
@@ -44,6 +44,8 @@ export function ChartFrame({ meta, compact = false, eager = false, data: given, 
   const [near, setNear] = useState(!compact || eager), [detail, setDetail] = useState<Detail>(null), [err, setErr] = useState<string | null>(null);
   const [play, setPlay] = useState<{ steps: number; onStep: (i: number) => void; labels?: string[] } | null>(null);
   const [step, setStep] = useState(0), [playing, setPlaying] = useState(false), [nonce, setNonce] = useState(0), [speed, setSpeed] = useState(1), [saving, setSaving] = useState(false);
+  // sound was locked when this card drew (no click on the page yet): the first click anywhere replays it if it's in view
+  useEffect(() => { if (!soundLocked()) return; return onUnlock(() => { const r = host.current?.getBoundingClientRect(); if (r && r.bottom > 0 && r.top < innerHeight) setNonce((n) => n + 1); }); }, []);
   const nav = useNavigate();
 
   // render when near the viewport: an IntersectionObserver, plus a position check on mount and on scroll (some embedded
