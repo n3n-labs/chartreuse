@@ -37,7 +37,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - drag a country and the network follows, then settles
 - hover or tap a country to light its neighbours
 - Motion: The countries start bunched together and the forces open them out into a loose map of the continent once; dragging reheats it.
-- Sound: A pop when you pick a country up and a plink when you drop it. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop when you pick a country up and a plink when you drop it. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

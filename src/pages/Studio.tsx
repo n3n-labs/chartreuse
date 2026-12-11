@@ -6,13 +6,15 @@ import { mount } from "../lib/mount";
 import { applyLook, decodeLook, defaultLook, encodeLook, fitToFrame, lookDiff, parseSize, resolveLook,
   DEFAULT_LOOK, FASTERS, FONTS, renderDpr, SIZES, SOUND_THEMES, WEIGHTS, type Look, type LookHandle } from "../lib/look";
 import { PHYSICS, type PhysicsKey, type PhysicsValues } from "../lib/look";
-import { SOUND_LEVELS } from "../lib/look";
+import { SOUND_LEVELS, MOTION_SOUNDS, lookSoundSet, type MotionSoundPick } from "../lib/look";
 import { FEEL, FEELS, setFeel, type FeelName } from "../lib/look";
 import { autoSpeed, effectiveSpeed, estimate, sizeWarning, videoSeconds } from "../../cli/estimate.mjs";
 import { parseRows, toCsv, type Parsed } from "../lib/rows";
 import { PRESETS, getLook as getSiteLook, setLook as setSiteLook } from "../lib/themeswitch";
 import { PAPERS } from "../lib/themegen";
 import * as soundLib from "../lib/sound";
+const MOTION_SOUND_LABEL: Record<string, string> = { auto: "Auto (by how it moves)", roll: "Rolling", "chord-a": "Chord A · walking plucks", "chord-b": "Chord B · plucked pairs", "chord-c": "Chord C · three soft strums", up: "Rising plucks", scatter: "Scattered plucks", end: "One end pluck", none: "None" };
+const MOTION_SOUND_HINT: Record<string, string> = { auto: "", roll: "Flows and textures", "chord-a": "Left to right", "chord-b": "Left to right", "chord-c": "Round charts", up: "Growing upwards", scatter: "Popping in", end: "Several series", none: "" };
 import { Select as Pick, type SelectOption } from "../components/Select";
 import { addonsOf, markFor, markLabels, type Addon } from "../lib/addons";
 import "./studio.css";
@@ -195,8 +197,8 @@ export function Studio() {
             </span>
           </div>
           <div className="st-screens" role="radiogroup" aria-label="Preview on">
-            {SCREENS.map((s) => <button key={s.id} type="button" role="radio" className="cr-chip" aria-checked={device === s.id} onClick={() => { setDevice(s.id); soundLib.sound.tick(); }}>{s.label}</button>)}
-            {device === "iphone" && <button type="button" className="cr-chip" aria-pressed={turned} onClick={() => { setTurned(!turned); soundLib.sound.tick(); }}>{turned ? "Turn upright" : "Turn sideways"}</button>}
+            {SCREENS.map((s) => <button key={s.id} type="button" role="radio" className="cr-chip" aria-checked={device === s.id} onClick={() => { setDevice(s.id); }}>{s.label}</button>)}
+            {device === "iphone" && <button type="button" className="cr-chip" aria-pressed={turned} onClick={() => { setTurned(!turned); }}>{turned ? "Turn upright" : "Turn sideways"}</button>}
             {device !== "video" && <span className="st-note st-screen-note">The chart as a web page at this screen's size. Theme, data and add-ons apply; type sizes and the frame are for video.</span>}
           </div>
           <section className="st-preview" aria-label="Preview">
@@ -227,15 +229,15 @@ export function Studio() {
                 onChange={(v) => edit((l) => { if (v !== "custom") l.frame.size = v; else if (SIZES.some((s) => s.size === l.frame.size)) l.frame.size = "1200x1200"; })} />
               {!SIZES.some((s) => s.size === look.frame.size) && <SizeFields w={W} h={H} onChange={(w, h) => edit((l) => { l.frame.size = `${w}x${h}`; }, "size")} />}
               <Select id="theme" label="Theme" value={look.theme} options={PRESETS.map((p) => ({ value: p, label: p[0].toUpperCase() + p.slice(1) }))} onChange={(v) => edit((l) => { l.theme = v; })} />
-              <Seg label="Tone" value={look.tone} options={[["soft", "Soft"], ["bold", "Bold"]]} onChange={(v) => edit((l) => { l.tone = v as Look["tone"]; if (l.paper !== "own") l.paper = v === "bold" ? "frost" : "warm"; })} />
+              <Seg label="Colours" value={look.tone} options={[["soft", "Soft"], ["bold", "Bold"]]} onChange={(v) => edit((l) => { l.tone = v as Look["tone"]; if (l.paper !== "own") l.paper = v === "bold" ? "frost" : "warm"; })} />
               <Select id="paper" label="Paper" value={look.paper}
                 options={[...PAPERS.map((p) => ({ value: p.name, label: p.label, preview: <i className="st-sw" style={{ background: (p[look.mode] as Record<string, string>).paper }} /> })), { value: "own", label: "Theme's own" }]}
                 onChange={(v) => edit((l) => { l.paper = v as Look["paper"]; })} />
               <Select id="pattern" label="Pattern" value={look.pattern === "page-dots" ? "card-dots" : look.pattern} options={PATTERN_OPTS} onChange={(v) => edit((l) => { l.pattern = v as Look["pattern"]; })} />
               <Seg label="Mode" value={look.mode} options={[["dark", "Dark"], ["light", "Light"]]} onChange={(v) => edit((l) => { l.mode = v as Look["mode"]; })} />
               <Select id="sset" label="Sound set" value={look.motion.soundTheme}
-                options={SOUND_THEMES.map((s) => ({ value: s, label: { auto: "Follows the tone", soft: "Soft: paper and wood", bold: "Bold: glass and click", quiet: "Quiet" }[s],
-                  hint: { auto: `Now ${look.theme === "ink" ? "quiet" : look.tone}`, soft: "A soft pluck on hover", bold: "Glass bells", quiet: "Fewer, lower sounds" }[s] }))}
+                options={SOUND_THEMES.map((s) => ({ value: s, label: { auto: "Follows the tone", quiet: "Quiet: Bold, lower and softer", bold: "Bold: glass and click" }[s],
+                  hint: { auto: `Now ${look.theme !== "ink" && look.tone === "bold" ? "bold" : "quiet"}`, bold: "Glass bells", quiet: "The same glass, an octave down" }[s] }))}
                 onChange={(v) => edit((l) => { l.motion.soundTheme = v as Look["motion"]["soundTheme"]; })} />
               <p className="st-note">The sound set is part of the look: every chart plays the same set with this look.</p>
             </Group>}
@@ -297,6 +299,8 @@ export function Studio() {
               <div className="st-row st-inline">
                 <button type="button" className="cr-chip" onClick={() => { const t = look.motion.soundTheme === "auto" ? (look.theme === "ink" ? "quiet" : look.tone) : look.motion.soundTheme; const p = (soundLib as any).previewSound; if (p) p("highlight", t, 3); }}>Hear the hover</button>
               </div>
+              <Select id="smotion" label="Motion sound" value={look.motion.motionSound ?? "auto"} options={MOTION_SOUNDS.map((v) => ({ value: v, label: MOTION_SOUND_LABEL[v], hint: MOTION_SOUND_HINT[v] }))} onChange={(v) => { edit((l) => { l.motion.motionSound = v as MotionSoundPick; }); if (v !== "auto" && v !== "none") { const t = lookSoundSet(look); (soundLib as any).previewMotion?.(v === "roll" ? "d" : v, t); } }} />
+              <p className="st-note">The sound the chart makes while it draws, timed to its motion. Auto picks one from how the chart moves; press ↻ on the chart to hear it with the motion. It goes into the look, so Get code and the video carry it.</p>
               <p className="st-note">The set itself is in Look. Steps play silent; a chart sounds only for single moments.</p>
             </Group>}
 
@@ -491,7 +495,7 @@ function AddonsGroup({ meta, look, edit }: { meta: ChartMeta; look: Look; edit: 
   // pick a point: the next click on a mark in the preview chooses it (or choose from the list)
   useEffect(() => { if (!picking) return; const v = viz(); setPoints(v ? markLabels(v) : []);
     const on = (e: MouseEvent) => { const v2 = viz(); if (!v2 || !v2.contains(e.target as Node)) return; const m = markFor(v2, e.target as Element); if (!m) return;
-      e.preventDefault(); e.stopPropagation(); setDraft({ at: m.at, text: "{label}: {value}" }); setPicking(false); sound.chime(); };
+      e.preventDefault(); e.stopPropagation(); setDraft({ at: m.at, text: "{label}: {value}" }); setPicking(false); };
     document.addEventListener("click", on, true); return () => document.removeEventListener("click", on, true); }, [picking]);
   const pickWords = () => { const sel = getSelection(), t = document.querySelector(".st-canvas .cr-title");
     const w = sel && t && sel.anchorNode && t.contains(sel.anchorNode) ? sel.toString().trim() : ""; setWords(w || under?.words || ""); };
@@ -511,7 +515,7 @@ function AddonsGroup({ meta, look, edit }: { meta: ChartMeta; look: Look; edit: 
       {draft && <div className="st-addon">
         <label className="st-l" htmlFor="ad-text">Note at {draft.at}</label>
         <input id="ad-text" type="text" maxLength={120} value={draft.text} onChange={(e) => setDraft({ ...draft, text: e.target.value })} />
-        <button type="button" className="cr-chip" disabled={!draft.text.trim()} onClick={() => { put("callout", { type: "callout", at: draft.at, text: draft.text.trim() }); setDraft(null); sound.chime(); }}>Save</button>
+        <button type="button" className="cr-chip" disabled={!draft.text.trim()} onClick={() => { put("callout", { type: "callout", at: draft.at, text: draft.text.trim() }); setDraft(null); }}>Save</button>
       </div>}
       <div className="st-addon">
         <span className="st-l">Underline</span>
@@ -530,7 +534,7 @@ function AddonsGroup({ meta, look, edit }: { meta: ChartMeta; look: Look; edit: 
         <span className="st-l">Colour</span>
         {[0, 1, 2, 3, 4, 5].map((i) => <button key={i} type="button" className="cr-chip" aria-label={`Theme colour ${i + 1}`} aria-pressed={(under?.ink ?? 0) === i && words == null}
           style={{ width: 28, height: 28, padding: 0, borderRadius: 999, background: `var(--c${i + 1})` }}
-          onClick={() => { const w = (words ?? under?.words ?? "").trim(); if (!w || !meta.title.toLowerCase().includes(w.toLowerCase())) return; put("underline", { type: "underline", words: w, in: "title", ink: i }); setWords(null); sound.chime(); }} />)}
+          onClick={() => { const w = (words ?? under?.words ?? "").trim(); if (!w || !meta.title.toLowerCase().includes(w.toLowerCase())) return; put("underline", { type: "underline", words: w, in: "title", ink: i }); setWords(null); }} />)}
       </div>}
     </Group>
   );

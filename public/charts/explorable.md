@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - press a preset (walk, car, airliner, light)
 - hover or tap a bar to read the distance and time
 - Motion: Bars stretch and shrink live as you drag; a preset glides the speed to its value.
-- Sound: A chime on presets. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime on presets. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

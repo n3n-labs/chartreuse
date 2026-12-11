@@ -30,7 +30,7 @@ One object (not a list of rows) with keys `root`, `classes`, `imports`; its fiel
 - hover or tap a class to light what it imports and what imports it
 - hover a package to light its links
 - Motion: The bundles fade in package by package around the ring.
-- Sound: A pop on hover pitched by package. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by package. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

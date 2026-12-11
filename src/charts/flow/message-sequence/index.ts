@@ -141,7 +141,7 @@ const render: ChartRender = (ctx) => {
     timer = d3.timer((el) => {
       setP(rows, (m) => Math.max(0, Math.min(1, d3.easeCubicOut((el - m.k * per) / fly))));
       rows.selectAll<SVGCircleElement, (typeof msgs)[number]>("circle").style("opacity", (m) => (el >= m.k * per ? 1 : 0));
-      while (landed + 1 < msgs.length && el >= (landed + 1) * per + fly) { landed++; const m = msgs[landed]; if (inLoop(m.k) && loops.length) ctx.sound.tap((lx(m.to) - Lm) / (W - Lm - Rm)); }
+      while (landed + 1 < msgs.length && el >= (landed + 1) * per + fly) { landed++; const m = msgs[landed]; }
       br.style("opacity", (r) => (landed >= r.b ? 1 : 0));
       if (el > total + fly) { timer?.stop(); timer = null; setP(rows, () => 1); br.style("opacity", 1); ctx.sound.done(); }
     });

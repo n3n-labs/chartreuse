@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
+import { bind, dur, num, domainFor, hint, fillH , edge } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; fertility: number; lifeExp: number; population: number };
 
@@ -60,7 +60,7 @@ const render: ChartRender = (ctx) => {
   put(lo, `${lo.country}, ${fx.short(lo.fertility)}`, false); put(hi, `${hi.country}, ${fx.short(hi.fertility)}`, false);
   d.slice(0, narrow ? 4 : 8).filter((k) => k !== lo && k !== hi).forEach((k) => put(k, k.country, r(k.population) > 20)); // an extreme is named once
   const nm = g.append("g").style("pointer-events", "none").selectAll("text").data(labs).join("text").attr("class", "lab").attr("text-anchor", (l) => l.a).attr("x", (l) => l.x).attr("y", (l) => l.y)
-    .style("font-size", "10.5px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((l) => l.text);
+    .style("font-size", "10.5px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3).text((l) => l.text);
   ctx.onEnter(() => {
     b.attr("r", 0).transition().duration(dur(ctx, 800)).delay((_k, i) => i * 6).ease(d3.easeBackOut.overshoot(1.6)).attr("r", (k) => Math.max(narrow ? 3.6 : 2.2, r(k.population)));
     nm.style("opacity", 0).transition().delay(dur(ctx, 900)).duration(dur(ctx, 400)).style("opacity", 1);

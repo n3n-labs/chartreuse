@@ -14,7 +14,7 @@
     { "name": "anomaly", "type": "number", "description": "global mean surface temperature minus the 1951–1980 mean, °C", "unit": "°C", "format": "decimal" }
   ],
   "interactions": ["hover or tap a year to read its anomaly"],
-  "motion": "The dots fall from the average line to their places, sweeping from 1880 to today, then the notes appear.",
+  "motion": "The dots fall from the average line to their places, sweeping from 1880 to today, then the notes appear.", "motionDir": "chord-a",
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "after 1976", "in": "title"}],
   "tags": ["deviation", "anomaly", "above and below", "baseline", "climate", "temperature", "global warming"],

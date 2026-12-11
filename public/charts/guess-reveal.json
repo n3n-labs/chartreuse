@@ -44,7 +44,8 @@
     "hover or tap a revealed point to read it"
   ],
   "motion": "The known part draws on; after the reveal the real line grows from 2012 to today and the gap between your line and the real one fills in.",
-  "sound": "A chime on the reveal and a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "A chime on the reveal and a pop on hover. Quiet between steps; mute it from its card.",
   "tags": [
     "you draw it",
     "guess",

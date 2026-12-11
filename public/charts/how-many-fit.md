@@ -34,7 +34,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - click or tap a comparison in the list to pour it
 - hover the big circle to read its size
 - Motion: Dots pour in from the bottom while the counter climbs, so the number is felt before it is read.
-- Sound: A soft pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

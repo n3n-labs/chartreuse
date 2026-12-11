@@ -3,7 +3,7 @@ import { createNoise2D } from "simplex-noise";
 import { feature } from "topojson-client";
 import land from "world-atlas/land-110m.json";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num , edge } from "../../../lib/kit";
 
 type Quake = { place: string; mag: number; lon: number; lat: number; depth: number; date: string };
 type Data = { year: number; quakes: Quake[] };
@@ -45,7 +45,7 @@ const render: ChartRender = (ctx) => {
   // quakes on an SVG layer over the canvas, readable by hover
   const g = ctx.svg(W, H).style("position", "absolute").style("left", "0").style("top", "0");
   const dot = g.append("g").selectAll("circle").data(q.slice().sort((a, b) => a.mag - b.mag)).join("circle").attr("cx", (d) => d.x).attr("cy", (d) => d.y).attr("r", (d) => 1.6 + u(d.mag) * 2.6)
-    .style("fill", ctx.ink(1)).style("stroke", "var(--surface)").attr("stroke-width", 1);
+    .style("fill", ctx.ink(1)).style("stroke", edge).attr("stroke-width", 1);
   const biggest = d3.greatest(q, (d) => d.mag)!;
   g.append("text").attr("class", "lab").attr("x", biggest.x - 10).attr("y", biggest.y - 12).attr("text-anchor", "end").style("font-size", "11px").style("font-weight", 700).text(`${mag(biggest.mag)}, ${biggest.place.replace(/^\d{4} /, "").replace(" Earthquake", "")}`);
   g.append("text").attr("class", "lab").attr("x", 6).attr("y", H - 8).style("font-size", "10.5px").style("fill", "var(--muted)").text(isMag ? `${Q.length} earthquakes of magnitude ${m0} or more in ${D.year}; bigger dots, bigger quakes` : `${Q.length} points in ${D.year}; bigger dots, bigger values`);

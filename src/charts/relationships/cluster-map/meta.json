@@ -1,0 +1,112 @@
+{
+  "id": "cluster-map",
+  "name": "Cluster map",
+  "family": "relationships",
+  "tier": "free",
+  "summary": "Use a cluster map to show points on a 2D map grouped into labelled clusters: what sits near what, how big each group is, and where groups overlap. Takes any { points: [{ x, y, cluster, label?, size? }] }: embeddings laid out with UMAP or t-SNE (topics of requests to an AI agent, documents, support tickets), customer segments, or two measures per item with a group.",
+  "title": "Building web and mobile apps was the biggest cluster: one in four requests",
+  "subtitle": "Sample data: 456 requests to an AI coding agent, embedded and grouped by topic",
+  "howToRead": "Each dot is one request, placed so that similar requests sit close together, threaded to its nearest neighbours; each tag names a topic cluster and its share, and every cluster links to the hub of all requests.",
+  "useWhen": [
+    "you have points with two coordinates (an embedding, a projection, two measures) and a cluster or group for each",
+    "the story is which groups exist, how big they are and which sit near each other",
+    "topic clusters of prompts, conversations, documents or tickets; customer segments",
+    "between 30 and a few thousand points in up to six clusters"
+  ],
+  "avoidWhen": [
+    "the clusters nest several levels deep (use circle packing or a treemap)",
+    "the two axes are measures people read values from (use a scatter plot)",
+    "only the cluster sizes matter (use bars)"
+  ],
+  "fields": [
+    {
+      "name": "points[].x",
+      "type": "number",
+      "description": "the point's position across (an embedding coordinate, or a measure)",
+      "unit": "units",
+      "format": "decimal",
+      "sign": "any",
+      "fixed": true
+    },
+    {
+      "name": "points[].y",
+      "type": "number",
+      "description": "the point's position up",
+      "unit": "units",
+      "format": "decimal",
+      "sign": "any",
+      "fixed": true
+    },
+    {
+      "name": "points[].cluster",
+      "type": "category",
+      "description": "the cluster or group the point belongs to; past six, the smallest share one ink"
+    },
+    {
+      "name": "points[].label",
+      "type": "text",
+      "description": "what the point is, shown on hover (optional)",
+      "optional": true
+    },
+    {
+      "name": "points[].size",
+      "type": "number",
+      "description": "the dot's size (optional)",
+      "unit": "count",
+      "format": "count",
+      "sign": "non-negative",
+      "optional": true
+    }
+  ],
+  "hints": {
+    "noun": "requests"
+  },
+  "interactions": [
+    "hover or tap a dot for what it is",
+    "hover or tap a cluster for its size, share and examples; the rest fade"
+  ],
+  "motion": "The points drift in from the middle and settle into their places, then the threads between neighbours light up and each cluster's link to the hub draws in, largest first, with its tag. Reduced motion shows the finished map.",
+  "sound": "One soft note as the biggest cluster links up and a chime at the end; a pop on hover; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "one in four",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "clusters",
+    "cluster map",
+    "topic clusters",
+    "topic map",
+    "embeddings",
+    "UMAP",
+    "t-SNE",
+    "semantic map",
+    "segmentation",
+    "groups",
+    "scatter",
+    "hulls",
+    "AI agents",
+    "LLM",
+    "prompts",
+    "conversations",
+    "Clio",
+    "usage analysis",
+    "nearest neighbours",
+    "animated"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-10",
+  "ratios": [],
+  "bestRatio": "1:1",
+  "source": {
+    "title": "Sample data: requests to an AI coding agent by topic (topics after Anthropic's Clio write-up)",
+    "publisher": "Chartreuse (sample written for this example), after Anthropic",
+    "url": "https://www.anthropic.com/research/clio",
+    "license": "CC0 1.0 (the sample); the write-up is linked, not copied",
+    "retrieved": "2026-12-10"
+  },
+  "note": "Sample data, not real requests: positions come from a seeded generator, not a real embedding. The topics and their rough order follow Anthropic's Clio write-up, where web and mobile app development was the largest category. Swap in your own embedding and cluster labels."
+}

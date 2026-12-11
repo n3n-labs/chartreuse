@@ -78,7 +78,8 @@
     "hover a continent in the key to light only its countries"
   ],
   "motion": "Dots rise from the floor to their places, poorest first, so the upward slope draws itself; the callout labels fade in last.",
-  "sound": "A pop on hover pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A pop on hover pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "callout",

@@ -3,7 +3,7 @@ import { feature, mesh } from "topojson-client";
 import us from "us-atlas/states-albers-10m.json";
 import world from "world-atlas/countries-110m.json";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, fillRow, hint } from "../../../lib/kit";
+import { bind, dur, num, fillRow, hint , edge } from "../../../lib/kit";
 import { fieldOf } from "../../../lib/fmt";
 
 // city = each spike's label (st an optional note after it), p2025 = its height, p2020 an optional baseline that colours it
@@ -78,7 +78,7 @@ const render: ChartRender = (ctx) => {
   // the five tallest, named at their tips
   const top = cities.slice().sort((a, b) => b.p2025 - a.p2025).slice(0, narrow ? 2 : 5);
   g.append("g").style("pointer-events", "none").selectAll("text").data(top).join("text").attr("class", "lab").attr("x", (c) => c.x).attr("y", (c) => c.y - h(c.p2025) - 5).attr("text-anchor", "middle")
-    .style("font-size", narrow ? "11px" : "10.5px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).text((c) => c.city);
+    .style("font-size", narrow ? "11px" : "10.5px").style("font-weight", 600).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3).text((c) => c.city);
   // the key's words: hints up/down/from/noun ("grew", "shrank", "2020", "cities"), else "rose"/"fell", the baseline field's year, "places"
   const H_ = (k: string) => hint<string>(ctx, k), n = cities.filter((c) => c.grew).length, noun = H_("noun") ?? "places";
   const from = H_("from") ?? (fieldOf(ctx.meta, "p2020") as { description?: string } | undefined)?.description?.match(/\b(1[5-9]|2\d)\d\d\b/)?.[0], up = H_("up") ?? "rose", down = H_("down") ?? "fell";

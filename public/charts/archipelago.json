@@ -35,7 +35,8 @@
     "hover or tap an island to read its population"
   ],
   "motion": "Islands rise out of the sea one by one, biggest first; the coast breathes slowly.",
-  "sound": "A wave on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A wave on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

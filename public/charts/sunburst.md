@@ -34,7 +34,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap an arc to read its forest area and shares
 - tap a continent to zoom; tap the centre to zoom out
 - Motion: The rings sweep open clockwise, continents first; zooming spreads the chosen continent around the full circle.
-- Sound: A whoosh on each zoom; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh on each zoom; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

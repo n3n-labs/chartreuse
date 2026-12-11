@@ -38,7 +38,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - sort the faces by happiness, life expectancy or income
 - hover or tap a face for its three numbers
 - Motion: The faces start straight-faced and their smiles or frowns arrive one by one; sorting slides the faces to their new places.
-- Sound: A whoosh when re-sorting; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh when re-sorting; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

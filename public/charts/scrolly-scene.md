@@ -32,7 +32,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - scroll the caption box, or use the arrows and dots under it, to move through the scenes
 - hover or tap a bar to read its year
 - Motion: Bars light up for each scene's years, and the vertical scale rescales smoothly when the numbers outgrow it.
-- Sound: A whoosh when the scale changes; a pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A whoosh when the scale changes; a pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

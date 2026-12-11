@@ -14,8 +14,8 @@
     { "name": "share", "type": "number", "description": "people using the internet, % of population", "unit": "%", "format": "percent", "percentOnly": true }
   ],
   "interactions": ["hover or tap a year's bar to read it; tap to turn the ring to that year"],
-  "motion": "The ring sweeps from empty to the latest share while the number counts up; year bars rise in a row beside it.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motion": "The ring sweeps from empty to the latest share while the number counts up; year bars rise in a row beside it.", "motionDir": "up",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "three in four", "in": "title"}],
   "tags": ["progress", "ring", "radial", "kpi", "single share", "internet", "technology", "gauge"],
   "hints": { "headline": ["Almost three in four people", "now use the internet"], "caption": "of people online" },

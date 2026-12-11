@@ -34,7 +34,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap an arrow to read the chance and the count
 - hover a state to light where it leads
 - Motion: The states pop up, then each arrow draws itself from today to tomorrow.
-- Sound: A pop on hover pitched by the next state. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover pitched by the next state. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

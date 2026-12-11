@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, gridY, dur, num, hint, fillH } from "../../../lib/kit";
+import { bind, axisX, gridY, dur, num, hint, fillH , edge } from "../../../lib/kit";
 
 type Row = { year: number; anomaly: number };
 
@@ -51,7 +51,7 @@ const render: ChartRender = (ctx) => {
   const N = g.append("g").selectAll("g").data(notes).join("g");
   N.append("path").attr("d", (n) => { const px = x(n.r.year), py = y(n.r.anomaly), above = n.ly > n.r.anomaly; return `M${px},${py + (above ? -6 : 6)} L${px},${y(n.ly) + (above ? 4 : -12)}`; })
     .style("fill", "none").style("stroke", "var(--muted)");
-  N.append("circle").attr("cx", (n) => x(n.r.year)).attr("cy", (n) => y(n.r.anomaly)).attr("r", 4.5).style("fill", (n) => (n.r.anomaly >= 0 ? ctx.ink(1) : ctx.ink(0))).style("stroke", "var(--surface)").attr("stroke-width", 2);
+  N.append("circle").attr("cx", (n) => x(n.r.year)).attr("cy", (n) => y(n.r.anomaly)).attr("r", 4.5).style("fill", (n) => (n.r.anomaly >= 0 ? ctx.ink(1) : ctx.ink(0))).style("stroke", edge).attr("stroke-width", 2);
   N.append("text").attr("class", "lab").attr("x", (n) => x(n.r.year) + n.side * 6).attr("y", (n) => y(n.ly)).attr("text-anchor", (n) => (n.side < 0 ? "end" : "start")).style("font-size", "12px").style("font-weight", 700).text((n) => n.t);
   N.append("text").attr("x", (n) => x(n.r.year) + n.side * 6).attr("y", (n) => y(n.ly) + 14).attr("text-anchor", (n) => (n.side < 0 ? "end" : "start")).style("font-size", "10px").text((n) => n.s);
   // hover: snap to the nearest year

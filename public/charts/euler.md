@@ -30,7 +30,7 @@ One object (not a list of rows) with keys `sets`, `countries`; its fields: `sets
 - hover a set's name to light its members
 - Play steps through the regions, listing each one's members
 - Motion: The three circles open one after another, then the countries drop into place.
-- Sound: A pop on hover, higher for countries in more sets. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for countries in more sets. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

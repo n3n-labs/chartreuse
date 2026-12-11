@@ -79,7 +79,8 @@
     "hover a corner's name to light its countries"
   ],
   "motion": "All dots start on the crosshair and spring out to their corners, so the split is the first thing you see.",
-  "sound": "A pop on hover pitched by corner. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover pitched by corner. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

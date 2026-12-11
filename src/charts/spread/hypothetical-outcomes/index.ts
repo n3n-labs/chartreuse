@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, domainFor, fillRow, clip } from "../../../lib/kit";
+import { bind, axisX, dur, num, domainFor, fillRow, clip , edge } from "../../../lib/kit";
 
 type Row = { city: string; date: string; tmax: number };
 
@@ -37,7 +37,7 @@ const render: ChartRender = (ctx) => {
   lanes.append("text").attr("class", "lab").attr("y", 4).style("font-weight", 600).text((c) => clip(c, 10));
   lanes.append("line").attr("x1", L).attr("x2", W - R).style("stroke", "var(--grid)");
   const ghosts = lanes.append("g");
-  const ball = lanes.append("circle").attr("r", 10).style("fill", (_c, i) => ctx.ink(i)).style("stroke", "var(--surface)").attr("stroke-width", 2);
+  const ball = lanes.append("circle").attr("r", 10).style("fill", (_c, i) => ctx.ink(i)).style("stroke", edge).attr("stroke-width", 2);
   const val = lanes.append("text").attr("class", "v").attr("y", -15).attr("text-anchor", "middle").style("font-size", "12px");
   let shown = 0;
   const draw = (k: number, animate: boolean) => {

@@ -39,7 +39,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a country in the list to bring its shape forward; click to pin it
 - hover or tap a corner to read the share against the world
 - Motion: Each country's shape unfolds from the centre in turn, with a small overshoot, like a flower opening.
-- Sound: A chime when you pin one. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime when you pin one. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

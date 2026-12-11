@@ -36,7 +36,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a block to count its countries
 - the button recolours strands by where they ended
 - Motion: The strands flow from 2000 to 2024 once, left to right, when the chart comes into view.
-- Sound: A pop on hover pitched by source; a chime on recolour. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A pop on hover pitched by source; a chime on recolour. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

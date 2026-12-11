@@ -41,7 +41,8 @@
     "Play walks a ring along the curve year by year"
   ],
   "motion": "The curve draws itself through time, with each year's dot appearing as the line reaches it, then arrows show the direction.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

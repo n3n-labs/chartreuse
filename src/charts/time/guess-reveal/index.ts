@@ -63,8 +63,11 @@ const render: ChartRender = (ctx) => {
       ctx.detail({ label: `${e.year}: your guess ${f.short(e.solar)}`, value: `Real: ${f(r.solar)}`, note: Math.abs(e.solar - r.solar) < tol ? `Close: within ${f(tol)}` : e.solar < r.solar ? "It grew faster than you drew" : "You drew it higher than it went" });
     } else ctx.detail({ label: `${last.year}`, value: f(last.solar), note: `${last.solar >= k0.solar ? "up" : "down"} from ${f.short(k0.solar)} in ${CUT}` });
   };
-  ctx.button("Show me", reveal);
-  ctx.button("Try again", () => { revealed = false; guess.clear(); guess.set(CUT, k0.solar); gp.attr("d", null); gLab.text(""); gap.style("opacity", 0); real.interrupt().style("opacity", 0); rDots.interrupt().style("opacity", 0).style("pointer-events", "none"); rLab.interrupt().style("opacity", 0); hintT.style("opacity", 1); zone.style("cursor", "crosshair"); ctx.detail(null); });
+  const show = ctx.button("Show me", reveal);
+  const again = ctx.button("Try again", () => { revealed = false; guess.clear(); guess.set(CUT, k0.solar); gp.attr("d", null); gLab.text(""); gap.style("opacity", 0); real.interrupt().style("opacity", 0); rDots.interrupt().style("opacity", 0).style("pointer-events", "none"); rLab.interrupt().style("opacity", 0); hintT.style("opacity", 1); zone.style("cursor", "crosshair"); ctx.detail(null); });
+  // in the drawing, big enough to find (Neha, 11 Dec: "reveal button should be bigger and inside the chart")
+  const over = document.createElement("div"); over.className = "cr-in-chart"; ctx.el.style.position = "relative";
+  show.classList.add("cr-in-main"); over.append(show, again); ctx.el.appendChild(over);
   ctx.onEnter(() => { const len = (kp.node() as SVGPathElement).getTotalLength(); kp.attr("stroke-dasharray", `${len} ${len}`).attr("stroke-dashoffset", len).transition().duration(dur(ctx, 900)).attr("stroke-dashoffset", 0);
     hintT.style("opacity", 0).transition().delay(dur(ctx, 900)).duration(dur(ctx, 400)).style("opacity", 1); });
 };

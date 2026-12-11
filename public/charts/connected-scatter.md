@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play walks the path year by year
 - Hear the warming plays the temperature series as notes
 - Motion: The path draws itself year by year from 1959, so the climb happens in time, not all at once.
-- Sound: A pop on hover, higher for later years; the button sonifies the warming. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, higher for later years; the button sonifies the warming. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

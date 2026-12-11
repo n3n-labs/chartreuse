@@ -1,0 +1,14 @@
+{
+  "tasks": [
+    {"id": "checkout", "label": "Check out code", "group": "Runner A", "duration": 1, "after": []},
+    {"id": "deps", "label": "Install dependencies", "group": "Runner A", "duration": 4, "after": ["checkout"]},
+    {"id": "lint", "label": "Lint", "group": "Runner B", "duration": 2, "after": ["deps"]},
+    {"id": "types", "label": "Type check", "group": "Runner C", "duration": 3, "after": ["deps"]},
+    {"id": "unit", "label": "Unit tests", "group": "Runner A", "duration": 9, "after": ["deps"]},
+    {"id": "build", "label": "Build bundle", "group": "Runner D", "duration": 6, "after": ["deps"]},
+    {"id": "e2e", "label": "Browser tests", "group": "Runner D", "duration": 14, "after": ["build"]},
+    {"id": "docs", "label": "Build docs site", "group": "Runner B", "duration": 5, "after": ["lint"]},
+    {"id": "package", "label": "Package release", "group": "Runner A", "duration": 2, "after": ["unit", "types", "e2e"]},
+    {"id": "deploy", "label": "Deploy preview", "group": "Runner C", "duration": 3, "after": ["package", "docs"]}
+  ]
+}

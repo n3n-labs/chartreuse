@@ -42,7 +42,8 @@
     "the Count and % buttons rescale the same bars"
   ],
   "motion": "Bars grow on entry; switching views slides every bar and counts its label to the new value, so the eye tracks one bar across both views.",
-  "sound": "A whoosh on each switch; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "Paper unrolls as it draws left to right. A whoosh on each switch; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",
@@ -50,6 +51,9 @@
       "in": "title"
     }
   ],
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
   "tags": [
     "share",
     "count",

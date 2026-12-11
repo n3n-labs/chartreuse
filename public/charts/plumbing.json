@@ -88,7 +88,8 @@
     "hover or tap a pipe, a drip, the smoke or the spout to read its amount and share"
   ],
   "motion": "The flow fills the pipe, the drain and chimney extend, and the puddle spreads; then the leak drips and the smoke rises slowly. The pipe reshapes for each region.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

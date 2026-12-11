@@ -48,7 +48,8 @@
     "Overlay stacks the six flowers on one centre"
   ],
   "motion": "The pens trace all six flowers at once, month by month, like a spirograph turning.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-c",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

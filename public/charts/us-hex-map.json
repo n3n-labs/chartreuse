@@ -54,7 +54,8 @@
     "switch between per 1,000 residents and number of people"
   ],
   "motion": "Hexagons flip up one by one, the biggest movers first.",
-  "sound": "A pop on hover, higher for gains; a chime when the measure changes. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover, higher for gains; a chime when the measure changes. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "callout",

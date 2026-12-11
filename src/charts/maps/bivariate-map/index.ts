@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-110m.json";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint , edge } from "../../../lib/kit";
 
 type Row = { id: string; name: string; gdp: number; co2: number };
 const LV = ["low", "middle", "high"];
@@ -22,7 +22,7 @@ const render: ChartRender = (ctx) => {
   const tG = d3.scaleQuantile().domain(d.map((r) => r.gdp)).range([0, 1, 2]), tC = d3.scaleQuantile().domain(d.map((r) => r.co2)).range([0, 1, 2]);
   const cell = (r: Row) => [tG(r.gdp), tC(r.co2)] as [number, number];
   const fill = (f: any) => { const r = by.get(f.id); if (!r) return "var(--hl)"; const [i, j] = cell(r); return biv(ctx, i, j); };
-  const c = g.append("g").selectAll("path").data(land).join("path").attr("d", path as any).style("fill", fill).style("stroke", "var(--surface)").attr("stroke-width", 0.4);
+  const c = g.append("g").selectAll("path").data(land).join("path").attr("d", path as any).style("fill", fill).style("stroke", edge).attr("stroke-width", 0.4);
   const info = (f: any) => { const r = by.get(f.id); if (!r) return { label: f.properties.name, value: "no data", note: "" }; const [i, j] = cell(r);
     return { label: r.name, value: `${fg(r.gdp)} · ${fc(r.co2)}`, note: `${LV[i]} ${A}, ${LV[j]} ${B} (thirds of ${d.length} countries)` }; };
   bind(ctx, c, info, (f: any) => { const r = by.get(f.id); return r ? cell(r)[0] + cell(r)[1] : 0; });

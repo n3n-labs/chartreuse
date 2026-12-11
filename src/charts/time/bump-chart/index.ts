@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint, clip, fillRow } from "../../../lib/kit";
+import { bind, dur, num, hint, clip, fillRow , edge } from "../../../lib/kit";
 
 type Data = { years: number[]; countries: { name: string; gdp: number[] }[] };
 
@@ -28,7 +28,7 @@ const render: ChartRender = (ctx) => {
   rows.sort((a, b) => (INK.includes(a.name) ? 1 : 0) - (INK.includes(b.name) ? 1 : 0));
   const G = g.append("g").selectAll("g").data(rows).join("g");
   const paths = G.append("path").attr("d", (c) => line(c.ranks)).style("fill", "none").style("stroke", col).attr("stroke-width", (c) => (INK.includes(c.name) ? 4 : 3)).attr("stroke-linecap", "round");
-  const dots = G.selectAll("circle").data((c) => c.ranks.map((r, j) => ({ c, r, j }))).join("circle").attr("cx", (p) => x(years[p.j])!).attr("cy", (p) => y(p.r)).attr("r", 5).style("fill", (p) => col(p.c)).style("stroke", "var(--surface)").attr("stroke-width", 2);
+  const dots = G.selectAll("circle").data((c) => c.ranks.map((r, j) => ({ c, r, j }))).join("circle").attr("cx", (p) => x(years[p.j])!).attr("cy", (p) => y(p.r)).attr("r", 5).style("fill", (p) => col(p.c)).style("stroke", edge).attr("stroke-width", 2);
   G.append("text").attr("class", "lab").attr("x", L - (narrow ? 10 : 12)).attr("y", (c) => y(c.ranks[0]) + 4).attr("text-anchor", "end").style("font-size", "11px").text((c) => (narrow ? `${c.ranks[0]}` : `${c.name} ${c.ranks[0]}`));
   G.append("text").attr("class", "lab").attr("x", W - R + (narrow ? 10 : 12)).attr("y", (c) => y(c.ranks[c.ranks.length - 1]) + 4).style("font-size", "11px").style("font-weight", (c) => (INK.includes(c.name) ? 700 : 400)).text((c) => `${c.ranks[c.ranks.length - 1]} ${nm(c.name)}`);
   const f = num(ctx, "gdp"), fmtT = (b: number) => f(b);

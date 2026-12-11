@@ -50,7 +50,8 @@
     "hover or tap a channel to read its emissions and share"
   ],
   "motion": "The water arrives from upstream and fills the delta left to right; afterwards a faint current keeps drifting downstream.",
-  "sound": "A whoosh when the water reaches the sea; a soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "roll",
+  "sound": "Paper unrolls as it draws left to right. A whoosh when the water reaches the sea; a soft pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",
@@ -58,6 +59,9 @@
       "in": "title"
     }
   ],
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
   "tags": [
     "river",
     "delta",

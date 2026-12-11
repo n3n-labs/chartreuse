@@ -46,7 +46,8 @@
     "hover a key swatch to show only that band"
   ],
   "motion": "Ink soaks into the map greenest grids first, as if poured from the top band down.",
-  "sound": "A soft pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "none",
+  "sound": "A soft pop on hover, pitched by band. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

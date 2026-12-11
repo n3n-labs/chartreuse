@@ -63,7 +63,8 @@
     "Play steps through the three groupings"
   ],
   "motion": "Dots burst out of one tight cluster and settle into groups with a force layout; each regroup sends them flowing to their new cluster.",
-  "sound": "A whoosh on each regroup; a soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A whoosh on each regroup; a soft pop on hover. Quiet between steps; mute it from its card.",
   "tags": [
     "unit chart",
     "dot plot",

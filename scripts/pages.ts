@@ -177,6 +177,31 @@ ${faq.map(([q, a]) => `<h2 class="sec">${esc(q)}</h2><p>${esc(a)}</p>`).join("\n
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] };
 }
 
+// Charts for agent swarms: many agents at once (an orchestrator and parallel subagents, agent teams, 100-agent swarms).
+// The FAQ answers the questions people ask in that wording; the chart list is every chart tagged for swarms or parallel work.
+export const SWARM_TAGS = ["agent swarm", "parallel agents", "swarm", "concurrency", "fan-out fan-in"];
+function swarmGuidePage(all: Meta[]): Page {
+  const path = "/guides/visualize-agent-swarms/", pick = ["delegation-tree", "activity-lanes", "task-graph", "message-network", "span-waterfall", "message-sequence"];
+  const charts = [...pick.map((id) => all.find((m) => m.id === id)).filter((m): m is Meta => !!m), ...all.filter((m) => !pick.includes(m.id) && (m.tags ?? []).some((t) => SWARM_TAGS.includes(t)))];
+  const faq: [string, string][] = [
+    ["How do I visualize parallel subagents?", "Log one row per span: which agent ran it, what kind of work it was (model time, a tool call, waiting) and when it started and ended. Activity lanes draw one lane per agent on a shared time axis, with a curve on top counting how many agents were busy at once, so you see straight away whether the swarm really ran in parallel or one agent did most of the work."],
+    ["How do I draw an orchestrator and its workers?", "Give each agent a parent, a role and its tools. A delegation tree puts the orchestrator on a card at the top, the agents it hands work to on cards beneath it with their tools as chips and a status dot, and gathers what came back in a result card. Branches that failed stop short of the result with a cross."],
+    ["How do I see what my Claude Code subagents are doing?", "Record each subagent's tool calls with their start and end times (a PreToolUse and PostToolUse hook that appends a line per call is enough), then feed the rows to activity lanes. Our own example is a real run: five subagents spawned at once on the Chartreuse repo, whose shell commands took a third of a second of a 40 second run."],
+    ["How do I show a swarm of 100 agents?", "Activity lanes fold past about 25 lanes into one, while the busy-at-once curve still counts every agent. For the structure, a delegation tree switches to a stacked list when the team is too wide for a row of cards, and a message network draws up to about 30 agents as a radial control tree."],
+    ["Is this only for AI agents?", "No. The data is a list of spans or a tree of who hands work to whom, so the same charts fit worker threads, CI jobs, build machines or a team and its owners."]];
+  const body = `<main class="wrap static"><header class="page-h"><p style="font:500 13px var(--f-mono)">Guide</p><h1>Visualize agent swarms</h1>
+<p>Charts for swarms of agents: an orchestrator and its parallel subagents, agent teams, or a hundred workers at once. See who hands work to whom, how parallel the run really was, and where it stalled. None is tied to AI: they take any list of spans or any tree of who delegates to whom.</p></header>
+<section class="side" style="padding-block:24px 48px">
+<h2 class="sec">Charts for swarms and parallel agents</h2><ul>${charts.map(chartItem).join("")}</ul>
+${faq.map(([q, a]) => `<h2 class="sec">${esc(q)}</h2><p>${esc(a)}</p>`).join("\n")}
+<p>Install one as source: <code>npx chartreuse add activity-lanes</code>, then <code>npx chartreuse render activity-lanes --data spans.json --format mp4</code> for a video of the run.</p>
+<p>More: <a href="/guides/visualize-multi-agent-systems/">visualize multi-agent systems</a> · <a href="/for/time/">values over time</a> · <a href="/for/hierarchy/">groups within groups</a> · <a href="/llms.txt">llms.txt</a></p></section></main>`;
+  return { path, file: "guides/visualize-agent-swarms/index.html", title: "Visualize agent swarms: parallel subagents, orchestrator and worker charts · Chartreuse",
+    description: "Animated charts for agent swarms: activity lanes show how many subagents ran at once, a delegation tree shows the orchestrator, its workers and what came back. Open source, from any trace or span list.", body, type: "article",
+    jsonld: [{ "@context": "https://schema.org", "@type": "TechArticle", headline: "Visualize agent swarms", description: "Charts for agent swarms, parallel subagents and orchestrator-worker systems.", url: `${SITE}${path}`, author: org, dateModified: new Date().toISOString().slice(0, 10) },
+      { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] };
+}
+
 const COMPARE: [string, string, string][] = [
   ["Chartreuse", "Charts that move and make sound, picked by data type, installed as source you own; an agent can choose, install and render one to MP4.", "You want animated charts for posts or videos, unusual forms (races, physics, imagined maps), or an AI agent to pick and install the chart. It is young, with a small community, and charts are drawn by a mount() call rather than a declarative component API."],
   ["Recharts", "React components for standard charts, configured with props.", "You are building a dashboard in React and want standard charts that update with your app's state, backed by a large community and many examples."],
@@ -233,7 +258,7 @@ function main() {
   if (!existsSync(tplPath)) { console.error("pages: run `vite build` first (no dist/index.html)"); process.exit(1); }
   const tpl = readFileSync(tplPath, "utf8");
   const all = (loadAll().out as Meta[]).sort((a, b) => a.name.localeCompare(b.name));
-  const pages: Page[] = [homePage(all), chartsPage(all), studioPage(all), guidePage(all), agentsGuidePage(all), comparePage(all), ...FAMILIES.map((f) => familyPage(f, all)), ...all.map((m) => chartPage(m, all))];
+  const pages: Page[] = [homePage(all), chartsPage(all), studioPage(all), guidePage(all), agentsGuidePage(all), swarmGuidePage(all), comparePage(all), ...FAMILIES.map((f) => familyPage(f, all)), ...all.map((m) => chartPage(m, all))];
   for (const p of pages) { const f = join(DIST, p.file); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, render(tpl, p, all.length)); }
   const today = new Date().toISOString().slice(0, 10);
   writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${esc(SITE + p.path)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n  <url><loc>${SITE}/llms.txt</loc></url>\n</urlset>\n`);

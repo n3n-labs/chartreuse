@@ -31,7 +31,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a bar to read that month and its share of the year
 - the scale chips switch between one shared scale and a scale per panel
 - Motion: The panels fill one after another, each month's bar rising left to right; switching scale stretches the bars in place.
-- Sound: A chime on toggle; a pop pitched by month on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime on toggle; a pop pitched by month on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -16,7 +16,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Chartreuse docs",
-      description: "How to pick, install, theme and record Chartreuse charts: 202 chart types with motion and sound, for people and AI agents. Free and open source (MIT).",
+      description: "How to pick, install, theme and record Chartreuse charts: 210 chart types with motion and sound, for people and AI agents. Free and open source (MIT).",
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/n3n-labs/chartreuse" }],
       editLink: { baseUrl: "https://github.com/n3n-labs/chartreuse/edit/main/site-docs/" },
       lastUpdated: false,
@@ -45,7 +45,7 @@ export default defineConfig({
       sidebar: [
         { label: "Start here", items: ["start/introduction", "start/quickstart", "start/pick-a-chart"] },
         { label: "Guides", items: ["guides/your-data", "guides/frameworks", "guides/video", "guides/chart-to-mp4", "guides/charts-with-sound", "guides/themes", "guides/studio-and-looks", "guides/callouts", "guides/illustrative-data"] },
-        { label: "For agents", items: ["agents", "agents/overview", "agents/mcp", "agents/skill", "agents/llms-txt"] },
+        { label: "For agents", items: ["agents", "agents/overview", "agents/mcp", "agents/skill", "agents/llms-txt", "agents/design-tokens"] },
         { label: "Reference", items: ["reference/cli", "reference/mount", "reference/meta", "reference/charts", "reference/telemetry"] },
         { label: "Contribute", items: ["contribute/add-a-chart", "contribute/develop"] },
       ],
@@ -53,7 +53,7 @@ export default defineConfig({
         starlightPageActions({ prompt: "Read {url} and help me use Chartreuse with my data.", actions: { chatgpt: true, claude: true, cursor: true, markdown: true } }),
         starlightLlmsTxt({
           projectName: "Chartreuse",
-          description: "Chartreuse is an open-source chart library with motion and sound, for people and AI agents: 202 chart types grouped by data type, installed as source with a CLI, a shadcn registry, an MCP server and an agent skill. MIT.",
+          description: "Chartreuse is an open-source chart library with motion and sound, for people and AI agents: 210 chart types grouped by data type, installed as source with a CLI, a shadcn registry, an MCP server and an agent skill. MIT.",
           details: "Pick by data type first, then the chart. The chart catalogue itself (use/avoid, fields, example data for every chart) is at https://chartreuse.dev/llms-full.txt and https://chartreuse.dev/catalog.json; these files cover how to use the library.",
           promote: ["start/**", "agents/**"],
           demote: ["contribute/**"],

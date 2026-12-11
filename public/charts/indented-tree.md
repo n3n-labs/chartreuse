@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - click an order to open or close its families
 - hover or tap a row to read its count and share
 - Motion: Bars grow from the left on arrival; opening an order slides its families out from under it.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

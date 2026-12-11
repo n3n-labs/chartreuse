@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, fillH } from "../../../lib/kit";
+import { bind, axisX, dur, num, fillH , edge } from "../../../lib/kit";
 
 type Data = { years: number[]; countries: { name: string; gdp: (number | null)[] }[] };
 
@@ -19,7 +19,7 @@ const render: ChartRender = (ctx) => {
   const ends = g.append("g").selectAll("g").data(countries).join("g");
   ends.append("text").attr("class", "lab n").style("font-size", "11px").style("font-weight", 600).style("fill", (_c, i) => ctx.ink(i));
   ends.append("text").attr("class", "v m").attr("x", 0).style("font-size", "11px");
-  const baseDots = g.append("g").selectAll("circle").data(countries).join("circle").attr("r", 4).style("fill", (_c, i) => ctx.ink(i)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  const baseDots = g.append("g").selectAll("circle").data(countries).join("circle").attr("r", 4).style("fill", (_c, i) => ctx.ink(i)).style("stroke", edge).attr("stroke-width", 1.5);
   // growth as a multiple of the base year (an index has no unit of its own, so no "%": ×1.9 rather than +91%)
   const mult = (v: number) => `×${(v / 100).toFixed(v >= 1000 ? 0 : v >= 200 ? 1 : 2)}`;
   const draw = (t: number) => {

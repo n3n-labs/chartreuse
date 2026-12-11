@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, num, hint, domainFor } from "../../../lib/kit";
+import { bind, axisX, num, hint, domainFor , edge } from "../../../lib/kit";
 
 type Row = { body: string; gravity: number };
 type Physics = { unit: string; earth: number; drop: number };
@@ -37,7 +37,7 @@ const render: ChartRender = (ctx) => {
   KINDS.forEach((t, i) => { const k = key.append("g").attr("transform", `translate(${i * 120},0)`); k.append("circle").attr("r", 5).attr("cy", -4).style("fill", ctx.ink(i)); k.append("text").attr("class", "lab").attr("x", 9).style("font-size", "11px").text(t); });
 
   const ball = g.append("g").selectAll("g").data(balls).join("g").attr("transform", (b) => `translate(${b.x},${b.y})`);
-  ball.append("circle").attr("r", r).style("fill", (b) => ctx.ink(KIND[b.body] ?? 0)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  ball.append("circle").attr("r", r).style("fill", (b) => ctx.ink(KIND[b.body] ?? 0)).style("stroke", edge).attr("stroke-width", 1.5);
   ball.append("circle").attr("r", 3.2).attr("cx", -4).attr("cy", -4).style("fill", "var(--surface)").style("opacity", 0.35);
   const info = (b: Ball) => ({ label: `${b.body}, lands ${["1st", "2nd", "3rd"][b.i] ?? `${b.i + 1}th`}`, value: f(b.gravity), note: PH ? `${(b.gravity / PH.earth).toFixed(2)} × Earth · a ball dropped ${PH.drop} m lands in ${b.t10.toFixed(1)} s` : undefined });
   bind(ctx, ball, info, (b) => b.i);

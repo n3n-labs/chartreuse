@@ -56,7 +56,8 @@
     "hover or tap a continent in the key to light its tiles"
   ],
   "motion": "Tiles grow out from their corners, biggest first, so the giants land before the long tail.",
-  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

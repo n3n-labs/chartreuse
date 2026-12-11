@@ -35,7 +35,7 @@ A list of rows, one object per row (the example has 16): `round`, `date`, `team1
 - hover or tap a station to read the match
 - Play steps through the matches in date order
 - Motion: The lines are laid like track from the first round to the final, and the stations appear round by round.
-- Sound: A soft pop on hover, pitched by team. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by team. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

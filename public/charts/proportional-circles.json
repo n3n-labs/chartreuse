@@ -44,7 +44,8 @@
     "hover or tap a disc or a label to read the diameter and size against Earth"
   ],
   "motion": "Worlds inflate one by one from the shared ground point, smallest first.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

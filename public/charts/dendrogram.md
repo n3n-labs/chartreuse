@@ -34,7 +34,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover a join to read who merges there and how far apart they are
 - Play cuts the tree into 2 to 6 groups
 - Motion: Branches grow from the cities back towards the root, in the order the clustering merged them.
-- Sound: A pop on hover, warmer cities higher. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, warmer cities higher. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

@@ -40,7 +40,8 @@
     "hover or tap a bar to read the distance and time"
   ],
   "motion": "Bars stretch and shrink live as you drag; a preset glides the speed to its value.",
-  "sound": "A chime on presets. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "none",
+  "sound": "A chime on presets. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

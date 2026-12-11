@@ -1,0 +1,11 @@
+{
+  "runs": [
+    {"id": "T1", "steps": ["Opened", "Triage", "Support", "Solved"]},
+    {"id": "T2", "steps": ["Opened", "Triage", "Support", "Engineering", "Support", "Solved"]},
+    {"id": "T3", "steps": ["Opened", "Triage", "Engineering", "Support", "Engineering", "Support", "Solved"]},
+    {"id": "T4", "steps": ["Opened", "Support", "Solved"]},
+    {"id": "T5", "steps": ["Opened", "Triage", "Support", "Billing", "Solved"]},
+    {"id": "T6", "steps": ["Opened", "Triage", "Billing", "Support", "Billing", "Solved"]},
+    {"id": "T7", "steps": ["Opened", "Triage", "Support", "Engineering", "Support", "Engineering", "Support", "Solved"]}
+  ]
+}

@@ -81,7 +81,8 @@
     "Turn over flips the card to its key"
   ],
   "motion": "Rings are drawn on day by day like ink on a card; Turn over flips the postcard on its vertical axis.",
-  "sound": "A pop on hover pitched by magnitude; a whoosh when the card turns. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-c",
+  "sound": "A pop on hover pitched by magnitude; a whoosh when the card turns. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

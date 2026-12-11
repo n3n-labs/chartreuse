@@ -41,7 +41,8 @@
     "hover or tap a circle to read its volume and ball width"
   ],
   "motion": "The balls grow up from the floor one after another, biggest first, then the magnifier focuses on the three smallest.",
-  "sound": "A soft pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

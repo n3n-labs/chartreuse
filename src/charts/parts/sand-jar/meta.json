@@ -18,7 +18,7 @@
   "hints": { "highlight": "World" },
   "interactions": ["hover or tap a jar to read its share and its first-year starting point", "Play pours the jars year by year from the first year"],
   "motion": "When the chart comes into view grains rain into every jar, bottom rows first, while the level and the number count up; each Play step pours in new grains or sifts the top ones away.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "a quarter", "in": "title"}],
   "tags": ["fill", "level", "share", "playful", "solar", "renewables", "energy", "climate"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",

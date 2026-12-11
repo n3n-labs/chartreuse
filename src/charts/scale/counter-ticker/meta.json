@@ -16,7 +16,7 @@
     { "name": "history", "type": "number", "optional": true, "description": "optional: the same two totals in earlier years (rows of year and the two keys), for the small chart (hints.history titles it, hints.names labels its lines)", "unit": "people", "format": "count" }
   ],
   "interactions": ["watch the counters", "Restart sets them back to zero", "hover or tap the small chart's points to read a year"],
-  "motion": "A dot pops in for every birth and every death at the real average rate; the small chart draws on once.",
+  "motion": "A dot pops in for every birth and every death at the real average rate; the small chart draws on once.", "motionDir": "none",
   "sound": "Silent while the counters run (Pause stops them); a soft pop on hover; mute it from its card.",
   "annotations": [{"type": "underline", "words": "four babies", "in": "title"}],
   "hints": { "in": "Born", "out": "Died", "net": "More people", "history": "Births and deaths per year", "names": { "births": "births", "deaths": "deaths" } },

@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, hint, fillRow } from "../../../lib/kit";
+import { bind, dur, num, hint, fillRow , edge } from "../../../lib/kit";
 
 type Data = { groups: string[]; from: string; to: string; years: [number, number]; laureates: number; matrix: number[][] };
 
@@ -31,7 +31,7 @@ const render: ChartRender = (ctx) => {
   const raw = d3.sum(M.flat()) / 32, p10 = 10 ** Math.floor(Math.log10(raw || 1)), step = p10 * ([1, 2, 2.5, 5, 10].find((m) => m * p10 >= raw) ?? 10);
 
   const rib = root.append("g").selectAll("path").data(chords).join("path").attr("d", ribbon as any)
-    .style("fill", (c) => ctx.ink(c.source.index)).style("fill-opacity", 0.62).style("stroke", "var(--surface)").attr("stroke-width", 0.6);
+    .style("fill", (c) => ctx.ink(c.source.index)).style("fill-opacity", 0.62).style("stroke", edge).attr("stroke-width", 0.6);
   const grp = root.append("g").selectAll("g").data(chords.groups).join("g");
   grp.append("path").attr("d", arc).style("fill", (d) => ctx.ink(d.index));
   // ticks on the outside, labels beyond

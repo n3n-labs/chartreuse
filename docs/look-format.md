@@ -45,7 +45,7 @@ Every key is optional: a missing key takes its default, so a look file usually h
                                 // or 0.25-3: chart time against video time (2 = twice as fast, half as long); sounds follow it
     "faster": 1,                // 1 | 1.5 | 2 | 3: on top of the speed (the Studio's Faster control, render --faster)
     "sound": false,             // a sound track in the video
-    "soundTheme": "auto",       // auto (the look's tone; ink: quiet) | soft | bold | quiet. Part of the look: a chart's own default never overrides it
+    "soundTheme": "auto",       // auto (bold tone: bold, else quiet) | quiet | bold ("soft" is gone since 11 Dec and loads as quiet). Part of the look: a chart's own default never overrides it
     "soundLevel": "ambient",    // ambient (about -30 LUFS, peaks at most -12 dBFS: sits under a voice-over) | soft (-24) | normal (-18)
     "soundVolume": 1            // 0-1, on top of the level (0.5 is 6 dB quieter, 0 silent); live playback follows both
   },

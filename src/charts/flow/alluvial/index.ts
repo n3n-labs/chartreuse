@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint , edge } from "../../../lib/kit";
 
 type Row = { country: string; twh2024: number; y2000: string; y2012: string; y2024: string };
 type Data = { years: number[]; sources: string[]; countries: Row[] };
@@ -44,7 +44,7 @@ const render: ChartRender = (ctx) => {
   pos.forEach((p, c) => { const b = blockG.selectAll(null).data(p.blocks).join("g");
     b.append("rect").attr("x", cols[c]).attr("y", (d) => d.y).attr("width", NW).attr("height", (d) => d.h).attr("rx", 2).style("fill", (d) => paint(si(d.s)));
     const t = b.append("text").attr("class", "lab").attr("x", c === 0 ? cols[c] - 8 : cols[c] + NW + 8).attr("y", (d) => d.y + d.h / 2 + 4).attr("text-anchor", c === 0 ? "end" : "start")
-      .style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 4).attr("stroke-linejoin", "round");
+      .style("paint-order", "stroke").style("stroke", edge).attr("stroke-width", 4).attr("stroke-linejoin", "round");
     if (c === 0 || c === nS - 1) t.append("tspan").style("font-weight", 600).text((d) => d.s).append("tspan").attr("dx", 5).attr("class", "v").style("font-size", "11px").text((d) => d.count);
     else t.attr("class", "v").style("font-size", "11px").text((d) => d.count);
     bind(ctx, b, (d) => ({ label: `${d.s}, ${steps[c]}`, value: `${d.count} ${noun}`, note: lead }), (d) => Math.min(5, si(d.s))); });

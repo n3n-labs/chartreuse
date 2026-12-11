@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillRow } from "../../../lib/kit";
+import { bind, dur, num, fillRow , edge } from "../../../lib/kit";
 
 type Row = { country: string; usd: number; year: number };
 
@@ -32,9 +32,9 @@ const render: ChartRender = (ctx) => {
   if (narrow) stack.append("rect").attr("width", W).attr("height", RH).style("fill", "transparent").lower();
   // side band, top face, embossed rim
   coin.append("path").attr("d", (c) => `M${-rx},0 L${-rx},${t * c.f} A${rx},${ry} 0 0 0 ${rx},${t * c.f} L${rx},0 Z`).style("fill", ctx.ink(0));
-  coin.append("path").attr("d", (c) => `M${-rx},0 L${-rx},${t * c.f} A${rx},${ry} 0 0 0 ${rx},${t * c.f} L${rx},0 Z`).style("fill", "var(--fg)").style("fill-opacity", 0.22).style("stroke", "var(--surface)").attr("stroke-width", 0.8).style("stroke-opacity", 0.7);
+  coin.append("path").attr("d", (c) => `M${-rx},0 L${-rx},${t * c.f} A${rx},${ry} 0 0 0 ${rx},${t * c.f} L${rx},0 Z`).style("fill", "var(--fg)").style("fill-opacity", 0.22).style("stroke", edge).attr("stroke-width", 0.8).style("stroke-opacity", 0.7);
   coin.append("ellipse").attr("rx", rx).attr("ry", ry).style("fill", ctx.ink(0));
-  coin.append("ellipse").attr("rx", rx - 5).attr("ry", ry - 2).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 1).style("opacity", 0.45);
+  coin.append("ellipse").attr("rx", rx - 5).attr("ry", ry - 2).style("fill", "none").style("stroke", edge).attr("stroke-width", 1).style("opacity", 0.45);
   const top = (d: Row) => floor - (d.usd / COIN) * t - ry;
   if (narrow) {
     stack.append("text").attr("class", "v").attr("x", (d) => CL + (d.usd / COIN) * t + ry + 6).attr("y", 18 + (RH - 18) / 2 + 4).style("font-size", "12px").style("font-weight", 700).text((d) => usd(d.usd));

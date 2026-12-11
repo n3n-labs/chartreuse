@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillRow } from "../../../lib/kit";
+import { bind, dur, num, fillRow , edge } from "../../../lib/kit";
 
 type Stage = { stage: string; count: number; detail: string; lost: string };
 type Planet = { name: string; radius: number; insolation: number; periodDays: number };
@@ -25,7 +25,7 @@ const render: ChartRender = (ctx) => {
   const bar = rowG.append("rect").attr("x", (s) => cx - bw(s) / 2).attr("y", (_s, i) => yBar(i)).attr("width", bw).attr("height", barH).attr("rx", 4).style("fill", (_s, i) => (i === S.length - 1 ? ctx.ink(2) : ctx.ink(0)));
   // what fell out, on the right of each pipe
   rowG.filter((_s, i) => i > 0).append("text").attr("class", "lab").attr("x", narrow ? cx : W - 20).attr("y", (_s, i) => (narrow ? yBar(i + 1) + barH + 16 : yBar(i + 1) - 30)).attr("text-anchor", narrow ? "middle" : "end").style("font-size", "11px").style("fill", "var(--muted)")
-    .style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 3)
+    .style("paint-order", "stroke").style("stroke", edge).attr("stroke-width", 3)
     .text((s, i) => (narrow ? `−${f.short(S[i].count - s.count)} ${s.lost.split(":")[0]}` : `−${f.short(S[i].count - s.count)} ${s.lost}`));
   // how many of the first stage are left, as "1 in N", inside or beside the bar
   rowG.append("text").attr("class", "v").attr("x", (s) => (bw(s) > 70 ? cx : cx + bw(s) / 2 + 8)).attr("y", (_s, i) => yBar(i) + barH / 2 + 4).attr("text-anchor", (s) => (bw(s) > 70 ? "middle" : "start"))

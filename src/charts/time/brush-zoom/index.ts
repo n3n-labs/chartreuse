@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { axisX, gridY, dur, num, domainFor, fillH, hint } from "../../../lib/kit";
+import { axisX, gridY, dur, num, domainFor, fillH, hint , edge } from "../../../lib/kit";
 
 type Rec = { date: string; extent: number };
 type Data = { start: string; record?: { low?: Rec; high?: Rec }; points: [number, number][] };
@@ -39,7 +39,7 @@ const render: ChartRender = (ctx) => {
   // the low, marked on both views
   const lowT = rec ? parse(low.date) : minP.t, lowD = d3.utcFormat(fine ? "%-d %b %Y %H:%M" : "%-d %b %Y")(lowT);
   const lowG = main.append("g");
-  lowG.append("circle").attr("r", 5).style("fill", ctx.ink(1)).style("stroke", "var(--surface)").attr("stroke-width", 2);
+  lowG.append("circle").attr("r", 5).style("fill", ctx.ink(1)).style("stroke", edge).attr("stroke-width", 2);
   const lowL = lowG.append("text").attr("class", "lab").style("font-size", "11px").style("font-weight", 700).text(narrow ? `Low: ${f.short(low.extent)}, ${lowD}` : `${rec ? "Record low" : "Lowest"}: ${f.short(low.extent)} on ${lowD}`);
   // context strip with the brush
   const cg = g.append("g");
@@ -68,7 +68,7 @@ const render: ChartRender = (ctx) => {
   const bis = d3.bisector((p: (typeof d)[number]) => p.t).center;
   const hov = g.append("g").style("pointer-events", "none").style("opacity", 0);
   hov.append("line").attr("y1", T).attr("y2", T + mainH).style("stroke", "var(--fg)").style("opacity", 0.3);
-  hov.append("circle").attr("r", 4.5).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 2);
+  hov.append("circle").attr("r", 4.5).style("fill", ctx.ink(0)).style("stroke", edge).attr("stroke-width", 2);
   let last = -1;
   g.append("rect").attr("x", L).attr("y", T).attr("width", W - L - R).attr("height", mainH).style("fill", "transparent").style("cursor", "crosshair")
     .on("pointermove pointerdown", (e: PointerEvent) => { const i = bis(d, x.invert(d3.pointer(e, g.node())[0])), p = d[i]; hov.style("opacity", 1); hov.select("line").attr("x1", x(p.t)).attr("x2", x(p.t)); hov.select("circle").attr("cx", x(p.t)).attr("cy", y(p.v));

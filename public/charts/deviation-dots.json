@@ -35,6 +35,7 @@
     "hover or tap a year to read its anomaly"
   ],
   "motion": "The dots fall from the average line to their places, sweeping from 1880 to today, then the notes appear.",
+  "motionDir": "chord-a",
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "annotations": [
     {

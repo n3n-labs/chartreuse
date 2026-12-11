@@ -61,7 +61,8 @@
     "Show gaps to the trend draws every residual"
   ],
   "motion": "Dots fade in, then the trend line draws from left to right and the r value appears.",
-  "sound": "Pops on hover, higher above the trend and lower below it. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "Pops on hover, higher above the trend and lower below it. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "callout",

@@ -40,10 +40,8 @@
     "Listen to the cycle plays every year as a note"
   ],
   "motion": "Patches are stitched in one by one from 1950, popping into place with a small overshoot.",
-  "sound": "A pop on hover, pitched by sunspots; a page riffle when Play reaches the last year; Listen plays the whole record. Quiet while the quilt is sewn and between steps; mute it from its card.",
-  "soundPicks": {
-    "done": "page-flip"
-  },
+  "motionDir": "roll",
+  "sound": "A pop on hover, pitched by sunspots; a chime when Play reaches the last year; Listen plays the whole record. Quiet while the quilt is sewn and between steps; mute it from its card.",
   "annotations": [
     {
       "type": "callout",

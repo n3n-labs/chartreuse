@@ -40,8 +40,8 @@
     }
   ],
   "interactions": ["hover or tap a country to read its share", "hover a key swatch to show only that band"],
-  "motion": "Ink soaks into the map greenest grids first, as if poured from the top band down.",
-  "sound": "A soft pop on hover, pitched by band. Quiet while it draws and between steps; mute it from its card.",
+  "motion": "Ink soaks into the map greenest grids first, as if poured from the top band down.", "motionDir": "none",
+  "sound": "A soft pop on hover, pitched by band. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "Twenty countries", "in": "title"}],
   "tags": [
     "choropleth",

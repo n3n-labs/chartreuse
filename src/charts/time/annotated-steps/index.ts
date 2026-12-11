@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, dur, num, fillH } from "../../../lib/kit";
+import { bind, axisX, dur, num, fillH , edge } from "../../../lib/kit";
 
 type Row = { year: number; cost: number };
 
@@ -47,7 +47,7 @@ const render: ChartRender = (ctx) => {
   const hl = g.append("path").attr("d", line(d)).style("fill", "none").style("stroke", ctx.ink(0)).attr("stroke-width", 4).attr("stroke-linecap", "round");
   const pts = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.year)).attr("cy", (r) => y(r.cost)).attr("r", 3).style("fill", ctx.rest);
   bind(ctx, pts, (r) => ({ label: `${r.year}`, value: f(r.cost) }), (r) => (r.year - first.year) % 8);
-  const spot = g.append("circle").attr("r", 7).style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 2.5).style("pointer-events", "none");
+  const spot = g.append("circle").attr("r", 7).style("fill", ctx.ink(0)).style("stroke", edge).attr("stroke-width", 2.5).style("pointer-events", "none");
   // the caption panel under the axis
   const CY = H - B + 34;
   g.append("rect").attr("x", 0).attr("y", CY).attr("width", W).attr("height", narrow ? 92 : 70).attr("rx", 12).style("fill", "var(--hl)");

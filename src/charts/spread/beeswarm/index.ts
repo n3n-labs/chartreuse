@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, axisX, legend, dur, num, fillH, hint } from "../../../lib/kit";
+import { bind, axisX, legend, dur, num, fillH, hint , edge } from "../../../lib/kit";
 
 type Row = { country: string; continent: string; tonnes: number };
 type Data = { year: number; rows: Row[] };
@@ -38,7 +38,7 @@ const render: ChartRender = (ctx) => {
     k.append("rect").attr("width", 10).attr("height", 10).attr("rx", 3).attr("y", -9).style("fill", (_c, i) => inkOf(ctx, i)); k.append("text").attr("class", "lab").attr("x", 15).style("font-size", "11px").text((c) => fit(c, 18)); }
   else legend(ctx, g.append("g"), keys, L, 16, 98);
   const dot = g.append("g").selectAll("circle").data(nodes).join("circle")
-    .attr("cx", (n) => n.x).attr("cy", (n) => n.y).attr("r", rr).style("fill", (n) => inkOf(ctx, n.ci)).style("stroke", "var(--surface)").attr("stroke-width", 0.8);
+    .attr("cx", (n) => n.x).attr("cy", (n) => n.y).attr("r", rr).style("fill", (n) => inkOf(ctx, n.ci)).style("stroke", edge).attr("stroke-width", 0.8);
   // call out a few items, labels alternating above and below the swarm: the names in hints.callouts (calloutsPhone on
   // phones) when the data has three of them, else the lowest, the median and the highest
   const want = ((narrow ? hint<string[]>(ctx, "calloutsPhone") : null) ?? hint<string[]>(ctx, "callouts") ?? []).filter((c) => nodes.some((n) => n.country === c));

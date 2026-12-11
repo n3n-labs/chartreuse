@@ -87,7 +87,7 @@
     "the button replays the run"
   ],
   "motion": "The run replays once: each message flies from sender to receiver as a glowing orb with a fading trail, in its stage's colour, along thin threads that thicken as messages arrive, the receiver pulses and the strip fills in behind a playhead. Play steps through the stages. Reduced motion shows the finished network.",
-  "sound": "A soft tap as each message lands and a pop on hover. Quiet between steps; mute it from its card.",
+  "sound": "Silent while it replays; a pop only when you hover or tap a node or a curve; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

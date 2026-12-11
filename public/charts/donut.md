@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - the year buttons swap the ring between 1961 and 2024
 - Play steps between the two years
 - Motion: The ring sweeps round, then the poultry slice slides out; switching years morphs the slices in place.
-- Sound: A chime on the year buttons. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime on the year buttons. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

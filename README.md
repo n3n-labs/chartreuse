@@ -1,29 +1,10 @@
 # Chartreuse
 
-A chart library for AI agents and the people they work for: 205 chart types with motion and sound, picked by the data you have, installed as source. Free and open source (MIT).
+The agents-first chart library, for AI agents and the people they work for: 214 chart types with motion and sound, picked by the data you have, installed as source. Free and open source (MIT).
 
 ![Chartreuse charts in motion](media/hero.gif)
 
 Every chart is live on [chartreuse.dev](https://chartreuse.dev) with real public data and its source. All 202 are free and open source (MIT): no paid tier, no account.
-
-## Which chart for which data
-
-Start from the data, not the chart. Every chart has "use it when / avoid it when" on its page.
-
-| Your data | Type | A few of its charts (ids) |
-|---|---|---|
-| A number for each item, to see which is bigger | `compare` | `sorted-bars`, `dumbbell`, `lollipop`, `bullet-chart`, `marble-race` |
-| Counts or percentages that add up to one whole | `parts` | `stacked-100`, `waffle`, `donut`, `treemap`, `parliament` |
-| Years, months or dates: the trend, cycle or change | `time` | `line-crosshair`, `area`, `bar-race`, `bump-chart`, `warming-stripes` |
-| Two or more numbers per item that move together | `relationships` | `scatter`, `bubble`, `quadrant`, `correlation-heatmap` |
-| Many readings of one measure: range, typical value, odds | `spread` | `histogram`, `box-plot`, `violin`, `galton-board` |
-| Things moving from one state, place or step to the next | `flow` | `sankey`, `funnel`, `chord`, `alluvial` |
-| Categories nested inside categories | `hierarchy` | `sunburst`, `icicle`, `circle-packing`, `zoomable-pack` |
-| Each value belongs to a country, region or point | `maps` | `world-choropleth`, `us-choropleth`, `bubble-map`, `dorling-cartogram` |
-| One very big or small number to make people feel | `scale` | `proportional-circles`, `nested-circles`, `log-bars`, `counter-ticker` |
-| Words, quotes or sentences | `text` | `word-frequency`, `word-tree`, `sentence-lengths` |
-
-See them all with `npx chartreuse list`, or by type: `npx chartreuse list --type time`.
 
 ## Install
 
@@ -45,6 +26,48 @@ npx chartreuse add dumbbell            # --dir src to choose where
 
 - Claude Code plugin (skill and MCP server together): `/plugin marketplace add n3n-labs/chartreuse`, then `/plugin install chartreuse@chartreuse`.
 - Any agent that reads skills: `npx skills add n3n-labs/chartreuse`.
+
+## Use it from your agent
+
+Your agent asks which chart fits the data, installs that chart's source and renders it, motion and sound included.
+
+- **Claude Code**: `/plugin marketplace add n3n-labs/chartreuse`, then `/plugin install chartreuse@chartreuse` (skill and MCP server).
+- **Cursor, Claude Desktop, VS Code, Windsurf**: add the MCP server (`npx -y chartreuse mcp`, config above).
+- **Codex, Gemini CLI**: `npx skills add n3n-labs/chartreuse`.
+- **Any agent with web access**: `https://chartreuse.dev/llms.txt`.
+
+Set-up details and an example prompt: [Chartreuse and AI agents](https://chartreuse.dev/docs/agents/).
+
+- `https://chartreuse.dev/llms.txt`: what Chartreuse is and how to choose; `/llms-full.txt`: every chart in one file.
+- `/charts/<id>.md`: one page per chart (use/avoid, fields, source); `/catalog.json`: everything as JSON.
+- `/for/<type>/`: one answer page per data type; `/compare/`: how Chartreuse compares with Recharts, Chart.js, D3, Flourish and Datawrapper.
+
+## Why not D3 or ECharts?
+
+- **D3** gives you the parts, and you build every chart yourself. Chartreuse charts are D3 underneath, already designed, animated and voiced, and the source lands in your project.
+- **ECharts, Recharts, Chart.js** are packages you configure. Chartreuse copies each chart's code into your repo, so there's no chart package to pin, and every example comes with real public data and its source.
+- **For agents**, other libraries leave the choice of chart to the agent. Chartreuse tells it which chart fits the data and when not to use one.
+
+The full comparison: [chartreuse.dev/compare](https://chartreuse.dev/compare/).
+
+## Which chart for which data
+
+Start from the data, not the chart. Every chart has "use it when / avoid it when" on its page.
+
+| Your data | Type | A few of its charts (ids) |
+|---|---|---|
+| A number for each item, to see which is bigger | `compare` | `sorted-bars`, `dumbbell`, `lollipop`, `bullet-chart`, `marble-race` |
+| Counts or percentages that add up to one whole | `parts` | `stacked-100`, `waffle`, `donut`, `treemap`, `parliament` |
+| Years, months or dates: the trend, cycle or change | `time` | `line-crosshair`, `area`, `bar-race`, `bump-chart`, `warming-stripes` |
+| Two or more numbers per item that move together | `relationships` | `scatter`, `bubble`, `quadrant`, `correlation-heatmap` |
+| Many readings of one measure: range, typical value, odds | `spread` | `histogram`, `box-plot`, `violin`, `galton-board` |
+| Things moving from one state, place or step to the next | `flow` | `sankey`, `funnel`, `chord`, `alluvial` |
+| Categories nested inside categories | `hierarchy` | `sunburst`, `icicle`, `circle-packing`, `zoomable-pack` |
+| Each value belongs to a country, region or point | `maps` | `world-choropleth`, `us-choropleth`, `bubble-map`, `dorling-cartogram` |
+| One very big or small number to make people feel | `scale` | `proportional-circles`, `nested-circles`, `log-bars`, `counter-ticker` |
+| Words, quotes or sentences | `text` | `word-frequency`, `word-tree`, `sentence-lengths` |
+
+See them all with `npx chartreuse list`, or by type: `npx chartreuse list --type time`.
 
 ## Use it
 
@@ -68,14 +91,6 @@ Motion plays once when the chart scrolls into view; sound stays off until the vi
 ## Free, all of it
 
 Every chart, the core, the CLI, the MCP server, video export and the brand-theme builder are MIT. Renders carry a small "Made with Chartreuse" mark; `--no-mark` leaves it off.
-
-## For agents
-
-Set-up for Claude Code, Cursor, Codex and others, with an example prompt: [Chartreuse and AI agents](https://chartreuse.dev/docs/agents/).
-
-- `https://chartreuse.dev/llms.txt`: what Chartreuse is and how to choose; `/llms-full.txt`: every chart in one file.
-- `/charts/<id>.md`: one page per chart (use/avoid, fields, source); `/catalog.json`: everything as JSON.
-- `/for/<type>/`: one answer page per data type; `/compare/`: how Chartreuse compares with Recharts, Chart.js, D3, Flourish and Datawrapper.
 
 ## Telemetry
 

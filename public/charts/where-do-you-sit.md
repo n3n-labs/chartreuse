@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - drag the slider to set your grams of meat a week
 - hover or tap a dot to read a country
 - Motion: Countries drop into the swarm from the left; your dot glides to its place as you slide.
-- Sound: A pop on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

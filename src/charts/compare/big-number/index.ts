@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint, fillH } from "../../../lib/kit";
+import { bind, dur, num, hint, fillH , edge } from "../../../lib/kit";
 
 type Row = { year: number; ppm: number };
 
@@ -28,7 +28,7 @@ const render: ChartRender = (ctx) => {
   const line = g.append("path").datum(d).attr("d", d3.line<Row>().x((r) => sx(r.year)).y((r) => sy(r.ppm)).curve(d3.curveMonotoneX)).style("fill", "none").style("stroke", ctx.ink(1)).attr("stroke-width", 2);
   [first, d[d.length - 1]].forEach((r, i) => g.append("text").attr("class", "v").attr("x", sx(r.year)).attr("y", H - 4).attr("text-anchor", i ? "end" : "start").style("font-size", "10px").style("fill", "var(--muted)").text(r.year));
   g.append("text").attr("class", "v").attr("x", sx(first.year) + 4).attr("y", sy(first.ppm) - 8).style("font-size", "10px").style("fill", "var(--muted)").text(f.short(first.ppm));
-  const dot = g.append("circle").attr("r", 5).style("fill", ctx.ink(1)).style("stroke", "var(--surface)").attr("stroke-width", 2);
+  const dot = g.append("circle").attr("r", 5).style("fill", ctx.ink(1)).style("stroke", edge).attr("stroke-width", 2);
   // hit targets: one thin column per year
   const hit = g.selectAll("rect.h").data(d).join("rect").attr("class", "h").attr("x", (r) => sx(r.year) - (sx(1) - sx(0)) / 2).attr("width", sx(1) - sx(0)).attr("y", narrow ? 226 : 210).attr("height", H - (narrow ? 226 : 210)).style("fill", "transparent");
   const set = (i: number, count = 0) => {

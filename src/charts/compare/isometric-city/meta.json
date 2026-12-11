@@ -15,8 +15,8 @@
     { "name": "countries[].tonnes", "type": "number", "sign": "non-negative", "description": "CO₂ emitted that year, tonnes; sets the tower's height", "unit": "tonnes", "format": "count" }
   ],
   "interactions": ["hover or tap a tower to read its emissions"],
-  "motion": "The towers rise out of the street grid one after another, back row first, and the tallest roofs get their numbers last.",
-  "sound": "Soft pops on hover, pitched by rank. Quiet while it draws and between steps; mute it from its card.",
+  "motion": "The towers rise out of the street grid one after another, back row first, and the tallest roofs get their numbers last.", "motionDir": "up",
+  "sound": "Soft pops on hover, pitched by rank. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "taller", "in": "title"}],
   "tags": ["isometric", "city", "skyline", "3d", "buildings", "climate", "co2", "emissions"],
   "hints": { "floor": 250000000, "groups": "China=Asia; India=Asia; Japan=Asia; Iran=Asia; Indonesia=Asia; Saudi Arabia=Asia; South Korea=Asia; Turkey=Asia; United States=North America; Canada=North America; Mexico=North America; Russia=Europe; Germany=Europe; Brazil=South America; South Africa=Africa; Australia=Oceania" },

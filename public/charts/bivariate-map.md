@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a country to read both values and its cell
 - hover a key square to show only that cell's countries
 - Motion: The income ink lands first, then the carbon ink mixes in.
-- Sound: A pop on hover, pitched by cell. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop on hover, pitched by cell. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

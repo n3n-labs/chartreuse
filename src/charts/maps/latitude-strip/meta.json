@@ -35,8 +35,8 @@
     }
   ],
   "interactions": ["hover or tap a band to read its count and light its quakes on the map"],
-  "motion": "Quakes land on the map, then the strip's bars grow out from the map edge.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motion": "Quakes land on the map, then the strip's bars grow out from the map edge.", "motionDir": "scatter",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "50–55°N", "in": "title"}],
   "tags": [
     "latitude",

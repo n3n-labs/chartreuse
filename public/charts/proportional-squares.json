@@ -56,7 +56,8 @@
     "hover or tap a square or label to read the source's energy and share"
   ],
   "motion": "Squares unfold from the shared corner, smallest first.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

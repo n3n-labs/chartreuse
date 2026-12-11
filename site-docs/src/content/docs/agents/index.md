@@ -39,4 +39,6 @@ A good run names the data type ("values over time, by category"), calls `suggest
 
 Agents never invent data for a real chart. When there is none, they ask, show the chart's own example, or, only when asked, generate data that is labelled as illustrative on the chart.
 
+Colours: every palette (Iroshizuku and the other themes) as tokens, for any agent to read: [Design tokens](/docs/agents/design-tokens/), also as [/tokens.json](/tokens.json).
+
 More: [MCP server](/docs/agents/mcp/) · [Agent skill](/docs/agents/skill/) · [llms.txt](/docs/agents/llms-txt/) · [Which way in](/docs/agents/overview/)

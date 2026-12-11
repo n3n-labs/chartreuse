@@ -18,11 +18,24 @@ const CASES: [string, string[]][] = [
   ["what share each group makes up", ["share-or-count", "stacked-100", "waffle", "unit-dots", "icon-array"]],
   ["how people flow through a funnel", ["funnel", "sankey", "flow-bars", "particle-flow", "plumbing"]],
   ["a fantasy map of my data", ["kingdom-map", "archipelago"]],
+  // agent data (Neha 2026-12-10): plans, runs, token budgets, event logs and embeddings
+  ["the critical path of my orchestrator's task dependencies", ["task-graph"]],
+  ["tokens in the context window per call, with compaction", ["context-budget"]],
+  ["compare 200 agent trajectories side by side", ["run-strips"]],
+  ["a process map of hand-offs from an event log", ["signal-flow"]],
+  ["topic clusters from embeddings", ["cluster-map"]],
   // Neha, 2026-12-10: "graph" and "neuron" found nothing on the home page
   ["graph", ["message-network", "force-network", "edge-bundling"]],
   ["neuron", ["message-network", "force-network", "edge-bundling"]],
   ["multiple agents talking to each other", ["message-network"]],
   ["one orchestrator agent controlling the others", ["message-network"]],
+  // swarms (2026-12-10): structure goes to the delegation tree, parallel time to activity lanes
+  ["agent swarm diagram", ["delegation-tree"]],
+  ["orchestrator workers diagram", ["delegation-tree"]],
+  ["parallel subagents timeline", ["activity-lanes"]],
+  ["how many agents ran at once", ["activity-lanes"]],
+  ["concurrency of my workers", ["activity-lanes"]],
+  ["swimlane chart", ["activity-lanes"]],
   ["a network of nodes and links", ["force-network", "message-network", "edge-bundling", "arc-diagram"]],
 ];
 for (const [q, want] of CASES) test(q, () => { const got = top(q); assert.ok(got.some((id) => want.includes(id)), `top 3 ${JSON.stringify(got)} has none of ${JSON.stringify(want)}`); });

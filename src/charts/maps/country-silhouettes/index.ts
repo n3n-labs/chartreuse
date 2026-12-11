@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-50m.json";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, fillRow } from "../../../lib/kit";
+import { bind, dur, num, fillRow , edge } from "../../../lib/kit";
 
 type Row = { id: string; name: string; t: number };
 type Data = { world: number; rows: Row[] };
@@ -25,7 +25,7 @@ const render: ChartRender = (ctx) => {
   const cellX = (i: number) => (i % NC) * CW, cellY = (i: number) => Math.floor(i / NC) * (CH + 44);
   const cell = g.selectAll("g.c").data(items).join("g").attr("class", "c").attr("transform", (d) => `translate(${cellX(d.i)},${cellY(d.i)})`);
   cell.append("rect").attr("width", CW - 6).attr("height", CH + 36).attr("rx", 10).style("fill", "var(--hl)").style("opacity", 0.55);
-  const shape = cell.append("path").style("fill", ctx.ink(0)).style("stroke", "var(--surface)").attr("stroke-width", 0.6);
+  const shape = cell.append("path").style("fill", ctx.ink(0)).style("stroke", edge).attr("stroke-width", 0.6);
   const draw = (t = 0) => { const sc = target();
     shape.transition().duration(t).ease(d3.easeCubicInOut).attrTween("d", function (d) { const p = d.proj, from = p.scale(), to = sc(d);
       return (k) => { p.scale(from + (to - from) * k); const [[x0, y0], [x1, y1]] = d3.geoPath(p).bounds(d.f); p.translate([(CW - 6) / 2 - (x0 + x1) / 2 + p.translate()[0], CH - 4 - y1 + p.translate()[1]]); return d3.geoPath(p)(d.f)!; }; }); };

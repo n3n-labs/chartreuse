@@ -35,7 +35,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - Play steps through the years
 - hover a pan for its share
 - Motion: The beam swings to its tilt with a springy overshoot whenever the year or place changes, the way a real scale settles.
-- Sound: A chime on a new place. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A chime on a new place. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

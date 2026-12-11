@@ -69,7 +69,8 @@
     "hover or tap a segment or a row to read it"
   ],
   "motion": "Bars grow from the left; switching view slides one out and the other in, and a re-sort moves each row to its new place.",
-  "sound": "A chime on switching; a whoosh on re-sorting; a pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "none",
+  "sound": "Paper unrolls as it draws left to right. A chime on switching; a whoosh on re-sorting; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",
@@ -77,6 +78,9 @@
       "in": "title"
     }
   ],
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
   "tags": [
     "table",
     "accessible",

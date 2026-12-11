@@ -64,7 +64,11 @@
     "Play steps through each decade to 2100"
   ],
   "motion": "The fan unfurls from 2023 towards 2100, the inner band first.",
-  "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "Paper unrolls as it draws left to right. No sound of its own: quiet while it draws and between steps; mute it from its card.",
+  "soundPicks": {
+    "appear": "paper-roll"
+  },
   "tags": [
     "forecast",
     "projection",

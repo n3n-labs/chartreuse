@@ -44,6 +44,10 @@
       "in": "title"
     }
   ],
+  "hints": {
+    "reference": "World",
+    "referenceNote": "world average"
+  },
   "tags": [
     "ranking",
     "bar chart",

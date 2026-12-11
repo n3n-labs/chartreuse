@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, gridY, dur, num, domainFor, fillH, hint } from "../../../lib/kit";
+import { bind, gridY, dur, num, domainFor, fillH, hint , edge } from "../../../lib/kit";
 
 type Row = { name: string; category: string; year: number; age: number };
 
@@ -45,7 +45,7 @@ const render: ChartRender = (ctx) => {
   G.append("rect").attr("x", -3).attr("width", 6).attr("y", (d) => y(d.q3)).attr("height", (d) => y(d.q1) - y(d.q3)).attr("rx", 3).style("fill", "var(--fg)").style("opacity", 0.75).style("pointer-events", "none");
   G.append("circle").attr("cy", (d) => y(d.med)).attr("r", 4.5).style("fill", "var(--surface)").style("stroke", "var(--fg)").attr("stroke-width", 1.5).style("pointer-events", "none");
   G.append("text").attr("class", "v").attr("x", narrow ? 0 : 9).attr("y", (d) => (narrow ? y(d.q3) - 6 : y(d.med) + 4)).attr("text-anchor", narrow ? "middle" : null).style("font-size", "11px").style("pointer-events", "none")
-    .call((t) => { if (narrow) t.style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3); }).text((d) => f.short(d.med));
+    .call((t) => { if (narrow) t.style("paint-order", "stroke").style("stroke", edge).style("stroke-width", 3); }).text((d) => f.short(d.med));
   G.append("text").attr("class", "lab").attr("y", H - B + 18).attr("text-anchor", "middle").style("font-weight", 600).call((t) => { if (narrow) t.style("font-size", "11px"); }).text((d) => fit(narrow ? abbr[d.cat] ?? d.short : d.short, Math.max(3, Math.floor(narrow ? x.step() / 8 : x.bandwidth() / 7.5))));
   if (narrow) g.append("text").attr("class", "v").attr("x", W - R).attr("y", H - 2).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text(`${noun} under each name`);
   G.append("text").attr("class", "v").attr("y", H - B + (narrow ? 34 : 32)).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((d) => (narrow ? `${d.n}` : `${d.n} ${noun}`));

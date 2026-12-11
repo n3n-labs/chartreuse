@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint } from "../../../lib/kit";
+import { bind, dur, num, hint , edge } from "../../../lib/kit";
 
 type Region = { region: string } & Record<string, number>;
 type Data = { year: number; unit: string; regions: Region[] };
@@ -67,7 +67,7 @@ const render: ChartRender = (ctx) => {
   const big = g.append("text").attr("class", "big").attr("x", X.in).style("font-size", "26px");
   const bigSub = g.append("text").attr("class", "lab").attr("x", X.in);
   bigSub.style("font-size", "12px");
-  const lab = (x: number, y: number, anchor: string) => { const t = g.append("text").attr("class", "lab").attr("x", x).attr("y", y).attr("text-anchor", anchor).style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 4);
+  const lab = (x: number, y: number, anchor: string) => { const t = g.append("text").attr("class", "lab").attr("x", x).attr("y", y).attr("text-anchor", anchor).style("paint-order", "stroke").style("stroke", edge).attr("stroke-width", 4);
     const a = t.append("tspan").style("font-weight", 700); const b = t.append("tspan").attr("class", "v").attr("dx", narrow ? 0 : 6); if (narrow) b.attr("x", x).attr("dy", 15); return { t, a, b }; };
   const at: Record<Role, () => [number, number, string]> = { leak: () => [X.leak - 14, 300, "end"], drain: () => [X.drain, narrow ? 398 : 404, "middle"], spout: () => [X.spout, narrow ? 398 : 404, "middle"],
     chim: () => [narrow ? X.chim - 12 : X.chim + 18, narrow ? 84 : 92, narrow ? "end" : "start"], end: () => [X.out, cy - 52, "end"] };

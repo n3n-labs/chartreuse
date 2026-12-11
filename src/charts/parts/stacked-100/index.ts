@@ -54,7 +54,7 @@ const render: ChartRender = (ctx) => {
     t.append("tspan").attr("x", L).text(w.slice(0, cut).join(" ")); t.append("tspan").attr("x", L).attr("dy", 15).text(w.slice(cut).join(" ")); }
 
   const info = (s: (typeof seg)[number]) => ({ label: s.fate, value: f(s.tonnes), note: `${(s.share * 100).toFixed(1)}% of the total${s.year != null ? `, ${s.year}` : ""}` });
-  bind(ctx, parts, info, (s) => s.i);
+  bind(ctx, parts, info); // one note for every part, so hovering across the bar sounds the same
   const focus = (i: number) => { parts.style("opacity", (s) => (s.i === i ? 1 : 0.3)); inside.style("opacity", (s) => (s.i === i ? 1 : 0.3)); };
   parts.on("pointerenter.f", (_e, s) => focus(s.i)).on("pointerleave.f", () => { parts.style("opacity", 1); inside.style("opacity", 1); });
 

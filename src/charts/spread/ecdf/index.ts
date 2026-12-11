@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, axisX, gridY, dur, num, domainFor, hint, fillH } from "../../../lib/kit";
+import { bind, axisX, gridY, dur, num, domainFor, hint, fillH , edge } from "../../../lib/kit";
 
 type Row = { year: number; country: string; share: number };
 type Data = { years: number[]; rows: Row[] };
@@ -31,7 +31,7 @@ const render: ChartRender = (ctx) => {
   const cut = g.append("g");
   const cl = cut.append("line").attr("y1", T).attr("y2", H - B).style("stroke", "var(--fg)").attr("stroke-dasharray", "3 3");
   const marks = cut.selectAll("g").data(series).join("g");
-  marks.append("circle").attr("r", 4.5).style("fill", (s) => ink(s.i)).style("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  marks.append("circle").attr("r", 4.5).style("fill", (s) => ink(s.i)).style("stroke", edge).attr("stroke-width", 1.5);
   const mt = marks.append("text").attr("class", "v").attr("x", 8).attr("y", 4).style("font-size", "11px");
   const setCut = (t: number) => {
     cl.attr("x1", x(t)).attr("x2", x(t));

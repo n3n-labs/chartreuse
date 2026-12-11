@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 ## Interactions, motion, sound
 - hover or tap a bar for its count and rate per 10,000 words
 - Motion: Bars grow from zero in rank order, then the creature's names follow.
-- Sound: A soft pop on hover; Play speaks each word. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover; Play speaks each word. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

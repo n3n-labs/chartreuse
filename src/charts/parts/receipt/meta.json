@@ -15,8 +15,8 @@
     { "name": "year", "type": "year", "description": "the year measured" }
   ],
   "interactions": ["hover or tap a line to read its amount and share"],
-  "motion": "The receipt prints like a till: each line appears in turn with its bar, then the total counts up.",
-  "sound": "A pop on hover. Quiet while it draws and between steps; mute it from its card.",
+  "motion": "The receipt prints like a till: each line appears in turn with its bar, then the total counts up.", "motionDir": "chord-a",
+  "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "A third", "in": "title"}],
   "tags": ["receipt", "itemised", "bill", "list", "part to whole", "climate", "emissions", "greenhouse gas", "playful"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",

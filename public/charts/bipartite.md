@@ -36,7 +36,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a ribbon to read a country's share
 - hover a crop or a country to light its links
 - Motion: The ribbons draw across from the crops to the growers one after another.
-- Sound: A pop on hover pitched by crop. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: Paper unrolls as it draws left to right. A pop on hover pitched by crop. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

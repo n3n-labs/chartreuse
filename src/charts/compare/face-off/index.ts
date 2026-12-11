@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num as numFmt, fillH } from "../../../lib/kit";
+import { bind, dur, num as numFmt, fillH , edge } from "../../../lib/kit";
 
 type Row = { year: number; india: number; china: number };
 type Key = "india" | "china";
@@ -30,7 +30,7 @@ const render: ChartRender = (ctx) => {
   const side = g.selectAll("g.s").data(SIDES).join("g").attr("class", "s").attr("transform", (_s, i) => `translate(${cx[i]},${cy})`);
   // a faint ring at the largest size either ever reached, for scale
   side.append("circle").attr("r", (s) => r(d3.max(d, (q) => q[s.key])!)).style("fill", "none").style("stroke", "var(--grid)").attr("stroke-dasharray", "3 4");
-  const disc = side.append("circle").style("fill", (_s, i) => ctx.ink(i)).style("stroke", "var(--surface)").attr("stroke-width", 2);
+  const disc = side.append("circle").style("fill", (_s, i) => ctx.ink(i)).style("stroke", edge).attr("stroke-width", 2);
   side.append("text").attr("class", "lab").attr("y", -RM - 22).attr("text-anchor", "middle").style("font-size", "15px").style("font-weight", 700).style("fill", "var(--fg)").text((s) => s.name);
   const num = side.append("text").attr("class", "v").attr("y", RM + 34).attr("text-anchor", "middle").style("font-size", "18px");
   // the winner's badge: a small ribbon with the margin

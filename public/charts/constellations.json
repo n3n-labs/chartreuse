@@ -86,7 +86,8 @@
     "hover a figure's line to read the constellation"
   ],
   "motion": "Stars come out brightest first, as at dusk; then the figures are drawn and the hexagon appears; the brightest stars twinkle quietly.",
-  "sound": "A soft pop on hover, pitched by brightness. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "A soft pop on hover, pitched by brightness. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "callout",

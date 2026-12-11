@@ -74,7 +74,8 @@
     "hover or tap a dot to read the country"
   ],
   "motion": "The swarm bursts out from the median line and settles into place, low emitters first.",
-  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "scatter",
+  "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "callout",

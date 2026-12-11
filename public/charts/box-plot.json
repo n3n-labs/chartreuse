@@ -60,7 +60,8 @@
     "hover an outlier to see which country it is"
   ],
   "motion": "Each box opens out from its median, one continent after another; outliers appear last.",
-  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "chord-a",
+  "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

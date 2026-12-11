@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, hint, domainFor, fillH, fillRow } from "../../../lib/kit";
+import { bind, dur, num, hint, domainFor, fillH, fillRow, clip } from "../../../lib/kit";
 
 type Row = { country: string; pm25: number };
 type Data = { year: number; rows: Row[] };
@@ -35,7 +35,7 @@ const render: ChartRender = (ctx) => {
   row.selectAll("rect.q").data(BANDS).join("rect").attr("class", "q").attr("x", (b) => x(b.from)).attr("width", (b) => x(b.to) - x(b.from)).attr("y", 2).attr("height", RH - 4)
     .style("fill", ctx.ink(1)).style("opacity", (_b, i) => op(i));
   row.append("text").attr("class", "lab").attr("x", L - 10).attr("y", RH / 2 + 4).attr("text-anchor", "end").style("font-size", "12px")
-    .style("font-weight", (r) => (r.country === "World" ? 700 : 400)).text((r) => r.country);
+    .style("font-weight", (r) => (r.country === "World" ? 700 : 400)).text((r) => clip(r.country, Math.floor((L - 14) / 6.4))).call((t) => t.filter(function () { return (this as SVGTextElement).textContent!.endsWith("…"); }).append("title").text((r) => r.country));
   // the measure: a dark bar, thinner than the band
   const bar = row.append("rect").attr("x", L).attr("y", RH / 2 - 4).attr("height", 8).attr("rx", 2).attr("width", (r) => x(r.pm25) - L).style("fill", "var(--fg)");
   // the target: the WHO guideline, a tall tick through every row

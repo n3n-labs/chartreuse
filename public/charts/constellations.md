@@ -37,7 +37,7 @@ One object (not a list of rows) with keys `lines`, `stars`; its fields: `stars[]
 - hover or tap a star to read its name and magnitude
 - hover a figure's line to read the constellation
 - Motion: Stars come out brightest first, as at dusk; then the figures are drawn and the hexagon appears; the brightest stars twinkle quietly.
-- Sound: A soft pop on hover, pitched by brightness. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A soft pop on hover, pitched by brightness. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

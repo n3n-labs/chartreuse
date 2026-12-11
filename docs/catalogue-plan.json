@@ -1,5 +1,5 @@
 {
-  "note": "200 chart types by data type; 2 already built (dumbbell, archipelago). Each row: [id, name, family, kind, what it shows / how]. Packets are the parallel build units.",
+  "note": "214 chart types by data type; 2 already built (dumbbell, archipelago). Each row: [id, name, family, kind, what it shows / how]. Packets are the parallel build units.",
   "packets": {
     "p01-compare": [
       ["sorted-bars", "Sorted bars", "compare", "standard", "horizontal bars sorted by value, one highlighted"],

@@ -33,7 +33,7 @@ Units are the example's: with your own data, set each number field's `unit` and 
 - hover or tap a wedge to read that hour's weekday and weekend views
 - Play sweeps a clock hand round the day
 - Motion: Wedges grow out from the centre hour by hour, then the weekend line traces round the clock.
-- Sound: A pop pitched by time of day on hover. Quiet while it draws and between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Sound: A pop pitched by time of day on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

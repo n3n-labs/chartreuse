@@ -16,8 +16,8 @@
     { "name": "worldBn", "type": "number", "description": "world GDP, billion US dollars", "unit": "billion USD", "format": "count" }
   ],
   "interactions": ["hover or tap a tile to read its GDP and its share of the world and of its continent"],
-  "motion": "Continent boxes appear one by one, then their countries pour into them from the top, biggest first.",
-  "sound": "A soft pop on hover, pitched by continent. Quiet while it draws and between steps; mute it from its card.",
+  "motion": "Continent boxes appear one by one, then their countries pour into them from the top, biggest first.", "motionDir": "scatter",
+  "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "43%", "in": "title", "style": "underline"}],
   "tags": ["nested treemap", "treemap", "hierarchy", "gdp", "economy", "countries", "continents", "money"],
   "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",

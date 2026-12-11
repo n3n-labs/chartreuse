@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num } from "../../../lib/kit";
+import { bind, dur, num , edge } from "../../../lib/kit";
 
 type Row = { level: string; km3: number; note?: string };
 
@@ -21,7 +21,7 @@ const render: ChartRender = (ctx) => {
   const my = narrow ? LY0 + (nBig - 1) * 34 + 30 + mR : floor - mR - 8, H = narrow ? my + mR + 30 : 410, g = ctx.svg(W, H);
   const shade = (i: number) => `color-mix(in oklab, ${ctx.ink(0)} ${Math.round(22 + (i / (d.length - 1)) * 78)}%, var(--surface))`;
   g.append("line").attr("x1", 6).attr("x2", W - 6).attr("y1", floor).attr("y2", floor).style("stroke", "var(--line)");
-  const C = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", cx).attr("cy", (v) => floor - r(v.km3)).attr("r", (v) => r(v.km3)).style("fill", (_v, i) => shade(i)).style("stroke", "var(--surface)").attr("stroke-width", 1);
+  const C = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", cx).attr("cy", (v) => floor - r(v.km3)).attr("r", (v) => r(v.km3)).style("fill", (_v, i) => shade(i)).style("stroke", edge).attr("stroke-width", 1);
   // labels for the balls big enough to point at, on the left panel
   const big = d.filter((v) => r(v.km3) > cut);
   const ly = d3.range(big.length).map((i) => (narrow ? LY0 + (i - 1) * 34 : 40 + i * 42));
@@ -41,7 +41,7 @@ const render: ChartRender = (ctx) => {
   g.append("circle").attr("cx", mx).attr("cy", my).attr("r", mR).style("fill", "var(--hl)");
   const mfloor = my + mR - 10;
   const M = g.append("g").attr("clip-path", `url(#${mid})`).selectAll("circle").data(small).join("circle").attr("cx", mx - 24).attr("cy", (v) => mfloor - r(v.km3) * Z).attr("r", (v) => r(v.km3) * Z)
-    .style("fill", (v) => shade(d.indexOf(v))).style("stroke", "var(--surface)").attr("stroke-width", 1);
+    .style("fill", (v) => shade(d.indexOf(v))).style("stroke", edge).attr("stroke-width", 1);
   g.append("circle").attr("cx", mx).attr("cy", my).attr("r", mR).style("fill", "none").style("stroke", "var(--fg-2)").attr("stroke-width", 2);
   g.append("line").attr("x1", mx + mR * 0.7).attr("y1", my + mR * 0.7).attr("x2", mx + mR * 0.7 + 22).attr("y2", my + mR * 0.7 + 22).style("stroke", "var(--fg-2)").attr("stroke-width", 5).attr("stroke-linecap", "round");
   g.append("text").attr("class", "lab").attr("x", mx).attr("y", my - mR - 8).attr("text-anchor", "middle").style("font-size", "11px").style("font-weight", 700).text(`the smallest, ${Z}× closer`);

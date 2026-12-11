@@ -58,6 +58,7 @@
     "hover or tap a column to compare Weldon, fair dice and you"
   ],
   "motion": "Weldon's bars grow in from the left, then the fair-dice marks appear; each throw hops and spins the dice before they land square, a callout names the odds of that count, and your dots slide to their new shares.",
+  "motionDir": "up",
   "sound": "Silent while the dice tumble, one landing sound, a whoosh for a thousand rolls, a pop on hover; mute it from its card.",
   "annotations": [
     {

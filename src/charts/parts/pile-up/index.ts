@@ -1,7 +1,7 @@
 import * as d3 from "d3";
 import Matter from "matter-js";
 import type { ChartRender } from "../../../lib/types";
-import { bind, num } from "../../../lib/kit";
+import { bind, num , edge } from "../../../lib/kit";
 
 type Group = { name: string; objects: number };
 type Data = { year: number; world: number; groups: Group[]; past: { year: number; world: number }[] };
@@ -41,7 +41,7 @@ const render: ChartRender = (ctx) => {
   const tf = (p: { x: number; y: number; a: number }) => `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${((p.a * 180) / Math.PI).toFixed(1)})`;
   const blk = g.append("g").selectAll("g").data(rest).join("g").attr("transform", tf);
   blk.append("rect").attr("x", -s / 2).attr("y", -s / 2).attr("width", s).attr("height", s).attr("rx", 1.5).style("fill", (p) => colour(p.gi));
-  blk.append("line").attr("x1", -s / 2 + 1.5).attr("x2", s / 2 - 1.5).style("stroke", "var(--surface)").attr("stroke-width", 1).style("opacity", 0.7);
+  blk.append("line").attr("x1", -s / 2 + 1.5).attr("x2", s / 2 - 1.5).style("stroke", edge).attr("stroke-width", 1).style("opacity", 0.7);
   const nodes = blk.nodes() as SVGGElement[];
   const info = (i: number) => ({ label: `${G[i].name}, ${D.year}`, value: f(G[i].objects), note: `${((G[i].objects / (D.world || tot)) * 100).toFixed(1)}% of the world's ${f.short(D.world)}` });
   bind(ctx, blk, (p) => info(p.gi), (p) => p.gi);

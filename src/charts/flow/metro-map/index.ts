@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, fillH } from "../../../lib/kit";
+import { bind, dur, fillH , edge } from "../../../lib/kit";
 
 type Match = { round: string; date: string; team1: string; team2: string; score: string; pens: string | null; winner: string };
 type Node = Match & { k: number; col: number; x: number; y: number; prev: (Node | null)[] };
@@ -58,7 +58,7 @@ const render: ChartRender = (ctx) => {
   g.selectAll("line.h").data(heads).join("line").attr("x1", (h) => h.x).attr("x2", (h) => h.x).attr("y1", 32).attr("y2", H - 16).style("stroke", "var(--grid)").attr("stroke-dasharray", "2 4");
   // the lines: a halo, then the coloured track
   const L = g.append("g").selectAll("g").data(lines).join("g");
-  L.append("path").attr("d", (l) => l.d).style("fill", "none").style("stroke", "var(--surface)").attr("stroke-width", 9).attr("stroke-linejoin", "round");
+  L.append("path").attr("d", (l) => l.d).style("fill", "none").style("stroke", edge).attr("stroke-width", 9).attr("stroke-linejoin", "round");
   const track = L.append("path").attr("d", (l) => l.d).style("fill", "none").style("stroke", (l) => colour(l.team)).attr("stroke-width", (l) => (semis.includes(l.team) ? 6 : 4.5)).attr("stroke-linejoin", "round").attr("stroke-linecap", "round");
   // termini: a bar where a team's journey ends
   L.each(function (l) { const m = l.stops[l.stops.length - 1]; if (l.out === "World champions") return; const y = m.y + off(m, l.team);

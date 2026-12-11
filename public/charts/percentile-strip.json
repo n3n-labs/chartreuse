@@ -69,7 +69,8 @@
     "hover or tap any tick to read the country and its percentile"
   ],
   "motion": "Ticks grow out of the strip's centre line, then the named countries drop their pins one by one.",
-  "sound": "A soft pop on hover, higher for richer countries. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "up",
+  "sound": "A soft pop on hover, higher for richer countries. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

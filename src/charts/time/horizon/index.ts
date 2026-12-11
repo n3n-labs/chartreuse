@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { axisX, dur, num, fillRow } from "../../../lib/kit";
+import { axisX, dur, num, fillRow , edge } from "../../../lib/kit";
 
 type Data = { years: number[]; bands: { key: string; name: string; values: number[] }[] };
 const LAYERS = 4;
@@ -39,7 +39,7 @@ const render: ChartRender = (ctx) => {
   // hover: one line through every band, values at the right of each row
   const cur = g.append("g").style("pointer-events", "none").style("opacity", 0);
   cur.append("line").attr("y1", T - 4 + lh).attr("y2", T + lh + bands.length * (rowH + gap)).style("stroke", "var(--fg)").style("opacity", 0.6);
-  const vals = cur.selectAll("text").data(bands).join("text").attr("class", "v").attr("y", (_b, i) => T + lh + i * (rowH + gap) + rowH / 2 + 4).style("font-size", "11px").style("font-weight", 700).style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3px");
+  const vals = cur.selectAll("text").data(bands).join("text").attr("class", "v").attr("y", (_b, i) => T + lh + i * (rowH + gap) + rowH / 2 + 4).style("font-size", "11px").style("font-weight", 700).style("paint-order", "stroke").style("stroke", edge).style("stroke-width", "3px");
   let last = -1;
   const at = (j: number, band?: Data["bands"][number], e?: Event) => {
     const px = x(years[j]), right = px > W - 90;

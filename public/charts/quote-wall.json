@@ -70,7 +70,8 @@
     "click a card to hear its line read aloud"
   ],
   "motion": "Cards rise and fade in one by one, most downloaded first.",
-  "sound": "The lines are read aloud on click and while playing. Quiet while it draws and between steps; mute it from its card.",
+  "motionDir": "none",
+  "sound": "The lines are read aloud on click and while playing. Quiet between steps; mute it from its card.",
   "annotations": [
     {
       "type": "underline",

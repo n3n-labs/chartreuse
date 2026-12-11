@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender, Ctx } from "../../../lib/types";
-import { bind, dur, num, hint, fillRow } from "../../../lib/kit";
+import { bind, dur, num, hint, fillRow , edge } from "../../../lib/kit";
 
 type Data = { place: string; years: [number, number]; states: string[]; definitions: string[]; days: number[]; counts: number[][] };
 type Edge = { a: number; b: number; n: number; p: number; d: string; lx: number; ly: number; head: string };
@@ -56,9 +56,9 @@ const render: ChartRender = (ctx) => {
   const tip = eg.append("path").attr("d", (e) => e.head).style("fill", (e) => ctx.ink(e.a)).style("opacity", 0.8);
   eg.append("path").attr("d", (e) => e.d).style("fill", "none").style("stroke", "transparent").attr("stroke-width", (e) => Math.max(12, w(e.p)));
   const lab = eg.filter((e) => e.p >= 0.04).append("text").attr("class", "v").attr("x", (e) => e.lx).attr("y", (e) => e.ly).attr("text-anchor", "middle").style("font-size", "11px")
-    .style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 3).style("pointer-events", "none").text((e) => `${Math.round(e.p * 100)}%`);
+    .style("paint-order", "stroke").style("stroke", edge).attr("stroke-width", 3).style("pointer-events", "none").text((e) => `${Math.round(e.p * 100)}%`);
   const node = g.append("g").selectAll("g").data(S).join("g").attr("transform", (_s, i) => `translate(${pos[i][0]},${pos[i][1]})`);
-  const disc = node.append("circle").attr("r", (_s, i) => rad(i)).style("fill", (_s, i) => ctx.ink(i)).style("stroke", "var(--surface)").attr("stroke-width", 2);
+  const disc = node.append("circle").attr("r", (_s, i) => rad(i)).style("fill", (_s, i) => ctx.ink(i)).style("stroke", edge).attr("stroke-width", 2);
   node.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", (_s, i) => (four && i === 1 ? -rad(i) - 22 : rad(i) + 18)).style("font-weight", 700).style("font-size", "13px").text((s) => s);
   node.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", (_s, i) => (four && i === 1 ? -rad(i) - 9 : rad(i) + 31)).style("font-size", "10.5px").style("fill", "var(--muted)").text((_s, i) => fd(D.days[i]));
   // the label of the bottom state goes beside it, out of the way of its loop
