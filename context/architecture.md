@@ -28,7 +28,7 @@ flowchart LR
 
 | Path | Holds |
 |---|---|
-| `src/charts/<family>/<id>/` | the 202 charts (contract at the top of `src/lib/types.ts`) |
+| `src/charts/<family>/<id>/` | the <!-- chart-count -->214<!-- /chart-count --> charts (contract at the top of `src/lib/types.ts`) |
 | `src/lib/` | the core every chart uses: `types.ts`, `ctx.ts`, `kit.ts`, `mount.ts`, `fmt.ts`, `annotate.ts`, `sound*.ts`, `look.ts`, `table.ts`, `cite.ts`, `themegen.ts`, `track.ts`, `registry.ts` (auto-discovers chart folders) |
 | `src/pages/`, `src/components/` | the React site: Home, Browse, ChartPage, Studio, Design, Embed, QA, Privacy |
 | `src/themes/`, `src/theme.css` | theme token files; app UI tokens after `tokens:end` in `theme.css` |

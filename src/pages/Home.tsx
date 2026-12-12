@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CHARTS } from "../lib/registry";
+import { CHART_COUNT } from "../lib/count";
 import { forgivingSearch } from "../lib/forgive";
 import { sound } from "../lib/sound";
 import { ChartFrame } from "../components/ChartFrame";
@@ -320,10 +321,10 @@ export function Home() {
         <div className="hm-hero-text">
           <h1>Chart<span>reuse</span></h1>
           <p className="hm-tag">The agents-first chart library.</p>
-          <p className="hm-sub"><span className="sm-hide">Your AI agent picks the right chart for your data, installs its source and renders it with motion and sound. People get the same <b className="hm-count">{CHARTS.length} charts</b>. Open source, MIT.</span><span className="sm-only">{CHARTS.length} charts with motion and sound, for you and your AI agent. Open source, MIT.</span></p>
+          <p className="hm-sub"><span className="sm-hide">Your AI agent picks the right chart for your data, installs its source and renders it with motion and sound. People get the same <b className="hm-count">{CHART_COUNT} charts</b>. Open source, MIT.</span><span className="sm-only">{CHART_COUNT} charts with motion and sound, for you and your AI agent. Open source, MIT.</span></p>
           <InstallTabs where="hero" />
           <div className="sm-hide"><AgentPrompt /></div>
-          <div className="hm-hero-btns"><Link className="cr-chip hm-primary" to="/charts">Browse all {CHARTS.length} charts</Link><a className="cr-chip" href="/docs/start/quickstart/">Quickstart</a></div>
+          <div className="hm-hero-btns"><Link className="cr-chip hm-primary" to="/charts">Browse all {CHART_COUNT} charts</Link><a className="cr-chip" href="/docs/start/quickstart/">Quickstart</a></div>
         </div>
         {!narrow && <div className="hm-hero-chart"><ChartFrame meta={HERO} compact eager autoplay /></div>}
       </section>
@@ -337,11 +338,11 @@ export function Home() {
         <div className="examples">{EXAMPLES.map((e) => <button key={e} type="button" className="cr-chip" aria-pressed={q === e} onClick={() => { setQ(q === e ? "" : e); input.current?.focus(); }}>{e}</button>)}</div>
         {q && (hits.length ? <>{found.guessed && <p className="hm-guess">No exact match for “{q}”, so here are the closest charts. Try words like “over time”, “share of a total” or “by country”.</p>}<div className="results hm-grid" key={hits.map((h) => h.meta.id).join()}>{hits.map((h, i) => (
             <div key={h.meta.id} style={{ animationDelay: `${i * 60}ms` }}><span className="hm-why" title={h.why || undefined}>{h.why || "\u00a0"}</span>{!narrow && <ChartFrame meta={h.meta} compact />}</div>))}</div></>
-          : <p style={{ textAlign: "center", color: "var(--muted)", padding: "24px 0 48px" }}>Nothing yet for that. Try "over time", "share of a total", "a map", or <Link to="/charts">browse all {CHARTS.length}</Link>.</p>)}
+          : <p style={{ textAlign: "center", color: "var(--muted)", padding: "24px 0 48px" }}>Nothing yet for that. Try "over time", "share of a total", "a map", or <Link to="/charts">browse all {CHART_COUNT}</Link>.</p>)}
       </section>
       <DataToday />
       <section className="wrap hm-sec hm-try sm-hide">
-        <div className="hm-row-h"><h2 className="sec">A few to try</h2><Link to="/charts">See all {CHARTS.length} →</Link></div>
+        <div className="hm-row-h"><h2 className="sec">A few to try</h2><Link to="/charts">See all {CHART_COUNT} →</Link></div>
         <div className="results hm-grid">{featured.map((m, i) => <div key={m.id} style={{ animationDelay: `${i * 60}ms` }}>{narrow ? <Link to={`/charts/${m.id}`}>{m.name}</Link> : <ChartFrame meta={m} compact />}</div>)}</div>
       </section>
       <Agents />

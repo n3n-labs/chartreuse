@@ -33,7 +33,7 @@ export const THEMES: SoundTheme[] = ["quiet", "bold"];
 /** a set name from anywhere (old looks said "soft"): bold or quiet */
 export const asTheme = (v: unknown): SoundTheme | null => { const s = String(v ?? "").trim().replace(/^["']|["']$/g, "").toLowerCase(); return s === "bold" ? "bold" : s === "quiet" || s === "soft" ? "quiet" : null; };
 
-// the 189 charts' old names, mapped to roles (arguments carried over: plink's speed becomes land's intensity)
+// the charts' old sound names, mapped to roles (arguments carried over: plink's speed becomes land's intensity)
 export const LEGACY: Record<string, Role> = { whoosh: "appear", pop: "highlight", tick: "step", plink: "land", chime: "done" };
 export const clamp01 = (v: unknown, dflt = 0.6) => { const n = typeof v === "number" && Number.isFinite(v) ? v : dflt; return Math.max(0, Math.min(1, n)); };
 export const whereOf = (args: unknown[]): Where => (args.find((a) => a && typeof a === "object" && !Array.isArray(a)) as Where) ?? {};

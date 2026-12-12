@@ -28,6 +28,7 @@ A chart is one folder, `src/charts/<family>/<id>/`: `meta.json`, `data.json`, `i
 - Data is real and public with a clear licence, and its source goes in `meta.json`.
 - Colours come from `ctx.ink()`, units from the data, and motion is drawn final-state first.
 - `npm run grade -- <id>` shows no ✗, and you have looked at every render in `qa/grades/<id>/`.
+- Never type the chart count. `npm run catalog` writes it into the README, `package.json`, `server.json`, the skill, the docs and the other listing files (`scripts/sync-count.ts`); commit the files it changed with your chart. The site reads `CHART_COUNT` (`src/lib/count.ts`), scripts read `chartCount()` (`scripts/chart-count.ts`), and `tests/chart-count.test.ts` fails if any file disagrees.
 
 ## Pull requests
 

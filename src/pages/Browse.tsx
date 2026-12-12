@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CHARTS } from "../lib/registry";
+import { CHART_COUNT } from "../lib/count";
 import { FAMILIES, RATIOS, type ChartMeta } from "../lib/types";
 import { search, suggest } from "../lib/search";
 import { describe, looksLikeData } from "../lib/profile";
@@ -42,7 +43,7 @@ export function Browse() {
   const none = !type && !ratio && !on.mobile && !on.interactive;
   return (
     <main className="wrap">
-      <header className="page-h"><h1>{famInfo ? famInfo.everyday : "All charts"}</h1><p>{famInfo ? famInfo.blurb : `${CHARTS.length} chart types. Describe your data or paste it, and see the charts that fit. Each is live, with real public data and its source.`}</p></header>
+      <header className="page-h"><h1>{famInfo ? famInfo.everyday : "All charts"}</h1><p>{famInfo ? famInfo.blurb : `${CHART_COUNT} chart types. Describe your data or paste it, and see the charts that fit. Each is live, with real public data and its source.`}</p></header>
       <div className="browse-top">
       <div className="filters">
         <textarea ref={box} rows={1} value={q} onChange={(e) => set("q", e.target.value)} placeholder="Describe or paste your data" aria-label="Describe or paste your data" spellCheck={false} data-data={isData} />

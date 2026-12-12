@@ -19,7 +19,7 @@ const Studio = lazy(() => import("./pages/Studio").then((m) => ({ default: m.Stu
 import { Embed } from "./pages/Embed";
 import "./lib/themeswitch"; // applies the remembered theme, tone, paper and pattern
 import { sound, onSound, onUnlock, soundLocked, soundStuck, wakeSound } from "./lib/sound";
-import { CHARTS } from "./lib/registry";
+import { CHART_COUNT } from "./lib/count";
 import { useScrollKeeper } from "./lib/scroll";
 import { NoIndex } from "./lib/seo"; // scroll position on route changes, Back/Forward and reload
 
@@ -69,8 +69,8 @@ function Top() {
 function Foot() {
   return (
     <footer className="cr-foot"><div className="wrap cr-foot-in">
-      <div className="cr-foot-brand"><Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link><p>{CHARTS.length} chart types with motion and sound, for people and AI agents. Every example uses real public data with its source.</p><div className="cr-foot-cta"><code>npx chartreuse add bar-race</code>{GH_LIVE && <a className="cr-chip" href={REPO} rel="noopener">★ Star on GitHub</a>}</div></div>
-      <nav aria-label="Product"><h3>Product</h3><ul><li><Link to="/">Home</Link></li><li><Link to="/charts">All {CHARTS.length} charts</Link></li><li><Link to="/studio">Studio</Link></li><li><a href="/compare/">Compare</a></li></ul></nav>
+      <div className="cr-foot-brand"><Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link><p>{CHART_COUNT} chart types with motion and sound, for people and AI agents. Every example uses real public data with its source.</p><div className="cr-foot-cta"><code>npx chartreuse add bar-race</code>{GH_LIVE && <a className="cr-chip" href={REPO} rel="noopener">★ Star on GitHub</a>}</div></div>
+      <nav aria-label="Product"><h3>Product</h3><ul><li><Link to="/">Home</Link></li><li><Link to="/charts">All {CHART_COUNT} charts</Link></li><li><Link to="/studio">Studio</Link></li><li><a href="/compare/">Compare</a></li></ul></nav>
       <nav aria-label="Learn"><h3>Learn</h3><ul><li><a href="/docs/">Docs</a></li><li><a href="/docs/start/quickstart/">Quickstart</a></li><li><a href="/guides/animated-charts-for-video/">Animated charts for video</a></li></ul></nav>
       <nav aria-label="For agents"><h3>For agents</h3><ul><li><a href="/llms.txt">llms.txt</a></li><li><a href="/catalog.json">catalog.json</a></li><li><a href="/docs/agents/">MCP and skill</a></li></ul></nav>
       <nav aria-label="Project"><h3>Project</h3><ul>{GH_LIVE && <><li><a href={REPO} rel="noopener">GitHub</a></li><li><a href={ISSUE_CHART} rel="noopener">Request a chart</a></li><li><a href={ISSUE_BUG} rel="noopener">Report an issue</a></li><li><a href={`${REPO}/blob/main/LICENSE`} rel="noopener">MIT licence</a></li></>}<li><Link to="/privacy">Privacy</Link></li></ul></nav>
