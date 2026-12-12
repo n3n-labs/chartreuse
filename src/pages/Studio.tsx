@@ -10,6 +10,7 @@ import { SOUND_LEVELS, MOTION_SOUNDS, lookSoundSet, type MotionSoundPick } from 
 import { FEEL, FEELS, setFeel, type FeelName } from "../lib/look";
 import { autoSpeed, effectiveSpeed, estimate, sizeWarning, videoSeconds } from "../../cli/estimate.mjs";
 import { applyFix, decodeText, extractTable, parseRows, toCsv, type Fix, type Parsed } from "../lib/rows";
+import { suggestionsFor, type Suggestion } from "../lib/suggest";
 import { PRESETS, getLook as getSiteLook, setLook as setSiteLook } from "../lib/themeswitch";
 import { PAPERS } from "../lib/themegen";
 import * as soundLib from "../lib/sound";
@@ -99,6 +100,11 @@ export function Studio() {
   const [turned, setTurned] = useState(() => { try { return sessionStorage.getItem("cr.studio.turned") === "1"; } catch { return false; } });
   useEffect(() => { try { sessionStorage.setItem("cr.studio.screen", device); sessionStorage.setItem("cr.studio.turned", turned ? "1" : "0"); } catch {} }, [device, turned]);
   const [paste, setPaste] = useState(""), [fileNote, setFileNote] = useState<{ text: string; bad?: boolean } | null>(null), [over, setOver] = useState(false), fileRef = useRef<HTMLInputElement>(null), pasteRef = useRef<HTMLTextAreaElement>(null), [ownRows, setOwnRows] = useState(0), [parsed, setParsed] = useState<Parsed | null>(null), [mine, setMine] = useState<unknown>(null), [credit, setCredit] = useState("");
+  // charts that fit your rows (src/lib/suggest.ts): worked out in this browser after each "Use these rows", newest wins
+  const [sugg, setSugg] = useState<{ about: string; list: Suggestion[] } | "busy" | null>(null), suggRun = useRef(0);
+  // another chart (the picker or a suggestion) keeps your rows: they're checked again for it once it's open
+  const recheck = useRef<(() => void) | null>(null), shownId = useRef(id);
+  useEffect(() => { if (shownId.current === id) return; shownId.current = id; recheck.current?.(); }, [id]);
   const [format, setFormat] = useState<"mp4" | "gif" | "png">(() => (q.get("format") === "png" ? "png" : q.get("format") === "gif" ? "gif" : "mp4")); // ?format=png: the preview shows the resting chart
   const [said, setSaid] = useState("");
   const [own_, setOwn] = useState<PhysicsValues | null>(null); // the chart's own physics values, shown as "auto"
@@ -170,10 +176,15 @@ export function Studio() {
   const sizeWarn = format === "png" ? null : sizeWarning(estimate({ format, W, H, seconds }), format);
 
   // check the rows in the box (or `text`) and draw them; a check that throws still says what went wrong
-  const usePaste = async (text = paste, note: { text: string; bad?: boolean } | null = null) => { setFileNote(note);
+  // `drop`: rows that don't fit this chart stop showing (after a switch of chart; while editing, the last good rows stay)
+  const usePaste = async (text = paste, note: { text: string; bad?: boolean } | null = null, drop = false) => { setFileNote(note);
     let p: Parsed; try { const m = await loadChart(meta.id); p = parseRows(text, meta, m?.data); }
     catch (e) { const t = `Couldn't read these rows: ${(e as Error)?.message ?? e}`; p = { data: null, rows: 0, format: "csv", errors: [t], warnings: [], issues: [{ text: t }] }; }
-    setParsed(p); if (!p.errors.length) { setMine(p.data); setOwnRows(p.rows); setNonce((n) => n + 1); } };
+    setParsed(p); if (!p.errors.length) { setMine(p.data); setOwnRows(p.rows); setNonce((n) => n + 1); } else if (drop) { setMine(null); setNonce((n) => n + 1); }
+    const run = ++suggRun.current; setSugg("busy");
+    suggestionsFor(text, CHARTS, async (cid) => (await loadChart(cid))?.data, meta.id).then((r) => { if (run === suggRun.current) setSugg(r); }, () => { if (run === suggRun.current) setSugg(null); }); };
+  recheck.current = () => { if (paste.trim() && (mine || parsed)) usePaste(paste, null, true); };
+  const openSuggestion = (x: Suggestion) => { nav(`/studio/${x.id}${location.search}`); flash(`Opened the ${x.name} with your rows`); };
   // a file is read here, in the browser (nothing is uploaded): its text goes in the box, then the same check as a paste
   const readFile = (f: File | undefined) => { if (!f) return; const bad = (text: string) => setFileNote({ text, bad: true });
     if (!FILE_EXT.test(f.name)) return bad(`"${f.name}" isn't a data file. Use .csv, .tsv, .json, .md or .txt.`);
@@ -193,7 +204,7 @@ export function Studio() {
     const m = await loadChart(meta.id); const d = m?.data;
     const flat = Array.isArray(d) && d.every((r) => r && typeof r === "object" && !Array.isArray(r) && Object.values(r).every((v) => v === null || typeof v !== "object"));
     setPaste(flat ? toCsv(d as Record<string, unknown>[]) : JSON.stringify(d, null, 2) + "\n"); setParsed(null); setFileNote({ text: "The example's rows, in the format the chart takes. Edit them or use them as they are." }); };
-  const clearData = () => { setMine(null); setParsed(null); setPaste(""); setFileNote(null); if (!look.frame.citation) edit((l) => { l.frame.citation = true; }); setNonce((n) => n + 1); };
+  const clearData = () => { suggRun.current++; setSugg(null); setMine(null); setParsed(null); setPaste(""); setFileNote(null); if (!look.frame.citation) edit((l) => { l.frame.citation = true; }); setNonce((n) => n + 1); };
   // a reset puts the group back exactly: the defaults, then a fresh mount of the chart (nothing carried over from the old drawing)
   const reset = (group: "look" | "text" | "frame" | "motion" | "sound" | "feel" | "physics") => { edit((l) => { const d = defaultLook();
     if (group === "feel") l.feel = d.feel;
@@ -371,6 +382,20 @@ export function Studio() {
                 {parsed?.warnings.map((w) => <p key={w} className="st-note">{w}</p>)}
               </div>
               {own && <label className="st-row"><span className="st-l">Credit line</span><input type="text" value={credit} onChange={(e) => setCredit(e.target.value)} placeholder="Source: your data" /></label>}
+              {sugg && <section className="st-sugg" aria-labelledby="sugg-h" aria-busy={sugg === "busy"}>
+                <h3 id="sugg-h" className="st-l">{parsed?.errors.length ? "Charts these rows fit" : "Other charts for these rows"}</h3>
+                {sugg === "busy" ? <p className="st-note st-small">Finding charts that fit…</p> : <>
+                  {sugg.about && <p className="st-note st-small">Your rows: {sugg.about}.</p>}
+                  {sugg.list.length ? <ul className="st-sugg-list">{sugg.list.map((x) => <li key={x.id}>
+                    <button type="button" className="st-sugg-card" onClick={() => openSuggestion(x)}>
+                      <span className="cr-dot" aria-hidden="true" />
+                      <span className="st-sugg-t"><b>{x.name}</b><span>{x.why}</span><small>{FAMILIES.find((f) => f.id === x.family)?.everyday ?? x.family}</small></span>
+                      <span className="st-sugg-go" aria-hidden="true">→</span>
+                    </button></li>)}</ul>
+                  : <p className="st-note">{parsed && !parsed.errors.length ? <>No other chart takes these rows as they are. They work in the {meta.name}, shown here.</>
+                    : <>No chart takes these rows as they are. Fix them above for the {meta.name}, or <button type="button" className="st-link" onClick={loadSample}>load its sample</button> to see the columns it takes.</>}</p>}
+                </>}
+              </section>}
             </Group>}
 
             {shown === "export" && <section className="st-group st-get" aria-labelledby="get-h">

@@ -239,6 +239,21 @@ function parse(text: string, meta: Meta, example: unknown): Parsed {
   return { data: all.length ? null : a.data, rows, format, errors: all, warnings, issues: uniq };
 }
 
+/** The rows in the text as plain objects, whatever the chart (for chart suggestions): CSV, TSV, semicolon CSV, a Markdown
+ * table or a JSON list of objects. null when there are no rows, a column has no name or a name is there twice. */
+export function readAnyRows(text: string): Record<string, unknown>[] | null {
+  const src = clean(text); if (!src) return null;
+  try {
+    const format = detect(src);
+    if (format === "json") { const d = JSON.parse(src), a = Array.isArray(d) ? d : isObj(d) && Array.isArray(d.rows) ? d.rows : null;
+      const rows = a ? (a as unknown[]).filter((r) => !emptyObj(r)) : []; return rows.length && rows.every(isObj) ? (rows as Record<string, unknown>[]) : null; }
+    const t = readTable(src, format, { id: "", fields: [] });
+    if (!t.columns.length || t.columns.some((c) => !c) || new Set(t.columns).size !== t.columns.length) return null;
+    const rows = t.rows.filter((r) => !emptyRow(r)).map((r) => Object.fromEntries(t.columns.map((c, i) => [c, (r[i] ?? "").trim()])));
+    return rows.length ? rows : null;
+  } catch { return null; }
+}
+
 /** Text from a file's bytes: UTF-8, or UTF-16 when it starts with that byte-order mark. null when it isn't text. */
 export function decodeText(buf: ArrayBuffer): string | null {
   const b = new Uint8Array(buf);
