@@ -10,7 +10,8 @@ import { checkData } from "../../cli/validate.mjs";
 export type Format = "csv" | "tsv" | "ssv" | "markdown" | "json"; // ssv: semicolon-separated
 export type Fix = { label: string; kind: "rename"; from: string; to: string } | { label: string; kind: "drop-empty" };
 export type Issue = { text: string; fix?: Fix };
-export type Parsed = { data: unknown; rows: number; format: Format; errors: string[]; warnings: string[]; issues: Issue[] };
+// columns: for flat rows, each chart field your rows fill -> your own column name (for the Studio's labels, src/lib/ownlabels.ts)
+export type Parsed = { data: unknown; rows: number; format: Format; errors: string[]; warnings: string[]; issues: Issue[]; columns?: Record<string, string> };
 type Meta = Pick<ChartMeta, "id" | "fields">;
 type Table = { columns: string[]; rows: string[][] };
 
@@ -236,7 +237,9 @@ function parse(text: string, meta: Meta, example: unknown): Parsed {
   const rows = Array.isArray(a.data) ? a.data.length : 1;
   if (rows > 500) warnings.push(`${rows} rows: the chart may get crowded.`);
   const all = errors.length ? errors : uniq.map((x) => x.text);
-  return { data: all.length ? null : a.data, rows, format, errors: all, warnings, issues: uniq };
+  const named: Record<string, string> = {}; // the chart's key -> your column, for every top-level key of your rows
+  if (flat) for (const k of have) named[k] = a.keys?.[k] ?? k;
+  return { data: all.length ? null : a.data, rows, format, errors: all, warnings, issues: uniq, ...(flat ? { columns: named } : {}) };
 }
 
 /** The rows in the text as plain objects, whatever the chart (for chart suggestions): CSV, TSV, semicolon CSV, a Markdown

@@ -11,6 +11,7 @@ import { FEEL, FEELS, setFeel, type FeelName } from "../lib/look";
 import { autoSpeed, effectiveSpeed, estimate, sizeWarning, videoSeconds } from "../../cli/estimate.mjs";
 import { applyFix, decodeText, extractTable, parseRows, toCsv, type Fix, type Parsed } from "../lib/rows";
 import { suggestionsFor, type Suggestion } from "../lib/suggest";
+import { ownLabels } from "../lib/ownlabels";
 import { PRESETS, getLook as getSiteLook, setLook as setSiteLook } from "../lib/themeswitch";
 import { PAPERS } from "../lib/themegen";
 import * as soundLib from "../lib/sound";
@@ -100,6 +101,8 @@ export function Studio() {
   const [turned, setTurned] = useState(() => { try { return sessionStorage.getItem("cr.studio.turned") === "1"; } catch { return false; } });
   useEffect(() => { try { sessionStorage.setItem("cr.studio.screen", device); sessionStorage.setItem("cr.studio.turned", turned ? "1" : "0"); } catch {} }, [device, turned]);
   const [paste, setPaste] = useState(""), [fileNote, setFileNote] = useState<{ text: string; bad?: boolean } | null>(null), [over, setOver] = useState(false), fileRef = useRef<HTMLInputElement>(null), pasteRef = useRef<HTMLTextAreaElement>(null), [ownRows, setOwnRows] = useState(0), [parsed, setParsed] = useState<Parsed | null>(null), [mine, setMine] = useState<unknown>(null), [credit, setCredit] = useState("");
+  // your rows' column names (the chart's key -> yours), for the title, units and axis words drawn with them (src/lib/ownlabels.ts)
+  const [cols, setCols] = useState<Record<string, string> | null>(null);
   // charts that fit your rows (src/lib/suggest.ts): worked out in this browser after each "Use these rows", newest wins
   const [sugg, setSugg] = useState<{ about: string; list: Suggestion[] } | "busy" | null>(null), suggRun = useRef(0);
   // another chart (the picker or a suggestion) keeps your rows: they're checked again for it once it's open
@@ -166,12 +169,15 @@ export function Studio() {
   const copy = (text: string, what: string) => { navigator.clipboard?.writeText(text).then(() => flash(`${what} copied`), () => flash("Couldn't copy: select the text instead")); };
   const download = (name: string, text: string, type: string) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); flash(`${name} downloaded`); };
   const lookJson = JSON.stringify(lookDiff(look), null, 2);
-  const cmd = `npx chartreuse render ${meta.id} --look look.json${mine ? " --data rows.csv" : ""}${mine && credit.trim() ? ` --source "${credit.trim().replace(/"/g, "'")}"` : ""} --format ${format} --size ${W}x${H}`;
+  const ownTitle = mine && cols ? ownLabels(meta, mine, cols).title : "";
+  const cmd = `npx chartreuse render ${meta.id} --look look.json${mine ? " --data rows.csv" : ""}${mine && ownTitle ? ` --title "${ownTitle.replace(/"/g, "'")}"` : ""}${mine && credit.trim() ? ` --source "${credit.trim().replace(/"/g, "'")}"` : ""} --format ${format} --size ${W}x${H}`;
   const rowsCsv = Array.isArray(mine) ? toCsv(mine as Record<string, unknown>[]) : mine ? JSON.stringify(mine) : "";
   const prompt = `Render the Chartreuse chart "${meta.id}" (${meta.name}) as a ${W}×${H} ${format.toUpperCase()} with this look. In the project that has Chartreuse (\`npx chartreuse add ${meta.id}\` adds the chart and its core, including chartreuse/lib/look.ts), save the look JSON below as look.json${mine ? `, save the rows below as rows.${Array.isArray(mine) ? "csv" : "json"} (and use that name after --data)` : ""}, then run \`${cmd}\` and report the file it wrote. Flags given on the command line override the look; the look's format is documented in docs/look-format.md, and \`chartreuse render --help\` lists the flags. look.json:\n${JSON.stringify(lookDiff(look))}${mine ? `\nrows:\n${rowsCsv}` : ""}`;
   const own = !!mine;
-  // your rows never get the example's words or tuned settings (meta.hints), as with render --data
-  const ownMeta = useMemo(() => ({ ...meta, hints: {} }), [meta]);
+  // your rows never get the example's words or tuned settings (meta.hints), as with render --data: the title, units and axis
+  // words come from your columns instead (src/lib/ownlabels.ts), and the example's underline and callouts go
+  const labels = useMemo(() => (mine ? ownLabels(meta, mine, cols) : null), [meta, mine, cols]);
+  const ownMeta = useMemo(() => ({ ...meta, ...labels }), [meta, labels]);
   const seconds = videoSeconds({ steps, speed }), base = look.motion.speed ?? autoSpeed({ steps });
   const sizeWarn = format === "png" ? null : sizeWarning(estimate({ format, W, H, seconds }), format);
 
@@ -180,7 +186,7 @@ export function Studio() {
   const usePaste = async (text = paste, note: { text: string; bad?: boolean } | null = null, drop = false) => { setFileNote(note);
     let p: Parsed; try { const m = await loadChart(meta.id); p = parseRows(text, meta, m?.data); }
     catch (e) { const t = `Couldn't read these rows: ${(e as Error)?.message ?? e}`; p = { data: null, rows: 0, format: "csv", errors: [t], warnings: [], issues: [{ text: t }] }; }
-    setParsed(p); if (!p.errors.length) { setMine(p.data); setOwnRows(p.rows); setNonce((n) => n + 1); } else if (drop) { setMine(null); setNonce((n) => n + 1); }
+    setParsed(p); if (!p.errors.length) { setMine(p.data); setCols(p.columns ?? null); setOwnRows(p.rows); setNonce((n) => n + 1); } else if (drop) { setMine(null); setCols(null); setNonce((n) => n + 1); }
     const run = ++suggRun.current; setSugg("busy");
     suggestionsFor(text, CHARTS, async (cid) => (await loadChart(cid))?.data, meta.id).then((r) => { if (run === suggRun.current) setSugg(r); }, () => { if (run === suggRun.current) setSugg(null); }); };
   recheck.current = () => { if (paste.trim() && (mine || parsed)) usePaste(paste, null, true); };
@@ -204,7 +210,7 @@ export function Studio() {
     const m = await loadChart(meta.id); const d = m?.data;
     const flat = Array.isArray(d) && d.every((r) => r && typeof r === "object" && !Array.isArray(r) && Object.values(r).every((v) => v === null || typeof v !== "object"));
     setPaste(flat ? toCsv(d as Record<string, unknown>[]) : JSON.stringify(d, null, 2) + "\n"); setParsed(null); setFileNote({ text: "The example's rows, in the format the chart takes. Edit them or use them as they are." }); };
-  const clearData = () => { suggRun.current++; setSugg(null); setMine(null); setParsed(null); setPaste(""); setFileNote(null); if (!look.frame.citation) edit((l) => { l.frame.citation = true; }); setNonce((n) => n + 1); };
+  const clearData = () => { suggRun.current++; setSugg(null); setMine(null); setCols(null); setParsed(null); setPaste(""); setFileNote(null); if (!look.frame.citation) edit((l) => { l.frame.citation = true; }); setNonce((n) => n + 1); };
   // a reset puts the group back exactly: the defaults, then a fresh mount of the chart (nothing carried over from the old drawing)
   const reset = (group: "look" | "text" | "frame" | "motion" | "sound" | "feel" | "physics") => { edit((l) => { const d = defaultLook();
     if (group === "feel") l.feel = d.feel;
@@ -249,7 +255,7 @@ export function Studio() {
           <section className="st-preview" aria-label="Preview">
             {device === "video"
               ? <Stage meta={mine ? ownMeta : meta} look={look} data={mine} source={own ? (look.frame.citation ? (credit.trim() || "your data") : false) : meta.source} nonce={nonce} play={format !== "png"} onPhysics={setOwn} onSteps={setSteps} />
-              : <Device kind={device} turned={turned} id={meta.id} state={{ theme: look.theme, tone: look.tone, paper: look.paper, pattern: look.pattern, mode: look.mode, data: mine ?? undefined, source: own ? (look.frame.citation ? (credit.trim() || "your data") : false) : undefined, addons: look.addons, nonce }} />}
+              : <Device kind={device} turned={turned} id={meta.id} state={{ theme: look.theme, tone: look.tone, paper: look.paper, pattern: look.pattern, mode: look.mode, data: mine ?? undefined, labels: labels ?? undefined, source: own ? (look.frame.citation ? (credit.trim() || "your data") : false) : undefined, addons: look.addons, nonce }} />}
           </section>
           <div className="st-bar">
             <span className="st-px"><b>{W} × {H}</b></span>
@@ -355,7 +361,7 @@ export function Studio() {
               <Toggle label="Show the chart's annotations" on={look.annotations} set={(v) => edit((l) => { l.annotations = v; })} />
               <p className="st-note">Underlines, highlights, badges, arrows and notes the chart draws itself.</p>
             </Group>}
-            {shown === "annotations" && <AddonsGroup meta={meta} look={look} edit={edit} />}
+            {shown === "annotations" && <AddonsGroup meta={mine ? ownMeta : meta} look={look} edit={edit} />}
 
             {shown === "data" && <Group title="Data" onReset={clearData} resetLabel="Use the example">
               <p className="st-note">Paste CSV, TSV, JSON or a Markdown table with the fields <code>{meta.fields.map((f) => f.name).join(", ")}</code>, or drop a file on the box. It stays in this browser.</p>
