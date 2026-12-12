@@ -112,7 +112,7 @@ To visualize a multi-agent system, an orchestrator and its subagents, or an agen
 
 ## Values over time (`time`)
 - [Activity lanes](/charts/activity-lanes.md): Use activity lanes to show how parallel some work really was: one lane per worker (an agent, a thread, a machine, a person) over time, with what it was doing on its lane, and a curve on top of how many were busy at once. Takes a span list { spans: [{ agent, kind, start, end, name?, status? }] }, the shape a trace waterfall reads, with an optional agents tree for the lane order. Adapts to mobile; formats 16:9, 9:16.
-- [Annotated line](/charts/annotated-line.md): Use an annotated line to tell a story along a trend: a few callouts mark the moments that explain its shape. Not recommended for mobile; formats 16:9.
+- [Annotated line](/charts/annotated-line.md): Use an annotated line to tell a story along a trend: a few callouts mark the moments that explain its shape. Adapts to mobile; formats 16:9.
 - [Annotated steps](/charts/annotated-steps.md): Use annotated steps when the captions lead: each caption slides a highlight to the stretch of data it talks about. Adapts to mobile; formats 16:9.
 - [Area](/charts/area.md): Use an area chart to show how one total grows or shrinks over time, when the amount under the line matters. Adapts to mobile; formats 16:9, 9:16.
 - [Bar race](/charts/bar-race.md): Use a bar race to show a ranking re-forming year by year, when the drama of overtaking is the point. Adapts to mobile; formats 9:16.

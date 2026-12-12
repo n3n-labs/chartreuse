@@ -11880,8 +11880,8 @@
         "temperature",
         "warming"
       ],
-      "mobile": "desktop",
-      "mobileNote": "9 labels overlap on a phone",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
