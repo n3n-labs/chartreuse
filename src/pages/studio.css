@@ -183,3 +183,16 @@
 .st-presets-grid .cr-preset { min-width: 0; }
 .st-presets-grid .cr-sw.big { display: flex; gap: 3px; padding: 5px; } .st-presets-grid .cr-sw.big i { flex: 1 1 0; min-width: 0; width: auto; height: 22px; border-radius: 4px; }
 .st-presets-grid .cr-preset b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* your rows: upload, drop, sample, issues with a fix */
+.st textarea.is-over { border-color: var(--brand); outline: 2px dashed var(--brand); outline-offset: 2px; background: var(--hl); }
+.st-tabpanel, .st-group { grid-template-columns: minmax(0, 1fr); }
+.st-err, .st-note, .st-ok { overflow-wrap: anywhere; min-width: 0; }
+.st-actions { align-items: center; }
+.st .st-tap { min-height: 36px; }
+.st-link { font: inherit; color: var(--brand-text); background: none; border: 0; padding: 0 2px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; display: inline-flex; align-items: center; min-height: 36px; vertical-align: middle; }
+.st-actions .st-link { font-size: 13px; }
+.st-err .st-link { color: var(--fg); font-weight: 600; text-align: left; }
+.st-err li + li { margin-top: 2px; } .st-err .st-more { list-style: none; margin-left: -18px; color: var(--fg-2); }
+.st-small { font-size: 12px; }
+@media (pointer: coarse) { .st .st-tap { min-height: 40px; } }

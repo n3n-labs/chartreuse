@@ -9,7 +9,7 @@ import { PHYSICS, type PhysicsKey, type PhysicsValues } from "../lib/look";
 import { SOUND_LEVELS, MOTION_SOUNDS, lookSoundSet, type MotionSoundPick } from "../lib/look";
 import { FEEL, FEELS, setFeel, type FeelName } from "../lib/look";
 import { autoSpeed, effectiveSpeed, estimate, sizeWarning, videoSeconds } from "../../cli/estimate.mjs";
-import { parseRows, toCsv, type Parsed } from "../lib/rows";
+import { applyFix, decodeText, extractTable, parseRows, toCsv, type Fix, type Parsed } from "../lib/rows";
 import { PRESETS, getLook as getSiteLook, setLook as setSiteLook } from "../lib/themeswitch";
 import { PAPERS } from "../lib/themegen";
 import * as soundLib from "../lib/sound";
@@ -25,6 +25,10 @@ import type { EmbedState } from "./Embed";
 const { sound } = soundLib;
 const KEY = "cr.studio.look", TAB_KEY = "cr.studio.tab";
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
+// your rows from a file: read in the browser, at most 2 MB
+const FILE_MAX = 2 * 1024 * 1024, FILE_EXT = /\.(csv|tsv|json|md|markdown|txt)$/i;
+const FILE_ACCEPT = ".csv,.tsv,.json,.md,.markdown,.txt,text/csv,text/tab-separated-values,application/json,text/markdown,text/plain";
+const isFileDrag = (e: React.DragEvent) => e.dataTransfer.types.includes("Files");
 const RM = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Presets: a size and type that read well there. They keep the theme, tone, paper, pattern and mode.
@@ -94,7 +98,7 @@ export function Studio() {
   const [device, setDevice] = useState<Screen>(() => { try { const v = sessionStorage.getItem("cr.studio.screen"); return v === "iphone" || v === "mac" ? v : "video"; } catch { return "video"; } });
   const [turned, setTurned] = useState(() => { try { return sessionStorage.getItem("cr.studio.turned") === "1"; } catch { return false; } });
   useEffect(() => { try { sessionStorage.setItem("cr.studio.screen", device); sessionStorage.setItem("cr.studio.turned", turned ? "1" : "0"); } catch {} }, [device, turned]);
-  const [paste, setPaste] = useState(""), [parsed, setParsed] = useState<Parsed | null>(null), [mine, setMine] = useState<unknown>(null), [credit, setCredit] = useState("");
+  const [paste, setPaste] = useState(""), [fileNote, setFileNote] = useState<{ text: string; bad?: boolean } | null>(null), [over, setOver] = useState(false), fileRef = useRef<HTMLInputElement>(null), pasteRef = useRef<HTMLTextAreaElement>(null), [ownRows, setOwnRows] = useState(0), [parsed, setParsed] = useState<Parsed | null>(null), [mine, setMine] = useState<unknown>(null), [credit, setCredit] = useState("");
   const [format, setFormat] = useState<"mp4" | "gif" | "png">(() => (q.get("format") === "png" ? "png" : q.get("format") === "gif" ? "gif" : "mp4")); // ?format=png: the preview shows the resting chart
   const [said, setSaid] = useState("");
   const [own_, setOwn] = useState<PhysicsValues | null>(null); // the chart's own physics values, shown as "auto"
@@ -134,6 +138,9 @@ export function Studio() {
   useEffect(() => { const on = (e: KeyboardEvent) => { if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "z") return;
       const t = e.target as HTMLElement; if (t.closest("textarea, input[type=text], input[type=number]")) return; e.preventDefault(); e.shiftKey ? redo() : undo(); };
     addEventListener("keydown", on); return () => removeEventListener("keydown", on); }, []);
+  // a file dropped beside the rows box must not open in the tab (and leave the Studio) while the Data page is shown
+  useEffect(() => { if (tab !== "data") return; const stop = (e: DragEvent) => { if (e.dataTransfer?.types.includes("Files")) e.preventDefault(); };
+    addEventListener("dragover", stop); addEventListener("drop", stop); return () => { removeEventListener("dragover", stop); removeEventListener("drop", stop); }; }, [tab]);
   // sticky parts sit under the site's bar, whatever its height (it wraps on phones)
   const mainRef = useRef<HTMLElement>(null);
   useLayoutEffect(() => { const bar = document.querySelector<HTMLElement>(".cr-top"), m = mainRef.current; if (!m) return;
@@ -158,8 +165,31 @@ export function Studio() {
   const seconds = videoSeconds({ steps, speed }), base = look.motion.speed ?? autoSpeed({ steps });
   const sizeWarn = format === "png" ? null : sizeWarning(estimate({ format, W, H, seconds }), format);
 
-  const usePaste = async () => { const m = await loadChart(meta.id); const p = parseRows(paste, meta, m?.data); setParsed(p); if (!p.errors.length) { setMine(p.data); setNonce((n) => n + 1); } };
-  const clearData = () => { setMine(null); setParsed(null); setPaste(""); if (!look.frame.citation) edit((l) => { l.frame.citation = true; }); setNonce((n) => n + 1); };
+  // check the rows in the box (or `text`) and draw them; a check that throws still says what went wrong
+  const usePaste = async (text = paste, note: { text: string; bad?: boolean } | null = null) => { setFileNote(note);
+    let p: Parsed; try { const m = await loadChart(meta.id); p = parseRows(text, meta, m?.data); }
+    catch (e) { const t = `Couldn't read these rows: ${(e as Error)?.message ?? e}`; p = { data: null, rows: 0, format: "csv", errors: [t], warnings: [], issues: [{ text: t }] }; }
+    setParsed(p); if (!p.errors.length) { setMine(p.data); setOwnRows(p.rows); setNonce((n) => n + 1); } };
+  // a file is read here, in the browser (nothing is uploaded): its text goes in the box, then the same check as a paste
+  const readFile = (f: File | undefined) => { if (!f) return; const bad = (text: string) => setFileNote({ text, bad: true });
+    if (!FILE_EXT.test(f.name)) return bad(`"${f.name}" isn't a data file. Use .csv, .tsv, .json, .md or .txt.`);
+    if (f.size > FILE_MAX) return bad(`"${f.name}" is ${(f.size / 1048576).toFixed(1)} MB; the limit is 2 MB.`);
+    const r = new FileReader();
+    r.onerror = () => bad(`Couldn't read "${f.name}".`);
+    r.onload = () => { let text = decodeText(r.result as ArrayBuffer), note = `Read ${f.name}.`;
+      if (text == null) return bad(`"${f.name}" isn't plain text. Save it as UTF-8 text (CSV, for example) and try again.`);
+      if (/\.(md|markdown|txt)$/i.test(f.name)) { const t = extractTable(text, meta);
+        if (t) { text = t.text + "\n"; note = `Read ${f.name}${t.count > 1 ? `: table ${t.index + 1} of ${t.count}, the one whose columns match best` : ""}.`; }
+        else if (/\.(md|markdown)$/i.test(f.name)) return bad(`No table in "${f.name}". A Markdown table has a header line, then a line like | --- | --- |.`); }
+      setPaste(text); usePaste(text, { text: note }); };
+    r.readAsArrayBuffer(f); };
+  const issues: { text: string; fix?: Fix }[] = parsed ? (parsed.issues.length ? parsed.issues : parsed.errors.map((text) => ({ text }))) : [];
+  const fixIt = (fix: Fix) => { const t = applyFix(paste, fix, meta); setPaste(t); usePaste(t); requestAnimationFrame(() => pasteRef.current?.focus()); };
+  const loadSample = async () => { if (paste.trim() && !confirm("Replace the rows in the box with the example's?")) return;
+    const m = await loadChart(meta.id); const d = m?.data;
+    const flat = Array.isArray(d) && d.every((r) => r && typeof r === "object" && !Array.isArray(r) && Object.values(r).every((v) => v === null || typeof v !== "object"));
+    setPaste(flat ? toCsv(d as Record<string, unknown>[]) : JSON.stringify(d, null, 2) + "\n"); setParsed(null); setFileNote({ text: "The example's rows, in the format the chart takes. Edit them or use them as they are." }); };
+  const clearData = () => { setMine(null); setParsed(null); setPaste(""); setFileNote(null); if (!look.frame.citation) edit((l) => { l.frame.citation = true; }); setNonce((n) => n + 1); };
   // a reset puts the group back exactly: the defaults, then a fresh mount of the chart (nothing carried over from the old drawing)
   const reset = (group: "look" | "text" | "frame" | "motion" | "sound" | "feel" | "physics") => { edit((l) => { const d = defaultLook();
     if (group === "feel") l.feel = d.feel;
@@ -313,15 +343,27 @@ export function Studio() {
             {shown === "annotations" && <AddonsGroup meta={meta} look={look} edit={edit} />}
 
             {shown === "data" && <Group title="Data" onReset={clearData} resetLabel="Use the example">
-              <p className="st-note">Paste CSV with a header line, or JSON, with the fields <code>{meta.fields.map((f) => f.name).join(", ")}</code>. It stays in this browser.</p>
+              <p className="st-note">Paste CSV, TSV, JSON or a Markdown table with the fields <code>{meta.fields.map((f) => f.name).join(", ")}</code>, or drop a file on the box. It stays in this browser.</p>
               <label className="st-l" htmlFor="paste">Your rows</label>
-              <textarea id="paste" rows={5} spellCheck={false} value={paste} onChange={(e) => setPaste(e.target.value)} aria-describedby="paste-msg" placeholder={`${meta.fields.map((f) => f.name).join(",")}\n…`} />
-              <div className="st-row st-inline">
-                <button type="button" className="cr-chip" onClick={usePaste} disabled={!paste.trim()}>Use these rows</button>
-                {own && <button type="button" className="cr-chip" onClick={() => download(Array.isArray(mine) ? "rows.csv" : "rows.json", rowsCsv, "text/plain")}>Download {Array.isArray(mine) ? "rows.csv" : "rows.json"}</button>}
+              <textarea ref={pasteRef} id="paste" rows={5} spellCheck={false} value={paste} onChange={(e) => { setPaste(e.target.value); if (fileNote) setFileNote(null); }} aria-describedby="paste-msg paste-files" placeholder={`${meta.fields.map((f) => f.name).join(",")}\n…`}
+                className={over ? "is-over" : undefined} onDragEnter={(e) => { if (!isFileDrag(e)) return; e.preventDefault(); setOver(true); }}
+                onDragOver={(e) => { if (!isFileDrag(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; if (!over) setOver(true); }}
+                onDragLeave={() => setOver(false)} onDrop={(e) => { setOver(false); if (!isFileDrag(e)) return; e.preventDefault(); readFile(e.dataTransfer.files[0]); }} />
+              <div className="st-actions">
+                <button type="button" className="cr-chip st-tap" onClick={() => usePaste()} disabled={!paste.trim()}>Use these rows</button>
+                <button type="button" className="cr-chip st-tap" onClick={() => fileRef.current?.click()} aria-describedby="paste-files">Upload a file</button>
+                <button type="button" className="st-link" onClick={loadSample}>Load a sample</button>
+                <input ref={fileRef} id="st-file" type="file" className="st-vh" tabIndex={-1} aria-hidden="true" accept={FILE_ACCEPT} onChange={(e) => { readFile(e.target.files?.[0]); e.target.value = ""; }} />
+                {own && <button type="button" className="cr-chip st-tap" onClick={() => download(Array.isArray(mine) ? "rows.csv" : "rows.json", rowsCsv, "text/plain")}>Download {Array.isArray(mine) ? "rows.csv" : "rows.json"}</button>}
               </div>
+              <p className="st-note st-small" id="paste-files">Files: .csv, .tsv, .json, .md or .txt, up to 2 MB. Read here, never uploaded.</p>
               <div id="paste-msg" aria-live="polite">
-                {parsed?.errors.length ? <ul className="st-err">{parsed.errors.map((e) => <li key={e}>{e}</li>)}</ul> : own ? <p className="st-ok">Showing your {parsed?.rows} rows.</p> : null}
+                {fileNote && (fileNote.bad ? <ul className="st-err"><li>{fileNote.text}</li></ul> : <p className="st-note">{fileNote.text}</p>)}
+                {parsed?.errors.length ? <ul className="st-err">
+                  {issues.slice(0, 5).map((x) => <li key={x.text}>{x.text}
+                    {x.fix && <> <button type="button" className="st-link" onClick={() => fixIt(x.fix!)}>{x.fix.label}</button></>}</li>)}
+                  {issues.length > 5 && <li className="st-more">And {issues.length - 5} more.</li>}
+                </ul> : own ? <p className="st-ok">Showing your {ownRows} {ownRows === 1 ? "row" : "rows"}.</p> : null}
                 {parsed?.warnings.map((w) => <p key={w} className="st-note">{w}</p>)}
               </div>
               {own && <label className="st-row"><span className="st-l">Credit line</span><input type="text" value={credit} onChange={(e) => setCredit(e.target.value)} placeholder="Source: your data" /></label>}
