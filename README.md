@@ -1,10 +1,10 @@
 # Chartreuse
 
-The agents-first chart library, for AI agents and the people they work for: <!-- chart-count -->214<!-- /chart-count --> chart types with motion and sound, picked by the data you have, installed as source. Free and open source (MIT).
+The agents-first chart library, for AI agents and the people they work for: <!-- chart-count -->215<!-- /chart-count --> chart types with motion and sound, picked by the data you have, installed as source. Free and open source (MIT).
 
 ![Chartreuse charts in motion](media/hero.gif)
 
-Every chart is live on [chartreuse.dev](https://chartreuse.dev) with real public data and its source. All <!-- chart-count -->214<!-- /chart-count --> are free and open source (MIT): no paid tier, no account.
+Every chart is live on [chartreuse.dev](https://chartreuse.dev) with real public data and its source. All <!-- chart-count -->215<!-- /chart-count --> are free and open source (MIT): no paid tier, no account.
 
 ## Install
 

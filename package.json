@@ -2,7 +2,7 @@
   "name": "chartreuse",
   "version": "0.1.1",
   "type": "module",
-  "description": "Chart library for AI agents: 214 chart types with motion and sound, by data type, installed as source with a CLI, an MCP server and an agent skill. Export to MP4. MIT.",
+  "description": "Chart library for AI agents: 215 chart types with motion and sound, by data type, installed as source with a CLI, an MCP server and an agent skill. Export to MP4. MIT.",
   "keywords": [
     "charts",
     "chart",

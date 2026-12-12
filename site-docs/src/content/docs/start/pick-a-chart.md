@@ -24,7 +24,7 @@ Every chart has a **use it when** and an **avoid it when** list, its expected fi
 npx chartreuse list --type time
 ```
 
-Then read each one's page at `chartreuse.dev/charts/<id>`, or its Markdown at `/charts/<id>.md`. The [chart catalogue](/docs/reference/charts/) lists all 214 by type.
+Then read each one's page at `chartreuse.dev/charts/<id>`, or its Markdown at `/charts/<id>.md`. The [chart catalogue](/docs/reference/charts/) lists all 215 by type.
 
 ## Rules of thumb
 

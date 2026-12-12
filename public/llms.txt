@@ -1,11 +1,11 @@
 # Chartreuse
 
-> A chart library with motion and sound, built for people and agents: 214 chart types grouped by data type, each live with real public data and its source.
+> A chart library with motion and sound, built for people and agents: 215 chart types grouped by data type, each live with real public data and its source.
 
 How to choose a chart: decide what data you have first (values per item (`compare`), shares of a total (`parts`), values over time (`time`), several measures per item (`relationships`), many values of one measure (`spread`), movement between stages (`flow`), groups within groups (`hierarchy`), values by place (`maps`), one very big or small number (`scale`), words and text (`text`)), then read the "use it when / avoid it when" of each chart in that type. Every chart has a Markdown page, a manifest (JSON) and example data.
 
 ## Use the code
-All 214 charts are free and open source (MIT). Charts install as source into the project, with no runtime package:
+All 215 charts are free and open source (MIT). Charts install as source into the project, with no runtime package:
 - CLI: `npx chartreuse add <id>`
 - Registry (shadcn format): [/r/index.json](/r/index.json) lists every item; each at `/r/<id>.json`
 - MCP server: `npx -y chartreuse mcp` (stdio), tools list_families, suggest_charts, profile_data, get_chart, get_code, data_spec, get_example_data; listed as `io.github.n3n-labs/chartreuse`
@@ -166,6 +166,7 @@ To visualize a multi-agent system, an orchestrator and its subagents, or an agen
 - [Orbit system](/charts/orbit-system.md): Use an orbit system to show items with two measures at once: distance from the centre is one value, the size of each planet is another, and speed can carry a third. Adapts to mobile; formats 16:9.
 - [Parallel coordinates](/charts/parallel-coordinates.md): Use parallel coordinates to compare many measures per item at once: each item is a line crossing one vertical axis per measure, and you can brush axes to filter. Not recommended for mobile; formats none.
 - [Quadrant](/charts/quadrant.md): Use a quadrant chart to sort items into four named groups by two measures, each split at a meaningful line. Adapts to mobile; formats 16:9.
+- [Icon quadrant](/charts/quadrant-icons.md): Use an icon quadrant to sort a few named things into four groups by two measures, with a small icon and the name beside each point. Adapts to mobile; formats 16:9.
 - [Radar](/charts/radar.md): Use a radar chart to compare the shape of a few items' profiles across 5 to 8 measures on the same scale. Adapts to mobile; formats 16:9.
 - [Scatter](/charts/scatter.md): Use a scatter to show how two measures relate across many items, and to spot the ones that break the pattern. Adapts to mobile; formats 16:9.
 - [Scatter matrix](/charts/scatter-matrix.md): Use a scatter matrix to see the shape of every pairwise relationship in a handful of measures at once, and follow one item through all of them. Adapts to mobile; formats 16:9.

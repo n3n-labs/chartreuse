@@ -1,0 +1,13 @@
+[
+  { "food": "Electric kettle", "icon": "zap", "land": 1.2, "emissions": 0.8 },
+  { "food": "Gas boiler", "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 3q4 5 4 9a4 4 0 0 1-8 0q0-4 4-9z\"/><script>alert(1)</script><rect x=\"6\" y=\"18\" width=\"12\" height=\"3\" onclick=\"x()\"/></svg>", "land": 0.6, "emissions": 14.2 },
+  { "food": "Heat pump", "icon": "M4 12h16M12 4v16", "land": 2.9, "emissions": 1.1 },
+  { "food": "Washing machine with a very long model name", "icon": "circle-dashed", "land": 3.4, "emissions": 3.9 },
+  { "food": "Tumble dryer", "land": 2.1, "emissions": 6.8 },
+  { "food": "Fridge freezer", "icon": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"/>", "land": 7.5, "emissions": 2.4 },
+  { "food": "Wood stove", "icon": "<polygon points=\"4,20 12,4 20,20\"/>", "land": 48, "emissions": 9.5 },
+  { "food": "Dishwasher", "icon": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><ellipse cx=\"12\" cy=\"13\" rx=\"4\" ry=\"3\"/>", "land": 5.2, "emissions": 1.7 },
+  { "food": "Oven", "icon": "<a href=\"https://example.com\"><path d=\"M3 3h18v18H3z\"/></a>", "land": 9.8, "emissions": 11.6 },
+  { "food": "Space heater", "icon": "<path d=\"javascript:alert(1)\"/>", "land": 0.9, "emissions": 4.4 },
+  { "food": "Solar water heater", "icon": "<polyline points=\"3,12 8,6 13,12 18,6 21,9\"/>", "land": 22, "emissions": 0.3 }
+]

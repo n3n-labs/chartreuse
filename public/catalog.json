@@ -1,7 +1,7 @@
 {
   "name": "Chartreuse",
   "version": "0.1.0",
-  "count": 214,
+  "count": 215,
   "families": {
     "compare": "Values per item",
     "parts": "Shares of a total",
@@ -8549,6 +8549,73 @@
       "page": "/charts/quadrant",
       "markdown": "/charts/quadrant.md",
       "manifest": "/charts/quadrant.json"
+    },
+    {
+      "id": "quadrant-icons",
+      "name": "Icon quadrant",
+      "family": "relationships",
+      "tier": "free",
+      "summary": "Use an icon quadrant to sort a few named things into four groups by two measures, with a small icon and the name beside each point.",
+      "useWhen": [
+        "each item has a recognisable symbol (a food, a fuel, a vehicle, an app)",
+        "two measures and a verdict per item, such as which corner it sits in",
+        "6 to 30 items, so every name fits beside its icon"
+      ],
+      "avoidWhen": [
+        "more than 30 items: icons shrink and names without room show only on tap (use the plain quadrant chart)",
+        "the items have no natural icon, so the pictures add nothing",
+        "items sit on the lines, so the corner is a coin toss"
+      ],
+      "fields": [
+        {
+          "name": "food",
+          "type": "category",
+          "description": "the item, hand-written beside its icon: right of it, else left, nudged or shortened, never hidden up to 30 items"
+        },
+        {
+          "name": "icon",
+          "type": "text",
+          "optional": true,
+          "description": "the icon: a built-in name (beef, ham, drumstick, fish, shrimp, egg, milk, coffee, candy, nut, wheat, bean, apple, banana, carrot, wine, citrus) or your own SVG markup. Own SVG keeps only path, circle, rect, line, polyline, polygon and ellipse shapes (24x24 unless it has a viewBox); anything else draws a dot"
+        },
+        {
+          "name": "land",
+          "type": "number",
+          "description": "land used per kilogram of food, m²",
+          "unit": "m²",
+          "format": "decimal",
+          "sign": "positive"
+        },
+        {
+          "name": "emissions",
+          "type": "number",
+          "description": "greenhouse gases per kilogram of food, kg CO₂-equivalent",
+          "unit": "kg CO₂e",
+          "format": "decimal",
+          "sign": "positive"
+        }
+      ],
+      "needs": "A list of rows, one object per row (the example has 18): `food`, `land`, `emissions` required; `icon` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "tags": [
+        "quadrant",
+        "2x2",
+        "icons",
+        "pictogram",
+        "four groups",
+        "food",
+        "land use",
+        "emissions",
+        "climate"
+      ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "9:16",
+      "page": "/charts/quadrant-icons",
+      "markdown": "/charts/quadrant-icons.md",
+      "manifest": "/charts/quadrant-icons.json"
     },
     {
       "id": "radar",
