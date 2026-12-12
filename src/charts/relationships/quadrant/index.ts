@@ -17,12 +17,15 @@ const render: ChartRender = (ctx) => {
   const fx = num(ctx, "kwh"), fy = num(ctx, "lowCarbon");
   const desc = (f: typeof fx, k: string) => (f.field as { description?: string } | undefined)?.description || k;
   const xs = d.map((r) => r.kwh), xlo = d3.min(xs)!, xhi = d3.max(xs)!, logX = xlo > 0 && xhi / xlo > 30;
-  const x = (logX ? d3.scaleLog().domain([xlo / 1.4, xhi * 1.4]) : d3.scaleLinear().domain(domainFor(ctx, xs, "kwh", { zero: false }))).range([M.l, W - M.r]);
-  const [ylo, yhi] = domainFor(ctx, d.map((r) => r.lowCarbon), "lowCarbon", { whole: true }), pad = (yhi - ylo) * 0.16;
-  const y = d3.scaleLinear().domain([ylo - pad, yhi + pad]).range([H - M.b, M.t]); // headroom above and below the data's range for the corner names
   // split: the median item on x; on y the meta's split (half, for shares) when it suits this data, else the median
+  const [ylo0, yhi0] = domainFor(ctx, d.map((r) => r.lowCarbon), "lowCarbon", { whole: true });
   const ySplit = hint(ctx, "ySplit"), ySplitUnit = hint<string>(ctx, "ySplitUnit");
-  const mx = d3.median(d, (r) => r.kwh)!, my = ySplit != null && (ySplitUnit == null || ySplitUnit === fy.unit) && ySplit > ylo && ySplit < yhi ? ySplit : d3.median(d, (r) => r.lowCarbon)!;
+  const mx = d3.median(d, (r) => r.kwh)!, my = ySplit != null && (ySplitUnit == null || ySplitUnit === fy.unit) && ySplit > ylo0 && ySplit < yhi0 ? ySplit : d3.median(d, (r) => r.lowCarbon)!;
+  // the split sits at the centre of the plot, so the four corners are the same size: each axis reaches as far past the split on both sides as the data does on its wider side
+  const xDom: [number, number] = logX ? (() => { const k = Math.max(mx / xlo, xhi / mx) * 1.4; return [mx / k, mx * k]; })() : (() => { const [a0, a1] = domainFor(ctx, xs, "kwh", { zero: false }), h = Math.max(mx - a0, a1 - mx); return [mx - h, mx + h]; })();
+  const x = (logX ? d3.scaleLog().domain(xDom) : d3.scaleLinear().domain(xDom)).range([M.l, W - M.r]);
+  const yh = Math.max(my - ylo0, yhi0 - my), ylo = my - yh, yhi = my + yh, pad = (yhi - ylo) * 0.16;
+  const y = d3.scaleLinear().domain([ylo - pad, yhi + pad]).range([H - M.b, M.t]); // headroom above and below the data's range for the corner names
   const Q = QIDS.map((id, i) => ({ id, name: hint<string>(ctx, `q${i + 1}Name`) ?? ["High, high", "High, low", "Low, low", "Low, high"][i], hint: hint<string>(ctx, `q${i + 1}Note`) ?? "" }));
   const qOf = (r: Row) => (r.kwh >= mx ? (r.lowCarbon >= my ? 0 : 1) : r.lowCarbon >= my ? 3 : 2);
   const n = Q.map((_q, i) => d.filter((r) => qOf(r) === i).length);
@@ -34,7 +37,7 @@ const render: ChartRender = (ctx) => {
     .style("fill", (_p, i) => ctx.ink(i)).style("opacity", 0.06);
   // ticks
   // x ticks: 1-3-10 steps on a log axis, plain nice steps otherwise
-  const xt = logX ? d3.range(Math.floor(Math.log10(xlo / 1.4)), Math.ceil(Math.log10(xhi * 1.4)) + 1).flatMap((e) => [10 ** e, 3 * 10 ** e]).filter((v) => v >= x.domain()[0] && v <= x.domain()[1]) : x.ticks(6);
+  const xt = logX ? d3.range(Math.floor(Math.log10(xDom[0])), Math.ceil(Math.log10(xDom[1])) + 1).flatMap((e) => [10 ** e, 3 * 10 ** e]).filter((v) => v >= x.domain()[0] && v <= x.domain()[1]) : x.ticks(6);
   g.append("g").selectAll("text").data(xt.length > (narrow ? 4 : 7) ? xt.filter((_v, i) => i % 2 === 0) : xt).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", H - M.b + 18).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => fx.short(v));
   const yt = fy.format === "percent" && ylo === 0 && yhi === 100 ? [0, 25, 50, 75, 100] : d3.scaleLinear().domain([ylo, yhi]).ticks(4);
   g.append("g").selectAll("text").data(yt).join("text").attr("class", "v").attr("x", M.l - 6).attr("y", (v) => y(v) + 3).attr("text-anchor", "end").style("font-size", "10px").style("fill", "var(--muted)").text((v) => fy.short(v));
