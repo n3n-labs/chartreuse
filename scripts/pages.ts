@@ -109,7 +109,7 @@ function familyPage(f: (typeof FAMILIES)[number], all: Meta[]): Page {
 function homePage(all: Meta[]): Page {
   const body = `<main class="static"><section class="hero wrap"><h1>Chart<span>reuse</span></h1>
 <p>${all.length} chart types with motion and sound, from bar charts to fantasy maps, grouped by the data you have. All of them are free and open source (MIT).</p></section>
-<section class="wrap"><h2 class="sec">What data do you have?</h2><div class="families">${FAMILIES.map((f) => `<a class="fam" href="/for/${f.id}/"><b>${esc(f.name)}</b><span>${esc(f.blurb)}</span><em>${all.filter((m) => m.family === f.id).length} charts</em></a>`).join("")}</div>
+<section class="wrap sm-hide"><h2 class="sec">What data do you have?</h2><div class="families">${FAMILIES.map((f) => `<a class="fam" href="/for/${f.id}/"><b>${esc(f.name)}</b><span>${esc(f.blurb)}</span><em>${all.filter((m) => m.family === f.id).length} charts</em></a>`).join("")}</div>
 <div class="side" style="padding-bottom:48px"><h2 class="sec">Install</h2><p>Charts install as source into your project: <code>npx chartreuse add dumbbell</code>. Agents can use the MCP server (<code>npx -y chartreuse mcp</code>) or the Chartreuse skill; see <a href="/llms.txt">llms.txt</a>.</p>
 <p><a href="/charts">See all ${all.length} charts</a> · <a href="/guides/animated-charts-for-video/">Animated charts for video</a> · <a href="/compare/">How it compares</a></p></div></section></main>`;
   return { path: "/", file: "index.html", title: "Chartreuse: animated charts with motion and sound, by data type",

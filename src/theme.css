@@ -105,7 +105,7 @@ a { color: var(--brand-text); }
   .cr-top:not(.open) .cr-fold-nav { display: none; } .cr-top.open .cr-fold-nav { flex-direction: column; padding-bottom: 4px; }
 }
 .cr-chip { font: 500 13px/1 var(--ui-font); color: var(--fg-2); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; cursor: pointer; transition: background .15s, color .15s, border-color .15s, transform .15s; }
-.cr-chip:hover { color: var(--fg); border-color: var(--muted); } .cr-chip:active { transform: scale(.96); }
+@media (hover: hover) { .cr-chip:hover { color: var(--fg); border-color: var(--muted); } } .cr-chip:active { transform: scale(.96); } /* hover only where there is a real hover: on touch it stuck after a tap */
 .cr-chip[aria-pressed="true"] { background: var(--fg); color: var(--paper); border-color: var(--fg); }
 
 /* home */
@@ -114,11 +114,12 @@ a { color: var(--brand-text); }
 .hero h1 span { color: var(--brand); display: inline-block; animation: bob 3.6s ease-in-out infinite; }
 .hero p { margin: 0; max-width: 58ch; color: var(--fg-2); font-size: 18px; }
 @keyframes bob { 50% { transform: translateY(-6px) rotate(-4deg); } }
-.search { position: relative; width: min(760px, 100%); }
+.search { position: relative; width: min(760px, 100%); --cw: 0; }
 .search input { width: 100%; font: 500 20px/1.2 var(--ui-font); color: var(--fg); background: var(--surface); border: 1.5px solid var(--line); border-radius: 22px; padding: 22px 64px 22px 58px; transition: border-color .2s, box-shadow .2s; }
 .search input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 6px color-mix(in oklab, var(--brand) 18%, transparent); }
 .search .glass { position: absolute; left: 20px; top: 50%; translate: 0 -50%; width: 24px; height: 24px; color: var(--muted); }
-.search .count { position: absolute; right: 18px; top: 50%; translate: 0 -50%; font: 600 13px var(--ui-mono); color: var(--brand-text); }
+.search .count { position: absolute; right: 18px; top: 50%; translate: 0 -50%; font: 600 13px var(--ui-mono); color: var(--brand-text); white-space: nowrap; pointer-events: none; }
+.search input { text-overflow: ellipsis; } .search:has(.count) input { padding-right: calc(30px + var(--cw) * 8px); } /* room for the badge: --cw is its length in 13px mono characters (~7.8px each) */
 .blobs { position: absolute; inset: -40px -60px; pointer-events: none; z-index: -1; }
 .examples { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 820px; }
 .results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 18px; padding-block: 18px 40px; }
@@ -126,7 +127,7 @@ a { color: var(--brand-text); }
 @keyframes pop { from { opacity: 0; transform: translateY(18px) scale(.94) rotate(-1deg); } }
 .families { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; padding-block: 8px 64px; }
 .fam { background: var(--surface); border: 1px solid var(--line); border-radius: var(--ui-r); padding: 16px; text-decoration: none; color: var(--fg); display: grid; gap: 6px; transition: transform .2s, border-color .2s; }
-.fam:hover { transform: translateY(-3px) rotate(-.5deg); border-color: var(--brand); }
+@media (hover: hover) { .fam:hover { transform: translateY(-3px) rotate(-.5deg); border-color: var(--brand); } }
 .fam b { font: 700 17px var(--ui-display); } .fam span { font-size: 13px; color: var(--muted); } .fam em { font: 600 12px var(--ui-mono); color: var(--brand-text); font-style: normal; }
 h2.sec { font: 700 26px var(--ui-display); letter-spacing: -.01em; margin: 24px 0 4px; }
 
@@ -137,9 +138,10 @@ h2.sec { font: 700 26px var(--ui-display); letter-spacing: -.01em; margin: 24px 
 .cr-frame { border-radius: var(--r); box-shadow: var(--fx-panel, none); font-family: var(--f-body); }
 .cr-card { min-height: 420px; cursor: pointer; transition: border-color .18s, box-shadow .18s; }
 /* a card is a way in to its chart: its own ink (deepened) on the border, a soft lift; the drawing and the controls keep their own cursor */
-.cr-card:hover, .cr-card:focus-within { border-color: color-mix(in oklab, var(--card-ink, var(--muted)) 72%, var(--fg)); box-shadow: 0 10px 28px -16px color-mix(in oklab, var(--card-ink, var(--fg)) 55%, transparent), 0 0 0 1px color-mix(in oklab, var(--card-ink, var(--muted)) 30%, transparent); }
+@media (hover: hover) { .cr-card:hover, .cr-card:focus-within { border-color: color-mix(in oklab, var(--card-ink, var(--muted)) 72%, var(--fg)); box-shadow: 0 10px 28px -16px color-mix(in oklab, var(--card-ink, var(--fg)) 55%, transparent), 0 0 0 1px color-mix(in oklab, var(--card-ink, var(--muted)) 30%, transparent); } }
+.cr-card:has(:focus-visible) { border-color: color-mix(in oklab, var(--card-ink, var(--muted)) 72%, var(--fg)); box-shadow: 0 0 0 1px color-mix(in oklab, var(--card-ink, var(--muted)) 30%, transparent); } /* keyboard focus shows on touch-first devices too */
 .cr-card .cr-viz, .cr-card .cr-table, .cr-card .cr-ctl, .cr-card .cr-bar, .cr-card .cr-fold { cursor: auto; }
-.cr-card .cr-title { transition: color .15s; } .cr-card:hover .cr-title { color: color-mix(in oklab, var(--card-ink, var(--fg)) 45%, var(--fg)); }
+@media (hover: hover) { .cr-card .cr-title { transition: color .15s; } .cr-card:hover .cr-title { color: color-mix(in oklab, var(--card-ink, var(--fg)) 45%, var(--fg)); } }
 .cr-card .cr-dot { background: var(--card-ink, var(--brand)); }
 /* flowing border: on hover a card's border runs through the theme's inks, starting from its own, moving along the edge */
 @property --cr-flow { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
@@ -148,8 +150,8 @@ h2.sec { font: 700 26px var(--ui-display); letter-spacing: -.01em; margin: 24px 
   background: conic-gradient(from var(--cr-flow), var(--card-ink, var(--c1)), var(--c2), var(--c3), var(--c4), var(--c5), var(--c6), var(--card-ink, var(--c1)));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   opacity: 0; transition: opacity .35s; }
-.cr-card:hover::before, .cr-card:focus-within::before { opacity: 1; animation: cr-flow 6s linear infinite; }
-.cr-card:hover, .cr-card:focus-within { border-color: transparent; }
+@media (hover: hover) { .cr-card:hover::before, .cr-card:focus-within::before { opacity: 1; animation: cr-flow 6s linear infinite; } }
+@media (hover: hover) { .cr-card:hover, .cr-card:focus-within { border-color: transparent; } }
 @keyframes cr-flow { to { --cr-flow: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .cr-card:hover::before, .cr-card:focus-within::before { animation: none; } }
 .cr-bar-end { margin-left: auto; display: inline-flex; gap: 8px; } .cr-bar a.cr-chip { text-decoration: none; display: inline-flex; align-items: center; }
@@ -186,6 +188,8 @@ h2.sec { font: 700 26px var(--ui-display); letter-spacing: -.01em; margin: 24px 
 .cr-detail b { font: 700 16px var(--ui-display); } .cr-detail span { font: 600 15px var(--ui-mono); color: var(--brand-text); } .cr-detail em { font-size: 12px; color: var(--muted); font-style: normal; } .cr-detail .cr-hint { font: 400 12px var(--ui-font); color: var(--muted); }
 .cr-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .cr-bar input[type=range] { flex: 1; min-width: 120px; accent-color: var(--brand); } .cr-step { font: 600 12px var(--ui-mono); color: var(--fg); }
 .cr-bar .cr-chip { padding: 6px 10px; font-size: 12px; }
+/* touch screens: every chart control is at least a 36px target (they were 26px tall: Play, speed, Table, Read aloud, Replay, PNG) */
+@media (pointer: coarse) { .cr-frame .cr-chip, .cr-ctl .cr-chip, .cr-bar .cr-chip { min-height: 36px; min-width: 36px; display: inline-flex; align-items: center; justify-content: center; } .cr-fold summary { padding-block: 8px; } }
 .cr-fold { border-top: 1px dashed var(--line); padding-top: 8px; font-size: 13px; color: var(--fg-2); } .cr-fold summary { cursor: pointer; color: var(--muted); font-weight: 500; }
 .cr-fold p { margin: 6px 0; } .cr-src { font: 400 11px/1.5 var(--ui-mono); color: var(--muted); overflow-wrap: anywhere; }
 .cr-err { color: var(--fail); font-size: 13px; }
@@ -307,6 +311,7 @@ body:has(.hm-bubbles) .cr-top { backdrop-filter: none; background: color-mix(in 
 .hm-grid .cr-card > .cr-viz { flex: 1; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
 @media (max-width: 860px) { .hm-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; } }
 .hm .examples .cr-chip { background: color-mix(in oklab, var(--paper) 88%, transparent); } /* no backdrop blur over the moving bubbles: it re-blurs every frame */
+.hm .examples .cr-chip[aria-pressed="true"] { background: var(--fg); color: var(--paper); border-color: var(--fg); } /* the line above outranked the pressed fill: paper text on paper, an empty pill */
 .hm-row-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .hm-row-h a { font-weight: 600; }
 
 /* Home sections: each block reads as its own section (space and a divider); plain, smooth native scrolling. */

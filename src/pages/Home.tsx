@@ -226,7 +226,7 @@ const GH = <GitHubMark />;
 export const StarLink = ({ label = "Star on GitHub" }: { label?: string }) => !GH_LIVE ? null : <a className="cr-chip hm-gh" href={REPO} rel="noopener" onClick={() => track("github.star_clicked", { where: "home" })}>{GH}{label}</a>;
 function HowTo({ onTry }: { onTry: () => void }) {
   return (
-    <section className="wrap hm-how hm-sec" aria-labelledby="hm-how-h">
+    <section className="wrap hm-how hm-sec sm-hide" aria-labelledby="hm-how-h">
       <h2 className="sec" id="hm-how-h">How to use</h2>
       <p className="hm-lede">From install to a GIF in four steps.</p>
       <ol className="hm-steps">
@@ -252,7 +252,7 @@ const AGENTS = [
 ];
 function Agents() {
   return (
-    <section className="wrap hm-sec hm-agents" aria-labelledby="hm-agents-h">
+    <section className="wrap hm-sec hm-agents sm-hide" aria-labelledby="hm-agents-h">
       <h2 className="sec" id="hm-agents-h">Use it from your agent</h2>
       <p className="hm-lede"><span className="sm-hide">Chartreuse is built for agents first. Your agent asks which chart fits the data, installs that chart's source and renders it, motion and sound included.</span><span className="sm-only">Your agent picks the chart, installs it and renders it.</span></p>
       <More label="Setup for each agent"><div className="hm-agent-grid">{AGENTS.map((a) => <div key={a.name} className="hm-agent-card"><b>{a.name}</b><p>{a.how}</p><div className="hm-code"><pre><code>{a.code}</code></pre><Copy text={a.code} event={["install.copied", { method: a.name, where: "agents" }]} /></div></div>)}</div>
@@ -270,7 +270,7 @@ const WHY = [
 ];
 function WhyNot() {
   return (
-    <section className="wrap hm-sec" aria-labelledby="hm-why-h">
+    <section className="wrap hm-sec sm-hide" aria-labelledby="hm-why-h">
       <h2 className="sec" id="hm-why-h">Why not D3 or ECharts?</h2>
       <More label="Show the short answer"><dl className="hm-why-list">{WHY.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></More>
       <p><a href="/compare/">The full comparison →</a></p>
@@ -287,7 +287,7 @@ const FAQ = [
 ];
 function Faq() {
   return (
-    <section className="wrap hm-sec" aria-labelledby="hm-faq-h">
+    <section className="wrap hm-sec sm-hide" aria-labelledby="hm-faq-h">
       <h2 className="sec" id="hm-faq-h">Questions</h2>
       <div className="hm-faq">{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
     </section>
@@ -298,6 +298,10 @@ function Faq() {
 export function Home() {
   const [params, setParams] = useSearchParams(); const [q, setQ] = useState(params.get("q") || "");
   const [ph, setPh] = useState(""); const input = useRef<HTMLInputElement>(null);
+  // Phones (Neha, 11 Dec): only the hero, today's chart and the footer show. The search, the example grids and the how-to,
+  // agents, Why-not and FAQ sections stay in the page for crawlers but are hidden (sm-hide: display none, so not focusable),
+  // and on phones they mount no charts; Docs, Quickstart, MCP and Skill sit in the Menu.
+  const narrow = useNarrow();
   const found = useMemo(() => forgivingSearch(q, CHARTS, 4), [q]), hits = found.hits;
   // four to try: different kinds of data each time
   const featured = useMemo(() => { const pick = FEATURED.map((id) => CHARTS.find((m) => m.id === id)).filter(Boolean) as typeof CHARTS; const seen = new Set(pick.map((m) => m.family));
@@ -307,7 +311,7 @@ export function Home() {
   // typewriter placeholder, cycling the examples
   useEffect(() => { let i = 0, j = 0, dir = 1, t: number; const step = () => { const s = TYPED[i]; j += dir; setPh(s.slice(0, j));
       if (j === s.length) { dir = -1; t = window.setTimeout(step, 1600); return; } if (j === 0) { dir = 1; i = (i + 1) % TYPED.length; } t = window.setTimeout(step, dir > 0 ? 55 : 22); };
-    t = window.setTimeout(step, 600); return () => clearTimeout(t); }, []);
+    if (narrow) return; t = window.setTimeout(step, 600); return () => clearTimeout(t); }, [narrow]);
     const toSearch = () => { document.getElementById("hm-find-h")?.scrollIntoView({ behavior: "smooth" }); setTimeout(() => input.current?.focus({ preventScroll: true }), 400); };
   return (
     <main className="hm">
@@ -321,24 +325,24 @@ export function Home() {
           <div className="sm-hide"><AgentPrompt /></div>
           <div className="hm-hero-btns"><Link className="cr-chip hm-primary" to="/charts">Browse all {CHARTS.length} charts</Link><a className="cr-chip" href="/docs/start/quickstart/">Quickstart</a></div>
         </div>
-        <div className="hm-hero-chart"><ChartFrame meta={HERO} compact eager autoplay /></div>
+        {!narrow && <div className="hm-hero-chart"><ChartFrame meta={HERO} compact eager autoplay /></div>}
       </section>
-      <section className="wrap hm-sec hm-find" aria-labelledby="hm-find-h">
+      <section className="wrap hm-sec hm-find sm-hide" aria-labelledby="hm-find-h">
         <h2 className="sec" id="hm-find-h">What data do you have?</h2>
-        <div className="search">
+        <div className="search" style={{ "--cw": q ? (found.guessed ? "closest ideas" : `${hits.length} ideas`).length : 0 } as React.CSSProperties}>
           <svg className="glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); }} placeholder={ph || "Describe your data"} aria-label="Describe what you want to show, or the data you have" />
           {q && <span className="count">{found.guessed ? "closest ideas" : `${hits.length} ideas`}</span>}
         </div>
         <div className="examples">{EXAMPLES.map((e) => <button key={e} type="button" className="cr-chip" aria-pressed={q === e} onClick={() => { setQ(q === e ? "" : e); input.current?.focus(); }}>{e}</button>)}</div>
         {q && (hits.length ? <>{found.guessed && <p className="hm-guess">No exact match for “{q}”, so here are the closest charts. Try words like “over time”, “share of a total” or “by country”.</p>}<div className="results hm-grid" key={hits.map((h) => h.meta.id).join()}>{hits.map((h, i) => (
-            <div key={h.meta.id} style={{ animationDelay: `${i * 60}ms` }}><span className="hm-why" title={h.why || undefined}>{h.why || "\u00a0"}</span><ChartFrame meta={h.meta} compact /></div>))}</div></>
+            <div key={h.meta.id} style={{ animationDelay: `${i * 60}ms` }}><span className="hm-why" title={h.why || undefined}>{h.why || "\u00a0"}</span>{!narrow && <ChartFrame meta={h.meta} compact />}</div>))}</div></>
           : <p style={{ textAlign: "center", color: "var(--muted)", padding: "24px 0 48px" }}>Nothing yet for that. Try "over time", "share of a total", "a map", or <Link to="/charts">browse all {CHARTS.length}</Link>.</p>)}
       </section>
       <DataToday />
-      <section className="wrap hm-sec hm-try">
+      <section className="wrap hm-sec hm-try sm-hide">
         <div className="hm-row-h"><h2 className="sec">A few to try</h2><Link to="/charts">See all {CHARTS.length} →</Link></div>
-        <div className="results hm-grid">{featured.map((m, i) => <div key={m.id} style={{ animationDelay: `${i * 60}ms` }}><ChartFrame meta={m} compact /></div>)}</div>
+        <div className="results hm-grid">{featured.map((m, i) => <div key={m.id} style={{ animationDelay: `${i * 60}ms` }}>{narrow ? <Link to={`/charts/${m.id}`}>{m.name}</Link> : <ChartFrame meta={m} compact />}</div>)}</div>
       </section>
       <Agents />
       <HowTo onTry={toSearch} />
