@@ -24,7 +24,10 @@ const render: ChartRender = (ctx) => {
   if (P[0][1] < 0) P = P.map(([a, b]) => [a, -b]);
   const xs = d3.extent(P, (p) => p[0]) as [number, number], ys = d3.extent(P, (p) => p[1]) as [number, number];
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing that fills the height
-  const W = narrow ? 340 : 600, M = narrow ? 30 : 46, H = narrow ? fillH(ctx, W, 400) : Math.round(Math.max(300, Math.min(480, ((ys[1] - ys[0]) * (W - 2 * M)) / (xs[1] - xs[0]) + 2 * M + 30))), g = ctx.svg(W, H);
+  // phones keep the curve's own aspect (a flat curve gets a short drawing, not a tall empty one); a render that gives a height fills it
+  const W = narrow ? 340 : 600, M = narrow ? 30 : 46, asp = (ys[1] - ys[0]) / (xs[1] - xs[0]);
+  const H = narrow ? (ctx.height ? fillH(ctx, W, 400) : Math.round(Math.max(220, Math.min(400, asp * (W - 2 * M) + 2 * M + 30)))) : Math.round(Math.max(300, Math.min(480, asp * (W - 2 * M) + 2 * M + 30))), g = ctx.svg(W, H);
+  const ts = narrow ? Math.max(1, W / ctx.width) : 1; // how much the core's 11 px text floor grows labels on a phone
   const k = Math.min((W - 2 * M) / (xs[1] - xs[0]), (H - 2 * M - 30) / (ys[1] - ys[0])); // same scale on both axes keeps distances true
   const px = (p: [number, number]) => (W - (xs[1] - xs[0]) * k) / 2 + (p[0] - xs[0]) * k, py = (p: [number, number]) => 30 + (H - 30 - (ys[1] - ys[0]) * k) / 2 + (p[1] - ys[0]) * k;
   const pts = years.map((y, i) => ({ ...y, i, x: px(P[i]), y: py(P[i]) }));
@@ -47,8 +50,16 @@ const render: ChartRender = (ctx) => {
   // year labels: only where they don't collide
   const placed: { x: number; y: number }[] = [];
   const want = pts.filter((p) => p.i === 0 || p.i === pts.length - 1 || p.year % 5 === 0 || (back && (p === back || p.i === back.i - 1)));
-  const labs = want.filter((p) => { const ok = placed.every((q) => Math.abs(q.x - p.x) > 30 || Math.abs(q.y - p.y) > 14); if (ok) placed.push({ x: p.x, y: p.y }); return ok; });
-  g.append("g").selectAll("text").data(labs).join("text").attr("class", "v").attr("x", (p) => (p.x + 40 > W ? p.x - 9 : p.x + 9)).attr("text-anchor", (p) => (p.x + 40 > W ? "end" : "start")).attr("y", (p) => p.y - 8).style("font-size", "11px").style("font-weight", (p) => ([0, pts.length - 1].includes(p.i) ? 700 : 500)).text((p) => `${p.year}`);
+  // on phones a label goes above its dot, or below it, wherever its (grown) box covers no other dot and no other label
+  const lw = 28 * ts, lh = 11 * ts, side = (p: (typeof pts)[number]) => (p.x + 40 > W ? -1 : 1);
+  const boxAt = (p: (typeof pts)[number], dy: number) => { const x0 = side(p) > 0 ? p.x + 9 : p.x - 9 - lw; return { x0, x1: x0 + lw, y0: p.y + dy - lh, y1: p.y + dy }; };
+  const free = (p: (typeof pts)[number], b: { x0: number; x1: number; y0: number; y1: number }) => pts.every((q) => q === p || q.x < b.x0 - 5 || q.x > b.x1 + 5 || q.y < b.y0 - 5 || q.y > b.y1 + 5);
+  const lby = new Map<number, number>(), boxes: { x0: number; x1: number; y0: number; y1: number }[] = [];
+  const end = (p: (typeof pts)[number]) => p.i === 0 || p.i === pts.length - 1; // the first and last years are always named
+  const labs = narrow ? [...want.filter(end), ...want.filter((p) => !end(p))].filter((p) => { for (const [k, dy] of [-8, 8 + lh, -8].entries()) { const b = boxAt(p, dy);
+      if ((free(p, b) || (k === 2 && end(p))) && boxes.every((o) => b.x1 < o.x0 || b.x0 > o.x1 || b.y1 < o.y0 || b.y0 > o.y1)) { boxes.push(b); lby.set(p.i, p.y + dy); return true; } } return false; })
+    : want.filter((p) => { const ok = placed.every((q) => Math.abs(q.x - p.x) > 30 || Math.abs(q.y - p.y) > 14); if (ok) placed.push({ x: p.x, y: p.y }); return ok; });
+  g.append("g").selectAll("text").data(labs).join("text").attr("class", "v").attr("x", (p) => (p.x + 40 > W ? p.x - 9 : p.x + 9)).attr("text-anchor", (p) => (p.x + 40 > W ? "end" : "start")).attr("y", (p) => lby.get(p.i) ?? p.y - 8).style("font-size", "11px").style("font-weight", (p) => ([0, pts.length - 1].includes(p.i) ? 700 : 500)).text((p) => `${p.year}`);
   if (back && near) g.append("text").attr("class", "lab").attr("x", W / 2).attr("y", 18).attr("text-anchor", "middle").style("font-size", "12px").style("font-weight", 600).text(narrow ? `${back.year} stepped back towards ${near.year}` : `In ${back.year} the mix stepped back towards ${near.year}'s`);
   g.append("text").attr("x", W / 2).attr("y", H - 6).attr("text-anchor", "middle").style("font-size", "10px").text(narrow ? `Close points: similar mixes; no units` : `Close points are similar mixes of ${sources.length} parts; the axes have no units.`);
   const marker = g.append("circle").attr("r", 11).style("fill", "none").style("stroke", ctx.ink(1)).attr("stroke-width", 3).style("opacity", 0).style("pointer-events", "none");

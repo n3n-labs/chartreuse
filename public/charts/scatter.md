@@ -6,7 +6,7 @@
 - Free (MIT): install with `npx chartreuse add scatter`, or registry item `/r/scatter.json` (until the npm package is out, only the registry item works)
 - Example: **Switzerland is richer per person than the US, yet emits a quarter of the CO2** (GDP per person (international $, PPP) and CO2 emissions per person (tonnes), 2022, 194 countries)
 - How to read it: Each dot is a country: further right is richer, higher emits more CO2 per person; both axes are logarithmic.
-- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - two numeric measures per item and you want to see if they move together

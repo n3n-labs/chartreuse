@@ -7,7 +7,7 @@
 - Example: **From a water molecule to the visible universe is a climb of more than 36 powers of ten** (Lengths of 30 things, from 280 picometres to 870 yottametres, in metres)
 - How to read it: The window zooms so each thing fills it; the ladder on the right lists every rung, smallest at the bottom, with its power of ten.
 - Interactive: zoom
-- Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: 9:16 (best 9:16)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - sizes or distances that span many orders of magnitude

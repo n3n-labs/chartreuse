@@ -7,7 +7,7 @@
 - Example: **Only 9% of the world's plastic waste is recycled** (What happened to the world's plastic waste in 2019, % of 353 million tonnes)
 - How to read it: Drag the curtain to the right, or press Reveal, to uncover how the world's plastic waste ends up.
 - Interactive: drag
-- Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: none passed; closest 9:16
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - the answer is a single surprising share or number

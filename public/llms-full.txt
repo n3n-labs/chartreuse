@@ -3750,7 +3750,7 @@ Live: /charts/radial-tree · Manifest: /charts/radial-tree.json · Tags: radial 
 - Example: **Five countries hold more than half of the world's forests** (Forest area by continent and country, 2025, square kilometres)
 - How to read it: The inner ring splits the world's forest by continent and the outer ring by country, each angle its share; tap a continent to zoom in.
 - Interactive: zoom
-- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 9:16)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 
 ## Use it when
 - two or three levels of a hierarchy of shares
@@ -4815,7 +4815,7 @@ Live: /charts/us-choropleth · Manifest: /charts/us-choropleth.json · Tags: cho
 - Free (MIT): install with `npx chartreuse add us-hex-map`, or registry item `/r/us-hex-map.json` (until the npm package is out, only the registry item works)
 - Example: **Florida gained the most people from other states since 2020; California lost the most** (Net domestic migration, April 2020 to July 2024, per 1,000 residents or in people)
 - How to read it: Each hexagon is one state, placed roughly where it is; one ink marks states that gained people from the rest of the US, the other those that lost them.
-- Phone: Not recommended for mobile (52 labels overlap on a phone) · Video formats: none passed; closest 16:9
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - one value per US state where every state matters equally
@@ -5683,7 +5683,7 @@ Live: /charts/pile-up · Manifest: /charts/pile-up.json · Tags: physics, Matter
 - Free (MIT): install with `npx chartreuse add progress-ring`, or registry item `/r/progress-ring.json` (until the npm package is out, only the registry item works)
 - Example: **Almost three in four people now use the internet, up from one in six in 2005** (Share of the world's population using the internet, %, 2005 to 2025)
 - How to read it: The ring fills to the share of people online; the bars beside it are every year, and clicking one turns the ring back to it.
-- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 9:16)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 
 ## Use it when
 - one share is the whole story (a KPI, a goal, a completion)
@@ -5787,7 +5787,7 @@ Live: /charts/receipt · Manifest: /charts/receipt.json · Tags: receipt, itemis
 - Example: **Only 9% of the world's plastic waste is recycled** (What happened to the world's plastic waste in 2019, % of 353 million tonnes)
 - How to read it: Drag the curtain to the right, or press Reveal, to uncover how the world's plastic waste ends up.
 - Interactive: drag
-- Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: none passed; closest 9:16
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - the answer is a single surprising share or number
@@ -6010,7 +6010,7 @@ Live: /charts/spine-plot · Manifest: /charts/spine-plot.json · Tags: spine plo
 - Free (MIT): install with `npx chartreuse add stacked-100`, or registry item `/r/stacked-100.json` (until the npm package is out, only the registry item works)
 - Example: **Less than a tenth of the world's plastic waste is recycled** (Global plastic waste by what happened to it, 2019, share of tonnes)
 - How to read it: The bar is all plastic waste thrown away in 2019; each part is one fate, its width its share.
-- Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - one total splits into 2 to 6 parts
@@ -6124,7 +6124,7 @@ Live: /charts/stacked-bars · Manifest: /charts/stacked-bars.json · Tags: stack
 - Free (MIT): install with `npx chartreuse add treemap`, or registry item `/r/treemap.json` (until the npm package is out, only the registry item works)
 - Example: **China alone emits almost a third of the world's CO₂** (CO₂ from fossil fuels and industry by country, 2025, tonnes; shaded by continent)
 - How to read it: Each rectangle is one country, its area its emissions; the faded tiles fold together each continent's smaller emitters.
-- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: none passed; closest 9:16
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - many parts (10 to 100) of one total
@@ -6352,7 +6352,7 @@ Live: /charts/waffle · Manifest: /charts/waffle.json · Tags: part to whole, wa
 - Free (MIT): install with `npx chartreuse add bubble`, or registry item `/r/bubble.json` (until the npm package is out, only the registry item works)
 - Example: **Where families are small, lives are long** (Children per woman and life expectancy at birth, 2023; bubble area is population; 160 countries over 1 million people)
 - How to read it: Each bubble is a country: left means fewer children, higher means longer lives, and bigger bubbles hold more people.
-- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - each item has two measures plus a size worth seeing
@@ -6877,7 +6877,7 @@ Live: /charts/hexbin · Manifest: /charts/hexbin.json · Tags: hexbin, binning, 
 - Free (MIT): install with `npx chartreuse add labelled-scatter`, or registry item `/r/labelled-scatter.json` (until the npm package is out, only the registry item works)
 - Example: **The Dutch are the tallest men and women; everywhere, men stand about 9 to 15 cm taller** (Mean adult height of men and women born in 1996, 32 countries, cm)
 - How to read it: Each dot is a country: further right means taller women, higher means taller men; the dashed lines mark men 10 and 14 cm taller.
-- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: none passed; closest 9:16
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - 10 to 40 items that readers will look for by name
@@ -6933,7 +6933,7 @@ Live: /charts/labelled-scatter · Manifest: /charts/labelled-scatter.json · Tag
 - Example: **Transits catch planets that race round their stars in days; radial velocity reaches slower giants** (3,052 confirmed exoplanets with a measured mass: orbital period (days) and mass (Earths), by discovery method)
 - How to read it: Each dot is a planet: further right takes longer to orbit, higher is heavier; switch methods off and on with the chips under the chart.
 - Interactive: filter
-- Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 9:16 (best 9:16)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 9:16 (best 9:16)
 
 ## Use it when
 - 2 to 6 groups share one scatter and hide each other
@@ -7107,7 +7107,7 @@ Live: /charts/parallel-coordinates · Manifest: /charts/parallel-coordinates.jso
 - Free (MIT): install with `npx chartreuse add quadrant`, or registry item `/r/quadrant.json` (until the npm package is out, only the registry item works)
 - Example: **Only 17 of 94 large countries have both plenty of electricity and mostly clean power** (Countries over 10 million people, 2023: electricity generated per person (kWh) and the share from nuclear and renewables)
 - How to read it: Each dot is a country; the dashed lines split at the median country's electricity use and at half of power from low-carbon sources.
-- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9, 9:16 (best 9:16)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 
 ## Use it when
 - two measures each have a natural threshold (a target, a median, 50%)
@@ -7224,7 +7224,7 @@ Live: /charts/radar · Manifest: /charts/radar.json · Tags: radar, spider, star
 - Free (MIT): install with `npx chartreuse add scatter`, or registry item `/r/scatter.json` (until the npm package is out, only the registry item works)
 - Example: **Switzerland is richer per person than the US, yet emits a quarter of the CO2** (GDP per person (international $, PPP) and CO2 emissions per person (tonnes), 2022, 194 countries)
 - How to read it: Each dot is a country: further right is richer, higher emits more CO2 per person; both axes are logarithmic.
-- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - two numeric measures per item and you want to see if they move together
@@ -7850,7 +7850,7 @@ Live: /charts/nested-circles · Manifest: /charts/nested-circles.json · Tags: n
 - Free (MIT): install with `npx chartreuse add proportional-circles`, or registry item `/r/proportional-circles.json` (until the npm package is out, only the registry item works)
 - Example: **Jupiter is eleven times as wide as Earth** (Equatorial diameter of the planets, the Moon and Pluto, km; discs drawn to scale)
 - How to read it: Each disc is a world at true relative size, all standing on the same ground point; the labels list them from largest down.
-- Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - sizes spanning one or two orders of magnitude
@@ -8186,7 +8186,7 @@ Live: /charts/unit-cubes · Manifest: /charts/unit-cubes.json · Tags: unit char
 - Example: **From a water molecule to the visible universe is a climb of more than 36 powers of ten** (Lengths of 30 things, from 280 picometres to 870 yottametres, in metres)
 - How to read it: The window zooms so each thing fills it; the ladder on the right lists every rung, smallest at the bottom, with its power of ten.
 - Interactive: zoom
-- Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: 9:16 (best 9:16)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - sizes or distances that span many orders of magnitude
@@ -8245,7 +8245,7 @@ Live: /charts/zoom-ladder · Manifest: /charts/zoom-ladder.json · Tags: powers 
 - Free (MIT): install with `npx chartreuse add beeswarm`, or registry item `/r/beeswarm.json` (until the npm package is out, only the registry item works)
 - Example: **A person in Qatar emits about 800 times the CO₂ of one in DR Congo** (CO₂ from fossil fuels and industry per person, tonnes, 2023; one dot per country, log scale)
 - How to read it: Each dot is a country placed at its emissions per person; dots stack up where many countries share a level.
-- Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 16:9 (best 9:16)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 
 ## Use it when
 - 30 to 300 items on one measure, where each item matters
@@ -8702,7 +8702,7 @@ Live: /charts/fan-chart · Manifest: /charts/fan-chart.json · Tags: forecast, p
 - Free (MIT): install with `npx chartreuse add galton-board`, or registry item `/r/galton-board.json` (until the npm package is out, only the registry item works)
 - Example: **In half the world's countries, a newborn can expect to live past 75** (Life expectancy at birth, 2023; 236 countries and territories in two-year bins)
 - How to read it: Each ball is one country, landing in the bin for its life expectancy; the dashed line is the median.
-- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 9:16)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 
 ## Use it when
 - showing how one measure is spread across 50 to 500 items
@@ -9325,7 +9325,7 @@ Live: /charts/violin · Manifest: /charts/violin.json · Tags: distribution, den
 - Example: **Tonga has almost fifty times more meat per person than DR Congo** (Meat supplied for food per person per year, kg, 181 countries, 2024)
 - How to read it: Each dot is a country; move the slider to your weekly meat and your dot lands among them.
 - Interactive: slider
-- Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - readers can estimate their own value in the same unit
@@ -10061,7 +10061,7 @@ Live: /charts/annotated-line · Manifest: /charts/annotated-line.json · Tags: a
 - Free (MIT): install with `npx chartreuse add annotated-steps`, or registry item `/r/annotated-steps.json` (until the npm package is out, only the registry item works)
 - Example: **Solar panels cost a thousandth of what they did in 1975** (Price of solar photovoltaic modules, US dollars per watt, adjusted for inflation (2024 dollars), log scale, 1975 to 2025)
 - How to read it: Step through the captions with Next; the shaded band and the bright stretch of line move to the years each caption describes.
-- Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - a single long series has several chapters
@@ -10733,7 +10733,7 @@ Live: /charts/data-quilt · Manifest: /charts/data-quilt.json · Tags: textile, 
 - Free (MIT): install with `npx chartreuse add data-weave`, or registry item `/r/data-weave.json` (until the npm package is out, only the registry item works)
 - Example: **No month since 1992 has been cooler than the 1951 to 1980 average** (Global surface temperature by month, 1950 to 2025, compared with the 1951 to 1980 average for that month, °C)
 - How to read it: Each upright thread is a year, coloured by how warm it was; it passes over a month's thread when that month was warmer than average, and under it when cooler.
-- Phone: Not recommended for mobile (11 labels are cut off at the drawing's edge) · Video formats: none passed; closest 16:9
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - a year-by-month (or row-by-column) grid with a yes/no rule worth seeing
@@ -11017,7 +11017,7 @@ Live: /charts/guess-reveal · Manifest: /charts/guess-reveal.json · Tags: you d
 - Free (MIT): install with `npx chartreuse add highlight-line`, or registry item `/r/highlight-line.json` (until the npm package is out, only the registry item works)
 - Example: **South Korea's fertility rate fell from six children per woman to 0.72** (Births per woman, 1950 to 2023, South Korea against thirteen other countries and the world)
 - How to read it: The blue line is South Korea; grey lines are the others; the dashed line is the 2.1 that keeps a population steady.
-- Phone: Not recommended for mobile (3 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - one series is the story and the rest are context
@@ -11072,7 +11072,7 @@ Live: /charts/highlight-line · Manifest: /charts/highlight-line.json · Tags: h
 - Free (MIT): install with `npx chartreuse add horizon`, or registry item `/r/horizon.json` (until the npm package is out, only the registry item works)
 - Example: **The Arctic has warmed faster than any other part of the planet** (Annual surface temperature anomaly by latitude band, °C versus the 1951 to 1980 average, 1880 to 2025)
 - How to read it: Each row is one band of latitude; orange is warmer than 1951 to 1980 and blue cooler, and every darker shade adds 0.75 °C.
-- Phone: Not recommended for mobile (8 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - many series (6 to 50) share one unit and one time axis
@@ -11348,7 +11348,7 @@ Live: /charts/morph · Manifest: /charts/morph.json · Tags: morph, unit chart, 
 - Free (MIT): install with `npx chartreuse add mountain-range`, or registry item `/r/mountain-range.json` (until the npm package is out, only the registry item works)
 - Example: **The Sun's sunspots rise to a summit about every 11 years; the tallest came in 1957** (Yearly mean sunspot number, 1749–2025)
 - How to read it: The skyline is the number of sunspots each year; every flag marks a solar maximum, and the summits capped in snow topped 200.
-- Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - a long series that rises and falls in cycles
@@ -11402,7 +11402,7 @@ Live: /charts/mountain-range · Manifest: /charts/mountain-range.json · Tags: m
 - Free (MIT): install with `npx chartreuse add radial-clock`, or registry item `/r/radial-clock.json` (until the npm package is out, only the registry item works)
 - Example: **English Wikipedia is busiest at 19:00 UTC and quietest at 07:00** (Average English Wikipedia page views per hour by people (not bots), UTC, 7 October to 3 November 2024)
 - How to read it: Each wedge is one hour of the day, midnight UTC at the top; longer wedges mean more page views, and the orange line is weekends.
-- Phone: Not recommended for mobile (2 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - activity across the 24 hours of a day (or 7 days of a week)
@@ -11459,7 +11459,7 @@ Live: /charts/radial-clock · Manifest: /charts/radial-clock.json · Tags: radia
 - Example: **More objects went into space in 2025 than in the first 36 years of spaceflight combined** (Objects launched into space each year (satellites, probes, crewed spacecraft, landers), 1957 to 2025)
 - How to read it: Scroll the captions under the chart; each one lights a stretch of years and the scale stretches when it has to.
 - Interactive: scroll
-- Phone: Not recommended for mobile (12 labels are cut off at the drawing's edge) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - a story has four to eight beats that build on one chart
@@ -11689,7 +11689,7 @@ Live: /charts/sparkline-sentence · Manifest: /charts/sparkline-sentence.json ·
 - Free (MIT): install with `npx chartreuse add spiral`, or registry item `/r/spiral.json` (until the npm package is out, only the registry item works)
 - Example: **Every year the air's carbon dioxide peaks in May and bottoms out in October** (Monthly mean carbon dioxide at Mauna Loa, Hawaii, against its own 12-month running average, ppm, 1959 to 2026)
 - How to read it: The spiral winds out one ring per year from 1959 at the centre; each month is coloured by how far it sits above (orange) or below (blue) the average of the year around it.
-- Phone: Not recommended for mobile (5 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - a long series with a strong yearly (or daily, weekly) cycle
@@ -12028,7 +12028,7 @@ Live: /charts/streamgraph · Manifest: /charts/streamgraph.json · Tags: streamg
 - Free (MIT): install with `npx chartreuse add time-curve`, or registry item `/r/time-curve.json` (until the npm package is out, only the registry item works)
 - Example: **Germany's power mix moved away from coal, then looped back in 2021 and 2022** (Germany's electricity by source (coal, gas, nuclear, wind, solar, hydro, bioenergy, oil), each year's mix as one point, 1990 to 2025)
 - How to read it: Each dot is one year's mix of eight sources; the line joins the years in order, and dots close together had similar mixes.
-- Phone: Not recommended for mobile (3 labels are cut off at the drawing's edge) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - each moment has many measures and the overall state matters
@@ -12085,7 +12085,7 @@ Live: /charts/time-curve · Manifest: /charts/time-curve.json · Tags: time curv
 - Free (MIT): install with `npx chartreuse add warming-stripes`, or registry item `/r/warming-stripes.json` (until the npm package is out, only the registry item works)
 - Example: **2024 was the warmest year on record, 1.28°C above the 1951–1980 average** (Global mean surface temperature, difference from the 1951–1980 average, °C, 1880–2025)
 - How to read it: Each stripe is one year, coloured by how much warmer (orange) or cooler (blue) than the 1951–1980 average it was; deeper colour is a bigger difference.
-- Phone: Not recommended for mobile (2 labels overlap on a phone) · Video formats: none passed; closest 16:9
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - a single series over many years where the trend is the message

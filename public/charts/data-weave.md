@@ -6,7 +6,7 @@
 - Free (MIT): install with `npx chartreuse add data-weave`, or registry item `/r/data-weave.json` (until the npm package is out, only the registry item works)
 - Example: **No month since 1992 has been cooler than the 1951 to 1980 average** (Global surface temperature by month, 1950 to 2025, compared with the 1951 to 1980 average for that month, °C)
 - How to read it: Each upright thread is a year, coloured by how warm it was; it passes over a month's thread when that month was warmer than average, and under it when cooler.
-- Phone: Not recommended for mobile (11 labels are cut off at the drawing's edge) · Video formats: none passed; closest 16:9
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 16:9
 
 ## Use it when
 - a year-by-month (or row-by-column) grid with a yes/no rule worth seeing

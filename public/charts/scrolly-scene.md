@@ -7,7 +7,7 @@
 - Example: **More objects went into space in 2025 than in the first 36 years of spaceflight combined** (Objects launched into space each year (satellites, probes, crewed spacecraft, landers), 1957 to 2025)
 - How to read it: Scroll the captions under the chart; each one lights a stretch of years and the scale stretches when it has to.
 - Interactive: scroll
-- Phone: Not recommended for mobile (12 labels are cut off at the drawing's edge) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - a story has four to eight beats that build on one chart

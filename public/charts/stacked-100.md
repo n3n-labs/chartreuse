@@ -6,7 +6,7 @@
 - Free (MIT): install with `npx chartreuse add stacked-100`, or registry item `/r/stacked-100.json` (until the npm package is out, only the registry item works)
 - Example: **Less than a tenth of the world's plastic waste is recycled** (Global plastic waste by what happened to it, 2019, share of tonnes)
 - How to read it: The bar is all plastic waste thrown away in 2019; each part is one fate, its width its share.
-- Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - one total splits into 2 to 6 parts

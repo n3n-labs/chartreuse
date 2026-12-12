@@ -22,7 +22,7 @@
   "sound": "A pop on hover pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "lives are long", "in": "title"}],
   "tags": ["bubble", "gapminder", "three measures", "population", "health", "fertility", "life expectancy"],
-  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Fertility rate; life expectancy; population", "publisher": "Our World in Data (UN World Population Prospects 2024)", "url": "https://ourworldindata.org/grapher/children-per-woman-un", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "reference": { "title": "Gapminder Trendalyzer bubble chart", "author": "Hans Rosling, Gapminder", "url": "https://www.gapminder.org/tools/" }
 }
