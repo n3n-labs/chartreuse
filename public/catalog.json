@@ -3897,8 +3897,8 @@
         "continents",
         "people"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
       "bestRatio": "9:16",
       "page": "/charts/circle-packing",
@@ -7764,8 +7764,8 @@
         "temperature",
         "global warming"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9",
         "9:16"
@@ -7972,8 +7972,8 @@
         "development",
         "world bank"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -8923,8 +8923,8 @@
         "meat",
         "income"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -13200,8 +13200,8 @@
         "chips",
         "growth"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -13910,8 +13910,8 @@
         "wages",
         "history"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
       "bestRatio": "9:16",
       "page": "/charts/step-line",

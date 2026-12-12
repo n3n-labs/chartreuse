@@ -21,17 +21,25 @@ const render: ChartRender = (ctx) => {
   axisX(g, x, H - B + 4, 8, d3.timeFormat("%Y") as any);
   // the longest wait, shaded
   g.append("rect").attr("x", x(longest.t)).attr("width", x(longest.until) - x(longest.t)).attr("y", T).attr("height", H - B - T).style("fill", ctx.ink(1)).style("opacity", 0.1);
-  g.append("text").attr("class", "lab").attr("x", x(longest.until) - 4).attr("y", T + 14).attr("text-anchor", "end").style("font-size", "12px").style("font-weight", 600)
-    .text(`${f.short(longest.wage)} for ${Math.floor(yrs(longest.t, longest.until))} years`);
-  g.append("text").attr("x", x(longest.until) - 4).attr("y", T + 29).attr("text-anchor", "end").style("font-size", "10px").text("longest without a change");
+  // on a phone the shaded band is too narrow for the note, so it sits in the empty space to its left
+  const ax = narrow ? x(longest.t) - 8 : x(longest.until) - 4, ay = narrow ? T + 8 : T + 14;
+  const halo = (t: d3.Selection<any, any, any, any>) => (narrow ? t.style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", 3).style("stroke-linejoin", "round") : t);
+  halo(g.append("text").attr("class", "lab").attr("x", ax).attr("y", ay).attr("text-anchor", "end").style("font-size", "12px").style("font-weight", 600)
+    .text(`${f.short(longest.wage)} for ${Math.floor(yrs(longest.t, longest.until))} years`));
+  halo(g.append("text").attr("x", ax).attr("y", ay + (narrow ? 16 : 15)).attr("text-anchor", "end").style("font-size", "10px").text(narrow ? "longest without a change →" : "longest without a change"));
   const pts: [number, number][] = s.flatMap((r) => [[x(r.t), y(r.wage)], [x(r.until), y(r.wage)]] as [number, number][]);
   const path = g.append("path").attr("d", d3.line()(pts)).style("fill", "none").style("stroke", ctx.ink(0)).attr("stroke-width", 2.6).attr("stroke-linejoin", "round");
   // a dot where each new rate starts
   const dots = g.selectAll("circle.rise").data(s).join("circle").attr("class", "rise").attr("cx", (r) => x(r.t)).attr("cy", (r) => y(r.wage)).attr("r", 3.2).style("fill", "var(--surface)").style("stroke", ctx.ink(0)).attr("stroke-width", 2);
   // value labels on steps wide enough to hold them
+  // on a phone each label sits up and left of its dot, clear of the riser, sized for the core's 11 px floor (340 / ctx.width)
   let lastX = -99;
-  const lab = s.filter((r) => { const ok = x(r.t) - lastX > 36; if (ok) lastX = x(r.t); return ok; });
-  g.selectAll("text.val").data(lab).join("text").attr("class", "v val").attr("x", (r) => x(r.t)).attr("y", (r) => y(r.wage) - 8).style("font-size", "10px").text((r) => f.short(r.wage));
+  const ts = narrow ? Math.max(1, (11 * W) / ctx.width / 10) : 1, lw = (r: (typeof s)[number]) => f.short(r.wage).length * 6.2 * ts;
+  const lab = narrow
+    ? s.filter((r) => { const ok = r !== longest && x(r.t) - 5 - lw(r) > lastX + 4; if (ok) lastX = x(r.t) - 5; return ok; })
+    : s.filter((r) => { const ok = x(r.t) - lastX > 36; if (ok) lastX = x(r.t); return ok; });
+  halo(g.selectAll("text.val").data(lab).join("text").attr("class", "v val").attr("x", (r) => x(r.t) - (narrow ? 5 : 0)).attr("y", (r) => y(r.wage) - (narrow ? 5 : 8))
+    .attr("text-anchor", narrow ? "end" : null).style("font-size", "10px").text((r) => f.short(r.wage)));
   // wide invisible bands make each step easy to hover
   const band = g.selectAll("rect.hit").data(s).join("rect").attr("class", "hit").attr("x", (r) => x(r.t)).attr("width", (r) => Math.max(2, x(r.until) - x(r.t))).attr("y", T).attr("height", H - B - T).style("fill", "transparent");
   const info = (r: (typeof s)[number]) => ({ label: `From ${d3.timeFormat("%B %Y")(r.t)}`, value: f(r.wage),

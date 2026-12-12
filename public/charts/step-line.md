@@ -6,7 +6,7 @@
 - Free (MIT): install with `npx chartreuse add step-line`, or registry item `/r/step-line.json` (until the npm package is out, only the registry item works)
 - Example: **The US federal minimum wage has been $7.25 since July 2009** (Federal minimum hourly wage for non-farm workers, US dollars (not adjusted for inflation), 1938 to 2026)
 - How to read it: Each flat run is one legal rate; each rise is the day a new rate took effect.
-- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: none passed; closest 9:16
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - the value is set by decision and holds until changed

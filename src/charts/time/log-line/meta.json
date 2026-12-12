@@ -19,7 +19,7 @@
   "annotations": [{"type": "underline", "words": "every two years", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},
   "tags": ["log scale", "exponential", "Moore's law", "technology", "chips", "growth"],
-  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Transistors per microprocessor", "publisher": "Our World in Data (Karl Rupp, Microprocessor Trend Data)", "url": "https://ourworldindata.org/grapher/transistors-per-microprocessor", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "The doubling time is a least-squares fit to these points, computed in the chart: about 2.0 years."
 }
