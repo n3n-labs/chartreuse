@@ -146,6 +146,10 @@ export function Studio() {
   useLayoutEffect(() => { const bar = document.querySelector<HTMLElement>(".cr-top"), m = mainRef.current; if (!m) return;
     const on = () => m.style.setProperty("--st-top", `${bar && getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0}px`);
     on(); const ro = bar ? new ResizeObserver(on) : null; if (bar) ro!.observe(bar); return () => ro?.disconnect(); }, [!!meta]);
+  // phones: while a field in the settings has focus, the sticky chart lets go, so it and the keyboard never cover the field
+  useEffect(() => { const m = mainRef.current; if (!m) return; const field = (t: EventTarget | null) => t instanceof HTMLElement && !!t.closest(".st-panel") && t.matches("textarea, input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file])");
+    const on = (e: FocusEvent) => { if (field(e.target)) m.classList.add("is-typing"); }, off = (e: FocusEvent) => { if (field(e.target)) m.classList.remove("is-typing"); };
+    m.addEventListener("focusin", on); m.addEventListener("focusout", off); return () => { m.removeEventListener("focusin", on); m.removeEventListener("focusout", off); m.classList.remove("is-typing"); }; }, [!!meta]);
   // live playback follows the look's level and volume (ambient by default)
   useEffect(() => { const w = window as any; w.__crSoundLevel = look.motion.soundLevel; w.__crSoundVolume = look.motion.soundVolume; return () => { delete w.__crSoundLevel; delete w.__crSoundVolume; }; }, [look.motion.soundLevel, look.motion.soundVolume]);
 
@@ -352,7 +356,7 @@ export function Studio() {
               <div className="st-actions">
                 <button type="button" className="cr-chip st-tap" onClick={() => usePaste()} disabled={!paste.trim()}>Use these rows</button>
                 <button type="button" className="cr-chip st-tap" onClick={() => fileRef.current?.click()} aria-describedby="paste-files">Upload a file</button>
-                <button type="button" className="st-link" onClick={loadSample}>Load a sample</button>
+                <button type="button" className="cr-chip st-tap" onClick={loadSample}>Load a sample</button>
                 <input ref={fileRef} id="st-file" type="file" className="st-vh" tabIndex={-1} aria-hidden="true" accept={FILE_ACCEPT} onChange={(e) => { readFile(e.target.files?.[0]); e.target.value = ""; }} />
                 {own && <button type="button" className="cr-chip st-tap" onClick={() => download(Array.isArray(mine) ? "rows.csv" : "rows.json", rowsCsv, "text/plain")}>Download {Array.isArray(mine) ? "rows.csv" : "rows.json"}</button>}
               </div>
@@ -374,8 +378,8 @@ export function Studio() {
               <Seg label="Format" value={format} options={[["mp4", "MP4 video"], ["gif", "GIF"], ["png", "PNG image"]]} onChange={(v) => setFormat(v as "mp4" | "gif" | "png")} />
               {format !== "png" && <div className="st-row"><span className="st-lab">Faster</span><FasterControl look={look} seconds={seconds} edit={edit} /></div>}
               {sizeWarn && <p className="st-warn" role="status">{sizeWarn}</p>}
-              <p className="st-note">In your project, save the look as <code>look.json</code>{own ? <> and your rows as <code>{Array.isArray(mine) ? "rows.csv" : "rows.json"}</code></> : null}, then run:</p>
               {PRELAUNCH && <p className="st-note">The <code>chartreuse</code> command is on npm at launch. Until then, keep the look: download look.json, or use the PNG button on any chart.</p>}
+              <p className="st-note">In your project, save the look as <code>look.json</code>{own ? <> and your rows as <code>{Array.isArray(mine) ? "rows.csv" : "rows.json"}</code></> : null}, then run:</p>
               <pre className="st-cmd" tabIndex={0} aria-label="Render command">{cmd}</pre>
               <div className="st-actions">
                 <button type="button" className="cr-chip st-main" onClick={() => copy(cmd, "Command")}>Copy command</button>
@@ -442,7 +446,7 @@ function Stage({ meta, look, data, source, nonce, play, onPhysics, onSteps }: { 
   // the room: the column's width, and the height under the stage's place on the page (less the bar under it), so the whole
   // card and its bar are in view at once on a desktop; phones get most of the screen
   useLayoutEffect(() => { const el = box.current!; const on = () => { const top = el.getBoundingClientRect().top + scrollY;
-      setRoom({ w: el.clientWidth, h: innerWidth < 900 ? innerHeight * 0.62 : innerHeight - Math.min(top, 240) - 64 }); };
+      setRoom({ w: el.clientWidth, h: innerWidth < 900 ? innerHeight * 0.4 : innerHeight - Math.min(top, 300) - 56 }); };
     on(); const ro = new ResizeObserver(on); ro.observe(el); addEventListener("resize", on); return () => { ro.disconnect(); removeEventListener("resize", on); }; }, []);
   const k = Math.min(room.w / w, Math.max(240, room.h) / h);
   // portrait with the automatic title: shrink it until it fits 2 lines (the render's fitTitle)
@@ -494,7 +498,7 @@ function Device({ kind, turned, id, state }: { kind: Exclude<Screen, "video">; t
   const box = useRef<HTMLDivElement>(null), frame = useRef<HTMLIFrameElement>(null), stateRef = useRef(state); stateRef.current = state;
   const [room, setRoom] = useState({ w: 600, h: 700 });
   useLayoutEffect(() => { const el = box.current!; const on = () => { const top = el.getBoundingClientRect().top + scrollY;
-      setRoom({ w: el.clientWidth, h: innerWidth < 900 ? innerHeight * 0.62 : innerHeight - Math.min(top, 240) - 64 }); };
+      setRoom({ w: el.clientWidth, h: innerWidth < 900 ? innerHeight * 0.4 : innerHeight - Math.min(top, 300) - 56 }); };
     on(); const ro = new ResizeObserver(on); ro.observe(el); addEventListener("resize", on); return () => { ro.disconnect(); removeEventListener("resize", on); }; }, []);
   // the body's size around the screen: the phone's bezel all round; the laptop's lid bezel plus its base below
   const ow = sw + spec.bezel * 2, oh = sh + spec.bezel * 2 + (kind === "mac" ? 30 : 0), outerW = kind === "mac" ? ow * 1.12 : ow;
@@ -576,7 +580,7 @@ function AddonsGroup({ meta, look, edit }: { meta: ChartMeta; look: Look; edit: 
       {(words != null || under) && <div className="st-addon" role="group" aria-label="Underline colour">
         <span className="st-l">Colour</span>
         {[0, 1, 2, 3, 4, 5].map((i) => <button key={i} type="button" className="cr-chip" aria-label={`Theme colour ${i + 1}`} aria-pressed={(under?.ink ?? 0) === i && words == null}
-          style={{ width: 28, height: 28, padding: 0, borderRadius: 999, background: `var(--c${i + 1})` }}
+          style={{ width: 36, height: 36, minHeight: 36, padding: 0, borderRadius: 999, background: `var(--c${i + 1})` }}
           onClick={() => { const w = (words ?? under?.words ?? "").trim(); if (!w || !meta.title.toLowerCase().includes(w.toLowerCase())) return; put("underline", { type: "underline", words: w, in: "title", ink: i }); setWords(null); }} />)}
       </div>}
     </Group>

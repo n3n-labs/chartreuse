@@ -43,6 +43,7 @@ function ThemesMoved() { try { localStorage.setItem("cr.studio.tab", "theme"); }
 function Top() {
   useScrollKeeper();
   const path = useLocation().pathname, home = path === "/" || path === "/charts"; // Home covers the search and the full list of charts
+  const studio = path === "/studio" || path.startsWith("/studio/"); // the Studio sets dark or light in its own Look, so the site switch is hidden there
   const [on, setOn] = useState(sound.on), [menu, setMenu] = useState(false); // menu: the nav on phones
   useEffect(() => onSound(setOn) as unknown as () => void, []);
   const [, setTick] = useState(0); useEffect(() => { const re = () => setTick((n) => n + 1); const a = onUnlock(re), b = onSound(re); return () => { a(); b(); }; }, []); // "Click to hear" until the audio runs
@@ -58,7 +59,7 @@ function Top() {
       <span className="cr-spacer" />
       <a className="cr-chip cr-docs-btn" href="/docs/">Docs</a><GitHubButtons />
       <button type="button" className="cr-chip cr-sound" aria-pressed={on} data-locked={on && soundLocked() ? "" : undefined} onClick={() => { sound.on = !on; }} aria-label={on ? (soundLocked() ? "Sound on, tap to hear" : "Sound on") : "Sound off"}>♪<span className="cr-long">{on ? (soundLocked() ? " Click to hear" : " Sound on") : " Sound off"}</span></button>
-      <button type="button" className="cr-chip" onClick={() => { setTheme(dark ? "light" : "dark"); }} aria-label={dark ? "Switch to light" : "Switch to dark"}>{dark ? "☀" : "☾"}<span className="cr-long">{dark ? " Light" : " Dark"}</span></button>
+      {!studio && <button type="button" className="cr-chip" onClick={() => { setTheme(dark ? "light" : "dark"); }} aria-label={dark ? "Switch to light" : "Switch to dark"}>{dark ? "☀" : "☾"}<span className="cr-long">{dark ? " Light" : " Dark"}</span></button>}
       <button type="button" className="cr-chip cr-menu" aria-expanded={menu} aria-controls="cr-nav" onClick={() => setMenu(!menu)}>{menu ? "Close" : "Menu"}</button>
     </div></div>
   );
