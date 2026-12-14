@@ -2,6 +2,8 @@
 
 | Date | What | Value | Note |
 |---|---|---|---|
+| 2026-12-13 | Pointer-enter listeners on ten reused bars after 1,000 updates | 10,010 → 20 | Controlled test in `tests/playback-marks.test.ts` |
+| 2026-12-13 | Listeners on ten live bars after moving the year slider back 75 steps | 658 → 20 | Old production vs fixed preview in Chromium, `qa/playback.mjs`. Bars enter and leave during this test. |
 | 2026-12-05 | Callout strokes over chart text | 6–21.7 px → 0 px (13 views); 26/26 charts pass | callouts 28 → 26 |
 | 2026-12-05 | Callout check, rebuilt (geometry + Jev on crops) | 12/28 → 20/28; 8 fails all real | calibration 23/23 vs eye; ~$0.007 a run |
 | 2026-12-05 | Commits a content reminder would fire on (back-test) | 20 of 90 | Jev triage; about $0.0003 a commit |

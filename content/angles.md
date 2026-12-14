@@ -2,6 +2,7 @@
 
 Post ideas and hooks noticed along the way (ranked in virality_potential.md).
 
+- I left a chart open for days. Ten bars looked fine. In a test, 1,000 updates left them with 10,010 hover listeners. Show the listener count next to the chart and explain why a screenshot test missed it.
 - Half our chart library only worked with its demo data (100 of 201), and how we fixed it.
 - We asked AI agents to break our chart library: 115 issues in an afternoon.
 - We wrote onboarding docs for AI agents, then hired one to test them (chart 202 in 9 minutes).

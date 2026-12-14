@@ -2,6 +2,16 @@
 
 Newest first. Backfilled on 2026-12-02 from the build sessions of 2026-11-30 to 2026-12-02, and on 2026-12-05 for 2–3 December from commits and dated quotes (skill: content-log). 4 December: no Chartreuse work.
 
+## 2026-12-13 · Ten bars, 10,010 hover listeners
+
+Two Chartreuse tabs showed about 5 GB combined in macOS, including compressed memory. They had been open for days. That prompted a smaller question. If ten bars keep changing rank, how many times should the browser respond when the pointer reaches a bar?
+
+The chart drew ten bars but kept adding hover callbacks and saving old marks. In a controlled test with ten reused bars, 1,000 updates left 10,010 pointer-enter listeners. The fix keeps 20, one for the tooltip and one for motion on each bar. The chart also releases old label formatters and stops the playback clock while hidden.
+
+A separate browser check moved the real slider back through 75 years. The ten bars left on screen had 658 listeners on the old site and 20 in the fixed build. Hover, click, touch, play, pause, sound and mute still worked. Counting callbacks showed a problem a screenshot could never show.
+
+Evidence in `tests/playback-marks.test.ts` and `qa/playback.mjs`. The browser count before the fix depends on which bars exit. The listener counts measure the bug directly. The 5 GB observation is context only. We did not measure how much of that memory the bug caused.
+
 ## 2026-12-11 · Icon quadrant: every point a small icon with its name hand-written beside it
 What happened: a new chart, `quadrant-icons`, from Neha's ask for a quadrant where each point is an icon instead of a dot. Example: 18 foods by land and greenhouse gases per kilogram (Poore and Nemecek 2018 via Our World in Data). Finding: only animal foods, coffee and chocolate are heavy on both; rice and farmed prawns emit a lot from little land; nuts and milk are the reverse. Icons are 17 Lucide shapes copied as plain SVG into the chart (ISC credit), not the Lucide package, since a chart installs as one plain d3 file; a row can also carry its own SVG, cleaned to the seven shape elements with numbers only. Names are hand-written (the theme's `--f-hand`, Shantell Sans), measured in that font, and never hidden up to 30 items: right of the icon, else left, nudged, then shortened.
 Bug: the chart registry ships only a chart's index.ts, so a separate icons.ts would have been missing after `npx chartreuse add`; the icons live in index.ts. Icons that covered each other are eased apart a little, with a hair line back to the true point.

@@ -2,6 +2,14 @@
 
 Lessons and gotchas worth keeping. Chart-drawing gotchas live in `.claude/skills/add-chart/reference/gotchas.md`; this file holds the rest. Add to it; remove what stops being true.
 
+## Long-running chart playback · 2026-12-13
+
+The bar race calls `bind()` on every year, including on existing SVG bars. Treat a rebind as an update. The element owns one namespaced hover reaction alongside its tooltip. Use weak references for mark membership and the latest label formatter. Read the current drawing when enumerating marks. Keeping old selections or callbacks retains past years and detached bars.
+
+- Run `node --experimental-strip-types --test tests/playback-marks.test.ts` to check 1,000 updates and callout freshness. Ten fixed bars previously accumulated 10,010 pointer-enter listeners. The expected total is 20.
+- Run `node qa/playback.mjs <preview-url>` with Playwright Chromium. Check the actual bar race, sound output, mute, hover, touch, year changes and the home page's visibility pause. Simulated hidden time must not advance autoplay. An explicit pause must survive a tab switch.
+- On the original site and the fixed preview, replay and hover produced sound. The 2006 crossover and the final year were quiet. `soundgate.ts` suppresses generic completion sounds, including the legacy chime. The chart description still mentions both cues. Check intent before changing the audio design.
+
 ## Stale docs and leftovers
 
 - **`docs/launch.md` still describes the Pro plan** ($49, Polar, 62 free / 138 Pro, a sale switch). Since 2026-12-07 everything is free and MIT: read its pricing, Polar and sale parts as history. `docs/metrics.md` still lists revenue and checkout events for the same reason.

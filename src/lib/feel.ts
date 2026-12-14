@@ -39,7 +39,7 @@ export const springOf = (springiness: number): Spring => ({ stiffness: 170, mass
 // ---------- one frame's feel ----------
 export type FeelValues = { springiness: number; hover: boolean };
 type Live = FeelValues & { viz: HTMLElement; ease: ((t: number) => number) | null; spring: Spring;
-  marks: Element[]; entering: boolean; beaten: boolean; dead: boolean; raf: number; physical: boolean; phys: PhysicsValues; sound: Sound; playOn: boolean; stops: (() => void)[]; onSettled?: () => void; leaves: (() => void)[]; leaveT: number; said?: boolean; reduced?: boolean };
+  marks: WeakSet<Element>; entering: boolean; beaten: boolean; dead: boolean; raf: number; physical: boolean; phys: PhysicsValues; sound: Sound; playOn: boolean; stops: (() => void)[]; onSettled?: () => void; leaves: (() => void)[]; leaveT: number; said?: boolean; reduced?: boolean };
 const LIVE = new WeakMap<Element, Live>();
 const liveAt = (n: unknown): Live | undefined => { const f = (n as Element | null)?.closest?.("[data-cr-feel]"); return f ? LIVE.get(f) : undefined; };
 
@@ -57,7 +57,7 @@ const snapTap = (L: Live, x?: number) => { const now = performance.now(); if (no
 export function startFeel(viz: HTMLElement, o: { feel?: Partial<Feel>; reduced: boolean; sound: Sound; physical: boolean; phys: PhysicsValues; onSettled?: () => void }) {
   patchD3();
   const v = feelValues(o.feel, o.reduced), spring = springOf(v.springiness);
-  const L: Live = { ...v, viz, spring, ease: v.springiness > 0 ? springEase(spring) : null, marks: [], entering: false, beaten: false, dead: false, raf: 0,
+  const L: Live = { ...v, viz, spring, ease: v.springiness > 0 ? springEase(spring) : null, marks: new WeakSet(), entering: false, beaten: false, dead: false, raf: 0,
     physical: o.physical, phys: o.phys, sound: o.sound, playOn: false, stops: [], onSettled: o.onSettled, leaves: [], leaveT: 0, reduced: o.reduced };
   viz.dataset.crFeel = ""; LIVE.set(viz, L);
   const end = (f: () => void) => ({ value: () => { L.said = true; f(); beat(L); } });
@@ -157,10 +157,11 @@ function hover(el: Element, lean: number, soft = 1, delay = 0) {
 /** kit.bind: hover reactions on a chart's marks (and the marks the physics play uses). */
 export function react(nodes: Element[]) {
   const L = liveAt(nodes[0]); if (!L) return;
-  L.marks.push(...nodes);
+  // Rebinding a playing chart must neither pin exiting nodes nor stack hover callbacks.
+  for (const node of nodes) L.marks.add(node);
   if (!L.hover) return;
   nodes.forEach((el, i) => {
-    el.addEventListener("pointerenter", (e) => { if ((el as any).__transition) return;
+    d3.select(el).on("pointerenter.cr-feel", (e: PointerEvent) => { if ((el as any).__transition) return;
       const now = performance.now(); if (now - ((el as any).__crHov ?? -1e9) < 300) return; (el as any).__crHov = now; // an edge wobble is not a new hover
       const r = el.getBoundingClientRect(), lean = r.width ? Math.max(-1, Math.min(1, (((e as PointerEvent).clientX - r.left) / r.width - 0.5) * 2)) : 0;
       hover(el, lean); for (const d of [-1, 1]) { const n = nodes[i + d]; if (n && !(n as any).__transition) hover(n, 0, 0.2, 40); } });
@@ -187,7 +188,7 @@ function beat(L: Live) {
 
 const FIN_T = 0.5, fin = (t: number) => Math.sin(Math.PI * Math.min(1, Math.max(0, t / FIN_T))) ** 2; // 0 → 1 → 0, no overshoot
 function finish(L: Live) {
-  let ms = L.marks.filter((m) => m.isConnected); if (!ms.length) return;
+  let ms = Array.from(L.viz.querySelectorAll("*")).filter((m) => L.marks.has(m) && m.isConnected); if (!ms.length) return;
   if (ms.length > 600) { const st = ms.length / 600; ms = d3.range(600).map((i) => ms[Math.floor(i * st)]); }
   const xs = ms.map((m) => { try { const b = (m as SVGGraphicsElement).getBBox(); return b.x + b.width / 2; } catch { return 0; } }), order = d3.range(ms.length).sort((a, b) => xs[a] - xs[b]);
   const gap = Math.min(16, 480 / ms.length);
@@ -202,7 +203,7 @@ function play(L: Live, svg: SVGSVGElement): () => void {
   const box = { l: 0, r: 0, f: 0, top: 0 }, gp = { x: 0, y: 0, vx: 0, vy: 0, t: 0 };
   const scan = () => {
     balls = []; byEl = new Map();
-    for (const n of L.marks) { if (!(n instanceof SVGCircleElement) || !n.isConnected) continue; const r = n.r.baseVal.value;
+    for (const n of svg.querySelectorAll("circle")) { if (!L.marks.has(n) || !(n instanceof SVGCircleElement) || !n.isConnected) continue; const r = n.r.baseVal.value;
       if (!(r > 0 && r <= 30) || getComputedStyle(n).opacity === "0" || ((n as any).__on as { type: string }[] | undefined)?.some((o) => /^(mousedown|pointerdown|touchstart)$/.test(o.type))) continue;
       const x = n.cx.baseVal.value, y = n.cy.baseVal.value, b: Ball = { el: n, i: balls.length, hx: x, hy: y, x, y, vx: 0, vy: 0, r, on: 0, t: 0, sq: -1e9 };
       balls.push(b); byEl.set(n, b); n.style.touchAction = "none"; }
