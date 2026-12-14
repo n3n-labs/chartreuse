@@ -3,7 +3,7 @@
 > Use small-multiple maps to show the same map for several years or measures side by side, so change reads at a glance.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add small-multiple-maps`, or registry item `/r/small-multiple-maps.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add small-multiple-maps`, or registry item `/r/small-multiple-maps.json`
 - Example: **In 2000 two countries had most people online; by 2023, 141 did** (Share of people using the internet, by country, 2000, 2008, 2016 and 2023, %)
 - How to read it: Each map is one year in the same colours; darker countries have more people online.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)

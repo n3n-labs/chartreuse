@@ -10,12 +10,14 @@ import { suggest } from "../src/lib/search.ts";
 import type { ChartMeta } from "../src/lib/types.ts";
 import { profile } from "./profile.ts";
 import { SITE, catalog, manifest, chartMarkdown, exampleData, registryItem } from "./source.ts";
+import pkg from "../package.json" with { type: "json" };
+const PKG_VERSION: string = pkg.version;
 import { instrumentMcp } from "../cli/telemetry.mjs"; // anonymous tool-call counts; off with CHARTREUSE_TELEMETRY=0
 
 const text = (o: unknown) => ({ content: [{ type: "text" as const, text: typeof o === "string" ? o : JSON.stringify(o, null, 2) }] });
 const allManifests = async (): Promise<ChartMeta[]> => (await catalog()).charts as ChartMeta[]; // catalog rows carry every field search reads
 
-const server = new McpServer({ name: "chartreuse", version: "0.1.0" }, {
+const server = new McpServer({ name: "chartreuse", version: PKG_VERSION }, {
   instructions: "Chartreuse is a chart library with motion and sound. To pick a chart: call suggest_charts with what the reader should take away (and a data sample if you have one), read the top results' use/avoid lists with get_chart, then install it (`npx chartreuse add <id>`) or fetch its source with get_code. Never invent data for a real chart; example data is for showing the form only.",
 });
 instrumentMcp(server); // every tool below reports mcp.tool_called (tool, chart id, success, duration; never the need text or data)

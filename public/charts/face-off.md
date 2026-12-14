@@ -3,7 +3,7 @@
 > Use a face-off when the whole story is two numbers: two sized circles side by side, the winner marked with its margin.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add face-off`, or registry item `/r/face-off.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add face-off`, or registry item `/r/face-off.json`
 - Example: **India has overtaken China as the world's most populous country** (Population, billions, 1960 to 2025; press Play to watch the lead change)
 - How to read it: Each circle's area is one country's population in the year shown; the ribbon sits on the bigger one with its lead.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)

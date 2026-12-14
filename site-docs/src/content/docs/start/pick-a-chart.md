@@ -3,11 +3,6 @@ title: Pick a chart
 description: Name your data type first, then choose the chart within it using each chart's use-it-when and avoid-it-when lists.
 ---
 
-:::caution[Not on npm yet]
-<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
-The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse list` and the other `npx chartreuse …` commands don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
-:::
-
 Choosing well is most of the work. Chartreuse makes it a two-step decision.
 
 ## 1. Name the data type

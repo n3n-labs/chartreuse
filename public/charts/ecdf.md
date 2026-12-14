@@ -3,7 +3,7 @@
 > Use a cumulative distribution (ECDF) to show the share of items at or below every value, and to compare whole distributions without choosing bins.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add ecdf`, or registry item `/r/ecdf.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add ecdf`, or registry item `/r/ecdf.json`
 - Example: **In 2005, 86% of countries had fewer than half their people online; by 2023, 22%** (Share of countries (y) whose share of people using the internet is at or below each value (x), 2005, 2015 and 2023)
 - How to read it: Each staircase climbs one step per country; a curve further right means more countries online, and the dashed line reads off the share of countries below any level.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)

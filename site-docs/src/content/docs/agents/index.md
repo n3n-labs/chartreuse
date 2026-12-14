@@ -6,11 +6,6 @@ head:
     content: "Chart library for AI agents: MCP server, skill and llms.txt | Chartreuse docs"
 ---
 
-:::caution[Not on npm yet]
-<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
-The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse …`, `npx -y chartreuse mcp`, the Claude Code plugin and `npx skills add` don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
-:::
-
 Chartreuse is a chart library built for AI agents as much as for people. An agent such as Claude Code, Cursor or Codex can take someone's data and a question, pick the right chart out of 215, install its source with the real rows, and render it to a video. It's free and MIT.
 
 ## Set it up in one line

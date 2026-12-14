@@ -3,7 +3,7 @@
 > Use a pile-up to make one group's dominance physical: blocks fall into a pile per group and settle, so one heap towering over the rest tells the story before any number is read.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add pile-up`, or registry item `/r/pile-up.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add pile-up`, or registry item `/r/pile-up.json`
 - Example: **The United States launched more than four in five objects sent to space in 2025** (Objects launched into outer space by the launching country, 2025; one block is 20 objects)
 - How to read it: Each block is 20 objects launched; each tray is one country, and the bars at top right are the world's yearly totals since 2015.
 - Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 16:9 (best 16:9)

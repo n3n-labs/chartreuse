@@ -3,7 +3,7 @@
 > Use time ranges (a Gantt chart) to show when each item started and ended, so lengths, overlaps and gaps are visible at once.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add gantt`, or registry item `/r/gantt.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add gantt`, or registry item `/r/gantt.json`
 - Example: **Since 1990 the Pacific has spent about half its months in El Niño or La Niña** (El Niño and La Niña episodes by the Oceanic Niño Index, January 1990 to September 2026)
 - How to read it: Each bar is one episode from its first to its last month; orange is El Niño, blue La Niña, and darker bars peaked stronger.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)

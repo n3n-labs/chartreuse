@@ -3,11 +3,6 @@ title: CLI
 description: Every chartreuse command and option, for list, add, render, theme, studio and mcp.
 ---
 
-:::caution[Not on npm yet]
-<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
-The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse …` (every command on this page) don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
-:::
-
 The CLI has no dependencies beyond Node 18.17 or later. Run it with `npx chartreuse <command>`.
 
 ## `list`

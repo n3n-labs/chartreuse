@@ -3,7 +3,7 @@
 > Use a calendar quilt to show one value per day laid out like a calendar, so weeks, months and unusual days stand out.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add calendar-quilt`, or registry item `/r/calendar-quilt.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add calendar-quilt`, or registry item `/r/calendar-quilt.json`
 - Example: **The Hualien earthquake made 3 April 2024 the year's busiest day for strong quakes** (Earthquakes of magnitude 4.5 or more worldwide, per day (UTC), 2024)
 - How to read it: Each square is one day; the darker it is, the more strong earthquakes struck worldwide.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16

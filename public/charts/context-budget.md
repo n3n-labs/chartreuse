@@ -3,7 +3,7 @@
 > Use a context-window budget to show what fills a model's context on each call or turn, part by part, against its limit, and where the context starts again. Takes any { limit?, parts?, turns: [{ turn, phase?, <part>: tokens, ... }], events?: [{ turn, kind }] }: an AI agent's calls split into system prompt, tools, history, tool results, code and reply, or any budget filled step by step (memory, disk, a cache).
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add context-budget`, or registry item `/r/context-budget.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add context-budget`, or registry item `/r/context-budget.json`
 - Example: **Two in five of the run's 148,000 tokens were the app's code, sent again with every call** (Tokens per GPT-4 call while ChatDev's agents built a music player app, 24 August 2023)
 - How to read it: Each bar is one model call, split into the code it carried, its instructions, the chat so far and the reply, against GPT-4's 8,192-token window; a triangle marks a fresh chat.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 16:9

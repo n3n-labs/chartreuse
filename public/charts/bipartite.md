@@ -3,7 +3,7 @@
 > Use a two-column link chart (a bipartite graph) to show which items on the left connect to which items on the right, and how strongly. Takes the example's crops-and-producers table or any two-sided links as { left: [{ name, total? }], links: [{ left, right, value }] }.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add bipartite`, or registry item `/r/bipartite.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add bipartite`, or registry item `/r/bipartite.json`
 - Example: **Three countries grow more than half the world's coffee, and three more than half its cocoa** (Top three producers of four crops, share of world production by weight, 2024)
 - How to read it: Each crop on the left is its whole world harvest; ribbons run to the three biggest growers on the right, as wide as their share, and the faint rest is everyone else.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)

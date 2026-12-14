@@ -6,11 +6,6 @@ head:
     content: "Charts with sound: data sonification in JavaScript | Chartreuse docs"
 ---
 
-:::caution[Not on npm yet]
-<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
-The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse render` and the other `npx chartreuse …` commands don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
-:::
-
 All 215 Chartreuse charts make sound. Bars unroll with a paper whoosh, a zoom has a whoosh, and on many charts hovering a mark plays a note whose pitch follows the data (a continent, a category, a value).
 
 ## How it works

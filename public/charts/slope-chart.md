@@ -3,7 +3,7 @@
 > Use a slope chart to compare each item at two moments, so both the change and any re-ordering show as the tilt and crossing of lines.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add slope-chart`, or registry item `/r/slope-chart.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add slope-chart`, or registry item `/r/slope-chart.json`
 - Example: **India went from 1 in 13 people online in 2010 to nearly 2 in 3** (Share of the population using the internet, %, 2010 and 2024, selected large countries and the world)
 - How to read it: Each line joins a country's 2010 share (left) to its 2024 share (right); steeper lines are faster growth, and India is in blue.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)

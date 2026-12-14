@@ -3,11 +3,6 @@ title: The Studio and looks
 description: Tweak a chart's type, frame, motion and theme in the browser, save it as a look, and render with it.
 ---
 
-:::caution[Not on npm yet]
-<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
-The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse studio`, `npx chartreuse render` and the other `npx chartreuse …` commands don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
-:::
-
 The [Studio](/studio) is a page on chartreuse.dev where you adjust how a chart is shown before you record it: theme, tone, paper, type sizes and weights, fonts, padding, which parts of the frame show, speed and sound. It never edits the chart's code.
 
 ```bash

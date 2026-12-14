@@ -3,7 +3,7 @@
 > Use log bars to compare values that span many orders of magnitude, where each step on the axis multiplies by ten.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add log-bars`, or registry item `/r/log-bars.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add log-bars`, or registry item `/r/log-bars.json`
 - Example: **The compute used to train AI grew 25 orders of magnitude in 76 years** (Training compute of fifteen landmark AI systems, 1950–2026, floating-point operations (log scale))
 - How to read it: Each bar is one system; every tick to the right is a thousand times more compute, so equal steps mean equal multiples.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)

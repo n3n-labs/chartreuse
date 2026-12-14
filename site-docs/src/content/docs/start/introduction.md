@@ -3,11 +3,6 @@ title: What Chartreuse is
 description: A chart library with motion and sound, for people and AI agents, grouped by the data you have and installed as source.
 ---
 
-:::caution[Not on npm yet]
-<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
-The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse …`, the MCP server and the agent skill don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
-:::
-
 Chartreuse is a chart library with **215 chart types**, each live on [chartreuse.dev](https://chartreuse.dev) with real public data and its source. It is built so that an AI agent can pick the right chart for someone's data and set it up correctly, and so that a person can do the same by hand.
 
 All of it is free and open source under the MIT licence: every chart, the core, the CLI, the MCP server, video export and the theme builder. There is no paid tier and no account.

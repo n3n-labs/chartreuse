@@ -3,11 +3,6 @@ title: Record a video, GIF or PNG
 description: Turn any chart's motion into an MP4 with sound, a looping GIF or a still PNG, on your own machine.
 ---
 
-:::caution[Not on npm yet]
-<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
-The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse …` and `npx chartreuse render` (render ships in the package) don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
-:::
-
 `chartreuse render` opens the chart in a headless browser on your machine and steps its motion frame by frame. Nothing is uploaded.
 
 ```bash

@@ -6,11 +6,6 @@ head:
     content: "Chart to MP4 from data: animated chart video in one command | Chartreuse docs"
 ---
 
-:::caution[Not on npm yet]
-<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
-The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse add` and `npx chartreuse render` don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
-:::
-
 To make an animated chart video from your data, run two commands:
 
 ```bash

@@ -3,11 +3,6 @@ title: Use your own data
 description: Shape your rows for a chart, map your field names, set units and formats, and credit your source.
 ---
 
-:::caution[Not on npm yet]
-<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
-The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse render` and the other `npx chartreuse …` commands don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
-:::
-
 Every chart ships with real example data in `data.json` and a list of the fields it expects in `meta.json`. Your rows need the same shape: the same nesting and the same kinds of values. The key names can be your own.
 
 ## See the shape a chart expects

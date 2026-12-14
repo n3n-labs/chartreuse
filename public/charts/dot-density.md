@@ -3,7 +3,7 @@
 > Use a dot density map to show a total as countable dots scattered inside each area, so amounts feel physical.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add dot-density`, or registry item `/r/dot-density.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add dot-density`, or registry item `/r/dot-density.json`
 - Example: **China emits a third of the world's carbon dioxide** (Annual CO2 from fossil fuels and industry, 2024; one dot is 20 million tonnes)
 - How to read it: Each dot is 20 million tonnes of CO2, dropped at random inside the country that emitted it; dense areas emit more.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 9:16 (best 9:16)

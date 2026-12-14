@@ -25,8 +25,7 @@ chartreuse/
 
 ### Without the npm package
 
-<!-- prelaunch: remove this section once `chartreuse` is on npm -->
-Until `chartreuse` is published on npm, `npx chartreuse add` doesn't work. The registry it reads from does: each `https://chartreuse.dev/r/<id>.json` lists a chart's files, and `/r/core.json` the core. This writes them into `./chartreuse/`, the same layout as above. Run it in the folder your code lives in (`src/` in a Vite app), so the imports in step 2 find it:
+If you can't run `npx` (a locked-down machine, a sandbox with no npm access), install from the registry directly: each `https://chartreuse.dev/r/<id>.json` lists a chart's files, and `/r/core.json` the core. This writes them into `./chartreuse/`, the same layout as above. Run it in the folder your code lives in (`src/` in a Vite app), so the imports in step 2 find it:
 
 ```bash
 node --input-type=module -e '

@@ -3,7 +3,7 @@
 > Use small-multiple bars to repeat one simple bar chart per group, so shapes can be compared across groups at a glance.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add small-multiple-bars`, or registry item `/r/small-multiple-bars.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add small-multiple-bars`, or registry item `/r/small-multiple-bars.json`
 - Example: **Mumbai got more rain in July 2024 than London did all year** (Monthly rainfall, millimetres, 2024, six cities)
 - How to read it: Each panel is one city's twelve months of rain on the same scale; the orange bar is its wettest month.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)

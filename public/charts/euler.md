@@ -3,7 +3,7 @@
 > Use a proportional Euler diagram to show two or three sets whose circles are sized to their members and overlap only where members are shared.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add euler`, or registry item `/r/euler.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add euler`, or registry item `/r/euler.json`
 - Example: **Every EU country is in the Council of Europe, and all but four are in NATO** (Current members of the European Union (27), NATO (32) and the Council of Europe (46); circle area is proportional to members)
 - How to read it: Each dot is a country sitting in exactly the circles it belongs to; the EU circle sits wholly inside the Council of Europe, and NATO reaches outside it to North America.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)

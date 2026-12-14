@@ -3,7 +3,7 @@
 > Use nested squares when each part is a slice of the one around it: a chain of ever-smaller wholes, zoomed one step at a time.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add nested-squares`, or registry item `/r/nested-squares.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add nested-squares`, or registry item `/r/nested-squares.json`
 - Example: **Only 2.5% of Earth's water is fresh, and rivers hold 0.0002% of it all** (Where Earth's water is, cubic kilometres; each square's area is its volume)
 - How to read it: Each square sits inside the one before it, its area its share of that square; step down the ladder to zoom in, since rivers are too small to see from the top.
 - Interactive: zoom

@@ -3,7 +3,7 @@
 > Use a spike map to show amounts at many places with height instead of area, so crowded points stay readable.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add spike-map`, or registry item `/r/spike-map.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add spike-map`, or registry item `/r/spike-map.json`
 - Example: **Seven in ten big US cities grew between 2020 and 2025** (Population of the 348 US cities with 100,000+ people, 2025 estimate; colour shows change since 2020)
 - How to read it: Each spike rises from a city; its height is the city's population, and its ink shows whether it grew or shrank since the 2020 census.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16

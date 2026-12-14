@@ -3,7 +3,7 @@
 > Use a spread atlas to show a change sweeping across the world over time: an illustrated world map where each country lights up the year its value crosses a line.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add spread-atlas`, or registry item `/r/spread-atlas.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add spread-atlas`, or registry item `/r/spread-atlas.json`
 - Example: **No country got 5% of its electricity from the sun in 2010; by 2024, 79 did** (Solar power's share of each country's electricity generation, 2000–2024, %)
 - How to read it: Countries turn orange the year solar passes 5% of their electricity, deeper at 10% and 20%; each new one sends out a ring, and the bars count them by year.
 - Interactive: slider

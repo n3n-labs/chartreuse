@@ -3,7 +3,7 @@
 > Use a delegation tree to show who hands work to whom and what came back: the top node largest, the nodes it delegates to beneath it on thin threads with a status each, and a result node gathering the branches that finished; role, tools and a number per node show on hover. Takes { nodes: [{ id, name, parent?, role?, tools?, status?, value? }], result?: { name, role? } } or a nested { name, children } tree. Fits an orchestrator and its subagents, an agent swarm, a manager and a team, or a job and its workers.
 
 - Data type: Groups within groups (`hierarchy`)
-- Free (MIT): install with `npx chartreuse add delegation-tree`, or registry item `/r/delegation-tree.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add delegation-tree`, or registry item `/r/delegation-tree.json`
 - Example: **Two of five research subagents never reported back to the lead** (A real run: one Claude Code lead agent fanning out five parallel research subagents on the chartreuse repo, 10 December 2026, with the shell commands each ran)
 - How to read it: The lead sits on top and hands work to the subagents beneath it; a thread that reaches the build plan carried a report, and a crossed node whose thread stops short never did, and hovering a node shows its question and the commands it ran.
 - Phone: Adapts to mobile (Draws an indented list below 520px) · Video formats: 16:9, 9:16 (best 16:9)
