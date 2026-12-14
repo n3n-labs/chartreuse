@@ -1,6 +1,6 @@
 ---
 name: chartreuse
-description: Make a chart with Chartreuse (214 chart types with motion and sound, installed as source). Use when asked to chart, graph, plot or visualise data, make an animated chart, a data video or an infographic, or pick the right chart for some data.
+description: Make a chart with Chartreuse (215 chart types with motion and sound, installed as source). Use when asked to chart, graph, plot or visualise data, make an animated chart, a data video or an infographic, or pick the right chart for some data.
 ---
 
 # Chartreuse
@@ -45,7 +45,7 @@ Done when you have one chart id and its `fields` (name and type of each column i
 npx chartreuse add <id> [--dir src]      # copies the chart and its core as source the user owns
 ```
 
-Until `chartreuse` is published on npm (`npx chartreuse --help` gives a 404), the registry is the route that works: fetch `https://chartreuse.dev/r/core.json` and `https://chartreuse.dev/r/<id>.json`, and write each file's `content` to its `target` (the one-command version is in the docs' quickstart, "Without the npm package"). `render` and the MCP server come with the package.
+If `npx` can't run (a sandbox with no npm access), use the registry instead: fetch `https://chartreuse.dev/r/core.json` and `https://chartreuse.dev/r/<id>.json`, and write each file's `content` to its `target` (the one-command version is in the docs' quickstart, "Without the npm package"). `render` and the MCP server come with the package.
 
 Run every `npx chartreuse` command with `CHARTREUSE_VIA=skill` set (or add `--via skill`), so anonymous usage counts can tell skill runs apart; `CHARTREUSE_TELEMETRY=0` turns the counts off. The registry items also work with shadcn: `npx shadcn add https://chartreuse.dev/r/<id>.json`. With the MCP server, `get_code` returns the same files.
 

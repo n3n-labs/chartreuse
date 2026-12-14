@@ -57,9 +57,11 @@ for (const fam of readdirSync(join(SRC, "charts")).sort()) for (const id of read
   const meta = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
   const code = readFileSync(join(dir, "index.ts"), "utf8").replaceAll('from "../../../lib/', 'from "../../lib/');
   const deps = [...new Set([...code.matchAll(/from "([^."][^"]*)"/g)].map((m) => m[1].split("/")[0].startsWith("@") ? m[1].split("/").slice(0, 2).join("/") : m[1].split("/")[0]))]
-    .filter((d) => d !== "d3").map((d) => `${d}@${ver(d)}`);
+    .filter((d) => d !== "d3");
+  // type packages for those that ship none (topojson-client, matter-js), so `tsc` in the user's project passes
+  const types = deps.filter((d) => PKG.devDependencies?.[`@types/${d}`]).map((d) => `@types/${d}`);
   const item = { $schema: SCHEMA, name: id, type: "registry:block", title: meta.name, description: meta.summary,
-    dependencies: deps, registryDependencies: [`${SITE}/r/core.json`],
+    dependencies: deps.map((d) => `${d}@${ver(d)}`), ...(types.length ? { devDependencies: types } : {}), registryDependencies: [`${SITE}/r/core.json`],
     files: [file(`chartreuse/charts/${id}/index.ts`, code), file(`chartreuse/charts/${id}/meta.json`, stamped(meta, JSON.parse(readFileSync(join(dir, "data.json"), "utf8")))),
       file(`chartreuse/charts/${id}/data.json`, readFileSync(join(dir, "data.json"), "utf8"))],
     meta: { tier: meta.tier, family: meta.family, license: "MIT", data: meta.source } };

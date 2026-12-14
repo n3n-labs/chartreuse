@@ -84,10 +84,10 @@ export type Ctx = {
   width: number;                 // el's width in px at render time
   height?: number;               // the height the drawing may fill, when the host knows it (portrait video renders); fill it on phones (docs/mobile.md)
   reduced: boolean;              // prefers-reduced-motion: render the final state, no animation
-  ink: (i: number) => string;    // categorical colour i (0-5), a CSS var string; never more than six
+  ink: (i: number) => string;    // categorical colour i, a CSS var string: 0-5 are c1-c6, 6 is c7 (c1 if the theme has six); then c1-c6 repeat
   line: (i: number) => string;   // ink i's line shade for strokes and small dots (strokes in ink(i) get it automatically)
   rest: string;                  // CSS var for resting marks (not highlighted)
-  tokens: Record<string, string>;// resolved colours for canvas: ink0..ink5, line0..line5, fg, muted, grid, rest, surface, paper, fail
+  tokens: Record<string, string>;// resolved colours for canvas: ink0..ink6, line0..line6 (6: c7, else c1), fg, muted, grid, rest, surface, paper, fail
   fmt: (v: number, unit?: string) => string;
   svg: (w: number, h: number) => import("d3").Selection<SVGSVGElement, unknown, null, undefined>; // responsive viewBox svg appended to el
   canvas: (w: number, h: number) => { cv: HTMLCanvasElement; g: CanvasRenderingContext2D }; // hi-dpi canvas appended to el

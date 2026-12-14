@@ -3,10 +3,10 @@
 > Use a scatter with a fitted line when you want to state how strongly two measures move together, and show who sits far from the trend.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add trend-scatter`, or registry item `/r/trend-scatter.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add trend-scatter`, or registry item `/r/trend-scatter.json`
 - Example: **Meat eating rises with income, but South Asia eats far below the line and Mongolia far above** (Meat supplied for eating per person (kg a year) and GDP per person (international $, PPP), 2022, 180 countries)
 - How to read it: Each dot is a country; the line is the least-squares fit of meat on log income, and r says how tightly the dots follow it.
-- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - you want to state the strength of a relationship with a number

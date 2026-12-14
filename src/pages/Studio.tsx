@@ -9,7 +9,10 @@ import { PHYSICS, type PhysicsKey, type PhysicsValues } from "../lib/look";
 import { SOUND_LEVELS, MOTION_SOUNDS, lookSoundSet, type MotionSoundPick } from "../lib/look";
 import { FEEL, FEELS, setFeel, type FeelName } from "../lib/look";
 import { autoSpeed, effectiveSpeed, estimate, sizeWarning, videoSeconds } from "../../cli/estimate.mjs";
-import { parseRows, toCsv, type Parsed } from "../lib/rows";
+import { applyFix, decodeText, extractTable, parseRows, toCsv, type Fix, type Parsed } from "../lib/rows";
+import { track } from "../lib/track";
+import { suggestionsFor, type Suggestion } from "../lib/suggest";
+import { ownLabels } from "../lib/ownlabels";
 import { PRESETS, getLook as getSiteLook, setLook as setSiteLook } from "../lib/themeswitch";
 import { PAPERS } from "../lib/themegen";
 import * as soundLib from "../lib/sound";
@@ -19,11 +22,16 @@ import { Select as Pick, type SelectOption } from "../components/Select";
 import { addonsOf, markFor, markLabels, type Addon } from "../lib/addons";
 import "./studio.css";
 import { ThemeStudio } from "../components/ThemeStudio";
+import { PRELAUNCH } from "../lib/launch";
 import type { EmbedState } from "./Embed";
 
 const { sound } = soundLib;
 const KEY = "cr.studio.look", TAB_KEY = "cr.studio.tab";
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
+// your rows from a file: read in the browser, at most 2 MB
+const FILE_MAX = 2 * 1024 * 1024, FILE_EXT = /\.(csv|tsv|json|md|markdown|txt)$/i;
+const FILE_ACCEPT = ".csv,.tsv,.json,.md,.markdown,.txt,text/csv,text/tab-separated-values,application/json,text/markdown,text/plain";
+const isFileDrag = (e: React.DragEvent) => e.dataTransfer.types.includes("Files");
 const RM = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Presets: a size and type that read well there. They keep the theme, tone, paper, pattern and mode.
@@ -84,6 +92,7 @@ function initialLook(q: URLSearchParams): { look: Look; errors: string[] } {
 export function Studio() {
   const { id = "dumbbell" } = useParams(); const meta = byId.get(id); const nav = useNavigate();
   const [q, setQ] = useSearchParams();
+  const finding = q.get("tab") === "data";
   const [boot] = useState(() => initialLook(q));
   const [hist, setHist] = useState({ stack: [boot.look], i: 0 }); const last = useRef({ key: "", at: 0 });
   const look = hist.stack[hist.i];
@@ -93,12 +102,20 @@ export function Studio() {
   const [device, setDevice] = useState<Screen>(() => { try { const v = sessionStorage.getItem("cr.studio.screen"); return v === "iphone" || v === "mac" ? v : "video"; } catch { return "video"; } });
   const [turned, setTurned] = useState(() => { try { return sessionStorage.getItem("cr.studio.turned") === "1"; } catch { return false; } });
   useEffect(() => { try { sessionStorage.setItem("cr.studio.screen", device); sessionStorage.setItem("cr.studio.turned", turned ? "1" : "0"); } catch {} }, [device, turned]);
-  const [paste, setPaste] = useState(""), [parsed, setParsed] = useState<Parsed | null>(null), [mine, setMine] = useState<unknown>(null), [credit, setCredit] = useState("");
+  const [paste, setPaste] = useState(""), [fileNote, setFileNote] = useState<{ text: string; bad?: boolean } | null>(null), [over, setOver] = useState(false), fileRef = useRef<HTMLInputElement>(null), pasteRef = useRef<HTMLTextAreaElement>(null), [ownRows, setOwnRows] = useState(0), [parsed, setParsed] = useState<Parsed | null>(null), [mine, setMine] = useState<unknown>(null), [credit, setCredit] = useState("");
+  // your rows' column names (the chart's key -> yours), for the title, units and axis words drawn with them (src/lib/ownlabels.ts)
+  const [cols, setCols] = useState<Record<string, string> | null>(null);
+  // charts that fit your rows (src/lib/suggest.ts): worked out in this browser after each "Use these rows", newest wins
+  const [sugg, setSugg] = useState<{ about: string; list: Suggestion[] } | "busy" | null>(null), suggRun = useRef(0);
+  // another chart (the picker or a suggestion) keeps your rows: they're checked again for it once it's open
+  useEffect(() => () => { suggRun.current++; }, [id]);
+  const recheck = useRef<(() => void) | null>(null), shownId = useRef(id);
+  useEffect(() => { if (shownId.current === id) return; shownId.current = id; recheck.current?.(); }, [id]);
   const [format, setFormat] = useState<"mp4" | "gif" | "png">(() => (q.get("format") === "png" ? "png" : q.get("format") === "gif" ? "gif" : "mp4")); // ?format=png: the preview shows the resting chart
   const [said, setSaid] = useState("");
   const [own_, setOwn] = useState<PhysicsValues | null>(null); // the chart's own physics values, shown as "auto"
   const [steps, setSteps] = useState(0); // the chart's Play steps (from the preview), for the speed and the length
-  const [tab, setTabRaw] = useState<Tab>(() => { try { const t = localStorage.getItem(TAB_KEY) as Tab | null; if (t && TABS.some(([k]) => k === t)) return t; } catch {} return "look"; });
+  const [tab, setTabRaw] = useState<Tab>(() => { if (finding) return "data"; if (q.get("tab") === "export") return "export"; try { const t = localStorage.getItem(TAB_KEY) as Tab | null; if (t && TABS.some(([k]) => k === t)) return t; } catch {} return "look"; });
   const setTab = (t: Tab) => { setTabRaw(t); try { localStorage.setItem(TAB_KEY, t); } catch {} };
 
   // every change goes through here: one undo step per change, slider drags coalesce into one
@@ -133,11 +150,18 @@ export function Studio() {
   useEffect(() => { const on = (e: KeyboardEvent) => { if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "z") return;
       const t = e.target as HTMLElement; if (t.closest("textarea, input[type=text], input[type=number]")) return; e.preventDefault(); e.shiftKey ? redo() : undo(); };
     addEventListener("keydown", on); return () => removeEventListener("keydown", on); }, []);
+  // a file dropped beside the rows box must not open in the tab (and leave the Studio) while the Data page is shown
+  useEffect(() => { if (tab !== "data") return; const stop = (e: DragEvent) => { if (e.dataTransfer?.types.includes("Files")) e.preventDefault(); };
+    addEventListener("dragover", stop); addEventListener("drop", stop); return () => { removeEventListener("dragover", stop); removeEventListener("drop", stop); }; }, [tab]);
   // sticky parts sit under the site's bar, whatever its height (it wraps on phones)
   const mainRef = useRef<HTMLElement>(null);
   useLayoutEffect(() => { const bar = document.querySelector<HTMLElement>(".cr-top"), m = mainRef.current; if (!m) return;
     const on = () => m.style.setProperty("--st-top", `${bar && getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0}px`);
     on(); const ro = bar ? new ResizeObserver(on) : null; if (bar) ro!.observe(bar); return () => ro?.disconnect(); }, [!!meta]);
+  // phones: while a field in the settings has focus, the sticky chart lets go, so it and the keyboard never cover the field
+  useEffect(() => { const m = mainRef.current; if (!m) return; const field = (t: EventTarget | null) => t instanceof HTMLElement && !!t.closest(".st-panel") && t.matches("textarea, input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file])");
+    const on = (e: FocusEvent) => { if (field(e.target)) m.classList.add("is-typing"); }, off = (e: FocusEvent) => { if (field(e.target)) m.classList.remove("is-typing"); };
+    m.addEventListener("focusin", on); m.addEventListener("focusout", off); return () => { m.removeEventListener("focusin", on); m.removeEventListener("focusout", off); m.classList.remove("is-typing"); }; }, [!!meta]);
   // live playback follows the look's level and volume (ambient by default)
   useEffect(() => { const w = window as any; w.__crSoundLevel = look.motion.soundLevel; w.__crSoundVolume = look.motion.soundVolume; return () => { delete w.__crSoundLevel; delete w.__crSoundVolume; }; }, [look.motion.soundLevel, look.motion.soundVolume]);
 
@@ -145,20 +169,67 @@ export function Studio() {
 
   const [W, H] = parseSize(look.frame.size) ?? [1080, 1920];
   const flash = (s: string) => { setSaid(s); setTimeout(() => setSaid(""), 1800); };
-  const copy = (text: string, what: string) => { navigator.clipboard?.writeText(text).then(() => flash(`${what} copied`), () => flash("Couldn't copy: select the text instead")); };
+  const copy = async (text: string, what: string) => {
+    try { await navigator.clipboard.writeText(text); }
+    catch { flash("Couldn't copy: select the text instead"); return; }
+    flash(`${what} copied`);
+    track("studio.copied", { chart_id: meta.id, format, item: what });
+  };
   const download = (name: string, text: string, type: string) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); flash(`${name} downloaded`); };
   const lookJson = JSON.stringify(lookDiff(look), null, 2);
-  const cmd = `npx chartreuse render ${meta.id} --look look.json${mine ? " --data rows.csv" : ""}${mine && credit.trim() ? ` --source "${credit.trim().replace(/"/g, "'")}"` : ""} --format ${format} --size ${W}x${H}`;
+  const ownTitle = mine && cols ? ownLabels(meta, mine, cols).title : "";
+  const cmd = `npx chartreuse render ${meta.id} --look look.json${mine ? " --data rows.csv" : ""}${mine && ownTitle ? ` --title "${ownTitle.replace(/"/g, "'")}"` : ""}${mine && credit.trim() ? ` --source "${credit.trim().replace(/"/g, "'")}"` : ""} --format ${format} --size ${W}x${H}`;
   const rowsCsv = Array.isArray(mine) ? toCsv(mine as Record<string, unknown>[]) : mine ? JSON.stringify(mine) : "";
   const prompt = `Render the Chartreuse chart "${meta.id}" (${meta.name}) as a ${W}×${H} ${format.toUpperCase()} with this look. In the project that has Chartreuse (\`npx chartreuse add ${meta.id}\` adds the chart and its core, including chartreuse/lib/look.ts), save the look JSON below as look.json${mine ? `, save the rows below as rows.${Array.isArray(mine) ? "csv" : "json"} (and use that name after --data)` : ""}, then run \`${cmd}\` and report the file it wrote. Flags given on the command line override the look; the look's format is documented in docs/look-format.md, and \`chartreuse render --help\` lists the flags. look.json:\n${JSON.stringify(lookDiff(look))}${mine ? `\nrows:\n${rowsCsv}` : ""}`;
   const own = !!mine;
-  // your rows never get the example's words or tuned settings (meta.hints), as with render --data
-  const ownMeta = useMemo(() => ({ ...meta, hints: {} }), [meta]);
+  // your rows never get the example's words or tuned settings (meta.hints), as with render --data: the title, units and axis
+  // words come from your columns instead (src/lib/ownlabels.ts), and the example's underline and callouts go
+  const labels = useMemo(() => (mine ? ownLabels(meta, mine, cols) : null), [meta, mine, cols]);
+  const ownMeta = useMemo(() => ({ ...meta, ...labels }), [meta, labels]);
   const seconds = videoSeconds({ steps, speed }), base = look.motion.speed ?? autoSpeed({ steps });
   const sizeWarn = format === "png" ? null : sizeWarning(estimate({ format, W, H, seconds }), format);
 
-  const usePaste = async () => { const m = await loadChart(meta.id); const p = parseRows(paste, meta, m?.data); setParsed(p); if (!p.errors.length) { setMine(p.data); setNonce((n) => n + 1); } };
-  const clearData = () => { setMine(null); setParsed(null); setPaste(""); if (!look.frame.citation) edit((l) => { l.frame.citation = true; }); setNonce((n) => n + 1); };
+  // check the rows in the box (or `text`) and draw them; a check that throws still says what went wrong
+  // `drop`: rows that don't fit this chart stop showing (after a switch of chart; while editing, the last good rows stay)
+  const usePaste = async (text = paste, note: { text: string; bad?: boolean } | null = null, drop = false, discover = false) => {
+    const run = ++suggRun.current;
+    setFileNote(note);
+    let p: Parsed; try { const m = await loadChart(meta.id); p = parseRows(text, meta, m?.data); }
+    catch (e) { const t = `Couldn't read these rows: ${(e as Error)?.message ?? e}`; p = { data: null, rows: 0, format: "csv", errors: [t], warnings: [], issues: [{ text: t }] }; }
+    if (run !== suggRun.current) return;
+    setParsed(p); if (!p.errors.length) { setMine(p.data); setCols(p.columns ?? null); setOwnRows(p.rows); setNonce((n) => n + 1); } else if (drop) { setMine(null); setCols(null); setNonce((n) => n + 1); }
+    setSugg("busy");
+    try {
+      const matches = await suggestionsFor(text, CHARTS, async cid => (await loadChart(cid))?.data, meta.id, finding ? 3 : undefined);
+      if (run !== suggRun.current) return;
+      setSugg(matches);
+      if (discover) track("studio.recommendations_shown", { chart_id: meta.id, result_count: matches?.list.length ?? 0, current_fits: !p.errors.length });
+    } catch { if (run === suggRun.current) setSugg(null); }
+  };
+  recheck.current = () => { if (paste.trim() && (mine || parsed)) usePaste(paste, null, true); };
+  const openSuggestion = (x: Suggestion) => {
+    if (finding) mainRef.current?.querySelector(".st-preview")?.scrollIntoView({ block: "center" });
+    track("studio.recommendation_opened", { chart_id: x.id, where: finding ? "hero" : "studio" }); nav(`/studio/${x.id}${location.search}`); flash(`Opened the ${x.name} with your rows`); };
+  // a file is read here, in the browser (nothing is uploaded): its text goes in the box, then the same check as a paste
+  const readFile = (f: File | undefined) => { if (!f) return; const bad = (text: string) => setFileNote({ text, bad: true });
+    if (!FILE_EXT.test(f.name)) return bad(`"${f.name}" isn't a data file. Use .csv, .tsv, .json, .md or .txt.`);
+    if (f.size > FILE_MAX) return bad(`"${f.name}" is ${(f.size / 1048576).toFixed(1)} MB; the limit is 2 MB.`);
+    const r = new FileReader();
+    r.onerror = () => bad(`Couldn't read "${f.name}".`);
+    r.onload = () => { let text = decodeText(r.result as ArrayBuffer), note = `Read ${f.name}.`;
+      if (text == null) return bad(`"${f.name}" isn't plain text. Save it as UTF-8 text (CSV, for example) and try again.`);
+      if (/\.(md|markdown|txt)$/i.test(f.name)) { const t = extractTable(text, meta);
+        if (t) { text = t.text + "\n"; note = `Read ${f.name}${t.count > 1 ? `: table ${t.index + 1} of ${t.count}, the one whose columns match best` : ""}.`; }
+        else if (/\.(md|markdown)$/i.test(f.name)) return bad(`No table in "${f.name}". A Markdown table has a header line, then a line like | --- | --- |.`); }
+      setPaste(text); usePaste(text, { text: note }, true, finding); };
+    r.readAsArrayBuffer(f); };
+  const issues: { text: string; fix?: Fix }[] = parsed ? (parsed.issues.length ? parsed.issues : parsed.errors.map((text) => ({ text }))) : [];
+  const fixIt = (fix: Fix) => { const t = applyFix(paste, fix, meta); setPaste(t); usePaste(t); requestAnimationFrame(() => pasteRef.current?.focus()); };
+  const loadSample = async () => { if (paste.trim() && !confirm("Replace the rows in the box with the example's?")) return;
+    const m = await loadChart(meta.id); const d = m?.data;
+    const flat = Array.isArray(d) && d.every((r) => r && typeof r === "object" && !Array.isArray(r) && Object.values(r).every((v) => v === null || typeof v !== "object"));
+    setPaste(flat ? toCsv(d as Record<string, unknown>[]) : JSON.stringify(d, null, 2) + "\n"); setParsed(null); setFileNote({ text: "The example's rows, in the format the chart takes. Edit them or use them as they are." }); };
+  const clearData = () => { suggRun.current++; setSugg(null); setMine(null); setCols(null); setParsed(null); setPaste(""); setFileNote(null); if (!look.frame.citation) edit((l) => { l.frame.citation = true; }); setNonce((n) => n + 1); };
   // a reset puts the group back exactly: the defaults, then a fresh mount of the chart (nothing carried over from the old drawing)
   const reset = (group: "look" | "text" | "frame" | "motion" | "sound" | "feel" | "physics") => { edit((l) => { const d = defaultLook();
     if (group === "feel") l.feel = d.feel;
@@ -183,7 +254,7 @@ export function Studio() {
       </header>
       {boot.errors.length > 0 && <p className="st-warn" role="alert">Some of the link's look couldn't be used, so those settings are back to default: {boot.errors.join("; ")}.</p>}
 
-      <div className="st-grid">
+      <div className="st-grid" data-find={q.get("tab") === shown ? "true" : undefined}>
         <div className="st-left">
           <div className="st-card-h">
             <span className="cr-dot" data-f={meta.family} aria-hidden="true" />
@@ -193,7 +264,6 @@ export function Studio() {
               <span className="st-tag">{fam}</span>
               {meta.mobile && <span className="st-tag" title={meta.mobileNote}>{MOB[meta.mobile]}</span>}
               {!!interactive?.length && <span className="st-tag" title={`Interactive: ${interactive.join(", ")}`}>Interactive</span>}
-              <span className="st-tag">Free</span>
             </span>
           </div>
           <div className="st-screens" role="radiogroup" aria-label="Preview on">
@@ -204,7 +274,7 @@ export function Studio() {
           <section className="st-preview" aria-label="Preview">
             {device === "video"
               ? <Stage meta={mine ? ownMeta : meta} look={look} data={mine} source={own ? (look.frame.citation ? (credit.trim() || "your data") : false) : meta.source} nonce={nonce} play={format !== "png"} onPhysics={setOwn} onSteps={setSteps} />
-              : <Device kind={device} turned={turned} id={meta.id} state={{ theme: look.theme, tone: look.tone, paper: look.paper, pattern: look.pattern, mode: look.mode, data: mine ?? undefined, source: own ? (look.frame.citation ? (credit.trim() || "your data") : false) : undefined, addons: look.addons, nonce }} />}
+              : <Device kind={device} turned={turned} id={meta.id} state={{ theme: look.theme, tone: look.tone, paper: look.paper, pattern: look.pattern, mode: look.mode, data: mine ?? undefined, labels: labels ?? undefined, source: own ? (look.frame.citation ? (credit.trim() || "your data") : false) : undefined, addons: look.addons, nonce }} />}
           </section>
           <div className="st-bar">
             <span className="st-px"><b>{W} × {H}</b></span>
@@ -310,21 +380,54 @@ export function Studio() {
               <Toggle label="Show the chart's annotations" on={look.annotations} set={(v) => edit((l) => { l.annotations = v; })} />
               <p className="st-note">Underlines, highlights, badges, arrows and notes the chart draws itself.</p>
             </Group>}
-            {shown === "annotations" && <AddonsGroup meta={meta} look={look} edit={edit} />}
+            {shown === "annotations" && <AddonsGroup meta={mine ? ownMeta : meta} look={look} edit={edit} />}
 
             {shown === "data" && <Group title="Data" onReset={clearData} resetLabel="Use the example">
-              <p className="st-note">Paste CSV with a header line, or JSON, with the fields <code>{meta.fields.map((f) => f.name).join(", ")}</code>. It stays in this browser.</p>
+              {finding ? <p className="st-note">Paste spreadsheet rows with column headers or drop a CSV to see up to three chart suggestions. Your data stays in this browser.</p> : <p className="st-note">Paste CSV, TSV, JSON or a Markdown table with the fields <code>{meta.fields.map((f) => f.name).join(", ")}</code>, or drop a file on the box. It stays in this browser.</p>}
               <label className="st-l" htmlFor="paste">Your rows</label>
-              <textarea id="paste" rows={5} spellCheck={false} value={paste} onChange={(e) => setPaste(e.target.value)} aria-describedby="paste-msg" placeholder={`${meta.fields.map((f) => f.name).join(",")}\n…`} />
-              <div className="st-row st-inline">
-                <button type="button" className="cr-chip" onClick={usePaste} disabled={!paste.trim()}>Use these rows</button>
-                {own && <button type="button" className="cr-chip" onClick={() => download(Array.isArray(mine) ? "rows.csv" : "rows.json", rowsCsv, "text/plain")}>Download {Array.isArray(mine) ? "rows.csv" : "rows.json"}</button>}
+              <textarea ref={pasteRef} id="paste" rows={5} spellCheck={false} value={paste} onChange={(e) => {
+                const value = e.target.value;
+                setPaste(value);
+                if (fileNote) setFileNote(null);
+                suggRun.current++;
+                setSugg(null);
+                if (finding && (e.nativeEvent as InputEvent).inputType === "insertFromPaste" && value.trim()) usePaste(value, null, true, true);
+              }} aria-describedby="paste-msg paste-files" placeholder={`${meta.fields.map((f) => f.name).join(",")}\n…`}
+                className={over ? "is-over" : undefined} onDragEnter={(e) => { if (!isFileDrag(e)) return; e.preventDefault(); setOver(true); }}
+                onDragOver={(e) => { if (!isFileDrag(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; if (!over) setOver(true); }}
+                onDragLeave={() => setOver(false)} onDrop={(e) => { setOver(false); if (!isFileDrag(e)) return; e.preventDefault(); readFile(e.dataTransfer.files[0]); }} />
+              <div className="st-actions">
+                <button type="button" className="cr-chip st-tap" onClick={() => usePaste(paste, null, false, finding)} disabled={!paste.trim()}>Use these rows</button>
+                <button type="button" className="cr-chip st-tap" onClick={() => fileRef.current?.click()} aria-describedby="paste-files">Upload a file</button>
+                <button type="button" className="cr-chip st-tap" onClick={loadSample}>Load a sample</button>
+                <input ref={fileRef} id="st-file" type="file" className="st-vh" tabIndex={-1} aria-hidden="true" accept={FILE_ACCEPT} onChange={(e) => { readFile(e.target.files?.[0]); e.target.value = ""; }} />
+                {own && <button type="button" className="cr-chip st-tap" onClick={() => download(Array.isArray(mine) ? "rows.csv" : "rows.json", rowsCsv, "text/plain")}>Download {Array.isArray(mine) ? "rows.csv" : "rows.json"}</button>}
               </div>
+              <p className="st-note st-small" id="paste-files">Files: .csv, .tsv, .json, .md or .txt, up to 2 MB. Read here, never uploaded.</p>
               <div id="paste-msg" aria-live="polite">
-                {parsed?.errors.length ? <ul className="st-err">{parsed.errors.map((e) => <li key={e}>{e}</li>)}</ul> : own ? <p className="st-ok">Showing your {parsed?.rows} rows.</p> : null}
+                {fileNote && (fileNote.bad ? <ul className="st-err"><li>{fileNote.text}</li></ul> : <p className="st-note">{fileNote.text}</p>)}
+                {parsed?.errors.length && !(finding && (sugg === "busy" || sugg?.list.length)) ? <ul className="st-err">
+                  {issues.slice(0, 5).map((x) => <li key={x.text}>{x.text}
+                    {x.fix && <> <button type="button" className="st-link" onClick={() => fixIt(x.fix!)}>{x.fix.label}</button></>}</li>)}
+                  {issues.length > 5 && <li className="st-more">And {issues.length - 5} more.</li>}
+                </ul> : own ? <p className="st-ok">Showing your {ownRows} {ownRows === 1 ? "row" : "rows"}.</p> : null}
                 {parsed?.warnings.map((w) => <p key={w} className="st-note">{w}</p>)}
               </div>
               {own && <label className="st-row"><span className="st-l">Credit line</span><input type="text" value={credit} onChange={(e) => setCredit(e.target.value)} placeholder="Source: your data" /></label>}
+              {sugg && <section className="st-sugg" aria-labelledby="sugg-h" aria-busy={sugg === "busy"}>
+                <h3 id="sugg-h" className="st-l">{parsed?.errors.length ? "Charts these rows fit" : "Other charts for these rows"}</h3>
+                {sugg === "busy" ? <p className="st-note st-small">Finding charts that fit…</p> : <>
+                  {sugg.about && <p className="st-note st-small">Your rows: {sugg.about}.</p>}
+                  {sugg.list.length ? <ul className="st-sugg-list">{sugg.list.map((x) => <li key={x.id}>
+                    <button type="button" className="st-sugg-card" onClick={() => openSuggestion(x)}>
+                      <span className="cr-dot" aria-hidden="true" />
+                      <span className="st-sugg-t"><b>{x.name}</b><span>{x.why}</span><small>{FAMILIES.find((f) => f.id === x.family)?.everyday ?? x.family}</small></span>
+                      <span className="st-sugg-go" aria-hidden="true">→</span>
+                    </button></li>)}</ul>
+                  : <p className="st-note">{parsed && !parsed.errors.length ? <>No other chart takes these rows as they are. They work in the {meta.name}, shown here.</>
+                    : <>No chart takes these rows as they are. Fix them above for the {meta.name}, or <button type="button" className="st-link" onClick={loadSample}>load its sample</button> to see the columns it takes.</>}</p>}
+                </>}
+              </section>}
             </Group>}
 
             {shown === "export" && <section className="st-group st-get" aria-labelledby="get-h">
@@ -332,6 +435,7 @@ export function Studio() {
               <Seg label="Format" value={format} options={[["mp4", "MP4 video"], ["gif", "GIF"], ["png", "PNG image"]]} onChange={(v) => setFormat(v as "mp4" | "gif" | "png")} />
               {format !== "png" && <div className="st-row"><span className="st-lab">Faster</span><FasterControl look={look} seconds={seconds} edit={edit} /></div>}
               {sizeWarn && <p className="st-warn" role="status">{sizeWarn}</p>}
+              {PRELAUNCH && <p className="st-note">The <code>chartreuse</code> command is on npm at launch. Until then, keep the look: download look.json, or use the PNG button on any chart.</p>}
               <p className="st-note">In your project, save the look as <code>look.json</code>{own ? <> and your rows as <code>{Array.isArray(mine) ? "rows.csv" : "rows.json"}</code></> : null}, then run:</p>
               <pre className="st-cmd" tabIndex={0} aria-label="Render command">{cmd}</pre>
               <div className="st-actions">
@@ -399,7 +503,7 @@ function Stage({ meta, look, data, source, nonce, play, onPhysics, onSteps }: { 
   // the room: the column's width, and the height under the stage's place on the page (less the bar under it), so the whole
   // card and its bar are in view at once on a desktop; phones get most of the screen
   useLayoutEffect(() => { const el = box.current!; const on = () => { const top = el.getBoundingClientRect().top + scrollY;
-      setRoom({ w: el.clientWidth, h: innerWidth < 900 ? innerHeight * 0.62 : innerHeight - Math.min(top, 240) - 64 }); };
+      setRoom({ w: el.clientWidth, h: innerWidth < 900 ? innerHeight * 0.4 : innerHeight - Math.min(top, 300) - 56 }); };
     on(); const ro = new ResizeObserver(on); ro.observe(el); addEventListener("resize", on); return () => { ro.disconnect(); removeEventListener("resize", on); }; }, []);
   const k = Math.min(room.w / w, Math.max(240, room.h) / h);
   // portrait with the automatic title: shrink it until it fits 2 lines (the render's fitTitle)
@@ -451,7 +555,7 @@ function Device({ kind, turned, id, state }: { kind: Exclude<Screen, "video">; t
   const box = useRef<HTMLDivElement>(null), frame = useRef<HTMLIFrameElement>(null), stateRef = useRef(state); stateRef.current = state;
   const [room, setRoom] = useState({ w: 600, h: 700 });
   useLayoutEffect(() => { const el = box.current!; const on = () => { const top = el.getBoundingClientRect().top + scrollY;
-      setRoom({ w: el.clientWidth, h: innerWidth < 900 ? innerHeight * 0.62 : innerHeight - Math.min(top, 240) - 64 }); };
+      setRoom({ w: el.clientWidth, h: innerWidth < 900 ? innerHeight * 0.4 : innerHeight - Math.min(top, 300) - 56 }); };
     on(); const ro = new ResizeObserver(on); ro.observe(el); addEventListener("resize", on); return () => { ro.disconnect(); removeEventListener("resize", on); }; }, []);
   // the body's size around the screen: the phone's bezel all round; the laptop's lid bezel plus its base below
   const ow = sw + spec.bezel * 2, oh = sh + spec.bezel * 2 + (kind === "mac" ? 30 : 0), outerW = kind === "mac" ? ow * 1.12 : ow;
@@ -533,7 +637,7 @@ function AddonsGroup({ meta, look, edit }: { meta: ChartMeta; look: Look; edit: 
       {(words != null || under) && <div className="st-addon" role="group" aria-label="Underline colour">
         <span className="st-l">Colour</span>
         {[0, 1, 2, 3, 4, 5].map((i) => <button key={i} type="button" className="cr-chip" aria-label={`Theme colour ${i + 1}`} aria-pressed={(under?.ink ?? 0) === i && words == null}
-          style={{ width: 28, height: 28, padding: 0, borderRadius: 999, background: `var(--c${i + 1})` }}
+          style={{ width: 36, height: 36, minHeight: 36, padding: 0, borderRadius: 999, background: `var(--c${i + 1})` }}
           onClick={() => { const w = (words ?? under?.words ?? "").trim(); if (!w || !meta.title.toLowerCase().includes(w.toLowerCase())) return; put("underline", { type: "underline", words: w, in: "title", ink: i }); setWords(null); }} />)}
       </div>}
     </Group>

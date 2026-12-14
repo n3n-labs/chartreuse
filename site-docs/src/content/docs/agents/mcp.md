@@ -3,11 +3,6 @@ title: MCP server
 description: Connect the Chartreuse MCP server to Claude, Cursor or any MCP client, and what each of its seven tools does.
 ---
 
-:::caution[Not on npm yet]
-<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
-The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse …` and `npx -y chartreuse mcp` (the MCP server ships in the package) don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
-:::
-
 The MCP server lets an agent choose a chart for real data, read its page, and fetch its code. It runs locally over stdio and reads the public catalogue; its MCP registry name is `io.github.n3n-labs/chartreuse`.
 
 ## Connect it

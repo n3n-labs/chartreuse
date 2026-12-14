@@ -3,10 +3,10 @@
 > Use a 24-hour clock to show activity around the hours of a day, so the rhythm of night and day reads like a clock face.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add radial-clock`, or registry item `/r/radial-clock.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add radial-clock`, or registry item `/r/radial-clock.json`
 - Example: **English Wikipedia is busiest at 19:00 UTC and quietest at 07:00** (Average English Wikipedia page views per hour by people (not bots), UTC, 7 October to 3 November 2024)
 - How to read it: Each wedge is one hour of the day, midnight UTC at the top; longer wedges mean more page views, and the orange line is weekends.
-- Phone: Not recommended for mobile (2 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - activity across the 24 hours of a day (or 7 days of a week)

@@ -32,11 +32,21 @@ const render: ChartRender = (ctx) => {
   const cells: Cell[] = [];
   for (let i = 1; i < n; i++) for (let j = 0; j < i; j++) cells.push({ i, j, r: pearson(ranks[i], ranks[j]) });
   // phones (docs/mobile.md): a 340-wide drawing, the key and the mini scatter under the matrix instead of beside it
-  const narrow = ctx.width < 520, W = narrow ? 340 : 600, L = narrow ? 116 : 118, S = Math.min(40, narrow ? (W - L - 2) / (n - 1) : (W - L - 168) / (n - 1)), T = 8, MB = T + (n - 1) * S + (narrow ? 128 : 96);
-  const H = narrow ? Math.max(MB + 60 + 230, fillH(ctx, 340, MB + 290)) : MB, g = ctx.svg(W, H);
+  // ts: how much the core's 11 px text floor (src/lib/textfit.ts) grows text on a phone narrower than the drawing; fs(n) is the
+  // size an n-unit label shows at in drawing units. On phones a long name wraps to two lines, so the name column is only as wide as
+  // its longest line; the column names' length sets where the key goes, and each r shows as many decimals as fit its square
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, ts = narrow ? Math.max(1, 340 / ctx.width) : 1, fs = (k: number) => (narrow ? Math.max(k, 11 * ts) : k);
+  const lines = (m: Measure) => (narrow && m.name.length > 12 && m.name.includes(" ") ? split2(m.name) : [m.name]), nw = (t: string) => t.length * 0.56 * fs(10);
+  const L = narrow ? Math.max(60, 10 + d3.max(M.slice(1), (m) => d3.max(lines(m), nw)!)!) : 118;
+  const S = Math.min(40, narrow ? (W - L - 2) / (n - 1) : (W - L - 168) / (n - 1)), T = 8;
+  const MB = T + (n - 1) * S + (narrow ? 6 + d3.max(M.slice(0, -1), (m) => m.name.length * 0.5 * fs(10))! + 14 : 96);
+  const dec = !narrow || 4 * 0.62 * fs(10) <= S - 4 ? 2 : 1; // phones: r to one decimal when two don't fit the square (tap for two)
+  const rTxt = (r: number) => (dec === 2 ? (r >= 0 ? "" : "−") + Math.abs(r).toFixed(2).replace(/^0/, "") : Math.abs(r) < 0.05 ? "0" : (r >= 0 ? "" : "−") + Math.abs(r).toFixed(1).replace(/^0/, ""));
+  const H = narrow ? Math.round(Math.max(MB + 60 + 230, fillH(ctx, 340, MB + 290))) : MB, g = ctx.svg(W, H);
   const cx = (j: number) => L + j * S, cy = (i: number) => T + (i - 1) * S;
   // row labels (measures 1..n-1) and column labels (0..n-2), angled under the columns
-  g.append("g").selectAll("text").data(M.slice(1)).join("text").attr("class", "lab").attr("x", L - 8).attr("y", (_m, i) => cy(i + 1) + S / 2 + 4).attr("text-anchor", "end").style("font-size", S < 26 ? "10px" : "11.5px").text((m) => m.name);
+  const rl = g.append("g").selectAll("text").data(M.slice(1)).join("text").attr("class", "lab").attr("x", L - 8).attr("y", (m, i) => cy(i + 1) + S / 2 + 4 - (lines(m).length - 1) * fs(10) * 0.5).attr("text-anchor", "end").style("font-size", S < 26 ? "10px" : "11.5px");
+  if (narrow) rl.selectAll("tspan").data((m) => lines(m)).join("tspan").attr("x", L - 8).attr("dy", (_t, i) => (i ? fs(10) * 1.0 : 0)).text((t) => t); else rl.text((m) => m.name);
   g.append("g").selectAll("text").data(M.slice(0, -1)).join("text").attr("class", "lab").style("font-size", S < 26 ? "10px" : "11.5px").attr("text-anchor", "end")
     .attr("transform", (_m, j) => (narrow ? `translate(${cx(j) + S / 2 + 4},${cy(n - 1) + S + 6}) rotate(-90)` : `translate(${cx(j) + S / 2 + 4},${cy(n - 1) + S + 10}) rotate(-40)`)).text((m) => m.name);
   const op = (r: number) => 0.12 + 0.88 * Math.abs(r);
@@ -44,12 +54,13 @@ const render: ChartRender = (ctx) => {
   const sq = cell.append("rect").attr("x", 1.5).attr("y", 1.5).attr("width", S - 3).attr("height", S - 3).attr("rx", 6)
     .style("fill", (c) => (c.r >= 0 ? ctx.ink(0) : ctx.ink(1))).style("fill-opacity", (c) => op(c.r));
   cell.append("text").attr("class", "v").attr("x", S / 2).attr("y", S / 2 + 4).attr("text-anchor", "middle").style("font-size", S < 26 ? "8.5px" : S < 34 ? "10px" : narrow ? "12.5px" : "11px").style("pointer-events", "none")
-    .style("fill", (c) => (Math.abs(c.r) > 0.55 ? "var(--surface)" : "var(--fg)")).text((c) => (c.r >= 0 ? "" : "−") + Math.abs(c.r).toFixed(2).replace(/^0/, ""));
+    .style("fill", (c) => (Math.abs(c.r) > 0.55 ? "var(--surface)" : "var(--fg)")).text((c) => rTxt(c.r));
   // key
   const PX = narrow ? 6 : L + (n - 1) * S + 18, KY = narrow ? MB + 4 : T + 8, key = g.append("g").attr("transform", `translate(${PX},${KY})`);
   key.append("text").style("font-size", "11px").text("Spearman's r");
-  [-1, -0.5, 0, 0.5, 1].forEach((v, i) => { key.append("rect").attr("x", i * 26).attr("y", 8).attr("width", 24).attr("height", 12).attr("rx", 3).style("fill", v >= 0 ? ctx.ink(0) : ctx.ink(1)).style("fill-opacity", op(v));
-    key.append("text").attr("class", "v").attr("x", i * 26 + 12).attr("y", 32).attr("text-anchor", "middle").style("font-size", "9.5px").text(v > 0 ? `+${v}` : `${v}`); });
+  const kp = narrow ? Math.max(26, 4 * 0.62 * fs(9.5) + 6) : 26; // phones: key steps wide enough for "+0.5" at the size it shows at
+  [-1, -0.5, 0, 0.5, 1].forEach((v, i) => { key.append("rect").attr("x", i * kp).attr("y", 8).attr("width", 24).attr("height", 12).attr("rx", 3).style("fill", v >= 0 ? ctx.ink(0) : ctx.ink(1)).style("fill-opacity", op(v));
+    key.append("text").attr("class", "v").attr("x", i * kp + 12).attr("y", narrow ? 20 + fs(9.5) + 2 : 32).attr("text-anchor", "middle").style("font-size", "9.5px").text(v > 0 ? `+${v}` : `${v}`); });
   if (left > 0) g.append("text").attr("x", narrow ? 6 : W - 6).attr("y", H - 6).attr("text-anchor", narrow ? "start" : "end").style("font-size", "10px").style("fill", "var(--muted)").text(`the first ${n} of ${keys.length} measures`);
   // a mini scatter of the chosen pair, top right
   const P = narrow ? { x: 6, y: KY + 62, w: W - 12, h: H - KY - 62 - 22 } : { x: PX, y: T + 76, w: W - PX - 6, h: 170 };
@@ -78,4 +89,6 @@ const render: ChartRender = (ctx) => {
     d3.timeout(() => ctx.sound.chime(), dur(ctx, 700));
   });
 };
+// a name into two lines at the space nearest its middle
+function split2(s: string) { const sp = [...s].map((c, i) => (c === " " ? i : -1)).filter((i) => i > 0), at = sp.sort((a, b) => Math.abs(a - s.length / 2) - Math.abs(b - s.length / 2))[0]; return [s.slice(0, at), s.slice(at + 1)]; }
 export default render;

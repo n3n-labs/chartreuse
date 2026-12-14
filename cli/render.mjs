@@ -6,9 +6,9 @@
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, readdirSync, statSync, rmSync } from "node:fs";
 import { join, resolve, dirname, extname, basename } from "node:path";
 import { tmpdir } from "node:os";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { hasSynth, synthEntry, startLog, addSoundTrack, LEVELS } from "./soundtrack.mjs";
 import { FASTER, GIF_MAX, effectiveSpeed, estimate, sizeWarning, videoSeconds } from "./estimate.mjs";
 import { checkData, dataError, shapeFor } from "./validate.mjs";
@@ -112,7 +112,7 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
                              @fontsource-variable/inter @fontsource-variable/hanken-grotesk @fontsource-variable/geist-mono
                              @fontsource-variable/shantell-sans, plus your theme's), else system fonts. With those packages
                              installed every render uses them, offline or not; without them fonts come from Google Fonts
-  --dir path                 the project folder that holds chartreuse/ (default: here)
+  --dir path                 the project folder that holds chartreuse/ (default: here, then ./src: where add --dir src puts it)
   --out file                 default <id>.mp4, <id>.gif or <id>.png
 Every render credits its data, small, bottom-left: the example's source (CC BY and similar licences ask for it), or yours.
 Renders carry a small "Made with Chartreuse" mark, bottom-right; --no-mark leaves it off.
@@ -150,20 +150,20 @@ function parse(argv) {
 }
 
 // --data: JSON as is; CSV as rows typed by meta.fields (number and year columns become numbers)
-async function loadData(file, meta, example) {
+async function loadData(file, meta, example, root) {
   const p = resolve(file); if (!existsSync(p)) die(`No data file at ${p}`);
   const text = readFileSync(p, "utf8");
   if (/\.json$/i.test(p)) { try { return JSON.parse(text); } catch (e) { die(`${file} is not valid JSON: ${e.message}`); } }
   // a second shape that is one list of rows (sankey's links: source, target, value) takes CSV whose columns cover it
   const listShape = !Array.isArray(example) && (meta.shapes || []).find((s) => s.when.length === 1 && (s.fields || []).some((f) => f.name.startsWith(`${s.when[0]}[].`)));
-  if (listShape) { const { csvParse, tsvParse } = await import("d3"), rows = (/\.tsv$/i.test(p) ? tsvParse : csvParse)(text.replace(/^\uFEFF/, ""));
+  if (listShape) { const { csvParse, tsvParse } = await importD3(root), rows = (/\.tsv$/i.test(p) ? tsvParse : csvParse)(text.replace(/^\uFEFF/, ""));
     const need = listShape.fields.filter((f) => f.name.startsWith(`${listShape.when[0]}[].`) && !f.optional).map((f) => f.name.split(".").pop());
     const miss = need.filter((k) => !rows.columns.includes(k));
     if (miss.length) die(`${file}: as CSV, ${meta.id} takes ${listShape.when[0]} with columns ${need.join(", ")}; missing ${miss.join(", ")}.`);
     const num = (v) => v !== "" && !Number.isNaN(+v), numeric = new Set(rows.columns.filter((k) => rows.some((r) => r[k] !== "") && rows.every((r) => r[k] === "" || num(r[k]))));
     return { [listShape.when[0]]: rows.map((r) => Object.fromEntries(rows.columns.map((k) => [k, numeric.has(k) && num(r[k]) ? +r[k] : r[k]]))) }; }
   if (!Array.isArray(example)) die(`${meta.id}'s data isn't a flat list of rows (see chartreuse/charts/${meta.id}/data.json), so CSV can't fill it. Pass --data rows.json in that shape.`);
-  const { csvParse, tsvParse } = await import("d3");
+  const { csvParse, tsvParse } = await importD3(root);
   const rows = (/\.tsv$/i.test(p) ? tsvParse : csvParse)(text.replace(/^﻿/, ""));
   // columns may have any names (cli/fields.mjs maps them): a column is numeric when the chart's same-named field is, or
   // when every value in it is a number
@@ -211,6 +211,35 @@ function themeCss(arg, root) {
   if (existsSync(preset)) return readFileSync(preset, "utf8");
   const dir = join(root, "chartreuse", "themes"), have = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".css")).map((f) => f.slice(0, -4)) : [];
   die(`No theme "${arg}": not a file, and no chartreuse/themes/${arg}.css.${have.length ? ` Presets here: ${have.join(", ")}.` : ""}`);
+}
+
+// Where a project's chartreuse/ folder can be: the folder `add` wrote to (--dir), then here, then src/ (npx chartreuse add --dir src).
+export function chartRoots(dir, cwd = process.cwd()) {
+  const list = [dir, ".", "src"].filter((d) => d != null && d !== true).map((d) => resolve(cwd, String(d)));
+  return [...new Set(list)];
+}
+export function findRoot(id, dir, cwd = process.cwd()) {
+  const roots = chartRoots(dir, cwd);
+  return { root: roots.find((r) => existsSync(join(r, "chartreuse", "charts", id, "index.ts"))), searched: roots.map((r) => join(r, "chartreuse", "charts")) };
+}
+
+// A package is "there" when node_modules/<pkg> exists in the project (or any folder above it) or in Chartreuse's own folder.
+export function hasPackage(name, root) {
+  for (const s of [resolve(root), PKG_ROOT]) for (let d = s; ; d = dirname(d)) { if (existsSync(join(d, "node_modules", name, "package.json"))) return true; if (dirname(d) === d) break; }
+  return false;
+}
+// the bare packages a chart's source imports (d3, topojson-client …), read from its files and the core's
+function chartPackages(...dirs) {
+  const found = new Set(), re = /(?:from\s+|import\s*\(\s*|import\s+)["']([^."'\/][^"']*)["']/g;
+  const walk = (d) => { let names; try { names = readdirSync(d); } catch { return; }
+    for (const n of names) { const f = join(d, n), st = statSync(f); if (st.isDirectory()) walk(f);
+      else if (/\.(ts|tsx|js|mjs)$/.test(n)) for (const m of readFileSync(f, "utf8").matchAll(re)) { const sp = m[1].split("/"); found.add(m[1].startsWith("@") ? sp.slice(0, 2).join("/") : sp[0]); } } };
+  dirs.forEach(walk); return [...found].filter((x) => !x.startsWith("node:"));
+}
+// d3's CSV parser, found in the project first (npx runs this file from its cache, which has no d3)
+async function importD3(root) {
+  for (const base of [join(root, "package.json"), join(PKG_ROOT, "package.json")]) { try { return await import(pathToFileURL(createRequire(base).resolve("d3")).href); } catch {} }
+  return import("d3");
 }
 
 function findFfmpeg(root) {
@@ -452,9 +481,18 @@ const CALLOUT_REPORT = `(() => {
 export async function render(argv) {
   const o = parse(argv);
   if (o.help || !o._.length) { console.log(HELP); return; }
-  const id = o._[0], root = resolve(o.dir || "."), chart = join(root, "chartreuse", "charts", id), lib = join(root, "chartreuse", "lib");
-  if (!existsSync(join(chart, "index.ts"))) die(`No chart "${id}" in ${join(root, "chartreuse", "charts")}. Add it first: npx chartreuse add ${id}`);
+  const id = o._[0], found = findRoot(id, o.dir);
+  if (!found.root) die(`No chart "${id}" in ${found.searched.length === 1 ? "" : "any of "}${found.searched.join(", ")}. Add it first: npx chartreuse add ${id}   (added with --dir? pass the same --dir here)`);
+  const root = found.root, chart = join(root, "chartreuse", "charts", id), lib = join(root, "chartreuse", "lib");
+  if (root !== resolve(".")) console.error(`note: using the chartreuse/ folder in ${root}`);
   if (!existsSync(join(lib, "mount.ts"))) die(`No chartreuse/lib/mount.ts in ${root}. Run npx chartreuse add ${id} (it installs the core too).`);
+  // everything render needs from outside Chartreuse, checked before any work: one line with the fix
+  const need = [...new Set([...["esbuild", "playwright-core"].filter((x) => !hasPackage(x, root)), ...chartPackages(chart, lib).filter((x) => !hasPackage(x, root))])];
+  if (need.length) die(`${id} needs ${need.join(", ")}: npm i ${need.join(" ")}`);
+  if (!/^png$/i.test(String(o.format || (o.out && /\.(png|gif)$/i.exec(o.out)?.[1]) || "mp4"))) {
+    const ok = spawnSync(findFfmpeg(root), ["-version"], { stdio: "ignore" });
+    if (ok.error || ok.status) die("ffmpeg not found. MP4 and GIF need it: npm i ffmpeg-static  (or install ffmpeg and put it on your PATH)");
+  }
   // a Studio look fills in every flag you didn't give (flags win); its type, frame and speed are applied in the page
   const look = o.look ? await loadLook(o.look, lib) : null;
   if (look) {
@@ -475,7 +513,7 @@ export async function render(argv) {
   const seconds = o.seconds != null ? +o.seconds : null; if (seconds != null && !(seconds > 0)) die("--seconds is a positive number");
   const out = resolve(o.out || `${id}.${format}`);
   const meta = JSON.parse(readFileSync(join(chart, "meta.json"), "utf8")), example = JSON.parse(readFileSync(join(chart, "data.json"), "utf8"));
-  let data = o.data ? await loadData(o.data, meta, example) : null;
+  let data = o.data ? await loadData(o.data, meta, example, root) : null;
   if (o.field?.length && !o.data) die("--field is for your own data (--data): it says which of your keys is the chart's.");
   if (o.data) { let flags; try { flags = parseFieldFlags(o.field); } catch (e) { die(e.message); }
     const a = adaptKeys(data, example, meta, flags); // your key names → the chart's

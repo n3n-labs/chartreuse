@@ -3,7 +3,7 @@
 > Use a headline card when one number and one claim make the point: an eyebrow, a headline with one underlined word, a stat badge and the trend behind it.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add headline-card`, or registry item `/r/headline-card.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add headline-card`, or registry item `/r/headline-card.json`
 - Example: **Six billion people now use the internet, almost six times as many as in 2005** (People who used the internet in the last three months, world, 2005 to 2025)
 - How to read it: The badge is the latest year's total; the line behind it is every year since 2005, with a dot every five years.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)

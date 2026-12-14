@@ -3,7 +3,7 @@
 > Use an alluvial to show how the same items move between categories across a few steps: who stayed, who switched and where to. Takes the example's three-year table or any tracked items as { steps: [...], items: [{ name, value?, path: [category per step] }] }, with 2 to 5 steps.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add alluvial`, or registry item `/r/alluvial.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add alluvial`, or registry item `/r/alluvial.json`
 - Example: **Eight countries now get the most power from wind, solar and other renewables; none did in 2000** (Largest source of electricity in each country generating at least 20 TWh, 2000, 2012 and 2024)
 - How to read it: Each strand is one country; it sits in the block of its largest electricity source in each year, so a strand that changes block switched.
 - Phone: Not recommended for mobile (Smallest labels are 5.9 px on a 390 px phone) · Video formats: 16:9 (best 16:9)

@@ -3,7 +3,7 @@
 > Use an UpSet plot to count every overlap between more than three sets, as bars over a dot matrix, where a Venn diagram would tangle.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add upset-plot`, or registry item `/r/upset-plot.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add upset-plot`, or registry item `/r/upset-plot.json`
 - Example: **Three in ten known exoplanets have been confirmed by more than one method** (6,473 confirmed exoplanets by the detection methods that have seen each one; the 12 largest combinations)
 - How to read it: Each column is one exact mix of methods: its dots show which, its bar how many planets; bars on the left count all planets each method has seen.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)

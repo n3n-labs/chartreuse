@@ -25,8 +25,7 @@ chartreuse/
 
 ### Without the npm package
 
-<!-- prelaunch: remove this section once `chartreuse` is on npm -->
-Until `chartreuse` is published on npm, `npx chartreuse add` doesn't work. The registry it reads from does: each `https://chartreuse.dev/r/<id>.json` lists a chart's files, and `/r/core.json` the core. This writes them into `./chartreuse/`, the same layout as above:
+If you can't run `npx` (a locked-down machine, a sandbox with no npm access), install from the registry directly: each `https://chartreuse.dev/r/<id>.json` lists a chart's files, and `/r/core.json` the core. This writes them into `./chartreuse/`, the same layout as above. Run it in the folder your code lives in (`src/` in a Vite app), so the imports in step 2 find it:
 
 ```bash
 node --input-type=module -e '
@@ -36,12 +35,14 @@ for (const id of ["core", ...process.argv.slice(1)]) {
   for (const f of (await r.json()).files) { fs.mkdirSync(path.dirname(f.target), { recursive: true }); fs.writeFileSync(f.target, f.content); }
   console.log("added", id);
 }' dumbbell
-npm i d3
+npm i d3 && npm i -D @types/d3
 ```
 
-Add more chart ids after `dumbbell`, and install any package an item lists under `dependencies` (most need only `d3`). `render`, the MCP server and the skill come with the package; until then, record a video by mounting the chart in a page and capturing it with Playwright and ffmpeg.
+Add more chart ids after `dumbbell`, and install any package an item lists under `dependencies` (most need only `d3`). `@types/d3` lets `tsc` check the chart code, so `npm run build` passes as well as `npm run dev`. `render` and the MCP server need the npm package; without it, record a video by mounting the chart in a page and capturing it with Playwright and ffmpeg.
 
 ## 2. Draw it
+
+Put a `<div id="chart"></div>` in your page, then:
 
 ```ts
 import "./chartreuse/chartreuse.css";

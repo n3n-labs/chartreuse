@@ -3,7 +3,7 @@
 > Use a message sequence (a sequence diagram) to show who sent what to whom, in order: one lifeline per agent, service or person, one arrow per message, so hand-offs and back-and-forth loops read top to bottom. Takes any { messages: [{ from, to, at?, stage?, tokens? }] }, the same data as the message network.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add message-sequence`, or registry item `/r/message-sequence.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add message-sequence`, or registry item `/r/message-sequence.json`
 - Example: **41 of the 53 messages that built an app went back and forth in two loops** (Messages between ChatDev's AI agents while they built a music player app, 24 August 2023, in the order they were sent)
 - How to read it: Each column is an agent and each arrow one message from sender to receiver, in order down the page; dashed arrows are instructions, thicker arrows longer replies, and brackets mark runs back and forth between the same two agents.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16

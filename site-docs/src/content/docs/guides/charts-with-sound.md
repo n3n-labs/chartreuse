@@ -6,7 +6,7 @@ head:
     content: "Charts with sound: data sonification in JavaScript | Chartreuse docs"
 ---
 
-All 202 Chartreuse charts make sound. Bars unroll with a paper whoosh, a zoom has a whoosh, and on many charts hovering a mark plays a note whose pitch follows the data (a continent, a category, a value).
+All 215 Chartreuse charts make sound. Bars unroll with a paper whoosh, a zoom has a whoosh, and on many charts hovering a mark plays a note whose pitch follows the data (a continent, a category, a value).
 
 ## How it works
 

@@ -3,7 +3,7 @@
 > Use a Dear Data card to draw one week of small events by hand, one mark per event, with the key on the back like a postcard.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add self-portrait`, or registry item `/r/self-portrait.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add self-portrait`, or registry item `/r/self-portrait.json`
 - Example: **One week, 495 earthquakes: a magnitude 7.4 off Alaska set off a swarm of over a hundred** (Every earthquake of magnitude 2.5 or more worldwide, seven days to 1 December 2026; one hand-drawn ring per quake)
 - How to read it: Each column is one day and runs from midnight at the top to midnight at the bottom; ring size is magnitude, colour is depth. Turn the card over for the key.
 - Phone: Not recommended for mobile (3 labels overlap on a phone) · Video formats: none passed; closest 16:9

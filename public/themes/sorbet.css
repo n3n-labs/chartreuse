@@ -44,6 +44,8 @@
   --c1-highlight: #d766424d; --c2-highlight: #7e5e004d; --c3-highlight: #12976a4d; --c4-highlight: #8656a64d; --c5-highlight: #0065664d; --c6-highlight: #418ad14d;
   --f-display: "Geist", system-ui, sans-serif; --f-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "Geist Mono", ui-monospace, Menlo, monospace; --f-hand: "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif; --tone: bold;
 }
+/* six inks: --c7 unset, so a 7th series repeats c1 even over Iroshizuku's seven (chartreuse.css) */
+:root:root:root:root:root { --c7: initial; --c7-line: initial; --c7-highlight: initial; }
 /* line shades (and fills where the tone needs it) kept readable on each paper */
 @media (prefers-color-scheme: light) { :root[data-paper="cream"]:not([data-theme="dark"]) {
   --c1: #ef8c6d; --c1-line: #d76642; --c2: #987c3f; --c2-line: #7e5e00; --c3: #5eba91; --c3-line: #12976a; --c4: #c197df; --c4-line: #8656a6; --c5: #529393; --c5-line: #006566; --c6: #61b0fe; --c6-line: #418ad1; --brand: #b34520; --brand-2: #866400;

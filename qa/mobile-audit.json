@@ -361,7 +361,17 @@
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) now sizes callout lines and stacking from 340 / ctx.width, haloes the baseline label and puts a page-colour card behind each callout; re-measured in headless Chromium at 320, 375 and 430 px, light and dark: no sideways scroll in the frame or on the page, smallest text 11 px, no overlapping or cut-off labels; checked by eye at 320, 375 and 430. Still failing the measured rule until the audit reruns: overlap, clipped, export-overlap (all measured before this layout; the 9:16 export and Jev were not re-run, so 9:16 stays out of ratios).",
+   "checked": "2026-12-11"
   },
   "annotated-steps": {
    "family": "time",
@@ -370,32 +380,22 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 196,
+    "vizH": 388,
     "screenH": 844,
-    "heightRatio": 0.23,
+    "heightRatio": 0.46,
     "texts": 12,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 12,
-    "minTextDevicePx": 33,
+    "smallTexts": 10,
+    "minTextDevicePx": 22,
     "svgTexts": 12,
-    "overlaps": 1,
-    "overlapSample": [
-     [
-      "1 / 5",
-      "1975: $132 a watt"
-     ]
-    ],
-    "clipped": 3,
-    "clippedSample": [
-     "$1.00",
-     "$100",
-     "The first year on record: one watt of pa"
-    ],
-    "canvases": [],
+    "overlaps": 0,
+    "overlapSample": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 51,
-    "minTargetPx": 3.2,
-    "medianTargetPx": 3.2,
+    "minTargetPx": 5.7,
+    "medianTargetPx": 5.7,
     "targetsOk": 0,
     "scrub": true,
     "errors": []
@@ -429,17 +429,10 @@
     "emptyH": 0.053,
     "fitScale": 1
    },
-   "ok": false,
-   "fails": [
-    "overlap",
-    "clipped"
-   ],
-   "reason": "1 label overlap on a phone",
+   "ok": true,
+   "fails": [],
+   "reason": "Reads on a 390 px phone and in a 9:16 video",
    "jev": {
-    "phone.readable": 0.03,
-    "phone.main": 0.49,
-    "phone.cut": 0.19,
-    "phone.marks": 0.59,
     "r16x9.readable": 0.65,
     "r16x9.main": 0.62,
     "r16x9.cut": 0.89,
@@ -454,13 +447,23 @@
     "why": "the chart fills 28% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "1 label overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375.",
+   "checked": "2026-12-11"
   },
   "arc-diagram": {
    "family": "flow",
@@ -1083,40 +1086,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 185,
+    "vizH": 481,
     "screenH": 844,
-    "heightRatio": 0.22,
-    "texts": 19,
-    "minTextPx": 11,
+    "heightRatio": 0.57,
+    "texts": 18,
+    "minTextPx": 10.8,
     "p10TextPx": 11,
-    "smallTexts": 19,
-    "minTextDevicePx": 33,
-    "svgTexts": 19,
-    "overlaps": 3,
-    "overlapSample": [
-     [
-      "North America",
-      "South America"
-     ],
-     [
-      "South America",
-      "Oceania"
-     ],
-     [
-      "China 8.7",
-      "Qatar 32.8"
-     ]
-    ],
-    "clipped": 1,
-    "clippedSample": [
-     "0.03"
-    ],
-    "canvases": [],
+    "smallTexts": 18,
+    "minTextDevicePx": 21.7,
+    "svgTexts": 17,
+    "overlaps": 0,
+    "overlapSample": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 218,
-    "minTargetPx": 4.6,
-    "medianTargetPx": 4.6,
+    "minTargetPx": 9.5,
+    "medianTargetPx": 9.5,
     "targetsOk": 0,
-    "scrub": true,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -1159,16 +1146,12 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
-    "clipped",
+    "text",
+    "tap",
     "export-overlap"
    ],
-   "reason": "3 labels overlap on a phone",
+   "reason": "Smallest labels are 10.8 px on a 390 px phone",
    "jev": {
-    "phone.readable": 0.14,
-    "phone.main": 0.6,
-    "phone.cut": 0.63,
-    "phone.marks": 0.32,
     "r16x9.readable": 0.78,
     "r16x9.main": 0.64,
     "r16x9.cut": 0.76,
@@ -1183,13 +1166,23 @@
     "why": "the chart fills 28% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "3 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
-    "bestRatio": "16:9"
-   }
+    "bestRatio": "9:16"
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "9:16"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: text, tap, export-overlap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "before-after-slider": {
    "family": "time",
@@ -1950,25 +1943,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 426,
+    "vizH": 445,
     "screenH": 844,
-    "heightRatio": 0.5,
-    "texts": 29,
+    "heightRatio": 0.53,
+    "texts": 28,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 29,
-    "minTextDevicePx": 33,
-    "svgTexts": 29,
+    "smallTexts": 28,
+    "minTextDevicePx": 22,
+    "svgTexts": 28,
     "overlaps": 0,
     "overlapSample": [],
     "clipped": 0,
     "clippedSample": [],
-    "canvases": [],
     "targets": 166,
-    "minTargetPx": 4.2,
+    "minTargetPx": 6.9,
     "medianTargetPx": 8.6,
     "targetsOk": 0.13,
-    "scrub": true,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -2000,14 +1992,12 @@
     "emptyH": 0.154,
     "fitScale": 1
    },
-   "ok": true,
-   "fails": [],
-   "reason": "Reads on a 390 px phone and in a 9:16 video",
+   "ok": false,
+   "fails": [
+    "tap"
+   ],
+   "reason": "Marks are too small to tap (median 8.6 px)",
    "jev": {
-    "phone.readable": 0.04,
-    "phone.main": 0.83,
-    "phone.cut": 0.05,
-    "phone.marks": 0.47,
     "r16x9.readable": 0.29,
     "r16x9.main": 0.82,
     "r16x9.cut": 0.62,
@@ -2022,11 +2012,23 @@
     "why": "21% of a 9:16 frame's height is blank"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
-    "ratios": [],
-    "bestRatio": "9:16"
-   }
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: tap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "bubble-map": {
    "family": "maps",
@@ -3226,7 +3228,15 @@
     "mobileNote": "15 labels overlap on a phone",
     "ratios": [],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [],
+    "bestRatio": "9:16"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) now sizes country names, values and continent names at the size the 11 px text floor draws them, and keeps continent names apart; re-measured at 320, 375, 390 and 430 px without the 600 px min-width: no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye at 320 and 375 (light and dark). Still failing the measured rule: tap (most country circles are under 24 px; tap or the Table reads them), export-overlap and the 9:16 space check (the 9:16 export and Jev were not re-run; ratios left empty).",
+   "checked": "2026-12-11"
   },
   "coin-stack": {
    "family": "compare",
@@ -3582,28 +3592,23 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 233,
+    "vizH": 462,
     "screenH": 844,
-    "heightRatio": 0.28,
-    "texts": 23,
-    "minTextPx": 11,
+    "heightRatio": 0.55,
+    "texts": 25,
+    "minTextPx": 10.8,
     "p10TextPx": 11,
-    "smallTexts": 23,
-    "minTextDevicePx": 33,
-    "svgTexts": 23,
+    "smallTexts": 25,
+    "minTextDevicePx": 32.5,
+    "svgTexts": 24,
     "overlaps": 0,
     "overlapSample": [],
-    "clipped": 4,
-    "clippedSample": [
-     "+0.4°",
-     "+0.8°",
-     "+1.2°",
-     "+1.6°"
-    ],
+    "clipped": 0,
+    "clippedSample": [],
     "canvases": [],
     "targets": 67,
-    "minTargetPx": 2.8,
-    "medianTargetPx": 2.8,
+    "minTargetPx": 6.5,
+    "medianTargetPx": 6.5,
     "targetsOk": 0,
     "scrub": true,
     "errors": []
@@ -3639,14 +3644,10 @@
    },
    "ok": false,
    "fails": [
-    "clipped"
+    "text"
    ],
-   "reason": "4 labels are cut off at the drawing's edge",
+   "reason": "Smallest labels are 10.8 px on a 390 px phone",
    "jev": {
-    "phone.readable": 0.47,
-    "phone.main": 0.58,
-    "phone.cut": 0.49,
-    "phone.marks": 0.48,
     "r16x9.readable": 0.76,
     "r16x9.main": 0.77,
     "r16x9.cut": 0.71,
@@ -3661,13 +3662,25 @@
     "why": "the chart fills 36% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "4 labels are cut off at the drawing's edge",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
-     "16:9"
+     "16:9",
+     "9:16"
     ],
-    "bestRatio": "16:9"
-   }
+    "bestRatio": "9:16"
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9",
+     "9:16"
+    ],
+    "bestRatio": "9:16"
+   },
+   "checked": "2026-12-11",
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts people use often should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) fixed and re-measured at 320, 375, 390 and 430 px with the 600 px min-width for desktop-labelled charts off; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye at 320/375/430 (no Jev). The 10.8 px text is the shared ring callout's caption under the drawing (src/lib/addons.ts), not the chart; tap targets are small dots but Play's scrubber reaches every year. Still failing the measured rule: text (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap or are cut off)."
   },
   "constellations": {
    "family": "relationships",
@@ -3870,47 +3883,25 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 214,
+    "vizH": 647,
     "screenH": 844,
-    "heightRatio": 0.25,
+    "heightRatio": 0.77,
     "texts": 50,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 50,
+    "smallTexts": 22,
     "minTextDevicePx": 33,
     "svgTexts": 50,
-    "overlaps": 15,
-    "overlapSample": [
-     [
-      "Life expectancy",
-      "Infant deaths"
-     ],
-     [
-      "Life expectancy",
-      "Children per woman"
-     ],
-     [
-      "Infant deaths",
-      "Children per woman"
-     ],
-     [
-      "Infant deaths",
-      "GDP per person"
-     ]
-    ],
-    "clipped": 7,
-    "clippedSample": [
-     "Infant deaths",
-     "Children per woman",
-     "GDP per person",
-     "Internet users"
-    ],
+    "overlaps": 0,
+    "overlapSample": [],
+    "clipped": 0,
+    "clippedSample": [],
     "canvases": [],
     "targets": 202,
-    "minTargetPx": 2.6,
-    "medianTargetPx": 2.6,
-    "targetsOk": 0,
-    "scrub": true,
+    "minTargetPx": 6.1,
+    "medianTargetPx": 6.1,
+    "targetsOk": 0.15,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -3964,17 +3955,12 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
-    "clipped",
+    "tap",
     "export-overlap",
     "export-clipped"
    ],
-   "reason": "15 labels overlap on a phone",
+   "reason": "Marks are too small to tap (median 6.1 px)",
    "jev": {
-    "phone.readable": 0.09,
-    "phone.main": 0.62,
-    "phone.cut": 0.13,
-    "phone.marks": 0.51,
     "r16x9.readable": 0.79,
     "r16x9.main": 0.72,
     "r16x9.cut": 0.6,
@@ -3989,13 +3975,23 @@
     "why": "the chart fills 35% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "15 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "checked": "2026-12-11",
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts people use often should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) fixed and re-measured at 320, 375, 390 and 430 px with the 600 px min-width for desktop-labelled charts off; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye at 320/375/430 (no Jev). At 320 px each r shows one decimal (two on wider phones; tap a square for two); squares are about 21 px at 320 px and the mini scatter's dots are small. Still failing the measured rule: tap, export-overlap, export-clipped (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap or are cut off)."
   },
   "counter-ticker": {
    "family": "scale",
@@ -4462,28 +4458,22 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 188,
+    "vizH": 327,
     "screenH": 844,
-    "heightRatio": 0.22,
-    "texts": 20,
+    "heightRatio": 0.39,
+    "texts": 16,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 20,
-    "minTextDevicePx": 33,
-    "svgTexts": 20,
+    "smallTexts": 16,
+    "minTextDevicePx": 22,
+    "svgTexts": 16,
     "overlaps": 0,
     "overlapSample": [],
-    "clipped": 11,
-    "clippedSample": [
-     "Jan",
-     "Feb",
-     "Mar",
-     "Apr"
-    ],
-    "canvases": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 912,
-    "minTargetPx": 4,
-    "medianTargetPx": 4,
+    "minTargetPx": 3.8,
+    "medianTargetPx": 3.8,
     "targetsOk": 0,
     "scrub": true,
     "errors": []
@@ -4517,16 +4507,10 @@
     "emptyH": 0.079,
     "fitScale": 1
    },
-   "ok": false,
-   "fails": [
-    "clipped"
-   ],
-   "reason": "11 labels are cut off at the drawing's edge",
+   "ok": true,
+   "fails": [],
+   "reason": "Reads on a 390 px phone and in a 9:16 video",
    "jev": {
-    "phone.readable": 0.12,
-    "phone.main": 0.62,
-    "phone.cut": 0.24,
-    "phone.marks": 0.24,
     "r16x9.readable": 0.72,
     "r16x9.main": 0.82,
     "r16x9.cut": 0.53,
@@ -4541,11 +4525,19 @@
     "why": "the chart fills 27% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "11 labels are cut off at the drawing's edge",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375.",
+   "checked": "2026-12-11"
   },
   "dendrogram": {
    "family": "hierarchy",
@@ -7248,42 +7240,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 260,
+    "vizH": 472,
     "screenH": 844,
-    "heightRatio": 0.31,
-    "texts": 11,
+    "heightRatio": 0.56,
+    "texts": 7,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 11,
-    "minTextDevicePx": 33,
-    "svgTexts": 11,
-    "overlaps": 7,
-    "overlapSample": [
-     [
-      "55",
-      "Lowest: Nigeria 54.5"
-     ],
-     [
-      "60",
-      "Lowest: Nigeria 54.5"
-     ],
-     [
-      "65",
-      "Lowest: Nigeria 54.5"
-     ],
-     [
-      "75",
-      "years of life expected at birth"
-     ]
-    ],
+    "smallTexts": 7,
+    "minTextDevicePx": 22,
+    "svgTexts": 7,
+    "overlaps": 0,
+    "overlapSample": [],
     "clipped": 0,
     "clippedSample": [],
-    "canvases": [],
     "targets": 253,
-    "minTargetPx": 3.3,
-    "medianTargetPx": 3.3,
+    "minTargetPx": 5.9,
+    "medianTargetPx": 5.9,
     "targetsOk": 0,
-    "scrub": true,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -7334,15 +7308,11 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
+    "tap",
     "export-overlap"
    ],
-   "reason": "7 labels overlap on a phone",
+   "reason": "Marks are too small to tap (median 5.9 px)",
    "jev": {
-    "phone.readable": 0.64,
-    "phone.main": 0.5,
-    "phone.cut": 0.77,
-    "phone.marks": 0.33,
     "r16x9.readable": 0.81,
     "r16x9.main": 0.58,
     "r16x9.cut": 0.7,
@@ -7357,13 +7327,23 @@
     "why": "the chart fills 37% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "7 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
-    "bestRatio": "16:9"
-   }
+    "bestRatio": "9:16"
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "9:16"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: tap, export-overlap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "game-board": {
    "family": "time",
@@ -8632,40 +8612,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 196,
+    "vizH": 405,
     "screenH": 844,
-    "heightRatio": 0.23,
-    "texts": 22,
-    "minTextPx": 11,
+    "heightRatio": 0.48,
+    "texts": 18,
+    "minTextPx": 10.8,
     "p10TextPx": 11,
-    "smallTexts": 22,
-    "minTextDevicePx": 33,
-    "svgTexts": 22,
-    "overlaps": 3,
-    "overlapSample": [
-     [
-      "Japan",
-      "United States"
-     ],
-     [
-      "Japan",
-      "South Korea"
-     ],
-     [
-      "India",
-      "United States"
-     ]
-    ],
-    "clipped": 1,
-    "clippedSample": [
-     "United States"
-    ],
-    "canvases": [],
+    "smallTexts": 15,
+    "minTextDevicePx": 21.7,
+    "svgTexts": 17,
+    "overlaps": 0,
+    "overlapSample": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 14,
-    "minTargetPx": 26.9,
-    "medianTargetPx": 81,
+    "minTargetPx": 52.3,
+    "medianTargetPx": 157.2,
     "targetsOk": 1,
-    "scrub": true,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -8708,16 +8672,11 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
-    "clipped",
+    "text",
     "export-overlap"
    ],
-   "reason": "3 labels overlap on a phone",
+   "reason": "Smallest labels are 10.8 px on a 390 px phone",
    "jev": {
-    "phone.readable": 0.39,
-    "phone.main": 0.61,
-    "phone.cut": 0.25,
-    "phone.marks": 0.5,
     "r16x9.readable": 0.54,
     "r16x9.main": 0.79,
     "r16x9.cut": 0.8,
@@ -8732,13 +8691,23 @@
     "why": "the chart fills 29% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "3 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: text, export-overlap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "highlighted-text": {
    "family": "text",
@@ -9056,47 +9025,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 214,
+    "vizH": 388,
     "screenH": 844,
-    "heightRatio": 0.25,
-    "texts": 26,
+    "heightRatio": 0.46,
+    "texts": 14,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 26,
-    "minTextDevicePx": 33,
-    "svgTexts": 26,
-    "overlaps": 8,
-    "overlapSample": [
-     [
-      "Arctic",
-      "64°N to 90°N"
-     ],
-     [
-      "Northern mid-latitudes",
-      "44°N to 64°N"
-     ],
-     [
-      "Northern subtropics",
-      "24°N to 44°N"
-     ],
-     [
-      "Northern tropics",
-      "0° to 24°N"
-     ]
-    ],
-    "clipped": 6,
-    "clippedSample": [
-     "Northern mid-latitudes",
-     "Northern subtropics",
-     "Northern tropics",
-     "Southern tropics"
-    ],
-    "canvases": [],
+    "smallTexts": 6,
+    "minTextDevicePx": 22,
+    "svgTexts": 14,
+    "overlaps": 0,
+    "overlapSample": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 8,
-    "minTargetPx": 19.4,
-    "medianTargetPx": 19.4,
-    "targetsOk": 0,
-    "scrub": true,
+    "minTargetPx": 19.1,
+    "medianTargetPx": 19.1,
+    "targetsOk": 1,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -9150,17 +9096,11 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
-    "clipped",
     "export-overlap",
     "export-clipped"
    ],
-   "reason": "8 labels overlap on a phone",
+   "reason": "Labels overlap in the 9:16 export",
    "jev": {
-    "phone.readable": 0.04,
-    "phone.main": 0.68,
-    "phone.cut": 0.3,
-    "phone.marks": 0.44,
     "r16x9.readable": 0.89,
     "r16x9.main": 0.78,
     "r16x9.cut": 0.71,
@@ -9175,13 +9115,23 @@
     "why": "the chart fills 33% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "8 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: export-overlap, export-clipped (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "how-many-fit": {
    "family": "scale",
@@ -10362,45 +10312,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 287,
+    "vizH": 521,
     "screenH": 844,
-    "heightRatio": 0.34,
-    "texts": 50,
+    "heightRatio": 0.62,
+    "texts": 22,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 50,
-    "minTextDevicePx": 33,
-    "svgTexts": 50,
-    "overlaps": 26,
-    "overlapSample": [
-     [
-      "185",
-      "↑ men's mean height, cm"
-     ],
-     [
-      "men 10 cm taller",
-      "Denmark"
-     ],
-     [
-      "men 10 cm taller",
-      "Iceland"
-     ],
-     [
-      "men 10 cm taller",
-      "France"
-     ]
-    ],
-    "clipped": 2,
-    "clippedSample": [
-     "↑ men's mean height, cm",
-     "Netherlands"
-    ],
-    "canvases": [],
-    "targets": 64,
-    "minTargetPx": 4.9,
-    "medianTargetPx": 14,
-    "targetsOk": 0.02,
-    "scrub": true,
+    "smallTexts": 19,
+    "minTextDevicePx": 22,
+    "svgTexts": 22,
+    "overlaps": 0,
+    "overlapSample": [],
+    "clipped": 0,
+    "clippedSample": [],
+    "targets": 35,
+    "minTargetPx": 11.4,
+    "medianTargetPx": 11.4,
+    "targetsOk": 0.11,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -10451,16 +10380,11 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
-    "clipped",
+    "tap",
     "export-overlap"
    ],
-   "reason": "26 labels overlap on a phone",
+   "reason": "Marks are too small to tap (median 11.4 px)",
    "jev": {
-    "phone.readable": 0.08,
-    "phone.main": 0.69,
-    "phone.cut": 0.33,
-    "phone.marks": 0.47,
     "r16x9.readable": 0.2,
     "r16x9.main": 0.72,
     "r16x9.cut": 0.59,
@@ -10475,11 +10399,19 @@
     "why": "the chart fills 45% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "26 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [],
-    "bestRatio": "16:9"
-   }
+    "bestRatio": "9:16"
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [],
+    "bestRatio": "9:16"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: tap, export-overlap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "latitude-strip": {
    "family": "maps",
@@ -10603,26 +10535,22 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 233,
+    "vizH": 463,
     "screenH": 844,
-    "heightRatio": 0.28,
-    "texts": 16,
+    "heightRatio": 0.55,
+    "texts": 21,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 16,
-    "minTextDevicePx": 33,
-    "svgTexts": 16,
+    "smallTexts": 21,
+    "minTextDevicePx": 22,
+    "svgTexts": 21,
     "overlaps": 0,
     "overlapSample": [],
-    "clipped": 2,
-    "clippedSample": [
-     "0.01",
-     "↑ mass, Earths (log)"
-    ],
-    "canvases": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 3052,
-    "minTargetPx": 2.6,
-    "medianTargetPx": 2.6,
+    "minTargetPx": 6.1,
+    "medianTargetPx": 6.1,
     "targetsOk": 0,
     "scrub": true,
     "errors": []
@@ -10656,16 +10584,10 @@
     "emptyH": 0.104,
     "fitScale": 1
    },
-   "ok": false,
-   "fails": [
-    "clipped"
-   ],
-   "reason": "2 labels are cut off at the drawing's edge",
+   "ok": true,
+   "fails": [],
+   "reason": "Reads on a 390 px phone and in a 9:16 video",
    "jev": {
-    "phone.readable": 0.54,
-    "phone.main": 0.6,
-    "phone.cut": 0.58,
-    "phone.marks": 0.33,
     "r16x9.readable": 0.76,
     "r16x9.main": 0.63,
     "r16x9.cut": 0.79,
@@ -10680,11 +10602,23 @@
     "why": "the chart fills 36% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "2 labels are cut off at the drawing's edge",
-    "ratios": [],
-    "bestRatio": "16:9"
-   }
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "9:16"
+    ],
+    "bestRatio": "9:16"
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "9:16"
+    ],
+    "bestRatio": "9:16"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375.",
+   "checked": "2026-12-11"
   },
   "letter-frequency": {
    "family": "text",
@@ -11059,7 +10993,17 @@
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) now sizes the headline, its subline and the tick labels for the 11 px floor (scaled by 340 / ctx.width) and moves the plot down to fit them; re-measured at 320, 375 and 430 px, log and linear, without the 600 px min-width: no sideways scroll in the frame or page, text >= 11 px, no overlapping or cut-off labels; checked by eye at 320 and 375. Still fails: dots are 8 px tap targets (the tap scrubber reaches every value), and the 9:16 render fills about half the frame, so ratios stay 16:9.",
+   "checked": "2026-12-11"
   },
   "lollipop": {
    "family": "compare",
@@ -11921,34 +11865,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 201,
+    "vizH": 405,
     "screenH": 844,
-    "heightRatio": 0.24,
-    "texts": 22,
-    "minTextPx": 11,
+    "heightRatio": 0.48,
+    "texts": 16,
+    "minTextPx": 10.8,
     "p10TextPx": 11,
-    "smallTexts": 22,
-    "minTextDevicePx": 33,
-    "svgTexts": 22,
-    "overlaps": 1,
-    "overlapSample": [
-     [
-      "1957: 268.8",
-      "yearly mean sunspot number · pale range:"
-     ]
-    ],
-    "clipped": 3,
-    "clippedSample": [
-     "100",
-     "200",
-     "2024"
-    ],
-    "canvases": [],
+    "smallTexts": 15,
+    "minTextDevicePx": 21.7,
+    "svgTexts": 15,
+    "overlaps": 0,
+    "overlapSample": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 277,
-    "minTargetPx": 1.4,
-    "medianTargetPx": 1.4,
+    "minTargetPx": 1.5,
+    "medianTargetPx": 1.5,
     "targetsOk": 0,
-    "scrub": true,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -11982,15 +11916,11 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
-    "clipped"
+    "text",
+    "tap"
    ],
-   "reason": "1 label overlap on a phone",
+   "reason": "Smallest labels are 10.8 px on a 390 px phone",
    "jev": {
-    "phone.readable": 0.24,
-    "phone.main": 0.57,
-    "phone.cut": 0.36,
-    "phone.marks": 0.43,
     "r16x9.readable": 0.81,
     "r16x9.main": 0.8,
     "r16x9.cut": 0.53,
@@ -12005,13 +11935,23 @@
     "why": "the chart fills 31% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "1 label overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: text, tap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "nested-circles": {
    "family": "scale",
@@ -13733,28 +13673,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 190,
+    "vizH": 569,
     "screenH": 844,
-    "heightRatio": 0.23,
+    "heightRatio": 0.67,
     "texts": 9,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 8,
-    "minTextDevicePx": 33,
+    "smallTexts": 4,
+    "minTextDevicePx": 22,
     "svgTexts": 9,
     "overlaps": 0,
     "overlapSample": [],
-    "clipped": 2,
-    "clippedSample": [
-     "15.6% in 2005 → 73.6% in 2025",
-     "2025"
-    ],
-    "canvases": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 22,
-    "minTargetPx": 5,
-    "medianTargetPx": 5,
+    "minTargetPx": 10.9,
+    "medianTargetPx": 10.9,
     "targetsOk": 0.05,
-    "scrub": true,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -13788,14 +13724,10 @@
    },
    "ok": false,
    "fails": [
-    "clipped"
+    "tap"
    ],
-   "reason": "2 labels are cut off at the drawing's edge",
+   "reason": "Marks are too small to tap (median 10.9 px)",
    "jev": {
-    "phone.readable": 0.09,
-    "phone.main": 0.66,
-    "phone.cut": 0.09,
-    "phone.marks": 0.43,
     "r16x9.readable": 0.49,
     "r16x9.main": 0.68,
     "r16x9.cut": 0.78,
@@ -13810,13 +13742,23 @@
     "why": "the chart fills 24% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "2 labels are cut off at the drawing's edge",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
-    "bestRatio": "16:9"
-   }
+    "bestRatio": "9:16"
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "9:16"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: tap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "proportional-circles": {
    "family": "scale",
@@ -13825,42 +13767,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 212,
+    "vizH": 569,
     "screenH": 844,
-    "heightRatio": 0.25,
+    "heightRatio": 0.67,
     "texts": 30,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 30,
-    "minTextDevicePx": 33,
+    "smallTexts": 20,
+    "minTextDevicePx": 22,
     "svgTexts": 30,
-    "overlaps": 10,
-    "overlapSample": [
-     [
-      "142,984 km",
-      "11.2×"
-     ],
-     [
-      "120,536 km",
-      "9.4×"
-     ],
-     [
-      "51,118 km",
-      "4.0×"
-     ],
-     [
-      "49,528 km",
-      "3.9×"
-     ]
-    ],
+    "overlaps": 0,
+    "overlapSample": [],
     "clipped": 0,
     "clippedSample": [],
-    "canvases": [],
     "targets": 20,
-    "minTargetPx": 3.2,
+    "minTargetPx": 5.1,
     "medianTargetPx": 14,
-    "targetsOk": 0.2,
-    "scrub": true,
+    "targetsOk": 0.3,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -13911,15 +13835,11 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
+    "tap",
     "export-overlap"
    ],
-   "reason": "10 labels overlap on a phone",
+   "reason": "Marks are too small to tap (median 14 px)",
    "jev": {
-    "phone.readable": 0.05,
-    "phone.main": 0.73,
-    "phone.cut": 0.51,
-    "phone.marks": 0.45,
     "r16x9.readable": 0.94,
     "r16x9.main": 0.9,
     "r16x9.cut": 0.91,
@@ -13934,13 +13854,23 @@
     "why": "the chart fills 31% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "10 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: tap, export-overlap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "proportional-squares": {
    "family": "scale",
@@ -14076,45 +14006,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 260,
+    "vizH": 473,
     "screenH": 844,
-    "heightRatio": 0.31,
-    "texts": 34,
+    "heightRatio": 0.56,
+    "texts": 22,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 34,
-    "minTextDevicePx": 33,
-    "svgTexts": 34,
-    "overlaps": 10,
-    "overlapSample": [
-     [
-      "100",
-      "electricity generated per person, kWh a "
-     ],
-     [
-      "300",
-      "electricity generated per person, kWh a "
-     ],
-     [
-      "1,000",
-      "electricity generated per person, kWh a "
-     ],
-     [
-      "3,000",
-      "electricity generated per person, kWh a "
-     ]
-    ],
-    "clipped": 2,
-    "clippedSample": [
-     "100%",
-     "↑ share from low-carbon sources (nuclear"
-    ],
-    "canvases": [],
+    "smallTexts": 18,
+    "minTextDevicePx": 22,
+    "svgTexts": 22,
+    "overlaps": 0,
+    "overlapSample": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 98,
-    "minTargetPx": 5.4,
-    "medianTargetPx": 5.4,
-    "targetsOk": 0.1,
-    "scrub": true,
+    "minTargetPx": 11.4,
+    "medianTargetPx": 11.4,
+    "targetsOk": 0.16,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -14165,16 +14074,11 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
-    "clipped",
+    "tap",
     "export-overlap"
    ],
-   "reason": "10 labels overlap on a phone",
+   "reason": "Marks are too small to tap (median 11.4 px)",
    "jev": {
-    "phone.readable": 0.22,
-    "phone.main": 0.69,
-    "phone.cut": 0.51,
-    "phone.marks": 0.52,
     "r16x9.readable": 0.45,
     "r16x9.main": 0.73,
     "r16x9.cut": 0.73,
@@ -14189,13 +14093,23 @@
     "why": "the chart fills 41% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "10 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
-    "bestRatio": "16:9"
-   }
+    "bestRatio": "9:16"
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "9:16"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: tap, export-overlap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "quantile-dots": {
    "family": "spread",
@@ -14798,34 +14712,22 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 300,
+    "vizH": 378,
     "screenH": 844,
-    "heightRatio": 0.36,
+    "heightRatio": 0.45,
     "texts": 32,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 31,
-    "minTextDevicePx": 33,
+    "smallTexts": 27,
+    "minTextDevicePx": 22,
     "svgTexts": 32,
-    "overlaps": 2,
-    "overlapSample": [
-     [
-      "12:00",
-      "weekends (line)"
-     ],
-     [
-      "19:00",
-      "busiest hour, UTC"
-     ]
-    ],
-    "clipped": 1,
-    "clippedSample": [
-     "Quietest: 07:00 UTC, 61% of the busiest "
-    ],
-    "canvases": [],
+    "overlaps": 0,
+    "overlapSample": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 24,
-    "minTargetPx": 18.2,
-    "medianTargetPx": 38,
+    "minTargetPx": 19.5,
+    "medianTargetPx": 38.8,
     "targetsOk": 0.75,
     "scrub": true,
     "errors": []
@@ -14868,17 +14770,11 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
-    "clipped",
     "export-overlap",
     "export-clipped"
    ],
-   "reason": "2 labels overlap on a phone",
+   "reason": "Labels overlap in the 9:16 export",
    "jev": {
-    "phone.readable": 0.35,
-    "phone.main": 0.68,
-    "phone.cut": 0.4,
-    "phone.marks": 0.67,
     "r16x9.readable": 0.67,
     "r16x9.main": 0.74,
     "r16x9.cut": 0.66,
@@ -14893,13 +14789,23 @@
     "why": "the chart fills 45% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "2 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: export-overlap, export-clipped (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "radial-tree": {
    "family": "hierarchy",
@@ -15585,25 +15491,22 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 142,
+    "vizH": 319,
     "screenH": 844,
-    "heightRatio": 0.17,
+    "heightRatio": 0.38,
     "texts": 6,
-    "minTextPx": 11,
-    "p10TextPx": 11,
-    "smallTexts": 6,
-    "minTextDevicePx": 33,
+    "minTextPx": 11.4,
+    "p10TextPx": 11.4,
+    "smallTexts": 0,
+    "minTextDevicePx": 22.9,
     "svgTexts": 6,
     "overlaps": 0,
     "overlapSample": [],
-    "clipped": 1,
-    "clippedSample": [
-     "Littered or mismanaged"
-    ],
-    "canvases": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 5,
-    "minTargetPx": 9.7,
-    "medianTargetPx": 52.7,
+    "minTargetPx": 17.2,
+    "medianTargetPx": 88.7,
     "targetsOk": 1,
     "scrub": false,
     "errors": []
@@ -15641,15 +15544,10 @@
    },
    "ok": false,
    "fails": [
-    "clipped",
     "export-clipped"
    ],
-   "reason": "1 label is cut off at the drawing's edge",
+   "reason": "Labels are cut off in the 9:16 export",
    "jev": {
-    "phone.readable": 0.25,
-    "phone.main": 0.22,
-    "phone.cut": 0.5,
-    "phone.marks": 0.36,
     "r16x9.readable": 0.67,
     "r16x9.main": 0.3,
     "r16x9.cut": 0.51,
@@ -15664,11 +15562,19 @@
     "why": "the chart fills 18% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "1 label is cut off at the drawing's edge",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [],
-    "bestRatio": "16:9"
-   }
+    "bestRatio": "9:16"
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [],
+    "bestRatio": "9:16"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: export-clipped (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "ridgeline": {
    "family": "spread",
@@ -16340,25 +16246,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 416,
+    "vizH": 481,
     "screenH": 844,
-    "heightRatio": 0.49,
-    "texts": 26,
-    "minTextPx": 11,
+    "heightRatio": 0.57,
+    "texts": 28,
+    "minTextPx": 10.8,
     "p10TextPx": 11,
-    "smallTexts": 26,
-    "minTextDevicePx": 33,
-    "svgTexts": 26,
+    "smallTexts": 28,
+    "minTextDevicePx": 21.7,
+    "svgTexts": 27,
     "overlaps": 0,
     "overlapSample": [],
     "clipped": 0,
     "clippedSample": [],
-    "canvases": [],
     "targets": 200,
-    "minTargetPx": 8.8,
-    "medianTargetPx": 8.8,
+    "minTargetPx": 10.3,
+    "medianTargetPx": 10.3,
     "targetsOk": 0.03,
-    "scrub": true,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -16390,14 +16295,13 @@
     "emptyH": 0.144,
     "fitScale": 1
    },
-   "ok": true,
-   "fails": [],
-   "reason": "Reads on a 390 px phone and in a 9:16 video",
+   "ok": false,
+   "fails": [
+    "text",
+    "tap"
+   ],
+   "reason": "Smallest labels are 10.8 px on a 390 px phone",
    "jev": {
-    "phone.readable": 0.03,
-    "phone.main": 0.8,
-    "phone.cut": 0.03,
-    "phone.marks": 0.46,
     "r16x9.readable": 0.47,
     "r16x9.main": 0.79,
     "r16x9.cut": 0.84,
@@ -16412,13 +16316,23 @@
     "why": "19% of a 9:16 frame's height is blank"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: text, tap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "scatter-matrix": {
    "family": "relationships",
@@ -16649,30 +16563,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 327,
+    "vizH": 391,
     "screenH": 844,
-    "heightRatio": 0.39,
-    "texts": 28,
+    "heightRatio": 0.46,
+    "texts": 15,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 13,
-    "minTextDevicePx": 33,
-    "svgTexts": 13,
+    "smallTexts": 10,
+    "minTextDevicePx": 22,
+    "svgTexts": 10,
     "overlaps": 0,
     "overlapSample": [],
-    "clipped": 12,
-    "clippedSample": [
-     "2 / 5 · scroll ↓",
-     "The space race",
-     "Launches climb fast, peaking at 161 in 1",
-     "3 / 5 · scroll ↓"
-    ],
-    "canvases": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 69,
-    "minTargetPx": 1.4,
-    "medianTargetPx": 3.6,
+    "minTargetPx": 2.1,
+    "medianTargetPx": 3.3,
     "targetsOk": 0,
-    "scrub": true,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -16711,15 +16619,11 @@
    },
    "ok": false,
    "fails": [
-    "clipped",
+    "tap",
     "export-clipped"
    ],
-   "reason": "12 labels are cut off at the drawing's edge",
+   "reason": "Marks are too small to tap (median 3.3 px)",
    "jev": {
-    "phone.readable": 0.7,
-    "phone.main": 0.4,
-    "phone.cut": 0.16,
-    "phone.marks": 0.36,
     "r16x9.readable": 0.7,
     "r16x9.main": 0.61,
     "r16x9.cut": 0.86,
@@ -16734,13 +16638,23 @@
     "why": "the chart fills 26% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "12 labels are cut off at the drawing's edge",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: tap, export-clipped (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "sea-depths": {
    "family": "compare",
@@ -18399,44 +18313,22 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 341,
+    "vizH": 380,
     "screenH": 844,
-    "heightRatio": 0.4,
-    "texts": 24,
+    "heightRatio": 0.45,
+    "texts": 23,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 24,
-    "minTextDevicePx": 33,
-    "svgTexts": 24,
-    "overlaps": 5,
-    "overlapSample": [
-     [
-      "Jun",
-      "Orange: above the running average, highe"
-     ],
-     [
-      "Jul",
-      "Orange: above the running average, highe"
-     ],
-     [
-      "316→427",
-      "ppm"
-     ],
-     [
-      "Orange: above the running average, highe",
-      "Blue: below it, lowest in October, after"
-     ]
-    ],
-    "clipped": 3,
-    "clippedSample": [
-     "Orange: above the running average, highe",
-     "Blue: below it, lowest in October, after",
-     "Rings run from 1959 at the centre to 202"
-    ],
-    "canvases": [],
+    "smallTexts": 22,
+    "minTextDevicePx": 22,
+    "svgTexts": 23,
+    "overlaps": 0,
+    "overlapSample": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 1,
-    "minTargetPx": 272.2,
-    "medianTargetPx": 272.2,
+    "minTargetPx": 274.4,
+    "medianTargetPx": 274.4,
     "targetsOk": 1,
     "scrub": true,
     "errors": []
@@ -18484,17 +18376,11 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
-    "clipped",
     "export-overlap",
     "export-clipped"
    ],
-   "reason": "5 labels overlap on a phone",
+   "reason": "Labels overlap in the 9:16 export",
    "jev": {
-    "phone.readable": 0.58,
-    "phone.main": 0.77,
-    "phone.cut": 0.23,
-    "phone.marks": 0.51,
     "r16x9.readable": 0.58,
     "r16x9.main": 0.67,
     "r16x9.cut": 0.78,
@@ -18509,13 +18395,23 @@
     "why": "the chart fills 51% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "5 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: export-overlap, export-clipped (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "spirograph": {
    "family": "time",
@@ -18705,25 +18601,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 292,
+    "vizH": 321,
     "screenH": 844,
-    "heightRatio": 0.35,
-    "texts": 18,
-    "minTextPx": 11,
-    "p10TextPx": 11,
-    "smallTexts": 5,
-    "minTextDevicePx": 33,
-    "svgTexts": 18,
+    "heightRatio": 0.38,
+    "texts": 11,
+    "minTextPx": 11.4,
+    "p10TextPx": 11.4,
+    "smallTexts": 0,
+    "minTextDevicePx": 22.9,
+    "svgTexts": 11,
     "overlaps": 0,
     "overlapSample": [],
     "clipped": 0,
     "clippedSample": [],
-    "canvases": [],
     "targets": 4,
-    "minTargetPx": 28.3,
-    "medianTargetPx": 59.1,
+    "minTargetPx": 29.4,
+    "medianTargetPx": 69.1,
     "targetsOk": 1,
-    "scrub": true,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -18759,10 +18654,6 @@
    "fails": [],
    "reason": "Reads on a 390 px phone and in a 9:16 video",
    "jev": {
-    "phone.readable": 0.16,
-    "phone.main": 0.29,
-    "phone.cut": 0.74,
-    "phone.marks": 0.81,
     "r16x9.readable": 0.87,
     "r16x9.main": 0.47,
     "r16x9.cut": 0.79,
@@ -18777,13 +18668,23 @@
     "why": "the chart fills 44% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375.",
+   "checked": "2026-12-11"
   },
   "stacked-area": {
    "family": "time",
@@ -19160,11 +19061,19 @@
     "why": "the chart fills 47% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [],
     "bestRatio": "9:16"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [],
+    "bestRatio": "9:16"
+   },
+   "checked": "2026-12-11",
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) now puts value labels up-left of their dots with a halo, clear of the risers, and the longest-wait note left of its shaded band; re-measured at 320, 375 and 430 px without the 600 px min-width: no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye at 320/375/430, light and dark. Still failing: the Jev phone scores on file (readable 0.48, cut 0.40) predate this layout and were not re-run; tap targets are under 24 px (13%) but Play's scrubber reaches every step; ratios stay empty because the 16:9 and 9:16 renders were not re-checked."
   },
   "story-steps": {
    "family": "time",
@@ -19443,42 +19352,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 255,
+    "vizH": 332,
     "screenH": 844,
-    "heightRatio": 0.3,
-    "texts": 34,
+    "heightRatio": 0.39,
+    "texts": 13,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 33,
-    "minTextDevicePx": 33,
-    "svgTexts": 34,
-    "overlaps": 28,
-    "overlapSample": [
-     [
-      "South Ameri…",
-      "tap a ring to zoom"
-     ],
-     [
-      "Oceania",
-      "Papua New G…"
-     ],
-     [
-      "Peru",
-      "Colombia"
-     ],
-     [
-      "Peru",
-      "Bolivia"
-     ]
-    ],
+    "smallTexts": 10,
+    "minTextDevicePx": 22,
+    "svgTexts": 13,
+    "overlaps": 0,
+    "overlapSample": [],
     "clipped": 0,
     "clippedSample": [],
-    "canvases": [],
     "targets": 61,
     "minTargetPx": 0,
-    "medianTargetPx": 20.1,
-    "targetsOk": 0.43,
-    "scrub": true,
+    "medianTargetPx": 26.7,
+    "targetsOk": 0.52,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -19529,15 +19420,11 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
+    "tap",
     "export-overlap"
    ],
-   "reason": "28 labels overlap on a phone",
+   "reason": "Marks are too small to tap (median 26.7 px)",
    "jev": {
-    "phone.readable": 0.1,
-    "phone.main": 0.75,
-    "phone.cut": 0.4,
-    "phone.marks": 0.37,
     "r16x9.readable": 0.42,
     "r16x9.main": 0.8,
     "r16x9.cut": 0.72,
@@ -19552,13 +19439,23 @@
     "why": "the chart fills 40% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "28 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
-    "bestRatio": "16:9"
-   }
+    "bestRatio": "9:16"
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "9:16"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: tap, export-overlap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "text-timeline": {
    "family": "text",
@@ -19658,27 +19555,22 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 169,
+    "vizH": 216,
     "screenH": 844,
-    "heightRatio": 0.2,
-    "texts": 12,
+    "heightRatio": 0.26,
+    "texts": 10,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 12,
-    "minTextDevicePx": 33,
-    "svgTexts": 12,
+    "smallTexts": 9,
+    "minTextDevicePx": 22,
+    "svgTexts": 10,
     "overlaps": 0,
     "overlapSample": [],
-    "clipped": 3,
-    "clippedSample": [
-     "2025",
-     "In 2022 the mix looped back: closest to ",
-     "Close points are similar mixes of eight "
-    ],
-    "canvases": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 36,
-    "minTargetPx": 4.9,
-    "medianTargetPx": 4.9,
+    "minTargetPx": 8.6,
+    "medianTargetPx": 8.6,
     "targetsOk": 0.06,
     "scrub": true,
     "errors": []
@@ -19712,16 +19604,10 @@
     "emptyH": 0.085,
     "fitScale": 1
    },
-   "ok": false,
-   "fails": [
-    "clipped"
-   ],
-   "reason": "3 labels are cut off at the drawing's edge",
+   "ok": true,
+   "fails": [],
+   "reason": "Reads on a 390 px phone and in a 9:16 video",
    "jev": {
-    "phone.readable": 0.09,
-    "phone.main": 0.44,
-    "phone.cut": 0.08,
-    "phone.marks": 0.51,
     "r16x9.readable": 0.76,
     "r16x9.main": 0.48,
     "r16x9.cut": 0.75,
@@ -19736,13 +19622,23 @@
     "why": "the chart fills 26% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "3 labels are cut off at the drawing's edge",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375.",
+   "checked": "2026-12-11"
   },
   "treemap": {
    "family": "parts",
@@ -19751,47 +19647,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 233,
+    "vizH": 521,
     "screenH": 844,
-    "heightRatio": 0.28,
-    "texts": 66,
+    "heightRatio": 0.62,
+    "texts": 21,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 63,
-    "minTextDevicePx": 33,
-    "svgTexts": 66,
-    "overlaps": 27,
-    "overlapSample": [
-     [
-      "North America",
-      "Europe"
-     ],
-     [
-      "South America",
-      "Oceania"
-     ],
-     [
-      "Russia",
-      "4.5%"
-     ],
-     [
-      "Japan",
-      "2.5%"
-     ]
-    ],
-    "clipped": 12,
-    "clippedSample": [
-     "Asia",
-     "North America",
-     "Europe",
-     "Africa"
-    ],
-    "canvases": [],
+    "smallTexts": 13,
+    "minTextDevicePx": 22,
+    "svgTexts": 21,
+    "overlaps": 0,
+    "overlapSample": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 57,
-    "minTargetPx": 4.9,
-    "medianTargetPx": 22.9,
-    "targetsOk": 0.51,
-    "scrub": true,
+    "minTargetPx": 7.6,
+    "medianTargetPx": 24.8,
+    "targetsOk": 0.63,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -19842,16 +19715,11 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
-    "clipped",
+    "tap",
     "export-overlap"
    ],
-   "reason": "27 labels overlap on a phone",
+   "reason": "Marks are too small to tap (median 24.8 px)",
    "jev": {
-    "phone.readable": 0.08,
-    "phone.main": 0.74,
-    "phone.cut": 0.2,
-    "phone.marks": 0.34,
     "r16x9.readable": 0.22,
     "r16x9.main": 0.89,
     "r16x9.cut": 0.47,
@@ -19866,11 +19734,19 @@
     "why": "the chart fills 36% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "27 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [],
-    "bestRatio": "16:9"
-   }
+    "bestRatio": "9:16"
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [],
+    "bestRatio": "9:16"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: tap, export-overlap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "trend-scatter": {
    "family": "relationships",
@@ -19879,38 +19755,25 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 233,
+    "vizH": 477,
     "screenH": 844,
-    "heightRatio": 0.28,
-    "texts": 23,
+    "heightRatio": 0.57,
+    "texts": 21,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 22,
+    "smallTexts": 20,
     "minTextDevicePx": 33,
-    "svgTexts": 23,
-    "overlaps": 3,
-    "overlapSample": [
-     [
-      "r = 0.70",
-      "each 10× richer ≈ +46 kg of meat a year"
-     ],
-     [
-      "each 10× richer ≈ +46 kg of meat a year",
-      "Tonga"
-     ],
-     [
-      "United States",
-      "Argentina"
-     ]
-    ],
+    "svgTexts": 21,
+    "overlaps": 0,
+    "overlapSample": [],
     "clipped": 0,
     "clippedSample": [],
     "canvases": [],
     "targets": 180,
-    "minTargetPx": 4.5,
-    "medianTargetPx": 4.5,
-    "targetsOk": 0.01,
-    "scrub": true,
+    "minTargetPx": 9.9,
+    "medianTargetPx": 9.9,
+    "targetsOk": 0.03,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -19949,15 +19812,11 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
+    "tap",
     "export-overlap"
    ],
-   "reason": "3 labels overlap on a phone",
+   "reason": "Marks are too small to tap (median 9.9 px)",
    "jev": {
-    "phone.readable": 0.32,
-    "phone.main": 0.72,
-    "phone.cut": 0.71,
-    "phone.marks": 0.61,
     "r16x9.readable": 0.63,
     "r16x9.main": 0.75,
     "r16x9.cut": 0.86,
@@ -19972,13 +19831,23 @@
     "why": "the chart fills 36% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "3 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "checked": "2026-12-11",
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts people use often should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) fixed and re-measured at 320, 375, 390 and 430 px with the 600 px min-width for desktop-labelled charts off; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye at 320/375/430 (no Jev). Dots are small (tap targets below 24 px); the shared arrow callout's note sits up to 1.5 px past the drawing's left edge at 320 px (its glyph box, nothing visibly cut). Still failing the measured rule: tap, export-overlap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap or are cut off)."
   },
   "unit-cubes": {
    "family": "scale",
@@ -20420,42 +20289,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 213,
+    "vizH": 270,
     "screenH": 844,
-    "heightRatio": 0.25,
-    "texts": 105,
+    "heightRatio": 0.32,
+    "texts": 55,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 105,
-    "minTextDevicePx": 33,
-    "svgTexts": 105,
-    "overlaps": 52,
-    "overlapSample": [
-     [
-      "AK",
-      "-27"
-     ],
-     [
-      "ME",
-      "+36"
-     ],
-     [
-      "WI",
-      "+1"
-     ],
-     [
-      "VT",
-      "+10"
-     ]
-    ],
+    "smallTexts": 54,
+    "minTextDevicePx": 22,
+    "svgTexts": 54,
+    "overlaps": 0,
+    "overlapSample": [],
     "clipped": 0,
     "clippedSample": [],
-    "canvases": [],
     "targets": 51,
     "minTargetPx": 23.2,
     "medianTargetPx": 23.2,
     "targetsOk": 1,
-    "scrub": true,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -20506,15 +20357,10 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
     "export-overlap"
    ],
-   "reason": "52 labels overlap on a phone",
+   "reason": "Labels overlap in the 9:16 export",
    "jev": {
-    "phone.readable": 0.45,
-    "phone.main": 0.62,
-    "phone.cut": 0.35,
-    "phone.marks": 0.48,
     "r16x9.readable": 0.86,
     "r16x9.main": 0.82,
     "r16x9.cut": 0.32,
@@ -20529,11 +20375,19 @@
     "why": "the chart fills 30% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "52 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: export-overlap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "violin": {
    "family": "spread",
@@ -20892,37 +20746,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 179,
+    "vizH": 331,
     "screenH": 844,
-    "heightRatio": 0.21,
-    "texts": 11,
+    "heightRatio": 0.39,
+    "texts": 8,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 11,
-    "minTextDevicePx": 33,
-    "svgTexts": 11,
-    "overlaps": 2,
-    "overlapSample": [
-     [
-      "2024, warmest: +1.28°C",
-      "compared with the 1951–1980 average; blu"
-     ],
-     [
-      "coldest: 1909, -0.48°C",
-      "compared with the 1951–1980 average; blu"
-     ]
-    ],
-    "clipped": 2,
-    "clippedSample": [
-     "1880",
-     "compared with the 1951–1980 average; blu"
-    ],
-    "canvases": [],
+    "smallTexts": 8,
+    "minTextDevicePx": 22,
+    "svgTexts": 8,
+    "overlaps": 0,
+    "overlapSample": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 146,
-    "minTargetPx": 2.5,
-    "medianTargetPx": 2.5,
+    "minTargetPx": 2.8,
+    "medianTargetPx": 2.8,
     "targetsOk": 0,
-    "scrub": true,
+    "scrub": false,
     "errors": []
    },
    "export": {
@@ -20965,16 +20806,11 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
-    "clipped",
+    "tap",
     "export-overlap"
    ],
-   "reason": "2 labels overlap on a phone",
+   "reason": "Marks are too small to tap (median 2.8 px)",
    "jev": {
-    "phone.readable": 0.4,
-    "phone.main": 0.39,
-    "phone.cut": 0.14,
-    "phone.marks": 0.38,
     "r16x9.readable": 0.89,
     "r16x9.main": 0.75,
     "r16x9.cut": 0.84,
@@ -20989,11 +20825,19 @@
     "why": "the chart fills 26% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "2 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: tap, export-overlap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "waterfall": {
    "family": "compare",
@@ -21237,27 +21081,24 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 163,
+    "vizH": 311,
     "screenH": 844,
-    "heightRatio": 0.19,
-    "texts": 19,
+    "heightRatio": 0.37,
+    "texts": 12,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 19,
-    "minTextDevicePx": 33,
-    "svgTexts": 19,
+    "smallTexts": 10,
+    "minTextDevicePx": 22,
+    "svgTexts": 12,
     "overlaps": 0,
     "overlapSample": [],
-    "clipped": 1,
-    "clippedSample": [
-     "0 kg"
-    ],
-    "canvases": [],
+    "clipped": 0,
+    "clippedSample": [],
     "targets": 181,
-    "minTargetPx": 5,
-    "medianTargetPx": 5,
+    "minTargetPx": 10.7,
+    "medianTargetPx": 10.7,
     "targetsOk": 0.01,
-    "scrub": false,
+    "scrub": true,
     "errors": []
    },
    "export": {
@@ -21289,17 +21130,10 @@
     "emptyH": 0.116,
     "fitScale": 1
    },
-   "ok": false,
-   "fails": [
-    "clipped",
-    "tap"
-   ],
-   "reason": "1 label is cut off at the drawing's edge",
+   "ok": true,
+   "fails": [],
+   "reason": "Reads on a 390 px phone and in a 9:16 video",
    "jev": {
-    "phone.readable": 0.12,
-    "phone.main": 0.63,
-    "phone.cut": 0.67,
-    "phone.marks": 0.48,
     "r16x9.readable": 0.73,
     "r16x9.main": 0.51,
     "r16x9.cut": 0.85,
@@ -21314,13 +21148,23 @@
     "why": "the chart fills 25% of a 9:16 frame"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "1 label is cut off at the drawing's edge",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [
      "16:9"
     ],
     "bestRatio": "16:9"
-   }
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [
+     "16:9"
+    ],
+    "bestRatio": "16:9"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375.",
+   "checked": "2026-12-11"
   },
   "word-frequency": {
    "family": "text",
@@ -21791,46 +21635,23 @@
     "scrollW": 324,
     "overflowPx": 0,
     "overflowPct": 0,
-    "vizH": 260,
+    "vizH": 620,
     "screenH": 844,
-    "heightRatio": 0.31,
-    "texts": 65,
+    "heightRatio": 0.73,
+    "texts": 23,
     "minTextPx": 11,
     "p10TextPx": 11,
-    "smallTexts": 65,
-    "minTextDevicePx": 33,
-    "svgTexts": 65,
-    "overlaps": 59,
-    "overlapSample": [
-     [
-      "The tallest-known human: 2.72 m",
-      "4.1× the longest pine cone"
-     ],
-     [
-      "10⁻¹⁰",
-      "10⁻⁹"
-     ],
-     [
-      "A water molecule",
-      "The DNA helix"
-     ],
-     [
-      "10⁻⁹",
-      "10⁻⁷"
-     ]
-    ],
-    "clipped": 4,
-    "clippedSample": [
-     "The longest pine cone",
-     "The tallest-known human",
-     "The Milky Way's thickness",
-     "The Sloan Great Wall"
-    ],
-    "canvases": [],
-    "targets": 35,
-    "minTargetPx": 0.8,
-    "medianTargetPx": 14,
-    "targetsOk": 0.09,
+    "smallTexts": 13,
+    "minTextDevicePx": 22,
+    "svgTexts": 23,
+    "overlaps": 0,
+    "overlapSample": [],
+    "clipped": 0,
+    "clippedSample": [],
+    "targets": 14,
+    "minTargetPx": 1.4,
+    "medianTargetPx": 26.7,
+    "targetsOk": 0.86,
     "scrub": true,
     "errors": []
    },
@@ -21882,16 +21703,10 @@
    },
    "ok": false,
    "fails": [
-    "overlap",
-    "clipped",
     "export-overlap"
    ],
-   "reason": "59 labels overlap on a phone",
+   "reason": "Labels overlap in the 9:16 export",
    "jev": {
-    "phone.readable": 0.28,
-    "phone.main": 0.73,
-    "phone.cut": 0.47,
-    "phone.marks": 0.25,
     "r16x9.readable": 0.82,
     "r16x9.main": 0.75,
     "r16x9.cut": 0.75,
@@ -21906,11 +21721,19 @@
     "why": "44% of a 9:16 frame's height is blank"
    },
    "labels": {
-    "mobile": "desktop",
-    "mobileNote": "59 labels overlap on a phone",
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
     "ratios": [],
-    "bestRatio": "16:9"
-   }
+    "bestRatio": "9:16"
+   },
+   "label": {
+    "mobile": "adapts",
+    "mobileNote": "Draws its own phone layout below 520px",
+    "ratios": [],
+    "bestRatio": "9:16"
+   },
+   "labelWhy": "2026-12-11, a person's decision (Neha: charts should fit the phone, not scroll sideways): its phone layout (ctx.width < 520) re-measured at 320, 375 and 390 px once the 600 px min-width for desktop-labelled charts no longer applied; no sideways scroll, text >= 11 px, no overlapping or cut-off labels; checked by eye and Jev at 375. Still failing the measured rule: export-overlap (the 9:16 export was not re-measured; 9:16 is left out of ratios where its export labels overlap).",
+   "checked": "2026-12-11"
   },
   "zoomable-pack": {
    "family": "hierarchy",
@@ -21999,10 +21822,5 @@
     "bestRatio": "16:9"
    }
   }
- },
- "jev": {
-  "tokens": 159861,
-  "usd": 0.00671,
-  "charts": 18
  }
 }

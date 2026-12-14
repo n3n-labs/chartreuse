@@ -20,7 +20,7 @@
   "sound": "The same soft pop on every part you hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "a tenth", "in": "title", "ink": 3}],
   "tags": ["part to whole", "share", "percentage", "plastic", "waste", "recycling", "environment"],
-  "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Global plastic waste by fate", "publisher": "Our World in Data (OECD Global Plastics Outlook)", "url": "https://ourworldindata.org/grapher/global-plastic-fate", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "hints": { "headlineVerb": "was recycled", "restNote": "the rest was buried, burned or lost to the environment" },
   "note": "Mismanaged includes waste dumped, burned in the open or leaked into the environment."

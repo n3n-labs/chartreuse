@@ -3,7 +3,7 @@
 > Use a violin to compare the full shape of several distributions: each is a mirrored density, wide where values crowd.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add violin`, or registry item `/r/violin.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add violin`, or registry item `/r/violin.json`
 - Example: **Physics Nobels go to the youngest winners; economics and literature wait until 67** (Age of every Nobel laureate in the year of the award, by prize, 1901 to 2026)
 - How to read it: Each violin is wide at the ages where many laureates won; the white dot is the median and the dark bar the middle half.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)

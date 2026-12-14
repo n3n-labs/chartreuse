@@ -3,7 +3,7 @@
 > Use a which-is-bigger quiz to make readers commit to a guess between two items before showing the real values and where both sit among the rest.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add quiz-card`, or registry item `/r/quiz-card.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add quiz-card`, or registry item `/r/quiz-card.json`
 - Example: **A kilo of dark chocolate has a bigger footprint than a kilo of chicken** (Greenhouse gas emissions per kilogram of food, kg CO2-equivalents, global median across the supply chain)
 - How to read it: Tap the food you think has the bigger footprint; both values appear, and the strip below shows where they sit among 38 foods.
 - Interactive: guess

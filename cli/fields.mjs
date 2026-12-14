@@ -46,12 +46,12 @@ export function parseFieldFlags(list = []) {
 
 /**
  * Rename your keys to the chart's. Returns { data, renamed: ["capacity → gw", …], problems: [...] } (problems: pairings it
- * couldn't settle; pass --field). `explicit`: [[chartPath, yourKey]] from --field. Never changes your object.
+ * couldn't settle; pass --field), keys: { chartKey: yourKey } for the top-level keys it renamed. `explicit`: [[chartPath, yourKey]] from --field. Never changes your object.
  */
 export function adaptKeys(data, example, meta, explicit = []) {
-  const renamed = [], problems = [];
-  if (shapeFor(data, example, meta)) return { data, renamed, problems }; // the chart's second shape (meta.shapes): keys as given
-  if (data === null || typeof data !== "object" || Array.isArray(data) !== Array.isArray(example)) return { data, renamed, problems };
+  const renamed = [], problems = [], keys = {}; // keys: the chart's top-level key -> yours, where they differ
+  if (shapeFor(data, example, meta)) return { data, renamed, problems, keys }; // the chart's second shape (meta.shapes): keys as given
+  if (data === null || typeof data !== "object" || Array.isArray(data) !== Array.isArray(example)) return { data, renamed, problems, keys };
   const out = structuredClone(data);
   const fields = (meta.fields || []).filter((f) => SIMPLE.test(f.name));
   const types = Object.fromEntries(fields.map((f) => [f.name, f.type]));
@@ -94,7 +94,7 @@ export function adaptKeys(data, example, meta, explicit = []) {
       if (mineOf.length === reqL.length && reqL.length) { if (reqL.length === 1) { map.set(reqL[0], mineOf[0]); used.add(mineOf[0]); } else ask(reqL, mineOf); }
       else if (reqL.length && mineOf.length > reqL.length) ask(reqL, mineOf);
     }
-    for (const [c, y] of map) if (c !== y) { for (const o of objs) if (y in o) { o[c] = o[y]; delete o[y]; } renamed.push(`${L ? L.replace(/^\*\[\]$/, "each group's rows") + "." : ""}${y} → ${c}`); }
+    for (const [c, y] of map) if (c !== y) { if (!L) keys[c] = y; for (const o of objs) if (y in o) { o[c] = o[y]; delete o[y]; } renamed.push(`${L ? L.replace(/^\*\[\]$/, "each group's rows") + "." : ""}${y} → ${c}`); }
   }
-  return { data: out, renamed, problems };
+  return { data: out, renamed, problems, keys };
 }

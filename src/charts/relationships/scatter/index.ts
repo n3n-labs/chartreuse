@@ -36,7 +36,9 @@ const render: ChartRender = (ctx) => {
   // the key: up to six groups by name, the rest share one "other" swatch; it wraps to more rows when names are long or many
   const CONT = groupsOf((ctx.data as Row[]).map((r) => String(r.continent)), hint<string[]>(ctx, "groups")), ci = (c: string) => CONT.indexOf(String(c));
   const keys = CONT.length > 6 ? [...CONT.slice(0, 6), "other"] : CONT, W = narrow ? 340 : 600;
-  const slot = Math.max(narrow ? 110 : 98, d3.max(keys, (c) => fit(c, 18).length * 6 + 18)!), cols = Math.max(1, Math.floor((W - 6) / slot)), extra = Math.max(0, Math.ceil(keys.length / cols) - (narrow ? 2 : 1)) * 17;
+  // ts: how much the core's 11 px text floor (src/lib/textfit.ts) grows the key's names on a phone narrower than the drawing
+  const ts = narrow ? Math.max(1, W / ctx.width) : 1, rp = 17 * Math.max(1, ts * 0.9);
+  const slot = Math.max(narrow ? 110 : 98, d3.max(keys, (c) => fit(c, 18).length * 6 * ts + 18)!), cols = Math.max(1, Math.floor((W - 6) / slot)), extra = Math.max(0, Math.ceil(keys.length / cols) - (narrow ? 2 : 1)) * rp;
   const H = (narrow ? fillH(ctx, 340, 460) : 430) + extra, M = { t: (narrow ? 66 : 46) + extra, r: 14, b: 40, l: 40 }, g = ctx.svg(W, H);
   const fx = num(ctx, "gdp"), fy = num(ctx, "co2");
   // log scales over the data's own (positive) range, with a little room either side
@@ -57,7 +59,7 @@ const render: ChartRender = (ctx) => {
   g.append("text").attr("x", 18).attr("y", M.t - 10).style("font-size", "11px").text(narrow ? desc(fy, "co2").split(", ")[0] : desc(fy, "co2"));
   g.append("text").attr("x", W - M.r).attr("y", M.t - (narrow ? 26 : 10)).attr("text-anchor", "end").style("font-size", "11px").text("(log)");
   // a key that doubles as a filter on hover
-  const leg = g.append("g").attr("transform", "translate(6,12)").selectAll("g").data(keys).join("g").attr("transform", (_c, i) => `translate(${(i % cols) * slot},${Math.floor(i / cols) * 17})`).style("cursor", "pointer");
+  const leg = g.append("g").attr("transform", "translate(6,12)").selectAll("g").data(keys).join("g").attr("transform", (_c, i) => `translate(${(i % cols) * slot},${Math.floor(i / cols) * rp})`).style("cursor", "pointer");
   leg.append("circle").attr("r", 5).attr("cx", 5).attr("cy", -4).style("fill", (_c, i) => inkOf(ctx, i));
   leg.append("text").attr("class", "lab").attr("x", 14).style("font-size", "11px").text((c) => fit(c, 18));
   const dots = g.append("g").selectAll("circle").data(d).join("circle").attr("cx", (r) => x(r.gdp)).attr("cy", yv).attr("r", narrow ? 5.4 : 4.6)

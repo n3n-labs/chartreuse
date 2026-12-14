@@ -23,8 +23,8 @@ function block(css: string, sel: string): Record<string, string> {
 }
 function mode(v: Record<string, string>): Mode {
   const o: Mode = {}; for (const k of KEYS) if (v[k]) o[k] = v[k];
-  o.series = [1, 2, 3, 4, 5, 6].map((i) => v[`c${i}`]).filter(Boolean);
-  o.seriesLine = [1, 2, 3, 4, 5, 6].map((i) => v[`c${i}-line`] ?? v[`c${i}`]).filter(Boolean);
+  o.series = [1, 2, 3, 4, 5, 6, 7].map((i) => v[`c${i}`]).filter(Boolean); // 7: only themes with a seventh ink (iroshizuku)
+  o.seriesLine = [1, 2, 3, 4, 5, 6, 7].filter((i) => v[`c${i}`]).map((i) => v[`c${i}-line`] ?? v[`c${i}`]);
   return o;
 }
 export function buildTokens(root: string): ThemeTokens[] {
@@ -41,7 +41,7 @@ export function buildTokens(root: string): ThemeTokens[] {
 }
 
 const RULES = [
-  "Series colours go in this fixed order (series 1 is the first group), never more than six; past six, fold the rest into \"Other\" in `rest`.",
+  "Series colours go in this fixed order (series 1 is the first group). Plan for six (every theme has six); past six, fold the rest into \"Other\" in `rest`. A theme may add a seventh (iroshizuku does): series 7 then takes it, and in a six-colour theme it repeats series 1.",
   "One accent per chart: the mark that carries the message gets a series colour, everything else `rest`.",
   "Fills use `series`; lines and small dots use `seriesLine` (the same hue, deep enough for 3:1 contrast).",
   "No black or dark borders on shapes. If a filled shape needs an edge, use its own colour a shade or two darker (Chartreuse does `color-mix(in oklab, <fill> 80%, black)`), never the background colour or black.",
@@ -55,7 +55,7 @@ export function tokensMd(t: ThemeTokens[], head = "# Chartreuse design tokens"):
     const m = th[tone];
     return `### ${th.name} · ${tone}\n\n| Series | Dark | Light | Dark line | Light line |\n|---|---|---|---|---|\n${(m.dark.series as string[]).map((c, i) => `| ${i + 1} | \`${c}\` | \`${(m.light.series as string[])[i]}\` | \`${(m.dark.seriesLine as string[])[i]}\` | \`${(m.light.seriesLine as string[])[i]}\` |`).join("\n")}\n\n| Token | Use | Dark | Light |\n|---|---|---|---|\n${KEYS.filter((k) => m.dark[k]).map((k) => row(k, m)).join("\n")}\n`;
   }).join("\n")).join("\n");
-  return `${head}\n\nEvery colour of every Chartreuse theme, read from the theme files, so an agent can use them without opening the site. As JSON: [/tokens.json](/tokens.json). In a page, each is a CSS variable: \`--paper\`, \`--surface\`, \`--fg\`, … and series \`--c1\`…\`--c6\` (fills) and \`--c1-line\`…\`--c6-line\` (lines). Theme files: \`/themes/<name>.css\`.\n\n## Rules\n${RULES.map((r) => `- ${r}`).join("\n")}\n\n${themes}`;
+  return `${head}\n\nEvery colour of every Chartreuse theme, read from the theme files, so an agent can use them without opening the site. As JSON: [/tokens.json](/tokens.json). In a page, each is a CSS variable: \`--paper\`, \`--surface\`, \`--fg\`, … and series \`--c1\`…\`--c6\` (fills) and \`--c1-line\`…\`--c6-line\` (lines), plus \`--c7\` and \`--c7-line\` in themes with a seventh. Theme files: \`/themes/<name>.css\`.\n\n## Rules\n${RULES.map((r) => `- ${r}`).join("\n")}\n\n${themes}`;
 }
 
 export function writeTokens(root: string, pub: string) {

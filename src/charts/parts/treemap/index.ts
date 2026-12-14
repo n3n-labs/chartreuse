@@ -14,15 +14,18 @@ const render: ChartRender = (ctx) => {
   const byTot = d3.rollups(countries, (v) => d3.sum(v, (r) => r.tonnes), (r) => r.continent).sort((a, b) => b[1] - a[1]).map(([c]) => c);
   const hinted = (hint<string[]>(ctx, "groups") || []).filter((c) => byTot.includes(c));
   const CONT = [...hinted, ...byTot.filter((c) => !hinted.includes(c))].slice(0, 6);
-  // phones (docs/mobile.md): a 340-wide, taller treemap that fills the height it is given; the key in rows of three
-  const narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 540, 700) : 420, top = narrow ? 52 : 34, g = ctx.svg(W, H);
+  // phones (docs/mobile.md): a 340-wide, taller treemap that fills the height it is given; the key in rows of three, or of
+  // two when the screen is so narrow that the core's 11 px text floor (src/lib/textfit.ts) makes the names too long for three
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, ts = narrow ? Math.max(1, W / ctx.width) : 1; // how much the text floor grows text on phones
+  const kc = !narrow ? CONT.length : 15 + d3.max(CONT, (c) => c.length)! * 6.4 * ts <= W / 3 ? 3 : 2, krows = Math.ceil(CONT.length / kc);
+  const H = narrow ? fillH(ctx, W, 540, 700) : 420, top = narrow ? 12 + krows * 20 * Math.max(1, ts * 0.9) : 34, g = ctx.svg(W, H);
   const root = d3.hierarchy<any>({ children: countries }).sum((r: any) => r.tonnes || 0).sort((a, b) => (b.value || 0) - (a.value || 0));
   d3.treemap<any>().size([W, H - top]).paddingInner(2).round(true).tile(d3.treemapSquarify.ratio(1.2))(root);
   const leaves = root.leaves() as d3.HierarchyRectangularNode<Row>[];
   const ci = (r: Row) => CONT.indexOf(r.continent), fillOf = (r: Row) => (ci(r) >= 0 ? ctx.ink(ci(r)) : ctx.rest);
 
   // key: continents in ink order, also a filter
-  const key = g.append("g").selectAll("g").data(CONT).join("g").attr("transform", (_c, i) => (narrow ? `translate(${(i % 3) * 114},${12 + Math.floor(i / 3) * 20})` : `translate(${i * 100},12)`)).style("cursor", "pointer");
+  const key = g.append("g").selectAll("g").data(CONT).join("g").attr("transform", (_c, i) => (narrow ? `translate(${(i % kc) * (W / kc)},${12 + Math.floor(i / kc) * 20 * Math.max(1, ts * 0.9)})` : `translate(${i * 100},12)`)).style("cursor", "pointer");
   key.append("rect").attr("width", 10).attr("height", 10).attr("rx", 3).attr("y", -9).style("fill", (_c, i) => ctx.ink(i));
   key.append("text").attr("class", "lab").attr("x", 15).text((c) => c);
 
@@ -32,11 +35,12 @@ const render: ChartRender = (ctx) => {
   // labels only where they fit; the biggest get a share in large type
   tile.each(function (n) {
     const w = n.x1 - n.x0, h = n.y1 - n.y0, t = d3.select(this), col = ci(n.data) >= 0 ? onInk(ctx, ci(n.data)) : "var(--fg)", share = n.data.tonnes / world;
-    if (w < 34 || h < 18) return;
-    const big = w > 120 && h > 70, fs = big ? 14 : 11;
-    if (narrow && n.data.country.length > Math.floor((w - 10) / (fs * 0.6))) return; // phones: whole names only; tap the rest
-    t.append("text").attr("class", "lab").attr("x", 6).attr("y", fs + 4).style("font-size", `${fs}px`).style("font-weight", 600).style("fill", col).style("pointer-events", "none").text(clip(n.data.country, Math.floor((w - 10) / (fs * 0.58))));
-    if (h > 36 && w > 40) t.append("text").attr("class", big ? "big" : "v").attr("x", 6).attr("y", big ? fs + 34 : fs + 18).style("font-size", big ? "26px" : "10px").style("fill", col).style("pointer-events", "none").text(`${(share * 100).toFixed(share >= 0.1 ? 0 : 1)}%`);
+    if (w < 34 || h < 18 * ts) return;
+    const big = w > 120 && h > 70, fs = big ? 14 : 11, efs = Math.max(fs, 11 * ts); // efs: the size it shows at on a phone
+    const room = narrow ? Math.floor((w - 6) / (efs * 0.56)) : Math.floor((w - 10) / (fs * 0.58)); // characters that fit
+    if (narrow && (n.data.country.length > room || h < efs + 8)) return; // phones: whole names only; tap the rest
+    t.append("text").attr("class", "lab").attr("x", 6).attr("y", efs + 4).style("font-size", `${fs}px`).style("font-weight", 600).style("fill", col).style("pointer-events", "none").text(clip(n.data.country, room));
+    if (h > 36 * ts && w > 40 * ts) t.append("text").attr("class", big ? "big" : "v").attr("x", 6).attr("y", big ? efs + 34 : efs + 7 + 11 * ts).style("font-size", big ? "26px" : "10px").style("fill", col).style("pointer-events", "none").text(`${(share * 100).toFixed(share >= 0.1 ? 0 : 1)}%`);
   });
   const info = (n: d3.HierarchyRectangularNode<Row>) => ({ label: n.data.country, value: f(n.data.tonnes), note: `${(n.data.tonnes / world * 100).toFixed(1)}% of the world, ${year}${n.data.count ? ` · ${n.data.count} countries` : ""}` });
   bind(ctx, tile, info, (n) => Math.max(0, ci(n.data)));

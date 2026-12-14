@@ -6,8 +6,9 @@
   "summary": "Use a ranked table when readers need exact values and several attributes per item, with inline bars and rank badges to keep the order visible.",
   "title": "Kamchatka's magnitude 8.8 released more energy than 2025's other big earthquakes put together",
   "subtitle": "Every earthquake of magnitude 7 or more in 2025, ranked by magnitude; bars show energy as a share of the largest",
-  "howToRead": "Each row is one earthquake, strongest first; the bar is its energy compared with the 8.8, and the toggle switches the bars to magnitude.",
+  "howToRead": "Bars compare energy with the 8.8 quake by default; switch to magnitude or the leaderboard for raw scores.",
   "useWhen": [
+    "a result joins a leaderboard (set view=leaderboard or supply {entries: [{name, score, group, first, second}, {name, status}]} for pending rows). Set featured to the incoming name, badge to its short label, and labelHead, valueHead, firstHead and secondHead to column titles",
     "readers need exact values and two or three attributes per item (a label, the ranked value, and up to three columns named in the hint columns: [{ field, head }])",
     "the ranking matters and the list is up to about 25 rows",
     "a scale is hard to feel (logarithmic magnitudes, money) and an inline bar helps"
@@ -54,19 +55,79 @@
       "optional": true
     },
     {
+      "name": "entries[].score",
+      "type": "number",
+      "description": "Leaderboard score. Set --unit score=% for percentages.",
+      "unit": "points",
+      "format": "decimal",
+      "sign": "non-negative",
+      "optional": true
+    },
+    {
       "name": "url",
       "type": "text",
       "description": "optional: the USGS event page; not drawn",
       "optional": true
     }
   ],
+  "shapes": [
+    {
+      "when": [
+        "entries"
+      ],
+      "fields": [
+        {
+          "name": "entries[].name",
+          "type": "category",
+          "description": "Entry name"
+        },
+        {
+          "name": "entries[].score",
+          "type": "number",
+          "description": "Score, highest first. Omit for pending entries.",
+          "unit": "points",
+          "format": "decimal",
+          "sign": "non-negative",
+          "optional": true
+        },
+        {
+          "name": "entries[].group",
+          "type": "category",
+          "description": "Colour group",
+          "optional": true
+        },
+        {
+          "name": "entries[].first",
+          "type": "text",
+          "description": "First formatted detail, such as a time",
+          "optional": true
+        },
+        {
+          "name": "entries[].second",
+          "type": "text",
+          "description": "Second formatted detail, such as a cost",
+          "optional": true
+        },
+        {
+          "name": "entries[].status",
+          "type": "text",
+          "description": "Progress message for an unscored entry",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "interactive": [
+    "regroup"
+  ],
   "interactions": [
+    "Leaderboard shows a result joining the ranking. Press again to return to the table.",
     "hover or tap a row to read its energy against #1",
     "the Bars chips switch between energy and magnitude"
   ],
-  "motion": "Rows deal in from the right like cards, then the bars fill; switching the bar mode rescales them smoothly.",
+  "motion": "Rows deal in from the right like cards, then the bars fill; switching the bar mode rescales them smoothly. In leaderboard view the rows move apart and the incoming score counts up.",
   "motionDir": "none",
-  "sound": "Paper unrolls as it draws left to right. A chime on toggle; a pop pitched by rank on hover. Quiet between steps; mute it from its card.",
+  "sound": "In leaderboard view, paper rustles as rows shift, two taps follow the rising score and a glass click marks its landing. Hover plays a pop pitched by rank; mute it from its card.",
   "annotations": [
     {
       "type": "underline",
@@ -75,7 +136,8 @@
     }
   ],
   "soundPicks": {
-    "appear": "paper-roll"
+    "appear": "paper-roll",
+    "land": "glass-tick"
   },
   "tags": [
     "ranked table",
@@ -108,9 +170,11 @@
   },
   "mobile": "adapts",
   "mobileNote": "Draws its own phone layout below 520px",
-  "mobileChecked": "2026-12-02",
-  "ratios": [],
-  "bestRatio": "9:16",
+  "mobileChecked": "2026-12-14",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "16:9",
   "source": {
     "title": "ANSS Comprehensive Earthquake Catalog (ComCat), event query: 2025, magnitude 7+",
     "publisher": "US Geological Survey Earthquake Hazards Program",

@@ -18,7 +18,7 @@
   "sound": "A soft pop on hover, pitched by height; the peaks as notes on request. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "1957", "text": "{label}: {value}"}, {"type": "underline", "words": "1957", "in": "title"}],
   "tags": ["mountains", "skyline", "peaks", "cycles", "area", "sun", "space", "sunspots"],
-  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Observed solar cycle indices", "publisher": "NOAA Space Weather Prediction Center (from SILSO, Royal Observatory of Belgium)", "url": "https://services.swpc.noaa.gov/json/solar-cycle/observed-solar-cycle-indices.json", "license": "US Government work, public domain", "retrieved": "2026-12-01" },
   "note": "Yearly means of the monthly sunspot number (SILSO version 2); 2026 is left out because it is not complete. A summit is a year higher than every year within five either side."
 }

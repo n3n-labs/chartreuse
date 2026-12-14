@@ -53,7 +53,7 @@ try {
   const bars = card.locator("g.b");
   const first = bars.first().locator("rect");
   await first.waitFor();
-  const sound = page.getByRole("button", { name: /^Sound\b/ }).first();
+  const sound = page.locator(".cr-sound").first();
   if (await sound.getAttribute("aria-pressed") !== "true") await sound.click();
   await card.getByRole("button", { name: "Replay Bar race", exact: true }).click();
   await page.mouse.move(5, 5);

@@ -1,7 +1,7 @@
 // Site analytics (docs/metrics.md): PostHog Cloud in cookieless mode, so no cookies, no local or session storage for
 // analytics and no consent banner. Off when VITE_POSTHOG_KEY is unset, on localhost, and for Neha's own visits
 // (open any page once with ?internal=1; ?internal=0 undoes it). Events are object.action, snake_case.
-// PostHog's library loads from its own CDN after the page is up (the official snippet route), so the site bundle stays small.
+// PostHog's library loads from its own CDN after the page is up and idle (the official snippet route), so the site bundle stays small.
 import { useEffect, useRef } from "react";
 import type { ChartMeta } from "./types";
 import type { Hit } from "./search";
@@ -69,13 +69,21 @@ function load() {
     ready = true; queue.splice(0).forEach(([e, p]) => ph.capture(e, p)); };
   document.head.appendChild(s);
 }
-if (enabled) { if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 3000 }); else setTimeout(load, 1); }
+// Speed (mobile LCP, 14 Dec): PostHog's 134 KB library waits until the page has loaded and the browser is idle, so it never
+// competes with the first screen. A tap, key or scroll before then loads it at once; events wait in the queue meanwhile.
+let started = false;
+const start = () => { if (started) return; started = true; ["pointerdown", "keydown", "scroll"].forEach((e) => removeEventListener(e, start, true)); load(); };
+const whenIdle = () => { if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 4000 }); else setTimeout(start, 2000); };
+if (enabled) {
+  ["pointerdown", "keydown", "scroll"].forEach((e) => addEventListener(e, start, { capture: true, passive: true, once: true }));
+  if (document.readyState === "complete") whenIdle(); else addEventListener("load", whenIdle, { once: true });
+}
 
 /** Send one event. Strings are cut to 100 characters. Does nothing when analytics is off. */
 export function track(event: string, props: Record<string, unknown> = {}) {
   if (!enabled) return;
   const p = Object.fromEntries(Object.entries(props).filter(([, v]) => v !== undefined).map(([k, v]) => [k, typeof v === "string" ? v.slice(0, 100) : v]));
-  if (ready && window.posthog) window.posthog.capture(event, p); else queue.push([event, p]);
+  if (ready && window.posthog) window.posthog.capture(event, p); else if (queue.length < 100) queue.push([event, p]);
 }
 
 export const chartProps = (m: ChartMeta) => ({ chart_id: m.id, family: m.family, tier: m.tier });

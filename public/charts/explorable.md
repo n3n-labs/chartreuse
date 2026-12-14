@@ -3,7 +3,7 @@
 > Use an explorable when the reader should own one input: drag a number in a sentence and the chart recomputes from real data.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add explorable`, or registry item `/r/explorable.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add explorable`, or registry item `/r/explorable.json`
 - Example: **At airliner speed, Neptune is more than five centuries away** (Travel time from Earth's orbit to each planet's orbit at a speed you choose, using NASA's mean distances from the Sun)
 - How to read it: Drag the underlined speed left or right (or use the presets); every bar is the time to cover that gap at that speed.
 - Interactive: slider

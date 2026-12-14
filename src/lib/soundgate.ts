@@ -4,7 +4,7 @@ import type { Role } from "./soundsynth";
 
 // One chart's sound: the house rule on top of the page-wide one (src/lib/sound.ts: steps silent, at most about 3 sounds a second).
 //   - sounds while the chart draws itself again (Neha, 11 Dec: "all the charts used to have a sound when they were rendering"),
-//     within the page-wide limit of about 3 a second; `drawing` still marks the entry for the other rules
+//     within the page-wide limit of about 3 a second
 //   - silent inside a Play step or a slider step, except a reveal or done the step itself means (bar-race's crossing year);
 //     reaching the last step settles once
 //   - silent while a pointer drags, scrubs or brushes on a dense chart (many marks, or a canvas); the grab itself still sounds
@@ -34,8 +34,8 @@ export const onMute = (f: (id: string, on: boolean) => void) => { muteListeners.
 export type CardSound = { sound: Sound; step: (steps: number, f: (i: number) => void) => (i: number) => void; entered(): void; settled(): void; stop(): void };
 
 export function cardSound(base: Sound, viz: HTMLElement, meta: ChartMeta, reduced: boolean): CardSound {
-  let lastMoment = -1e9, lastTouch = -1e9, auto = 0, drawing = true, stepping = false, dragging = false, dense = false, dead = false, timer = 0;
-  const endDraw = () => { drawing = false; clearTimeout(timer); };
+  let lastMoment = -1e9, lastTouch = -1e9, auto = 0, stepping = false, dragging = false, dense = false, dead = false, timer = 0;
+  const endDraw = () => { clearTimeout(timer); };
   if (reduced) timer = window.setTimeout(endDraw, 300); // reduced motion: no entry motion to wait for
   const ok = (role: Role) => {
     if (dead || isMuted(meta.id)) return false;

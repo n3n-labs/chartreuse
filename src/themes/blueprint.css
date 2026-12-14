@@ -44,3 +44,5 @@
   --c1-highlight: #268fca4d; --c2-highlight: #842b024d; --c3-highlight: #3b88414d; --c4-highlight: #9451984d; --c5-highlight: #ae67004d; --c6-highlight: #0055724d;
   --f-display: "Archivo", system-ui, sans-serif; --f-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono: "DM Mono", ui-monospace, Menlo, monospace; --f-hand: "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif; --tone: bold;
 }
+/* six inks: --c7 unset, so a 7th series repeats c1 even over Iroshizuku's seven (chartreuse.css) */
+:root:root:root:root:root { --c7: initial; --c7-line: initial; --c7-highlight: initial; }

@@ -3,7 +3,7 @@
 > Use a spinning globe to show a value per country as a real sphere, with no map projection stretching the poles.
 
 - Data type: Values by place (`maps`)
-- Free (MIT): install with `npx chartreuse add spinning-globe`, or registry item `/r/spinning-globe.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add spinning-globe`, or registry item `/r/spinning-globe.json`
 - Example: **Almost every country was warmer than normal in 2024; half by more than 1 °C** (Average surface temperature in 2024 against each country's 1991–2020 average, °C)
 - How to read it: Deeper shades were further above their usual temperature in 2024; the second ink marks the three countries that were cooler.
 - Interactive: drag

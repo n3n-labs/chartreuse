@@ -3,10 +3,10 @@
 > Use a time curve to show how a many-sided state drifts, stalls or loops back: each moment is a point, and similar moments sit close together.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add time-curve`, or registry item `/r/time-curve.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add time-curve`, or registry item `/r/time-curve.json`
 - Example: **Germany's power mix moved away from coal, then looped back in 2021 and 2022** (Germany's electricity by source (coal, gas, nuclear, wind, solar, hydro, bioenergy, oil), each year's mix as one point, 1990 to 2025)
 - How to read it: Each dot is one year's mix of eight sources; the line joins the years in order, and dots close together had similar mixes.
-- Phone: Not recommended for mobile (3 labels are cut off at the drawing's edge) · Video formats: 16:9 (best 16:9)
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
 - each moment has many measures and the overall state matters

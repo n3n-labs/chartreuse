@@ -3,7 +3,7 @@
 > Use run strips to compare many sequences of steps side by side: one thin row per run, one cell per step coloured by its type, rows grouped by outcome and sorted by length, so loops, dead ends and long tails show at a glance. Takes any { runs: [{ id, outcome?, steps: [type] }] }: AI agent trajectories (think, search, edit, test), user sessions, support tickets, patient pathways or build logs.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add run-strips`, or registry item `/r/run-strips.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add run-strips`, or registry item `/r/run-strips.json`
 - Example: **Runs that never passed their tests took 25 steps on average, against 16 for runs that passed** (57 published ChatDev runs: every model reply, by stage, 2023 to 2024)
 - How to read it: Each row is one run of ChatDev's AI agents building an app, each cell one model reply coloured by its stage, and the dashed line marks each group's average length.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16

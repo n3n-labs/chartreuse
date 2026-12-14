@@ -3,7 +3,7 @@
 > Use a message network to replay who sent what to whom, in order, and to see which node everything runs through or who directs whom. Takes any { messages: [{ from, to, at?, stage?, tokens? }], agents?: [{ name, parent? }] }: a log of directed messages or calls between senders and receivers, such as AI agents and their orchestrator, subagents, microservices calling each other, or a team's email. The busiest node, or the top of the control tree when nodes have a parent, sits in the middle; each message flies from sender to receiver.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add message-network`, or registry item `/r/message-network.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add message-network`, or registry item `/r/message-network.json`
 - Example: **The programmer was in 45 of the 53 messages that built an app; the four managers were in 12** (Messages between ChatDev's AI agents while they built a music player app, 24 August 2023)
 - How to read it: Each circle is a node (here an agent), sized by the messages it sent or received and ringed by the stages it worked in; a curve's width is the messages sent that way, dashed arrows show who directs whom when there is a control tree, and the strip below puts every message in time.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 1:1
