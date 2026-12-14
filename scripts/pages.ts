@@ -22,6 +22,7 @@ export const aliasesFor = (id: string, cn: string) => (ALIASES[id] ?? []).filter
 const orList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} or ${xs[xs.length - 1]}`;
 const SITE = siteFrom(process.env.CHARTREUSE_SITE); // the public site unless CHARTREUSE_SITE says otherwise (cli/site.mjs)
 const REPO = "https://github.com/n3n-labs/chartreuse";
+const GH_PATH = "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"; // src/components/GitHub.tsx
 
 type Meta = { mobile?: "works" | "adapts" | "desktop"; mobileNote?: string; ratios?: string[]; bestRatio?: string; id: string; name: string; family: string; tier: "free"; summary: string; title: string; subtitle: string; howToRead: string;
   useWhen: string[]; avoidWhen: string[]; fields: { name: string; type: string; description: string }[]; interactions: string[]; motion: string; sound: string;
@@ -42,8 +43,13 @@ const tierLabel = (_m: Meta) => "Free (MIT)"; // every chart is free and open so
 export type Page = { path: string; file: string; title: string; description: string; body: string; jsonld: unknown[]; type?: string; extraHead?: string };
 
 // ---------- shared chrome (the same classes the app uses, so the page looks right before the app takes over)
-const nav = (total: number) => `<div class="cr-top"><div class="wrap"><a href="/" class="cr-logo"><i aria-hidden="true"></i>Chartreuse</a>
-<nav class="cr-nav"><a href="/">Search</a><a href="/charts">All ${total}</a><a href="/studio">Studio</a><a href="/docs/">Docs</a><a href="/llms.txt">For agents</a></nav></div></div>`;
+// The top bar as the app draws it (Top in src/main.tsx, with sound off and the dark theme's "Light" switch), so the first paint
+// already looks like the page the app takes over: same height, same links, the phone Menu. Keep the two in step.
+const REPO_LINKS = `<a class="cr-sm-docs" href="${REPO}" rel="noopener">GitHub</a>`;
+const nav = (_total: number, path = "") => `<div class="cr-top"><div class="wrap"><a href="/" class="cr-logo"><i aria-hidden="true"></i>Chartreuse</a><button type="button" class="cr-say" aria-label="Hear how to say Chartreuse: shar-TROOZ" title="How to say it: shar-TROOZ (/ʃɑːrˈtruːz/)"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"></path><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></button>
+<nav class="cr-nav cr-fold-nav" id="cr-nav"><a href="/"${path === "/" || path === "/charts" ? ' class="active" aria-current="page"' : ""}>Home</a><a href="/studio">Studio</a><a href="/docs/agents/">For agents</a><a class="cr-sm-docs" href="/docs/">Docs</a><a class="cr-sm-docs" href="/docs/start/quickstart/">Quickstart</a><a class="cr-sm-docs" href="/docs/agents/mcp/">MCP server</a><a class="cr-sm-docs" href="/docs/agents/skill/">Agent skill</a>${REPO_LINKS}</nav>
+<span class="cr-spacer"></span><a class="cr-chip cr-docs-btn" href="/docs/">Docs</a><a class="cr-chip cr-gh-icon" href="${REPO}" rel="noopener" aria-label="Chartreuse on GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="${GH_PATH}"></path></svg></a><a class="cr-chip cr-gh-star" href="${REPO}" rel="noopener" title="Star on GitHub">★<span class="cr-long"> Star on GitHub</span></a>
+<button type="button" class="cr-chip cr-sound" aria-pressed="false" aria-label="Sound off">♪<span class="cr-long"> Sound off</span></button><button type="button" class="cr-chip" aria-label="Switch to light">☀<span class="cr-long"> Light</span></button><button type="button" class="cr-chip cr-menu" aria-expanded="false" aria-controls="cr-nav">Menu</button></div></div>`;
 const foot = `<footer class="foot wrap">Chartreuse · charts with motion and sound, for people and agents · every example uses real public data with its source ·
 <a href="/guides/animated-charts-for-video/">Animated charts for video</a> · <a href="/compare/">Compare</a> · <a href="/docs/">Docs</a> · <a href="/llms.txt">llms.txt</a> · <a href="/catalog.json">catalog.json</a></footer>`;
 const famLinks = (except = "") => `<ul>${FAMILIES.filter((f) => f.id !== except).map((f) => `<li><a href="/for/${f.id}/">${esc(f.name)}</a>: ${esc(f.blurb)}</li>`).join("")}</ul>`;
@@ -107,9 +113,16 @@ function familyPage(f: (typeof FAMILIES)[number], all: Meta[]): Page {
 }
 
 function homePage(all: Meta[]): Page {
-  const body = `<main class="static"><section class="hero wrap"><h1>Chart<span>reuse</span></h1>
-<p>${all.length} chart types with motion and sound, from bar charts to fantasy maps, grouped by the data you have. All of them are free and open source (MIT).</p></section>
-<section class="wrap sm-hide"><h2 class="sec">What data do you have?</h2><div class="families">${FAMILIES.map((f) => `<a class="fam" href="/for/${f.id}/"><b>${esc(f.name)}</b><span>${esc(f.blurb)}</span><em>${all.filter((m) => m.family === f.id).length} charts</em></a>`).join("")}</div>
+  // The hero is the app's own hero (Home in src/pages/Home.tsx, same classes and words), so its text is the first paint and the
+  // page's largest paint on phones comes before any JavaScript runs (mobile LCP). Keep the two in step.
+  const n = all.length;
+  const body = `<main class="hm static"><section class="hero wrap hm-sec hm-hero"><div class="hm-hero-text"><h1>Chart<span>reuse</span></h1>
+<p class="hm-tag">The agents-first chart library.</p>
+<p class="hm-sub"><span class="sm-hide">Your AI agent picks the right chart for your data, installs its source and renders it with motion and sound. People get the same <b class="hm-count">${n} charts</b>. Open source, MIT.</span><span class="sm-only">${n} charts with motion and sound, for you and your AI agent. Open source, MIT.</span></p>
+<div class="hm-install"><div class="hm-tabs" role="tablist" aria-label="Install">${["CLI", "shadcn", "MCP", "Skill"].map((l, i) => `<button type="button" role="tab" aria-selected="${i === 0}" class="cr-chip" aria-pressed="${i === 0}">${l}</button>`).join("")}</div><div class="hm-code" role="tabpanel"><pre><code>npx chartreuse add bar-race</code></pre><button type="button" class="cr-chip hm-copy">Copy</button></div></div>
+<div class="sm-hide"><div class="hm-agent"><div class="hm-agent-row"><button type="button" class="hm-agent-pill" aria-expanded="false"><span aria-hidden="true">✦</span>Else, pass this to your agent, and it will do the job.</button><button type="button" class="cr-chip hm-copy">Copy prompt</button></div></div></div>
+<div class="hm-hero-btns"><a class="cr-chip hm-primary" href="/charts">Browse all ${n} charts</a><a class="cr-chip" href="/docs/start/quickstart/">Quickstart</a></div></div></section>
+<section class="wrap sm-hide"><p>${n} chart types with motion and sound, from bar charts to fantasy maps, grouped by the data you have. All of them are free and open source (MIT).</p><h2 class="sec">What data do you have?</h2><div class="families">${FAMILIES.map((f) => `<a class="fam" href="/for/${f.id}/"><b>${esc(f.name)}</b><span>${esc(f.blurb)}</span><em>${all.filter((m) => m.family === f.id).length} charts</em></a>`).join("")}</div>
 <div class="side" style="padding-bottom:48px"><h2 class="sec">Install</h2><p>Charts install as source into your project: <code>npx chartreuse add dumbbell</code>. Agents can use the MCP server (<code>npx -y chartreuse mcp</code>) or the Chartreuse skill; see <a href="/llms.txt">llms.txt</a>.</p>
 <p><a href="/charts">See all ${all.length} charts</a> · <a href="/guides/animated-charts-for-video/">Animated charts for video</a> · <a href="/compare/">How it compares</a></p></div></section></main>`;
   return { path: "/", file: "index.html", title: "Chartreuse: animated charts with motion and sound, by data type",
@@ -250,7 +263,7 @@ export function render(tpl: string, p: Page, total: number) {
     ${p.jsonld.map(ld).join("\n    ")}<!--/seo-->`;
   if (!HEAD_RE.test(tpl)) throw new Error("dist/index.html has no <title> + description to replace");
   return tpl.replace(HEAD_RE, () => head).replace(/<div id="root">[\s\S]*?<\/div>(?=\s*<\/body>|\s*<script)|<div id="root"><!--static-->[\s\S]*?<!--\/static--><\/div>/,
-    () => `<div id="root"><!--static-->${nav(total)}\n${p.body}\n${foot}<!--/static--></div>`);
+    () => `<div id="root"><!--static-->${nav(total, p.path)}\n${p.body}\n${foot}<!--/static--></div>`);
 }
 
 function main() {

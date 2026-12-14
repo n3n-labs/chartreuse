@@ -360,6 +360,10 @@ html:has(main.hm) { scroll-padding-top: 54px; }
 .hm-hero-btns { display: flex; flex-wrap: wrap; gap: 8px; } .hm-hero-btns a { text-decoration: none; padding: 10px 14px; }
 .hm-primary { background: var(--brand) !important; color: var(--brand-ink) !important; border-color: var(--brand) !important; font-weight: 700; }
 .hm-hero-chart { min-width: 0; } .hm-hero-chart .cr-card { cursor: auto; }
+/* the hero bar race holds its final size while its code and data load, so nothing jumps when it draws (desktop CLS 0.09 before).
+   Its drawing is 600x358, or 340x362 when the chart box is under 520px wide (src/charts/time/bar-race/index.ts) */
+.hm-hero-chart .cr-card { container-type: inline-size; } .hm-hero-chart .cr-viz { aspect-ratio: 600 / 358; }
+@container (width < 520px) { .hm-hero-chart .cr-viz { aspect-ratio: 340 / 362; } .hm-hero-chart .cr-bar { min-height: 60px; } } /* the Play bar wraps to two rows there */
 @media (max-width: 1000px) { .hm .hm-hero { grid-template-columns: minmax(0, 1fr); } }
 .hm-find { display: grid; gap: 16px; justify-items: center; } .hm-find > .results { justify-self: stretch; } .hm-find .sec { text-align: center; }
 /* Use it from your agent */

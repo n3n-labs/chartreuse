@@ -60,8 +60,9 @@ svg text.cr-n-eye, .cr-viz svg text.cr-n-eye { font-family: var(--f-body); font-
 .cr-n-eyebrow { font: 700 11px/1.2 var(--f-body); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0; }
 @media (prefers-reduced-motion: reduce) { .cr-n * { transition: none !important; } }`;
   document.head.appendChild(s);
-  // the hand font: load Shantell Sans once if the page hasn't (themes may name another in --f-hand)
-  if (!document.querySelector('link[data-cr-hand]')) {
+  // the hand font: load Shantell Sans once if the page hasn't (themes may name another in --f-hand); chartreuse.dev declares it
+  // itself (index.html, style[data-cr-fonts]), so the site makes no Google Fonts request
+  if (!document.querySelector('link[data-cr-hand], style[data-cr-fonts]')) {
     const l = document.createElement("link"); l.rel = "stylesheet"; l.dataset.crHand = "1";
     l.href = "https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;500;600&display=swap"; document.head.appendChild(l);
   }
