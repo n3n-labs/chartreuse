@@ -3,7 +3,7 @@
 //   /                      index.html (home)            /charts           charts.html (every chart, by data type)
 //   /charts/<id>           charts/<id>.html
 //   /for/<type>/           for/<type>/index.html: "Animated charts for <plain label>", when to use each
-//   /guides/animated-charts-for-video/                  /compare/         Chartreuse vs Recharts, Chart.js, D3, Flourish, Datawrapper
+//   /guides/animated-charts-for-video/                  /compare/         Chartreuse vs D3, ECharts, Recharts, Chart.js, Vega-Lite, Plot, AntV, Flourish, Datawrapper
 //   sitemap.xml, robots.txt (AI crawlers allowed)
 // Every page gets a <title>, meta description, canonical, Open Graph tags and JSON-LD. The base address is the
 // public site (cli/site.mjs); CHARTREUSE_SITE overrides it.
@@ -215,16 +215,31 @@ ${faq.map(([q, a]) => `<h2 class="sec">${esc(q)}</h2><p>${esc(a)}</p>`).join("\n
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] };
 }
 
+// The questions Show HN readers ask first; answers measured or checked on 14 Dec 2026 (the FAQ in site-docs says how).
+const COMPARE_FAQ: [string, string][] = [
+  ["Why not just use D3?", "Chartreuse charts are D3: each is a D3 render function, already designed, animated and voiced, copied into your project so you can edit it like any D3 code. If you need a form nobody ships, write D3."],
+  ["Is it free?", "Yes. Every chart, the core, the CLI, the MCP server, video export and the theme builder are MIT, with no paid tier or account."],
+  ["Does sound play by itself?", "No. Sound is off until the viewer turns it on, each chart has a mute button, and sound never carries information alone."],
+  ["Is it accessible?", "Charts honour prefers-reduced-motion by showing the final state, carry role=img with the title, and a Table button shows the data as an accessible table. Keyboard focus on individual marks is not there yet on most charts."],
+  ["Does it work with React, Vue, Svelte and Next.js?", "Yes. mount() works on any DOM element and returns a cleanup function. Charts draw in the browser, so in Next.js use a client component; for images or video on a server, use npx chartreuse render."],
+  ["What does the MCP server do?", "npx -y chartreuse mcp gives an agent seven tools: it describes your data, gets charts that fit with reasons and ones to avoid, and returns the chart's source code to install, not a hosted image."],
+];
+
 const COMPARE: [string, string, string][] = [
   ["Chartreuse", "Charts that move and make sound, picked by data type, installed as source you own; an agent can choose, install and render one to MP4.", "You want animated charts for posts or videos, unusual forms (races, physics, imagined maps), or an AI agent to pick and install the chart. It is young, with a small community, and charts are drawn by a mount() call rather than a declarative component API."],
   ["Recharts", "React components for standard charts, configured with props.", "You are building a dashboard in React and want standard charts that update with your app's state, backed by a large community and many examples."],
   ["Chart.js", "A canvas chart library configured with one JavaScript object; works in any framework.", "You want the common chart types quickly, in any stack, with good performance on many points and lots of plugins."],
   ["D3", "A low-level toolkit for binding data to SVG, canvas and HTML. Chartreuse is built on it.", "You need a chart nobody ships and want full control over every mark, scale and transition, and you have time to build it."],
+  ["Apache ECharts", "A large canvas/SVG chart library configured with one option object, with bindings for most frameworks.", "You have big data (tens of thousands of points and up), need server-side rendering, or want one library to cover dashboards, maps and 3D."],
+  ["Vega-Lite", "A declarative JSON grammar of graphics; many notebooks and AI chat tools render it.", "You want a compact spec you can generate, store and diff, and charts made for exploring data, especially in notebooks."],
+  ["Observable Plot", "A concise JavaScript grammar for exploratory charts, from the makers of D3.", "You are exploring data and want to try many views quickly with very little code."],
+  ["AntV (G2, Ant Design Charts, mcp-server-chart)", "A big family of chart libraries; its MCP server returns a rendered chart image for an agent's data.", "You want many standard charts in the Ant Design ecosystem, or an agent that needs a picture of a chart rather than code."],
+  ["shadcn/ui charts", "Copy-paste React chart components built on Recharts, styled to match shadcn/ui.", "Your app already uses shadcn/ui and you need standard bar, line, area and pie charts. Chartreuse charts also install through the shadcn CLI."],
   ["Flourish", "A hosted, no-code editor with templates, including bar chart races and scrolling stories.", "The person making the chart doesn't write code, or you want hosted interactive embeds and story templates edited in a browser."],
   ["Datawrapper", "A hosted, no-code editor used by many newsrooms for charts, maps and tables.", "You need clean, accessible, responsive charts and maps for articles, made by editors in a browser, with no motion needed."],
 ];
 function comparePage(all: Meta[]): Page {
-  const body = `<main class="wrap static"><header class="page-h"><p style="font:500 13px var(--f-mono)">Compare</p><h1>Chartreuse compared with Recharts, Chart.js, D3, Flourish and Datawrapper</h1>
+  const body = `<main class="wrap static"><header class="page-h"><p style="font:500 13px var(--f-mono)">Compare</p><h1>Chartreuse compared with D3, ECharts, Recharts, Chart.js, Vega-Lite, Observable Plot and more</h1>
 <p>Each of these is the right pick for someone. This page says when, plainly. Chartreuse is the newest and smallest of them.</p></header>
 <section class="side" style="padding-block:24px 48px">
 <h2 class="sec">At a glance</h2><table style="border-collapse:collapse;width:100%"><thead><tr><th style="text-align:left">Tool</th><th style="text-align:left">What it is</th><th style="text-align:left">The better pick when</th></tr></thead>
@@ -233,10 +248,15 @@ function comparePage(all: Meta[]): Page {
 <h2 class="sec">Motion and video</h2><p>Chartreuse charts animate once when they come into view and can be recorded to MP4 with <code>npx chartreuse render</code> (see <a href="/guides/animated-charts-for-video/">animated charts for video</a>). Recharts and Chart.js animate on load and on update, which suits dashboards. D3 can animate anything you write. Flourish's race and story templates move; Datawrapper charts are mostly still.</p>
 <h2 class="sec">For AI agents</h2><p>Chartreuse ships an MCP server (<code>npx -y chartreuse mcp</code>), an agent skill, <a href="/llms.txt">llms.txt</a> and a Markdown page per chart with use/avoid lists, so an agent can choose a chart for given data and install its source. Agents also write Recharts, Chart.js and D3 code well from what they learned in training; that is a fine route for standard charts.</p>
 <h2 class="sec">Cost and licence</h2><p>Recharts, Chart.js and D3 are free and open source. So is Chartreuse: all ${all.length} charts, video export and the theme builder are MIT. Flourish and Datawrapper have free plans and paid plans; check their sites for current terms.</p>
+<h2 class="sec">Size and dependencies</h2><p>There is no runtime package: <code>npx chartreuse add</code> copies the chart and a small core into your project, so you ship only what you import. Measured 14 Dec 2026: one chart (dumbbell) with the core, minified, is 69 KB gzipped including the parts of D3 it uses; the stylesheet adds about 6 KB. Every chart needs <code>d3@7</code>; a few need one more package, which the CLI names.</p>
+<h2 class="sec">Big data</h2><p>Almost every Chartreuse chart is SVG, one element per mark, built for charts people read. Measured with the scatter chart in headless Chromium: 1,000 points in about 60 ms, 5,000 in about 350 ms, 20,000 in about 1.2 s. For hundreds of thousands of points, ECharts, Chart.js or a WebGL library is the better pick.</p>
+<h2 class="sec">Questions people ask</h2>${COMPARE_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("\n")}
+<p>More answers: <a href="/docs/start/faq/">the FAQ</a>.</p>
 <h2 class="sec">Find a chart by your data</h2>${famLinks()}</section></main>`;
-  return { path: "/compare/", file: "compare/index.html", title: "Chartreuse vs Recharts, Chart.js, D3, Flourish and Datawrapper: which to use", type: "article",
-    description: "An honest comparison of chart tools: when Recharts, Chart.js, D3, Flourish, Datawrapper or Chartreuse is the better pick, for dashboards, articles, custom charts and video.", body,
-    jsonld: [{ "@context": "https://schema.org", "@type": "Article", headline: "Chartreuse compared with Recharts, Chart.js, D3, Flourish and Datawrapper", url: `${SITE}/compare/`, author: org, dateModified: new Date().toISOString().slice(0, 10) }] };
+  return { path: "/compare/", file: "compare/index.html", title: "Chartreuse vs D3, ECharts, Recharts, Chart.js, Vega-Lite and Observable Plot: which to use", type: "article",
+    description: "An honest comparison of chart tools: when D3, ECharts, Recharts, Chart.js, Vega-Lite, Observable Plot, Flourish, Datawrapper or Chartreuse is the better pick, with measured size and speed.", body,
+    jsonld: [{ "@context": "https://schema.org", "@type": "Article", headline: "Chartreuse compared with D3, ECharts, Recharts, Chart.js, Vega-Lite and Observable Plot", url: `${SITE}/compare/`, author: org, dateModified: new Date().toISOString().slice(0, 10) },
+      { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: COMPARE_FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] };
 }
 
 function studioPage(all: Meta[]): Page {

@@ -40,13 +40,15 @@ Set-up details and an example prompt: [Chartreuse and AI agents](https://chartre
 
 - `https://chartreuse.dev/llms.txt`: what Chartreuse is and how to choose; `/llms-full.txt`: every chart in one file.
 - `/charts/<id>.md`: one page per chart (use/avoid, fields, source); `/catalog.json`: everything as JSON.
-- `/for/<type>/`: one answer page per data type; `/compare/`: how Chartreuse compares with Recharts, Chart.js, D3, Flourish and Datawrapper.
+- `/for/<type>/`: one answer page per data type; `/compare/`: how Chartreuse compares with D3, ECharts, Recharts, Chart.js, Vega-Lite, Observable Plot, AntV, Flourish and Datawrapper.
 
-## Why not D3 or ECharts?
+## Why not D3, ECharts or Recharts?
 
 - **D3** gives you the parts, and you build every chart yourself. Chartreuse charts are D3 underneath, already designed, animated and voiced, and the source lands in your project.
 - **ECharts, Recharts, Chart.js** are packages you configure. Chartreuse copies each chart's code into your repo, so there's no chart package to pin, and every example comes with real public data and its source.
-- **For agents**, other libraries leave the choice of chart to the agent. Chartreuse tells it which chart fits the data and when not to use one.
+- **Vega-Lite, Observable Plot** are grammars for exploring data quickly, at home in notebooks. Chartreuse is for the finished chart that explains one thing, moves and can be exported to video.
+- **For agents**, other libraries leave the choice of chart to the agent. Chartreuse tells it which chart fits the data and when not to use one, and its MCP server returns source code, not a picture.
+- **When to pick something else**: a React dashboard driven by state (Recharts), tens of thousands of points or server-side rendering (ECharts), exploratory notebooks (Vega-Lite, Plot).
 
 The full comparison: [chartreuse.dev/compare](https://chartreuse.dev/compare/).
 
@@ -87,6 +89,17 @@ mount(document.getElementById("chart")!, render, {
 Motion plays once when the chart scrolls into view; sound stays off until the viewer turns it on. Plain DOM, so it works in React, Vue, Svelte or a static page.
 
 **Video and themes:** `npx chartreuse render dumbbell --data rows.csv --format mp4 --size 1080x1920` records the chart's motion to an MP4 (or a looping GIF with `--format gif`) on your machine; `npx chartreuse theme --from "#0f766e,#f59e0b"` turns brand colours into a checked dark and light theme.
+
+## Questions people ask
+
+- **Size?** No runtime package. One chart with the core is 69 KB gzipped, D3 included (dumbbell, esbuild, minified, measured 14 Dec 2026). Needs `d3@7`; a few charts need one more package, which `add` names.
+- **Sound autoplay?** No. Off until the viewer turns it on; every chart has a mute button.
+- **Accessibility?** `prefers-reduced-motion` shows the final state; every chart has `role="img"` and a Table button with its data as an accessible table. Keyboard focus on single marks is not there yet on most charts.
+- **Big data?** SVG, built for charts people read: 1,000 scatter points draw in ~60 ms, 20,000 in ~1.2 s (headless Chromium). For 100k+ points use a canvas or WebGL library.
+- **Frameworks and SSR?** Plain DOM `mount()`, so React, Vue, Svelte or HTML. Charts draw in the browser (`"use client"` in Next.js); for server images or video use `npx chartreuse render`.
+- **Updates?** `npx chartreuse add <id> --overwrite` pulls the newer chart and core (commit your edits first).
+
+More: [the FAQ](https://chartreuse.dev/docs/start/faq/).
 
 ## Free, all of it
 

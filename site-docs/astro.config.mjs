@@ -45,7 +45,7 @@ export default defineConfig({
         },
       },
       sidebar: [
-        { label: "Start here", items: ["start/introduction", "start/quickstart", "start/pick-a-chart"] },
+        { label: "Start here", items: ["start/introduction", "start/quickstart", "start/pick-a-chart", "start/faq"] },
         { label: "Guides", items: ["guides/your-data", "guides/frameworks", "guides/video", "guides/chart-to-mp4", "guides/charts-with-sound", "guides/themes", "guides/studio-and-looks", "guides/callouts", "guides/illustrative-data"] },
         { label: "For agents", items: ["agents", "agents/overview", "agents/mcp", "agents/skill", "agents/llms-txt", "agents/design-tokens"] },
         { label: "Reference", items: ["reference/cli", "reference/mount", "reference/meta", "reference/charts", "reference/telemetry"] },
