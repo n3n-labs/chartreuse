@@ -66,12 +66,13 @@ export function mount(el: HTMLElement, render: ChartRender, opts: MountOptions):
     bar.prepend(btn, range, out);
     if (autoplay) { const a: Autoplay = autoplay === true ? {} : autoplay;
       el.dataset.steps = String(p.steps);
-      Promise.resolve(a.after?.()).then(() => { go(0); timer = window.setInterval(() => { if (step + 1 >= p.steps) { stop(); a.onDone?.(); } else go(step + 1); }, a.every ?? 700); }); }
+      Promise.resolve(a.after?.()).then(() => { if (disposed) return; go(0); timer = window.setInterval(() => { if (step + 1 >= p.steps) { stop(); a.onDone?.(); } else go(step + 1); }, a.every ?? 700); }); }
   };
   bar.append(tbtn);
   const mute = cardSoundControl(meta.id, meta.name, sound); mute.el.style.marginLeft = "auto"; // this chart's mute (src/lib/soundgate.ts); move it anywhere
   bar.append(mute.el);
   el.append(viz, table, credit, ctl, detail, bar);
+  let disposed = false;
   let cleanup: void | (() => void), stopFeel = () => {}; const lk = look ? applyLook(el, look, lookOpts) : null;
   try { const ctx = makeCtx(viz, ctl, meta, data, { setDetail, setPlay, height: typeof height === "function" ? height() : height,
     physics: { ...(look ? resolveLook(look).physics : {}), ...(physics ?? {}) }, onPhysics, feel: { ...(look ? resolveLook(look).feel : {}), ...(feel ?? {}) },
@@ -80,5 +81,5 @@ export function mount(el: HTMLElement, render: ChartRender, opts: MountOptions):
     reserveRing(viz, addons ?? (look ? resolveLook(look).addons : null) ?? addonsOf(meta.annotations)); } // a ring callout's caption line, before the frame is measured
   catch (e) { viz.append(h("p", "cr-err", `This chart couldn't draw: ${(e as Error).message}`)); cr.play(); }
   lk?.scan();
-  return () => { lk?.stop(); stopFeel(); mute.stop(); clearInterval(timer); cr.destroy(); if (typeof cleanup === "function") cleanup(); el.innerHTML = ""; };
+  return () => { disposed = true; lk?.stop(); stopFeel(); mute.stop(); clearInterval(timer); cr.destroy(); if (typeof cleanup === "function") cleanup(); el.innerHTML = ""; };
 }

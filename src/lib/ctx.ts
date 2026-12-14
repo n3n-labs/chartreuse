@@ -101,8 +101,8 @@ export function entryMotion(root: Element): { at: number; ms: number; pos: (p: n
 }
 
 export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta, data: unknown, hooks: FrameHooks): Ctx {
-  watchLines(el); resetMarks(el); // strokes and small dots in var(--cN) draw in the deeper line shade (src/lib/lines.ts)
-  fitText(el); // on narrow screens SVG text never renders below 11 CSS px (src/lib/textfit.ts)
+  const stopLines = watchLines(el); resetMarks(el); // strokes and small dots in var(--cN) draw in the deeper line shade (src/lib/lines.ts)
+  const stopText = fitText(el); // on narrow screens SVG text never renders below 11 CSS px (src/lib/textfit.ts)
   const enter: (() => void)[] = []; let seen = false;
   // Sound in sync with the motion (Neha, 11 Dec), for every chart: while the entry runs, a plain appear (or whoosh) is held;
   // then the entry's own d3 transitions are read (each mark's delay, duration and ease) and one motionSound plays from the
@@ -134,15 +134,15 @@ export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta,
   // fade in one after another (ENTER_GAP apart), so a page fills in calmly.
   let gone = false, tm = 0;
   if (!RM.matches) el.dataset.crEnter = "wait";
-  const fire = () => { if (seen) return; seen = true; io.disconnect(); removeEventListener("scroll", check);
+  const fire = () => { if (gone || seen) return; seen = true; io.disconnect(); removeEventListener("scroll", check);
     if (RM.matches) { delete el.dataset.crEnter; return; }
     const now = performance.now(), at = Math.max(now, nextEnter); nextEnter = at + ENTER_GAP;
-    const go = () => { if (gone) return; el.dataset.crEnter = "in"; G.entered(); hold = { calls: [], own: false }; enter.forEach((f) => f()); const h = hold; hold = null; follow(h); F.entered(); };
+    const go = () => { if (gone) return; el.dataset.crEnter = "in"; G.entered(); hold = { calls: [], own: false }; enter.splice(0).forEach((f) => f()); const h = hold; hold = null; follow(h); F.entered(); };
     if (at - now < 4) go(); else tm = window.setTimeout(go, at - now); };
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) fire(); }), { threshold: 0.3 });
   // fallback for views that never deliver observer callbacks: check the position after drawing and on scroll
   const check = () => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.85 && r.bottom > innerHeight * 0.15) fire(); };
-  io.observe(el); addEventListener("scroll", check, { passive: true }); setTimeout(check, 60);
+  io.observe(el); addEventListener("scroll", check, { passive: true }); const fallback = window.setTimeout(check, 60);
   // ink6/line6: the seventh ink where the theme has one, else c1 (as series 7 has always been)
   const tokens = () => Object.fromEntries([0, 1, 2, 3, 4, 5].flatMap((i) => [[`ink${i}`, css(`--c${i + 1}`)], [`line${i}`, css(`--c${i + 1}-line`) || css(`--c${i + 1}`)]])
     .concat([["ink6", css("--c7") || css("--c1")], ["line6", css("--c7-line") || css("--c7") || css("--c1-line") || css("--c1")]]).concat([["fg", css("--fg")], ["muted", css("--muted")], ["grid", css("--grid")], ["rest", css("--rest")], ["surface", css("--surface")], ["paper", css("--paper")], ["fail", css("--fail")]]));
@@ -168,7 +168,22 @@ export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta,
   ctx.note = makeNote(ctx); if (meta.eyebrow) ctx.note.eyebrow(meta.eyebrow);
   // add-ons (callout, title underline) draw right after the chart's render, which runs straight after makeCtx
   let stopAddons = () => {}; const list = hooks.addons ?? addonsOf(meta.annotations);
-  if (list.length) queueMicrotask(() => { if (el.isConnected) try { stopAddons = drawAddons(ctx, list); } catch (e) { console.warn("add-ons:", e); } });
-  (ctx as unknown as { _stop: () => void })._stop = () => { gone = true; clearTimeout(tm); io.disconnect(); removeEventListener("scroll", check); stopAddons(); F.stop(); G.stop(); };
+  if (list.length) queueMicrotask(() => { if (!gone && el.isConnected) try { stopAddons = drawAddons(ctx, list); } catch (e) { console.warn("add-ons:", e); } });
+  (ctx as unknown as { _stop: () => void })._stop = () => {
+    if (gone) return;
+    gone = true;
+    enter.length = 0;
+    clearTimeout(tm);
+    clearTimeout(fallback);
+    io.disconnect();
+    removeEventListener("scroll", check);
+    stopLines?.();
+    stopText?.();
+    stopAddons();
+    F.stop();
+    G.stop();
+    d3.select(el).interrupt().selectAll("*").interrupt();
+    resetMarks(el);
+  };
   return ctx;
 }
