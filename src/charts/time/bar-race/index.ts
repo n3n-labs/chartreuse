@@ -20,7 +20,8 @@ const render: ChartRender = (ctx) => {
   // (the year used to sit on the axis numbers and the leader line inside the bars)
   const tickY = narrow ? T + TOP * barH + 14 : T - 8;
   const yearT = g.append("text").attr("class", "big").attr("x", W - 10).attr("y", H - 4).attr("text-anchor", "end").style("font-size", narrow ? "44px" : "56px").style("opacity", 0.22);
-  const totT = g.append("text").attr("class", "lab").attr("x", narrow ? 10 : L).attr("y", H - 14).attr("text-anchor", "start").style("font-size", "11px");
+  // narrow: the leader line gets its own row above the big year, which used to sit on top of it
+  const totT = g.append("text").attr("class", "lab").attr("x", narrow ? 10 : L).attr("y", narrow ? T + TOP * barH + 34 : H - 14).attr("text-anchor", "start").style("font-size", "11px");
   g.append("text").attr("x", narrow ? L : L - 8).attr("y", narrow ? 12 : T - 8).attr("text-anchor", narrow ? "start" : "end").style("font-size", "10px").text(f.word);
   let cur = years.length - 1;
   const frame = (j: number, t: number) => {
@@ -28,8 +29,11 @@ const render: ChartRender = (ctx) => {
     const top = rows.slice(0, TOP), rank = new Map(top.map((r, i) => [r.name, i]));
     x.domain([0, top[0].v * 1.05]);
     axis.selectAll("*").remove();
-    axis.selectAll("line").data(x.ticks(4).slice(1)).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", narrow ? T - 4 : T - 2).attr("y2", T + TOP * barH).style("stroke", "var(--grid)");
-    axis.selectAll("text").data(x.ticks(4).slice(1)).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", tickY).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => f.short(v));
+    // keep only ticks whose numbers fit side by side: on a phone 1,000 steps used to run together ("1,0002,000…")
+    const all4 = x.ticks(4).slice(1), wide = Math.max(...all4.map((v) => f.short(v).length)) * 6.5 + 12, gap = all4.length > 1 ? x(all4[1]) - x(all4[0]) : Infinity;
+    const ticks = all4.filter((_v, i) => (all4.length - 1 - i) % Math.max(1, Math.ceil(wide / gap)) === 0);
+    axis.selectAll("line").data(ticks).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", narrow ? T - 4 : T - 2).attr("y2", T + TOP * barH).style("stroke", "var(--grid)");
+    axis.selectAll("text").data(ticks).join("text").attr("class", "v").attr("x", (v) => x(v)).attr("y", tickY).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((v) => f.short(v));
     const ease = d3.easeLinear;
     const b = bars.selectAll<SVGGElement, { name: string; v: number }>("g.b").data(top, (r) => r.name);
     const enter = b.enter().append("g").attr("class", "b").attr("transform", `translate(0,${T + TOP * barH})`).style("opacity", 0);

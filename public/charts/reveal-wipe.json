@@ -69,9 +69,9 @@
   "hints": {
     "question": "How much of the world's plastic waste gets recycled?"
   },
-  "mobile": "desktop",
-  "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
-  "mobileChecked": "2026-12-02",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-11",
   "ratios": [],
   "bestRatio": "9:16",
   "source": {

@@ -14,7 +14,7 @@ const render: ChartRender = (ctx) => {
   const sw = 72, sh = 20, x = d3.scaleLinear().domain([0, years.length - 1]).range([2, sw - 4]), y = d3.scaleLinear().domain(dom).range([sh - 2, 2]);
   // the series named "World" (else the first) anchors the paragraph in the page's ink; the rest take inks in order
   const W = series.find((s) => s.name === "World") ?? series[0], others = series.filter((s) => s !== W);
-  const colour = (s: S) => (s === W ? "var(--fg)" : ctx.ink(others.indexOf(s) % 6));
+  const colour = (s: S) => (s === W ? "var(--fg)" : ctx.ink(others.indexOf(s)));
   const wrap = d3.select(ctx.el).append("div").style("max-width", "560px").style("margin", "8px auto 4px").style("line-height", "2.05").style("font-size", "17px").style("color", "var(--fg-2)");
   const sparks: d3.Selection<SVGSVGElement, S, null, undefined>[] = [];
   const spark = (p: d3.Selection<HTMLElement, unknown, null, undefined>, s: S) => {

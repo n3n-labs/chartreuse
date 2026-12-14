@@ -44,7 +44,7 @@ const decimal = (v: number) => { const a = Math.abs(v); if (a === 0) return "0";
 /** A formatter for one field, honouring its unit and format (and a fallback unit/format when the meta has none). */
 export function fieldFmt(meta: MetaLike, name: string, fallback: { unit?: string; format?: NumberFormat } = {}): NumFmt {
   const f = fieldOf(meta, name), unit = (f?.unit ?? fallback.unit ?? "").trim();
-  let format: NumberFormat | "" = f?.format ?? (f?.unit != null ? "" : fallback.format ?? "") ?? "";
+  let format: NumberFormat | "" = f?.format ?? (f?.unit != null ? "" : fallback.format ?? "");
   if (!format && unit === "%") format = "percent";
   if (!format && CUR[unit]) format = "currency";
   const sym = format === "currency" ? CUR[unit] ?? "" : "";

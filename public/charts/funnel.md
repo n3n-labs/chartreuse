@@ -3,7 +3,7 @@
 > Use a funnel to show how many survive each step of a process, and where most of them drop out.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add funnel`, or registry item `/r/funnel.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add funnel`, or registry item `/r/funnel.json`
 - Example: **Of 9,564 signals Kepler flagged, ten are Earth-sized planets in temperate orbits** (Kepler Objects of Interest by stage, NASA Exoplanet Archive cumulative table)
 - How to read it: Each bar's width is how many signals reached that stage; the pipes between them show what was lost and why.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)

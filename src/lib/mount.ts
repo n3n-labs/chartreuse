@@ -23,11 +23,17 @@ import { applyLook, resolveLook, type Look, type ApplyOpts, type Feel, type Phys
 export type Autoplay = { after?: () => Promise<unknown>; every?: number; onDone?: () => void };
 // height: the height the drawing may fill (a number, or a function called once the title is in place), passed to the chart as ctx.height
 // physics: physics settings over the look's (physics charts, meta.physics); onPhysics: told the chart's own starting values
-export type MountOptions = { meta: ChartMeta; data: unknown; title?: boolean; autoplay?: boolean | Autoplay; source?: CiteSource; look?: Look | object; lookOpts?: ApplyOpts; height?: number | (() => number);
+// meta: a chart's meta.json as imported. A JSON import types "family": "time" as a string, not the FamilyId union, so mount
+// takes that looser shape too: a fresh `tsc` (Vite's vanilla-ts template) then passes without a cast.
+type Loose<T> = T extends string ? string : T extends (infer U)[] ? Loose<U>[] : T extends (...a: never[]) => unknown ? T : T extends object ? { [K in keyof T]: Loose<T[K]> } : T;
+export type MetaJson = Loose<ChartMeta>;
+export type MountOptions = { meta: ChartMeta | MetaJson; data: unknown; title?: boolean; autoplay?: boolean | Autoplay; source?: CiteSource; look?: Look | object; lookOpts?: ApplyOpts; height?: number | (() => number);
   physics?: Partial<Physics>; onPhysics?: (own: PhysicsValues) => void; feel?: Partial<Feel>;
   addons?: Addon[] | null; hints?: Record<string, unknown> }; // hints: your words for the chart (meta.hints keys), over the example's; look: a look.json (docs/look-format.md); feel: over the look's; addons: callouts and title underlines over the look's and meta.annotations's (src/lib/addons.ts)
 
-export function mount(el: HTMLElement, render: ChartRender, { meta: given, data, title = true, autoplay, source = given.source, look, lookOpts, height, physics, onPhysics, feel, addons, hints: own }: MountOptions): () => void {
+export function mount(el: HTMLElement, render: ChartRender, opts: MountOptions): () => void {
+  const given = opts.meta as ChartMeta;
+  const { data, title = true, autoplay, source = given.source, look, lookOpts, height, physics, onPhysics, feel, addons, hints: own } = opts;
   // your data never draws with the example's words: an installed meta.json carries a stamp of its example (src/lib/example.ts)
   const h0 = hintsFor(given, data, own), meta: ChartMeta = h0.hints === given.hints ? given : { ...given, hints: h0.hints };
   if (h0.words && title && typeof console !== "undefined") console.warn(`chartreuse: ${given.id} is drawing your data under the example's title or how-to-read line ("${given.title}"). Set meta.title and meta.howToRead to your own words.`);
@@ -60,12 +66,13 @@ export function mount(el: HTMLElement, render: ChartRender, { meta: given, data,
     bar.prepend(btn, range, out);
     if (autoplay) { const a: Autoplay = autoplay === true ? {} : autoplay;
       el.dataset.steps = String(p.steps);
-      Promise.resolve(a.after?.()).then(() => { go(0); timer = window.setInterval(() => { if (step + 1 >= p.steps) { stop(); a.onDone?.(); } else go(step + 1); }, a.every ?? 700); }); }
+      Promise.resolve(a.after?.()).then(() => { if (disposed) return; go(0); timer = window.setInterval(() => { if (step + 1 >= p.steps) { stop(); a.onDone?.(); } else go(step + 1); }, a.every ?? 700); }); }
   };
   bar.append(tbtn);
   const mute = cardSoundControl(meta.id, meta.name, sound); mute.el.style.marginLeft = "auto"; // this chart's mute (src/lib/soundgate.ts); move it anywhere
   bar.append(mute.el);
   el.append(viz, table, credit, ctl, detail, bar);
+  let disposed = false;
   let cleanup: void | (() => void), stopFeel = () => {}; const lk = look ? applyLook(el, look, lookOpts) : null;
   try { const ctx = makeCtx(viz, ctl, meta, data, { setDetail, setPlay, height: typeof height === "function" ? height() : height,
     physics: { ...(look ? resolveLook(look).physics : {}), ...(physics ?? {}) }, onPhysics, feel: { ...(look ? resolveLook(look).feel : {}), ...(feel ?? {}) },
@@ -74,5 +81,5 @@ export function mount(el: HTMLElement, render: ChartRender, { meta: given, data,
     reserveRing(viz, addons ?? (look ? resolveLook(look).addons : null) ?? addonsOf(meta.annotations)); } // a ring callout's caption line, before the frame is measured
   catch (e) { viz.append(h("p", "cr-err", `This chart couldn't draw: ${(e as Error).message}`)); cr.play(); }
   lk?.scan();
-  return () => { lk?.stop(); stopFeel(); mute.stop(); clearInterval(timer); cr.destroy(); if (typeof cleanup === "function") cleanup(); el.innerHTML = ""; };
+  return () => { disposed = true; lk?.stop(); stopFeel(); mute.stop(); clearInterval(timer); cr.destroy(); if (typeof cleanup === "function") cleanup(); el.innerHTML = ""; };
 }

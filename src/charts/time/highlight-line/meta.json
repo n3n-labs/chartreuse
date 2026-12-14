@@ -20,7 +20,7 @@
   "sound": "A pen scratch while the line draws, its pitch following the line; a note as the end value lands. A pop on hover; a chime when the focus changes. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "South Korea", "text": "{label}: {value}"}, {"type": "underline", "words": "0.72", "in": "title"}],
   "tags": ["highlight", "focus", "one line", "spaghetti", "population", "births", "demography"],
-  "mobile": "desktop", "mobileNote": "3 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Fertility rate: children per woman", "publisher": "Our World in Data (UN World Population Prospects)", "url": "https://ourworldindata.org/grapher/children-born-per-woman", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "In 2023 only Macao and Hong Kong, both territories, were lower than South Korea in this dataset."
 }

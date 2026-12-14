@@ -53,8 +53,8 @@ const render: ChartRender = (ctx) => {
   const colourBy = (k: number) => {
     const cut = cutFor(k), heads = root.descendants().filter((nd) => (nd.data.height ?? 0) < cut && (!nd.parent || nd.parent.data.height! >= cut));
     const of = new Map<d3.HierarchyNode<Node>, number>(); heads.sort((a, b) => Y(a) - Y(b)).forEach((h, i) => h.descendants().forEach((dd) => of.set(dd, i)));
-    link.transition().duration(dur(ctx, 400)).style("stroke", (l) => (of.has(l.target) ? ctx.ink(of.get(l.target)! % 6) : "var(--muted)"));
-    lname.transition().duration(dur(ctx, 400)).style("fill", (l) => ctx.ink(of.get(l)! % 6));
+    link.transition().duration(dur(ctx, 400)).style("stroke", (l) => (of.has(l.target) ? ctx.ink(of.get(l.target)!) : "var(--muted)"));
+    lname.transition().duration(dur(ctx, 400)).style("fill", (l) => ctx.ink(of.get(l)!));
     cutLine.style("opacity", 0.7).transition().duration(dur(ctx, 400)).attr("x1", x(cut)).attr("x2", x(cut));
     cutLab.attr("x", narrow ? X0 : x(cut) + 4).text(narrow ? `dashed line: ${k} groups` : `${k} groups`);
     return heads;

@@ -48,7 +48,13 @@ async function add() {
   if (!existsSync(join(root, "chartreuse/lib/mount.ts")) || flags.overwrite) install(await get(core));
   for (const name of args) {
     const it = byName.get(name); if (!it) { console.error(`No chart "${name}". See: npx chartreuse list`); missing.push(name); continue; }
-    try { install(await get(it.url)); console.log(`added ${name}`); added.push({ id: name, tier: "free" }); } catch (e) { console.error(`${name}: ${e.message}`); blocked.push({ id: name, tier: "free", reason: "error" }); }
+    try {
+      const before = written.length;
+      install(await get(it.url));
+      if (written.length === before) { console.log(`already installed ${name}`); continue; }
+      console.log(`added ${name}`);
+      added.push({ id: name, tier: "free" });
+    } catch (e) { console.error(`${name}: ${e.message}`); blocked.push({ id: name, tier: "free", reason: "error" }); }
   }
   written.forEach((p) => console.log(`  wrote ${p}`));
   if (deps.size) console.log(`\nInstall: npm i ${[...deps].join(" ")}`);

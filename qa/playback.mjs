@@ -53,7 +53,7 @@ try {
   const bars = card.locator("g.b");
   const first = bars.first().locator("rect");
   await first.waitFor();
-  const sound = page.getByRole("button", { name: /^Sound\b/ }).first();
+  const sound = page.locator(".cr-sound").first();
   if (await sound.getAttribute("aria-pressed") !== "true") await sound.click();
   await card.getByRole("button", { name: "Replay Bar race", exact: true }).click();
   await page.mouse.move(5, 5);
@@ -152,6 +152,31 @@ try {
   await visibility(false);
   await nextYear(held);
   console.log("homepage autoplay paused for simulated hidden tab and resumed");
+
+  // No theme change during this test. Waiting for one to release old roots leaks whole drawings.
+  const cdp = await page.context().newCDPSession(page);
+  await page.evaluate(() => { window.oldDrawings = []; });
+  for (let i = 0; i < 40; i++) {
+    await page.evaluate(index => {
+      const demo = document.querySelector(".hm-hero-chart");
+      window.oldDrawings.push(new WeakRef(demo.querySelector(".cr-viz svg")));
+      demo.querySelectorAll(".hm-tabs button")[(index + 1) % 4].click();
+    }, i);
+    await page.waitForFunction(() => {
+      const current = document.querySelector(".hm-hero-chart .cr-viz svg");
+      return current && current !== window.oldDrawings.at(-1).deref();
+    });
+  }
+  await page.waitForTimeout(5100); // the last staggered animation and its labels can finish
+  await cdp.send("HeapProfiler.collectGarbage");
+  await cdp.send("HeapProfiler.collectGarbage");
+  const remaining = await page.evaluate(() => ({
+    retained: window.oldDrawings.filter(w => w.deref()).length,
+    current: document.querySelectorAll(".hm-hero-chart .cr-viz svg").length,
+  }));
+  console.log("after 40 switches", remaining);
+  assert.deepEqual(remaining, { retained: 0, current: 1 });
+
   const phone = await browser.newPage({ viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
   phone.on("pageerror", e => errors.push(e.message));
   await phone.route("**/*", route => new URL(route.request().url()).origin === new URL(baseURL).origin ? route.continue() : route.abort());

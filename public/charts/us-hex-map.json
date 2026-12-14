@@ -78,9 +78,9 @@
     "diverging colour",
     "census"
   ],
-  "mobile": "desktop",
-  "mobileNote": "52 labels overlap on a phone",
-  "mobileChecked": "2026-12-02",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-11",
   "ratios": [],
   "bestRatio": "16:9",
   "source": {

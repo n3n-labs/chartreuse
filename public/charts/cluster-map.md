@@ -3,7 +3,7 @@
 > Use a cluster map to show points on a 2D map grouped into labelled clusters: what sits near what, how big each group is, and where groups overlap. Takes any { points: [{ x, y, cluster, label?, size? }] }: embeddings laid out with UMAP or t-SNE (topics of requests to an AI agent, documents, support tickets), customer segments, or two measures per item with a group.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add cluster-map`, or registry item `/r/cluster-map.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add cluster-map`, or registry item `/r/cluster-map.json`
 - Example: **Building web and mobile apps was the biggest cluster: one in four requests** (Sample data: 456 requests to an AI coding agent, embedded and grouped by topic)
 - How to read it: Each dot is one request, placed so that similar requests sit close together, threaded to its nearest neighbours; each tag names a topic cluster and its share, and every cluster links to the hub of all requests.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 1:1

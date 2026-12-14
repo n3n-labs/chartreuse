@@ -9,9 +9,9 @@ import "./studio.css";
 
 // /embed/<id>: one chart's card on a bare page, as a page on a phone or laptop shows it. The Studio frames it in an iPhone or a
 // MacBook (an iframe at the device's screen size, so the site's phone CSS and the chart's own phone layout apply) and sends
-// the look's theme, your rows and add-ons with postMessage: { type: "cr-embed", theme, tone, paper, pattern, mode, data,
+// the look's theme, your rows (with their own labels: src/lib/ownlabels.ts) and add-ons with postMessage: { type: "cr-embed", theme, tone, paper, pattern, mode, data, labels,
 // source, addons }. Same origin only.
-export type EmbedState = { theme?: string; tone?: "soft" | "bold"; paper?: string; pattern?: string; mode?: "dark" | "light"; data?: unknown; source?: ChartMeta["source"] | string | false; addons?: Addon[] | null; nonce?: number };
+export type EmbedState = { theme?: string; tone?: "soft" | "bold"; paper?: string; pattern?: string; mode?: "dark" | "light"; data?: unknown; labels?: Partial<ChartMeta>; source?: ChartMeta["source"] | string | false; addons?: Addon[] | null; nonce?: number };
 
 export function Embed() {
   const { id = "" } = useParams(), meta = byId.get(id), el = useRef<HTMLDivElement>(null);
@@ -33,9 +33,9 @@ export function Embed() {
     if (!meta || !st || !el.current) return;
     let dead = false, stop = () => {};
     loadChart(meta.id).then((m) => { if (dead || !m || !el.current) return;
-      stop = mount(el.current, m.render, { meta: st.data ? { ...meta, hints: {} } : meta, data: st.data ?? m.data, /* your rows: no example words */ source: st.source === undefined ? meta.source : st.source, addons: st.addons ?? undefined }); });
+      stop = mount(el.current, m.render, { meta: st.data ? { ...meta, hints: {}, ...st.labels } : meta, data: st.data ?? m.data, /* your rows: no example words */ source: st.source === undefined ? meta.source : st.source, addons: st.addons ?? undefined }); });
     return () => { dead = true; stop(); };
-  }, [meta, st?.data, st?.source, JSON.stringify(st?.addons), st?.theme, st?.tone, st?.paper, st?.nonce]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [meta, st?.data, JSON.stringify(st?.labels), st?.source, JSON.stringify(st?.addons), st?.theme, st?.tone, st?.paper, st?.nonce]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!meta) return <p className="wrap">No chart "{id}".</p>;
   return <main className="cr-embed-page"><div ref={el} /></main>;
 }

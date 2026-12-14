@@ -101,6 +101,7 @@ const SPACE = () => {
   return { plotShare: +((b - t) / H).toFixed(3), emptyV: +emptyV.toFixed(3), emptyH: +emptyH.toFixed(3) };
 };
 
+const HAS_LAYOUT = (id) => { const f = `${ROOT}src/charts/${fam[id]}/${id}/index.ts`; return existsSync(f) && readFileSync(f, "utf8").includes("ctx.width < 520"); }; // as qa/mobile-label.mjs decides adapts
 const browser = await chromium.launch({ executablePath: EXE });
 async function phone(id) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, colorScheme: "light", reducedMotion: "reduce", isMobile: true, hasTouch: true });
@@ -108,6 +109,9 @@ async function phone(id) {
   page.on("pageerror", (e) => errs.push(String(e.message).slice(0, 200)));
   try {
     await page.goto(`${BASE}/charts/${id}`, { waitUntil: "networkidle", timeout: 45000 });
+    // a chart with its own phone layout is measured as it would draw once labelled adapts: a stale "desktop" label's .cr-wide
+    // (600 px min-width, src/theme.css) would stretch that layout and hide it (Galton board, treemap, scatter until 2026-12-11)
+    if (HAS_LAYOUT(id)) await page.addStyleTag({ content: ".cr-viz.cr-wide > svg, .cr-viz.cr-wide > canvas { min-width: 0 !important; } .cr-frame .cr-wide-note { display: none !important; }" });
     await page.locator(".cr-frame").scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector(".cr-frame .cr-viz")?.children.length, null, { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(900);

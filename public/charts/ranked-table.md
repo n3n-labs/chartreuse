@@ -3,12 +3,14 @@
 > Use a ranked table when readers need exact values and several attributes per item, with inline bars and rank badges to keep the order visible.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add ranked-table`, or registry item `/r/ranked-table.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add ranked-table`, or registry item `/r/ranked-table.json`
 - Example: **Kamchatka's magnitude 8.8 released more energy than 2025's other big earthquakes put together** (Every earthquake of magnitude 7 or more in 2025, ranked by magnitude; bars show energy as a share of the largest)
-- How to read it: Each row is one earthquake, strongest first; the bar is its energy compared with the 8.8, and the toggle switches the bars to magnitude.
-- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
+- How to read it: Bars compare energy with the 8.8 quake by default; switch to magnitude or the leaderboard for raw scores.
+- Interactive: regroup
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when
+- a result joins a leaderboard (set view=leaderboard or supply {entries: [{name, score, group, first, second}, {name, status}]} for pending rows). Set featured to the incoming name, badge to its short label, and labelHead, valueHead, firstHead and secondHead to column titles
 - readers need exact values and two or three attributes per item (a label, the ranked value, and up to three columns named in the hint columns: [{ field, head }])
 - the ranking matters and the list is up to about 25 rows
 - a scale is hard to feel (logarithmic magnitudes, money) and an inline bar helps
@@ -27,15 +29,17 @@ A list of rows, one object per row (the example has 16): `place`, `mag` required
 - `depth` (number, unit "km", format count): optional column: depth of the hypocentre, km
 - `date` (date): optional column: date (UTC); also breaks ties, earliest first
 - `tsunami` (number, unit "flag (0 or 1)", format count): optional: USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami); not drawn
+- `entries[].score` (number, unit "points", format decimal): Leaderboard score. Set --unit score=% for percentages.
 - `url` (text): optional: the USGS event page; not drawn
 
 Units are the example's: with your own data, set each number field's `unit` and `format` (percent, count, decimal, currency, compact) in the meta you pass to mount, or `chartreuse render --unit field=text --format field=count`. Scales and labels follow your data.
 
 ## Interactions, motion, sound
+- Leaderboard shows a result joining the ranking. Press again to return to the table.
 - hover or tap a row to read its energy against #1
 - the Bars chips switch between energy and magnitude
-- Motion: Rows deal in from the right like cards, then the bars fill; switching the bar mode rescales them smoothly.
-- Sound: Paper unrolls as it draws left to right. A chime on toggle; a pop pitched by rank on hover. Quiet between steps; mute it from its card. (sound is off until the viewer turns it on)
+- Motion: Rows deal in from the right like cards, then the bars fill; switching the bar mode rescales them smoothly. In leaderboard view the rows move apart and the incoming score counts up.
+- Sound: In leaderboard view, paper rustles as rows shift, two taps follow the rising score and a glass click marks its landing. Hover plays a pop pitched by rank; mute it from its card. (sound is off until the viewer turns it on)
 
 ## Example spec
 ```json

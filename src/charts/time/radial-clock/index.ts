@@ -14,7 +14,7 @@ const render: ChartRender = (ctx) => {
   const clock = N === 24 && d.every((q, i) => +q.hour === i), zone = clock && H0.zone ? ` ${H0.zone}` : "", unitW = H0.period ?? (clock ? "hour" : "period");
   const lab = (i: number) => (Array.isArray(H0.periods) && H0.periods.length === N ? String(H0.periods[i]) : clock ? `${String(i).padStart(2, "0")}:00` : String(d[i].hour ?? i));
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide clock, hours every six, the note on two lines
-  const W = narrow ? 340 : 600, r1 = narrow ? 128 : 210, r0 = narrow ? 40 : 58, cy = narrow ? r1 + 36 : 262, H = narrow ? Math.max(cy + r1 + 100, fillH(ctx, 340, 0, 640)) : 544, cx = W / 2, g = ctx.svg(W, H);
+  const W = narrow ? 340 : 600, r1 = narrow ? Math.min(128, 146 - 18 * Math.max(1, W / ctx.width)) : 210, r0 = narrow ? 40 : 58, cy = narrow ? r1 + 36 : 262, H = narrow ? Math.max(cy + r1 + 100, fillH(ctx, 340, 0, 640)) : 544, cx = W / 2, g = ctx.svg(W, H);
   const max = d3.max(d, (q) => Math.max(v1(q), v2(q)))! || 1;
   const r = d3.scaleLinear().domain([0, max]).range([r0, r1]);
   const a = (h: number) => (h / N) * Math.PI * 2; // the first period (midnight in the example) at the top

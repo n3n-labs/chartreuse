@@ -7,6 +7,8 @@
 //   public/schema/v1/meta.json  JSON Schema for meta.json
 // Exit 1 with every problem listed when a chart breaks the contract.
 import { writeTokens, tokensMd } from "./tokens.ts";
+import { syncCount } from "./sync-count.ts";
+import { chartCount } from "./chart-count.ts";
 import { readFileSync, writeFileSync as writeRaw, renameSync, mkdirSync, readdirSync, existsSync, statSync } from "node:fs";
 
 // Write to a temp name, then rename: a reader (a test, the dev server) running while the catalogue rebuilds sees the old
@@ -80,7 +82,7 @@ export function dataShape(m: any): string {
 }
 
 // prelaunch: true until `chartreuse` is on npm and the repo is public; then set it false (and drop the docs' "Not on npm yet" notes)
-const PRELAUNCH = true;
+const PRELAUNCH = false;
 
 const md = (m: any) => `# ${m.name}
 
@@ -127,7 +129,7 @@ function main() {
   const strip = (m: any) => { const { __data, ...r } = m; return r; };
   for (const m of ok) { writeFileSync(join(PUB, "charts", `${m.id}.md`), md(m)); writeFileSync(join(PUB, "charts", `${m.id}.json`), JSON.stringify(strip(m), null, 2)); writeFileSync(join(PUB, "charts", `${m.id}.data.json`), JSON.stringify(m.__data)); }
   const cat = ok.map((m) => ({ id: m.id, name: m.name, family: m.family, tier: m.tier, summary: m.summary, useWhen: m.useWhen, avoidWhen: m.avoidWhen, fields: m.fields, needs: dataShape(m), tags: m.tags, mobile: m.mobile, mobileNote: m.mobileNote, ratios: m.ratios, bestRatio: m.bestRatio, page: `/charts/${m.id}`, markdown: `/charts/${m.id}.md`, manifest: `/charts/${m.id}.json` }));
-  writeFileSync(join(PUB, "catalog.json"), JSON.stringify({ name: "Chartreuse", version: "0.1.0", count: cat.length, families: FAMILIES, charts: cat }, null, 2));
+  writeFileSync(join(PUB, "catalog.json"), JSON.stringify({ name: "Chartreuse", version: JSON.parse(readFileSync("package.json", "utf8")).version, count: cat.length, families: FAMILIES, charts: cat }, null, 2));
   const byFam = Object.keys(FAMILIES).map((f) => `## ${FAMILIES[f]} (\`${f}\`)\n${ok.filter((m) => m.family === f).map((m) => `- [${m.name}](/charts/${m.id}.md): ${m.summary} ${mobileLabel(m)}; formats ${m.ratios.length ? m.ratios.join(", ") : "none"}.`).join("\n")}`).join("\n\n");
   // AI agents, multi-agent systems, orchestrators and traces: the charts tagged for them, in one place for agents searching that way
   const AGENT_TAGS = ["AI agents", "multi-agent", "multi-agent system", "subagents", "agent trace", "orchestrator"], agentCharts = ok.filter((m) => (m.tags ?? []).some((t: string) => AGENT_TAGS.includes(t)));
@@ -184,6 +186,8 @@ ${byFam}
       mobile: { enum: FITS }, mobileNote: { type: "string", maxLength: 140 }, mobileChecked: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$" }, ratios: { type: "array", items: { enum: RATIOS } }, bestRatio: { enum: RATIOS } } }, null, 2));
   const counts = Object.keys(FAMILIES).map((f) => `${f} ${ok.filter((m) => m.family === f).length}`).join(" · ");
   console.log(`catalog: ${ok.length} charts · ${counts}`);
+  const synced = syncCount(); // the count in README, package.json, the docs and the other static files (scripts/sync-count.ts)
+  if (synced.length) console.log(`chart count ${chartCount()} written to ${synced.join(", ")}`);
   if (problems.length) { console.error(`\n${problems.length} problems:\n` + problems.map((p) => `  ${p.id}: ${p.problem}`).join("\n")); process.exitCode = 1; }
 }
 if (import.meta.url === `file://${process.argv[1]}`) main();

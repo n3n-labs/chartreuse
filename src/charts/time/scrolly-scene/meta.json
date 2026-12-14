@@ -18,7 +18,7 @@
   "motion": "Bars light up for each scene's years, and the vertical scale rescales smoothly when the numbers outgrow it.", "motionDir": "none",
   "sound": "A whoosh when the scale changes; a pop on hover. Quiet between steps; mute it from its card.",
   "tags": ["scrollytelling", "scroll", "scenes", "narrative", "space", "satellites", "launches"],
-  "mobile": "desktop", "mobileNote": "12 labels are cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Annual number of objects launched into outer space", "publisher": "Our World in Data (United Nations Office for Outer Space Affairs)", "url": "https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Counts come from the UN register of launched objects; registrations can lag, so the latest year may still rise.",
   "reference": { "title": "How to scroll", "author": "Mike Bostock", "url": "https://bost.ocks.org/mike/scroll/" }

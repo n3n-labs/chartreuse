@@ -16,12 +16,7 @@ test("the public .mcp.json runs the published package, not the dev server", asyn
   assert.deepEqual([cfg.command, ...cfg.args], ["npx", "-y", "chartreuse", "mcp"]);
 });
 
-test("listing files state the real chart count", () => {
-  const n = tracked.filter((f) => /^src\/charts\/[^/]+\/[^/]+\/meta\.json$/.test(f)).length;
-  const wrong = ["package.json", "context7.json", ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "server.json", "skill/chartreuse/SKILL.md", "README.md"]
-    .filter((f) => tracked.includes(f)).flatMap((f) => [...readFileSync(join(ROOT, f), "utf8").matchAll(/(\d+) chart types/g)].filter((m) => +m[1] !== n).map((m) => `${f}: "${m[0]}"`));
-  assert.deepEqual(wrong, [], `there are ${n} charts`);
-});
+// The chart count in listing files and docs: tests/chart-count.test.ts
 
 test("every chart is free", () => {
   const metas = tracked.filter((f) => /^src\/charts\/[^/]+\/[^/]+\/meta\.json$/.test(f));

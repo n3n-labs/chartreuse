@@ -1,7 +1,7 @@
 {
   "name": "Chartreuse",
-  "version": "0.1.0",
-  "count": 214,
+  "version": "0.1.1",
+  "count": 215,
   "families": {
     "compare": "Values per item",
     "parts": "Shares of a total",
@@ -1776,6 +1776,7 @@
       "tier": "free",
       "summary": "Use a ranked table when readers need exact values and several attributes per item, with inline bars and rank badges to keep the order visible.",
       "useWhen": [
+        "a result joins a leaderboard (set view=leaderboard or supply {entries: [{name, score, group, first, second}, {name, status}]} for pending rows). Set featured to the incoming name, badge to its short label, and labelHead, valueHead, firstHead and secondHead to column titles",
         "readers need exact values and two or three attributes per item (a label, the ranked value, and up to three columns named in the hint columns: [{ field, head }])",
         "the ranking matters and the list is up to about 25 rows",
         "a scale is hard to feel (logarithmic magnitudes, money) and an inline bar helps"
@@ -1822,6 +1823,15 @@
           "optional": true
         },
         {
+          "name": "entries[].score",
+          "type": "number",
+          "description": "Leaderboard score. Set --unit score=% for percentages.",
+          "unit": "points",
+          "format": "decimal",
+          "sign": "non-negative",
+          "optional": true
+        },
+        {
           "name": "url",
           "type": "text",
           "description": "optional: the USGS event page; not drawn",
@@ -1840,8 +1850,10 @@
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
-      "ratios": [],
-      "bestRatio": "9:16",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "16:9",
       "page": "/charts/ranked-table",
       "markdown": "/charts/ranked-table.md",
       "manifest": "/charts/ranked-table.json"
@@ -3897,8 +3909,8 @@
         "continents",
         "people"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
       "bestRatio": "9:16",
       "page": "/charts/circle-packing",
@@ -4488,8 +4500,8 @@
         "climate",
         "land"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -5755,8 +5767,8 @@
         "diverging colour",
         "census"
       ],
-      "mobile": "desktop",
-      "mobileNote": "52 labels overlap on a phone",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
       "bestRatio": "16:9",
       "page": "/charts/us-hex-map",
@@ -6778,8 +6790,8 @@
         "technology",
         "gauge"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -6892,8 +6904,8 @@
         "recycling",
         "waste"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
       "bestRatio": "9:16",
       "page": "/charts/reveal-wipe",
@@ -7126,8 +7138,8 @@
         "recycling",
         "environment"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -7273,8 +7285,8 @@
         "emissions",
         "countries"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
       "bestRatio": "9:16",
       "page": "/charts/treemap",
@@ -7535,8 +7547,8 @@
         "fertility",
         "life expectancy"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -7764,8 +7776,8 @@
         "temperature",
         "global warming"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9",
         "9:16"
@@ -7972,8 +7984,8 @@
         "development",
         "world bank"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -8231,8 +8243,8 @@
         "people",
         "health"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
       "bestRatio": "9:16",
       "page": "/charts/labelled-scatter",
@@ -8284,8 +8296,8 @@
         "exoplanets",
         "astronomy"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "9:16"
       ],
@@ -8540,16 +8552,82 @@
         "electricity",
         "clean power"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
-        "16:9",
-        "9:16"
+        "16:9"
       ],
       "bestRatio": "9:16",
       "page": "/charts/quadrant",
       "markdown": "/charts/quadrant.md",
       "manifest": "/charts/quadrant.json"
+    },
+    {
+      "id": "quadrant-icons",
+      "name": "Icon quadrant",
+      "family": "relationships",
+      "tier": "free",
+      "summary": "Use an icon quadrant to sort a few named things into four groups by two measures, with a small icon and the name beside each point.",
+      "useWhen": [
+        "each item has a recognisable symbol (a food, a fuel, a vehicle, an app)",
+        "two measures and a verdict per item, such as which corner it sits in",
+        "6 to 30 items, so every name fits beside its icon"
+      ],
+      "avoidWhen": [
+        "more than 30 items: icons shrink and names without room show only on tap (use the plain quadrant chart)",
+        "the items have no natural icon, so the pictures add nothing",
+        "items sit on the lines, so the corner is a coin toss"
+      ],
+      "fields": [
+        {
+          "name": "food",
+          "type": "category",
+          "description": "the item, hand-written beside its icon: right of it, else left, nudged or shortened, never hidden up to 30 items"
+        },
+        {
+          "name": "icon",
+          "type": "text",
+          "optional": true,
+          "description": "the icon: a built-in name (beef, ham, drumstick, fish, shrimp, egg, milk, coffee, candy, nut, wheat, bean, apple, banana, carrot, wine, citrus) or your own SVG markup. Own SVG keeps only path, circle, rect, line, polyline, polygon and ellipse shapes (24x24 unless it has a viewBox); anything else draws a dot"
+        },
+        {
+          "name": "land",
+          "type": "number",
+          "description": "land used per kilogram of food, m²",
+          "unit": "m²",
+          "format": "decimal",
+          "sign": "positive"
+        },
+        {
+          "name": "emissions",
+          "type": "number",
+          "description": "greenhouse gases per kilogram of food, kg CO₂-equivalent",
+          "unit": "kg CO₂e",
+          "format": "decimal",
+          "sign": "positive"
+        }
+      ],
+      "needs": "A list of rows, one object per row (the example has 18): `food`, `land`, `emissions` required; `icon` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "tags": [
+        "quadrant",
+        "2x2",
+        "icons",
+        "pictogram",
+        "four groups",
+        "food",
+        "land use",
+        "emissions",
+        "climate"
+      ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9"
+      ],
+      "bestRatio": "9:16",
+      "page": "/charts/quadrant-icons",
+      "markdown": "/charts/quadrant-icons.md",
+      "manifest": "/charts/quadrant-icons.json"
     },
     {
       "id": "radar",
@@ -8711,8 +8789,8 @@
         "climate",
         "emissions"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -8857,8 +8935,8 @@
         "meat",
         "income"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -9429,8 +9507,8 @@
         "size",
         "scale"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -9804,11 +9882,9 @@
         "space",
         "science"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
-      "ratios": [
-        "9:16"
-      ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [],
       "bestRatio": "9:16",
       "page": "/charts/zoom-ladder",
       "markdown": "/charts/zoom-ladder.md",
@@ -9866,8 +9942,8 @@
         "carbon",
         "countries"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -10373,8 +10449,8 @@
         "life expectancy",
         "health"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -11018,8 +11094,8 @@
         "food",
         "meat"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -11816,8 +11892,8 @@
         "temperature",
         "warming"
       ],
-      "mobile": "desktop",
-      "mobileNote": "9 labels overlap on a phone",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -11868,8 +11944,8 @@
         "energy",
         "prices"
       ],
-      "mobile": "desktop",
-      "mobileNote": "1 label overlap on a phone",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -12616,8 +12692,8 @@
         "temperature",
         "generative"
       ],
-      "mobile": "desktop",
-      "mobileNote": "11 labels are cut off at the drawing's edge",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
       "bestRatio": "16:9",
       "page": "/charts/data-weave",
@@ -12919,8 +12995,8 @@
         "births",
         "demography"
       ],
-      "mobile": "desktop",
-      "mobileNote": "3 labels overlap on a phone",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -12978,8 +13054,8 @@
         "Arctic",
         "warming"
       ],
-      "mobile": "desktop",
-      "mobileNote": "8 labels overlap on a phone",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -13136,8 +13212,8 @@
         "chips",
         "growth"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -13242,8 +13318,8 @@
         "space",
         "sunspots"
       ],
-      "mobile": "desktop",
-      "mobileNote": "1 label overlap on a phone",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -13306,8 +13382,8 @@
         "internet",
         "Wikipedia"
       ],
-      "mobile": "desktop",
-      "mobileNote": "2 labels overlap on a phone",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -13357,8 +13433,8 @@
         "satellites",
         "launches"
       ],
-      "mobile": "desktop",
-      "mobileNote": "12 labels are cut off at the drawing's edge",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -13639,8 +13715,8 @@
         "CO2",
         "Keeling curve"
       ],
-      "mobile": "desktop",
-      "mobileNote": "5 labels overlap on a phone",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -13846,8 +13922,8 @@
         "wages",
         "history"
       ],
-      "mobile": "desktop",
-      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
       "bestRatio": "9:16",
       "page": "/charts/step-line",
@@ -14036,8 +14112,8 @@
         "electricity",
         "Germany"
       ],
-      "mobile": "desktop",
-      "mobileNote": "3 labels are cut off at the drawing's edge",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
         "16:9"
       ],
@@ -14085,8 +14161,8 @@
         "global warming",
         "time series"
       ],
-      "mobile": "desktop",
-      "mobileNote": "2 labels overlap on a phone",
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
       "bestRatio": "16:9",
       "page": "/charts/warming-stripes",

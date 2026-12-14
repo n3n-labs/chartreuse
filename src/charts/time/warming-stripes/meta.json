@@ -19,7 +19,7 @@
   "sound": "Listen plays every year as a note, rising as it warms. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "warmest", "in": "title"}],
   "tags": ["climate stripes", "data art", "temperature", "climate", "global warming", "time series"],
-  "mobile": "desktop", "mobileNote": "2 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "GISS Surface Temperature Analysis (GISTEMP v4), global annual means", "publisher": "NASA Goddard Institute for Space Studies", "url": "https://data.giss.nasa.gov/gistemp/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
   "note": "Colour depth follows the square root of the difference, so small differences stay visible; the most recent years are revised slightly as data arrive.",
   "reference": { "title": "Show Your Stripes", "author": "Ed Hawkins, University of Reading", "url": "https://showyourstripes.info/" }

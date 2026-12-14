@@ -20,7 +20,7 @@
   "sound": "A pop on hover, higher for later years; the button sonifies the warming. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "2024", "text": "{label}: {value}", "style": "ring"}, {"type": "underline", "words": "1.5°C", "in": "title"}],
   "tags": ["connected scatter", "path", "two measures over time", "climate", "co2", "temperature", "global warming"],
-  "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Mauna Loa CO2 annual mean data; global temperature anomaly (HadCRUT5)", "publisher": "NOAA Global Monitoring Laboratory; Met Office Hadley Centre via Our World in Data", "url": "https://gml.noaa.gov/ccgg/trends/data.html", "license": "Public domain (NOAA); CC BY 4.0 (Our World in Data)", "retrieved": "2026-12-01" },
   "note": "Temperature: https://ourworldindata.org/grapher/temperature-anomaly. A yearly anomaly above 1.5°C is not the same as breaching the Paris limit, which is a 20-year average."
 }

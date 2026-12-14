@@ -18,6 +18,6 @@
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "a thousandth", "in": "title"}],
   "tags": ["annotation", "captions", "steps", "highlight", "learning curve", "solar", "energy", "prices"],
-  "mobile": "desktop", "mobileNote": "1 label overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Solar photovoltaic module price", "publisher": "Our World in Data (IRENA; Nemet, 2009; Farmer and Lafond, 2016)", "url": "https://ourworldindata.org/grapher/solar-pv-prices", "license": "CC BY 4.0", "retrieved": "2026-12-01" }
 }

@@ -6,8 +6,12 @@ import { profile, type Profile } from "./profile.ts";
 // Strong, specific patterns first (they weigh more: the weight falls with position), then the broad word lists.
 // Each also boosts the named chart ids it implies (STRONG below), so "predicted vs actual" lands on a dumbbell.
 const STRONG: [RegExp, FamilyId, string, string[]][] = [
-  [/\b(predicted|expected|planned|forecast|promised|said)\b.{0,60}\b(actual|happened|came|arrived|real|delivered)\b|\bbefore and after\b|\b(two|both) (years|values|points)\b/i, "compare", "each item has two values to compare", ["dumbbell", "slope-chart", "change-arrows"]],
+  [/\b(predicted|expected|planned|forecast|promised|said)\b.{0,60}\b(actual|happened|came|arrived|real|delivered)\b|\bbefore and after\b|\b(two|both) (values|points)\b/i, "compare", "each item has two values to compare", ["dumbbell", "slope-chart", "change-arrows"]],
   [/\bagainst (his|her|their|a|the|its)? ?[\w-]* ?(claim|target|goal|benchmark|promise|threshold|line)\b/i, "compare", "values sit against a reference line", ["bullet-chart", "deviation-dots", "highlight-bar"]],
+  // a regular time step or a span ("monthly sales over two years", "daily visits", "per quarter"): a line first
+  [/\b(hourly|daily|weekly|monthly|quarterly|yearly|annual(ly)?|over time|over the (last|past) \w+|(per|by|each|every) (hour|day|week|month|quarter|year)|(over|across|for|in) (the (last|past) )?(\w+ )?(days|weeks|months|quarters|years|decades))\b/i, "time", "it changes over time", ["line-crosshair", "area", "small-multiple-lines", "step-line"]],
+  // a number for each country or state: a choropleth, or sorted bars when the ranking matters
+  [/\b(by|per|for each|each|across) (country|countries|nation|nations|state|states|region|regions|continent|continents)\b/i, "maps", "each value belongs to a place", ["world-choropleth", "sorted-bars", "bubble-map"]],
   // agent runs and the graphs and budgets they leave behind (any task graph, event log, token budget or embedding fits)
   [/\b(critical path|dependency graph|dependencies|dag|depends on|waits? for|task graph|build graph|ci pipeline|workflow graph|pert)\b/i, "flow", "tasks wait for other tasks", ["task-graph", "gantt", "sankey"]],
   [/\b(context window|context length|token budget|prompt size|compaction|tokens? (per|in|by) (call|turn|prompt|step))\b/i, "time", "a budget fills up call by call", ["context-budget", "stacked-area"]],
@@ -36,12 +40,20 @@ const CUES: [RegExp, FamilyId, string][] = [
   [/\b(compare|vs\.?|versus|bigger|ranking|rank|ranked|sort|sorted|order|ordered|largest|smallest|top|best|worst|which|difference|gap|before and after)\b/i, "compare", "it compares values"],
   [/\b(correlat\w*|relationship|against|overlap|together|scatter|depends|link between|two measures|bold\w* .* (outcome|turned out|result))/i, "relationships", "it relates two measures"],
   [/\b(distribution|spread|range|uncertain|odds|chance|risk|forecast|probability|variance|outlier)\b/i, "spread", "it's about spread or odds"],
-  [/\b(flow|funnel|pipeline|from .* to|migrat|journey|network|connect|transfer|stages?)\b/i, "flow", "things flow between states"],
-  [/\b(nested|hierarch|tree|categories within|sub-?categor|org chart|folders?)\b/i, "hierarchy", "it's nested"],
-  [/\b(map|countr|state|region|city|cities|world|geograph|place|where|earthquakes?|weather)\b/i, "maps", "each value belongs to a place"],
+  [/\b(flow|funnel|pipeline|from .* to|migrat\w*|journey|network|connect|transfer|stages?)\b/i, "flow", "things flow between states"],
+  [/\b(nested|hierarch\w*|tree|categories within|sub-?categor\w*|org chart|folders?)\b/i, "hierarchy", "it's nested"],
+  [/\b(map|countr\w*|states?|regions?|city|cities|world|geograph\w*|place|where|earthquakes?|weather)\b/i, "maps", "each value belongs to a place"],
   [/\b(scale|size|magnitude|huge|tiny|million|billion|trillion|how many fit|tokens?)\b/i, "scale", "it's about size"],
   [/\b(words?|text|quotes?|language|sentence|keywords?|speech|diff)\b/i, "text", "it's about words"],
 ];
+// The plain, readable charts of each data type. When a query names the type, these rise a little above the novelty charts
+// that happen to share a topic word ("population", "budget"), unless it asks for something playful or imagined.
+const STAPLES: Partial<Record<FamilyId, string[]>> = {
+  time: ["line-crosshair", "area", "small-multiple-lines"], compare: ["sorted-bars", "grouped-bars", "dot-plot"],
+  parts: ["stacked-100", "treemap", "waffle"], maps: ["bubble-map", "world-choropleth"], spread: ["histogram", "box-plot"],
+  relationships: ["scatter", "labelled-scatter"], flow: ["sankey", "funnel"], hierarchy: ["treemap", "collapsible-tree"],
+};
+const PLAYFUL = /\b(fantasy|imagin\w*|invented|storybook|kingdom|island|physics|playful|bounc\w*|marbles?|balls?|toy|fun|data art|generative|textile|quilt|abstract)\b/i;
 const STOP = new Set("a an the of to and or in on for with my our i we have show want how what is are it this that data chart charts graph about".split(" "));
 
 export type Hit = { meta: ChartMeta; score: number; why: string };
@@ -53,6 +65,8 @@ export function search(q: string, all: ChartMeta[]): Hit[] {
   // numbers and topic words say little about the form: only words of 3+ letters count
   const words = query.split(/[^a-z%]+/).filter((w) => w.length > 2 && !STOP.has(w));
   // a phone, a reel or a vertical video: charts marked "works on mobile" (meta.mobile, docs/mobile.md) rise
+  const plain = !PLAYFUL.test(query), staple = new Map<string, number>();
+  if (plain) fams.forEach(({ f }, k) => STAPLES[f]?.forEach((id, j) => { if (!staple.has(id)) staple.set(id, Math.max(1, 5 - k - j)); }));
   const phone = /\b(phones?|mobile|reels?|vertical|9:16|shorts|tiktok)\b/i.test(query);
   return all.map((m) => {
     const hay = { name: m.name.toLowerCase(), sum: (m.summary + " " + m.useWhen.join(" ")).toLowerCase(), tags: m.tags.join(" ").toLowerCase(), fields: m.fields.map((f) => f.type + " " + f.name).join(" ").toLowerCase() };
@@ -62,6 +76,7 @@ export function search(q: string, all: ChartMeta[]): Hit[] {
     const fam = fams.find((x) => x.f === m.family); if (fam) s += 10 - fams.indexOf(fam);
     if (hay.name === query) s += 20;
     const b = boost.get(m.id); if (b) s += b.s;
+    s += staple.get(m.id) ?? 0;
     const fits = m.mobile === "works" || m.mobile === "adapts";
     if (phone && fits) s += 8 + (m.ratios?.includes("9:16") ? 2 : 0);
     return { meta: m, score: s, why: b ? b.why : fam ? `Because ${fam.why}` : phone && fits ? "Because it works on mobile" : words.length ? `Matches "${words.slice(0, 3).join(", ")}"` : "" };

@@ -37,7 +37,16 @@ const CASES: [string, string[]][] = [
   ["concurrency of my workers", ["activity-lanes"]],
   ["swimlane chart", ["activity-lanes"]],
   ["a network of nodes and links", ["force-network", "message-network", "edge-bundling", "arc-diagram"]],
+  // onboarding audit 2026-12-11: "two years" is time, not two values; plain charts before novelty ones
+  ["monthly sales over two years", ["line-crosshair", "area", "small-multiple-lines"]],
+  ["share of budget by department", ["stacked-100", "treemap", "waffle", "share-or-count"]],
+  ["population by country", ["world-choropleth", "sorted-bars", "bubble-map"]],
 ];
+test("time data never leads with two-value charts", () => {
+  for (const q of ["monthly sales over two years", "monthly sales for two years", "daily visits over the last year"]) {
+    const got = top(q); assert.ok(!got.some((id) => ["dumbbell", "slope-chart", "change-arrows", "compare-toggle"].includes(id)), `${q}: ${JSON.stringify(got)}`);
+  }
+});
 for (const [q, want] of CASES) test(q, () => { const got = top(q); assert.ok(got.some((id) => want.includes(id)), `top 3 ${JSON.stringify(got)} has none of ${JSON.stringify(want)}`); });
 
 // Pasted data on /charts: profiled in the page, described in plain words, and matched to the data types that fit.

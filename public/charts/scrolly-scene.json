@@ -51,9 +51,9 @@
     "satellites",
     "launches"
   ],
-  "mobile": "desktop",
-  "mobileNote": "12 labels are cut off at the drawing's edge",
-  "mobileChecked": "2026-12-02",
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-11",
   "ratios": [
     "16:9"
   ],

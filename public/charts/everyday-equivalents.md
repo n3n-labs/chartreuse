@@ -3,7 +3,7 @@
 > Use everyday equivalents to restate one abstract number as familiar things, so a reader can feel how much it is.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add everyday-equivalents`, or registry item `/r/everyday-equivalents.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add everyday-equivalents`, or registry item `/r/everyday-equivalents.json`
 - Example: **One tonne of CO₂ is about 80,000 phone charges, or 2,500 miles in an average petrol car** (Everyday activities that each add up to the same amount of carbon dioxide (US averages))
 - How to read it: Each row restates the same amount of CO₂ as a count of one everyday thing; switch the amount with the buttons.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)

@@ -90,13 +90,13 @@ export function takeVia(argv) {
     if (a.startsWith("--via=")) { via = a.slice(6); continue; }
     out.push(a);
   }
-  if (via) process.env.CHARTREUSE_VIA = via;
+  if (via && process.env.CHARTREUSE_VIA !== "n3n") process.env.CHARTREUSE_VIA = via;
   return out;
 }
 export function invocation(env = process.env, fallback) {
   const via = (env.CHARTREUSE_VIA || fallback || "").toLowerCase() || "direct";
   const agent = env.CLAUDECODE ? "claude_code" : env.CODEX_SANDBOX || env.CODEX_HOME ? "codex" : env.GEMINI_CLI ? "gemini_cli" : env.CURSOR_AGENT ? "cursor" : undefined;
-  return { via, agent, invoked_by_agent: via === "mcp" || via === "skill" || Boolean(agent), own_use: via === "n3n" };
+  return { via, agent, invoked_by_agent: via === "mcp" || via === "skill" || via === "home-agent" || Boolean(agent), own_use: via === "n3n" };
 }
 
 // ---------- flags worth knowing (values only when they are short names; files become "file")

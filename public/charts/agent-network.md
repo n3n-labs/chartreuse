@@ -3,7 +3,7 @@
 > Use an agent network to replay who messaged whom in a multi-agent run, so readers see which agent the work flows through. Takes any { messages: [{ from, to, at?, stage?, tokens? }] }: the busiest agent sits in the middle, the rest on a ring, and each message flies from sender to receiver in the order it was sent.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add agent-network`, or registry item `/r/agent-network.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add agent-network`, or registry item `/r/agent-network.json`
 - Example: **The programmer was in 45 of the 53 messages that built an app; the four managers were in 12** (Messages between ChatDev's AI agents while they built a music player app, 24 August 2023)
 - How to read it: Each circle is an agent, sized by the messages it sent or received and ringed by the stages it worked in; a curve's width is the messages sent that way, and the strip below puts every message in time.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 1:1

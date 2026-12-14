@@ -39,7 +39,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const r = audit.charts[id]; if (!r) { console.error(`no audit for ${id}`); continue; }
     const L = label(id, r, readFileSync(dir + "index.ts", "utf8").includes("ctx.width < 520"));
     r.labels = L; counts[L.mobile] = (counts[L.mobile] || 0) + 1;
-    const one = { mobile: L.mobile, mobileNote: L.mobileNote, mobileChecked: audit.checked, ratios: L.ratios, bestRatio: L.bestRatio };
+    const one = { mobile: L.mobile, mobileNote: L.mobileNote, mobileChecked: r.checked ?? audit.checked, ratios: L.ratios, bestRatio: L.bestRatio };
     const line = "  " + Object.entries(one).map(([k, v]) => `${JSON.stringify(k)}: ${Array.isArray(v) ? `[${v.map((x) => JSON.stringify(x)).join(", ")}]` : JSON.stringify(v)}`).join(", ") + ",";
     const lines = readFileSync(f, "utf8").split("\n").filter((l) => !/^  "mobile": /.test(l));
     const at = lines.findIndex((l) => /^  "source": /.test(l)); if (at < 0) { console.error(`no "source" line in ${f}`); continue; }

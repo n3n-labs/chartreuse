@@ -41,11 +41,27 @@ function pass(el: HTMLElement): boolean {
 
 export function fitText(el: HTMLElement) {
   if (typeof MutationObserver === "undefined" || typeof requestAnimationFrame === "undefined") return;
-  let queued = false, retries = 0;
-  const later = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; if (!el.isConnected) { mo.disconnect(); ro?.disconnect(); return; }
-    // text mid-entry: look again once it has landed (entries run well under 5 s)
-    if (pass(el) && retries++ < 20) setTimeout(later, 250); else if (!queued) retries = 0; }); };
+  let stopped = false, retries = 0, timer = 0, frame = 0;
+  function stop() {
+    stopped = true;
+    mo.disconnect();
+    ro?.disconnect();
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
+  }
+  function later() {
+    if (stopped || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (!el.isConnected) return stop();
+      clearTimeout(timer);
+      // Keep only one retry while entry motion is changing the text.
+      if (pass(el) && retries++ < 20) timer = window.setTimeout(later, 250);
+      else retries = 0;
+    });
+  }
   const mo = new MutationObserver(later); mo.observe(el, { childList: true, subtree: true, characterData: true });
   const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(later) : null; ro?.observe(el);
-  later(); setTimeout(later, 0);
+  later();
+  return stop;
 }

@@ -3,11 +3,6 @@ title: Agent skill
 description: The Chartreuse skill teaches an agent to pick a chart by data type, install it, mount it with real data, theme it and render it.
 ---
 
-:::caution[Not on npm yet]
-<!-- prelaunch: remove these notes once `chartreuse` is on npm and the repo is public -->
-The `chartreuse` npm package and the GitHub repo aren't public yet, so `npx chartreuse …`, the Claude Code plugin and `npx skills add` (the skill file lives in that repo) don't work today. What works now: install a chart's source from the registry at `https://chartreuse.dev/r/<id>.json` ([one command, no package](/docs/start/quickstart/#without-the-npm-package)).
-:::
-
 The skill is one Markdown file, [`skill/chartreuse/SKILL.md`](https://github.com/n3n-labs/chartreuse/blob/main/skill/chartreuse/SKILL.md), that an agent loads when asked to chart, graph, plot or visualise data, make an animated chart or a data video, or pick the right chart for some data.
 
 ## Install

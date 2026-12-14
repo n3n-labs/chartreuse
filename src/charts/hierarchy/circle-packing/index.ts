@@ -9,7 +9,8 @@ const onInk = (ctx: Ctx, i: number) => { const t = ctx.tokens, fgDark = d3.lab(t
 const render: ChartRender = (ctx) => {
   const { year, countries } = ctx.data as Data;
   // phones (docs/mobile.md): a 340-wide pack that fills the height it is given; names only in circles big enough for 11 px text
-  const narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? fillH(ctx, W, 360, 520) : 560, g = ctx.svg(W, H), f = num(ctx, "people"), noun = hint<string>(ctx, "noun") ?? "items";
+  const narrow = ctx.width < 520, W = narrow ? 340 : 600, ts = narrow ? Math.max(1, W / ctx.width) : 1, // how much the core's 11 px text floor (src/lib/textfit.ts) grows text on phones
+    tf = (fs: number) => Math.max(fs, narrow ? 11 * ts : 0), H = narrow ? fillH(ctx, W, 360, 520) : 560, g = ctx.svg(W, H), f = num(ctx, "people"), noun = hint<string>(ctx, "noun") ?? "items";
   // groups in the data, biggest first, in ink order (past six they share the rest colour)
   const CONT = d3.groups(countries, (r) => r.continent).map(([c, rs]) => ({ c, t: d3.sum(rs, (r) => r.people) })).sort((a, b) => b.t - a.t).map((x) => x.c);
   const ink = (i: number) => (i >= 0 && i < 6 ? ctx.ink(i) : ctx.rest);
@@ -24,12 +25,18 @@ const render: ChartRender = (ctx) => {
   const ringC = cg.append("circle").attr("cx", (n) => n.x).attr("cy", (n) => n.y).attr("r", (n) => n.r).style("fill", (n) => ink(ci(n))).style("fill-opacity", 0.1).style("stroke", (n) => ink(ci(n))).attr("stroke-width", 1.5);
   // each continent's name goes just outside its ring, on the first side where it touches no other circle
   const allC = root.descendants().slice(1) as d3.HierarchyCircularNode<any>[];
+  const placed: [number, number, number, number][] = []; // phones: names already placed (x0, y0, x1, y1), so two never meet
   const spot = (n: d3.HierarchyCircularNode<any>) => {
-    const w = n.data.name.length * 7.4, h = 14;
-    const tries: [number, number][] = [[n.x, n.y - n.r - 5], [n.x, n.y + n.r + 15], [n.x + n.r + 6 + w / 2, n.y + 4], [n.x - n.r - 6 - w / 2, n.y + 4]];
+    const w = n.data.name.length * (narrow ? 8 : 7.4) * Math.max(1, tf(12) / 12), h = 14 * Math.max(1, tf(12) / 12);
+    const tries: [number, number][] = [[n.x, n.y - n.r - 5], [n.x, n.y + n.r + 15], [n.x + n.r + 6 + w / 2, n.y + 4], [n.x - n.r - 6 - w / 2, n.y + 4],
+      // phones: the bigger text needs more room, so also try sliding along the top and bottom
+      ...(narrow ? ([[n.x + w * 0.3, n.y - n.r - 3], [n.x - w * 0.3, n.y - n.r - 3], [n.x + w * 0.3, n.y + n.r + 13], [n.x - w * 0.3, n.y + n.r + 13]] as [number, number][]) : [])];
     const free = ([x, y]: [number, number]) => x - w / 2 >= 0 && x + w / 2 <= W && y - h >= 0 && y <= H && allC.every((c) => c === n || n.children!.includes(c) ||
-      Math.hypot(Math.max(x - w / 2, Math.min(c.x, x + w / 2)) - c.x, Math.max(y - h + 2, Math.min(c.y, y + 2)) - c.y) >= c.r);
-    return tries.find(free) || tries[0];
+      Math.hypot(Math.max(x - w / 2, Math.min(c.x, x + w / 2)) - c.x, Math.max(y - h + 2, Math.min(c.y, y + 2)) - c.y) >= c.r) &&
+      (!narrow || placed.every(([a, b, c, d]) => x + w / 2 <= a || x - w / 2 >= c || y + 2 <= b || y - h >= d));
+    const at = tries.find(free) || tries[0];
+    if (narrow) placed.push([at[0] - w / 2, at[1] - h, at[0] + w / 2, at[1] + 2]);
+    return at;
   };
   cg.append("text").attr("class", "lab").each(function (n) { const [x, y] = spot(n); d3.select(this).attr("x", x).attr("y", y); }).attr("text-anchor", "middle").style("font-weight", 700).style("font-size", "12px")
     .style("fill", (n) => ink(ci(n))).text((n) => n.data.name);
@@ -40,7 +47,16 @@ const render: ChartRender = (ctx) => {
   const dot = node.append("circle").attr("r", (n) => n.r).style("fill", (n) => ink(ci(n))).style("fill-opacity", 0.9);
   node.filter((n) => n.r > (narrow ? 19 : 17)).each(function (n) {
     const t = d3.select(this), col = onInk(ctx, Math.min(5, ci(n))), fs = Math.min(15, Math.max(narrow ? 11 : 9, n.r / 3.4));
-    if (narrow && n.data.country.length > Math.floor((n.r * 2 - 6) / (fs * 0.6))) return; // phones: whole names only; tap the rest
+    // phones: whole names only, at the size they will show (tf); tap the rest
+    const efs = tf(fs), evs = tf(fs * 0.8);
+    if (narrow && (n.data.country.length * efs * 0.6 > n.r * 2 - 6 || efs * 1.2 > n.r * 2 - 4)) return;
+    // phones: the value line only when it and the name both fit inside the circle at their shown sizes
+    const val = narrow ? f.short(n.data.people).length * evs * 0.62 <= 2 * Math.sqrt(Math.max(0, n.r * n.r - (evs * 1.3) ** 2)) - 4 && efs + evs * 1.2 < n.r * 1.5 : n.r > 28;
+    if (narrow) {
+      t.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", val ? -efs * 0.1 : efs * 0.35).style("font-size", `${fs}px`).style("font-weight", 600).style("fill", col).style("pointer-events", "none").text(n.data.country);
+      if (val) t.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", efs * 0.1 + evs * 1.05).style("font-size", `${fs * 0.8}px`).style("fill", col).style("pointer-events", "none").text(f.short(n.data.people));
+      return;
+    }
     t.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", n.r > 28 ? -1 : fs / 3).style("font-size", `${fs}px`).style("font-weight", 600).style("fill", col).style("pointer-events", "none").text(clip(n.data.country, Math.floor((n.r * 2 - 4) / (fs * 0.58))));
     if (n.r > (narrow ? 32 : 28)) t.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", fs).style("font-size", `${fs * 0.8}px`).style("fill", col).style("pointer-events", "none").text(f.short(n.data.people));
   });

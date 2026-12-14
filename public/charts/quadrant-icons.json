@@ -1,0 +1,99 @@
+{
+  "id": "quadrant-icons",
+  "name": "Icon quadrant",
+  "family": "relationships",
+  "tier": "free",
+  "summary": "Use an icon quadrant to sort a few named things into four groups by two measures, with a small icon and the name beside each point.",
+  "title": "Only animal foods, coffee and chocolate are heavy on both land and emissions",
+  "subtitle": "18 foods, per kilogram: land used and greenhouse gases emitted across the supply chain, split at the median food",
+  "howToRead": "Each icon is a food; the dashed lines split at the median food on each measure, and both axes are logarithmic.",
+  "useWhen": [
+    "each item has a recognisable symbol (a food, a fuel, a vehicle, an app)",
+    "two measures and a verdict per item, such as which corner it sits in",
+    "6 to 30 items, so every name fits beside its icon"
+  ],
+  "avoidWhen": [
+    "more than 30 items: icons shrink and names without room show only on tap (use the plain quadrant chart)",
+    "the items have no natural icon, so the pictures add nothing",
+    "items sit on the lines, so the corner is a coin toss"
+  ],
+  "fields": [
+    {
+      "name": "food",
+      "type": "category",
+      "description": "the item, hand-written beside its icon: right of it, else left, nudged or shortened, never hidden up to 30 items"
+    },
+    {
+      "name": "icon",
+      "type": "text",
+      "optional": true,
+      "description": "the icon: a built-in name (beef, ham, drumstick, fish, shrimp, egg, milk, coffee, candy, nut, wheat, bean, apple, banana, carrot, wine, citrus) or your own SVG markup. Own SVG keeps only path, circle, rect, line, polyline, polygon and ellipse shapes (24x24 unless it has a viewBox); anything else draws a dot"
+    },
+    {
+      "name": "land",
+      "type": "number",
+      "description": "land used per kilogram of food, m²",
+      "unit": "m²",
+      "format": "decimal",
+      "sign": "positive"
+    },
+    {
+      "name": "emissions",
+      "type": "number",
+      "description": "greenhouse gases per kilogram of food, kg CO₂-equivalent",
+      "unit": "kg CO₂e",
+      "format": "decimal",
+      "sign": "positive"
+    }
+  ],
+  "hints": {
+    "q1Name": "Heavy on both",
+    "q1Note": "much land and high emissions per kilogram",
+    "q2Name": "Land-hungry",
+    "q2Note": "much land, lower emissions",
+    "q3Name": "Light on both",
+    "q3Note": "little land and low emissions",
+    "q4Name": "Emits from little land",
+    "q4Note": "high emissions from little land"
+  },
+  "interactions": [
+    "hover or tap an icon to read both measures",
+    "hover a corner's name to light its items"
+  ],
+  "motion": "The crosshair draws first, then each icon pops in near the centre and drifts out to its corner; the hand-written names follow.",
+  "motionDir": "scatter",
+  "sound": "A soft scatter as the icons pop in, and a pop on hover pitched by corner; mute it from its card.",
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "heavy on both",
+      "in": "title"
+    }
+  ],
+  "tags": [
+    "quadrant",
+    "2x2",
+    "icons",
+    "pictogram",
+    "four groups",
+    "food",
+    "land use",
+    "emissions",
+    "climate"
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-11",
+  "ratios": [
+    "16:9"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Greenhouse gas emissions per kilogram of food; land use per kilogram of food",
+    "publisher": "Our World in Data, from Poore and Nemecek (2018), Science",
+    "url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-11"
+  },
+  "note": "Global averages across farms and supply chains; the same food can differ several times between producers. Icons from Lucide (lucide.dev), ISC licence."
+}

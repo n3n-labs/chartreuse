@@ -19,8 +19,19 @@
 // Shadow, highlight and glow are SVG filters (one cr-lift and one cr-glow in the same hidden <svg>); gradients are cheap
 // and always apply. Filters are skipped under prefers-reduced-motion and on any chart with more than FX_MAX marks, and
 // never replace a filter the chart set itself. Canvas charts get none of it. Cards (--fx-panel) are src/theme.css's.
-const INK = /^var\(--c([1-6])\)$/, LINE = /^var\(--c([1-6])-line, var\(--c\1\)\)$/, PAT = /^var\(--c([1-6])-pattern, var\(--c\1\)\)$/, GRAD = /^url\(#cr-grad-([1-6])\)$/;
-const line = (n: string) => `var(--c${n}-line, var(--c${n}))`, ink = (n: string) => `var(--c${n})`, pat = (n: string) => `var(--c${n}-pattern, var(--c${n}))`;
+//
+// The seventh ink (optional; Iroshizuku sets it): series 7 (ctx.ink(6)) is var(--c7, var(--c1)), so a six-ink theme, whose
+// file unsets --c7, repeats c1 there exactly as before; past seven the six-ink cycle runs on unchanged (inkSlot).
+/** The ink number ("1"-"7") for series i: 0-5 are c1-c6, 6 is c7, and from 7 on the six inks repeat as they always did. */
+export const inkSlot = (i: number) => ((i | 0) === 6 ? "7" : String(((((i | 0) % 6) + 6) % 6) + 1));
+/** CSS for ink n's fill, line shade and pattern; c7 falls back to c1 (and c1's line shade) where a theme has no c7. */
+export const ink = (n: string) => (n === "7" ? "var(--c7, var(--c1))" : `var(--c${n})`);
+export const line = (n: string) => (n === "7" ? "var(--c7-line, var(--c7, var(--c1-line, var(--c1))))" : `var(--c${n}-line, var(--c${n}))`);
+const pat = (n: string) => `var(--c${n}-pattern, ${ink(n)})`;
+const INKS = ["1", "2", "3", "4", "5", "6", "7"];
+const norm = (v: string) => v.replace(/\s+/g, " ").replace(/\(\s/g, "(").replace(/\s\)/g, ")").replace(/\s*,\s*/g, ", ");
+/** Every way a mark can name an ink (fill, line shade, pattern, gradient), to the ink's number. */
+const FORMS = new Map<string, string>(INKS.flatMap((n) => [[ink(n), n], [line(n), n], [pat(n), n], [`url(#cr-grad-${n})`, n]]));
 const SMALL = 3;
 export const PATTERN_KINDS = ["hatch", "dots", "cross"] as const;
 
@@ -32,7 +43,7 @@ export function parseFx(get: (k: string) => string): Fx {
   const nums = (k: string, n: number) => { const v = get(k).trim(); if (!v || v === "none") return null; const a = v.split(/[\s,]+/).map(Number); return a.length >= n && a.slice(0, n).every(Number.isFinite) ? a.slice(0, n) : null; };
   return { glow: nums("--fx-glow", 2) as Fx["glow"], gradient: nums("--fx-gradient", 3) as Fx["gradient"], shadow: nums("--fx-shadow", 3) as Fx["shadow"] };
 }
-/** Which inks (1-6) the theme gives a pattern fill or a dash, and its depth effects (optional). */
+/** Which inks (1-7) the theme gives a pattern fill or a dash, and its depth effects (optional). */
 export type Encoding = { pattern: Set<string>; dash: Set<string>; fx?: Fx };
 const NONE: Encoding = { pattern: new Set(), dash: new Set() };
 let enc: Encoding | null = null;
@@ -40,7 +51,7 @@ const roots = new Set<Element>();
 function readEncoding(): Encoding {
   if (typeof getComputedStyle === "undefined" || typeof document === "undefined") return NONE;
   const cs = getComputedStyle(document.documentElement), o: Encoding = { pattern: new Set(), dash: new Set(), fx: parseFx((k) => cs.getPropertyValue(k)) };
-  for (let n = 1; n <= 6; n++) {
+  for (let n = 1; n <= 7; n++) {
     const p = cs.getPropertyValue(`--c${n}-pattern`).trim(), d = cs.getPropertyValue(`--c${n}-dash`).trim();
     if (p && p !== "none") o.pattern.add(String(n));
     if (d && d !== "none") o.dash.add(String(n));
@@ -55,8 +66,8 @@ const encoding = () => (enc ??= readEncoding());
 /** The paint servers: for every ink N, cr-hatch-N, cr-dots-N and cr-cross-N (6 px tiles in user space). */
 export function patternDefs(): string {
   const out: string[] = [];
-  for (let n = 1; n <= 6; n++) {
-    const bg = `<rect width="6" height="6" fill="var(--c${n})"/>`, mk = `stroke="var(--surface)" stroke-width="1.6"`;
+  for (let n = 1; n <= 7; n++) {
+    const bg = `<rect width="6" height="6" fill="${ink(String(n))}"/>`, mk = `stroke="var(--surface)" stroke-width="1.6"`;
     out.push(`<pattern id="cr-hatch-${n}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">${bg}<line x1="3" y1="0" x2="3" y2="6" ${mk}/></pattern>`,
       `<pattern id="cr-dots-${n}" width="6" height="6" patternUnits="userSpaceOnUse">${bg}<circle cx="3" cy="3" r="1.35" fill="var(--surface)"/></pattern>`,
       `<pattern id="cr-cross-${n}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">${bg}<line x1="3" y1="0" x2="3" y2="6" ${mk}/><line x1="0" y1="3" x2="6" y2="3" ${mk}/></pattern>`);
@@ -69,10 +80,10 @@ export function fxDefs(fx: Fx | undefined): string {
   const out: string[] = [];
   if (fx.gradient) {
     const [lift, depth] = fx.gradient, pc = (v: number) => Math.round(Math.max(0, Math.min(1, v)) * 100);
-    for (let n = 1; n <= 6; n++) out.push(`<linearGradient id="cr-grad-${n}" x1="0" y1="0" x2="0" y2="1">`
-      + `<stop offset="0" style="stop-color:color-mix(in oklab, var(--c${n}) ${100 - pc(lift)}%, white)"/>`
-      + `<stop offset="0.55" style="stop-color:var(--c${n})"/>`
-      + `<stop offset="1" style="stop-color:color-mix(in oklab, var(--c${n}) ${100 - pc(depth)}%, black)"/></linearGradient>`);
+    for (let n = 1; n <= 7; n++) { const c = ink(String(n)); out.push(`<linearGradient id="cr-grad-${n}" x1="0" y1="0" x2="0" y2="1">`
+      + `<stop offset="0" style="stop-color:color-mix(in oklab, ${c} ${100 - pc(lift)}%, white)"/>`
+      + `<stop offset="0.55" style="stop-color:${c}"/>`
+      + `<stop offset="1" style="stop-color:color-mix(in oklab, ${c} ${100 - pc(depth)}%, black)"/></linearGradient>`); }
   }
   if (fx.gradient || fx.shadow) {
     const parts: string[] = [], merge: string[] = [];
@@ -147,11 +158,11 @@ function fix(el: Element) {
   let strokeInk = "", fillInk = "";
   for (const prop of ["stroke", "fill"] as const) {
     for (const where of ["attr", "style"] as const) {
-      const v = (where === "attr" ? el.getAttribute(prop) : st?.getPropertyValue(prop))?.trim().replace(/^url\("(#cr-grad-[1-6])"\)$/, "url($1)"); // the style API reads url(#x) back as url("#x")
+      const v = (where === "attr" ? el.getAttribute(prop) : st?.getPropertyValue(prop))?.trim().replace(/^url\("(#cr-grad-[1-7])"\)$/, "url($1)"); // the style API reads url(#x) back as url("#x")
       if (!v) continue;
-      const m = v.match(INK) || v.match(LINE) || v.match(PAT) || v.match(GRAD); if (!m) continue;
-      if (prop === "stroke") strokeInk = m[1]; else fillInk = m[1];
-      const w = want(prop, small(el), m[1], e);
+      const n = FORMS.get(v) ?? FORMS.get(norm(v)); if (!n) continue;
+      if (prop === "stroke") strokeInk = n; else fillInk = n;
+      const w = want(prop, small(el), n, e);
       if (w === v) continue;
       if (where === "attr") el.setAttribute(prop, w); else st.setProperty(prop, w);
     }
@@ -179,7 +190,7 @@ export function refreshPatterns() {
   for (const r of roots) { if (!r.isConnected) { roots.delete(r); continue; } r.querySelectorAll("svg").forEach(all); }
 }
 
-/** Start watching a chart's element (once per element); returns nothing, the watcher lives as long as the element. */
+/** Release the root on teardown, even when the reader never switches themes. */
 export function watchLines(el: HTMLElement) {
   const host = el as HTMLElement & { __crLines?: MutationObserver };
   if (host.__crLines || typeof MutationObserver === "undefined") return;
@@ -192,4 +203,10 @@ export function watchLines(el: HTMLElement) {
   });
   mo.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ["stroke", "fill", "style", "r", "rx", "ry", "width", "height", "stroke-dasharray", "filter"] });
   host.__crLines = mo;
+  return () => {
+    mo.disconnect();
+    if (host.__crLines !== mo) return;
+    delete host.__crLines;
+    roots.delete(el);
+  };
 }

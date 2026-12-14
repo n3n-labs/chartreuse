@@ -3,7 +3,7 @@
 > Use a garden to show two linked counts per item: each plant's height is one value and its flowers count a standout outcome within it.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add garden`, or registry item `/r/garden.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add garden`, or registry item `/r/garden.json`
 - Example: **China matched the United States on 40 golds at Paris 2024, but the US plant grew 35 medals taller** (Paris 2024 Olympic medals, top 12 nations by the official ranking (golds first))
 - How to read it: Each plant is a nation: its height is all medals won, and each flower on the spike is one gold.
 - Phone: Not recommended for mobile (13 labels overlap on a phone) · Video formats: none passed; closest 16:9

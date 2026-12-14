@@ -3,10 +3,10 @@
 > Use circle packing to show a hierarchy by size as circles inside circles: groups hold their members, each circle's area its value.
 
 - Data type: Groups within groups (`hierarchy`)
-- Free (MIT): install with `npx chartreuse add circle-packing`, or registry item `/r/circle-packing.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add circle-packing`, or registry item `/r/circle-packing.json`
 - Example: **India and China each have almost as many people as all of Africa** (Population by country, grouped by continent, 2023)
 - How to read it: Each small circle is a country, its area its population; the big circles gather them by continent.
-- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: none passed; closest 9:16
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - a hierarchy where the groups and the few biggest members are the story

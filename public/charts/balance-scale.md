@@ -3,7 +3,7 @@
 > Use a balance scale to compare two totals that add up to one whole: the beam tips towards the heavier side, and stepping through years shows when it tips the other way.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add balance-scale`, or registry item `/r/balance-scale.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add balance-scale`, or registry item `/r/balance-scale.json`
 - Example: **Fossil fuels still outweigh clean sources in the world's electricity** (Share of electricity from fossil fuels and from low-carbon sources (renewables and nuclear), %, 1990–2025)
 - How to read it: Each pan holds one side's share of the electricity made that year; the beam tips towards the heavier side, and the lines below trace both shares over time.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)

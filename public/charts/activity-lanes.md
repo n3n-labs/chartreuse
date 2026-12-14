@@ -3,7 +3,7 @@
 > Use activity lanes to show how parallel some work really was: one lane per worker (an agent, a thread, a machine, a person) over time, with what it was doing on its lane, and a curve on top of how many were busy at once. Takes a span list { spans: [{ agent, kind, start, end, name?, status? }] }, the shape a trace waterfall reads, with an optional agents tree for the lane order.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add activity-lanes`, or registry item `/r/activity-lanes.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add activity-lanes`, or registry item `/r/activity-lanes.json`
 - Example: **Five subagents ran side by side for 40 seconds, and their shell commands took a third of a second of it** (A real run: one Claude Code lead agent and five parallel research subagents on the chartreuse repo, 10 December 2026, seconds from the spawn)
 - How to read it: Each lane is one agent: bars are its own model time, dots are the shell commands it ran and the dashed thread is the lead waiting; the curve on top counts how many were busy at each moment.
 - Phone: Adapts to mobile (Draws its own phone layout below 520px, with each lane's name above it) · Video formats: 16:9, 9:16 (best 16:9)

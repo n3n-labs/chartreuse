@@ -3,10 +3,10 @@
 > Use a labelled scatter when there are few enough items (up to about 40) that every point deserves its name on the chart.
 
 - Data type: Several measures per item (`relationships`)
-- Free (MIT): install with `npx chartreuse add labelled-scatter`, or registry item `/r/labelled-scatter.json` (until the npm package is out, only the registry item works)
+- Free (MIT): install with `npx chartreuse add labelled-scatter`, or registry item `/r/labelled-scatter.json`
 - Example: **The Dutch are the tallest men and women; everywhere, men stand about 9 to 15 cm taller** (Mean adult height of men and women born in 1996, 32 countries, cm)
 - How to read it: Each dot is a country: further right means taller women, higher means taller men; the dashed lines mark men 10 and 14 cm taller.
-- Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: none passed; closest 9:16
+- Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when
 - 10 to 40 items that readers will look for by name

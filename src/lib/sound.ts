@@ -13,10 +13,13 @@ try { state.on = localStorage.getItem("cr.sound") === "1"; setMotionPick(localSt
 /** the one motion sound (a, b or c; /sounds), remembered */
 export function chooseMotionSound(p: MotionPick) { setMotionPick(p); try { localStorage.setItem("cr.motion", p); } catch {} }
 
+const PHONE = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches && matchMedia("(max-width: 900px)").matches;
 function ac() {
   if (!ctx) { try { ctx = new (window.AudioContext || (window as any).webkitAudioContext)(); master = ctx.createGain(); master.connect(ctx.destination); out = bus(ctx, master); } catch { return null; } }
-  // level and volume (a Studio look sets window.__crSoundLevel and __crSoundVolume): ambient by default
-  if (master) master.gain.value = levelGain(W().__crSoundLevel, W().__crSoundVolume);
+  // level and volume (a Studio look sets window.__crSoundLevel and __crSoundVolume): ambient by default. A phone's small speaker
+  // gets the "normal" level instead: at ambient (-12 dB) the sounds peak around -30 to
+  // -42 dBFS, which a phone speaker doesn't carry; the bus's soft clipper still keeps stacked voices from clipping.
+  if (master) master.gain.value = levelGain(W().__crSoundLevel ?? (PHONE ? "normal" : undefined), W().__crSoundVolume);
   return ctx;
 }
 let cached: { at: number; theme: SoundTheme } | null = null;
@@ -44,7 +47,7 @@ function emit(role: Role, args: unknown[] = []) {
   const pick: string | undefined = w.__crSoundPick?.[role] || picks?.[role] || undefined;
   const log = w.__crSoundLog;
   if (Array.isArray(log)) log.push(pick ? { t: now, role, theme, args, pick } : { t: now, role, theme, args });
-  if (!state.on || role === "speak") return; const c = ac(); if (!c || !out) return;
+  if (!state.on || role === "speak") return; const c = ac(); if (!c || !out) return; if (c.state !== "running") c.resume?.().catch(() => {});
   voice(c, out, c.currentTime + 0.005, theme, role, atSpeed(args, speed), pick);
 }
 // play one role in a given set, now, whether sound is on or not (the /design page's demo buttons: a press is a request)
@@ -63,7 +66,7 @@ export function previewSound(role: Role, theme: SoundTheme, ...args: unknown[]) 
 
 export const sound: Sound = {
   get on() { return state.on; },
-  set on(v: boolean) { state.on = v; if (v) ac()?.resume(); try { localStorage.setItem("cr.sound", v ? "1" : "0"); } catch {} listeners.forEach((f) => f(v)); },
+  set on(v: boolean) { state.on = v; if (v) wakeSound(); try { localStorage.setItem("cr.sound", v ? "1" : "0"); } catch {} listeners.forEach((f) => f(v)); },
   appear: (motion?: Where) => emit("appear", motion ? [motion] : []), // with a motion (kit.motionSound): lasts as long as it
   highlight: (i = 0) => emit("highlight", [i]),
   step: () => emit("step"),
@@ -84,14 +87,41 @@ export const sound: Sound = {
 export const onSound = (f: (on: boolean) => void) => { listeners.add(f); return () => listeners.delete(f); };
 
 // Browsers keep a page silent until its first click, tap or key press, even with Sound on from a past visit (Neha, 11 Dec:
-// "whenever I open the browser, the sound doesn't play"). soundLocked() says so; the first press anywhere unlocks the audio
-// and tells onUnlock listeners (the cards in view replay their entry, so its sound plays with its motion).
+// "whenever I open the browser, the sound doesn't play"). soundLocked() says so; a press unlocks the audio and tells onUnlock
+// listeners (the cards in view replay their entry, so its sound plays with its motion).
+// iPhone. Four things kept it silent, each handled here:
+//  1. the unlock ran once, on pointerdown, which iOS doesn't count as a gesture for audio, then stopped listening. Now every
+//     pointerup, touchend, click and key press tries again until the audio is actually running.
+//  2. with Sound on from a past visit the context was made outside a gesture and nothing resumed it later (emit never did).
+//  3. older iOS only unlocks on a sound started inside the gesture: a one-sample silent buffer is played there.
+//  4. the ringer (silent) switch mutes Web Audio by default. Once the viewer has turned Sound on, the page asks for the playback
+//     channel (navigator.audioSession, Safari 17+), so the switch doesn't swallow the sound she asked for.
+// Backgrounding the tab leaves the context suspended or "interrupted": it resumes on return and on the next press.
 const unlockers = new Set<() => void>();
-let unlocked = typeof navigator === "undefined" || !!(navigator as any).userActivation?.hasBeenActive;
-export const soundLocked = () => state.on && !unlocked;
+let unlocked = typeof navigator === "undefined" || !!(navigator as any).userActivation?.hasBeenActive, tried = false;
+const running = () => !!ctx && ctx.state === "running";
+export const soundLocked = () => state.on && !(unlocked && (!ctx || running()));
+/** sound is on and a press already tried to start it, yet the audio still isn't running: the page shows a "tap to hear" button */
+export const soundStuck = () => state.on && tried && !!ctx && !running();
 export const onUnlock = (f: () => void) => { unlockers.add(f); return () => { unlockers.delete(f); }; };
-if (typeof window !== "undefined" && typeof addEventListener === "function" && !unlocked) {
-  const go = () => { if (unlocked) return; unlocked = true; if (state.on) ac()?.resume();
-    ["pointerdown", "keydown", "touchend"].forEach((e) => removeEventListener(e, go, true)); unlockers.forEach((f) => f()); unlockers.clear(); listeners.forEach((f) => f(state.on)); };
-  ["pointerdown", "keydown", "touchend"].forEach((e) => addEventListener(e, go, true));
+const tell = () => listeners.forEach((f) => f(state.on));
+let watched: AudioContext | null = null;
+/** start the audio from inside a press (also the "tap to hear" button); safe to call any time */
+export function wakeSound() {
+  if (!state.on) return;
+  try { const s = (navigator as any).audioSession; if (s && s.type !== "playback") s.type = "playback"; } catch { /* not Safari 17+ */ }
+  const c = ac(); if (!c) return;
+  if (watched !== c) { watched = c; c.addEventListener?.("statechange", () => { if (running() && !unlocked) markUnlocked(); tell(); }); }
+  if (!running()) {
+    try { const b = c.createBuffer(1, 1, 22050), src = c.createBufferSource(); src.buffer = b; src.connect(c.destination); src.start(0); } catch { /* fine */ }
+    tried = true; const p = c.resume?.(); const after = () => { if (running()) markUnlocked(); tell(); };
+    if (p && typeof p.then === "function") p.then(after, after); else after();
+    setTimeout(after, 700); // iOS can leave resume() pending outside a real gesture: check again so the nudge can show
+  } else if (!unlocked) markUnlocked();
+}
+function markUnlocked() { if (unlocked && !unlockers.size) return; unlocked = true; unlockers.forEach((f) => f()); unlockers.clear(); tell(); }
+if (typeof window !== "undefined" && typeof addEventListener === "function") {
+  const press = (e: Event) => { if (!state.on) { unlocked = true; return; } if (running() && unlocked) return; if ((e as PointerEvent).isPrimary === false) return; wakeSound(); };
+  ["pointerup", "touchend", "click", "keydown"].forEach((e) => addEventListener(e, press, { capture: true, passive: true }));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && state.on && ctx && !running()) ctx.resume?.().then(tell, tell); });
 }

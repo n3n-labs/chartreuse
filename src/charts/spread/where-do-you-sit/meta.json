@@ -21,7 +21,7 @@
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "fifty times", "in": "title"}],
   "tags": ["you are here", "personal", "slider", "distribution", "beeswarm", "food", "meat"],
-  "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
+  "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Meat supply per person", "publisher": "Our World in Data (FAO Food Balances)", "url": "https://ourworldindata.org/grapher/meat-supply-per-person", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Supply is meat available for food at retail, including what is wasted at home, so it is higher than what people eat."
 }
