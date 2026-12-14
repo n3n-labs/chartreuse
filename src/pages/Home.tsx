@@ -319,8 +319,8 @@ function VideoExplainers() {
   return <section className="wrap hm-sec hm-film" id="film" aria-labelledby="film-title">
     <div>
       <h2 className="sec" id="film-title">Make video explainers</h2>
-      <p className="hm-lede">Ask ChatGPT to write a short script from your data. Bring the numbers into Studio, pick a chart and time the motion to your voiceover.</p>
-      <p className="hm-lede">Studio gives you a command to run locally. Export a free MP4 with sound or a silent looping GIF.</p>
+      <p className="hm-lede">Ask ChatGPT for a script. Paste your data into Studio, pick a chart and match the animation to your voiceover.</p>
+      <p className="hm-lede">Run the command from Studio to export a free MP4 with sound or a looping GIF.</p>
       <div className="hm-hero-btns">
         <Link className="cr-chip hm-primary" to="/studio/galton-board?tab=export&format=mp4" onClick={() => track("video.studio_opened", { format: "mp4" })}>Make an MP4</Link>
         <Link className="cr-chip" to="/studio/galton-board?tab=export&format=gif" onClick={() => track("video.studio_opened", { format: "gif" })}>Make a GIF</Link>
@@ -332,7 +332,7 @@ function VideoExplainers() {
         src="/examples/chartreuse-studio.mp4" onPlay={() => track("video.played", { video: "studio" })} onEnded={() => track("video.completed", { video: "studio" })}>
         <track kind="captions" src="/examples/studio.vtt" label="English" srcLang="en" />
       </video>
-      <figcaption>Chartreuse Studio · 30 seconds · AI narration by ElevenLabs. Night lights from <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">NASA Earth Observatory</a>. Emissions from the Global Carbon Project via <a href="https://ourworldindata.org/grapher/annual-co2-emissions-per-country">Our World in Data</a>.</figcaption>
+      <figcaption>Chartreuse Studio · 40 seconds · AI voices by ElevenLabs. Skyline based on <a href="https://data.sfgov.org/d/ynuv-fyni">DataSF building footprints</a>. Electricity data from <a href="https://github.com/owid/energy-data">Our World in Data</a>.</figcaption>
     </figure>
   </section>;
 }
@@ -367,7 +367,7 @@ function Showcase() {
         <Copy key={demo.id} text={prompt} label="Copy agent prompt" event={["agent_prompt.copied", { chart_id: demo.id, where: "hero" }]} />
       </div>
       <InstallTabs where="hero" id={demo.id} />
-      <a className="hm-watch" href="#film">▶ Watch the Studio film · 30s</a>
+      <a className="hm-watch" href="#film">▶ Watch the Studio film · 40s</a>
     </div>
     <div className="hm-hero-chart">
       <div className="hm-tabs" role="group" aria-label="Live examples">

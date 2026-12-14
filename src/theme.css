@@ -396,10 +396,10 @@ html:has(main.hm) { scroll-padding-top: 54px; }
 /* The film loads on request, leaving the interactive chart as the first example. */
 .hm-watch { font-size: 14px; font-weight: 600; text-decoration: none; }
 .hm-watch:hover { text-decoration: underline; }
-.hm-film { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; scroll-margin-top: 56px; }
+.hm-film { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.4fr); gap: 40px; align-items: center; scroll-margin-top: 56px; }
 .hm-film .hm-lede { margin: 14px 0 20px; line-height: 1.5; }
-.hm-film figure { min-width: 0; width: min(100%, 360px, 38svh); margin: 0 auto; }
-.hm-film video { width: 100%; display: block; aspect-ratio: 9 / 16; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); }
+.hm-film figure { min-width: 0; margin: 0; }
+.hm-film video { width: 100%; display: block; aspect-ratio: 16 / 9; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); }
 .hm-film figcaption, .hm-samples { color: var(--fg-2); font-size: 13px; margin: 12px 0 0; }
 @media (max-width: 860px) { .hm-film { grid-template-columns: minmax(0, 1fr); gap: 22px; } .hm-film figure { grid-row: 1; } }
 /* Use it from your agent */
