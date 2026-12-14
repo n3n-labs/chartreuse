@@ -17,7 +17,7 @@ You get an MP4 (H.264, 30 fps) of the chart's own motion, with a quiet sound tra
 
 ## Why this way
 
-- **Your data, not a template.** Every one of Xs your rows. Your column names are paired with the chart's fields, and the CLI asks for `--field` when it would be guessing.
+- **Your data, not a template.** Every chart takes your rows. Your column names are paired with the chart's fields, and the CLI asks for `--field` when it would be guessing.
 - **Sized for where it goes.** `1080x1920` for Reels, Shorts and TikTok, `1080x1350` or `1080x1080` for posts, `1920x1080` for slides and YouTube.
 - **Free and open source.** MIT. The small "Made with Chartreuse" mark turns off with `--no-mark`.
 - **Agents can do it too.** An agent with a shell runs the same command and checks the exit code; a broken render exits 1.

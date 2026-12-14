@@ -16,13 +16,13 @@ building). Bump the version in package.json, server.json (twice) and .claude-plu
 
 ## 2. Official MCP registry (registry.modelcontextprotocol.io)
 
-Files: `server.json` (schema 2025-12-11, validated) and `"mcpName": "io.github.neha-nupoor/chartreuse"` in package.json,
+Files: `server.json` (schema 2025-12-11, validated) and `"mcpName": "io.github.n3n-labs/chartreuse"` in package.json,
 which must be in the published npm version (the registry reads it to prove the package is ours).
 
 1. `brew install mcp-publisher`.
 2. `mcp-publisher login github`: Neha opens github.com/login/device, types the code, clicks Authorize.
 3. `mcp-publisher publish` from the repo root.
-4. Check: `curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.neha-nupoor/chartreuse"`.
+4. Check: `curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.n3n-labs/chartreuse"`.
 
 ## 3. Glama (glama.ai/mcp/servers)
 
@@ -46,7 +46,7 @@ search snippets say local servers are now published as an MCPB bundle (`mcpb ini
 File: `context7.json` (indexes `skill/` and the per-chart Markdown pages in `public/charts/`, with five rules).
 
 1. Neha opens context7.com/add-library → GitHub tab → pastes the public repo URL → Submit.
-2. Optional, to manage it: sign in, open context7.com/neha-nupoor/chartreuse/admin, "Claim to manage", copy the given `url`
+2. Optional, to manage it: sign in, open context7.com/n3n-labs/chartreuse/admin, "Claim to manage", copy the given `url`
    and `public_key` into context7.json, push, then "Claim Library".
 
 ## 6. skills.sh
@@ -54,7 +54,7 @@ File: `context7.json` (indexes `skill/` and the per-chart Markdown pages in `pub
 Files: `skill/chartreuse/SKILL.md`, and `skills.sh.json` (`paths: ["./skill"]`, because `skill/` is not one of the folders it scans by default).
 No submission: a repo appears once people install it with telemetry on.
 
-1. Check it installs: `npx skills add neha-nupoor/chartreuse --list` (should show `chartreuse`).
+1. Check it installs: `npx skills add n3n-labs/chartreuse --list` (should show `chartreuse`).
 2. Put that install line in the README, posts and the HN launch; installs rank it.
 
 ## 7. Claude: plugin marketplace and the Claude directory
@@ -62,7 +62,7 @@ No submission: a repo appears once people install it with telemetry on.
 Files: `.claude-plugin/plugin.json` (the skill and the MCP server `npx -y chartreuse mcp`) and `.claude-plugin/marketplace.json`.
 `claude plugin validate --strict .` passes.
 
-1. Works as soon as the repo is public: `/plugin marketplace add neha-nupoor/chartreuse`, then `/plugin install chartreuse@chartreuse`.
+1. Works now (checked 2026-12-14 with Claude Code 2.1): `/plugin marketplace add n3n-labs/chartreuse`, then `/plugin install chartreuse@chartreuse`.
 2. Claude directory (claude.ai/directory): Neha, signed in on a paid plan, opens claude.ai/directory/manage → submit plugin →
    repo URL. It is reviewed before it appears. The listing reads `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl` and
    `termsOfServiceUrl` from plugin.json if present: add them once the site has those pages (the FAQ can be the support URL).

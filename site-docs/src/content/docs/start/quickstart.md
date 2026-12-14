@@ -38,7 +38,7 @@ for (const id of ["core", ...process.argv.slice(1)]) {
 npm i d3 && npm i -D @types/d3
 ```
 
-Add more chart ids after `dumbbell`, and install any package an item lists under `dependencies` (most need only `d3`). `@types/d3` lets `tsc` check the chart code, so `npm run build` passes as well as `npm run dev`. `render`, the MCP server and the skill come with the package; until then, record a video by mounting the chart in a page and capturing it with Playwright and ffmpeg.
+Add more chart ids after `dumbbell`, and install any package an item lists under `dependencies` (most need only `d3`). `@types/d3` lets `tsc` check the chart code, so `npm run build` passes as well as `npm run dev`. `render` and the MCP server need the npm package; without it, record a video by mounting the chart in a page and capturing it with Playwright and ffmpeg.
 
 ## 2. Draw it
 

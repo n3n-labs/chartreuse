@@ -282,7 +282,7 @@ const FAQ = [
   ["Is it free?", "Yes. Every chart is open source under MIT: no paid tier and no account."],
   ["Which frameworks does it work with?", "Charts are plain TypeScript and D3 mounted into a DOM element, so they work in React, Vue, Svelte or a static page."],
   ["Will my page start making noise?", "No. Motion plays once when a chart scrolls into view, and sound stays off until the viewer turns it on."],
-  ["Can I export a video or a GIF?", `Yes. Run npx chartreuse render <chart> --format gif (or mp4, png) on your machine${PRELAUNCH ? " once the package is on npm at launch" : ""}. The Studio gives you that command with your look, and a PNG downloads from any chart in the browser.`],
+  ["Can I export a video or a GIF?", `Yes. Run npx chartreuse add <chart>, then npx chartreuse render <chart> --format gif (or mp4, png) on your machine${PRELAUNCH ? " once the package is on npm at launch" : ""}. The Studio gives you that command with your look, and a PNG downloads from any chart in the browser.`],
   ["Where does the example data come from?", "Real public sources such as Our World in Data, USGS and the World Bank. Each chart names its source and when it was fetched."],
   ["How does an agent use it?", "Through the MCP server (it suggests charts for your data and returns their code), the agent skill, the CLI, or llms.txt for agents that only read the web."],
 ];
