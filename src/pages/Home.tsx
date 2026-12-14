@@ -16,6 +16,7 @@ const TYPED = ["I have weekly counts for a year", "show before and after for eac
 const EXAMPLES = TYPED.slice(0, 6);
 // "A few to try": three that cover time, flow and maps, plus one from another kind of data each visit.
 const FEATURED = ["sankey", "world-choropleth"];
+const PHONE_COUNT = CHARTS.filter(m => m.mobile === "works" || m.mobile === "adapts").length;
 const DEMOS = ["bar-race", "ranked-table", "sankey", "archipelago"].map(id => {
   const meta = CHARTS.find(m => m.id === id)!;
   return id === "ranked-table" ? { ...meta, name: "Leaderboard", hints: { ...meta.hints, view: "leaderboard" },
@@ -321,17 +322,17 @@ function VideoExplainers() {
       <p className="hm-lede">Ask ChatGPT to write a short script from your data. Bring the numbers into Studio, pick a chart and time the motion to your voiceover.</p>
       <p className="hm-lede">Studio gives you a command to run locally. Export a free MP4 with sound or a silent looping GIF.</p>
       <div className="hm-hero-btns">
-        <Link className="cr-chip hm-primary" to="/studio/sankey?tab=export&format=mp4" onClick={() => track("video.studio_opened", { format: "mp4" })}>Make an MP4</Link>
-        <Link className="cr-chip" to="/studio/sankey?tab=export&format=gif" onClick={() => track("video.studio_opened", { format: "gif" })}>Make a GIF</Link>
+        <Link className="cr-chip hm-primary" to="/studio/galton-board?tab=export&format=mp4" onClick={() => track("video.studio_opened", { format: "mp4" })}>Make an MP4</Link>
+        <Link className="cr-chip" to="/studio/galton-board?tab=export&format=gif" onClick={() => track("video.studio_opened", { format: "gif" })}>Make a GIF</Link>
       </div>
-      <p className="hm-samples">Download the example chart · <a href="/examples/electricity.mp4" download onClick={() => track("video.download_clicked", { format: "mp4" })}>MP4</a> · <a href="/examples/electricity.gif" download onClick={() => track("video.download_clicked", { format: "gif" })}>GIF</a></p>
+      <p className="hm-samples">Download the Galton board · <a href="/examples/galton-board.mp4" download onClick={() => track("video.download_clicked", { format: "mp4" })}>MP4</a> · <a href="/examples/galton-board.gif" download onClick={() => track("video.download_clicked", { format: "gif" })}>GIF</a></p>
     </div>
     <figure>
       <video aria-label="Chartreuse Studio launch film" controls playsInline preload="none" poster="/examples/studio.jpg"
         src="/examples/chartreuse-studio.mp4" onPlay={() => track("video.played", { video: "studio" })} onEnded={() => track("video.completed", { video: "studio" })}>
         <track kind="captions" src="/examples/studio.vtt" label="English" srcLang="en" />
       </video>
-      <figcaption>Chartreuse Studio · 40-second launch film · Electricity data from <a href="https://github.com/owid/energy-data">Our World in Data</a></figcaption>
+      <figcaption>Chartreuse Studio · 36 seconds · AI narration by ElevenLabs. Night lights from <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">NASA Earth Observatory</a>. Emissions from the Global Carbon Project via <a href="https://ourworldindata.org/grapher/annual-co2-emissions-per-country">Our World in Data</a>.</figcaption>
     </figure>
   </section>;
 }
@@ -366,7 +367,7 @@ function Showcase() {
         <Copy key={demo.id} text={prompt} label="Copy agent prompt" event={["agent_prompt.copied", { chart_id: demo.id, where: "hero" }]} />
       </div>
       <InstallTabs where="hero" id={demo.id} />
-      <a className="hm-watch" href="#film">▶ Watch the Studio film · 40s</a>
+      <a className="hm-watch" href="#film">▶ Watch the Studio film · 36s</a>
     </div>
     <div className="hm-hero-chart">
       <div className="hm-tabs" role="group" aria-label="Live examples">
@@ -407,6 +408,7 @@ export function Home() {
       <section className="wrap hm-sec hm-find" aria-labelledby="hm-find-h">
         <h2 className="sec" id="hm-find-h">{CHART_COUNT} open-source charts</h2>
         <p className="hm-lede">Describe your data to find a chart, or let your AI agent pick one for you.</p>
+        <Link className="cr-chip" to="/charts?mobile=1" onClick={() => track("home.mobile_charts_opened")}>Browse {PHONE_COUNT} charts for phones →</Link>
         <div className="search" style={{ "--cw": q ? (found.guessed ? "closest ideas" : `${hits.length} ideas`).length : 0 } as React.CSSProperties}>
           <svg className="glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); }} placeholder={ph || "Describe your data"} aria-label="Describe what you want to show, or the data you have" />
