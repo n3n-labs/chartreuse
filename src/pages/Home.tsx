@@ -332,7 +332,7 @@ function VideoExplainers() {
         src="/examples/chartreuse-studio.mp4" onPlay={() => track("video.played", { video: "studio" })} onEnded={() => track("video.completed", { video: "studio" })}>
         <track kind="captions" src="/examples/studio.vtt" label="English" srcLang="en" />
       </video>
-      <figcaption>Chartreuse Studio · 36 seconds · AI narration by ElevenLabs. Night lights from <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">NASA Earth Observatory</a>. Emissions from the Global Carbon Project via <a href="https://ourworldindata.org/grapher/annual-co2-emissions-per-country">Our World in Data</a>.</figcaption>
+      <figcaption>Chartreuse Studio · 30 seconds · AI narration by ElevenLabs. Night lights from <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">NASA Earth Observatory</a>. Emissions from the Global Carbon Project via <a href="https://ourworldindata.org/grapher/annual-co2-emissions-per-country">Our World in Data</a>.</figcaption>
     </figure>
   </section>;
 }
@@ -367,7 +367,7 @@ function Showcase() {
         <Copy key={demo.id} text={prompt} label="Copy agent prompt" event={["agent_prompt.copied", { chart_id: demo.id, where: "hero" }]} />
       </div>
       <InstallTabs where="hero" id={demo.id} />
-      <a className="hm-watch" href="#film">▶ Watch the Studio film · 36s</a>
+      <a className="hm-watch" href="#film">▶ Watch the Studio film · 30s</a>
     </div>
     <div className="hm-hero-chart">
       <div className="hm-tabs" role="group" aria-label="Live examples">
