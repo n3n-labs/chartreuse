@@ -32,12 +32,24 @@ function MobileLabel({ meta }: { meta: ChartMeta }) {
 // `data` (optional) draws the chart with other rows than its example, e.g. the home page's data for today.
 // Copies the install command for this chart (cards only; the chart page has its own "Get the code").
 // Before launch the command doesn't work yet, so the card links to the chart's own "Get the code" instead.
-function InstallChip({ id }: { id: string }) {
-  const [done, setDone] = useState(false), cmd = install(id);
+function InstallChip({ id, showcase }: { id: string; showcase: boolean }) {
+  const [done, setDone] = useState(false), cmd = install(id) + (showcase ? " --via home" : " --via card");
+  useEffect(() => {
+    if (!done) return;
+    const timer = window.setTimeout(() => setDone(false), 1400);
+    return () => clearTimeout(timer);
+  }, [done]);
+  const copy = async () => {
+    const props = { chart_id: id, where: showcase ? "hero" : "card", method: "cli" };
+    try { await navigator.clipboard.writeText(cmd); }
+    catch { track("clipboard.failed", props); window.prompt("Copy the install command", cmd); return; }
+    setDone(true);
+    track("install.copied", props);
+  };
   if (PRELAUNCH) return <Link className="cr-chip" to={`/charts/${id}`} title="Get the code for this chart">Get code</Link>;
-  return <button type="button" className="cr-chip" title={`Copy: ${cmd}`} aria-label={`Copy the install command, ${cmd}`} onClick={() => { track("install.copied", { chart_id: id, where: "card" }); navigator.clipboard?.writeText(cmd).then(() => { setDone(true); setTimeout(() => setDone(false), 1400); }, () => {}); }}>{done ? "Copied" : "Install"}</button>;
+  return <button type="button" className="cr-chip" title={`Copy: ${cmd}`} aria-label={`Copy the install command, ${cmd}`} onClick={copy}>{done ? "Copied" : "Install"}</button>;
 }
-export function ChartFrame({ meta, compact = false, eager = false, data: given, autoplay = false }: { meta: ChartMeta; compact?: boolean; eager?: boolean; data?: unknown; autoplay?: boolean }) {
+export function ChartFrame({ meta, compact = false, eager = false, data: given, showcase = false, autoplay = false }: { meta: ChartMeta; compact?: boolean; eager?: boolean; data?: unknown; showcase?: boolean; autoplay?: boolean }) {
   const host = useRef<HTMLDivElement>(null), viz = useRef<HTMLDivElement>(null), ctl = useRef<HTMLDivElement>(null), credit = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<unknown>(undefined), [table, setTable] = useState(false);
   const tableMarkup = useMemo(() => (table && data !== undefined ? tableHtml(toTables(data, meta), `${meta.title}. ${citeText(meta.source)}`, fmt, { more: `/charts/${meta.id}.data.json` }) : ""), [table, data, meta]);
@@ -93,7 +105,7 @@ export function ChartFrame({ meta, compact = false, eager = false, data: given, 
   const png = async () => { if (!viz.current || saving) return; setSaving(true); try { await savePng(viz.current, meta.id); } catch (e) { console.error(meta.id, e); } finally { setSaving(false); } };
   return (
     <article ref={host} className={compact ? "cr-card" : "cr-frame"} data-family={meta.family} data-id={compact ? meta.id : undefined} style={{ "--card-ink": famInk(meta.family) } as React.CSSProperties} onClick={open}
-      onPointerEnter={autoplay ? () => setPlaying(false) : undefined} onPointerLeave={autoplay && play ? () => setPlaying(true) : undefined}>
+      onPointerEnter={autoplay ? () => setPlaying(false) : undefined} onPointerLeave={autoplay && play && !matchMedia("(prefers-reduced-motion: reduce)").matches ? () => setPlaying(true) : undefined}>
       <header className="cr-head">
         <div className="cr-eyebrow"><span className="cr-dot" data-f={meta.family} />{compact ? <Link to={`/charts/${meta.id}`} className="cr-name">{meta.name}</Link> : <span className="cr-name">{meta.name}</span>}<span className="cr-fam">{famName(meta.family)}</span>{meta.mobile && <MobileLabel meta={meta} />}{!!meta.interactive?.length && <span className="cr-int" title={`Interactive: ${meta.interactive.join(", ")}`}>Interactive</span>}</div>
         <h3 className="cr-title">{meta.title}</h3>
@@ -117,11 +129,11 @@ export function ChartFrame({ meta, compact = false, eager = false, data: given, 
         {play && <button type="button" className="cr-chip cr-speed" onClick={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])} aria-label={`Play speed ${speed}×, change`} title="Play speed">{speed}×</button>}
         {!compact && <><button type="button" className="cr-chip" aria-pressed={table} onClick={() => { setTable(!table); }}>Table</button>
           <button type="button" className="cr-chip" onClick={say}>Read aloud</button></>}
-        <button type="button" className="cr-chip" onClick={() => setNonce(nonce + 1)} aria-label={`Replay ${meta.name}`} title="Replay">↻</button>
-        <MuteButton id={meta.id} name={meta.name} />
+        {!showcase && <button type="button" className="cr-chip" onClick={() => setNonce(nonce + 1)} aria-label={`Replay ${meta.name}`} title="Replay">↻</button>}
+        {!showcase && <MuteButton id={meta.id} name={meta.name} />}
         <span className="cr-bar-end">
           <button type="button" className="cr-chip" onClick={png} disabled={saving || !!err} aria-label={`Save ${meta.name} as a PNG image`} title="Save as a PNG image">PNG</button>
-          {compact && <InstallChip id={meta.id} />}
+          {compact && <InstallChip id={meta.id} showcase={showcase} />}
           {compact && <Link className="cr-chip" to={`/studio/${meta.id}`} title="Change the look, add your data, export video">Studio ↗</Link>}
         </span>
       </div>

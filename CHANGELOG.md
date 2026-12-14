@@ -6,6 +6,11 @@ While the version is `0.x`, a minor release may change a chart's options or outp
 
 ## [Unreleased]
 
+### Added
+
+- Ranked table has a Leaderboard view with animated arrivals, group colours, pending results and sound cues. Use `--hint view=leaderboard` and `--hint featured=Name` to animate a named row.
+- The homepage lets you try four live examples, copy the selected chart’s install command or agent prompt, and find charts for your data in Studio.
+
 ## [0.1.1] - 2026-12-11
 
 ### Fixed

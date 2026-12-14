@@ -21,7 +21,7 @@
 // Geist / Geist / Geist Mono; --f-hand = Shantell Sans (annotations only). A theme's own fonts override both tones.
 // Highlighters: --cN-highlight is each line shade as a translucent #rrggbbaa wash; text (--fg) on it over the surface and
 // the paper keeps >= 4.5:1.
-// A seventh ink is optional (Neha, 2026-12-11: Iroshizuku keeps its old Ajisai periwinkle as c7 beside Kon-peki c1). A
+// A seventh ink is optional (Iroshizuku keeps its old Ajisai periwinkle as c7 beside Kon-peki c1). A
 // theme that sets --c7 gets every check on it too: c7 is c6's neighbour, and for colour-blind readers c1's too; c7 against
 // c1 under normal vision is reported on its own ("seventh": a warning below ΔE 15, a failure below 8).
 // A theme without it behaves as before: its file unsets --c7 (SEVENTH_RESET), so the core's var(--c7, var(--c1)) repeats

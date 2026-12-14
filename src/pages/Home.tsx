@@ -3,7 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { CHARTS } from "../lib/registry";
 import { CHART_COUNT } from "../lib/count";
 import { forgivingSearch } from "../lib/forgive";
-import { sound } from "../lib/sound";
+import { sound, onSound } from "../lib/sound";
+import { isMuted, onMute, setMuted } from "../lib/soundgate";
 import { ChartFrame } from "../components/ChartFrame";
 import { trackSearch, track } from "../lib/track";
 import { today, type Today } from "../lib/today";
@@ -15,8 +16,12 @@ const TYPED = ["I have weekly counts for a year", "show before and after for eac
 const EXAMPLES = TYPED.slice(0, 6);
 // "A few to try": three that cover time, flow and maps, plus one from another kind of data each visit.
 const FEATURED = ["sankey", "world-choropleth"];
-const HERO = CHARTS.find((m) => m.id === "bar-race")!; // the moving chart beside the hero line
-// Phones (Neha, 11 Dec: "a lot of text"): one thing per screen. Secondary text folds behind one tap below 640px; desktop shows it all.
+const DEMOS = ["bar-race", "ranked-table", "sankey", "archipelago"].map(id => {
+  const meta = CHARTS.find(m => m.id === id)!;
+  return id === "ranked-table" ? { ...meta, name: "Leaderboard", hints: { ...meta.hints, view: "leaderboard" },
+    howToRead: "Rows move down as the strongest earthquake enters the ranking. Bars show magnitude." } : meta;
+});
+// Phones: one thing per screen. Secondary text folds behind one tap below 640px; desktop shows it all.
 const NARROW = "(max-width: 640px)";
 function useNarrow() {
   const [n, setN] = useState(() => typeof matchMedia === "function" && matchMedia(NARROW).matches);
@@ -32,7 +37,7 @@ function More({ label, children }: { label: string; children: React.ReactNode })
 // a little from the cursor and jump when you type. Click or tap one and it boings away; click empty paper and it blows new ones. Once in a
 // while one bubble wears a faint glint ring: only that one can be popped (with a sound): it slows to a stop under the cursor (on a phone it drifts
 // slowly) so you can click or tap it. Then it's a while before another turns up.
-// Phones (Neha, 11 Dec): page scroll no longer moves them, a touch only counts as a tap when the finger didn't scroll, and the canvas is sized
+// Phones: page scroll no longer moves them, a touch only counts as a tap when the finger didn't scroll, and the canvas is sized
 // from its own box so every bubble stays round (it was stretched from innerHeight to 100vh when the URL bar hid).
 type B = { x: number; y: number; vx: number; vy: number; r: number; c: number; sq: number; sv: number; ax: number; s: number; sgv: number; dead: number; rare?: boolean; hover?: number };
 type Drop = { x: number; y: number; vx: number; vy: number; r: number; c: number; life: number };
@@ -194,24 +199,37 @@ const SETUPS = [
   { id: "skill", label: "Skill", code: "npx skills add n3n-labs/chartreuse", today: false },
 ];
 // Install tabs, one copy button each; before launch the routes that need npm say how to install today.
-function InstallTabs({ where }: { where: string }) {
+function InstallTabs({ where, id = "bar-race" }: { where: string; id?: string }) {
   const [tab, setTab] = useState(SETUPS[0].id); const s = SETUPS.find((x) => x.id === tab)!;
+  const code = s.code.replace("bar-race", id) + (where === "hero" && s.id === "cli" ? " --via home" : "");
   return (<div className="hm-install">
-    <div className="hm-tabs" role="tablist" aria-label="Install">{SETUPS.map((x) => <button key={x.id} type="button" role="tab" aria-selected={x.id === tab} className="cr-chip" aria-pressed={x.id === tab} onClick={() => setTab(x.id)}>{x.label}</button>)}</div>
-    <div className="hm-code" role="tabpanel"><pre><code>{s.code}</code></pre><Copy text={s.code} event={["install.copied", { method: s.id, where }]} /></div>
+    <div className="hm-tabs" role="tablist" aria-label="Install">{SETUPS.map((x) => <button key={x.id} type="button" role="tab" aria-selected={x.id === tab} className="cr-chip" aria-pressed={x.id === tab} onClick={() => { setTab(x.id); track("install.method_selected", { method: x.id, where, chart_id: id }); }}>{x.label}</button>)}</div>
+    <div className="hm-code" role="tabpanel"><pre><code>{code}</code></pre><Copy key={code} text={code} event={["install.copied", { method: s.id, where, chart_id: id }]} /></div>
     {PRELAUNCH && !s.today && <a className="hm-pre" href={TODAY_INSTALL}>Available on npm at launch. Install it today from the registry, or use the shadcn tab →</a>}
   </div>);
 }
 function Copy({ text, label = "Copy", event }: { text: string; label?: string; event?: [string, Record<string, unknown>] }) {
-  const [done, setDone] = useState(false);
-  return <button type="button" className="cr-chip hm-copy" onClick={() => { if (event) track(...event); navigator.clipboard?.writeText(text).then(() => { setDone(true); setTimeout(() => setDone(false), 1400); }, () => {}); }}>{done ? "Copied" : label}</button>;
+  const [result, setResult] = useState<"copied" | "manual" | null>(null);
+  useEffect(() => {
+    if (result !== "copied") return;
+    const timer = window.setTimeout(() => setResult(null), 1600);
+    return () => clearTimeout(timer);
+  }, [result]);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); }
+    catch { setResult("manual"); if (event) track("clipboard.failed", event[1]); return; }
+    setResult("copied");
+    if (event) track(...event);
+  };
+  return <><button type="button" className="cr-chip hm-copy" onClick={copy}>{result === "copied" ? "Copied" : label}</button>
+    {result === "manual" && <textarea readOnly aria-label="Copy manually" autoFocus onFocus={e => e.target.select()} value={text} />}</>;
 }
 // The install command with a copy button; before launch it also points to the way that works today.
 // The agent prompt: the pill opens it, and "Copy prompt" sits beside it at the top, so it can be copied without opening it.
 export function AgentPrompt() {
   const [open, setOpen] = useState(false);
   return (<div className="hm-agent">
-    <div className="hm-agent-row"><button type="button" className="hm-agent-pill" aria-expanded={open} onClick={() => { setOpen(!open); }}><span aria-hidden="true">✦</span>Else, pass this to your agent, and it will do the job.</button>
+    <div className="hm-agent-row"><button type="button" className="hm-agent-pill" aria-expanded={open} onClick={() => { setOpen(!open); }}><span aria-hidden="true">✦</span>Preview agent prompt</button>
       <Copy text={AGENT_PROMPT} label="Copy prompt" event={["agent_prompt.copied", {}]} /></div>
     {open && <div className="hm-code"><pre><code>{AGENT_PROMPT}</code></pre></div>}
   </div>);
@@ -296,10 +314,78 @@ function Faq() {
 }
 
 // ---------------------------------------------------------------- the page
+function VideoExplainers() {
+  return <section className="wrap hm-sec hm-film" id="film" aria-labelledby="film-title">
+    <div>
+      <h2 className="sec" id="film-title">Make video explainers</h2>
+      <p className="hm-lede">Ask ChatGPT to write a short script from your data. Bring the numbers into Studio, pick a chart and time the motion to your voiceover.</p>
+      <p className="hm-lede">Studio gives you a command to run locally. Export a free MP4 with sound or a silent looping GIF.</p>
+      <div className="hm-hero-btns">
+        <Link className="cr-chip hm-primary" to="/studio/sankey?tab=export&format=mp4" onClick={() => track("video.studio_opened", { format: "mp4" })}>Make an MP4</Link>
+        <Link className="cr-chip" to="/studio/sankey?tab=export&format=gif" onClick={() => track("video.studio_opened", { format: "gif" })}>Make a GIF</Link>
+      </div>
+      <p className="hm-samples">Download the example chart · <a href="/examples/electricity.mp4" download onClick={() => track("video.download_clicked", { format: "mp4" })}>MP4</a> · <a href="/examples/electricity.gif" download onClick={() => track("video.download_clicked", { format: "gif" })}>GIF</a></p>
+    </div>
+    <figure>
+      <video aria-label="Chartreuse Studio launch film" controls playsInline preload="none" poster="/examples/studio.jpg"
+        src="/examples/chartreuse-studio.mp4" onPlay={() => track("video.played", { video: "studio" })} onEnded={() => track("video.completed", { video: "studio" })}>
+        <track kind="captions" src="/examples/studio.vtt" label="English" srcLang="en" />
+      </video>
+      <figcaption>Chartreuse Studio · 40-second launch film · Electricity data from <a href="https://github.com/owid/energy-data">Our World in Data</a></figcaption>
+    </figure>
+  </section>;
+}
+
+function Showcase() {
+  const [demo, select] = useState(DEMOS[0]);
+  const [replay, restart] = useState(0);
+  const [enabled, setEnabled] = useState(sound.on);
+  const [muted, setLocalMute] = useState(() => isMuted(demo.id));
+  useEffect(() => onSound(setEnabled) as unknown as () => void, []);
+  useEffect(() => {
+    setLocalMute(isMuted(demo.id));
+    const stop = onMute((id, value) => { if (id === demo.id) setLocalMute(value); });
+    return () => { stop(); };
+  }, [demo.id]);
+  const audible = enabled && !muted;
+  const hear = () => {
+    track("showcase.sound_changed", { chart_id: demo.id, enabled: !audible });
+    if (audible) { setMuted(demo.id, true); return; }
+    setMuted(demo.id, false);
+    sound.on = true;
+    restart(n => n + 1);
+  };
+  const prompt = `Install the Chartreuse ${demo.name} in this project with npx chartreuse add ${demo.id} --via home-agent. Read https://chartreuse.dev/charts/${demo.id} and use the chart's source and sample data to mount a working example with a sound toggle.${demo.id === "ranked-table" ? " Set meta.hints.view to leaderboard." : ""} Start the dev server and give me the URL.`;
+  return <section className="hero wrap hm-sec hm-hero">
+    <div className="hm-hero-text">
+      <h1>Chart<span>reuse</span></h1>
+      <p className="hm-tag">Charts that move. Data you can hear.</p>
+      <div className="hm-hero-btns">
+        <Link className="cr-chip hm-primary" onClick={() => track("showcase.data_started", { chart_id: demo.id })} to={`/studio/${demo.id}?tab=data`}>Try your data</Link>
+        <Link className="cr-chip" to="/charts">Browse charts</Link>
+        <Copy key={demo.id} text={prompt} label="Copy agent prompt" event={["agent_prompt.copied", { chart_id: demo.id, where: "hero" }]} />
+      </div>
+      <InstallTabs where="hero" id={demo.id} />
+      <a className="hm-watch" href="#film">▶ Watch the Studio film · 40s</a>
+    </div>
+    <div className="hm-hero-chart">
+      <div className="hm-tabs" role="group" aria-label="Live examples">
+        {DEMOS.map(m => <button type="button" key={m.id} className="cr-chip" aria-pressed={m.id === demo.id}
+          onClick={() => { if (m.id !== demo.id) { select(m); track("showcase.selected", { chart_id: m.id }); } }}>{m.name}</button>)}
+      </div>
+      <div className="hm-demo-tools">
+        <button type="button" className="cr-chip" aria-pressed={audible} onClick={hear}>{audible ? "♪ Mute this chart" : "♪ Hear this chart"}</button>
+        <button type="button" className="cr-chip" onClick={() => { restart(n => n + 1); track("showcase.replayed", { chart_id: demo.id }); }}>↻ Replay</button>
+      </div>
+      <ChartFrame key={demo.id + replay} meta={demo} compact eager showcase autoplay={demo.id === "bar-race"} />
+    </div>
+  </section>;
+}
+
 export function Home() {
   const [params, setParams] = useSearchParams(); const [q, setQ] = useState(params.get("q") || "");
   const [ph, setPh] = useState(""); const input = useRef<HTMLInputElement>(null);
-  // Phones (Neha, 11 Dec): only the hero, today's chart and the footer show. The search, the example grids and the how-to,
+  // Phones: the hero mounts only the selected chart. The example grids and the how-to,
   // agents, Why-not and FAQ sections stay in the page for crawlers but are hidden (sm-hide: display none, so not focusable),
   // and on phones they mount no charts; Docs, Quickstart, MCP and Skill sit in the Menu.
   const narrow = useNarrow();
@@ -312,24 +398,15 @@ export function Home() {
   // typewriter placeholder, cycling the examples
   useEffect(() => { let i = 0, j = 0, dir = 1, t: number; const step = () => { const s = TYPED[i]; j += dir; setPh(s.slice(0, j));
       if (j === s.length) { dir = -1; t = window.setTimeout(step, 1600); return; } if (j === 0) { dir = 1; i = (i + 1) % TYPED.length; } t = window.setTimeout(step, dir > 0 ? 55 : 22); };
-    if (narrow) return; t = window.setTimeout(step, 600); return () => clearTimeout(t); }, [narrow]);
+    if (narrow || matchMedia("(prefers-reduced-motion: reduce)").matches) return; t = window.setTimeout(step, 600); return () => clearTimeout(t); }, [narrow]);
     const toSearch = () => { document.getElementById("hm-find-h")?.scrollIntoView({ behavior: "smooth" }); setTimeout(() => input.current?.focus({ preventScroll: true }), 400); };
   return (
     <main className="hm">
       <Bubbles pulse={hits.length + q.length} />
-      <section className="hero wrap hm-sec hm-hero">
-        <div className="hm-hero-text">
-          <h1>Chart<span>reuse</span></h1>
-          <p className="hm-tag">The agents-first chart library.</p>
-          <p className="hm-sub"><span className="sm-hide">Your AI agent picks the right chart for your data, installs its source and renders it with motion and sound. People get the same <b className="hm-count">{CHART_COUNT} charts</b>. Open source, MIT.</span><span className="sm-only">{CHART_COUNT} charts with motion and sound, for you and your AI agent. Open source, MIT.</span></p>
-          <InstallTabs where="hero" />
-          <div className="sm-hide"><AgentPrompt /></div>
-          <div className="hm-hero-btns"><Link className="cr-chip hm-primary" to="/charts">Browse all {CHART_COUNT} charts</Link><a className="cr-chip" href="/docs/start/quickstart/">Quickstart</a></div>
-        </div>
-        {!narrow && <div className="hm-hero-chart"><ChartFrame meta={HERO} compact eager autoplay /></div>}
-      </section>
-      <section className="wrap hm-sec hm-find sm-hide" aria-labelledby="hm-find-h">
-        <h2 className="sec" id="hm-find-h">What data do you have?</h2>
+      <Showcase />
+      <section className="wrap hm-sec hm-find" aria-labelledby="hm-find-h">
+        <h2 className="sec" id="hm-find-h">{CHART_COUNT} open-source charts</h2>
+        <p className="hm-lede">Describe your data to find a chart, or let your AI agent pick one for you.</p>
         <div className="search" style={{ "--cw": q ? (found.guessed ? "closest ideas" : `${hits.length} ideas`).length : 0 } as React.CSSProperties}>
           <svg className="glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); }} placeholder={ph || "Describe your data"} aria-label="Describe what you want to show, or the data you have" />
@@ -337,9 +414,11 @@ export function Home() {
         </div>
         <div className="examples">{EXAMPLES.map((e) => <button key={e} type="button" className="cr-chip" aria-pressed={q === e} onClick={() => { setQ(q === e ? "" : e); input.current?.focus(); }}>{e}</button>)}</div>
         {q && (hits.length ? <>{found.guessed && <p className="hm-guess">No exact match for “{q}”, so here are the closest charts. Try words like “over time”, “share of a total” or “by country”.</p>}<div className="results hm-grid" key={hits.map((h) => h.meta.id).join()}>{hits.map((h, i) => (
-            <div key={h.meta.id} style={{ animationDelay: `${i * 60}ms` }}><span className="hm-why" title={h.why || undefined}>{h.why || "\u00a0"}</span>{!narrow && <ChartFrame meta={h.meta} compact />}</div>))}</div></>
+            <div key={h.meta.id} style={{ animationDelay: `${i * 60}ms` }}><span className="hm-why" title={h.why || undefined}>{h.why || "\u00a0"}</span>{narrow ? <Link to={`/charts/${h.meta.id}`}>{h.meta.name} →</Link> : <ChartFrame meta={h.meta} compact />}</div>))}</div></>
           : <p style={{ textAlign: "center", color: "var(--muted)", padding: "24px 0 48px" }}>Nothing yet for that. Try "over time", "share of a total", "a map", or <Link to="/charts">browse all {CHART_COUNT}</Link>.</p>)}
+        <Link className="cr-chip" to="/charts">Browse all {CHART_COUNT} charts →</Link>
       </section>
+      <VideoExplainers />
       <DataToday />
       <section className="wrap hm-sec hm-try sm-hide">
         <div className="hm-row-h"><h2 className="sec">A few to try</h2><Link to="/charts">See all {CHART_COUNT} →</Link></div>

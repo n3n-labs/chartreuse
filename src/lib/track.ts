@@ -83,7 +83,7 @@ if (enabled) {
 export function track(event: string, props: Record<string, unknown> = {}) {
   if (!enabled) return;
   const p = Object.fromEntries(Object.entries(props).filter(([, v]) => v !== undefined).map(([k, v]) => [k, typeof v === "string" ? v.slice(0, 100) : v]));
-  if (ready && window.posthog) window.posthog.capture(event, p); else queue.push([event, p]);
+  if (ready && window.posthog) window.posthog.capture(event, p); else if (queue.length < 100) queue.push([event, p]);
 }
 
 export const chartProps = (m: ChartMeta) => ({ chart_id: m.id, family: m.family, tier: m.tier });

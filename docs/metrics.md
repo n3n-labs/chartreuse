@@ -279,3 +279,14 @@ Nothing extra. The site adds `reference_id` and `utm_*` to the link, and Polar k
 | AI crawler hits | Cloudflare dashboard (later) | the Cloudflare zone |
 
 Try the sync without secrets: `node scripts/metrics-sync.mjs --dry-run`. Add `--package d3 --repo d3/d3` to see real numbers before Chartreuse is published.
+
+## Homepage installation measurement
+
+The primary measure is weekly reported chart installs, excluding tagged own use. Track distinct CLI IDs alongside event counts. The Chartreuse installs dashboard separates those numbers from browser actions. A CLI ID represents an installation of the tool and can change. Never join a browser identifier to a machine.
+
+- The selected chart determines the command. CLI commands carry `--via home`, `--via card` or `--via chart-page`. The agent prompt requests `--via home-agent`. A command can be edited, shared or run later. These are source tags, not individual conversion rates.
+- `chart.installed` counts one chart when add writes at least one of its files. Overwrites count. Older releases including 0.1.1 can count an add that kept every file. Opted-out installs cannot be counted.
+- `install.copied`, `agent_prompt.copied` and `code.copied` indicate successful clipboard writes. `clipboard.failed` indicates that the manual fallback was shown. MCP or skill setup copies do not confirm chart installation.
+- `showcase.selected`, `showcase.sound_changed`, `showcase.replayed` and `showcase.data_started` describe demo use. `studio.recommendations_shown` reports the chart ID, match count and whether the current chart fits. `studio.recommendation_opened` records the selected chart ID and surface. Keep pasted text, filenames, row values and headers out of events.
+
+The film sends `video.played` and `video.completed`. Track intent with `video.studio_opened` and `video.download_clicked` by format. Studio reports `studio.copied` with the type of item, chart and format only. Neither a download click nor copying a command proves a completed render.

@@ -12,7 +12,7 @@ Any work in `src/charts/` follows `.claude/skills/add-chart/SKILL.md` (Claude lo
 
 ## Prevent memory leaks in chart playback
 
-Follow [PR #53](https://github.com/neha-nupoor/chartreuse/pull/53) when changing playback, hover, animation, sound or redraws.
+Follow [public PR #3](https://github.com/n3n-labs/chartreuse/pull/3) when changing playback, hover, animation, sound or redraws.
 
 - Treat rebinding a mark as an update. Use `bind()` and replace namespaced D3 handlers. Keep only the latest formatter per node in a weak map. Enumerate marks from the current drawing. Never retain past selections, detached nodes or a callback per frame.
 - Give each view one cleanup path. Run it before replacing the view and on unmount. Interrupt transitions on the root and its descendants. Cancel timers, frames and simulations, disconnect observers, remove external listeners and release any audio resources the view owns. Use the shared sound roles for cues. Tie cues to motion milestones so interrupted runs cannot play later.

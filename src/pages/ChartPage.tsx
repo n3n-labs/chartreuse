@@ -27,8 +27,11 @@ export function ChartPage() {
   if (!m) return <main className="wrap page-h"><NoIndex /><h1>No chart called "{id}"</h1><p><Link to="/charts">See all charts</Link></p></main>;
   const fam = FAMILIES.find((f) => f.id === m.family)!, same = CHARTS.filter((c) => c.family === m.family && c.id !== m.id).slice(0, 12);
   const spec = { chart: m.id, data: `/charts/${m.id}.data.json`, title: m.title, subtitle: m.subtitle, fields: m.fields.map((f) => f.name) };
-  const cmd = `npx chartreuse add ${m.id}`, render = `npx chartreuse render ${m.id} --size ${SIZE[m.bestRatio ?? "16:9"]}`;
-  const copy = () => { navigator.clipboard?.writeText(cmd); setCopied(true); sound.pop(2); track("code.copied", { ...chartProps(m), surface: "chart_page" }); };
+  const cmd = `npx chartreuse add ${m.id} --via chart-page`, render = `npx chartreuse render ${m.id} --size ${SIZE[m.bestRatio ?? "16:9"]}`;
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(cmd); }
+    catch { track("clipboard.failed", { chart_id: m.id, where: "chart_page" }); window.prompt("Copy the install command", cmd); return; }
+    setCopied(true); sound.pop(2); track("code.copied", { ...chartProps(m), surface: "chart_page" }); };
   const onKey = (e: KeyboardEvent) => { const i = TABS.findIndex((t) => t.id === tab), n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!n) return;
     e.preventDefault(); const next = TABS[(i + n + TABS.length) % TABS.length].id; setTab(next); document.getElementById(`cp-tab-${next}`)?.focus(); };
   return (

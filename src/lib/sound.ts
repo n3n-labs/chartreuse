@@ -17,7 +17,7 @@ const PHONE = typeof matchMedia === "function" && matchMedia("(pointer: coarse)"
 function ac() {
   if (!ctx) { try { ctx = new (window.AudioContext || (window as any).webkitAudioContext)(); master = ctx.createGain(); master.connect(ctx.destination); out = bus(ctx, master); } catch { return null; } }
   // level and volume (a Studio look sets window.__crSoundLevel and __crSoundVolume): ambient by default. A phone's small speaker
-  // gets the "normal" level instead (Neha, 11 Dec: no sound on her iPhone): at ambient (-12 dB) the sounds peak around -30 to
+  // gets the "normal" level instead: at ambient (-12 dB) the sounds peak around -30 to
   // -42 dBFS, which a phone speaker doesn't carry; the bus's soft clipper still keeps stacked voices from clipping.
   if (master) master.gain.value = levelGain(W().__crSoundLevel ?? (PHONE ? "normal" : undefined), W().__crSoundVolume);
   return ctx;
@@ -89,7 +89,7 @@ export const onSound = (f: (on: boolean) => void) => { listeners.add(f); return 
 // Browsers keep a page silent until its first click, tap or key press, even with Sound on from a past visit (Neha, 11 Dec:
 // "whenever I open the browser, the sound doesn't play"). soundLocked() says so; a press unlocks the audio and tells onUnlock
 // listeners (the cards in view replay their entry, so its sound plays with its motion).
-// iPhone (Neha, 11 Dec: no sound at all on her phone). Four things kept it silent, each handled here:
+// iPhone. Four things kept it silent, each handled here:
 //  1. the unlock ran once, on pointerdown, which iOS doesn't count as a gesture for audio, then stopped listening. Now every
 //     pointerup, touchend, click and key press tries again until the audio is actually running.
 //  2. with Sound on from a past visit the context was made outside a gesture and nothing resumed it later (emit never did).

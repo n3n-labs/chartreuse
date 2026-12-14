@@ -25,6 +25,7 @@
 @media (max-width: 900px) {
   .st-grid { grid-template-columns: minmax(0, 1fr); }
   .st-left { display: contents; }
+  .st-grid[data-find] .st-panel { order: -1; }
   /* the chart stays in view under the site bar while the settings scroll (the same glass as .cr-top); typing unsticks it so the
      keyboard and the chart never cover the field */
   .st-preview { position: sticky; top: var(--st-top, 56px); z-index: 6; margin-inline: -16px; padding: 8px 16px; background: color-mix(in oklab, var(--paper) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }

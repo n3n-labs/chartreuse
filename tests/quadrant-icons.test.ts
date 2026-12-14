@@ -1,5 +1,5 @@
 // quadrant-icons: icons come only from its own small map or the row's own SVG, cleaned to plain shapes, and every icon
-// keeps its name beside it (Neha, 11 Dec 2026): right by default, left near the right edge, nudged or shortened, never dropped.
+// keeps its name beside it: right by default, left near the right edge, nudged or shortened, never dropped.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

@@ -22,19 +22,19 @@
 // Geist / Geist / Geist Mono; --f-hand = Shantell Sans (annotations only). A theme's own fonts override both tones.
 // Highlighters: --cN-highlight is each line shade as a translucent #rrggbbaa wash; text (--fg) on it over the surface and
 // the paper keeps >= 4.5:1.
-// A seventh ink is optional (Neha, 2026-12-11: Iroshizuku keeps its old Ajisai periwinkle as c7 beside Kon-peki c1). A
+// A seventh ink is optional (Iroshizuku keeps its old Ajisai periwinkle as c7 beside Kon-peki c1). A
 // theme that sets --c7 gets every check on it too: c7 is c6's neighbour, and for colour-blind readers c1's too; c7 against
 // c1 under normal vision is reported on its own ("seventh": a warning below ΔE 15, a failure below 8).
 // A theme without it behaves as before: its file unsets --c7 (SEVENTH_RESET), so the core's var(--c7, var(--c1)) repeats
 // c1 for a 7th series even when the page also loads Iroshizuku's tokens (chartreuse.css, the site's theme.css).
 
-                                    
-                                   
+
+
 export const TONES         = ["soft", "bold"];
 export const MODES         = ["dark", "light"];
 export const COLOR_TOKENS = ["paper", "surface", "raise", "fg", "fg-2", "muted", "grid", "line", "rest", "hl", "c1", "c2", "c3", "c4", "c5", "c6",
   "c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line", "fail", "brand", "brand-ink", "brand-2"]         ;
-                                                       
+
 /** The tokens that change with the tone; everything else (paper, text, brand) is shared by both tones. */
 export const TONE_TOKENS = ["c1", "c2", "c3", "c4", "c5", "c6", "c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line", "tone", "f-display", "f-body", "f-mono", "f-hand"]         ;
 /** Optional secondary encoding per ink: a pattern paint for fills and a dash for lines (both tones, both modes). */
@@ -50,37 +50,37 @@ export const SEVENTH_RESET = `:root:root:root:root:root { ${SEVENTH.map((k) => `
  *  on big fills (vertical gradient from the ink, 1px top highlight on bars); --fx-shadow "<dy> <blur> <opacity>" under bars;
  *  --fx-panel a box-shadow list for cards (src/theme.css). */
 export const FX_TOKENS = ["fx-glow", "fx-gradient", "fx-shadow", "fx-panel"]         ;
-                                                                     
+
 export const FONT_TOKENS = ["f-display", "f-body", "f-mono", "f-hand"]         ;
-                                                                                                                                                                      
-                                                                                                                                                          
-                                                          
-                                                                       
-                            
-                                                                                                                  
-               
-                                                                                                         
-                                                                                         
-                                                                                                                       
-                                                                                                                
-                                                                    
-                                                                                                      
-  
-                                                                                                                                                        
-                                                                                                                                  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                                                                                      // worst["soft light"] etc.
-                                                                                                            
+
 
 export const LIMITS = { cvd: 8, normal: 15, bold: 3, soft: 2, line: 3, text: 4.5, encoded: 8 }         ;
 const INKS = ["c1", "c2", "c3", "c4", "c5", "c6"]         ;
 const LINES = ["c1-line", "c2-line", "c3-line", "c4-line", "c5-line", "c6-line"]         ;
-                                        
+
 /** The inks a token set has: c1-c6, and c7 when the theme sets it. */
 export const inksOf = (t                                  )        => (t.c7 ? [...INKS, "c7"] : [...INKS]);
 const lineOf = (k     ) => `${k}-line`                 ;
 
 // ---------- colour conversions ----------
-                                   
+
 export function parseHex(h        )     {
   let s = String(h).trim().replace(/^#/, "");
   if (/^[0-9a-f]{3}$/i.test(s)) s = s.split("").map((c) => c + c).join("");
@@ -127,7 +127,7 @@ export function over(top        , bg        )         {
   const f = parseHex("#" + s.slice(0, 6)), b = parseHex(bg);
   return "#" + f.map((c, i) => hx(c * a + b[i] * (1 - a))).join("");
 }
-                                                 
+
 /** The deficiencies the checks gate on. Tritan (blue-yellow, rare) is simulated but not checked (Neha, 2026-12-02). */
 export const CVDS        = ["protan", "deutan"];
 const MACHADO                          = {
@@ -143,7 +143,7 @@ const d3v = (a    , b    ) => 100 * Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - 
 export function deltaE(a        , b        , k      ) { const la = toLin(a), lb = toLin(b); return d3v(linToOklab(k ? simLin(la, k) : la), linToOklab(k ? simLin(lb, k) : lb)); }
 
 // a colour with everything the ink search needs, computed once
-                                                                             
+
 const swatch = (hex        )         => { const l = toLin(hex); return { hex, lab: linToOklab(l), sim: { protan: linToOklab(simLin(l, "protan")), deutan: linToOklab(simLin(l, "deutan")) } }; };
 const cvdMin = (a        , b        ) => Math.min(d3v(a.sim.protan, b.sim.protan), d3v(a.sim.deutan, b.sim.deutan));
 
@@ -282,7 +282,7 @@ const MID                                     = { bold: { dark: 0.68, light: 0.5
 function range(a        , b        , s        ) { const o           = []; for (let v = a; v <= b + 1e-9; v += s) o.push(Math.round(v * 1000) / 1000); return o; }
 const MARGIN = 0.6; // keep generated values a little clear of each limit, so rounding to hex can't fail them
 
-                                        
+
 const swCache = new Map                ();
 const sw = (hex        ) => { let s = swCache.get(hex); if (!s) { s = swatch(hex); swCache.set(hex, s); } return s; };
 
@@ -328,7 +328,7 @@ function boldInks(seeds          , surfaces                      , inkChroma    
 function softInks(bold                      , surfaces                      )                       {
   const out                       = { dark: [], light: [] };
   for (const mode of MODES) {
-                                                                
+
     let beam         = [{ picks: [], score: 0, fails: 0 }];
     for (let i = 0; i < 6; i++) {
       const [, bc, bh] = oklch(bold[mode][i].hex), C = Math.min(bc * 0.85, 0.14);
@@ -472,10 +472,10 @@ export function parseThemeCss(css        )                                      
 // their line shades (and fills, where a tone's floor needs it) so lines stay >= 3:1 on every paper.
 export const PAPER_TOKENS = ["paper", "surface", "raise", "grid", "line", "rest", "hl", "fg", "fg-2", "muted"]         ;
 export const PATTERN_TOKENS = ["pattern-dot", "pattern-grid"]         ;
-                                                                                                          
-                                                                                                                      
+
+
 export const PATTERNS = ["none", "page-dots", "card-dots", "graph"]         ;
-                                                
+
 
 const WARM_LIGHT = { paper: "#f6f3ec", surface: "#fbf9f4", raise: "#fffdf8", grid: "#e3ddd0", line: "#d8d0c0", rest: "#d6cebf", hl: "#efe9dc", fg: "#1f1c18", "fg-2": "#4a443c", muted: "#6f675c" };
 const GRAPHITE = { paper: "#1a1714", surface: "#211d19", raise: "#2a2520", grid: "#2c2823", line: "#39322b", rest: "#4d463d", hl: "#29241f", fg: "#ede6da", "fg-2": "#cfc6b8", muted: "#a39a8c" };
@@ -534,7 +534,7 @@ export function papersCss()         {
   return out.join("\n");
 }
 
-                                                                                                                                                                                                               
+
 /** One token set moved onto a paper: the paper's page and text tokens, and inks deepened (or lightened in dark) only as
  *  far as the paper needs: lines >= 3:1, fills at the tone's floor. `inks` holds just the ink tokens. */
 export function onPaper(t        , paper       , mode      )                                                                     {

@@ -10,6 +10,7 @@ import { SOUND_LEVELS, MOTION_SOUNDS, lookSoundSet, type MotionSoundPick } from 
 import { FEEL, FEELS, setFeel, type FeelName } from "../lib/look";
 import { autoSpeed, effectiveSpeed, estimate, sizeWarning, videoSeconds } from "../../cli/estimate.mjs";
 import { applyFix, decodeText, extractTable, parseRows, toCsv, type Fix, type Parsed } from "../lib/rows";
+import { track } from "../lib/track";
 import { suggestionsFor, type Suggestion } from "../lib/suggest";
 import { ownLabels } from "../lib/ownlabels";
 import { PRESETS, getLook as getSiteLook, setLook as setSiteLook } from "../lib/themeswitch";
@@ -91,6 +92,7 @@ function initialLook(q: URLSearchParams): { look: Look; errors: string[] } {
 export function Studio() {
   const { id = "dumbbell" } = useParams(); const meta = byId.get(id); const nav = useNavigate();
   const [q, setQ] = useSearchParams();
+  const finding = q.get("tab") === "data";
   const [boot] = useState(() => initialLook(q));
   const [hist, setHist] = useState({ stack: [boot.look], i: 0 }); const last = useRef({ key: "", at: 0 });
   const look = hist.stack[hist.i];
@@ -106,13 +108,14 @@ export function Studio() {
   // charts that fit your rows (src/lib/suggest.ts): worked out in this browser after each "Use these rows", newest wins
   const [sugg, setSugg] = useState<{ about: string; list: Suggestion[] } | "busy" | null>(null), suggRun = useRef(0);
   // another chart (the picker or a suggestion) keeps your rows: they're checked again for it once it's open
+  useEffect(() => () => { suggRun.current++; }, [id]);
   const recheck = useRef<(() => void) | null>(null), shownId = useRef(id);
   useEffect(() => { if (shownId.current === id) return; shownId.current = id; recheck.current?.(); }, [id]);
   const [format, setFormat] = useState<"mp4" | "gif" | "png">(() => (q.get("format") === "png" ? "png" : q.get("format") === "gif" ? "gif" : "mp4")); // ?format=png: the preview shows the resting chart
   const [said, setSaid] = useState("");
   const [own_, setOwn] = useState<PhysicsValues | null>(null); // the chart's own physics values, shown as "auto"
   const [steps, setSteps] = useState(0); // the chart's Play steps (from the preview), for the speed and the length
-  const [tab, setTabRaw] = useState<Tab>(() => { try { const t = localStorage.getItem(TAB_KEY) as Tab | null; if (t && TABS.some(([k]) => k === t)) return t; } catch {} return "look"; });
+  const [tab, setTabRaw] = useState<Tab>(() => { if (finding) return "data"; if (q.get("tab") === "export") return "export"; try { const t = localStorage.getItem(TAB_KEY) as Tab | null; if (t && TABS.some(([k]) => k === t)) return t; } catch {} return "look"; });
   const setTab = (t: Tab) => { setTabRaw(t); try { localStorage.setItem(TAB_KEY, t); } catch {} };
 
   // every change goes through here: one undo step per change, slider drags coalesce into one
@@ -166,7 +169,12 @@ export function Studio() {
 
   const [W, H] = parseSize(look.frame.size) ?? [1080, 1920];
   const flash = (s: string) => { setSaid(s); setTimeout(() => setSaid(""), 1800); };
-  const copy = (text: string, what: string) => { navigator.clipboard?.writeText(text).then(() => flash(`${what} copied`), () => flash("Couldn't copy: select the text instead")); };
+  const copy = async (text: string, what: string) => {
+    try { await navigator.clipboard.writeText(text); }
+    catch { flash("Couldn't copy: select the text instead"); return; }
+    flash(`${what} copied`);
+    track("studio.copied", { chart_id: meta.id, format, item: what });
+  };
   const download = (name: string, text: string, type: string) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); flash(`${name} downloaded`); };
   const lookJson = JSON.stringify(lookDiff(look), null, 2);
   const ownTitle = mine && cols ? ownLabels(meta, mine, cols).title : "";
@@ -183,14 +191,25 @@ export function Studio() {
 
   // check the rows in the box (or `text`) and draw them; a check that throws still says what went wrong
   // `drop`: rows that don't fit this chart stop showing (after a switch of chart; while editing, the last good rows stay)
-  const usePaste = async (text = paste, note: { text: string; bad?: boolean } | null = null, drop = false) => { setFileNote(note);
+  const usePaste = async (text = paste, note: { text: string; bad?: boolean } | null = null, drop = false, discover = false) => {
+    const run = ++suggRun.current;
+    setFileNote(note);
     let p: Parsed; try { const m = await loadChart(meta.id); p = parseRows(text, meta, m?.data); }
     catch (e) { const t = `Couldn't read these rows: ${(e as Error)?.message ?? e}`; p = { data: null, rows: 0, format: "csv", errors: [t], warnings: [], issues: [{ text: t }] }; }
+    if (run !== suggRun.current) return;
     setParsed(p); if (!p.errors.length) { setMine(p.data); setCols(p.columns ?? null); setOwnRows(p.rows); setNonce((n) => n + 1); } else if (drop) { setMine(null); setCols(null); setNonce((n) => n + 1); }
-    const run = ++suggRun.current; setSugg("busy");
-    suggestionsFor(text, CHARTS, async (cid) => (await loadChart(cid))?.data, meta.id).then((r) => { if (run === suggRun.current) setSugg(r); }, () => { if (run === suggRun.current) setSugg(null); }); };
+    setSugg("busy");
+    try {
+      const matches = await suggestionsFor(text, CHARTS, async cid => (await loadChart(cid))?.data, meta.id, finding ? 3 : undefined);
+      if (run !== suggRun.current) return;
+      setSugg(matches);
+      if (discover) track("studio.recommendations_shown", { chart_id: meta.id, result_count: matches?.list.length ?? 0, current_fits: !p.errors.length });
+    } catch { if (run === suggRun.current) setSugg(null); }
+  };
   recheck.current = () => { if (paste.trim() && (mine || parsed)) usePaste(paste, null, true); };
-  const openSuggestion = (x: Suggestion) => { nav(`/studio/${x.id}${location.search}`); flash(`Opened the ${x.name} with your rows`); };
+  const openSuggestion = (x: Suggestion) => {
+    if (finding) mainRef.current?.querySelector(".st-preview")?.scrollIntoView({ block: "center" });
+    track("studio.recommendation_opened", { chart_id: x.id, where: finding ? "hero" : "studio" }); nav(`/studio/${x.id}${location.search}`); flash(`Opened the ${x.name} with your rows`); };
   // a file is read here, in the browser (nothing is uploaded): its text goes in the box, then the same check as a paste
   const readFile = (f: File | undefined) => { if (!f) return; const bad = (text: string) => setFileNote({ text, bad: true });
     if (!FILE_EXT.test(f.name)) return bad(`"${f.name}" isn't a data file. Use .csv, .tsv, .json, .md or .txt.`);
@@ -202,7 +221,7 @@ export function Studio() {
       if (/\.(md|markdown|txt)$/i.test(f.name)) { const t = extractTable(text, meta);
         if (t) { text = t.text + "\n"; note = `Read ${f.name}${t.count > 1 ? `: table ${t.index + 1} of ${t.count}, the one whose columns match best` : ""}.`; }
         else if (/\.(md|markdown)$/i.test(f.name)) return bad(`No table in "${f.name}". A Markdown table has a header line, then a line like | --- | --- |.`); }
-      setPaste(text); usePaste(text, { text: note }); };
+      setPaste(text); usePaste(text, { text: note }, true, finding); };
     r.readAsArrayBuffer(f); };
   const issues: { text: string; fix?: Fix }[] = parsed ? (parsed.issues.length ? parsed.issues : parsed.errors.map((text) => ({ text }))) : [];
   const fixIt = (fix: Fix) => { const t = applyFix(paste, fix, meta); setPaste(t); usePaste(t); requestAnimationFrame(() => pasteRef.current?.focus()); };
@@ -235,7 +254,7 @@ export function Studio() {
       </header>
       {boot.errors.length > 0 && <p className="st-warn" role="alert">Some of the link's look couldn't be used, so those settings are back to default: {boot.errors.join("; ")}.</p>}
 
-      <div className="st-grid">
+      <div className="st-grid" data-find={q.get("tab") === shown ? "true" : undefined}>
         <div className="st-left">
           <div className="st-card-h">
             <span className="cr-dot" data-f={meta.family} aria-hidden="true" />
@@ -364,14 +383,21 @@ export function Studio() {
             {shown === "annotations" && <AddonsGroup meta={mine ? ownMeta : meta} look={look} edit={edit} />}
 
             {shown === "data" && <Group title="Data" onReset={clearData} resetLabel="Use the example">
-              <p className="st-note">Paste CSV, TSV, JSON or a Markdown table with the fields <code>{meta.fields.map((f) => f.name).join(", ")}</code>, or drop a file on the box. It stays in this browser.</p>
+              {finding ? <p className="st-note">Paste spreadsheet rows with column headers or drop a CSV to see up to three chart suggestions. Your data stays in this browser.</p> : <p className="st-note">Paste CSV, TSV, JSON or a Markdown table with the fields <code>{meta.fields.map((f) => f.name).join(", ")}</code>, or drop a file on the box. It stays in this browser.</p>}
               <label className="st-l" htmlFor="paste">Your rows</label>
-              <textarea ref={pasteRef} id="paste" rows={5} spellCheck={false} value={paste} onChange={(e) => { setPaste(e.target.value); if (fileNote) setFileNote(null); }} aria-describedby="paste-msg paste-files" placeholder={`${meta.fields.map((f) => f.name).join(",")}\n…`}
+              <textarea ref={pasteRef} id="paste" rows={5} spellCheck={false} value={paste} onChange={(e) => {
+                const value = e.target.value;
+                setPaste(value);
+                if (fileNote) setFileNote(null);
+                suggRun.current++;
+                setSugg(null);
+                if (finding && (e.nativeEvent as InputEvent).inputType === "insertFromPaste" && value.trim()) usePaste(value, null, true, true);
+              }} aria-describedby="paste-msg paste-files" placeholder={`${meta.fields.map((f) => f.name).join(",")}\n…`}
                 className={over ? "is-over" : undefined} onDragEnter={(e) => { if (!isFileDrag(e)) return; e.preventDefault(); setOver(true); }}
                 onDragOver={(e) => { if (!isFileDrag(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; if (!over) setOver(true); }}
                 onDragLeave={() => setOver(false)} onDrop={(e) => { setOver(false); if (!isFileDrag(e)) return; e.preventDefault(); readFile(e.dataTransfer.files[0]); }} />
               <div className="st-actions">
-                <button type="button" className="cr-chip st-tap" onClick={() => usePaste()} disabled={!paste.trim()}>Use these rows</button>
+                <button type="button" className="cr-chip st-tap" onClick={() => usePaste(paste, null, false, finding)} disabled={!paste.trim()}>Use these rows</button>
                 <button type="button" className="cr-chip st-tap" onClick={() => fileRef.current?.click()} aria-describedby="paste-files">Upload a file</button>
                 <button type="button" className="cr-chip st-tap" onClick={loadSample}>Load a sample</button>
                 <input ref={fileRef} id="st-file" type="file" className="st-vh" tabIndex={-1} aria-hidden="true" accept={FILE_ACCEPT} onChange={(e) => { readFile(e.target.files?.[0]); e.target.value = ""; }} />
@@ -380,7 +406,7 @@ export function Studio() {
               <p className="st-note st-small" id="paste-files">Files: .csv, .tsv, .json, .md or .txt, up to 2 MB. Read here, never uploaded.</p>
               <div id="paste-msg" aria-live="polite">
                 {fileNote && (fileNote.bad ? <ul className="st-err"><li>{fileNote.text}</li></ul> : <p className="st-note">{fileNote.text}</p>)}
-                {parsed?.errors.length ? <ul className="st-err">
+                {parsed?.errors.length && !(finding && (sugg === "busy" || sugg?.list.length)) ? <ul className="st-err">
                   {issues.slice(0, 5).map((x) => <li key={x.text}>{x.text}
                     {x.fix && <> <button type="button" className="st-link" onClick={() => fixIt(x.fix!)}>{x.fix.label}</button></>}</li>)}
                   {issues.length > 5 && <li className="st-more">And {issues.length - 5} more.</li>}

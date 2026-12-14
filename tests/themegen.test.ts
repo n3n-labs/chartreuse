@@ -96,7 +96,7 @@ test("bad input is refused with a plain message", () => {
 
 test("cli/themegen.mjs is up to date with src/lib/themegen.ts", () => {
   const strip = (nodeModule as unknown as { stripTypeScriptTypes: (s: string) => string }).stripTypeScriptTypes;
-  assert.ok(read("cli/themegen.mjs").includes(strip(read("src/lib/themegen.ts"))), "run: npm run themes");
+  assert.ok(read("cli/themegen.mjs").includes(strip(read("src/lib/themegen.ts")).replace(/[ \t]+$/gm, "")), "run: npm run themes");
 });
 
 // ---------- ink (black and white) and secondary encoding ----------
@@ -188,7 +188,7 @@ test("depth effects: only nebula sets --fx-*, it passes every check, and the cor
   assert.equal(fxDefs(undefined), "");
 });
 
-// ---------- the seventh ink (Iroshizuku's Ajisai periwinkle beside Kon-peki c1, Neha 2026-12-11) ----------
+// ---------- the seventh ink (Iroshizuku's Ajisai periwinkle beside Kon-peki c1) ----------
 import { SEVENTH_RESET, inksOf } from "../src/lib/themegen.ts";
 import { inkSlot, ink as inkCss, line as lineCss } from "../src/lib/lines.ts";
 

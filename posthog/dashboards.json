@@ -2212,6 +2212,48 @@
      }
     }
    ]
+  },
+  {
+   "name": "Chartreuse installs",
+   "description": "Reported chart installs, command copies and Studio recommendations. Browser and CLI identities stay separate.",
+   "insights": [
+    {
+     "name": "Weekly chart installs and machines by source",
+     "description": "Install events and distinct anonymous CLI IDs. Source columns are subsets of installs.",
+     "query": {
+      "kind": "DataVisualizationNode",
+      "source": {
+       "kind": "HogQLQuery",
+       "query": "SELECT toStartOfWeek(timestamp, 1) AS week, count() AS installs, uniqExact(distinct_id) AS machines, countIf(properties.via = 'home') AS homepage, countIf(properties.via = 'home-agent') AS agent_prompt, countIf(properties.via IN ('card','chart-page')) AS gallery FROM events WHERE event = 'chart.installed' AND timestamp >= now() - INTERVAL 8 WEEK AND coalesce(toString(properties.own_use), 'false') NOT IN ('true','1') GROUP BY week ORDER BY week DESC"
+      },
+      "display": "ActionsTable"
+     }
+    },
+    {
+     "name": "Homepage actions, data matches and copy errors",
+     "description": "Actions counted separately from installs. Clipboard failures include all surfaces.",
+     "query": {
+      "kind": "DataVisualizationNode",
+      "source": {
+       "kind": "HogQLQuery",
+       "query": "SELECT toStartOfWeek(timestamp,1) AS week, countIf(event='install.copied' AND properties.where='hero') AS copies, countIf(event='agent_prompt.copied' AND properties.where='hero') AS prompts, countIf(event='showcase.selected') AS switches, countIf(event='showcase.data_started') AS try_data, countIf(event='studio.recommendations_shown' AND properties.result_count > 0) AS matches, countIf(event='studio.recommendation_opened' AND properties.where='hero') AS picks, countIf(event='clipboard.failed') AS copy_errors FROM events WHERE timestamp >= now() - INTERVAL 8 WEEK AND event IN ('install.copied','agent_prompt.copied','showcase.selected','showcase.data_started','studio.recommendations_shown','studio.recommendation_opened','clipboard.failed','$pageview') GROUP BY week ORDER BY week DESC"
+      },
+      "display": "ActionsTable"
+     }
+    },
+    {
+     "name": "Most installed charts · last 28 days",
+     "description": "Top 20 charts by reported installs, excluding tagged own use.",
+     "query": {
+      "kind": "DataVisualizationNode",
+      "source": {
+       "kind": "HogQLQuery",
+       "query": "SELECT properties.chart_id AS chart, count() AS installs, uniqExact(distinct_id) AS machines, countIf(properties.via IN ('home','home-agent')) AS homepage, countIf(toString(properties.invoked_by_agent) IN ('true','1')) AS agent FROM events WHERE timestamp >= now() - INTERVAL 28 DAY AND event = 'chart.installed' AND coalesce(toString(properties.own_use),'false') NOT IN ('true','1') GROUP BY chart ORDER BY installs DESC, chart LIMIT 20"
+      },
+      "display": "ActionsTable"
+     }
+    }
+   ]
   }
  ]
 }
