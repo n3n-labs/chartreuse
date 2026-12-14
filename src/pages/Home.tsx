@@ -318,14 +318,14 @@ function Faq() {
 function VideoExplainers() {
   return <section className="wrap hm-sec hm-film" id="film" aria-labelledby="film-title">
     <div>
-      <h2 className="sec" id="film-title">Make video explainers</h2>
+      <h2 className="sec" id="film-title">Turn a spreadsheet into an animated story</h2>
       <p className="hm-lede">Ask ChatGPT for a script. Paste your data into Studio, pick a chart and match the animation to your voiceover.</p>
       <p className="hm-lede">Run the command from Studio to export a free MP4 with sound or a looping GIF.</p>
       <div className="hm-hero-btns">
-        <Link className="cr-chip hm-primary" to="/studio/galton-board?tab=export&format=mp4" onClick={() => track("video.studio_opened", { format: "mp4" })}>Make an MP4</Link>
-        <Link className="cr-chip" to="/studio/galton-board?tab=export&format=gif" onClick={() => track("video.studio_opened", { format: "gif" })}>Make a GIF</Link>
+        <Link className="cr-chip hm-primary" to="/studio/waffle?tab=export&format=mp4" onClick={() => track("video.studio_opened", { format: "mp4" })}>Make an MP4</Link>
+        <Link className="cr-chip" to="/studio/waffle?tab=export&format=gif" onClick={() => track("video.studio_opened", { format: "gif" })}>Make a GIF</Link>
       </div>
-      <p className="hm-samples">Download the Galton board · <a href="/examples/galton-board.mp4" download onClick={() => track("video.download_clicked", { format: "mp4" })}>MP4</a> · <a href="/examples/galton-board.gif" download onClick={() => track("video.download_clicked", { format: "gif" })}>GIF</a></p>
+      <p className="hm-samples">Download the Waffle chart · <a href="/examples/waffle.mp4" download onClick={() => track("video.download_clicked", { format: "mp4" })}>MP4</a> · <a href="/examples/waffle.gif" download onClick={() => track("video.download_clicked", { format: "gif" })}>GIF</a></p>
     </div>
     <figure>
       <video aria-label="Chartreuse Studio launch film" controls playsInline preload="none" poster="/examples/studio.jpg"
