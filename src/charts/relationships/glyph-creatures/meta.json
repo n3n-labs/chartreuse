@@ -4,18 +4,18 @@
   "family": "relationships",
   "tier": "free",
   "summary": "Use glyph creatures to show several measures per item at once: each item becomes a small creature whose body parts are its values, so outliers jump out as odd-looking animals.",
-  "title": "Saturn is the furriest planet: every hair is one of its 274 moons",
+  "title": "Saturn’s 274 moons give it the thickest fur",
   "subtitle": "The planets and Pluto as creatures: size, moons, length of day and rings",
-  "howToRead": "Each creature is one world: its body grows with diameter (log scale), it has one hair per moon, longer legs for a longer day, and a halo if it has rings.",
+  "howToRead": "In this example, each hair represents two moons, body size shows diameter, leg length shows day length and a halo marks rings.",
   "useWhen": ["3 to 5 measures per item, for 4 to 16 items", "a memorable, friendly overview for a young audience", "spotting the odd one out matters more than exact values"],
   "avoidWhen": ["readers need to compare one measure precisely (use bars)", "many items (glyphs get hard to scan)", "the mapping of parts to measures would feel arbitrary or silly for the topic"],
   "fields": [
     { "name": "body", "type": "category", "description": "the name under each creature" },
-    { "name": "diameterKm", "type": "number", "description": "diameter, km (body size: the first number, or hints.roles.body)", "unit": "km", "format": "count" },
-    { "name": "moons", "type": "number", "description": "number of known moons (one hair each: the second number, or hints.roles.hairs)", "unit": "moons", "format": "count" },
-    { "name": "dayHours", "type": "number", "description": "length of a solar day, hours (leg length: the third number, or hints.roles.legs)", "unit": "hours", "format": "decimal" },
-    { "name": "meanTempC", "type": "number", "description": "mean temperature, °C (in the tooltip: the fourth number, or hints.roles.extra)", "unit": "°C", "format": "decimal" },
-    { "name": "distanceFromSunMillionKm", "type": "number", "description": "mean distance from the Sun, million km", "unit": "million km", "format": "decimal" },
+    { "name": "diameterKm", "type": "number", "sign": "positive", "description": "diameter, km (body size: the first number, or hints.roles.body)", "unit": "km", "format": "count" },
+    { "name": "moons", "type": "number", "sign": "non-negative", "description": "number of known moons (the key shows how many each hair represents)", "unit": "moons", "format": "count" },
+    { "name": "dayHours", "type": "number", "sign": "non-negative", "description": "length of a solar day, hours (leg length: the third number, or hints.roles.legs)", "unit": "hours", "format": "decimal" },
+    { "name": "meanTempC", "type": "number", "sign": "any", "description": "mean temperature, °C (in the tooltip: the fourth number, or hints.roles.extra)", "unit": "°C", "format": "decimal" },
+    { "name": "distanceFromSunMillionKm", "type": "number", "sign": "positive", "description": "mean distance from the Sun, million km", "unit": "million km", "format": "decimal" },
     { "name": "group", "type": "category", "description": "optional: the group that colours a creature (else hints.groupOf by name; else one colour)", "optional": true },
     { "name": "rings", "type": "category", "description": "whether it has a ring system (a halo: the first yes/no field, or hints.roles.halo)" }
   ],
@@ -28,6 +28,6 @@
   "tags": ["glyphs", "multivariate", "data art", "space", "planets", "playful", "isotype"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Planetary Fact Sheet (metric)", "publisher": "NASA Space Science Data Coordinated Archive", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
-  "note": "Body size uses a log scale so Pluto stays visible next to Jupiter; leg length also uses a log scale. Moon counts change as new moons are confirmed. The eyes and smiles carry no data.",
+  "note": "Body size uses a log scale so Pluto stays visible next to Jupiter; leg length also uses a log scale. Hair counts round to the nearest whole hair. Moon counts change as new moons are confirmed. The eyes and smiles carry no data.",
   "reference": { "title": "Chernoff faces and data glyphs", "author": "Herman Chernoff (1973) and others", "url": "https://en.wikipedia.org/wiki/Glyph_(data_visualization)" }
 }

@@ -317,11 +317,14 @@ function Faq() {
 // ---------------------------------------------------------------- the page
 const FILM_CHARTS = [
   [0, "waffle", "Waffle"],
+  [19.5, "stacked-100", "100% stacked bar"],
+  [21 + 1 / 3, "waffle", "Waffle"],
   [26 + 2 / 3, "world-choropleth", "World map"],
   [34 + 2 / 3, "guess-reveal", "Guess, then reveal"],
-  [42 + 2 / 3, "block-tower", "Block towers"],
-  [50 + 2 / 3, "bubble-pit", "Bubble Pit"],
-  [58 + 2 / 3, "glyph-creatures", "Glyph Creatures"],
+  [42 + 2 / 3, "bubble-pit", "Bubble Pit"],
+  [50 + 2 / 3, "glyph-creatures", "Glyph Creatures"],
+  [62, "waffle", "Waffle"],
+  [71 + 1 / 3, "glyph-creatures", "Glyph Creatures"],
 ] as const;
 
 function VideoExplainers() {
@@ -377,7 +380,7 @@ function VideoExplainers() {
         <a href="/examples/chartreuse-sound.mov">QuickTime MOV</a>
       </div>
       {failed && <p role="alert">Playback failed. <a href="/examples/chartreuse-mobile.mp4">Open the mobile MP4</a>.</p>}
-      <figcaption>Chartreuse Studio · 1 min 38 sec · AI voices by ElevenLabs. Skyline based on <a href="https://data.sfgov.org/d/ynuv-fyni">DataSF building footprints</a>. Electricity data from <a href="https://github.com/owid/energy-data">Our World in Data</a>.</figcaption>
+      <figcaption>Chartreuse Studio · 1 min 30 sec · AI voices by ElevenLabs. Skyline based on <a href="https://data.sfgov.org/d/ynuv-fyni">DataSF building footprints</a>. Electricity data from <a href="https://github.com/owid/energy-data">Our World in Data</a>.</figcaption>
     </figure>
   </section>;
 }
@@ -412,7 +415,7 @@ function Showcase() {
         <Copy key={demo.id} text={prompt} label="Copy agent prompt" event={["agent_prompt.copied", { chart_id: demo.id, where: "hero" }]} />
       </div>
       <InstallTabs where="hero" id={demo.id} />
-      <a className="hm-watch" href="#film">▶ Watch the Studio film · 1m 38s</a>
+      <a className="hm-watch" href="#film">▶ Watch the Studio film · 1m 30s</a>
     </div>
     <div className="hm-hero-chart">
       <div className="hm-tabs" role="group" aria-label="Live examples">
