@@ -4,28 +4,22 @@ WEBVTT
 How much of the world's electricity
 still comes from fossil fuels?
 
-00:00:05.130 --> 00:00:07.681
-In 2024? Fifty-nine percent.
+00:00:05.388 --> 00:00:06.709
+In 2024?
 
-00:00:08.120 --> 00:00:10.580
-Turn your spreadsheet
-into an animated chart.
+00:00:06.709 --> 00:00:07.939
+Fifty-nine percent.
 
-00:00:10.967 --> 00:00:14.143
-Paste your spreadsheet.
-Pick a suggested chart.
+00:00:09.413 --> 00:00:11.904
+Turn your spreadsheet into an animated chart.
 
-00:00:16.040 --> 00:00:17.768
-What if you could hear your data?
+00:00:16.320 --> 00:00:22.086
+How much power comes from renewables?
+Tap Brazil. Now highlight countries at 80% or more.
 
-00:00:18.050 --> 00:00:23.830
-[The cells play a melody.]
-
-00:00:24.130 --> 00:00:26.625
-Tap Brazil. Nearly nine tenths renewable.
-
-00:00:28.120 --> 00:00:30.511
-How fast did solar grow? Draw your guess.
+00:00:24.230 --> 00:00:29.231
+How fast did solar power grow?
+Draw your guess. Then reveal the real numbers.
 
 00:00:32.130 --> 00:00:33.874
 Grab a bubble. Then let go.
@@ -44,9 +38,8 @@ Put it in your app. Or in your next video.
 The charts you've been watching were made
 with Chartreuse. Now make yours.
 
-00:00:48.170 --> 00:00:51.883
-Ask your coding agent to install Chartreuse,
-or use npm.
+00:00:48.200 --> 00:00:51.800
+[Keystrokes] npm install chartreuse
 
 00:00:52.890 --> 00:00:53.710
 Chartreuse.

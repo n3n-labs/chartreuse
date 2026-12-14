@@ -317,14 +317,12 @@ function Faq() {
 // ---------------------------------------------------------------- the page
 const FILM_CHARTS = [
   [0, "waffle", "Waffle"],
-  [19.5, "stacked-100", "100% stacked bar"],
-  [21 + 1 / 3, "waffle", "Waffle"],
-  [26 + 2 / 3, "world-choropleth", "World map"],
-  [34 + 2 / 3, "guess-reveal", "Guess, then reveal"],
-  [42 + 2 / 3, "bubble-pit", "Bubble Pit"],
-  [50 + 2 / 3, "glyph-creatures", "Glyph Creatures"],
+  [15.5, "stacked-100", "100% stacked bar"],
+  [18 + 2 / 3, "world-choropleth", "World map"],
+  [29 + 1 / 3, "guess-reveal", "Guess, then reveal"],
+  [40, "bubble-pit", "Bubble Pit"],
+  [49 + 1 / 3, "glyph-creatures", "Glyph Creatures"],
   [62, "waffle", "Waffle"],
-  [71 + 1 / 3, "glyph-creatures", "Glyph Creatures"],
 ] as const;
 
 function VideoExplainers() {
