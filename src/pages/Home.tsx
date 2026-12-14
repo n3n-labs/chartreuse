@@ -315,7 +315,32 @@ function Faq() {
 }
 
 // ---------------------------------------------------------------- the page
+const FILM_CHARTS = [
+  [0, "waffle", "Waffle"],
+  [26 + 2 / 3, "world-choropleth", "World map"],
+  [34 + 2 / 3, "guess-reveal", "Guess, then reveal"],
+  [42 + 2 / 3, "block-tower", "Block towers"],
+  [50 + 2 / 3, "bubble-pit", "Bubble Pit"],
+  [58 + 2 / 3, "glyph-creatures", "Glyph Creatures"],
+] as const;
+
 function VideoExplainers() {
+  const player = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [chapter, setChapter] = useState(0);
+  const [, id, name] = FILM_CHARTS[chapter];
+  const withSound = async () => {
+    const video = player.current;
+    if (!video) return;
+    setFailed(false);
+    video.muted = false;
+    try {
+      await video.play();
+    } catch (error) {
+      if (player.current === video && (error as Error).name !== "AbortError") setFailed(true);
+    }
+  };
   return <section className="wrap hm-sec hm-film" id="film" aria-labelledby="film-title">
     <div>
       <h2 className="sec" id="film-title">Turn a spreadsheet into an animated story</h2>
@@ -328,11 +353,30 @@ function VideoExplainers() {
       <p className="hm-samples">Download the Waffle chart · <a href="/examples/waffle.mp4" download onClick={() => track("video.download_clicked", { format: "mp4" })}>MP4</a> · <a href="/examples/waffle.gif" download onClick={() => track("video.download_clicked", { format: "gif" })}>GIF</a></p>
     </div>
     <figure>
-      <video aria-label="Chartreuse Studio launch film" controls playsInline preload="none" poster="/examples/studio.jpg"
-        src="/examples/chartreuse-studio.mp4" onPlay={() => track("video.played", { video: "studio" })} onEnded={() => track("video.completed", { video: "studio" })}>
+      <video ref={player} aria-label="Chartreuse Studio launch film"
+        onTimeUpdate={e => {
+          const at = e.currentTarget.currentTime;
+          const next = FILM_CHARTS.reduce<number>((found, [start], index) => at >= start ? index : found, 0);
+          if (chapter !== next) setChapter(next);
+        }}
+        onPlaying={e => { setFailed(false); setPlaying(!e.currentTarget.muted); }}
+        onPause={() => setPlaying(false)}
+        onVolumeChange={e => setPlaying(!e.currentTarget.paused && !e.currentTarget.muted)}
+        controls playsInline preload="none" poster="/examples/studio.jpg"
+        onPlay={() => track("video.played", { video: "studio" })} onEnded={() => track("video.completed", { video: "studio" })}>
+        <source src="/examples/chartreuse-mobile.mp4" media="(max-width: 640px)" type="video/mp4" />
+        <source src="/examples/chartreuse-studio.mp4" type="video/mp4" />
         <track kind="captions" src="/examples/studio.vtt" label="English" srcLang="en" />
       </video>
-      <figcaption>Chartreuse Studio · 40 seconds · AI voices by ElevenLabs. Skyline based on <a href="https://data.sfgov.org/d/ynuv-fyni">DataSF building footprints</a>. Electricity data from <a href="https://github.com/owid/energy-data">Our World in Data</a>.</figcaption>
+      <div className="hm-film-controls">
+        <button type="button" className="cr-chip" onClick={() => playing ? player.current?.pause() : void withSound()}>
+          {playing ? "Pause film" : "Play with sound"}
+        </button>
+        <Link className="cr-chip" to={`/charts/${id}`} onClick={() => track("video.chart_opened", { chart_id: id })}>Try {name} →</Link>
+        <a href="/examples/chartreuse-audio.mp3">Audio only</a>
+      </div>
+      {failed && <p role="alert">Playback failed. <a href="/examples/chartreuse-mobile.mp4">Open the mobile MP4</a>.</p>}
+      <figcaption>Chartreuse Studio · 1 min 28 sec · AI voices by ElevenLabs. Skyline based on <a href="https://data.sfgov.org/d/ynuv-fyni">DataSF building footprints</a>. Electricity data from <a href="https://github.com/owid/energy-data">Our World in Data</a>.</figcaption>
     </figure>
   </section>;
 }
@@ -367,7 +411,7 @@ function Showcase() {
         <Copy key={demo.id} text={prompt} label="Copy agent prompt" event={["agent_prompt.copied", { chart_id: demo.id, where: "hero" }]} />
       </div>
       <InstallTabs where="hero" id={demo.id} />
-      <a className="hm-watch" href="#film">▶ Watch the Studio film · 40s</a>
+      <a className="hm-watch" href="#film">▶ Watch the Studio film · 1m 28s</a>
     </div>
     <div className="hm-hero-chart">
       <div className="hm-tabs" role="group" aria-label="Live examples">

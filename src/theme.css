@@ -400,6 +400,7 @@ html:has(main.hm) { scroll-padding-top: 54px; }
 .hm-film .hm-lede { margin: 14px 0 20px; line-height: 1.5; }
 .hm-film figure { min-width: 0; margin: 0; }
 .hm-film video { width: 100%; display: block; aspect-ratio: 16 / 9; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); }
+.hm-film-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 12px; font-size: 14px; }
 .hm-film figcaption, .hm-samples { color: var(--fg-2); font-size: 13px; margin: 12px 0 0; }
 @media (max-width: 860px) { .hm-film { grid-template-columns: minmax(0, 1fr); gap: 22px; } .hm-film figure { grid-row: 1; } }
 /* Use it from your agent */
