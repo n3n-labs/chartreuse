@@ -4,6 +4,8 @@ The agents-first chart library, for AI agents and the people they work for: <!--
 
 ![Chartreuse charts in motion](media/hero.gif)
 
+[Watch the launch films and browse all video versions](docs/videos.md)
+
 Every chart is live on [chartreuse.dev](https://chartreuse.dev) with real public data and its source. All <!-- chart-count -->215<!-- /chart-count --> are free and open source (MIT): no paid tier, no account.
 
 ## Install
