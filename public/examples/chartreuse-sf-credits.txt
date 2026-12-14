@@ -1,0 +1,11 @@
+Chartreuse • 98-second launch film
+Rap performance — Plaedo, Word is Bond Plaedo Acapella (2014). CC0 1.0. Clean excerpts rearranged and tempo-matched.
+https://freesound.org/people/Plaedo/sounds/221795/
+Beat — coolrealistic, Hip Hop Beat (2017), made on a Roland Fantom X6. CC0 1.0. Drum section looped and tempo-matched.
+https://freesound.org/people/coolrealistic/sounds/384581/
+https://creativecommons.org/publicdomain/zero/1.0/
+Narration — George, AI voice from ElevenLabs, existing George takes with new “Charts for AI agents” and “You rock” closing lines, no laughter.
+Skyline — generated blue-hour SF plate with camera parallax. Chart images, interface shots and chart sounds come from Chartreuse.
+Subtitles — Hanken Grotesk 800, version 3.013. Supporting fonts — Geist and Geist Mono. SIL Open Font License. Ink colors taken from Chartreuse's Iroshizuku theme.
+https://github.com/google/fonts/tree/main/ofl/hankengrotesk
+https://github.com/vercel/geist-font
