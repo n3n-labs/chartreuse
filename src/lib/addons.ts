@@ -20,12 +20,21 @@ export type AnchorFn = (at: string | number) => Pt | null | undefined;
 const SVGNS = "http://www.w3.org/2000/svg";
 
 // ---------- where marks are: bind() records them, ctx.anchor overrides ----------
-type Group = { nodes: Element[]; info: (d: any) => { label: string; value: string; note?: string } };
-type Reg = { groups: Group[]; anchor?: AnchorFn };
+type MarkInfo = (d: any) => { label: string; value: string; note?: string };
+type Reg = { marks: WeakMap<Element, MarkInfo>; anchor?: AnchorFn };
 const REG = new WeakMap<Element, Reg>();
-const reg = (el: Element) => { let r = REG.get(el); if (!r) REG.set(el, (r = { groups: [] })); return r; };
-/** Called by bind(): remember the marks and how they read, so add-ons and the Studio can find a point. */
-export function recordMarks(el: Element, nodes: Element[], info: Group["info"]) { reg(el).groups.push({ nodes, info }); }
+const reg = (el: Element) => { let r = REG.get(el); if (!r) REG.set(el, (r = { marks: new WeakMap() })); return r; };
+// The drawing owns the nodes. Keep only the latest formatter per mark, never a history of play steps.
+export function recordMarks(el: Element, nodes: Element[], info: MarkInfo) {
+  const { marks } = reg(el);
+  for (const node of nodes) marks.set(node, info);
+}
+function* currentMarks(viz: Element, r: Reg) {
+  for (const n of viz.querySelectorAll("*")) {
+    const info = r.marks.get(n);
+    if (info) yield { n, info };
+  }
+}
 /** Called by ctx.anchor(). */
 export function setAnchor(el: Element, fn: AnchorFn) { reg(el).anchor = fn; }
 /** Forget a drawing's marks (a redraw into the same element). */
@@ -37,8 +46,8 @@ const visible = (n: Element) => { try { const b = (n as SVGGraphicsElement).getB
 /** The mark for `at` in a drawing: [node, its label] or null. */
 export function findMark(viz: Element, at: string | number, data?: unknown): { node: Element; label: string; value: string } | null {
   const r = REG.get(viz); if (!r) return null;
-  const all = r.groups.flatMap((g) => g.nodes.map((n) => ({ n, g })));
-  const read = (x: { n: Element; g: Group }) => { try { return x.g.info((x.n as any).__data__); } catch { return null; } };
+  const all = Array.from(currentMarks(viz, r));
+  const read = (x: { n: Element; info: MarkInfo }) => { try { return x.info((x.n as any).__data__); } catch { return null; } };
   const key = norm(at);
   for (const x of all) { const i = read(x); if (i && norm(i.label) === key && visible(x.n)) return { node: x.n, label: i.label, value: i.value }; }
   for (const x of all) { const d = (x.n as any).__data__; if (d && typeof d === "object" && Object.values(d).some((v) => (typeof v === "string" || typeof v === "number") && norm(v) === key) && visible(x.n)) { const i = read(x); return { node: x.n, label: i?.label ?? String(at), value: i?.value ?? "" }; } }
@@ -54,7 +63,7 @@ export function markInk(viz: Element, at?: string | number, data?: unknown): str
   const r = REG.get(viz); if (!r) return null;
   let node: Element | null = at != null ? findMark(viz, at, data)?.node ?? null : null;
   if (!node) { let best = -Infinity;
-    for (const g of r.groups) for (const n of g.nodes) { if (!visible(n)) continue; let v = NaN; try { v = numOf(g.info((n as any).__data__).value); } catch { /* no value */ } if (v > best) { best = v; node = n; } } }
+    for (const { n, info } of currentMarks(viz, r)) { if (!visible(n)) continue; let v = NaN; try { v = numOf(info((n as any).__data__).value); } catch { /* no value */ } if (v > best) { best = v; node = n; } } }
   if (!node) return null;
   const shapes = [node, ...node.querySelectorAll("rect, circle, ellipse, path, polygon, line")];
   for (const el of shapes) { if (el.closest(".cr-n")) continue; const cs = getComputedStyle(el);
@@ -68,7 +77,7 @@ export function markInk(viz: Element, at?: string | number, data?: unknown): str
 /** How many distinct (non-grey) colours a drawing's marks use, up to 6. */
 export function markInks(viz: Element): number {
   const r = REG.get(viz); if (!r) return 0; const seen = new Set<string>(); let n = 0;
-  for (const g of r.groups) for (const node of g.nodes) { if (n++ > 300 || seen.size >= 6) return seen.size;
+  for (const { n: node } of currentMarks(viz, r)) { if (n++ > 300 || seen.size >= 6) return seen.size;
     for (const el of [node, ...node.querySelectorAll("rect, circle, ellipse, path, polygon, line")].slice(0, 4)) { if (el.closest(".cr-n")) continue; const cs = getComputedStyle(el);
       for (const c of [cs.fill, cs.stroke]) { const m = c?.match(/\d+(\.\d+)?/g)?.map(Number); if (!m || m.length < 3 || (m.length > 3 && m[3] === 0)) continue;
         if (Math.max(m[0], m[1], m[2]) - Math.min(m[0], m[1], m[2]) >= 24) seen.add(`${Math.round(m[0] / 12)},${Math.round(m[1] / 12)},${Math.round(m[2] / 12)}`); } } }
@@ -78,15 +87,18 @@ export function markInks(viz: Element): number {
 /** The mark under a page element (the Studio's "pick a point"): its label and value. */
 export function markFor(viz: Element, target: Element): { at: string; label: string; value: string } | null {
   const r = REG.get(viz); if (!r) return null;
-  for (let n: Element | null = target; n && n !== viz; n = n.parentElement)
-    for (const g of r.groups) if (g.nodes.includes(n)) { try { const i = g.info((n as any).__data__); return { at: i.label, label: i.label, value: i.value }; } catch { return null; } }
+  if (!viz.contains(target)) return null;
+  for (let n: Element | null = target; n && n !== viz; n = n.parentElement) {
+    const info = r.marks.get(n);
+    if (info) { try { const i = info((n as any).__data__); return { at: i.label, label: i.label, value: i.value }; } catch { return null; } }
+  }
   return null;
 }
 
 /** Every mark's label and value in a drawing (the Studio's list of points; duplicates once), up to `max`. */
 export function markLabels(viz: Element, max = 400): { label: string; value: string }[] {
   const r = REG.get(viz), seen = new Set<string>(), out: { label: string; value: string }[] = []; if (!r) return out;
-  for (const g of r.groups) for (const n of g.nodes) { if (out.length >= max) return out; try { const i = g.info((n as any).__data__); if (i?.label && !seen.has(i.label)) { seen.add(i.label); out.push({ label: i.label, value: i.value }); } } catch { /* skip */ } }
+  for (const { n, info } of currentMarks(viz, r)) { if (out.length >= max) return out; try { const i = info((n as any).__data__); if (i?.label && !seen.has(i.label)) { seen.add(i.label); out.push({ label: i.label, value: i.value }); } } catch { /* skip */ } }
   return out;
 }
 

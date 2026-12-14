@@ -67,7 +67,25 @@ export function ChartFrame({ meta, compact = false, eager = false, data: given, 
   }, [near, meta, nonce, given]);
   // autoplay (the home hero): plays and loops on its own, unless the reader prefers less motion
   useEffect(() => { if (autoplay && play && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const t = setTimeout(() => setPlaying(true), 1200); return () => clearTimeout(t); } }, [autoplay, play]);
-  useEffect(() => { if (!playing || !play) return; const t = setInterval(() => setStep((s) => { const n = s + 1; if (n >= play.steps) { if (autoplay) { play.onStep(0); return 0; } setPlaying(false); return s; } play.onStep(n); return n; }), 700 / speed); return () => clearInterval(t); }, [playing, play, speed]);
+  // Stop the clock while hidden. Drawing outside a React state updater also avoids duplicate frames in Strict Mode.
+  useEffect(() => {
+    if (!playing || !play) return;
+    let timer: number | undefined;
+    const tick = () => {
+      if (document.hidden) return;
+      if (step + 1 >= play.steps && !autoplay) { setPlaying(false); return; }
+      const next = step + 1 >= play.steps ? 0 : step + 1;
+      play.onStep(next);
+      setStep(next);
+    };
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (!document.hidden) timer = window.setTimeout(tick, 700 / speed);
+    };
+    schedule();
+    document.addEventListener("visibilitychange", schedule);
+    return () => { window.clearTimeout(timer); document.removeEventListener("visibilitychange", schedule); };
+  }, [playing, play, speed, step, autoplay]);
 
   const say = () => sound.speak(detail ? `${detail.label}: ${detail.value}. ${detail.note ?? ""}` : `${meta.title}. ${meta.howToRead}`);
   const open = (e: React.MouseEvent) => { if (!compact || e.defaultPrevented || (e.target as Element).closest(OWN_CLICK) || getSelection()?.toString()) return;

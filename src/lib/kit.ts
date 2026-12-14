@@ -11,8 +11,9 @@ export { springEase, springOf } from "./feel"; // src/lib/feel.ts
 export function bind<E extends d3.BaseType, D>(ctx: Ctx, sel: d3.Selection<E, D, any, any>, info: (d: D) => { label: string; value: string; note?: string }, i: (d: D) => number = () => 0) {
   const show = (e: Event, d: D) => { const x = info(d); ctx.tip.say(x.label, x.value, x.note, e); ctx.detail(x); ctx.sound.pop(i(d)); };
   sel.style("cursor", "pointer").on("pointerenter", show).on("pointermove", (e: Event) => ctx.tip.move(e)).on("pointerleave", () => ctx.tip.hide()).on("click", show);
-  react(sel.nodes().filter(Boolean) as unknown as Element[]);
-  recordMarks(ctx.el, sel.nodes().filter(Boolean) as unknown as Element[], info as (d: unknown) => { label: string; value: string }); // add-on callouts find points by these
+  const nodes = sel.nodes().filter(Boolean) as unknown as Element[];
+  react(nodes);
+  recordMarks(ctx.el, nodes, info as (d: unknown) => { label: string; value: string }); // add-on callouts find points by these
   return sel;
 }
 
