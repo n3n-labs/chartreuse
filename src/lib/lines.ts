@@ -190,7 +190,7 @@ export function refreshPatterns() {
   for (const r of roots) { if (!r.isConnected) { roots.delete(r); continue; } r.querySelectorAll("svg").forEach(all); }
 }
 
-/** Start watching a chart's element (once per element); returns nothing, the watcher lives as long as the element. */
+/** Release the root on teardown, even when the reader never switches themes. */
 export function watchLines(el: HTMLElement) {
   const host = el as HTMLElement & { __crLines?: MutationObserver };
   if (host.__crLines || typeof MutationObserver === "undefined") return;
@@ -203,4 +203,10 @@ export function watchLines(el: HTMLElement) {
   });
   mo.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ["stroke", "fill", "style", "r", "rx", "ry", "width", "height", "stroke-dasharray", "filter"] });
   host.__crLines = mo;
+  return () => {
+    mo.disconnect();
+    if (host.__crLines !== mo) return;
+    delete host.__crLines;
+    roots.delete(el);
+  };
 }
