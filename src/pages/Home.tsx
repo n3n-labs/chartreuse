@@ -16,6 +16,7 @@ const TYPED = ["I have weekly counts for a year", "show before and after for eac
 const EXAMPLES = TYPED.slice(0, 6);
 // "A few to try": three that cover time, flow and maps, plus one from another kind of data each visit.
 const FEATURED = ["sankey", "world-choropleth"];
+const PHONE_COUNT = CHARTS.filter(m => m.mobile === "works" || m.mobile === "adapts").length;
 const DEMOS = ["bar-race", "ranked-table", "sankey", "archipelago"].map(id => {
   const meta = CHARTS.find(m => m.id === id)!;
   return id === "ranked-table" ? { ...meta, name: "Leaderboard", hints: { ...meta.hints, view: "leaderboard" },
@@ -314,24 +315,70 @@ function Faq() {
 }
 
 // ---------------------------------------------------------------- the page
+const FILM_CHARTS = [
+  [0, "waffle", "Waffle"],
+  [15.5, "stacked-100", "100% stacked bar"],
+  [18 + 2 / 3, "world-choropleth", "World map"],
+  [29 + 1 / 3, "guess-reveal", "Guess, then reveal"],
+  [40, "bubble-pit", "Bubble Pit"],
+  [49 + 1 / 3, "glyph-creatures", "Glyph Creatures"],
+  [62, "waffle", "Waffle"],
+] as const;
+
 function VideoExplainers() {
+  const player = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [chapter, setChapter] = useState(0);
+  const [, id, name] = FILM_CHARTS[chapter];
+  const withSound = async () => {
+    const video = player.current;
+    if (!video) return;
+    setFailed(false);
+    video.muted = false;
+    try {
+      await video.play();
+    } catch (error) {
+      if (player.current === video && (error as Error).name !== "AbortError") setFailed(true);
+    }
+  };
   return <section className="wrap hm-sec hm-film" id="film" aria-labelledby="film-title">
     <div>
-      <h2 className="sec" id="film-title">Make video explainers</h2>
-      <p className="hm-lede">Ask ChatGPT to write a short script from your data. Bring the numbers into Studio, pick a chart and time the motion to your voiceover.</p>
-      <p className="hm-lede">Studio gives you a command to run locally. Export a free MP4 with sound or a silent looping GIF.</p>
+      <h2 className="sec" id="film-title">Turn a spreadsheet into an animated story</h2>
+      <p className="hm-lede">Ask ChatGPT for a script. Paste your data into Studio, pick a chart and match the animation to your voiceover.</p>
+      <p className="hm-lede">Run the command from Studio to export a free MP4 with sound or a looping GIF.</p>
       <div className="hm-hero-btns">
-        <Link className="cr-chip hm-primary" to="/studio/sankey?tab=export&format=mp4" onClick={() => track("video.studio_opened", { format: "mp4" })}>Make an MP4</Link>
-        <Link className="cr-chip" to="/studio/sankey?tab=export&format=gif" onClick={() => track("video.studio_opened", { format: "gif" })}>Make a GIF</Link>
+        <Link className="cr-chip hm-primary" to="/studio/waffle?tab=export&format=mp4" onClick={() => track("video.studio_opened", { format: "mp4" })}>Make an MP4</Link>
+        <Link className="cr-chip" to="/studio/waffle?tab=export&format=gif" onClick={() => track("video.studio_opened", { format: "gif" })}>Make a GIF</Link>
       </div>
-      <p className="hm-samples">Download the example chart · <a href="/examples/electricity.mp4" download onClick={() => track("video.download_clicked", { format: "mp4" })}>MP4</a> · <a href="/examples/electricity.gif" download onClick={() => track("video.download_clicked", { format: "gif" })}>GIF</a></p>
+      <p className="hm-samples">Download the Waffle chart · <a href="/examples/waffle.mp4" download onClick={() => track("video.download_clicked", { format: "mp4" })}>MP4</a> · <a href="/examples/waffle.gif" download onClick={() => track("video.download_clicked", { format: "gif" })}>GIF</a></p>
     </div>
     <figure>
-      <video aria-label="Chartreuse Studio launch film" controls playsInline preload="none" poster="/examples/studio.jpg"
-        src="/examples/chartreuse-studio.mp4" onPlay={() => track("video.played", { video: "studio" })} onEnded={() => track("video.completed", { video: "studio" })}>
+      <video ref={player} aria-label="Chartreuse Studio launch film"
+        onTimeUpdate={e => {
+          const at = e.currentTarget.currentTime;
+          const next = FILM_CHARTS.reduce<number>((found, [start], index) => at >= start ? index : found, 0);
+          if (chapter !== next) setChapter(next);
+        }}
+        onPlaying={e => { setFailed(false); setPlaying(!e.currentTarget.muted); }}
+        onPause={() => setPlaying(false)}
+        onVolumeChange={e => setPlaying(!e.currentTarget.paused && !e.currentTarget.muted)}
+        controls playsInline preload="none" poster="/examples/studio.jpg"
+        onPlay={() => track("video.played", { video: "studio" })} onEnded={() => track("video.completed", { video: "studio" })}>
+        <source src="/examples/chartreuse-mobile.mp4" media="(max-width: 640px)" type="video/mp4" />
+        <source src="/examples/chartreuse-studio.mp4" type="video/mp4" />
         <track kind="captions" src="/examples/studio.vtt" label="English" srcLang="en" />
       </video>
-      <figcaption>Chartreuse Studio · 40-second launch film · Electricity data from <a href="https://github.com/owid/energy-data">Our World in Data</a></figcaption>
+      <div className="hm-film-controls">
+        <button type="button" className="cr-chip" onClick={() => playing ? player.current?.pause() : void withSound()}>
+          {playing ? "Pause film" : "Play with sound"}
+        </button>
+        <Link className="cr-chip" to={`/charts/${id}`} onClick={() => track("video.chart_opened", { chart_id: id })}>Try {name} →</Link>
+        <a href="/examples/chartreuse-audio.mp3">Audio only</a>
+        <a href="/examples/chartreuse-sound.mov">QuickTime MOV</a>
+      </div>
+      {failed && <p role="alert">Playback failed. <a href="/examples/chartreuse-mobile.mp4">Open the mobile MP4</a>.</p>}
+      <figcaption>Chartreuse Studio · 1 min 30 sec · AI voices by ElevenLabs. Skyline based on <a href="https://data.sfgov.org/d/ynuv-fyni">DataSF building footprints</a>. Electricity data from <a href="https://github.com/owid/energy-data">Our World in Data</a>.</figcaption>
     </figure>
   </section>;
 }
@@ -366,7 +413,7 @@ function Showcase() {
         <Copy key={demo.id} text={prompt} label="Copy agent prompt" event={["agent_prompt.copied", { chart_id: demo.id, where: "hero" }]} />
       </div>
       <InstallTabs where="hero" id={demo.id} />
-      <a className="hm-watch" href="#film">▶ Watch the Studio film · 40s</a>
+      <a className="hm-watch" href="#film">▶ Watch the Studio film · 1m 30s</a>
     </div>
     <div className="hm-hero-chart">
       <div className="hm-tabs" role="group" aria-label="Live examples">
@@ -407,6 +454,7 @@ export function Home() {
       <section className="wrap hm-sec hm-find" aria-labelledby="hm-find-h">
         <h2 className="sec" id="hm-find-h">{CHART_COUNT} open-source charts</h2>
         <p className="hm-lede">Describe your data to find a chart, or let your AI agent pick one for you.</p>
+        <Link className="cr-chip" to="/charts?mobile=1" onClick={() => track("home.mobile_charts_opened")}>Browse {PHONE_COUNT} charts for phones →</Link>
         <div className="search" style={{ "--cw": q ? (found.guessed ? "closest ideas" : `${hits.length} ideas`).length : 0 } as React.CSSProperties}>
           <svg className="glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); }} placeholder={ph || "Describe your data"} aria-label="Describe what you want to show, or the data you have" />

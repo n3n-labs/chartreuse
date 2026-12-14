@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, dur, num, fillRow, hint , edge } from "../../../lib/kit";
+import { bind, clip, dur, num, fillRow, hint , edge } from "../../../lib/kit";
 
 // one creature per row: `body` names it; its measures play roles (hints.roles, else the first numbers in order); `group` colours it
 type Row = { body: string; group?: string; [k: string]: unknown };
@@ -58,7 +58,7 @@ const render: ChartRender = (ctx) => {
       s.append("ellipse").attr("cx", k * r * 0.42 + k * 5).attr("cy", r * 0.8 + leg + 1).attr("rx", 5.5).attr("ry", 2.6).style("fill", col); });
     // rings: back half
     if (hasHalo(d)) s.append("path").attr("d", `M${-r * 1.55},0 A${r * 1.55},${r * 0.42} 0 0 1 ${r * 1.55},0`).attr("transform", "rotate(-14)").style("fill", "none").style("stroke", col).attr("stroke-width", 2.2).style("opacity", 0.55);
-    // fur: one hair per moon
+    // Use the same scale as the hair legend.
     const n = hairs(d), hl = n > 150 ? 7 : n > 50 ? 8 : 9;
     s.append("g").attr("class", "fur").selectAll("line").data(d3.range(n)).join("line")
       .attr("x1", (i) => Math.sin((i / n) * 2 * Math.PI + 0.3) * r).attr("y1", (i) => -Math.cos((i / n) * 2 * Math.PI + 0.3) * r)
@@ -74,7 +74,7 @@ const render: ChartRender = (ctx) => {
       s.append("circle").attr("class", "pupil").attr("cx", k * ex + e * 0.25).attr("cy", -r * 0.15).attr("r", e * 0.5).style("fill", "var(--fg)").style("transform-box", "fill-box").style("transform-origin", "center"); });
     s.append("path").attr("d", `M${-r * 0.22},${r * 0.24} q${r * 0.22},${r * 0.2} ${r * 0.44},0`).style("fill", "none").style("stroke", edge).attr("stroke-width", 1.6).attr("stroke-linecap", "round");
   });
-  cell.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", 74).style("font-weight", 700).style("font-size", "12.5px").text((d) => d.body);
+  cell.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("y", 74).style("font-weight", 700).style("font-size", "12.5px").text((d) => clip(String(d.body), narrow ? 14 : 24));
   cell.append("text").attr("class", "v").attr("text-anchor", "middle").attr("y", 89).style("font-size", "10px").style("fill", "var(--muted)")
     .text((d) => { const long = `${one(fd, val(d, kB))} · ${one(fm, val(d, kM))} · ${one(fh, Math.abs(val(d, kH)))}`;
       return narrow ? one(fd, val(d, kB)) : long.length <= 32 ? long : `${fd.short(val(d, kB))} · ${fm.short(val(d, kM))} · ${fh.short(Math.abs(val(d, kH)))}`; });
