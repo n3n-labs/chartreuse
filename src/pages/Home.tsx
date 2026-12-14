@@ -374,9 +374,10 @@ function VideoExplainers() {
         </button>
         <Link className="cr-chip" to={`/charts/${id}`} onClick={() => track("video.chart_opened", { chart_id: id })}>Try {name} →</Link>
         <a href="/examples/chartreuse-audio.mp3">Audio only</a>
+        <a href="/examples/chartreuse-sound.mov">QuickTime MOV</a>
       </div>
       {failed && <p role="alert">Playback failed. <a href="/examples/chartreuse-mobile.mp4">Open the mobile MP4</a>.</p>}
-      <figcaption>Chartreuse Studio · 1 min 28 sec · AI voices by ElevenLabs. Skyline based on <a href="https://data.sfgov.org/d/ynuv-fyni">DataSF building footprints</a>. Electricity data from <a href="https://github.com/owid/energy-data">Our World in Data</a>.</figcaption>
+      <figcaption>Chartreuse Studio · 1 min 38 sec · AI voices by ElevenLabs. Skyline based on <a href="https://data.sfgov.org/d/ynuv-fyni">DataSF building footprints</a>. Electricity data from <a href="https://github.com/owid/energy-data">Our World in Data</a>.</figcaption>
     </figure>
   </section>;
 }
@@ -411,7 +412,7 @@ function Showcase() {
         <Copy key={demo.id} text={prompt} label="Copy agent prompt" event={["agent_prompt.copied", { chart_id: demo.id, where: "hero" }]} />
       </div>
       <InstallTabs where="hero" id={demo.id} />
-      <a className="hm-watch" href="#film">▶ Watch the Studio film · 1m 28s</a>
+      <a className="hm-watch" href="#film">▶ Watch the Studio film · 1m 38s</a>
     </div>
     <div className="hm-hero-chart">
       <div className="hm-tabs" role="group" aria-label="Live examples">
