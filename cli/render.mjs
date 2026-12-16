@@ -13,6 +13,7 @@ import { hasSynth, synthEntry, startLog, addSoundTrack, LEVELS } from "./soundtr
 import { FASTER, GIF_MAX, effectiveSpeed, estimate, sizeWarning, videoSeconds } from "./estimate.mjs";
 import { checkData, dataError, shapeFor } from "./validate.mjs";
 import { adaptKeys, parseFieldFlags } from "./fields.mjs";
+import { starNote } from "./star.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url)), PKG_ROOT = resolve(HERE, "..");
 const SIZES = { "1080x1920": [1080, 1920], "1080x1350": [1080, 1350], "1920x1080": [1920, 1080], "1080x1080": [1080, 1080] };
@@ -71,12 +72,12 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
   --unit field=text          your data's unit for a number field, as readers see it ("orders", "people", "USD", "%"); repeat per field
   --format field=kind        (with "=") how that field's numbers print: count, decimal, percent, currency or compact; repeat per field
                              (scales, ticks and labels follow your data; units default to the example's, see meta.json fields)
-  --format mp4|gif|png       default mp4 (H.264, 30 fps, with sound: AAC 48 kHz, ambient: about -30 LUFS, under a voice-over)
+  --format mp4|gif|png       default mp4 (H.264, 30 fps, with sound: AAC 48 kHz, normal: about -18 LUFS, loud enough to hear on a phone)
                              gif: silent, loops forever, 15 fps, 1080 wide (keeps the aspect ratio); over 5 MB it is
                              re-encoded once at 800 wide, then once at 12 fps, then sped up just enough to fit (it says by how much);
                              Play steps, --speed and the look still apply. Long charts get a size warning before rendering.
   --silent                   MP4 without a sound track
-  --sound-level ambient|soft|normal   how loud the sound track is: about -30, -24 or -18 LUFS (default ambient, peaks at most -12 dBFS)
+  --sound-level ambient|soft|normal   how loud the sound track is: about -30, -24 or -18 LUFS (default normal; ambient sits under a voice-over)
   --sound-volume 0-1         a volume on top of the level (default 1; 0.5 is 6 dB quieter, 0 silent)
   --speed N                  0.25-3: chart time against video time (2 = twice as fast, half as long; sounds follow); default: automatic,
                              from the chart's Play steps, so a video lands around 8-15 s (a short chart stays at 1×), or the look's
@@ -619,7 +620,7 @@ export async function render(argv) {
   const faster = o.faster != null ? +o.faster : (look?.motion.faster ?? 1);
   if (!FASTER.includes(faster)) die(`--faster is one of ${FASTER.join(", ")}`);
   let speed = effectiveSpeed({ steps: 0, speed: baseSpeed ?? 1, faster }); // set again from the steps below
-  const soundLevel = String(o["sound-level"] ?? "ambient"), soundVolume = o["sound-volume"] != null ? +o["sound-volume"] : 1;
+  const soundLevel = String(o["sound-level"] ?? "normal"), soundVolume = o["sound-volume"] != null ? +o["sound-volume"] : 1;
   if (!(soundLevel in LEVELS)) die("--sound-level is ambient, soft or normal");
   if (!(soundVolume >= 0 && soundVolume <= 1)) die("--sound-volume is a number from 0 to 1");
   if (soundVolume === 0) o.silent = true;
@@ -761,4 +762,5 @@ export async function render(argv) {
     if (o.keep) console.log(`  page kept: ${html}`); else rmSync(dir, { recursive: true, force: true });
   }
   if (failed) die(failed); // exit 1: scripts and agents check the exit code
+  const star = starNote(); if (star) console.error(`\n${star}  (shown once; CHARTREUSE_NO_STAR=1 turns it off)`);
 }

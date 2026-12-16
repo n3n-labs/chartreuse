@@ -8,7 +8,7 @@ import { isMuted, onMute, setMuted } from "../lib/soundgate";
 import { ChartFrame } from "../components/ChartFrame";
 import { trackSearch, track } from "../lib/track";
 import { today, type Today } from "../lib/today";
-import { PRELAUNCH, GH_LIVE, REPO, ISSUE_BUG, ISSUE_CHART, TODAY_INSTALL, AGENT_PROMPT, install } from "../lib/launch";
+import { PRELAUNCH, GH_LIVE, REPO, starUrl, ISSUE_BUG, ISSUE_CHART, TODAY_INSTALL, AGENT_PROMPT, install } from "../lib/launch";
 import { GitHubMark } from "../components/GitHub";
 import { POPULAR } from "../lib/popular";
 
@@ -245,7 +245,7 @@ export function Install({ id, note = true, agent = false }: { id: string; note?:
   </div>);
 }
 const GH = <GitHubMark />;
-export const StarLink = ({ label = "Star on GitHub" }: { label?: string }) => !GH_LIVE ? null : <a className="cr-chip hm-gh" href={REPO} rel="noopener" onClick={() => track("github.star_clicked", { where: "home" })}>{GH}{label}</a>;
+export const StarLink = ({ label = "Star on GitHub" }: { label?: string }) => !GH_LIVE ? null : <a className="cr-chip hm-gh" href={starUrl("home")} rel="noopener" onClick={() => track("github.star_clicked", { where: "home", placement: "home" })}>{GH}{label}</a>;
 function HowTo({ onTry }: { onTry: () => void }) {
   return (
     <section className="wrap hm-how hm-sec sm-hide" aria-labelledby="hm-how-h">

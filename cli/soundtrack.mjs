@@ -3,7 +3,7 @@
 // page synthesises those events offline with the very voices the site plays (chartreuse/lib/soundsynth.ts, an
 // OfflineAudioContext at 48 kHz). Then ffmpeg cleans and levels it: steady tones found in the quiet parts are notched out
 // and a light broadband noise reduction runs (the video pipeline's hum fix, ported here), one fixed gain levels it to the
-// --sound-level target (ambient, the default: about -30 LUFS, peaks at most -12 dBFS, so it sits under a voice-over), and
+// --sound-level target (render defaults to normal, about -18 LUFS; ambient, about -30 LUFS with peaks at most -12 dBFS, sits under a voice-over), and
 // a soft limiter keeps any hit within about 6 dB of the typical hit. Muxed into the MP4 as AAC. `speak` is left out of videos.
 import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

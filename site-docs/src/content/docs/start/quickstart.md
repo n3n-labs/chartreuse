@@ -87,3 +87,5 @@ Replace `title` and `howToRead` (the line under the title): they describe the ex
 - [Pick a chart](/docs/start/pick-a-chart/) for your data.
 - [Record it as a video](/docs/guides/video/).
 - [Theme it](/docs/guides/themes/) in your brand colours.
+
+Made a chart you like? A star helps: [github.com/n3n-labs/chartreuse](https://github.com/n3n-labs/chartreuse?utm_source=docs)

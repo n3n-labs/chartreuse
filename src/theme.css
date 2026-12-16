@@ -299,6 +299,7 @@ footer.cr-foot { border-top: 1px solid var(--line); background: color-mix(in okl
 .cr-foot-brand p { margin: 10px 0 0; color: var(--muted); max-width: 34ch; }
 .cr-foot h3 { font: 600 12px var(--ui-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; }
 .cr-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; } .cr-foot ul a { color: var(--fg-2); text-decoration: none; } .cr-foot ul a:hover { color: var(--brand-text); text-decoration: underline; }
+.cr-foot-base a { color: inherit; white-space: nowrap; }
 .cr-foot-base { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; border-top: 1px solid var(--line); padding-block: 16px 32px; color: var(--muted); font-size: 13px; }
 @media (max-width: 860px) { .cr-foot-in { grid-template-columns: 1fr 1fr; } .cr-foot-brand { grid-column: 1 / -1; } }
 .hm-today-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; align-items: start; margin-top: 16px; }

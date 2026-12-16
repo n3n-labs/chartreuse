@@ -66,7 +66,7 @@ export function errorClass(e) {
 }
 
 // ---------- machine id and the first-run notice
-const configDir = (env = process.env) => env.CHARTREUSE_CONFIG_DIR || join(homedir(), ".config", "chartreuse");
+export const configDir = (env = process.env) => env.CHARTREUSE_CONFIG_DIR || join(homedir(), ".config", "chartreuse");
 export const NOTICE = `Chartreuse collects anonymous usage data (command, chart id, format, success, duration, CLI version, OS) to see which charts people use. No data, file paths or names are sent.
 Turn it off: CHARTREUSE_TELEMETRY=0 (DO_NOT_TRACK=1 and CI also turn it off). Details: README "Telemetry" and the site's /privacy page.`;
 
