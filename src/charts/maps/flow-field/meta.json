@@ -23,6 +23,7 @@
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "rim of the Pacific", "in": "title"}],
   "tags": ["flow field", "generative art", "data art", "earthquakes", "geology", "map", "Ring of Fire"],
+  "labels": ["data-art", "asmr"],
   "mobile": "desktop", "mobileNote": "1 label is cut off at the drawing's edge", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "USGS Earthquake Catalog (FDSN event web service), M6+ for 2025", "publisher": "U.S. Geological Survey", "url": "https://earthquake.usgs.gov/fdsnws/event/1/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
   "note": "The current is invented: noise plus a swirl around each quake. Only the dots and the size of each swirl carry data. Land outlines from Natural Earth via world-atlas."

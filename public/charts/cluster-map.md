@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add cluster-map`, or registry item `/r/cluster-map.json`
 - Example: **Building web and mobile apps was the biggest cluster: one in four requests** (Sample data: 456 requests to an AI coding agent, embedded and grouped by topic)
 - How to read it: Each dot is one request, placed so that similar requests sit close together, threaded to its nearest neighbours; each tag names a topic cluster and its share, and every cluster links to the hub of all requests.
+- Labels: Mobile, Motion
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 1:1
 
 ## Use it when

@@ -21,6 +21,7 @@
   "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "Qatar", "text": "{label}: {value} a person"}, {"type": "underline", "words": "800 times", "in": "title"}],
   "tags": ["distribution", "swarm", "dots", "climate", "emissions", "carbon", "countries"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Per capita CO₂ emissions", "publisher": "Our World in Data (Global Carbon Budget)", "url": "https://ourworldindata.org/grapher/co-emissions-per-capita", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Territorial emissions from fossil fuels and cement; land use and imported goods are not counted. Continents follow Our World in Data's grouping."

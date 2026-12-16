@@ -38,6 +38,7 @@ LIB.push("feel.ts"); // subtle springs and hover (src/lib/feel.ts)
 LIB.push("addons.ts"); // callout and title underline add-ons (src/lib/addons.ts)
 LIB.push("textfit.ts"); // phones: SVG text stays readable (docs/mobile.md)
 LIB.push("example.ts"); // the example's words stay with the example's data (src/lib/example.ts)
+LIB.push("keys.ts"); // keyboard reading of every bound mark (src/lib/keys.ts)
 LIB.push("soundgate.ts"); // each chart's sound rules and mute (src/lib/soundgate.ts)
 const core = { $schema: SCHEMA, name: "core", type: "registry:lib", title: "Chartreuse core",
   description: "The runtime every Chartreuse chart needs: the draw context, helpers, synthesised sound, mount() and the chart styles.",

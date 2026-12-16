@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add trend-scatter`, or registry item `/r/trend-scatter.json`
 - Example: **Meat eating rises with income, but South Asia eats far below the line and Mongolia far above** (Meat supplied for eating per person (kg a year) and GDP per person (international $, PPP), 2022, 180 countries)
 - How to read it: Each dot is a country; the line is the least-squares fit of meat on log income, and r says how tightly the dots follow it.
+- Labels: Mobile, Hand-drawn pointers, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add strip-plot`, or registry item `/r/strip-plot.json`
 - Example: **South America's typical country makes two-thirds of its electricity from renewables** (Share of electricity from hydro, wind, solar, bioenergy and other renewables, by country, 2024)
 - How to read it: Each dot is a country; dots are spread up and down only so they don't hide each other, and the dark bar is the continent's median.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when

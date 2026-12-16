@@ -22,6 +22,7 @@
   "sound": "A pop on hover, higher for longer sentences. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "118-word", "in": "title"}],
   "tags": ["text", "sentences", "rhythm", "style", "Dickens", "literature", "reading", "pacing"],
+  "labels": ["classic"],
   "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "A Tale of Two Cities by Charles Dickens (eBook #98)", "publisher": "Project Gutenberg", "url": "https://www.gutenberg.org/ebooks/98", "license": "Public domain", "retrieved": "2026-12-01" },
   "note": "Sentences are split at full stops, question and exclamation marks (titles like Mr. excepted), so a dash-broken line of dialogue can run into the next. Hyphenated words count as one, which is why the opening comes to 118 rather than the often-quoted 119."

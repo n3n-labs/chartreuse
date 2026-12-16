@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add scale-journey`, or registry item `/r/scale-journey.json`
 - Example: **The world's 8.1 billion people would fill about 844,000 Tuvalus** (Population of eight places, from Tuvalu to the whole world, 2024)
 - How to read it: The top line places every stop on a log scale; below, a plain linear scale zooms to the stop you choose, so everything smaller shrinks to a sliver.
+- Labels: Mobile, Interactive, Motion, Story
 - Interactive: slider, zoom
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 

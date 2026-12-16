@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add highlight-bar`, or registry item `/r/highlight-bar.json`
 - Example: **India eats less meat per person than any other G20 country** (Meat available for consumption, kilograms per person per year, G20 countries, 2024)
 - How to read it: Each bar is a country; only India is in colour, and the note says what its 8 kilograms a year means.
+- Labels: Mobile, Hand-drawn pointers, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when

@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add weather-map`, or registry item `/r/weather-map.json`
 - Example: **A high of happiness sits over Finland, and the deepest low over Afghanistan** (Life satisfaction, average answer on a 0–10 ladder, 2025)
 - How to read it: Lines join places of equal life satisfaction, half a point apart; H marks a country happier than all its neighbours, L one less happy.
+- Labels: Mobile, Fun
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

@@ -53,7 +53,14 @@ const render: ChartRender = (ctx) => {
   // the year the last leader passed the first one
   const lead = (j: number) => countries.reduce((m, c) => (c.mt[j] > m.mt[j] ? c : m)), ci = lead(years.length - 1), us = lead(0);
   const pass = ci === us ? undefined : years.find((_y, j) => ci.mt[j] > us.mt[j]);
-  ctx.play(years.length, (j) => { const prev = cur; cur = j; frame(j, Math.abs(j - prev) === 1 ? dur(ctx, 650) : 0); if (years[j] === pass) ctx.sound.chime();
+  // each year's slide lasts as long as the gap since the last step (the Play clock: 700 ms at 1×, 350 at 2×, a render's own),
+  // so the bars never stop and wait between years. A fixed 650 ms left them standing still before each step (longer on a
+  // busy page): the race looked stuck in places (Neha, 15 Dec).
+  let lastStep = 0;
+  const stepMs = () => { const now = performance.now(), gap = now - lastStep; lastStep = now; return gap > 150 && gap < 2000 ? gap * 1.25 : 650; };
+  ctx.play(years.length, (j) => { const prev = cur, ms = stepMs(); cur = j; frame(j, Math.abs(j - prev) === 1 ? dur(ctx, ms) : 0);
+    // the ting in the year the new leader passes the old one: a reveal (a step's own moment plays; a "done" no longer does)
+    if (years[j] === pass) ctx.sound.reveal();
     ctx.detail({ label: `${years[j]}`, value: `${countries.map((c) => ({ n: c.name, v: c.mt[j] })).sort((a, b) => b.v - a.v)[0].n} ${leads}`, note: pass == null ? undefined : years[j] >= pass ? `${ci.name} passed ${us.name} in ${pass}` : `${ci.name}: ${f(ci.mt[j])}, ${us.name}: ${f(us.mt[j])}` }); }, years.map(String));
   ctx.onEnter(() => { bars.selectAll<SVGRectElement, any>("rect").attr("width", 0).transition().duration(dur(ctx, 900)).delay((_r, i) => i * 60).ease(d3.easeCubicOut).attr("width", (r) => Math.max(0, x(r.v) - L)); });
 };

@@ -60,6 +60,10 @@
     "gender",
     "playful"
   ],
+  "labels": [
+    "fun",
+    "asmr"
+  ],
   "hints": {
     "surface": 50,
     "surfaceLabel": "Parity"

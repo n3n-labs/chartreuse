@@ -21,6 +21,7 @@
   "sound": "Pops on hover, higher above the trend and lower below it. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "Mongolia", "text": "{label}: {value} a person", "style": "arrow"}, {"type": "underline", "words": "Mongolia far above", "in": "title"}],
   "tags": ["trend line", "regression", "correlation", "r value", "residuals", "food", "meat", "income"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Meat supply per person; GDP per capita, PPP", "publisher": "Our World in Data (FAO Food Balances; World Bank)", "url": "https://ourworldindata.org/grapher/meat-supply-per-person", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Supply is meat available for eating, not what is actually eaten; it includes waste at home. The fit uses log10 of GDP; r is Pearson's."

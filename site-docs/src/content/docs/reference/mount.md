@@ -49,4 +49,4 @@ Import `chartreuse/chartreuse.css` once. Load a [theme](/docs/guides/themes/) af
 
 - Motion plays once when the chart scrolls into view. With reduced motion turned on, charts show their final state.
 - Sound stays off until the viewer turns it on from the chart's card.
-- Every mark can be read by hover or tap, which sets the tooltip and the detail strip. A data table of the chart's rows is available from its controls.
+- Every mark can be read by hover or tap, which sets the tooltip and the detail strip. On charts that bind their marks with `bind()` (209 of 215), the keyboard reads them too: Tab reaches one mark per chart, arrow keys and Home/End move between marks, Escape hides the tooltip. A data table of the chart's rows is available from its controls.

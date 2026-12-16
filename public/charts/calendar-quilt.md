@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add calendar-quilt`, or registry item `/r/calendar-quilt.json`
 - Example: **The Hualien earthquake made 3 April 2024 the year's busiest day for strong quakes** (Earthquakes of magnitude 4.5 or more worldwide, per day (UTC), 2024)
 - How to read it: Each square is one day; the darker it is, the more strong earthquakes struck worldwide.
+- Labels: Mobile, ASMR
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when

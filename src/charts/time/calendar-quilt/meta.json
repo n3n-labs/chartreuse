@@ -22,6 +22,7 @@
   "soundPicks": {"appear": "paper-roll"},
   "annotations": [{"type": "underline", "words": "3 April 2024", "in": "title"}],
   "tags": ["calendar", "heatmap", "daily", "quilt", "earthquakes", "science"],
+  "labels": ["asmr"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Earthquake Catalog (ComCat), events M4.5+ in 2024", "publisher": "US Geological Survey Earthquake Hazards Program", "url": "https://earthquake.usgs.gov/fdsnws/event/1/", "license": "Public domain (US government data)", "retrieved": "2026-12-01" },
   "note": "Counts include aftershocks, which is why one big quake can fill a day."

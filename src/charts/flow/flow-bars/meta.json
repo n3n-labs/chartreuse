@@ -22,6 +22,7 @@
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "from the 2080s", "in": "title"}],
   "tags": ["in and out", "inflow", "outflow", "population", "births", "deaths", "demography", "projection"],
+  "labels": ["classic"],
   "mobile": "desktop", "mobileNote": "2 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Births and deaths, projected to 2100", "publisher": "Our World in Data, from UN World Population Prospects", "url": "https://ourworldindata.org/grapher/births-and-deaths-projected-to-2100", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Decade totals are sums of the yearly figures. The 2020s mix estimates (to 2023) and projections; later decades are the UN medium projection, which is uncertain."

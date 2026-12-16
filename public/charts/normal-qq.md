@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add normal-qq`, or registry item `/r/normal-qq.json`
 - Example: **One deep earthquake bends the depth distribution** (Depths of the 10 earthquakes of magnitude 7 or higher in 2024, km)
 - How to read it: Dots close to the quartile reference line suggest a normal distribution; bends and distant dots show departures.
+- Labels: Mobile, Hand-drawn pointers, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 1:1, 4:5, 9:16 (best 4:5)
 
 ## Use it when

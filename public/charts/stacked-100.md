@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add stacked-100`, or registry item `/r/stacked-100.json`
 - Example: **Less than a tenth of the world's plastic waste is recycled** (Global plastic waste by what happened to it, 2019, share of tonnes)
 - How to read it: The bar is all plastic waste thrown away in 2019; each part is one fate, its width its share.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

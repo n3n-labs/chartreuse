@@ -21,6 +21,7 @@
   "sound": "A pop pitched by birth group on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "A third", "in": "title"}],
   "tags": ["migration", "flows", "network", "circle", "Nobel prize", "science", "brain drain"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Nobel Prize laureates (API v2.1)", "publisher": "Nobel Prize Outreach", "url": "https://api.nobelprize.org/2.1/laureates", "license": "CC0 1.0", "retrieved": "2026-12-01" },
   "note": "Countries use today's borders. Laureates with no affiliation (most Peace and Literature prizes) are left out; each laureate counts once, at their first affiliated prize."

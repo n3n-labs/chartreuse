@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add event-timeline`, or registry item `/r/event-timeline.json`
 - Example: **Only 17 earthquakes since 1900 reached magnitude 8.5, and Chile's in 1960 is still the strongest** (Earthquakes of magnitude 8.5 or more worldwide, 1900 to 2026)
 - How to read it: Each dot is one earthquake on a line running down through time; bigger dots are stronger quakes.
+- Labels: Gravity, Hand-drawn pointers
 - Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: none passed; closest 9:16
 
 ## Use it when

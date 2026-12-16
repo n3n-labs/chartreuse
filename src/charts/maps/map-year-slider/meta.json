@@ -57,6 +57,7 @@
     "food",
     "change over time"
   ],
+  "labels": ["motion"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": {
     "title": "Share of adults who are obese",

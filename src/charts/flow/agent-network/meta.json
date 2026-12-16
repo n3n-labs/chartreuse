@@ -25,6 +25,7 @@
   "sound": "A soft tap as each message lands and a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "45 of the 53 messages", "in": "title"}],
   "tags": ["agents", "multi-agent", "AI", "LLM", "orchestrator", "orchestration", "network", "graph", "nodes", "messages", "hub and spoke", "animated", "replay", "neural"],
+  "labels": ["motion"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-10", "ratios": [], "bestRatio": "1:1",
   "source": { "title": "ChatDev run log: a music player app (WareHouse)", "publisher": "OpenBMB (Tsinghua University NLP group), ChatDev", "url": "https://github.com/OpenBMB/ChatDev/tree/chatdev1.0/WareHouse/musicplayer_THUNLP_20230824113404", "license": "Apache License 2.0", "retrieved": "2026-12-10" },
   "note": "One run of ChatDev 1.0 with GPT-3.5, as its authors published it. A message is one instruction or one model reply; ChatDev logs a closing reply under both agents' names, so each is counted once. Stages fold ChatDev's phases: Plan (demand analysis, language), Code, Review, Test and Wrap up (environment doc, reflection, manual)."

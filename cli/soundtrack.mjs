@@ -3,7 +3,7 @@
 // page synthesises those events offline with the very voices the site plays (chartreuse/lib/soundsynth.ts, an
 // OfflineAudioContext at 48 kHz). Then ffmpeg cleans and levels it: steady tones found in the quiet parts are notched out
 // and a light broadband noise reduction runs (the video pipeline's hum fix, ported here), one fixed gain levels it to the
-// --sound-level target (ambient, the default: about -30 LUFS, peaks at most -12 dBFS, so it sits under a voice-over), and
+// --sound-level target (render defaults to normal, about -18 LUFS; ambient, about -30 LUFS with peaks at most -12 dBFS, sits under a voice-over), and
 // a soft limiter keeps any hit within about 6 dB of the typical hit. Muxed into the MP4 as AAC. `speak` is left out of videos.
 import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -116,10 +116,10 @@ async function nrDelay(bin, dir) {
 const readWav = (file) => import("node:fs").then(({ readFileSync }) => new Uint8Array(readFileSync(file)));
 
 // page → WAV → cleaned, levelled AAC muxed with the silent video. Returns what it did, for the summary line.
-export async function addSoundTrack({ page, bin, video, out, dir, frames, fps, step, speed = 1, level = "ambient", volume = 1 }) {
+export async function addSoundTrack({ page, bin, video, out, dir, frames, fps, step, speed = 1, level = "ambient", volume = 1, shift = 0 }) {
   const seconds = frames / fps;
   // a frame is captured after the clock moved one step, so a sound at clock time t shows at video time t - step
-  const r = await page.evaluate(([s, sh, sp]) => window.__crSoundTrack(s, sh, sp), [seconds, -step, speed]);
+  const r = await page.evaluate(([s, sh, sp]) => window.__crSoundTrack(s, sh, sp), [seconds, -step + shift, speed]); // shift: ms later (--cover adds a frame at the start)
   const bytes = Buffer.from(r.wav, "base64"), wavFile = join(dir, "sound.wav"); writeFileSync(wavFile, bytes);
   if (process.env.CHARTREUSE_SOUND_EVENTS) writeFileSync(process.env.CHARTREUSE_SOUND_EVENTS, JSON.stringify(r.events)); // debugging: the recorded events
   const want = levelFor(level, volume), m = await loudness(bin, wavFile), typ = typicalPeak(bytes) ?? -99, raw = analyse(monoOf(bytes));

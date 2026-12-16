@@ -28,7 +28,7 @@ const render: ChartRender = (ctx) => {
   const bar = col.append("rect").attr("width", x.bandwidth()).attr("rx", 3).attr("y", (r) => y(r.kg)).attr("height", (r) => base - y(r.kg)).style("fill", (r) => (isF(r) ? ctx.ink(1) : ctx.rest));
   // names, angled so all 19 fit; the focus in bold and colour
   col.append("text").attr("class", "lab").attr("transform", `translate(${x.bandwidth() / 2},${base + 10}) rotate(-45)`).attr("text-anchor", "end").attr("dy", "0.35em").style("font-size", "11px")
-    .style("font-weight", (r) => (isF(r) ? 700 : 400)).style("fill", (r) => (isF(r) ? ctx.ink(1) : null)).text((r) => clip(SHORT[r.country] ?? r.country, 12)).call((t) => t.filter(function () { return (this as SVGTextElement).textContent!.endsWith("…"); }).append("title").text((r) => r.country));
+    .style("font-weight", (r) => (isF(r) ? 700 : 400)).style("fill", (r) => (isF(r) ? ctx.ink(1) : null)).text((r) => clip(SHORT[r.country] ?? r.country, d.length <= 8 ? 20 : 12)) // few bars: room for longer names.call((t) => t.filter(function () { return (this as SVGTextElement).textContent!.endsWith("…"); }).append("title").text((r) => r.country));
   col.filter(isF).append("text").attr("class", "v").attr("x", x.bandwidth() / 2).attr("y", (r) => y(r.kg) - 6).attr("text-anchor", "middle").style("font-size", "12px").style("font-weight", 700).text((r) => nf.short(r.kg));
   col.filter((r) => r === d[0]).append("text").attr("class", "v").attr("x", x.bandwidth() / 2).attr("y", (r) => y(r.kg) - 6).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--muted)").text((r) => nf.short(r.kg));
   // the annotation: a curved arrow from a note down to the one bar that matters
@@ -49,7 +49,9 @@ const render: ChartRender = (ctx) => {
     // the grey bars rise together, then the one in colour, then the note draws on
     const T = dur(ctx, 700);
     bar.attr("y", base).attr("height", 0).transition().duration(T).delay((r, i) => (isF(r) ? T + 500 : i * 25)).ease(d3.easeCubicOut).attr("y", (r) => y(r.kg)).attr("height", (r) => base - y(r.kg));
-    bar.filter(isF).style("fill", ctx.rest).transition().delay(T + 500).duration(400).style("fill", ctx.ink(1)).on("start", () => ctx.sound.chime());
+    // the colour change is its own named transition, so it runs beside the growth instead of cancelling it (an unnamed one
+    // left the focus bar at zero size)
+    bar.filter(isF).style("fill", ctx.rest).transition("ink").delay(T + 500).duration(dur(ctx, 400)).style("fill", ctx.ink(1)).on("start", () => ctx.sound.chime());
     const AL = (arrow.node() as SVGPathElement).getTotalLength();
     note.style("opacity", 0).transition().delay(T + 900).duration(300).style("opacity", 1);
     arrow.attr("stroke-dasharray", `${AL} ${AL}`).attr("stroke-dashoffset", AL).transition().delay(T + 900).duration(dur(ctx, 600)).attr("stroke-dashoffset", 0);
@@ -61,7 +63,9 @@ const render: ChartRender = (ctx) => {
 function phone(ctx: Parameters<ChartRender>[0], d: Row[]) {
   const nf = num(ctx, "kg"), dom = domainFor(ctx, d.map((r) => r.kg), "kg");
   const FOCUS = d.find((r) => r.country === hint<string>(ctx, "focus"))?.country ?? d[d.length - 1].country, isF = (r: Row) => r.country === FOCUS, f = d.find(isF)!;
-  const W = 340, top = 24, L = 76, R = 44, RH = fillRow(ctx, W, d.length, top + 8, 19, 40), H = top + d.length * RH + 6, g = ctx.svg(W, H);
+  // the name column fits the longest name (up to about 22 characters), so "OpenAI staff" isn't clipped
+  const longest = d3.max(d, (r) => (SHORT[r.country] ?? r.country).length) ?? 10;
+  const W = 340, top = 24, L = Math.round(Math.max(76, Math.min(140, longest * 6.1 + 12))), R = 44, RH = fillRow(ctx, W, d.length, top + 8, 19, 40), H = top + d.length * RH + 6, g = ctx.svg(W, H);
   const x = d3.scaleLinear().domain(dom).range([L, W - R]), bh = Math.max(9, RH * 0.62);
   const axisName = (nf.field as { description?: string } | undefined)?.description || nf.word;
   if (axisName) g.append("text").attr("class", "lab").attr("x", 2).attr("y", 13).style("font-size", "11px").style("fill", "var(--muted)").text(axisName.length > 46 ? axisName.slice(0, 45) + "…" : axisName);
@@ -79,7 +83,9 @@ function phone(ctx: Parameters<ChartRender>[0], d: Row[]) {
   ctx.onEnter(() => {
     const T = dur(ctx, 700);
     bar.attr("width", 0).transition().duration(T).delay((r, i) => (isF(r) ? T + 500 : i * 25)).ease(d3.easeCubicOut).attr("width", (r) => Math.max(1, x(r.kg) - L));
-    bar.filter(isF).style("fill", ctx.rest).transition().delay(T + 500).duration(400).style("fill", ctx.ink(1)).on("start", () => ctx.sound.chime());
+    // the colour change is its own named transition, so it runs beside the growth instead of cancelling it (an unnamed one
+    // left the focus bar at zero size)
+    bar.filter(isF).style("fill", ctx.rest).transition("ink").delay(T + 500).duration(dur(ctx, 400)).style("fill", ctx.ink(1)).on("start", () => ctx.sound.chime());
   });
 }
 export default render;

@@ -6,7 +6,7 @@ head:
     content: "Charts with sound: data sonification in JavaScript | Chartreuse docs"
 ---
 
-All 215 Chartreuse charts make sound. Bars unroll with a paper whoosh, a zoom has a whoosh, and on many charts hovering a mark plays a note whose pitch follows the data (a continent, a category, a value).
+All 218 Chartreuse charts make sound. Bars unroll with a paper whoosh, a zoom has a whoosh, and on many charts hovering a mark plays a note whose pitch follows the data (a continent, a category, a value).
 
 ## How it works
 
@@ -21,7 +21,7 @@ Each chart's page says what it sounds like (the `sound` line in its `meta.json`)
 
 `npx chartreuse render <id> --data rows.json` records the same sounds into the MP4's sound track. Only the sounds the chart makes while it plays are recorded: its entry sound as it draws (a swish, pops as marks land), anything its Play steps mean, but not hover sounds, since nobody hovers in a render. GIF and PNG are silent. For reels, add voice-over or music in the edit.
 
-- `--sound-level ambient|soft|normal` (about -30, -24 or -18 LUFS; `ambient` by default, under a voice-over)
+- `--sound-level ambient|soft|normal` (about -30, -24 or -18 LUFS; `normal` by default; `ambient` sits under a voice-over)
 - `--sound-volume 0-1`, or `--silent`
 - `--sound-theme quiet|bold`
 

@@ -38,6 +38,7 @@
     "delegation tree", "org chart", "orchestrator", "orchestrator workers", "subagents", "agent swarm", "swarm", "parallel agents", "AI agents", "multi-agent",
     "multi-agent system", "multi-agent architecture", "agent architecture diagram", "fan-out fan-in", "hierarchy", "tree", "team"
   ],
+  "labels": ["motion"],
   "mobile": "adapts",
   "mobileNote": "Draws an indented list below 520px",
   "mobileChecked": "2026-12-10",

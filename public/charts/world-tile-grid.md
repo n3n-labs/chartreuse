@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add world-tile-grid`, or registry item `/r/world-tile-grid.json`
 - Example: **The world's youngest countries are in Africa: in 40 of them, half the people are under 20** (Median age by country, 2023 estimates, years)
 - How to read it: Each square is one country near its real position; darker squares have older populations.
+- Labels: Classic
 - Phone: Not recommended for mobile (196 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when

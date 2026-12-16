@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add gradient-interval`, or registry item `/r/gradient-interval.json`
 - Example: **We know 2024's temperature four times more precisely than 1850's, and it was the hottest year** (Global surface temperature against the 1861–1890 average, °C, 1850–2025, with its 95% uncertainty)
 - How to read it: The line is the best estimate for each year; the shaded band fades from likely to unlikely, and it narrows as thermometers spread around the world.
+- Labels: Mobile, Hand-drawn pointers, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add annotated-steps`, or registry item `/r/annotated-steps.json`
 - Example: **Solar panels cost a thousandth of what they did in 1975** (Price of solar photovoltaic modules, US dollars per watt, adjusted for inflation (2024 dollars), log scale, 1975 to 2025)
 - How to read it: Step through the captions with Next; the shaded band and the bright stretch of line move to the years each caption describes.
+- Labels: Mobile, Story
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

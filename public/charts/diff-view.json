@@ -58,6 +58,9 @@
     "Lincoln",
     "before and after"
   ],
+  "labels": [
+    "classic"
+  ],
   "mobile": "desktop",
   "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
   "mobileChecked": "2026-12-02",

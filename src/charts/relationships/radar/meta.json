@@ -26,6 +26,7 @@
   "sound": "A chime when you pin one. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "one source", "in": "title"}],
   "tags": ["radar", "spider", "star chart", "profile", "energy", "electricity mix", "renewables"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Share of electricity production by source", "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)", "url": "https://ourworldindata.org/grapher/share-elec-by-source", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Bioenergy and other renewables are left out, so a country's seven shares can add up to less than 100%."

@@ -19,6 +19,7 @@
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "looped back", "in": "title"}],
   "tags": ["time curve", "trajectory", "state space", "MDS", "energy", "electricity", "Germany"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Share of electricity production by source", "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)", "url": "https://ourworldindata.org/grapher/share-elec-by-source", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Positions come from classical multidimensional scaling of the eight shares, computed in the chart; only distances between dots mean anything.",

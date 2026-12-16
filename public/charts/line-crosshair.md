@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add line-crosshair`, or registry item `/r/line-crosshair.json`
 - Example: **There are now more mobile phone subscriptions than people** (Mobile phone subscriptions per 100 people, 1990 to 2023)
 - How to read it: Each line is one country or the world; move along the chart to read every line at that year.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when

@@ -20,6 +20,7 @@
   "sound": "A clink for every other coin on the tallest stack; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "94 times", "in": "title"}],
   "tags": ["money", "income", "inequality", "isotype", "unit chart", "economics"],
+  "labels": ["gravity", "asmr"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "GDP per capita (current US$), NY.GDP.PCAP.CD", "publisher": "World Bank (World Development Indicators API)", "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "GDP per person at market exchange rates; it is output, not income in people's pockets, and it ignores differences in prices between countries."

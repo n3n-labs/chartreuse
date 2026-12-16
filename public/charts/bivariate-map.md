@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add bivariate-map`, or registry item `/r/bivariate-map.json`
 - Example: **No low-income country is a high emitter: income and CO2 per person rise together** (GDP per person (PPP, 2021 dollars) and CO2 per person, by country, 2023, in thirds)
 - How to read it: One ink grows with income and the other with CO2 per person; grey countries are low on both, and the full blend of both inks is high on both.
+- Labels: Classic
 - Phone: Not recommended for mobile (1 label is cut off at the drawing's edge) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

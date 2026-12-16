@@ -102,7 +102,7 @@ const render: ChartRender = (ctx) => {
   // flat dots: filled with the step's ink, edged a shade darker in the same hue
   const nFill = (n: N) => (litNode(n) ? lit : gInk(n) ?? "var(--fg)");
   NG.append("circle").attr("r", (n) => (n.end ? 4 : rN(n.visits))).style("fill", (n) => (n.end ? "var(--surface)" : nFill(n)))
-    .style("stroke", (n) => (n.end ? "var(--muted)" : `color-mix(in oklab, ${nFill(n)} 72%, black)`)).attr("stroke-width", 1.2);
+    .style("stroke", (n) => (n.end ? "var(--muted)" : "none")).attr("stroke-width", 1.2);
   NG.append("text").attr("class", "lab").style("font-size", narrow ? "11px" : "12px").style("font-weight", (n) => (litNode(n) ? 700 : 500)).style("fill", (n) => (n.end ? "var(--muted)" : gInk(n) ?? "var(--fg)"))
     .style("paint-order", "stroke").style("stroke", "var(--surface)").attr("stroke-width", 4).attr("stroke-linejoin", "round")
     .each(function (n, i) { const t = d3.select(this), r = (n.end ? 4 : rN(n.visits)) + 6;

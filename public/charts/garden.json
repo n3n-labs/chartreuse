@@ -93,6 +93,10 @@
     "sport",
     "playful"
   ],
+  "labels": [
+    "fun",
+    "asmr"
+  ],
   "mobile": "desktop",
   "mobileNote": "13 labels overlap on a phone",
   "mobileChecked": "2026-12-02",

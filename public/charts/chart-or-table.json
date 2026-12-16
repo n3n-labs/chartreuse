@@ -90,6 +90,9 @@
     "sport",
     "medals"
   ],
+  "labels": [
+    "classic"
+  ],
   "mobile": "adapts",
   "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",

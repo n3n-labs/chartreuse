@@ -74,6 +74,9 @@
     "cities",
     "weather"
   ],
+  "labels": [
+    "classic"
+  ],
   "mobile": "desktop",
   "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
   "mobileChecked": "2026-12-02",

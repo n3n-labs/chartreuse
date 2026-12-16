@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add spring-bars`, or registry item `/r/spring-bars.json`
 - Example: **Monitored wildlife populations shrank by 73% on average since 1970** (Living Planet Index, average change in population size since 1970, %, 2022)
 - How to read it: Each spring is pulled from the 1970 wall to the average change in one region's or habitat's monitored populations; longer springs are steeper declines.
+- Labels: Mobile, Physics, Fun
 - Phone: Works on mobile (Reads on a 390px phone as drawn) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

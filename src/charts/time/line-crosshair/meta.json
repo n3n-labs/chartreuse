@@ -20,6 +20,7 @@
   "sound": "A soft pop on a line. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "more mobile phone subscriptions", "in": "title", "ink": 0}],
   "tags": ["line", "crosshair", "tooltip", "multi-series", "technology", "phones"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Mobile phone subscriptions per 100 people", "publisher": "Our World in Data (International Telecommunication Union via World Bank)", "url": "https://ourworldindata.org/grapher/mobile-cellular-subscriptions-per-100-people", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Subscriptions, not people: one person can hold several SIM cards, so values pass 100. The source has no world figure for 2000 to 2004; a dashed line bridges the gap."

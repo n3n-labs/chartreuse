@@ -22,6 +22,7 @@
   "annotations": [{"type": "underline", "words": "Saudi Arabia", "in": "title", "style": "underline"}],
   "soundPicks": {"appear": "paper-roll"},
   "tags": ["toggle", "switch", "per capita", "ranking", "reframe", "climate", "co2", "emissions"],
+  "labels": ["classic"],
   "hints": { "highlight": ["China", "United States", "India", "Saudi Arabia"], "names": { "total": "Total", "perPerson": "Per person" }, "reference": "world" },
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Annual CO2 emissions and CO2 emissions per capita", "publisher": "Our World in Data (Global Carbon Budget)", "url": "https://ourworldindata.org/grapher/co-emissions-per-capita", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add hexbin`, or registry item `/r/hexbin.json`
 - Example: **A year of strong earthquakes draws the outline of the Pacific** (Earthquakes of magnitude 4.5 or more, 1 December 2025 to 29 November 2026, counted in equal-area hexagons roughly 750 km across)
 - How to read it: Each hexagon counts the quakes inside it: bigger and darker means more; rings mark the five strongest of the year.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

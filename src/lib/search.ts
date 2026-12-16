@@ -6,6 +6,9 @@ import { profile, type Profile } from "./profile.ts";
 // Strong, specific patterns first (they weigh more: the weight falls with position), then the broad word lists.
 // Each also boosts the named chart ids it implies (STRONG below), so "predicted vs actual" lands on a dumbbell.
 const STRONG: [RegExp, FamilyId, string, string[]][] = [
+  // two moments, not a run of years ("each region between 1950 and 2023", "then and now", "before/after"): a slope or a
+  // dumbbell, first, ahead of the "across years" line and the "by region" map below
+  [/\bbetween (19|20)\d\d and (19|20)\d\d\b|\b(in|for) (19|20)\d\d (and|vs\.?|versus) (19|20)\d\d\b|\b(19|20)\d\d (vs\.?|versus) (19|20)\d\d\b|\b(between|in|at|on) (the )?(two|2) (years|dates)\b|\b(two|2) (points in time|moments|time points|snapshots)\b|\bthen and now\b|\bbefore ?(and|\/|vs\.?) ?after\b|\b(start|first) and (end|last)\b/i, "compare", "it compares two points in time", ["slope-chart", "dumbbell", "change-arrows"]],
   [/\b(predicted|expected|planned|forecast|promised|said)\b.{0,60}\b(actual|happened|came|arrived|real|delivered)\b|\bbefore and after\b|\b(two|both) (values|points)\b/i, "compare", "each item has two values to compare", ["dumbbell", "slope-chart", "change-arrows"]],
   [/\bagainst (his|her|their|a|the|its)? ?[\w-]* ?(claim|target|goal|benchmark|promise|threshold|line)\b/i, "compare", "values sit against a reference line", ["bullet-chart", "deviation-dots", "highlight-bar"]],
   // a regular time step or a span ("monthly sales over two years", "daily visits", "per quarter"): a line first
@@ -59,8 +62,11 @@ const STOP = new Set("a an the of to and or in on for with my our i we have show
 export type Hit = { meta: ChartMeta; score: number; why: string };
 export function search(q: string, all: ChartMeta[]): Hit[] {
   const query = q.trim().toLowerCase(); if (!query) return [];
-  const strong = STRONG.filter(([re]) => re.test(query)), boost = new Map<string, { s: number; why: string }>();
-  strong.forEach(([, , why, ids], k) => ids.forEach((id, j) => { if (!boost.has(id)) boost.set(id, { s: 16 - k - j * 2, why: `Because ${why}` }); }));
+  // two points in time (STRONG[0]) is a comparison of two moments, not a run of years: drop the "across years" line cue and
+  // lift its slope and dumbbell above the place and ranking forms a "by region" query also brings
+  const twoPoints = STRONG[0][0].test(query);
+  const strong = STRONG.filter(([re, , why]) => re.test(query) && !(twoPoints && why === "it runs across years")), boost = new Map<string, { s: number; why: string }>();
+  strong.forEach(([, , why, ids], k) => ids.forEach((id, j) => { if (!boost.has(id)) boost.set(id, { s: 16 - k - j * 2 + (twoPoints && k === 0 ? 8 : 0), why: `Because ${why}` }); }));
   const fams = [...strong.map(([, f, why]) => ({ f, why })), ...CUES.filter(([re]) => re.test(query)).map(([, f, why]) => ({ f, why }))];
   // numbers and topic words say little about the form: only words of 3+ letters count
   const words = query.split(/[^a-z%]+/).filter((w) => w.length > 2 && !STOP.has(w));
@@ -69,7 +75,7 @@ export function search(q: string, all: ChartMeta[]): Hit[] {
   if (plain) fams.forEach(({ f }, k) => STAPLES[f]?.forEach((id, j) => { if (!staple.has(id)) staple.set(id, Math.max(1, 5 - k - j)); }));
   const phone = /\b(phones?|mobile|reels?|vertical|9:16|shorts|tiktok)\b/i.test(query);
   return all.map((m) => {
-    const hay = { name: m.name.toLowerCase(), sum: (m.summary + " " + m.useWhen.join(" ")).toLowerCase(), tags: m.tags.join(" ").toLowerCase(), fields: m.fields.map((f) => f.type + " " + f.name).join(" ").toLowerCase() };
+    const hay = { name: m.name.toLowerCase(), sum: (m.summary + " " + m.useWhen.join(" ")).toLowerCase(), tags: [...m.tags, ...(m.labels ?? []).map((l) => l.replace("-", " "))].join(" ").toLowerCase(), fields: m.fields.map((f) => f.type + " " + f.name).join(" ").toLowerCase() };
     // the data type a query asks for outweighs stray word matches (a topic word like "Kurzweil" says nothing about the form)
     const nameWords = new Set(hay.name.split(/[^a-z0-9%]+/));
     let s = 0; for (const w of words) { if (nameWords.has(w) || (w.length > 4 && hay.name.includes(w))) s += 6; if (hay.tags.includes(w)) s += 2; if (hay.sum.includes(w)) s += 1; if (hay.fields.includes(w)) s += 1; }

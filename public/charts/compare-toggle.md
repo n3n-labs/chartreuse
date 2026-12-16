@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add compare-toggle`, or registry item `/r/compare-toggle.json`
 - Example: **China emits the most CO2, but of the ten biggest emitters Saudi Arabia emits the most per person** (Carbon dioxide from fossil fuels and industry, the ten largest emitters, 2025: total tonnes or tonnes per person)
 - How to read it: Total ranks countries by all their emissions; Per person divides by population, and the bars re-sort.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when

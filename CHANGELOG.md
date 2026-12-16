@@ -6,6 +6,19 @@ While the version is `0.x`, a minor release may change a chart's options or outp
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-16
+
+### Changed
+
+- `chartreuse render` MP4s are loud enough to hear on a phone by default (`--sound-level normal`, about -18 LUFS). `--sound-level ambient` keeps the old quiet track that sits under a voice-over.
+- With `--data`, a render no longer keeps the example's title, field descriptions or word units (like "kg"); a note says what was left off and how to set yours.
+
+### Added
+
+- `--label` and `--unit` take your own series keys; `--cover` puts the settled chart on frame 0 so feeds pick the whole chart as the cover.
+- `render` finds a browser already on the machine (`CHROME`, `CHROME_PATH`, Chrome, Chromium, Edge) and ships the site's fonts, so a first render looks right offline.
+- After your first render, one line says where to star the repo (shown once; `CHARTREUSE_NO_STAR=1` turns it off).
+
 ### Added
 
 - Ranked table has a Leaderboard view with animated arrivals, group colours, pending results and sound cues. Use `--hint view=leaderboard` and `--hint featured=Name` to animate a named row.

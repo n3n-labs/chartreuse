@@ -81,6 +81,9 @@
     "world",
     "playful"
   ],
+  "labels": [
+    "fun"
+  ],
   "mobile": "adapts",
   "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",

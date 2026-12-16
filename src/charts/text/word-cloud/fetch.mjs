@@ -1,0 +1,15 @@
+// Project Gutenberg #2701, Moby-Dick; or, The Whale: every word counted once common function words are removed, the top 140 kept.
+import { writeFileSync } from "node:fs";
+const res = await fetch("https://gutenberg.pglaf.org/2/7/0/2701/2701-0.txt"); // Project Gutenberg mirror of www.gutenberg.org/ebooks/2701
+if (!res.ok) throw new Error(`Gutenberg answered ${res.status}`);
+const raw = await res.text();
+// the novel itself: from the second "CHAPTER 1. Loomings." (the first is the contents page) to the end of the Epilogue, without the chapter headings
+const head = "CHAPTER 1. Loomings.", from = raw.indexOf(head, raw.indexOf(head) + 1), to = raw.indexOf("*** END OF THE PROJECT GUTENBERG");
+const body = raw.slice(from, to).replace(/^CHAPTER \d+\..*$/gm, "");
+// function words: articles, pronouns, prepositions, conjunctions, auxiliaries, plain adverbs, and number words
+const stop = new Set(("a about above after again against all along almost also although always am among an and another any are as at away back be because been before being below between both but by came can come could did do does doing don't down during each else enough even ever every few first for from full further get give go goes going gone got had half has have having he hence her here hers herself him himself his how however i if in indeed into is it its itself just know last least less let like little long look looked looking made make many may me might mine more most much must my myself near never new next no nor not nothing now of off often on once one only or other others our ours ourselves out over own part perhaps put quite rather right round said same saw say see seem seemed seems seen shall she should side since so some something sometimes soon still such take tell than that the thee their theirs them themselves then there thereby these they thing things think this those thou though thought three through thus thy till time times tis to too towards two under until unto up upon us used very was way we well went were what when where whether which while whole who whom whose why will with within without would ye yes yet you your yours yourself aye oh ere sort certain place present moment called good great came heard found took left stood matter true hard five four ten hundred second cannot around keep kept turned means mean hast hath art i'll 'tis better towards ye that's it's there's o'er ah ha sir lay high small done set known therefore mr stand standing hold end far case general large order reason best instant beneath together fast short point turn").split(" "));
+const words = body.toLowerCase().replace(/[‘’]/g, "'").match(/[a-zæ][a-zæ']*/g).map((w) => w.replace(/'s$/, "").replace(/'+$/, ""));
+const counts = new Map(); for (const w of words) if (!stop.has(w) && w.length > 1) counts.set(w, (counts.get(w) || 0) + 1);
+const rows = [...counts].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 140).map(([word, count]) => ({ word, count }));
+writeFileSync(new URL("data.json", import.meta.url), JSON.stringify(rows, null, 1));
+console.log(words.length, rows.map((r) => `${r.word} ${r.count}`).join(", "));

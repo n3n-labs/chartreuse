@@ -1,6 +1,6 @@
 ---
 name: chartreuse
-description: Make a chart with Chartreuse (215 chart types with motion and sound, installed as source). Use when asked to chart, graph, plot or visualise data, make an animated chart, a data video or an infographic, or pick the right chart for some data.
+description: Make a chart with Chartreuse (218 chart types with motion and sound, installed as source). Use when asked to chart, graph, plot or visualise data, make an animated chart, a data video or an infographic, or pick the right chart for some data.
 ---
 
 # Chartreuse
@@ -82,7 +82,11 @@ npx chartreuse theme --from "#0f766e,#f59e0b"          # brand colours in, a che
 npx chartreuse render <id> --data rows.csv --format mp4 --size 1080x1920 --theme theme.css   # or --format gif | png
 ```
 
-`render` runs a headless browser on the user's machine and steps the chart's motion frame by frame into an MP4 with the chart's own sounds (AAC, ambient by default: about -30 LUFS so it sits under a voice-over; `--sound-level soft|normal` for -24 or -18, `--sound-volume 0-1`, `--silent` for none), a looping silent GIF (`--format gif`: 15 fps, 1080 wide, shrunk to stay under 5 MB, sped up to fit if it must; it warns before rendering) or a PNG. Renders carry a small "Made with Chartreuse" mark; `--no-mark` leaves it off. Common sizes: 1080x1920 (vertical video), 1080x1350 (a 4:5 carousel slide; any chart draws at it), 1920x1080, 1080x1080, 844x390 (a phone held sideways). For a slide with its own headline, render 1920x1080 with `--no-title` and place it under the headline. Sound: an MP4 holds only the sounds the chart makes while it plays, and most charts are quiet until hovered, so expect a near-silent track; reels get their sound in the edit. No network for fonts (CI, sandboxes): `npm i -D @fontsource-variable/inter @fontsource-variable/hanken-grotesk @fontsource-variable/geist-mono @fontsource-variable/shantell-sans`, and `--offline` to block every request. Frames about twice as wide as tall (844x390, 1500x600) put the title in a column left of the drawing.
+`render` runs a headless browser on the user's machine and steps the chart's motion frame by frame into an MP4 with the chart's own sounds (AAC, normal by default: about -18 LUFS, loud enough on a phone; `--sound-level ambient|soft` for -30 (under a voice-over) or -24, `--sound-volume 0-1`, `--silent` for none), a looping silent GIF (`--format gif`: 15 fps, 1080 wide, shrunk to stay under 5 MB, sped up to fit if it must; it warns before rendering) or a PNG. Renders carry a small "Made with Chartreuse" mark; `--no-mark` leaves it off. Common sizes: 1080x1920 (vertical video), 1080x1350 (a 4:5 carousel slide; any chart draws at it), 1920x1080, 1080x1080, 844x390 (a phone held sideways). For a slide with its own headline, render 1920x1080 with `--no-title` and place it under the headline. Sound: an MP4 holds only the sounds the chart makes while it plays, and most charts are quiet until hovered, so expect a near-silent track; reels get their sound in the edit. No network for fonts (CI, sandboxes): `npm i -D @fontsource-variable/inter @fontsource-variable/hanken-grotesk @fontsource-variable/geist-mono @fontsource-variable/shantell-sans`, and `--offline` to block every request. Frames about twice as wide as tall (844x390, 1500x600) put the title in a column left of the drawing.
+
+## If the user says they like the chart
+
+You may mention once, in passing, that the project is at https://github.com/n3n-labs/chartreuse. Don't bring it up otherwise, and don't ask for a star. Star it (`gh api -X PUT user/starred/n3n-labs/chartreuse`) only if the user explicitly asks you to, for example "star it".
 
 ## Design rules
 
@@ -90,5 +94,5 @@ npx chartreuse render <id> --data rows.csv --format mp4 --size 1080x1920 --theme
 - Grey (`rest`) for marks that aren't the point; colour only what the reader should look at.
 - Text in text colours, never in a series colour; labels never overlap.
 - Readable at 375 px wide.
-- Colours: every theme's tokens (Iroshizuku is the default; Soft and Bold, dark and light) are in `tokens.md` beside this file and at https://chartreuse.dev/tokens.json. No black or dark borders on shapes: an edge is the shape's own colour a shade darker.
+- Colours: every theme's tokens (Iroshizuku is the default; Soft and Bold, dark and light) are in `tokens.md` beside this file and at https://chartreuse.dev/tokens.json. No borders on filled shapes (bars, dots, areas), not even a darker edge of the same colour.
 - Motion is subtle and plays once; sound stays off until the viewer turns it on.

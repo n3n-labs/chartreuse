@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "description": "Pages Functions run only on pages and agent files (functions/_middleware.js counts AI crawlers, functions/r/ counts registry installs). Static assets skip them, so they stay free and fast.",
+  "include": ["/*"],
+  "exclude": ["/assets/*", "/docs/_astro/*", "/docs/pagefind/*", "/examples/*", "/themes/*", "/media/*", "/favicon.svg", "/apple-touch-icon.png", "/og.png", "/docs/favicon.svg"]
+}

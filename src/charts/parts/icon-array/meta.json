@@ -21,6 +21,7 @@
   "sound": "A chime on All years. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "one in five", "in": "title"}],
   "tags": ["icon array", "pictogram", "out of 100", "risk", "nobel", "gender", "science", "share", "frequency"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Nobel Prize laureates (API v2.1)", "publisher": "Nobel Prize Outreach", "url": "https://www.nobelprize.org/about/developer-zone-2/", "license": "CC0 1.0", "retrieved": "2026-12-01" },
   "hints": { "from": 1901, "part": "women", "rest": "men", "verb": "went to" },

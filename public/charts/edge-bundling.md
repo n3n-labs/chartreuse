@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add edge-bundling`, or registry item `/r/edge-bundling.json`
 - Example: **In the Flare toolkit, 39 classes import Transitioner, more than any other** (Imports between the 220 classes of Flare, an ActionScript visualisation library, grouped by package)
 - How to read it: Each dot on the ring is a class, grouped by package; each curve is one import, bent towards the package tree so related imports bundle together.
+- Labels: Data art
 - Phone: Not recommended for mobile (2 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when

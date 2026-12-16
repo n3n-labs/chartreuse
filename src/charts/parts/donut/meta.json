@@ -20,6 +20,7 @@
   "sound": "A chime on the year buttons. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "the biggest share", "in": "title"}],
   "tags": ["donut", "pie", "highlight", "part to whole", "food", "meat", "chicken", "then and now"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Global meat production by livestock type", "publisher": "Our World in Data (UN Food and Agriculture Organization)", "url": "https://ourworldindata.org/grapher/global-meat-production-by-livestock-type", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Other is game, horse and camel meat."

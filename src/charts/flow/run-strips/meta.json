@@ -35,6 +35,7 @@
     "AI agents", "multi-agent", "multi-agent system", "LLM", "evals", "retries", "loops", "process mining", "user journeys", "clickstream",
     "patient pathways", "categorical sequences", "animated"
   ],
+  "labels": ["motion"],
   "mobile": "adapts",
   "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-10",

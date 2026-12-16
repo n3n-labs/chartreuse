@@ -21,6 +21,7 @@
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "India", "text": "{label}: {value}"}, {"type": "underline", "words": "India and China", "in": "title"}],
   "tags": ["circle packing", "bubbles", "hierarchy", "population", "countries", "continents", "people"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Population; continents according to Our World in Data", "publisher": "Our World in Data (HYDE, Gapminder, UN World Population Prospects)", "url": "https://ourworldindata.org/grapher/population", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Countries and territories with at least 100,000 people."

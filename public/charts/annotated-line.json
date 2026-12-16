@@ -63,6 +63,9 @@
     "temperature",
     "warming"
   ],
+  "labels": [
+    "story"
+  ],
   "annotations": [
     {
       "kind": "underline",

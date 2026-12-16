@@ -55,6 +55,9 @@
     "technology",
     "gauge"
   ],
+  "labels": [
+    "classic"
+  ],
   "hints": {
     "headline": [
       "Almost three in four people",

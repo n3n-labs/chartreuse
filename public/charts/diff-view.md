@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add diff-view`, or registry item `/r/diff-view.json`
 - Example: **Lincoln's signed Gettysburg Address keeps 200 of his first draft's 237 words exactly** (The Nicolay draft against the Bliss copy, compared word by word, punctuation included)
 - How to read it: Struck-through words were in the first draft only; highlighted words are new in the signed copy; the strip above maps every word in reading order.
+- Labels: Classic
 - Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: none passed; closest 9:16
 
 ## Use it when

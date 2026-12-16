@@ -21,6 +21,7 @@
   "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "1,400 Earths", "in": "title"}],
   "tags": ["how many fit", "ratio", "counting", "volume", "planets", "space", "scale", "unit chart"],
+  "labels": ["gravity", "asmr"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Planetary Fact Sheet and Sun Fact Sheet", "publisher": "NASA Space Science Data Coordinated Archive (NSSDCA)", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "license": "US Government work, public domain", "retrieved": "2026-12-01" },
   "note": "Counts are volume ratios, (big diameter ÷ small diameter)³, treating planets as spheres and ignoring the gaps between packed balls; the Sun uses NASA's Sun/Earth volume ratio. The dots are packed for counting and are not to scale."

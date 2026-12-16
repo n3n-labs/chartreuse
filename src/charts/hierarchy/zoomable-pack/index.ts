@@ -15,7 +15,7 @@ const render: ChartRender = (ctx) => {
   const bg = svg.insert("rect", ":first-child").attr("width", W).attr("height", H).style("fill", "transparent").style("cursor", "zoom-out");
   const nodes = root.descendants().slice(1);
   const circle = g.selectAll("circle").data(nodes).join("circle")
-    .style("fill", ink).style("fill-opacity", (nd) => (nd.depth === 1 ? 0.14 : 0.75)).style("stroke", (nd) => (nd.depth === 1 ? ink(nd) : "var(--surface)")).attr("stroke-width", (nd) => (nd.depth === 1 ? 1.5 : 0.6))
+    .style("fill", ink).style("fill-opacity", (nd) => (nd.depth === 1 ? 0.14 : 0.75)).style("stroke", "none") /* no borders on filled shapes (Neha, 16 Dec) */
     .style("cursor", (nd) => (nd.depth === 1 ? "zoom-in" : "pointer"));
   const label = g.append("g").style("pointer-events", "none").attr("text-anchor", "middle").selectAll("g").data(nodes).join("g");
   const lname = label.append("text").attr("class", "lab").style("font-weight", (nd) => (nd.depth === 1 ? 800 : 600)).style("fill", "var(--fg)")

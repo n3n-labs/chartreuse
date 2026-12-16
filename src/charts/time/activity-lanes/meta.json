@@ -36,6 +36,7 @@
     "activity lanes", "swimlane", "swimlanes", "concurrency", "parallelism", "parallel agents", "agent swarm", "swarm", "subagents", "AI agents",
     "multi-agent", "multi-agent system", "orchestrator", "agent trace", "trace", "timeline", "Gantt", "workers", "threads", "utilisation"
   ],
+  "labels": ["motion"],
   "mobile": "adapts",
   "mobileNote": "Draws its own phone layout below 520px, with each lane's name above it",
   "mobileChecked": "2026-12-10",

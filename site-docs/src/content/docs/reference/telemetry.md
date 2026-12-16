@@ -7,7 +7,7 @@ The CLI and the MCP server send anonymous usage counts so we can see which chart
 
 ## What is sent
 
-The command or tool, chart ids, format, size, tone, paper and pattern, success or an error class, duration, the Chartreuse version, OS family, Node major version, whether an agent ran it, and a random id kept in `~/.config/chartreuse/id`.
+The command or tool, chart ids, format, size, tone, paper and pattern, success or an error class, duration, the Chartreuse version, OS family, Node major version, whether an agent ran it, a `via` source tag (`skill` or `mcp` when the agent skill or MCP server runs it, otherwise `direct`), and a random id kept in `~/.config/chartreuse/id`.
 
 ## What is never sent
 

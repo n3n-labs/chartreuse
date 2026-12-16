@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add game-board`, or registry item `/r/game-board.json`
 - Example: **The Doomsday Clock has slid down 19 snakes and climbed only 8 ladders, and now sits 85 seconds from midnight** (Doomsday Clock settings by the Bulletin of the Atomic Scientists, 1947–2026, time to midnight)
 - How to read it: Each square is 30 seconds to midnight, counting up from midnight at the bottom left; the pawn is the latest setting.
+- Labels: Mobile, Fun
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 9:16 (best 9:16)
 
 ## Use it when

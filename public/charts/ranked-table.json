@@ -6,7 +6,7 @@
   "summary": "Use a ranked table when readers need exact values and several attributes per item, with inline bars and rank badges to keep the order visible.",
   "title": "Kamchatka's magnitude 8.8 released more energy than 2025's other big earthquakes put together",
   "subtitle": "Every earthquake of magnitude 7 or more in 2025, ranked by magnitude; bars show energy as a share of the largest",
-  "howToRead": "Bars compare energy with the 8.8 quake by default; switch to magnitude or the leaderboard for raw scores.",
+  "howToRead": "Bars compare energy with the 8.8 quake by default; switch to magnitude or the leaderboard for raw scores, coloured by region.",
   "useWhen": [
     "a result joins a leaderboard (set view=leaderboard or supply {entries: [{name, score, group, first, second}, {name, status}]} for pending rows). Set featured to the incoming name, badge to its short label, and labelHead, valueHead, firstHead and secondHead to column titles",
     "readers need exact values and two or three attributes per item (a label, the ranked value, and up to three columns named in the hint columns: [{ field, head }])",
@@ -43,6 +43,12 @@
       "name": "date",
       "type": "date",
       "description": "optional column: date (UTC); also breaks ties, earliest first",
+      "optional": true
+    },
+    {
+      "name": "region",
+      "type": "category",
+      "description": "optional: the region the epicentre lies in; colours the leaderboard rows (hints.group), with a small key",
       "optional": true
     },
     {
@@ -148,7 +154,12 @@
     "science",
     "logarithmic"
   ],
+  "labels": [
+    "classic",
+    "motion"
+  ],
   "hints": {
+    "group": "region",
     "barsFrom": 6.5,
     "valueHead": "MAG",
     "labelHead": "Where",

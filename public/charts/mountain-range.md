@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add mountain-range`, or registry item `/r/mountain-range.json`
 - Example: **The Sun's sunspots rise to a summit about every 11 years; the tallest came in 1957** (Yearly mean sunspot number, 1749–2025)
 - How to read it: The skyline is the number of sunspots each year; every flag marks a solar maximum, and the summits capped in snow topped 200.
+- Labels: Mobile, ASMR, Hand-drawn pointers, Data art
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

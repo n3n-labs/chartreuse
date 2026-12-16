@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add quote-wall`, or registry item `/r/quote-wall.json`
 - Example: **Project Gutenberg's most downloaded book opens: “It is a truth universally acknowledged”** (Opening sentences of twelve of Project Gutenberg's most downloaded novels; text size shows downloads in the last 30 days)
 - How to read it: Each card is one novel's first sentence; bigger type means more downloads, and the colour says when the author was born.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 9:16 (best 9:16)
 
 ## Use it when

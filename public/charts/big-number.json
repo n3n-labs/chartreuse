@@ -47,6 +47,10 @@
     "climate",
     "Keeling curve"
   ],
+  "labels": [
+    "classic",
+    "story"
+  ],
   "hints": {
     "caption": "carbon dioxide in the air at Mauna Loa, {year} average"
   },

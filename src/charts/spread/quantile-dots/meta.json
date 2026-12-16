@@ -20,6 +20,7 @@
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "within an hour", "in": "title"}],
   "tags": ["uncertainty", "odds", "probability", "frequency framing", "earthquakes", "waiting time"],
+  "labels": ["gravity"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Earthquake Hazards Program: magnitude 4.5+ earthquakes, past 30 days", "publisher": "U.S. Geological Survey", "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php", "license": "Public domain (U.S. Government)", "retrieved": "2026-12-01" },
   "reference": { "title": "When (ish) is my bus? User-centered visualizations of uncertainty in everyday, mobile predictive systems", "author": "Kay, Kola, Hullman and Munson", "url": "https://doi.org/10.1145/2858036.2858558" }

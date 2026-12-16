@@ -31,6 +31,7 @@
   "annotations": [{"type": "underline", "words": "59%", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},
   "tags": ["flow", "energy", "electricity", "stages", "volume", "alluvial", "climate"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Energy dataset (electricity generation by source)", "publisher": "Our World in Data (Ember, Energy Institute Statistical Review of World Energy)", "url": "https://github.com/owid/energy-data", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "\"Bioenergy and other\" is OWID's other renewables including bioenergy; \"Rest of world\" is the world total minus the six countries shown."

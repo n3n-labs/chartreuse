@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add nested-treemap`, or registry item `/r/nested-treemap.json`
 - Example: **The US and China together make 43% of the world's GDP** (Gross domestic product by country, 2024, current US dollars; boxed by continent)
 - How to read it: Each box is a continent and each tile a country, its area its GDP; faded tiles fold the economies under $100 billion together.
+- Labels: Classic
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: none passed; closest 9:16
 
 ## Use it when

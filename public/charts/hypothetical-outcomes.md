@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add hypothetical-outcomes`, or registry item `/r/hypothetical-outcomes.json`
 - Example: **Paris is usually hotter than London in July, but on 1 day in 7 London wins** (Daily maximum temperature on 40 July days drawn at random from 2016–2025, °C)
 - How to read it: Each frame is one real July day in all three cities; faint ticks pile up where days are common, and the counter keeps score of London against Paris.
+- Labels: Mobile, Motion
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

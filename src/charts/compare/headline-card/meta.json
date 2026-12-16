@@ -18,6 +18,7 @@
   "motion": "The headline's key word is underlined by hand, the line draws itself with its dots popping in, then the badge pops in with a small spring.", "motionDir": "none",
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "tags": ["cover", "headline", "stat badge", "annotation", "underline", "social card", "internet"],
+  "labels": ["hand-drawn", "story"],
   "annotations": [
     { "kind": "eyebrow", "on": "the topic, in tracked caps above the headline" },
     { "kind": "underline", "on": "the one word that carries the claim" },

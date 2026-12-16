@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add nested-circles`, or registry item `/r/nested-circles.json`
 - Example: **Gathered into a ball, all of Earth's water is 1,383 km wide, and all its rivers just 16 km** (Volume of water in each of Earth's stores, km³, drawn as balls of water)
 - How to read it: Each circle is a store of water gathered into one ball, all standing on the same floor; the smallest three are magnified ten times on the right.
+- Labels: Mobile, Fun
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

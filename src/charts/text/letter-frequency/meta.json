@@ -22,6 +22,7 @@
   "annotations": [{"type": "underline", "words": "four times", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},
   "tags": ["letters", "alphabet", "text", "frequency", "lipogram", "constrained writing", "literature", "cryptography"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Gadsby by Ernest Vincent Wright (eBook #47342); Pride and Prejudice by Jane Austen (eBook #1342)", "publisher": "Project Gutenberg", "url": "https://www.gutenberg.org/ebooks/47342", "license": "Public domain", "retrieved": "2026-12-01" },
   "note": "Gadsby is counted from the first line of its story to \"FINIS\", leaving out the introduction, which uses e freely. The transcriber notes that three \"the\"s and one \"officers\" slipped into the printed book; those are the four e's."

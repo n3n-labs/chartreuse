@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add treemap`, or registry item `/r/treemap.json`
 - Example: **China alone emits almost a third of the world's CO₂** (CO₂ from fossil fuels and industry by country, 2025, tonnes; shaded by continent)
 - How to read it: Each rectangle is one country, its area its emissions; the faded tiles fold together each continent's smaller emitters.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when

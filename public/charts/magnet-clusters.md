@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add magnet-clusters`, or registry item `/r/magnet-clusters.json`
 - Example: **Most countries are high-income, but three in four people live in middle-income ones** (Countries by World Bank income group; dot area is population, 2025)
 - How to read it: Each dot is one country, pulled to the magnet for its income group; switch to one dot per country to count countries instead of people.
+- Labels: Mobile, Interactive, Physics, ASMR
 - Interactive: regroup
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 

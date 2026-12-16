@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add scroll-length`, or registry item `/r/scroll-length.json`
 - Example: **At 250,000 km a pixel, Earth is a speck 600 pixels from the Sun and Pluto is 23,600 pixels away** (Average distance of each planet (and Pluto) from the Sun, million km; one screen pixel = 250,000 km)
 - How to read it: Scroll down the window: every pixel you pass is 250,000 km, and each planet sits at its true average distance from the Sun.
+- Labels: Interactive, Fun, Story
 - Interactive: scroll
 - Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 9:16 (best 9:16)
 

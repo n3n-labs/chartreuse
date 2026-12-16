@@ -46,6 +46,7 @@
     "orchestrator", "orchestration", "AI agents", "multi-agent", "multi-agent system", "subagents", "agent workflow", "fan-out fan-in",
     "CI pipeline", "build graph", "PERT", "graph", "nodes", "edges", "network", "animated", "glow"
   ],
+  "labels": ["motion"],
   "mobile": "adapts",
   "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-10",

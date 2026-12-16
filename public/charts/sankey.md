@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add sankey`, or registry item `/r/sankey.json`
 - Example: **Fossil fuels still made 59% of the world's electricity in 2024** (Electricity generation by country and source, terawatt-hours, 2024)
 - How to read it: Ribbons run from each country to the sources it burns or harnesses, then on to fossil or low-carbon; width is terawatt-hours.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

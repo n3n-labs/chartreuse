@@ -23,6 +23,7 @@
   "sound": "A soft pop on hover, pitched by method. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "still disagree", "in": "title"}],
   "tags": ["uncertainty", "confidence interval", "estimates", "space", "cosmology", "Hubble tension", "science"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Hubble's law: table of measured values of the Hubble constant", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Hubble%27s_law", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
   "note": "Uncertainties are as each paper reports them (mostly one standard deviation). The grouping into early-universe, distance-ladder and other methods is ours, from each row's method."

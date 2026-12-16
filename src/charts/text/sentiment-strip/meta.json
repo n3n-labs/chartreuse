@@ -24,6 +24,7 @@
   "soundPicks": {"appear": "paper-roll", "done": "paper-roll"},
   "annotations": [{"type": "underline", "words": "gloomiest", "in": "title"}],
   "tags": ["sentiment", "text", "mood", "novel", "Dickens", "literature", "story arc", "reading"],
+  "labels": ["story"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "A Christmas Carol by Charles Dickens (eBook #46); AFINN-165 sentiment lexicon", "publisher": "Project Gutenberg; Finn Årup Nielsen", "url": "https://www.gutenberg.org/ebooks/46", "license": "Public domain (text); Apache 2.0 (AFINN lexicon)", "retrieved": "2026-12-01" },
   "note": "Scores count words, not meaning: \"not happy\" scores as happy. Sentences under three words are left out. The lexicon is at https://github.com/fnielsen/afinn."

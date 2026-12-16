@@ -18,6 +18,7 @@
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "three in four", "in": "title"}],
   "tags": ["progress", "ring", "radial", "kpi", "single share", "internet", "technology", "gauge"],
+  "labels": ["classic"],
   "hints": { "headline": ["Almost three in four people", "now use the internet"], "caption": "of people online" },
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Individuals using the Internet (% of population), World (IT.NET.USER.ZS)", "publisher": "World Bank World Development Indicators (International Telecommunication Union)", "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS", "license": "CC BY 4.0", "retrieved": "2026-12-01" }

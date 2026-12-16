@@ -57,6 +57,9 @@
     "technology",
     "D3"
   ],
+  "labels": [
+    "data-art"
+  ],
   "mobile": "desktop",
   "mobileNote": "21 labels overlap on a phone",
   "mobileChecked": "2026-12-02",

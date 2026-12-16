@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add magnitude-dots`, or registry item `/r/magnitude-dots.json`
 - Example: **China has more electric cars on the road than the rest of the world combined** (Battery and plug-in hybrid cars on the road, 2015–2025; one dot is one million cars)
 - How to read it: Each dot is a million electric cars; the four piles show where the world's 76 million were in 2025.
+- Labels: Mobile, Gravity
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

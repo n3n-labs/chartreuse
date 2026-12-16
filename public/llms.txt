@@ -1,11 +1,11 @@
-# Chartreuse
+# Chartreuse (Chartreuse.js)
 
-> A chart library with motion and sound, built for people and agents: 215 chart types grouped by data type, each live with real public data and its source.
+> A JavaScript and TypeScript chart library with motion and sound, built for people and agents (npm: `chartreuse`; not the Scala library of the same name): 218 chart types grouped by data type, each live with real public data and its source.
 
 How to choose a chart: decide what data you have first (values per item (`compare`), shares of a total (`parts`), values over time (`time`), several measures per item (`relationships`), many values of one measure (`spread`), movement between stages (`flow`), groups within groups (`hierarchy`), values by place (`maps`), one very big or small number (`scale`), words and text (`text`)), then read the "use it when / avoid it when" of each chart in that type. Every chart has a Markdown page, a manifest (JSON) and example data.
 
 ## Use the code
-All 215 charts are free and open source (MIT). Charts install as source into the project, with no runtime package:
+All 218 charts are free and open source (MIT). Charts install as source into the project, with no runtime package:
 - CLI: `npx chartreuse add <id>`
 - Registry (shadcn format): [/r/index.json](/r/index.json) lists every item; each at `/r/<id>.json`
 - MCP server: `npx -y chartreuse mcp` (stdio), tools list_families, suggest_charts, profile_data, get_chart, get_code, data_spec, get_example_data; listed as `io.github.n3n-labs/chartreuse`
@@ -15,11 +15,12 @@ All 215 charts are free and open source (MIT). Charts install as source into the
 
 ## Read more
 - [Docs](/docs/): quickstart, using your own data, video, themes, the MCP server, the CLI and mount() reference; all of it in one file at [/docs/llms-full.txt](/docs/llms-full.txt)
-- [Chartreuse and AI agents](/docs/agents/): set-up per agent, what the MCP server, skill and CLI do, an example prompt · [Chart to MP4 from data](/docs/guides/chart-to-mp4/) · [Charts with sound](/docs/guides/charts-with-sound/)
+- [Chartreuse and AI agents](/docs/agents/): set-up per agent, what the MCP server, skill and CLI do, an example prompt · [How your agent picks the right chart](/docs/agents/choosing-a-chart/) · [Chart to MP4 from data](/docs/guides/chart-to-mp4/) · [Charts with sound](/docs/guides/charts-with-sound/)
 - Answer pages, one per data type: [values per item](/for/compare/), [shares of a total](/for/parts/), [values over time](/for/time/), [several measures per item](/for/relationships/), [many values of one measure](/for/spread/), [movement between stages](/for/flow/), [groups within groups](/for/hierarchy/), [values by place](/for/maps/), [one very big or small number](/for/scale/), [words and text](/for/text/)
 - [Animated charts for video](/guides/animated-charts-for-video/) · [How Chartreuse compares](/compare/) with Recharts, Chart.js, D3, Flourish and Datawrapper
 - [Visualize multi-agent systems](/guides/visualize-multi-agent-systems/): charts for AI agents, orchestrators, subagents and agent traces
 - [Visualize agent swarms](/guides/visualize-agent-swarms/): parallel subagents over time (activity lanes) and who hands work to whom (delegation tree)
+- [Blog](/log/): stories from building Chartreuse.js in public, what was tried, what broke and what was learned ([RSS](/log/rss.xml))
 - [Full catalogue in one file](/llms-full.txt)
 - [catalog.json](/catalog.json): every chart with its fields and use/avoid lists
 - [Schema for meta.json](/schema/v1/meta.json)
@@ -120,6 +121,7 @@ To visualize a multi-agent system, an orchestrator and its subagents, or an agen
 - [Bump chart](/charts/bump-chart.md): Use a bump chart to show how ranks change over time, when who overtakes whom matters more than by how much. Adapts to mobile; formats 16:9.
 - [Calendar quilt](/charts/calendar-quilt.md): Use a calendar quilt to show one value per day laid out like a calendar, so weeks, months and unusual days stand out. Adapts to mobile; formats none.
 - [Callout](/charts/callout.md): Use a callout to point straight at the one value that matters, with an arrow and a sentence, so nobody misses it. Not recommended for mobile; formats 16:9.
+- [Candlestick chart](/charts/candlestick.md): Use a candlestick chart to show where a price opened, closed and how far it swung in each day, week or month. Not recommended for mobile; formats 9:16.
 - [Context-window budget](/charts/context-budget.md): Use a context-window budget to show what fills a model's context on each call or turn, part by part, against its limit, and where the context starts again. Takes any { limit?, parts?, turns: [{ turn, phase?, <part>: tokens, ... }], events?: [{ turn, kind }] }: an AI agent's calls split into system prompt, tools, history, tool results, code and reply, or any budget filled step by step (memory, disk, a cache). Adapts to mobile; formats none.
 - [Contour lines](/charts/contour-lines.md): Use contour lines (stacked ridgelines) to show the same yearly shape repeated many times, like a record sleeve, so both the cycle and its drift show at once. Not recommended for mobile; formats none.
 - [Cycle plot](/charts/cycle-plot.md): Use a cycle plot to separate a seasonal pattern from the long trend: one small line per month (or weekday) across the years, side by side. Adapts to mobile; formats 16:9, 9:16.
@@ -258,6 +260,7 @@ To visualize a multi-agent system, an orchestrator and its subagents, or an agen
 - [Counter ticker](/charts/counter-ticker.md): Use a counter ticker to turn a yearly total into a rate people can feel, counting up live at its real speed per second. Adapts to mobile; formats 16:9, 9:16.
 - [Everyday equivalents](/charts/everyday-equivalents.md): Use everyday equivalents to restate one abstract number as familiar things, so a reader can feel how much it is. Adapts to mobile; formats 16:9, 9:16.
 - [Explorable](/charts/explorable.md): Use an explorable when the reader should own one input: drag a number in a sentence and the chart recomputes from real data. Adapts to mobile; formats 16:9.
+- [Gauge chart](/charts/gauge.md): Use a gauge chart to show where one reading sits between a low and a high end, and how it got there. Adapts to mobile; formats 16:9, 9:16.
 - [How many fit](/charts/how-many-fit.md): Use a how-many-fit chart to make a ratio of sizes countable: pour the smaller thing into the bigger one and count them as they land. Adapts to mobile; formats 16:9.
 - [Log bars](/charts/log-bars.md): Use log bars to compare values that span many orders of magnitude, where each step on the axis multiplies by ten. Adapts to mobile; formats 16:9.
 - [Magnitude dots](/charts/magnitude-dots.md): Use magnitude dots to show totals as dots that each stand for a fixed amount, so millions become countable. Adapts to mobile; formats 16:9.
@@ -279,5 +282,6 @@ To visualize a multi-agent system, an orchestrator and its subagents, or an agen
 - [Sentence lengths](/charts/sentence-lengths.md): Use a sentence-length chart to show the rhythm of a text: every sentence as a bar, in reading order, as tall as its word count. Not recommended for mobile; formats none.
 - [Sentiment strip](/charts/sentiment-strip.md): Use a sentiment strip to show how the mood of a text moves from start to end: every sentence as a thin bar, coloured by its sentiment score. Adapts to mobile; formats 16:9, 9:16.
 - [Text timeline](/charts/text-timeline.md): Use a text timeline to place words or phrases along time, so the language of each period can be read in order. Adapts to mobile; formats 16:9.
+- [Word cloud](/charts/word-cloud.md): Use a word cloud to show what a text is about at a glance: the more often a word comes up, the bigger it is. Not recommended for mobile; formats 9:16.
 - [Word frequency](/charts/word-frequency.md): Use word frequency bars to show the most used words in a text, sorted, once the common little words are removed. Adapts to mobile; formats 16:9, 9:16.
 - [Word tree](/charts/word-tree.md): Use a word tree to show what follows a word in a text: branches split wherever the next words differ, sized by how often each path appears. Adapts to mobile; formats none.

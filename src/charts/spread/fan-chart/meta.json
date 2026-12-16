@@ -22,6 +22,7 @@
   "sound": "Paper unrolls as it draws left to right. No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "soundPicks": {"appear": "paper-roll"},
   "tags": ["forecast", "projection", "uncertainty", "bands", "population", "prediction interval"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "World Population Prospects 2024: total population by sex (probabilistic projections)", "publisher": "United Nations, Department of Economic and Social Affairs, Population Division", "url": "https://population.un.org/wpp/downloads", "license": "CC BY 3.0 IGO", "retrieved": "2026-12-01" },
   "note": "The central line is the UN medium variant; the bands are the UN's 80% and 95% prediction intervals. The median projection peaks at 10.3 billion in the 2080s."

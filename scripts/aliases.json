@@ -14,9 +14,9 @@
  ],
  "radar": [
   "spider chart",
+  "radar chart",
   "web chart",
-  "star plot",
-  "radar chart"
+  "star plot"
  ],
  "calendar-quilt": [
   "calendar heatmap",
@@ -45,6 +45,7 @@
   "tornado chart"
  ],
  "waterfall": [
+  "waterfall chart",
   "bridge chart",
   "cascade chart"
  ],
@@ -95,7 +96,8 @@
   "dot strip"
  ],
  "box-plot": [
-  "box and whisker plot"
+  "box and whisker plot",
+  "box plot"
  ],
  "raincloud": [
   "raincloud plot"
@@ -138,7 +140,8 @@
  ],
  "force-network": [
   "network graph",
-  "force-directed graph"
+  "force-directed graph",
+  "network diagram"
  ],
  "edge-bundling": [
   "hierarchical edge bundling"
@@ -214,7 +217,63 @@
   "concordance"
  ],
  "gantt": [
+  "gantt chart",
+  "timeline chart",
   "Gantt chart",
   "project timeline"
+ ],
+ "sorted-bars": [
+  "bar chart",
+  "bar graph",
+  "horizontal bar chart"
+ ],
+ "line-crosshair": [
+  "line chart",
+  "line graph"
+ ],
+ "donut": [
+  "donut chart",
+  "doughnut chart",
+  "pie chart"
+ ],
+ "event-timeline": [
+  "timeline chart",
+  "timeline"
+ ],
+ "correlation-heatmap": [
+  "heatmap",
+  "heat map",
+  "correlation matrix"
+ ],
+ "stacked-bars": [
+  "stacked bar chart"
+ ],
+ "grouped-bars": [
+  "grouped bar chart",
+  "clustered bar chart"
+ ],
+ "scatter": [
+  "scatter plot",
+  "scatter chart",
+  "scatter graph"
+ ],
+ "bubble": [
+  "bubble chart"
+ ],
+ "histogram": [
+  "histogram chart"
+ ],
+ "world-choropleth": [
+  "choropleth map",
+  "world map chart"
+ ],
+ "funnel": [
+  "funnel chart"
+ ],
+ "area": [
+  "area chart"
+ ],
+ "treemap": [
+  "treemap chart"
  ]
 }

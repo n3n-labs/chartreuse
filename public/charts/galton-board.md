@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add galton-board`, or registry item `/r/galton-board.json`
 - Example: **In half the world's countries, a newborn can expect to live past 75** (Life expectancy at birth, 2023; 236 countries and territories in two-year bins)
 - How to read it: Each ball is one country, landing in the bin for its life expectancy; the dashed line is the median.
+- Labels: Mobile, Physics, Gravity, ASMR
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 
 ## Use it when

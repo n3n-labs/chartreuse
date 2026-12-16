@@ -67,6 +67,9 @@
     "nature",
     "climate"
   ],
+  "labels": [
+    "classic"
+  ],
   "hints": {
     "sides": {
       "gain": "Forest gained",

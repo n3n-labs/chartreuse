@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add us-choropleth`, or registry item `/r/us-choropleth.json`
 - Example: **Idaho and Florida grew fastest since 2020; New York shrank most** (Change in resident population, April 2020 to July 2024, %)
 - How to read it: States in the first ink gained people and those in the second lost them; darker means a bigger change, and the dots below put every state on one scale.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when

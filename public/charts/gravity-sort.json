@@ -63,6 +63,11 @@
     "gravity",
     "dot plot"
   ],
+  "labels": [
+    "physics",
+    "gravity",
+    "fun"
+  ],
   "hints": {
     "groups": [
       "Rocky planets",

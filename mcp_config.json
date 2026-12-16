@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] }
+  }
+}

@@ -80,6 +80,9 @@
     "climate",
     "cities"
   ],
+  "labels": [
+    "classic"
+  ],
   "hints": {
     "lowWord": "coldest",
     "highWord": "hottest",

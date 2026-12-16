@@ -18,6 +18,7 @@
   "motion": "The line draws on through 145 years at an even pace, with bars and callouts appearing as it reaches them.", "motionDir": "chord-a",
   "sound": "A pop pitched by temperature on hover; a chime per callout on the tour. Quiet between steps; mute it from its card.",
   "tags": ["annotation", "callouts", "storytelling", "climate", "temperature", "warming"],
+  "labels": ["story"],
   "annotations": [{"kind": "underline", "on": "\"warmest\" in the record year's note"}],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "GISS Surface Temperature Analysis (GISTEMP v4), global annual means", "publisher": "NASA Goddard Institute for Space Studies", "url": "https://data.giss.nasa.gov/gistemp/", "license": "Public domain (NASA data)", "retrieved": "2026-12-01" },

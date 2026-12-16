@@ -51,6 +51,10 @@
     "temperature",
     "warming"
   ],
+  "labels": [
+    "classic",
+    "story"
+  ],
   "annotations": [
     {
       "kind": "arrow",

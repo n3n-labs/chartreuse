@@ -8,15 +8,18 @@ import { isMuted, onMute, setMuted } from "../lib/soundgate";
 import { ChartFrame } from "../components/ChartFrame";
 import { trackSearch, track } from "../lib/track";
 import { today, type Today } from "../lib/today";
-import { PRELAUNCH, GH_LIVE, REPO, ISSUE_BUG, ISSUE_CHART, TODAY_INSTALL, AGENT_PROMPT, install } from "../lib/launch";
+import { PRELAUNCH, GH_LIVE, REPO, starUrl, ISSUE_BUG, ISSUE_CHART, TODAY_INSTALL, AGENT_PROMPT, install } from "../lib/launch";
 import { GitHubMark } from "../components/GitHub";
+import { POPULAR } from "../lib/popular";
 
 const TYPED = ["I have weekly counts for a year", "show before and after for each country", "what share each group makes up", "something playful with physics", "a fantasy map of my data", "how big is a trillion", "how people flow through a funnel", "words people use most"];
 // The small example buttons under the search, as on the first home page: each one fills the search.
 const EXAMPLES = TYPED.slice(0, 6);
-// "A few to try": three that cover time, flow and maps, plus one from another kind of data each visit.
-const FEATURED = ["sankey", "world-choropleth"];
-const DEMOS = ["bar-race", "ranked-table", "sankey", "archipelago"].map(id => {
+// "Popular charts": the most searched chart types (src/lib/popular.ts), 2 columns x 3 rows, each under its common name.
+const FEATURED = ["sorted-bars", "line-crosshair", "correlation-heatmap", "gantt", "bubble", "radar"];
+// Hero tabs: the popular types with the most motion and sound (Neha, 15 Dec: "most popular chart types", not Sankey).
+const TAB: Record<string, string> = { "bar-race": "Bar chart race", donut: "Pie & donut", "force-network": "Network graph", "ranked-table": "Leaderboard" };
+const DEMOS = ["bar-race", "donut", "force-network", "ranked-table"].map(id => {
   const meta = CHARTS.find(m => m.id === id)!;
   return id === "ranked-table" ? { ...meta, name: "Leaderboard", hints: { ...meta.hints, view: "leaderboard" },
     howToRead: "Rows move down as the strongest earthquake enters the ranking. Bars show magnitude." } : meta;
@@ -201,7 +204,7 @@ const SETUPS = [
 // Install tabs, one copy button each; before launch the routes that need npm say how to install today.
 function InstallTabs({ where, id = "bar-race" }: { where: string; id?: string }) {
   const [tab, setTab] = useState(SETUPS[0].id); const s = SETUPS.find((x) => x.id === tab)!;
-  const code = s.code.replace("bar-race", id) + (where === "hero" && s.id === "cli" ? " --via home" : "");
+  const code = s.code.replace("bar-race", id);
   return (<div className="hm-install">
     <div className="hm-tabs" role="tablist" aria-label="Install">{SETUPS.map((x) => <button key={x.id} type="button" role="tab" aria-selected={x.id === tab} className="cr-chip" aria-pressed={x.id === tab} onClick={() => { setTab(x.id); track("install.method_selected", { method: x.id, where, chart_id: id }); }}>{x.label}</button>)}</div>
     <div className="hm-code" role="tabpanel"><pre><code>{code}</code></pre><Copy key={code} text={code} event={["install.copied", { method: s.id, where, chart_id: id }]} /></div>
@@ -242,7 +245,7 @@ export function Install({ id, note = true, agent = false }: { id: string; note?:
   </div>);
 }
 const GH = <GitHubMark />;
-export const StarLink = ({ label = "Star on GitHub" }: { label?: string }) => !GH_LIVE ? null : <a className="cr-chip hm-gh" href={REPO} rel="noopener" onClick={() => track("github.star_clicked", { where: "home" })}>{GH}{label}</a>;
+export const StarLink = ({ label = "Star on GitHub" }: { label?: string }) => !GH_LIVE ? null : <a className="cr-chip hm-gh" href={starUrl("home")} rel="noopener" onClick={() => track("github.star_clicked", { where: "home", placement: "home" })}>{GH}{label}</a>;
 function HowTo({ onTry }: { onTry: () => void }) {
   return (
     <section className="wrap hm-how hm-sec sm-hide" aria-labelledby="hm-how-h">
@@ -321,8 +324,8 @@ function VideoExplainers() {
       <p className="hm-lede">Ask ChatGPT to write a short script from your data. Bring the numbers into Studio, pick a chart and time the motion to your voiceover.</p>
       <p className="hm-lede">Studio gives you a command to run locally. Export a free MP4 with sound or a silent looping GIF.</p>
       <div className="hm-hero-btns">
-        <Link className="cr-chip hm-primary" to="/studio/sankey?tab=export&format=mp4" onClick={() => track("video.studio_opened", { format: "mp4" })}>Make an MP4</Link>
-        <Link className="cr-chip" to="/studio/sankey?tab=export&format=gif" onClick={() => track("video.studio_opened", { format: "gif" })}>Make a GIF</Link>
+        <Link className="cr-chip hm-primary" to="/studio/bar-race?tab=export&format=mp4" onClick={() => track("video.studio_opened", { format: "mp4" })}>Make an MP4</Link>
+        <Link className="cr-chip" to="/studio/bar-race?tab=export&format=gif" onClick={() => track("video.studio_opened", { format: "gif" })}>Make a GIF</Link>
       </div>
       <p className="hm-samples">Download the example chart · <a href="/examples/electricity.mp4" download onClick={() => track("video.download_clicked", { format: "mp4" })}>MP4</a> · <a href="/examples/electricity.gif" download onClick={() => track("video.download_clicked", { format: "gif" })}>GIF</a></p>
     </div>
@@ -355,7 +358,7 @@ function Showcase() {
     sound.on = true;
     restart(n => n + 1);
   };
-  const prompt = `Install the Chartreuse ${demo.name} in this project with npx chartreuse add ${demo.id} --via home-agent. Read https://chartreuse.dev/charts/${demo.id} and use the chart's source and sample data to mount a working example with a sound toggle.${demo.id === "ranked-table" ? " Set meta.hints.view to leaderboard." : ""} Start the dev server and give me the URL.`;
+  const prompt = `Install the Chartreuse ${demo.name} in this project with npx chartreuse add ${demo.id}. Read https://chartreuse.dev/charts/${demo.id} and use the chart's source and sample data to mount a working example with a sound toggle.${demo.id === "ranked-table" ? " Set meta.hints.view to leaderboard." : ""} Start the dev server and give me the URL.`;
   return <section className="hero wrap hm-sec hm-hero">
     <div className="hm-hero-text">
       <h1>Chart<span>reuse</span></h1>
@@ -366,12 +369,11 @@ function Showcase() {
         <Copy key={demo.id} text={prompt} label="Copy agent prompt" event={["agent_prompt.copied", { chart_id: demo.id, where: "hero" }]} />
       </div>
       <InstallTabs where="hero" id={demo.id} />
-      <a className="hm-watch" href="#film">▶ Watch the Studio film · 40s</a>
     </div>
     <div className="hm-hero-chart">
       <div className="hm-tabs" role="group" aria-label="Live examples">
         {DEMOS.map(m => <button type="button" key={m.id} className="cr-chip" aria-pressed={m.id === demo.id}
-          onClick={() => { if (m.id !== demo.id) { select(m); track("showcase.selected", { chart_id: m.id }); } }}>{m.name}</button>)}
+          onClick={() => { if (m.id !== demo.id) { select(m); track("showcase.selected", { chart_id: m.id }); } }}>{TAB[m.id] ?? m.name}</button>)}
       </div>
       <div className="hm-demo-tools">
         <button type="button" className="cr-chip" aria-pressed={audible} onClick={hear}>{audible ? "♪ Mute this chart" : "♪ Hear this chart"}</button>
@@ -390,9 +392,8 @@ export function Home() {
   // and on phones they mount no charts; Docs, Quickstart, MCP and Skill sit in the Menu.
   const narrow = useNarrow();
   const found = useMemo(() => forgivingSearch(q, CHARTS, 4), [q]), hits = found.hits;
-  // four to try: different kinds of data each time
-  const featured = useMemo(() => { const pick = FEATURED.map((id) => CHARTS.find((m) => m.id === id)).filter(Boolean) as typeof CHARTS; const seen = new Set(pick.map((m) => m.family));
-    const more = [...CHARTS].sort(() => Math.random() - .5).filter((m) => m.id !== "bar-race" && !m.id.startsWith("run-") && !seen.has(m.family) && seen.add(m.family)).slice(0, 4 - pick.length); return [...pick, ...more]; }, []);
+  const featured = useMemo(() => FEATURED.map((id) => CHARTS.find((m) => m.id === id)).filter(Boolean) as typeof CHARTS, []);
+  const named = (id: string) => POPULAR.find(([i]) => i === id)?.[1] ?? id;
   useEffect(() => { const t = setTimeout(() => setParams(q ? { q } : {}, { replace: true }), 300); return () => clearTimeout(t); }, [q]);
   useEffect(() => trackSearch(q, hits), [q]); // search.performed once typing pauses
   // typewriter placeholder, cycling the examples
@@ -420,9 +421,10 @@ export function Home() {
       </section>
       <VideoExplainers />
       <DataToday />
-      <section className="wrap hm-sec hm-try sm-hide">
-        <div className="hm-row-h"><h2 className="sec">A few to try</h2><Link to="/charts">See all {CHART_COUNT} →</Link></div>
-        <div className="results hm-grid">{featured.map((m, i) => <div key={m.id} style={{ animationDelay: `${i * 60}ms` }}>{narrow ? <Link to={`/charts/${m.id}`}>{m.name}</Link> : <ChartFrame meta={m} compact />}</div>)}</div>
+      <section className="wrap hm-sec hm-try">
+        <div className="hm-row-h"><h2 className="sec" id="hm-pop-h">Popular charts</h2><Link to="/charts">See all {CHART_COUNT} →</Link></div>
+        <div className="results hm-grid">{featured.map((m, i) => <div key={m.id} style={{ animationDelay: `${i * 60}ms` }}><Link className="hm-why" to={`/charts/${m.id}`}>{named(m.id)} →</Link>{narrow ? null : <ChartFrame meta={m} compact />}</div>)}</div>
+        <nav className="hm-pop" aria-labelledby="hm-pop-h"><ul>{POPULAR.map(([id, name]) => <li key={id}><Link className="cr-chip" to={`/charts/${id}`}>{name}</Link></li>)}</ul></nav>
       </section>
       <Agents />
       <HowTo onTry={toSearch} />

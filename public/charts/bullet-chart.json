@@ -63,6 +63,9 @@
     "environment",
     "cities"
   ],
+  "labels": [
+    "classic"
+  ],
   "hints": {
     "target": {
       "unit": "µg/m³",

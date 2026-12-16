@@ -21,6 +21,7 @@
   "sound": "A pop on hover, higher for busier hexagons. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "outline of the Pacific", "in": "title"}],
   "tags": ["hexbin", "binning", "density", "many points", "earthquakes", "map", "ring of fire", "geology"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "ANSS Comprehensive Earthquake Catalog (FDSN event web service)", "publisher": "US Geological Survey Earthquake Hazards Program", "url": "https://earthquake.usgs.gov/fdsnws/event/1/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
   "note": "Coordinates rounded to 0.1°. Land outline: Natural Earth 1:110m via world-atlas (public domain). Hexagons are drawn on the Equal Earth projection, so they cover equal areas."

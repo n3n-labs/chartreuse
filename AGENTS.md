@@ -1,6 +1,6 @@
 # Chartreuse: rules for agents
 
-Chartreuse is a chart library with motion and sound, for AI agents and people. <!-- chart-count -->215<!-- /chart-count --> chart types, grouped by **data type** (`src/lib/types.ts` → `FAMILIES`). Every chart is live with **real public data** and its source. Code ships as registry items (`npm run registry`), installed by `cli/chartreuse.mjs`; there is no server. The public site is https://chartreuse.dev (`cli/site.mjs`; set `CHARTREUSE_URL` / `CHARTREUSE_SITE` only for a local test). Launch plan: `docs/launch.md`.
+Chartreuse is a chart library with motion and sound, for AI agents and people. <!-- chart-count -->218<!-- /chart-count --> chart types, grouped by **data type** (`src/lib/types.ts` → `FAMILIES`). Every chart is live with **real public data** and its source. Code ships as registry items (`npm run registry`), installed by `cli/chartreuse.mjs`; there is no server. The public site is https://chartreuse.dev (`cli/site.mjs`; set `CHARTREUSE_URL` / `CHARTREUSE_SITE` only for a local test). Launch plan: `docs/launch.md`.
 
 In the private repo, before changing or running anything, read `context/README.md` (the public copy leaves `context/` out): it indexes the glossary, features, architecture, decision log and lessons.
 
@@ -9,6 +9,13 @@ All open source (Neha 2026-12-07): every chart is free and MIT, and each `meta.j
 ## Add or change a chart
 
 Any work in `src/charts/` follows `.claude/skills/add-chart/SKILL.md` (Claude loads it as the `add-chart` skill; other agents read the file first). It holds the steps from data to a clean grade, the design rules, the `meta.json` options in `reference/meta.md` and the gotchas that broke real charts in `reference/gotchas.md`. A chart is done when `npm run grade -- <id>` shows no ✗ and you have looked at every render it writes to `qa/grades/<id>/`.
+
+**Show the chart in its PR (Neha 2026-12-15).** Every PR that adds a chart, or changes how one looks, moves or sounds, carries these in its description, so she can review it without running anything:
+
+- **Chart:** a screenshot of the finished chart.
+- **Video with audio:** an MP4 from `chartreuse render <id> --sound-level normal`, never `--silent`. Say at which second each key sound plays, or that the chart has none.
+
+How to make them show while the repo is private (raw.githubusercontent.com links 404 there): commit the files to `content/assets/<date>/` on the PR's branch and link them as `https://github.com/neha-nupoor/chartreuse/blob/<branch>/<path>?raw=true`. Images written as `![alt](that link)` render inline for anyone signed in to GitHub with access. GitHub only plays a video inline when it was uploaded through its web editor, so also add a short silent GIF preview (`ffmpeg ... fps=5,scale=640:-1`, under 10 MB) inline, and link the MP4 with sound with the same `?raw=true` form; it plays in the browser. Don't put unreleased media on a public bucket without Neha's OK. A path on your machine or a localhost link doesn't count. Play the MP4 before you post it. It is drawn frame by frame and can't show stutter, so check smoothness on the live page and report what you measured. The PR isn't ready for review until the files open from it.
 
 ## Prevent memory leaks in chart playback
 

@@ -82,6 +82,9 @@
     "co2",
     "emissions"
   ],
+  "labels": [
+    "classic"
+  ],
   "hints": {
     "highlight": [
       "China",

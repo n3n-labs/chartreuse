@@ -60,7 +60,12 @@ export function fitText(el: HTMLElement) {
       else retries = 0;
     });
   }
-  const mo = new MutationObserver(later); mo.observe(el, { childList: true, subtree: true, characterData: true });
+  // A label's words changing (a counting number, a bar race's values every frame) never changes its size here: the size
+  // follows the text's on-screen scale, not its content. Passing on those made every animation frame measure every label
+  // of the chart (getScreenCTM, getComputedStyle: forced layouts), which stalled the home page's bar race (Neha, 15 Dec).
+  const wordsOnly = (m: MutationRecord) => m.type === "characterData" || (m.type === "childList" && m.target instanceof Element && m.target.closest("text") != null
+    && [...m.addedNodes, ...m.removedNodes].every((n) => n.nodeType === 3));
+  const mo = new MutationObserver((list) => { if (!list.every(wordsOnly)) later(); }); mo.observe(el, { childList: true, subtree: true, characterData: true });
   const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(later) : null; ro?.observe(el);
   later();
   return stop;

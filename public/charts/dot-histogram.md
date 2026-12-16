@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add dot-histogram`, or registry item `/r/dot-histogram.json`
 - Example: **Physics Nobel winners are getting older: the median age rose from 45 to 72** (Age of every Physics laureate in the year of the award, 1901 to 2026, stacked in two-year bins)
 - How to read it: Each dot is one laureate, coloured by when they won; the dashed lines mark each era's median age.
+- Labels: Mobile, Gravity, ASMR
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 16:9
 
 ## Use it when

@@ -47,7 +47,7 @@ See [Use your own data](/docs/guides/your-data/) for `--field`, `--hint`, `--lab
 
 An MP4 carries the sounds the chart makes while it plays, and nothing else. Charts sound as they draw (a swish as a sankey flows in, pops as marks land), so the video carries that; hover sounds don't happen in a render. Races, counters and physics charts have the fullest tracks. GIF and PNG are always silent, and so is a screen recording you make yourself. For a reel, treat Chartreuse as the motion and add voice-over or music in your editor.
 
-- `--sound-level ambient|soft|normal`: about -30, -24 or -18 LUFS (default `ambient`).
+- `--sound-level ambient|soft|normal`: about -30, -24 or -18 LUFS (default `normal`; `ambient` sits under a voice-over).
 - `--sound-volume 0-1` on top of that, or `--silent` for no sound track.
 - `--sound-theme quiet|bold` picks the sound set. By default it follows the tone: bold for the bold tone, else quiet.
 
@@ -65,13 +65,21 @@ A 1080x1350 slide with a 1080-wide 16:9 chart leaves about 740 px above it for t
 
 ## Fonts without a network
 
-Renders load the theme's fonts from Google Fonts. Where that's blocked (CI, sandboxes), install them as packages and every render uses them, with no network at all:
+The site's fonts (Inter, Hanken Grotesk, Geist, Geist Mono and Shantell Sans) ship with Chartreuse, so renders draw them with no network, in CI and sandboxes too. A theme with other fonts loads them from Google Fonts, or with no network from a package:
 
 ```bash
-npm i -D @fontsource-variable/inter @fontsource-variable/hanken-grotesk @fontsource-variable/geist-mono @fontsource-variable/shantell-sans
+npm i -D @fontsource-variable/<name>
 ```
 
-A theme with other fonts needs those families too (`@fontsource-variable/<name>`, or `@fontsource/<name>`). `--offline` blocks every network request; any family not installed then falls back to system fonts, and `render` names the packages to add.
+`--offline` blocks every network request; a family that isn't installed then falls back to system fonts, and `render` names the package to add.
+
+## Browser
+
+`render` uses a Chrome, Edge or Chromium that's already installed. To pick one, set `CHROME` to its program (on a Mac the `.app` folder is fine): `CHROME="/Applications/Google Chrome.app" npx chartreuse render …`. If none is installed: `npx playwright-core install chromium-headless-shell`.
+
+## The cover frame
+
+Feeds show a video's first frame as its cover. `--cover` makes that frame the finished chart; the motion plays after it.
 
 ## Timing
 

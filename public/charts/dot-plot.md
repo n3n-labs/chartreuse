@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add dot-plot`, or registry item `/r/dot-plot.json`
 - Example: **Women outlive men everywhere, and by more than a decade in Ukraine and Russia** (Life expectancy at birth, years, 2023)
 - How to read it: Each row is a country: the blue dot is women, the orange dot is men, and the number on the right is the gap.
+- Labels: Mobile, Interactive, Classic
 - Interactive: sort
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 

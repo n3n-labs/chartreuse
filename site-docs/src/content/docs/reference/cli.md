@@ -54,7 +54,8 @@ Records a chart you've added to an MP4, GIF or PNG on your machine. Guide: [Reco
 | `--fps N` | Default 30 (GIF 15) |
 | `--seconds N` | Video length. Default: until the motion settles, plus 1.5 s |
 | `--at S` | PNG: the frame at S seconds |
-| `--offline` | No network: fonts only from installed Fontsource packages (`npm i -D @fontsource-variable/inter …`), else system fonts. With those packages installed, every render uses them |
+| `--cover` | MP4: the first frame is the finished chart (the cover a feed shows), then the motion plays |
+| `--offline` | No network at all. The site's fonts ship with Chartreuse; a theme's other fonts need a Fontsource package (`npm i -D @fontsource-variable/<font>`), else system fonts |
 | `--dir path` | The folder that holds `chartreuse/` (default: here) |
 
 **Sound and timing**
@@ -62,7 +63,7 @@ Records a chart you've added to an MP4, GIF or PNG on your machine. Guide: [Reco
 | Option | |
 |---|---|
 | `--silent` | No sound track |
-| `--sound-level ambient\|soft\|normal` | About -30, -24 or -18 LUFS (default `ambient`) |
+| `--sound-level ambient\|soft\|normal` | About -30, -24 or -18 LUFS (default `normal`; `ambient` sits under a voice-over) |
 | `--sound-volume 0-1` | On top of the level |
 | `--sound-theme quiet\|bold` | The sound set; default follows the tone (bold tone: bold, else quiet) |
 | `--speed N` | 0.25–3, chart time against video time. Default: automatic, 8–15 s |
@@ -120,4 +121,5 @@ Starts the [MCP server](/docs/agents/mcp/) on stdio.
 |---|---|
 | `CHARTREUSE_TELEMETRY=0` | Turn off anonymous usage counts (`DO_NOT_TRACK=1` and `CI=true` do too) |
 | `CHARTREUSE_VIA=skill` | Marks runs started by an agent skill (or pass `--via skill`) |
+| `CHARTREUSE_NO_STAR=1` | Skip the one-time "A star helps" line printed after your first render (`CI=true` skips it too) |
 | `CHARTREUSE_URL` | Read charts from another copy of the site, for local development |

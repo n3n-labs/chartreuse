@@ -18,6 +18,7 @@
   "motion": "The number counts up from 1959's level to today's while the line draws itself, then the change badge appears.", "motionDir": "none",
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "tags": ["big number", "KPI", "headline figure", "stat tile", "carbon dioxide", "climate", "Keeling curve"],
+  "labels": ["classic", "story"],
   "hints": { "caption": "carbon dioxide in the air at Mauna Loa, {year} average" },
   "annotations": [{"kind": "badge", "on": "the change on the year before, with an up or down arrow"}, {"type": "underline", "words": "427", "in": "title"}],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",

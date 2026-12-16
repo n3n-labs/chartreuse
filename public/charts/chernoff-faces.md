@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add chernoff-faces`, or registry item `/r/chernoff-faces.json`
 - Example: **Costa Rica smiles almost as wide as Finland on half the income** (Happiness (0–10 life evaluation), life expectancy and GDP per person (PPP) for 12 countries)
 - How to read it: Each face is one country: a wider smile is a higher happiness score, bigger eyes a longer life expectancy and a wider face a higher GDP per person (log scale).
+- Labels: Mobile, Interactive, Fun, Hand-drawn pointers
 - Interactive: sort
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 

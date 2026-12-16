@@ -21,6 +21,7 @@
   "annotations": [{"type": "callout", "at": "2024", "text": "{label}: {value}"}, {"type": "underline", "words": "four times", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},
   "tags": ["uncertainty", "confidence band", "climate", "temperature", "warming", "fading band"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Average temperature anomaly (HadCRUT5)", "publisher": "Our World in Data (Met Office Hadley Centre)", "url": "https://ourworldindata.org/grapher/temperature-anomaly", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "The fading is drawn by treating the 95% range as a normal error and nesting bands at 30% to 95% confidence; the data gives only the 95% range.",

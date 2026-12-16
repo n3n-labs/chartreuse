@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add particle-flow`, or registry item `/r/particle-flow.json`
 - Example: **Of every 100 units of sunlight reaching Earth, 29 bounce straight back to space** (Earth's energy budget, global average, percent of incoming sunlight)
 - How to read it: Each dot is 1% of the sunlight arriving at the top of the atmosphere; it turns from sunlight to heat where it is absorbed, then rises back to space.
+- Labels: Mobile, Motion, ASMR, Hand-drawn pointers
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

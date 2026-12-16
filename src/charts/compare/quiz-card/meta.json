@@ -18,6 +18,7 @@
   "motion": "The cards fill up from the bottom to their values after you choose, and the two foods light up on the strip below.", "motionDir": "up",
   "sound": "A chime for a right answer; a low pop for a wrong one. Quiet between steps; mute it from its card.",
   "tags": ["quiz", "game", "guess", "pairs", "which is bigger", "food", "climate", "carbon footprint"],
+  "labels": ["fun"],
   "hints": { "question": "which has the bigger footprint per kilo?", "pairs": [["Dark Chocolate", "Poultry Meat"], ["Pig Meat", "Cheese"], ["Fish (farmed)", "Coffee"], ["Tofu", "Rice"], ["Milk", "Soy milk"], ["Bananas", "Tomatoes"], ["Rice", "Eggs"]] },
   "mobile": "desktop", "mobileNote": "8 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Greenhouse gas emissions per kilogram of food product", "publisher": "Our World in Data (Poore and Nemecek, 2018, Science)", "url": "https://ourworldindata.org/grapher/ghg-per-kg-poore", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

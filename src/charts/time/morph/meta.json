@@ -20,6 +20,7 @@
   "sound": "A pop on hover pitched by category. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "after 2000", "in": "title"}],
   "tags": ["morph", "unit chart", "transition", "bars", "dots", "nobel prize", "women", "history"],
+  "labels": ["motion"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Nobel Prize laureates, API v2.1", "publisher": "Nobel Prize Outreach", "url": "https://www.nobelprize.org/about/developer-zone-2/", "license": "CC0 1.0", "retrieved": "2026-12-01" },
   "note": "Marie Curie won twice (Physics 1903, Chemistry 1911), so 70 prizes went to 69 women."

@@ -1,0 +1,26 @@
+{
+  "id": "word-cloud",
+  "name": "Word cloud",
+  "family": "text",
+  "tier": "free",
+  "summary": "Use a word cloud to show what a text is about at a glance: the more often a word comes up, the bigger it is.",
+  "title": "Moby-Dick says “whale” more than twice as often as “Ahab”",
+  "subtitle": "The most used words in Herman Melville's novel, common little words left out",
+  "howToRead": "The bigger the word, the more often it comes up: its lettering covers an area in proportion to its count.",
+  "useWhen": ["a first impression of what a text, a set of reviews or survey answers is about", "one or two words stand far above the rest", "an opener or a poster where the words themselves are the picture"],
+  "avoidWhen": ["readers must compare counts precisely (use word frequency bars)", "the counts are close together: the cloud will look like noise", "words need their context to make sense (use a word tree or keyword in context)", "long words matter: they look bigger than short words with the same count"],
+  "fields": [
+    { "name": "word", "type": "text", "description": "a word or a short phrase" },
+    { "name": "count", "type": "number", "description": "times it comes up; sets the word's size", "unit": "times", "format": "count", "sign": "non-negative" }
+  ],
+  "interactions": ["hover or tap a word for its count, its rank and how it compares with the top word"],
+  "motion": "The most used word lands first, then the others settle round it in order of rank.", "motionDir": "scatter",
+  "sound": "One soft landing for the top word, then loose plucks as the others settle; a soft pop on hover; mute it from its card.",
+  "hints": { "compare": "ahab" },
+  "tags": ["word cloud", "tag cloud", "wordle", "text", "words", "frequency", "reviews", "survey answers", "books", "Moby-Dick"],
+  "labels": ["classic"],
+  "annotations": [{ "type": "underline", "words": "whale", "in": "title", "style": "ink", "ink": 0 }],
+  "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-15", "ratios": ["9:16"], "bestRatio": "9:16",
+  "source": { "title": "Moby-Dick; or, The Whale by Herman Melville (eBook #2701)", "publisher": "Project Gutenberg", "url": "https://www.gutenberg.org/ebooks/2701", "license": "Public domain in the USA (Project Gutenberg License)", "retrieved": "2026-12-15" },
+  "note": "Counted from the plain-text edition, chapters and epilogue only, without chapter headings; possessive 's is folded into the word, and “whales” is counted apart from “whale”. Common function words (the, upon, seemed, thou…) are left out; the full list is in fetch.mjs. The top 140 words are in the data."
+}

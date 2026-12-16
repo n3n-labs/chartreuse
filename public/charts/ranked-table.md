@@ -5,7 +5,8 @@
 - Data type: Values per item (`compare`)
 - Free (MIT): install with `npx chartreuse add ranked-table`, or registry item `/r/ranked-table.json`
 - Example: **Kamchatka's magnitude 8.8 released more energy than 2025's other big earthquakes put together** (Every earthquake of magnitude 7 or more in 2025, ranked by magnitude; bars show energy as a share of the largest)
-- How to read it: Bars compare energy with the 8.8 quake by default; switch to magnitude or the leaderboard for raw scores.
+- How to read it: Bars compare energy with the 8.8 quake by default; switch to magnitude or the leaderboard for raw scores, coloured by region.
+- Labels: Mobile, Interactive, Motion, Classic
 - Interactive: regroup
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
@@ -21,13 +22,14 @@
 - only one attribute per item (use sorted bars)
 
 ## Data it needs
-A list of rows, one object per row (the example has 16): `place`, `mag` required; `depth`, `date`, `tsunami`, `url` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
+A list of rows, one object per row (the example has 16): `place`, `mag` required; `depth`, `date`, `region`, `tsunami`, `url` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `place` (place): each row's label (the USGS place name of the epicentre; tidied by the hints trim and short)
 - `mag` (number, unit "magnitude", format decimal): the value rows are ranked by (moment magnitude; with the unit magnitude the bars can show energy)
 - `depth` (number, unit "km", format count): optional column: depth of the hypocentre, km
 - `date` (date): optional column: date (UTC); also breaks ties, earliest first
+- `region` (category): optional: the region the epicentre lies in; colours the leaderboard rows (hints.group), with a small key
 - `tsunami` (number, unit "flag (0 or 1)", format count): optional: USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami); not drawn
 - `entries[].score` (number, unit "points", format decimal): Leaderboard score. Set --unit score=% for percentages.
 - `url` (text): optional: the USGS event page; not drawn

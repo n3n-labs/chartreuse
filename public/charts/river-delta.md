@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add river-delta`, or registry item `/r/river-delta.json`
 - Example: **Three quarters of the world's greenhouse gases flow down the energy channel, and electricity is its widest arm** (World greenhouse gas emissions by sector, 2023, billion tonnes of CO₂-equivalent)
 - How to read it: The river starts as the world's total on the left and splits by sector; each channel's width is that sector's emissions.
+- Labels: Motion, ASMR
 - Phone: Not recommended for mobile (17 labels overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

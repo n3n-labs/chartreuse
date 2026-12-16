@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add zoom-ladder`, or registry item `/r/zoom-ladder.json`
 - Example: **From a water molecule to the visible universe is a climb of more than 36 powers of ten** (Lengths of 30 things, from 280 picometres to 870 yottametres, in metres)
 - How to read it: The window zooms so each thing fills it; the ladder on the right lists every rung, smallest at the bottom, with its power of ten.
+- Labels: Mobile, Interactive, Motion, Story
 - Interactive: zoom
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 

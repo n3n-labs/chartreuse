@@ -19,6 +19,7 @@
   "sound": "A chime on presets. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "five centuries", "in": "title"}],
   "tags": ["explorable", "what if", "reactive document", "bret victor", "space", "planets", "distance", "speed"],
+  "labels": ["story"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Planetary Fact Sheet", "publisher": "NASA Space Science Data Coordinated Archive", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
   "note": "Gaps are the difference between mean orbital distances (orbits taken as circles, planets lined up), so they are the shortest possible straight-line trips; real missions curve and take longer.",

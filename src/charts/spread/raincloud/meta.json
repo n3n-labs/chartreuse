@@ -21,6 +21,7 @@
   "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "almost three decades", "in": "title"}],
   "tags": ["distribution", "raincloud", "violin", "box plot", "raw data", "life expectancy", "health"],
+  "labels": ["gravity", "fun"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Life expectancy", "publisher": "Our World in Data (UN World Population Prospects; Human Mortality Database; Zijdeman et al.)", "url": "https://ourworldindata.org/grapher/life-expectancy", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Countries and territories count once each. Continents follow Our World in Data's grouping.",

@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add data-quilt`, or registry item `/r/data-quilt.json`
 - Example: **Sunspots swell and fade every 11 years, and 1957 was the busiest year since 1950** (Monthly mean total sunspot number, 1950–2025; one patch per year, one stitch per month)
 - How to read it: Each patch is a year, set in rows by decade; its twelve stitches are the months, darker when the Sun had more spots.
+- Labels: Mobile, ASMR, Hand-drawn pointers, Data art
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when

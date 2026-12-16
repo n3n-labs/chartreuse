@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add alluvial`, or registry item `/r/alluvial.json`
 - Example: **Eight countries now get the most power from wind, solar and other renewables; none did in 2000** (Largest source of electricity in each country generating at least 20 TWh, 2000, 2012 and 2024)
 - How to read it: Each strand is one country; it sits in the block of its largest electricity source in each year, so a strand that changes block switched.
+- Labels: Classic
 - Phone: Not recommended for mobile (Smallest labels are 5.9 px on a 390 px phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

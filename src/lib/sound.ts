@@ -13,13 +13,14 @@ try { state.on = localStorage.getItem("cr.sound") === "1"; setMotionPick(localSt
 /** the one motion sound (a, b or c; /sounds), remembered */
 export function chooseMotionSound(p: MotionPick) { setMotionPick(p); try { localStorage.setItem("cr.motion", p); } catch {} }
 
-const PHONE = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches && matchMedia("(max-width: 900px)").matches;
 function ac() {
   if (!ctx) { try { ctx = new (window.AudioContext || (window as any).webkitAudioContext)(); master = ctx.createGain(); master.connect(ctx.destination); out = bus(ctx, master); } catch { return null; } }
-  // level and volume (a Studio look sets window.__crSoundLevel and __crSoundVolume): ambient by default. A phone's small speaker
-  // gets the "normal" level instead: at ambient (-12 dB) the sounds peak around -30 to
-  // -42 dBFS, which a phone speaker doesn't carry; the bus's soft clipper still keeps stacked voices from clipping.
-  if (master) master.gain.value = levelGain(W().__crSoundLevel ?? (PHONE ? "normal" : undefined), W().__crSoundVolume);
+  // level and volume (a Studio look sets window.__crSoundLevel and __crSoundVolume): normal by default. At ambient (-12 dB)
+  // the sounds peak around -30 to -42 dBFS, which phone and laptop speakers don't carry; the bus's soft clipper still keeps
+  // stacked voices from clipping.
+  // Neha, 15 Dec ("is the sound too low? I can't hear it well"): laptops get the normal level too. The quiet set already
+  // plays an octave lower and 2 dB down, and at ambient on top of that its glass sat near -40 dBFS on laptop speakers.
+  if (master) master.gain.value = levelGain(W().__crSoundLevel ?? "normal", W().__crSoundVolume);
   return ctx;
 }
 let cached: { at: number; theme: SoundTheme } | null = null;

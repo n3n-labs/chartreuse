@@ -24,6 +24,7 @@
   "sound": "A soft pop on hover, pitched by rank. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "149 metres", "in": "title"}],
   "tags": ["silhouettes", "to scale", "size comparison", "buildings", "skyscrapers", "cities", "architecture"],
+  "labels": ["fun"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "List of tallest buildings", "publisher": "Wikipedia (from the Council on Tall Buildings and Urban Habitat)", "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
   "note": "The outlines are generic setback towers drawn by code; only the height and floor count carry data."

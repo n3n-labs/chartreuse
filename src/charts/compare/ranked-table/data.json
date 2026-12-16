@@ -4,6 +4,7 @@
   "mag": 8.8,
   "depth": 35,
   "date": "2025-07-29",
+  "region": "Kamchatka",
   "tsunami": 1,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000qw60"
  },
@@ -12,6 +13,7 @@
   "mag": 7.8,
   "depth": 27,
   "date": "2025-09-18",
+  "region": "Kamchatka",
   "tsunami": 1,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000qx2g"
  },
@@ -20,6 +22,7 @@
   "mag": 7.7,
   "depth": 10,
   "date": "2025-03-28",
+  "region": "Inland Asia",
   "tsunami": 0,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000pn9s"
  },
@@ -28,6 +31,7 @@
   "mag": 7.6,
   "depth": 40.7,
   "date": "2025-12-08",
+  "region": "West Pacific",
   "tsunami": 1,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rtdt"
  },
@@ -36,6 +40,7 @@
   "mag": 7.6,
   "depth": 5.6,
   "date": "2025-10-10",
+  "region": "Southern Ocean",
   "tsunami": 1,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rgf4"
  },
@@ -44,6 +49,7 @@
   "mag": 7.6,
   "depth": 14.3,
   "date": "2025-02-08",
+  "region": "Caribbean",
   "tsunami": 1,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000pcdl"
  },
@@ -52,6 +58,7 @@
   "mag": 7.5,
   "depth": 10,
   "date": "2025-08-22",
+  "region": "Southern Ocean",
   "tsunami": 1,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000r2xq"
  },
@@ -60,6 +67,7 @@
   "mag": 7.4,
   "depth": 59.4,
   "date": "2025-10-10",
+  "region": "West Pacific",
   "tsunami": 1,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rfwz"
  },
@@ -68,6 +76,7 @@
   "mag": 7.4,
   "depth": 58,
   "date": "2025-09-13",
+  "region": "Kamchatka",
   "tsunami": 1,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000qvw5"
  },
@@ -76,6 +85,7 @@
   "mag": 7.4,
   "depth": 34,
   "date": "2025-07-20",
+  "region": "Kamchatka",
   "tsunami": 1,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000qdyl"
  },
@@ -84,6 +94,7 @@
   "mag": 7.4,
   "depth": 10,
   "date": "2025-05-02",
+  "region": "Southern Ocean",
   "tsunami": 1,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000pwkn"
  },
@@ -92,6 +103,7 @@
   "mag": 7.3,
   "depth": 38,
   "date": "2025-07-16",
+  "region": "Alaska",
   "tsunami": 1,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000qd1y"
  },
@@ -100,6 +112,7 @@
   "mag": 7.1,
   "depth": 10,
   "date": "2025-01-07",
+  "region": "Inland Asia",
   "tsunami": 0,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000pi9w"
  },
@@ -108,6 +121,7 @@
   "mag": 7,
   "depth": 10.3,
   "date": "2025-12-06",
+  "region": "Alaska",
   "tsunami": 1,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rsy1"
  },
@@ -116,6 +130,7 @@
   "mag": 7,
   "depth": 31,
   "date": "2025-07-28",
+  "region": "Southern Ocean",
   "tsunami": 1,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000qvsf"
  },
@@ -124,6 +139,7 @@
   "mag": 7,
   "depth": 29,
   "date": "2025-03-30",
+  "region": "West Pacific",
   "tsunami": 1,
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000pntq"
  }

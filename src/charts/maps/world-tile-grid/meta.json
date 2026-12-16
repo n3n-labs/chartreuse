@@ -62,6 +62,7 @@
     "demography",
     "countries"
   ],
+  "labels": ["classic"],
   "mobile": "desktop", "mobileNote": "196 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": {
     "title": "Median age",

@@ -19,6 +19,7 @@
   "sound": "Soft pops on hover, pitched by rank. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "taller", "in": "title"}],
   "tags": ["isometric", "city", "skyline", "3d", "buildings", "climate", "co2", "emissions"],
+  "labels": ["fun"],
   "hints": { "floor": 250000000, "groups": "China=Asia; India=Asia; Japan=Asia; Iran=Asia; Indonesia=Asia; Saudi Arabia=Asia; South Korea=Asia; Turkey=Asia; United States=North America; Canada=North America; Mexico=North America; Russia=Europe; Germany=Europe; Brazil=South America; South Africa=Africa; Australia=Oceania" },
   "mobile": "desktop", "mobileNote": "3 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Annual CO₂ emissions", "publisher": "Our World in Data (Global Carbon Budget)", "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

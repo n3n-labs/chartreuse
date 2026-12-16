@@ -21,6 +21,7 @@
   "sound": "Silent while the dice tumble, one landing sound, a whoosh for a thousand rolls, a pop on hover; mute it from its card.",
   "annotations": [{"type": "underline", "words": "a little more often", "in": "title"}],
   "tags": ["probability", "binomial", "chance", "experiment", "dice", "history of science", "interactive"],
+  "labels": ["physics", "fun"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "WeldonDice: Weldon's dice data (R package vcd), via Rdatasets", "publisher": "Rdatasets (Vincent Arel-Bundock), from Pearson (1900) and the vcd package", "url": "https://vincentarelbundock.github.io/Rdatasets/csv/vcd/WeldonDice.csv", "license": "GPL-2", "retrieved": "2026-12-01" },
   "note": "Fair-dice odds are worked out from the binomial distribution with a 1 in 3 chance per die. Your rolls use the browser's random numbers and are not saved.",
