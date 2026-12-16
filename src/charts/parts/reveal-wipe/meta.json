@@ -20,6 +20,7 @@
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "9%", "in": "title", "ink": 0}],
   "tags": ["reveal", "wipe", "curtain", "suspense", "share", "plastic", "recycling", "waste"],
+  "labels": ["fun", "story"],
   "hints": { "question": "How much of the world's plastic waste gets recycled?" },
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Global plastic waste by fate", "publisher": "Our World in Data (OECD Global Plastics Outlook)", "url": "https://ourworldindata.org/grapher/plastic-fate", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

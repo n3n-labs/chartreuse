@@ -70,6 +70,9 @@
     "food",
     "change over time"
   ],
+  "labels": [
+    "motion"
+  ],
   "mobile": "adapts",
   "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-02",

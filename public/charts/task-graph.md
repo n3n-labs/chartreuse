@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add task-graph`, or registry item `/r/task-graph.json`
 - Example: **Nine of the 15 tasks set the finish: the critical path took 57 of 100 minutes** (Sample data: an orchestrator agent's plan for a research report, minutes per task)
 - How to read it: Each dot is a task and each thread joins it to the tasks waiting for it; the coloured path is the critical path, where any delay delays the end, and hovering a task shows its time and role.
+- Labels: Mobile, Motion
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when

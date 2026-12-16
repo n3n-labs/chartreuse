@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add sentiment-strip`, or registry item `/r/sentiment-strip.json`
 - Example: **A Christmas Carol is gloomiest in its first stave and brightest in its last** (Every sentence of Dickens's A Christmas Carol (1843), scored with the AFINN word list)
 - How to read it: Each stave is a strip read left to right; each bar is one sentence, as wide as its words and coloured by whether its words lean warm or dark; the line is the running mood.
+- Labels: Mobile, Story
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when

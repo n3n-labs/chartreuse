@@ -78,6 +78,10 @@
     "animals",
     "nature"
   ],
+  "labels": [
+    "physics",
+    "fun"
+  ],
   "hints": {
     "from": 1970,
     "caption": "average change in monitored wildlife populations, 1970 to {year}",

@@ -19,6 +19,7 @@
   "sound": "A soft pop on each stretch. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "$7.25", "in": "title", "ink": 0}],
   "tags": ["step", "rates", "prices", "policy", "wages", "history"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Federal Minimum Hourly Wage for Nonfarm Workers for the United States (FEDMINNFRWG)", "publisher": "Federal Reserve Bank of St. Louis, FRED (US Department of Labor)", "url": "https://fred.stlouisfed.org/series/FEDMINNFRWG", "license": "Public domain (US government data)", "retrieved": "2026-12-01" },
   "note": "Nominal dollars; many states and cities set higher minimums."

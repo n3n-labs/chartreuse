@@ -66,6 +66,10 @@
     "recycling",
     "waste"
   ],
+  "labels": [
+    "fun",
+    "story"
+  ],
   "hints": {
     "question": "How much of the world's plastic waste gets recycled?"
   },

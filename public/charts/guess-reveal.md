@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add guess-reveal`, or registry item `/r/guess-reveal.json`
 - Example: **Solar went from a rounding error to almost a tenth of the world's electricity** (Solar's share of electricity generated worldwide, %, 2000 to 2025)
 - How to read it: The line stops in 2012; draw where you think it went, then press Show me to see the real line beside yours.
+- Labels: Mobile, Interactive, Fun, Story
 - Interactive: guess
 - Phone: Works on mobile (Reads on a 390px phone as drawn) · Video formats: 16:9 (best 16:9)
 

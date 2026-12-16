@@ -375,7 +375,7 @@ function tied(ctx: Ctx, svg: SVGSVGElement, g: d3.Selection<SVGGElement, unknown
     // the mark's own outline (a slice, a state, a bar): a copy of its shape, stroked, in the svg's units
     const trace = (s: SVGGraphicsElement | undefined) => () => s && /^(rect|path|polygon|ellipse|circle)$/.test(s.tagName.toLowerCase()) ? (() => { try {
       const m = svg.getScreenCTM()!.inverse().multiply(s.getScreenCTM()!), c = s.cloneNode(false) as SVGElement;
-      ["class", "id", "style", "filter", "clip-path", "mask", "opacity"].forEach((k) => c.removeAttribute(k));
+      ["class", "id", "style", "filter", "clip-path", "mask", "opacity", "tabindex", "role", "aria-label", "data-cr-key", "data-cr-own-label"].forEach((k) => c.removeAttribute(k)); c.setAttribute("aria-hidden", "true"); // a drawn ring, not a mark: no tab stop (src/lib/keys.ts)
       c.setAttribute("transform", `matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})`);
       Object.assign(c.style, { fill: "none", stroke: ink, strokeWidth: "2.5", strokeLinejoin: "round", vectorEffect: "non-scaling-stroke" });
       g.node()!.appendChild(c); return c as unknown as SVGGeometryElement; } catch { return null; } })() : null;

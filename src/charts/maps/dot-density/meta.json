@@ -47,6 +47,7 @@
     "unit dots",
     "countable"
   ],
+  "labels": ["gravity", "asmr"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
   "source": {
     "title": "Annual CO2 emissions",

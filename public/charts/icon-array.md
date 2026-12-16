@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add icon-array`, or registry item `/r/icon-array.json`
 - Example: **Seven in 100 Nobel Prizes have gone to women; in the 2020s it is one in five** (Nobel Prizes awarded to people that went to women, per 100 prizes, 1901 to 2026)
 - How to read it: Each figure is one prize in 100; filled figures went to women. Pick a decade to refill the block for that decade.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

@@ -66,6 +66,9 @@
     "diet",
     "nested"
   ],
+  "labels": [
+    "data-art"
+  ],
   "hints": {
     "groups": [
       "Grains",

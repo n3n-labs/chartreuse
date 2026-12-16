@@ -1,7 +1,7 @@
 {
   "name": "Chartreuse",
   "version": "0.1.1",
-  "count": 215,
+  "count": 218,
   "families": {
     "compare": "Values per item",
     "parts": "Shares of a total",
@@ -13,6 +13,20 @@
     "maps": "Values by place",
     "scale": "One very big or small number",
     "text": "Words and text"
+  },
+  "labels": {
+    "mobile": "Mobile: Reads on a 390px phone as drawn, or draws its own phone layout",
+    "interactive": "Interactive: You drag, slide, sort, filter, zoom or guess (hover doesn't count)",
+    "motion": "Motion: The movement is the story: a race, a replay, a run through time",
+    "physics": "Physics: Marks move by simulated forces: bounce, springs, pull",
+    "gravity": "Gravity: Things drop, pour or pile up into place",
+    "asmr": "ASMR: Calm, tactile, satisfying to watch: pouring, stacking, stitching",
+    "fun": "Fun: Playful and a little whimsical: games, creatures, invented worlds",
+    "hand-drawn": "Hand-drawn: A sketched, inked or hand-lettered look",
+    "pointers": "Hand-drawn pointers: A hand-drawn note, arrow or ring points at the key mark",
+    "data-art": "Data art: Generative, made to be looked at as much as read",
+    "story": "Story: Guides the reader: steps, scrolls, reveals, a headline",
+    "classic": "Classic: A standard form readers already know, safe for a report"
   },
   "charts": [
     {
@@ -54,6 +68,11 @@
         "size",
         "playful",
         "population"
+      ],
+      "labels": [
+        "mobile",
+        "fun",
+        "hand-drawn"
       ],
       "mobile": "works",
       "mobileNote": "Reads on a 390px phone as drawn",
@@ -124,6 +143,10 @@
         "population",
         "demography"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -174,6 +197,11 @@
         "carbon dioxide",
         "climate",
         "Keeling curve"
+      ],
+      "labels": [
+        "mobile",
+        "story",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -250,6 +278,12 @@
         "architecture",
         "skyscrapers"
       ],
+      "labels": [
+        "mobile",
+        "gravity",
+        "asmr",
+        "fun"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -318,6 +352,12 @@
         "internet",
         "technology"
       ],
+      "labels": [
+        "interactive",
+        "physics",
+        "gravity",
+        "asmr"
+      ],
       "mobile": "desktop",
       "mobileNote": "9 labels overlap on a phone",
       "ratios": [],
@@ -376,6 +416,10 @@
         "environment",
         "cities"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -432,6 +476,10 @@
         "fertility",
         "population",
         "demography"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -509,6 +557,11 @@
         "sport",
         "medals"
       ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -563,6 +616,11 @@
         "isotype",
         "unit chart",
         "economics"
+      ],
+      "labels": [
+        "mobile",
+        "gravity",
+        "asmr"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -639,6 +697,10 @@
         "co2",
         "emissions"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -689,6 +751,10 @@
         "climate",
         "temperature",
         "global warming"
+      ],
+      "labels": [
+        "gravity",
+        "classic"
       ],
       "mobile": "desktop",
       "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
@@ -748,6 +814,10 @@
         "nature",
         "climate"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -805,6 +875,11 @@
         "health",
         "two values"
       ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -859,6 +934,10 @@
         "gap",
         "two values",
         "comparison"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -921,6 +1000,11 @@
         "population",
         "India",
         "China"
+      ],
+      "labels": [
+        "mobile",
+        "motion",
+        "fun"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -1007,6 +1091,11 @@
         "sport",
         "playful"
       ],
+      "labels": [
+        "asmr",
+        "fun",
+        "pointers"
+      ],
       "mobile": "desktop",
       "mobileNote": "13 labels overlap on a phone",
       "ratios": [],
@@ -1054,6 +1143,12 @@
         "planets",
         "gravity",
         "dot plot"
+      ],
+      "labels": [
+        "physics",
+        "gravity",
+        "fun",
+        "pointers"
       ],
       "mobile": "desktop",
       "mobileNote": "4 labels overlap on a phone",
@@ -1123,6 +1218,11 @@
         "hydro",
         "electricity"
       ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -1173,6 +1273,11 @@
         "social card",
         "internet"
       ],
+      "labels": [
+        "mobile",
+        "hand-drawn",
+        "story"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -1208,6 +1313,7 @@
         {
           "name": "kg",
           "type": "number",
+          "sign": "non-negative",
           "description": "meat available for consumption, kg per person per year",
           "unit": "kg",
           "format": "decimal"
@@ -1222,6 +1328,11 @@
         "food",
         "meat",
         "diet"
+      ],
+      "labels": [
+        "mobile",
+        "pointers",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -1280,6 +1391,9 @@
         "climate",
         "co2",
         "emissions"
+      ],
+      "labels": [
+        "fun"
       ],
       "mobile": "desktop",
       "mobileNote": "3 labels overlap on a phone",
@@ -1341,6 +1455,11 @@
         "science",
         "history",
         "count"
+      ],
+      "labels": [
+        "mobile",
+        "gravity",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -1405,6 +1524,12 @@
         "animals",
         "nature",
         "playful"
+      ],
+      "labels": [
+        "mobile",
+        "physics",
+        "gravity",
+        "fun"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -1515,6 +1640,10 @@
         "Florence Nightingale",
         "seasonal"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Stacks the roses one under the other on phones and portrait frames",
       "ratios": [],
@@ -1563,6 +1692,10 @@
         "food",
         "climate",
         "carbon footprint"
+      ],
+      "labels": [
+        "interactive",
+        "fun"
       ],
       "mobile": "desktop",
       "mobileNote": "8 labels overlap on a phone",
@@ -1630,6 +1763,11 @@
         "food",
         "agriculture"
       ],
+      "labels": [
+        "mobile",
+        "pointers",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -1684,6 +1822,12 @@
         "weather",
         "water",
         "geography"
+      ],
+      "labels": [
+        "mobile",
+        "gravity",
+        "asmr",
+        "fun"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -1759,6 +1903,10 @@
         "climate",
         "cities"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -1814,6 +1962,12 @@
           "optional": true
         },
         {
+          "name": "region",
+          "type": "category",
+          "description": "optional: the region the epicentre lies in; colours the leaderboard rows (hints.group), with a small key",
+          "optional": true
+        },
+        {
           "name": "tsunami",
           "type": "number",
           "description": "optional: USGS tsunami flag (1 when the event is large and in an oceanic region; not a confirmed tsunami); not drawn",
@@ -1838,7 +1992,7 @@
           "optional": true
         }
       ],
-      "needs": "A list of rows, one object per row (the example has 16): `place`, `mag` required; `depth`, `date`, `tsunami`, `url` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "needs": "A list of rows, one object per row (the example has 16): `place`, `mag` required; `depth`, `date`, `region`, `tsunami`, `url` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "ranked table",
         "table",
@@ -1847,6 +2001,12 @@
         "earthquakes",
         "science",
         "logarithmic"
+      ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "motion",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -1904,6 +2064,10 @@
         "politics",
         "gender",
         "playful"
+      ],
+      "labels": [
+        "asmr",
+        "fun"
       ],
       "mobile": "desktop",
       "mobileNote": "13 labels overlap on a phone",
@@ -1965,6 +2129,10 @@
         "technology",
         "two points"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -2015,6 +2183,11 @@
         "weather",
         "monsoon",
         "cities"
+      ],
+      "labels": [
+        "mobile",
+        "pointers",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -2067,6 +2240,10 @@
         "renewables",
         "electricity",
         "climate"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -2138,6 +2315,11 @@
         "animals",
         "nature"
       ],
+      "labels": [
+        "mobile",
+        "physics",
+        "fun"
+      ],
       "mobile": "works",
       "mobileNote": "Reads on a 390px phone as drawn",
       "ratios": [
@@ -2194,6 +2376,11 @@
         "contribution",
         "population",
         "continents"
+      ],
+      "labels": [
+        "mobile",
+        "gravity",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -2257,6 +2444,10 @@
         "Eurovision",
         "music",
         "voting blocs"
+      ],
+      "labels": [
+        "interactive",
+        "classic"
       ],
       "mobile": "desktop",
       "mobileNote": "79 labels overlap on a phone",
@@ -2351,6 +2542,10 @@
         "replay",
         "neural"
       ],
+      "labels": [
+        "mobile",
+        "motion"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -2413,6 +2608,9 @@
         "energy",
         "electricity",
         "transition"
+      ],
+      "labels": [
+        "classic"
       ],
       "mobile": "desktop",
       "mobileNote": "Smallest labels are 5.9 px on a 390 px phone",
@@ -2488,6 +2686,10 @@
         "history",
         "rivalry"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -2561,6 +2763,10 @@
         "coffee",
         "trade"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -2623,6 +2829,10 @@
         "science",
         "brain drain"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -2676,6 +2886,9 @@
         "circle",
         "bundling",
         "technology"
+      ],
+      "labels": [
+        "data-art"
       ],
       "mobile": "desktop",
       "mobileNote": "2 labels overlap on a phone",
@@ -2748,6 +2961,9 @@
         "deaths",
         "demography",
         "projection"
+      ],
+      "labels": [
+        "classic"
       ],
       "mobile": "desktop",
       "mobileNote": "2 labels overlap on a phone",
@@ -2825,6 +3041,11 @@
         "geography",
         "draggable",
         "physics"
+      ],
+      "labels": [
+        "interactive",
+        "physics",
+        "pointers"
       ],
       "mobile": "desktop",
       "mobileNote": "5 labels are cut off at the drawing's edge",
@@ -2917,6 +3138,11 @@
         "exoplanets",
         "Kepler"
       ],
+      "labels": [
+        "mobile",
+        "gravity",
+        "fun"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -2970,6 +3196,9 @@
         "roles",
         "technology",
         "D3"
+      ],
+      "labels": [
+        "data-art"
       ],
       "mobile": "desktop",
       "mobileNote": "21 labels overlap on a phone",
@@ -3082,6 +3311,10 @@
         "replay",
         "neural"
       ],
+      "labels": [
+        "mobile",
+        "motion"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -3181,6 +3414,10 @@
         "animated",
         "replay"
       ],
+      "labels": [
+        "mobile",
+        "motion"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -3254,6 +3491,10 @@
         "sport",
         "playful"
       ],
+      "labels": [
+        "mobile",
+        "fun"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -3322,6 +3563,12 @@
         "sunlight",
         "physics",
         "flow"
+      ],
+      "labels": [
+        "mobile",
+        "motion",
+        "asmr",
+        "pointers"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -3408,6 +3655,12 @@
         "environment",
         "flow"
       ],
+      "labels": [
+        "mobile",
+        "motion",
+        "asmr",
+        "fun"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -3469,6 +3722,10 @@
         "climate",
         "emissions",
         "greenhouse gases"
+      ],
+      "labels": [
+        "motion",
+        "asmr"
       ],
       "mobile": "desktop",
       "mobileNote": "17 labels overlap on a phone",
@@ -3551,6 +3808,10 @@
         "categorical sequences",
         "animated"
       ],
+      "labels": [
+        "mobile",
+        "motion"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -3614,6 +3875,10 @@
         "volume",
         "alluvial",
         "climate"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -3697,6 +3962,11 @@
         "animated",
         "ambient"
       ],
+      "labels": [
+        "mobile",
+        "motion",
+        "asmr"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -3761,6 +4031,10 @@
         "rain",
         "probability",
         "climate"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -3851,6 +4125,10 @@
         "animated",
         "glow"
       ],
+      "labels": [
+        "mobile",
+        "motion"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -3908,6 +4186,11 @@
         "countries",
         "continents",
         "people"
+      ],
+      "labels": [
+        "mobile",
+        "pointers",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -3975,6 +4258,10 @@
         "nobel prize",
         "science",
         "history"
+      ],
+      "labels": [
+        "interactive",
+        "classic"
       ],
       "mobile": "desktop",
       "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
@@ -4073,6 +4360,10 @@
         "tree",
         "team"
       ],
+      "labels": [
+        "mobile",
+        "motion"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws an indented list below 520px",
       "ratios": [
@@ -4137,6 +4428,9 @@
         "cities",
         "weather"
       ],
+      "labels": [
+        "classic"
+      ],
       "mobile": "desktop",
       "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
       "ratios": [
@@ -4199,6 +4493,11 @@
         "coal",
         "countries"
       ],
+      "labels": [
+        "interactive",
+        "pointers",
+        "classic"
+      ],
       "mobile": "desktop",
       "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
       "ratios": [
@@ -4253,6 +4552,11 @@
         "animals",
         "mammals",
         "biodiversity"
+      ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -4315,6 +4619,9 @@
         "continents",
         "money"
       ],
+      "labels": [
+        "classic"
+      ],
       "mobile": "desktop",
       "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
       "ratios": [],
@@ -4373,6 +4680,10 @@
         "hierarchy",
         "weather",
         "noaa"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -4440,6 +4751,9 @@
         "carnivores",
         "biology"
       ],
+      "labels": [
+        "data-art"
+      ],
       "mobile": "desktop",
       "mobileNote": "400 labels overlap on a phone",
       "ratios": [],
@@ -4500,6 +4814,11 @@
         "climate",
         "land"
       ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -4554,6 +4873,10 @@
         "climate",
         "emissions",
         "co2"
+      ],
+      "labels": [
+        "interactive",
+        "classic"
       ],
       "mobile": "desktop",
       "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
@@ -4617,6 +4940,9 @@
         "climate",
         "inequality",
         "3x3 key"
+      ],
+      "labels": [
+        "classic"
       ],
       "mobile": "desktop",
       "mobileNote": "1 label is cut off at the drawing's edge",
@@ -4696,6 +5022,10 @@
         "log scale",
         "USGS"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -4759,6 +5089,10 @@
         "proportional area",
         "countries"
       ],
+      "labels": [
+        "mobile",
+        "fun"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -4813,6 +5147,11 @@
         "energy",
         "renewables",
         "circles"
+      ],
+      "labels": [
+        "mobile",
+        "motion",
+        "physics"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -4869,6 +5208,11 @@
         "climate",
         "unit dots",
         "countable"
+      ],
+      "labels": [
+        "mobile",
+        "gravity",
+        "asmr"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -4953,6 +5297,10 @@
         "map",
         "Ring of Fire"
       ],
+      "labels": [
+        "asmr",
+        "data-art"
+      ],
       "mobile": "desktop",
       "mobileNote": "1 label is cut off at the drawing's edge",
       "ratios": [
@@ -5026,6 +5374,10 @@
         "arcs",
         "origin destination"
       ],
+      "labels": [
+        "mobile",
+        "motion"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -5088,6 +5440,9 @@
         "USGS",
         "strip"
       ],
+      "labels": [
+        "classic"
+      ],
       "mobile": "desktop",
       "mobileNote": "2 labels overlap on a phone",
       "ratios": [
@@ -5147,6 +5502,11 @@
         "health",
         "food",
         "change over time"
+      ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "motion"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -5227,6 +5587,12 @@
         "world",
         "generative"
       ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "motion",
+        "data-art"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -5284,6 +5650,10 @@
         "climate",
         "tracks",
         "NOAA"
+      ],
+      "labels": [
+        "mobile",
+        "motion"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -5372,6 +5742,10 @@
         "week",
         "generative"
       ],
+      "labels": [
+        "hand-drawn",
+        "data-art"
+      ],
       "mobile": "desktop",
       "mobileNote": "3 labels overlap on a phone",
       "ratios": [],
@@ -5428,6 +5802,10 @@
         "technology",
         "change over time",
         "choropleth"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -5511,6 +5889,10 @@
         "proportional symbols",
         "census"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -5564,6 +5946,11 @@
         "warming",
         "drag",
         "interactive"
+      ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "motion"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -5633,6 +6020,12 @@
         "electricity",
         "energy",
         "change over time"
+      ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "motion",
+        "hand-drawn"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -5704,6 +6097,10 @@
         "diverging colour",
         "census"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -5766,6 +6163,11 @@
         "equal area",
         "diverging colour",
         "census"
+      ],
+      "labels": [
+        "mobile",
+        "pointers",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -5842,6 +6244,10 @@
         "world",
         "playful"
       ],
+      "labels": [
+        "mobile",
+        "fun"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -5902,6 +6308,11 @@
         "climate",
         "share",
         "sequential colour"
+      ],
+      "labels": [
+        "mobile",
+        "asmr",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -5979,6 +6390,9 @@
         "demography",
         "countries"
       ],
+      "labels": [
+        "classic"
+      ],
       "mobile": "desktop",
       "mobileNote": "196 labels overlap on a phone",
       "ratios": [],
@@ -6041,6 +6455,11 @@
         "climate",
         "renewables"
       ],
+      "labels": [
+        "mobile",
+        "physics",
+        "fun"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -6098,6 +6517,10 @@
         "meat",
         "chicken",
         "then and now"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -6173,6 +6596,10 @@
         "share",
         "frequency"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -6238,6 +6665,9 @@
         "history",
         "count"
       ],
+      "labels": [
+        "classic"
+      ],
       "mobile": "desktop",
       "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
       "ratios": [
@@ -6295,6 +6725,11 @@
         "energy",
         "electricity",
         "playful"
+      ],
+      "labels": [
+        "mobile",
+        "fun",
+        "hand-drawn"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -6361,6 +6796,12 @@
         "income",
         "population",
         "economics"
+      ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "physics",
+        "asmr"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -6467,6 +6908,10 @@
         "coal",
         "renewables"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -6530,6 +6975,11 @@
         "water",
         "earth science",
         "rivers"
+      ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "motion"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -6601,6 +7051,10 @@
         "majority",
         "part to whole"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -6665,6 +7119,12 @@
         "Nobel Prize",
         "gender",
         "history"
+      ],
+      "labels": [
+        "mobile",
+        "physics",
+        "gravity",
+        "asmr"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -6738,6 +7198,11 @@
         "satellites",
         "dominance"
       ],
+      "labels": [
+        "physics",
+        "gravity",
+        "asmr"
+      ],
       "mobile": "desktop",
       "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
       "ratios": [
@@ -6789,6 +7254,10 @@
         "internet",
         "technology",
         "gauge"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -6847,6 +7316,11 @@
         "greenhouse gas",
         "playful"
       ],
+      "labels": [
+        "mobile",
+        "asmr",
+        "fun"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -6904,6 +7378,12 @@
         "recycling",
         "waste"
       ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "fun",
+        "story"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -6957,6 +7437,12 @@
         "renewables",
         "energy",
         "climate"
+      ],
+      "labels": [
+        "mobile",
+        "gravity",
+        "asmr",
+        "fun"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -7015,6 +7501,10 @@
         "space",
         "satellites",
         "technology"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -7080,6 +7570,10 @@
         "survival",
         "part to whole"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -7137,6 +7631,10 @@
         "waste",
         "recycling",
         "environment"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -7214,6 +7712,11 @@
         "legend toggle",
         "percent"
       ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -7284,6 +7787,10 @@
         "climate",
         "emissions",
         "countries"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -7357,6 +7864,10 @@
         "science",
         "part to whole"
       ],
+      "labels": [
+        "interactive",
+        "physics"
+      ],
       "mobile": "desktop",
       "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
       "ratios": [
@@ -7419,6 +7930,10 @@
         "diet",
         "nested"
       ],
+      "labels": [
+        "mobile",
+        "data-art"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -7475,6 +7990,11 @@
         "population",
         "continents",
         "share"
+      ],
+      "labels": [
+        "mobile",
+        "pointers",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -7546,6 +8066,10 @@
         "health",
         "fertility",
         "life expectancy"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -7632,6 +8156,12 @@
         "wellbeing",
         "economics",
         "health"
+      ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "fun",
+        "pointers"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -7721,6 +8251,10 @@
         "nearest neighbours",
         "animated"
       ],
+      "labels": [
+        "mobile",
+        "motion"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -7775,6 +8309,11 @@
         "co2",
         "temperature",
         "global warming"
+      ],
+      "labels": [
+        "mobile",
+        "pointers",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -7876,6 +8415,12 @@
         "astronomy",
         "space",
         "playful"
+      ],
+      "labels": [
+        "mobile",
+        "asmr",
+        "pointers",
+        "data-art"
       ],
       "mobile": "works",
       "mobileNote": "Reads on a 390px phone as drawn",
@@ -7984,6 +8529,10 @@
         "development",
         "world bank"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -8032,6 +8581,10 @@
         "eu",
         "nato",
         "geopolitics"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -8123,6 +8676,12 @@
         "playful",
         "isotype"
       ],
+      "labels": [
+        "mobile",
+        "fun",
+        "pointers",
+        "data-art"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -8179,6 +8738,10 @@
         "map",
         "ring of fire",
         "geology"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -8243,6 +8806,10 @@
         "people",
         "health"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -8295,6 +8862,11 @@
         "space",
         "exoplanets",
         "astronomy"
+      ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -8375,6 +8947,11 @@
         "two values",
         "space",
         "astronomy"
+      ],
+      "labels": [
+        "mobile",
+        "motion",
+        "asmr"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -8497,6 +9074,11 @@
         "planets",
         "solar system"
       ],
+      "labels": [
+        "interactive",
+        "pointers",
+        "classic"
+      ],
       "mobile": "desktop",
       "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
       "ratios": [],
@@ -8551,6 +9133,10 @@
         "energy",
         "electricity",
         "clean power"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -8618,6 +9204,11 @@
         "land use",
         "emissions",
         "climate"
+      ],
+      "labels": [
+        "mobile",
+        "fun",
+        "hand-drawn"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -8724,6 +9315,10 @@
         "electricity mix",
         "renewables"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -8788,6 +9383,11 @@
         "log scale",
         "climate",
         "emissions"
+      ],
+      "labels": [
+        "mobile",
+        "pointers",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -8872,6 +9472,10 @@
         "development",
         "electricity"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -8935,6 +9539,11 @@
         "meat",
         "income"
       ],
+      "labels": [
+        "mobile",
+        "pointers",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -8990,6 +9599,10 @@
         "space",
         "exoplanets",
         "astronomy"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -9057,6 +9670,10 @@
         "births",
         "deaths"
       ],
+      "labels": [
+        "mobile",
+        "motion"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -9121,6 +9738,10 @@
         "energy",
         "explainer"
       ],
+      "labels": [
+        "mobile",
+        "story"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -9173,6 +9794,11 @@
         "distance",
         "speed"
       ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "story"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -9182,6 +9808,66 @@
       "page": "/charts/explorable",
       "markdown": "/charts/explorable.md",
       "manifest": "/charts/explorable.json"
+    },
+    {
+      "id": "gauge",
+      "name": "Gauge chart",
+      "family": "scale",
+      "tier": "free",
+      "summary": "Use a gauge chart to show where one reading sits between a low and a high end, and how it got there.",
+      "useWhen": [
+        "one reading on a known scale: a level, a temperature, a score",
+        "the ends of the scale mean something to the reader",
+        "earlier readings show how the needle got there"
+      ],
+      "avoidWhen": [
+        "comparing several readings (use bars or a bullet chart)",
+        "a share of a whole (use a progress ring)",
+        "the exact path over time is the story (use a line)",
+        "the ends of the scale would be arbitrary and nobody would know what full means"
+      ],
+      "fields": [
+        {
+          "name": "year",
+          "type": "year",
+          "description": "the year of the reading"
+        },
+        {
+          "name": "reading",
+          "type": "number",
+          "description": "the value the needle points at",
+          "unit": "ppm",
+          "format": "decimal",
+          "sign": "any"
+        }
+      ],
+      "needs": "A list of rows, one object per row (the example has 67): `year`, `reading` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "tags": [
+        "gauge",
+        "dial",
+        "speedometer",
+        "meter",
+        "needle",
+        "kpi",
+        "level",
+        "carbon dioxide",
+        "climate"
+      ],
+      "labels": [
+        "mobile",
+        "motion",
+        "classic"
+      ],
+      "mobile": "adapts",
+      "mobileNote": "Draws its own phone layout below 520px",
+      "ratios": [
+        "16:9",
+        "9:16"
+      ],
+      "bestRatio": "9:16",
+      "page": "/charts/gauge",
+      "markdown": "/charts/gauge.md",
+      "manifest": "/charts/gauge.json"
     },
     {
       "id": "how-many-fit",
@@ -9243,6 +9929,11 @@
         "scale",
         "unit chart"
       ],
+      "labels": [
+        "mobile",
+        "gravity",
+        "asmr"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -9303,6 +9994,10 @@
         "compute",
         "technology",
         "bars"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -9391,6 +10086,10 @@
         "climate",
         "countable"
       ],
+      "labels": [
+        "mobile",
+        "gravity"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -9447,6 +10146,10 @@
         "climate",
         "nature",
         "scale"
+      ],
+      "labels": [
+        "mobile",
+        "fun"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -9507,6 +10210,10 @@
         "size",
         "scale"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -9563,6 +10270,10 @@
         "renewables",
         "climate",
         "scale"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -9624,6 +10335,12 @@
         "countries",
         "scale"
       ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "motion",
+        "story"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -9682,6 +10399,11 @@
         "planets",
         "space",
         "emptiness"
+      ],
+      "labels": [
+        "interactive",
+        "fun",
+        "story"
       ],
       "mobile": "desktop",
       "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
@@ -9769,6 +10491,10 @@
         "cities",
         "architecture"
       ],
+      "labels": [
+        "mobile",
+        "fun"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -9820,6 +10546,12 @@
         "exoplanets",
         "space",
         "astronomy"
+      ],
+      "labels": [
+        "mobile",
+        "gravity",
+        "asmr",
+        "pointers"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -9882,6 +10614,12 @@
         "space",
         "science"
       ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "motion",
+        "story"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -9941,6 +10679,11 @@
         "emissions",
         "carbon",
         "countries"
+      ],
+      "labels": [
+        "mobile",
+        "pointers",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -10003,6 +10746,10 @@
         "comparison",
         "spread"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -10062,6 +10809,11 @@
         "health",
         "threshold",
         "slider"
+      ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -10131,6 +10883,12 @@
         "history of science",
         "interactive"
       ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "physics",
+        "fun"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -10187,6 +10945,11 @@
         "physics",
         "age",
         "science"
+      ],
+      "labels": [
+        "mobile",
+        "gravity",
+        "asmr"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -10245,6 +11008,10 @@
         "technology",
         "distribution",
         "change"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -10319,6 +11086,10 @@
         "cosmology",
         "Hubble tension",
         "science"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -10395,6 +11166,10 @@
         "population",
         "prediction interval"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -10448,6 +11223,12 @@
         "distribution",
         "life expectancy",
         "health"
+      ],
+      "labels": [
+        "mobile",
+        "physics",
+        "gravity",
+        "asmr"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -10512,6 +11293,11 @@
         "warming",
         "fading band"
       ],
+      "labels": [
+        "mobile",
+        "pointers",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -10565,6 +11351,10 @@
         "median",
         "skew",
         "frequency"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -10621,6 +11411,10 @@
         "cities",
         "probability"
       ],
+      "labels": [
+        "mobile",
+        "motion"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -10671,6 +11465,11 @@
         "distribution",
         "skew",
         "tails"
+      ],
+      "labels": [
+        "mobile",
+        "pointers",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -10736,6 +11535,9 @@
         "economy",
         "distribution"
       ],
+      "labels": [
+        "classic"
+      ],
       "mobile": "desktop",
       "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
       "ratios": [
@@ -10797,6 +11599,10 @@
         "earthquakes",
         "waiting time"
       ],
+      "labels": [
+        "mobile",
+        "gravity"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -10856,6 +11662,11 @@
         "life expectancy",
         "health"
       ],
+      "labels": [
+        "mobile",
+        "gravity",
+        "fun"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -10914,6 +11725,10 @@
         "warming",
         "decades",
         "joyplot"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -10975,6 +11790,10 @@
         "renewables",
         "electricity",
         "median"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -11038,6 +11857,10 @@
         "science",
         "history"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -11094,6 +11917,11 @@
         "food",
         "meat"
       ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "fun"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -11147,6 +11975,9 @@
         "speech",
         "Lincoln",
         "before and after"
+      ],
+      "labels": [
+        "classic"
       ],
       "mobile": "desktop",
       "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
@@ -11204,6 +12035,10 @@
         "Lincoln",
         "history",
         "close reading"
+      ],
+      "labels": [
+        "interactive",
+        "classic"
       ],
       "mobile": "desktop",
       "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)",
@@ -11275,6 +12110,10 @@
         "words",
         "corpus"
       ],
+      "labels": [
+        "interactive",
+        "classic"
+      ],
       "mobile": "desktop",
       "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
       "ratios": [],
@@ -11342,6 +12181,11 @@
         "constrained writing",
         "literature",
         "cryptography"
+      ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -11417,6 +12261,10 @@
         "reading",
         "masonry"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -11482,6 +12330,9 @@
         "literature",
         "reading",
         "pacing"
+      ],
+      "labels": [
+        "classic"
       ],
       "mobile": "desktop",
       "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
@@ -11554,6 +12405,10 @@
         "story arc",
         "reading"
       ],
+      "labels": [
+        "mobile",
+        "story"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -11614,6 +12469,10 @@
         "AI",
         "internet"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -11623,6 +12482,64 @@
       "page": "/charts/text-timeline",
       "markdown": "/charts/text-timeline.md",
       "manifest": "/charts/text-timeline.json"
+    },
+    {
+      "id": "word-cloud",
+      "name": "Word cloud",
+      "family": "text",
+      "tier": "free",
+      "summary": "Use a word cloud to show what a text is about at a glance: the more often a word comes up, the bigger it is.",
+      "useWhen": [
+        "a first impression of what a text, a set of reviews or survey answers is about",
+        "one or two words stand far above the rest",
+        "an opener or a poster where the words themselves are the picture"
+      ],
+      "avoidWhen": [
+        "readers must compare counts precisely (use word frequency bars)",
+        "the counts are close together: the cloud will look like noise",
+        "words need their context to make sense (use a word tree or keyword in context)",
+        "long words matter: they look bigger than short words with the same count"
+      ],
+      "fields": [
+        {
+          "name": "word",
+          "type": "text",
+          "description": "a word or a short phrase"
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "description": "times it comes up; sets the word's size",
+          "unit": "times",
+          "format": "count",
+          "sign": "non-negative"
+        }
+      ],
+      "needs": "A list of rows, one object per row (the example has 140): `word`, `count` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "tags": [
+        "word cloud",
+        "tag cloud",
+        "wordle",
+        "text",
+        "words",
+        "frequency",
+        "reviews",
+        "survey answers",
+        "books",
+        "Moby-Dick"
+      ],
+      "labels": [
+        "classic"
+      ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)",
+      "ratios": [
+        "9:16"
+      ],
+      "bestRatio": "9:16",
+      "page": "/charts/word-cloud",
+      "markdown": "/charts/word-cloud.md",
+      "manifest": "/charts/word-cloud.json"
     },
     {
       "id": "word-frequency",
@@ -11688,6 +12605,10 @@
         "Frankenstein",
         "sorted bars"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -11750,6 +12671,10 @@
         "books",
         "literature",
         "Alice in Wonderland"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -11842,6 +12767,10 @@
         "threads",
         "utilisation"
       ],
+      "labels": [
+        "mobile",
+        "motion"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px, with each lane's name above it",
       "ratios": [
@@ -11891,6 +12820,10 @@
         "climate",
         "temperature",
         "warming"
+      ],
+      "labels": [
+        "mobile",
+        "story"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -11944,6 +12877,10 @@
         "energy",
         "prices"
       ],
+      "labels": [
+        "mobile",
+        "story"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -11993,6 +12930,10 @@
         "energy",
         "solar",
         "climate"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -12049,6 +12990,10 @@
         "climate",
         "emissions",
         "CO2"
+      ],
+      "labels": [
+        "mobile",
+        "motion"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -12129,6 +13074,11 @@
         "internet",
         "technology"
       ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "story"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -12203,6 +13153,10 @@
         "sea ice",
         "daily"
       ],
+      "labels": [
+        "interactive",
+        "classic"
+      ],
       "mobile": "desktop",
       "mobileNote": "6 labels overlap on a phone",
       "ratios": [
@@ -12256,6 +13210,10 @@
         "economy",
         "GDP",
         "overtake"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -12322,6 +13280,10 @@
         "earthquakes",
         "science"
       ],
+      "labels": [
+        "mobile",
+        "asmr"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -12370,6 +13332,11 @@
         "temperature",
         "warming"
       ],
+      "labels": [
+        "pointers",
+        "story",
+        "classic"
+      ],
       "mobile": "desktop",
       "mobileNote": "1 label overlap on a phone",
       "ratios": [
@@ -12379,6 +13346,87 @@
       "page": "/charts/callout",
       "markdown": "/charts/callout.md",
       "manifest": "/charts/callout.json"
+    },
+    {
+      "id": "candlestick",
+      "name": "Candlestick chart",
+      "family": "time",
+      "tier": "free",
+      "summary": "Use a candlestick chart to show where a price opened, closed and how far it swung in each day, week or month.",
+      "useWhen": [
+        "prices with an open, a high, a low and a close for each period",
+        "how far a price swung inside a period matters as much as where it ended",
+        "readers know market charts, or you can explain one candle"
+      ],
+      "avoidWhen": [
+        "you have one value per period (use a line)",
+        "readers only need the trend (use a line or an area)",
+        "several prices compared at once (use index to 100)",
+        "the audience has never read a candle and there is no room to explain it"
+      ],
+      "fields": [
+        {
+          "name": "date",
+          "type": "date",
+          "description": "the start of the period: a day, week, month or time"
+        },
+        {
+          "name": "open",
+          "type": "number",
+          "description": "the price at the start of the period",
+          "unit": "USD",
+          "format": "currency",
+          "sign": "any"
+        },
+        {
+          "name": "high",
+          "type": "number",
+          "description": "the highest price in the period",
+          "unit": "USD",
+          "format": "currency",
+          "sign": "any"
+        },
+        {
+          "name": "low",
+          "type": "number",
+          "description": "the lowest price in the period",
+          "unit": "USD",
+          "format": "currency",
+          "sign": "any"
+        },
+        {
+          "name": "close",
+          "type": "number",
+          "description": "the price at the end of the period",
+          "unit": "USD",
+          "format": "currency",
+          "sign": "any"
+        }
+      ],
+      "needs": "A list of rows, one object per row (the example has 52): `date`, `open`, `high`, `low`, `close` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "tags": [
+        "candlestick",
+        "OHLC",
+        "stock chart",
+        "price",
+        "trading",
+        "finance",
+        "open high low close",
+        "oil",
+        "volatility"
+      ],
+      "labels": [
+        "classic"
+      ],
+      "mobile": "desktop",
+      "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
+      "ratios": [
+        "9:16"
+      ],
+      "bestRatio": "9:16",
+      "page": "/charts/candlestick",
+      "markdown": "/charts/candlestick.md",
+      "manifest": "/charts/candlestick.json"
     },
     {
       "id": "context-budget",
@@ -12496,6 +13544,10 @@
         "limit",
         "animated"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -12544,6 +13596,9 @@
         "seasonal cycle",
         "Keeling curve"
       ],
+      "labels": [
+        "data-art"
+      ],
       "mobile": "desktop",
       "mobileNote": "1 label overlap on a phone",
       "ratios": [],
@@ -12590,6 +13645,10 @@
         "climate",
         "Arctic",
         "sea ice"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -12644,6 +13703,12 @@
         "Sun",
         "cycles"
       ],
+      "labels": [
+        "mobile",
+        "asmr",
+        "pointers",
+        "data-art"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -12691,6 +13756,11 @@
         "climate",
         "temperature",
         "generative"
+      ],
+      "labels": [
+        "mobile",
+        "asmr",
+        "data-art"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -12760,6 +13830,10 @@
         "earthquakes",
         "science"
       ],
+      "labels": [
+        "gravity",
+        "pointers"
+      ],
       "mobile": "desktop",
       "mobileNote": "1 label overlap on a phone",
       "ratios": [],
@@ -12812,6 +13886,10 @@
         "doomsday clock",
         "history",
         "playful"
+      ],
+      "labels": [
+        "mobile",
+        "fun"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -12890,6 +13968,10 @@
         "El Niño",
         "ocean"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -12939,6 +14021,12 @@
         "interactive",
         "solar",
         "energy"
+      ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "fun",
+        "story"
       ],
       "mobile": "works",
       "mobileNote": "Reads on a 390px phone as drawn",
@@ -12994,6 +14082,11 @@
         "population",
         "births",
         "demography"
+      ],
+      "labels": [
+        "mobile",
+        "pointers",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -13054,6 +14147,10 @@
         "Arctic",
         "warming"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -13107,6 +14204,10 @@
         "economy",
         "GDP",
         "log scale"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -13162,6 +14263,10 @@
         "technology",
         "phones"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -13211,6 +14316,10 @@
         "technology",
         "chips",
         "growth"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -13266,6 +14375,11 @@
         "women",
         "history"
       ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "motion"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -13317,6 +14431,12 @@
         "sun",
         "space",
         "sunspots"
+      ],
+      "labels": [
+        "mobile",
+        "asmr",
+        "pointers",
+        "data-art"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -13382,6 +14502,10 @@
         "internet",
         "Wikipedia"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -13432,6 +14556,11 @@
         "space",
         "satellites",
         "launches"
+      ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "story"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -13486,6 +14615,10 @@
         "technology",
         "internet",
         "comparison"
+      ],
+      "labels": [
+        "mobile",
+        "classic"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -13615,6 +14748,10 @@
         "profiling",
         "animated"
       ],
+      "labels": [
+        "mobile",
+        "motion"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -13667,6 +14804,10 @@
         "energy",
         "solar"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -13714,6 +14855,10 @@
         "climate",
         "CO2",
         "Keeling curve"
+      ],
+      "labels": [
+        "mobile",
+        "data-art"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -13771,6 +14916,11 @@
         "sunspots",
         "space",
         "generative"
+      ],
+      "labels": [
+        "mobile",
+        "asmr",
+        "data-art"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
@@ -13868,6 +15018,11 @@
         "electricity",
         "climate"
       ],
+      "labels": [
+        "mobile",
+        "interactive",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -13922,6 +15077,10 @@
         "wages",
         "history"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [],
@@ -13969,6 +15128,9 @@
         "moore's law",
         "technology",
         "log scale"
+      ],
+      "labels": [
+        "story"
       ],
       "mobile": "desktop",
       "mobileNote": "1 label is cut off at the drawing's edge",
@@ -14057,6 +15219,10 @@
         "meat",
         "agriculture"
       ],
+      "labels": [
+        "mobile",
+        "data-art"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -14112,6 +15278,10 @@
         "electricity",
         "Germany"
       ],
+      "labels": [
+        "mobile",
+        "classic"
+      ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",
       "ratios": [
@@ -14160,6 +15330,10 @@
         "climate",
         "global warming",
         "time series"
+      ],
+      "labels": [
+        "mobile",
+        "data-art"
       ],
       "mobile": "adapts",
       "mobileNote": "Draws its own phone layout below 520px",

@@ -73,6 +73,10 @@
     "emissions",
     "greenhouse gases"
   ],
+  "labels": [
+    "asmr",
+    "motion"
+  ],
   "mobile": "desktop",
   "mobileNote": "17 labels overlap on a phone",
   "mobileChecked": "2026-12-02",

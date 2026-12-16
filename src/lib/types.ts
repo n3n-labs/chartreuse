@@ -27,6 +27,35 @@ export type MobileFit = "works" | "adapts" | "desktop";
 export const INTERACTIVE = ["slider", "guess", "filter", "drag", "zoom", "regroup", "sort", "expand", "scroll", "roll"] as const;
 export type InteractiveKind = (typeof INTERACTIVE)[number];
 
+// labels: what a chart feels like, at a glance (Neha, 14 Dec: "asmr, gravity, fun, motion, physics, interactive, mobile, hand drawn…").
+// Browse filters by them; cards and chart pages show them. `own` labels are judged per chart in meta.json `labels` (1 to 3);
+// the rest come from fields the chart already has, so they can't drift: mobile from `mobile`, interactive from `interactive`,
+// pointers from a callout in `annotations`. Read them with labelsOf(meta).
+export const LABELS = [
+  { id: "mobile", name: "Mobile", blurb: "Reads on a 390px phone as drawn, or draws its own phone layout", own: false },
+  { id: "interactive", name: "Interactive", blurb: "You drag, slide, sort, filter, zoom or guess (hover doesn't count)", own: false },
+  { id: "motion", name: "Motion", blurb: "The movement is the story: a race, a replay, a run through time", own: true },
+  { id: "physics", name: "Physics", blurb: "Marks move by simulated forces: bounce, springs, pull", own: true },
+  { id: "gravity", name: "Gravity", blurb: "Things drop, pour or pile up into place", own: true },
+  { id: "asmr", name: "ASMR", blurb: "Calm, tactile, satisfying to watch: pouring, stacking, stitching", own: true },
+  { id: "fun", name: "Fun", blurb: "Playful and a little whimsical: games, creatures, invented worlds", own: true },
+  { id: "hand-drawn", name: "Hand-drawn", blurb: "A sketched, inked or hand-lettered look", own: true },
+  { id: "pointers", name: "Hand-drawn pointers", blurb: "A hand-drawn note, arrow or ring points at the key mark", own: false },
+  { id: "data-art", name: "Data art", blurb: "Generative, made to be looked at as much as read", own: true },
+  { id: "story", name: "Story", blurb: "Guides the reader: steps, scrolls, reveals, a headline", own: true },
+  { id: "classic", name: "Classic", blurb: "A standard form readers already know, safe for a report", own: true },
+] as const;
+export type Label = (typeof LABELS)[number]["id"];
+export type OwnLabel = Extract<(typeof LABELS)[number], { own: true }>["id"];
+export function labelsOf(m: { mobile?: string; interactive?: readonly string[]; annotations?: readonly unknown[]; labels?: readonly string[] }): Label[] {
+  const pointers = (m.annotations ?? []).some((a: any) => a?.type === "callout" || a?.kind === "callout" || a?.kind === "arrow");
+  const on = new Set<string>(m.labels ?? []);
+  if (m.mobile === "works" || m.mobile === "adapts") on.add("mobile");
+  if (m.interactive?.length) on.add("interactive");
+  if (pointers) on.add("pointers");
+  return LABELS.filter((l) => on.has(l.id)).map((l) => l.id);
+}
+
 export type FieldType = "number" | "category" | "date" | "year" | "place" | "text" | "id";
 export type NumberFormat = "percent" | "count" | "decimal" | "currency" | "compact";
 // unit: how a number field reads to people ("%", "people", "USD", "°C", "orders"); every number field has one. format: how
@@ -36,7 +65,7 @@ export type NumberFormat = "percent" | "count" | "decimal" | "currency" | "compa
 // sign: what the chart can draw. "non-negative": sizes from zero (bars, areas, circles), so no values below zero and not all zeros;
 // "positive": a log scale, so above zero; "any": below zero is drawn (a zero line, a signed axis). series: one of the keys the chart draws a series each for (any number, any names;
 // the example's are just examples). `chartreuse render --data` refuses data that breaks it (cli/validate.mjs).
-export type Field = { name: string; type: FieldType; description: string; unit?: string; format?: NumberFormat; fixed?: boolean; percentOnly?: boolean; sign?: "non-negative" | "positive" | "any"; series?: boolean; optional?: boolean }; // optional: rows may leave it out
+export type Field = { name: string; type: FieldType; description: string; unit?: string; format?: NumberFormat; fixed?: boolean; percentOnly?: boolean; sign?: "non-negative" | "positive" | "any"; series?: boolean; optional?: boolean; label?: string }; // optional: rows may leave it out; label: a series' name on the chart (render --label)
 
 export type ChartMeta = {
   id: string;                    // kebab-case, unique, the folder name
@@ -59,6 +88,7 @@ export type ChartMeta = {
   motionDir?: "across" | "up" | "scatter" | "end" | "roll" | "chord-a" | "chord-b" | "chord-c" | "none"; // how the entry moves, when the guess from its transitions is wrong (picks its sound)
   sound: string;                 // what sounds and when (sound is off until the viewer turns it on)
   tags: string[];
+  labels?: OwnLabel[];           // 1 to 3 `own` LABELS (motion, physics, gravity, asmr, fun, hand-drawn, data-art, story, classic); labelsOf adds the rest
   source: { title: string; publisher: string; url: string; license: string; retrieved: string };
   note?: string;                 // caveat on the data
   reference?: { title: string; author: string; url: string }; // published work that inspired it (linked, never copied)

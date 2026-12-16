@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add letter-frequency`, or registry item `/r/letter-frequency.json`
 - Example: **Gadsby's 51,810 words use the letter e four times, all of them printing slips** (Share of all letters, a to z, in Gadsby (1939) and Pride and Prejudice (1813))
 - How to read it: Each pair of bars is one letter: its share of every letter in each novel; Gadsby was written to avoid e altogether.
+- Labels: Mobile, Interactive, Classic
 - Interactive: sort
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 

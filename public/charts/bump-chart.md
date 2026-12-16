@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add bump-chart`, or registry item `/r/bump-chart.json`
 - Example: **China rose from ninth to second among today's ten largest economies** (Rank by GDP in current US dollars among the ten largest economies of 2023, 1980 to 2023)
 - How to read it: Each line is one country; higher is a bigger economy, and every crossing is an overtaking.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "chartreuse",
+  "displayName": "Chartreuse",
+  "version": "0.1.1",
+  "description": "Charts with motion and sound for your data: 218 chart types, an MCP server that picks the right one, and a skill that installs and renders it.",
+  "logo": "public/favicon.svg",
+  "suggestedPrompts": [
+    "Which chart fits this CSV? Install it and render it with my rows.",
+    "Make an animated bar chart race of these numbers and export an MP4.",
+    "Show how my agents pass messages to each other as a network chart."
+  ],
+  "skills": ["skill"],
+  "author": { "name": "Neha Nupoor", "url": "https://github.com/neha-nupoor" },
+  "homepage": "https://chartreuse.dev/docs/agents/?utm_source=antigravity&utm_medium=plugin",
+  "repository": "https://github.com/n3n-labs/chartreuse",
+  "license": "MIT",
+  "keywords": ["charts", "data-visualization", "animated-charts", "video", "mcp", "d3", "ai-agents"]
+}

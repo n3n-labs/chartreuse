@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add spirograph`, or registry item `/r/spirograph.json`
 - Example: **The Sun's current cycle has already outshone the last one, the weakest of six since 1964** (Monthly mean total sunspot number, solar cycles 20 to 25 (October 1964 to today); one petal per year of the cycle)
 - How to read it: The pen circles once per solar cycle and makes one loop a year; the more sunspots that month, the wider the loop.
+- Labels: Mobile, ASMR, Data art
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

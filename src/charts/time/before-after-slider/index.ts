@@ -26,7 +26,7 @@ const render: ChartRender = (ctx) => {
   const layer = (key: "before" | "after", clip: string) => g.append("g").attr("clip-path", `url(#${clip})`).selectAll("path").data(geo.features).join("path").attr("d", path as any)
     .style("fill", (f: any) => { const c = by.get(f.id); return c ? shade(ctx, K(c[key])) : ctx.rest; }).style("stroke", edge).attr("stroke-width", 0.5);
   const A = layer("before", `ba-a-${uid}`), B = layer("after", `ba-b-${uid}`);
-  const info = (f: any) => { const c = by.get(f.id); return c ? { label: c.name, value: `${f.short(c.before)} → ${f(c.after)}${sfx}`, note: `${D.before} → ${D.after}` } : { label: f.properties.name, value: "no data for both years" }; };
+  const info = (ft: any) => { const c = by.get(ft.id); return c ? { label: c.name, value: `${f.short(c.before)} → ${f(c.after)}${sfx}`, note: `${D.before} → ${D.after}` } : { label: ft.properties.name, value: "no data for both years" }; }; // ft, not f: f is the number format
   bind(ctx, A as any, info, (f: any) => Math.round(K(by.get(f.id)?.before ?? lo) * 6));
   bind(ctx, B as any, info, (f: any) => Math.round(K(by.get(f.id)?.after ?? lo) * 6));
   // year labels

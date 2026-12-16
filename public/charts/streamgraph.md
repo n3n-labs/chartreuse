@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add streamgraph`, or registry item `/r/streamgraph.json`
 - Example: **Chicken overtook pork in 2016 as the world's most produced meat** (Global meat production by animal, million tonnes, 1961 to 2024)
 - How to read it: Each stream is one kind of meat; its thickness in a year is how much the world produced.
+- Labels: Mobile, Data art
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

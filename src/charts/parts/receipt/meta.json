@@ -19,6 +19,7 @@
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "A third", "in": "title"}],
   "tags": ["receipt", "itemised", "bill", "list", "part to whole", "climate", "emissions", "greenhouse gas", "playful"],
+  "labels": ["fun", "asmr"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
   "source": { "title": "Greenhouse gas emissions by sector", "publisher": "Our World in Data (Climate Watch)", "url": "https://ourworldindata.org/grapher/ghg-emissions-by-sector", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "hints": { "header": "PLANET EARTH", "what": "Greenhouse gases emitted", "column": "BN T CO₂e", "scale": 1e9 },

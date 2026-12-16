@@ -116,10 +116,10 @@ async function nrDelay(bin, dir) {
 const readWav = (file) => import("node:fs").then(({ readFileSync }) => new Uint8Array(readFileSync(file)));
 
 // page → WAV → cleaned, levelled AAC muxed with the silent video. Returns what it did, for the summary line.
-export async function addSoundTrack({ page, bin, video, out, dir, frames, fps, step, speed = 1, level = "ambient", volume = 1 }) {
+export async function addSoundTrack({ page, bin, video, out, dir, frames, fps, step, speed = 1, level = "ambient", volume = 1, shift = 0 }) {
   const seconds = frames / fps;
   // a frame is captured after the clock moved one step, so a sound at clock time t shows at video time t - step
-  const r = await page.evaluate(([s, sh, sp]) => window.__crSoundTrack(s, sh, sp), [seconds, -step, speed]);
+  const r = await page.evaluate(([s, sh, sp]) => window.__crSoundTrack(s, sh, sp), [seconds, -step + shift, speed]); // shift: ms later (--cover adds a frame at the start)
   const bytes = Buffer.from(r.wav, "base64"), wavFile = join(dir, "sound.wav"); writeFileSync(wavFile, bytes);
   if (process.env.CHARTREUSE_SOUND_EVENTS) writeFileSync(process.env.CHARTREUSE_SOUND_EVENTS, JSON.stringify(r.events)); // debugging: the recorded events
   const want = levelFor(level, volume), m = await loudness(bin, wavFile), typ = typicalPeak(bytes) ?? -99, raw = analyse(monoOf(bytes));

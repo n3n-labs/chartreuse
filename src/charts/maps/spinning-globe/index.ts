@@ -41,7 +41,7 @@ const render: ChartRender = (ctx) => {
   const c = g.append("g").selectAll("path").data(land).join("path").style("fill", fill).style("stroke", edge).attr("stroke-width", 0.5);
   const draw = () => { grat.attr("d", path as any); c.attr("d", path as any); };
   draw();
-  const info = (f: any) => { const r = by.get(f.id); return r ? { label: r.name, value: `${sg(r.v)}${f(r.v)}`, note: hint<string>(ctx, "note") ?? "" } : { label: f.properties.name, value: "no data", note: "" }; };
+  const info = (ft: any) => { const r = by.get(ft.id); return r ? { label: r.name, value: `${sg(r.v)}${f(r.v)}`, note: hint<string>(ctx, "note") ?? "" } : { label: ft.properties.name, value: "no data", note: "" }; }; // ft, not f: f is the number format
   bind(ctx, c, info, (f: any) => (by.has(f.id) ? bin(by.get(f.id)!.v) : 0));
   // key on the right, one row per band, with a count
   const kx = narrow ? 2 : W - 120, k = g.append("g").attr("transform", narrow ? `translate(2,${H + 22})` : `translate(${kx},${H / 2 - 80})`);

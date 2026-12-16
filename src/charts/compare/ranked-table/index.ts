@@ -126,7 +126,11 @@ function leaderboard(ctx: Ctx, data: Entry[], field: string, heads: string[]) {
     return (r: Entry) => byScore.get(r.score!) ?? 0;
   };
   const rank = ranksFor(ranked);
-  const phone = ctx.width < 520, W = phone ? 350 : 600, top = 28, footer = 4;
+  // a small key under the rows when the colours mean groups (Neha, 15 Dec: the leaderboard needed its colours; names
+  // coloured like their dot): one line on a wide card, wrapped to more on a phone
+  const keyed = groups.slice(0, 6) as string[];
+  const phone = ctx.width < 520, W = phone ? 350 : 600, top = 28, perLine = phone ? 3 : 6;
+  const keyLines = keyed.length > 1 ? Math.ceil(keyed.length / perLine) : 0, footer = keyLines ? 10 + keyLines * 20 : 4;
   const rh = fillRow(ctx, W, rows.length, top + footer, phone ? 29 : 27, 70);
   const svg = ctx.svg(W, top + rh * rows.length + footer);
   const columns = (["first", "second"] as const).filter(k => ranked.some(r => r[k] != null));
@@ -177,6 +181,17 @@ function leaderboard(ctx: Ctx, data: Entry[], field: string, heads: string[]) {
   const status = (r: Entry) => r.status || "Pending";
   row.filter(r => !scored(r)).append("text").attr("class", "lab").attr("x", end).attr("y", 4)
     .attr("text-anchor", "end").style("font-size", "12px").style("fill", "var(--muted)").text(r => clip(status(r), phone ? 26 : 44));
+  if (keyLines) {
+    const keyY = top + rh * rows.length + 18, key = svg.append("g").attr("class", "key").attr("transform", `translate(${nameX - 14},${keyY})`);
+    let kx = 0, line = 0;
+    keyed.forEach((name, i) => {
+      if (i && i % perLine === 0) { kx = 0; line++; }
+      const item = key.append("g").attr("transform", `translate(${kx},${line * 20})`), ink = ctx.ink(i);
+      item.append("circle").attr("cx", 4).attr("cy", -4).attr("r", 4).style("fill", ink);
+      const t = item.append("text").attr("class", "lab").attr("x", 12).attr("y", 0).style("font-size", "11.5px").style("font-weight", 600).style("fill", ink).text(name);
+      kx += 28 + (t.node()!.getComputedTextLength?.() || name.length * 6.5);
+    });
+  }
   const info = (r: Entry) => ({
     label: r.name, value: scored(r) ? fmt(r.score!) : status(r),
     note: [r.group, scored(r) && `#${rank(r)}`, rank(r) > 1 && fmt(ranked[0].score! - r.score!) + " behind first",
@@ -228,9 +243,9 @@ const render: ChartRender = (ctx) => {
       return leaderboard(ctx, entries, "entries[].score", [hint<string>(ctx, "firstHead") ?? "Info", hint<string>(ctx, "secondHead") ?? "More"]);
     }
     if (!active) return table(ctx, data);
-    const cols = columns(ctx, data, true, 0), tidy = tidier(ctx);
+    const cols = columns(ctx, data, true, 0), tidy = tidier(ctx), groupBy = hint<string>(ctx, "group") ?? "group"; // hints.group: the field that colours rows
     const entries = data.map(r => ({
-      name: tidy(r.place), score: r.mag, group: r.group == null ? undefined : String(r.group),
+      name: tidy(r.place), score: r.mag, group: r[groupBy] == null ? undefined : String(r[groupBy]),
       first: cols[0]?.text(r), second: cols[1]?.text(r)
     }));
     return leaderboard(ctx, entries, "mag", cols.map(c => c.head));

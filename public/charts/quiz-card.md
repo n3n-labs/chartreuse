@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add quiz-card`, or registry item `/r/quiz-card.json`
 - Example: **A kilo of dark chocolate has a bigger footprint than a kilo of chicken** (Greenhouse gas emissions per kilogram of food, kg CO2-equivalents, global median across the supply chain)
 - How to read it: Tap the food you think has the bigger footprint; both values appear, and the strip below shows where they sit among 38 foods.
+- Labels: Interactive, Fun
 - Interactive: guess
 - Phone: Not recommended for mobile (8 labels overlap on a phone) · Video formats: none passed; closest 16:9
 

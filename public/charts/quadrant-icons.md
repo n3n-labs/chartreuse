@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add quadrant-icons`, or registry item `/r/quadrant-icons.json`
 - Example: **Only animal foods, coffee and chocolate are heavy on both land and emissions** (18 foods, per kilogram: land used and greenhouse gases emitted across the supply chain, split at the median food)
 - How to read it: Each icon is a food; the dashed lines split at the median food on each measure, and both axes are logarithmic.
+- Labels: Mobile, Fun, Hand-drawn
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 
 ## Use it when

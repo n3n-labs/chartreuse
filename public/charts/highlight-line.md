@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add highlight-line`, or registry item `/r/highlight-line.json`
 - Example: **South Korea's fertility rate fell from six children per woman to 0.72** (Births per woman, 1950 to 2023, South Korea against thirteen other countries and the world)
 - How to read it: The blue line is South Korea; grey lines are the others; the dashed line is the 2.1 that keeps a population steady.
+- Labels: Mobile, Hand-drawn pointers, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

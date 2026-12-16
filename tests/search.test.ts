@@ -9,6 +9,13 @@ const all = readdirSync(PUB).filter((f) => f.endsWith(".json") && !f.endsWith(".
 const top = (q: string) => search(q, all).slice(0, 3).map((h) => h.meta.id);
 
 const CASES: [string, string[]][] = [
+  // two points in time: a slope or a dumbbell, not a map or a line (AEO check, 2026-12-15)
+  ["compare each region between 1950 and 2023", ["slope-chart", "dumbbell"]],
+  ["life expectancy by country in 1990 and 2020", ["slope-chart", "dumbbell"]],
+  ["GDP in 2000 vs 2020", ["slope-chart", "dumbbell"]],
+  ["before/after the policy change", ["dumbbell", "slope-chart"]],
+  ["then and now for each team", ["slope-chart", "dumbbell"]],
+  ["compare scores at two points in time", ["slope-chart", "dumbbell"]],
   ["Of his 138 dated calls, 46 were right, 53 are in progress or late, 39 were wrong.", ["stacked-100", "waffle", "unit-dots", "physics-drop"]],
   ["Each call placed by how bold it was against how it turned out.", ["scatter", "quadrant", "labelled-scatter", "legend-filter-scatter"]],
   ["For late calls, the year he predicted against the year it actually happened.", ["dumbbell", "slope-chart", "change-arrows"]],
@@ -62,3 +69,7 @@ for (const [name, sample, fam, words] of PASTES) test(`paste: ${name}`, () => {
   assert.equal(profile!.families[0], fam); assert.equal(say(profile!), words); assert.equal(hits.find((h) => profile!.families.includes(h.meta.family))?.meta.family, fam);
 });
 test("plain words are not data", () => { for (const s of ["sales by month", "how my time splits", "a fantasy map of my data"]) assert.ok(!looksLikeData(s), s); });
+
+test("a run of years or a span still leads with a line, not a two-point chart", () => {
+  for (const q of ["sales across years from 2010 to 2023", "monthly sales over two years"]) assert.equal(top(q)[0], "line-crosshair", q);
+});

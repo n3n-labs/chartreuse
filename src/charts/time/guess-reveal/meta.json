@@ -19,6 +19,7 @@
   "motion": "The known part draws on; after the reveal the real line grows from 2012 to today and the gap between your line and the real one fills in.", "motionDir": "chord-a",
   "sound": "A chime on the reveal and a pop on hover. Quiet between steps; mute it from its card.",
   "tags": ["you draw it", "guess", "reveal", "prediction", "interactive", "solar", "energy"],
+  "labels": ["fun", "story"],
   "mobile": "works", "mobileNote": "Reads on a 390px phone as drawn", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Share of electricity production by source", "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy)", "url": "https://ourworldindata.org/grapher/share-elec-by-source", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "reference": { "title": "You Draw It: How Family Income Predicts Children's College Chances", "author": "The New York Times, The Upshot", "url": "https://www.nytimes.com/interactive/2015/05/28/upshot/you-draw-it-how-family-income-affects-childrens-college-chances.html" }

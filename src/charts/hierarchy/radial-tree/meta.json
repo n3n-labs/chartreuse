@@ -22,6 +22,7 @@
   "sound": "A pop on hover, pitched by suborder. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "70 species", "in": "title"}],
   "tags": ["radial tree", "tree of life", "taxonomy", "hierarchy", "animals", "mammals", "carnivores", "biology"],
+  "labels": ["data-art"],
   "mobile": "desktop", "mobileNote": "400 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Mammal Diversity Database (mdd.csv)", "publisher": "American Society of Mammalogists, Mammal Diversity Database", "url": "https://www.mammaldiversity.org/", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Living species only (extinct species excluded). Taxonomy follows the Mammal Diversity Database; other checklists split genera differently."

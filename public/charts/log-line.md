@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add log-line`, or registry item `/r/log-line.json`
 - Example: **Transistors on a chip doubled about every two years for fifty years** (Transistors per microprocessor, largest chips of each year, 1971 to 2021)
 - How to read it: On the log scale each gridline is 100 times the one below, so steady doubling is a straight line; switch to linear to feel the size.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

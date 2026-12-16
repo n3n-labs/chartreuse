@@ -22,6 +22,7 @@
   "sound": "A settle when the marker reaches the last year. Quiet between steps and while you drag the slider; mute it from its card.",
   "annotations": [{"type": "underline", "words": "75 in 2023", "in": "title"}],
   "tags": ["distribution", "KDE", "smooth", "life expectancy", "health", "threshold", "slider"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Life expectancy", "publisher": "Our World in Data (UN World Population Prospects; Human Mortality Database; Zijdeman et al.)", "url": "https://ourworldindata.org/grapher/life-expectancy", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Gaussian kernel, bandwidth 2.6 years. Each country counts once, whatever its size."

@@ -31,6 +31,7 @@
   "annotations": [{"type": "callout", "at": "Earth", "text": "Earth, the densest world"}, {"type": "underline", "words": "densest", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},
   "tags": ["parallel coordinates", "multivariate", "profiles", "brushing", "space", "planets", "solar system"],
+  "labels": ["classic"],
   "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Planetary Fact Sheet (metric)", "publisher": "NASA Goddard Space Flight Center, NSSDCA", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
   "note": "Day is the solar day; Venus's is 2,802 hours and Mercury's 4,223 hours. Moon counts change as new ones are confirmed. Pluto is a dwarf planet, kept for comparison."

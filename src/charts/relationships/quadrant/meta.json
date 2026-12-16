@@ -20,6 +20,7 @@
   "sound": "A pop on hover pitched by corner. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "17 of 94", "in": "title"}],
   "tags": ["quadrant", "2x2", "four groups", "threshold", "energy", "electricity", "clean power"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Share of electricity from low-carbon sources; per capita electricity generation; population", "publisher": "Our World in Data (Ember; Energy Institute Statistical Review of World Energy; UN WPP)", "url": "https://ourworldindata.org/grapher/share-electricity-low-carbon", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Generation, not consumption: countries that import or export a lot of electricity sit slightly off their true use."

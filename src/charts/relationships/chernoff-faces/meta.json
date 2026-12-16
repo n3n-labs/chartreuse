@@ -27,6 +27,7 @@
   "sound": "A whoosh when re-sorting; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "Costa Rica", "text": "{label}: {value}"}, {"type": "underline", "words": "half the income", "in": "title"}],
   "tags": ["Chernoff faces", "glyphs", "multivariate", "happiness", "wellbeing", "economics", "health"],
+  "labels": ["fun"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Self-reported life satisfaction; Life expectancy; GDP per capita, PPP", "publisher": "Our World in Data (World Happiness Report; UN World Population Prospects; World Bank)", "url": "https://ourworldindata.org/grapher/happiness-cantril-ladder", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Happiness and GDP per person are the latest year available (2025); life expectancy is 2023. Brows follow the smile; noses carry no data.",

@@ -55,6 +55,9 @@
     "two values",
     "comparison"
   ],
+  "labels": [
+    "classic"
+  ],
   "annotations": [
     {
       "kind": "highlight",

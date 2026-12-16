@@ -21,6 +21,7 @@
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "four in five", "in": "title"}],
   "tags": ["org chart", "organisation", "tree", "boxes", "government", "hierarchy", "weather", "noaa"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Federal Register API: agencies and documents search (publication year 2025)", "publisher": "Office of the Federal Register, US National Archives", "url": "https://www.federalregister.gov/developers/documentation/api/v1", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },
   "note": "A document can list several agencies, so the department's 2,221 includes its agencies' documents. NOAA (900) and the International Trade Administration (869) together list 1,769, 80% of the total. Agencies with no 2025 documents are left out."

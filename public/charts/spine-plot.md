@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add spine-plot`, or registry item `/r/spine-plot.json`
 - Example: **Six in ten first-class passengers survived the Titanic; one in four in third class** (People aboard RMS Titanic by class and whether they survived, April 1912)
 - How to read it: Each column is one class, as wide as its number aboard; the coloured part is the share who survived.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when

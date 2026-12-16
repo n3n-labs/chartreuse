@@ -21,6 +21,7 @@
   "sound": "A whoosh on the switch. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "63%", "in": "title"}],
   "tags": ["parliament", "hemicycle", "election", "seats", "politics", "uk", "majority", "part to whole"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "2024 United Kingdom general election, summary of seats returned", "publisher": "Wikipedia (House of Commons Library results)", "url": "https://en.wikipedia.org/wiki/2024_United_Kingdom_general_election", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
   "hints": { "order": ["Labour", "Green", "Others", "Liberal Democrats", "Conservative", "Reform UK"], "focus": "Labour" },

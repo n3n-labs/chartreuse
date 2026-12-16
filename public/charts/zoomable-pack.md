@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add zoomable-pack`, or registry item `/r/zoomable-pack.json`
 - Example: **China emits more CO2 than Europe and the Americas combined** (CO2 emissions from fossil fuels and industry by country, grouped by continent, 2023; circle area is emissions in million tonnes)
 - How to read it: Each big circle is a continent and the circles inside are its countries, sized by emissions; click a continent to zoom in, click outside to zoom out.
+- Labels: Interactive, Classic
 - Interactive: zoom
 - Phone: Not recommended for mobile (On a phone labels are hard to read or overlap (checked by eye)) · Video formats: 16:9 (best 16:9)
 

@@ -20,6 +20,7 @@
   "sound": "A pop pitched by row on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "nearly 2 in 3", "in": "title"}],
   "tags": ["slope chart", "slopegraph", "before and after", "internet", "technology", "two points"],
+  "labels": ["classic"],
   "hints": { "focus": "India", "reference": "World", "from": "2010" },
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Share of the population using the internet (ITU, via World Bank WDI IT.NET.USER.ZS)", "publisher": "Our World in Data", "url": "https://ourworldindata.org/grapher/share-of-individuals-using-the-internet", "license": "CC BY 4.0", "retrieved": "2026-12-01" }

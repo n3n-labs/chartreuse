@@ -21,6 +21,7 @@
   "sound": "A pop on hover pitched by the size of the gap. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "tallest", "in": "title"}],
   "tags": ["labelled scatter", "label placement", "annotation", "collision avoidance", "height", "people", "health"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Average height of men; average height of women", "publisher": "Our World in Data (NCD Risk Factor Collaboration, NCD-RisC)", "url": "https://ourworldindata.org/grapher/average-height-of-men", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Heights are modelled estimates for people who turned 18 in 2014. The smallest gap is East Timor's (8.6 cm); the largest is Argentina's (15.4 cm)."

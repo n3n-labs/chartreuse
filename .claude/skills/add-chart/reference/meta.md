@@ -39,3 +39,7 @@ Data with every `when` key at its top level (and the example without them) is ch
 ## annotations, interactive, physics
 
 `annotations` (callouts and title underlines, docs/addons.md), `interactive` (what the reader can do beyond hover), `physics` (the settings a physics chart reads): see `src/lib/types.ts` and the docs each names.
+
+## labels
+
+1 to 3 of the judged labels in `LABELS` (`src/lib/types.ts`): motion (the movement is the story), physics, gravity, asmr (calm, tactile, satisfying), fun, hand-drawn, data-art, story, classic. Pick what truly fits; a chart with `physics` settings takes physics or gravity. Don't add mobile, interactive or pointers: `labelsOf` derives them from `mobile`, `interactive` and a callout in `annotations`. Browse filters by all of them.

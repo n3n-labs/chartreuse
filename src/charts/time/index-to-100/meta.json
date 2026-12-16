@@ -20,6 +20,7 @@
   "annotations": [{"type": "underline", "words": "seventeen-fold", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},
   "tags": ["index", "rebased", "growth", "economy", "GDP", "log scale"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "GDP (constant 2015 US$), NY.GDP.MKTP.KD", "publisher": "World Bank, World Development Indicators", "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Real GDP, so inflation is removed; it measures the size of the economy, not living standards per person."

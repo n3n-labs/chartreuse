@@ -20,6 +20,7 @@
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "outshone", "in": "title"}],
   "tags": ["spirograph", "cycles", "data art", "petals", "sun", "sunspots", "space", "generative"],
+  "labels": ["data-art", "asmr"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Monthly mean total sunspot number (SN v2.0)", "publisher": "WDC-SILSO, Royal Observatory of Belgium, Brussels", "url": "https://www.sidc.be/SILSO/datafiles", "license": "CC BY-NC 4.0", "retrieved": "2026-12-01" },
   "note": "Cycle start months are SILSO's smoothed minima; cycle 25 is still running, so its flower is not closed yet.",

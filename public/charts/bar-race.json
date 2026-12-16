@@ -55,6 +55,9 @@
   "motion": "Bars grow at first view; while playing they slide to their new rank and stretch to their new length each year.",
   "motionDir": "chord-a",
   "soundSet": "bold",
+  "soundPicks": {
+    "reveal": "chime"
+  },
   "sound": "A chime in the year the last leader passes the first one; a pop on hover; a settle at the last year. Quiet between years; mute it from its card.",
   "annotations": [
     {
@@ -70,6 +73,9 @@
     "climate",
     "emissions",
     "CO2"
+  ],
+  "labels": [
+    "motion"
   ],
   "mobile": "adapts",
   "mobileNote": "Draws its own phone layout below 520px",

@@ -117,6 +117,25 @@
         "type": "string"
       }
     },
+    "labels": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "motion",
+          "physics",
+          "gravity",
+          "asmr",
+          "fun",
+          "hand-drawn",
+          "data-art",
+          "story",
+          "classic"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 3,
+      "description": "what the chart feels like (Browse filters by these); mobile, interactive and pointers are added from other fields"
+    },
     "fields": {
       "type": "array",
       "items": {

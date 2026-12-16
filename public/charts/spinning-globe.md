@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add spinning-globe`, or registry item `/r/spinning-globe.json`
 - Example: **Almost every country was warmer than normal in 2024; half by more than 1 °C** (Average surface temperature in 2024 against each country's 1991–2020 average, °C)
 - How to read it: Deeper shades were further above their usual temperature in 2024; the second ink marks the three countries that were cooler.
+- Labels: Mobile, Interactive, Motion
 - Interactive: drag
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 

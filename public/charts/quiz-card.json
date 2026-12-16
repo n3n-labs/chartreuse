@@ -52,6 +52,9 @@
     "climate",
     "carbon footprint"
   ],
+  "labels": [
+    "fun"
+  ],
   "hints": {
     "question": "which has the bigger footprint per kilo?",
     "pairs": [

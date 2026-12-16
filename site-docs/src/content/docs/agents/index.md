@@ -14,7 +14,9 @@ Chartreuse is a chart library built for AI agents as much as for people. An agen
 |---|---|
 | Claude Code | `/plugin marketplace add n3n-labs/chartreuse` then `/plugin install chartreuse@chartreuse` (skill and MCP server) |
 | Claude Desktop, Cursor, VS Code, Windsurf | add the MCP server: `npx -y chartreuse mcp` |
-| Codex, Gemini CLI, other skill readers | `npx skills add n3n-labs/chartreuse` |
+| Gemini CLI | `gemini extensions install https://github.com/n3n-labs/chartreuse` |
+| Antigravity CLI | `agy plugin install https://github.com/n3n-labs/chartreuse` |
+| Codex, other skill readers | `npx skills add n3n-labs/chartreuse` |
 | A chat assistant with web access | point it at `https://chartreuse.dev/llms.txt` |
 
 ## What the agent gets

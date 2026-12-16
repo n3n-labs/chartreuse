@@ -41,6 +41,7 @@
     "AI agents", "multi-agent", "multi-agent system", "orchestrator", "agent trace", "agent trajectories", "signal", "impulse", "thread", "glow", "neural",
     "network", "graph", "nodes", "edges", "user journeys", "animated", "ambient"
   ],
+  "labels": ["motion", "asmr"],
   "mobile": "adapts",
   "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-10",

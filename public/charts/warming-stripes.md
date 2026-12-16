@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add warming-stripes`, or registry item `/r/warming-stripes.json`
 - Example: **2024 was the warmest year on record, 1.28°C above the 1951–1980 average** (Global mean surface temperature, difference from the 1951–1980 average, °C, 1880–2025)
 - How to read it: Each stripe is one year, coloured by how much warmer (orange) or cooler (blue) than the 1951–1980 average it was; deeper colour is a bigger difference.
+- Labels: Mobile, Data art
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 16:9
 
 ## Use it when

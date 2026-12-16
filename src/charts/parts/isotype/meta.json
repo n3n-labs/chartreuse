@@ -21,6 +21,7 @@
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "2%", "in": "title"}],
   "tags": ["isotype", "pictogram", "neurath", "icons", "nobel", "science", "gender", "history", "count"],
+  "labels": ["classic"],
   "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Nobel Prize laureates (API v2.1)", "publisher": "Nobel Prize Outreach", "url": "https://www.nobelprize.org/about/developer-zone-2/", "license": "CC0 1.0", "retrieved": "2026-12-01" },
   "note": "Counts prizes, not people: Marie Curie counts twice. Organisations that won the peace prize are left out.",

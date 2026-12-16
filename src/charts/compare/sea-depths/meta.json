@@ -19,6 +19,7 @@
   "sound": "A soft pop on hover, pitched by rank. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "gender parity", "in": "title"}],
   "tags": ["depth", "target", "gap", "shortfall", "below target", "parity", "politics", "gender", "playful"],
+  "labels": ["fun", "asmr"],
   "hints": { "surface": 50, "surfaceLabel": "Parity" },
   "mobile": "desktop", "mobileNote": "13 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Share of women in parliament", "publisher": "Our World in Data (V-Dem)", "url": "https://ourworldindata.org/grapher/share-of-women-in-parliament", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

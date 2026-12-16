@@ -22,6 +22,7 @@
   "sound": "A soft pop on hover, pitched by planet. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "1.5 to 19 days", "in": "title"}],
   "tags": ["orbits", "planets", "solar system", "exoplanets", "radial", "two values", "space", "astronomy"],
+  "labels": ["motion", "asmr"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Planetary Systems table (TRAPPIST-1, default parameter set)", "publisher": "NASA Exoplanet Archive (NASA / Caltech-IPAC)", "url": "https://exoplanetarchive.ipac.caltech.edu/", "license": "Public (NASA Exoplanet Archive data are free to use with acknowledgement)", "retrieved": "2026-12-01" },
   "note": "Orbits are drawn as circles at their semi-major axis; planet sizes are exaggerated against the orbits. The starting positions are spread for legibility; they are not the planets' real positions today. The Earth's-sunlight ring is interpolated between planets d and e."

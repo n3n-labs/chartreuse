@@ -30,4 +30,4 @@ Then read each one's page at `chartreuse.dev/charts/<id>`, or its Markdown at `/
 
 ## Let an agent choose
 
-With the [MCP server](/docs/agents/mcp/) connected, an agent calls `suggest_charts` with what the reader should take away and a few real rows, then reads the top results with `get_chart`. You can ask in plain words: *"Chart how each region's life expectancy changed between 1950 and 2023."*
+With the [MCP server](/docs/agents/mcp/) connected ([how it chooses](/docs/agents/choosing-a-chart/)), an agent calls `suggest_charts` with what the reader should take away and a few real rows, then reads the top results with `get_chart`. You can ask in plain words: *"Chart how each region's life expectancy changed between 1950 and 2023."*

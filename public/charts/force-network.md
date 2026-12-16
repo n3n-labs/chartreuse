@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add force-network`, or registry item `/r/force-network.json`
 - Example: **DR Congo touches nine neighbours, more than any other African country** (African countries joined by a shared land border; circle area is population, 2024)
 - How to read it: Each circle is a country, sized by population; a line means the two share a land border, and dashed rings mark islands with none.
+- Labels: Interactive, Physics, Hand-drawn pointers
 - Interactive: drag
 - Phone: Not recommended for mobile (5 labels are cut off at the drawing's edge) · Video formats: none passed; closest 16:9
 

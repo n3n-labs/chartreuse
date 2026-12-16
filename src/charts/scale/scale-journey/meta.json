@@ -21,6 +21,7 @@
   "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "844,000 Tuvalus", "in": "title", "ink": 0}],
   "tags": ["log scale", "orders of magnitude", "zoom", "slider", "population", "countries", "scale"],
+  "labels": ["motion", "story"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Population, total (SP.POP.TOTL)", "publisher": "World Bank, World Development Indicators", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "The slider moves through log space, so each stop-to-stop glide feels the same length however big the jump."

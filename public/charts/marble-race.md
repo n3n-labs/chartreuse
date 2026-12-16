@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add marble-race`, or registry item `/r/marble-race.json`
 - Example: **A cheetah outruns every other land animal, by about 24 km/h** (Top recorded running speeds of fast land animals, km/h)
 - How to read it: Each marble rolls at one animal's top speed; when the cheetah finishes, the others are as far along as their speed allows.
+- Labels: Mobile, Physics, Gravity, Fun
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when

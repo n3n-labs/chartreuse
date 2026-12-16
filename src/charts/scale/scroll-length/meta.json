@@ -20,6 +20,7 @@
   "sound": "A whoosh on a jump. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "23,600 pixels", "in": "title"}],
   "tags": ["scroll", "scrollytelling", "true scale", "distance", "solar system", "planets", "space", "emptiness"],
+  "labels": ["story", "fun"],
   "mobile": "desktop", "mobileNote": "On a phone marks are too small to see or tap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["9:16"], "bestRatio": "9:16",
   "source": { "title": "Planetary Fact Sheet and Sun Fact Sheet", "publisher": "NASA Space Science Data Coordinated Archive (NSSDCA)", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "license": "US Government work, public domain", "retrieved": "2026-12-01" },
   "note": "Bodies smaller than 2 px are drawn at 2 px so they can be found; their true pixel width is printed beside them. Distances are averages; real orbits are ellipses.",

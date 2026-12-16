@@ -23,6 +23,7 @@
   "annotations": [{"type": "underline", "words": "82 °C", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},
   "tags": ["range bars", "floating bars", "min max", "temperature", "weather", "climate", "cities"],
+  "labels": ["classic"],
   "hints": { "lowWord": "coldest", "highWord": "hottest", "rangeLabel": "coldest night to hottest day" },
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Historical Weather API (ERA5 and ERA5-Land reanalysis), daily temperature_2m_min, _max and _mean, 2024", "publisher": "Open-Meteo (Copernicus Climate Change Service data)", "url": "https://open-meteo.com/en/docs/historical-weather-api", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add share-or-count`, or registry item `/r/share-or-count.json`
 - Example: **The US launched 82% of everything sent into space in 2025, up from 47% in 2015** (Objects launched into space by country, 2015 and 2025; count, or % of that year's total)
 - How to read it: Each pair of bars is one country in 2015 and 2025; Count shows how many objects, % shows its share of that year's launches.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

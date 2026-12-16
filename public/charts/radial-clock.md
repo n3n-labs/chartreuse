@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add radial-clock`, or registry item `/r/radial-clock.json`
 - Example: **English Wikipedia is busiest at 19:00 UTC and quietest at 07:00** (Average English Wikipedia page views per hour by people (not bots), UTC, 7 October to 3 November 2024)
 - How to read it: Each wedge is one hour of the day, midnight UTC at the top; longer wedges mean more page views, and the orange line is weekends.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

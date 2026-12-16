@@ -73,6 +73,9 @@
     "inequality",
     "3x3 key"
   ],
+  "labels": [
+    "classic"
+  ],
   "mobile": "desktop",
   "mobileNote": "1 label is cut off at the drawing's edge",
   "mobileChecked": "2026-12-02",

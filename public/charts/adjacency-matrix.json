@@ -114,6 +114,9 @@
     "music",
     "voting blocs"
   ],
+  "labels": [
+    "classic"
+  ],
   "mobile": "desktop",
   "mobileNote": "79 labels overlap on a phone",
   "mobileChecked": "2026-12-02",

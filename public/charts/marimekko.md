@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add marimekko`, or registry item `/r/marimekko.json`
 - Example: **Asia makes almost 60% of the world's electricity, half of it from coal** (Electricity generation by continent and source, 2024; width is TWh generated, height is the mix)
 - How to read it: Each column is a continent, as wide as its share of the world's electricity; its blocks show where that electricity came from.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when

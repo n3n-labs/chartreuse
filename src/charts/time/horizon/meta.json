@@ -20,6 +20,7 @@
   "sound": "A pop pitched by band when the year under the pointer changes. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "faster", "in": "title"}],
   "tags": ["horizon", "dense time series", "temperature", "climate", "Arctic", "warming"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "GISS Surface Temperature Analysis (GISTEMP v4), zonal annual means", "publisher": "NASA Goddard Institute for Space Studies", "url": "https://data.giss.nasa.gov/gistemp/", "license": "Public domain (NASA data)", "retrieved": "2026-12-01" },
   "note": "Polar bands have few stations before the 1950s, so their early years are uncertain.",

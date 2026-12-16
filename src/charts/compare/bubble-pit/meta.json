@@ -22,6 +22,7 @@
   "motion": "Bubbles drop into the pit and settle with Matter.js physics when the chart comes into view; dragging wakes the simulation, which goes back to sleep once everything is still.",
   "sound": "A plink when bubbles bump after you drop or shove them, louder for harder knocks, at most a few a second; a pop when you grab one. Quiet while they first pour in; mute it from its card.",
   "tags": ["physics", "Matter.js", "bubbles", "drag", "size", "internet", "technology"],
+  "labels": ["physics", "gravity", "asmr"],
   "hints": { "groups": ["Asia", "Americas", "Europe", "Africa"], "groupOf": { "China": 0, "India": 0, "Indonesia": 0, "Pakistan": 0, "Japan": 0, "Bangladesh": 0, "Vietnam": 0, "Iran": 0, "Philippines": 0, "United States": 1, "Brazil": 1, "Mexico": 1, "Russia": 2, "Germany": 2, "Nigeria": 3, "Egypt": 3 } },
   "mobile": "desktop", "mobileNote": "9 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "Number of people using the Internet", "publisher": "Our World in Data (International Telecommunication Union via World Bank)", "url": "https://ourworldindata.org/grapher/number-of-internet-users", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

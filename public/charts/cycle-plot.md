@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add cycle-plot`, or registry item `/r/cycle-plot.json`
 - Example: **September's Arctic sea ice has shrunk the most, by about a third since 1979** (Arctic sea ice extent by month, million km², 1979 to 2025)
 - How to read it: Each panel is one month, running 1979 to 2025 left to right; the panel's height shows the season and its slope the long-term change.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 16:9)
 
 ## Use it when

@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add highlighted-text`, or registry item `/r/highlighted-text.json`
 - Example: **Lincoln's Gettysburg Address says "we" ten times and "here" eight** (The Bliss copy of the Gettysburg Address (1863), 272 words, five groups of words highlighted)
 - How to read it: Each highlighted word belongs to one group, shown in the bars above; click a group or play to see it alone.
+- Labels: Interactive, Classic
 - Interactive: filter
 - Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: none passed; closest 9:16
 

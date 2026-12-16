@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add sunburst`, or registry item `/r/sunburst.json`
 - Example: **Five countries hold more than half of the world's forests** (Forest area by continent and country, 2025, square kilometres)
 - How to read it: The inner ring splits the world's forest by continent and the outer ring by country, each angle its share; tap a continent to zoom in.
+- Labels: Mobile, Interactive, Classic
 - Interactive: zoom
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 

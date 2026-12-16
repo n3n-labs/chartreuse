@@ -1,10 +1,16 @@
 # Chartreuse
 
-The agents-first chart library, for AI agents and the people they work for: <!-- chart-count -->215<!-- /chart-count --> chart types with motion and sound, picked by the data you have, installed as source. Free and open source (MIT).
+[![npm](https://img.shields.io/npm/v/chartreuse?color=b5d44a&label=npm)](https://www.npmjs.com/package/chartreuse) [![MIT](https://img.shields.io/badge/license-MIT-b5d44a)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/n3n-labs/chartreuse?style=flat&color=b5d44a)](https://github.com/n3n-labs/chartreuse/stargazers) [![MCP server](https://img.shields.io/badge/MCP-server-b5d44a)](https://chartreuse.dev/docs/agents/)
+
+The agents-first JavaScript chart library (also called Chartreuse.js), for AI agents and the people they work for: <!-- chart-count -->218<!-- /chart-count --> chart types with motion and sound, picked by the data you have, installed as source. Free and open source (MIT).
 
 ![Chartreuse charts in motion](media/hero.gif)
 
-Every chart is live on [chartreuse.dev](https://chartreuse.dev) with real public data and its source. All <!-- chart-count -->215<!-- /chart-count --> are free and open source (MIT): no paid tier, no account.
+```bash
+npx chartreuse add bar-race     # one chart's source into your project; then mount it with your data
+```
+
+Every chart is live on [chartreuse.dev](https://chartreuse.dev) with real public data and its source. All <!-- chart-count -->218<!-- /chart-count --> are free and open source (MIT): no paid tier, no account.
 
 ## Install
 
@@ -33,20 +39,24 @@ Your agent asks which chart fits the data, installs that chart's source and rend
 
 - **Claude Code**: `/plugin marketplace add n3n-labs/chartreuse`, then `/plugin install chartreuse@chartreuse` (skill and MCP server).
 - **Cursor, Claude Desktop, VS Code, Windsurf**: add the MCP server (`npx -y chartreuse mcp`, config above).
-- **Codex, Gemini CLI**: `npx skills add n3n-labs/chartreuse`.
+- **Gemini CLI**: `gemini extensions install https://github.com/n3n-labs/chartreuse` (skill and MCP server).
+- **Antigravity CLI**: `agy plugin install https://github.com/n3n-labs/chartreuse` (skill and MCP server).
+- **Codex**: `npx skills add n3n-labs/chartreuse`.
 - **Any agent with web access**: `https://chartreuse.dev/llms.txt`.
 
 Set-up details and an example prompt: [Chartreuse and AI agents](https://chartreuse.dev/docs/agents/).
 
 - `https://chartreuse.dev/llms.txt`: what Chartreuse is and how to choose; `/llms-full.txt`: every chart in one file.
 - `/charts/<id>.md`: one page per chart (use/avoid, fields, source); `/catalog.json`: everything as JSON.
-- `/for/<type>/`: one answer page per data type; `/compare/`: how Chartreuse compares with Recharts, Chart.js, D3, Flourish and Datawrapper.
+- `/for/<type>/`: one answer page per data type; `/compare/`: how Chartreuse compares with D3, ECharts, Recharts, Chart.js, Vega-Lite, Observable Plot, AntV, Flourish and Datawrapper.
 
-## Why not D3 or ECharts?
+## Why not D3, ECharts or Recharts?
 
 - **D3** gives you the parts, and you build every chart yourself. Chartreuse charts are D3 underneath, already designed, animated and voiced, and the source lands in your project.
 - **ECharts, Recharts, Chart.js** are packages you configure. Chartreuse copies each chart's code into your repo, so there's no chart package to pin, and every example comes with real public data and its source.
-- **For agents**, other libraries leave the choice of chart to the agent. Chartreuse tells it which chart fits the data and when not to use one.
+- **Vega-Lite, Observable Plot** are grammars for exploring data quickly, at home in notebooks. Chartreuse is for the finished chart that explains one thing, moves and can be exported to video.
+- **For agents**, other libraries leave the choice of chart to the agent. Chartreuse tells it which chart fits the data and when not to use one, and its MCP server returns source code, not a picture.
+- **When to pick something else**: a React dashboard driven by state (Recharts), tens of thousands of points or server-side rendering (ECharts), exploratory notebooks (Vega-Lite, Plot).
 
 The full comparison: [chartreuse.dev/compare](https://chartreuse.dev/compare/).
 
@@ -87,6 +97,17 @@ mount(document.getElementById("chart")!, render, {
 Motion plays once when the chart scrolls into view; sound stays off until the viewer turns it on. Plain DOM, so it works in React, Vue, Svelte or a static page.
 
 **Video and themes:** `npx chartreuse render dumbbell --data rows.csv --format mp4 --size 1080x1920` records the chart's motion to an MP4 (or a looping GIF with `--format gif`) on your machine; `npx chartreuse theme --from "#0f766e,#f59e0b"` turns brand colours into a checked dark and light theme.
+
+## Questions people ask
+
+- **Size?** No runtime package. One chart with the core is 69 KB gzipped, D3 included (dumbbell, esbuild, minified, measured 14 Dec 2026). Needs `d3@7`; a few charts need one more package, which `add` names.
+- **Sound autoplay?** No. Off until the viewer turns it on; every chart has a mute button.
+- **Accessibility?** `prefers-reduced-motion` shows the final state; every chart is labelled with its title and has a Table button with its data as an accessible table. On 209 of 218 charts the keyboard reads the marks one by one (Tab, arrow keys, Home/End, Escape) with the same tooltip as hover; the six crosshair time charts are Table-only for now.
+- **Big data?** SVG, built for charts people read: 1,000 scatter points draw in ~60 ms, 20,000 in ~1.2 s (headless Chromium). For 100k+ points use a canvas or WebGL library.
+- **Frameworks and SSR?** Plain DOM `mount()`, so React, Vue, Svelte or HTML. Charts draw in the browser (`"use client"` in Next.js); for server images or video use `npx chartreuse render`.
+- **Updates?** `npx chartreuse add <id> --overwrite` pulls the newer chart and core (commit your edits first).
+
+More: [the FAQ](https://chartreuse.dev/docs/start/faq/).
 
 ## Free, all of it
 

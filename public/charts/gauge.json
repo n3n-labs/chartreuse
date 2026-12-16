@@ -1,0 +1,93 @@
+{
+  "id": "gauge",
+  "name": "Gauge chart",
+  "family": "scale",
+  "tier": "free",
+  "summary": "Use a gauge chart to show where one reading sits between a low and a high end, and how it got there.",
+  "title": "Carbon dioxide in the air is up 35% since 1959, and now climbs almost three times as fast",
+  "subtitle": "Yearly average at Mauna Loa, Hawaii, parts per million",
+  "howToRead": "The needle shows the latest reading, and each tick outside the dial is an earlier year, so wider gaps mean a faster rise.",
+  "useWhen": [
+    "one reading on a known scale: a level, a temperature, a score",
+    "the ends of the scale mean something to the reader",
+    "earlier readings show how the needle got there"
+  ],
+  "avoidWhen": [
+    "comparing several readings (use bars or a bullet chart)",
+    "a share of a whole (use a progress ring)",
+    "the exact path over time is the story (use a line)",
+    "the ends of the scale would be arbitrary and nobody would know what full means"
+  ],
+  "fields": [
+    {
+      "name": "year",
+      "type": "year",
+      "description": "the year of the reading"
+    },
+    {
+      "name": "reading",
+      "type": "number",
+      "description": "the value the needle points at",
+      "unit": "ppm",
+      "format": "decimal",
+      "sign": "any"
+    }
+  ],
+  "interactions": [
+    "hover or tap a tick for that year's reading, a bar for its pace, or the dial for when it was passed",
+    "on a phone, Play moves the needle stretch by stretch"
+  ],
+  "motion": "The needle passes every reading in turn, the same time for each year, so it speeds up as the readings did.",
+  "motionDir": "up",
+  "sound": "Soft plucks climb as the needle moves, and one reveal when it reaches the latest reading; a soft pop on hover; mute it from its card.",
+  "hints": {
+    "range": [
+      300,
+      450
+    ],
+    "bands": [
+      350,
+      400
+    ]
+  },
+  "tags": [
+    "gauge",
+    "dial",
+    "speedometer",
+    "meter",
+    "needle",
+    "kpi",
+    "level",
+    "carbon dioxide",
+    "climate"
+  ],
+  "labels": [
+    "classic",
+    "motion"
+  ],
+  "annotations": [
+    {
+      "type": "underline",
+      "words": "up 35%",
+      "in": "title",
+      "style": "ink",
+      "ink": 0
+    }
+  ],
+  "mobile": "adapts",
+  "mobileNote": "Draws its own phone layout below 520px",
+  "mobileChecked": "2026-12-15",
+  "ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "bestRatio": "9:16",
+  "source": {
+    "title": "Trends in atmospheric carbon dioxide: Mauna Loa annual mean",
+    "publisher": "NOAA Global Monitoring Laboratory",
+    "url": "https://gml.noaa.gov/ccgg/trends/data.html",
+    "license": "Public domain (US government)",
+    "retrieved": "2026-12-15"
+  },
+  "note": "The dial runs from 300 to 450 ppm, not from zero, so read the needle's place and the ticks, not the coloured length. The splits at 350 and 400 are round numbers, not official limits."
+}

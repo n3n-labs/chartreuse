@@ -50,6 +50,7 @@
     "energy",
     "change over time"
   ],
+  "labels": ["hand-drawn", "motion"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-10", "ratios": ["16:9", "9:16"], "bestRatio": "16:9",
   "source": {
     "title": "Energy dataset: solar share of electricity (solar_share_elec)",

@@ -1,0 +1,102 @@
+[
+ {
+  "word": "delivery",
+  "count": 412
+ },
+ {
+  "word": "price",
+  "count": 377
+ },
+ {
+  "word": "packaging",
+  "count": 240
+ },
+ {
+  "word": "quality",
+  "count": 221
+ },
+ {
+  "word": "refund",
+  "count": 198
+ },
+ {
+  "word": "support",
+  "count": 160
+ },
+ {
+  "word": "size",
+  "count": 141
+ },
+ {
+  "word": "colour",
+  "count": 133
+ },
+ {
+  "word": "app",
+  "count": 120
+ },
+ {
+  "word": "checkout",
+  "count": 101
+ },
+ {
+  "word": "sizing",
+  "count": 96
+ },
+ {
+  "word": "returns",
+  "count": 88
+ },
+ {
+  "word": "discount",
+  "count": 80
+ },
+ {
+  "word": "email",
+  "count": 71
+ },
+ {
+  "word": "fabric",
+  "count": 64
+ },
+ {
+  "word": "courier",
+  "count": 52
+ },
+ {
+  "word": "website",
+  "count": 47
+ },
+ {
+  "word": "voucher",
+  "count": 40
+ },
+ {
+  "word": "stitching",
+  "count": 33
+ },
+ {
+  "word": "queue",
+  "count": 30
+ },
+ {
+  "word": "parking",
+  "count": 26
+ },
+ {
+  "word": "loyalty",
+  "count": 21
+ },
+ {
+  "word": "label",
+  "count": 18
+ },
+ {
+  "word": "receipt",
+  "count": 15
+ },
+ {
+  "word": "zip",
+  "count": 12
+ }
+]

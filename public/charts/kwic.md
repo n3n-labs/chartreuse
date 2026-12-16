@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add kwic`, or registry item `/r/kwic.json`
 - Example: **Frankenstein calls its creation a fiend as often as a monster** (Every use of five words for Victor's creation in Mary Shelley's Frankenstein (first published 1818))
 - How to read it: The strip shows where each word falls in the book, first page to last; below, every use of the chosen word is lined up in the middle with the words before and after it.
+- Labels: Interactive, Classic
 - Interactive: filter, sort
 - Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: none passed; closest 9:16
 

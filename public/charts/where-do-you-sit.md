@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add where-do-you-sit`, or registry item `/r/where-do-you-sit.json`
 - Example: **Tonga has almost fifty times more meat per person than DR Congo** (Meat supplied for food per person per year, kg, 181 countries, 2024)
 - How to read it: Each dot is a country; move the slider to your weekly meat and your dot lands among them.
+- Labels: Mobile, Interactive, Fun
 - Interactive: slider
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 

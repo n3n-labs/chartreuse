@@ -26,6 +26,7 @@
   "sound": "A soft entrance and a soft close, then quiet while the messages play; a pop on hover; mute it from its card.",
   "annotations": [{"type": "underline", "words": "two loops", "in": "title"}],
   "tags": ["sequence diagram", "swimlanes", "lifelines", "messages", "hand-offs", "multi-agent", "AI agents", "agent trace", "orchestrator", "LLM", "protocol", "conversation", "animated", "replay"],
+  "labels": ["motion"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-10", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "ChatDev run log: a music player app (WareHouse)", "publisher": "OpenBMB (Tsinghua University NLP group), ChatDev", "url": "https://github.com/OpenBMB/ChatDev/tree/chatdev1.0/WareHouse/musicplayer_THUNLP_20230824113404", "license": "Apache License 2.0", "retrieved": "2026-12-10" },
   "note": "One run of ChatDev 1.0 with GPT-3.5, as its authors published it; the same data as the message network, and the same run the trace waterfall draws. A message is one instruction or one model reply; ChatDev logs a closing reply under both agents' names, so each is counted once. A loop is a run of at least six messages in a row between the same two agents."

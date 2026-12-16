@@ -22,6 +22,7 @@
   "annotations": [{"type": "underline", "words": "Two in five", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},
   "tags": ["indented tree", "outline", "collapsible", "hierarchy", "animals", "mammals", "biodiversity"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Mammal Diversity Database (mdd.csv)", "publisher": "American Society of Mammalogists, Mammal Diversity Database", "url": "https://www.mammaldiversity.org/", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Living species only. In this taxonomy whales and dolphins sit inside Artiodactyla, with hippos and other even-toed hoofed mammals. Common names for orders are added for reading."

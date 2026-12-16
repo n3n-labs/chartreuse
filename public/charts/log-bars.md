@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add log-bars`, or registry item `/r/log-bars.json`
 - Example: **The compute used to train AI grew 25 orders of magnitude in 76 years** (Training compute of fifteen landmark AI systems, 1950–2026, floating-point operations (log scale))
 - How to read it: Each bar is one system; every tick to the right is a thousand times more compute, so equal steps mean equal multiples.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

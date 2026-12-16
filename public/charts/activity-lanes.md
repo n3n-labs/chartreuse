@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add activity-lanes`, or registry item `/r/activity-lanes.json`
 - Example: **Five subagents ran side by side for 40 seconds, and their shell commands took a third of a second of it** (A real run: one Claude Code lead agent and five parallel research subagents on the chartreuse repo, 10 December 2026, seconds from the spawn)
 - How to read it: Each lane is one agent: bars are its own model time, dots are the shell commands it ran and the dashed thread is the lead waiting; the curve on top counts how many were busy at each moment.
+- Labels: Mobile, Motion
 - Phone: Adapts to mobile (Draws its own phone layout below 520px, with each lane's name above it) · Video formats: 16:9, 9:16 (best 16:9)
 
 ## Use it when

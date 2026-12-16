@@ -57,13 +57,17 @@ const render: ChartRender = (ctx) => {
     .style("font-size", "9px").style("font-weight", 700).style("fill", "var(--surface)").style("pointer-events", "none").text((r) => f.short(r.count));
   g.append("text").attr("class", "lab").attr("x", W - 8).attr("y", narrow ? (drop ? 58 : 44) : 14).attr("text-anchor", "end").style("font-size", "11px").style("font-weight", 600).text(bText);
   if (!narrow && top1.place) g.append("text").attr("x", W - 8).attr("y", 28).attr("text-anchor", "end").style("font-size", "10px").text(top1.place.replace(/^.* of /, "near "));
+  // the fill carries most of the clip: about 4.4s from first day to last (12ms a day for a year, faster for longer
+  // ranges), then the three busiest days are ringed just after the last day lands (Dec 15: it used to finish in ~2s
+  // and sit still for 4s of a 6.8s clip)
+  const step = dur(ctx, Math.min(12, 4400 / Math.max(1, d.length - 1))), fillEnd = dur(ctx, 300) + step * (d.length - 1);
   ctx.onEnter(() => {
-    cells.style("opacity", 0).transition().delay((r) => r.i * dur(ctx, 4)).duration(dur(ctx, 300)).style("opacity", (r) => op(r.count));
+    cells.style("opacity", 0).transition().delay((r) => r.i * step).duration(dur(ctx, 300)).style("opacity", (r) => op(r.count));
     // paper filling in day by day, quiet and low (Neha, 11 Dec: "a little bit too noisy"): it runs exactly while the days
     // appear and lifts a little on the busy days as they come in
-    motionSound(ctx, { ms: dur(ctx, 300) + dur(ctx, 4) * (d.length - 1), pos: staggerPos(d.length, dur(ctx, 300), dur(ctx, 4), d3.easeCubicInOut), vol: 0.4,
+    motionSound(ctx, { ms: fillEnd, pos: staggerPos(d.length, dur(ctx, 300), step, d3.easeCubicInOut), vol: 0.4,
       value: (p) => { const i = Math.min(d.length - 1, Math.round(p * (d.length - 1))); return 0.05 + 0.3 * Math.sqrt(d[i].count / max); } });
-    ring.style("opacity", 0).transition().delay(dur(ctx, 1700)).duration(dur(ctx, 400)).style("opacity", 1).on("start", (_r, i) => { if (i === 0) ctx.sound.chime(); });
+    ring.style("opacity", 0).transition().delay(fillEnd + dur(ctx, 150)).duration(dur(ctx, 400)).style("opacity", 1).on("start", (_r, i) => { if (i === 0) ctx.sound.chime(); });
   });
 };
 export default render;

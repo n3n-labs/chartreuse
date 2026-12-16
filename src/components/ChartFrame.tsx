@@ -9,7 +9,7 @@ import { toTables, tableHtml } from "../lib/table";
 import { sound, soundLocked, onUnlock } from "../lib/sound";
 import { MuteButton } from "./MuteButton";
 import { savePng } from "../lib/snapshot";
-import { FAMILIES, type ChartMeta, type Detail } from "../lib/types";
+import { FAMILIES, LABELS, labelsOf, type ChartMeta, type Detail } from "../lib/types";
 
 const famName = (id: string) => FAMILIES.find((f) => f.id === id)?.name ?? id;
 // each card wears its family's ink (the dot, and the border on hover)
@@ -28,12 +28,20 @@ function MobileLabel({ meta }: { meta: ChartMeta }) {
     {open && <span className="cr-mob-note" role="note">{note}</span>}</>;
 }
 
+// only where the page asks with `labels`: All charts and chart pages, never the home page (Neha, 14 Dec)
+// the card's labels as quiet words after the family (mobile has its own button): "Physics · Gravity · ASMR"
+const LABEL_BY_ID = Object.fromEntries(LABELS.map((l) => [l.id, l]));
+function CardLabels({ meta }: { meta: ChartMeta }) {
+  const ls = labelsOf(meta).filter((l) => l !== "mobile");
+  return ls.length ? <span className="cr-labels">{ls.map((l) => <span key={l} title={l === "interactive" && meta.interactive?.length ? `Interactive: ${meta.interactive.join(", ")}` : LABEL_BY_ID[l].blurb}>{LABEL_BY_ID[l].name}</span>)}</span> : null;
+}
+
 // One chart, live. `compact` is the card in a grid (rendered only once near the viewport); full is the chart's own page.
 // `data` (optional) draws the chart with other rows than its example, e.g. the home page's data for today.
 // Copies the install command for this chart (cards only; the chart page has its own "Get the code").
 // Before launch the command doesn't work yet, so the card links to the chart's own "Get the code" instead.
 function InstallChip({ id, showcase }: { id: string; showcase: boolean }) {
-  const [done, setDone] = useState(false), cmd = install(id) + (showcase ? " --via home" : " --via card");
+  const [done, setDone] = useState(false), cmd = install(id);
   useEffect(() => {
     if (!done) return;
     const timer = window.setTimeout(() => setDone(false), 1400);
@@ -49,7 +57,7 @@ function InstallChip({ id, showcase }: { id: string; showcase: boolean }) {
   if (PRELAUNCH) return <Link className="cr-chip" to={`/charts/${id}`} title="Get the code for this chart">Get code</Link>;
   return <button type="button" className="cr-chip" title={`Copy: ${cmd}`} aria-label={`Copy the install command, ${cmd}`} onClick={copy}>{done ? "Copied" : "Install"}</button>;
 }
-export function ChartFrame({ meta, compact = false, eager = false, data: given, showcase = false, autoplay = false }: { meta: ChartMeta; compact?: boolean; eager?: boolean; data?: unknown; showcase?: boolean; autoplay?: boolean }) {
+export function ChartFrame({ meta, compact = false, eager = false, data: given, showcase = false, autoplay = false, labels = false }: { meta: ChartMeta; compact?: boolean; eager?: boolean; data?: unknown; showcase?: boolean; autoplay?: boolean; labels?: boolean }) {
   const host = useRef<HTMLDivElement>(null), viz = useRef<HTMLDivElement>(null), ctl = useRef<HTMLDivElement>(null), credit = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<unknown>(undefined), [table, setTable] = useState(false);
   const tableMarkup = useMemo(() => (table && data !== undefined ? tableHtml(toTables(data, meta), `${meta.title}. ${citeText(meta.source)}`, fmt, { more: `/charts/${meta.id}.data.json` }) : ""), [table, data, meta]);
@@ -107,7 +115,7 @@ export function ChartFrame({ meta, compact = false, eager = false, data: given, 
     <article ref={host} className={compact ? "cr-card" : "cr-frame"} data-family={meta.family} data-id={compact ? meta.id : undefined} style={{ "--card-ink": famInk(meta.family) } as React.CSSProperties} onClick={open}
       onPointerEnter={autoplay ? () => setPlaying(false) : undefined} onPointerLeave={autoplay && play && !matchMedia("(prefers-reduced-motion: reduce)").matches ? () => setPlaying(true) : undefined}>
       <header className="cr-head">
-        <div className="cr-eyebrow"><span className="cr-dot" data-f={meta.family} />{compact ? <Link to={`/charts/${meta.id}`} className="cr-name">{meta.name}</Link> : <span className="cr-name">{meta.name}</span>}<span className="cr-fam">{famName(meta.family)}</span>{meta.mobile && <MobileLabel meta={meta} />}{!!meta.interactive?.length && <span className="cr-int" title={`Interactive: ${meta.interactive.join(", ")}`}>Interactive</span>}</div>
+        <div className="cr-eyebrow"><span className="cr-dot" data-f={meta.family} />{compact ? <Link to={`/charts/${meta.id}`} className="cr-name">{meta.name}</Link> : <span className="cr-name">{meta.name}</span>}<span className="cr-fam">{famName(meta.family)}</span>{meta.mobile && <MobileLabel meta={meta} />}{labels && <CardLabels meta={meta} />}</div>
         <h3 className="cr-title">{meta.title}</h3>
         <p className="cr-sub">{meta.howToRead}</p>
       </header>

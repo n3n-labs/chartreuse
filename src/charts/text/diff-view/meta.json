@@ -19,6 +19,7 @@
   "sound": "A pop on hover, higher for additions. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "200", "in": "title"}],
   "tags": ["text", "diff", "revision", "editing", "history", "speech", "Lincoln", "before and after"],
+  "labels": ["classic"],
   "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Gettysburg Address (Nicolay draft) and Gettysburg Address (Bliss copy)", "publisher": "Wikisource, transcribing the manuscripts held by the Library of Congress and the White House", "url": "https://en.wikisource.org/wiki/Gettysburg_Address_(Bliss_copy)", "license": "Public domain", "retrieved": "2026-12-01" },
   "note": "Words are compared exactly, so a change of capital letter or punctuation counts as a change. The diff is a longest-common-subsequence match, one of several reasonable alignments."

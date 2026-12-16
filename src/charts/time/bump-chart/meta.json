@@ -20,6 +20,7 @@
   "sound": "A pop pitched by rank on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "ninth to second", "in": "title"}],
   "tags": ["bump", "rank", "ranking over time", "economy", "GDP", "overtake"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "GDP (current US$), NY.GDP.MKTP.CD", "publisher": "World Bank, World Development Indicators", "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Ranks are among these ten only, not the whole world; current dollars move with exchange rates."

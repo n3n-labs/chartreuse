@@ -14,6 +14,7 @@ import { useLook } from "./lib/themeswitch";
 // rarely-first pages load on demand, so the home and chart pages download less (Core Web Vitals)
 const QA = lazy(() => import("./pages/QA").then((m) => ({ default: m.QA })));
 const Sounds = lazy(() => import("./pages/Sounds").then((m) => ({ default: m.Sounds })));
+const QAChart = lazy(() => import("./pages/QAChart").then((m) => ({ default: m.QAChart })));
 const Design = lazy(() => import("./pages/Design").then((m) => ({ default: m.Design })));
 const Studio = lazy(() => import("./pages/Studio").then((m) => ({ default: m.Studio })));
 import { Embed } from "./pages/Embed";
@@ -71,9 +72,9 @@ function Foot() {
     <footer className="cr-foot"><div className="wrap cr-foot-in">
       <div className="cr-foot-brand"><Link to="/" className="cr-logo"><i aria-hidden="true" />Chartreuse</Link><p>{CHART_COUNT} chart types with motion and sound, for people and AI agents. Every example uses real public data with its source.</p><div className="cr-foot-cta"><code>npx chartreuse add bar-race</code>{GH_LIVE && <a className="cr-chip" href={REPO} rel="noopener">★ Star on GitHub</a>}</div></div>
       <nav aria-label="Product"><h3>Product</h3><ul><li><Link to="/">Home</Link></li><li><Link to="/charts">All {CHART_COUNT} charts</Link></li><li><Link to="/studio">Studio</Link></li><li><a href="/compare/">Compare</a></li></ul></nav>
-      <nav aria-label="Learn"><h3>Learn</h3><ul><li><a href="/docs/">Docs</a></li><li><a href="/docs/start/quickstart/">Quickstart</a></li><li><a href="/guides/animated-charts-for-video/">Animated charts for video</a></li></ul></nav>
+      <nav aria-label="Learn"><h3>Learn</h3><ul><li><a href="/docs/">Docs</a></li><li><a href="/docs/start/quickstart/">Quickstart</a></li><li><a href="/guides/animated-charts-for-video/">Animated charts for video</a></li><li><a href="/guides/d3-alternative/">D3 alternative</a></li><li><a href="/guides/beautiful-charts/">Beautiful charts</a></li><li><a href="/guides/economist-style-charts/">Economist-style charts</a></li></ul></nav>
       <nav aria-label="For agents"><h3>For agents</h3><ul><li><a href="/llms.txt">llms.txt</a></li><li><a href="/catalog.json">catalog.json</a></li><li><a href="/docs/agents/">MCP and skill</a></li></ul></nav>
-      <nav aria-label="Project"><h3>Project</h3><ul>{GH_LIVE && <><li><a href={REPO} rel="noopener">GitHub</a></li><li><a href={ISSUE_CHART} rel="noopener">Request a chart</a></li><li><a href={ISSUE_BUG} rel="noopener">Report an issue</a></li><li><a href={`${REPO}/blob/main/LICENSE`} rel="noopener">MIT licence</a></li></>}<li><Link to="/privacy">Privacy</Link></li></ul></nav>
+      <nav aria-label="Project"><h3>Project</h3><ul><li><a href="/log/">Blog</a></li>{GH_LIVE && <><li><a href={REPO} rel="noopener">GitHub</a></li><li><a href={ISSUE_CHART} rel="noopener">Request a chart</a></li><li><a href={ISSUE_BUG} rel="noopener">Report an issue</a></li><li><a href={`${REPO}/blob/main/LICENSE`} rel="noopener">MIT licence</a></li></>}<li><Link to="/privacy">Privacy</Link></li></ul></nav>
     </div><div className="wrap cr-foot-base"><span>© {new Date().getFullYear()} Chartreuse · free and open source, MIT</span><span>Colours: Iroshizuku inks · data: Our World in Data, USGS, World Bank and more</span></div></footer>
   );
 }
@@ -89,10 +90,12 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/charts" element={<Browse />} />
         <Route path="/charts/:id" element={<ChartPage />} />
         <Route path="/qa" element={<><NoIndex /><QA /></>} />
+        <Route path="/qa/:id" element={<><NoIndex /><QAChart /></>} />
         <Route path="/pricing" element={<Navigate to="/" replace />} />
         <Route path="/for/*" element={<Static />} />
         <Route path="/guides/*" element={<Static />} />
         <Route path="/compare" element={<Static />} />
+        <Route path="/log/*" element={<Static />} />
         <Route path="/themes" element={<ThemesMoved />} />
         <Route path="/design" element={<><NoIndex /><Design /></>} />
         <Route path="/sounds" element={<><NoIndex /><Sounds /></>} />

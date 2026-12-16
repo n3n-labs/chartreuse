@@ -19,6 +19,7 @@
   "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "callout", "at": "Asia", "text": "{label}: {value}"}, {"type": "underline", "words": "six in every ten", "in": "title"}],
   "tags": ["part to whole", "waffle", "square pie", "out of 100", "population", "continents", "share"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Population", "publisher": "Our World in Data (HYDE, Gapminder, UN World Population Prospects)", "url": "https://ourworldindata.org/grapher/population", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Squares are rounded so they add to 100; Oceania's 0.6% shows as one square."

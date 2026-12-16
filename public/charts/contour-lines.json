@@ -56,6 +56,9 @@
     "seasonal cycle",
     "Keeling curve"
   ],
+  "labels": [
+    "data-art"
+  ],
   "mobile": "desktop",
   "mobileNote": "1 label overlap on a phone",
   "mobileChecked": "2026-12-02",

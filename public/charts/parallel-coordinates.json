@@ -161,6 +161,9 @@
     "planets",
     "solar system"
   ],
+  "labels": [
+    "classic"
+  ],
   "mobile": "desktop",
   "mobileNote": "On a phone marks are too small to see or tap (checked by eye)",
   "mobileChecked": "2026-12-02",

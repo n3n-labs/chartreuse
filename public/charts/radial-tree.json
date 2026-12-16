@@ -74,6 +74,9 @@
     "carnivores",
     "biology"
   ],
+  "labels": [
+    "data-art"
+  ],
   "mobile": "desktop",
   "mobileNote": "400 labels overlap on a phone",
   "mobileChecked": "2026-12-02",

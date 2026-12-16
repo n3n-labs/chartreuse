@@ -21,6 +21,7 @@
   "sound": "A soft pop on hover, pitched by continent. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "almost a third", "in": "title"}],
   "tags": ["part to whole", "treemap", "area", "carbon", "co2", "climate", "emissions", "countries"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Annual CO₂ emissions", "publisher": "Our World in Data (Global Carbon Budget, Global Carbon Project)", "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "hints": { "groups": ["Asia", "North America", "Europe", "Africa", "South America", "Oceania"] },

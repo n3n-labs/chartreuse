@@ -20,6 +20,7 @@
   "sound": "A chime on the group buttons; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "Six in ten", "in": "title"}],
   "tags": ["spine plot", "mosaic", "two-way", "rates", "history", "titanic", "survival", "part to whole"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Titanic: survival of passengers on the Titanic (R datasets)", "publisher": "Rdatasets (British Board of Trade inquiry report, 1912, via Dawson 1995)", "url": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/Titanic.html", "license": "Public domain (1912 inquiry figures)", "retrieved": "2026-12-01" },
   "hints": { "groupNames": { "1st": "First class", "2nd": "Second class", "3rd": "Third class" }, "sexNames": { "Female": "Women and girls", "Male": "Men and boys" }, "outcomes": ["survived", "died"], "everyone": "Everyone" },

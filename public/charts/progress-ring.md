@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add progress-ring`, or registry item `/r/progress-ring.json`
 - Example: **Almost three in four people now use the internet, up from one in six in 2005** (Share of the world's population using the internet, %, 2005 to 2025)
 - How to read it: The ring fills to the share of people online; the bars beside it are every year, and clicking one turns the ring back to it.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 
 ## Use it when

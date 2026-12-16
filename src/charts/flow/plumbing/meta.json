@@ -23,6 +23,7 @@
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "9%", "in": "title"}],
   "tags": ["losses", "leaks", "waste", "plastic", "recycling", "environment", "flow"],
+  "labels": ["fun", "asmr", "motion"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Plastic waste by disposal method (plastic-fate)", "publisher": "Our World in Data, from OECD Global Plastics Outlook", "url": "https://ourworldindata.org/grapher/plastic-fate", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Widths show shares of each region's own total, so regions of different size fill the same pipe; the total is printed at the inlet. \"Leaked\" is OECD's littered and mismanaged waste, including open burning and dumping."

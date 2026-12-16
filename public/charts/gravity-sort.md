@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add gravity-sort`, or registry item `/r/gravity-sort.json`
 - Example: **A ball dropped on Jupiter lands first: it pulls 2.4 times harder than Earth** (Surface gravity of the planets, the Moon and Pluto, m/s²)
 - How to read it: Each ball is dropped from the same height under its own world's gravity, then rests at its value on the number line; balls with nearly equal values stack.
+- Labels: Physics, Gravity, Fun, Hand-drawn pointers
 - Phone: Not recommended for mobile (4 labels overlap on a phone) · Video formats: none passed; closest 16:9
 
 ## Use it when

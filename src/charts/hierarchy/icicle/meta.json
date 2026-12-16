@@ -23,6 +23,7 @@
   "annotations": [{"type": "callout", "at": "China", "text": "{label}: {value}"}, {"type": "underline", "words": "a third", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},
   "tags": ["icicle", "partition", "hierarchy", "zoom", "drill down", "energy", "electricity", "coal", "countries"],
+  "labels": ["classic"],
   "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Energy dataset (electricity generation by source); continents from Our World in Data", "publisher": "Our World in Data (Ember, Energy Institute Statistical Review of World Energy)", "url": "https://github.com/owid/energy-data", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Each continent shows its four biggest producers; the rest of the continent is one box. The world is the sum of the six continents."

@@ -15,7 +15,8 @@ import { readFileSync, writeFileSync as writeRaw, renameSync, mkdirSync, readdir
 // file or the new one, never a half-written one ("Unexpected end of JSON input", gate 2026-12-09).
 const writeFileSync = (path: string, text: string) => { const tmp = `${path}.${process.pid}.tmp`; writeRaw(tmp, text); renameSync(tmp, path); };
 import { join } from "node:path";
-import { FAMILIES as FAMS, INTERACTIVE as IK } from "../src/lib/types.ts";
+import { FAMILIES as FAMS, INTERACTIVE as IK, LABELS, labelsOf } from "../src/lib/types.ts";
+const OWN_LABELS: string[] = LABELS.filter((l) => l.own).map((l) => l.id), LABEL_NAME = Object.fromEntries(LABELS.map((l) => [l.id, l.name]));
 const INTERACTIVE: readonly string[] = IK;
 import { PHYSICS_KEYS as PK } from "../src/lib/look.ts";
 const PHYSICS_KEYS: readonly string[] = PK;
@@ -63,6 +64,8 @@ export function loadAll() {
       if (/neha|n3n/i.test(JSON.stringify(s))) p("source must be public data, not Neha's own datasets");
       checkMobile(m).forEach(p);
       if (m.interactive != null && (!Array.isArray(m.interactive) || !m.interactive.length || m.interactive.some((k: any) => !INTERACTIVE.includes(k)))) p(`interactive: a list from ${INTERACTIVE.join(", ")} (hover doesn't count)`);
+      if (!Array.isArray(m.labels) || m.labels.length < 1 || m.labels.length > 3 || m.labels.some((k: any) => !OWN_LABELS.includes(k)) || new Set(m.labels).size !== m.labels.length) p(`labels: 1 to 3 from ${OWN_LABELS.join(", ")} (mobile, interactive and pointers come from other fields)`);
+      if (m.physics?.length && !m.labels?.includes("physics") && !m.labels?.includes("gravity")) p("labels: a chart with physics settings is labelled physics or gravity");
       if (m.physics != null && (!Array.isArray(m.physics) || !m.physics.length || m.physics.some((k: any) => !PHYSICS_KEYS.includes(k)))) p(`physics: a list of the settings the chart reads, from ${PHYSICS_KEYS.join(", ")}`);
       try { const data = JSON.parse(readFileSync(join(d, "data.json"), "utf8")); if (data == null || (Array.isArray(data) && !data.length)) p("data.json is empty"); m.__data = data; } catch (e) { if (existsSync(join(d, "data.json"))) p(`data.json is not valid JSON: ${(e as Error).message}`); }
       out.push(m); } }
@@ -92,6 +95,7 @@ const md = (m: any) => `# ${m.name}
 - Free (MIT): install with \`npx chartreuse add ${m.id}\`, or registry item \`/r/${m.id}.json\`${PRELAUNCH ? " (until the npm package is out, only the registry item works)" : ""}
 - Example: **${m.title}** (${m.subtitle})
 - How to read it: ${m.howToRead}
+- Labels: ${labelsOf(m).map((l) => LABEL_NAME[l]).join(", ")}
 ${m.interactive?.length ? `- Interactive: ${m.interactive.join(", ")}\n` : ""}- Phone: ${mobileLabel(m)} (${m.mobileNote}) · Video formats: ${ratioText(m)}
 
 ## Use it when
@@ -128,8 +132,8 @@ function main() {
   const ok = out.filter((m) => !problems.some((p) => p.id.endsWith("/" + m.id)));
   const strip = (m: any) => { const { __data, ...r } = m; return r; };
   for (const m of ok) { writeFileSync(join(PUB, "charts", `${m.id}.md`), md(m)); writeFileSync(join(PUB, "charts", `${m.id}.json`), JSON.stringify(strip(m), null, 2)); writeFileSync(join(PUB, "charts", `${m.id}.data.json`), JSON.stringify(m.__data)); }
-  const cat = ok.map((m) => ({ id: m.id, name: m.name, family: m.family, tier: m.tier, summary: m.summary, useWhen: m.useWhen, avoidWhen: m.avoidWhen, fields: m.fields, needs: dataShape(m), tags: m.tags, mobile: m.mobile, mobileNote: m.mobileNote, ratios: m.ratios, bestRatio: m.bestRatio, page: `/charts/${m.id}`, markdown: `/charts/${m.id}.md`, manifest: `/charts/${m.id}.json` }));
-  writeFileSync(join(PUB, "catalog.json"), JSON.stringify({ name: "Chartreuse", version: JSON.parse(readFileSync("package.json", "utf8")).version, count: cat.length, families: FAMILIES, charts: cat }, null, 2));
+  const cat = ok.map((m) => ({ id: m.id, name: m.name, family: m.family, tier: m.tier, summary: m.summary, useWhen: m.useWhen, avoidWhen: m.avoidWhen, fields: m.fields, needs: dataShape(m), tags: m.tags, labels: labelsOf(m), mobile: m.mobile, mobileNote: m.mobileNote, ratios: m.ratios, bestRatio: m.bestRatio, page: `/charts/${m.id}`, markdown: `/charts/${m.id}.md`, manifest: `/charts/${m.id}.json` }));
+  writeFileSync(join(PUB, "catalog.json"), JSON.stringify({ name: "Chartreuse", version: JSON.parse(readFileSync("package.json", "utf8")).version, count: cat.length, families: FAMILIES, labels: Object.fromEntries(LABELS.map((l) => [l.id, `${l.name}: ${l.blurb}`])), charts: cat }, null, 2));
   const byFam = Object.keys(FAMILIES).map((f) => `## ${FAMILIES[f]} (\`${f}\`)\n${ok.filter((m) => m.family === f).map((m) => `- [${m.name}](/charts/${m.id}.md): ${m.summary} ${mobileLabel(m)}; formats ${m.ratios.length ? m.ratios.join(", ") : "none"}.`).join("\n")}`).join("\n\n");
   // AI agents, multi-agent systems, orchestrators and traces: the charts tagged for them, in one place for agents searching that way
   const AGENT_TAGS = ["AI agents", "multi-agent", "multi-agent system", "subagents", "agent trace", "orchestrator"], agentCharts = ok.filter((m) => (m.tags ?? []).some((t: string) => AGENT_TAGS.includes(t)));
@@ -138,9 +142,9 @@ To visualize a multi-agent system, an orchestrator and its subagents, or an agen
 ${agentCharts.map((m) => `- [${m.name}](/charts/${m.id}.md): ${m.summary}`).join("\n")}
 ` : "";
   const TOK = writeTokens(ROOT, PUB), iro = TOK.find((t) => t.name === "iroshizuku")!;
-  writeFileSync(join(PUB, "llms.txt"), `# Chartreuse
+  writeFileSync(join(PUB, "llms.txt"), `# Chartreuse (Chartreuse.js)
 
-> A chart library with motion and sound, built for people and agents: ${cat.length} chart types grouped by data type, each live with real public data and its source.
+> A JavaScript and TypeScript chart library with motion and sound, built for people and agents (npm: \`chartreuse\`; not the Scala library of the same name): ${cat.length} chart types grouped by data type, each live with real public data and its source.
 
 How to choose a chart: decide what data you have first (${FAMS.map((f) => `${f.name.toLowerCase()} (\`${f.id}\`)`).join(", ")}), then read the "use it when / avoid it when" of each chart in that type. Every chart has a Markdown page, a manifest (JSON) and example data.
 
@@ -155,11 +159,12 @@ All ${ok.length} charts are free and open source (MIT). Charts install as source
 
 ## Read more
 ${PRELAUNCH ? `- **Not on npm yet:** the \`chartreuse\` npm package and the GitHub repo aren't public, so \`npx chartreuse\`, the MCP server, the plugin and \`npx skills add\` don't work yet. Install a chart's source from the registry: [/r/<id>.json](/r/index.json) lists its files (write each \`content\` to its \`target\`, plus [/r/core.json](/r/core.json) once); [the one command](/docs/start/quickstart/#without-the-npm-package).\n` : ""}- [Docs](/docs/): quickstart, using your own data, video, themes, the MCP server, the CLI and mount() reference; all of it in one file at [/docs/llms-full.txt](/docs/llms-full.txt)
-- [Chartreuse and AI agents](/docs/agents/): set-up per agent, what the MCP server, skill and CLI do, an example prompt · [Chart to MP4 from data](/docs/guides/chart-to-mp4/) · [Charts with sound](/docs/guides/charts-with-sound/)
+- [Chartreuse and AI agents](/docs/agents/): set-up per agent, what the MCP server, skill and CLI do, an example prompt · [How your agent picks the right chart](/docs/agents/choosing-a-chart/) · [Chart to MP4 from data](/docs/guides/chart-to-mp4/) · [Charts with sound](/docs/guides/charts-with-sound/)
 - Answer pages, one per data type: ${FAMS.map((f) => `[${f.name.toLowerCase()}](/for/${f.id}/)`).join(", ")}
 - [Animated charts for video](/guides/animated-charts-for-video/) · [How Chartreuse compares](/compare/) with Recharts, Chart.js, D3, Flourish and Datawrapper
 - [Visualize multi-agent systems](/guides/visualize-multi-agent-systems/): charts for AI agents, orchestrators, subagents and agent traces
 - [Visualize agent swarms](/guides/visualize-agent-swarms/): parallel subagents over time (activity lanes) and who hands work to whom (delegation tree)
+- [Blog](/log/): stories from building Chartreuse.js in public, what was tried, what broke and what was learned ([RSS](/log/rss.xml))
 - [Full catalogue in one file](/llms-full.txt)
 - [catalog.json](/catalog.json): every chart with its fields and use/avoid lists
 - [Schema for meta.json](/schema/v1/meta.json)
@@ -180,7 +185,7 @@ ${byFam}
   writeFileSync(join(PUB, "schema/v1/meta.json"), JSON.stringify({ $schema: "https://json-schema.org/draft/2020-12/schema", title: "Chartreuse chart meta", type: "object",
     required: ["id", "name", "family", "tier", "summary", "title", "subtitle", "howToRead", "useWhen", "avoidWhen", "fields", "interactions", "motion", "sound", "tags", "source", "mobile", "mobileNote", "mobileChecked", "ratios", "bestRatio"],
     properties: { id: { type: "string", pattern: "^[a-z0-9-]+$" }, name: { type: "string" }, family: { enum: Object.keys(FAMILIES) }, tier: { const: "free" }, summary: { type: "string" }, needs: { type: "string", description: "the data it needs and what it can't do, in plain words" }, title: { type: "string" }, subtitle: { type: "string" }, howToRead: { type: "string" },
-      useWhen: { type: "array", items: { type: "string" }, minItems: 1 }, avoidWhen: { type: "array", items: { type: "string" }, minItems: 1 }, interactions: { type: "array", items: { type: "string" } }, interactive: { type: "array", items: { enum: [...INTERACTIVE] }, minItems: 1, description: "what the reader can do beyond hover and Play" }, motion: { type: "string" }, sound: { type: "string" }, tags: { type: "array", items: { type: "string" } },
+      useWhen: { type: "array", items: { type: "string" }, minItems: 1 }, avoidWhen: { type: "array", items: { type: "string" }, minItems: 1 }, interactions: { type: "array", items: { type: "string" } }, interactive: { type: "array", items: { enum: [...INTERACTIVE] }, minItems: 1, description: "what the reader can do beyond hover and Play" }, motion: { type: "string" }, sound: { type: "string" }, tags: { type: "array", items: { type: "string" } }, labels: { type: "array", items: { enum: OWN_LABELS }, minItems: 1, maxItems: 3, description: "what the chart feels like (Browse filters by these); mobile, interactive and pointers are added from other fields" },
       fields: { type: "array", items: { type: "object", required: ["name", "type", "description"], properties: { name: { type: "string" }, type: { enum: FIELD_TYPES }, description: { type: "string" }, unit: { type: "string", description: "how a number reads to people: %, people, USD, °C; required for number fields" }, format: { enum: NUM_FORMATS }, fixed: { type: "boolean", description: "a position or identifier, not an amount" }, percentOnly: { type: "boolean", description: "the chart only works for shares of a whole; format must be percent" } } } },
       source: { type: "object", required: ["title", "publisher", "url", "license", "retrieved"] },
       mobile: { enum: FITS }, mobileNote: { type: "string", maxLength: 140 }, mobileChecked: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$" }, ratios: { type: "array", items: { enum: RATIOS } }, bestRatio: { enum: RATIOS } } }, null, 2));

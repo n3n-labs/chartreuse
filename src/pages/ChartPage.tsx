@@ -3,10 +3,14 @@ import { Link, useParams } from "react-router-dom";
 import { NoIndex } from "../lib/seo";
 import { sound } from "../lib/sound";
 import { CHARTS, byId } from "../lib/registry";
-import { FAMILIES } from "../lib/types";
+import { FAMILIES, LABELS, labelsOf } from "../lib/types";
 import { ChartFrame } from "../components/ChartFrame";
 import { track, chartProps } from "../lib/track";
 import "./chartpage.css";
+import ALIASES from "../../scripts/aliases.json";
+
+// "Sankey" → "Sankey chart", the words people search for (same rule as chartName in scripts/pages.ts; keep the two in step)
+const chartName = (name: string) => /\b(chart|map|diagram|plot|graph|table|matrix|race|tree|cloud|stripes|gauge|calendar|timeline|grid|treemap|heatmap|histogram)s?$/i.test(name) ? name : `${name} chart`;
 
 // The sidebar works like Studio's settings panel: the install line on top, then the details in a segmented control, one
 // group at a time. It is sticky beside the chart and scrolls inside itself, so the page never grows a long empty column.
@@ -27,7 +31,8 @@ export function ChartPage() {
   if (!m) return <main className="wrap page-h"><NoIndex /><h1>No chart called "{id}"</h1><p><Link to="/charts">See all charts</Link></p></main>;
   const fam = FAMILIES.find((f) => f.id === m.family)!, same = CHARTS.filter((c) => c.family === m.family && c.id !== m.id).slice(0, 12);
   const spec = { chart: m.id, data: `/charts/${m.id}.data.json`, title: m.title, subtitle: m.subtitle, fields: m.fields.map((f) => f.name) };
-  const cmd = `npx chartreuse add ${m.id} --via chart-page`, render = `npx chartreuse render ${m.id} --size ${SIZE[m.bestRatio ?? "16:9"]}`;
+  const cn = chartName(m.name), aka = ((ALIASES as Record<string, string[]>)[m.id] ?? []).filter((a) => a.toLowerCase() !== cn.toLowerCase());
+  const cmd = `npx chartreuse add ${m.id}`, render = `npx chartreuse render ${m.id} --size ${SIZE[m.bestRatio ?? "16:9"]}`;
   const copy = async () => {
     try { await navigator.clipboard.writeText(cmd); }
     catch { track("clipboard.failed", { chart_id: m.id, where: "chart_page" }); window.prompt("Copy the install command", cmd); return; }
@@ -36,10 +41,10 @@ export function ChartPage() {
     e.preventDefault(); const next = TABS[(i + n + TABS.length) % TABS.length].id; setTab(next); document.getElementById(`cp-tab-${next}`)?.focus(); };
   return (
     <main className="wrap" ref={mainRef}>
-      <header className="page-h"><p style={{ font: "500 13px var(--ui-mono)" }}><Link to={`/charts?type=${fam.id}`}>{fam.name}</Link> / {m.name}</p><h1>{m.name}</h1><p>{m.summary}</p></header>
+      <header className="page-h"><p style={{ font: "500 13px var(--ui-mono)" }}><Link to={`/charts?type=${fam.id}`}>{fam.name}</Link> / {m.name}</p><h1>{cn}</h1>{aka.length > 0 && <p className="cp-aka">Also called {aka.slice(0, 3).join(", ")}.</p>}<p>{m.summary}</p></header>
       <div className="cp-two">
         <div className="cp-main">
-          <ChartFrame meta={m} key={m.id} />
+          <ChartFrame meta={m} key={m.id} labels />
           {same.length > 0 && <nav className="cp-more" aria-label={`More ${fam.name.toLowerCase()}`}><span className="cp-l">More {fam.name.toLowerCase()}</span>
             <div className="cp-chips">{same.map((c) => <Link key={c.id} className="cr-chip" to={`/charts/${c.id}`}>{c.name}</Link>)}</div></nav>}
         </div>
@@ -47,7 +52,7 @@ export function ChartPage() {
           <div className="cp-tags">
             <span className="cp-tag">{fam.name}</span>
             {m.mobile && <span className="cp-tag" title={m.mobileNote}>{MOB[m.mobile]}</span>}
-            {m.interactions.length > 0 && <span className="cp-tag" title={m.interactions.join(", ")}>Interactive</span>}
+            {LABELS.filter((l) => l.id !== "mobile" && labelsOf(m).includes(l.id)).map((l) => <Link key={l.id} className="cp-tag" to={`/charts?label=${l.id}`} title={l.id === "interactive" ? m.interactions.join(", ") : l.blurb}>{l.name}</Link>)}
           </div>
           <section className="cp-get" aria-labelledby="cp-get-l">
             <span className="cp-l" id="cp-get-l">Get the code</span>
@@ -80,6 +85,12 @@ export function ChartPage() {
           </div>
         </aside>
       </div>
+      <section className="cp-howto" aria-labelledby="cp-howto-h">
+        <h2 id="cp-howto-h">How to make {/^[aeiou]/i.test(cn) ? "an" : "a"} {cn} in JavaScript</h2>
+        <p>Copy the chart into your project as source (MIT), then pass rows with {m.fields.length === 1 ? "this field" : "these fields"}: {m.fields.map((f) => f.name).join(", ")}. It draws with D3 and works in plain JavaScript, React, Vue and Svelte.</p>
+        <pre className="cp-pre">{`${cmd}\n\nimport "./chartreuse/chartreuse.css";\nimport { mount } from "./chartreuse/lib/mount";\nimport render from "./chartreuse/charts/${m.id}/index";\nimport meta from "./chartreuse/charts/${m.id}/meta.json";\nmount(document.getElementById("chart"), render, { meta, data: yourRows });`}</pre>
+        <p className="cp-note">As a video: <code>{render}</code>. Agents: <a href={`/charts/${m.id}.md`}>this chart in Markdown</a>.</p>
+      </section>
     </main>
   );
 }

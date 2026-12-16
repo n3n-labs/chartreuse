@@ -2,7 +2,7 @@
   "name": "chartreuse",
   "version": "0.1.1",
   "type": "module",
-  "description": "Chart library for AI agents: 215 chart types with motion and sound, by data type, installed as source with a CLI, an MCP server and an agent skill. Export to MP4. MIT.",
+  "description": "Chart library for AI agents: 218 chart types with motion and sound, by data type, installed as source with a CLI, an MCP server and an agent skill. Export to MP4. MIT.",
   "keywords": [
     "charts",
     "chart",
@@ -61,7 +61,7 @@
   },
   "scripts": {
     "dev": "vite --port 5274 --strictPort",
-    "build": "npm run catalog && npm run themes && npm run registry && vite build && npm run pages && npm run docs:build && npm run build:node",
+    "build": "npm run catalog && npm run themes && npm run registry && vite build && npm run pages && npm run docs:build && node scripts/sitemap-merge.mjs && npm run build:node",
     "docs:dev": "npm --prefix site-docs run dev",
     "docs:build": "npm --prefix site-docs ci --no-audit --no-fund && npm --prefix site-docs run build",
     "catalog": "node --experimental-strip-types scripts/catalog.ts",
@@ -73,6 +73,7 @@
     "call": "node --experimental-strip-types --no-warnings mcp/call.ts",
     "registry": "node --experimental-strip-types --no-warnings scripts/registry.ts",
     "pages": "node --experimental-strip-types --no-warnings scripts/pages.ts",
+    "indexnow": "node scripts/indexnow.mjs",
     "build:node": "node --experimental-strip-types --no-warnings scripts/build-node.ts",
     "prepack": "npm run build:node",
     "themes": "node --experimental-strip-types --no-warnings scripts/themes.ts",
@@ -87,14 +88,12 @@
     "@types/react-dom": "18.3.0",
     "@types/topojson-client": "3.1.5",
     "@vitejs/plugin-react": "4.7.0",
-    "d3": "7.9.2",
     "matter-js": "0.20.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-router-dom": "6.30.6",
     "roughjs": "4.6.6",
     "simplex-noise": "4.0.3",
-    "topojson-client": "3.1.0",
     "typescript": "5.9.3",
     "us-atlas": "3.0.1",
     "vite": "5.4.21",
@@ -102,8 +101,10 @@
     "zod": "3.25.76"
   },
   "dependencies": {
+    "d3": "7.9.2",
     "esbuild": "0.28.2",
-    "playwright-core": "1.66.0"
+    "playwright-core": "1.66.0",
+    "topojson-client": "3.1.0"
   },
   "optionalDependencies": {
     "ffmpeg-static": "5.3.0"

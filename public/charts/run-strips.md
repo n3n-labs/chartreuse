@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add run-strips`, or registry item `/r/run-strips.json`
 - Example: **Runs that never passed their tests took 25 steps on average, against 16 for runs that passed** (57 published ChatDev runs: every model reply, by stage, 2023 to 2024)
 - How to read it: Each row is one run of ChatDev's AI agents building an app, each cell one model reply coloured by its stage, and the dashed line marks each group's average length.
+- Labels: Mobile, Motion
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when

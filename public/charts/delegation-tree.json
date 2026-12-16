@@ -106,6 +106,9 @@
     "tree",
     "team"
   ],
+  "labels": [
+    "motion"
+  ],
   "mobile": "adapts",
   "mobileNote": "Draws an indented list below 520px",
   "mobileChecked": "2026-12-10",

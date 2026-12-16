@@ -60,6 +60,9 @@
     "population",
     "demography"
   ],
+  "labels": [
+    "classic"
+  ],
   "hints": {
     "from": "1970",
     "to": "2023",

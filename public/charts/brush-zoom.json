@@ -85,6 +85,9 @@
     "sea ice",
     "daily"
   ],
+  "labels": [
+    "classic"
+  ],
   "mobile": "desktop",
   "mobileNote": "6 labels overlap on a phone",
   "mobileChecked": "2026-12-02",

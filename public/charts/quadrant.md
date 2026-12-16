@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add quadrant`, or registry item `/r/quadrant.json`
 - Example: **Only 17 of 94 large countries have both plenty of electricity and mostly clean power** (Countries over 10 million people, 2023: electricity generated per person (kWh) and the share from nuclear and renewables)
 - How to read it: Each dot is a country; the dashed lines split at the median country's electricity use and at half of power from low-carbon sources.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 
 ## Use it when

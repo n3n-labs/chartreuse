@@ -25,6 +25,8 @@ export const LENIENT: Record<string, string[]> = {};
 // colour-blind readers (c1's line deepens on cream), and .555 is the first step that clears ΔE 8 there. Papers, highlights
 // follow from the generator. Colour-blind readers get ΔE >= 8 from c1 (checked); under normal vision c7-c1 is ΔE 8.7-10.6,
 // short of 15, so the "seventh" check reports it as a warning (series 7 sits next to c6, which it clears in full).
+// the brand is the real chartreuse in both modes (Neha, 11 Dec), never the first ink: a build used to turn it blue
+const IRO_BRAND = "#b5d44a";
 const IRO_BASE = {
   dark: { paper: "#1a1714", surface: "#211d19", raise: "#2a2520", fg: "#ede6da", "fg-2": "#cfc6b8", muted: "#a39a8c", grid: "#2c2823", line: "#39322b", rest: "#4d463d", hl: "#29241f",
     fail: "#f08a86", "brand-ink": "#1a1714", "brand-2": "#3fbfa6", grain: ".07" },
@@ -39,7 +41,7 @@ const IRO_INKS = {
 function iroSet(tone: "soft" | "bold", mode: "dark" | "light"): Tokens {
   const fills = mode === "dark" ? IRO_INKS.dark : tone === "soft" ? IRO_INKS.softLight : IRO_INKS.boldLight;
   const lines = mode === "dark" ? IRO_INKS.dark : IRO_INKS.boldLight;
-  const t: Record<string, string> = { ...IRO_BASE[mode], brand: fills[0], ...fontTokens(tone), r: "18px", tone };
+  const t: Record<string, string> = { ...IRO_BASE[mode], brand: IRO_BRAND, ...fontTokens(tone), r: "18px", tone };
   fills.forEach((c, i) => { t[`c${i + 1}`] = c; t[`c${i + 1}-line`] = lines[i]; });
   return { ...t, ...highlights(t as unknown as Tokens, mode) } as unknown as Tokens;
 }

@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add story-steps`, or registry item `/r/story-steps.json`
 - Example: **Chips doubled their transistors about every two years for half a century** (Transistors on the largest microprocessor of each year, log scale, 1971 to 2021)
 - How to read it: Each numbered stop lights one stretch of the line; the scale is logarithmic, so every gridline is ten times the one below.
+- Labels: Story
 - Phone: Not recommended for mobile (1 label is cut off at the drawing's edge) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

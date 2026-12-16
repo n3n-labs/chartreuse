@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add sparkline-sentence`, or registry item `/r/sparkline-sentence.json`
 - Example: **Solar went from almost nothing to more than a fifth of Chile's electricity** (Share of electricity generated from solar, %, 2010 to 2024)
 - How to read it: Each tiny line beside a name is that country's solar share from 2010 to 2024, all on the same scale.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when

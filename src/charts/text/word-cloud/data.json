@@ -1,0 +1,562 @@
+[
+ {
+  "word": "whale",
+  "count": 1140
+ },
+ {
+  "word": "man",
+  "count": 528
+ },
+ {
+  "word": "ship",
+  "count": 508
+ },
+ {
+  "word": "ahab",
+  "count": 505
+ },
+ {
+  "word": "old",
+  "count": 446
+ },
+ {
+  "word": "sea",
+  "count": 437
+ },
+ {
+  "word": "head",
+  "count": 334
+ },
+ {
+  "word": "boat",
+  "count": 330
+ },
+ {
+  "word": "captain",
+  "count": 327
+ },
+ {
+  "word": "white",
+  "count": 280
+ },
+ {
+  "word": "stubb",
+  "count": 253
+ },
+ {
+  "word": "queequeg",
+  "count": 251
+ },
+ {
+  "word": "men",
+  "count": 243
+ },
+ {
+  "word": "whales",
+  "count": 243
+ },
+ {
+  "word": "sperm",
+  "count": 236
+ },
+ {
+  "word": "hand",
+  "count": 212
+ },
+ {
+  "word": "starbuck",
+  "count": 197
+ },
+ {
+  "word": "deck",
+  "count": 193
+ },
+ {
+  "word": "water",
+  "count": 182
+ },
+ {
+  "word": "day",
+  "count": 172
+ },
+ {
+  "word": "world",
+  "count": 171
+ },
+ {
+  "word": "life",
+  "count": 170
+ },
+ {
+  "word": "pequod",
+  "count": 168
+ },
+ {
+  "word": "fish",
+  "count": 163
+ },
+ {
+  "word": "cried",
+  "count": 156
+ },
+ {
+  "word": "eyes",
+  "count": 155
+ },
+ {
+  "word": "line",
+  "count": 155
+ },
+ {
+  "word": "god",
+  "count": 149
+ },
+ {
+  "word": "night",
+  "count": 147
+ },
+ {
+  "word": "boats",
+  "count": 143
+ },
+ {
+  "word": "air",
+  "count": 139
+ },
+ {
+  "word": "crew",
+  "count": 138
+ },
+ {
+  "word": "hands",
+  "count": 129
+ },
+ {
+  "word": "whaling",
+  "count": 125
+ },
+ {
+  "word": "feet",
+  "count": 124
+ },
+ {
+  "word": "mast",
+  "count": 124
+ },
+ {
+  "word": "poor",
+  "count": 111
+ },
+ {
+  "word": "body",
+  "count": 108
+ },
+ {
+  "word": "flask",
+  "count": 107
+ },
+ {
+  "word": "sight",
+  "count": 105
+ },
+ {
+  "word": "sun",
+  "count": 102
+ },
+ {
+  "word": "sail",
+  "count": 100
+ },
+ {
+  "word": "strange",
+  "count": 98
+ },
+ {
+  "word": "voyage",
+  "count": 96
+ },
+ {
+  "word": "face",
+  "count": 95
+ },
+ {
+  "word": "years",
+  "count": 93
+ },
+ {
+  "word": "black",
+  "count": 92
+ },
+ {
+  "word": "dead",
+  "count": 92
+ },
+ {
+  "word": "death",
+  "count": 88
+ },
+ {
+  "word": "heart",
+  "count": 88
+ },
+ {
+  "word": "arm",
+  "count": 87
+ },
+ {
+  "word": "eye",
+  "count": 87
+ },
+ {
+  "word": "leg",
+  "count": 87
+ },
+ {
+  "word": "nantucket",
+  "count": 87
+ },
+ {
+  "word": "iron",
+  "count": 86
+ },
+ {
+  "word": "oil",
+  "count": 86
+ },
+ {
+  "word": "ships",
+  "count": 86
+ },
+ {
+  "word": "heads",
+  "count": 84
+ },
+ {
+  "word": "seas",
+  "count": 84
+ },
+ {
+  "word": "soul",
+  "count": 84
+ },
+ {
+  "word": "wild",
+  "count": 84
+ },
+ {
+  "word": "leviathan",
+  "count": 83
+ },
+ {
+  "word": "dick",
+  "count": 82
+ },
+ {
+  "word": "jonah",
+  "count": 82
+ },
+ {
+  "word": "moby",
+  "count": 82
+ },
+ {
+  "word": "cabin",
+  "count": 81
+ },
+ {
+  "word": "mind",
+  "count": 81
+ },
+ {
+  "word": "sailor",
+  "count": 81
+ },
+ {
+  "word": "days",
+  "count": 80
+ },
+ {
+  "word": "harpooneer",
+  "count": 80
+ },
+ {
+  "word": "young",
+  "count": 80
+ },
+ {
+  "word": "light",
+  "count": 79
+ },
+ {
+  "word": "bildad",
+  "count": 77
+ },
+ {
+  "word": "land",
+  "count": 77
+ },
+ {
+  "word": "mate",
+  "count": 77
+ },
+ {
+  "word": "tail",
+  "count": 77
+ },
+ {
+  "word": "bed",
+  "count": 76
+ },
+ {
+  "word": "harpoon",
+  "count": 76
+ },
+ {
+  "word": "length",
+  "count": 75
+ },
+ {
+  "word": "word",
+  "count": 75
+ },
+ {
+  "word": "fire",
+  "count": 74
+ },
+ {
+  "word": "morning",
+  "count": 74
+ },
+ {
+  "word": "pip",
+  "count": 74
+ },
+ {
+  "word": "peleg",
+  "count": 73
+ },
+ {
+  "word": "board",
+  "count": 72
+ },
+ {
+  "word": "open",
+  "count": 72
+ },
+ {
+  "word": "living",
+  "count": 71
+ },
+ {
+  "word": "ocean",
+  "count": 71
+ },
+ {
+  "word": "whalemen",
+  "count": 71
+ },
+ {
+  "word": "top",
+  "count": 69
+ },
+ {
+  "word": "waters",
+  "count": 69
+ },
+ {
+  "word": "business",
+  "count": 68
+ },
+ {
+  "word": "name",
+  "count": 68
+ },
+ {
+  "word": "vast",
+  "count": 68
+ },
+ {
+  "word": "wind",
+  "count": 68
+ },
+ {
+  "word": "deep",
+  "count": 67
+ },
+ {
+  "word": "boy",
+  "count": 65
+ },
+ {
+  "word": "lower",
+  "count": 64
+ },
+ {
+  "word": "work",
+  "count": 64
+ },
+ {
+  "word": "fishery",
+  "count": 63
+ },
+ {
+  "word": "lord",
+  "count": 63
+ },
+ {
+  "word": "hear",
+  "count": 62
+ },
+ {
+  "word": "aloft",
+  "count": 60
+ },
+ {
+  "word": "blood",
+  "count": 60
+ },
+ {
+  "word": "live",
+  "count": 60
+ },
+ {
+  "word": "book",
+  "count": 59
+ },
+ {
+  "word": "fine",
+  "count": 59
+ },
+ {
+  "word": "spout",
+  "count": 59
+ },
+ {
+  "word": "broad",
+  "count": 58
+ },
+ {
+  "word": "dark",
+  "count": 58
+ },
+ {
+  "word": "king",
+  "count": 57
+ },
+ {
+  "word": "room",
+  "count": 57
+ },
+ {
+  "word": "rope",
+  "count": 57
+ },
+ {
+  "word": "tashtego",
+  "count": 57
+ },
+ {
+  "word": "chase",
+  "count": 56
+ },
+ {
+  "word": "feel",
+  "count": 56
+ },
+ {
+  "word": "indian",
+  "count": 56
+ },
+ {
+  "word": "ivory",
+  "count": 56
+ },
+ {
+  "word": "jaw",
+  "count": 56
+ },
+ {
+  "word": "mouth",
+  "count": 56
+ },
+ {
+  "word": "bottom",
+  "count": 55
+ },
+ {
+  "word": "entire",
+  "count": 55
+ },
+ {
+  "word": "harpooneers",
+  "count": 55
+ },
+ {
+  "word": "home",
+  "count": 55
+ },
+ {
+  "word": "peculiar",
+  "count": 55
+ },
+ {
+  "word": "savage",
+  "count": 55
+ },
+ {
+  "word": "watch",
+  "count": 55
+ },
+ {
+  "word": "call",
+  "count": 54
+ },
+ {
+  "word": "close",
+  "count": 54
+ },
+ {
+  "word": "cook",
+  "count": 54
+ },
+ {
+  "word": "craft",
+  "count": 54
+ },
+ {
+  "word": "curious",
+  "count": 54
+ },
+ {
+  "word": "devil",
+  "count": 54
+ },
+ {
+  "word": "find",
+  "count": 54
+ },
+ {
+  "word": "ground",
+  "count": 54
+ },
+ {
+  "word": "mark",
+  "count": 54
+ },
+ {
+  "word": "began",
+  "count": 53
+ },
+ {
+  "word": "comes",
+  "count": 53
+ },
+ {
+  "word": "coming",
+  "count": 53
+ },
+ {
+  "word": "fellow",
+  "count": 53
+ }
+]

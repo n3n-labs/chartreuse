@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add unit-cubes`, or registry item `/r/unit-cubes.json`
 - Example: **Three in four of the 6,473 known exoplanets were found by the dip in starlight as they crossed their star** (Confirmed exoplanets by discovery method; one cube = 10 planets)
 - How to read it: Each cube is ten planets, stacked 25 to a layer; the tallest tower, transits, holds three quarters of all known planets.
+- Labels: Mobile, Gravity, ASMR, Hand-drawn pointers
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

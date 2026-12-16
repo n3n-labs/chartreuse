@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add signal-flow`, or registry item `/r/signal-flow.json`
 - Example: **Review and fix passed work back and forth 451 times: 45% of all hand-offs in 57 agent runs** (Every step ChatDev's AI agents took to build 57 apps, and which step came next, 2023 to 2024)
 - How to read it: Each dot is a step in the order runs reach it, coloured by its stage; a thread joins a step to the step that came next, swinging out when it goes back, with orbs flowing as often as that hand-off happened.
+- Labels: Mobile, Motion, ASMR
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: none passed; closest 9:16
 
 ## Use it when

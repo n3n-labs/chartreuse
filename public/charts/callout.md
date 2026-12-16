@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add callout`, or registry item `/r/callout.json`
 - Example: **2024 was the warmest year since records began in 1880** (Global surface temperature, difference from the 1951 to 1980 average, °C, 1880 to 2025)
 - How to read it: Each bar is one year, above or below the 1951 to 1980 average; the arrow points at the record.
+- Labels: Hand-drawn pointers, Story, Classic
 - Phone: Not recommended for mobile (1 label overlap on a phone) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

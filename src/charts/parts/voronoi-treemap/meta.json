@@ -20,6 +20,7 @@
   "sound": "A pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "twice the calories", "in": "title"}],
   "tags": ["voronoi treemap", "voronoi", "power diagram", "organic", "part to whole", "food", "calories", "diet", "nested"],
+  "labels": ["data-art"],
   "hints": { "groups": ["Grains", "Animal foods", "Plants", "Sugar and oils", "Other"] },
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "9:16",
   "source": { "title": "Dietary composition by country (calories per person per day)", "publisher": "Our World in Data (UN Food and Agriculture Organization, Food Balances)", "url": "https://ourworldindata.org/grapher/dietary-composition-by-country", "license": "CC BY 4.0", "retrieved": "2026-12-01" },

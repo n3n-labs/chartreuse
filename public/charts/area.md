@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add area`, or registry item `/r/area.json`
 - Example: **The world's solar power capacity grew almost sixty-fold since 2010** (Installed solar photovoltaic capacity worldwide, gigawatts, 2000 to 2025)
 - How to read it: The height of the filled area is the solar capacity installed worldwide in that year.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 16:9)
 
 ## Use it when

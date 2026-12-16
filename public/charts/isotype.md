@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add isotype`, or registry item `/r/isotype.json`
 - Example: **Women have won 2% of physics Nobel Prizes and 19% of peace prizes** (Nobel Prizes awarded to people, by category and gender, 1901 to 2026; each figure is ten prizes)
 - How to read it: Each row is one prize; every figure is ten prizes, coloured for women, and a cut figure is the remainder.
+- Labels: Classic
 - Phone: Not recommended for mobile (On a phone marks are too small to see or tap (checked by eye)) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when

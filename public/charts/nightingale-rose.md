@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add nightingale-rose`, or registry item `/r/nightingale-rose.json`
 - Example: **Disease, not wounds, killed most British soldiers in the Crimean War** (Deaths in the British army in the East, annual rate per 1,000 soldiers, by cause, April 1854 to March 1856)
 - How to read it: Each wedge is a month, clockwise from the top; its area shows the death rate, blue for preventable disease, orange for wounds and purple for other causes.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Stacks the roses one under the other on phones and portrait frames) · Video formats: none passed; closest 16:9
 
 ## Use it when

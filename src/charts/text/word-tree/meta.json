@@ -20,6 +20,7 @@
   "sound": "Play speaks each branch's opening words. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "don't", "in": "title"}],
   "tags": ["text", "language", "phrases", "concordance", "books", "literature", "Alice in Wonderland"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Alice's Adventures in Wonderland by Lewis Carroll (eBook #11)", "publisher": "Project Gutenberg", "url": "https://www.gutenberg.org/ebooks/11", "license": "Public domain in the USA (Project Gutenberg License)", "retrieved": "2026-12-01" },
   "note": "Counted from the plain-text edition; a continuation stops at punctuation, so “I think,” and “I think I” are separate branches.",

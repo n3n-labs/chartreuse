@@ -26,6 +26,7 @@
     {
       "name": "kg",
       "type": "number",
+      "sign": "non-negative",
       "description": "meat available for consumption, kg per person per year",
       "unit": "kg",
       "format": "decimal"
@@ -57,6 +58,9 @@
     "food",
     "meat",
     "diet"
+  ],
+  "labels": [
+    "classic"
   ],
   "mobile": "adapts",
   "mobileNote": "Draws its own phone layout below 520px",

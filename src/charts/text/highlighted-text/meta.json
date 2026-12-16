@@ -22,6 +22,7 @@
   "annotations": [{"type": "underline", "words": "ten times", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},
   "tags": ["text", "highlight", "annotation", "speech", "rhetoric", "Lincoln", "history", "close reading"],
+  "labels": ["classic"],
   "mobile": "desktop", "mobileNote": "On a phone the chart isn't the main thing on screen (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Gettysburg Address (Bliss copy)", "publisher": "Wikisource", "url": "https://en.wikisource.org/wiki/Gettysburg_Address_(Bliss_copy)", "license": "Public domain", "retrieved": "2026-12-01" },
   "note": "The five word groups are chosen for this example; every count is of the words as they appear. Hyphenated words count as two (battle-field)."

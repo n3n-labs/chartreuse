@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
-// Pages that exist only as static HTML built by scripts/pages.ts: /for/<type>/, /guides/…, /compare/. On a first load the
+// Pages that exist only as static HTML built by scripts/pages.ts: /for/<type>/, /guides/…, /compare/, /log/. On a first load the
 // app keeps the page's own <main> (read here, before React replaces #root); reached by a link inside the app, it fetches
 // the page's HTML and shows its <main>.
 const first = { path: location.pathname, html: document.querySelector("#root main.static")?.outerHTML ?? "" };

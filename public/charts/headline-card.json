@@ -47,6 +47,10 @@
     "social card",
     "internet"
   ],
+  "labels": [
+    "hand-drawn",
+    "story"
+  ],
   "annotations": [
     {
       "kind": "eyebrow",

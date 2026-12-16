@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add coin-stack`, or registry item `/r/coin-stack.json`
 - Example: **Output per person in Switzerland is about 94 times Nigeria's** (GDP per person, current US dollars, 2025; each coin is $5,000)
 - How to read it: Each stack is one country's GDP per person in $5,000 coins; the top coin is cut to the remainder.
+- Labels: Mobile, Gravity, ASMR
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9, 9:16 (best 9:16)
 
 ## Use it when

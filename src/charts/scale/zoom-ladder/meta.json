@@ -21,6 +21,7 @@
   "sound": "A whoosh when you jump to a rung; a soft pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "36 powers of ten", "in": "title"}],
   "tags": ["powers of ten", "orders of magnitude", "zoom", "log scale", "size", "distance", "space", "science"],
+  "labels": ["motion", "story"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": [], "bestRatio": "9:16",
   "source": { "title": "Orders of magnitude (length)", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(length)", "license": "CC BY-SA 4.0", "retrieved": "2026-12-01" },
   "note": "Each thing is drawn as a circle as wide as its length, standing on a shared floor. Distances (Earth to the Sun, to Andromeda) are drawn the same way, as widths.",

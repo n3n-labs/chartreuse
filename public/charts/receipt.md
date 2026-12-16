@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add receipt`, or registry item `/r/receipt.json`
 - Example: **A third of the planet's greenhouse gas bill comes from electricity and heat** (World greenhouse gas emissions by sector, 2023, billion tonnes of CO₂ equivalent)
 - How to read it: Each line is one sector with its emissions; the thin bars compare each line with the biggest, and the total is the year's bill.
+- Labels: Mobile, ASMR, Fun
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 9:16 (best 9:16)
 
 ## Use it when

@@ -22,6 +22,7 @@
   "annotations": [{"type": "underline", "words": "widest arm", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},
   "tags": ["river", "delta", "flow", "split", "tree", "sankey", "climate", "emissions", "greenhouse gases"],
+  "labels": ["asmr", "motion"],
   "mobile": "desktop", "mobileNote": "17 labels overlap on a phone", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Greenhouse gas emissions by sector", "publisher": "Our World in Data (Climate Watch)", "url": "https://ourworldindata.org/grapher/ghg-emissions-by-sector", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Energy covers every channel from fuel burning and fuel leaks; Climate Watch counts aviation and shipping separately from transport. Land use is net, after forests' uptake."

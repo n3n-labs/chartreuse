@@ -54,7 +54,8 @@ Records a chart you've added to an MP4, GIF or PNG on your machine. Guide: [Reco
 | `--fps N` | Default 30 (GIF 15) |
 | `--seconds N` | Video length. Default: until the motion settles, plus 1.5 s |
 | `--at S` | PNG: the frame at S seconds |
-| `--offline` | No network: fonts only from installed Fontsource packages (`npm i -D @fontsource-variable/inter …`), else system fonts. With those packages installed, every render uses them |
+| `--cover` | MP4: the first frame is the finished chart (the cover a feed shows), then the motion plays |
+| `--offline` | No network at all. The site's fonts ship with Chartreuse; a theme's other fonts need a Fontsource package (`npm i -D @fontsource-variable/<font>`), else system fonts |
 | `--dir path` | The folder that holds `chartreuse/` (default: here) |
 
 **Sound and timing**

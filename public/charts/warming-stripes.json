@@ -59,6 +59,9 @@
     "global warming",
     "time series"
   ],
+  "labels": [
+    "data-art"
+  ],
   "mobile": "adapts",
   "mobileNote": "Draws its own phone layout below 520px",
   "mobileChecked": "2026-12-11",

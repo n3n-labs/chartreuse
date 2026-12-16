@@ -55,6 +55,10 @@
     "solar",
     "energy"
   ],
+  "labels": [
+    "fun",
+    "story"
+  ],
   "mobile": "works",
   "mobileNote": "Reads on a 390px phone as drawn",
   "mobileChecked": "2026-12-02",

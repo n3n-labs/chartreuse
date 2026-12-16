@@ -25,6 +25,7 @@
   "sound": "A chime at either end. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "seven in ten", "in": "title"}],
   "tags": ["before and after", "swipe", "compare", "slider", "map", "internet", "technology"],
+  "labels": ["story"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Share of the population using the Internet", "publisher": "Our World in Data (International Telecommunication Union via World Bank)", "url": "https://ourworldindata.org/grapher/share-of-individuals-using-the-internet", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Countries without figures for both years are left grey."

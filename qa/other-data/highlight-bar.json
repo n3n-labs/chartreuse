@@ -1,0 +1,22 @@
+[
+ {
+  "country": "OpenAI staff",
+  "kg": 76
+ },
+ {
+  "country": "Frontier firms",
+  "kg": 15
+ },
+ {
+  "country": "Typical firms",
+  "kg": 2
+ },
+ {
+  "country": "Big Tech",
+  "kg": 31.5
+ },
+ {
+  "country": "Startups",
+  "kg": 9
+ }
+]

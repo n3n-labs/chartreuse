@@ -19,6 +19,7 @@
   "sound": "A soft pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "just 16 km", "in": "title"}],
   "tags": ["nested circles", "proportional", "size", "water", "earth", "climate", "nature", "scale"],
+  "labels": ["fun"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Where is Earth's water?", "publisher": "USGS Water Science School (after Shiklomanov, in Gleick 1993)", "url": "https://www.usgs.gov/water-science-school/science/where-earths-water", "license": "US Government work, public domain", "retrieved": "2026-12-01" },
   "note": "Circles are drawn as balls: diameter grows with the cube root of volume, as in the USGS's own picture. The two totals are sums of the USGS table's stores.",

@@ -42,7 +42,7 @@ The default: graphite dark, warm paper light, Iroshizuku inks.
 | line | rules and borders | `#39322b` | `#d8d0c0` |
 | rest | muted marks (everything but the accent) | `#4d463d` | `#d6cebf` |
 | hl | highlight band | `#29241f` | `#efe9dc` |
-| brand | brand accent | `#5493e6` | `#6ca7f5` |
+| brand | brand accent | `#b5d44a` | `#b5d44a` |
 | fail | error | `#f08a86` | `#b32a28` |
 
 ### iroshizuku · bold
@@ -69,7 +69,7 @@ The default: graphite dark, warm paper light, Iroshizuku inks.
 | line | rules and borders | `#39322b` | `#d8d0c0` |
 | rest | muted marks (everything but the accent) | `#4d463d` | `#d6cebf` |
 | hl | highlight band | `#29241f` | `#efe9dc` |
-| brand | brand accent | `#5493e6` | `#6ca7f5` |
+| brand | brand accent | `#b5d44a` | `#b5d44a` |
 | fail | error | `#f08a86` | `#b32a28` |
 
 ## ink

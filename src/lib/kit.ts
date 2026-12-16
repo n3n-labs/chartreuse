@@ -3,17 +3,21 @@ import type { Ctx, MotionKind } from "./types";
 import { fieldFmt, niceDomain, fieldOf, type NumFmt, type NumberFormat } from "./fmt";
 import { react } from "./feel";
 import { recordMarks } from "./addons";
+import { keyMarks } from "./keys";
 export { springEase, springOf } from "./feel"; // src/lib/feel.ts
 
 // Shared behaviour, so every chart feels the same: one way to hover, one legend, one axis style.
 
-/** Hover or tap a mark: tooltip, the detail strip, a soft pop, and the feel's spring (lean, ripple, jelly squish). `i` picks the pop's pitch. */
+/** Hover, tap or keyboard-focus a mark: tooltip, the detail strip, a soft pop, and the feel's spring (lean, ripple, jelly squish). `i` picks the pop's pitch. */
 export function bind<E extends d3.BaseType, D>(ctx: Ctx, sel: d3.Selection<E, D, any, any>, info: (d: D) => { label: string; value: string; note?: string }, i: (d: D) => number = () => 0) {
   const show = (e: Event, d: D) => { const x = info(d); ctx.tip.say(x.label, x.value, x.note, e); ctx.detail(x); ctx.sound.pop(i(d)); };
   sel.style("cursor", "pointer").on("pointerenter", show).on("pointermove", (e: Event) => ctx.tip.move(e)).on("pointerleave", () => ctx.tip.hide()).on("click", show);
   const nodes = sel.nodes().filter(Boolean) as unknown as Element[];
   react(nodes);
   recordMarks(ctx.el, nodes, info as (d: unknown) => { label: string; value: string }); // add-on callouts find points by these
+  // the keyboard reaches the same marks: arrows step through them, focus shows what hover shows (src/lib/keys.ts)
+  const datum = (n: Element) => (n as unknown as { __data__: D }).__data__;
+  keyMarks(ctx.el, nodes, (n, e) => show(e, datum(n)), () => ctx.tip.hide(), (n) => { const x = info(datum(n)); return [x.label, x.value, x.note].filter(Boolean).join(", "); });
   return sel;
 }
 
@@ -113,11 +117,12 @@ export function afterText(big: SVGTextElement | null, place: (x: number) => void
   if (typeof document !== "undefined" && document.fonts?.status === "loading") document.fonts.ready.then(() => { if (big.isConnected) run(); });
 }
 
-/** Edge for a filled mark: its own fill, a shade or two darker (Neha, 11 Dec: no black borders).
- *  Use as `.style("stroke", edge)` after the fill is set. Text halos, lines and gradients keep the page colour. */
+/** Edge for a filled mark: none (Neha, 16 Dec: no borders at all on filled shapes, not even a darker shade of the fill;
+ *  11 Dec: no black borders). Use as `.style("stroke", edge)` after the fill is set. Text halos, lines and gradients keep the
+ *  page colour. */
 export const edge: any = function (this: any): string {
   const tag = this.tagName?.toLowerCase();
   const f = (this as SVGElement).style?.fill || this.getAttribute?.("fill") || "";
   if (!f || f === "none" || f.startsWith("url") || tag === "text" || tag === "tspan" || tag === "line" || tag === "polyline") return "var(--surface)";
-  return `color-mix(in oklab, ${f} 80%, black)`;
+  return "none";
 }

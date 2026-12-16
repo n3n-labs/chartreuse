@@ -53,6 +53,10 @@
     "temperature",
     "global warming"
   ],
+  "labels": [
+    "classic",
+    "gravity"
+  ],
   "hints": {
     "baseline": "1951–1980 average"
   },

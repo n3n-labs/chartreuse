@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add percentile-strip`, or registry item `/r/percentile-strip.json`
 - Example: **Half the world's countries have an average income below $20,600 a year** (GDP per person by country, adjusted for prices (PPP), 2024; percentile bands from the poorest tenth to the richest)
 - How to read it: Each thin tick is a country; the shaded bands mark the 10th, 25th, 50th, 75th and 90th percentiles, and labelled countries show their percentile.
+- Labels: Classic
 - Phone: Not recommended for mobile (On a phone the chart isn't the main thing on screen (checked by eye)) · Video formats: 16:9 (best 16:9)
 
 ## Use it when

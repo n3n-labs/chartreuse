@@ -19,6 +19,7 @@
   "sound": "A pop pitched by month on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "about a third", "in": "title"}],
   "tags": ["cycle plot", "seasonal", "month plot", "climate", "Arctic", "sea ice"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9", "9:16"], "bestRatio": "16:9",
   "source": { "title": "Sea Ice Index, version 4 (G02135), monthly Northern Hemisphere extent", "publisher": "National Snow and Ice Data Center (NSIDC), with NOAA", "url": "https://nsidc.org/data/g02135/versions/4", "license": "Free to use with citation (NSIDC data policy)", "retrieved": "2026-12-01" },
   "note": "December 1987 and January 1988 are missing in the source after a satellite failure.",

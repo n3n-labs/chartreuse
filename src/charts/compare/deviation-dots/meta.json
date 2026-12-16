@@ -18,6 +18,7 @@
   "sound": "No sound of its own: quiet while it draws and between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "after 1976", "in": "title"}],
   "tags": ["deviation", "anomaly", "above and below", "baseline", "climate", "temperature", "global warming"],
+  "labels": ["classic", "gravity"],
   "hints": { "baseline": "1951–1980 average" },
   "mobile": "desktop", "mobileNote": "On a phone labels are hard to read or overlap (checked by eye)", "mobileChecked": "2026-12-02", "ratios": [], "bestRatio": "16:9",
   "source": { "title": "GISS Surface Temperature Analysis (GISTEMP v4), global land-ocean annual means (GLB.Ts+dSST)", "publisher": "NASA Goddard Institute for Space Studies", "url": "https://data.giss.nasa.gov/gistemp/", "license": "Public domain (US government work)", "retrieved": "2026-12-01" },

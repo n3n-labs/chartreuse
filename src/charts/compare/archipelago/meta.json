@@ -18,6 +18,7 @@
   "sound": "A wave on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "most populous", "in": "title"}],
   "tags": ["fantasy map", "fantasy cartography", "imagined", "islands", "size", "playful", "population"],
+  "labels": ["fun", "hand-drawn"],
   "mobile": "works", "mobileNote": "Reads on a 390px phone as drawn", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Population", "publisher": "Our World in Data (UN World Population Prospects)", "url": "https://ourworldindata.org/grapher/population", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "The coastlines are drawn from noise; only the areas carry data.",

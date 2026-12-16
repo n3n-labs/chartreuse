@@ -60,6 +60,9 @@
     "co2",
     "emissions"
   ],
+  "labels": [
+    "fun"
+  ],
   "hints": {
     "floor": 250000000,
     "groups": "China=Asia; India=Asia; Japan=Asia; Iran=Asia; Indonesia=Asia; Saudi Arabia=Asia; South Korea=Asia; Turkey=Asia; United States=North America; Canada=North America; Mexico=North America; Russia=Europe; Germany=Europe; Brazil=South America; South Africa=Africa; Australia=Oceania"

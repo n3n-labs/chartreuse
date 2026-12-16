@@ -47,7 +47,7 @@ const render: ChartRender = (ctx) => {
   }
   d3.shuffler(rand)(dots); // order only sets the rain's timing
   const dot = g.append("g").style("pointer-events", "none").selectAll("circle").data(dots).join("circle").attr("cx", (p) => p.x).attr("cy", (p) => p.y).attr("r", narrow ? 1 : 1.35).style("fill", ctx.ink(0)).style("opacity", 0.85);
-  const info = (f: any) => { const r = by.get(f.id); return r ? { label: r.name, value: f(r.t), note: `${Math.round(r.t / UNIT)} dots of ${d3.format(",")(dots.length)}` } : { label: f.properties.name, value: "no data", note: "" }; };
+  const info = (ft: any) => { const r = by.get(ft.id); return r ? { label: r.name, value: f(r.t), note: `${Math.round(r.t / UNIT)} dots of ${d3.format(",")(dots.length)}` } : { label: ft.properties.name, value: "no data", note: "" }; }; // ft, not f: f is the number format
   bind(ctx, shapes, info, (f: any) => Math.min(5, Math.max(0, Math.round(Math.log10((by.get(f.id)?.t || UNIT) / UNIT)))));
   const light = (id: string | null) => { dot.style("fill", (p) => (!id || p.id === id ? ctx.ink(0) : ctx.rest)); shapes.style("fill", (f: any) => (f.id === id ? "var(--grid)" : "var(--hl)")); };
   shapes.on("pointerenter.light", (_e, f: any) => light(f.id)).on("pointerleave.light", () => light(null));

@@ -6,6 +6,7 @@
 - Free (MIT): install with `npx chartreuse add chord`, or registry item `/r/chord.json`
 - Example: **A third of Nobel laureates working in the US were born abroad** (Nobel laureates in the sciences and economics, by country of birth and of affiliation when awarded, 1901–2026)
 - How to read it: Each ribbon leaves the group where laureates were born and points at the group where they worked when they won; loops back to the same group mean they stayed.
+- Labels: Mobile, Classic
 - Phone: Adapts to mobile (Draws its own phone layout below 520px) · Video formats: 16:9 (best 9:16)
 
 ## Use it when

@@ -23,6 +23,7 @@
   "sound": "A whoosh as the magnets switch on; a pop on hover. Quiet between steps; mute it from its card.",
   "annotations": [{"type": "underline", "words": "three in four", "in": "title"}],
   "tags": ["force", "clusters", "groups", "beeswarm", "income", "population", "economics"],
+  "labels": ["physics", "asmr"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "World Bank country classifications and Population, total (SP.POP.TOTL)", "publisher": "World Bank (World Development Indicators API)", "url": "https://api.worldbank.org/v2/country?format=json&per_page=400", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "Shares are of the 217 economies the World Bank classifies and reports a population for. Group thresholds are set each July by gross national income per person."

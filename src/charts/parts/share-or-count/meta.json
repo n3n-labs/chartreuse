@@ -20,6 +20,7 @@
   "annotations": [{"type": "underline", "words": "82%", "in": "title"}],
   "soundPicks": {"appear": "paper-roll"},
   "tags": ["share", "count", "percent of total", "toggle", "bars", "space", "satellites", "technology"],
+  "labels": ["classic"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-02", "ratios": ["16:9"], "bestRatio": "16:9",
   "source": { "title": "Yearly number of objects launched into outer space", "publisher": "Our World in Data (United Nations Office for Outer Space Affairs)", "url": "https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space", "license": "CC BY 4.0", "retrieved": "2026-12-01" },
   "note": "The top five countries are those of 2025."

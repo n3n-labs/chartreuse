@@ -21,6 +21,7 @@
   "sound": "A soft scatter as the icons pop in, and a pop on hover pitched by corner; mute it from its card.",
   "annotations": [{"type": "underline", "words": "heavy on both", "in": "title"}],
   "tags": ["quadrant", "2x2", "icons", "pictogram", "four groups", "food", "land use", "emissions", "climate"],
+  "labels": ["hand-drawn", "fun"],
   "mobile": "adapts", "mobileNote": "Draws its own phone layout below 520px", "mobileChecked": "2026-12-11", "ratios": ["16:9"], "bestRatio": "9:16",
   "source": { "title": "Greenhouse gas emissions per kilogram of food; land use per kilogram of food", "publisher": "Our World in Data, from Poore and Nemecek (2018), Science", "url": "https://ourworldindata.org/grapher/ghg-per-kg-poore", "license": "CC BY 4.0", "retrieved": "2026-12-11" },
   "note": "Global averages across farms and supply chains; the same food can differ several times between producers. Icons from Lucide (lucide.dev), ISC licence."

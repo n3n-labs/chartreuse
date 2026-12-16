@@ -50,3 +50,7 @@ jobs:
         run: |
           if [ "${{ inputs.target }}" = production ]; then BRANCH=main; else BRANCH="preview-${GITHUB_REF_NAME//\//-}"; fi
           npx -y wrangler@4.171.1 pages deploy dist --project-name chartreuse --branch "${BRANCH:0:28}" --commit-hash "$GITHUB_SHA" --commit-dirty=true
+      - name: Tell search engines the pages changed (IndexNow; Bing, Yandex and others; free)
+        if: inputs.target == 'production'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs
