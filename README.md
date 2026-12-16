@@ -33,6 +33,8 @@ npx chartreuse add dumbbell            # --dir src to choose where
 - Claude Code plugin (skill and MCP server together): `/plugin marketplace add n3n-labs/chartreuse`, then `/plugin install chartreuse@chartreuse`.
 - Any agent that reads skills: `npx skills add n3n-labs/chartreuse`.
 
+**Try it in your browser:** [open the starter in StackBlitz](https://stackblitz.com/github/n3n-labs/chartreuse/tree/main/examples/starter) (a bar race in a plain Vite page, no install).
+
 ## Use it from your agent
 
 Your agent asks which chart fits the data, installs that chart's source and renders it, motion and sound included.
