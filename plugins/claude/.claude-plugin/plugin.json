@@ -1,0 +1,24 @@
+{
+  "name": "chartreuse",
+  "version": "0.1.2",
+  "description": "Make charts with motion and sound: a skill that picks the right one of 218 chart types for your data, installs its source and renders it with your rows. Free, MIT.",
+  "author": {
+    "name": "Neha Nupoor",
+    "url": "https://github.com/neha-nupoor"
+  },
+  "license": "MIT",
+  "keywords": [
+    "charts",
+    "data-visualization",
+    "animated-charts",
+    "video",
+    "mcp",
+    "d3",
+    "ai-agents",
+    "multi-agent",
+    "agent-visualization"
+  ],
+  "homepage": "https://chartreuse.dev/docs/agents/?utm_source=mkt-claude",
+  "repository": "https://github.com/n3n-labs/chartreuse",
+  "icon": ".claude-plugin/icon.png"
+}
