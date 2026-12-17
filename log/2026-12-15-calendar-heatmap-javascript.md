@@ -20,4 +20,4 @@ The motion is simple. The days fill in month by month, like stitching, and then 
 npx chartreuse add calendar-quilt
 ```
 
-The [calendar heatmap page](/charts/calendar-quilt) shows the data it takes, and [values over time](/for/time/) lists the other charts for daily data. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse) helps other people find it.
+The [calendar heatmap page](/charts/calendar-quilt) shows the data it takes, and [values over time](/for/time/) lists the other charts for daily data. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse?utm_source=blog) helps other people find it.

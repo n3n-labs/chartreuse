@@ -29,8 +29,11 @@ const render: ChartRender = (ctx) => {
   const kx = narrow ? gx : 360, row = g.append("g").selectAll("g").data(d).join("g").attr("transform", (_r, i) => `translate(${kx},${(narrow ? keyTop : gy + 16) + i * KH})`);
   row.append("rect").attr("width", 14).attr("height", 14).attr("rx", 4).attr("y", -12).style("fill", (_r, i) => ctx.ink(i));
   const num = row.append("text").attr("class", "big").attr("x", 26).attr("y", 4).style("font-size", "26px").text((_r, i) => counts[i]);
-  const nameT = row.append("text").attr("class", "lab").attr("x", 72).attr("y", -4).style("font-weight", 600).text((r) => r.continent);
-  const peopleT = row.append("text").attr("class", "lab").attr("x", 72).attr("y", 11).style("fill", "var(--muted)").text((r) => f(r.people));
+  // the value line under the name is left off when it only repeats the count (shares already in %: "76" and "76%");
+  // name and value sit 19 units apart, so a render's larger minimum text size (textfit) can't stack them
+  const repeats = (r: Row, i: number) => (f.unit === "%" || f.format === "percent") && Math.abs(r.people - counts[i]) < 0.5;
+  const nameT = row.append("text").attr("class", "lab").attr("x", 72).attr("y", (r, i) => (repeats(r, i) ? 2 : -7)).style("font-weight", 600).text((r) => r.continent);
+  const peopleT = row.append("text").attr("class", "lab").attr("x", 72).attr("y", 12).style("fill", "var(--muted)").text((r, i) => (repeats(r, i) ? "" : f(r.people)));
   // the words sit right of the count, measured on its final value (it counts up to it), never under a 3-digit "100"
   num.each(function (_r, i) { afterText(this as SVGTextElement, (x) => { const at = Math.max(72, x); nameT.filter((_q, j) => j === i).attr("x", at); peopleT.filter((_q, j) => j === i).attr("x", at); }, 10, 34); });
   bind(ctx, row, (r) => info(d.indexOf(r)), (r) => d.indexOf(r));

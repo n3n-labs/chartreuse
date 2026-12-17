@@ -22,4 +22,4 @@ To try it:
 npx chartreuse add sorted-bars
 ```
 
-You get the D3 file itself, so you can read and change every line. [Chartreuse vs D3](/guides/d3-alternative/) says when that's better than writing the chart yourself. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse) helps other people find it.
+You get the D3 file itself, so you can read and change every line. [Chartreuse vs D3](/guides/d3-alternative/) says when that's better than writing the chart yourself. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse?utm_source=blog) helps other people find it.

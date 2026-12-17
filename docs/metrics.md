@@ -91,6 +91,7 @@ Chart interactions are read from the DOM in `track.ts` (by class names: `article
 | `cli.command_run` | every CLI command | **`command`** (`list`, `add`, `render`, `theme`, `mcp`, `help`), **`success`**, **`duration_ms`**, **`exit_code`**, `chart_ids`, `chart_count`, `error_class`, `format`, `size`, `tone`, `paper`, `pattern`, `mode`, `theme` (preset name, or `file` for a path), `theme_kind` |
 | `chart.installed` | `chartreuse add`, per chart written | **`chart_id`**, **`tier`** |
 | `registry.fetched` | the site (`functions/r/_middleware.js`), each GET of `/r/<id>.json` except `index` and `core` | **`item`**, **`client`** (`shadcn`, `ai_agent`, `node`, `script`, `browser`, `internal`, `other`, from the user agent); a random id per fetch, no IP or person |
+| `ai.crawled` | the site (`functions/_middleware.js`), each GET of a page or agent file whose user agent names a known AI bot (list in the file); static assets skip it (`public/_routes.json`). Not part of charts made; it is the AEO crawler signal | **`bot`** (e.g. `ClaudeBot`, `ChatGPT-User`), **`operator`**, **`bot_kind`** (`crawler`, `search`, `assistant` = fetched live for a person's question), **`path`**, **`path_kind`** (`llms_txt`, `markdown`, `registry`, `json`, `docs`, `chart_page`, `answer_page`, `home`, `other`), **`status`**; a random id per request, no IP or person |
 | `chart.install_blocked` | `chartreuse add` of a chart it couldn't install | **`chart_id`**, **`tier`**, **`reason`** (`no_github_login`, `no_pro_access`, `error`) |
 | `render.completed` / `render.failed` | `chartreuse render` | **`chart_id`**, **`duration_ms`**, `format`, `size`, `theme`, `tone`, `paper`, `pattern`, `mode`, `error_class` |
 | `theme.built` | `chartreuse theme --preset` / `--from` | **`theme_kind`** (`preset`, `brand`), **`success`**, `theme`, `tone`, `paper`, `pattern`, `error_class` (`checks_or_pro` when checks failed or Pro was missing) |
@@ -279,3 +280,14 @@ Nothing extra. The site adds `reference_id` and `utm_*` to the link, and Polar k
 | AI crawler hits | Cloudflare dashboard (later) | the Cloudflare zone |
 
 Try the sync without secrets: `node scripts/metrics-sync.mjs --dry-run`. Add `--package d3 --repo d3/d3` to see real numbers before Chartreuse is published.
+
+## Homepage installation measurement
+
+The primary measure is weekly reported chart installs, excluding tagged own use. Track distinct CLI IDs alongside event counts. The Chartreuse installs dashboard separates those numbers from browser actions. A CLI ID represents an installation of the tool and can change. Never join a browser identifier to a machine.
+
+- The selected chart determines the command. Displayed install commands carry no `--via` tag (removed 14 Dec: an unexplained flag reads as tracking on HN), so site installs count as `via: direct`; use the site's `install.copied` events for which surface was copied. Older `home`, `card`, `chart-page` and `home-agent` tags may still appear in history.
+- `chart.installed` counts one chart when add writes at least one of its files. Overwrites count. Older releases including 0.1.1 can count an add that kept every file. Opted-out installs cannot be counted.
+- `install.copied`, `agent_prompt.copied` and `code.copied` indicate successful clipboard writes. `clipboard.failed` indicates that the manual fallback was shown. MCP or skill setup copies do not confirm chart installation.
+- `showcase.selected`, `showcase.sound_changed`, `showcase.replayed` and `showcase.data_started` describe demo use. `studio.recommendations_shown` reports the chart ID, match count and whether the current chart fits. `studio.recommendation_opened` records the selected chart ID and surface. Keep pasted text, filenames, row values and headers out of events.
+
+The film sends `video.played` and `video.completed`. Track intent with `video.studio_opened` and `video.download_clicked` by format. Studio reports `studio.copied` with the type of item, chart and format only. Neither a download click nor copying a command proves a completed render.

@@ -12,7 +12,7 @@
   ],
   "skills": ["skill"],
   "author": { "name": "Neha Nupoor", "url": "https://github.com/neha-nupoor" },
-  "homepage": "https://chartreuse.dev/docs/agents/?utm_source=antigravity&utm_medium=plugin",
+  "homepage": "https://chartreuse.dev/docs/agents/?utm_source=mkt-antigravity",
   "repository": "https://github.com/n3n-labs/chartreuse",
   "license": "MIT",
   "keywords": ["charts", "data-visualization", "animated-charts", "video", "mcp", "d3", "ai-agents"]

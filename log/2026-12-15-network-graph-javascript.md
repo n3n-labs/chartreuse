@@ -22,4 +22,4 @@ One more thing I learned building it: for a while, searching my own site for "gr
 npx chartreuse add force-network
 ```
 
-The [network graph page](/charts/force-network) shows the data it takes, and [visualize multi-agent systems](/guides/visualize-multi-agent-systems/) covers networks of agents. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse) helps other people find it.
+The [network graph page](/charts/force-network) shows the data it takes, and [visualize multi-agent systems](/guides/visualize-multi-agent-systems/) covers networks of agents. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse?utm_source=blog) helps other people find it.
