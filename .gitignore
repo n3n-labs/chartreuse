@@ -6,4 +6,5 @@ qa/shots/
 public/r/
 .wrangler/
 dist-node/
+dist-web/
 qa/grades/

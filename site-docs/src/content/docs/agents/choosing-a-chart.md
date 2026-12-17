@@ -9,7 +9,7 @@ A big catalogue only helps an agent if it can narrow it fast and knows what *not
 
 ## 1. Ten data types, not 218 charts
 
-Every chart belongs to one data type: values per item, shares of a total, values over time, several measures per item, many values of one measure, movement between stages, groups within groups, values by place, one very big or small number, and words. An agent that can say what its data *is* ("values over time, by region") is choosing among 10 to 39 charts, not 215.
+Every chart belongs to one data type: values per item, shares of a total, values over time, several measures per item, many values of one measure, movement between stages, groups within groups, values by place, one very big or small number, and words. An agent that can say what its data *is* ("values over time, by region") is choosing among 10 to 39 charts, not all 218 charts.
 
 `list_families` in the MCP server returns the ten types with their chart counts. `profile_data` reads a few rows and says which types fit: each field's type (number, category, year, date, place, text), how many distinct values it has, and whether the numbers look like shares of a whole.
 

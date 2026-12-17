@@ -22,7 +22,11 @@ test("the public export keeps the docs the app imports and drops private plans",
 test("no tracked file is over 5 MiB (the Claude plugin directory rejects the whole repo otherwise)", async () => {
   const { execFileSync } = await import("node:child_process");
   const { statSync } = await import("node:fs");
-  const big = execFileSync("git", ["ls-files"], { encoding: "utf8" }).split("\n").filter((f) => f && existsSync(f) && statSync(f).size > 5 * 1024 * 1024);
+  // the size git stores (what the plugin directory downloads): a Git LFS file is a small pointer there, even when the
+  // working copy holds the real video
+  const sizes = execFileSync("git", ["ls-files", "-s"], { encoding: "utf8" }).split("\n").filter(Boolean).map((l) => { const [meta, f] = l.split("\t"); return { f, oid: meta.split(" ")[1] }; });
+  const blob = (oid: string) => +execFileSync("git", ["cat-file", "-s", oid], { encoding: "utf8" }).trim();
+  const big = sizes.filter(({ f, oid }) => existsSync(f) && statSync(f).size > 5 * 1024 * 1024 && blob(oid) > 5 * 1024 * 1024).map(({ f }) => f);
   assert.deepEqual(big, []);
 });
 

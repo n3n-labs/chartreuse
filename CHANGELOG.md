@@ -6,6 +6,18 @@ While the version is `0.x`, a minor release may change a chart's options or outp
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-17
+
+### Added
+
+- Every chart ships as a browser module in `dist-web/` (`https://cdn.jsdelivr.net/npm/chartreuse/dist-web/<id>.js`), for pages with no build step: CodePen, Observable, chat artifacts. See the no-build guide.
+
+### Fixed
+
+- `render` with `--data` leaves off the example's callouts and title underline.
+- waffle: a key's name and value line no longer overlap at render sizes; the value line is left off when it only repeats the count.
+- sorted-bars: many rows on a tall render (19 at 1080x1350) keep names beside the bars, so nothing collides.
+
 ## [0.1.2] - 2026-12-16
 
 ### Changed

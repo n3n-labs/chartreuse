@@ -13,6 +13,8 @@ import { join, dirname } from "node:path";
 import { siteFrom } from "../cli/site.mjs";
 import { FAMILIES } from "../src/lib/types.ts";
 import { loadAll } from "./catalog.ts";
+import { chartCount } from "./chart-count.ts";
+const N = chartCount();
 import { toTables, tableHtml } from "../src/lib/table.ts";
 import { fmt } from "../src/lib/fmt.ts";
 import { POPULAR } from "../src/lib/popular.ts";
@@ -232,8 +234,8 @@ type Guide = { slug: string; kicker: string; h1: string; title: string; descript
 const GUIDES: Guide[] = [
   { slug: "d3-alternative", kicker: "Compare", h1: "D3 vs Chartreuse: a D3 alternative for beautiful charts you can still edit",
     title: "D3 vs Chartreuse.js: a D3 alternative for beautiful charts · Chartreuse",
-    description: "Looking for a D3 alternative? Chartreuse gives you 215 finished, animated D3 charts copied into your project as source, so you start from a designed chart and still edit the D3.",
-    lede: "If you like what D3 can draw but not the weeks it takes to draw it well, start from a finished chart. Chartreuse is 215 D3 charts that are already designed, animated and accessible, copied into your project as source with one command. You keep full D3 control; you skip the blank page.",
+    description: `Looking for a D3 alternative? Chartreuse gives you ${N} finished, animated D3 charts copied into your project as source, so you start from a designed chart and still edit the D3.`,
+    lede: `If you like what D3 can draw but not the weeks it takes to draw it well, start from a finished chart. Chartreuse is ${N} D3 charts that are already designed, animated and accessible, copied into your project as source with one command. You keep full D3 control; you skip the blank page.`,
     charts: ["beeswarm", "sankey", "ridgeline", "bump-chart", "streamgraph", "dumbbell", "chord", "bar-race"],
     sections: [
       ["When D3 is still the right choice", "Write D3 yourself when you need a form nobody ships, a one-off piece of interactive journalism, or full control over every pixel and transition from the first line. D3 is the most flexible tool there is, and every Chartreuse chart is D3 underneath, so nothing you learn there is wasted."],
@@ -255,19 +257,19 @@ const GUIDES: Guide[] = [
     charts: ["bar-race", "line-crosshair", "sorted-bars", "donut", "stacked-area", "bump-chart", "scatter", "radar"],
     sections: [
       ["When Chart.js is the better pick", "Dashboards with standard bar, line, pie, radar and scatter charts that update live; large datasets, where canvas beats SVG; a team that wants one npm package and a config object; and a big plugin ecosystem (zoom, annotations, data labels). Chart.js is MIT, mature and very well documented."],
-      ["How animation differs", "Chart.js animates every chart the same way on load and on update: values tween from old to new, configurable by easing and duration. Chartreuse.js gives each of its 215 charts its own entrance designed for that form: a bar race re-ranks year by year, a line draws on along time, a waffle pops in as a wave. Motion plays once, then the chart rests, and readers who ask for reduced motion see the final state."],
+      ["How animation differs", `Chart.js animates every chart the same way on load and on update: values tween from old to new, configurable by easing and duration. Chartreuse.js gives each of its ${N} charts its own entrance designed for that form: a bar race re-ranks year by year, a line draws on along time, a waffle pops in as a wave. Motion plays once, then the chart rests, and readers who ask for reduced motion see the final state.`],
       ["Things Chart.js doesn't do", "<ul><li><b>Export to video:</b> <code>npx chartreuse render bar-race --data rows.csv --format mp4</code> renders 16:9, 1:1 or 9:16 MP4 for posts and reels.</li><li><b>Sound:</b> optional, off until the viewer turns it on, timed to the motion.</li><li><b>Editorial forms:</b> bar chart race, bump chart, slope chart, beeswarm, ridgeline, sankey, waffle, marimekko and more.</li><li><b>Source you own:</b> the chart is copied into your project as D3 code, not hidden behind options.</li><li><b>For AI agents:</b> an MCP server, an agent skill and llms.txt, so an agent picks the right chart for the data.</li></ul>"],
       ["Switching one chart", "<pre><code>npx chartreuse add sorted-bars</code></pre><p>Pass the same rows you give Chart.js (one object per item) and call <code>mount</code>. You can run both libraries side by side and switch chart by chart.</p>"],
     ],
     faq: [
       ["What is the best Chart.js alternative with animation?", "For designed, per-chart motion, video export and editorial chart forms, Chartreuse.js. For standard dashboard charts with smooth updates, ECharts and ApexCharts are also strong. Chart.js itself is still a fine choice for dashboards."],
-      ["Is Chartreuse.js free?", "Yes. All 215 charts, the CLI, video export and the theme builder are MIT, with no paid tier."],
+      ["Is Chartreuse.js free?", `Yes. All ${N} charts, the CLI, video export and the theme builder are MIT, with no paid tier.`],
       ["Does Chartreuse.js use canvas like Chart.js?", "No. Almost every chart is SVG drawn with D3, built for charts people read. Measured: 1,000 scatter points draw in about 60 ms. For hundreds of thousands of points, Chart.js or ECharts on canvas is the better pick."],
       ["Is Chartreuse.js the Scala Chartreuse?", "No. Chartreuse.js is a JavaScript and TypeScript chart library (npm chartreuse, chartreuse.dev). creativescala/chartreuse is an unrelated Scala project."],
     ] },
   { slug: "beautiful-charts", kicker: "Guide", h1: "Beautiful charts in JavaScript: what makes a chart look good, and charts that already do",
-    title: "Beautiful charts in JavaScript: 8 rules and 215 free charts · Chartreuse",
-    description: "How to make beautiful charts in JavaScript: a finding as the title, one highlight, quiet greys, direct labels, careful colour and gentle motion. Plus 215 free MIT charts that follow the rules.",
+    title: `Beautiful charts in JavaScript: 8 rules and ${N} free charts · Chartreuse`,
+    description: `How to make beautiful charts in JavaScript: a finding as the title, one highlight, quiet greys, direct labels, careful colour and gentle motion. Plus ${N} free MIT charts that follow the rules.`,
     lede: "A beautiful chart is a clear one: the title says what the data shows, one thing is highlighted and everything else steps back, labels sit next to what they name, and the colours are chosen, not defaulted. Here are the rules Chartreuse charts follow, so you can apply them anywhere, or start from a chart that already does.",
     charts: ["slope-chart", "dumbbell", "ridgeline", "waffle", "beeswarm", "streamgraph", "warming-stripes", "annotated-line"],
     sections: [
@@ -282,9 +284,9 @@ const GUIDES: Guide[] = [
       ["Start from a beautiful chart", "<pre><code>npx chartreuse add slope-chart</code></pre><p>Eight ready-made themes (<code>iroshizuku</code>, <code>ink</code>, <code>newsprint</code>, <code>mono</code>, <code>neon</code>, <code>nebula</code>, <code>sorbet</code>, <code>blueprint</code>) restyle every chart, and <code>npx chartreuse theme --from \"#0f766e,#f59e0b\"</code> turns your brand colours into a checked theme. See <a href=\"/docs/guides/themes/\">themes</a>.</p>"],
     ],
     faq: [
-      ["What is the most beautiful JavaScript chart library?", "It depends on the chart. For standard dashboards, shadcn/ui charts and Nivo look clean out of the box. For editorial forms with motion (slope charts, beeswarms, ridgelines, bar chart races), Chartreuse ships 215 designed charts under MIT."],
+      ["What is the most beautiful JavaScript chart library?", `It depends on the chart. For standard dashboards, shadcn/ui charts and Nivo look clean out of the box. For editorial forms with motion (slope charts, beeswarms, ridgelines, bar chart races), Chartreuse ships ${N} designed charts under MIT.`],
       ["How do I make my D3 charts look better?", "Title the finding, highlight one series and grey the rest, label directly, use colour-blind-safe colours, remove borders and boxes, and add one gentle entrance animation. Or start from a finished Chartreuse chart, which is D3 code you can edit."],
-      ["Are these charts free?", "Yes, all 215 are MIT, with no paid tier."],
+      ["Are these charts free?", `Yes, all ${N} are MIT, with no paid tier.`],
     ] },
   { slug: "economist-style-charts", kicker: "Guide", h1: "Economist-style charts in JavaScript: the editorial chart style, step by step",
     title: "Economist-style charts in JavaScript and D3 · Chartreuse",
@@ -304,11 +306,11 @@ const GUIDES: Guide[] = [
     ] },
   { slug: "charts-like-claude", kicker: "Guide", h1: "Charts like Claude makes, in your own app: get AI agents to draw better charts",
     title: "Charts like Claude makes, in your own app · Chartreuse",
-    description: "Like the charts Claude draws in artifacts? Get the same polish in your own app, and give Claude Code, Cursor or any agent 215 designed charts to pick from through an MCP server, a skill and llms.txt.",
+    description: `Like the charts Claude draws in artifacts? Get the same polish in your own app, and give Claude Code, Cursor or any agent ${N} designed charts to pick from through an MCP server, a skill and llms.txt.`,
     lede: "When Claude or another AI assistant draws a chart, it usually writes React with Recharts or plain D3 on the spot. The results can look good, but every chart is improvised. Give the agent a library of designed charts instead and it picks the right form for your data, installs the source and fills in the title, subtitle and source line.",
     charts: ["bar-race", "slope-chart", "beeswarm", "sankey", "waffle", "agent-network"],
     sections: [
-      ["Connect Chartreuse to your agent", "<pre><code>npx -y chartreuse mcp</code></pre><p>The MCP server lets Claude Code, Claude Desktop, Cursor and other agents search the 215 charts by the data you have, read when to use and avoid each one, and install it. There is also an agent skill and <a href=\"/llms.txt\">llms.txt</a>. See <a href=\"/docs/agents/\">Chartreuse for agents</a>.</p>"],
+      ["Connect Chartreuse to your agent", `<pre><code>npx -y chartreuse mcp</code></pre><p>The MCP server lets Claude Code, Claude Desktop, Cursor and other agents search the ${N} charts by the data you have, read when to use and avoid each one, and install it. There is also an agent skill and <a href="/llms.txt">llms.txt</a>. See <a href="/docs/agents/">Chartreuse for agents</a>.</p>`],
       ["A prompt that works", "<pre><code>Use Chartreuse (chartreuse.dev) to chart this CSV. Pick the chart type from its catalogue for this data, title it with the finding, and install it with npx chartreuse add.</code></pre>"],
       ["Why designed charts beat improvised ones", "An agent writing a chart from scratch has to get scales, label collisions, colour contrast, dark mode, a phone layout and motion right every time. A designed chart has already solved those, so the agent's job shrinks to choosing the form and passing the data, which is what models are good at."],
       ["Inside Claude.ai artifacts", "Artifacts load code from a CDN, not from npm installs. A browser build of each chart for CDN imports is in progress; until then, use Chartreuse from Claude Code, Claude Desktop with MCP, or any coding agent."],
@@ -340,7 +342,7 @@ const COMPARE_FAQ: [string, string][] = [
   ["Why not just use D3?", "Chartreuse charts are D3: each is a D3 render function, already designed, animated and voiced, copied into your project so you can edit it like any D3 code. If you need a form nobody ships, write D3."],
   ["Is it free?", "Yes. Every chart, the core, the CLI, the MCP server, video export and the theme builder are MIT, with no paid tier or account."],
   ["Does sound play by itself?", "No. Sound is off until the viewer turns it on, each chart has a mute button, and sound never carries information alone."],
-  ["Is it accessible?", "Charts honour prefers-reduced-motion by showing the final state, are labelled with their title, and a Table button shows the data as an accessible table. On 209 of 215 charts the keyboard reads the marks one by one: Tab to the chart, arrow keys between marks, Home and End, Escape to hide the tooltip. Six crosshair time charts are Table-only for now."],
+  ["Is it accessible?", `Charts honour prefers-reduced-motion by showing the final state, are labelled with their title, and a Table button shows the data as an accessible table. On 212 of ${N} charts the keyboard reads the marks one by one: Tab to the chart, arrow keys between marks, Home and End, Escape to hide the tooltip. Six crosshair time charts are Table-only for now.`],
   ["Does it work with React, Vue, Svelte and Next.js?", "Yes. mount() works on any DOM element and returns a cleanup function. Charts draw in the browser, so in Next.js use a client component; for images or video on a server, use npx chartreuse render."],
   ["What does the MCP server do?", "npx -y chartreuse mcp gives an agent seven tools: it describes your data, gets charts that fit with reasons and ones to avoid, and returns the chart's source code to install, not a hosted image."],
 ];

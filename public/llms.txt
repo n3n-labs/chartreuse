@@ -12,10 +12,11 @@ All 218 charts are free and open source (MIT). Charts install as source into the
 - Agent skill: `skill/chartreuse/SKILL.md` in the repo (pick by data type, install, mount with real data, theme, render); also in the Claude Code plugin (`.claude-plugin/`)
 - Video: `npx chartreuse render <id> --data rows.csv --format mp4|gif|png --size 1080x1920`; brand theme: `npx chartreuse theme --from "#hex,#hex"`
 - Draw one: `mount(el, render, { meta, data })` from `chartreuse/lib/mount`, styles in `chartreuse/chartreuse.css`
+- No build step (plain HTML, chat artifacts): `import { mount, render } from "https://cdn.jsdelivr.net/npm/chartreuse/dist-web/<id>.js"`, styles `dist-web/chartreuse.css`; see [/docs/guides/no-build/](/docs/guides/no-build/)
 
 ## Read more
 - [Docs](/docs/): quickstart, using your own data, video, themes, the MCP server, the CLI and mount() reference; all of it in one file at [/docs/llms-full.txt](/docs/llms-full.txt)
-- [Chartreuse and AI agents](/docs/agents/): set-up per agent, what the MCP server, skill and CLI do, an example prompt · [How your agent picks the right chart](/docs/agents/choosing-a-chart/) · [Chart to MP4 from data](/docs/guides/chart-to-mp4/) · [Charts with sound](/docs/guides/charts-with-sound/)
+- [Chartreuse and AI agents](/docs/agents/): set-up per agent, what the MCP server, skill and CLI do, an example prompt · [How your agent picks the right chart](/docs/agents/choosing-a-chart/) · [Chart to MP4 from data](/docs/guides/chart-to-mp4/) · [Charts with sound](/docs/guides/charts-with-sound/) · [No build step (CDN, chat artifacts)](/docs/guides/no-build/)
 - Answer pages, one per data type: [values per item](/for/compare/), [shares of a total](/for/parts/), [values over time](/for/time/), [several measures per item](/for/relationships/), [many values of one measure](/for/spread/), [movement between stages](/for/flow/), [groups within groups](/for/hierarchy/), [values by place](/for/maps/), [one very big or small number](/for/scale/), [words and text](/for/text/)
 - [Animated charts for video](/guides/animated-charts-for-video/) · [How Chartreuse compares](/compare/) with Recharts, Chart.js, D3, Flourish and Datawrapper
 - [Visualize multi-agent systems](/guides/visualize-multi-agent-systems/): charts for AI agents, orchestrators, subagents and agent traces
