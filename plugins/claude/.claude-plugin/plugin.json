@@ -20,5 +20,7 @@
   ],
   "homepage": "https://chartreuse.dev/docs/agents/?utm_source=mkt-claude",
   "repository": "https://github.com/n3n-labs/chartreuse",
-  "icon": ".claude-plugin/icon.png"
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://chartreuse.dev/privacy",
+  "supportUrl": "https://github.com/n3n-labs/chartreuse/issues"
 }
