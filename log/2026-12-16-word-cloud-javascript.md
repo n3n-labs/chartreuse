@@ -20,4 +20,4 @@ If your word cloud stutters, time the layout and the animation separately before
 npx chartreuse add word-cloud
 ```
 
-The [word cloud page](/charts/word-cloud) shows the data it takes, and [text](/for/text/) lists the other charts for words. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse) helps other people find it.
+The [word cloud page](/charts/word-cloud) shows the data it takes, and [text](/for/text/) lists the other charts for words. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse?utm_source=blog) helps other people find it.

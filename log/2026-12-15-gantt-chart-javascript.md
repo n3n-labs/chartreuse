@@ -22,4 +22,4 @@ The bars grow from their start months, one episode after another down the page.
 npx chartreuse add gantt
 ```
 
-The [Gantt chart page](/charts/gantt) shows the fields it takes, and [values over time](/for/time/) lists the other charts for dates. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse) helps other people find it.
+The [Gantt chart page](/charts/gantt) shows the fields it takes, and [values over time](/for/time/) lists the other charts for dates. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse?utm_source=blog) helps other people find it.

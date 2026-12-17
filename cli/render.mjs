@@ -583,6 +583,8 @@ export async function render(argv) {
       return { type: "underline", words, in: "title", ...(m[2] != null ? { ink: +m[2] } : {}) }; }));
     const L = await lookLib(lib, "--callout"); const errs = L.checkAddons ? L.checkAddons(addons, "add-ons") : []; if (errs.length) die(errs.join("\n"));
   } else if (look?.addons) addons = look.addons;
+  else if (o.data && (meta.annotations || []).some((a) => a && (a.type === "callout" || a.type === "underline"))) { // the example's callout points at the example's marks ("Asia"); your data has its own
+    addons = []; console.error(`note: the example's callouts and title underline are left off for your data. Add yours: --callout "<label>={label}: {value}", --underline "<words of your --title>"`); }
   // the credit line: the example's own source, or the user's words for their data (never the example's source on user data)
   if (!o.data && (o.source != null || o["no-source"])) die(`--source and --no-source are for your own data (--data). The example's data keeps its source: ${meta.source.publisher} (${meta.source.license}).`);
   if (o.source === true || o.source === "") die('--source needs the text of the credit, e.g. --source "Source: Eurostat, 2025"');

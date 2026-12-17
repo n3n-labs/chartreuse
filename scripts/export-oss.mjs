@@ -12,7 +12,11 @@ import { dirname, join, resolve } from "node:path";
 export const PUBLIC_OVERRIDES = {
   ".mcp.json": JSON.stringify({ mcpServers: { chartreuse: { command: "npx", args: ["-y", "chartreuse", "mcp"] } } }, null, 2) + "\n",
 };
-export const skip = (f) => /^(docs\/|content\/|context\/|qa\/pages)/.test(f);
+// docs/ is private (launch plans, listings) except these reference pages: the app imports some (src/pages/Design.tsx) and
+// the README links docs/metrics.md, so the public build fails without them.
+export const PUBLIC_DOCS = ["addons.md", "design-language.md", "feed-vetting.md", "look-format.md", "metrics.md", "mobile.md",
+  "steps.md", "theme-format.md", "ui-vs-theme.md"].map((f) => `docs/${f}`);
+export const skip = (f) => !PUBLIC_DOCS.includes(f) && /^(docs\/|content\/|context\/|qa\/pages)/.test(f);
 
 function main() {
   const out = resolve(process.argv[2] || "../chartreuse-oss");
@@ -22,6 +26,6 @@ function main() {
     if (skip(f)) continue; mkdirSync(dirname(join(out, f)), { recursive: true });
     if (f in PUBLIC_OVERRIDES) writeFileSync(join(out, f), PUBLIC_OVERRIDES[f]); else copyFileSync(f, join(out, f)); n++;
   }
-  console.log(`exported ${n} files to ${out}; left out docs/, content/ and context/. Next: cd ${out} && npm i && npm run catalog && npm test`);
+  console.log(`exported ${n} files to ${out}; left out docs/ (but its public reference pages), content/ and context/. Next: cd ${out} && npm i && npm run catalog && npm test`);
 }
 if (import.meta.url === `file://${process.argv[1]}`) main();

@@ -25,4 +25,4 @@ npx chartreuse add bar-race
 npx chartreuse render bar-race --data rows.csv --format mp4
 ```
 
-The [bar chart race page](/charts/bar-race) shows the data it takes, and [animated charts for video](/guides/animated-charts-for-video/) covers sizes for reels and posts. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse) helps other people find it.
+The [bar chart race page](/charts/bar-race) shows the data it takes, and [animated charts for video](/guides/animated-charts-for-video/) covers sizes for reels and posts. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse?utm_source=blog) helps other people find it.

@@ -13,12 +13,16 @@ const render: ChartRender = (ctx) => {
   // the label column is as wide as the longest name needs (12px text, about 6.4 units a letter), within 56..40% of the width;
   // names longer than that are shortened with "…" and keep their full text as a tooltip
   const need = d3.max(d, (r) => String(r.country).length * 6.4) ?? 0;
-  const L = compact ? 2 : Math.round(Math.max(56, Math.min(W * 0.4, need + 14)));
-  const room = compact ? Math.floor((W - 8) / 6.4) : Math.floor((L - 14) / 6.4);
   const fill = ctx.height ? (ctx.height * W) / ctx.width - top - 8 : d.length * 34;
-  const RH = compact ? Math.max(26, Math.min(92, fill / d.length)) : 24;
+  // names sit above their bars only on phones, or when each row has room for a name line and a bar (about 40 units);
+  // a tall render with many rows (19 countries at 1080x1350) keeps names in a column beside the bars, so nothing collides
+  const stacked = ctx.height == null ? narrow : fill / d.length >= 40;
+  const L = stacked ? 2 : Math.round(Math.max(56, Math.min(W * 0.4, need + 14)));
+  const room = stacked ? Math.floor((W - 8) / 6.4) : Math.floor((L - 14) / 6.4);
+  const RH = compact ? Math.max(stacked ? 26 : 18, Math.min(92, fill / d.length)) : 24;
   const H = top + d.length * RH + (compact ? 4 : 12), g = ctx.svg(W, H);
-  const bh = compact ? Math.min(RH * 0.64, RH - NH - 2) : RH - 10, by = compact ? RH - bh - 2 : 4, ty = compact ? by - 5 : RH / 2 + 3, vy = compact ? by + bh / 2 + 4 : RH / 2 + 3;
+  const bh = stacked ? Math.min(RH * 0.64, RH - NH - 2) : compact ? Math.min(28, RH * 0.62) : RH - 10;
+  const by = stacked ? RH - bh - 2 : compact ? (RH - bh) / 2 : 4, ty = stacked ? by - 5 : RH / 2 + 4, vy = stacked ? by + bh / 2 + 4 : RH / 2 + 4;
   const f = num(ctx, "share"), dom = domainFor(ctx, d.map((r) => r.share), "share", { whole: true });
   const x = d3.scaleLinear().domain(dom).range([L, W - (compact ? 40 : 52)]);
   const ticks = f.format === "percent" && dom[0] === 0 && dom[1] === 100 ? [0, 25, 50, 75, 100] : x.ticks(4);
@@ -34,7 +38,7 @@ const render: ChartRender = (ctx) => {
   const row = g.selectAll("g.r").data(d).join("g").attr("class", "r").attr("transform", (_r, i) => `translate(0,${top + i * RH})`);
   // a soft lane so the eye can follow each row across
   row.append("rect").attr("x", L).attr("width", x(dom[1]) - L).attr("y", compact ? by : 2).attr("height", compact ? bh : RH - 6).attr("rx", 5).style("fill", "var(--hl)").style("opacity", (_r, i) => (i % 2 ? 0 : 0.6));
-  row.append("text").attr("class", "lab").attr("x", compact ? L : L - 10).attr("y", ty).attr("text-anchor", compact ? "start" : "end").style("font-size", "12px")
+  row.append("text").attr("class", "lab").attr("x", stacked ? L : L - 10).attr("y", ty).attr("text-anchor", stacked ? "start" : "end").style("font-size", "12px")
     .style("font-weight", (r) => (isWorld(r) ? 700 : 400)).style("fill", (r) => (isWorld(r) ? "var(--fg)" : null)).text((r) => clip(String(r.country), room))
     .call((t) => t.filter((r) => String(r.country).length > room).append("title").text((r) => r.country));
   const bar = row.append("rect").attr("x", L).attr("y", by).attr("height", bh).attr("rx", 4).attr("width", (r) => x(r.share) - L)
@@ -42,7 +46,7 @@ const render: ChartRender = (ctx) => {
   const val = row.append("text").attr("class", "v").attr("x", (r) => x(r.share) + 6).attr("y", vy).style("font-size", compact ? "12px" : "11px").text((r) => f.short(r.share));
   // the world bar gets a short note so the comparison reads without hovering
   const wi = d.findIndex(isWorld);
-  if (wi >= 0) row.filter(isWorld).append("text").attr("class", "lab").attr("x", (r) => x(r.share) + 40).attr("y", vy).style("font-size", "11px").style("fill", ctx.ink(1)).text(`← ${refNote}`);
+  if (wi >= 0) row.filter(isWorld).append("text").attr("class", "lab").attr("x", (r) => x(r.share) + 48).attr("y", vy).style("font-size", "11px").style("fill", ctx.ink(1)).text(`← ${refNote}`);
   const info = (r: Row) => ({ label: r.country, value: f(r.share), note: wi < 0 ? undefined : isWorld(r) ? `the reference, ${refName}` : `${r.share >= d[wi].share ? "above" : "below"} ${refName}'s ${f.short(d[wi].share)}` });
   bind(ctx, row, info, (r) => d.indexOf(r));
   row.on("pointerenter.f", function () { row.style("opacity", 0.4); d3.select(this).style("opacity", 1); }).on("pointerleave.f", () => row.style("opacity", 1));

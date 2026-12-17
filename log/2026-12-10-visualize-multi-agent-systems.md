@@ -24,4 +24,4 @@ To try them on your own agents' log:
 npx chartreuse add message-network
 ```
 
-The [multi-agent systems guide](/guides/visualize-multi-agent-systems/) lists every chart that takes this kind of log, and [agent swarms](/guides/visualize-agent-swarms/) covers parallel subagents. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse) helps other people find it.
+The [multi-agent systems guide](/guides/visualize-multi-agent-systems/) lists every chart that takes this kind of log, and [agent swarms](/guides/visualize-agent-swarms/) covers parallel subagents. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse?utm_source=blog) helps other people find it.

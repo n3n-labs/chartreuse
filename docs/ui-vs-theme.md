@@ -29,7 +29,7 @@ The fonts are the ones `index.html` already loads. Inside `.cr-frame`, `.cr-viz`
 | `--fg`, `--fg-2`, `--muted` | all UI text | still followed; contrast checked per theme (below) |
 | `--brand`, `--brand-ink`, `--brand-2` | links, focus rings, buy buttons, active ticks, `.cr-pro`, logo dot | still followed (accent colour only) |
 | `--grain` | body grain overlay opacity | still followed (paper texture) |
-| `--c1…c6`, `-line`, `-highlight`, patterns, dashes | card ink dot and hover border, logo dots, Studio swatches | still followed (they show the chart's inks) |
+| `--c1…c6` (and the optional `--c7`), `-line`, `-highlight`, patterns, dashes | card ink dot and hover border, logo dots, Studio swatches | still followed (they show the chart's inks) |
 
 ## Proof
 
