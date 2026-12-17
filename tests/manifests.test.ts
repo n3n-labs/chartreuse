@@ -25,3 +25,9 @@ test("no tracked file is over 5 MiB (the Claude plugin directory rejects the who
   const big = execFileSync("git", ["ls-files"], { encoding: "utf8" }).split("\n").filter((f) => f && existsSync(f) && statSync(f).size > 5 * 1024 * 1024);
   assert.deepEqual(big, []);
 });
+
+test("the Claude-directory plugin carries the same skill as skill/chartreuse (npm run catalog copies it)", () => {
+  for (const f of ["SKILL.md", "tokens.md"])
+    assert.equal(readFileSync(`plugins/claude/skills/chartreuse/${f}`, "utf8"), readFileSync(`skill/chartreuse/${f}`, "utf8"), f);
+  assert.equal(json("plugins/claude/.claude-plugin/plugin.json").version, version);
+});
