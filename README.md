@@ -33,7 +33,7 @@ npx chartreuse add dumbbell            # --dir src to choose where
 - Claude Code plugin (skill and MCP server together): `/plugin marketplace add n3n-labs/chartreuse`, then `/plugin install chartreuse@chartreuse`.
 - Any agent that reads skills: `npx skills add n3n-labs/chartreuse`.
 
-**Try it in your browser:** [open the starter in StackBlitz](https://stackblitz.com/github/n3n-labs/chartreuse/tree/main/examples/starter) (a bar race in a plain Vite page, no install).
+**Try it in your browser:** [open the starter in StackBlitz](https://stackblitz.com/github/n3n-labs/chartreuse/tree/main/examples/starter) (a bar race in a plain Vite page, no install), or the no-build CDN version on CodePen ([bar race](https://codepen.io/chartreusedev/pen/vEmqNBX), [Sankey](https://codepen.io/chartreusedev/pen/WbjqQez), [agent message network](https://codepen.io/chartreusedev/pen/pvPXjzO)) and [Observable](https://observablehq.com/@chartreuse/chartreuse-animated-charts-with-sound-no-build).
 
 ## Use it from your agent
 

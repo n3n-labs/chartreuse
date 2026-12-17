@@ -4,3 +4,14 @@
 # shows up at once.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Chart metadata and example data are public: pages on other sites (CodePen, Observable, chat artifacts, the no-build guide)
+# fetch them from the browser, so they need CORS.
+/charts/*.json
+  Access-Control-Allow-Origin: *
+/r/*
+  Access-Control-Allow-Origin: *
+/catalog.json
+  Access-Control-Allow-Origin: *
+/tokens.json
+  Access-Control-Allow-Origin: *

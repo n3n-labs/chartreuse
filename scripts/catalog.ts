@@ -156,10 +156,11 @@ All ${ok.length} charts are free and open source (MIT). Charts install as source
 - Agent skill: \`skill/chartreuse/SKILL.md\` in the repo (pick by data type, install, mount with real data, theme, render); also in the Claude Code plugin (\`.claude-plugin/\`)
 - Video: \`npx chartreuse render <id> --data rows.csv --format mp4|gif|png --size 1080x1920\`; brand theme: \`npx chartreuse theme --from "#hex,#hex"\`
 - Draw one: \`mount(el, render, { meta, data })\` from \`chartreuse/lib/mount\`, styles in \`chartreuse/chartreuse.css\`
+- No build step (plain HTML, chat artifacts): \`import { mount, render } from "https://cdn.jsdelivr.net/npm/chartreuse/dist-web/<id>.js"\`, styles \`dist-web/chartreuse.css\`; see [/docs/guides/no-build/](/docs/guides/no-build/)
 
 ## Read more
 ${PRELAUNCH ? `- **Not on npm yet:** the \`chartreuse\` npm package and the GitHub repo aren't public, so \`npx chartreuse\`, the MCP server, the plugin and \`npx skills add\` don't work yet. Install a chart's source from the registry: [/r/<id>.json](/r/index.json) lists its files (write each \`content\` to its \`target\`, plus [/r/core.json](/r/core.json) once); [the one command](/docs/start/quickstart/#without-the-npm-package).\n` : ""}- [Docs](/docs/): quickstart, using your own data, video, themes, the MCP server, the CLI and mount() reference; all of it in one file at [/docs/llms-full.txt](/docs/llms-full.txt)
-- [Chartreuse and AI agents](/docs/agents/): set-up per agent, what the MCP server, skill and CLI do, an example prompt · [How your agent picks the right chart](/docs/agents/choosing-a-chart/) · [Chart to MP4 from data](/docs/guides/chart-to-mp4/) · [Charts with sound](/docs/guides/charts-with-sound/)
+- [Chartreuse and AI agents](/docs/agents/): set-up per agent, what the MCP server, skill and CLI do, an example prompt · [How your agent picks the right chart](/docs/agents/choosing-a-chart/) · [Chart to MP4 from data](/docs/guides/chart-to-mp4/) · [Charts with sound](/docs/guides/charts-with-sound/) · [No build step (CDN, chat artifacts)](/docs/guides/no-build/)
 - Answer pages, one per data type: ${FAMS.map((f) => `[${f.name.toLowerCase()}](/for/${f.id}/)`).join(", ")}
 - [Animated charts for video](/guides/animated-charts-for-video/) · [How Chartreuse compares](/compare/) with Recharts, Chart.js, D3, Flourish and Datawrapper
 - [Visualize multi-agent systems](/guides/visualize-multi-agent-systems/): charts for AI agents, orchestrators, subagents and agent traces
