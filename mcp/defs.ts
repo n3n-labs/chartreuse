@@ -8,7 +8,12 @@ import type { ChartMeta } from "../src/lib/types.ts";
 import { profile } from "./profile.ts";
 
 export type Result = string | object;
-export type ToolDef = { name: string; description: string; shape: z.ZodRawShape; run: (args: any) => Promise<Result> };
+export type ToolDef = { name: string; title: string; description: string; shape: z.ZodRawShape; run: (args: any) => Promise<Result> };
+// Human titles for each tool. Every tool is read-only: it reads the public catalogue and changes nothing.
+export const TITLES: Record<string, string> = { list_families: "List chart data types", suggest_charts: "Suggest charts for your data",
+  profile_data: "Profile a data sample", get_chart: "Get a chart's page", get_code: "Get a chart's source code",
+  data_spec: "Get the data shape a chart needs", get_example_data: "Get a chart's example data" };
+export const ANNOTATIONS = (name: string) => ({ title: TITLES[name] ?? name, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
 const text = (o: Result) => o; // each tool body below returns text(...); the host formats it
 
 export const INSTRUCTIONS = "Chartreuse is a chart library with motion and sound. To pick a chart: call suggest_charts with what the reader should take away (and a data sample if you have one), read the top results' use/avoid lists with get_chart, then install it (`npx chartreuse add <id>`) or fetch its source with get_code. Never invent data for a real chart; example data is for showing the form only.";
@@ -21,7 +26,7 @@ export function makeTools({ SITE, catalog, manifest, chartMarkdown, exampleData,
 const TOOLS: ToolDef[] = [];
 const allManifests = async (): Promise<ChartMeta[]> => (await catalog()).charts as ChartMeta[]; // catalog rows carry every field search reads
 
-const server = { tool: (name: string, description: string, shape: z.ZodRawShape, run: (a: any) => Promise<Result>) => { TOOLS.push({ name, description, shape, run }); } };
+const server = { tool: (name: string, description: string, shape: z.ZodRawShape, run: (a: any) => Promise<Result>) => { TOOLS.push({ name, title: TITLES[name] ?? name, description, shape, run }); } };
 
 server.tool("list_families", "The data types Chartreuse groups its charts by, with how many charts each has.", {}, async () => {
   const c = await catalog(); return text(Object.entries(c.families).map(([id, name]) => ({ id, name, charts: c.charts.filter((x: any) => x.family === id).length })));

@@ -5,7 +5,7 @@
 // Env: CHARTREUSE_URL (the site; default https://chartreuse.dev). Every chart is free and MIT.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { TOOLS, INSTRUCTIONS } from "./tools.ts";
+import { TOOLS, INSTRUCTIONS, ANNOTATIONS } from "./tools.ts";
 import pkg from "../package.json" with { type: "json" };
 const PKG_VERSION: string = pkg.version;
 import { instrumentMcp } from "../cli/telemetry.mjs"; // anonymous tool-call counts; off with CHARTREUSE_TELEMETRY=0
@@ -14,6 +14,6 @@ const text = (o: unknown) => ({ content: [{ type: "text" as const, text: typeof 
 
 const server = new McpServer({ name: "chartreuse", version: PKG_VERSION }, { instructions: INSTRUCTIONS });
 instrumentMcp(server); // every tool below reports mcp.tool_called (tool, chart id, success, duration; never the need text or data)
-for (const t of TOOLS) server.tool(t.name, t.description, t.shape, async (args: any) => text(await t.run(args)));
+for (const t of TOOLS) server.registerTool(t.name, { title: t.title, description: t.description, inputSchema: t.shape, annotations: ANNOTATIONS(t.name) }, async (args: any) => text(await t.run(args)));
 
 await server.connect(new StdioServerTransport());

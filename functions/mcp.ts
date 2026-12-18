@@ -6,7 +6,7 @@
 // the need text, data sample or any client detail. docs/metrics.md has the event.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
-import { makeTools, INSTRUCTIONS, type Source } from "../mcp/defs.ts";
+import { makeTools, INSTRUCTIONS, ANNOTATIONS, type Source } from "../mcp/defs.ts";
 import pkg from "../package.json";
 
 const KEY = "phc_mcQe3U5x7VUBbQ3sSugSgTYpPH6HNYNv7r6FLhePfZc5"; // PostHog project 783802 (US), public write-only key
@@ -53,7 +53,7 @@ export async function onRequest(ctx: Ctx): Promise<Response> {
     return new Response(`Chartreuse MCP server (Streamable HTTP). Add ${new URL(request.url).origin}/mcp to your MCP client as a remote server; no key needed.\nDocs: https://chartreuse.dev/docs/agents/\n`, { headers: { "content-type": "text/plain; charset=utf-8", ...CORS } });
 
   const server = new McpServer({ name: "chartreuse", version: pkg.version }, { instructions: INSTRUCTIONS });
-  for (const t of makeTools(siteSource(ctx))) server.tool(t.name, t.description, t.shape, async (args: any) => {
+  for (const t of makeTools(siteSource(ctx))) server.registerTool(t.name, { title: t.title, description: t.description, inputSchema: t.shape, annotations: ANNOTATIONS(t.name) }, async (args: any) => {
     const t0 = Date.now();
     try { const out = await t.run(args); track(ctx, { tool: t.name, chart_id: typeof args?.id === "string" ? args.id : undefined, success: true, duration_ms: Date.now() - t0 }); return text(out); }
     catch (e) { track(ctx, { tool: t.name, success: false, error_class: (e as Error).name, duration_ms: Date.now() - t0 }); throw e; }
