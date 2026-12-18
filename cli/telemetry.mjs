@@ -174,19 +174,17 @@ export function reportToolCall({ name, args, text = "", error, t0, via = "mcp", 
 }
 
 // ---------- the MCP hook: wrap every tool handler registered after this call
-/** Patch server.tool so each call is timed and reported as mcp.tool_called. */
+/** Patch server.tool and server.registerTool so each call is timed and reported as mcp.tool_called. */
 export function instrumentMcp(server) {
-  const tool = server.tool.bind(server);
-  server.tool = (...a) => {
-    const name = a[0], i = a.length - 1, handler = a[i];
-    a[i] = async (args, extra) => {
-      const t0 = Date.now(); let res, error;
-      try { res = await handler(args, extra); } catch (e) { error = e; }
-      reportToolCall({ name, args, text: res?.content?.map((c) => c.text || "").join("") || "", error, t0, client: server.server?.getClientVersion?.() || {} });
-      if (error) throw error;
-      return res;
-    };
-    return tool(...a);
+  const wrap = (name, handler) => async (args, extra) => {
+    const t0 = Date.now(); let res, error;
+    try { res = await handler(args, extra); } catch (e) { error = e; }
+    reportToolCall({ name, args, text: res?.content?.map((c) => c.text || "").join("") || "", error, t0, client: server.server?.getClientVersion?.() || {} });
+    if (error) throw error;
+    return res;
   };
+  const tool = server.tool.bind(server);
+  server.tool = (...a) => { const i = a.length - 1; a[i] = wrap(a[0], a[i]); return tool(...a); };
+  if (server.registerTool) { const reg = server.registerTool.bind(server); server.registerTool = (name, config, handler) => reg(name, config, wrap(name, handler)); }
   return server;
 }

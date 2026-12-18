@@ -96,7 +96,7 @@ Chart interactions are read from the DOM in `track.ts` (by class names: `article
 | `chart.install_blocked` | `chartreuse add` of a chart it couldn't install | **`chart_id`**, **`tier`**, **`reason`** (`no_github_login`, `no_pro_access`, `error`) |
 | `render.completed` / `render.failed` | `chartreuse render` | **`chart_id`**, **`duration_ms`**, `format`, `size`, `theme`, `tone`, `paper`, `pattern`, `mode`, `error_class` |
 | `theme.built` | `chartreuse theme --preset` / `--from` | **`theme_kind`** (`preset`, `brand`), **`success`**, `theme`, `tone`, `paper`, `pattern`, `error_class` (`checks_or_pro` when checks failed or Pro was missing) |
-| `mcp.tool_called` | every MCP tool call | **`tool`**, **`success`**, **`duration_ms`**, `chart_id`, `result_count` and `top_chart_id` (suggest_charts), **`pro_without_access`** (get_code on a Pro chart with no Pro login: **the Pro demand signal**), `error_class`, `mcp_client`, `mcp_client_version` |
+| `mcp.tool_called` | every MCP tool call | **`tool`**, **`success`**, **`duration_ms`**, `chart_id`, `result_count` and `top_chart_id` (suggest_charts), **`pro_without_access`** (get_code on a Pro chart with no Pro login: **the Pro demand signal**), `error_class`, `mcp_client`, `mcp_client_version`, `via` (`remote` for https://chartreuse.dev/mcp, which sends tool, chart_id, success, duration_ms and error_class only) |
 
 Error classes:
 
