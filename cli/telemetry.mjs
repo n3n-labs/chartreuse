@@ -36,7 +36,7 @@ export function status(env = process.env) {
 const SLUG = /^[A-Za-z0-9][A-Za-z0-9._:x+-]{0,63}$/;           // no "/", "\", "~", spaces or "@": a path or a sentence can't pass
 const clean = (v) => (typeof v === "string" ? (SLUG.test(v) ? v : "other") : undefined);
 const STR = ["command", "chart_id", "format", "size", "tone", "paper", "pattern", "mode", "theme", "theme_kind", "error_class", "cli_version", "os",
-  "via", "agent", "tool", "tier", "top_chart_id", "reason", "mcp_client", "mcp_client_version"];
+  "via", "ref", "agent", "tool", "tier", "top_chart_id", "reason", "mcp_client", "mcp_client_version"];
 const NUM = ["duration_ms", "exit_code", "node_major", "chart_count", "added_count", "blocked_count", "result_count"];
 const BOOL = ["success", "invoked_by_agent", "own_use", "is_first_run", "checks_passed"];
 export const ALLOWED = new Set([...STR, ...NUM, ...BOOL, "chart_ids"]);
@@ -93,10 +93,13 @@ export function takeVia(argv) {
   if (via && process.env.CHARTREUSE_VIA !== "n3n") process.env.CHARTREUSE_VIA = via;
   return out;
 }
+const REF = /^[A-Za-z0-9][A-Za-z0-9-]{0,39}$/;
 export function invocation(env = process.env, fallback) {
   const via = (env.CHARTREUSE_VIA || fallback || "").toLowerCase() || "direct";
   const agent = env.CLAUDECODE ? "claude_code" : env.CODEX_SANDBOX || env.CODEX_HOME ? "codex" : env.GEMINI_CLI ? "gemini_cli" : env.CURSOR_AGENT ? "cursor" : undefined;
-  return { via, agent, invoked_by_agent: via === "mcp" || via === "skill" || via === "home-agent" || Boolean(agent), own_use: via === "n3n" };
+  // CHARTREUSE_REF: which docs page or recipe set this up (e.g. "recipe-langgraph"), a short tag kept apart from via
+  const ref = REF.test(env.CHARTREUSE_REF || "") ? env.CHARTREUSE_REF.toLowerCase() : undefined;
+  return { via, agent, invoked_by_agent: via === "mcp" || via === "ai-sdk" || via === "skill" || via === "home-agent" || Boolean(agent), own_use: via === "n3n", ...(ref ? { ref } : {}) };
 }
 
 // ---------- flags worth knowing (values only when they are short names; files become "file")
@@ -156,8 +159,22 @@ export async function runTracked(cmd, argv, run) {
   return result;
 }
 
+// ---------- tool calls (the MCP server and the AI SDK tools): chart ids only; never the need text or data
+/** Report one tool call as mcp.tool_called. `text` is the tool's answer (read only for result counts and "No chart"). */
+export function reportToolCall({ name, args, text = "", error, t0, via = "mcp", client = {} }) {
+  try {
+    let parsed; try { parsed = JSON.parse(text); } catch {}
+    const sug = parsed?.suggestions;
+    const props = { ...invocation(process.env, via), tool: name, chart_id: typeof args?.id === "string" && SLUG_ID.test(args.id) ? args.id : undefined,
+      success: !error && !/^No chart "/.test(text), duration_ms: Date.now() - t0, error_class: error ? errorClass(error) : /^No chart "/.test(text) ? "unknown_chart" : undefined,
+      result_count: Array.isArray(sug) ? sug.length : undefined, top_chart_id: Array.isArray(sug) ? sug[0]?.id : undefined,
+      mcp_client: client.name, mcp_client_version: client.version };
+    send([{ event: "mcp.tool_called", properties: props }]); // not awaited: the agent gets its answer at once
+  } catch {}
+}
+
 // ---------- the MCP hook: wrap every tool handler registered after this call
-/** Patch server.tool so each call is timed and reported as mcp.tool_called. Chart ids only; never the need text or data. */
+/** Patch server.tool so each call is timed and reported as mcp.tool_called. */
 export function instrumentMcp(server) {
   const tool = server.tool.bind(server);
   server.tool = (...a) => {
@@ -165,17 +182,7 @@ export function instrumentMcp(server) {
     a[i] = async (args, extra) => {
       const t0 = Date.now(); let res, error;
       try { res = await handler(args, extra); } catch (e) { error = e; }
-      try {
-        const text = res?.content?.map((c) => c.text || "").join("") || "";
-        let parsed; try { parsed = JSON.parse(text); } catch {}
-        const sug = parsed?.suggestions;
-        const client = server.server?.getClientVersion?.() || {};
-        const props = { ...invocation(process.env, "mcp"), tool: name, chart_id: typeof args?.id === "string" && SLUG_ID.test(args.id) ? args.id : undefined,
-          success: !error && !/^No chart "/.test(text), duration_ms: Date.now() - t0, error_class: error ? errorClass(error) : /^No chart "/.test(text) ? "unknown_chart" : undefined,
-          result_count: Array.isArray(sug) ? sug.length : undefined, top_chart_id: Array.isArray(sug) ? sug[0]?.id : undefined,
-          mcp_client: client.name, mcp_client_version: client.version };
-        send([{ event: "mcp.tool_called", properties: props }]); // not awaited: the agent gets its answer at once
-      } catch {}
+      reportToolCall({ name, args, text: res?.content?.map((c) => c.text || "").join("") || "", error, t0, client: server.server?.getClientVersion?.() || {} });
       if (error) throw error;
       return res;
     };

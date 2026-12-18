@@ -115,7 +115,9 @@ export function makeNote(ctx: Ctx): Annotate {
   }
   const drawOn = (p: d3.Selection<SVGPathElement, unknown, null, undefined>, delay: number, t: number) => onEnter(() => {
     const n = p.node()!, L = n.getTotalLength(); if (!L) return;
-    p.attr("stroke-dasharray", `${L} ${L}`).attr("stroke-dashoffset", L).transition().delay(delay).duration(t).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0).on("end", () => p.attr("stroke-dasharray", null));
+    // hidden until its own draw starts: at full offset a round line cap still paints a dot where the stroke begins
+    p.style("opacity", 0).attr("stroke-dasharray", `${L} ${L}`).attr("stroke-dashoffset", L).transition().delay(delay).duration(t).ease(d3.easeCubicInOut)
+      .on("start", () => p.style("opacity", null)).attr("stroke-dashoffset", 0).on("end", () => p.attr("stroke-dasharray", null));
   });
 
   // a hand stroke along y from x0 to x1: soft wobbles and lifts at the end; bold is straight

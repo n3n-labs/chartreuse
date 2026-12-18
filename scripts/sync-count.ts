@@ -18,7 +18,7 @@ const mdUnder = (dir: string): string[] => !existsSync(join(ROOT, dir)) ? [] : r
 
 // Every file that states the count. Both forms are checked and rewritten in each; root Markdown uses the marker.
 export const countFiles = () => ["README.md", "AGENTS.md", "context/README.md", "context/architecture.md",
-  "package.json", "server.json", "context7.json", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "gemini-extension.json", ".cursor-plugin/plugin.json", "plugins/claude/.claude-plugin/plugin.json",
+  "package.json", "server.json", "context7.json", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "gemini-extension.json", ".cursor-plugin/plugin.json", "plugins/claude/.claude-plugin/plugin.json", "plugins/hermes/plugin.json",
   "skill/chartreuse/SKILL.md", ...mdUnder("site-docs/src/content/docs")].filter((f) => existsSync(join(ROOT, f)));
 
 // Every count a file states
@@ -40,11 +40,12 @@ export function syncCount(n = chartCount()): string[] {
 }
 
 // The Claude plugin directory takes a skills-only plugin in plugins/claude/ (no local MCP server, lockfile or scripts for an
-// unverified org), so it carries its own copy of the skill. Keep it identical to skill/chartreuse/.
-export const PLUGIN_COPY = { from: "skill/chartreuse", to: "plugins/claude/skills/chartreuse", files: ["SKILL.md", "tokens.md"] };
+// unverified org), and the Hermes plugin catalog takes a portable Agent Plugins package in plugins/hermes/. Each carries its
+// own copy of the skill. Keep both identical to skill/chartreuse/.
+export const PLUGIN_COPY = { from: "skill/chartreuse", to: ["plugins/claude/skills/chartreuse", "plugins/hermes/skills/chartreuse"], files: ["SKILL.md", "tokens.md"] };
 export function syncPluginCopy() {
-  mkdirSync(join(ROOT, PLUGIN_COPY.to), { recursive: true });
-  for (const f of PLUGIN_COPY.files) copyFileSync(join(ROOT, PLUGIN_COPY.from, f), join(ROOT, PLUGIN_COPY.to, f));
+  for (const to of PLUGIN_COPY.to) { mkdirSync(join(ROOT, to), { recursive: true });
+    for (const f of PLUGIN_COPY.files) copyFileSync(join(ROOT, PLUGIN_COPY.from, f), join(ROOT, to, f)); }
 }
 if (import.meta.url === `file://${process.argv[1]}`) {
   const changed = syncCount();

@@ -9,9 +9,10 @@ export function sanitize(props?: Record<string, unknown>): Record<string, unknow
 export function errorClass(e: unknown): string;
 export function machine(env?: Env, log?: (s: string) => void): { id: string; first: boolean };
 export function takeVia(argv: string[]): string[];
-export function invocation(env?: Env, fallback?: string): { via: string; agent?: string; invoked_by_agent: boolean; own_use: boolean };
+export function invocation(env?: Env, fallback?: string): { via: string; agent?: string; invoked_by_agent: boolean; own_use: boolean; ref?: string };
 export function cliFlags(argv: string[]): Record<string, string>;
 export function payload(events: Event[], o: { key: string; id: string; first: boolean }): { api_key: string; batch: { event: string; distinct_id: string; timestamp: string; properties: Record<string, unknown> }[] };
 export function send(events: Event[], env?: Env): Promise<{ sent: boolean; status?: number; reason?: string }>;
 export function runTracked<T>(cmd: string, argv: string[], run: () => Promise<T>): Promise<T>;
 export function instrumentMcp<S>(server: S): S;
+export function reportToolCall(o: { name: string; args?: any; text?: string; error?: unknown; t0: number; via?: string; client?: { name?: string; version?: string } }): void;

@@ -6,6 +6,22 @@ While the version is `0.x`, a minor release may change a chart's options or outp
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-18
+
+### Added
+
+- `chartreuse/ai-sdk`: the seven tools as Vercel AI SDK tools, no server to start: `generateText({ tools: chartreuseTools(), ... })`. `ai` is an optional peer dependency.
+- `CHARTREUSE_REF` tags anonymous usage counts with where you set Chartreuse up (the docs recipes set it), kept apart from `via`.
+- Every ready-made theme's fonts ship with the CLI (Archivo, Playfair Display, IBM Plex, Source Serif 4, DM Mono, Space Mono), so `render --offline` looks the same with any theme.
+
+### Fixed
+
+- Callout arrows draw once, after the marks hold still; no stray dot before the draw; a note keeps off big bars.
+- `--unit %` with `--format decimal` prints "79.2%".
+- A render with a callout caption under the drawing fits its frame instead of falling back to a full-width drawing that runs off the bottom (waffle at 1080x1350).
+- waffle: on tall renders the key goes to two columns of one line, so nothing overlaps.
+- `render --help` links to live docs pages instead of files that aren't in the package.
+
 ## [0.1.3] - 2026-12-17
 
 ### Added

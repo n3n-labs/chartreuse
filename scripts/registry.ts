@@ -3,6 +3,8 @@
 //   public/r/index.json     every item: name, data type, title, url
 //   public/r/core.json      the runtime every chart needs (lib/*, mount, chartreuse.css), MIT
 //   public/r/<id>.json      every chart, MIT (all open source since 2026-12-07)
+//   public/r/registry.json  the whole registry in shadcn's registry.json format (items without file contents), for the shadcn
+//                           directory, so `npx shadcn add @chartreuse/<id>` works once the namespace is listed (NEHA-115)
 // The base address in registryDependencies is the public site (cli/site.mjs); CHARTREUSE_SITE overrides it, e.g. for a local test.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -53,6 +55,9 @@ const stamped = (meta: { hints?: unknown; title?: string; howToRead?: string }, 
 mkdirSync(PUB, { recursive: true });
 writeFileSync(join(PUB, "core.json"), JSON.stringify(core, null, 2));
 const index: unknown[] = []; let n = 0;
+const listing: Record<string, unknown>[] = []; // registry.json items: each item as served, minus file contents
+const bare = (it: { files: { content?: string }[] }) => ({ ...it, $schema: undefined, files: it.files.map(({ content: _c, ...f }) => f) });
+listing.push(bare(core));
 for (const fam of readdirSync(join(SRC, "charts")).sort()) for (const id of readdirSync(join(SRC, "charts", fam)).sort()) {
   const dir = join(SRC, "charts", fam, id); if (!existsSync(join(dir, "index.ts"))) continue;
   const meta = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
@@ -66,9 +71,10 @@ for (const fam of readdirSync(join(SRC, "charts")).sort()) for (const id of read
     files: [file(`chartreuse/charts/${id}/index.ts`, code), file(`chartreuse/charts/${id}/meta.json`, stamped(meta, JSON.parse(readFileSync(join(dir, "data.json"), "utf8")))),
       file(`chartreuse/charts/${id}/data.json`, readFileSync(join(dir, "data.json"), "utf8"))],
     meta: { tier: meta.tier, family: meta.family, license: "MIT", data: meta.source } };
-  writeFileSync(join(PUB, `${id}.json`), JSON.stringify(item, null, 2)); n++;
+  writeFileSync(join(PUB, `${id}.json`), JSON.stringify(item, null, 2)); n++; listing.push(bare(item));
   index.push({ name: id, title: meta.name, tier: meta.tier, family: meta.family, description: meta.summary, url: `${SITE}/r/${id}.json` });
 }
 writeFileSync(join(PUB, "index.json"), JSON.stringify({ name: "chartreuse", homepage: SITE, core: `${SITE}/r/core.json`,
   license: "MIT", items: index }, null, 2));
+writeFileSync(join(PUB, "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "chartreuse", homepage: SITE, items: listing }, null, 2));
 console.log(`registry: ${n} charts in public/r, core ${(JSON.stringify(core).length / 1024).toFixed(0)} KB · base ${SITE}`);

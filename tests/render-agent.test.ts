@@ -2,7 +2,7 @@
 // a browser already on the machine (CHROME) is used, and the site's fonts ship with the CLI.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 // @ts-ignore: plain JS module
@@ -40,6 +40,23 @@ test("the site's fonts ship with the CLI: no Fontsource package and no network n
   const r = localFonts(["Inter", "Geist Mono", "Hanken Grotesk", "Geist", "Shantell Sans", "Comic Neue"], [empty]);
   assert.deepEqual(r.missing, ["Comic Neue"]);
   assert.match(r.css, /font-family: "Inter"[^}]*data:font\/woff2;base64,/);
+});
+
+test("every ready-made theme's fonts ship with the CLI, so any theme renders offline", () => {
+  const empty = mkdtempSync(join(tmpdir(), "cr-fonts-"));
+  const themes = readdirSync("src/themes").filter((f) => f.endsWith(".css")).map((f) => readFileSync(join("src/themes", f), "utf8"));
+  const fams = [...new Set(themes.flatMap((c) => [...c.matchAll(/--f-(?:display|body|mono|hand)\s*:\s*"([^"]+)"/g)].map((m) => m[1])))];
+  assert.ok(fams.includes("Playfair Display") && fams.includes("Space Mono"));
+  assert.deepEqual(localFonts(fams, [empty]).missing, []);
+  const plexMono = localFonts(["IBM Plex Mono"], [empty]).css;
+  assert.equal((plexMono.match(/@font-face/g) || []).length, 3); // 400, 500, 600
+});
+
+// help and error text point to pages that exist for npm users, not to repo-only docs/*.md
+test("render help links to live docs, not repo-only files", () => {
+  const code = readFileSync("cli/render.mjs", "utf8").split("\n").filter((l) => !/^\s*\/\//.test(l)).map((l) => l.replace(/\/\/ .*$/, "")).join("\n");
+  assert.doesNotMatch(code, /[^/.]docs\/(look-format|addons)\.md/);
+  assert.match(code, /https:\/\/chartreuse\.dev\/docs\/reference\/look-format\//);
 });
 
 test("your data drops the example's field descriptions unless you --label them", () => {

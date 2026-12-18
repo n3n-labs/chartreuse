@@ -8,7 +8,7 @@ const json = (f: string) => JSON.parse(readFileSync(f, "utf8"));
 const version = json("package.json").version;
 
 test("every agent manifest states the package version (bump them together)", () => {
-  for (const f of ["server.json", ".claude-plugin/plugin.json", "gemini-extension.json", ".antigravity-plugin/plugin.json", ".cursor-plugin/plugin.json"])
+  for (const f of ["server.json", ".claude-plugin/plugin.json", "gemini-extension.json", ".antigravity-plugin/plugin.json", ".cursor-plugin/plugin.json", "plugins/hermes/plugin.json"])
     assert.equal(json(f).version, version, `${f} says ${json(f).version}, package.json ${version}`);
 });
 
@@ -30,8 +30,11 @@ test("no tracked file is over 5 MiB (the Claude plugin directory rejects the who
   assert.deepEqual(big, []);
 });
 
-test("the Claude-directory plugin carries the same skill as skill/chartreuse (npm run catalog copies it)", () => {
-  for (const f of ["SKILL.md", "tokens.md"])
-    assert.equal(readFileSync(`plugins/claude/skills/chartreuse/${f}`, "utf8"), readFileSync(`skill/chartreuse/${f}`, "utf8"), f);
-  assert.equal(json("plugins/claude/.claude-plugin/plugin.json").version, version);
+test("the Claude-directory and Hermes plugins carry the same skill as skill/chartreuse (npm run catalog copies it)", () => {
+  for (const dir of ["plugins/claude", "plugins/hermes"]) for (const f of ["SKILL.md", "tokens.md"])
+    assert.equal(readFileSync(`${dir}/skills/chartreuse/${f}`, "utf8"), readFileSync(`skill/chartreuse/${f}`, "utf8"), `${dir} ${f}`);
+  // HOLD (Dec 18): the Claude plugin directory appeal CASE-10B1C4DB is open, and a new version here auto-publishes and
+  // closes it. Keep this plugin at 0.1.3 until Anthropic answers; then drop HELD and bump it to the package version.
+  const HELD = "0.1.3";
+  assert.equal(json("plugins/claude/.claude-plugin/plugin.json").version, HELD ?? version);
 });

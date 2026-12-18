@@ -84,7 +84,7 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
   --faster 1|1.5|2|3         on top of the speed (the Studio's Faster control); default 1 or the look's
   --sound-theme quiet|bold   the sound set (default: follows the tone: bold = glass and click, quiet = the same an octave lower)
   --size WxH                 output pixels, both even, 200-4096: 1080x1920 (default, 9:16), 1080x1350, 1080x1080, 1920x1080, 1500x600
-  --look look.json           a Studio look (docs/look-format.md): type sizes and weights, fonts, frame, speed, and the theme,
+  --look look.json           a Studio look (https://chartreuse.dev/docs/reference/look-format/): type sizes and weights, fonts, frame, speed, and the theme,
                              tone, paper, pattern, mode, size and sound; flags you give override it. Make one: chartreuse studio <id>
   --physics key=value        physics charts (repeatable): gravity=0.2-3 (×), restitution=0-1 (bounciness), friction=0-1,
                              drag=0-1, size=0.5-2 (×), count=0.25-2 (×), seed=N (same seed, same video); over the look's.
@@ -92,7 +92,7 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
   --callout at=text          one callout (repeatable, at most 2): an arrow draws itself to the point named by \`at\` (a mark's label, a
                              data value like 2024 or India, or a row index), then the note fades in. {label} and {value} quote
                              the mark: --callout "2024={label}: {value}, the warmest". Write it from your data. none: no callout
-  --callout-style label|arrow|ring   pins the style of every --callout given (left out: chosen from the mark, docs/addons.md)
+  --callout-style label|arrow|ring   pins the style of every --callout given (left out: chosen from the mark, https://chartreuse.dev/docs/guides/callouts/)
   --callout-report file      writes what each drawn callout placed, as JSON in page (CSS) px: its style, the note's box, the mark's
                              box, the arrow's tip, the rings, and the geometry checks (the note's overlap with any other text,
                              with its mark, the tip's distance to the mark, the label's distance from it); qa/callout-jev.py reads it
@@ -110,10 +110,9 @@ export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF
   --no-mark                  leave off the small "Made with Chartreuse" mark
   --no-play                  don't step through the chart's Play steps in the video
   --fps N                    default 30 (GIF 15)
-  --offline                  no network at all. The site's fonts (Inter, Hanken Grotesk, Geist, Geist Mono, Shantell Sans)
-                             ship with Chartreuse, so they never need the network; a theme's other fonts come from a
-                             Fontsource package in your project (npm i -D @fontsource-variable/<font>), else Google Fonts
-                             (never with --offline: system fonts then)
+  --offline                  no network at all. Every ready-made theme's fonts ship with Chartreuse (Latin), so renders
+                             look the same offline; a font you name yourself comes from a Fontsource package in your
+                             project (npm i -D @fontsource-variable/<font>), else Google Fonts (never with --offline)
 Browser: any Chrome, Edge or Chromium already installed is used. CHROME=/path/to/chrome (or the .app folder on a Mac) picks one.
   --dir path                 the project folder that holds chartreuse/ (default: here, then ./src: where add --dir src puts it)
   --out file                 default <id>.mp4, <id>.gif or <id>.png
@@ -138,7 +137,7 @@ async function loadLook(file, lib) {
   let json; try { json = JSON.parse(readFileSync(p, "utf8")); } catch (e) { die(`${file} is not valid JSON: ${e.message}`); }
   const { validateLook } = await lookLib(lib);
   const { look, errors } = validateLook(json);
-  if (errors.length) die(`${file} has ${errors.length === 1 ? "a problem" : `${errors.length} problems`}:\n  ${errors.join("\n  ")}\nThe format is in docs/look-format.md; the Studio makes valid ones (chartreuse studio <id>).`);
+  if (errors.length) die(`${file} has ${errors.length === 1 ? "a problem" : `${errors.length} problems`}:\n  ${errors.join("\n  ")}\nThe format is at https://chartreuse.dev/docs/reference/look-format/; the Studio makes valid ones (chartreuse studio <id>).`);
   return look;
 }
 
@@ -350,7 +349,10 @@ function bundledFace(fam) {
 export function localFonts(families, roots) {
   const faces = [], missing = [];
   for (const fam of families) {
-    const slug = fam.toLowerCase().replace(/\s+/g, "-"), dir = fontDir(slug, roots);
+    const slug = fam.toLowerCase().replace(/\s+/g, "-");
+    // a Fontsource package in the project wins; then the theme fonts that ship in cli/fonts under Fontsource names
+    // (Archivo, Playfair Display, IBM Plex, Source Serif 4, DM Mono, Space Mono); then the site's own five (BUNDLED)
+    const shipped = join(HERE, "fonts"), dir = fontDir(slug, roots) || (existsSync(shipped) && readdirSync(shipped).some((n) => n.startsWith(`${slug}-latin-`)) ? shipped : null);
     if (!dir) { const b = bundledFace(fam); if (b) faces.push(b); else missing.push(fam); continue; }
     const files = readdirSync(dir).filter((n) => n.startsWith(`${slug}-latin-`) && n.endsWith(".woff2")), n0 = faces.length;
     const face = (file, style, weight) => `@font-face { font-family: "${fam}"; font-style: ${style}; font-weight: ${weight}; font-display: block; src: url(data:font/woff2;base64,${readFileSync(join(dir, file)).toString("base64")}) format("woff2"); }`;
@@ -445,7 +447,9 @@ window.__crStart = () => {
   const avail = space(el), viz = el.querySelector(".cr-viz");
   // charts scale with their width (viewBox svg, aspect-ratio canvas): narrow the chart until it fits the height left
   const full = viz.clientWidth; let k = 1;
-  for (let i = 0; i < 4 && viz.scrollHeight > avail + 1; i++) { k *= avail / viz.scrollHeight; viz.style.width = Math.floor(full * k) + "px"; }
+  // a part that doesn't scale (a callout's caption under the drawing) makes each step fall a little short: aim 2 px under and
+  // take up to 8 steps, so it lands instead of falling through to the zoom below (NEHA-168: waffle at 1080x1350)
+  for (let i = 0; i < 8 && viz.scrollHeight > avail + 1; i++) { k *= (avail - 2) / viz.scrollHeight; viz.style.width = Math.floor(full * k) + "px"; }
   // the source line sits over the frame's bottom padding; one that wraps to more lines rises into the drawing's space: keep
   // the drawing (and a callout's caption under it) above it
   const cite = el.querySelector(".cr-cite"), over = () => cite && !cite.hidden && !window.__crSide ? viz.getBoundingClientRect().bottom - (cite.getBoundingClientRect().top - 6) : 0;
