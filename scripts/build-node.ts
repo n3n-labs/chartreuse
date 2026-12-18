@@ -2,6 +2,7 @@
 // ships, because Node won't strip TypeScript inside node_modules. The package then needs no runtime dependencies.
 //   dist-node/mcp.mjs   run by `npx chartreuse mcp`
 import { build } from "esbuild";
+import { copyFileSync } from "node:fs";
 
 await build({
   entryPoints: [new URL("../mcp/server.ts", import.meta.url).pathname],
@@ -9,4 +10,13 @@ await build({
   bundle: true, platform: "node", format: "esm", target: "node18", legalComments: "none", logLevel: "warning",
   banner: { js: "// Chartreuse MCP server, bundled (MIT). Source: mcp/server.ts\nimport { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);" },
 });
-console.log("build:node: dist-node/mcp.mjs");
+// dist-node/ai-sdk.mjs   `import { chartreuseTools } from "chartreuse/ai-sdk"`: the same tools for the Vercel AI SDK; `ai` stays the
+// user's own (a peer dependency), everything else is bundled
+await build({
+  entryPoints: [new URL("../mcp/ai-sdk.ts", import.meta.url).pathname],
+  outfile: new URL("../dist-node/ai-sdk.mjs", import.meta.url).pathname,
+  bundle: true, platform: "node", format: "esm", target: "node18", legalComments: "none", logLevel: "warning", external: ["ai"],
+  banner: { js: "// Chartreuse tools for the Vercel AI SDK, bundled (MIT). Source: mcp/ai-sdk.ts\nimport { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);" },
+});
+copyFileSync(new URL("../mcp/ai-sdk.d.ts", import.meta.url), new URL("../dist-node/ai-sdk.d.ts", import.meta.url));
+console.log("build:node: dist-node/mcp.mjs, dist-node/ai-sdk.mjs");

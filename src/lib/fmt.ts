@@ -48,7 +48,7 @@ export function fieldFmt(meta: MetaLike, name: string, fallback: { unit?: string
   if (!format && unit === "%") format = "percent";
   if (!format && CUR[unit]) format = "currency";
   const sym = format === "currency" ? CUR[unit] ?? "" : "";
-  const glued = /^[°‰′″]/.test(unit) && format !== "percent"; // symbol units print with the number: 1.2°C
+  const glued = (/^[°‰′″]/.test(unit) || unit === "%") && format !== "percent"; // symbol units print with the number: 1.2°C, and 79.2% when % comes with --format decimal
   const word = format === "percent" || unit === "%" || sym || glued ? "" : unit;
   const base = format === "decimal" ? decimal : format === "compact" || format === "currency" ? compact : format === "count" ? count : plain;
   const short = (v: number) => { if (v == null || !Number.isFinite(v)) return "–";

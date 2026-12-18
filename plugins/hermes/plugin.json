@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chartreuse",
+  "version": "0.1.4",
+  "description": "Charts with motion and sound for your agent: picks the right one of 218 chart types for your data, installs its MIT source and renders it to MP4, GIF or PNG.",
+  "author": { "name": "n3n labs", "url": "https://github.com/n3n-labs" },
+  "homepage": "https://chartreuse.dev/docs/agents/?utm_source=mkt-hermes",
+  "repository": "https://github.com/n3n-labs/chartreuse",
+  "license": "MIT",
+  "keywords": ["charts", "data-visualization", "animated-charts", "d3", "video", "mcp", "sonification"]
+}

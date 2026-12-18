@@ -69,6 +69,14 @@ test("--via is taken out of argv; agents are detected", () => {
   assert.equal(invocation({ CLAUDECODE: "1" }).agent, "claude_code");
 });
 
+test("CHARTREUSE_REF tags where the set-up came from, slug only", () => {
+  assert.equal(invocation({ CHARTREUSE_REF: "recipe-langgraph" }, "mcp").ref, "recipe-langgraph");
+  assert.equal(invocation({ CHARTREUSE_REF: "recipe-langgraph" }, "mcp").invoked_by_agent, true);
+  assert.equal(invocation({ CHARTREUSE_REF: "/Users/me/secret" }).ref, undefined);
+  assert.equal(invocation({}).ref, undefined);
+  assert.equal(sanitize({ ref: "recipe-claude-code" }).ref, "recipe-claude-code");
+});
+
 test("machine id: made once, notice once", () => {
   const e = env(); const logs: string[] = [];
   const a = machine(e, (s) => logs.push(s)), b = machine(e, (s) => logs.push(s));

@@ -15,8 +15,12 @@ const render: ChartRender = (ctx) => {
   const narrow = ctx.width < 520; // phones (docs/mobile.md): a 340-wide drawing
   const d = (ctx.data as Row[]).slice().sort((a, b) => b.people - a.people), total = d3.sum(d, (r) => r.people);
   const counts = squares(d.map((r) => r.people)), f = numFmt(ctx, "people"), per = f.word ? ` ${f.word}` : "";
-  const cell = 27, gap = 4, gx = 16, gy = 18, keyTop = gy + 10 * (cell + gap) + 34, KH = narrow ? 44 : 51; // phones: the key under the squares
-  const W = narrow ? 340 : 600, H = narrow ? keyTop + d.length * KH + 16 : 340, g = ctx.svg(W, H);
+  const cell = 27, gap = 4, gx = 16, gy = 18, keyTop = gy + 10 * (cell + gap) + 34; // phones: the key under the squares
+  // tight (a portrait render whose height can't hold the phone layout at full width, NEHA-168): the drawing will be shrunk,
+  // and text keeps a minimum size, so the key goes to two columns of one line each (count and name, no value line)
+  const tight = narrow && ctx.height != null && ((keyTop + d.length * 44 + 16) * ctx.width) / 340 > ctx.height;
+  const KH = tight ? 34 : narrow ? 44 : 51, rows = tight ? Math.ceil(d.length / 2) : d.length;
+  const W = narrow ? 340 : 600, H = narrow ? keyTop + rows * KH + 16 : 340, g = ctx.svg(W, H);
   // fill column by column, so each continent reads as one block
   const cells: { k: number; c: number; col: number; row: number }[] = [];
   counts.forEach((n, c) => { for (let j = 0; j < n; j++) { const k = cells.length; cells.push({ k, c, col: Math.floor(k / 10), row: k % 10 }); } });
@@ -26,12 +30,13 @@ const render: ChartRender = (ctx) => {
   bind(ctx, sq, (s) => info(s.c), (s) => s.c);
 
   // the key: one row per continent with its count of squares
-  const kx = narrow ? gx : 360, row = g.append("g").selectAll("g").data(d).join("g").attr("transform", (_r, i) => `translate(${kx},${(narrow ? keyTop : gy + 16) + i * KH})`);
+  const kx = narrow ? gx : 360, row = g.append("g").selectAll("g").data(d).join("g")
+    .attr("transform", (_r, i) => tight ? `translate(${gx + Math.floor(i / rows) * 166},${keyTop + (i % rows) * KH})` : `translate(${kx},${(narrow ? keyTop : gy + 16) + i * KH})`);
   row.append("rect").attr("width", 14).attr("height", 14).attr("rx", 4).attr("y", -12).style("fill", (_r, i) => ctx.ink(i));
   const num = row.append("text").attr("class", "big").attr("x", 26).attr("y", 4).style("font-size", "26px").text((_r, i) => counts[i]);
   // the value line under the name is left off when it only repeats the count (shares already in %: "76" and "76%");
   // name and value sit 19 units apart, so a render's larger minimum text size (textfit) can't stack them
-  const repeats = (r: Row, i: number) => (f.unit === "%" || f.format === "percent") && Math.abs(r.people - counts[i]) < 0.5;
+  const repeats = (r: Row, i: number) => tight || ((f.unit === "%" || f.format === "percent") && Math.abs(r.people - counts[i]) < 0.5);
   const nameT = row.append("text").attr("class", "lab").attr("x", 72).attr("y", (r, i) => (repeats(r, i) ? 2 : -7)).style("font-weight", 600).text((r) => r.continent);
   const peopleT = row.append("text").attr("class", "lab").attr("x", 72).attr("y", 12).style("fill", "var(--muted)").text((r, i) => (repeats(r, i) ? "" : f(r.people)));
   // the words sit right of the count, measured on its final value (it counts up to it), never under a 3-digit "100"

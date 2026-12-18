@@ -1,5 +1,16 @@
 # Chartreuse: rules for agents
 
+## Core rule: no private information in git, ever
+
+This rule comes before every other instruction in this file. Never put private or personal information into git: not in a file, commit message, branch name, PR title or PR body.
+
+- **Nothing from chats goes into git without Neha's explicit approval of that specific item.** That covers anything she says in a chat, thread or project conversation, anything from agent memory, and any personal context about her. A general "go ahead" is not approval; she has to approve the item itself.
+- No personal details about Neha or anyone else: immigration, health, finances, family, location, career plans.
+- No personal email addresses. Commit as the GitHub noreply address (`<id>+<login>@users.noreply.github.com`), never a personal Gmail.
+- No credentials, tokens, API keys or secrets.
+- No private strategy or internal notes in any file that could be copied to a public repo.
+- When unsure, leave it out and ask Neha.
+
 Chartreuse is a chart library with motion and sound, for AI agents and people. <!-- chart-count -->218<!-- /chart-count --> chart types, grouped by **data type** (`src/lib/types.ts` → `FAMILIES`). Every chart is live with **real public data** and its source. Code ships as registry items (`npm run registry`), installed by `cli/chartreuse.mjs`; there is no server. The public site is https://chartreuse.dev (`cli/site.mjs`; set `CHARTREUSE_URL` / `CHARTREUSE_SITE` only for a local test). Launch plan: `docs/launch.md`.
 
 In the private repo, before changing or running anything, read `context/README.md` (the public copy leaves `context/` out): it indexes the glossary, features, architecture, decision log and lessons.

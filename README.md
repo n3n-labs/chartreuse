@@ -119,7 +119,7 @@ Every chart, the core, the CLI, the MCP server, video export and the brand-theme
 
 The CLI and the MCP server send anonymous usage counts so we can see which charts people use: the command or tool, chart ids, format, size, tone, paper and pattern, success or an error class, duration, the Chartreuse version, OS family, Node major version, whether an agent ran it, and a random id kept in `~/.config/chartreuse/id`. Never your data, file paths, usernames, tokens or host names. A notice prints on first run.
 
-Turn it off with `CHARTREUSE_TELEMETRY=0`; `DO_NOT_TRACK=1` and `CI=true` turn it off too. The site uses PostHog without cookies. Full list: [docs/metrics.md](docs/metrics.md) and `/privacy` on the site.
+Turn it off with `CHARTREUSE_TELEMETRY=0`; `DO_NOT_TRACK=1` and `CI=true` turn it off too. The site uses PostHog without cookies. Full list: [chartreuse.dev/docs/reference/telemetry](https://chartreuse.dev/docs/reference/telemetry/) and `/privacy` on the site.
 
 ## Develop
 

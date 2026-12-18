@@ -203,14 +203,17 @@ function callout(ctx: Ctx, a: Callout, delay: number): (() => void) | null {
   lines.forEach((s, i) => t.append("tspan").attr("x", 0).attr("dy", i ? lh : 0).text(s));
   const mb = (t.node() as SVGTextElement).getBBox(), tw = mb.width + 4, th = Math.max(mb.height, lines.length * lh);
   // what the note must not cover: text (never), and marks a little (not the bands and areas that span the chart)
-  const texts: Box[] = [], marks: Box[] = [];
+  const texts: Box[] = [], marks: Box[] = [], solid: Box[] = [];
+  const bound = (n: Element) => { const r = REG.get(ctx.el); for (let e: Element | null = n; e && e !== svg; e = e.parentElement) if (r?.marks.has(e)) return true; return false; };
   const toSvg = (n: Element): Box | null => { try { const b = (n as SVGGraphicsElement).getBBox(), m = (n as SVGGraphicsElement).getScreenCTM(), s = svg!.getScreenCTM(); if (!m || !s || (!b.width && !b.height)) return null;
     const c = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(m).matrixTransform(s.inverse())); // all four corners: rotated text (a bar's slanted name) too
     const xs = c.map((q) => q.x), ys = c.map((q) => q.y), x0 = Math.min(...xs), y0 = Math.min(...ys);
     return { x: x0, y: y0, w: Math.max(...xs) - x0, h: Math.max(...ys) - y0 }; } catch { return null; } };
   svg.querySelectorAll("text, rect, circle, ellipse, path, polygon").forEach((n) => {
     if (n.closest(".cr-addon")) return; const q = toSvg(n); if (!q) return;
-    if (n.tagName.toLowerCase() === "text") { if (q.w * q.h < W * H * 0.2) texts.push(q); } else if (q.w * q.h < W * H * 0.06) marks.push(q); });
+    if (n.tagName.toLowerCase() === "text") { if (q.w * q.h < W * H * 0.2) texts.push(q); } else if (q.w * q.h < W * H * 0.06) marks.push(q);
+    else if (bound(n)) solid.push(q); }); // a big data mark (one of two bars) is still a mark: the note shouldn't sit on it
+  const onMarks = marks.concat(solid);
   // the style: as asked, else a label beside the mark, or a ring and a note in the quietest corner where the spot is crowded
   // (many marks near the point); `end` (a bar's or a line's end) keeps the label on the side the mark points to
   const near0 = marks.filter((o) => Math.hypot(o.x + o.w / 2 - p![0], o.y + o.h / 2 - p![1]) < 90 * Math.max(0.8, k)).length;
@@ -246,19 +249,21 @@ function callout(ctx: Ctx, a: Callout, delay: number): (() => void) | null {
     const out = Math.max(0, X0 + 2 - box.x) + Math.max(0, box.x + box.w - (X0 + W - 2)) + Math.max(0, Y0 + 2 - box.y) + Math.max(0, box.y + box.h - (Y0 + H - 2));
     const pad = { x: box.x - 6, y: box.y - 5, w: box.w + 12, h: box.h + 10 }; // a little air round the note
     const hits = texts.reduce((s, o) => s + overlap(pad, o), 0) + out * 50, cross = crossing(box);
-    const cover = marks.reduce((s, o) => s + overlap(box, o), 0);
-    const score = hits * 1000 + cross * 2000 + cover * 4 + Math.hypot(cx, cy) * 30;
+    const cover = onMarks.reduce((s, o) => s + overlap({ x: box.x - 3, y: box.y - 4, w: box.w + 6, h: box.h + 8 }, o), 0);
+    const { near: n0, to: t0 } = aim(box), stub = Math.max(0, 28 - Math.hypot(t0[0] - n0[0], t0[1] - n0[1])); // an arrow shorter than ~28 reads as a tick, not an arrow
+    const score = hits * 1000 + cross * 2000 + cover * 4 + Math.hypot(cx, cy) * 30 + stub * 40;
     if (!best || score < best.score) best = { box, anchor: right ? "start" : "end", score, hits, cover, cross };
   }
   // crowded round the point (a label in the way, or a note that would sit on the marks): the clearest place anywhere
-  if (best && (best.hits > 0 || best.cross > 0 || best.cover > tw * th * 0.12)) { // the ring round the point is crowded: the nearest clear place anywhere in the drawing
+  if (best && (best.hits > 0 || best.cross > 0 || best.cover > 0)) { // the ring round the point is crowded: the nearest clear place anywhere in the drawing
     for (let y = Y0 + 4; y + th < Y0 + H - 2; y += 12) for (let x = X0 + 4; x + tw < X0 + W - 2; x += 12) {
       const box: Box = { x, y, w: tw, h: th }, pad = { x: x - 6, y: y - 5, w: tw + 12, h: th + 10 };
       if (texts.some((o) => overlap(pad, o) > 0)) continue;
-      const cover = marks.reduce((s, o) => s + overlap(box, o), 0), dist = Math.hypot(x + tw / 2 - p[0], y + th / 2 - p[1]);
+      const cover = onMarks.reduce((s, o) => s + overlap({ x: box.x - 3, y: box.y - 4, w: box.w + 6, h: box.h + 8 }, o), 0), dist = Math.hypot(x + tw / 2 - p[0], y + th / 2 - p[1]);
       const now = best.hits > 0 ? Infinity : best.cross * 2000 + best.cover * 4 + Math.hypot(best.box.x + best.box.w / 2 - p[0], best.box.y + best.box.h / 2 - p[1]) * 2;
       if (cover * 4 + dist * 2 >= now) continue; // the arrow's path is measured only where the place could win
-      const cross = crossing(box), score = cross * 2000 + cover * 4 + dist * 2;
+      const { near: n1, to: t1 } = aim(box), stub = Math.max(0, 28 - Math.hypot(t1[0] - n1[0], t1[1] - n1[1]));
+      const cross = crossing(box), score = cross * 2000 + cover * 4 + dist * 2 + stub * 40;
       if (score < now) best = { box, anchor: x + tw / 2 >= p[0] ? "start" : "end", score, hits: 0, cover, cross };
     }
   }
@@ -495,7 +500,14 @@ export function drawAddons(ctx: Ctx, list: Addon[]): () => void {
     if (now.some((q, i) => q && last[i] && Math.hypot(q[0] - last[i]![0], q[1] - last[i]![1]) > 2) || (drawn.length < want && now.some((q) => q))) draw(0);
     timer = window.setTimeout(settle, 500); };
   if (ctx.reduced) requestAnimationFrame(() => requestAnimationFrame(() => draw(0)));
-  else ctx.onEnter(() => { timer = window.setTimeout(() => { draw(0); timer = window.setTimeout(settle, 500); }, 1100); });
+  // first draw: wait (from 1.1 s, up to about 4 s) until the marks have held still for 200 ms, so a bar still growing at
+  // 1.1 s doesn't get an arrow that is then wiped and drawn again; settle() still follows later movement
+  else ctx.onEnter(() => { let prev: (Pt | null)[] | null = null, tries = 0;
+    const first = () => { if (dead || !ctx.el.isConnected) return; const now = where();
+      const still = prev != null && now.every((q, i) => !q || !prev![i] || Math.hypot(q[0] - prev![i]![0], q[1] - prev![i]![1]) <= 1);
+      if (still || tries++ >= 14) { draw(0); timer = window.setTimeout(settle, 500); return; }
+      prev = now; timer = window.setTimeout(first, 200); };
+    timer = window.setTimeout(first, 1100); });
   stops.push(() => { clearTimeout(timer); drawn.forEach((f) => f()); ctx.el.querySelector(":scope > .cr-ring-hold, :scope > .cr-ring-note")?.remove(); void hold; });
   return () => { dead = true; stops.forEach((f) => f()); };
 }

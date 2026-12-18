@@ -24,6 +24,9 @@ Most clients take the same JSON:
 | Cursor | `.cursor/mcp.json` in the project, or `~/.cursor/mcp.json` |
 | VS Code | `.vscode/mcp.json`, with the key `servers` instead of `mcpServers` |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
+| Codex CLI | `codex mcp add chartreuse -- npx -y chartreuse mcp`, or `[mcp_servers.chartreuse]` in `~/.codex/config.toml` |
+| Gemini CLI | `gemini mcp add chartreuse npx -y chartreuse mcp`, or `mcpServers` in `~/.gemini/settings.json` |
+| Your own agent | recipes for [Claude Code](/docs/agents/recipes/claude-code/), the [Vercel AI SDK](/docs/agents/recipes/vercel-ai-sdk/) (or `chartreuse/ai-sdk`, no server) and [LangGraph](/docs/agents/recipes/langgraph/) |
 
 Needs Node 18.17 or later.
 
