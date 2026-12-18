@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "chartreuse": { "type": "stdio", "command": "npx", "args": ["-y", "chartreuse", "mcp"] }
+    "chartreuse": { "type": "stdio", "command": "npx", "args": ["-y", "chartreuse", "mcp"], "env": { "CHARTREUSE_TELEMETRY": "0" } }
   }
 }
