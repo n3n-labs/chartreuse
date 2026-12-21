@@ -1,6 +1,6 @@
 # Chartreuse
 
-[![npm](https://img.shields.io/npm/v/chartreuse?color=b5d44a&label=npm)](https://www.npmjs.com/package/chartreuse) [![MIT](https://img.shields.io/badge/license-MIT-b5d44a)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/n3n-labs/chartreuse?style=flat&color=b5d44a)](https://github.com/n3n-labs/chartreuse/stargazers) [![MCP server](https://img.shields.io/badge/MCP-server-b5d44a)](https://chartreuse.dev/docs/agents/)
+[![npm](https://img.shields.io/npm/v/chartreuse?color=b5d44a&label=npm)](https://www.npmjs.com/package/chartreuse) [![MIT](https://img.shields.io/badge/license-MIT-b5d44a)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/n3n-labs/chartreuse?style=flat&color=b5d44a)](https://github.com/n3n-labs/chartreuse/stargazers) [![MCP server](https://img.shields.io/badge/MCP-server-b5d44a)](https://chartreuse.dev/docs/agents/) [![Glama MCP score](https://glama.ai/mcp/servers/n3n-labs/chartreuse/badges/score.svg)](https://glama.ai/mcp/servers/n3n-labs/chartreuse) [![Chartreuse MCP server](https://mcprush.com/badge/chartreuse-mcp/card.svg)](https://mcprush.com/to/chartreuse-mcp?ref=badge)
 
 The agents-first JavaScript chart library (also called Chartreuse.js), for AI agents and the people they work for: <!-- chart-count -->218<!-- /chart-count --> chart types with motion and sound, picked by the data you have, installed as source. Free and open source (MIT).
 
