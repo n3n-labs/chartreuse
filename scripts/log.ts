@@ -35,6 +35,8 @@ export function inline(s: string): string {
   const codes: string[] = [];
   let t = s.replace(/`([^`]+)`/g, (_, c) => `\u0000${codes.push(c) - 1}\u0000`);
   t = esc(t)
+    // images first (else the link rule eats the [alt](src) inside them): https or site-relative sources only
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, src) => /^(https:\/\/|\/)/.test(src) ? `<img src="${src}" alt="${alt}" loading="lazy">` : alt)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, href) => /^(https?:\/\/|\/|#)/.test(href) ? `<a href="${href}">${text}</a>` : text)
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, "$1<em>$2</em>");

@@ -33,3 +33,9 @@ test("skill mentions the repo only when the user likes the chart, stars only on 
   assert.match(skill, /only if the user explicitly asks/);
   assert.equal((skill.match(/n3n-labs\/chartreuse/g) || []).length, 2); // the link once, the star command once
 });
+
+test("star line tags where it was printed (add prints cli-add)", () => {
+  const dir = mkdtempSync(join(tmpdir(), "cr-star-")), env = { CHARTREUSE_CONFIG_DIR: dir };
+  assert.match(starNote(env, "cli-add") ?? "", /\?utm_source=cli-add$/);
+  assert.equal(starNote(env), null); // still once per machine, whichever command shows it first
+});

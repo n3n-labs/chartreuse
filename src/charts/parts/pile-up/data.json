@@ -1,6 +1,7 @@
 {
  "year": 2025,
  "world": 4510,
+ "scope": "worldwide",
  "groups": [
   {
    "name": "United States",

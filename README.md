@@ -28,6 +28,8 @@ npx chartreuse add dumbbell            # --dir src to choose where
 { "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] } } }
 ```
 
+**Claude Desktop, one click:** download [`chartreuse.mcpb`](https://chartreuse.dev/chartreuse.mcpb) and open it. It installs the same MCP server as an extension, with no Node, npx or config file to set up.
+
 **Agent skill**: [`skill/chartreuse/SKILL.md`](skill/chartreuse/SKILL.md) tells an agent how to pick, install and mount a chart with your real data.
 
 - Claude Code plugin (skill and MCP server together): `/plugin marketplace add n3n-labs/chartreuse`, then `/plugin install chartreuse@chartreuse`.
@@ -40,7 +42,8 @@ npx chartreuse add dumbbell            # --dir src to choose where
 Your agent asks which chart fits the data, installs that chart's source and renders it, motion and sound included.
 
 - **Claude Code**: `/plugin marketplace add n3n-labs/chartreuse`, then `/plugin install chartreuse@chartreuse` (skill and MCP server).
-- **Cursor, Claude Desktop, VS Code, Windsurf**: add the MCP server (`npx -y chartreuse mcp`, config above).
+- **Claude Desktop**: one click with [`chartreuse.mcpb`](https://chartreuse.dev/chartreuse.mcpb) (download, then open it), or the config above.
+- **Cursor, VS Code, Windsurf**: add the MCP server (`npx -y chartreuse mcp`, config above).
 - **Gemini CLI**: `gemini extensions install https://github.com/n3n-labs/chartreuse` (skill and MCP server).
 - **Antigravity CLI**: `agy plugin install https://github.com/n3n-labs/chartreuse` (skill and MCP server).
 - **Codex**: `npx skills add n3n-labs/chartreuse`.

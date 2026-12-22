@@ -27,6 +27,11 @@ test("a post needs title, date and summary", () => {
 test("the small Markdown escapes HTML and keeps code literal", () => {
   assert.equal(inline("a `<img src=x>` **b** *c* [d](/e)"), 'a <code>&lt;img src=x&gt;</code> <strong>b</strong> <em>c</em> <a href="/e">d</a>');
   assert.equal(inline("[x](javascript:void)"), "x");
+  // images: https or site-relative sources become a lazy <img>, before the link rule; anything else keeps only its alt text
+  assert.equal(inline("![Oil, 2020](https://chartreuse.dev/log/media/a.png)"), '<img src="https://chartreuse.dev/log/media/a.png" alt="Oil, 2020" loading="lazy">');
+  assert.equal(inline("see ![a <b>](/log/media/a.gif) and [d](/e)"), 'see <img src="/log/media/a.gif" alt="a &lt;b&gt;" loading="lazy"> and <a href="/e">d</a>');
+  assert.equal(inline("![x](javascript:alert(1))"), "x)");
+  assert.equal(inline("![x](http://example.com/a.png)"), "x");
   assert.equal(mdToHtml("## H\n\n- one\n- two\n\npara\nline"), "<h2>H</h2>\n<ul><li>one</li><li>two</li></ul>\n<p>para line</p>");
   assert.equal(mdToHtml("```\n<b>\n```"), "<pre><code>&lt;b&gt;</code></pre>");
 });

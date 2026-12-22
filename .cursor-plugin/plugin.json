@@ -1,6 +1,6 @@
 {
   "name": "chartreuse",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Pick, install and render charts with motion and sound: 218 chart types by data type, an MCP server that picks one for your data, and a skill that mounts it with your real rows.",
   "author": { "name": "Neha Nupoor" },
   "homepage": "https://chartreuse.dev/docs/agents/?utm_source=mkt-cursor",

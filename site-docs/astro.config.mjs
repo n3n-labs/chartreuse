@@ -48,7 +48,7 @@ export default defineConfig({
         { label: "Start here", items: ["start/introduction", "start/quickstart", "start/pick-a-chart", "start/faq"] },
         { label: "Guides", items: ["guides/your-data", "guides/frameworks", "guides/video", "guides/chart-to-mp4", "guides/no-build", "guides/charts-with-sound", "guides/themes", "guides/studio-and-looks", "guides/callouts", "guides/illustrative-data"] },
         { label: "For agents", items: ["agents", "agents/overview", "agents/choosing-a-chart", "agents/mcp", "agents/skill", "agents/llms-txt", "agents/design-tokens"] },
-        { label: "Agent recipes", items: ["agents/recipes/claude-code", "agents/recipes/vercel-ai-sdk", "agents/recipes/langgraph"] },
+        { label: "Agent recipes", items: ["agents/recipes/claude-code", "agents/recipes/vercel-ai-sdk", "agents/recipes/langchain-js", "agents/recipes/langgraph"] },
         { label: "Reference", items: ["reference/cli", "reference/mount", "reference/look-format", "reference/meta", "reference/charts", "reference/telemetry"] },
         { label: "Contribute", items: ["contribute/add-a-chart", "contribute/develop"] },
       ],

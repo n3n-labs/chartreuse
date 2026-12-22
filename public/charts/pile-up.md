@@ -20,11 +20,12 @@
 - more than six groups
 
 ## Data it needs
-One object (not a list of rows) with keys `year`, `world`, `groups`, `past`; its fields: `year`, `world`, `groups[].name`, `groups[].objects`, `past[].year`, `past[].world` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
+One object (not a list of rows) with keys `year`, `world`, `scope`, `groups`, `past`; its fields: `year`, `world`, `groups[].name`, `groups[].objects`, `past[].year`, `past[].world` required; `scope` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
 - `year` (year): the year shown
 - `world` (number, unit "objects", format count): objects launched worldwide that year
+- `scope` (text): optional: where the total counts, shown after the year ("worldwide", "in Europe"); left out, the label is just the year
 - `groups[].name` (place): launching country, or everyone else
 - `groups[].objects` (number, unit "objects", format count): objects launched
 - `past[].year` (year): earlier years

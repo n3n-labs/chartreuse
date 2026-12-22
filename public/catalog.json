@@ -1,6 +1,6 @@
 {
   "name": "Chartreuse",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "count": 218,
   "families": {
     "compare": "Values per item",
@@ -7164,6 +7164,12 @@
           "format": "count"
         },
         {
+          "name": "scope",
+          "type": "text",
+          "description": "optional: where the total counts, shown after the year (\"worldwide\", \"in Europe\"); left out, the label is just the year",
+          "optional": true
+        },
+        {
           "name": "groups[].name",
           "type": "place",
           "description": "launching country, or everyone else"
@@ -7188,7 +7194,7 @@
           "format": "count"
         }
       ],
-      "needs": "One object (not a list of rows) with keys `year`, `world`, `groups`, `past`; its fields: `year`, `world`, `groups[].name`, `groups[].objects`, `past[].year`, `past[].world` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "needs": "One object (not a list of rows) with keys `year`, `world`, `scope`, `groups`, `past`; its fields: `year`, `world`, `groups[].name`, `groups[].objects`, `past[].year`, `past[].world` required; `scope` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "physics",
         "Matter.js",

@@ -13,6 +13,7 @@
   "fields": [
     { "name": "year", "type": "year", "description": "the year shown" },
     { "name": "world", "type": "number", "description": "objects launched worldwide that year", "unit": "objects", "format": "count" },
+    { "name": "scope", "type": "text", "description": "optional: where the total counts, shown after the year (\"worldwide\", \"in Europe\"); left out, the label is just the year", "optional": true },
     { "name": "groups[].name", "type": "place", "description": "launching country, or everyone else" },
     { "name": "groups[].objects", "type": "number", "description": "objects launched", "unit": "objects", "format": "count" },
     { "name": "past[].year", "type": "year", "description": "earlier years" },

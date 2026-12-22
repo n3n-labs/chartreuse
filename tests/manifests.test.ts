@@ -8,7 +8,7 @@ const json = (f: string) => JSON.parse(readFileSync(f, "utf8"));
 const version = json("package.json").version;
 
 test("every agent manifest states the package version (bump them together)", () => {
-  for (const f of ["server.json", ".claude-plugin/plugin.json", "gemini-extension.json", ".antigravity-plugin/plugin.json", ".cursor-plugin/plugin.json", "plugins/hermes/plugin.json"])
+  for (const f of ["server.json", ".claude-plugin/plugin.json", "gemini-extension.json", ".antigravity-plugin/plugin.json", ".cursor-plugin/plugin.json", "plugins/hermes/plugin.json", "mcpb/manifest.json"])
     assert.equal(json(f).version, version, `${f} says ${json(f).version}, package.json ${version}`);
 });
 

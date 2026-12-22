@@ -20,7 +20,7 @@ Chartreuse is a chart library built for AI agents as much as for people. An agen
 | Codex, other skill readers | `npx skills add n3n-labs/chartreuse` |
 | A chat assistant with web access | point it at `https://chartreuse.dev/llms.txt` |
 
-Building your own agent? Copy-paste recipes: [Claude Code + MCP](/docs/agents/recipes/claude-code/), [Vercel AI SDK](/docs/agents/recipes/vercel-ai-sdk/) and [LangGraph](/docs/agents/recipes/langgraph/).
+Building your own agent? Copy-paste recipes: [Claude Code + MCP](/docs/agents/recipes/claude-code/), [Vercel AI SDK](/docs/agents/recipes/vercel-ai-sdk/), [LangChain.js](/docs/agents/recipes/langchain-js/) and [LangGraph (Python)](/docs/agents/recipes/langgraph/).
 
 ## What the agent gets
 

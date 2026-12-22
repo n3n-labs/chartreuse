@@ -288,6 +288,10 @@ footer.foot { color: var(--muted); font-size: 13px; padding-block: 24px 48px; bo
 .hm-steps b { font: 700 19px var(--ui-display); } .hm-steps p { margin: 0; color: var(--fg-2); }
 .hm-steps li > .cr-chip { text-decoration: none; margin-top: auto; }
 .hm-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+/* the star line after an install copy (components/StarAfterCopy.tsx), site and docs alike */
+.cr-star-after, .hm p.cr-star-after { margin: 6px 0 0; font: 12px/1.4 var(--ui-font); color: var(--muted); max-width: none; }
+.cr-star-after a { color: var(--brand-text); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.cr-star-after a:hover { text-decoration: underline; }
 .hm-code { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; min-width: 0; width: 100%; box-sizing: border-box; }
 .hm-code pre { margin: 0; padding: 14px 70px 14px 14px; overflow-x: auto; font: 500 13px/1.5 var(--ui-mono); color: var(--fg); white-space: pre-wrap; overflow-wrap: anywhere; }
 .hm-copy { position: absolute; top: 8px; right: 8px; background: var(--surface); }
@@ -484,6 +488,7 @@ html:has(main.hm) { scroll-padding-top: 54px; }
 /* Build log (/log/, scripts/log.ts): reading only. Flat, no boxes, one narrow column with room around it. */
 .log { max-width: 700px; padding-block: 56px 96px; }
 .log-h h1 { font: 800 clamp(34px, 5vw, 52px)/1.05 var(--ui-display); letter-spacing: -.02em; margin: 0 0 14px; color: var(--fg); }
+.log-post img { display: block; max-width: 100%; height: auto; margin: 8px 0; border-radius: 12px; border: 1px solid var(--line); }
 .log-post .log-h h1 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.12; }
 .log-h p { margin: 0; color: var(--fg-2); font: 400 17px/1.6 var(--ui-font); max-width: 58ch; }
 .log-h .log-kicker { font: 500 12px/1.4 var(--ui-mono); color: var(--muted); letter-spacing: .02em; margin-bottom: 18px; }
