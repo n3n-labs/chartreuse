@@ -15,6 +15,7 @@ import { theme } from "./theme.mjs";
 import { takeVia, runTracked } from "./telemetry.mjs"; // anonymous usage counts; off with CHARTREUSE_TELEMETRY=0 (README "Telemetry")
 const [cmd, ...rest] = takeVia(process.argv.slice(2));
 import { studio } from "./studio.mjs";
+import { starNote } from "./star.mjs"; // the one-time star line
 const flags = Object.fromEntries(rest.filter((a) => a.startsWith("--")).map((a) => { const [k, v] = a.slice(2).split("="); return [k, v ?? true]; }));
 const args = rest.filter((a, i) => !a.startsWith("--") && !(rest[i - 1] === "--dir" || rest[i - 1] === "--type"));
 if (rest.includes("--dir")) flags.dir = rest[rest.indexOf("--dir") + 1];
@@ -60,6 +61,7 @@ async function add() {
   if (deps.size) console.log(`\nInstall: npm i ${[...deps].join(" ")}`);
   if (written.length) console.log(`\nUse it:\n  import "./chartreuse/chartreuse.css";\n  import { mount } from "./chartreuse/lib/mount";\n  import render from "./chartreuse/charts/${added[0]?.id ?? args[0]}/index";\n  import meta from "./chartreuse/charts/${added[0]?.id ?? args[0]}/meta.json";\n  import data from "./chartreuse/charts/${added[0]?.id ?? args[0]}/data.json";   // swap in your rows, same fields\n  mount(document.getElementById("chart"), render, { meta, data });`);
   const failed = [...missing, ...blocked.map((b) => b.id)];
+  if (written.length) { const star = starNote(process.env, "cli-add"); if (star) console.error(`\n${star}  (shown once; CHARTREUSE_NO_STAR=1 turns it off)`); }
   if (failed.length) { console.error(`\nNot added: ${failed.join(", ")}`); process.exitCode = 1; } // a partial add is a failure: agents and scripts check the exit code
   return { added, blocked };
 }

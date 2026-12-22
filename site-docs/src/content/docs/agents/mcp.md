@@ -20,15 +20,19 @@ Most clients take the same JSON:
 | Client | Where it goes |
 |---|---|
 | Claude Code | `claude mcp add chartreuse -- npx -y chartreuse mcp`, or the [plugin](/docs/agents/overview/#recommended-setups) |
-| Claude Desktop | Settings › Developer › Edit config (`claude_desktop_config.json`) |
+| Claude Desktop | one click: download [chartreuse.mcpb](https://chartreuse.dev/chartreuse.mcpb) and open it (or drag it onto Settings › Extensions). By hand: Settings › Developer › Edit config (`claude_desktop_config.json`) |
 | Cursor | `.cursor/mcp.json` in the project, or `~/.cursor/mcp.json` |
 | VS Code | `.vscode/mcp.json`, with the key `servers` instead of `mcpServers` |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
 | Codex CLI | `codex mcp add chartreuse -- npx -y chartreuse mcp`, or `[mcp_servers.chartreuse]` in `~/.codex/config.toml` |
 | Gemini CLI | `gemini mcp add chartreuse npx -y chartreuse mcp`, or `mcpServers` in `~/.gemini/settings.json` |
-| Your own agent | recipes for [Claude Code](/docs/agents/recipes/claude-code/), the [Vercel AI SDK](/docs/agents/recipes/vercel-ai-sdk/) (or `chartreuse/ai-sdk`, no server) and [LangGraph](/docs/agents/recipes/langgraph/) |
+| Your own agent | recipes for [Claude Code](/docs/agents/recipes/claude-code/), the [Vercel AI SDK](/docs/agents/recipes/vercel-ai-sdk/) (or `chartreuse/ai-sdk`, no server), [LangChain.js](/docs/agents/recipes/langchain-js/) (`chartreuse/langchain`, no server) and [LangGraph](/docs/agents/recipes/langgraph/) |
 
 Needs Node 18.17 or later.
+
+### One-click bundle
+
+[chartreuse.mcpb](https://chartreuse.dev/chartreuse.mcpb) is the same server as an [MCP Bundle](https://github.com/modelcontextprotocol/mcpb), the one-click extension format Claude Desktop installs. It carries the server itself, so it runs on the Node that Claude Desktop ships with: no `npx` and no terminal. Its seven tools are read-only, as below.
 
 ## Tools
 

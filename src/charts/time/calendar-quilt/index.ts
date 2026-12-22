@@ -29,7 +29,7 @@ const render: ChartRender = (ctx) => {
   const lg = g.append("g").attr("transform", "translate(8,14)");
   // five doubling steps up to a round value at or below the busiest day (5 to 80 in the example)
   const e10 = 10 ** Math.floor(Math.log10(max)), topV = [8, 5, 4, 2, 1].map((m) => m * e10).find((v) => v <= max) ?? max;
-  const steps = [16, 8, 4, 2, 1].map((k) => topV / k), sLab = (v: number) => (v >= 1000 ? d3.format(".2~s")(v) : f.short(v)), long = steps.some((v) => sLab(v).length > 3);
+  const steps = [16, 8, 4, 2, 1].map((k) => topV / k), sLab = (v: number) => (v >= 1000 ? d3.format(".2~s")(v) : f.short(v)), long = steps.some((v) => sLab(v).length > 2);
   lg.selectAll("rect").data(steps).join("rect").attr("x", (_v, i) => (narrow ? 124 : 108) + i * 22).attr("y", -10).attr("width", 18).attr("height", 12).attr("rx", 3).style("fill", ctx.ink(1)).style("opacity", (v) => op(v));
   lg.selectAll("text.k").data(steps).join("text").attr("class", "v k").attr("x", (_v, i) => (narrow ? 133 : 117) + i * 22).attr("y", 14).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "var(--muted)").text((v, i) => (!long || i === 0 || i === steps.length - 1 ? sLab(v) : ""));
   lg.append("text").attr("y", 0).style("font-size", "10px").text(clip(`${f.word || "total"} a day`, 20));

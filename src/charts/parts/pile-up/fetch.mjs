@@ -8,5 +8,5 @@ const y = rows.filter((r) => +r.year === YEAR);
 const world = +y.find((r) => r.entity === "World").annual_launches;
 const ctry = y.filter((r) => /^[A-Z]{3}$/.test(r.code)).map((r) => ({ name: r.entity, objects: +r.annual_launches })).sort((a, b) => b.objects - a.objects);
 const top = ctry.slice(0, 5), other = world - top.reduce((s, r) => s + r.objects, 0);
-writeFileSync(new URL("./data.json", import.meta.url), JSON.stringify({ year: YEAR, world, groups: [...top, { name: "Everyone else", objects: other }], past: yrs.filter((v) => v >= YEAR - 10).map((v) => ({ year: v, world: +rows.find((r) => r.entity === "World" && +r.year === v).annual_launches })) }, null, 1));
+writeFileSync(new URL("./data.json", import.meta.url), JSON.stringify({ year: YEAR, world, scope: "worldwide", groups: [...top, { name: "Everyone else", objects: other }], past: yrs.filter((v) => v >= YEAR - 10).map((v) => ({ year: v, world: +rows.find((r) => r.entity === "World" && +r.year === v).annual_launches })) }, null, 1));
 console.log(YEAR, world, top, other, ctry.slice(5, 12));

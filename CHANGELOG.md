@@ -6,6 +6,19 @@ While the version is `0.x`, a minor release may change a chart's options or outp
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-22
+
+### Added
+
+- `chartreuse/langchain`: the seven tools as LangChain.js tools, with the same names as over MCP, for `createAgent`, LangGraph's `ToolNode` or `bindTools`: `createAgent({ model, tools: chartreuseTools() })`. `@langchain/core` is an optional peer dependency. Recipe: https://chartreuse.dev/docs/agents/recipes/langchain-js/
+- `npx chartreuse add` prints the one-time "A star helps" line after the first chart it adds (it used to wait for the first render).
+- `chartreuse.mcpb`: the MCP server as a one-click Claude Desktop extension, at https://chartreuse.dev/chartreuse.mcpb.
+
+### Fixed
+
+- pile-up: the total's place ("worldwide") comes from an optional `scope` field in the data, not a fixed word.
+- calendar-quilt: legend labels no longer run together once the scale reaches 3 digits.
+
 ## [0.1.4] - 2026-12-18
 
 ### Added
@@ -75,5 +88,7 @@ The first public release.
 
 All charts are free and open source under the MIT license.
 
-[Unreleased]: https://github.com/n3n-labs/chartreuse/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/n3n-labs/chartreuse/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/n3n-labs/chartreuse/releases/tag/v0.1.5
+[0.1.4]: https://github.com/n3n-labs/chartreuse/releases/tag/v0.1.4
 [0.1.0]: https://github.com/n3n-labs/chartreuse/releases/tag/v0.1.0

@@ -6,7 +6,7 @@ head:
     content: "Pick and install a chart with LangGraph and MCP (Python recipe) | Chartreuse docs"
 ---
 
-A Python script: give it a CSV and a question, and a LangGraph agent picks the right chart through the Chartreuse MCP server, says why, and installs the chart's source. The same tools drop into any graph you already have.
+A Python script: give it a CSV and a question, and a LangGraph agent picks the right chart through the Chartreuse MCP server, says why, and installs the chart's source. The same tools drop into any graph you already have. Writing JavaScript? See the [LangChain.js recipe](/docs/agents/recipes/langchain-js/).
 
 ## 1. Install
 

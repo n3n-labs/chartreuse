@@ -4,13 +4,15 @@ import type { ChartRender } from "../../../lib/types";
 import { bind, num , edge } from "../../../lib/kit";
 
 type Group = { name: string; objects: number };
-type Data = { year: number; world: number; groups: Group[]; past: { year: number; world: number }[] };
+type Data = { year: number; world: number; scope?: string; groups: Group[]; past: { year: number; world: number }[] };
 
 // the chart's own physics; the look's physics settings (meta.physics) change them. count: more or fewer blocks for the same total
 const OWN = { seed: 7, restitution: 0.12, friction: 1, drag: 0.04 };
 
 const render: ChartRender = (ctx) => {
-  const D = ctx.data as Data, G = D.groups, { Engine, Bodies, Composite, Events } = Matter;
+  const D = ctx.data as Data, G = D.groups,
+    // where the total counts (the example: "worldwide"); from the data, so other rows never inherit the example's word
+    SCOPE = typeof D.scope === "string" ? D.scope.trim().slice(0, 40) : "", WORLD = /^(world|worldwide|globally|global)$/i.test(SCOPE), { Engine, Bodies, Composite, Events } = Matter;
   // phones (docs/mobile.md): a 340-wide drawing, narrower trays, every other tray's name a line lower so neighbours never touch
   const PH = ctx.physics(OWN), narrow = ctx.width < 520, W = narrow ? 340 : 600, floor = 300, s = 9 * PH.size, Z0 = narrow ? 110 : 250, H = narrow ? 420 : 376;
   const zw = G.map((_g, i) => (i === 0 ? Z0 : (W - Z0) / (G.length - 1))), zx: number[] = []; zw.reduce((a, w) => (zx.push(a + w / 2), a + w), 0);
@@ -43,7 +45,7 @@ const render: ChartRender = (ctx) => {
   blk.append("rect").attr("x", -s / 2).attr("y", -s / 2).attr("width", s).attr("height", s).attr("rx", 1.5).style("fill", (p) => colour(p.gi));
   blk.append("line").attr("x1", -s / 2 + 1.5).attr("x2", s / 2 - 1.5).style("stroke", edge).attr("stroke-width", 1).style("opacity", 0.7);
   const nodes = blk.nodes() as SVGGElement[];
-  const info = (i: number) => ({ label: `${G[i].name}, ${D.year}`, value: f(G[i].objects), note: `${((G[i].objects / (D.world || tot)) * 100).toFixed(1)}% of the world's ${f.short(D.world)}` });
+  const info = (i: number) => ({ label: `${G[i].name}, ${D.year}`, value: f(G[i].objects), note: `${((G[i].objects / (D.world || tot)) * 100).toFixed(1)}% of ${WORLD ? "the world's" : "the total"} ${f.short(D.world)}` });
   bind(ctx, blk, (p) => info(p.gi), (p) => p.gi);
 
   // names and counts under the trays
@@ -55,7 +57,7 @@ const render: ChartRender = (ctx) => {
 
   // headline numbers and a key
   g.append("text").attr("class", "big").attr("x", 0).attr("y", 32).style("font-size", "30px").text(f.short(D.world));
-  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 50).style("font-size", "11.5px").text(`${f.word ? `${f.word} ` : ""}in ${D.year}, worldwide`);
+  g.append("text").attr("class", "lab").attr("x", 0).attr("y", 50).style("font-size", "11.5px").text(`${f.word ? `${f.word} ` : ""}in ${D.year}${SCOPE ? `, ${SCOPE}` : ""}`);
   const key = g.append("g").attr("transform", "translate(0,72)");
   key.append("rect").attr("width", s).attr("height", s).attr("rx", 1.5).attr("y", -8).style("fill", "var(--muted)");
   key.append("text").attr("class", "lab").attr("x", 14).style("font-size", "11px").style("fill", "var(--muted)").text(`= ${f(PER)}`);

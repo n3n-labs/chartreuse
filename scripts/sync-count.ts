@@ -18,7 +18,7 @@ const mdUnder = (dir: string): string[] => !existsSync(join(ROOT, dir)) ? [] : r
 
 // Every file that states the count. Both forms are checked and rewritten in each; root Markdown uses the marker.
 export const countFiles = () => ["README.md", "AGENTS.md", "context/README.md", "context/architecture.md",
-  "package.json", "server.json", "context7.json", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "gemini-extension.json", ".cursor-plugin/plugin.json", "plugins/claude/.claude-plugin/plugin.json", "plugins/hermes/plugin.json",
+  "package.json", "server.json", "context7.json", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "gemini-extension.json", ".cursor-plugin/plugin.json", "plugins/claude/.claude-plugin/plugin.json", "plugins/hermes/plugin.json", "mcpb/manifest.json",
   "skill/chartreuse/SKILL.md", ...mdUnder("site-docs/src/content/docs")].filter((f) => existsSync(join(ROOT, f)));
 
 // Every count a file states

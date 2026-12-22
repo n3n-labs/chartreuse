@@ -10,6 +10,7 @@ import { trackSearch, track } from "../lib/track";
 import { today, type Today } from "../lib/today";
 import { PRELAUNCH, GH_LIVE, REPO, starUrl, ISSUE_BUG, ISSUE_CHART, TODAY_INSTALL, AGENT_PROMPT, install } from "../lib/launch";
 import { GitHubMark } from "../components/GitHub";
+import { StarAfterCopy } from "../components/StarAfterCopy";
 import { POPULAR } from "../lib/popular";
 
 const TYPED = ["I have weekly counts for a year", "show before and after for each country", "what share each group makes up", "something playful with physics", "a fantasy map of my data", "how big is a trillion", "how people flow through a funnel", "words people use most"];
@@ -203,15 +204,16 @@ const SETUPS = [
 ];
 // Install tabs, one copy button each; before launch the routes that need npm say how to install today.
 function InstallTabs({ where, id = "bar-race" }: { where: string; id?: string }) {
-  const [tab, setTab] = useState(SETUPS[0].id); const s = SETUPS.find((x) => x.id === tab)!;
+  const [tab, setTab] = useState(SETUPS[0].id), [copied, setCopied] = useState(false); const s = SETUPS.find((x) => x.id === tab)!;
   const code = s.code.replace("bar-race", id);
   return (<div className="hm-install">
     <div className="hm-tabs" role="tablist" aria-label="Install">{SETUPS.map((x) => <button key={x.id} type="button" role="tab" aria-selected={x.id === tab} className="cr-chip" aria-pressed={x.id === tab} onClick={() => { setTab(x.id); track("install.method_selected", { method: x.id, where, chart_id: id }); }}>{x.label}</button>)}</div>
-    <div className="hm-code" role="tabpanel"><pre><code>{code}</code></pre><Copy key={code} text={code} event={["install.copied", { method: s.id, where, chart_id: id }]} /></div>
+    <div className="hm-code" role="tabpanel"><pre><code>{code}</code></pre><Copy key={code} text={code} event={["install.copied", { method: s.id, where, chart_id: id }]} onCopied={() => setCopied(true)} /></div>
+    {copied && <StarAfterCopy where={where} chartId={id} />}
     {PRELAUNCH && !s.today && <a className="hm-pre" href={TODAY_INSTALL}>Available on npm at launch. Install it today from the registry, or use the shadcn tab →</a>}
   </div>);
 }
-function Copy({ text, label = "Copy", event }: { text: string; label?: string; event?: [string, Record<string, unknown>] }) {
+function Copy({ text, label = "Copy", event, onCopied }: { text: string; label?: string; event?: [string, Record<string, unknown>]; onCopied?: () => void }) {
   const [result, setResult] = useState<"copied" | "manual" | null>(null);
   useEffect(() => {
     if (result !== "copied") return;
@@ -221,7 +223,7 @@ function Copy({ text, label = "Copy", event }: { text: string; label?: string; e
   const copy = async () => {
     try { await navigator.clipboard.writeText(text); }
     catch { setResult("manual"); if (event) track("clipboard.failed", event[1]); return; }
-    setResult("copied");
+    setResult("copied"); onCopied?.();
     if (event) track(...event);
   };
   return <><button type="button" className="cr-chip hm-copy" onClick={copy}>{result === "copied" ? "Copied" : label}</button>
@@ -238,8 +240,10 @@ export function AgentPrompt() {
   </div>);
 }
 export function Install({ id, note = true, agent = false }: { id: string; note?: boolean; agent?: boolean }) {
+  const [copied, setCopied] = useState(false);
   return (<div className="hm-install">
-    <div className="hm-code"><pre><code><span aria-hidden="true">$ </span>{install(id)}</code></pre><Copy text={install(id)} event={["install.copied", { chart_id: id, where: "home" }]} /></div>
+    <div className="hm-code"><pre><code><span aria-hidden="true">$ </span>{install(id)}</code></pre><Copy text={install(id)} event={["install.copied", { chart_id: id, where: "home" }]} onCopied={() => setCopied(true)} /></div>
+    {copied && <StarAfterCopy where="home" chartId={id} />}
     {note && PRELAUNCH && <a className="hm-pre" href={TODAY_INSTALL}>Available on npm at launch. Install it today from the registry →</a>}
     {agent && <AgentPrompt />}
   </div>);

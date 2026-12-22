@@ -1,0 +1,40 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "chartreuse",
+  "display_name": "Chartreuse",
+  "version": "0.1.5",
+  "description": "Pick the right chart for your data from 218 chart types with motion and sound, then get its source code.",
+  "long_description": "Chartreuse is an open-source (MIT) chart library for people and AI agents. This extension lets Claude suggest a chart for your data and what you want readers to take away, explain when each chart works and when it doesn't, show the data shape it needs, and hand over the chart's source code. Every tool only reads the public catalogue at chartreuse.dev and changes nothing on your computer. Install a chart into a project with `npx chartreuse add <id>`, or render it to MP4 with `npx chartreuse render <id>`.",
+  "author": { "name": "Neha Nupoor", "url": "https://chartreuse.dev" },
+  "repository": { "type": "git", "url": "https://github.com/n3n-labs/chartreuse" },
+  "homepage": "https://chartreuse.dev",
+  "documentation": "https://chartreuse.dev/docs/agents/mcp/",
+  "support": "https://github.com/n3n-labs/chartreuse/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.mjs"],
+      "env": { "CHARTREUSE_REF": "mcpb", "CHARTREUSE_NO_STAR": "1" }
+    }
+  },
+  "tools": [
+    { "name": "list_families", "description": "List chart data types" },
+    { "name": "suggest_charts", "description": "Suggest charts for your data" },
+    { "name": "profile_data", "description": "Profile a data sample" },
+    { "name": "get_chart", "description": "Get a chart's page" },
+    { "name": "get_code", "description": "Get a chart's source code" },
+    { "name": "data_spec", "description": "Get the data shape a chart needs" },
+    { "name": "get_example_data", "description": "Get a chart's example data" }
+  ],
+  "keywords": ["charts", "data-visualization", "d3", "animation", "sound", "svg", "mp4"],
+  "license": "MIT",
+  "privacy_policies": ["https://chartreuse.dev/privacy"],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=18.17.0" }
+  }
+}

@@ -19,4 +19,13 @@ await build({
   banner: { js: "// Chartreuse tools for the Vercel AI SDK, bundled (MIT). Source: mcp/ai-sdk.ts\nimport { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);" },
 });
 copyFileSync(new URL("../mcp/ai-sdk.d.ts", import.meta.url), new URL("../dist-node/ai-sdk.d.ts", import.meta.url));
-console.log("build:node: dist-node/mcp.mjs, dist-node/ai-sdk.mjs");
+// dist-node/langchain.mjs   `import { chartreuseTools } from "chartreuse/langchain"`: the same tools as LangChain JS tools;
+// @langchain/core stays the user's own (a peer dependency), everything else is bundled
+await build({
+  entryPoints: [new URL("../mcp/langchain.ts", import.meta.url).pathname],
+  outfile: new URL("../dist-node/langchain.mjs", import.meta.url).pathname,
+  bundle: true, platform: "node", format: "esm", target: "node18", legalComments: "none", logLevel: "warning", external: ["@langchain/core", "@langchain/core/*"],
+  banner: { js: "// Chartreuse tools for LangChain JS, bundled (MIT). Source: mcp/langchain.ts\nimport { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);" },
+});
+copyFileSync(new URL("../mcp/langchain.d.ts", import.meta.url), new URL("../dist-node/langchain.d.ts", import.meta.url));
+console.log("build:node: dist-node/mcp.mjs, dist-node/ai-sdk.mjs, dist-node/langchain.mjs");

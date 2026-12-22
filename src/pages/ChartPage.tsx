@@ -6,6 +6,7 @@ import { CHARTS, byId } from "../lib/registry";
 import { FAMILIES, LABELS, labelsOf } from "../lib/types";
 import { ChartFrame } from "../components/ChartFrame";
 import { track, chartProps } from "../lib/track";
+import { StarAfterCopy } from "../components/StarAfterCopy";
 import "./chartpage.css";
 import ALIASES from "../../scripts/aliases.json";
 
@@ -57,6 +58,7 @@ export function ChartPage() {
           <section className="cp-get" aria-labelledby="cp-get-l">
             <span className="cp-l" id="cp-get-l">Get the code</span>
             <div className="cp-cmd"><code>{cmd}</code><button type="button" onClick={copy} aria-label={`Copy ${cmd}`}>{copied ? "Copied" : "Copy"}</button></div>
+            {copied && <StarAfterCopy where="chart_page" chartId={m.id} />}
             <div className="cp-get-row"><span className="cp-note">MIT. Installs as source you own.</span><Link className="cr-chip" to={`/studio/${m.id}`}>Open in Studio</Link></div>
           </section>
           <div className="cp-tabs" role="tablist" aria-label="Details" onKeyDown={onKey}>
