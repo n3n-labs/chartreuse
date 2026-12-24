@@ -44,6 +44,7 @@ Your agent asks which chart fits the data, installs that chart's source and rend
 - **Claude Code**: `/plugin marketplace add n3n-labs/chartreuse`, then `/plugin install chartreuse@chartreuse` (skill and MCP server).
 - **Claude Desktop**: one click with [`chartreuse.mcpb`](https://chartreuse.dev/chartreuse.mcpb) (download, then open it), or the config above.
 - **Cursor, VS Code, Windsurf**: add the MCP server (`npx -y chartreuse mcp`, config above).
+- **Kiro**: put the config above in `.kiro/settings/mcp.json` (one project) or `~/.kiro/settings/mcp.json` (all projects), or [add it in one click](https://kiro.dev/launch/mcp/add?name=chartreuse&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22chartreuse%22%2C%22mcp%22%5D%7D). For the skill, run `npx skills add n3n-labs/chartreuse` (Kiro CLI), or import [`skill/chartreuse`](https://github.com/n3n-labs/chartreuse/tree/main/skill/chartreuse) under Agent Steering & Skills (Kiro IDE).
 - **Gemini CLI**: `gemini extensions install https://github.com/n3n-labs/chartreuse` (skill and MCP server).
 - **Antigravity CLI**: `agy plugin install https://github.com/n3n-labs/chartreuse` (skill and MCP server).
 - **Codex**: `npx skills add n3n-labs/chartreuse`.
