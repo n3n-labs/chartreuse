@@ -24,6 +24,7 @@ Most clients take the same JSON:
 | Cursor | `.cursor/mcp.json` in the project, or `~/.cursor/mcp.json` |
 | VS Code | `.vscode/mcp.json`, with the key `servers` instead of `mcpServers` |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
+| Kiro | `.kiro/settings/mcp.json` in the project, or `~/.kiro/settings/mcp.json` for every project; or [add it in one click](https://kiro.dev/launch/mcp/add?name=chartreuse&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22chartreuse%22%2C%22mcp%22%5D%7D) |
 | Codex CLI | `codex mcp add chartreuse -- npx -y chartreuse mcp`, or `[mcp_servers.chartreuse]` in `~/.codex/config.toml` |
 | Gemini CLI | `gemini mcp add chartreuse npx -y chartreuse mcp`, or `mcpServers` in `~/.gemini/settings.json` |
 | Your own agent | recipes for [Claude Code](/docs/agents/recipes/claude-code/), the [Vercel AI SDK](/docs/agents/recipes/vercel-ai-sdk/) (or `chartreuse/ai-sdk`, no server), [LangChain.js](/docs/agents/recipes/langchain-js/) (`chartreuse/langchain`, no server) and [LangGraph](/docs/agents/recipes/langgraph/) |
