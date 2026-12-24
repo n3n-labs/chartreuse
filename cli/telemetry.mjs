@@ -96,7 +96,9 @@ export function takeVia(argv) {
 const REF = /^[A-Za-z0-9][A-Za-z0-9-]{0,39}$/;
 export function invocation(env = process.env, fallback) {
   const via = (env.CHARTREUSE_VIA || fallback || "").toLowerCase() || "direct";
-  const agent = env.CLAUDECODE ? "claude_code" : env.CODEX_SANDBOX || env.CODEX_HOME ? "codex" : env.GEMINI_CLI ? "gemini_cli" : env.CURSOR_AGENT ? "cursor" : undefined;
+  const agent = env.CLAUDECODE ? "claude_code"
+    : env.COPILOT_CLI || env.COPILOT_AGENT || env.COPILOT_AGENT_SESSION_ID ? "github_copilot" : env.OPENCODE === "1" ? "opencode"
+    : env.CODEX_SANDBOX || env.CODEX_HOME ? "codex" : env.GEMINI_CLI ? "gemini_cli" : env.CURSOR_AGENT ? "cursor" : undefined;
   // CHARTREUSE_REF: which docs page or recipe set this up (e.g. "recipe-langgraph"), a short tag kept apart from via
   const ref = REF.test(env.CHARTREUSE_REF || "") ? env.CHARTREUSE_REF.toLowerCase() : undefined;
   return { via, agent, invoked_by_agent: via === "mcp" || via === "ai-sdk" || via === "langchain" || via === "skill" || via === "home-agent" || Boolean(agent), own_use: via === "n3n", ...(ref ? { ref } : {}) };

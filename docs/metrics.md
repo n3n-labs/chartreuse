@@ -36,7 +36,7 @@ Every CLI and MCP event also carries:
 - **`cli_version`**, **`os`** (macos, linux, windows, other), **`node_major`**, **`is_first_run`**;
 - **`via`** (`direct`, `mcp`, `skill`, `n3n` or any tag from `--via` / `CHARTREUSE_VIA`);
 - `ref` (from `CHARTREUSE_REF`, a slug of at most 40 characters: which docs recipe set the server up, e.g. `recipe-vercel-ai-sdk`; absent otherwise);
-- `agent` (`claude_code`, `codex`, `gemini_cli`, `cursor`, found in the environment);
+- `agent` (`claude_code`, `github_copilot`, `opencode`, `codex`, `gemini_cli`, `cursor`, found in the environment);
 - **`invoked_by_agent`** and **`own_use`**.
 
 They are sent with `$process_person_profile: false` and `$geoip_disable: true`.

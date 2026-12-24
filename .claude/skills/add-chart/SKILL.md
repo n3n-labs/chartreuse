@@ -1,6 +1,6 @@
 ---
 name: add-chart
-description: Adds a new Chartreuse chart or changes an existing one, from choosing the data to a clean grade (`npm run grade -- <id>`). Use for any work in src/charts/: a new chart type, a redesign, a data refresh, or fixing how a chart draws.
+description: "Adds a new Chartreuse chart or changes an existing one, from choosing the data to a clean grade (`npm run grade -- <id>`). Use for any work in src/charts/: a new chart type, a redesign, a data refresh, or fixing how a chart draws."
 ---
 
 # Add or change a chart

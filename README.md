@@ -47,7 +47,12 @@ Your agent asks which chart fits the data, installs that chart's source and rend
 - **Kiro**: put the config above in `.kiro/settings/mcp.json` (one project) or `~/.kiro/settings/mcp.json` (all projects), or [add it in one click](https://kiro.dev/launch/mcp/add?name=chartreuse&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22chartreuse%22%2C%22mcp%22%5D%7D). For the skill, run `npx skills add n3n-labs/chartreuse` (Kiro CLI), or import [`skill/chartreuse`](https://github.com/n3n-labs/chartreuse/tree/main/skill/chartreuse) under Agent Steering & Skills (Kiro IDE).
 - **Gemini CLI**: `gemini extensions install https://github.com/n3n-labs/chartreuse` (skill and MCP server).
 - **Antigravity CLI**: `agy plugin install https://github.com/n3n-labs/chartreuse` (skill and MCP server).
-- **Codex**: `npx skills add n3n-labs/chartreuse`.
+- **GitHub Copilot**: `npx skills add n3n-labs/chartreuse` for the skill. In Copilot CLI, `copilot mcp add chartreuse -- npx -y chartreuse mcp` adds the MCP server.
+- **OpenCode**: `npx skills add n3n-labs/chartreuse` for the skill, or `opencode mcp add chartreuse -- npx -y chartreuse mcp` for the MCP server.
+- **Lovable, v0, Bolt**: add a custom MCP server with the address `https://chartreuse.dev/mcp` and no authentication.
+- **Replit**: [add the MCP server in one click](https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IkNoYXJ0cmV1c2UiLCJiYXNlVXJsIjoiaHR0cHM6Ly9jaGFydHJldXNlLmRldi9tY3AifQ==), or import `https://github.com/n3n-labs/chartreuse/tree/main/skill/chartreuse` under Use a skill.
+- **Snowflake Cortex Code, Posit Assistant, Databricks Genie Code**: [set-up steps](https://chartreuse.dev/docs/agents/mcp/#data-platforms).
+- **Codex and other agents that read skills**: `npx skills add n3n-labs/chartreuse`.
 - **Any agent with web access**: `https://chartreuse.dev/llms.txt`.
 
 Set-up details and an example prompt: [Chartreuse and AI agents](https://chartreuse.dev/docs/agents/).

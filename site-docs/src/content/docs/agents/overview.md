@@ -22,6 +22,8 @@ Chartreuse is made so an agent can take someone's data and a question, pick the 
 - **Claude Desktop, Cursor, Windsurf, VS Code and other MCP clients**: add the [MCP server](/docs/agents/mcp/#connect-it).
 - **Kiro**: add the MCP server in `.kiro/settings/mcp.json`. For the skill, run `npx skills add n3n-labs/chartreuse` (Kiro CLI 3.7.1 or later), or import [`skill/chartreuse`](https://github.com/n3n-labs/chartreuse/tree/main/skill/chartreuse) under Agent Steering & Skills (Kiro IDE).
 - **Gemini CLI and Antigravity CLI**: `gemini extensions install https://github.com/n3n-labs/chartreuse` or `agy plugin install https://github.com/n3n-labs/chartreuse` (skill and MCP server in one step).
+- **GitHub Copilot and OpenCode**: `npx skills add n3n-labs/chartreuse` for the skill, and the [MCP server](/docs/agents/mcp/#connect-it) to choose charts.
+- **Lovable, Replit, v0 and Bolt**: add the remote server, `https://chartreuse.dev/mcp`, as a [custom MCP server](/docs/agents/mcp/#app-builders).
 - **Codex and agents that read skills**: `npx skills add n3n-labs/chartreuse`, plus the MCP server if the agent supports it.
 - **A chat assistant with web access only**: point it at `https://chartreuse.dev/llms.txt`.
 

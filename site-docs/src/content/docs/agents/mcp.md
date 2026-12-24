@@ -25,11 +25,47 @@ Most clients take the same JSON:
 | VS Code | `.vscode/mcp.json`, with the key `servers` instead of `mcpServers` |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
 | Kiro | `.kiro/settings/mcp.json` in the project, or `~/.kiro/settings/mcp.json` for every project; or [add it in one click](https://kiro.dev/launch/mcp/add?name=chartreuse&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22chartreuse%22%2C%22mcp%22%5D%7D) |
+| GitHub Copilot CLI | `copilot mcp add chartreuse -- npx -y chartreuse mcp`, or `mcpServers` in `~/.copilot/mcp-config.json` |
+| OpenCode | `opencode mcp add chartreuse -- npx -y chartreuse mcp`, or `opencode.json` (below) |
 | Codex CLI | `codex mcp add chartreuse -- npx -y chartreuse mcp`, or `[mcp_servers.chartreuse]` in `~/.codex/config.toml` |
 | Gemini CLI | `gemini mcp add chartreuse npx -y chartreuse mcp`, or `mcpServers` in `~/.gemini/settings.json` |
 | Your own agent | recipes for [Claude Code](/docs/agents/recipes/claude-code/), the [Vercel AI SDK](/docs/agents/recipes/vercel-ai-sdk/) (or `chartreuse/ai-sdk`, no server), [LangChain.js](/docs/agents/recipes/langchain-js/) (`chartreuse/langchain`, no server) and [LangGraph](/docs/agents/recipes/langgraph/) |
 
 Needs Node 18.17 or later.
+
+OpenCode's `opencode.json` has its own shape:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "chartreuse": { "type": "local", "command": ["npx", "-y", "chartreuse", "mcp"] }
+  }
+}
+```
+
+### App builders
+
+Lovable, Replit, v0 and Bolt run in the browser, so they use the remote server at `https://chartreuse.dev/mcp`. It needs no key and is read-only.
+
+| Builder | Where it goes |
+|---|---|
+| Lovable | Connectors › Add custom › MCP server. Paste the address and choose No authentication |
+| Replit | [Add it in one click](https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IkNoYXJ0cmV1c2UiLCJiYXNlVXJsIjoiaHR0cHM6Ly9jaGFydHJldXNlLmRldi9tY3AifQ==), or add a custom MCP server under Integrations |
+| v0 | **+** in the prompt box › MCPs. Add a custom server and choose No Auth |
+| Bolt | **+** in the chat box › Connectors › Manage connectors › Custom MCP server. Choose HTTP and None |
+
+Then ask for a chart, for example: *use Chartreuse to show our signups by month as an animated chart*.
+
+### Data platforms
+
+Snowflake and Posit install the Claude Code plugin, which carries the skill and the MCP server together. Databricks takes the skill.
+
+| Platform | How to add it |
+|---|---|
+| Snowflake Cortex Code (CoCo) | `cortex plugin install n3n-labs/chartreuse`. For the MCP server alone: `cortex mcp add chartreuse https://chartreuse.dev/mcp --type http` |
+| Posit Assistant (RStudio, Positron) | Run `/plugin`, add the marketplace `n3n-labs/chartreuse`, install `chartreuse` and approve its MCP server. For the skill alone: `npx skills add n3n-labs/chartreuse` |
+| Databricks Genie Code | Customizations › Skills › New › Upload from computer, then choose the [`skill/chartreuse`](https://github.com/n3n-labs/chartreuse/tree/main/skill/chartreuse) folder |
 
 ### One-click bundle
 
