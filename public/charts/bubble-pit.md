@@ -21,9 +21,11 @@
 - more than about 25 items
 
 ## Data it needs
-One object (not a list of rows) with keys `world`, `countries`; its fields: `world.users`, `world.year`, `countries[].country`, `countries[].users`, `countries[].year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
+One object (not a list of rows) with keys `noun`, `scope`, `world`, `countries`; its fields: `world.users`, `world.year`, `countries[].country`, `countries[].users`, `countries[].year` required; `noun`, `scope` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.
 
 ## Fields (data.json)
+- `noun` (text): what the bubbles are, plural, for the line under the total (optional; default "bubbles")
+- `scope` (text): where the overall total is from, e.g. "worldwide" or "in the EU" (optional; default "in total")
 - `world.users` (number, unit "people", format count): internet users worldwide
 - `world.year` (year): year of the world total
 - `countries[].country` (place): country

@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "chartreuse",
   "displayName": "Chartreuse",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Charts with motion and sound for your data: 218 chart types, an MCP server that picks the right one, and a skill that installs and renders it.",
   "logo": "public/favicon.svg",
   "suggestedPrompts": [

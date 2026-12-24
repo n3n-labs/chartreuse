@@ -16,6 +16,7 @@ import type { Role } from "./soundsynth";
 const ROLE_OF: Record<string, Role> = { appear: "appear", whoosh: "appear", highlight: "highlight", pop: "highlight", step: "step", tick: "step", land: "land", plink: "land",
   tap: "tap", roll: "roll", reveal: "reveal", done: "done", chime: "done", play: "play", speak: "speak" };
 const MOMENT = new Set<Role>(["reveal", "done"]);
+export const recording = () => typeof window !== "undefined" && Array.isArray((window as unknown as { __crSoundLog?: unknown }).__crSoundLog);
 const DRAW_MAX = 2500, DENSE = 150, AUTO_MAX = 4, INTERACT_MS = 900;
 
 // ---- per-chart mute (by chart id, remembered in localStorage) ----
@@ -40,6 +41,9 @@ export function cardSound(base: Sound, viz: HTMLElement, meta: ChartMeta, reduce
   const ok = (role: Role) => {
     if (dead || isMuted(meta.id)) return false;
     if (role === "speak") return true; // reading aloud is not a sound effect
+    // a rendered video (chartreuse render records every sound into window.__crSoundLog): nobody hovers, clicks or steps, so the
+    // steps, the closing moment and every auto sound play, only paced by the page's ~3 a second. The site keeps the rules below.
+    if (recording()) return true;
     if (role === "step") return false;
     if (role === "done" && !meta.soundPicks?.done) return false; // no closing "done" (Neha, 11 Dec: "Done is not good"), unless it is the chart's own motion sound
     if (stepping) { // notes or a pluck per step are a step's sound too; a moment the step means plays, at most every 2.5 s

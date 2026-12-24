@@ -26,6 +26,18 @@
   ],
   "fields": [
     {
+      "name": "noun",
+      "type": "text",
+      "description": "what the bubbles are, plural, for the line under the total (optional; default \"bubbles\")",
+      "optional": true
+    },
+    {
+      "name": "scope",
+      "type": "text",
+      "description": "where the overall total is from, e.g. \"worldwide\" or \"in the EU\" (optional; default \"in total\")",
+      "optional": true
+    },
+    {
       "name": "world.users",
       "type": "number",
       "description": "internet users worldwide",
@@ -47,7 +59,8 @@
       "type": "number",
       "description": "people using the internet",
       "unit": "people",
-      "format": "count"
+      "format": "count",
+      "sign": "non-negative"
     },
     {
       "name": "countries[].year",

@@ -42,7 +42,7 @@ const rate = new Rate();
 // silent; sound is for single moments, and the page never plays more than about 3 a second (Rate in soundsynth.ts).
 // Each chart adds its own rules on top (src/lib/soundgate.ts: quiet while it draws itself or while a pointer drags; its mute).
 function emit(role: Role, args: unknown[] = []) {
-  if (role === "step") return;
+  if (role === "step" && !Array.isArray(W().__crSoundLog)) return; // steps sound only in a rendered video (soundgate.ts recording)
   const now = performance.now(), theme = soundTheme(), w = W(), speed = +w.__crSoundSpeed || 1;
   if (!throttle.allow(role, theme, now, args, speed) || !rate.allow(role, now, speed)) return;
   const pick: string | undefined = w.__crSoundPick?.[role] || picks?.[role] || undefined;

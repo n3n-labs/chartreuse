@@ -1,0 +1,51 @@
+# Publish `chartreuse` to npm when a GitHub Release is published on the public repo. No npm login and no token: npm trusts
+# this workflow through GitHub OIDC ("trusted publishing", docs.npmjs.com/trusted-publishers).
+# One-time setup on npmjs.com > chartreuse > Settings > Trusted publishing > GitHub Actions: organization n3n-labs,
+# repository chartreuse, workflow publish-npm.yml, no environment, and allow `npm publish`. npm drops a new setup that
+# hasn't published within 2 days, so add it right before a release. Renaming this file breaks the trust.
+# Runs only in the public repo; the job is skipped everywhere else.
+name: publish-npm
+on:
+  release:
+    types: [published]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'n3n-labs/chartreuse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      CHARTREUSE_TELEMETRY: "0"
+      NPM_VERSION: "11.21.0"   # trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+      - name: The release tag matches package.json, and npm doesn't have this version
+        run: |
+          v=$(jq -r .version package.json)
+          if [ "$GITHUB_EVENT_NAME" = release ] && [ "$GITHUB_REF_NAME" != "v$v" ]; then echo "release $GITHUB_REF_NAME, but package.json says $v"; exit 1; fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/chartreuse/$v")
+          case "$code" in
+            404) echo "PUBLISH=1" >> "$GITHUB_ENV" ;;
+            200) echo "chartreuse@$v is already on npm; nothing to publish" ;;
+            *) echo "the npm registry answered $code"; exit 1 ;;
+          esac
+      - if: env.PUBLISH == '1'
+        run: |
+          npm ci
+          npm run check
+          npm test
+          npm pack --pack-destination "$RUNNER_TEMP"
+          npx -y "npm@$NPM_VERSION" publish "$RUNNER_TEMP/chartreuse-$(jq -r .version package.json).tgz" --access public

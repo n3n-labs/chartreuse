@@ -1,0 +1,5 @@
+{"noun": "languages", "scope": "on GitHub", "world": {"year": 2025, "users": 180000000}, "countries": [
+ {"country": "JavaScript", "users": 38000000, "year": 2025}, {"country": "Python", "users": 36000000, "year": 2025},
+ {"country": "TypeScript", "users": 24000000, "year": 2025}, {"country": "Java", "users": 15000000, "year": 2025},
+ {"country": "C#", "users": 9000000, "year": 2025}, {"country": "Go", "users": 6000000, "year": 2025},
+ {"country": "Rust", "users": 4500000, "year": 2025}]}

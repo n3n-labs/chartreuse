@@ -2,10 +2,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { mkdtempSync, readFileSync, existsSync } from "node:fs";
+import { mkdtempSync, readFileSync, existsSync, writeFileSync } from "node:fs";
 import { tmpdir, homedir, userInfo, hostname } from "node:os";
 import { join } from "node:path";
-import { status, sanitize, payload, send, errorClass, cliFlags, takeVia, machine, invocation, NOTICE } from "../cli/telemetry.mjs";
+import { status, sanitize, payload, send, readPending, errorClass, cliFlags, takeVia, machine, invocation, NOTICE } from "../cli/telemetry.mjs";
 
 const KEY = "phc_test_key";
 const dir = () => mkdtempSync(join(tmpdir(), "cr-tel-"));
@@ -106,4 +106,27 @@ test("a hanging endpoint costs at most about 1.5 s and never throws", async () =
 test("an unreachable or broken host never throws", async () => {
   assert.equal((await send([{ event: "x", properties: {} }], env({ CHARTREUSE_POSTHOG_HOST: "http://127.0.0.1:9" }))).sent, false);
   assert.equal((await send([{ event: "x", properties: {} }], env({ CHARTREUSE_POSTHOG_HOST: "not a url" }))).sent, false);
+});
+
+test("a ~/.config/chartreuse/internal file turns telemetry off for good on that machine", () => {
+  const e = env(); assert.equal(status(e).on, true);
+  writeFileSync(join(e.CHARTREUSE_CONFIG_DIR, "internal"), "");
+  assert.deepEqual([status(e).on, status(e).reason], [false, "internal marker"]);
+});
+
+test("events that fail to send wait for the next run, then go once", async () => {
+  const e = env();
+  const fail = async () => { throw new Error("offline"); };
+  const r1 = await send([{ event: "cli.command_run", properties: { command: "add" } }], e, fail);
+  assert.equal(r1.sent, false); assert.equal(r1.queued, 1);
+  assert.equal(readPending(e).length, 1, "the first run's event is kept");
+  let body: any;
+  const ok = async (_u: string, init: any) => { body = JSON.parse(init.body); return { ok: true, status: 200 }; };
+  const r2 = await send([{ event: "cli.command_run", properties: { command: "render" } }], e, ok);
+  assert.equal(r2.sent, true); assert.equal(r2.flushed, 1);
+  assert.deepEqual(body.batch.map((b: any) => b.properties.command), ["add", "render"], "the waiting event goes first, with its own time");
+  assert.equal(readPending(e).length, 0, "sent events are not sent again");
+  const off = { ...e, CHARTREUSE_TELEMETRY: "0" };
+  await send([{ event: "x", properties: {} }], off, fail);
+  assert.equal(readPending(off).length, 0, "nothing is kept while telemetry is off");
 });

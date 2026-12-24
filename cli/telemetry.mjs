@@ -1,5 +1,5 @@
 // Anonymous usage telemetry for the CLI and the MCP server (docs/metrics.md, README "Telemetry").
-// On by default; off with CHARTREUSE_TELEMETRY=0, DO_NOT_TRACK=1, CI=true or CHARTREUSE_INTERNAL=1 (Neha's own testing).
+// On by default; off with CHARTREUSE_TELEMETRY=0, DO_NOT_TRACK=1, CI=true, CHARTREUSE_INTERNAL=1 or a ~/.config/chartreuse/internal file (our own machines).
 // Sends only: the command or MCP tool, chart ids, format/size/tone/paper/pattern/mode/theme preset, success or failure with an
 // error class, duration, CLI version, OS family, Node major, how it was invoked (MCP, skill, an agent) and a random machine id
 // kept in ~/.config/chartreuse/id. Never data, file paths, usernames, tokens, hostnames or error messages: every value passes
@@ -26,6 +26,8 @@ export function status(env = process.env) {
   if (ON.test(env.DO_NOT_TRACK || "")) return { on: false, reason: "DO_NOT_TRACK" };
   if (ON.test(env.CI || "")) return { on: false, reason: "CI" };
   if (ON.test(env.CHARTREUSE_INTERNAL || "")) return { on: false, reason: "CHARTREUSE_INTERNAL" };
+  // A maintainer's machine, for good: `touch ~/.config/chartreuse/internal` (no env var to forget in each shell or agent)
+  if (existsSync(join(configDir(env), "internal"))) return { on: false, reason: "internal marker" };
   if (!key || key === KEY_PLACEHOLDER) return { on: false, reason: "no key" };
   // Running from the Chartreuse source (a git checkout), not an installed package: development, never counted.
   if (IN_REPO && !ON.test(env.CHARTREUSE_TELEMETRY_FORCE || "")) return { on: false, reason: "source checkout" };
@@ -127,16 +129,41 @@ export function payload(events, { key, id, first }) {
     properties: { ...sanitize({ ...base, ...properties }), $process_person_profile: false, $geoip_disable: true, $lib: "chartreuse-cli" } })) };
 }
 
-/** Send events. Resolves (never rejects) within about 1.5 s, whatever the network does. */
-export async function send(events, env = process.env) {
+// Events that couldn't be sent (offline, a sandbox without network, a slow first connection) wait in
+// ~/.config/chartreuse/pending.json and go with the next send, so a first run behind a flaky network still counts.
+// At most 100 events, none older than 7 days; nothing is kept while telemetry is off.
+const PENDING_MAX = 100, PENDING_DAYS = 7;
+const pendingFile = (env) => join(configDir(env), "pending.json");
+export function readPending(env = process.env) {
+  try {
+    const cutoff = Date.now() - PENDING_DAYS * 864e5, items = JSON.parse(readFileSync(pendingFile(env), "utf8"));
+    return Array.isArray(items) ? items.filter((e) => e && typeof e.event === "string" && Date.parse(e.timestamp) > cutoff).slice(-PENDING_MAX) : [];
+  } catch { return []; }
+}
+function writePending(items, env) {
+  try { if (items.length) { mkdirSync(configDir(env), { recursive: true }); writeFileSync(pendingFile(env), JSON.stringify(items.slice(-PENDING_MAX))); }
+    else if (existsSync(pendingFile(env))) writeFileSync(pendingFile(env), "[]"); } catch {}
+}
+
+/** Send events (plus any still waiting from an earlier run). Resolves (never rejects) within about 1.5 s, whatever the network does. */
+let flushing = false; // one send at a time carries the waiting events (MCP tool calls can overlap)
+export async function send(events, env = process.env, doFetch = (...a) => fetch(...a)) {
+  let batch = [], waiting = [];
+  const keep = () => writePending(waiting.length ? batch : [...readPending(env), ...batch], env);
   try {
     const s = status(env); if (!s.on || !events.length) return { sent: false, reason: s.reason || "nothing" };
     const m = machine(env);
-    const body = JSON.stringify(payload(events, { key: s.key, id: m.id, first: m.first }));
+    const body = payload(events, { key: s.key, id: m.id, first: m.first });
+    waiting = flushing ? [] : readPending(env); if (waiting.length) flushing = true;
+    batch = [...waiting.map((e) => ({ ...e, distinct_id: m.id })), ...body.batch];
     const ac = new AbortController(), t = setTimeout(() => ac.abort(), TIMEOUT_MS);
-    try { const r = await fetch(`${s.host}/batch/`, { method: "POST", headers: { "content-type": "application/json" }, body, signal: ac.signal }); return { sent: r.ok, status: r.status }; }
-    finally { clearTimeout(t); }
-  } catch { return { sent: false, reason: "error" }; }
+    try {
+      const r = await doFetch(`${s.host}/batch/`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, batch }), signal: ac.signal });
+      if (r.ok) { if (waiting.length) writePending([], env); } else keep();
+      return { sent: r.ok, status: r.status, queued: r.ok ? 0 : batch.length, flushed: r.ok ? waiting.length : 0 };
+    } finally { clearTimeout(t); }
+  } catch { if (batch.length) keep(); return { sent: false, reason: "error", queued: batch.length }; }
+  finally { if (waiting.length) flushing = false; }
 }
 
 // ---------- the CLI hook: wraps one command run
@@ -152,7 +179,7 @@ export async function runTracked(cmd, argv, run) {
     exit_code: error ? 1 : process.exitCode || 0, error_class: error ? errorClass(error) : failed ? "exit_code" : undefined } }];
   if (cmd === "render") events.push({ event: failed ? "render.failed" : "render.completed", properties: { ...common, chart_id: ids[0], error_class: error ? errorClass(error) : undefined } });
   if (cmd === "theme" && common.theme_kind) events.push({ event: "theme.built", properties: { ...common, success: !failed, error_class: failed ? (error ? errorClass(error) : "checks") : undefined } });
-  if (cmd === "add" && result) {
+  if (result?.added || result?.blocked) { // add, or render adding a chart that wasn't in the project yet
     for (const c of result.added || []) events.push({ event: "chart.installed", properties: { ...common, chart_id: c.id, tier: c.tier } });
     for (const c of result.blocked || []) events.push({ event: "chart.install_blocked", properties: { ...common, chart_id: c.id, tier: c.tier, reason: c.reason } });
   }

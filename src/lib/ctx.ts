@@ -7,7 +7,7 @@ import { fmt } from "./fmt";
 import { makeNote } from "./annotate";
 import { resolvePhysics, type Feel, type Physics, type PhysicsValues } from "./look";
 import { startFeel } from "./feel";
-import { cardSound } from "./soundgate";
+import { cardSound, recording } from "./soundgate";
 import { addonsOf, drawAddons, resetMarks, setAnchor, type Addon } from "./addons";
 import { esc } from "./table";
 import { motionSound } from "./kit";
@@ -90,14 +90,15 @@ export function motionKind(root: Element): "across" | "up" | "scatter" | null {
 }
 /** the chart families whose entry sound follows their motion so far (rolled out in batches, each one heard first) */
 export const FOLLOW_FAMILIES = new Set<string>(["compare", "parts", "hierarchy", "flow", "time", "spread", "maps", "relationships", "scale", "text"]); // all, since 11 Dec (Neha: "go ahead")
-export function entryMotion(root: Element): { at: number; ms: number; pos: (p: number) => number } | null {
+export function entryMotion(root: Element): { at: number; ms: number; pos: (p: number) => number; starts: number[] } | null {
   const all = root.getElementsByTagName("*"), ts: Sched[] = [];
   for (let i = 0; i < all.length && ts.length < 4000; i++) { const tr = (all[i] as unknown as { __transition?: Record<string, Sched> }).__transition; if (!tr) continue;
     for (const k in tr) { const t = tr[k]; if (t && t.duration > 16 && t.state <= 1 && typeof t.ease === "function") ts.push(t); } }
   if (!ts.length) return null;
   const sample = ts.length > 600 ? ts.filter((_t, i) => i % Math.ceil(ts.length / 600) === 0) : ts;
   const t0 = Math.min(...sample.map((t) => t.delay)), t1 = Math.max(...sample.map((t) => t.delay + t.duration));
-  return { at: t0, ms: t1 - t0, pos: (p) => { const t = t0 + p * (t1 - t0); let s = 0; for (const x of sample) s += x.ease(Math.max(0, Math.min(1, (t - x.delay) / x.duration))); return s / sample.length; } };
+  const starts = [...new Set(ts.map((t) => Math.round(t.delay / 50) * 50))].sort((a, b) => a - b); // when marks begin to move, to 50 ms
+  return { at: t0, ms: t1 - t0, starts, pos: (p) => { const t = t0 + p * (t1 - t0); let s = 0; for (const x of sample) s += x.ease(Math.max(0, Math.min(1, (t - x.delay) / x.duration))); return s / sample.length; } };
 }
 
 export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta, data: unknown, hooks: FrameHooks): Ctx {
@@ -123,7 +124,10 @@ export function makeCtx(el: HTMLElement, controls: HTMLElement, meta: ChartMeta,
       let kind: MotionKind = (pick as MotionKind) ?? motionKindOf(meta.motion) ?? motionKind(el) ?? motionKindOf(meta.motion, false) ?? "across", chord: "a" | "b" | "c" | undefined;
       if (kind === "across" && meta.family === "flow") kind = "roll"; // rolling: flows only
       if (kind.startsWith("chord-")) { chord = kind.slice(6) as "a" | "b" | "c"; kind = "chord"; } else if (kind === "across") { kind = "chord"; chord = "a"; } // left to right: Chord A
-      el.dataset.crMotion = chord ? `chord-${chord}` : kind; motionSound(ctx, { ms: m.ms, at: m.at, pos: m.pos, kind, chord }); quietTill = performance.now() + m.at + m.ms + 150; return; }
+      el.dataset.crMotion = chord ? `chord-${chord}` : kind; motionSound(ctx, { ms: m.ms, at: m.at, pos: m.pos, kind, chord }); quietTill = performance.now() + m.at + m.ms + 150;
+      // a rendered video: also a soft pop as each wave of marks appears (charts whose other sounds wait for a hover), pitched up in order
+      if (recording()) { let lastAt = -1e9, n = 0; for (const at of m.starts) if (at - lastAt >= 300) { lastAt = at; const i = n++; window.setTimeout(() => F.sound.pop(i), at); } }
+      return; }
     h.calls.forEach((a) => F.sound.appear(...(a as []))); };
   // feel (src/lib/feel.ts): springs, reactive marks, the finishing beat; Calm under reduced motion
   // this chart's sound (src/lib/soundgate.ts): quiet while it draws itself, in a step, or while dragged on a dense chart; its own mute

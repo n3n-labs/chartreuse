@@ -11,10 +11,12 @@
   "useWhen": ["a playful look at 5 to 20 sizes", "the two or three biggest items dominate", "a touch screen or a talk where people can play with the data"],
   "avoidWhen": ["readers must compare close values (use sorted bars)", "positions should mean something (bubbles land where physics puts them)", "more than about 25 items"],
   "fields": [
+    { "name": "noun", "type": "text", "description": "what the bubbles are, plural, for the line under the total (optional; default \"bubbles\")", "optional": true },
+    { "name": "scope", "type": "text", "description": "where the overall total is from, e.g. \"worldwide\" or \"in the EU\" (optional; default \"in total\")", "optional": true },
     { "name": "world.users", "type": "number", "description": "internet users worldwide", "unit": "people", "format": "count" },
     { "name": "world.year", "type": "year", "description": "year of the world total" },
     { "name": "countries[].country", "type": "place", "description": "country" },
-    { "name": "countries[].users", "type": "number", "description": "people using the internet", "unit": "people", "format": "count" },
+    { "name": "countries[].users", "type": "number", "description": "people using the internet", "unit": "people", "format": "count", "sign": "non-negative" },
     { "name": "countries[].year", "type": "year", "description": "latest year with data" }
   ],
   "interactive": ["drag"],

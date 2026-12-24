@@ -408,6 +408,7 @@ ${fonts.google ? GOOGLE : ""}${fonts.css ? `<style>${fonts.css}</style>` : ""}
 <style>
 html, body { margin: 0; width: ${w}px; height: ${h}px; overflow: hidden; background: var(--surface); }
 body::after { display: none; }
+.cr-touch-hint { display: none; } /* "drag a bubble..." prompts mean nothing in a video or an image */
 #chart.cr-frame { position: absolute; inset: 0; border: 0; border-radius: 0; margin: 0; padding: ${P}px ${P}px ${q((portrait ? 40 : 32) + (mark || credit ? 22 : 0))}px; gap: ${q(portrait ? 28 : 18)}px; justify-content: center; }
 #chart .cr-head { display: flex; flex-direction: column; gap: ${q(8)}px; }
 #chart .cr-title { font-size: ${T}px; line-height: 1.15; margin: 0; }

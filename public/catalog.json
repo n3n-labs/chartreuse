@@ -1,6 +1,6 @@
 {
   "name": "Chartreuse",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "count": 218,
   "families": {
     "compare": "Values per item",
@@ -313,6 +313,18 @@
       ],
       "fields": [
         {
+          "name": "noun",
+          "type": "text",
+          "description": "what the bubbles are, plural, for the line under the total (optional; default \"bubbles\")",
+          "optional": true
+        },
+        {
+          "name": "scope",
+          "type": "text",
+          "description": "where the overall total is from, e.g. \"worldwide\" or \"in the EU\" (optional; default \"in total\")",
+          "optional": true
+        },
+        {
           "name": "world.users",
           "type": "number",
           "description": "internet users worldwide",
@@ -334,7 +346,8 @@
           "type": "number",
           "description": "people using the internet",
           "unit": "people",
-          "format": "count"
+          "format": "count",
+          "sign": "non-negative"
         },
         {
           "name": "countries[].year",
@@ -342,7 +355,7 @@
           "description": "latest year with data"
         }
       ],
-      "needs": "One object (not a list of rows) with keys `world`, `countries`; its fields: `world.users`, `world.year`, `countries[].country`, `countries[].users`, `countries[].year` required. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
+      "needs": "One object (not a list of rows) with keys `noun`, `scope`, `world`, `countries`; its fields: `world.users`, `world.year`, `countries[].country`, `countries[].users`, `countries[].year` required; `noun`, `scope` optional. Field names are the chart's: rename yours to match, or pass `--field chart=yours` to `chartreuse render`.",
       "tags": [
         "physics",
         "Matter.js",
