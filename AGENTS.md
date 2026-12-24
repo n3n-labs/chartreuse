@@ -17,6 +17,10 @@ In the private repo, before changing or running anything, read `context/README.m
 
 All open source (Neha 2026-12-07): every chart is free and MIT, and each `meta.json` has `"tier": "free"`. There is no paid tier: no price, Buy, checkout, sponsor or payment wording anywhere in the code, the site, the CLI or the MCP server.
 
+## Keep our own runs out of telemetry
+
+Whenever you run the CLI (`npx chartreuse ...`, `node cli/chartreuse.mjs ...`) or the MCP server while working on Chartreuse, set `CHARTREUSE_INTERNAL=1` (with `CHARTREUSE_NO_STAR=1` for scripts). That turns telemetry off, so maintainer and agent runs don't count as installs or renders in the usage numbers. It applies to tests in temp folders, renders for posts and videos, and release checks. Tests that spawn the CLI set `CHARTREUSE_TELEMETRY=0` themselves. On a maintainer machine, `touch ~/.config/chartreuse/internal` turns it off for good (CLI 0.1.6 and later). Calls to the remote MCP server at chartreuse.dev/mcp from tests send the header `x-chartreuse-internal: 1`.
+
 ## Add or change a chart
 
 Any work in `src/charts/` follows `.claude/skills/add-chart/SKILL.md` (Claude loads it as the `add-chart` skill; other agents read the file first). It holds the steps from data to a clean grade, the design rules, the `meta.json` options in `reference/meta.md` and the gotchas that broke real charts in `reference/gotchas.md`. A chart is done when `npm run grade -- <id>` shows no ✗ and you have looked at every render it writes to `qa/grades/<id>/`.

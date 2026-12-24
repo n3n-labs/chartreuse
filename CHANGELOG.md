@@ -6,10 +6,27 @@ While the version is `0.x`, a minor release may change a chart's options or outp
 
 ## [Unreleased]
 
+### Changed
+
+- Telemetry: events that fail to send (offline, a sandbox without network, a slow first connection) now wait in `~/.config/chartreuse/pending.json` and go with the next run, so a first run behind a flaky network still counts. At most 100 events, kept 7 days; nothing is kept while telemetry is off.
+
 ### Added
 
 - Setup for GitHub Copilot, OpenCode, Lovable, Replit, v0 and Bolt in the README and docs, and for Snowflake Cortex Code, Posit Assistant and Databricks Genie Code in the docs.
 - Anonymous usage counts recognise GitHub Copilot and OpenCode as the agent running the CLI.
+
+## [0.1.6] - 2026-12-23
+
+### Added
+
+- Telemetry stays off on a machine with a `~/.config/chartreuse/internal` file, for maintainers who don't want to set `CHARTREUSE_INTERNAL=1` in every shell.
+
+### Changed
+
+- Rendered videos keep their sound: Play steps, the closing chime (marble-race's finish) and the automatic sounds play in `chartreuse render`, paced at about 3 a second, and marks that pop in get a soft pop. The site's sound rules are unchanged.
+- bubble-pit: the line under the total takes optional `noun` and `scope` data fields, so any data reads right; flat bubbles with no border; its drag hint is left out of videos and images.
+- unit-dots: a `views` hint's cuts and labels apply to fields the example doesn't have; a thousand or more dots shrink to fit the frame; no dot borders.
+- `npx chartreuse render <id>` adds the chart first when it isn't in the project yet (it used to stop with "Add it first"). Render before add was the most common first-run failure.
 
 ## [0.1.5] - 2026-12-22
 
@@ -93,7 +110,8 @@ The first public release.
 
 All charts are free and open source under the MIT license.
 
-[Unreleased]: https://github.com/n3n-labs/chartreuse/compare/v0.1.5...HEAD
+[Unreleased]: https://github.com/n3n-labs/chartreuse/compare/v0.1.6...HEAD
+[0.1.6]: https://github.com/n3n-labs/chartreuse/releases/tag/v0.1.6
 [0.1.5]: https://github.com/n3n-labs/chartreuse/releases/tag/v0.1.5
 [0.1.4]: https://github.com/n3n-labs/chartreuse/releases/tag/v0.1.4
 [0.1.0]: https://github.com/n3n-labs/chartreuse/releases/tag/v0.1.0

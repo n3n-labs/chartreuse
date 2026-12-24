@@ -38,8 +38,8 @@ async function list() {
   console.log(`\n${rows.length} charts. Add one: npx chartreuse add <name>`);
 }
 
-async function add() {
-  if (!args.length) die("Name at least one chart: npx chartreuse add dumbbell");
+async function add(names = args, { forRender = false } = {}) {
+  if (!names.length) die("Name at least one chart: npx chartreuse add dumbbell");
   const { items, core } = await index(), byName = new Map(items.map((i) => [i.name, i])), root = flags.dir || ".";
   const deps = new Set(), written = [], added = [], blocked = [], missing = []; // missing: unknown names, kept out of telemetry
   const install = (item) => { for (const f of item.files) { const p = join(root, f.target);
@@ -47,7 +47,7 @@ async function add() {
       mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, f.content); written.push(p); }
     (item.dependencies || []).forEach((d) => deps.add(d)); };
   if (!existsSync(join(root, "chartreuse/lib/mount.ts")) || flags.overwrite) install(await get(core));
-  for (const name of args) {
+  for (const name of names) {
     const it = byName.get(name); if (!it) { console.error(`No chart "${name}". See: npx chartreuse list`); missing.push(name); continue; }
     try {
       const before = written.length;
@@ -59,7 +59,7 @@ async function add() {
   }
   written.forEach((p) => console.log(`  wrote ${p}`));
   if (deps.size) console.log(`\nInstall: npm i ${[...deps].join(" ")}`);
-  if (written.length) console.log(`\nUse it:\n  import "./chartreuse/chartreuse.css";\n  import { mount } from "./chartreuse/lib/mount";\n  import render from "./chartreuse/charts/${added[0]?.id ?? args[0]}/index";\n  import meta from "./chartreuse/charts/${added[0]?.id ?? args[0]}/meta.json";\n  import data from "./chartreuse/charts/${added[0]?.id ?? args[0]}/data.json";   // swap in your rows, same fields\n  mount(document.getElementById("chart"), render, { meta, data });`);
+  if (written.length && !forRender) console.log(`\nUse it:\n  import "./chartreuse/chartreuse.css";\n  import { mount } from "./chartreuse/lib/mount";\n  import render from "./chartreuse/charts/${added[0]?.id ?? names[0]}/index";\n  import meta from "./chartreuse/charts/${added[0]?.id ?? names[0]}/meta.json";\n  import data from "./chartreuse/charts/${added[0]?.id ?? names[0]}/data.json";   // swap in your rows, same fields\n  mount(document.getElementById("chart"), render, { meta, data });`);
   const failed = [...missing, ...blocked.map((b) => b.id)];
   if (written.length) { const star = starNote(process.env, "cli-add"); if (star) console.error(`\n${star}  (shown once; CHARTREUSE_NO_STAR=1 turns it off)`); }
   if (failed.length) { console.error(`\nNot added: ${failed.join(", ")}`); process.exitCode = 1; } // a partial add is a failure: agents and scripts check the exit code
@@ -72,7 +72,22 @@ async function mcp() {
   await import(existsSync(built) ? built.href : new URL("../mcp/server.ts", import.meta.url).href);
 }
 
-const render = () => import("./render.mjs").then((m) => m.render(rest));
+// render <name> before add <name> was the most common first-run failure (PostHog render.failed unknown_chart, Dec 2026),
+// so a chart that isn't in the project yet is added first, the same as npx chartreuse add <name> would.
+async function render() {
+  const m = await import("./render.mjs"), id = args[0];
+  let result;
+  if (id && !flags.help && !m.findRoot(id, flags.dir).root) {
+    const items = await index().then((r) => r.items, () => []); // offline: render's own "Add it first" message follows
+    if (items.some((i) => i.name === id)) {
+      console.error(`${id} isn't in this project yet, so adding it first (npx chartreuse add ${id}${flags.dir ? ` --dir ${flags.dir}` : ""}).`);
+      result = await add([id], { forRender: true });
+      if (process.exitCode) return result;
+    }
+  }
+  await m.render(rest);
+  return result;
+}
 const run = { list, add, render, mcp, theme: () => theme(rest), studio: async () => studio(rest) }[cmd];
 if (!run) console.log("chartreuse list [--type <data type>]\nchartreuse add <names…> [--dir src] [--overwrite]\nchartreuse render <name> [--format mp4|gif|png] [--size 1080x1920] (--help)\nchartreuse theme --preset <name> | --from \"#hex,#hex\"\nchartreuse studio <name> [--look look.json]   (the Studio link: tweak type, size and motion before you record)\nchartreuse mcp   (MCP server on stdio)\nCharts with motion and sound, by data type. " + SITE);
 else runTracked(cmd, rest, run).catch((e) => die(cmd === "render" && !e.quiet ? e.stack || e.message : e.message));

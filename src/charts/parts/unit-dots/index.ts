@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import type { ChartRender } from "../../../lib/types";
-import { bind, clip, dur, num, hint, fillH , edge } from "../../../lib/kit";
+import { bind, clip, dur, num, hint, fillH } from "../../../lib/kit";
 
 // place = each dot's label, mag = its size; every other field can group the dots (hints.views)
 type Quake = { place: string; mag: number; [k: string]: unknown };
@@ -24,7 +24,7 @@ function views(ctx: Ctx, quakes: Quake[]): View[] {
     const key = v.field, f = num(ctx, key), name = v.name ?? pretty(key), vals = quakes.map((q) => q[key]).filter((x) => x != null && x !== "");
     // numbers: the hint's cuts while the field keeps the hint's unit, else the data's thirds
     if (vals.every((x) => typeof x === "number")) {
-      const vs = (vals as number[]).slice().sort(d3.ascending), own = v.cuts?.length && (v.unit == null || v.unit === f.unit);
+      const vs = (vals as number[]).slice().sort(d3.ascending), own = v.cuts?.length && (v.unit == null || !f.unit || v.unit === f.unit); // a field the meta doesn't describe has no unit to clash with
       const c = own ? v.cuts!.slice().sort(d3.ascending) : [d3.quantileSorted(vs, 1 / 3) ?? 0, d3.quantileSorted(vs, 2 / 3) ?? 0];
       const groups = own && v.labels?.length === c.length + 1 ? v.labels : [`under ${f(c[0])}`, ...c.slice(1).map((x, i) => `${f.short(c[i])} to ${f(x)}`), `${f(c[c.length - 1])} and up`];
       return { name, groups, of: (q: Quake) => d3.bisectRight(c, +(q[key] as number)) };
@@ -49,19 +49,22 @@ const render: ChartRender = (ctx) => {
   const t = hint<string>(ctx, "trim"), trim = t ? new RegExp(t, "g") : null, tidy = (s: string) => (trim ? String(s).replace(trim, "") : String(s));
   const ink = (k: number) => (k < 6 ? ctx.ink(k) : ctx.rest);
   // dot size grows with the value across the data's range (4.5 to 9.3 px for magnitudes 6 to 7.5 in the example)
-  const [m0, m1] = d3.extent(quakes, (q) => +q.mag) as [number, number], rOf = (m: number) => 4.5 + ((m - m0) / (m1 - m0 || 1)) * 4.8;
   // phones (docs/mobile.md): a 340-wide, taller drawing so the groups have room side by side
   const narrow = ctx.width < 520, W = narrow ? 340 : 600, H = narrow ? fillH(ctx, 340, 440, 620) : 360, cy = narrow ? 90 + (H - 90) / 2 : 200, g = ctx.svg(W, H);
+  // many dots (a thousand satellites): shrink them all so their area fits the space under the counts, about half of it packed
+  const [m0, m1] = d3.extent(quakes, (q) => +q.mag) as [number, number], r0 = (m: number) => 4.5 + ((m - m0) / (m1 - m0 || 1)) * 4.8;
+  const space = (W - (narrow ? 16 : 80)) * (H - 100) * 0.42, need = d3.sum(quakes, (q) => Math.PI * (r0(+q.mag) + 1.2) ** 2) || 1;
+  const k = Math.min(1, Math.sqrt(space / need)), rOf = (m: number) => Math.max(1.2, r0(m) * k);
   const nodes: Node[] = quakes.map((q, i) => ({ ...q, i, r: rOf(q.mag), x: W / 2 + Math.cos(i) * 60, y: cy + Math.sin(i * 1.7) * 60 }));
   let view = 0;
   const cx = (k: number, n: number) => (narrow ? 8 : 40) + ((W - (narrow ? 16 : 80)) * (k + 0.5)) / n;
   const sim = d3.forceSimulation<Node>(nodes).force("x", d3.forceX<Node>((n) => cx(VIEWS[view].of(n), VIEWS[view].groups.length)).strength(0.09))
-    .force("y", d3.forceY<Node>(cy).strength(0.08)).force("c", d3.forceCollide<Node>((n) => n.r + 1.2).iterations(2)).alphaDecay(0.03).stop();
+    .force("y", d3.forceY<Node>(cy).strength(0.08)).force("c", d3.forceCollide<Node>((n) => n.r + Math.max(0.4, 1.2 * k)).iterations(2)).alphaDecay(0.03).stop();
   for (let k = 0; k < 260; k++) sim.tick();
 
   const head = g.append("g");
   const dot = g.append("g").selectAll("circle").data(nodes).join("circle").attr("cx", (n) => n.x).attr("cy", (n) => n.y).attr("r", (n) => n.r)
-    .style("fill", (n) => ink(VIEWS[view].of(n))).style("stroke", edge).attr("stroke-width", 1);
+    .style("fill", (n) => ink(VIEWS[view].of(n))); // flat, no border (Neha, 15 Dec)
   const strong = nodes.reduce((a, b) => (b.mag > a.mag ? b : a));
   const ring = g.append("circle").attr("r", strong.r + 5).style("fill", "none").style("stroke", "var(--fg)").attr("stroke-width", 1.2).attr("stroke-dasharray", "2 3");
   const ringLab = g.append("text").attr("class", "lab").attr("text-anchor", "middle").style("font-size", "11px").text(`${hint<string>(ctx, "ring") ?? "Largest"}: ${fm.short(strong.mag)}, ${tidy(strong.place)}`);

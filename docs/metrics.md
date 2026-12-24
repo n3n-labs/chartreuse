@@ -138,6 +138,7 @@ Amounts are in cents of the order currency (USD).
 ### Retention
 
 - **Weekly active machines:** unique machine ids on `cli.command_run` and `mcp.tool_called`, per week.
+- **First runs (the installs goal):** machines whose first event is `cli.command_run`, `mcp.tool_called`, `chart.installed` or `render.completed`, leaving out `own_use` and **every `via = remote` event**: the remote server makes a new random id for each call (it keeps no sessions), so each remote call would look like a new machine. Count remote calls on their own, as calls.
 - **Returning machines:** PostHog retention on `cli.command_run`, first time, then each week.
 - **Returning visitors** cannot be measured beyond one day in cookieless mode, because the hash resets daily. This is the price of having no banner.
   - Use `referrer_kind = direct` visits and `/m` visits as a proxy.
@@ -194,6 +195,7 @@ Amounts are in cents of the order currency (USD).
   - `DO_NOT_TRACK=1`;
   - `CI=true`;
   - `CHARTREUSE_INTERNAL=1`;
+  - a file at `~/.config/chartreuse/internal` (our own machines, for good: `mkdir -p ~/.config/chartreuse && touch ~/.config/chartreuse/internal`; from 0.1.6);
   - or while the key is still the placeholder `phc_REPLACE`.
 - **First run:** a two-line notice on stderr, printed once, when `~/.config/chartreuse/id` is made.
 - **Sent only:** the allow-list in `cli/telemetry.mjs` (`ALLOWED`). Every string value must match a short slug pattern, so a path, sentence, email or token can't pass.
@@ -202,6 +204,7 @@ Amounts are in cents of the order currency (USD).
   - The MCP `need` text and data samples are never sent.
 - **Never blocks:**
   - one POST to `<host>/batch/` with a 1.5 s timeout;
+  - if that fails (offline, a sandbox without network, a slow first connection), the events wait in `~/.config/chartreuse/pending.json` (at most 100, none older than 7 days) and go with the next send; nothing is kept while telemetry is off;
   - errors are swallowed;
   - the MCP server doesn't wait for it at all.
 - **Override:** `CHARTREUSE_POSTHOG_KEY` and `CHARTREUSE_POSTHOG_HOST` (for tests, or EU hosting).

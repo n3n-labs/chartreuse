@@ -7,5 +7,5 @@ const all = [...latest].map(([country, v]) => ({ country, ...v }));
 const YEAR = Math.max(...all.map((r) => r.year));
 const cur = all.filter((r) => r.year >= YEAR - 1).sort((a, b) => b.users - a.users);
 const world = rows.find((r) => r.entity === "World" && +r.year === YEAR) || rows.filter((r) => r.entity === "World").sort((a, b) => b.year - a.year)[0];
-writeFileSync(new URL("./data.json", import.meta.url), JSON.stringify({ world: world ? { year: +world.year, users: +world.it_net_user_zs_number } : null, countries: cur.slice(0, 16).map((r) => ({ country: r.country, users: Math.round(r.users), year: r.year })) }, null, 1));
+writeFileSync(new URL("./data.json", import.meta.url), JSON.stringify({ noun: "countries", scope: "worldwide", world: world ? { year: +world.year, users: +world.it_net_user_zs_number } : null, countries: cur.slice(0, 16).map((r) => ({ country: r.country, users: Math.round(r.users), year: r.year })) }, null, 1));
 console.log(YEAR, world, cur.slice(0, 16));

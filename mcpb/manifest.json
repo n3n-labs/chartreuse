@@ -3,7 +3,7 @@
   "manifest_version": "0.3",
   "name": "chartreuse",
   "display_name": "Chartreuse",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Pick the right chart for your data from 218 chart types with motion and sound, then get its source code.",
   "long_description": "Chartreuse is an open-source (MIT) chart library for people and AI agents. This extension lets Claude suggest a chart for your data and what you want readers to take away, explain when each chart works and when it doesn't, show the data shape it needs, and hand over the chart's source code. Every tool only reads the public catalogue at chartreuse.dev and changes nothing on your computer. Install a chart into a project with `npx chartreuse add <id>`, or render it to MP4 with `npx chartreuse render <id>`.",
   "author": { "name": "Neha Nupoor", "url": "https://chartreuse.dev" },

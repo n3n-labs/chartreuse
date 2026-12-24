@@ -6,6 +6,10 @@ summary: How sound works in Chartreuse, a JavaScript chart library with sound, a
 ---
 Chartreuse is a JavaScript chart library with sound: every chart can make its own sounds, synthesised in the browser with Web Audio, off until the viewer turns them on, and recorded into the MP4 when you render. The sound follows the chart's motion, so a chart that draws for two seconds sounds for two seconds.
 
+![A Sankey chart drawing itself: ribbons unroll from countries to energy sources, then to fossil or low-carbon](https://chartreuse.dev/log/media/sankey-sound.gif)
+
+To hear it, [watch the MP4 with sound](https://chartreuse.dev/log/media/sankey-sound.mp4), or open the [Sankey chart](/charts/sankey), turn sound on in the top bar and replay it. The paper sound unrolls with the ribbons and is loudest mid-sweep.
+
 It took me three tries to get there, and the first two were wrong in ways I find more interesting than the answer.
 
 The first version gave charts sounds the way you'd give buttons sounds. A chart drew itself and something played. Hover a bar, a pop. Step through years, a click. It was fun for a minute. Then I had a page of twenty charts and it sounded like a toy shop. So the second version was a budget. Steps went silent, and the whole page got a cap of about three sounds a second, 320 ms apart. Every chart got its own mute. Sound in charts only works if it's rare, and you can't rely on each chart to be polite, so the page enforces it.

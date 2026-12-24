@@ -2,8 +2,9 @@
 // stack, and finds charts that `add --dir src` wrote to src/chartreuse. Offline: the project is built by hand in a temp folder.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import { createServer } from "node:http";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 // @ts-expect-error plain .mjs
@@ -30,7 +31,7 @@ function pkg(dir: string) {
   return join(dir, "cli/chartreuse.mjs");
 }
 const run = (bin: string, cwd: string, ...args: string[]) =>
-  spawnSync(process.execPath, [bin, ...args], { cwd, encoding: "utf8", env: { ...process.env, CHARTREUSE_TELEMETRY: "0" } });
+  spawnSync(process.execPath, [bin, ...args], { cwd, encoding: "utf8", env: { ...process.env, CHARTREUSE_TELEMETRY: "0", CHARTREUSE_URL: "http://127.0.0.1:9" } }); // no registry: nothing is auto-added
 
 test("render without d3 says what to install, with no stack trace, for png, gif and mp4", () => {
   const d = scratch(); mkdirSync(join(d, "pkg")); mkdirSync(join(d, "app"));
@@ -94,4 +95,29 @@ test("chartRoots: --dir first, then here, then src; findRoot reports what it sea
   assert.deepEqual(chartRoots("out", "/p"), ["/p/out", "/p", "/p/src"]);
   assert.deepEqual(chartRoots("src", "/p"), ["/p/src", "/p"]);
   assert.equal(findRoot("nope", undefined, "/nonexistent").root, undefined);
+});
+
+test("render adds a chart that isn't in the project yet, then renders it", async () => {
+  const d = scratch(); mkdirSync(join(d, "pkg")); mkdirSync(join(d, "app"));
+  const file = (target: string, content: string) => ({ target, content });
+  const reg: Record<string, unknown> = {
+    "/r/index.json": { homepage: "", core: "/r/core.json", items: [{ name: "dumbbell", family: "compare", title: "t", url: "/r/dumbbell.json" }] },
+    "/r/core.json": { files: [file("chartreuse/lib/mount.ts", "export const mount = () => {};\n"), file("chartreuse/chartreuse.css", "")] },
+    "/r/dumbbell.json": { files: [file("chartreuse/charts/dumbbell/index.ts", `import { max } from "d3";\nexport default () => max([1]);\n`),
+      file("chartreuse/charts/dumbbell/meta.json", JSON.stringify({ id: "dumbbell", title: "t", fields: [] })), file("chartreuse/charts/dumbbell/data.json", "[]")] },
+  };
+  const server = createServer((q, r) => { const b = reg[q.url || ""]; r.writeHead(b ? 200 : 404, { "content-type": "application/json" }); r.end(JSON.stringify(b ?? {})); });
+  await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));
+  const url = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+  for (const it of Object.values(reg) as any[]) if (it.items) for (const i of it.items) i.url = url + i.url; (reg["/r/index.json"] as any).core = url + "/r/core.json";
+  try {
+    const bin = pkg(join(d, "pkg"));
+    const r = await new Promise<{ status: number | null; stderr: string }>((ok) => {
+      const c = spawn(process.execPath, [bin, "render", "dumbbell", "--format", "png"], { cwd: join(d, "app"), env: { ...process.env, CHARTREUSE_TELEMETRY: "0", CHARTREUSE_NO_STAR: "1", CHARTREUSE_URL: url } });
+      let stderr = ""; c.stderr.on("data", (b) => (stderr += b)); c.on("close", (status) => ok({ status, stderr }));
+    });
+    assert.match(r.stderr, /dumbbell isn't in this project yet, so adding it first/);
+    for (const f of ["charts/dumbbell/index.ts", "lib/mount.ts"]) assert.ok(existsSync(join(d, "app", "chartreuse", f)), f);
+    assert.match(r.stderr, /npm i d3/); // it got as far as rendering: the next step is the usual "needs d3"
+  } finally { server.close(); rmSync(d, { recursive: true, force: true }); }
 });
