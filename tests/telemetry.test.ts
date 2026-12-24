@@ -67,6 +67,10 @@ test("--via is taken out of argv; agents are detected", () => {
   assert.deepEqual(invocation({ CHARTREUSE_VIA: "n3n" }), { via: "n3n", agent: undefined, invoked_by_agent: false, own_use: true });
   assert.equal(invocation({}, "mcp").invoked_by_agent, true);
   assert.equal(invocation({ CLAUDECODE: "1" }).agent, "claude_code");
+  assert.equal(invocation({ COPILOT_CLI: "1", CODEX_HOME: "/x" }).agent, "github_copilot");
+  assert.equal(invocation({ COPILOT_AGENT: "1" }).agent, "github_copilot"); // VS Code agent mode
+  assert.equal(invocation({ COPILOT_MODEL: "x" }).agent, undefined); // a setting, not a running agent
+  assert.equal(invocation({ OPENCODE: "1" }).agent, "opencode");
 });
 
 test("CHARTREUSE_REF tags where the set-up came from, slug only", () => {

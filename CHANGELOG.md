@@ -6,6 +6,11 @@ While the version is `0.x`, a minor release may change a chart's options or outp
 
 ## [Unreleased]
 
+### Added
+
+- Setup for GitHub Copilot, OpenCode, Lovable, Replit, v0 and Bolt in the README and docs, and for Snowflake Cortex Code, Posit Assistant and Databricks Genie Code in the docs.
+- Anonymous usage counts recognise GitHub Copilot and OpenCode as the agent running the CLI.
+
 ## [0.1.5] - 2026-12-22
 
 ### Added
