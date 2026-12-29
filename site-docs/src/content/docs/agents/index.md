@@ -18,6 +18,9 @@ Chartreuse is a chart library built for AI agents as much as for people. An agen
 | Claude.ai, ChatGPT and other apps that take a remote server | add `https://chartreuse.dev/mcp` as a custom connector (no key, read-only) |
 | Gemini CLI | `gemini extensions install https://github.com/n3n-labs/chartreuse` |
 | Antigravity CLI | `agy plugin install https://github.com/n3n-labs/chartreuse` |
+| Qwen Code | `qwen extensions install n3n-labs/chartreuse` |
+| Kimi Code | `/plugins install https://github.com/n3n-labs/chartreuse`, then `/reload` |
+| LM Studio (local models) | [add the MCP server in one click](https://chartreuse.dev/add/lmstudio/) |
 | GitHub Copilot, OpenCode | `npx skills add n3n-labs/chartreuse`, or add the [MCP server](/docs/agents/mcp/#connect-it) |
 | Lovable, Replit, v0, Bolt | add `https://chartreuse.dev/mcp` as a [custom MCP server](/docs/agents/mcp/#app-builders) (no key) |
 | Snowflake Cortex Code, Posit Assistant, Databricks Genie Code | see [data platforms](/docs/agents/mcp/#data-platforms) |
@@ -25,6 +28,8 @@ Chartreuse is a chart library built for AI agents as much as for people. An agen
 | A chat assistant with web access | point it at `https://chartreuse.dev/llms.txt` |
 
 Building your own agent? Copy-paste recipes: [Claude Code + MCP](/docs/agents/recipes/claude-code/), [Vercel AI SDK](/docs/agents/recipes/vercel-ai-sdk/), [LangChain.js](/docs/agents/recipes/langchain-js/) and [LangGraph (Python)](/docs/agents/recipes/langgraph/).
+
+Chartreuse works the same with any model: open models such as Qwen, Kimi, DeepSeek or GLM, local ones in LM Studio, or models reached through OpenRouter. What matters is that the agent can call MCP tools or read a skill.
 
 ## What the agent gets
 

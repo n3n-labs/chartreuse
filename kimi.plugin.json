@@ -1,0 +1,36 @@
+{
+  "name": "chartreuse",
+  "version": "0.1.6",
+  "description": "Pick, install and render charts with motion and sound: 218 chart types by data type, an MCP server that picks one for your data, and a skill that mounts it with your real rows.",
+  "author": {
+    "name": "Neha Nupoor"
+  },
+  "homepage": "https://chartreuse.dev/docs/agents/?utm_source=mkt-kimi",
+  "license": "MIT",
+  "keywords": [
+    "charts",
+    "data-visualization",
+    "animated-charts",
+    "video",
+    "mcp",
+    "d3",
+    "ai-agents"
+  ],
+  "interface": {
+    "displayName": "Chartreuse",
+    "shortDescription": "Pick, install and render animated charts with your real data",
+    "developerName": "Neha Nupoor",
+    "websiteURL": "https://chartreuse.dev/?utm_source=mkt-kimi"
+  },
+  "skills": "./skill/",
+  "mcpServers": {
+    "chartreuse": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chartreuse@0.1.6",
+        "mcp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Chartreuse to LM Studio</title>
+<meta name="description" content="One click adds the Chartreuse MCP server (npx -y chartreuse@0.1.6 mcp) to LM Studio 0.3.17 or later, for any local model.">
+<link rel="canonical" href="https://chartreuse.dev/add/lmstudio/">
+<meta http-equiv="refresh" content="0; url=lmstudio://add_mcp?name=chartreuse&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImNoYXJ0cmV1c2VAMC4xLjYiLCJtY3AiXX0%3D">
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem}a.b{display:inline-block;padding:.6rem 1rem;border-radius:.5rem;background:#b5d44a;color:#111;text-decoration:none;font-weight:600}pre{background:#f3f3f0;padding:1rem;border-radius:.5rem;overflow:auto}</style>
+</head>
+<body>
+<h1>Add Chartreuse to LM Studio</h1>
+<p>LM Studio should open and ask to add the Chartreuse MCP server. If it doesn't, press the button (LM Studio 0.3.17 or later).</p>
+<p><a class="b" href="lmstudio://add_mcp?name=chartreuse&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImNoYXJ0cmV1c2VAMC4xLjYiLCJtY3AiXX0%3D">Add to LM Studio</a></p>
+<p>Or paste this into LM Studio's <code>mcp.json</code> (Program, Install, Edit mcp.json):</p>
+<pre>{
+  "mcpServers": {
+    "chartreuse": { "command": "npx", "args": ["-y", "chartreuse@0.1.6", "mcp"] }
+  }
+}</pre>
+<p>It runs on your machine, read-only, and works with any model that can call tools. <a href="https://chartreuse.dev/docs/agents/mcp/">MCP server docs</a>.</p>
+</body>
+</html>
