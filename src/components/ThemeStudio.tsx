@@ -24,7 +24,7 @@ export function ThemeStudio({ theme, tone, onTheme, onTone }: { theme: string; t
   useEffect(() => () => { applyCss(presetCss(getLook().preset)); }, []);
   const pick = (p: string) => { if (mine) { setMine(false); applyCss(presetCss(getLook().preset)); } onTheme(p); };
   const edit = (i: number, c: string) => { setColors(colors.map((x, j) => (j === i ? c : x))); setMine(true); };
-  const cmd = `npx chartreuse theme --from "${colors.join(",")}"${font ? ` --font "${font}"` : ""}${tone === "bold" ? " --tone bold" : ""} --name ${built?.name ?? "brand"}`;
+  const cmd = `npx chartreuse@0.1.6 theme --from "${colors.join(",")}"${font ? ` --font "${font}"` : ""}${tone === "bold" ? " --tone bold" : ""} --name ${built?.name ?? "brand"}`;
   return (
     <>
       <section className="st-group" aria-labelledby="th-ready">

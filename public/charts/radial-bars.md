@@ -3,7 +3,7 @@
 > Use radial bars for an eye-catching ranking: bars bent into rings, the longest on the outside.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add radial-bars`, or registry item `/r/radial-bars.json`
+- Free (MIT): install with `npx chartreuse@0.1.6 add radial-bars`, or registry item `/r/radial-bars.json`
 - Example: **Brazil and Vietnam grow almost half the world's coffee** (Green coffee production, million tonnes, 2024, the twelve largest growers)
 - How to read it: Each ring is a country, biggest on the outside; how far its bar sweeps round shows how much coffee it grew.
 - Labels: Mobile, Hand-drawn pointers, Classic

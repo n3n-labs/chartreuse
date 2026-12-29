@@ -3,7 +3,7 @@
 > Use a gauge chart to show where one reading sits between a low and a high end, and how it got there.
 
 - Data type: One very big or small number (`scale`)
-- Free (MIT): install with `npx chartreuse add gauge`, or registry item `/r/gauge.json`
+- Free (MIT): install with `npx chartreuse@0.1.6 add gauge`, or registry item `/r/gauge.json`
 - Example: **Carbon dioxide in the air is up 35% since 1959, and now climbs almost three times as fast** (Yearly average at Mauna Loa, Hawaii, parts per million)
 - How to read it: The needle shows the latest reading, and each tick outside the dial is an earlier year, so wider gaps mean a faster rise.
 - Labels: Mobile, Motion, Classic

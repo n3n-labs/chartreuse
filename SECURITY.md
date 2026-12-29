@@ -8,7 +8,7 @@ Include what you found, how to reproduce it, and the version (from `npm ls chart
 
 ## Supported versions
 
-Security fixes go into the latest release on npm. Charts are copied into your project as source, so after a fix, run `npx chartreuse add <id>` again to update a chart you installed.
+Security fixes go into the latest release on npm. Charts are copied into your project as source, so after a fix, run `npx chartreuse@0.1.6 add <id>` again to update a chart you installed.
 
 ## Scope
 

@@ -6,8 +6,8 @@ description: Turn any chart's motion into an MP4 with sound, a looping GIF or a 
 `chartreuse render` opens the chart in a headless browser on your machine and steps its motion frame by frame. Nothing is uploaded.
 
 ```bash
-npx chartreuse add bar-race
-npx chartreuse render bar-race --data rows.json --format mp4 --size 1080x1920
+npx chartreuse@0.1.6 add bar-race
+npx chartreuse@0.1.6 render bar-race --data rows.json --format mp4 --size 1080x1920
 ```
 
 ## Formats
@@ -35,7 +35,7 @@ Each chart lists the formats it passes at (`ratios` in `meta.json`, and on its p
 ## With your data
 
 ```bash
-npx chartreuse render dumbbell --data rows.json \
+npx chartreuse@0.1.6 render dumbbell --data rows.json \
   --title "Life expectancy rose in every region" \
   --how "Years at birth, 1950 and 2023" \
   --source "Source: UN World Population Prospects 2024"
@@ -58,7 +58,7 @@ Every chart renders at `--size 1080x1350` with the portrait layout (chart first,
 When the slide carries its own headline, eyebrow or page number, frame the chart instead: render it landscape without its title, and place it in the lower part of the 4:5 slide under your headline.
 
 ```bash
-npx chartreuse render dumbbell --data rows.json --format png --size 1920x1080 --no-title --out chart.png
+npx chartreuse@0.1.6 render dumbbell --data rows.json --format png --size 1920x1080 --no-title --out chart.png
 ```
 
 A 1080x1350 slide with a 1080-wide 16:9 chart leaves about 740 px above it for the headline. Keep the credit line (`--source`) on the chart or put it on the slide.
@@ -75,7 +75,7 @@ npm i -D @fontsource-variable/<name>
 
 ## Browser
 
-`render` uses a Chrome, Edge or Chromium that's already installed. To pick one, set `CHROME` to its program (on a Mac the `.app` folder is fine): `CHROME="/Applications/Google Chrome.app" npx chartreuse render …`. If none is installed: `npx playwright-core install chromium-headless-shell`.
+`render` uses a Chrome, Edge or Chromium that's already installed. To pick one, set `CHROME` to its program (on a Mac the `.app` folder is fine): `CHROME="/Applications/Google Chrome.app" npx chartreuse@0.1.6 render …`. If none is installed: `npx playwright-core install chromium-headless-shell`.
 
 ## The cover frame
 
@@ -96,9 +96,9 @@ Feeds show a video's first frame as its cover. `--cover` makes that frame the fi
 ## Callouts and underlines
 
 ```bash
-npx chartreuse render warming-stripes --callout "2024={label}: {value}, the warmest" --underline "warmest=1"
+npx chartreuse@0.1.6 render warming-stripes --callout "2024={label}: {value}, the warmest" --underline "warmest=1"
 ```
 
 See [Callouts and underlines](/docs/guides/callouts/).
 
-The full option list is in the [CLI reference](/docs/reference/cli/#render), or run `npx chartreuse render --help`.
+The full option list is in the [CLI reference](/docs/reference/cli/#render), or run `npx chartreuse@0.1.6 render --help`.

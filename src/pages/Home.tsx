@@ -197,9 +197,9 @@ function DataToday() {
 
 // ---------------------------------------------------------------- how to use
 const SETUPS = [
-  { id: "cli", label: "CLI", code: "npx chartreuse add bar-race", today: false },
+  { id: "cli", label: "CLI", code: "npx chartreuse@0.1.6 add bar-race", today: false },
   { id: "shadcn", label: "shadcn", code: "npx shadcn add https://chartreuse.dev/r/bar-race.json", today: true },
-  { id: "mcp", label: "MCP", code: '{ "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] } } }', today: false },
+  { id: "mcp", label: "MCP", code: '{ "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse@0.1.6", "mcp"] } } }', today: false },
   { id: "skill", label: "Skill", code: "npx skills add n3n-labs/chartreuse", today: false },
 ];
 // Install tabs, one copy button each; before launch the routes that need npm say how to install today.
@@ -260,7 +260,7 @@ function HowTo({ onTry }: { onTry: () => void }) {
           <InstallTabs where="how-to" /></li>
         <li><b>Describe your data</b><p className="sm-hide">Say what you have in your own words, or tap an example. You get the charts that fit it, each drawn with real public data.</p><button type="button" className="cr-chip" onClick={onTry}>Try the search ↑</button></li>
         <li><b>Make it yours</b><p className="sm-hide">Open the chart in the Studio: paste your rows, then change the look, the type, the speed and the sound.</p><Link className="cr-chip" to="/studio">Open the Studio</Link></li>
-        <li><b>Render the GIF</b><p className="sm-hide">Render a GIF, MP4 or PNG on your machine with one command{PRELAUNCH ? " (on npm at launch)" : ""}. The Studio gives you the command and your look. A PNG downloads from any chart.</p><div className="hm-code"><pre><code>npx chartreuse render bar-race --format gif</code></pre><Copy text="npx chartreuse render bar-race --format gif" /></div>{PRELAUNCH && <a className="hm-pre sm-only" href={TODAY_INSTALL}>On npm at launch →</a>}<Link className="cr-chip" to="/studio/bar-race?format=gif">Get the command</Link></li>
+        <li><b>Render the GIF</b><p className="sm-hide">Render a GIF, MP4 or PNG on your machine with one command{PRELAUNCH ? " (on npm at launch)" : ""}. The Studio gives you the command and your look. A PNG downloads from any chart.</p><div className="hm-code"><pre><code>npx chartreuse@0.1.6 render bar-race --format gif</code></pre><Copy text="npx chartreuse@0.1.6 render bar-race --format gif" /></div>{PRELAUNCH && <a className="hm-pre sm-only" href={TODAY_INSTALL}>On npm at launch →</a>}<Link className="cr-chip" to="/studio/bar-race?format=gif">Get the command</Link></li>
       </ol>
       <div className="hm-cta"><StarLink />{GH_LIVE && <><a className="cr-chip" href={ISSUE_CHART} rel="noopener">Request a chart</a><a className="cr-chip" href={ISSUE_BUG} rel="noopener">Report an issue</a></>}<a className="cr-chip" href="/docs/">Read the docs</a></div>
     </section>
@@ -272,7 +272,7 @@ function HowTo({ onTry }: { onTry: () => void }) {
 // ---------------------------------------------------------------- use it from your agent, why not, FAQ
 const AGENTS = [
   { name: "Claude Code", how: "The plugin: the skill and the MCP server together.", code: "/plugin marketplace add n3n-labs/chartreuse\n/plugin install chartreuse@chartreuse" },
-  { name: "Cursor, Claude Desktop, VS Code, Windsurf", how: "Add the MCP server to your client's MCP config.", code: '{ "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] } } }' },
+  { name: "Cursor, Claude Desktop, VS Code, Windsurf", how: "Add the MCP server to your client's MCP config.", code: '{ "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse@0.1.6", "mcp"] } } }' },
   { name: "Codex, Gemini CLI", how: "Any agent that reads skills.", code: "npx skills add n3n-labs/chartreuse" },
   { name: "Any agent with web access", how: "Point it at the catalogue written for agents.", code: "https://chartreuse.dev/llms.txt" },
 ];
@@ -307,7 +307,7 @@ const FAQ = [
   ["Is it free?", "Yes. Every chart is open source under MIT: no paid tier and no account."],
   ["Which frameworks does it work with?", "Charts are plain TypeScript and D3 mounted into a DOM element, so they work in React, Vue, Svelte or a static page."],
   ["Will my page start making noise?", "No. Motion plays once when a chart scrolls into view, and sound stays off until the viewer turns it on."],
-  ["Can I export a video or a GIF?", `Yes. Run npx chartreuse add <chart>, then npx chartreuse render <chart> --format gif (or mp4, png) on your machine${PRELAUNCH ? " once the package is on npm at launch" : ""}. The Studio gives you that command with your look, and a PNG downloads from any chart in the browser.`],
+  ["Can I export a video or a GIF?", `Yes. Run npx chartreuse@0.1.6 add <chart>, then npx chartreuse@0.1.6 render <chart> --format gif (or mp4, png) on your machine${PRELAUNCH ? " once the package is on npm at launch" : ""}. The Studio gives you that command with your look, and a PNG downloads from any chart in the browser.`],
   ["Where does the example data come from?", "Real public sources such as Our World in Data, USGS and the World Bank. Each chart names its source and when it was fetched."],
   ["How does an agent use it?", "Through the MCP server (it suggests charts for your data and returns their code), the agent skill, the CLI, or llms.txt for agents that only read the web."],
 ];
@@ -362,7 +362,7 @@ function Showcase() {
     sound.on = true;
     restart(n => n + 1);
   };
-  const prompt = `Install the Chartreuse ${demo.name} in this project with npx chartreuse add ${demo.id}. Read https://chartreuse.dev/charts/${demo.id} and use the chart's source and sample data to mount a working example with a sound toggle.${demo.id === "ranked-table" ? " Set meta.hints.view to leaderboard." : ""} Start the dev server and give me the URL.`;
+  const prompt = `Install the Chartreuse ${demo.name} in this project with npx chartreuse@0.1.6 add ${demo.id}. Read https://chartreuse.dev/charts/${demo.id} and use the chart's source and sample data to mount a working example with a sound toggle.${demo.id === "ranked-table" ? " Set meta.hints.view to leaderboard." : ""} Start the dev server and give me the URL.`;
   return <section className="hero wrap hm-sec hm-hero">
     <div className="hm-hero-text">
       <h1>Chart<span>reuse</span></h1>

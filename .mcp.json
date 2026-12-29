@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "chartreuse",
+        "chartreuse@0.1.6",
         "mcp"
       ]
     }

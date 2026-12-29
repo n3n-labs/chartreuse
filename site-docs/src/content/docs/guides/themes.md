@@ -12,8 +12,8 @@ Each theme has **two tones**, Soft and Bold, each in **dark and light**. Backgro
 `iroshizuku` (the default), `ink`, `newsprint`, `mono`, `neon`, `nebula`, `sorbet` and `blueprint`. Try them on any chart in the [Studio](/studio).
 
 ```bash
-npx chartreuse theme --preset newsprint --out src/chartreuse/themes/newsprint.css
-npx chartreuse theme --list
+npx chartreuse@0.1.6 theme --preset newsprint --out src/chartreuse/themes/newsprint.css
+npx chartreuse@0.1.6 theme --list
 ```
 
 Load it after `chartreuse.css`:
@@ -26,7 +26,7 @@ import "./chartreuse/themes/newsprint.css";
 ## Your brand colours
 
 ```bash
-npx chartreuse theme --from "#0f766e,#f59e0b" --font "Inter" --name brand
+npx chartreuse@0.1.6 theme --from "#0f766e,#f59e0b" --font "Inter" --name brand
 ```
 
 The builder takes your colours and shifts them until they pass colour-blind and contrast checks in both dark and light, then prints the checks. It runs locally, with no server and no AI.
@@ -47,5 +47,5 @@ Papers and patterns need `chartreuse/themes/papers.css`, which comes with the co
 ## In videos
 
 ```bash
-npx chartreuse render dumbbell --theme brand.css --mode light --tone bold
+npx chartreuse@0.1.6 render dumbbell --theme brand.css --mode light --tone bold
 ```

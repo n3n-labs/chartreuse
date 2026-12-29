@@ -48,6 +48,6 @@ Where a chart can only mean one thing, the CLI won't draw it wrong. A chart made
 1. Name the data type in one line.
 2. `suggest_charts` with the takeaway and a few real rows.
 3. `get_chart` on the top two; read **avoid it when**.
-4. Install one (`npx chartreuse add <id>`), write a title that states the finding, render, and check the exit code.
+4. Install one (`npx chartreuse@0.1.6 add <id>`), write a title that states the finding, render, and check the exit code.
 
 Set it up for your agent: [MCP server](/docs/agents/mcp/) · [Agent skill](/docs/agents/skill/) · [llms.txt](/docs/agents/llms-txt/). Choosing by hand? See [Pick a chart](/docs/start/pick-a-chart/).

@@ -3,7 +3,7 @@
 > Use a task graph to show which tasks wait for which, and the critical path: the one chain of tasks that decides when everything is done. Takes any dependency graph (a DAG): { tasks: [{ id, label?, group?, duration?, after?: [ids] }] }, or nodes plus edges. Fits an orchestrator agent's plan and its subagents, a build or CI pipeline, a project plan, or a recipe.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add task-graph`, or registry item `/r/task-graph.json`
+- Free (MIT): install with `npx chartreuse@0.1.6 add task-graph`, or registry item `/r/task-graph.json`
 - Example: **Nine of the 15 tasks set the finish: the critical path took 57 of 100 minutes** (Sample data: an orchestrator agent's plan for a research report, minutes per task)
 - How to read it: Each dot is a task and each thread joins it to the tasks waiting for it; the coloured path is the critical path, where any delay delays the end, and hovering a task shows its time and role.
 - Labels: Mobile, Motion

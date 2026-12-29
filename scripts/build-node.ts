@@ -1,6 +1,6 @@
 // Bundle the MCP server (and what it imports: the SDK, zod, src/lib/search.ts) into one plain-JS file the npm package
 // ships, because Node won't strip TypeScript inside node_modules. The package then needs no runtime dependencies.
-//   dist-node/mcp.mjs   run by `npx chartreuse mcp`
+//   dist-node/mcp.mjs   run by `npx chartreuse@0.1.6 mcp`
 import { build } from "esbuild";
 import { copyFileSync } from "node:fs";
 

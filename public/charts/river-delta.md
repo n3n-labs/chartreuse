@@ -3,7 +3,7 @@
 > Use a river delta to show one total splitting into branches and sub-branches: each channel's width is its share of the flow.
 
 - Data type: Movement between stages (`flow`)
-- Free (MIT): install with `npx chartreuse add river-delta`, or registry item `/r/river-delta.json`
+- Free (MIT): install with `npx chartreuse@0.1.6 add river-delta`, or registry item `/r/river-delta.json`
 - Example: **Three quarters of the world's greenhouse gases flow down the energy channel, and electricity is its widest arm** (World greenhouse gas emissions by sector, 2023, billion tonnes of CO₂-equivalent)
 - How to read it: The river starts as the world's total on the left and splits by sector; each channel's width is that sector's emissions.
 - Labels: Motion, ASMR

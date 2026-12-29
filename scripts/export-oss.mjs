@@ -10,7 +10,7 @@ import { dirname, join, resolve } from "node:path";
 // it from the repo (cursor.directory, Glama, mcp.so) would show a command that fails anywhere else, so the public one runs
 // the published package.
 export const PUBLIC_OVERRIDES = {
-  ".mcp.json": JSON.stringify({ mcpServers: { chartreuse: { command: "npx", args: ["-y", "chartreuse", "mcp"] } } }, null, 2) + "\n",
+  ".mcp.json": JSON.stringify({ mcpServers: { chartreuse: { command: "npx", args: ["-y", "chartreuse@0.1.6", "mcp"] } } }, null, 2) + "\n",
 };
 // docs/ is private (launch plans, listings) except these reference pages: the app imports some (src/pages/Design.tsx) and
 // the README links docs/metrics.md, so the public build fails without them.

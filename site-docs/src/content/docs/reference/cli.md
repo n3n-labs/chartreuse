@@ -3,12 +3,12 @@ title: CLI
 description: Every chartreuse command and option, for list, add, render, theme, studio and mcp.
 ---
 
-The CLI has no dependencies beyond Node 18.17 or later. Run it with `npx chartreuse <command>`.
+The CLI has no dependencies beyond Node 18.17 or later. Run it with `npx chartreuse@0.1.6 <command>`.
 
 ## `list`
 
 ```bash
-npx chartreuse list [--type <data type>]
+npx chartreuse@0.1.6 list [--type <data type>]
 ```
 
 Every chart's id, data type and example title. `--type` is one of `compare`, `parts`, `time`, `relationships`, `spread`, `flow`, `hierarchy`, `maps`, `scale`, `text`.
@@ -16,7 +16,7 @@ Every chart's id, data type and example title. `--type` is one of `compare`, `pa
 ## `add`
 
 ```bash
-npx chartreuse add <ids…> [--dir src] [--overwrite]
+npx chartreuse@0.1.6 add <ids…> [--dir src] [--overwrite]
 ```
 
 Copies each chart, and the core the first time, into `<dir>/chartreuse/`. Existing files are kept unless you pass `--overwrite`, which also updates the core. Prints any `npm i` you need. Exits 1 if any chart wasn't added, so scripts and agents can check.
@@ -24,7 +24,7 @@ Copies each chart, and the core the first time, into `<dir>/chartreuse/`. Existi
 ## `render`
 
 ```bash
-npx chartreuse render <id> [options]
+npx chartreuse@0.1.6 render <id> [options]
 ```
 
 Records a chart you've added to an MP4, GIF or PNG on your machine. Guide: [Record a video](/docs/guides/video/).
@@ -92,9 +92,9 @@ Exits 1 when the data doesn't fit the chart, or when the chart drew with page er
 ## `theme`
 
 ```bash
-npx chartreuse theme --preset <name> [--tone soft|bold] [--paper …] [--pattern …] [--out path]
-npx chartreuse theme --from "#hex,#hex" [--font "Inter"] [--name brand] [--tone …] [--paper …] [--pattern …]
-npx chartreuse theme --list
+npx chartreuse@0.1.6 theme --preset <name> [--tone soft|bold] [--paper …] [--pattern …] [--out path]
+npx chartreuse@0.1.6 theme --from "#hex,#hex" [--font "Inter"] [--name brand] [--tone …] [--paper …] [--pattern …]
+npx chartreuse@0.1.6 theme --list
 ```
 
 Writes a theme file and prints its colour-blind and contrast checks. Guide: [Themes and brand colours](/docs/guides/themes/).
@@ -102,7 +102,7 @@ Writes a theme file and prints its colour-blind and contrast checks. Guide: [The
 ## `studio`
 
 ```bash
-npx chartreuse studio <id> [--look look.json]
+npx chartreuse@0.1.6 studio <id> [--look look.json]
 ```
 
 Prints the [Studio](/docs/guides/studio-and-looks/) link for a chart, with your look in it.
@@ -110,7 +110,7 @@ Prints the [Studio](/docs/guides/studio-and-looks/) link for a chart, with your 
 ## `mcp`
 
 ```bash
-npx chartreuse mcp
+npx chartreuse@0.1.6 mcp
 ```
 
 Starts the [MCP server](/docs/agents/mcp/) on stdio.

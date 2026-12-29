@@ -8,7 +8,7 @@ You need Node 18.17 or later and a project that bundles TypeScript and JSON impo
 ## 1. Add a chart
 
 ```bash
-npx chartreuse add dumbbell
+npx chartreuse@0.1.6 add dumbbell
 ```
 
 This copies the chart and the core it needs into `./chartreuse/`. Use `--dir src` to put it somewhere else. If the command prints an `npm i ...` line, run it: some charts need a library such as `d3` or `matter-js`.

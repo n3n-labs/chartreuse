@@ -21,7 +21,7 @@ Some charts take a second shape, listed in `meta.shapes`. A Sankey, for example,
 `chartreuse render --data` and the Studio match your keys to the chart's by kind (a year with a year, text with text) and by similar names, and print what they matched. When two of your keys could be either way round, they ask you to say which:
 
 ```bash
-npx chartreuse render scatter --data countries.csv --field gdp=income --field life=lifeExpectancy
+npx chartreuse@0.1.6 render scatter --data countries.csv --field gdp=income --field life=lifeExpectancy
 ```
 
 Fields marked `series` take any number of keys with any names, one series each.
@@ -52,7 +52,7 @@ A few fields can't change unit:
 Each example comes with words and settings tuned for it in `meta.hints`: a noun such as "countries", side names, a reference label, group order, a map centre. With your data these fall back to neutral words, and `render` lists them. Set yours:
 
 ```bash
-npx chartreuse render dumbbell --data rows.json --hint noun=people --hint 'groups=["North","South"]'
+npx chartreuse@0.1.6 render dumbbell --data rows.json --hint noun=people --hint 'groups=["North","South"]'
 ```
 
 Axis titles and tooltips use each field's description. Set your words with `--label gdp="income per person"`, or by editing the field's `description` in `meta`.

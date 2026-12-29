@@ -3,7 +3,7 @@
 > Use a normal Q–Q plot to compare ordered observations with normal quantiles and reveal skew or unusual tails.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add normal-qq`, or registry item `/r/normal-qq.json`
+- Free (MIT): install with `npx chartreuse@0.1.6 add normal-qq`, or registry item `/r/normal-qq.json`
 - Example: **One deep earthquake bends the depth distribution** (Depths of the 10 earthquakes of magnitude 7 or higher in 2024, km)
 - How to read it: Dots close to the quartile reference line suggest a normal distribution; bends and distant dots show departures.
 - Labels: Mobile, Hand-drawn pointers, Classic

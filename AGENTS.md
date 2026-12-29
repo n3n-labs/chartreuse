@@ -19,7 +19,9 @@ All open source (Neha 2026-12-07): every chart is free and MIT, and each `meta.j
 
 ## Keep our own runs out of telemetry
 
-Whenever you run the CLI (`npx chartreuse ...`, `node cli/chartreuse.mjs ...`) or the MCP server while working on Chartreuse, set `CHARTREUSE_INTERNAL=1` (with `CHARTREUSE_NO_STAR=1` for scripts). That turns telemetry off, so maintainer and agent runs don't count as installs or renders in the usage numbers. It applies to tests in temp folders, renders for posts and videos, and release checks. Tests that spawn the CLI set `CHARTREUSE_TELEMETRY=0` themselves. On a maintainer machine, `touch ~/.config/chartreuse/internal` turns it off for good (CLI 0.1.6 and later). Calls to the remote MCP server at chartreuse.dev/mcp from tests send the header `x-chartreuse-internal: 1`.
+Install lines are pinned to the live npm release. `npm run catalog` rewrites every `npx chartreuse@0.1.6`, MCP config and CDN link to `chartreuse@<scripts/published-version.json>` (scripts/pin-version.ts; tests/pin-version.test.ts fails on an unpinned one). Change that file only after `npm publish` succeeds, then run `npm run catalog` and deploy. Bumping package.json for a release doesn't move the pin, so the site never points at a version npm doesn't have yet.
+
+Whenever you run the CLI (`npx chartreuse@0.1.6 ...`, `node cli/chartreuse.mjs ...`) or the MCP server while working on Chartreuse, set `CHARTREUSE_INTERNAL=1` (with `CHARTREUSE_NO_STAR=1` for scripts). That turns telemetry off, so maintainer and agent runs don't count as installs or renders in the usage numbers. It applies to tests in temp folders, renders for posts and videos, and release checks. Tests that spawn the CLI set `CHARTREUSE_TELEMETRY=0` themselves. On a maintainer machine, `touch ~/.config/chartreuse/internal` turns it off for good (CLI 0.1.6 and later). Calls to the remote MCP server at chartreuse.dev/mcp from tests send the header `x-chartreuse-internal: 1`.
 
 ## Add or change a chart
 

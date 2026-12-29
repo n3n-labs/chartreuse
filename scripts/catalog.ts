@@ -92,7 +92,7 @@ const md = (m: any) => `# ${m.name}
 > ${m.summary}
 
 - Data type: ${FAMILIES[m.family]} (\`${m.family}\`)
-- Free (MIT): install with \`npx chartreuse add ${m.id}\`, or registry item \`/r/${m.id}.json\`${PRELAUNCH ? " (until the npm package is out, only the registry item works)" : ""}
+- Free (MIT): install with \`npx chartreuse@0.1.6 add ${m.id}\`, or registry item \`/r/${m.id}.json\`${PRELAUNCH ? " (until the npm package is out, only the registry item works)" : ""}
 - Example: **${m.title}** (${m.subtitle})
 - How to read it: ${m.howToRead}
 - Labels: ${labelsOf(m).map((l) => LABEL_NAME[l]).join(", ")}
@@ -146,20 +146,22 @@ ${agentCharts.map((m) => `- [${m.name}](/charts/${m.id}.md): ${m.summary}`).join
 
 > A JavaScript and TypeScript chart library with motion and sound, built for people and agents (npm: \`chartreuse\`; not the Scala library of the same name): ${cat.length} chart types grouped by data type, each live with real public data and its source.
 
+Source and issues: [GitHub](https://github.com/n3n-labs/chartreuse?utm_source=llms) (a star helps others find it).
+
 How to choose a chart: decide what data you have first (${FAMS.map((f) => `${f.name.toLowerCase()} (\`${f.id}\`)`).join(", ")}), then read the "use it when / avoid it when" of each chart in that type. Every chart has a Markdown page, a manifest (JSON) and example data.
 
 ## Use the code
 All ${ok.length} charts are free and open source (MIT). Charts install as source into the project, with no runtime package:
-- CLI: \`npx chartreuse add <id>\`
+- CLI: \`npx chartreuse@0.1.6 add <id>\`
 - Registry (shadcn format): [/r/index.json](/r/index.json) lists every item; each at \`/r/<id>.json\`
-- MCP server: \`npx -y chartreuse mcp\` (stdio), tools list_families, suggest_charts, profile_data, get_chart, get_code, data_spec, get_example_data; listed as \`io.github.n3n-labs/chartreuse\`
+- MCP server: \`npx -y chartreuse@0.1.6 mcp\` (stdio), tools list_families, suggest_charts, profile_data, get_chart, get_code, data_spec, get_example_data; listed as \`io.github.n3n-labs/chartreuse\`
 - Agent skill: \`skill/chartreuse/SKILL.md\` in the repo (pick by data type, install, mount with real data, theme, render); also in the Claude Code plugin (\`.claude-plugin/\`)
-- Video: \`npx chartreuse render <id> --data rows.csv --format mp4|gif|png --size 1080x1920\`; brand theme: \`npx chartreuse theme --from "#hex,#hex"\`
+- Video: \`npx chartreuse@0.1.6 render <id> --data rows.csv --format mp4|gif|png --size 1080x1920\`; brand theme: \`npx chartreuse@0.1.6 theme --from "#hex,#hex"\`
 - Draw one: \`mount(el, render, { meta, data })\` from \`chartreuse/lib/mount\`, styles in \`chartreuse/chartreuse.css\`
-- No build step (plain HTML, chat artifacts): \`import { mount, render } from "https://cdn.jsdelivr.net/npm/chartreuse/dist-web/<id>.js"\`, styles \`dist-web/chartreuse.css\`; see [/docs/guides/no-build/](/docs/guides/no-build/)
+- No build step (plain HTML, chat artifacts): \`import { mount, render } from "https://cdn.jsdelivr.net/npm/chartreuse@0.1.6/dist-web/<id>.js"\`, styles \`dist-web/chartreuse.css\`; see [/docs/guides/no-build/](/docs/guides/no-build/)
 
 ## Read more
-${PRELAUNCH ? `- **Not on npm yet:** the \`chartreuse\` npm package and the GitHub repo aren't public, so \`npx chartreuse\`, the MCP server, the plugin and \`npx skills add\` don't work yet. Install a chart's source from the registry: [/r/<id>.json](/r/index.json) lists its files (write each \`content\` to its \`target\`, plus [/r/core.json](/r/core.json) once); [the one command](/docs/start/quickstart/#without-the-npm-package).\n` : ""}- [Docs](/docs/): quickstart, using your own data, video, themes, the MCP server, the CLI and mount() reference; all of it in one file at [/docs/llms-full.txt](/docs/llms-full.txt)
+${PRELAUNCH ? `- **Not on npm yet:** the \`chartreuse\` npm package and the GitHub repo aren't public, so \`npx chartreuse@0.1.6\`, the MCP server, the plugin and \`npx skills add\` don't work yet. Install a chart's source from the registry: [/r/<id>.json](/r/index.json) lists its files (write each \`content\` to its \`target\`, plus [/r/core.json](/r/core.json) once); [the one command](/docs/start/quickstart/#without-the-npm-package).\n` : ""}- [Docs](/docs/): quickstart, using your own data, video, themes, the MCP server, the CLI and mount() reference; all of it in one file at [/docs/llms-full.txt](/docs/llms-full.txt)
 - [Chartreuse and AI agents](/docs/agents/): set-up per agent, what the MCP server, skill and CLI do, an example prompt · [How your agent picks the right chart](/docs/agents/choosing-a-chart/) · [Chart to MP4 from data](/docs/guides/chart-to-mp4/) · [Charts with sound](/docs/guides/charts-with-sound/) · [No build step (CDN, chat artifacts)](/docs/guides/no-build/)
 - Copy-paste agent recipes: [Claude Code + MCP](/docs/agents/recipes/claude-code/) · [Vercel AI SDK](/docs/agents/recipes/vercel-ai-sdk/) · [LangChain.js](/docs/agents/recipes/langchain-js/) · [LangGraph (Python)](/docs/agents/recipes/langgraph/)
 - Answer pages, one per data type: ${FAMS.map((f) => `[${f.name.toLowerCase()}](/for/${f.id}/)`).join(", ")}

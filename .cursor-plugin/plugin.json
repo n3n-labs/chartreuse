@@ -10,6 +10,6 @@
   "logo": "public/favicon.svg",
   "skills": "./skill/",
   "mcpServers": {
-    "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] }
+    "chartreuse": { "command": "npx", "args": ["-y", "chartreuse@0.1.6", "mcp"] }
   }
 }

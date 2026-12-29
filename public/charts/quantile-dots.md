@@ -3,7 +3,7 @@
 > Use quantile dots to turn a distribution into odds people can count: 20 dots, each standing for 5% of outcomes.
 
 - Data type: Many values of one measure (`spread`)
-- Free (MIT): install with `npx chartreuse add quantile-dots`, or registry item `/r/quantile-dots.json`
+- Free (MIT): install with `npx chartreuse@0.1.6 add quantile-dots`, or registry item `/r/quantile-dots.json`
 - Example: **Half the time, the next magnitude 4.5+ earthquake comes within an hour** (Time between one magnitude 4.5+ earthquake and the next, anywhere on Earth, 1 November to 1 December 2026)
 - How to read it: Each of the 20 dots is 5% of the waits; count the dots left of any time to get the chance the wait is that short.
 - Labels: Mobile, Gravity

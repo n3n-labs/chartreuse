@@ -1,5 +1,5 @@
 // Remote Chartreuse MCP server: https://chartreuse.dev/mcp (Streamable HTTP, stateless, no login).
-// The same seven read-only tools as `npx -y chartreuse mcp` (mcp/defs.ts), reading the site's own files through the Pages
+// The same seven read-only tools as `npx -y chartreuse@0.1.6 mcp` (mcp/defs.ts), reading the site's own files through the Pages
 // asset binding, so it costs nothing to run and never touches a user's machine. This is the URL the Claude connectors
 // directory and other remote-only hosts (ChatGPT plugins, Hermes) take.
 // Each tool call sends one anonymous `mcp.tool_called` event to PostHog (tool, chart_id, success, duration_ms, via and source

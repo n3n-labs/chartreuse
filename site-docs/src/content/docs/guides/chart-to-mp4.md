@@ -1,6 +1,6 @@
 ---
 title: Chart to MP4 from data
-description: Turn CSV or JSON into an animated chart MP4, GIF or PNG on your own machine with npx chartreuse render. Vertical, square or landscape, with sound.
+description: Turn CSV or JSON into an animated chart MP4, GIF or PNG on your own machine with npx chartreuse@0.1.6 render. Vertical, square or landscape, with sound.
 head:
   - tag: title
     content: "Chart to MP4 from data: animated chart video in one command | Chartreuse docs"
@@ -9,8 +9,8 @@ head:
 To make an animated chart video from your data, run two commands:
 
 ```bash
-npx chartreuse add bar-race
-npx chartreuse render bar-race --data rows.json --format mp4 --size 1080x1920
+npx chartreuse@0.1.6 add bar-race
+npx chartreuse@0.1.6 render bar-race --data rows.json --format mp4 --size 1080x1920
 ```
 
 You get an MP4 (H.264, 30 fps) of the chart's own motion, with a quiet sound track, made on your machine. Nothing is uploaded.
@@ -32,7 +32,7 @@ You get an MP4 (H.264, 30 fps) of the chart's own motion, with a quiet sound tra
 
 ## Common jobs
 
-- **A chart from a CSV:** `npx chartreuse render sorted-bars --data sales.csv`. CSV works for charts whose data is one list of rows; for the others (a bar chart race's years by countries, for example) pass JSON in the shape of the chart's `data.json`.
+- **A chart from a CSV:** `npx chartreuse@0.1.6 render sorted-bars --data sales.csv`. CSV works for charts whose data is one list of rows; for the others (a bar chart race's years by countries, for example) pass JSON in the shape of the chart's `data.json`.
 - **A vertical video for Instagram Reels:** `--size 1080x1920` (the default)
 - **No sound:** `--silent`
 - **Your own title and source:** `--title "..." --source "Source: ..."`

@@ -10,7 +10,7 @@ startCommand:
   commandFunction: |-
     (config) => ({
       command: "npx",
-      args: ["-y", "chartreuse", "mcp"],
+      args: ["-y", "chartreuse@0.1.6", "mcp"],
       env: {
         ...(config.chartreuseUrl ? { CHARTREUSE_URL: config.chartreuseUrl } : {})
       }

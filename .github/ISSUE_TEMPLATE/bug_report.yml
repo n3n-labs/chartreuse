@@ -6,7 +6,7 @@ body:
     id: where
     attributes:
       label: Chart id or command
-      placeholder: "dumbbell, or: npx chartreuse render bar-race --format mp4"
+      placeholder: "dumbbell, or: npx chartreuse@0.1.6 render bar-race --format mp4"
     validations:
       required: true
   - type: textarea

@@ -29,7 +29,7 @@ Done when you can say the data type in one line ("weekly counts for a year: valu
 ## 2. Pick the chart
 
 - With the MCP server: `suggest_charts` with `need` (what the reader should take away) and `data_sample` (a few real rows), then `get_chart` on the top two for their use/avoid lists.
-- Without it: read `https://chartreuse.dev/llms.txt`, or `npx chartreuse list --type <id>`, then the chart's page `/charts/<id>.md`.
+- Without it: read `https://chartreuse.dev/llms.txt`, or `npx chartreuse@0.1.6 list --type <id>`, then the chart's page `/charts/<id>.md`.
 
 Every chart is free and MIT, so pick the one that fits the data best, including the story forms (a bar race, annotations, story steps, physics, imagined maps).
 
@@ -42,12 +42,12 @@ Done when you have one chart id and its `fields` (name and type of each column i
 ## 3. Install
 
 ```bash
-npx chartreuse add <id> [--dir src]      # copies the chart and its core as source the user owns
+npx chartreuse@0.1.6 add <id> [--dir src]      # copies the chart and its core as source the user owns
 ```
 
 If `npx` can't run (a sandbox with no npm access), use the registry instead: fetch `https://chartreuse.dev/r/core.json` and `https://chartreuse.dev/r/<id>.json`, and write each file's `content` to its `target` (the one-command version is in the docs' quickstart, "Without the npm package"). `render` and the MCP server come with the package.
 
-Run every `npx chartreuse` command with `CHARTREUSE_VIA=skill` set (or add `--via skill`), so anonymous usage counts can tell skill runs apart; `CHARTREUSE_TELEMETRY=0` turns the counts off. The registry items also work with shadcn: `npx shadcn add https://chartreuse.dev/r/<id>.json`. With the MCP server, `get_code` returns the same files.
+Run every `npx chartreuse@0.1.6` command with `CHARTREUSE_VIA=skill` set (or add `--via skill`), so anonymous usage counts can tell skill runs apart; `CHARTREUSE_TELEMETRY=0` turns the counts off. The registry items also work with shadcn: `npx shadcn add https://chartreuse.dev/r/<id>.json`. With the MCP server, `get_code` returns the same files.
 
 Done when `chartreuse/charts/<id>/` exists and any printed `npm i ...` has run.
 
@@ -78,8 +78,8 @@ Done when the chart renders with the user's rows and the title states what the d
 ## 5. Theme and video (when asked)
 
 ```bash
-npx chartreuse theme --from "#0f766e,#f59e0b"          # brand colours in, a checked dark and light theme.css out
-npx chartreuse render <id> --data rows.csv --format mp4 --size 1080x1920 --theme theme.css   # or --format gif | png
+npx chartreuse@0.1.6 theme --from "#0f766e,#f59e0b"          # brand colours in, a checked dark and light theme.css out
+npx chartreuse@0.1.6 render <id> --data rows.csv --format mp4 --size 1080x1920 --theme theme.css   # or --format gif | png
 ```
 
 `render` runs a headless browser on the user's machine and steps the chart's motion frame by frame into an MP4 with the chart's own sounds (AAC, normal by default: about -18 LUFS, loud enough on a phone; `--sound-level ambient|soft` for -30 (under a voice-over) or -24, `--sound-volume 0-1`, `--silent` for none), a looping silent GIF (`--format gif`: 15 fps, 1080 wide, shrunk to stay under 5 MB, sped up to fit if it must; it warns before rendering) or a PNG. Renders carry a small "Made with Chartreuse" mark; `--no-mark` leaves it off. Common sizes: 1080x1920 (vertical video), 1080x1350 (a 4:5 carousel slide; any chart draws at it), 1920x1080, 1080x1080, 844x390 (a phone held sideways). For a slide with its own headline, render 1920x1080 with `--no-title` and place it under the headline. Sound: an MP4 holds only the sounds the chart makes while it plays, and most charts are quiet until hovered, so expect a near-silent track; reels get their sound in the edit. No network for fonts (CI, sandboxes): `npm i -D @fontsource-variable/inter @fontsource-variable/hanken-grotesk @fontsource-variable/geist-mono @fontsource-variable/shantell-sans`, and `--offline` to block every request. Frames about twice as wide as tall (844x390, 1500x600) put the title in a column left of the drawing.

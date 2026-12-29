@@ -16,7 +16,7 @@ export const TITLES: Record<string, string> = { list_families: "List chart data 
 export const ANNOTATIONS = (name: string) => ({ title: TITLES[name] ?? name, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
 const text = (o: Result) => o; // each tool body below returns text(...); the host formats it
 
-export const INSTRUCTIONS = "Chartreuse is a chart library with motion and sound. To pick a chart: call suggest_charts with what the reader should take away (and a data sample if you have one), read the top results' use/avoid lists with get_chart, then install it (`npx chartreuse add <id>`) or fetch its source with get_code. Never invent data for a real chart; example data is for showing the form only.";
+export const INSTRUCTIONS = "Chartreuse is a chart library with motion and sound. To pick a chart: call suggest_charts with what the reader should take away (and a data sample if you have one), read the top results' use/avoid lists with get_chart, then install it (`npx chartreuse@0.1.6 add <id>`) or fetch its source with get_code. Never invent data for a real chart; example data is for showing the form only.";
 
 // Where the tools read the catalogue: mcp/source.ts (files or the site, on Node) or the Pages Function's own assets.
 export type Source = { SITE: string; catalog: () => Promise<any>; manifest: (id: string) => Promise<any>; chartMarkdown: (id: string) => Promise<string | null>;
@@ -56,7 +56,7 @@ server.tool("profile_data", "Describe a data sample: each field's type (number, 
 server.tool("get_chart", "One chart's full page as Markdown (use/avoid, fields, interactions, motion, sound, physics settings, add-ons: its default callout and title underline, example spec, source) plus its manifest.",
   { id: z.string() }, async ({ id }) => { const m = await manifest(id); if (!m) return text(`No chart "${id}". Call suggest_charts or list_families first.`);
     // physics charts: the settings a look or `render --physics key=value` can change (docs/look-format.md)
-    const phys = m.physics?.length ? `\n\n## Physics settings\nSupported keys: ${m.physics.join(", ")}. gravity, size and count multiply the chart's own (gravity 0.2-3, size 0.5-2, count 0.25-2); restitution, friction and drag are 0-1; seed is a whole number (the same seed gives the same video). Set them in a look's \`physics\` or with \`npx chartreuse render ${id} --physics gravity=2 --physics restitution=0.8\`.` : "";
+    const phys = m.physics?.length ? `\n\n## Physics settings\nSupported keys: ${m.physics.join(", ")}. gravity, size and count multiply the chart's own (gravity 0.2-3, size 0.5-2, count 0.25-2); restitution, friction and drag are 0-1; seed is a whole number (the same seed gives the same video). Set them in a look's \`physics\` or with \`npx chartreuse@0.1.6 render ${id} --physics gravity=2 --physics restitution=0.8\`.` : "";
     const ad = addonsOf(m), adds = `\n\n## Add-ons\n${ad.length ? `Default: \`${JSON.stringify(ad)}\`.` : "No default add-ons."} ${ADDON_HOW}`;
     return text(`${await chartMarkdown(id)}${phys}${adds}\n\n## Manifest\n\`\`\`json\n${JSON.stringify(m, null, 2)}\n\`\`\`\n\nLive: ${SITE}/charts/${id}`); });
 
@@ -65,7 +65,7 @@ server.tool("get_code", "A chart's source to drop into a project (shadcn registr
     return text(await registryItem(id)); });
 
 // Add-ons (src/lib/addons.ts): the chart's default callout and title underline, and how to set your own
-const ADDON_HOW = "A callout's `at` names a point: a mark's label, a data value (\"2024\", \"India\") or a row index; `text` may quote the mark with {label} and {value}. An underline's `words` must appear in the title; `ink` 0-5 is a theme colour. Write notes from the data and title, never invented facts. Set them in meta.annotations (entries with `type`), a look's `addons` (null: the chart's own, []: none), or `npx chartreuse render <id> --callout \"at=text\" --underline \"words=ink\"` (none removes).";
+const ADDON_HOW = "A callout's `at` names a point: a mark's label, a data value (\"2024\", \"India\") or a row index; `text` may quote the mark with {label} and {value}. An underline's `words` must appear in the title; `ink` 0-5 is a theme colour. Write notes from the data and title, never invented facts. Set them in meta.annotations (entries with `type`), a look's `addons` (null: the chart's own, []: none), or `npx chartreuse@0.1.6 render <id> --callout \"at=text\" --underline \"words=ink\"` (none removes).";
 const addonsOf = (m: { annotations?: unknown[] }) => (m.annotations ?? []).filter((a) => !!a && typeof a === "object" && ["callout", "underline"].includes((a as { type?: string }).type ?? ""));
 
 // The label every generated (made-up) dataset must carry, on the chart and in exports. Kept identical everywhere.

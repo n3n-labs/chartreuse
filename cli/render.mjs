@@ -57,7 +57,7 @@ async function encodeGif({ bin, frames, dir, fps, W, H, out }) {
 
 export const HELP = `chartreuse render <id> [options]     a chart as an MP4, GIF or PNG, made on your machine from chartreuse/charts/<id>/
 
-  --data rows.csv|rows.json  your rows, same fields as chartreuse/charts/<id>/data.json (CSV only for charts whose data is a list of rows)
+  --data rows.csv|rows.json  your rows, same fields as chartreuse/charts/<id>/data.json (CSV for charts whose data is a list of rows, and for race and line charts: name,2000,2001,... or year,name,value)
   --source "text"            with --data: the credit line for your data (default "Source: your data")
   --no-source                with --data: no credit line (the example's own source always stays credited)
   --title "text"             with --data: your title, written as the finding ("Lattes outsell everything 2 to 1"). Without it, your data gets no title (never the example's)
@@ -151,6 +151,41 @@ function parse(argv) {
   return o;
 }
 
+/** The keys of a "years plus one series per item" example, or undefined when the example has another shape. */
+export function seriesShape(example) {
+  if (!example || Array.isArray(example) || !Array.isArray(example.years) || !example.years.every((y) => typeof y === "number")) return;
+  const lists = Object.keys(example).filter((k) => k !== "years");
+  if (lists.length !== 1 || !Array.isArray(example[lists[0]]) || !example[lists[0]].length) return;
+  const first = example[lists[0]][0], ks = Object.keys(first || {});
+  const name = ks.find((k) => typeof first[k] === "string"), values = ks.find((k) => Array.isArray(first[k]) && first[k].length === example.years.length && first[k].every((v) => typeof v === "number"));
+  if (ks.length !== 2 || !name || !values) return;
+  return { list: lists[0], name, values };
+}
+
+/** CSV rows (wide: name, 2000, 2001 ...; long: year, name, value) to { years, <list>: [{ <name>, <values> }] }. */
+export function pivotSeries(rows, { list, name, values }, file = "data", id = "this chart") {
+  const cols = rows.columns, num = (v) => v !== "" && v != null && !Number.isNaN(+v);
+  const yearCols = cols.slice(1).filter((c) => /^\d{3,4}$/.test(c.trim()));
+  let years, items = new Map(), gaps = 0;
+  if (cols.length > 2 && yearCols.length === cols.length - 1) { // wide
+    years = yearCols.map(Number);
+    for (const r of rows) items.set(r[cols[0]], yearCols.map((c) => (num(r[c]) ? +r[c] : (gaps++, 0))));
+  } else if (cols.length === 3) { // long
+    const numeric = cols.filter((c) => rows.every((r) => num(r[c])));
+    const label = cols.find((c) => !numeric.includes(c));
+    const time = numeric.find((c) => /year|date|time|period/i.test(c)) ?? numeric.slice().sort((a, b) => new Set(rows.map((r) => r[a])).size - new Set(rows.map((r) => r[b])).size)[0];
+    const value = numeric.find((c) => c !== time);
+    if (!label || !time || !value) die(`${file}: as CSV, ${id} takes either name, 2000, 2001, ... (one row per item) or year, name, value (one row per item and year).`);
+    years = [...new Set(rows.map((r) => +r[time]))].sort((a, b) => a - b);
+    const at = new Map(years.map((y, i) => [y, i]));
+    for (const r of rows) { const k = r[label]; if (!items.has(k)) items.set(k, years.map(() => null)); items.get(k)[at.get(+r[time])] = +r[value]; }
+    for (const v of items.values()) v.forEach((x, i) => { if (x == null) { v[i] = 0; gaps++; } });
+  } else die(`${file}: as CSV, ${id} takes either name, 2000, 2001, ... (one row per item) or year, name, value (one row per item and year).`);
+  if (years.length < 2 || items.size < 2) die(`${file}: ${id} needs at least 2 items and 2 years; found ${items.size} and ${years.length}.`);
+  if (gaps) process.stderr.write(`${file}: ${gaps} missing value${gaps === 1 ? "" : "s"} drawn as 0.\n`);
+  return { years, [list]: [...items].map(([k, v]) => ({ [name]: k, [values]: v })) };
+}
+
 // --data: JSON as is; CSV as rows typed by meta.fields (number and year columns become numbers)
 async function loadData(file, meta, example, root) {
   const p = resolve(file); if (!existsSync(p)) die(`No data file at ${p}`);
@@ -164,6 +199,11 @@ async function loadData(file, meta, example, root) {
     if (miss.length) die(`${file}: as CSV, ${meta.id} takes ${listShape.when[0]} with columns ${need.join(", ")}; missing ${miss.join(", ")}.`);
     const num = (v) => v !== "" && !Number.isNaN(+v), numeric = new Set(rows.columns.filter((k) => rows.some((r) => r[k] !== "") && rows.every((r) => r[k] === "" || num(r[k]))));
     return { [listShape.when[0]]: rows.map((r) => Object.fromEntries(rows.columns.map((k) => [k, numeric.has(k) && num(r[k]) ? +r[k] : r[k]]))) }; }
+  // a time series per item ({ years: [...], <list>: [{ <name>, <values>: [one per year] }] }, e.g. bar-race): CSV either
+  // wide (name, 2000, 2001, ...) or long (year, name, value), pivoted into that shape
+  const series = seriesShape(example);
+  if (series) { const { csvParse, tsvParse } = await importD3(root);
+    return pivotSeries((/\.tsv$/i.test(p) ? tsvParse : csvParse)(text.replace(/^\uFEFF/, "")), series, file, meta.id); }
   if (!Array.isArray(example)) die(`${meta.id}'s data isn't a flat list of rows (see chartreuse/charts/${meta.id}/data.json), so CSV can't fill it. Pass --data rows.json in that shape.`);
   const { csvParse, tsvParse } = await importD3(root);
   const rows = (/\.tsv$/i.test(p) ? tsvParse : csvParse)(text.replace(/^﻿/, ""));

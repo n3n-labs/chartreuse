@@ -38,7 +38,7 @@ Yes. The core, every chart, the CLI, the MCP server, video export and the theme 
 
 ## How big is it?
 
-There's no Chartreuse runtime package. `npx chartreuse add <id>` copies the chart and a small core into your project, so your bundler only ships what you import.
+There's no Chartreuse runtime package. `npx chartreuse@0.1.6 add <id>` copies the chart and a small core into your project, so your bundler only ships what you import.
 
 Measured on 14 Dec 2026: the `dumbbell` chart with the core, bundled and minified with esbuild, is **69 KB gzipped** in total, of which about 40% is the parts of D3 it uses. The stylesheet is about 6 KB gzipped. Each further chart adds only its own code.
 
@@ -69,17 +69,17 @@ Yes. `mount(el, render, { meta, data })` works on any DOM element and returns a 
 
 ## Server-side rendering?
 
-Charts draw in the browser, after mount. In Next.js put the chart in a `"use client"` component; server-rendered HTML holds an empty box until it mounts. For a static image or video made on the server or in CI, use `npx chartreuse render <id> --format png|gif|mp4`, which records the chart in a headless browser.
+Charts draw in the browser, after mount. In Next.js put the chart in a `"use client"` component; server-rendered HTML holds an empty box until it mounts. For a static image or video made on the server or in CI, use `npx chartreuse@0.1.6 render <id> --format png|gif|mp4`, which records the chart in a headless browser.
 
 ## Why copy source instead of a package?
 
-So you own it: change any mark, colour or timing without forking a library, and nothing breaks when a package updates. To take a newer version later, run `npx chartreuse add <id> --overwrite` (commit first, since it replaces your edits). Prefer shadcn? Every chart is also a registry item: `npx shadcn add https://chartreuse.dev/r/<id>.json`.
+So you own it: change any mark, colour or timing without forking a library, and nothing breaks when a package updates. To take a newer version later, run `npx chartreuse@0.1.6 add <id> --overwrite` (commit first, since it replaces your edits). Prefer shadcn? Every chart is also a registry item: `npx shadcn add https://chartreuse.dev/r/<id>.json`.
 
 ## What's the AI agent part?
 
 Three ways for an agent to use it, all free:
 
-- **MCP server**: `npx -y chartreuse mcp`. Seven tools: `list_families`, `suggest_charts` (describe your data, get charts with reasons), `profile_data`, `get_chart`, `get_code`, `data_spec`, `get_example_data`. [Set-up](/docs/agents/mcp/).
+- **MCP server**: `npx -y chartreuse@0.1.6 mcp`. Seven tools: `list_families`, `suggest_charts` (describe your data, get charts with reasons), `profile_data`, `get_chart`, `get_code`, `data_spec`, `get_example_data`. [Set-up](/docs/agents/mcp/).
 - **Skill**: `npx skills add n3n-labs/chartreuse`, or the Claude Code plugin (`/plugin marketplace add n3n-labs/chartreuse`). [Skill](/docs/agents/skill/).
 - **Plain files**: [llms.txt](https://chartreuse.dev/llms.txt), a Markdown page per chart and `catalog.json`.
 

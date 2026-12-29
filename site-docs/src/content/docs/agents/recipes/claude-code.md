@@ -13,7 +13,7 @@ You have a CSV and a question about it. This recipe gets Claude Code to pick the
 Run this in your project folder:
 
 ```bash
-claude mcp add chartreuse -e CHARTREUSE_REF=recipe-claude-code -- npx -y chartreuse mcp
+claude mcp add chartreuse -e CHARTREUSE_REF=recipe-claude-code -- npx -y chartreuse@0.1.6 mcp
 ```
 
 `CHARTREUSE_REF` only tags the anonymous usage counts with this page, so we know the recipe helped. Leave it out if you like, or turn counts off with `CHARTREUSE_TELEMETRY=0` ([what is sent](/docs/reference/telemetry/)).
@@ -25,7 +25,7 @@ To share the set-up with your team, put it in `.mcp.json` at the project root in
   "mcpServers": {
     "chartreuse": {
       "command": "npx",
-      "args": ["-y", "chartreuse", "mcp"],
+      "args": ["-y", "chartreuse@0.1.6", "mcp"],
       "env": { "CHARTREUSE_REF": "recipe-claude-code" }
     }
   }
@@ -42,7 +42,7 @@ Paste this, with your own file and question:
 Read data/signups.csv. I want to show which plan grew fastest in 2025.
 Use the chartreuse MCP server: call suggest_charts with that need and the first
 20 rows, read the top two with get_chart, and tell me which one you pick and why.
-Then install it with `CHARTREUSE_REF=recipe-claude-code npx chartreuse add <id>`,
+Then install it with `CHARTREUSE_REF=recipe-claude-code npx chartreuse@0.1.6 add <id>`,
 shape my rows like its example data (get_example_data), and mount it on a page.
 Write a title that states the finding, not the topic.
 ```
@@ -51,13 +51,13 @@ What a good run looks like:
 
 1. `suggest_charts` returns a ranked list, each with why it fits and whether it reads on a phone.
 2. `get_chart` gives the chart's "use it when" and "avoid it when" lists, which is what the pick should rest on.
-3. `npx chartreuse add` copies the chart's source into `src/charts/` (you own the code; nothing to import from a package at runtime).
+3. `npx chartreuse@0.1.6 add` copies the chart's source into `src/charts/` (you own the code; nothing to import from a package at runtime).
 4. Claude maps your columns onto the chart's fields and leaves the example data out.
 
 ## 3. Make a video of it (optional)
 
 ```text
-Render it as a 1080x1350 MP4 with sound: npx chartreuse render <id> --data rows.json --size 1080x1350
+Render it as a 1080x1350 MP4 with sound: npx chartreuse@0.1.6 render <id> --data rows.json --size 1080x1350
 ```
 
 The command exits 1 when a check fails, so Claude can see it and fix the data.

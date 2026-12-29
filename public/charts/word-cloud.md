@@ -3,7 +3,7 @@
 > Use a word cloud to show what a text is about at a glance: the more often a word comes up, the bigger it is.
 
 - Data type: Words and text (`text`)
-- Free (MIT): install with `npx chartreuse add word-cloud`, or registry item `/r/word-cloud.json`
+- Free (MIT): install with `npx chartreuse@0.1.6 add word-cloud`, or registry item `/r/word-cloud.json`
 - Example: **Moby-Dick says “whale” more than twice as often as “Ahab”** (The most used words in Herman Melville's novel, common little words left out)
 - How to read it: The bigger the word, the more often it comes up: its lettering covers an area in proportion to its count.
 - Labels: Classic

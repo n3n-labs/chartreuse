@@ -1,9 +1,9 @@
 # Look format (Studio, `chartreuse render --look`, `mount({ look })`)
 
-A look is how a chart is shown: theme, type, frame and motion, in one JSON file. Make one in the Studio (`/studio/<id>`, or `npx chartreuse studio <id>` for the link), then render with it:
+A look is how a chart is shown: theme, type, frame and motion, in one JSON file. Make one in the Studio (`/studio/<id>`, or `npx chartreuse@0.1.6 studio <id>` for the link), then render with it:
 
 ```bash
-npx chartreuse render dumbbell --look look.json --format mp4 --size 1080x1920
+npx chartreuse@0.1.6 render dumbbell --look look.json --format mp4 --size 1080x1920
 ```
 
 A look never edits a chart file. The code is `src/lib/look.ts` (installed with the core as `chartreuse/lib/look.ts`); the site, `mount()` and `chartreuse render` all apply it with the same functions.
@@ -75,7 +75,7 @@ Every key is optional: a missing key takes its default, so a look file usually h
 Physics charts list the settings they read in `meta.physics` (galton-board: gravity, restitution, size, seed; physics-drop: gravity, restitution, friction, drag, size, seed; pile-up: all seven; others fewer). The Studio's Physics section shows only those, and a change re-runs the simulation; MCP `get_chart` lists them. A chart reads them with `ctx.physics({ seed, restitution, friction, drag })`, its own defaults in, the look's values out (plus `rand`, a random number generator seeded by `seed`); at the defaults it looks as it always did.
 
 ```bash
-npx chartreuse render galton-board --physics gravity=2 --physics restitution=0.8 --format mp4
+npx chartreuse@0.1.6 render galton-board --physics gravity=2 --physics restitution=0.8 --format mp4
 ```
 
 `--physics key=value` is repeatable, goes over the look's `physics`, and takes `own` to go back to the chart's own value. Renders run on a fixed clock with seeded randomness, so the same settings and seed give the same video.
@@ -101,7 +101,7 @@ Fonts (Google Fonts, loaded only when chosen): display and body: Inter, Hanken G
 - Type, frame, annotations and speed are applied in the page by `look.ts`.
 - The file is checked before anything renders, and every problem is listed with its path: `text.labels: is a number from 0.5 to 3, not 9`, `text.titel: unknown key (did you mean text.title?)`.
 - A look that hides the source line on the example's data keeps it (the licence asks for the credit) and says so; with `--data` it drops it like `--no-source`.
-- `npx chartreuse studio <id> [--look look.json]` prints the Studio link with that look, to tweak it further.
+- `npx chartreuse@0.1.6 studio <id> [--look look.json]` prints the Studio link with that look, to tweak it further.
 
 ## In code
 

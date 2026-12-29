@@ -2,7 +2,7 @@
   "name": "chartreuse-starter",
   "private": true,
   "type": "module",
-  "description": "A Chartreuse chart with motion and sound in a plain Vite page. Swap in any of the 218 charts with npx chartreuse add <id>.",
+  "description": "A Chartreuse chart with motion and sound in a plain Vite page. Swap in any of the 218 charts with npx chartreuse@0.1.6 add <id>.",
   "scripts": {
     "predev": "chartreuse add bar-race --dir src",
     "dev": "vite",
