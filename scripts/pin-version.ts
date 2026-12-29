@@ -5,6 +5,7 @@
 //   npx chartreuse add x          -> npx chartreuse@V add x       (also npx -y chartreuse ...)
 //   ["-y", "chartreuse", "mcp"]   -> ["-y", "chartreuse@V", "mcp"] (MCP configs; also URL-encoded one-click links)
 //   chartreuse@latest             -> chartreuse@V
+//   lmstudio://add_mcp?name=chartreuse&config=<base64>  -> config rebuilt for chartreuse@V (LM Studio's one-click link)
 //   cdn.jsdelivr.net/npm/chartreuse/...  -> .../chartreuse@V/... (also unpkg.com, esm.sh)
 // Left alone: `npx chartreuse --version` (it asks which version you have), the CLI's own messages (cli/: they come from
 // the version already running), the changelog, tests, and internal notes (context/, content/, qa/).
@@ -24,6 +25,9 @@ const NPX = new RegExp(String.raw`(?:(?<=\\n)|(?<![\w-]))npx (-y )?chartreuse(?:
 const ARGS = new RegExp(String.raw`(["'])-y\1(\s*,\s*)\1chartreuse(?:@(?:${V}|latest))?\1`, "g");
 const ENC = new RegExp(String.raw`%22-y%22%2C%22chartreuse(?:%40(?:${V}|latest))?%22`, "g");
 const LATEST = /\bchartreuse@latest\b/g;
+const LMSTUDIO = /(lmstudio:\/\/add_mcp\?name=chartreuse&(?:amp;)?config=)[A-Za-z0-9+/=%]+/g;
+/** LM Studio's one-click link carries the MCP entry as base64 JSON (lmstudio.ai/docs/app/mcp/deeplink). */
+export const lmstudioConfig = (v = PUBLISHED) => encodeURIComponent(Buffer.from(JSON.stringify({ command: "npx", args: ["-y", `chartreuse@${v}`, "mcp"] })).toString("base64"));
 const CDN = new RegExp(String.raw`((?:cdn\.jsdelivr\.net/npm|unpkg\.com|esm\.sh)/)chartreuse(?:@(?:${V}|latest))?(?=[/"'\x60])`, "g");
 
 export function pin(text: string, v = PUBLISHED) {
@@ -31,6 +35,7 @@ export function pin(text: string, v = PUBLISHED) {
     .replace(ARGS, (_m, q, sep) => `${q}-y${q}${sep}${q}chartreuse@${v}${q}`)
     .replace(ENC, `%22-y%22%2C%22chartreuse%40${v}%22`)
     .replace(LATEST, `chartreuse@${v}`)
+    .replace(LMSTUDIO, (_m, head) => head + lmstudioConfig(v))
     .replace(CDN, `$1chartreuse@${v}`);
 }
 /** Anything still unpinned (or pinned to another version) in a text. */

@@ -27,3 +27,11 @@ test("the pin is a real release: scripts/published-version.json changes only aft
   const pkg = JSON.parse(readFileSync("package.json", "utf8")).version.split(".").map(Number), pub = PUBLISHED.split(".").map(Number);
   assert.ok(pub[0] < pkg[0] || (pub[0] === pkg[0] && (pub[1] < pkg[1] || (pub[1] === pkg[1] && pub[2] <= pkg[2]))), "the pin can't be ahead of package.json");
 });
+
+test("the LM Studio one-click link carries the pinned version", async () => {
+  const { pin, lmstudioConfig, PUBLISHED: V } = await import("../scripts/pin-version.ts");
+  const html = (await import("node:fs")).readFileSync("public/add/lmstudio/index.html", "utf8");
+  const cfg = decodeURIComponent(html.match(/config=([A-Za-z0-9+/=%]+)/)![1]);
+  assert.deepEqual(JSON.parse(Buffer.from(cfg, "base64").toString()), { command: "npx", args: ["-y", `chartreuse@${V}`, "mcp"] });
+  assert.equal(pin("lmstudio://add_mcp?name=chartreuse&config=OLD", "9.9.9"), `lmstudio://add_mcp?name=chartreuse&config=${lmstudioConfig("9.9.9")}`);
+});

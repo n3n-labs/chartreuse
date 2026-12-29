@@ -8,12 +8,14 @@ While the version is `0.x`, a minor release may change a chart's options or outp
 
 ### Changed
 
+- The site's raw HTML now keeps `chartreuse@0.1.6` as written: each page's body is wrapped in Cloudflare's `<!--email_off-->` markers (scripts/email-off.mjs, end of build), because Email Address Obfuscation was rewriting the pinned install line for agents and crawlers.
 - Every install line is pinned to the live release (`npx chartreuse@0.1.6 ...`, `"chartreuse@0.1.6"` in MCP configs and plugin manifests, CDN links) in the README, docs, site, llms.txt, the registry, the skill and the plugins. Security reviews flagged the unpinned runtime. `scripts/pin-version.ts` keeps them in step with `scripts/published-version.json`, which moves only after `npm publish`. The README has a new "What it runs and what it connects to" section.
 - Hermes plugin (`plugins/hermes`), for the catalog review: the MCP server and every CLI command in its skill are pinned to the release (`chartreuse@<version>`) and run with `CHARTREUSE_TELEMETRY=0`, and its skill no longer tells the agent to run install commands the CLI prints or to write files fetched from the registry. `npm run catalog` writes this copy from `skill/chartreuse`.
 - Telemetry: events that fail to send (offline, a sandbox without network, a slow first connection) now wait in `~/.config/chartreuse/pending.json` and go with the next run, so a first run behind a flaky network still counts. At most 100 events, kept 7 days; nothing is kept while telemetry is off.
 
 ### Added
 
+- Installs for open-model agents: Qwen Code (`qwen extensions install n3n-labs/chartreuse`, reads the Gemini extension), Kimi Code (new `kimi.plugin.json`: skill and MCP server), and LM Studio (one-click page at /add/lmstudio/, pinned by scripts/pin-version.ts). README and /docs/agents say Chartreuse works with any model, OpenRouter included.
 - `render --data x.csv` now works for bar-race and other charts with a series per item (bump-chart, line charts): wide (`name,2000,2001,...`) or long (`year,name,value`) CSV. Missing values are drawn as 0, with a note.
 - README recipes: bar chart race from a CSV, CSV to MP4 chart video, MCP server for charts, D3 charts with sound.
 - Setup for GitHub Copilot, OpenCode, Lovable, Replit, v0 and Bolt in the README and docs, and for Snowflake Cortex Code, Posit Assistant and Databricks Genie Code in the docs.

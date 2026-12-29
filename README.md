@@ -47,6 +47,10 @@ Your agent asks which chart fits the data, installs that chart's source and rend
 - **Kiro**: put the config above in `.kiro/settings/mcp.json` (one project) or `~/.kiro/settings/mcp.json` (all projects), or [add it in one click](https://kiro.dev/launch/mcp/add?name=chartreuse&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22chartreuse%400.1.6%22%2C%22mcp%22%5D%7D). For the skill, run `npx skills add n3n-labs/chartreuse` (Kiro CLI), or import [`skill/chartreuse`](https://github.com/n3n-labs/chartreuse/tree/main/skill/chartreuse) under Agent Steering & Skills (Kiro IDE).
 - **Gemini CLI**: `gemini extensions install https://github.com/n3n-labs/chartreuse` (skill and MCP server).
 - **Antigravity CLI**: `agy plugin install https://github.com/n3n-labs/chartreuse` (skill and MCP server).
+- **Qwen Code**: `qwen extensions install n3n-labs/chartreuse` (skill and MCP server; Qwen Code reads the Gemini extension).
+- **Kimi Code**: `/plugins install https://github.com/n3n-labs/chartreuse`, then `/reload` (skill and MCP server).
+- **LM Studio** (0.3.17 or later, any local model): [add the MCP server in one click](https://chartreuse.dev/add/lmstudio/), or put the config above in `mcp.json`.
+- **OpenRouter and other model APIs**: Chartreuse doesn't depend on the model. Any agent above works with whatever model it is set to, open or closed, and the remote server `https://chartreuse.dev/mcp` works from any client that takes one.
 - **GitHub Copilot**: `npx skills add n3n-labs/chartreuse` for the skill. In Copilot CLI, `copilot mcp add chartreuse -- npx -y chartreuse@0.1.6 mcp` adds the MCP server.
 - **OpenCode**: `npx skills add n3n-labs/chartreuse` for the skill, or `opencode mcp add chartreuse -- npx -y chartreuse@0.1.6 mcp` for the MCP server.
 - **Lovable, v0, Bolt**: add a custom MCP server with the address `https://chartreuse.dev/mcp` and no authentication.
