@@ -17,7 +17,7 @@ I think this is the most useful thing a calendar heatmap does. You make it to se
 The motion is simple. The days fill in month by month, like stitching, and then the three busiest days get a ring. With sound on, you hear paper rustling as the days fill, brighter on busy ones.
 
 ```
-npx chartreuse add calendar-quilt
+npx chartreuse@0.1.6 add calendar-quilt
 ```
 
 The [calendar heatmap page](/charts/calendar-quilt) shows the data it takes, and [values over time](/for/time/) lists the other charts for daily data. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse?utm_source=blog) helps other people find it.

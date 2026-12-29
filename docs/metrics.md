@@ -78,7 +78,7 @@ Not built yet:
 | `chart.not_found` | `/charts/<id>` with an unknown id | **`chart_id`** |
 | `chart.interacted` | any chart frame or card, once per kind per chart per page | **`chart_id`**, **`action`** (`select_mark`, `scrub`, `read_aloud`, `replay`, `details_opened`), **`page`** |
 | `chart.played` | the Play button (each press) | **`chart_id`**, **`page`** |
-| `code.copied` | "npx chartreuse add …" copied on a chart page or /pricing | **`chart_id`**, **`tier`**, **`surface`** (`chart_page`, `pricing`) |
+| `code.copied` | "npx chartreuse@0.1.6 add …" copied on a chart page or /pricing | **`chart_id`**, **`tier`**, **`surface`** (`chart_page`, `pricing`) |
 | `theme.changed` | the site's look changes (theme, tone, paper, pattern, dark/light) | **`theme`**, **`tone`**, **`paper`**, **`pattern`**, **`mode`** |
 | `sound.toggled` | the Sound button | **`on`** |
 | first install / render | `chart.installed` / `render.completed` with `is_first_run`, or PostHog's "first time for user" maths | see Usage |
@@ -96,7 +96,7 @@ Chart interactions are read from the DOM in `track.ts` (by class names: `article
 | `chart.install_blocked` | `chartreuse add` of a chart it couldn't install | **`chart_id`**, **`tier`**, **`reason`** (`no_github_login`, `no_pro_access`, `error`) |
 | `render.completed` / `render.failed` | `chartreuse render` | **`chart_id`**, **`duration_ms`**, `format`, `size`, `theme`, `tone`, `paper`, `pattern`, `mode`, `error_class` |
 | `theme.built` | `chartreuse theme --preset` / `--from` | **`theme_kind`** (`preset`, `brand`), **`success`**, `theme`, `tone`, `paper`, `pattern`, `error_class` (`checks_or_pro` when checks failed or Pro was missing) |
-| `mcp.tool_called` | every MCP tool call | **`tool`**, **`success`**, **`duration_ms`**, `chart_id`, `result_count` and `top_chart_id` (suggest_charts), **`pro_without_access`** (get_code on a Pro chart with no Pro login: **the Pro demand signal**), `error_class`, `mcp_client`, `mcp_client_version`, `via`, **`source`** (`stdio` for `npx chartreuse mcp`, `remote` for https://chartreuse.dev/mcp, `ai-sdk` for `chartreuse/ai-sdk`, `langchain` for `chartreuse/langchain`). The remote server sends tool, chart_id, success, duration_ms, error_class and `mcp_client` (from the client's initialize call, else the first word of its User-Agent), and sends nothing for our own tests: a request with `x-chartreuse-internal: 1` or to any host but chartreuse.dev. Stdio sends nothing from a source checkout, CI or `CHARTREUSE_INTERNAL=1`. |
+| `mcp.tool_called` | every MCP tool call | **`tool`**, **`success`**, **`duration_ms`**, `chart_id`, `result_count` and `top_chart_id` (suggest_charts), **`pro_without_access`** (get_code on a Pro chart with no Pro login: **the Pro demand signal**), `error_class`, `mcp_client`, `mcp_client_version`, `via`, **`source`** (`stdio` for `npx chartreuse@0.1.6 mcp`, `remote` for https://chartreuse.dev/mcp, `ai-sdk` for `chartreuse/ai-sdk`, `langchain` for `chartreuse/langchain`). The remote server sends tool, chart_id, success, duration_ms, error_class and `mcp_client` (from the client's initialize call, else the first word of its User-Agent), and sends nothing for our own tests: a request with `x-chartreuse-internal: 1` or to any host but chartreuse.dev. Stdio sends nothing from a source checkout, CI or `CHARTREUSE_INTERNAL=1`. |
 
 Error classes:
 

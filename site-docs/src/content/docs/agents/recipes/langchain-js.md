@@ -58,7 +58,7 @@ const text = String(messages.at(-1).content);
 console.log(text);
 
 const id = text.match(/CHART:\s*([a-z0-9-]+)/)?.[1];
-if (id) execFileSync("npx", ["-y", "chartreuse", "add", id], { stdio: "inherit" });
+if (id) execFileSync("npx", ["-y", "chartreuse@0.1.6", "add", id], { stdio: "inherit" });
 ```
 
 Run it:
@@ -67,17 +67,17 @@ Run it:
 node pick-chart.mjs data/signups.csv "which plan grew fastest in 2025"
 ```
 
-The agent calls `suggest_charts` (ranked picks with reasons), then `get_chart` on the top two, and answers. The script then runs `npx chartreuse add <id>`, which copies the chart's source into `src/charts/`.
+The agent calls `suggest_charts` (ranked picks with reasons), then `get_chart` on the top two, and answers. The script then runs `npx chartreuse@0.1.6 add <id>`, which copies the chart's source into `src/charts/`.
 
 ## 3. Wire in your rows
 
-Each chart's example data shows the field shape. Ask for it with the `get_example_data` tool, or read it at `https://chartreuse.dev/charts/<id>.data.json`. [Use your own data](/docs/guides/your-data/) covers the mapping, and `npx chartreuse render <id> --data rows.json` turns the result into an MP4.
+Each chart's example data shows the field shape. Ask for it with the `get_example_data` tool, or read it at `https://chartreuse.dev/charts/<id>.data.json`. [Use your own data](/docs/guides/your-data/) covers the mapping, and `npx chartreuse@0.1.6 render <id> --data rows.json` turns the result into an MP4.
 
 ## Notes
 
 - **Any model works.** Swap `ChatAnthropic` for `ChatOpenAI`, `ChatGoogleGenerativeAI` or any chat model with tool calling.
 - **In LangGraph.** Put `chartreuseTools()` in a `ToolNode` and bind the same list to your model: `model.bindTools(chartreuseTools())`.
-- **Rather use MCP?** `@langchain/mcp-adapters` loads the same tools from `npx -y chartreuse mcp`; the [MCP server reference](/docs/agents/mcp/) has the command.
+- **Rather use MCP?** `@langchain/mcp-adapters` loads the same tools from `npx -y chartreuse@0.1.6 mcp`; the [MCP server reference](/docs/agents/mcp/) has the command.
 - **Want code instead of an install?** `get_code` returns the chart's files as a shadcn registry item, so your app can write them itself.
 
 ## Next

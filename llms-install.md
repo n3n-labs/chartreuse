@@ -15,7 +15,7 @@ Add this to your MCP settings (for Cline: `cline_mcp_settings.json`):
   "mcpServers": {
     "chartreuse": {
       "command": "npx",
-      "args": ["-y", "chartreuse", "mcp"]
+      "args": ["-y", "chartreuse@0.1.6", "mcp"]
     }
   }
 }
@@ -41,4 +41,4 @@ If the client supports Streamable HTTP, use `https://chartreuse.dev/mcp` instead
 
 ## Installing a chart into a project
 
-`npx chartreuse add <chart-id>` copies the chart's source into `./chartreuse` (or `--dir src`).
+`npx chartreuse@0.1.6 add <chart-id>` copies the chart's source into `./chartreuse` (or `--dir src`).

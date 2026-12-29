@@ -21,7 +21,7 @@ My first delegation tree was a set of big glowing cards full of text. It looked 
 To try them on your own agents' log:
 
 ```
-npx chartreuse add message-network
+npx chartreuse@0.1.6 add message-network
 ```
 
 The [multi-agent systems guide](/guides/visualize-multi-agent-systems/) lists every chart that takes this kind of log, and [agent swarms](/guides/visualize-agent-swarms/) covers parallel subagents. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse?utm_source=blog) helps other people find it.

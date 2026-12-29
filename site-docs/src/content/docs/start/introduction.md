@@ -26,11 +26,11 @@ Charts are grouped by **data type**, not by shape. You start from what your data
 
 ## What you get
 
-- **Source, not a package.** `npx chartreuse add <id>` copies the chart and a small core into your project. You own the code and can change anything.
+- **Source, not a package.** `npx chartreuse@0.1.6 add <id>` copies the chart and a small core into your project. You own the code and can change anything.
 - **Plain DOM.** `mount(el, render, { meta, data })` draws a chart into any element, so it works in React, Vue, Svelte, Astro or a static page.
 - **Motion and sound.** Each chart moves once when it scrolls into view. Sound stays off until the viewer turns it on.
-- **Video.** `npx chartreuse render` records a chart's motion, with its sounds, to an MP4, a looping GIF or a PNG on your own machine.
-- **Themes.** Eight ready-made themes, or your brand colours turned into a checked dark and light theme with `npx chartreuse theme --from`.
+- **Video.** `npx chartreuse@0.1.6 render` records a chart's motion, with its sounds, to an MP4, a looping GIF or a PNG on your own machine.
+- **Themes.** Eight ready-made themes, or your brand colours turned into a checked dark and light theme with `npx chartreuse@0.1.6 theme --from`.
 - **Agent tooling.** An [MCP server](/docs/agents/mcp/), an [agent skill](/docs/agents/skill/) and [`llms.txt`](/docs/agents/llms-txt/).
 
 ## Design rules every chart follows

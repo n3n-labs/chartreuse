@@ -70,7 +70,7 @@ test("each post has an SEO job: its query is in the title, slug, summary and fir
 
 test("each post ends by sending the reader to an install and a GitHub star (the 10k installs and stars goal)", () => {
   for (const p of loadPosts(join(ROOT, "log"))) {
-    assert.match(p.md, /npx chartreuse add [a-z0-9-]+/, `${p.slug}: no install command`);
-    assert.match(p.md, /\]\(https:\/\/github\.com\/n3n-labs\/chartreuse(\?utm_source=blog)?\)/, `${p.slug}: no star link`);
+    assert.match(p.md, /npx chartreuse(@[0-9.]+)? add [a-z0-9-]+/, `${p.slug}: no install command`);
+    assert.match(p.md, /\]\(https:\/\/github\.com\/n3n-labs\/chartreuse(\?utm_source=[a-z][a-z0-9-]*)?\)/, `${p.slug}: no star link`);
   }
 });

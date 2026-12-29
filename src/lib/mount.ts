@@ -1,5 +1,5 @@
 // Use a chart anywhere, with no framework: mount(el, render, { meta, data }) draws it with its controls, detail strip and
-// Play scrubber, and returns a cleanup. This is what `npx chartreuse add` installs next to each chart.
+// Play scrubber, and returns a cleanup. This is what `npx chartreuse@0.1.6 add` installs next to each chart.
 //   import { mount } from "./chartreuse/lib/mount";
 //   import render from "./chartreuse/charts/dumbbell/index";
 //   import meta from "./chartreuse/charts/dumbbell/meta.json";

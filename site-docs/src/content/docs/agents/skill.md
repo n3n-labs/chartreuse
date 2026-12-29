@@ -18,10 +18,10 @@ The skill is one Markdown file, [`skill/chartreuse/SKILL.md`](https://github.com
 ## What it tells the agent to do
 
 1. **Name the data type**, from the ten, in one line.
-2. **Pick the chart**: with the MCP server, `suggest_charts` then `get_chart` on the top two; without it, `llms.txt` or `npx chartreuse list --type <id>`.
-3. **Install**: `npx chartreuse add <id>`, and run any `npm i` it prints.
+2. **Pick the chart**: with the MCP server, `suggest_charts` then `get_chart` on the top two; without it, `llms.txt` or `npx chartreuse@0.1.6 list --type <id>`.
+3. **Install**: `npx chartreuse@0.1.6 add <id>`, and run any `npm i` it prints.
 4. **Mount it with the user's real data**: shape rows like the chart's fields, set units, hints and labels, and write the title as the finding.
-5. **Theme and video**, when asked: `npx chartreuse theme --from ...` and `npx chartreuse render ...`.
+5. **Theme and video**, when asked: `npx chartreuse@0.1.6 theme --from ...` and `npx chartreuse@0.1.6 render ...`.
 
 Each step has a *done when* line, so the agent knows when to move on. The skill also carries the design rules: six colours at most, grey for what isn't the point, readable at 375 px, motion once, sound off until the viewer turns it on.
 

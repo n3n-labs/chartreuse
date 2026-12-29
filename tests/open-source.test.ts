@@ -13,7 +13,8 @@ const exported = tracked.filter((f) => !/^(docs\/|content\/|context\/|qa\/pages)
 test("the public .mcp.json runs the published package, not the dev server", async () => {
   const { PUBLIC_OVERRIDES } = await import("../scripts/export-oss.mjs");
   const cfg = JSON.parse(PUBLIC_OVERRIDES[".mcp.json"]).mcpServers.chartreuse;
-  assert.deepEqual([cfg.command, ...cfg.args], ["npx", "-y", "chartreuse", "mcp"]);
+  const { PUBLISHED } = await import("../scripts/pin-version.ts");
+  assert.deepEqual([cfg.command, ...cfg.args], ["npx", "-y", `chartreuse@${PUBLISHED}`, "mcp"]);
 });
 
 // The chart count in listing files and docs: tests/chart-count.test.ts

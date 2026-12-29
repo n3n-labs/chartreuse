@@ -4,7 +4,7 @@ date: 2026-12-21
 query: candlestick chart javascript
 summary: How to make an animated candlestick chart in JavaScript, step by step: install it, shape your data, turn daily values into weekly candles, and render it to a GIF or MP4.
 ---
-To make an animated candlestick chart in JavaScript, install the chart as source with `npx chartreuse add candlestick`, give it one row per period with a date, open, high, low and close, and mount it in a page. The candles draw in week by week. It's plain D3, values can go below zero, and the same chart renders to a GIF or an MP4 from the command line.
+To make an animated candlestick chart in JavaScript, install the chart as source with `npx chartreuse@0.1.6 add candlestick`, give it one row per period with a date, open, high, low and close, and mount it in a page. The candles draw in week by week. It's plain D3, values can go below zero, and the same chart renders to a GIF or an MP4 from the command line.
 
 ![A candlestick chart of US oil in 2020: weekly candles fall from about 60 dollars to a low of −37 in the week of 20 April, then recover](https://chartreuse.dev/log/media/candlestick-oil-2020.png)
 
@@ -13,7 +13,7 @@ This is the [candlestick chart](/charts/candlestick) on chartreuse.dev. It draws
 **1. Install it.** Run this in your project. It copies the chart's source into a `chartreuse/` folder, so you own the code and can change it.
 
 ```
-npx chartreuse add candlestick
+npx chartreuse@0.1.6 add candlestick
 ```
 
 **2. Shape your data.** One row per period. The date is the start of the period. Open, high, low and close are numbers, and any of them can be negative.
@@ -65,8 +65,8 @@ It expects the daily rows sorted by date. Swings within a day won't show, so say
 **5. Render it to a GIF or MP4.** The same command makes a looping GIF for a README or a post, or an MP4 with the chart's sound.
 
 ```
-npx chartreuse render candlestick --data rows.json --format gif --title "Oil went below zero for one week"
-npx chartreuse render candlestick --data rows.json --format mp4 --size 1920x1080
+npx chartreuse@0.1.6 render candlestick --data rows.json --format gif --title "Oil went below zero for one week"
+npx chartreuse@0.1.6 render candlestick --data rows.json --format mp4 --size 1920x1080
 ```
 
 ![The candlestick chart animating: candles fill in week by week, then the long wick drops below zero](https://chartreuse.dev/log/media/candlestick-oil-2020.gif)

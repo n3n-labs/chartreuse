@@ -40,7 +40,7 @@ SYSTEM = (
 async def main(path: str, need: str) -> None:
     sample = "\n".join(open(path).read().splitlines()[:21])  # header + 20 rows is plenty
     client = MultiServerMCPClient(
-        {"chartreuse": {"transport": "stdio", "command": "npx", "args": ["-y", "chartreuse", "mcp"], "env": REF}}
+        {"chartreuse": {"transport": "stdio", "command": "npx", "args": ["-y", "chartreuse@0.1.6", "mcp"], "env": REF}}
     )
     async with client.session("chartreuse") as session:  # one server process for the whole run
         tools = await load_mcp_tools(session)
@@ -53,7 +53,7 @@ async def main(path: str, need: str) -> None:
     print(text)
 
     if m := re.search(r"CHART:\s*([a-z0-9-]+)", text):
-        subprocess.run(["npx", "-y", "chartreuse", "add", m.group(1)], check=True, env={**os.environ, **REF})
+        subprocess.run(["npx", "-y", "chartreuse@0.1.6", "add", m.group(1)], check=True, env={**os.environ, **REF})
 
 
 asyncio.run(main(*sys.argv[1:3]))
@@ -65,7 +65,7 @@ Run it:
 python pick_chart.py data/signups.csv "which plan grew fastest in 2025"
 ```
 
-The agent calls `suggest_charts` (ranked picks with reasons), then `get_chart` on the top two, and answers. The script then runs `npx chartreuse add <id>`, which copies the chart's source into `src/charts/`.
+The agent calls `suggest_charts` (ranked picks with reasons), then `get_chart` on the top two, and answers. The script then runs `npx chartreuse@0.1.6 add <id>`, which copies the chart's source into `src/charts/`.
 
 ## In your own graph
 
@@ -84,7 +84,7 @@ Bind the same list to your model with `model.bind_tools(tools)`. If you'd rather
 ## Notes
 
 - **Any model works.** Swap `"anthropic:claude-sonnet-5-5"` for `"openai:..."` or any model string `init_chat_model` knows.
-- **Wire in your rows.** `get_example_data` returns the field shape the chart expects; [Use your own data](/docs/guides/your-data/) covers the mapping, and `npx chartreuse render <id> --data rows.json` makes an MP4.
+- **Wire in your rows.** `get_example_data` returns the field shape the chart expects; [Use your own data](/docs/guides/your-data/) covers the mapping, and `npx chartreuse@0.1.6 render <id> --data rows.json` makes an MP4.
 - **Want code instead of an install?** `get_code` returns the chart's files as a shadcn registry item.
 
 ## Next

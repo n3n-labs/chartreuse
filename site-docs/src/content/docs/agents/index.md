@@ -13,7 +13,7 @@ Chartreuse is a chart library built for AI agents as much as for people. An agen
 | Agent | Command |
 |---|---|
 | Claude Code | `/plugin marketplace add n3n-labs/chartreuse` then `/plugin install chartreuse@chartreuse` (skill and MCP server) |
-| Claude Desktop, Cursor, VS Code, Windsurf | add the MCP server: `npx -y chartreuse mcp` |
+| Claude Desktop, Cursor, VS Code, Windsurf | add the MCP server: `npx -y chartreuse@0.1.6 mcp` |
 | Kiro | add the MCP server in [`.kiro/settings/mcp.json`](/docs/agents/mcp/#connect-it) |
 | Claude.ai, ChatGPT and other apps that take a remote server | add `https://chartreuse.dev/mcp` as a custom connector (no key, read-only) |
 | Gemini CLI | `gemini extensions install https://github.com/n3n-labs/chartreuse` |
@@ -30,7 +30,7 @@ Building your own agent? Copy-paste recipes: [Claude Code + MCP](/docs/agents/re
 
 - **An MCP server.** `suggest_charts` ranks charts for what the reader should take away and a sample of the data; `get_chart` reads a chart's page; `get_code` returns its source as a shadcn registry item; `profile_data` describes a data sample. It runs locally over stdio.
 - **A skill.** The steps to pick, install, mount with real data, theme and render, so the agent doesn't guess.
-- **A CLI.** `npx chartreuse add <id>` installs a chart's source; `npx chartreuse render <id> --data rows.json` makes an MP4, GIF or PNG and exits 1 when something is wrong.
+- **A CLI.** `npx chartreuse@0.1.6 add <id>` installs a chart's source; `npx chartreuse@0.1.6 render <id> --data rows.json` makes an MP4, GIF or PNG and exits 1 when something is wrong.
 - **Docs agents can read.** Every docs page has Copy Markdown and "Open in Claude, ChatGPT or Cursor", plus [/docs/llms-full.txt](/docs/llms-full.txt).
 
 ## An example prompt

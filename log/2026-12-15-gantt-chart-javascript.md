@@ -19,7 +19,7 @@ I called the chart "Time ranges" at first, because that's what it shows. Nobody 
 The bars grow from their start months, one episode after another down the page.
 
 ```
-npx chartreuse add gantt
+npx chartreuse@0.1.6 add gantt
 ```
 
 The [Gantt chart page](/charts/gantt) shows the fields it takes, and [values over time](/for/time/) lists the other charts for dates. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse?utm_source=blog) helps other people find it.

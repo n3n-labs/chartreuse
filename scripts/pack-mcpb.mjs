@@ -1,6 +1,6 @@
 // Build the one-click MCP bundle (MCPB, formerly DXT) for Claude Desktop: dist-mcpb/chartreuse-<version>.mcpb.
 // The bundle carries the already-bundled stdio server (dist-node/mcp.mjs, no dependencies), so it runs on the host's own
-// Node with no npx or network install. Its tools read the catalogue from chartreuse.dev, as `npx chartreuse mcp` does.
+// Node with no npx or network install. Its tools read the catalogue from chartreuse.dev, as `npx chartreuse@0.1.6 mcp` does.
 // Usage: npm run pack:mcpb. With --site (the last step of npm run build) it also copies the bundle to dist/chartreuse.mcpb,
 // served at https://chartreuse.dev/chartreuse.mcpb for the docs' one-click link.
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";

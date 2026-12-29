@@ -17,7 +17,7 @@ The fix was to stop asking the browser to do it. Now the small words slide and f
 If your word cloud stutters, time the layout and the animation separately before you optimise either. The slow part may be the one you thought was free. One more honest note: a word cloud is hard to read on a phone, where the small words are too small to see, so this one is marked as better on a wider screen.
 
 ```
-npx chartreuse add word-cloud
+npx chartreuse@0.1.6 add word-cloud
 ```
 
 The [word cloud page](/charts/word-cloud) shows the data it takes, and [text](/for/text/) lists the other charts for words. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse?utm_source=blog) helps other people find it.

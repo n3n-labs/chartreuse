@@ -33,7 +33,7 @@ export function ChartPage() {
   const fam = FAMILIES.find((f) => f.id === m.family)!, same = CHARTS.filter((c) => c.family === m.family && c.id !== m.id).slice(0, 12);
   const spec = { chart: m.id, data: `/charts/${m.id}.data.json`, title: m.title, subtitle: m.subtitle, fields: m.fields.map((f) => f.name) };
   const cn = chartName(m.name), aka = ((ALIASES as Record<string, string[]>)[m.id] ?? []).filter((a) => a.toLowerCase() !== cn.toLowerCase());
-  const cmd = `npx chartreuse add ${m.id}`, render = `npx chartreuse render ${m.id} --size ${SIZE[m.bestRatio ?? "16:9"]}`;
+  const cmd = `npx chartreuse@0.1.6 add ${m.id}`, render = `npx chartreuse@0.1.6 render ${m.id} --size ${SIZE[m.bestRatio ?? "16:9"]}`;
   const copy = async () => {
     try { await navigator.clipboard.writeText(cmd); }
     catch { track("clipboard.failed", { chart_id: m.id, where: "chart_page" }); window.prompt("Copy the install command", cmd); return; }

@@ -3,7 +3,7 @@
 > Use a candlestick chart to show where a price opened, closed and how far it swung in each day, week or month.
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add candlestick`, or registry item `/r/candlestick.json`
+- Free (MIT): install with `npx chartreuse@0.1.6 add candlestick`, or registry item `/r/candlestick.json`
 - Example: **In one week of April 2020, US oil fell to −$37 a barrel and came back** (WTI crude oil, US dollars a barrel, by week, 2020; candles are built from daily spot prices)
 - How to read it: Each bar runs from a week's opening price to its close and the thin line spans its lowest to highest, all taken from daily prices.
 - Labels: Classic

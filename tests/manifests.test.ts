@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 // @ts-ignore: plain .mjs script
 import { skip } from "../scripts/export-oss.mjs";
+import { hermesSkill, hermesMcp } from "../scripts/sync-count.ts";
+import { PUBLISHED } from "../scripts/pin-version.ts";
 
 const json = (f: string) => JSON.parse(readFileSync(f, "utf8"));
 const version = json("package.json").version;
@@ -31,8 +33,11 @@ test("no tracked file is over 5 MiB (the Claude plugin directory rejects the who
 });
 
 test("the Claude-directory and Hermes plugins carry the same skill as skill/chartreuse (npm run catalog copies it)", () => {
-  for (const dir of ["plugins/claude", "plugins/hermes"]) for (const f of ["SKILL.md", "tokens.md"])
-    assert.equal(readFileSync(`${dir}/skills/chartreuse/${f}`, "utf8"), readFileSync(`skill/chartreuse/${f}`, "utf8"), `${dir} ${f}`);
+  for (const dir of ["plugins/claude", "plugins/hermes"]) for (const f of ["SKILL.md", "tokens.md"]) {
+    const want = readFileSync(`skill/chartreuse/${f}`, "utf8");
+    assert.equal(readFileSync(`${dir}/skills/chartreuse/${f}`, "utf8"), dir === "plugins/hermes" && f === "SKILL.md" ? hermesSkill(want, PUBLISHED) : want, `${dir} ${f}`);
+  }
+  assert.equal(readFileSync("plugins/hermes/mcp.json", "utf8"), hermesMcp(PUBLISHED));
   // HOLD (Dec 18): the Claude plugin directory appeal CASE-10B1C4DB is open, and a new version here auto-publishes and
   // closes it. Keep this plugin at 0.1.3 until Anthropic answers; then drop HELD and bump it to the package version.
   const HELD = "0.1.3";

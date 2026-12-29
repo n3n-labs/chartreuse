@@ -19,7 +19,7 @@ You can drag any country and the rest follow, then settle. The chart is better o
 One more thing I learned building it: for a while, searching my own site for "graph" found nothing, because "graph" was on the list of words to ignore. That's fixed.
 
 ```
-npx chartreuse add force-network
+npx chartreuse@0.1.6 add force-network
 ```
 
 The [network graph page](/charts/force-network) shows the data it takes, and [visualize multi-agent systems](/guides/visualize-multi-agent-systems/) covers networks of agents. If it saves you time, [a star on GitHub](https://github.com/n3n-labs/chartreuse?utm_source=blog) helps other people find it.

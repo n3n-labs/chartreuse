@@ -59,7 +59,7 @@ const sample = readFileSync(file, "utf8").split("\n").slice(0, 21).join("\n"); /
 const REF = { CHARTREUSE_REF: "recipe-vercel-ai-sdk" }; // tags anonymous usage counts with this recipe; optional
 
 const chartreuse = await createMCPClient({
-  transport: new StdioMCPTransport({ command: "npx", args: ["-y", "chartreuse", "mcp"], env: REF }),
+  transport: new StdioMCPTransport({ command: "npx", args: ["-y", "chartreuse@0.1.6", "mcp"], env: REF }),
 });
 
 try {
@@ -76,7 +76,7 @@ try {
   console.log(text);
 
   const id = text.match(/CHART:\s*([a-z0-9-]+)/)?.[1];
-  if (id) execFileSync("npx", ["-y", "chartreuse", "add", id], { stdio: "inherit", env: { ...process.env, ...REF } });
+  if (id) execFileSync("npx", ["-y", "chartreuse@0.1.6", "add", id], { stdio: "inherit", env: { ...process.env, ...REF } });
 } finally {
   await chartreuse.close();
 }
@@ -88,16 +88,16 @@ Run it:
 node pick-chart.mjs data/signups.csv "which plan grew fastest in 2025"
 ```
 
-The model calls `suggest_charts` (ranked picks with reasons), then `get_chart` on the top two, and answers. The script then runs `npx chartreuse add <id>`, which copies the chart's source into `src/charts/`.
+The model calls `suggest_charts` (ranked picks with reasons), then `get_chart` on the top two, and answers. The script then runs `npx chartreuse@0.1.6 add <id>`, which copies the chart's source into `src/charts/`.
 
 ## 3. Wire in your rows
 
-Each chart's example data shows the field shape. Ask for it the same way, with the `get_example_data` tool, or read it at `https://chartreuse.dev/charts/<id>.data.json`. [Use your own data](/docs/guides/your-data/) covers the mapping, and `npx chartreuse render <id> --data rows.json` turns the result into an MP4.
+Each chart's example data shows the field shape. Ask for it the same way, with the `get_example_data` tool, or read it at `https://chartreuse.dev/charts/<id>.data.json`. [Use your own data](/docs/guides/your-data/) covers the mapping, and `npx chartreuse@0.1.6 render <id> --data rows.json` turns the result into an MP4.
 
 ## Notes
 
 - **Any model works.** The tools are plain MCP tools; swap `anthropic(...)` for `openai(...)`, `google(...)` or a gateway string.
-- **In a server.** Create the client once per request (stdio spawns a process) and always `close()` it, or run `npx chartreuse mcp` beside your app and keep one client.
+- **In a server.** Create the client once per request (stdio spawns a process) and always `close()` it, or run `npx chartreuse@0.1.6 mcp` beside your app and keep one client.
 - **Want code instead of an install?** `get_code` returns the chart's files as a shadcn registry item, so your app can write them itself.
 
 ## Next

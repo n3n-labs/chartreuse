@@ -3,7 +3,7 @@
 > Use a trace waterfall to show how one run of an agent, request or build spent its time: every span on a time axis, indented under the span that started it, with failures marked. Takes a list of spans { id, parent, name, start, end } (OpenTelemetry's shape, agent and tokens optional).
 
 - Data type: Values over time (`time`)
-- Free (MIT): install with `npx chartreuse add span-waterfall`, or registry item `/r/span-waterfall.json`
+- Free (MIT): install with `npx chartreuse@0.1.6 add span-waterfall`, or registry item `/r/span-waterfall.json`
 - Example: **Half of a 37-minute agent run went to a test loop that hit the same error five times** (ChatDev's AI agents building a music player app, 24 August 2023: the run, its stages, each two-agent chat and the model calls and test runs inside)
 - How to read it: Each bar is one span from its start to its end, indented under the span that started it; model calls are the solid pieces inside each chat, diamonds are test runs and crosses mark failures.
 - Labels: Mobile, Motion

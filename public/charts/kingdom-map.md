@@ -3,7 +3,7 @@
 > Use a kingdom map to turn shares of one whole into territories on an invented continent, so the biggest share reads as the biggest realm.
 
 - Data type: Shares of a total (`parts`)
-- Free (MIT): install with `npx chartreuse add kingdom-map`, or registry item `/r/kingdom-map.json`
+- Free (MIT): install with `npx chartreuse@0.1.6 add kingdom-map`, or registry item `/r/kingdom-map.json`
 - Example: **Coal still rules a third of the world's electricity, and solar's young realm has just passed wind's** (Share of world electricity generation by source, %, 2025)
 - How to read it: Each territory's land area is its share of the world's electricity; the crowned realm is the largest.
 - Labels: Mobile, Fun, Hand-drawn

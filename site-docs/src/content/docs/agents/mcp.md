@@ -12,23 +12,23 @@ Most clients take the same JSON:
 ```json
 {
   "mcpServers": {
-    "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] }
+    "chartreuse": { "command": "npx", "args": ["-y", "chartreuse@0.1.6", "mcp"] }
   }
 }
 ```
 
 | Client | Where it goes |
 |---|---|
-| Claude Code | `claude mcp add chartreuse -- npx -y chartreuse mcp`, or the [plugin](/docs/agents/overview/#recommended-setups) |
+| Claude Code | `claude mcp add chartreuse -- npx -y chartreuse@0.1.6 mcp`, or the [plugin](/docs/agents/overview/#recommended-setups) |
 | Claude Desktop | one click: download [chartreuse.mcpb](https://chartreuse.dev/chartreuse.mcpb) and open it (or drag it onto Settings › Extensions). By hand: Settings › Developer › Edit config (`claude_desktop_config.json`) |
 | Cursor | `.cursor/mcp.json` in the project, or `~/.cursor/mcp.json` |
 | VS Code | `.vscode/mcp.json`, with the key `servers` instead of `mcpServers` |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
-| Kiro | `.kiro/settings/mcp.json` in the project, or `~/.kiro/settings/mcp.json` for every project; or [add it in one click](https://kiro.dev/launch/mcp/add?name=chartreuse&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22chartreuse%22%2C%22mcp%22%5D%7D) |
-| GitHub Copilot CLI | `copilot mcp add chartreuse -- npx -y chartreuse mcp`, or `mcpServers` in `~/.copilot/mcp-config.json` |
-| OpenCode | `opencode mcp add chartreuse -- npx -y chartreuse mcp`, or `opencode.json` (below) |
-| Codex CLI | `codex mcp add chartreuse -- npx -y chartreuse mcp`, or `[mcp_servers.chartreuse]` in `~/.codex/config.toml` |
-| Gemini CLI | `gemini mcp add chartreuse npx -y chartreuse mcp`, or `mcpServers` in `~/.gemini/settings.json` |
+| Kiro | `.kiro/settings/mcp.json` in the project, or `~/.kiro/settings/mcp.json` for every project; or [add it in one click](https://kiro.dev/launch/mcp/add?name=chartreuse&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22chartreuse%400.1.6%22%2C%22mcp%22%5D%7D) |
+| GitHub Copilot CLI | `copilot mcp add chartreuse -- npx -y chartreuse@0.1.6 mcp`, or `mcpServers` in `~/.copilot/mcp-config.json` |
+| OpenCode | `opencode mcp add chartreuse -- npx -y chartreuse@0.1.6 mcp`, or `opencode.json` (below) |
+| Codex CLI | `codex mcp add chartreuse -- npx -y chartreuse@0.1.6 mcp`, or `[mcp_servers.chartreuse]` in `~/.codex/config.toml` |
+| Gemini CLI | `gemini mcp add chartreuse npx -y chartreuse@0.1.6 mcp`, or `mcpServers` in `~/.gemini/settings.json` |
 | Your own agent | recipes for [Claude Code](/docs/agents/recipes/claude-code/), the [Vercel AI SDK](/docs/agents/recipes/vercel-ai-sdk/) (or `chartreuse/ai-sdk`, no server), [LangChain.js](/docs/agents/recipes/langchain-js/) (`chartreuse/langchain`, no server) and [LangGraph](/docs/agents/recipes/langgraph/) |
 
 Needs Node 18.17 or later.
@@ -39,7 +39,7 @@ OpenCode's `opencode.json` has its own shape:
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "chartreuse": { "type": "local", "command": ["npx", "-y", "chartreuse", "mcp"] }
+    "chartreuse": { "type": "local", "command": ["npx", "-y", "chartreuse@0.1.6", "mcp"] }
   }
 }
 ```
@@ -117,7 +117,7 @@ The ten data types, with how many charts each has.
 ```text
 suggest_charts { need: "which countries emit the most CO2 per person", data_sample: "country,co2\nQatar,35.6\n..." }
 get_chart { id: "sorted-bars" }
-get_code { id: "sorted-bars" }       # or run: npx chartreuse add sorted-bars
+get_code { id: "sorted-bars" }       # or run: npx chartreuse@0.1.6 add sorted-bars
 ```
 
 ## Privacy

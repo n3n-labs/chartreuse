@@ -27,8 +27,8 @@ The answer I ended up with is that a chart's sound should be the sound of its mo
 To hear it, open any chart and turn sound on, or install one and render it with its sound track:
 
 ```
-npx chartreuse add sankey
-npx chartreuse render sankey --data rows.json --format mp4
+npx chartreuse@0.1.6 add sankey
+npx chartreuse@0.1.6 render sankey --data rows.json --format mp4
 ```
 
 [Charts with sound](/docs/guides/charts-with-sound/) explains the sound sets, levels and how renders record it. If it's useful, [a star on GitHub](https://github.com/n3n-labs/chartreuse?utm_source=blog) helps other people find it.

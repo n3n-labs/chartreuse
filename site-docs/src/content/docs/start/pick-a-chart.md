@@ -16,7 +16,7 @@ If you aren't sure, the [search page](/) takes a plain description, and the MCP 
 Every chart has a **use it when** and an **avoid it when** list, its expected fields, whether it works on a phone, and which video formats it passes at. Compare two or three candidates:
 
 ```bash
-npx chartreuse list --type time
+npx chartreuse@0.1.6 list --type time
 ```
 
 Then read each one's page at `chartreuse.dev/charts/<id>`, or its Markdown at `/charts/<id>.md`. The [chart catalogue](/docs/reference/charts/) lists all 218 charts by type.

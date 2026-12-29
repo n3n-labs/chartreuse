@@ -13,7 +13,7 @@ body:
     id: closest
     attributes:
       label: Closest existing chart
-      description: Which chart in `npx chartreuse list` comes nearest, and what it can't do for you.
+      description: Which chart in `npx chartreuse@0.1.6 list` comes nearest, and what it can't do for you.
   - type: input
     id: example
     attributes:

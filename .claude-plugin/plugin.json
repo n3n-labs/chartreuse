@@ -9,6 +9,6 @@
   "keywords": ["charts", "data-visualization", "animated-charts", "video", "mcp", "d3", "ai-agents", "multi-agent", "agent-visualization"],
   "skills": ["./skill/"],
   "mcpServers": {
-    "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] }
+    "chartreuse": { "command": "npx", "args": ["-y", "chartreuse@0.1.6", "mcp"] }
   }
 }

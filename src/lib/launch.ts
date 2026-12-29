@@ -7,7 +7,7 @@ export const starUrl = (placement: string) => `${REPO}?utm_source=${placement}`;
 export const ISSUE_BUG = `${REPO}/issues/new?template=bug_report.yml`;
 export const ISSUE_CHART = `${REPO}/issues/new?template=chart_request.yml`;
 export const TODAY_INSTALL = "/docs/start/quickstart/#without-the-npm-package";
-export const install = (id: string) => `npx chartreuse add ${id}`;
+export const install = (id: string) => `npx chartreuse@0.1.6 add ${id}`;
 // GitHub buttons (repo, star, issues) show once the repo is public; on a dev server they show anyway so they can be reviewed.
 export const GH_LIVE = !PRELAUNCH || import.meta.env.DEV;
 // Which GitHub buttons sit on the right of the top bar (one switch each).
@@ -26,7 +26,7 @@ export const AGENT_PROMPT = PRELAUNCH ? [
 ].join("\n") : [
   "Install Chartreuse (an MIT chart library with motion and sound) in this project and show me 3 charts.",
   "0. First read https://chartreuse.dev/llms.txt and https://chartreuse.dev/docs/agents/: they list every chart and the install route that works today.",
-  `1. Add the MCP server: {"mcpServers":{"chartreuse":{"command":"npx","args":["-y","chartreuse","mcp"]}}} or run npx skills add n3n-labs/chartreuse.${PRELAUNCH ? " If the npm package isn't published yet, install charts from the registry as llms.txt describes." : ""}`,
-  "2. If this project has data (CSV, JSON, a database table), use it: ask Chartreuse to suggest a chart for it and install that one with npx chartreuse add <id>. Otherwise install bar-race, donut and line-crosshair with their sample data.",
+  `1. Add the MCP server: {"mcpServers":{"chartreuse":{"command":"npx","args":["-y","chartreuse@0.1.6","mcp"]}}} or run npx skills add n3n-labs/chartreuse.${PRELAUNCH ? " If the npm package isn't published yet, install charts from the registry as llms.txt describes." : ""}`,
+  "2. If this project has data (CSV, JSON, a database table), use it: ask Chartreuse to suggest a chart for it and install that one with npx chartreuse@0.1.6 add <id>. Otherwise install bar-race, donut and line-crosshair with their sample data.",
   "3. Mount them on one page with motion on and a sound toggle, start the dev server, and give me the URL.",
 ].join("\n");

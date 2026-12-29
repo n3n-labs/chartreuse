@@ -1,5 +1,5 @@
 // Build the code registry: every chart as an installable item, in shadcn's registry-item format, so both
-// `npx chartreuse add <id>` and `npx shadcn add <url>` can install it.
+// `npx chartreuse@0.1.6 add <id>` and `npx shadcn add <url>` can install it.
 //   public/r/index.json     every item: name, data type, title, url
 //   public/r/core.json      the runtime every chart needs (lib/*, mount, chartreuse.css), MIT
 //   public/r/<id>.json      every chart, MIT (all open source since 2026-12-07)
@@ -74,7 +74,7 @@ for (const fam of readdirSync(join(SRC, "charts")).sort()) for (const id of read
   writeFileSync(join(PUB, `${id}.json`), JSON.stringify(item, null, 2)); n++; listing.push(bare(item));
   index.push({ name: id, title: meta.name, tier: meta.tier, family: meta.family, description: meta.summary, url: `${SITE}/r/${id}.json` });
 }
-writeFileSync(join(PUB, "index.json"), JSON.stringify({ name: "chartreuse", homepage: SITE, core: `${SITE}/r/core.json`,
+writeFileSync(join(PUB, "index.json"), JSON.stringify({ name: "chartreuse", homepage: SITE, repository: "https://github.com/n3n-labs/chartreuse?utm_source=llms", core: `${SITE}/r/core.json`,
   license: "MIT", items: index }, null, 2));
 writeFileSync(join(PUB, "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "chartreuse", homepage: SITE, items: listing }, null, 2));
 console.log(`registry: ${n} charts in public/r, core ${(JSON.stringify(core).length / 1024).toFixed(0)} KB · base ${SITE}`);

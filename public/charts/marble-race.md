@@ -3,7 +3,7 @@
 > Use a marble race to compare speeds or rates: every marble starts together and rolls at its value, and the frame freezes when the fastest crosses the line, so distance covered reads as a bar.
 
 - Data type: Values per item (`compare`)
-- Free (MIT): install with `npx chartreuse add marble-race`, or registry item `/r/marble-race.json`
+- Free (MIT): install with `npx chartreuse@0.1.6 add marble-race`, or registry item `/r/marble-race.json`
 - Example: **A cheetah outruns every other land animal, by about 24 km/h** (Top recorded running speeds of fast land animals, km/h)
 - How to read it: Each marble rolls at one animal's top speed; when the cheetah finishes, the others are as far along as their speed allows.
 - Labels: Mobile, Physics, Gravity, Fun

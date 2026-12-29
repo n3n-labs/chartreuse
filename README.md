@@ -7,7 +7,7 @@ The agents-first JavaScript chart library (also called Chartreuse.js), for AI ag
 ![Chartreuse charts in motion](media/hero.gif)
 
 ```bash
-npx chartreuse add bar-race     # one chart's source into your project; then mount it with your data
+npx chartreuse@0.1.6 add bar-race     # one chart's source into your project; then mount it with your data
 ```
 
 Every chart is live on [chartreuse.dev](https://chartreuse.dev) with real public data and its source. All <!-- chart-count -->218<!-- /chart-count --> are free and open source (MIT): no paid tier, no account.
@@ -17,7 +17,7 @@ Every chart is live on [chartreuse.dev](https://chartreuse.dev) with real public
 **CLI** (copies the chart and a small core into your project; no runtime package):
 
 ```bash
-npx chartreuse add dumbbell            # --dir src to choose where
+npx chartreuse@0.1.6 add dumbbell            # --dir src to choose where
 ```
 
 **shadcn**: every chart is a registry item: `npx shadcn add https://chartreuse.dev/r/dumbbell.json`.
@@ -25,7 +25,7 @@ npx chartreuse add dumbbell            # --dir src to choose where
 **MCP server** for Claude, Cursor and other agents (suggest a chart for your data, read its page, get its code):
 
 ```json
-{ "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse", "mcp"] } } }
+{ "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse@0.1.6", "mcp"] } } }
 ```
 
 **Claude Desktop, one click:** download [`chartreuse.mcpb`](https://chartreuse.dev/chartreuse.mcpb) and open it. It installs the same MCP server as an extension, with no Node, npx or config file to set up.
@@ -43,12 +43,12 @@ Your agent asks which chart fits the data, installs that chart's source and rend
 
 - **Claude Code**: `/plugin marketplace add n3n-labs/chartreuse`, then `/plugin install chartreuse@chartreuse` (skill and MCP server).
 - **Claude Desktop**: one click with [`chartreuse.mcpb`](https://chartreuse.dev/chartreuse.mcpb) (download, then open it), or the config above.
-- **Cursor, VS Code, Windsurf**: add the MCP server (`npx -y chartreuse mcp`, config above).
-- **Kiro**: put the config above in `.kiro/settings/mcp.json` (one project) or `~/.kiro/settings/mcp.json` (all projects), or [add it in one click](https://kiro.dev/launch/mcp/add?name=chartreuse&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22chartreuse%22%2C%22mcp%22%5D%7D). For the skill, run `npx skills add n3n-labs/chartreuse` (Kiro CLI), or import [`skill/chartreuse`](https://github.com/n3n-labs/chartreuse/tree/main/skill/chartreuse) under Agent Steering & Skills (Kiro IDE).
+- **Cursor, VS Code, Windsurf**: add the MCP server (`npx -y chartreuse@0.1.6 mcp`, config above).
+- **Kiro**: put the config above in `.kiro/settings/mcp.json` (one project) or `~/.kiro/settings/mcp.json` (all projects), or [add it in one click](https://kiro.dev/launch/mcp/add?name=chartreuse&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22chartreuse%400.1.6%22%2C%22mcp%22%5D%7D). For the skill, run `npx skills add n3n-labs/chartreuse` (Kiro CLI), or import [`skill/chartreuse`](https://github.com/n3n-labs/chartreuse/tree/main/skill/chartreuse) under Agent Steering & Skills (Kiro IDE).
 - **Gemini CLI**: `gemini extensions install https://github.com/n3n-labs/chartreuse` (skill and MCP server).
 - **Antigravity CLI**: `agy plugin install https://github.com/n3n-labs/chartreuse` (skill and MCP server).
-- **GitHub Copilot**: `npx skills add n3n-labs/chartreuse` for the skill. In Copilot CLI, `copilot mcp add chartreuse -- npx -y chartreuse mcp` adds the MCP server.
-- **OpenCode**: `npx skills add n3n-labs/chartreuse` for the skill, or `opencode mcp add chartreuse -- npx -y chartreuse mcp` for the MCP server.
+- **GitHub Copilot**: `npx skills add n3n-labs/chartreuse` for the skill. In Copilot CLI, `copilot mcp add chartreuse -- npx -y chartreuse@0.1.6 mcp` adds the MCP server.
+- **OpenCode**: `npx skills add n3n-labs/chartreuse` for the skill, or `opencode mcp add chartreuse -- npx -y chartreuse@0.1.6 mcp` for the MCP server.
 - **Lovable, v0, Bolt**: add a custom MCP server with the address `https://chartreuse.dev/mcp` and no authentication.
 - **Replit**: [add the MCP server in one click](https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IkNoYXJ0cmV1c2UiLCJiYXNlVXJsIjoiaHR0cHM6Ly9jaGFydHJldXNlLmRldi9tY3AifQ==), or import `https://github.com/n3n-labs/chartreuse/tree/main/skill/chartreuse` under Use a skill.
 - **Snowflake Cortex Code, Posit Assistant, Databricks Genie Code**: [set-up steps](https://chartreuse.dev/docs/agents/mcp/#data-platforms).
@@ -88,7 +88,7 @@ Start from the data, not the chart. Every chart has "use it when / avoid it when
 | One very big or small number to make people feel | `scale` | `proportional-circles`, `nested-circles`, `log-bars`, `counter-ticker` |
 | Words, quotes or sentences | `text` | `word-frequency`, `word-tree`, `sentence-lengths` |
 
-See them all with `npx chartreuse list`, or by type: `npx chartreuse list --type time`.
+See them all with `npx chartreuse@0.1.6 list`, or by type: `npx chartreuse@0.1.6 list --type time`.
 
 ## Use it
 
@@ -107,7 +107,52 @@ mount(document.getElementById("chart")!, render, {
 
 Motion plays once when the chart scrolls into view; sound stays off until the viewer turns it on. Plain DOM, so it works in React, Vue, Svelte or a static page.
 
-**Video and themes:** `npx chartreuse render dumbbell --data rows.csv --format mp4 --size 1080x1920` records the chart's motion to an MP4 (or a looping GIF with `--format gif`) on your machine; `npx chartreuse theme --from "#0f766e,#f59e0b"` turns brand colours into a checked dark and light theme.
+**Video and themes:** `npx chartreuse@0.1.6 render dumbbell --data rows.csv --format mp4 --size 1080x1920` records the chart's motion to an MP4 (or a looping GIF with `--format gif`) on your machine; `npx chartreuse@0.1.6 theme --from "#0f766e,#f59e0b"` turns brand colours into a checked dark and light theme.
+
+## Recipes
+
+### Bar chart race from a CSV
+
+Run `npx chartreuse@0.1.6 render bar-race --data data.csv --format mp4` with one row per item and year (`year,name,value`) or one row per item (`name,2000,2001,...`). It records an animated bar chart race on your machine.
+
+```sh
+# data.csv
+# year,language,stars
+# 2014,Python,120
+# 2014,Rust,40
+# ...
+npx chartreuse@0.1.6 render bar-race --data data.csv --format mp4 --title "Rust took the lead in 2026"
+```
+
+The same CSV works for line and ranking charts such as `bump-chart`, `small-multiple-lines` and `index-to-100`.
+
+### CSV to MP4 chart video
+
+`npx chartreuse@0.1.6 render <chart> --data rows.csv --format mp4` turns a CSV into an MP4 (or GIF or PNG), with the chart's motion and sound, using headless Chromium and no account.
+
+```sh
+npx chartreuse@0.1.6 render dumbbell --data rows.csv --format mp4 --size 1080x1920   # vertical, for Reels and Shorts
+npx chartreuse@0.1.6 render dumbbell --data rows.csv --format gif                    # looping GIF
+```
+
+### MCP server for charts
+
+`npx -y chartreuse@0.1.6 mcp` is an MCP server that picks the right one of 218 charts for your data and returns its source. It needs no key and no clone.
+
+```json
+{ "mcpServers": { "chartreuse": { "command": "npx", "args": ["-y", "chartreuse@0.1.6", "mcp"] } } }
+```
+
+Tools: `list_families`, `suggest_charts`, `profile_data`, `get_chart`, `get_code`, `data_spec`, `get_example_data`. Remote, nothing to install: `https://chartreuse.dev/mcp`.
+
+### D3 charts with sound
+
+Every Chartreuse chart is D3 with motion and sound matched to it. Sound stays off until the viewer turns it on with the chart's sound button, and rendered MP4s carry it as an AAC track.
+
+```sh
+npx chartreuse@0.1.6 add sankey    # D3 source, with its sound, copied into ./chartreuse
+npx chartreuse@0.1.6 render sankey --format mp4 --sound-level normal
+```
 
 ## Questions people ask
 
@@ -115,14 +160,22 @@ Motion plays once when the chart scrolls into view; sound stays off until the vi
 - **Sound autoplay?** No. Off until the viewer turns it on; every chart has a mute button.
 - **Accessibility?** `prefers-reduced-motion` shows the final state; every chart is labelled with its title and has a Table button with its data as an accessible table. On 209 of 218 charts the keyboard reads the marks one by one (Tab, arrow keys, Home/End, Escape) with the same tooltip as hover; the six crosshair time charts are Table-only for now.
 - **Big data?** SVG, built for charts people read: 1,000 scatter points draw in ~60 ms, 20,000 in ~1.2 s (headless Chromium). For 100k+ points use a canvas or WebGL library.
-- **Frameworks and SSR?** Plain DOM `mount()`, so React, Vue, Svelte or HTML. Charts draw in the browser (`"use client"` in Next.js); for server images or video use `npx chartreuse render`.
-- **Updates?** `npx chartreuse add <id> --overwrite` pulls the newer chart and core (commit your edits first).
+- **Frameworks and SSR?** Plain DOM `mount()`, so React, Vue, Svelte or HTML. Charts draw in the browser (`"use client"` in Next.js); for server images or video use `npx chartreuse@0.1.6 render`.
+- **Updates?** `npx chartreuse@0.1.6 add <id> --overwrite` pulls the newer chart and core (commit your edits first).
 
 More: [the FAQ](https://chartreuse.dev/docs/start/faq/).
 
 ## Free, all of it
 
 Every chart, the core, the CLI, the MCP server, video export and the brand-theme builder are MIT. Renders carry a small "Made with Chartreuse" mark; `--no-mark` leaves it off.
+
+## What it runs and what it connects to
+
+- **Pinned.** Every command and MCP config here names a release (`chartreuse@0.1.6`), so nothing changes under you until you change the version.
+- **`add`** copies a chart's source files into `./chartreuse` (or `--dir`) and nothing else. When a chart needs another npm package, it prints the name and leaves the install to you.
+- **The MCP server** has seven read-only tools. They read the catalogue at chartreuse.dev and return text: they don't write files, run commands or read your project.
+- **`render`** starts headless Chromium on your machine to record the chart, and writes only the file you asked for. `--offline` blocks every network request.
+- **Network:** chartreuse.dev (the catalogue and chart source) and PostHog (anonymous counts, below). Nothing else, and no account or key.
 
 ## Telemetry
 
